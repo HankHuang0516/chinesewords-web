@@ -71,3 +71,174 @@
 [家人角色設定](cast.jpg)，由左至右：奶奶、媽媽、爸爸、藍蝴蝶結女孩、橘衣男孩、妹妹、弟弟、小芽。這張是後續各課的造型基準。
 
 > Original Taiwanese crayon picture-book cast model sheet, wide landscape, plain seamless warm ivory sketch paper. EXACT same girl, boy and small Xiaoya as provided anchor, distinct soft wax-pencil grain, friendly colored outlines; not copyrighted existing characters. Six human figures in a single evenly spaced lineup, clear non-overlapping full body silhouettes all on one baseline; each distinct. Left to right: (1) short silver-haired GRANDMOTHER in lavender vest, pale rose skirt and round plum glasses; (2) MOTHER with shoulder-length dark hair, soft yellow earrings, apricot knit cardigan, teal skirt; (3) FATHER with short dark hair, rectangular brown glasses, muted sky-blue overshirt and dark indigo trousers; (4) ORIGINAL GIRL from reference with chestnut bob, single blue bow, yellow tee, denim short overalls and white sneakers; (5) ORIGINAL BOY from reference tousled dark hair, coral orange tee, warm brown shorts, navy sneakers; (6) TWO distinct petite younger siblings next to one another as a seventh human total: small little SISTER with twin mini pigtails clipped with pink circles, raspberry pinafore over cream shirt and yellow shoes; toddler BROTHER with short dark hair featuring one curl, mint-green short romper and cream shoes. At extreme far right put tiny mascot Xiaoya, round pear-green creature, exactly two dark green leaves, light belly, round pink cheeks, glossy black eyes, little feet. Exactly seven humans plus one mascot, no other figures. Keep visible edges and attractive paper texture. No labels, typography, letters, zhuyin, numbers, logos, frames, decorative stars, icons or captions.
+
+## 後續課程共用指令
+
+> Create one separate original picture-book illustration for Taiwanese six-year-old beginning readers. Tactile wax crayon and colored pencil marks, soft outlines, warm ivory paper, sky blue and grass green accents, yellow where stars appear. Match the established cast from provided cover precisely, do not copy the pose or outdoor setting of that reference. Two children when called for: sky-blue bow, chestnut bob, yellow shirt and denim short overalls girl; tousled dark hair, coral shirt, brown shorts and navy sneakers boy. Keep Xiaoya small, same pear-green round sprout with light belly, two leaves, pink cheeks and glossy black eyes; this is not a frog. No written text, letters, digits, labels, signs, numbers, zhuyin, UI, frame or signature anywhere. A real setting with a clear teaching action; do not insert a generic background.
+
+## k1-00〈國字真簡單〉
+
+- 教材：`web/m3@bfce2d67f:public/content/k1-00.json`。場景：數一數：數水果、小鳥、手指。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1-00/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1-00/cover.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Square 1:1 square lesson cover with a strong small-size silhouette. Both children counting three real mandarins arranged separately on a low table with Xiaoya beside a wooden fruit bowl. Confident touching/pointing, no counting text.
+
+### 平板地圖
+
+[map-ipad.jpg](k1-00/map-ipad.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Landscape 4:3 background only. quiet pale honey floor in the middle, book nook and baskets of counting beads and fruit against outer edges, two children counting fruit in far corner. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1-00/map-phone.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. quiet pale honey floor in the middle, book nook and baskets of counting beads and fruit against outer edges, two children counting fruit in far corner. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜一、二、三，數一數。
+
+[story-01.jpg](k1-00/story-01.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 一、二、三，數一數。 Both children point to three clearly separated whole mandarins on a clean table, only three large countable objects in the center; no number symbols.
+
+### 故事 2｜三隻小鳥，四條魚。
+
+[story-02.jpg](k1-00/story-02.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 三隻小鳥，四條魚。 Show exactly 3 small birds perched on one twig in upper left and exactly 4 small fish swimming in a broad classroom aquarium below right; distinct nonoverlapping silhouettes, no other bird or fish silhouettes. Girl softly points. Keep visual counting groups separated.
+
+### 故事 3｜五根手指，六朵花。
+
+[story-03.jpg](k1-00/story-03.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 五根手指，六朵花。 Foreground: one child showing a single open palm with exactly five fingers, no second hand visible. In a vase to its side, exactly six individual brightly colored large flower heads, no flower pattern elsewhere.
+
+### 故事 4｜七顆星星，八隻腳。
+
+[story-04.jpg](k1-00/story-04.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 七顆星星，八隻腳。 Exactly seven distinct stars in a single area in night blue window. Girl showing a friendly small octopus craft with exactly eight separate short legs, visibly countable in fan arranged below the round body, no added legs or other stars.
+
+> 精確計數補修：Make a narrowly targeted correction to the supplied exact crayon illustration. Keep all scenery, exact seven stars, character expressions and style. ONLY change the pink octopus craft that the girl holds. It currently has seven legs: correct it to EXACTLY EIGHT, as an explicitly countable mathematical illustration for young children. Draw four clearly separated short rounded legs fanning down-left and four clearly separated short rounded legs fanning down-right, with a tiny central gap and NO leg on the vertical centerline. All eight legs are distinct, similar width, have a white paper gap between them, attach to one circular pink head, are completely visible and not cropped. Count them: four on each side, eight total. No text, no symbols, no captions. Landscape 4:3.
+
+### 故事 5｜九顆球，十根手指，數到十！
+
+[story-05.jpg](k1-00/story-05.jpg)
+
+> Set in: indoor counting corner of a Taiwanese first-grade classroom, light sky blue walls, mint storage shelves, warm birch floor, simple blocks and a broad low table, big windows and soft sunlight. No markings on walls or toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 九顆球，十根手指，數到十！ Exactly nine colored balls in a clear three-by-three array on table. Boy shows both palms, five normal fingers on each hand, separated and all visible; visually separate this gesture from balls. No other balls.
+
+
+## k1-03〈秋千〉
+
+- 教材：`web/m3@bfce2d67f:public/content/k1-03.json`。場景：公園盪秋千：越盪越高，好像看到山和海。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1-03/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1-03/cover.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Square 1:1 square lesson cover with a strong small-size silhouette. Girl sits safely on a wooden swing and boy waits smiling next to the frame, Xiaoya on lower foreground. At distant edge on one side, soft hill shape, no writing.
+
+### 平板地圖
+
+[map-ipad.jpg](k1-03/map-ipad.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Landscape 4:3 background only. swing set sits at edge, large pale grassy play area in middle. Park hedges and trees at the margins; kids by the swing are small and out of central overlay area. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1-03/map-phone.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. swing set sits at edge, large pale grassy play area in middle. Park hedges and trees at the margins; kids by the swing are small and out of central overlay area. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜這是誰的秋千？
+
+[story-01.jpg](k1-03/story-01.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 這是誰的秋千？ Boy and girl stand in front of an empty wooden swing, girl gestures toward the seat inquisitively. Extra equipment not needed.
+
+### 故事 2｜我和你玩秋千。
+
+[story-02.jpg](k1-03/story-02.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我和你玩秋千。 Girl gently swings forward holding ropes; boy smiles safely clear of the swing, one arm raised in encouragement.
+
+### 故事 3｜秋千好高啊！
+
+[story-03.jpg](k1-03/story-03.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 秋千好高啊！ Girl swings visibly higher (still both hands holding ropes), feet lift high, picture framed slightly below so the swing rise is clear, no dangerous stunts.
+
+### 故事 4｜我到山上了。大海好大啊！
+
+[story-04.jpg](k1-03/story-04.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我到山上了。大海好大啊！ Show the swing at gentle foreground as child imagines a broad mountain ridge and a wide blue sea behind it, with airy boundary like a crayon daydream, not literal high fall. Both mountains and ocean are unmistakable.
+
+### 故事 5｜我們是好朋友，我們一起玩。
+
+[story-05.jpg](k1-03/story-05.jpg)
+
+> Set in: neighborhood park with a simple safe wooden swing, chalk-blue sky, hill-sized distant mountains and a sea-blue coastline as imagined in relevant pages only, warm ivory crayon grain. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我們是好朋友，我們一起玩。 Two friends now sit together on a grass-bank adjacent to swing, smiling at each other and planning next play, Xiaoya between.
+
+
+## k1-04〈大個子，小個子〉
+
+- 教材：`web/m3@bfce2d67f:public/content/k1-04.json`。場景：下課時間：大個子和小個子一起去池塘找青蛙。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1-04/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1-04/cover.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Square 1:1 square lesson cover with a strong small-size silhouette. Same slightly taller orange-shirt boy and shorter blue-bow girl crouch near pond looking for frogs, leave clear friendly silhouette; Xiaoya peeks over a smooth rock.
+
+### 平板地圖
+
+[map-ipad.jpg](k1-04/map-ipad.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 background only. soft desaturated bank and pale grass for all center overlay, pond water and a few lilypads cropped into outer corner only, kids safely on the bank near the edge. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1-04/map-phone.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. soft desaturated bank and pale grass for all center overlay, pond water and a few lilypads cropped into outer corner only, kids safely on the bank near the edge. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜他是大個子，我是小個子。
+
+[story-01.jpg](k1-04/story-01.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 他是大個子，我是小個子。 Use a full-height comparison on the same level ground: orange shirt boy is visibly a little taller, girl with blue bow is slightly shorter; preserve natural child proportions, both confident.
+
+### 故事 2｜下課了！我們兩個人一起玩。
+
+[story-02.jpg](k1-04/story-02.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 下課了！我們兩個人一起玩。 School recess outdoors: the two children run side-by-side from cream school building toward garden gate near pond, stays on walkway, Xiaoya nearby.
+
+### 故事 3｜大個子拉小個子。我們一起找。
+
+[story-03.jpg](k1-04/story-03.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 大個子拉小個子。我們一起找。 Older-looking taller boy holds smaller girl's hand, gently leads her along safe path to the pond, both look among the reeds as if searching.
+
+### 故事 4｜你看！我看到兩隻青蛙。
+
+[story-04.jpg](k1-04/story-04.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 你看！我看到兩隻青蛙。 Show EXACTLY two clearly visible green frogs in water near two lily pads. Children are on dry bank, girl points toward them; Xiaoya kept on shore so not confused with frog.
+
+### 故事 5｜小心！下課了，好開心！
+
+[story-05.jpg](k1-04/story-05.jpg)
+
+> Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 小心！下課了，好開心！ Children take a small careful step back from the wet pond edge together and smile, enjoying recess; avoid peril. The pair of frogs are downstream background and tiny.
+
