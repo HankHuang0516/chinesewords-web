@@ -3,6 +3,7 @@
 這些是待驗收的美術目標，不是現有網站的截圖。全案只新增 `docs/target/` 圖片及交接資料，沒有改程式。
 
 - [iPad 總覽：1024×768](ipad-overview.jpg)
+- [手機總覽：390×844](mobile-overview.jpg)
 - [角色設定：橘衣男孩、藍蝴蝶結女孩、小芽](cast/characters.jpg) · [角色元素清單](cast/characters-elements.json)
 - 角色列從上到下如上；各列從左到右是正面、側面、開心、鼓勵、答對、答錯安慰、休息。
 - 每格白框是給正式的繁體字、注音和動作說明使用；AI 沒代寫教材。
@@ -11,51 +12,51 @@
 
 - [19 課封面總覽](covers-overview.jpg)
 
-| 畫面 | iPad 目標 | 純背景 | 元素清單 |
-|---|---|---|---|
-| 首頁 | [看圖](home/ipad.jpg) | [下載](home/ipad-background.jpg) | [座標](home/ipad-elements.json) |
-| 筆順／描寫 | [看圖](stroke/ipad.jpg) | [下載](stroke/ipad-background.jpg) | [座標](stroke/ipad-elements.json) |
-| 拼詞 | [看圖](word/ipad.jpg) | [下載](word/ipad-background.jpg) | [座標](word/ipad-elements.json) |
-| 拼句 | [看圖](sentence/ipad.jpg) | [下載](sentence/ipad-background.jpg) | [座標](sentence/ipad-elements.json) |
-| 小測驗作答中 | [看圖](quiz/answering/ipad.jpg) | [下載](quiz/answering/ipad-background.jpg) | [座標](quiz/answering/ipad-elements.json) |
-| 小測驗答對 | [看圖](quiz/correct/ipad.jpg) | [下載](quiz/correct/ipad-background.jpg) | [座標](quiz/correct/ipad-elements.json) |
-| 小測驗答錯 | [看圖](quiz/wrong/ipad.jpg) | [下載](quiz/wrong/ipad-background.jpg) | [座標](quiz/wrong/ipad-elements.json) |
-| 測驗結算 | [看圖](result/ipad.jpg) | [下載](result/ipad-background.jpg) | [座標](result/ipad-elements.json) |
-| 課程完成 | [看圖](complete/ipad.jpg) | [下載](complete/ipad-background.jpg) | [座標](complete/ipad-elements.json) |
-| 故事書 | [看圖](story/ipad.jpg) | [下載](story/ipad-background.jpg) | [座標](story/ipad-elements.json) |
-| 家長長按 2 秒入口 | [看圖](parent/hold/ipad.jpg) | [下載](parent/hold/ipad-background.jpg) | [座標](parent/hold/ipad-elements.json) |
-| 家長頁 | [看圖](parent/panel/ipad.jpg) | [下載](parent/panel/ipad-background.jpg) | [座標](parent/panel/ipad-elements.json) |
-| 設定 | [看圖](settings/ipad.jpg) | [下載](settings/ipad-background.jpg) | [座標](settings/ipad-elements.json) |
-| 關於 | [看圖](about/ipad.jpg) | [下載](about/ipad-background.jpg) | [座標](about/ipad-elements.json) |
-| 載入中 | [看圖](load/loading/ipad.jpg) | [下載](load/loading/ipad-background.jpg) | [座標](load/loading/ipad-elements.json) |
-| 載入失敗 | [看圖](load/error/ipad.jpg) | [下載](load/error/ipad-background.jpg) | [座標](load/error/ipad-elements.json) |
-| 離線 | [看圖](load/offline/ipad.jpg) | [下載](load/offline/ipad-background.jpg) | [座標](load/offline/ipad-elements.json) |
-| 鎖定年級 | [看圖](locked/grade/ipad.jpg) | [下載](locked/grade/ipad-background.jpg) | [座標](locked/grade/ipad-elements.json) |
-| 鎖定版本 | [看圖](locked/version/ipad.jpg) | [下載](locked/version/ipad-background.jpg) | [座標](locked/version/ipad-elements.json) |
+| 畫面 | iPad 目標 | 純背景 | 元素清單 | 手機目標｜純背景｜元素清單 |
+|---|---|---|---|---|
+| 首頁 | [看圖](home/ipad.jpg) | [下載](home/ipad-background.jpg) | [座標](home/ipad-elements.json) | [看圖](home/mobile.jpg) · [純背景](home/mobile-background.jpg) · [座標](home/mobile-elements.json) |
+| 筆順／描寫 | [看圖](stroke/ipad.jpg) | [下載](stroke/ipad-background.jpg) | [座標](stroke/ipad-elements.json) | [看圖](stroke/mobile.jpg) · [純背景](stroke/mobile-background.jpg) · [座標](stroke/mobile-elements.json) |
+| 拼詞 | [看圖](word/ipad.jpg) | [下載](word/ipad-background.jpg) | [座標](word/ipad-elements.json) | [看圖](word/mobile.jpg) · [純背景](word/mobile-background.jpg) · [座標](word/mobile-elements.json) |
+| 拼句 | [看圖](sentence/ipad.jpg) | [下載](sentence/ipad-background.jpg) | [座標](sentence/ipad-elements.json) | [看圖](sentence/mobile.jpg) · [純背景](sentence/mobile-background.jpg) · [座標](sentence/mobile-elements.json) |
+| 小測驗作答中 | [看圖](quiz/answering/ipad.jpg) | [下載](quiz/answering/ipad-background.jpg) | [座標](quiz/answering/ipad-elements.json) | [看圖](quiz/answering/mobile.jpg) · [純背景](quiz/answering/mobile-background.jpg) · [座標](quiz/answering/mobile-elements.json) |
+| 小測驗答對 | [看圖](quiz/correct/ipad.jpg) | [下載](quiz/correct/ipad-background.jpg) | [座標](quiz/correct/ipad-elements.json) | [看圖](quiz/correct/mobile.jpg) · [純背景](quiz/correct/mobile-background.jpg) · [座標](quiz/correct/mobile-elements.json) |
+| 小測驗答錯 | [看圖](quiz/wrong/ipad.jpg) | [下載](quiz/wrong/ipad-background.jpg) | [座標](quiz/wrong/ipad-elements.json) | [看圖](quiz/wrong/mobile.jpg) · [純背景](quiz/wrong/mobile-background.jpg) · [座標](quiz/wrong/mobile-elements.json) |
+| 測驗結算 | [看圖](result/ipad.jpg) | [下載](result/ipad-background.jpg) | [座標](result/ipad-elements.json) | [看圖](result/mobile.jpg) · [純背景](result/mobile-background.jpg) · [座標](result/mobile-elements.json) |
+| 課程完成 | [看圖](complete/ipad.jpg) | [下載](complete/ipad-background.jpg) | [座標](complete/ipad-elements.json) | [看圖](complete/mobile.jpg) · [純背景](complete/mobile-background.jpg) · [座標](complete/mobile-elements.json) |
+| 故事書 | [看圖](story/ipad.jpg) | [下載](story/ipad-background.jpg) | [座標](story/ipad-elements.json) | [看圖](story/mobile.jpg) · [純背景](story/mobile-background.jpg) · [座標](story/mobile-elements.json) |
+| 家長長按 2 秒入口 | [看圖](parent/hold/ipad.jpg) | [下載](parent/hold/ipad-background.jpg) | [座標](parent/hold/ipad-elements.json) | [看圖](parent/hold/mobile.jpg) · [純背景](parent/hold/mobile-background.jpg) · [座標](parent/hold/mobile-elements.json) |
+| 家長頁 | [看圖](parent/panel/ipad.jpg) | [下載](parent/panel/ipad-background.jpg) | [座標](parent/panel/ipad-elements.json) | [看圖](parent/panel/mobile.jpg) · [純背景](parent/panel/mobile-background.jpg) · [座標](parent/panel/mobile-elements.json) |
+| 設定 | [看圖](settings/ipad.jpg) | [下載](settings/ipad-background.jpg) | [座標](settings/ipad-elements.json) | [看圖](settings/mobile.jpg) · [純背景](settings/mobile-background.jpg) · [座標](settings/mobile-elements.json) |
+| 關於 | [看圖](about/ipad.jpg) | [下載](about/ipad-background.jpg) | [座標](about/ipad-elements.json) | [看圖](about/mobile.jpg) · [純背景](about/mobile-background.jpg) · [座標](about/mobile-elements.json) |
+| 載入中 | [看圖](load/loading/ipad.jpg) | [下載](load/loading/ipad-background.jpg) | [座標](load/loading/ipad-elements.json) | [看圖](load/loading/mobile.jpg) · [純背景](load/loading/mobile-background.jpg) · [座標](load/loading/mobile-elements.json) |
+| 載入失敗 | [看圖](load/error/ipad.jpg) | [下載](load/error/ipad-background.jpg) | [座標](load/error/ipad-elements.json) | [看圖](load/error/mobile.jpg) · [純背景](load/error/mobile-background.jpg) · [座標](load/error/mobile-elements.json) |
+| 離線 | [看圖](load/offline/ipad.jpg) | [下載](load/offline/ipad-background.jpg) | [座標](load/offline/ipad-elements.json) | [看圖](load/offline/mobile.jpg) · [純背景](load/offline/mobile-background.jpg) · [座標](load/offline/mobile-elements.json) |
+| 鎖定年級 | [看圖](locked/grade/ipad.jpg) | [下載](locked/grade/ipad-background.jpg) | [座標](locked/grade/ipad-elements.json) | [看圖](locked/grade/mobile.jpg) · [純背景](locked/grade/mobile-background.jpg) · [座標](locked/grade/mobile-elements.json) |
+| 鎖定版本 | [看圖](locked/version/ipad.jpg) | [下載](locked/version/ipad-background.jpg) | [座標](locked/version/ipad-elements.json) | [看圖](locked/version/mobile.jpg) · [純背景](locked/version/mobile-background.jpg) · [座標](locked/version/mobile-elements.json) |
 
 ## 19 課地圖
 
-| 畫面 | iPad 目標 | 純背景 | 元素清單 |
-|---|---|---|---|
-| `k1-00`〈國字真簡單〉 | [看圖](map/k1-00/ipad.jpg) | [下載](map/k1-00/ipad-background.jpg) | [座標](map/k1-00/ipad-elements.json) |
-| `k1-01`〈拍拍手〉 | [看圖](map/k1-01/ipad.jpg) | [下載](map/k1-01/ipad-background.jpg) | [座標](map/k1-01/ipad-elements.json) |
-| `k1-02`〈這是誰的〉 | [看圖](map/k1-02/ipad.jpg) | [下載](map/k1-02/ipad-background.jpg) | [座標](map/k1-02/ipad-elements.json) |
-| `k1-03`〈秋千〉 | [看圖](map/k1-03/ipad.jpg) | [下載](map/k1-03/ipad-background.jpg) | [座標](map/k1-03/ipad-elements.json) |
-| `k1-04`〈大個子，小個子〉 | [看圖](map/k1-04/ipad.jpg) | [下載](map/k1-04/ipad-background.jpg) | [座標](map/k1-04/ipad-elements.json) |
-| `k1-05`〈比一比〉 | [看圖](map/k1-05/ipad.jpg) | [下載](map/k1-05/ipad-background.jpg) | [座標](map/k1-05/ipad-elements.json) |
-| `k1-06`〈小路〉 | [看圖](map/k1-06/ipad.jpg) | [下載](map/k1-06/ipad-background.jpg) | [座標](map/k1-06/ipad-elements.json) |
-| `k1b-01`〈看〉 | [看圖](map/k1b-01/ipad.jpg) | [下載](map/k1b-01/ipad-background.jpg) | [座標](map/k1b-01/ipad-elements.json) |
-| `k1b-02`〈花園裡有什麼〉 | [看圖](map/k1b-02/ipad.jpg) | [下載](map/k1b-02/ipad-background.jpg) | [座標](map/k1b-02/ipad-elements.json) |
-| `k1b-03`〈媽媽的音樂會〉 | [看圖](map/k1b-03/ipad.jpg) | [下載](map/k1b-03/ipad-background.jpg) | [座標](map/k1b-03/ipad-elements.json) |
-| `k1b-04`〈鞋〉 | [看圖](map/k1b-04/ipad.jpg) | [下載](map/k1b-04/ipad-background.jpg) | [座標](map/k1b-04/ipad-elements.json) |
-| `k1b-05`〈小種子快長大〉 | [看圖](map/k1b-05/ipad.jpg) | [下載](map/k1b-05/ipad-background.jpg) | [座標](map/k1b-05/ipad-elements.json) |
-| `k1b-06`〈奶奶的小跟班〉 | [看圖](map/k1b-06/ipad.jpg) | [下載](map/k1b-06/ipad-background.jpg) | [座標](map/k1b-06/ipad-elements.json) |
-| `k1b-07`〈作夢的雲〉 | [看圖](map/k1b-07/ipad.jpg) | [下載](map/k1b-07/ipad-background.jpg) | [座標](map/k1b-07/ipad-elements.json) |
-| `k1b-08`〈妹妹的紅雨鞋〉 | [看圖](map/k1b-08/ipad.jpg) | [下載](map/k1b-08/ipad-background.jpg) | [座標](map/k1b-08/ipad-elements.json) |
-| `k1b-09`〈七彩的虹〉 | [看圖](map/k1b-09/ipad.jpg) | [下載](map/k1b-09/ipad-background.jpg) | [座標](map/k1b-09/ipad-elements.json) |
-| `k1b-10`〈和你在一起〉 | [看圖](map/k1b-10/ipad.jpg) | [下載](map/k1b-10/ipad-background.jpg) | [座標](map/k1b-10/ipad-elements.json) |
-| `k1b-11`〈生日快樂〉 | [看圖](map/k1b-11/ipad.jpg) | [下載](map/k1b-11/ipad-background.jpg) | [座標](map/k1b-11/ipad-elements.json) |
-| `k1b-12`〈小黑〉 | [看圖](map/k1b-12/ipad.jpg) | [下載](map/k1b-12/ipad-background.jpg) | [座標](map/k1b-12/ipad-elements.json) |
+| 畫面 | iPad 目標 | 純背景 | 元素清單 | 手機目標｜純背景｜元素清單 |
+|---|---|---|---|---|
+| `k1-00`〈國字真簡單〉 | [看圖](map/k1-00/ipad.jpg) | [下載](map/k1-00/ipad-background.jpg) | [座標](map/k1-00/ipad-elements.json) | [看圖](map/k1-00/mobile.jpg) · [純背景](map/k1-00/mobile-background.jpg) · [座標](map/k1-00/mobile-elements.json) |
+| `k1-01`〈拍拍手〉 | [看圖](map/k1-01/ipad.jpg) | [下載](map/k1-01/ipad-background.jpg) | [座標](map/k1-01/ipad-elements.json) | [看圖](map/k1-01/mobile.jpg) · [純背景](map/k1-01/mobile-background.jpg) · [座標](map/k1-01/mobile-elements.json) |
+| `k1-02`〈這是誰的〉 | [看圖](map/k1-02/ipad.jpg) | [下載](map/k1-02/ipad-background.jpg) | [座標](map/k1-02/ipad-elements.json) | [看圖](map/k1-02/mobile.jpg) · [純背景](map/k1-02/mobile-background.jpg) · [座標](map/k1-02/mobile-elements.json) |
+| `k1-03`〈秋千〉 | [看圖](map/k1-03/ipad.jpg) | [下載](map/k1-03/ipad-background.jpg) | [座標](map/k1-03/ipad-elements.json) | [看圖](map/k1-03/mobile.jpg) · [純背景](map/k1-03/mobile-background.jpg) · [座標](map/k1-03/mobile-elements.json) |
+| `k1-04`〈大個子，小個子〉 | [看圖](map/k1-04/ipad.jpg) | [下載](map/k1-04/ipad-background.jpg) | [座標](map/k1-04/ipad-elements.json) | [看圖](map/k1-04/mobile.jpg) · [純背景](map/k1-04/mobile-background.jpg) · [座標](map/k1-04/mobile-elements.json) |
+| `k1-05`〈比一比〉 | [看圖](map/k1-05/ipad.jpg) | [下載](map/k1-05/ipad-background.jpg) | [座標](map/k1-05/ipad-elements.json) | [看圖](map/k1-05/mobile.jpg) · [純背景](map/k1-05/mobile-background.jpg) · [座標](map/k1-05/mobile-elements.json) |
+| `k1-06`〈小路〉 | [看圖](map/k1-06/ipad.jpg) | [下載](map/k1-06/ipad-background.jpg) | [座標](map/k1-06/ipad-elements.json) | [看圖](map/k1-06/mobile.jpg) · [純背景](map/k1-06/mobile-background.jpg) · [座標](map/k1-06/mobile-elements.json) |
+| `k1b-01`〈看〉 | [看圖](map/k1b-01/ipad.jpg) | [下載](map/k1b-01/ipad-background.jpg) | [座標](map/k1b-01/ipad-elements.json) | [看圖](map/k1b-01/mobile.jpg) · [純背景](map/k1b-01/mobile-background.jpg) · [座標](map/k1b-01/mobile-elements.json) |
+| `k1b-02`〈花園裡有什麼〉 | [看圖](map/k1b-02/ipad.jpg) | [下載](map/k1b-02/ipad-background.jpg) | [座標](map/k1b-02/ipad-elements.json) | [看圖](map/k1b-02/mobile.jpg) · [純背景](map/k1b-02/mobile-background.jpg) · [座標](map/k1b-02/mobile-elements.json) |
+| `k1b-03`〈媽媽的音樂會〉 | [看圖](map/k1b-03/ipad.jpg) | [下載](map/k1b-03/ipad-background.jpg) | [座標](map/k1b-03/ipad-elements.json) | [看圖](map/k1b-03/mobile.jpg) · [純背景](map/k1b-03/mobile-background.jpg) · [座標](map/k1b-03/mobile-elements.json) |
+| `k1b-04`〈鞋〉 | [看圖](map/k1b-04/ipad.jpg) | [下載](map/k1b-04/ipad-background.jpg) | [座標](map/k1b-04/ipad-elements.json) | [看圖](map/k1b-04/mobile.jpg) · [純背景](map/k1b-04/mobile-background.jpg) · [座標](map/k1b-04/mobile-elements.json) |
+| `k1b-05`〈小種子快長大〉 | [看圖](map/k1b-05/ipad.jpg) | [下載](map/k1b-05/ipad-background.jpg) | [座標](map/k1b-05/ipad-elements.json) | [看圖](map/k1b-05/mobile.jpg) · [純背景](map/k1b-05/mobile-background.jpg) · [座標](map/k1b-05/mobile-elements.json) |
+| `k1b-06`〈奶奶的小跟班〉 | [看圖](map/k1b-06/ipad.jpg) | [下載](map/k1b-06/ipad-background.jpg) | [座標](map/k1b-06/ipad-elements.json) | [看圖](map/k1b-06/mobile.jpg) · [純背景](map/k1b-06/mobile-background.jpg) · [座標](map/k1b-06/mobile-elements.json) |
+| `k1b-07`〈作夢的雲〉 | [看圖](map/k1b-07/ipad.jpg) | [下載](map/k1b-07/ipad-background.jpg) | [座標](map/k1b-07/ipad-elements.json) | [看圖](map/k1b-07/mobile.jpg) · [純背景](map/k1b-07/mobile-background.jpg) · [座標](map/k1b-07/mobile-elements.json) |
+| `k1b-08`〈妹妹的紅雨鞋〉 | [看圖](map/k1b-08/ipad.jpg) | [下載](map/k1b-08/ipad-background.jpg) | [座標](map/k1b-08/ipad-elements.json) | [看圖](map/k1b-08/mobile.jpg) · [純背景](map/k1b-08/mobile-background.jpg) · [座標](map/k1b-08/mobile-elements.json) |
+| `k1b-09`〈七彩的虹〉 | [看圖](map/k1b-09/ipad.jpg) | [下載](map/k1b-09/ipad-background.jpg) | [座標](map/k1b-09/ipad-elements.json) | [看圖](map/k1b-09/mobile.jpg) · [純背景](map/k1b-09/mobile-background.jpg) · [座標](map/k1b-09/mobile-elements.json) |
+| `k1b-10`〈和你在一起〉 | [看圖](map/k1b-10/ipad.jpg) | [下載](map/k1b-10/ipad-background.jpg) | [座標](map/k1b-10/ipad-elements.json) | [看圖](map/k1b-10/mobile.jpg) · [純背景](map/k1b-10/mobile-background.jpg) · [座標](map/k1b-10/mobile-elements.json) |
+| `k1b-11`〈生日快樂〉 | [看圖](map/k1b-11/ipad.jpg) | [下載](map/k1b-11/ipad-background.jpg) | [座標](map/k1b-11/ipad-elements.json) | [看圖](map/k1b-11/mobile.jpg) · [純背景](map/k1b-11/mobile-background.jpg) · [座標](map/k1b-11/mobile-elements.json) |
+| `k1b-12`〈小黑〉 | [看圖](map/k1b-12/ipad.jpg) | [下載](map/k1b-12/ipad-background.jpg) | [座標](map/k1b-12/ipad-elements.json) | [看圖](map/k1b-12/mobile.jpg) · [純背景](map/k1b-12/mobile-background.jpg) · [座標](map/k1b-12/mobile-elements.json) |
 
 ### 課卡封面與地圖取材
 

@@ -1,0 +1,100 @@
+{
+  "screen": "story",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.51,
+      "yPct": 8.29,
+      "widthPct": 20.51,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e02",
+      "name": "喇叭",
+      "type": "按鈕",
+      "xPct": 77.95,
+      "yPct": 8.29,
+      "widthPct": 22.05,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e03",
+      "name": "書本外框",
+      "type": "可見元素",
+      "xPct": 2.56,
+      "yPct": 35.78,
+      "widthPct": 94.36,
+      "heightPct": 33.41
+    },
+    {
+      "id": "e04",
+      "name": "故事插圖",
+      "type": "可見元素",
+      "xPct": 10.77,
+      "yPct": 39.34,
+      "widthPct": 41.03,
+      "heightPct": 23.7
+    },
+    {
+      "id": "e05",
+      "name": "右頁文字區",
+      "type": "可見元素",
+      "xPct": 50.26,
+      "yPct": 36.73,
+      "widthPct": 43.08,
+      "heightPct": 26.3
+    },
+    {
+      "id": "e06",
+      "name": "翻上一頁",
+      "type": "可見元素",
+      "xPct": 0.0,
+      "yPct": 46.21,
+      "widthPct": 14.87,
+      "heightPct": 8.77
+    },
+    {
+      "id": "e07",
+      "name": "翻下一頁",
+      "type": "可見元素",
+      "xPct": 82.56,
+      "yPct": 46.21,
+      "widthPct": 17.44,
+      "heightPct": 8.77
+    },
+    {
+      "id": "e08",
+      "name": "進度點列",
+      "type": "圖示組",
+      "xPct": 37.44,
+      "yPct": 61.61,
+      "widthPct": 27.18,
+      "heightPct": 7.58
+    },
+    {
+      "id": "e09",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 77.95,
+      "yPct": 62.8,
+      "widthPct": 22.05,
+      "heightPct": 10.43
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

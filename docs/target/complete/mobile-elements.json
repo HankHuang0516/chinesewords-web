@@ -1,0 +1,91 @@
+{
+  "screen": "complete",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 3.59,
+      "yPct": 1.9,
+      "widthPct": 22.05,
+      "heightPct": 10.66
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 22.05,
+      "yPct": 11.14,
+      "widthPct": 57.44,
+      "heightPct": 11.14
+    },
+    {
+      "id": "e03",
+      "name": "星獎盃",
+      "type": "可見元素",
+      "xPct": 34.36,
+      "yPct": 32.23,
+      "widthPct": 34.36,
+      "heightPct": 28.91
+    },
+    {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 5.64,
+      "yPct": 42.18,
+      "widthPct": 36.92,
+      "heightPct": 31.52
+    },
+    {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 57.44,
+      "yPct": 43.84,
+      "widthPct": 42.56,
+      "heightPct": 29.86
+    },
+    {
+      "id": "e06",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 31.79,
+      "yPct": 57.82,
+      "widthPct": 35.38,
+      "heightPct": 16.82
+    },
+    {
+      "id": "e07",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 16.41,
+      "yPct": 80.81,
+      "widthPct": 56.41,
+      "heightPct": 11.85
+    },
+    {
+      "id": "e08",
+      "name": "回首頁",
+      "type": "按鈕",
+      "xPct": 69.23,
+      "yPct": 80.81,
+      "widthPct": 26.67,
+      "heightPct": 12.32
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "screen": "settings",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.0,
+      "yPct": 2.84,
+      "widthPct": 24.1,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 25.64,
+      "yPct": 25.12,
+      "widthPct": 57.95,
+      "heightPct": 9.72
+    },
+    {
+      "id": "e03",
+      "name": "齒輪",
+      "type": "可見元素",
+      "xPct": 62.56,
+      "yPct": 25.83,
+      "widthPct": 23.59,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e04",
+      "name": "設定面板",
+      "type": "可見元素",
+      "xPct": 10.26,
+      "yPct": 30.57,
+      "widthPct": 81.54,
+      "heightPct": 49.53
+    },
+    {
+      "id": "e05",
+      "name": "音量圖示",
+      "type": "可見元素",
+      "xPct": 16.41,
+      "yPct": 35.55,
+      "widthPct": 28.72,
+      "heightPct": 9.0
+    },
+    {
+      "id": "e06",
+      "name": "音量滑桿",
+      "type": "可見元素",
+      "xPct": 44.1,
+      "yPct": 35.55,
+      "widthPct": 40.51,
+      "heightPct": 8.29
+    },
+    {
+      "id": "e07",
+      "name": "耳機圖示",
+      "type": "可見元素",
+      "xPct": 18.46,
+      "yPct": 43.36,
+      "widthPct": 23.59,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e08",
+      "name": "聽力開關",
+      "type": "可見元素",
+      "xPct": 54.36,
+      "yPct": 44.55,
+      "widthPct": 28.21,
+      "heightPct": 8.29
+    },
+    {
+      "id": "e09",
+      "name": "第三列開關",
+      "type": "可見元素",
+      "xPct": 53.85,
+      "yPct": 53.32,
+      "widthPct": 29.74,
+      "heightPct": 8.29
+    },
+    {
+      "id": "e10",
+      "name": "確認按鈕",
+      "type": "可見元素",
+      "xPct": 16.41,
+      "yPct": 66.11,
+      "widthPct": 68.72,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e11",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 0.0,
+      "yPct": 51.66,
+      "widthPct": 47.18,
+      "heightPct": 32.46
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

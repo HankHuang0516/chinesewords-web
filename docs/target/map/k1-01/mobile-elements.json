@@ -1,0 +1,136 @@
+{
+  "screen": "k1-01",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 2.56,
+      "yPct": 3.08,
+      "widthPct": 20.0,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 18.46,
+      "yPct": 11.61,
+      "widthPct": 64.1,
+      "heightPct": 9.24
+    },
+    {
+      "id": "e03",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 25.13,
+      "yPct": 20.62,
+      "widthPct": 52.31,
+      "heightPct": 5.69
+    },
+    {
+      "id": "e04",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 24.62,
+      "yPct": 24.64,
+      "widthPct": 51.79,
+      "heightPct": 5.92
+    },
+    {
+      "id": "e05",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 11.79,
+      "yPct": 32.7,
+      "widthPct": 27.18,
+      "heightPct": 12.09
+    },
+    {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 30.26,
+      "yPct": 32.23,
+      "widthPct": 26.15,
+      "heightPct": 12.56
+    },
+    {
+      "id": "e14",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 1.54,
+      "yPct": 69.67,
+      "widthPct": 44.62,
+      "heightPct": 23.7
+    },
+    {
+      "id": "e15",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 60.51,
+      "yPct": 72.75,
+      "widthPct": 36.41,
+      "heightPct": 18.48
+    },
+    {
+      "id": "route-template",
+      "name": "路線樣板",
+      "type": "路線",
+      "xPct": 6.59,
+      "yPct": 50.95,
+      "widthPct": 82.39,
+      "heightPct": 38.75
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  },
+  "routeTemplate": {
+    "elementName": "路線樣板",
+    "start": {
+      "xPct": 6.59,
+      "yPct": 50.95
+    },
+    "end": {
+      "xPct": 80,
+      "yPct": 89.7
+    },
+    "shape": "手機縱向：起點依背景的上端；沿彎路先右轉，再往下一層折返，留出底部角色及按鈕位置。",
+    "controlGuidePct": [
+      {
+        "xPct": 88.98,
+        "yPct": 57.83
+      },
+      {
+        "xPct": 13.64,
+        "yPct": 71.7
+      },
+      {
+        "xPct": 58,
+        "yPct": 81.7
+      }
+    ],
+    "stationSizePct": {
+      "widthPct": 24.62,
+      "heightPct": 11.85
+    },
+    "distribution": "依該課實際生字資料與既有流程計算站數，沿曲線按弧長分布；起終點不等同固定索引。中間點是路線控制參考，不是站點座標。",
+    "visualStates": [
+      "金黃＋勾：已完成",
+      "亮藍＋播放：目前可進行",
+      "灰色＋鎖頭：未解鎖"
+    ]
+  }
+}

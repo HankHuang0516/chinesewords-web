@@ -1,0 +1,118 @@
+{
+  "screen": "k1b-06",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.54,
+      "yPct": 1.42,
+      "widthPct": 23.59,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 38.97,
+      "yPct": 2.13,
+      "widthPct": 60.0,
+      "heightPct": 9.0
+    },
+    {
+      "id": "e03",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 5.13,
+      "yPct": 10.66,
+      "widthPct": 45.13,
+      "heightPct": 6.64
+    },
+    {
+      "id": "e04",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 51.79,
+      "yPct": 10.9,
+      "widthPct": 46.67,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e12",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 0.51,
+      "yPct": 73.93,
+      "widthPct": 50.77,
+      "heightPct": 25.36
+    },
+    {
+      "id": "e13",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 56.92,
+      "yPct": 77.73,
+      "widthPct": 41.03,
+      "heightPct": 19.91
+    },
+    {
+      "id": "route-template",
+      "name": "路線樣板",
+      "type": "路線",
+      "xPct": 10.81,
+      "yPct": 47.39,
+      "widthPct": 79.45,
+      "heightPct": 48.59
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  },
+  "routeTemplate": {
+    "elementName": "路線樣板",
+    "start": {
+      "xPct": 18.38,
+      "yPct": 47.39
+    },
+    "end": {
+      "xPct": 80,
+      "yPct": 95.98
+    },
+    "shape": "手機縱向：起點依背景的上端；沿彎路先右轉，再往下一層折返，留出底部角色及按鈕位置。",
+    "controlGuidePct": [
+      {
+        "xPct": 90.26,
+        "yPct": 59.19
+      },
+      {
+        "xPct": 10.81,
+        "yPct": 77.98
+      },
+      {
+        "xPct": 58,
+        "yPct": 87.98
+      }
+    ],
+    "stationSizePct": {
+      "widthPct": 27.18,
+      "heightPct": 12.32
+    },
+    "distribution": "依該課實際生字資料與既有流程計算站數，沿曲線按弧長分布；起終點不等同固定索引。中間點是路線控制參考，不是站點座標。",
+    "visualStates": [
+      "金黃＋勾：已完成",
+      "亮藍＋播放：目前可進行",
+      "灰色＋鎖頭：未解鎖"
+    ]
+  }
+}

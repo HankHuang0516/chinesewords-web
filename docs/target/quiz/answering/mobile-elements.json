@@ -1,0 +1,118 @@
+{
+  "screen": "quiz",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.54,
+      "yPct": 2.13,
+      "widthPct": 23.08,
+      "heightPct": 10.43
+    },
+    {
+      "id": "e02",
+      "name": "進度點列",
+      "type": "圖示組",
+      "xPct": 22.05,
+      "yPct": 11.37,
+      "widthPct": 55.38,
+      "heightPct": 5.45
+    },
+    {
+      "id": "e03",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 22.56,
+      "yPct": 16.82,
+      "widthPct": 55.9,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e04",
+      "name": "題圖",
+      "type": "插圖",
+      "xPct": 17.44,
+      "yPct": 28.91,
+      "widthPct": 66.15,
+      "heightPct": 24.41
+    },
+    {
+      "id": "e05",
+      "name": "答案空格",
+      "type": "空格",
+      "xPct": 24.62,
+      "yPct": 45.73,
+      "widthPct": 52.31,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e06",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 32.31,
+      "yPct": 54.03,
+      "widthPct": 33.85,
+      "heightPct": 18.01
+    },
+    {
+      "id": "e07",
+      "name": "字卡 1",
+      "type": "字卡",
+      "xPct": 5.64,
+      "yPct": 70.85,
+      "widthPct": 24.1,
+      "heightPct": 10.66
+    },
+    {
+      "id": "e08",
+      "name": "字卡 2",
+      "type": "字卡",
+      "xPct": 28.21,
+      "yPct": 70.85,
+      "widthPct": 22.56,
+      "heightPct": 10.9
+    },
+    {
+      "id": "e09",
+      "name": "字卡 3",
+      "type": "字卡",
+      "xPct": 49.74,
+      "yPct": 70.62,
+      "widthPct": 23.08,
+      "heightPct": 11.14
+    },
+    {
+      "id": "e10",
+      "name": "字卡 4",
+      "type": "字卡",
+      "xPct": 71.79,
+      "yPct": 70.85,
+      "widthPct": 22.05,
+      "heightPct": 10.66
+    },
+    {
+      "id": "e11",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 35.38,
+      "yPct": 81.75,
+      "widthPct": 30.77,
+      "heightPct": 14.69
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

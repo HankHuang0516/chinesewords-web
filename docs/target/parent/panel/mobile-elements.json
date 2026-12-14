@@ -1,0 +1,172 @@
+{
+  "screen": "parent",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 21.54,
+      "yPct": 16.35,
+      "widthPct": 58.46,
+      "heightPct": 11.14
+    },
+    {
+      "id": "e02",
+      "name": "進度卡",
+      "type": "可見元素",
+      "xPct": 8.21,
+      "yPct": 27.25,
+      "widthPct": 82.56,
+      "heightPct": 14.45
+    },
+    {
+      "id": "e03",
+      "name": "教材卡",
+      "type": "可見元素",
+      "xPct": 7.18,
+      "yPct": 40.76,
+      "widthPct": 84.62,
+      "heightPct": 21.33
+    },
+    {
+      "id": "e04",
+      "name": "控制卡",
+      "type": "可見元素",
+      "xPct": 8.21,
+      "yPct": 61.85,
+      "widthPct": 83.08,
+      "heightPct": 13.74
+    },
+    {
+      "id": "e05",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 40.0,
+      "yPct": 32.23,
+      "widthPct": 43.59,
+      "heightPct": 6.64
+    },
+    {
+      "id": "e06",
+      "name": "書本入口",
+      "type": "可見元素",
+      "xPct": 13.33,
+      "yPct": 28.44,
+      "widthPct": 27.18,
+      "heightPct": 12.32
+    },
+    {
+      "id": "e07",
+      "name": "教材入口 1",
+      "type": "可見元素",
+      "xPct": 11.79,
+      "yPct": 40.76,
+      "widthPct": 27.69,
+      "heightPct": 11.61
+    },
+    {
+      "id": "e08",
+      "name": "教材入口 2",
+      "type": "可見元素",
+      "xPct": 41.03,
+      "yPct": 42.42,
+      "widthPct": 21.54,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e09",
+      "name": "教材入口 3",
+      "type": "可見元素",
+      "xPct": 63.59,
+      "yPct": 42.42,
+      "widthPct": 23.08,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e10",
+      "name": "尋找",
+      "type": "可見元素",
+      "xPct": 18.97,
+      "yPct": 52.84,
+      "widthPct": 30.26,
+      "heightPct": 9.48
+    },
+    {
+      "id": "e11",
+      "name": "設定按鈕",
+      "type": "可見元素",
+      "xPct": 52.31,
+      "yPct": 53.32,
+      "widthPct": 30.26,
+      "heightPct": 9.0
+    },
+    {
+      "id": "e12",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 17.95,
+      "yPct": 62.8,
+      "widthPct": 22.56,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e13",
+      "name": "播放",
+      "type": "按鈕",
+      "xPct": 38.97,
+      "yPct": 62.8,
+      "widthPct": 20.51,
+      "heightPct": 10.43
+    },
+    {
+      "id": "e14",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 60.0,
+      "yPct": 62.8,
+      "widthPct": 23.59,
+      "heightPct": 10.43
+    },
+    {
+      "id": "e15",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 31.79,
+      "yPct": 77.49,
+      "widthPct": 36.41,
+      "heightPct": 18.25
+    },
+    {
+      "id": "e16",
+      "name": "家長角色 1",
+      "type": "可見元素",
+      "xPct": 0.51,
+      "yPct": 72.04,
+      "widthPct": 38.97,
+      "heightPct": 25.59
+    },
+    {
+      "id": "e17",
+      "name": "家長角色 2",
+      "type": "可見元素",
+      "xPct": 65.64,
+      "yPct": 72.27,
+      "widthPct": 34.36,
+      "heightPct": 25.59
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

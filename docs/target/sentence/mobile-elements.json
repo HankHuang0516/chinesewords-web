@@ -1,0 +1,154 @@
+{
+  "screen": "sentence",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 3.08,
+      "yPct": 1.66,
+      "widthPct": 24.1,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e02",
+      "name": "喇叭",
+      "type": "按鈕",
+      "xPct": 69.74,
+      "yPct": 1.42,
+      "widthPct": 28.21,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e03",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 6.15,
+      "yPct": 11.61,
+      "widthPct": 88.21,
+      "heightPct": 11.14
+    },
+    {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 3.08,
+      "yPct": 26.07,
+      "widthPct": 52.82,
+      "heightPct": 26.07
+    },
+    {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 41.03,
+      "yPct": 26.78,
+      "widthPct": 57.44,
+      "heightPct": 25.83
+    },
+    {
+      "id": "e06",
+      "name": "答案格 1",
+      "type": "可見元素",
+      "xPct": 3.08,
+      "yPct": 49.29,
+      "widthPct": 24.1,
+      "heightPct": 11.85
+    },
+    {
+      "id": "e07",
+      "name": "答案格 2",
+      "type": "可見元素",
+      "xPct": 26.15,
+      "yPct": 49.53,
+      "widthPct": 22.56,
+      "heightPct": 11.61
+    },
+    {
+      "id": "e08",
+      "name": "答案格 3",
+      "type": "可見元素",
+      "xPct": 48.21,
+      "yPct": 49.29,
+      "widthPct": 24.62,
+      "heightPct": 11.85
+    },
+    {
+      "id": "e09",
+      "name": "答案格 4",
+      "type": "可見元素",
+      "xPct": 71.79,
+      "yPct": 49.53,
+      "widthPct": 26.15,
+      "heightPct": 11.85
+    },
+    {
+      "id": "e10",
+      "name": "字卡 1",
+      "type": "字卡",
+      "xPct": 3.08,
+      "yPct": 60.9,
+      "widthPct": 24.62,
+      "heightPct": 12.32
+    },
+    {
+      "id": "e11",
+      "name": "字卡 2",
+      "type": "字卡",
+      "xPct": 26.15,
+      "yPct": 61.37,
+      "widthPct": 24.1,
+      "heightPct": 11.61
+    },
+    {
+      "id": "e12",
+      "name": "字卡 3",
+      "type": "字卡",
+      "xPct": 49.23,
+      "yPct": 61.14,
+      "widthPct": 24.62,
+      "heightPct": 11.85
+    },
+    {
+      "id": "e13",
+      "name": "字卡 4",
+      "type": "字卡",
+      "xPct": 73.33,
+      "yPct": 61.37,
+      "widthPct": 26.67,
+      "heightPct": 12.09
+    },
+    {
+      "id": "e14",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 2.56,
+      "yPct": 72.51,
+      "widthPct": 44.1,
+      "heightPct": 18.01
+    },
+    {
+      "id": "e15",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 70.77,
+      "yPct": 84.6,
+      "widthPct": 28.72,
+      "heightPct": 14.45
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "screen": "locked-grade",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 6.15,
+      "yPct": 2.84,
+      "widthPct": 24.62,
+      "heightPct": 12.09
+    },
+    {
+      "id": "e02",
+      "name": "年級分頁 1",
+      "type": "分頁",
+      "xPct": 34.87,
+      "yPct": 11.85,
+      "widthPct": 31.28,
+      "heightPct": 6.87
+    },
+    {
+      "id": "e03",
+      "name": "年級分頁 2",
+      "type": "分頁",
+      "xPct": 35.38,
+      "yPct": 17.54,
+      "widthPct": 31.28,
+      "heightPct": 7.11
+    },
+    {
+      "id": "e04",
+      "name": "年級分頁 3",
+      "type": "分頁",
+      "xPct": 34.87,
+      "yPct": 23.46,
+      "widthPct": 31.79,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e05",
+      "name": "年級分頁 4",
+      "type": "分頁",
+      "xPct": 34.87,
+      "yPct": 29.15,
+      "widthPct": 31.79,
+      "heightPct": 5.92
+    },
+    {
+      "id": "e06",
+      "name": "年級分頁 5",
+      "type": "分頁",
+      "xPct": 35.38,
+      "yPct": 34.6,
+      "widthPct": 31.28,
+      "heightPct": 6.16
+    },
+    {
+      "id": "e07",
+      "name": "年級分頁 6",
+      "type": "分頁",
+      "xPct": 32.31,
+      "yPct": 40.05,
+      "widthPct": 36.92,
+      "heightPct": 8.29
+    },
+    {
+      "id": "e08",
+      "name": "提示框",
+      "type": "文字框",
+      "xPct": 7.18,
+      "yPct": 52.61,
+      "widthPct": 85.64,
+      "heightPct": 27.49
+    },
+    {
+      "id": "e09",
+      "name": "鎖頭圖示",
+      "type": "可見元素",
+      "xPct": 34.36,
+      "yPct": 56.87,
+      "widthPct": 33.33,
+      "heightPct": 16.35
+    },
+    {
+      "id": "e10",
+      "name": "小芽葉片",
+      "type": "可見元素",
+      "xPct": 66.15,
+      "yPct": 70.38,
+      "widthPct": 25.13,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e11",
+      "name": "回首頁",
+      "type": "按鈕",
+      "xPct": 34.87,
+      "yPct": 81.52,
+      "widthPct": 30.77,
+      "heightPct": 16.59
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

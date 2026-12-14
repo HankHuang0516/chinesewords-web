@@ -1,0 +1,82 @@
+{
+  "screen": "parent-gate",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 2.05,
+      "yPct": 6.87,
+      "widthPct": 22.56,
+      "heightPct": 10.19
+    },
+    {
+      "id": "e02",
+      "name": "長按面板",
+      "type": "可見元素",
+      "xPct": 8.72,
+      "yPct": 19.19,
+      "widthPct": 84.62,
+      "heightPct": 51.18
+    },
+    {
+      "id": "e03",
+      "name": "家長圖示",
+      "type": "圖示",
+      "xPct": 31.79,
+      "yPct": 22.51,
+      "widthPct": 43.59,
+      "heightPct": 17.3
+    },
+    {
+      "id": "e04",
+      "name": "關閉",
+      "type": "可見元素",
+      "xPct": 72.31,
+      "yPct": 18.48,
+      "widthPct": 20.51,
+      "heightPct": 9.0
+    },
+    {
+      "id": "e05",
+      "name": "長按",
+      "type": "按鈕",
+      "xPct": 22.05,
+      "yPct": 37.91,
+      "widthPct": 60.51,
+      "heightPct": 28.44
+    },
+    {
+      "id": "e06",
+      "name": "長按進度環",
+      "type": "可見元素",
+      "xPct": 18.97,
+      "yPct": 37.44,
+      "widthPct": 65.64,
+      "heightPct": 29.62
+    },
+    {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 0.0,
+      "yPct": 60.9,
+      "widthPct": 43.08,
+      "heightPct": 27.25
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

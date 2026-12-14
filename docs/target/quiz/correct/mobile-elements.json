@@ -1,0 +1,145 @@
+{
+  "screen": "quiz-correct",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.0,
+      "yPct": 1.42,
+      "widthPct": 23.59,
+      "heightPct": 10.9
+    },
+    {
+      "id": "e02",
+      "name": "進度點列",
+      "type": "圖示組",
+      "xPct": 21.03,
+      "yPct": 9.95,
+      "widthPct": 61.54,
+      "heightPct": 6.64
+    },
+    {
+      "id": "e03",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 20.51,
+      "yPct": 15.88,
+      "widthPct": 62.05,
+      "heightPct": 6.87
+    },
+    {
+      "id": "e04",
+      "name": "成功框",
+      "type": "可見元素",
+      "xPct": 10.26,
+      "yPct": 28.91,
+      "widthPct": 80.0,
+      "heightPct": 23.93
+    },
+    {
+      "id": "e05",
+      "name": "正確勾",
+      "type": "可見元素",
+      "xPct": 37.44,
+      "yPct": 34.12,
+      "widthPct": 22.56,
+      "heightPct": 11.85
+    },
+    {
+      "id": "e06",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 14.36,
+      "yPct": 33.41,
+      "widthPct": 27.18,
+      "heightPct": 13.98
+    },
+    {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 57.44,
+      "yPct": 32.7,
+      "widthPct": 27.18,
+      "heightPct": 15.17
+    },
+    {
+      "id": "e08",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 32.82,
+      "yPct": 43.84,
+      "widthPct": 32.31,
+      "heightPct": 6.16
+    },
+    {
+      "id": "e09",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 31.79,
+      "yPct": 53.08,
+      "widthPct": 36.41,
+      "heightPct": 17.54
+    },
+    {
+      "id": "e10",
+      "name": "字卡 1",
+      "type": "字卡",
+      "xPct": 2.56,
+      "yPct": 69.67,
+      "widthPct": 25.13,
+      "heightPct": 12.8
+    },
+    {
+      "id": "e11",
+      "name": "字卡 2 正確",
+      "type": "字卡",
+      "xPct": 25.64,
+      "yPct": 69.91,
+      "widthPct": 25.64,
+      "heightPct": 12.09
+    },
+    {
+      "id": "e12",
+      "name": "字卡 3",
+      "type": "字卡",
+      "xPct": 49.23,
+      "yPct": 69.91,
+      "widthPct": 25.64,
+      "heightPct": 12.32
+    },
+    {
+      "id": "e13",
+      "name": "字卡 4",
+      "type": "字卡",
+      "xPct": 73.33,
+      "yPct": 69.67,
+      "widthPct": 24.62,
+      "heightPct": 12.8
+    },
+    {
+      "id": "e14",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 33.33,
+      "yPct": 82.23,
+      "widthPct": 32.31,
+      "heightPct": 13.98
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

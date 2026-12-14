@@ -1,0 +1,253 @@
+{
+  "screen": "home",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 28.72,
+      "yPct": 0.24,
+      "widthPct": 33.33,
+      "heightPct": 11.61
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 15.38,
+      "yPct": 10.66,
+      "widthPct": 68.72,
+      "heightPct": 9.95
+    },
+    {
+      "id": "e03",
+      "name": "年級分頁 1",
+      "type": "分頁",
+      "xPct": 3.08,
+      "yPct": 20.38,
+      "widthPct": 31.28,
+      "heightPct": 5.92
+    },
+    {
+      "id": "e04",
+      "name": "年級分頁 2",
+      "type": "分頁",
+      "xPct": 33.85,
+      "yPct": 20.38,
+      "widthPct": 32.82,
+      "heightPct": 5.92
+    },
+    {
+      "id": "e05",
+      "name": "年級分頁 3",
+      "type": "分頁",
+      "xPct": 65.64,
+      "yPct": 20.38,
+      "widthPct": 31.79,
+      "heightPct": 5.92
+    },
+    {
+      "id": "e06",
+      "name": "年級分頁 4",
+      "type": "分頁",
+      "xPct": 3.08,
+      "yPct": 26.3,
+      "widthPct": 31.28,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e07",
+      "name": "年級分頁 5",
+      "type": "分頁",
+      "xPct": 34.36,
+      "yPct": 26.3,
+      "widthPct": 31.79,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e08",
+      "name": "年級分頁 6",
+      "type": "分頁",
+      "xPct": 65.64,
+      "yPct": 26.54,
+      "widthPct": 31.79,
+      "heightPct": 6.16
+    },
+    {
+      "id": "e09",
+      "name": "課卡 1",
+      "type": "卡片",
+      "xPct": 0.0,
+      "yPct": 33.18,
+      "widthPct": 50.26,
+      "heightPct": 19.43
+    },
+    {
+      "id": "e10",
+      "name": "課卡 2",
+      "type": "卡片",
+      "xPct": 49.23,
+      "yPct": 33.18,
+      "widthPct": 50.77,
+      "heightPct": 19.43
+    },
+    {
+      "id": "e11",
+      "name": "課卡 3",
+      "type": "卡片",
+      "xPct": 0.0,
+      "yPct": 52.61,
+      "widthPct": 50.26,
+      "heightPct": 19.19
+    },
+    {
+      "id": "e12",
+      "name": "課卡 4",
+      "type": "卡片",
+      "xPct": 49.23,
+      "yPct": 52.61,
+      "widthPct": 50.77,
+      "heightPct": 19.19
+    },
+    {
+      "id": "e13",
+      "name": "課卡 5",
+      "type": "卡片",
+      "xPct": 0.0,
+      "yPct": 71.56,
+      "widthPct": 50.26,
+      "heightPct": 19.67
+    },
+    {
+      "id": "e14",
+      "name": "課卡 6",
+      "type": "卡片",
+      "xPct": 49.23,
+      "yPct": 71.56,
+      "widthPct": 50.77,
+      "heightPct": 19.67
+    },
+    {
+      "id": "e15",
+      "name": "播放 1",
+      "type": "按鈕",
+      "xPct": 33.85,
+      "yPct": 45.5,
+      "widthPct": 14.36,
+      "heightPct": 6.64
+    },
+    {
+      "id": "e16",
+      "name": "播放 2",
+      "type": "按鈕",
+      "xPct": 84.1,
+      "yPct": 45.5,
+      "widthPct": 13.85,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e17",
+      "name": "播放 3",
+      "type": "按鈕",
+      "xPct": 34.87,
+      "yPct": 64.45,
+      "widthPct": 13.33,
+      "heightPct": 6.4
+    },
+    {
+      "id": "e18",
+      "name": "播放 4",
+      "type": "按鈕",
+      "xPct": 84.1,
+      "yPct": 64.45,
+      "widthPct": 13.85,
+      "heightPct": 6.16
+    },
+    {
+      "id": "e19",
+      "name": "播放 5",
+      "type": "按鈕",
+      "xPct": 34.87,
+      "yPct": 83.89,
+      "widthPct": 13.33,
+      "heightPct": 6.64
+    },
+    {
+      "id": "e20",
+      "name": "播放 6",
+      "type": "按鈕",
+      "xPct": 84.62,
+      "yPct": 83.89,
+      "widthPct": 13.33,
+      "heightPct": 6.64
+    },
+    {
+      "id": "e21",
+      "name": "星星列 1",
+      "type": "圖示組",
+      "xPct": 4.62,
+      "yPct": 46.45,
+      "widthPct": 20.51,
+      "heightPct": 4.5
+    },
+    {
+      "id": "e22",
+      "name": "星星列 2",
+      "type": "圖示組",
+      "xPct": 53.33,
+      "yPct": 45.97,
+      "widthPct": 21.54,
+      "heightPct": 4.98
+    },
+    {
+      "id": "e23",
+      "name": "星星列 3",
+      "type": "圖示組",
+      "xPct": 5.13,
+      "yPct": 65.64,
+      "widthPct": 19.49,
+      "heightPct": 4.03
+    },
+    {
+      "id": "e24",
+      "name": "星星列 4",
+      "type": "圖示組",
+      "xPct": 53.85,
+      "yPct": 65.64,
+      "widthPct": 20.51,
+      "heightPct": 4.03
+    },
+    {
+      "id": "e25",
+      "name": "星星列 5",
+      "type": "圖示組",
+      "xPct": 4.62,
+      "yPct": 85.07,
+      "widthPct": 20.51,
+      "heightPct": 4.27
+    },
+    {
+      "id": "e26",
+      "name": "星星列 6",
+      "type": "圖示組",
+      "xPct": 53.85,
+      "yPct": 85.07,
+      "widthPct": 20.51,
+      "heightPct": 4.5
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

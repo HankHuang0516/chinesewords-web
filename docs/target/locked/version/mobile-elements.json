@@ -1,0 +1,100 @@
+{
+  "screen": "locked-version",
+  "device": "mobile",
+  "viewportPx": {
+    "width": 390,
+    "height": 844
+  },
+  "target": "mobile.jpg",
+  "background": "mobile-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 2.05,
+      "yPct": 2.61,
+      "widthPct": 25.13,
+      "heightPct": 11.37
+    },
+    {
+      "id": "e02",
+      "name": "版本分頁 1",
+      "type": "分頁",
+      "xPct": 10.26,
+      "yPct": 14.69,
+      "widthPct": 31.28,
+      "heightPct": 14.69
+    },
+    {
+      "id": "e03",
+      "name": "版本分頁 2",
+      "type": "分頁",
+      "xPct": 37.44,
+      "yPct": 14.69,
+      "widthPct": 27.18,
+      "heightPct": 14.69
+    },
+    {
+      "id": "e04",
+      "name": "版本分頁 3",
+      "type": "分頁",
+      "xPct": 61.03,
+      "yPct": 14.93,
+      "widthPct": 28.21,
+      "heightPct": 13.98
+    },
+    {
+      "id": "e05",
+      "name": "鎖定面板",
+      "type": "可見元素",
+      "xPct": 12.82,
+      "yPct": 48.34,
+      "widthPct": 74.36,
+      "heightPct": 33.89
+    },
+    {
+      "id": "e06",
+      "name": "課本鎖頭",
+      "type": "可見元素",
+      "xPct": 27.18,
+      "yPct": 50.71,
+      "widthPct": 48.21,
+      "heightPct": 15.88
+    },
+    {
+      "id": "e07",
+      "name": "說明框",
+      "type": "文字框",
+      "xPct": 18.46,
+      "yPct": 66.11,
+      "widthPct": 63.08,
+      "heightPct": 7.35
+    },
+    {
+      "id": "e08",
+      "name": "返回選擇",
+      "type": "可見元素",
+      "xPct": 26.67,
+      "yPct": 72.04,
+      "widthPct": 46.15,
+      "heightPct": 8.06
+    },
+    {
+      "id": "e09",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 58.97,
+      "yPct": 76.07,
+      "widthPct": 41.03,
+      "heightPct": 23.93
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}
