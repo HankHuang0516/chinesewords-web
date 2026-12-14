@@ -66,9 +66,16 @@ plain = lambda s: re.sub(r'\{[^}]*\}', '', s)
 errors = []
 os.makedirs(os.path.join(root, 'public/content'), exist_ok=True)
 os.makedirs(os.path.join(root, 'docs/lessons'), exist_ok=True)
-learned = set(C.K0)
+learned = set()
+INDEX = []
 for L in base['lessons']:
+    entry = {'id': L['id'], 'term': L['term'], 'lesson': L['lesson'], 'title': L['title'],
+             'chars': ''.join(c['char'] for c in L['chars']), 'ready': L['id'] in C.LESSONS}
+    INDEX.append(entry)
+    if L['id'] not in C.LESSONS:
+        learned |= set(entry['chars']); continue
     src = C.LESSONS[L['id']]
+    entry['theme'] = src['theme']; entry['file'] = f"content/{L['id']}.json"
     lesson_chars = [c['char'] for c in L['chars']]
     if ''.join(src['groups']) != ''.join(lesson_chars):
         errors.append(f"{L['id']} 分組 {src['groups']} 跟生字順序 {''.join(lesson_chars)} 不同")
@@ -106,12 +113,12 @@ for L in base['lessons']:
                           'ruby': annotate(full, f'{L["id"]} 測驗')})
         quizzes.append({'afterChars': list(g), 'items': items})
     story = {'title': src['story']['title'], 'pages': [{'text': p, 'ruby': annotate(p, f'{L["id"]} 故事書')} for p in src['story']['pages']]}
-    out = {'id': L['id'], 'version': '康軒', 'grade': 1, 'term': '上', 'lesson': L['lesson'], 'title': L['title'].rstrip('?？'),
+    out = {'id': L['id'], 'version': '康軒', 'grade': 1, 'term': L['term'], 'lesson': L['lesson'], 'title': L['title'],
            'theme': src['theme'], 'groups': [list(g) for g in src['groups']], 'chars': chars_out, 'quizzes': quizzes, 'story': story}
     json.dump(out, open(os.path.join(root, f"public/content/{L['id']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # 計畫書
     zy = lambda r: ' '.join(x['z'] or x['c'] for x in r)
-    md.append(f"# 康軒一上 第{L['lesson']}課〈{out['title']}〉課程計畫\n")
+    md.append(f"# 康軒一{L['term']} " + (f"第{L['lesson']}課" if L['lesson'] else '首課') + f"〈{out['title']}〉課程計畫\n")
     md.append(f"- 情境：{src['theme']}")
     md.append(f"- 生字 {len(lesson_chars)} 個，分 {len(src['groups'])} 段：" + '｜'.join(src['groups']) + '；每段學完一次小測驗（5 題），全部學完做故事書。')
     md.append(f"- 資料檔：`public/content/{L['id']}.json`（字庫、筆順、詞語、例句、測驗、故事書都在裡面）\n")
@@ -120,7 +127,7 @@ for L in base['lessons']:
     md.append('|---|---|---|---|---|---|---|')
     for e in chars_out:
         poly = '；'.join(o[0] + '：' + '、'.join(o[1]) for o in e['otherReadings']) or ''
-        sc = str(e['strokeCount']) + ('（筆順資料 %d 筆）' % len(e['hanziWriter']['strokes']) if len(e['hanziWriter']['strokes']) != e['strokeCount'] else '')
+        sc = str(e['strokeCount']) + ('（%s）' % e['strokeNote'] if e.get('strokeNote') else '')
         md.append(f"| {e['char']} | {e['zhuyin']} | {e['radical']} | {sc} | " + '、'.join(w['w'] for w in e['words']) +
                   ' | ' + '<br>'.join(f"{s['text']} {s['pic']}" for s in e['sentences']) + f' | {poly} |')
     md.append('\n例句注音：\n')
@@ -140,6 +147,15 @@ for L in base['lessons']:
         md.append(f"{k+1}. {p['text']}　{zy(p['ruby'])}")
     open(os.path.join(root, f"docs/lessons/{L['id']}.md"), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     learned |= set(lesson_chars)
+# 課程清單：版本 → 年級 → 學期 → 課；只有一年級開放，其他鎖住（Hank 12/14：「先一年級做完整可上線版 其他年級先鎖住」）
+index = {
+    'versions': [{'id': 'k', 'name': '康軒版', 'open': True}, {'id': 'n', 'name': '南一版', 'open': False}, {'id': 'h', 'name': '翰林版', 'open': False}],
+    'grades': [{'grade': g['grade'], 'open': g['grade'] == 1, 'lessonCount': g['lessons'], 'charCount': g['chars'],
+                'terms': [{'term': t, 'lessons': [e for e in INDEX if e['term'] == t]} for t in ('上', '下')] if g['grade'] == 1 else []}
+               for g in base['grades']],
+}
+json.dump(index, open(os.path.join(root, 'public/content/index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('課程清單：一年級', len(INDEX), '課，已有教材', sum(e['ready'] for e in INDEX), '課')
 # 注音核對清單（去重）
 groups = {}
 for where, sent, ch, z, why in REVIEW:
