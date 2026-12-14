@@ -1030,3 +1030,38 @@ button {
 .station-special { height: 118px; }
 .setting-label { white-space: nowrap; }
 @media (max-width: 640px) { .station-special { height: 104px; } }
+/* M1 驗收修正 */
+html, body, #root, button, .screen {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.tile-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+.map-path::before { content: none; }
+.map-route {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  max-width: 100%;
+}
+.chip-btn { min-height: 56px; }
+.grade-meta { white-space: nowrap; }
+@media (max-width: 520px) {
+  .grade-meta { font-size: 13px; letter-spacing: -0.5px; }
+  .grade-name { font-size: 19px; }
+  .grade-card { padding: 12px 2px; }
+}
+@media (max-width: 640px) {
+  /* 手機站距壓縮（--off-scale .42、gap 10、站高 78）：路線同步縮放連到站點 */
+  .map-route {
+    max-width: none;
+    transform-origin: top center;
+    transform: translate(-50%, -14px) scaleX(0.42) scaleY(0.76);
+  }
+}

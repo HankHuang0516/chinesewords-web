@@ -194,19 +194,20 @@ function makeTiles(items: RubyChar[], seed: string, rotate: boolean): Tile[] {
 export function CharFlow({
   lesson,
   data,
-  initialStep,
+  step,
+  onStepChange,
   onBack,
   onFinish,
   onWritingDone,
 }: {
   lesson: Lesson;
   data: CharData;
-  initialStep: FlowStep;
+  step: FlowStep;
+  onStepChange: (step: FlowStep) => void;
   onBack: () => void;
   onFinish: () => void;
   onWritingDone: (mistakes: number) => void;
 }) {
-  const [step, setStep] = useState<FlowStep>(initialStep);
   const [wordIdx, setWordIdx] = useState(0);
   const [sentIdx, setSentIdx] = useState(0);
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
@@ -243,13 +244,13 @@ export function CharFlow({
   const next = () => {
     stopSaying();
     if (step === 'stroke') {
-      if (data.words.length > 0) setStep('word');
-      else if (data.sentences.length > 0) setStep('sentence');
+      if (data.words.length > 0) onStepChange('word');
+      else if (data.sentences.length > 0) onStepChange('sentence');
       else onFinish();
     } else if (step === 'word') {
       if (wordIdx + 1 < data.words.length) setWordIdx(wordIdx + 1);
       else if (data.sentences.length > 0) {
-        setStep('sentence');
+        onStepChange('sentence');
         setSentPhase('show');
       } else onFinish();
     } else {
@@ -271,7 +272,7 @@ export function CharFlow({
   return (
     <main className="screen flow-screen">
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
+        <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
           ⬅️
         </button>
         <h1 className="map-title">

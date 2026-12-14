@@ -49,6 +49,18 @@ export function LessonMap({
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
   const offsets = [0, 90, 130, 90, 0, -90, -130, -90];
+  // 彎彎的小路：SVG 虛線經過每一站中心（站高 96、間距 20、上 padding 18）
+  const rowH = 116;
+  const pathH = 18 + stations.length * rowH;
+  const pts = stations.map((_, i) => ({ x: offsets[i % offsets.length], y: 18 + 48 + i * rowH }));
+  const pathD = pts
+    .map((pt, i) => {
+      if (i === 0) return `M ${pt.x} ${pt.y}`;
+      const prev = pts[i - 1];
+      const midY = (prev.y + pt.y) / 2;
+      return `C ${prev.x} ${midY}, ${pt.x} ${midY}, ${pt.x} ${pt.y}`;
+    })
+    .join(' ');
 
   return (
     <main className="screen map-screen">
@@ -62,6 +74,15 @@ export function LessonMap({
         <span className="topbar-spacer" />
       </header>
       <div className="map-path">
+        <svg
+          className="map-route"
+          viewBox={`-260 0 520 ${pathH}`}
+          width="520"
+          height={pathH}
+          aria-hidden
+        >
+          <path d={pathD} fill="none" stroke="rgba(255,255,255,0.95)" strokeWidth="7" strokeDasharray="2 16" strokeLinecap="round" />
+        </svg>
         {stations.map((st, i) => {
           const style = {
             '--off': offsets[i % offsets.length],

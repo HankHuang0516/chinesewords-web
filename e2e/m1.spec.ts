@@ -127,3 +127,42 @@ test('手機 390×844：字卡拖得動、沒有超出畫面', async ({ page }, 
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('返回鍵回上一步：拼句→拼詞→筆順→地圖，網址同步', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  const charUrl = (step: string) =>
+    `/#/lesson/k1-01/char/${encodeURIComponent('拍')}/${step}`;
+  await page.goto(charUrl('sentence'));
+  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/sentence$/);
+  await page.locator('[data-testid="btn-flow-back"]').click();
+  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/word$/);
+  await expect(page.locator('[data-testid="tile"]').first()).toBeVisible();
+  await page.locator('[data-testid="btn-flow-back"]').click();
+  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/stroke$/);
+  await expect(page.locator('[data-testid="writer-box"]')).toBeVisible();
+  await page.locator('[data-testid="btn-flow-back"]').click();
+  await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
+  await expect(page.locator('[data-testid="station"]').first()).toBeVisible();
+  // 瀏覽器返回也要照網址退
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/stroke$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/word$/);
+});
+
+test('載入失敗不死路：白話提示、回首頁按鈕、換網址清錯誤', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  await page.goto('/#/lesson/k1-07');
+  await expect(page.getByText('這一課還沒準備好')).toBeVisible();
+  await expect(page.getByText(/HTTP 404/)).toHaveCount(0);
+  const homeBtn = page.locator('[data-testid="btn-error-home"]');
+  const box = await homeBtn.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(56);
+  await homeBtn.click();
+  await expect(page.locator('[data-testid="lesson-card"]').first()).toBeVisible();
+  // 直接改網址回首頁也要清錯誤
+  await page.goto('/#/lesson/k1-07');
+  await expect(page.getByText('這一課還沒準備好')).toBeVisible();
+  await page.goto('/#/');
+  await expect(page.locator('[data-testid="lesson-card"]').first()).toBeVisible();
+});
