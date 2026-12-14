@@ -1,4 +1,5 @@
 import type { RubyChar } from '../data/types';
+import { useSettings } from '../settings/settings';
 
 const TONES = ['ˊ', 'ˇ', 'ˋ', '˙'];
 
@@ -29,7 +30,8 @@ export function Ruby({
   color?: string;
   showZhuyin?: boolean;
 }) {
-  const z = item.z;
+  const settings = useSettings();
+  const z = showZhuyin && settings.zhuyin ? item.z : null;
   const parts = z ? splitZhuyin(z) : null;
   return (
     <span
@@ -38,7 +40,7 @@ export function Ruby({
       aria-label={z ? `${item.c} ${z}` : item.c}
     >
       <span className="ruby-char">{item.c}</span>
-      {showZhuyin && parts && (
+      {parts && (
         <span className="ruby-zhuyin" style={{ fontSize: Math.max(11, size * 0.26) }} aria-hidden>
           {parts.light && <span className="ruby-light">˙</span>}
           {parts.letters.map((l, i) => (

@@ -1,0 +1,206 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Lesson } from '../data/types';
+import { Ruby } from '../components/Ruby';
+import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
+import { Hearts } from '../components/Hearts';
+import { StarBurst } from '../components/Stars';
+import { starsForHearts } from '../progress/progress';
+import { say, stopSaying } from '../speech/say';
+
+export interface QuizResult {
+  stars: number;
+  mistakes: { itemIndex: number; chose: string }[];
+}
+
+/** 小測驗：每段 5 題看圖填空、5 顆心、答錯碎心彈回、答對念整句。 */
+export function Quiz({
+  lesson,
+  quizIndex,
+  onBack,
+  onFinish,
+}: {
+  lesson: Lesson;
+  quizIndex: number;
+  onBack: () => void;
+  onFinish: (result: QuizResult) => void;
+}) {
+  const quiz = lesson.quizzes[quizIndex];
+  const [itemIdx, setItemIdx] = useState(0);
+  const [hearts, setHearts] = useState(5);
+  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
+  const [burst, setBurst] = useState(false);
+  const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
+  const finishedRef = useRef(false);
+  const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
+
+  const item = quiz?.items[itemIdx];
+
+  const tiles: Tile[] = useMemo(() => {
+    if (!item) return [];
+    const zhuyinOf = (c: string) =>
+      item.ruby.find((r) => r.c === c)?.z ??
+      lesson.chars.find((ch) => ch.char === c)?.zhuyin ??
+      null;
+    const opts = seededShuffle(item.options, `quiz-${lesson.id}-${quizIndex}-${itemIdx}`);
+    return opts.map((c, i) => ({
+      id: `q-${itemIdx}-${i}-${c}`,
+      item: { c, z: zhuyinOf(c) },
+      rotate: 0,
+    }));
+  }, [item, lesson, quizIndex, itemIdx]);
+
+  // 第一題手指示範：假字卡從字卡區滑到空格再消失，不洩漏答案
+  useEffect(() => {
+    if (itemIdx !== 0 || phase !== 'answer') return;
+    const t = setTimeout(() => {
+      const slot = document.querySelector('[data-testid="slot"]')?.getBoundingClientRect();
+      const tray = document.querySelector('.tray')?.getBoundingClientRect();
+      if (!slot || !tray) return;
+      const x = tray.left + tray.width / 2;
+      const y = tray.top + tray.height / 2;
+      setDemo({
+        x,
+        y,
+        dx: slot.left + slot.width / 2 - x,
+        dy: slot.top + slot.height / 2 - y,
+      });
+      setTimeout(() => setDemo(null), 1700);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [itemIdx, phase]);
+
+  if (!quiz || !item) {
+    return (
+      <main className="screen center-screen">
+        <p className="big-message">找不到這個測驗</p>
+        <button type="button" className="big-btn" onClick={onBack}>
+          回地圖
+        </button>
+      </main>
+    );
+  }
+
+  const stars = starsForHearts(hearts);
+
+  const handleWrong = (chose: string) => {
+    mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
+    setHearts((h) => Math.max(0, h - 1));
+    say('再看一看圖，想一想');
+    return true;
+  };
+
+  const handleCorrect = () => {
+    setPhase('correct');
+    setBurst(true);
+    say(`答對了！${item.sentence}`);
+  };
+
+  const next = () => {
+    stopSaying();
+    if (itemIdx + 1 < quiz.items.length) {
+      setItemIdx(itemIdx + 1);
+      setPhase('answer');
+    } else {
+      setPhase('finished');
+      setBurst(true);
+      say(`測驗做完了，得到 ${stars} 顆星！`);
+      if (!finishedRef.current) {
+        finishedRef.current = true;
+        onFinish({ stars, mistakes: mistakesRef.current });
+      }
+    }
+  };
+
+  return (
+    <main className="screen flow-screen quiz-screen" onPointerDown={() => setDemo(null)}>
+      <header className="topbar">
+        <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
+          ⬅️
+        </button>
+        <h1 className="map-title">🎈 小測驗</h1>
+        <Hearts left={hearts} />
+      </header>
+
+      {phase !== 'finished' ? (
+        <section className="quiz-body">
+          <p className="quiz-progress" data-testid="quiz-progress">
+            第 {itemIdx + 1} 題／共 {quiz.items.length} 題
+          </p>
+          <div className="quiz-sentence" aria-label={`句子：${item.sentence}，空格要填哪個字`}>
+            <TileBoard
+              key={`quiz-${itemIdx}`}
+              slots={[item.ruby[item.blank]]}
+              tiles={tiles}
+              slotSize={84}
+              hintAfter={Infinity}
+              onWrong={handleWrong}
+              onComplete={handleCorrect}
+              beforeSlots={item.ruby
+                .slice(0, item.blank)
+                .map((r, i) => <Ruby key={`b${i}`} item={r} size={56} />)}
+              afterSlots={item.ruby
+                .slice(item.blank + 1)
+                .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
+              middle={
+                <div className="emoji-pic quiz-pic" data-testid="quiz-pic" aria-hidden>
+                  {item.pic}
+                </div>
+              }
+            />
+          </div>
+          {phase === 'correct' ? (
+            <div className="quiz-correct" role="status">
+              <p className="quiz-correct-text">🎉 答對了！</p>
+              <button
+                type="button"
+                className="big-btn big-btn-primary next-btn"
+                data-testid="btn-next"
+                onClick={next}
+              >
+                {itemIdx + 1 < quiz.items.length ? '下一題 ➡️' : '看星星 ⭐'}
+              </button>
+            </div>
+          ) : (
+            <p className="build-prompt">看圖，把對的字拖進空格</p>
+          )}
+        </section>
+      ) : (
+        <section className="quiz-body quiz-finished" data-testid="quiz-finished">
+          <p className="big-message">測驗做完了！</p>
+          <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
+            {'⭐'.repeat(stars)}
+            <span className="quiz-stars-empty">{'☆'.repeat(3 - stars)}</span>
+          </div>
+          <Hearts left={hearts} />
+          <button
+            type="button"
+            className="big-btn big-btn-primary next-btn"
+            data-testid="btn-back-map"
+            onClick={onBack}
+          >
+            回地圖 🗺️
+          </button>
+        </section>
+      )}
+      {demo && phase === 'answer' && (
+        <div
+          className="quiz-demo"
+          data-testid="quiz-demo"
+          aria-hidden
+          style={
+            {
+              left: demo.x,
+              top: demo.y,
+              '--dx': `${demo.dx}px`,
+              '--dy': `${demo.dy}px`,
+            } as React.CSSProperties
+          }
+        >
+          <span className="quiz-demo-card">？</span>
+          <span className="quiz-demo-finger">👆</span>
+        </div>
+      )}
+      {burst && <StarBurst onDone={() => setBurst(false)} />}
+    </main>
+  );
+}

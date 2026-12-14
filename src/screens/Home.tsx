@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
 import { say } from '../speech/say';
@@ -11,17 +11,40 @@ export function Home({
   index,
   progress,
   onOpenLesson,
+  onOpenSettings,
+  onOpenParent,
 }: {
   index: LessonIndex;
   progress: Progress;
   onOpenLesson: (id: string) => void;
+  onOpenSettings: () => void;
+  onOpenParent: () => void;
 }) {
   const [toast, setToast] = useState('');
   const [showAbout, setShowAbout] = useState(false);
-  const soon = (what: string) => {
-    setToast(`${what}快好了，先玩認字吧！`);
-    say(`${what}快好了`);
-    setTimeout(() => setToast(''), 2200);
+  const [holding, setHolding] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdFired = useRef(false);
+
+  // 家長鎖：長按 2 秒才進家長頁，短按只提示
+  const startHold = () => {
+    holdFired.current = false;
+    setHolding(true);
+    holdTimer.current = setTimeout(() => {
+      holdFired.current = true;
+      setHolding(false);
+      onOpenParent();
+    }, 2000);
+  };
+  const endHold = () => {
+    if (holdTimer.current) clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    setHolding(false);
+    if (!holdFired.current) {
+      setToast('家長頁要長按 2 秒喔');
+      say('長按兩秒');
+      setTimeout(() => setToast(''), 2200);
+    }
   };
 
   const lessonCard = (l: LessonIndexEntry, i: number) => {
@@ -83,14 +106,27 @@ export function Home({
       <header className="topbar">
         <h1 className="app-title">🌈 認字小路</h1>
         <div className="topbar-actions">
-          <button type="button" className="round-btn" aria-label="設定" onClick={() => soon('設定')}>
+          <button
+            type="button"
+            className="round-btn"
+            aria-label="設定"
+            data-testid="btn-settings"
+            onClick={onOpenSettings}
+          >
             ⚙️
           </button>
           <button
             type="button"
-            className="round-btn"
-            aria-label="家長頁（長按）"
-            onClick={() => soon('家長頁')}
+            className={`round-btn parent-hold-btn${holding ? ' holding' : ''}`}
+            aria-label="家長頁（長按 2 秒）"
+            data-testid="btn-parent"
+            onPointerDown={startHold}
+            onPointerUp={endHold}
+            onPointerLeave={() => {
+              if (holdTimer.current) clearTimeout(holdTimer.current);
+              setHolding(false);
+            }}
+            onContextMenu={(e) => e.preventDefault()}
           >
             👨‍👩‍👧
           </button>

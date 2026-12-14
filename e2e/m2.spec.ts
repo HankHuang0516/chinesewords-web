@@ -1,0 +1,194 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import type { Lesson } from '../src/data/types';
+
+const lesson1 = JSON.parse(readFileSync('public/content/k1-01.json', 'utf-8')) as Lesson;
+
+async function dragTileToSlot(page: Page, char: string, slotIndex: number, filled = true) {
+  const tile = page.locator(`[data-testid="tile"][data-char="${char}"]`).first();
+  const slot = page.locator(`[data-testid="slot"][data-index="${slotIndex}"]`);
+  const tb = await tile.boundingBox();
+  const sb = await slot.boundingBox();
+  if (!tb || !sb) throw new Error(`找不到字卡 ${char} 或格子 ${slotIndex}`);
+  await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2, { steps: 12 });
+  await page.mouse.up();
+  if (filled) await expect(slot).toHaveAttribute('data-filled', 'true');
+}
+
+async function fillSlots(page: Page, expected: string[]) {
+  for (let i = 0; i < expected.length; i++) {
+    await dragTileToSlot(page, expected[i], i);
+  }
+}
+
+async function seedProgress(page: Page, progress: unknown) {
+  await page.addInitScript((p) => {
+    localStorage.setItem('chinesewords-progress', JSON.stringify(p));
+  }, progress);
+}
+
+function learnedProgress(chars: string[], extra: Record<string, unknown> = {}) {
+  const now = new Date().toISOString();
+  return {
+    version: 1,
+    chars: {
+      'k1-01': Object.fromEntries(
+        chars.map((c) => [
+          c,
+          { learnedAt: now, writeCount: 1, mistakes: 0, lastPracticedAt: now },
+        ]),
+      ),
+    },
+    quizStars: {},
+    quizMistakes: [],
+    storyRead: {},
+    totalSeconds: 600,
+    ...extra,
+  };
+}
+
+async function playQuiz(page: Page, quizIndex: number) {
+  const quiz = lesson1.quizzes[quizIndex];
+  for (const item of quiz.items) {
+    await dragTileToSlot(page, item.answer, 0);
+    await page.locator('[data-testid="btn-next"]').click();
+  }
+  await expect(page.locator('[data-testid="quiz-finished"]')).toBeVisible();
+  await page.locator('[data-testid="btn-back-map"]').click();
+}
+
+test('小測驗：先答錯碎一顆心，再全答對拿星星', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  await seedProgress(page, learnedProgress(lesson1.groups[0]));
+  await page.goto('/#/lesson/k1-01');
+  const quizStation = page.locator('[data-testid="quiz-station"][data-quiz-index="0"]');
+  await expect(quizStation).toHaveAttribute('data-state', 'unlocked');
+  // 第二段還沒學，測驗與故事書鎖著
+  await expect(page.locator('[data-testid="quiz-station"][data-quiz-index="1"]')).toHaveAttribute(
+    'data-state',
+    'locked',
+  );
+  await expect(page.locator('[data-testid="story-station"]')).toHaveAttribute(
+    'data-state',
+    'locked',
+  );
+  await quizStation.click();
+
+  await expect(page.locator('[data-testid="hearts"]')).toHaveAttribute('data-hearts', '5');
+  const first = lesson1.quizzes[0].items[0];
+  const wrong = first.options.find((o) => o !== first.answer)!;
+  await dragTileToSlot(page, wrong, 0, false);
+  await expect(page.locator('[data-testid="hearts"]')).toHaveAttribute('data-hearts', '4');
+  await expect(page.locator('[data-testid="slot"][data-index="0"]')).toHaveAttribute(
+    'data-filled',
+    'false',
+  );
+
+  for (const item of lesson1.quizzes[0].items) {
+    await dragTileToSlot(page, item.answer, 0);
+    await expect(page.getByText('答對了')).toBeVisible();
+    await page.locator('[data-testid="btn-next"]').click();
+  }
+  // 剩 4 顆心 = 2 星
+  await expect(page.locator('[data-testid="quiz-stars"]')).toHaveAttribute('data-stars', '2');
+  await page.locator('[data-testid="btn-back-map"]').click();
+  await expect(quizStation).toHaveAttribute('data-state', 'done');
+});
+
+test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  test.setTimeout(600_000);
+  await page.goto('/#/');
+  await page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]').click();
+
+  for (let gi = 0; gi < lesson1.groups.length; gi++) {
+    for (const char of lesson1.groups[gi]) {
+      const data = lesson1.chars.find((c) => c.char === char)!;
+      await page.locator(`[data-testid="station"][data-char="${char}"]`).click();
+      // 筆順頁直接下一步（描寫不是必做）
+      await expect(page.locator('[data-testid="writer-box"]')).toBeVisible();
+      await page.locator('[data-testid="btn-next"]').click();
+      for (const word of data.words) {
+        await fillSlots(page, [...word.w]);
+        await page.locator('[data-testid="btn-next"]').click();
+      }
+      for (const sentence of data.sentences) {
+        await page.locator('[data-testid="btn-scatter"]').click();
+        const expected = sentence.ruby
+          .filter((r) => r.z !== null || /[一-鿿]/.test(r.c))
+          .map((r) => r.c);
+        await fillSlots(page, expected);
+        await expect(page.locator('[data-testid="emoji-pic"]')).toBeVisible();
+        await page.locator('[data-testid="btn-next"]').click();
+      }
+      await expect(
+        page.locator(`[data-testid="station"][data-char="${char}"]`),
+      ).toHaveAttribute('data-state', 'learned');
+    }
+    const quizStation = page.locator(`[data-testid="quiz-station"][data-quiz-index="${gi}"]`);
+    await expect(quizStation).toHaveAttribute('data-state', 'unlocked');
+    await quizStation.click();
+    await playQuiz(page, gi);
+    await expect(quizStation).toHaveAttribute('data-state', 'done');
+  }
+
+  const storyStation = page.locator('[data-testid="story-station"]');
+  await expect(storyStation).toHaveAttribute('data-state', 'unlocked');
+  await storyStation.click();
+  await expect(page.locator('[data-testid="story-page"]')).toHaveAttribute('data-page', '0');
+  for (let i = 1; i < lesson1.story.pages.length; i++) {
+    await page.locator('[data-testid="btn-next-page"]').click();
+    await expect(page.locator('[data-testid="story-page"]')).toHaveAttribute(
+      'data-page',
+      String(i),
+    );
+  }
+  await expect(page.locator('[data-testid="story-done"]')).toContainText('第 1 課完成');
+  await page.locator('[data-testid="btn-back-map"]').click();
+  await expect(storyStation).toHaveAttribute('data-state', 'done');
+});
+
+test('家長頁長按 2 秒進入、看得到錯題；設定關注音生效', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  await seedProgress(
+    page,
+    learnedProgress(['拍', '手'], {
+      quizStars: { 'k1-01': [2] },
+      quizMistakes: [
+        {
+          lessonId: 'k1-01',
+          quizIndex: 0,
+          itemIndex: 0,
+          chose: '左',
+          at: new Date().toISOString(),
+        },
+      ],
+    }),
+  );
+  await page.goto('/#/');
+  // 短按進不去
+  await page.locator('[data-testid="btn-parent"]').click();
+  await expect(page.getByText('長按 2 秒')).toBeVisible();
+  await expect(page.locator('[data-testid="parent-total-time"]')).toHaveCount(0);
+  // 長按 2 秒進去
+  const btn = page.locator('[data-testid="btn-parent"]');
+  const box = await btn.boundingBox();
+  if (!box) throw new Error('家長按鈕不見了');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(2300);
+  await page.mouse.up();
+  await expect(page.locator('[data-testid="parent-total-time"]')).toContainText('10 分鐘');
+  await expect(page.locator('[data-testid="parent-mistake"]')).toContainText('他選了「左」');
+  await page.getByLabel('回首頁').click();
+
+  // 設定：關注音後生字頁不顯示注音
+  await page.locator('[data-testid="btn-settings"]').click();
+  await page.locator('[data-testid="setting-zhuyin"]').click();
+  await expect(page.locator('[data-testid="setting-zhuyin"]')).toHaveText('關');
+  await page.goto(`/#/lesson/k1-01/char/${encodeURIComponent('拍')}/word`);
+  await expect(page.locator('[data-testid="tile"]').first()).toBeVisible();
+  await expect(page.locator('.ruby-zhuyin')).toHaveCount(0);
+});

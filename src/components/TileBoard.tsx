@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { RubyChar } from '../data/types';
 import { Ruby } from './Ruby';
 import { say } from '../speech/say';
@@ -53,13 +53,27 @@ export function TileBoard({
   tiles,
   ghost = false,
   onComplete,
+  onWrong,
+  hintAfter = 2,
   slotSize = 84,
+  beforeSlots,
+  afterSlots,
+  middle,
 }: {
   slots: RubyChar[];
   tiles: Tile[];
   ghost?: boolean;
   onComplete: () => void;
+  /** 放錯時通知外面（測驗碎心、記錯題用）；回傳 true 表示外面已處理念話 */
+  onWrong?: (tileChar: string, slotIndex: number) => boolean | void;
+  /** 同一格錯幾次後正確字卡發光；測驗傳 Infinity 不給提示 */
+  hintAfter?: number;
   slotSize?: number;
+  /** 格子列前後要一起排的內容（測驗的句子前後段） */
+  beforeSlots?: ReactNode;
+  afterSlots?: ReactNode;
+  /** 格子列與字卡區之間（測驗的圖） */
+  middle?: ReactNode;
 }) {
   const [placed, setPlaced] = useState<(string | null)[]>(() => slots.map(() => null));
   const [drag, setDrag] = useState<DragState | null>(null);
@@ -74,7 +88,7 @@ export function TileBoard({
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
   const usedIds = new Set(placed.filter(Boolean) as string[]);
   const hintChars = new Set(
-    slots.filter((_s, i) => mistakes[i] >= 2 && !placed[i]).map((s) => s.c),
+    slots.filter((_s, i) => mistakes[i] >= hintAfter && !placed[i]).map((s) => s.c),
   );
 
   const tryPlace = useCallback(
@@ -95,10 +109,10 @@ export function TileBoard({
         setShakeId(tileId);
         setTimeout(() => setShakeId(null), 450);
         setMistakes((m) => m.map((v, i) => (i === slotIndex ? v + 1 : v)));
-        say('再試一次');
+        if (!onWrong?.(tile.item.c, slotIndex)) say('再試一次');
       }
     },
-    [done, placed, slots, tileById, onComplete],
+    [done, placed, slots, tileById, onComplete, onWrong],
   );
 
   useEffect(() => {
@@ -132,6 +146,7 @@ export function TileBoard({
   return (
     <div className="tile-board">
       <div className="slots" role="group" aria-label="格子">
+        {beforeSlots}
         {slots.map((s, i) => {
           const placedTile = placed[i] ? tileById.get(placed[i]!) : null;
           return (
@@ -160,7 +175,9 @@ export function TileBoard({
             </div>
           );
         })}
+        {afterSlots}
       </div>
+      {middle}
       <div className="tray" role="group" aria-label="字卡">
         {tiles
           .filter((t) => !usedIds.has(t.id))

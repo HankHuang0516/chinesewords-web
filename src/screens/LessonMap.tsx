@@ -1,19 +1,34 @@
 import type { Lesson } from '../data/types';
-import { isLearned, type Progress } from '../progress/progress';
+import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
 
 type Station =
   | { kind: 'char'; char: string }
-  | { kind: 'quiz'; label: string }
+  | { kind: 'quiz'; label: string; quizIndex: number }
   | { kind: 'story'; label: string };
 
 export function buildStations(lesson: Lesson): Station[] {
   const stations: Station[] = [];
-  lesson.groups.forEach((group) => {
+  lesson.groups.forEach((group, gi) => {
     group.forEach((char) => stations.push({ kind: 'char', char }));
-    stations.push({ kind: 'quiz', label: '小測驗' });
+    stations.push({ kind: 'quiz', label: '小測驗', quizIndex: gi });
   });
   stations.push({ kind: 'story', label: '故事書' });
   return stations;
+}
+
+/** 這一段的字都學完，測驗才解開。 */
+export function quizUnlocked(lesson: Lesson, progress: Progress, quizIndex: number): boolean {
+  const group = lesson.groups[quizIndex] ?? [];
+  return group.length > 0 && group.every((c) => isLearned(progress, lesson.id, c));
+}
+
+/** 全部的字和測驗都完成，故事書才解開。 */
+export function storyUnlocked(lesson: Lesson, progress: Progress): boolean {
+  const allChars = lesson.chars.every((c) => isLearned(progress, lesson.id, c.char));
+  const allQuizzes = lesson.quizzes.every(
+    (_, qi) => quizStarsOf(progress, lesson.id, qi) > 0,
+  );
+  return allChars && allQuizzes;
 }
 
 export function LessonMap({
@@ -21,11 +36,15 @@ export function LessonMap({
   progress,
   onBack,
   onOpenChar,
+  onOpenQuiz,
+  onOpenStory,
 }: {
   lesson: Lesson;
   progress: Progress;
   onBack: () => void;
   onOpenChar: (char: string) => void;
+  onOpenQuiz: (quizIndex: number) => void;
+  onOpenStory: () => void;
 }) {
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
@@ -44,20 +63,45 @@ export function LessonMap({
       </header>
       <div className="map-path">
         {stations.map((st, i) => {
-          const style = { transform: `translateX(${offsets[i % offsets.length]}px)` };
+          const style = {
+            '--off': offsets[i % offsets.length],
+          } as React.CSSProperties;
           if (st.kind !== 'char') {
+            const isQuiz = st.kind === 'quiz';
+            const unlocked = isQuiz
+              ? quizUnlocked(lesson, progress, st.quizIndex)
+              : storyUnlocked(lesson, progress);
+            const stars = isQuiz ? quizStarsOf(progress, lesson.id, st.quizIndex) : 0;
+            const done = isQuiz ? stars > 0 : Boolean(progress.storyRead[lesson.id]);
+            const state = done ? 'done' : unlocked ? 'unlocked' : 'locked';
             return (
               <div key={i} className="station-wrap" style={style}>
                 <button
                   type="button"
-                  className="station station-locked station-special"
-                  data-testid={st.kind === 'quiz' ? 'quiz-station' : 'story-station'}
-                  data-state="locked"
-                  disabled
-                  aria-label={`${st.label}（還沒解鎖）`}
+                  className={`station station-special station-${state}`}
+                  data-testid={isQuiz ? 'quiz-station' : 'story-station'}
+                  data-quiz-index={isQuiz ? st.quizIndex : undefined}
+                  data-state={state}
+                  disabled={!unlocked}
+                  aria-label={
+                    unlocked
+                      ? done
+                        ? `${st.label}，完成了，可以再玩`
+                        : st.label
+                      : `${st.label}（還沒解鎖）`
+                  }
+                  onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : onOpenStory())}
                 >
-                  <span className="station-icon">{st.kind === 'quiz' ? '🎈' : '📖'}</span>
-                  <span className="station-label">{st.label} 🔒</span>
+                  <span className="station-icon">{isQuiz ? '🎈' : '📖'}</span>
+                  <span className="station-label">
+                    {st.label}
+                    {!unlocked && ' 🔒'}
+                  </span>
+                  {isQuiz && stars > 0 && (
+                    <span className="station-quiz-stars" aria-hidden>
+                      {'⭐'.repeat(stars)}
+                    </span>
+                  )}
                 </button>
               </div>
             );

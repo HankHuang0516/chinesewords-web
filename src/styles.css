@@ -889,3 +889,144 @@ button {
     padding: 6px 18px;
   }
 }
+
+/* 地圖站距：--off 乘上縮放，手機壓縮不用捲那麼久 */
+.station-wrap {
+  transform: translateX(calc(var(--off, 0) * var(--off-scale, 1) * 1px));
+}
+.station-unlocked {
+  background: #fff;
+  border-color: var(--accent);
+  animation: station-bounce 0.9s ease-in-out infinite alternate;
+}
+.station-done {
+  background: var(--star);
+}
+.station-quiz-stars {
+  font-size: 15px;
+  line-height: 1;
+}
+.parent-hold-btn.holding {
+  animation: hold-fill 2s linear forwards;
+}
+@keyframes hold-fill {
+  from { box-shadow: 0 3px 0 rgba(0,0,0,.15), inset 0 0 0 0 rgba(67,97,238,.45); }
+  to { box-shadow: 0 3px 0 rgba(0,0,0,.15), inset 0 -60px 0 0 rgba(67,97,238,.45); }
+}
+
+/* 小測驗 */
+.hearts { display: flex; gap: 2px; font-size: 30px; }
+.heart-lost { opacity: .45; filter: grayscale(.6); }
+.quiz-body {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 18px; padding: 8px 0; position: relative;
+}
+.quiz-progress { font-size: 20px; font-weight: 800; margin: 0; opacity: .75; }
+.quiz-sentence { width: 100%; }
+.quiz-sentence .slots { align-items: center; }
+.quiz-pic { font-size: 84px; padding: 10px 28px; }
+.quiz-correct { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.quiz-correct-text { font-size: 32px; font-weight: 800; margin: 0; }
+.quiz-stars { font-size: 72px; letter-spacing: 8px; }
+.quiz-stars-empty { color: #adb5bd; }
+.tile-shake { background: #ffe3e3; }
+.quiz-demo {
+  position: fixed; z-index: 65; pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: quiz-demo-move 1.6s ease-in-out forwards;
+  display: flex; flex-direction: column; align-items: center;
+}
+.quiz-demo-card {
+  width: 80px; height: 80px; border-radius: 20px; background: #fff;
+  border: 4px dashed var(--accent); display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-family: var(--kai); opacity: .9;
+}
+.quiz-demo-finger { font-size: 44px; margin-top: -14px; }
+@keyframes quiz-demo-move {
+  0% { transform: translate(-50%, -50%); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 1; }
+  85% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.92); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 0; }
+}
+
+/* 故事書 */
+.story-body {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 34px; text-align: center; padding: 10px 6px;
+}
+.story-pic { font-size: 96px; }
+.story-done { font-size: 36px; font-weight: 800; margin: 0; }
+.story-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 10px;
+}
+.story-page-no { font-size: 22px; font-weight: 800; }
+.story-footer .big-btn:disabled { opacity: .4; cursor: default; }
+
+/* 設定 */
+.settings-list { max-width: 640px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 16px; }
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(255,255,255,.85); border-radius: 22px; padding: 14px 20px;
+}
+.setting-label { font-size: 24px; font-weight: 800; }
+.toggle-btn, .option-btn {
+  min-width: 76px; min-height: 56px; border-radius: 999px; border: 3px solid #fff;
+  background: #e9ecef; font-size: 21px; font-weight: 800; padding: 6px 18px;
+}
+.toggle-on, .option-on { background: var(--grass); }
+.setting-options { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.voice-note {
+  background: #fff3bf; border-radius: 22px; padding: 14px 20px; font-size: 18px; line-height: 1.6;
+}
+.voice-note p { margin: 6px 0; }
+
+/* 家長頁 */
+.parent-total { font-size: 24px; font-weight: 800; text-align: center; }
+.parent-lesson {
+  background: rgba(255,255,255,.88); border-radius: 24px; padding: 16px 20px; margin: 16px 0;
+}
+.parent-lesson-title { font-size: 24px; margin: 0 0 10px; font-family: var(--kai); }
+.parent-lesson-meta {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 17px; font-family: inherit;
+  font-weight: 700; opacity: .85; margin-top: 6px;
+}
+.parent-table { width: 100%; border-collapse: collapse; font-size: 18px; }
+.parent-table th, .parent-table td {
+  padding: 7px 8px; text-align: center; border-bottom: 1px solid #e9ecef;
+}
+.parent-char { font-family: var(--kai); font-size: 26px; }
+.parent-mistakes h3 { margin: 14px 0 6px; font-size: 19px; }
+.parent-mistakes ul { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.7; }
+.parent-danger { text-align: center; margin: 26px 0 10px; }
+.parent-clear-btn { background: #ffe3e3; }
+.parent-confirm { font-size: 20px; font-weight: 700; }
+
+/* 左手：主要按鈕放左邊 */
+.hand-left .flow-footer { justify-content: flex-start; }
+.hand-left .story-footer { flex-direction: row-reverse; }
+.hand-left .topbar-actions { order: -1; }
+.hand-left .app-title { text-align: right; }
+
+@media (max-width: 640px) {
+  .map-path { gap: 10px; --off-scale: .42; padding-top: 8px; }
+  .station { width: 78px; height: 78px; }
+  .station-special { width: 90px; height: 90px; }
+  .station-icon { font-size: 34px; }
+  .station-label { font-size: 15px; }
+  .hearts { font-size: 23px; }
+  .quiz-pic { font-size: 62px; padding: 6px 20px; }
+  .quiz-body { gap: 12px; }
+  .story-pic { font-size: 72px; }
+  .story-body { gap: 22px; }
+  .story-done { font-size: 28px; }
+  .setting-label { font-size: 20px; }
+  .parent-table { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station-unlocked, .parent-hold-btn.holding { animation: none; }
+  .quiz-demo { animation-duration: .01s; }
+}
+.station-special { height: 118px; }
+.setting-label { white-space: nowrap; }
+@media (max-width: 640px) { .station-special { height: 104px; } }

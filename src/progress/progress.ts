@@ -13,13 +13,15 @@ export interface Progress {
   // 之後 M2 用：測驗星星與錯題，先留欄位
   quizStars: Record<string, number[]>;
   quizMistakes: { lessonId: string; quizIndex: number; itemIndex: number; chose: string; at: string }[];
+  // 故事書讀完的課：lessonId -> true
+  storyRead: Record<string, boolean>;
   totalSeconds: number;
 }
 
 const KEY = 'chinesewords-progress';
 
 export function emptyProgress(): Progress {
-  return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], totalSeconds: 0 };
+  return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
 }
 
 export function migrate(raw: unknown): Progress {
@@ -31,6 +33,7 @@ export function migrate(raw: unknown): Progress {
       chars: r.chars ?? {},
       quizStars: r.quizStars ?? {},
       quizMistakes: r.quizMistakes ?? [],
+      storyRead: r.storyRead ?? {},
       totalSeconds: r.totalSeconds ?? 0,
     };
   }
@@ -92,4 +95,46 @@ export function recordWriting(
     lastPracticedAt: now,
   };
   return { ...p, chars: { ...p.chars, [lessonId]: lesson } };
+}
+
+/** 測驗剩幾顆心換幾顆星：5 顆 3 星、3～4 顆 2 星、其他 1 星（心用完也給 1 星，不卡關）。 */
+export function starsForHearts(heartsLeft: number): number {
+  if (heartsLeft >= 5) return 3;
+  if (heartsLeft >= 3) return 2;
+  return 1;
+}
+
+export function quizStarsOf(p: Progress, lessonId: string, quizIndex: number): number {
+  return p.quizStars[lessonId]?.[quizIndex] ?? 0;
+}
+
+/** 記一次測驗結果：星星取歷次最好，錯題追加（家長頁看得到選了什麼）。 */
+export function recordQuiz(
+  p: Progress,
+  lessonId: string,
+  quizIndex: number,
+  stars: number,
+  mistakes: { itemIndex: number; chose: string }[],
+): Progress {
+  const now = new Date().toISOString();
+  const prev = [...(p.quizStars[lessonId] ?? [])];
+  prev[quizIndex] = Math.max(prev[quizIndex] ?? 0, stars);
+  return {
+    ...p,
+    quizStars: { ...p.quizStars, [lessonId]: prev },
+    quizMistakes: [
+      ...p.quizMistakes,
+      ...mistakes.map((m) => ({ lessonId, quizIndex, itemIndex: m.itemIndex, chose: m.chose, at: now })),
+    ],
+  };
+}
+
+export function markStoryRead(p: Progress, lessonId: string): Progress {
+  if (p.storyRead[lessonId]) return p;
+  return { ...p, storyRead: { ...p.storyRead, [lessonId]: true } };
+}
+
+export function addSeconds(p: Progress, seconds: number): Progress {
+  if (seconds <= 0) return p;
+  return { ...p, totalSeconds: p.totalSeconds + seconds };
 }

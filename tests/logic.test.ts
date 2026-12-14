@@ -75,3 +75,71 @@ describe('地圖站點', () => {
     ]);
   });
 });
+
+import {
+  markStoryRead,
+  quizStarsOf,
+  recordQuiz,
+  starsForHearts,
+} from '../src/progress/progress';
+import { quizUnlocked, storyUnlocked } from '../src/screens/LessonMap';
+import { defaultSettings, migrateSettings } from '../src/settings/settings';
+
+describe('測驗星星與紀錄', () => {
+  it('心換星：5 心 3 星、3~4 心 2 星、其他 1 星', () => {
+    expect(starsForHearts(5)).toBe(3);
+    expect(starsForHearts(4)).toBe(2);
+    expect(starsForHearts(3)).toBe(2);
+    expect(starsForHearts(2)).toBe(1);
+    expect(starsForHearts(0)).toBe(1);
+  });
+  it('星星取最好、錯題追加', () => {
+    let p = emptyProgress();
+    p = recordQuiz(p, 'k1-01', 0, 2, [{ itemIndex: 1, chose: '左' }]);
+    expect(quizStarsOf(p, 'k1-01', 0)).toBe(2);
+    p = recordQuiz(p, 'k1-01', 0, 1, []);
+    expect(quizStarsOf(p, 'k1-01', 0)).toBe(2);
+    expect(p.quizMistakes).toHaveLength(1);
+    expect(p.quizMistakes[0]).toMatchObject({ lessonId: 'k1-01', quizIndex: 0, chose: '左' });
+  });
+  it('故事書讀完有記、舊進度補 storyRead', () => {
+    const p = markStoryRead(emptyProgress(), 'k1-01');
+    expect(p.storyRead['k1-01']).toBe(true);
+    expect(migrate({ version: 1, chars: {} }).storyRead).toEqual({});
+  });
+});
+
+describe('解鎖邏輯', () => {
+  const lesson = {
+    id: 'k1-01',
+    groups: [['拍', '手'], ['左']],
+    chars: [{ char: '拍' }, { char: '手' }, { char: '左' }],
+    quizzes: [{ afterChars: ['拍', '手'], items: [] }, { afterChars: ['左'], items: [] }],
+  } as unknown as Lesson;
+  it('段內字學完才解測驗、全部完成才解故事書', () => {
+    let p = emptyProgress();
+    expect(quizUnlocked(lesson, p, 0)).toBe(false);
+    p = markLearned(markLearned(p, 'k1-01', '拍'), 'k1-01', '手');
+    expect(quizUnlocked(lesson, p, 0)).toBe(true);
+    expect(quizUnlocked(lesson, p, 1)).toBe(false);
+    expect(storyUnlocked(lesson, p)).toBe(false);
+    p = markLearned(p, 'k1-01', '左');
+    p = recordQuiz(p, 'k1-01', 0, 3, []);
+    expect(storyUnlocked(lesson, p)).toBe(false);
+    p = recordQuiz(p, 'k1-01', 1, 1, []);
+    expect(storyUnlocked(lesson, p)).toBe(true);
+  });
+});
+
+describe('設定', () => {
+  it('預設與壞資料', () => {
+    expect(migrateSettings(null)).toEqual(defaultSettings());
+    expect(migrateSettings({ zhuyin: false, speed: 'fast', hand: 'left' })).toMatchObject({
+      zhuyin: false,
+      voice: true,
+      speed: 'fast',
+      hand: 'left',
+    });
+    expect(migrateSettings({ speed: '超快' }).speed).toBe('mid');
+  });
+});

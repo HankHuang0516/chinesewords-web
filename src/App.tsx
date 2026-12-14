@@ -1,25 +1,46 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
 import { loadIndex, loadLesson } from './data/load';
 import {
+  addSeconds,
+  emptyProgress,
   loadProgress,
   markLearned,
+  markStoryRead,
+  recordQuiz,
   recordWriting,
   saveProgress,
   type Progress,
 } from './progress/progress';
+import {
+  SettingsContext,
+  loadSettings,
+  saveSettings,
+  setCurrentSettings,
+  type Settings as SettingsType,
+} from './settings/settings';
 import { Home } from './screens/Home';
 import { LessonMap } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
+import { Quiz } from './screens/Quiz';
+import { Storybook } from './screens/Storybook';
+import { Parent } from './screens/Parent';
+import { Settings } from './screens/Settings';
 import { say } from './speech/say';
 
 type Route =
   | { name: 'home' }
+  | { name: 'settings' }
+  | { name: 'parent' }
   | { name: 'map'; lessonId: string }
-  | { name: 'char'; lessonId: string; char: string; step: FlowStep };
+  | { name: 'char'; lessonId: string; char: string; step: FlowStep }
+  | { name: 'quiz'; lessonId: string; quizIndex: number }
+  | { name: 'story'; lessonId: string };
 
 function parseHash(): Route {
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  if (parts[0] === 'settings') return { name: 'settings' };
+  if (parts[0] === 'parent') return { name: 'parent' };
   if (parts[0] === 'lesson' && parts[1]) {
     if (parts[2] === 'char' && parts[3]) {
       const step = (['stroke', 'word', 'sentence'] as const).includes(parts[4] as FlowStep)
@@ -27,6 +48,11 @@ function parseHash(): Route {
         : 'stroke';
       return { name: 'char', lessonId: parts[1], char: parts[3], step };
     }
+    if (parts[2] === 'quiz') {
+      const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
+      return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
+    }
+    if (parts[2] === 'story') return { name: 'story', lessonId: parts[1] };
     return { name: 'map', lessonId: parts[1] };
   }
   return { name: 'home' };
@@ -34,7 +60,12 @@ function parseHash(): Route {
 
 function go(route: Route) {
   if (route.name === 'home') location.hash = '#/';
+  else if (route.name === 'settings') location.hash = '#/settings';
+  else if (route.name === 'parent') location.hash = '#/parent';
   else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
+  else if (route.name === 'quiz')
+    location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  else if (route.name === 'story') location.hash = `#/lesson/${route.lessonId}/story`;
   else
     location.hash = `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
 }
@@ -44,7 +75,14 @@ export default function App() {
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [progress, setProgress] = useState<Progress>(loadProgress);
+  const [settings, setSettings] = useState<SettingsType>(() => {
+    const s = loadSettings();
+    setCurrentSettings(s);
+    return s;
+  });
   const [error, setError] = useState('');
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
 
   useEffect(() => {
     const onHash = () => setRoute(parseHash());
@@ -56,13 +94,14 @@ export default function App() {
     loadIndex().then(setIndex).catch((e) => setError(String(e)));
   }, []);
 
+  const lessonId = 'lessonId' in route ? route.lessonId : null;
   useEffect(() => {
-    if (route.name !== 'home' && !lessons[route.lessonId]) {
-      loadLesson(route.lessonId)
+    if (lessonId && !lessons[lessonId]) {
+      loadLesson(lessonId)
         .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
         .catch((e) => setError(String(e)));
     }
-  }, [route, lessons]);
+  }, [lessonId, lessons]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
     setProgress((prev) => {
@@ -72,8 +111,25 @@ export default function App() {
     });
   }, []);
 
+  // 總學習時間：分頁在前景才計時，每 10 秒存一次
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        updateProgress((p) => addSeconds(p, 10));
+      }
+    }, 10_000);
+    return () => clearInterval(t);
+  }, [updateProgress]);
+
+  const updateSettings = useCallback((s: SettingsType) => {
+    setSettings(s);
+    setCurrentSettings(s);
+    saveSettings(s);
+  }, []);
+
+  let body: React.ReactNode;
   if (error) {
-    return (
+    body = (
       <main className="screen center-screen">
         <p className="big-message">😢 載入出問題了</p>
         <p>{error}</p>
@@ -82,76 +138,116 @@ export default function App() {
         </button>
       </main>
     );
-  }
-  if (!index) {
-    return (
+  } else if (!index) {
+    body = (
       <main className="screen center-screen">
         <p className="big-message">🌈 載入中…</p>
       </main>
     );
-  }
-
-  if (route.name === 'home') {
-    return (
+  } else if (route.name === 'home') {
+    body = (
       <Home
         index={index}
         progress={progress}
         onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
+        onOpenSettings={() => go({ name: 'settings' })}
+        onOpenParent={() => go({ name: 'parent' })}
       />
     );
-  }
-
-  const lesson = lessons[route.lessonId];
-  if (!lesson) {
-    return (
-      <main className="screen center-screen">
-        <p className="big-message">🌈 載入中…</p>
-      </main>
+  } else if (route.name === 'settings') {
+    body = (
+      <Settings
+        settings={settings}
+        onChange={updateSettings}
+        onBack={() => go({ name: 'home' })}
+      />
     );
-  }
-
-  if (route.name === 'map') {
-    return (
-      <LessonMap
-        lesson={lesson}
+  } else if (route.name === 'parent') {
+    body = (
+      <Parent
+        index={index}
         progress={progress}
         onBack={() => go({ name: 'home' })}
-        onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
+        onClearProgress={() => updateProgress(() => emptyProgress())}
       />
     );
-  }
-
-  const data = lesson.chars.find((c) => c.char === route.char);
-  if (!data) {
-    return (
-      <main className="screen center-screen">
-        <p className="big-message">找不到這個字</p>
-        <button
-          type="button"
-          className="big-btn"
-          onClick={() => go({ name: 'map', lessonId: lesson.id })}
-        >
-          回地圖
-        </button>
-      </main>
-    );
+  } else {
+    const lesson = lessons[route.lessonId];
+    if (!lesson) {
+      body = (
+        <main className="screen center-screen">
+          <p className="big-message">🌈 載入中…</p>
+        </main>
+      );
+    } else if (route.name === 'map') {
+      body = (
+        <LessonMap
+          lesson={lesson}
+          progress={progress}
+          onBack={() => go({ name: 'home' })}
+          onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
+          onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
+          onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
+        />
+      );
+    } else if (route.name === 'quiz') {
+      body = (
+        <Quiz
+          key={`${lesson.id}-quiz-${route.quizIndex}`}
+          lesson={lesson}
+          quizIndex={route.quizIndex}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onFinish={(result) =>
+            updateProgress((p) =>
+              recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
+            )
+          }
+        />
+      );
+    } else if (route.name === 'story') {
+      body = (
+        <Storybook
+          lesson={lesson}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
+        />
+      );
+    } else {
+      const data = lesson.chars.find((c) => c.char === route.char);
+      body = !data ? (
+        <main className="screen center-screen">
+          <p className="big-message">找不到這個字</p>
+          <button
+            type="button"
+            className="big-btn"
+            onClick={() => go({ name: 'map', lessonId: lesson.id })}
+          >
+            回地圖
+          </button>
+        </main>
+      ) : (
+        <CharFlow
+          key={`${lesson.id}-${data.char}-${route.step}`}
+          lesson={lesson}
+          data={data}
+          initialStep={route.step}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onWritingDone={(mistakes) =>
+            updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
+          }
+          onFinish={() => {
+            updateProgress((p) => markLearned(p, lesson.id, data.char));
+            say(`「${data.char}」學完了！`);
+            go({ name: 'map', lessonId: lesson.id });
+          }}
+        />
+      );
+    }
   }
 
   return (
-    <CharFlow
-      key={`${lesson.id}-${data.char}-${route.step}`}
-      lesson={lesson}
-      data={data}
-      initialStep={route.step}
-      onBack={() => go({ name: 'map', lessonId: lesson.id })}
-      onWritingDone={(mistakes) =>
-        updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
-      }
-      onFinish={() => {
-        updateProgress((p) => markLearned(p, lesson.id, data.char));
-        say(`「${data.char}」學完了！`);
-        go({ name: 'map', lessonId: lesson.id });
-      }}
-    />
+    <SettingsContext.Provider value={settings}>
+      <div className={settings.hand === 'left' ? 'hand-left' : 'hand-right'}>{body}</div>
+    </SettingsContext.Provider>
   );
 }
