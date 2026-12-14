@@ -1,0 +1,155 @@
+"""把 data/k1-lessons.json（字庫）＋ tools/content_src.py（我們寫的教材）合成每課的 JSON 和計畫書。
+用法（在 repo 根目錄）：python3 -I tools/build_lessons.py .
+輸出：public/content/k1-0N.json、docs/lessons/k1-0N.md、docs/review-zhuyin.md；檢查不過就 exit 1。
+改教材只改 tools/content_src.py，再跑這支；不要手改 public/content 的 JSON。"""
+import json, re, sys, os, importlib.util
+root = sys.argv[1]
+spec = importlib.util.spec_from_file_location('content_src', os.path.join(root, 'tools/content_src.py'))
+C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+base = json.load(open(os.path.join(root, 'data/k1-lessons.json'), encoding='utf-8'))
+D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+WD = {w: z.split('.') for w, z in D['WD'].items()}
+# 我們自己補的詞（教育部國語辭典讀法），跟網站字典衝突時以這裡為準
+WD.update({'朋友': ['ㄆㄥˊ', '˙ㄧㄡ'], '小個子': ['ㄒㄧㄠˇ', 'ㄍㄜˋ', '˙ㄗ'], '這個': ['ㄓㄜˋ', '˙ㄍㄜ']})
+WDMAX = max(len(w) for w in WD)
+ZYT = D['ZYT']
+COURSE = {'和': 'ㄏㄢˋ'}
+SAFE = set('一不了的上好大看啊裡分說那從下')   # 這些字的預設讀音在本課程的句子裡都對，不列入核對   # 本課程裡「和」都是連接詞，台灣課本念ㄏㄢˋ
+SUFFIX_NO = set('君孔孟老莊男女電原分種瓜棋太王公天母父弟才赤夫')
+isHan = lambda c: '一' <= c <= '鿿'
+REVIEW = []
+
+def annotate(text, where):
+    """回傳 [(字, 注音或None)]；文字裡的 字{注音} 是手動覆寫。"""
+    chars, forced = [], {}
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if i + 1 < len(text) and text[i+1] == '{':
+            j = text.index('}', i); forced[len(chars)] = text[i+2:j]; chars.append(ch); i = j + 1
+        else:
+            chars.append(ch); i += 1
+    n, out, how = len(chars), [None]*len(chars), ['']*len(chars)
+    i = 0
+    while i < n:
+        hit = 0
+        for k in range(min(WDMAX, n-i), 1, -1):
+            w = ''.join(chars[i:i+k])
+            if w in WD and len(WD[w]) == k:
+                for j, z in enumerate(WD[w]): out[i+j], how[i+j] = z, 'word'
+                hit = k; break
+        if hit: i += hit; continue
+        ch = chars[i]
+        if ch in ZYT:
+            z = ZYT[ch][0]
+            if ch == '子' and i > 0 and isHan(chars[i-1]) and not (i+1 < n and isHan(chars[i+1])) and chars[i-1] not in SUFFIX_NO:
+                z = '˙ㄗ'
+            if ch in COURSE: z = COURSE[ch]
+            out[i], how[i] = z, 'default'
+        i += 1
+    for k, z in forced.items(): out[k], how[k] = z, 'manual'
+    plain = ''.join(chars)
+    for k, ch in enumerate(chars):
+        if isHan(ch) and out[k] is None:
+            raise SystemExit(f'沒有注音：{ch}（{where}：{plain}）')
+        if isHan(ch) and how[k] == 'default' and len(ZYT.get(ch, [])) > 1 and ch not in SAFE:
+            REVIEW.append((where, plain, ch, out[k], '破音字，依預設讀音'))
+    for m in re.finditer(r'(\w)\1', plain):
+        if isHan(m.group(1)): REVIEW.append((where, plain, m.group(0), '／'.join(out[m.start():m.end()]), '疊字，要不要輕聲'))
+    for m in re.finditer(r'(\w)一\1', plain):
+        REVIEW.append((where, plain, m.group(0), '／'.join(out[m.start():m.end()]), 'V一V，「一」要不要輕聲'))
+    for m in re.finditer(r'(\w)不\1', plain):
+        REVIEW.append((where, plain, m.group(0), '／'.join(out[m.start():m.end()]), 'A不A，「不」要不要輕聲'))
+    return [{'c': ch, 'z': out[k]} for k, ch in enumerate(chars)]
+
+plain = lambda s: re.sub(r'\{[^}]*\}', '', s)
+errors = []
+os.makedirs(os.path.join(root, 'public/content'), exist_ok=True)
+os.makedirs(os.path.join(root, 'docs/lessons'), exist_ok=True)
+learned = set(C.K0)
+for L in base['lessons']:
+    src = C.LESSONS[L['id']]
+    lesson_chars = [c['char'] for c in L['chars']]
+    if ''.join(src['groups']) != ''.join(lesson_chars):
+        errors.append(f"{L['id']} 分組 {src['groups']} 跟生字順序 {''.join(lesson_chars)} 不同")
+    by = {c['char']: c for c in L['chars']}
+    chars_out, md = [], []
+    for c in lesson_chars:
+        words, sents = src['chars'][c]
+        for w in words:
+            if c not in w: errors.append(f'{c} 的詞語「{w}」沒有這個字')
+        so = []
+        for s in sents:
+            text, pic, art = s.split('|')
+            if c not in plain(text): errors.append(f'{c} 的例句「{text}」沒有這個字')
+            tiles = [ch for ch in plain(text) if isHan(ch)]
+            if len(tiles) > 7: errors.append(f'{c} 的例句「{text}」超過 7 個字卡')
+            so.append({'text': plain(text), 'ruby': annotate(text, f'{L["id"]} {c} 例句'), 'pic': pic, 'art': art,
+                       'unlearned': sorted(set(ch for ch in tiles if ch not in learned and ch not in lesson_chars))})
+        e = dict(by[c])
+        e['words'] = [{'w': w, 'ruby': annotate(w, f'{L["id"]} {c} 詞語')} for w in words]
+        e['sentences'] = so
+        e['say'] = f"{c}，{plain(words[0])}的{c}"
+        chars_out.append(e)
+    quizzes = []
+    for gi, (g, qs) in enumerate(zip(src['groups'], src['quizzes'])):
+        learned |= set(g)
+        if len(qs) != 5: errors.append(f"{L['id']} 第 {gi+1} 次測驗不是 5 題")
+        items = []
+        for q, ans, opts, pic, art in qs:
+            if q.count('＿') != 1: errors.append(f'題目要剛好一個空格：{q}')
+            if len(opts) != 4 or len(set(opts)) != 4 or ans not in opts: errors.append(f'選項要 4 個不同字且含答案：{q} {opts}')
+            bad = [o for o in opts if o not in learned]
+            if bad: errors.append(f'{q} 的選項用到還沒學的字：{bad}')
+            full = q.replace('＿', ans)
+            items.append({'sentence': full, 'blank': q.index('＿'), 'answer': ans, 'options': list(opts), 'pic': pic, 'art': art,
+                          'ruby': annotate(full, f'{L["id"]} 測驗')})
+        quizzes.append({'afterChars': list(g), 'items': items})
+    story = {'title': src['story']['title'], 'pages': [{'text': p, 'ruby': annotate(p, f'{L["id"]} 故事書')} for p in src['story']['pages']]}
+    out = {'id': L['id'], 'version': '康軒', 'grade': 1, 'term': '上', 'lesson': L['lesson'], 'title': L['title'].rstrip('?？'),
+           'theme': src['theme'], 'groups': [list(g) for g in src['groups']], 'chars': chars_out, 'quizzes': quizzes, 'story': story}
+    json.dump(out, open(os.path.join(root, f"public/content/{L['id']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # 計畫書
+    zy = lambda r: ' '.join(x['z'] or x['c'] for x in r)
+    md.append(f"# 康軒一上 第{L['lesson']}課〈{out['title']}〉課程計畫\n")
+    md.append(f"- 情境：{src['theme']}")
+    md.append(f"- 生字 {len(lesson_chars)} 個，分 {len(src['groups'])} 段：" + '｜'.join(src['groups']) + '；每段學完一次小測驗（5 題），全部學完做故事書。')
+    md.append(f"- 資料檔：`public/content/{L['id']}.json`（字庫、筆順、詞語、例句、測驗、故事書都在裡面）\n")
+    md.append('## 生字\n')
+    md.append('| 字 | 注音 | 部首 | 筆畫 | 詞語 | 例句（拼字卡） | 破音字 |')
+    md.append('|---|---|---|---|---|---|---|')
+    for e in chars_out:
+        poly = '；'.join(o[0] + '：' + '、'.join(o[1]) for o in e['otherReadings']) or ''
+        sc = str(e['strokeCount']) + ('（筆順資料 %d 筆）' % len(e['hanziWriter']['strokes']) if len(e['hanziWriter']['strokes']) != e['strokeCount'] else '')
+        md.append(f"| {e['char']} | {e['zhuyin']} | {e['radical']} | {sc} | " + '、'.join(w['w'] for w in e['words']) +
+                  ' | ' + '<br>'.join(f"{s['text']} {s['pic']}" for s in e['sentences']) + f' | {poly} |')
+    md.append('\n例句注音：\n')
+    for e in chars_out:
+        for s in e['sentences']:
+            extra = f"（還沒學的字：{''.join(s['unlearned'])}）" if s['unlearned'] else ''
+            md.append(f"- {s['text']}　{zy(s['ruby'])}　插畫：{s['art']}{extra}")
+    for qi, q in enumerate(quizzes):
+        md.append(f"\n## 小測驗 {qi+1}（學完「{''.join(q['afterChars'])}」）\n")
+        md.append('| # | 題目 | 答案 | 選項 | 圖 |')
+        md.append('|---|---|---|---|---|')
+        for k, it in enumerate(q['items']):
+            t = it['sentence'][:it['blank']] + '＿' + it['sentence'][it['blank']+1:]
+            md.append(f"| {k+1} | {t} | {it['answer']} | {' '.join(it['options'])} | {it['pic']} {it['art']} |")
+    md.append(f"\n## 故事書〈{story['title']}〉\n")
+    for k, p in enumerate(story['pages']):
+        md.append(f"{k+1}. {p['text']}　{zy(p['ruby'])}")
+    open(os.path.join(root, f"docs/lessons/{L['id']}.md"), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    learned |= set(lesson_chars)
+# 注音核對清單（去重）
+groups = {}
+for where, sent, ch, z, why in REVIEW:
+    g = groups.setdefault((ch, z, why), [])
+    if sent not in g: g.append(sent)
+rows = [(why, ch, z, '、'.join(v)) for (ch, z, why), v in groups.items()]
+with open(os.path.join(root, 'docs/review-zhuyin.md'), 'w', encoding='utf-8') as f:
+    f.write('# 注音要人工核對的地方\n\n自動標注（kids-chinese 的詞典＋教育部常用讀音）沒把握的字。請老師或家長看一遍，有錯就在 tools/content_src.py 用 字{注音} 改。\n\n| 原因 | 字 | 目前標 | 出現的句子 |\n|---|---|---|---|\n')
+    for r in rows: f.write('| ' + ' | '.join(r) + ' |\n')
+print('核對清單', len(rows), '項')
+if errors:
+    print('\n'.join(errors)); sys.exit(1)
+print('檢查通過')
