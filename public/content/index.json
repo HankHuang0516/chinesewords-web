@@ -107,7 +107,9 @@
        "lesson": 1,
        "title": "看",
        "chars": "要靜天空雲水蟲鳥草先完再去",
-       "ready": false
+       "ready": true,
+       "theme": "靜靜看天空：白雲、水裡的青蛙、草裡的小蟲、天上的小鳥",
+       "file": "content/k1b-01.json"
       },
       {
        "id": "k1b-02",
@@ -115,7 +117,9 @@
        "lesson": 2,
        "title": "花園裡有什麼",
        "chars": "園聽沒正唱著輕快歌出新芽聞身香呢",
-       "ready": false
+       "ready": true,
+       "theme": "花園裡：聽小鳥唱歌、看新芽、聞花香",
+       "file": "content/k1b-02.json"
       },
       {
        "id": "k1b-03",
@@ -123,7 +127,9 @@
        "lesson": 3,
        "title": "媽媽的音樂會",
        "chars": "媽音樂會始來重短陣過後吃菜就桌真",
-       "ready": false
+       "ready": true,
+       "theme": "媽媽的音樂會：在家聽音樂、一起吃菜",
+       "file": "content/k1b-03.json"
       },
       {
        "id": "k1b-04",
@@ -131,7 +137,9 @@
        "lesson": 4,
        "title": "鞋",
        "chars": "鞋回家把脫爸靠見像船港口享受溫暖",
-       "ready": false
+       "ready": true,
+       "theme": "回到家：脫鞋、靠著爸爸、看鞋子像小船",
+       "file": "content/k1b-04.json"
       },
       {
        "id": "k1b-05",

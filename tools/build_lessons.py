@@ -10,11 +10,29 @@ base = json.load(open(os.path.join(root, 'data/k1-lessons.json'), encoding='utf-
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 # 我們自己補的詞（教育部國語辭典讀法），跟網站字典衝突時以這裡為準
-WD.update({'朋友': ['ㄆㄥˊ', '˙ㄧㄡ'], '小個子': ['ㄒㄧㄠˇ', 'ㄍㄜˋ', '˙ㄗ'], '這個': ['ㄓㄜˋ', '˙ㄍㄜ']})
+WD.update({'朋友': ['ㄆㄥˊ', '˙ㄧㄡ'], '小個子': ['ㄒㄧㄠˇ', 'ㄍㄜˋ', '˙ㄗ'], '這個': ['ㄓㄜˋ', '˙ㄍㄜ'],
+           # 一下常用詞（教育部《國語辭典簡編本》讀法）：查不到詞典會退回單字第一讀音，樂/著等會標錯
+           '看著': ['ㄎㄢˋ', '˙ㄓㄜ'], '唱著': ['ㄔㄤˋ', '˙ㄓㄜ'], '靠著': ['ㄎㄠˋ', '˙ㄓㄜ'],
+           '跟著': ['ㄍㄣ', '˙ㄓㄜ'], '變得': ['ㄅㄧㄢˋ', '˙ㄉㄜ'], '跳得': ['ㄊㄧㄠˋ', '˙ㄉㄜ'],
+           '長出': ['ㄓㄤˇ', 'ㄔㄨ'], '快樂': ['ㄎㄨㄞˋ', 'ㄌㄜˋ'], '風箏': ['ㄈㄥ', 'ㄓㄥ'],
+           '時候': ['ㄕˊ', 'ㄏㄡˋ'], '知道': ['ㄓ', 'ㄉㄠˋ'], '怎麼': ['ㄗㄣˇ', '˙ㄇㄜ'],
+           '乾淨': ['ㄍㄢ', 'ㄐㄧㄥˋ'], '清楚': ['ㄑㄧㄥ', 'ㄔㄨˇ'], '休息': ['ㄒㄧㄡ', 'ㄒㄧˊ'],
+           '漂亮': ['ㄆㄧㄠˋ', 'ㄌㄧㄤˋ'], '好玩': ['ㄏㄠˇ', 'ㄨㄢˊ'], '上面': ['ㄕㄤˋ', 'ㄇㄧㄢˋ'],
+           '後面': ['ㄏㄡˋ', 'ㄇㄧㄢˋ'], '外面': ['ㄨㄞˋ', 'ㄇㄧㄢˋ'], '出來': ['ㄔㄨ', 'ㄌㄞˊ'],
+           '喜歡': ['ㄒㄧˇ', 'ㄏㄨㄢ'], '事情': ['ㄕˋ', 'ㄑㄧㄥˊ'], '有趣': ['ㄧㄡˇ', 'ㄑㄩˋ'],
+           '好聽': ['ㄏㄠˇ', 'ㄊㄧㄥ'], '太陽': ['ㄊㄞˋ', 'ㄧㄤˊ'], '音樂會': ['ㄧㄣ', 'ㄩㄝˋ', 'ㄏㄨㄟˋ'],
+           '回家': ['ㄏㄨㄟˊ', 'ㄐㄧㄚ'], '溫暖': ['ㄨㄣ', 'ㄋㄨㄢˇ'], '享受': ['ㄒㄧㄤˇ', 'ㄕㄡˋ'],
+           '港口': ['ㄍㄤˇ', 'ㄎㄡˇ'], '門口': ['ㄇㄣˊ', 'ㄎㄡˇ'], '好像': ['ㄏㄠˇ', 'ㄒㄧㄤˋ'],
+           '開始': ['ㄎㄞ', 'ㄕˇ'], '花園': ['ㄏㄨㄚ', 'ㄩㄢˊ'], '輕快': ['ㄑㄧㄥ', 'ㄎㄨㄞˋ'],
+           '沒有': ['ㄇㄟˊ', 'ㄧㄡˇ'], '正在': ['ㄓㄥˋ', 'ㄗㄞˋ'], '安靜': ['ㄢ', 'ㄐㄧㄥˋ'], '重重': ['ㄓㄨㄥˋ', '˙ㄓㄨㄥ']})
+# 生字讀音覆寫：資料裡的讀音不適合一年級（總指揮 12/14 查核），生字頁/注音以這裡為準
+CHAR_ZHUYIN_OVERRIDE = {'著': '˙ㄓㄜ', '給': 'ㄍㄟˇ', '嗎': '˙ㄇㄚ', '更': 'ㄍㄥˋ'}
+# 這些字的資料詞語不適合小朋友（嗎啡、再嫁、捉拿、可憐蟲等），mainWord/textbookWords 清掉
+CLEAR_WORDS = set(CHAR_ZHUYIN_OVERRIDE) | {'再', '蟲', '拿'}
 WDMAX = max(len(w) for w in WD)
 ZYT = D['ZYT']
 COURSE = {'和': 'ㄏㄢˋ'}
-SAFE = set('一不了的上好大看啊裡分說那從下')   # 這些字的預設讀音在本課程的句子裡都對，不列入核對   # 本課程裡「和」都是連接詞，台灣課本念ㄏㄢˋ
+SAFE = set('一不了的上好大看啊裡分說那從下空兒地聽沒正身呢媽會過重風雨吃家把爸暖')  # 一下新增：這些字在本批句子裡預設讀音都對   # 這些字的預設讀音在本課程的句子裡都對，不列入核對   # 本課程裡「和」都是連接詞，台灣課本念ㄏㄢˋ
 SUFFIX_NO = set('君孔孟老莊男女電原分種瓜棋太王公天母父弟才赤夫')
 isHan = lambda c: '一' <= c <= '鿿'
 REVIEW = []
@@ -94,6 +112,13 @@ for L in base['lessons']:
             so.append({'text': plain(text), 'ruby': annotate(text, f'{L["id"]} {c} 例句'), 'pic': pic, 'art': art,
                        'unlearned': sorted(set(ch for ch in tiles if ch not in learned and ch not in lesson_chars))})
         e = dict(by[c])
+        if c in CHAR_ZHUYIN_OVERRIDE:
+            e['zhuyin'] = CHAR_ZHUYIN_OVERRIDE[c]
+            REVIEW.append((f'{L["id"]} 生字', c, c, e['zhuyin'], '生字讀音覆寫（資料讀音不適合一年級）'))
+        if c in CLEAR_WORDS:
+            e['mainWord'] = None; e['textbookWords'] = []
+        if c == '得':
+            REVIEW.append((f'{L["id"]} 生字', c, c, e['zhuyin'], '生字讀音保留ㄉㄜˊ，請核對'))
         e['words'] = [{'w': w, 'ruby': annotate(w, f'{L["id"]} {c} 詞語')} for w in words]
         e['sentences'] = so
         e['say'] = f"{c}，{plain(words[0])}的{c}"
@@ -161,7 +186,14 @@ groups = {}
 for where, sent, ch, z, why in REVIEW:
     g = groups.setdefault((ch, z, why), [])
     if sent not in g: g.append(sent)
-rows = [(why, ch, z, '、'.join(v)) for (ch, z, why), v in groups.items()]
+rows = []
+merged = {}
+for (ch, z, why), v in groups.items():
+    if why.startswith(('疊字', 'V一V', 'A不A')):   # 同類輕聲問題合併成一項，精簡清單
+        m = merged.setdefault(why, ([], [])); m[0].append(f'{ch}（{z}）'); m[1].extend(x for x in v if x not in m[1])
+    else:
+        rows.append((why, ch, z, '、'.join(v)))
+rows += [(why, '、'.join(c), '見左', '、'.join(v)) for why, (c, v) in merged.items()]
 with open(os.path.join(root, 'docs/review-zhuyin.md'), 'w', encoding='utf-8') as f:
     f.write('# 注音要人工核對的地方\n\n自動標注（kids-chinese 的詞典＋教育部常用讀音）沒把握的字。請老師或家長看一遍，有錯就在 tools/content_src.py 用 字{注音} 改。\n\n| 原因 | 字 | 目前標 | 出現的句子 |\n|---|---|---|---|\n')
     for r in rows: f.write('| ' + ' | '.join(r) + ' |\n')
