@@ -590,3 +590,245 @@
 
 > Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我享受溫暖的家。 Boy with father resting in warm wood family room, shoes set by entrance and Xiaoya tucked nearby.
 
+
+### 局部補修（妹妹的紅雨鞋）
+
+**map-phone**
+
+> Redesign this as very tall 9:19.5 background ONLY. Show the very same rainy porch, window aquarium and plants only partially at outer edges. Center at least 70 percent of the image from top to bottom must be uninterrupted pale cream tiled floor; compose from a raised distant perspective to show lots of pale clean stone. Only the younger sister in tiny raspberry pinafore and red boots with one tiny Xiaoya, with pink hair clips, at the bottom right edge. No other people. No routes, buttons, writing or interface marks.
+
+**map-ipad**
+
+> Redesign this original crayon rainy terrace as 4:3 environmental background only. Remove the family lineup entirely. Use just one tiny pink-pigtail sister with red boots and a tiny green Xiaoya, together high at the far right edge beside a planter. Leave the rest of the image mostly completely empty cream tile in foreground and middle, rain at perimeter, aquarium at left-most edge. No routes, buttons or writing.
+
+**story-02**
+
+> Replace with a 4:3 close up in the same original crayon style and setting, raindrops and small ring ripples falling next to a SINGLE unmistakable pair of glossy child-size red rain boots side by side on the dry step, no other red footwear anywhere. No people or faces; retain rainy porch edge, tiles and soft downpour. The boots are the focus.
+
+**story-03**
+
+> Replace with 4:3 extreme closeup of the very same rain puddle on softly colored warm stone paving. No people or feet. Capture several round luminous pearly drops above the center and circles on the puddle just after one drop hits. Quiet rain folds and flower-pot reflections, crayon paper texture. No objects that read as actual beads, no text, numbers or letters.
+
+## k1b-05〈小種子快長大〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-05.json`。場景：小種子：種下種子、澆水、曬陽光，慢慢長大。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-05/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1b-05/cover.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Square 1:1 square lesson cover with a strong small-size silhouette. Blue-bow girl holds a tiny seed over rich courtyard soil as orange boy holds yellow watering can, Xiaoya nearby but next to them rather than in soil.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-05/map-ipad.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Landscape 4:3 background only. courtyard with wide pale paver area through center and pots along edges, one small sprout at an outer edge, leave uncluttered space for stations. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-05/map-phone.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. courtyard with wide pale paver area through center and pots along edges, one small sprout at an outer edge, leave uncluttered space for stations. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜我種下小小的種子。
+
+[story-01.jpg](k1b-05/story-01.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我種下小小的種子。 Close-up girl placing a single seed in a soil hollow with her fingers, soil and seed distinguishable.
+
+### 故事 2｜種子需要水，我澆水。
+
+[story-02.jpg](k1b-05/story-02.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 種子需要水，我澆水。 Girl waters the same planting spot with a small yellow can, a few droplets visible, no other watering object.
+
+### 故事 3｜陽光好暖，院子裡有花。
+
+[story-03.jpg](k1b-05/story-03.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 陽光好暖，院子裡有花。 Sunlight warms the courtyard, flowers in several pots and an ample warm sunlit patch, child looks on.
+
+### 故事 4｜於是它長大了。
+
+[story-04.jpg](k1b-05/story-04.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 於是它長大了。 Planted seed now a knee-high leafy seedling rooted in the same soil patch, not a character; girl observes delighted.
+
+### 故事 5｜我們是同伴，一起看它長大。
+
+[story-05.jpg](k1b-05/story-05.jpg)
+
+> Set in: small Taiwanese home courtyard, earthen planting bed, simple terracotta containers, garden hose and pale yellow sunshine, broad cream pavers among leaves; no schoolyard building. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我們是同伴，一起看它長大。 Boy and girl companionably crouch beside the now-grown plant, Xiaoya stands apart, happy that they grew it together.
+
+
+## k1b-06〈奶奶的小跟班〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-06.json`。場景：奶奶的小跟班：跟著奶奶、寫卡片送給奶奶。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-06/contact-sheet.jpg)。
+
+人物另以 [家人角色設定](cast.jpg) 參考，按奶奶、媽媽、爸爸、姊姊、男孩、妹妹、弟弟、小芽的角色辨識順序維持造型。
+
+### 課卡封面
+
+[cover.jpg](k1b-06/cover.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Square 1:1 square lesson cover with a strong small-size silhouette. Blue-bow girl follows silver-haired grandmother with plum round glasses, lilac vest and rose skirt, both carrying supplies for a paper card. Xiaoya near shoes.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-06/map-ipad.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Landscape 4:3 background only. a quiet veranda with center clear matching pale paving, grandma and grandchild small at far edge and potted leaves at margins. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-06/map-phone.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. a quiet veranda with center clear matching pale paving, grandma and grandchild small at far edge and potted leaves at margins. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜奶奶來了，我跟著奶奶。
+
+[story-01.jpg](k1b-06/story-01.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 奶奶來了，我跟著奶奶。 Grandmother arrives at house through a welcoming open front door; girl follows one step behind, same grandmother outfit throughout.
+
+### 故事 2｜我是奶奶的小跟班。
+
+[story-02.jpg](k1b-06/story-02.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我是奶奶的小跟班。 Girl takes one eager step right behind grandmother on veranda, mirrored pace, glances up smiling.
+
+### 故事 3｜我寫卡片，卡片給奶奶。
+
+[story-03.jpg](k1b-06/story-03.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我寫卡片，卡片給奶奶。 Show girl finishing a folded card at table, and handing it toward grandma. Pencil in girl's one hand, card design simple single heart only, no writing or mock characters.
+
+### 故事 4｜奶奶您好，我喜歡您。
+
+[story-04.jpg](k1b-06/story-04.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 奶奶您好，我喜歡您。 Girl and grandmother hug gently, card with single plain heart cradled against grandmother's side.
+
+### 故事 5｜奶奶好歡喜，我們都好歡喜。
+
+[story-05.jpg](k1b-06/story-05.jpg)
+
+> Set in: family home and covered veranda, warm taupe paving, plum and rose accents, wooden writing table, few planters, soft afternoon, no visible typography. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 奶奶好歡喜，我們都好歡喜。 Grandmother and girl sit laughing together, card with decorative heart displayed, Xiaoya tucked beside one chair.
+
+
+## k1b-07〈作夢的雲〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-07.json`。場景：作夢的雲：躺在草地上看雲，雲變成棉花糖和天鵝。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-07/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1b-07/cover.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Square 1:1 square lesson cover with a strong small-size silhouette. Girl and boy lie on a low grassy bank watching original wispy white clouds become a swan silhouette and a fluffy cloud. Scene mostly cerulean sky, Xiaoya between them.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-07/map-ipad.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Landscape 4:3 background only. soft powder blue calm clouds along edges creating uncluttered light blue central corridor, tiny kids at base only. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-07/map-phone.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. soft powder blue calm clouds along edges creating uncluttered light blue central corridor, tiny kids at base only. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜我躺在草上，看天上的雲。
+
+[story-01.jpg](k1b-07/story-01.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我躺在草上，看天上的雲。 Blue-bow girl lies securely on her back on soft grass, looking up at cloud shapes, wide sky with soft evening hue.
+
+### 故事 2｜雲像棉花，白白的。
+
+[story-02.jpg](k1b-07/story-02.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 雲像棉花，白白的。 Large white wispy cloud soft as cotton with fibrous crayon edge, girl is tiny in foreground, airy not literal cotton plant.
+
+### 故事 3｜雲變大了，變成棉花糖。
+
+[story-03.jpg](k1b-07/story-03.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 雲變大了，變成棉花糖。 Large white cloud grows into airy cotton-candy puff-on-stick shape formed entirely of cloud, no physical candy in girl's hand.
+
+### 故事 4｜雲又變成天鵝，更漂亮了。
+
+[story-04.jpg](k1b-07/story-04.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 雲又變成天鵝，更漂亮了。 Cloud smoothly forms the recognizable curved neck, head and wings of a swan entirely from white mist with no real bird.
+
+### 故事 5｜天亮了，我作了好夢。
+
+[story-05.jpg](k1b-07/story-05.jpg)
+
+> Set in: sky-first composition, soft deep periwinkle and colored-pencil cloud shapes, early evening changing to peach sunrise; only low grass on daydream scene margins. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 天亮了，我作了好夢。 Girl wakes safely in her home bed with peach dawn in window; fading cloud dream near window, Xiaoya beside pillow.
+
+
+## k1b-08〈妹妹的紅雨鞋〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-08.json`。場景：妹妹的紅雨鞋：下雨天穿雨鞋，看水滴和金魚。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-08/contact-sheet.jpg)。
+
+人物另以 [家人角色設定](cast.jpg) 參考，按奶奶、媽媽、爸爸、姊姊、男孩、妹妹、弟弟、小芽的角色辨識順序維持造型。
+
+### 課卡封面
+
+[cover.jpg](k1b-08/cover.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Square 1:1 square lesson cover with a strong small-size silhouette. Distinct younger sister with two mini pigtails, pink clips and raspberry pinafore under cream top puts on red rain boots with blue-bow older girl watching. Xiaoya peeks in.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-08/map-ipad.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Landscape 4:3 background only. pale dry covered terrace extending up central region, hanging plants and little puddles around edges only, red boot sister at one margin, rain outside. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-08/map-phone.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. pale dry covered terrace extending up central region, hanging plants and little puddles around edges only, red boot sister at one margin, rain outside. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜下雨了，妹妹穿上雨鞋。
+
+[story-01.jpg](k1b-08/story-01.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 下雨了，妹妹穿上雨鞋。 The same little sister in twin mini pigtails kneels under a porch putting on one vivid red rubber boot, other red boot in front, rain beyond.
+
+### 故事 2｜一雙雨鞋，雨滴落下來。
+
+[story-02.jpg](k1b-08/story-02.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 一雙雨鞋，雨滴落下來。 Clear pair of red rain boots on shelter edge with independent droplets landing nearby and making puddle rings, avoid feet or shoe third silhouettes.
+
+### 故事 3｜水滴像珍珠，落在水面。
+
+[story-03.jpg](k1b-08/story-03.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 水滴像珍珠，落在水面。 Macro view of a few pearly white round droplets falling into one shallow rain puddle with delicate concentric ripples; red boots reflected lightly, not loose beads.
+
+### 故事 4｜魚缸裡的金魚游來游去。
+
+[story-04.jpg](k1b-08/story-04.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 魚缸裡的金魚游來游去。 Two clear goldfish swimming inside an indoor glass tank in living room, child with twin pigtails watching. Rain streaks beyond window, Xiaoya outside the tank.
+
+### 故事 5｜妹妹玩遊戲，好快樂。
+
+[story-05.jpg](k1b-08/story-05.jpg)
+
+> Set in: rainy Taiwanese home terrace and a window-side aquarium, periwinkle rain daylight, muted cool green foliage and pops of red on rubber boots, cozy interior in warm paper colors. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 妹妹玩遊戲，好快樂。 Younger sister in red rain boots plays a simple splash game at the safe shallow porch puddle, sibling smiles nearby, warm carefree ending.
+
