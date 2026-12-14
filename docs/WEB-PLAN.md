@@ -1,17 +1,25 @@
-# 網頁版 v1 計畫（康軒一上第 1～6 課）
+# 網頁版 v1 計畫（康軒一年級，可上線版）
 
-2026-12-14。Hank：「把字庫換成 kids-chinese」「拿康軒版 1～6 課都先寫成 plan，用工作總站發給 muse 去做，先寫網頁版。」
+2026-12-14。Hank：
+- 「把字庫換成 kids-chinese」「拿康軒版 1～6 課都先寫成 plan，用工作總站發給 muse 去做，先寫網頁版。」
+- 21:10 補充：「先一年級做完整可上線版 其他年級先鎖住 要部屬到 eclaw 網域」
 
 ## 1. 目標
 
-做一個小朋友（6～7 歲，一年級上學期）自己就能玩的認字網站。康軒一上第 1～6 課共 74 個生字，每課都能從頭玩到尾：
+做一個小朋友（6～7 歲）自己就能玩的認字網站，上線在 https://eclawbot.com/AiHankApps/chinesewords/ 。
+
+範圍是康軒一年級整年，共 19 課、272 字：
+- 一上：國字真簡單＋第 1～6 課
+- 一下：第 1～12 課
+
+二～六年級和南一、翰林先鎖住。每課都能從頭玩到尾：
 
 - 看筆順、照著寫
 - 拼詞、拼句
 - 每段一次小測驗
 - 整課學完解鎖故事書
 
-以 iPad 橫向為主，手機直向也要能玩。之後用 Capacitor 包成 App，所以只做純前端，不要後端、不要登入、不要付費。
+以 iPad 橫向為主，手機直向也要能玩。之後用 Capacitor 包成 App，所以只做純前端，不要後端、不要登入、不要付費、不要追蹤。
 
 核心玩法參考競品《認字識詞》（拆解在 `docs/research/competitor-teardown.md`）。這版要改進它的幾個弱點：
 
@@ -38,7 +46,15 @@
 
 ## 3. 資料（已經做好，不要手改）
 
-- `public/content/index.json`：課程清單。
+- `public/content/index.json`：課程清單。程式完全照它畫，不要寫死課數：
+  ```
+  versions: [{id, name, open}]                 // 康軒 open，南一、翰林 locked
+  grades: [{grade, open, lessonCount, charCount,
+            terms: [{term: "上"|"下", lessons: [{id, lesson, title, chars, ready, theme?, file?}]}]}]
+  ```
+  - `open: false` 的年級和版本：顯示鎖頭和「即將推出」。
+  - `ready: false` 的課：顯示「準備中」，不能點。教材寫好後 ready 會變 true，程式不用改。
+  - 一下的教材由總指揮陸續推到 main。
 - `public/content/k1-0N.json`：一課一檔，由 `tools/build_lessons.py` 產生。
   - 教材原稿在 `tools/content_src.py`。
   - 發現教材錯了：回報，或改 `content_src.py` 再重跑 `python3 -I tools/build_lessons.py .`。不要直接改 JSON。
@@ -66,7 +82,12 @@ story: { title, pages[]: { text, ruby } }
 ## 4. 畫面與流程
 
 ### 4.1 首頁
-- 6 張課程卡：第幾課、課名、生字預覽、星星數。都解鎖，可以跳著玩。
+- 最上面選版本：康軒可選，南一、翰林有鎖頭。
+- 選年級：一年級可選，二～六年級有鎖頭，寫「即將推出」。年級卡顯示 lessonCount 課、charCount 字。
+- 一年級裡分「上學期／下學期」兩排課程卡：第幾課（第 0 課顯示「首課」）、課名、生字預覽、星星數。
+  - ready 的課都解鎖，可以跳著玩。
+  - 沒 ready 的灰色，寫「準備中」。
+- 頁尾放「關於」：資料來源與致謝（kids-chinese、教育部、g0v、Hanzi Writer），以及隱私說明（進度只存在這台裝置、不收集任何資料）。
 - 右上角：設定（齒輪）、家長（長按 2 秒才進得去，這是家長鎖）。
 
 ### 4.2 課程地圖（一課一張）
@@ -162,7 +183,7 @@ e2e/          playwright：見第 7 節
 2. e2e 至少要跑這些：
    - 第 1 課「拍」：筆順播完 → 描寫（用滑鼠沿 medians 畫）→ 拼詞 → 拼句 → 回地圖那一站變黃色。
    - 小測驗：先答錯一次（心少一顆），再答對 5 題，拿到星星。
-   - 6 課的地圖都打得開，每個字的筆順都畫得出來（數 SVG path 數量 = 筆畫數）。
+   - 每一課（ready 的）地圖都打得開，每個字的筆順都畫得出來：畫出的筆數＝`hanziWriter.strokes` 的長度。不是 `strokeCount`，有 4 個字的字典筆畫多一，原因見 `strokeNote`。
    - 手機 390×844：字卡拖得動、沒有東西超出畫面。
 3. 截圖：每種畫面在 iPad 橫向和手機直向各一張，放在 PR 說明。
 4. 自己用瀏覽器實際玩過第 1 課到故事書，寫下哪裡卡、哪裡不順。
@@ -173,8 +194,35 @@ e2e/          playwright：見第 7 節
 |---|---|---|
 | M1 | 專案骨架、資料載入、首頁、地圖、生字頁（筆順＋描寫＋念）、拼詞、拼句、星星與進度 | 分支 `web/m1`，draft PR 到 main |
 | M2 | 小測驗、故事書、家長頁、設定、全部 e2e | 分支 `web/m2`（從 `web/m1` 接著做），draft PR 到 main |
+| M3 | 一年級完整、可上線：見第 10 節 | 分支 `web/m3`，draft PR 到 main |
+| 上線 | 打包放進 EClaw，開 PR：見第 11 節 | EClaw 分支 `aihankapps/chinesewords-v1` |
 
-不要自己合併 main，不要部署。總指揮（Claude）驗收後合併。
+不要自己合併 main（兩個 repo 都是），不要自己部署。總指揮（Claude）驗收後合併；合併 EClaw main 就會上線。
+
+## 10. 可上線的要求（M3）
+
+1. 一年級 19 課全部能玩到故事書。總指揮還沒推上來的課顯示「準備中」，推上來後不用改程式。
+2. 網址前綴：Vite `base: '/AiHankApps/chinesewords/'`，所有檔案都在這個路徑下。用 HashRouter，任何畫面重新整理都不會 404。
+3. 速度：
+   - 首頁 JS＋CSS gzip 後 < 300 KB。
+   - 每課 JSON 進了那一課才下載。
+   - 下載失敗自動重試（1、2、4 秒…），不要出現「請稍後再試」。
+4. 兒童網站：
+   - 不追蹤、不放廣告、不用 cookie、不連第三方（字型、CDN 都不要）。
+   - 外部連結只放在「關於」頁，要家長長按 2 秒才打得開。
+5. 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳。
+6. 實測瀏覽器：iPad Safari（或 WebKit）、Android Chrome、桌機 Chrome。Playwright 的 WebKit 也要跑一輪 e2e。
+7. `<title>`、description、favicon（簡單的「字」圖示即可）。
+
+## 11. 上線到 eclawbot.com（最後一步）
+
+1. 在 HankHuang0516/EClaw 從 origin/main 開分支 `aihankapps/chinesewords-v1`。
+2. 打包：`npm run build`，把 `dist/` 的內容放到 `backend/public/AiHankApps/chinesewords/`（content JSON 也在裡面）。
+3. 照 EClaw repo 的 AGENTS.md／CLAUDE.md 跑本機檢查，開 PR，貼它規定的自我檢查留言。
+   - EClaw 的 CI 如果對這個路徑有 i18n 或 lint 要求（例如要多語、打包後的 JS 不過 lint），先回報總指揮。不要自己關掉檢查。
+4. 不要合併：總指揮驗收後合併，Railway 會自動部署（2～5 分鐘）。
+5. 合併上線後，用正式網址再跑一次 e2e（`BASE_URL=https://eclawbot.com/AiHankApps/chinesewords/`），回報結果。
+6. 在本 repo README 寫清楚之後怎麼重新打包、搬到 EClaw 更新（之後一下的教材陸續加進來要再上線）。
 
 ## 9. 之後（不在這次）
 

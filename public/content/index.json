@@ -1,55 +1,240 @@
 {
- "version": "康軒",
- "grade": 1,
- "term": "上",
- "lessons": [
+ "versions": [
   {
-   "id": "k1-01",
-   "lesson": 1,
-   "title": "拍拍手",
-   "theme": "拍手遊戲：兩個小朋友面對面玩拍手",
-   "chars": "拍手左右你他也上下",
-   "file": "content/k1-01.json"
+   "id": "k",
+   "name": "康軒版",
+   "open": true
   },
   {
-   "id": "k1-02",
-   "lesson": 2,
-   "title": "這是誰的",
-   "theme": "玩具大集合：地上好多玩具，大家問「這是誰的？」",
-   "chars": "這是誰的我分好了啊多個",
-   "file": "content/k1-02.json"
+   "id": "n",
+   "name": "南一版",
+   "open": false
   },
   {
-   "id": "k1-03",
-   "lesson": 3,
-   "title": "秋千",
-   "theme": "公園盪秋千：越盪越高，好像看到山和海",
-   "chars": "秋千和玩陪高山到大海朋友們起",
-   "file": "content/k1-03.json"
+   "id": "h",
+   "name": "翰林版",
+   "open": false
+  }
+ ],
+ "grades": [
+  {
+   "grade": 1,
+   "open": true,
+   "lessonCount": 19,
+   "charCount": 272,
+   "terms": [
+    {
+     "term": "上",
+     "lessons": [
+      {
+       "id": "k1-00",
+       "term": "上",
+       "lesson": 0,
+       "title": "國字真簡單",
+       "chars": "一二三四五六七八九十",
+       "ready": true,
+       "theme": "數一數：數水果、小鳥、手指",
+       "file": "content/k1-00.json"
+      },
+      {
+       "id": "k1-01",
+       "term": "上",
+       "lesson": 1,
+       "title": "拍拍手",
+       "chars": "拍手左右你他也上下",
+       "ready": true,
+       "theme": "拍手遊戲：兩個小朋友面對面玩拍手",
+       "file": "content/k1-01.json"
+      },
+      {
+       "id": "k1-02",
+       "term": "上",
+       "lesson": 2,
+       "title": "這是誰的",
+       "chars": "這是誰的我分好了啊多個",
+       "ready": true,
+       "theme": "玩具大集合：地上好多玩具，大家問「這是誰的？」",
+       "file": "content/k1-02.json"
+      },
+      {
+       "id": "k1-03",
+       "term": "上",
+       "lesson": 3,
+       "title": "秋千",
+       "chars": "秋千和玩陪高山到大海朋友們起",
+       "ready": true,
+       "theme": "公園盪秋千：越盪越高，好像看到山和海",
+       "file": "content/k1-03.json"
+      },
+      {
+       "id": "k1-04",
+       "term": "上",
+       "lesson": 4,
+       "title": "大個子，小個子",
+       "chars": "子小課兩人拉看找隻青蛙開心",
+       "ready": true,
+       "theme": "下課時間：大個子和小個子一起去池塘找青蛙",
+       "file": "content/k1-04.json"
+      },
+      {
+       "id": "k1-05",
+       "term": "上",
+       "lesson": 5,
+       "title": "比一比",
+       "chars": "比門裡外有什麼不同早晚王主又",
+       "ready": true,
+       "theme": "找不同：門裡門外、早上晚上，兩張圖比一比",
+       "file": "content/k1-05.json"
+      },
+      {
+       "id": "k1-06",
+       "term": "上",
+       "lesson": 6,
+       "title": "小路",
+       "chars": "路長白花紅走在向說朵從頭那",
+       "ready": true,
+       "theme": "走小路：路邊開著紅花白花，一路走一路看",
+       "file": "content/k1-06.json"
+      }
+     ]
+    },
+    {
+     "term": "下",
+     "lessons": [
+      {
+       "id": "k1b-01",
+       "term": "下",
+       "lesson": 1,
+       "title": "看",
+       "chars": "要靜天空雲水蟲鳥草先完再去",
+       "ready": false
+      },
+      {
+       "id": "k1b-02",
+       "term": "下",
+       "lesson": 2,
+       "title": "花園裡有什麼",
+       "chars": "園聽沒正唱著輕快歌出新芽聞身香呢",
+       "ready": false
+      },
+      {
+       "id": "k1b-03",
+       "term": "下",
+       "lesson": 3,
+       "title": "媽媽的音樂會",
+       "chars": "媽音樂會始來重短陣過後吃菜就桌真",
+       "ready": false
+      },
+      {
+       "id": "k1b-04",
+       "term": "下",
+       "lesson": 4,
+       "title": "鞋",
+       "chars": "鞋回家把脫爸靠見像船港口享受溫暖",
+       "ready": false
+      },
+      {
+       "id": "k1b-05",
+       "term": "下",
+       "lesson": 5,
+       "title": "小種子快長大",
+       "chars": "種問怎做它才需於澆陽光放院公話伴",
+       "ready": false
+      },
+      {
+       "id": "k1b-06",
+       "term": "下",
+       "lesson": 6,
+       "title": "奶奶的小跟班",
+       "chars": "奶跟班床弟她酒拿卡片給寫喜歡您都",
+       "ready": false
+      },
+      {
+       "id": "k1b-07",
+       "term": "下",
+       "lesson": 7,
+       "title": "作夢的雲",
+       "chars": "作夢躺自己變成棉糖黑鵝得更漂亮",
+       "ready": false
+      },
+      {
+       "id": "k1b-08",
+       "term": "下",
+       "lesson": 8,
+       "title": "妹妹的紅雨鞋",
+       "chars": "妹雨雙穿滴遊戲顆珍珠落面魚缸金游",
+       "ready": false
+      },
+      {
+       "id": "k1b-09",
+       "term": "下",
+       "lesson": 9,
+       "title": "七彩的虹",
+       "chars": "彩虹太國掃除洗淨馬低刷樹葉很認送",
+       "ready": false
+      },
+      {
+       "id": "k1b-10",
+       "term": "下",
+       "lesson": 10,
+       "title": "和你在一起",
+       "chars": "地化趣線風箏升神奇跑跳笑每件事情",
+       "ready": false
+      },
+      {
+       "id": "k1b-11",
+       "term": "下",
+       "lesson": 11,
+       "title": "生日快樂",
+       "chars": "生日今記時知道嗎學收張祝福第次謝",
+       "ready": false
+      },
+      {
+       "id": "k1b-12",
+       "term": "下",
+       "lesson": 12,
+       "title": "小黑",
+       "chars": "想燈前點半清楚停休息兒吧幫加油慢",
+       "ready": false
+      }
+     ]
+    }
+   ]
   },
   {
-   "id": "k1-04",
-   "lesson": 4,
-   "title": "大個子，小個子",
-   "theme": "下課時間：大個子和小個子一起去池塘找青蛙",
-   "chars": "子小課兩人拉看找隻青蛙開心",
-   "file": "content/k1-04.json"
+   "grade": 2,
+   "open": false,
+   "lessonCount": 24,
+   "charCount": 473,
+   "terms": []
   },
   {
-   "id": "k1-05",
-   "lesson": 5,
-   "title": "比一比",
-   "theme": "找不同：門裡門外、早上晚上，兩張圖比一比",
-   "chars": "比門裡外有什麼不同早晚王主又",
-   "file": "content/k1-05.json"
+   "grade": 3,
+   "open": false,
+   "lessonCount": 24,
+   "charCount": 411,
+   "terms": []
   },
   {
-   "id": "k1-06",
-   "lesson": 6,
-   "title": "小路",
-   "theme": "走小路：路邊開著紅花白花，一路走一路看",
-   "chars": "路長白花紅走在向說朵從頭那",
-   "file": "content/k1-06.json"
+   "grade": 4,
+   "open": false,
+   "lessonCount": 24,
+   "charCount": 360,
+   "terms": []
+  },
+  {
+   "grade": 5,
+   "open": false,
+   "lessonCount": 24,
+   "charCount": 442,
+   "terms": []
+  },
+  {
+   "grade": 6,
+   "open": false,
+   "lessonCount": 21,
+   "charCount": 370,
+   "terms": []
   }
  ]
 }
