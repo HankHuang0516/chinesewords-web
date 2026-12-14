@@ -141,7 +141,7 @@ for L in base['lessons']:
     if L['id'] not in C.LESSONS:
         learned |= set(entry['chars']); continue
     src = C.LESSONS[L['id']]
-    entry['theme'] = src['theme']; entry['file'] = f"content/{L['id']}.json"
+    entry['theme'] = src['theme']; entry['icon'] = src.get('icon', '🌱'); entry['file'] = f"content/{L['id']}.json"
     lesson_chars = [c['char'] for c in L['chars']]
     if ''.join(src['groups']) != ''.join(lesson_chars):
         errors.append(f"{L['id']} 分組 {src['groups']} 跟生字順序 {''.join(lesson_chars)} 不同")
