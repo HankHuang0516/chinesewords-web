@@ -3,6 +3,7 @@ import type { Lesson } from '../data/types';
 import { Ruby } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { Hearts } from '../components/Hearts';
+import { Xiaoya } from '../components/Xiaoya';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { say, stopSaying } from '../speech/say';
@@ -29,6 +30,8 @@ export function Quiz({
   const [hearts, setHearts] = useState(5);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
   const [burst, setBurst] = useState(false);
+  // 只換小芽表情；愛心已是 0 時，答錯仍要能顯示安慰。
+  const [xiaoyaComfortItem, setXiaoyaComfortItem] = useState<number | null>(null);
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
   const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
@@ -85,6 +88,7 @@ export function Quiz({
   const handleWrong = (chose: string) => {
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
     setHearts((h) => Math.max(0, h - 1));
+    setXiaoyaComfortItem(itemIdx);
     say('再看一看圖，想一想');
     return true;
   };
@@ -150,7 +154,10 @@ export function Quiz({
           </div>
           {phase === 'correct' ? (
             <div className="quiz-correct" role="status">
-              <p className="quiz-correct-text">🎉 答對了！</p>
+              <p className="quiz-correct-text xiaoya-cue">
+                <Xiaoya expression="correct" />
+                <span>答對了！</span>
+              </p>
               <button
                 type="button"
                 className="big-btn big-btn-primary next-btn"
@@ -161,12 +168,20 @@ export function Quiz({
               </button>
             </div>
           ) : (
-            <p className="build-prompt">看圖，把對的字拖進空格</p>
+            <p className="build-prompt xiaoya-cue">
+              <Xiaoya
+                expression={xiaoyaComfortItem === itemIdx ? 'comfort' : 'encourage'}
+              />
+              <span>看圖，把對的字拖進空格</span>
+            </p>
           )}
         </section>
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
-          <p className="big-message">測驗做完了！</p>
+          <p className="big-message xiaoya-cue">
+            <Xiaoya expression="happy" />
+            <span>測驗做完了！</span>
+          </p>
           <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
             {'⭐'.repeat(stars)}
             <span className="quiz-stars-empty">{'☆'.repeat(3 - stars)}</span>

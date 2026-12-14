@@ -1,0 +1,22 @@
+/* 角色只陪在既有提示旁；不遮住字卡、不接收點擊，也不播放動畫。 */
+.xiaoya-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-inline-size: 100%;
+}
+.xiaoya {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 56px;
+  block-size: 56px;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .xiaoya {
+    inline-size: 42px;
+    block-size: 42px;
+  }
+}
