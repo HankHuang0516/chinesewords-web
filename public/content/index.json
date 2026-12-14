@@ -147,7 +147,9 @@
        "lesson": 5,
        "title": "小種子快長大",
        "chars": "種問怎做它才需於澆陽光放院公話伴",
-       "ready": false
+       "ready": true,
+       "theme": "小種子：種下種子、澆水、曬陽光，慢慢長大",
+       "file": "content/k1b-05.json"
       },
       {
        "id": "k1b-06",
@@ -155,7 +157,9 @@
        "lesson": 6,
        "title": "奶奶的小跟班",
        "chars": "奶跟班床弟她酒拿卡片給寫喜歡您都",
-       "ready": false
+       "ready": true,
+       "theme": "奶奶的小跟班：跟著奶奶、寫卡片送給奶奶",
+       "file": "content/k1b-06.json"
       },
       {
        "id": "k1b-07",
@@ -163,7 +167,9 @@
        "lesson": 7,
        "title": "作夢的雲",
        "chars": "作夢躺自己變成棉糖黑鵝得更漂亮",
-       "ready": false
+       "ready": true,
+       "theme": "作夢的雲：躺在草地上看雲，雲變成棉花糖和天鵝",
+       "file": "content/k1b-07.json"
       },
       {
        "id": "k1b-08",
@@ -171,7 +177,9 @@
        "lesson": 8,
        "title": "妹妹的紅雨鞋",
        "chars": "妹雨雙穿滴遊戲顆珍珠落面魚缸金游",
-       "ready": false
+       "ready": true,
+       "theme": "妹妹的紅雨鞋：下雨天穿雨鞋，看水滴和金魚",
+       "file": "content/k1b-08.json"
       },
       {
        "id": "k1b-09",
