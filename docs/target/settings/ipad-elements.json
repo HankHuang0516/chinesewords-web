@@ -1,0 +1,145 @@
+{
+  "screen": "settings",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.62,
+      "yPct": 0.28,
+      "widthPct": 13.33,
+      "heightPct": 16.39
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 30.21,
+      "yPct": 10.83,
+      "widthPct": 37.71,
+      "heightPct": 16.94
+    },
+    {
+      "id": "e03",
+      "name": "齒輪",
+      "type": "可見元素",
+      "xPct": 62.29,
+      "yPct": 10.28,
+      "widthPct": 13.75,
+      "heightPct": 18.89
+    },
+    {
+      "id": "e04",
+      "name": "設定面板",
+      "type": "可見元素",
+      "xPct": 20.62,
+      "yPct": 23.33,
+      "widthPct": 64.17,
+      "heightPct": 62.22
+    },
+    {
+      "id": "e05",
+      "name": "音量列",
+      "type": "可見元素",
+      "xPct": 24.58,
+      "yPct": 27.22,
+      "widthPct": 55.62,
+      "heightPct": 16.67
+    },
+    {
+      "id": "e06",
+      "name": "音量圖示",
+      "type": "可見元素",
+      "xPct": 27.29,
+      "yPct": 29.17,
+      "widthPct": 16.25,
+      "heightPct": 14.17
+    },
+    {
+      "id": "e07",
+      "name": "音量滑桿",
+      "type": "可見元素",
+      "xPct": 47.92,
+      "yPct": 31.67,
+      "widthPct": 28.33,
+      "heightPct": 9.17
+    },
+    {
+      "id": "e08",
+      "name": "聽力列",
+      "type": "可見元素",
+      "xPct": 25.0,
+      "yPct": 42.78,
+      "widthPct": 55.42,
+      "heightPct": 16.67
+    },
+    {
+      "id": "e09",
+      "name": "耳機圖示",
+      "type": "可見元素",
+      "xPct": 31.04,
+      "yPct": 42.5,
+      "widthPct": 12.92,
+      "heightPct": 16.39
+    },
+    {
+      "id": "e10",
+      "name": "聽力開關",
+      "type": "可見元素",
+      "xPct": 57.29,
+      "yPct": 45.83,
+      "widthPct": 16.88,
+      "heightPct": 10.83
+    },
+    {
+      "id": "e11",
+      "name": "第三列設定",
+      "type": "可見元素",
+      "xPct": 25.42,
+      "yPct": 58.61,
+      "widthPct": 55.0,
+      "heightPct": 15.28
+    },
+    {
+      "id": "e12",
+      "name": "第三列開關",
+      "type": "可見元素",
+      "xPct": 57.5,
+      "yPct": 60.28,
+      "widthPct": 17.29,
+      "heightPct": 11.67
+    },
+    {
+      "id": "e13",
+      "name": "確認按鈕",
+      "type": "可見元素",
+      "xPct": 35.42,
+      "yPct": 73.33,
+      "widthPct": 34.17,
+      "heightPct": 14.44
+    },
+    {
+      "id": "e14",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 0.0,
+      "yPct": 31.39,
+      "widthPct": 30.83,
+      "heightPct": 60.83
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

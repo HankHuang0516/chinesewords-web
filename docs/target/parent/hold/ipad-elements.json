@@ -1,0 +1,82 @@
+{
+  "screen": "parent-gate",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.62,
+      "yPct": 1.11,
+      "widthPct": 12.5,
+      "heightPct": 16.11
+    },
+    {
+      "id": "e02",
+      "name": "長按入口框",
+      "type": "可見元素",
+      "xPct": 21.04,
+      "yPct": 9.17,
+      "widthPct": 57.08,
+      "heightPct": 83.89
+    },
+    {
+      "id": "e03",
+      "name": "家長圖示",
+      "type": "圖示",
+      "xPct": 37.08,
+      "yPct": 12.22,
+      "widthPct": 23.96,
+      "heightPct": 29.17
+    },
+    {
+      "id": "e04",
+      "name": "關閉",
+      "type": "可見元素",
+      "xPct": 66.46,
+      "yPct": 7.78,
+      "widthPct": 10.42,
+      "heightPct": 13.33
+    },
+    {
+      "id": "e05",
+      "name": "長按",
+      "type": "按鈕",
+      "xPct": 30.42,
+      "yPct": 41.11,
+      "widthPct": 37.5,
+      "heightPct": 47.5
+    },
+    {
+      "id": "e06",
+      "name": "長按進度環",
+      "type": "可見元素",
+      "xPct": 31.46,
+      "yPct": 40.28,
+      "widthPct": 37.08,
+      "heightPct": 48.89
+    },
+    {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 2.71,
+      "yPct": 41.94,
+      "widthPct": 21.25,
+      "heightPct": 44.17
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "screen": "complete",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.46,
+      "yPct": 1.39,
+      "widthPct": 11.88,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 28.12,
+      "yPct": 0.0,
+      "widthPct": 44.38,
+      "heightPct": 18.33
+    },
+    {
+      "id": "e03",
+      "name": "星獎盃",
+      "type": "可見元素",
+      "xPct": 40.42,
+      "yPct": 23.61,
+      "widthPct": 19.79,
+      "heightPct": 31.39
+    },
+    {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 15.62,
+      "yPct": 22.78,
+      "widthPct": 27.08,
+      "heightPct": 56.94
+    },
+    {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 56.25,
+      "yPct": 21.11,
+      "widthPct": 26.67,
+      "heightPct": 58.61
+    },
+    {
+      "id": "e06",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 41.04,
+      "yPct": 53.89,
+      "widthPct": 18.75,
+      "heightPct": 25.83
+    },
+    {
+      "id": "e07",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 30.62,
+      "yPct": 79.44,
+      "widthPct": 38.96,
+      "heightPct": 17.78
+    },
+    {
+      "id": "e08",
+      "name": "回首頁",
+      "type": "按鈕",
+      "xPct": 71.04,
+      "yPct": 78.33,
+      "widthPct": 13.96,
+      "heightPct": 18.33
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "screen": "parent",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 23.12,
+      "yPct": 5.0,
+      "widthPct": 38.33,
+      "heightPct": 19.72
+    },
+    {
+      "id": "e02",
+      "name": "家長圖示 1",
+      "type": "圖示",
+      "xPct": 0.0,
+      "yPct": 31.11,
+      "widthPct": 22.5,
+      "heightPct": 50.56
+    },
+    {
+      "id": "e03",
+      "name": "家長圖示 2",
+      "type": "圖示",
+      "xPct": 77.71,
+      "yPct": 43.89,
+      "widthPct": 22.29,
+      "heightPct": 50.56
+    },
+    {
+      "id": "e04",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 1.46,
+      "yPct": 65.0,
+      "widthPct": 22.5,
+      "heightPct": 32.5
+    },
+    {
+      "id": "e05",
+      "name": "進度卡",
+      "type": "可見元素",
+      "xPct": 19.17,
+      "yPct": 25.83,
+      "widthPct": 61.25,
+      "heightPct": 25.56
+    },
+    {
+      "id": "e06",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 40.62,
+      "yPct": 37.78,
+      "widthPct": 33.96,
+      "heightPct": 9.17
+    },
+    {
+      "id": "e07",
+      "name": "教材選擇卡",
+      "type": "可見元素",
+      "xPct": 18.75,
+      "yPct": 50.83,
+      "widthPct": 61.67,
+      "heightPct": 25.28
+    },
+    {
+      "id": "e08",
+      "name": "教材入口 1",
+      "type": "可見元素",
+      "xPct": 21.04,
+      "yPct": 52.78,
+      "widthPct": 18.12,
+      "heightPct": 20.28
+    },
+    {
+      "id": "e09",
+      "name": "教材入口 2",
+      "type": "可見元素",
+      "xPct": 40.21,
+      "yPct": 54.17,
+      "widthPct": 12.5,
+      "heightPct": 17.5
+    },
+    {
+      "id": "e10",
+      "name": "教材入口 3",
+      "type": "可見元素",
+      "xPct": 52.5,
+      "yPct": 54.17,
+      "widthPct": 12.71,
+      "heightPct": 17.78
+    },
+    {
+      "id": "e11",
+      "name": "教材入口 4",
+      "type": "可見元素",
+      "xPct": 65.21,
+      "yPct": 53.89,
+      "widthPct": 12.5,
+      "heightPct": 18.06
+    },
+    {
+      "id": "e12",
+      "name": "設定按鈕",
+      "type": "可見元素",
+      "xPct": 21.25,
+      "yPct": 74.44,
+      "widthPct": 18.33,
+      "heightPct": 21.94
+    },
+    {
+      "id": "e13",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 41.46,
+      "yPct": 76.39,
+      "widthPct": 11.04,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e14",
+      "name": "播放",
+      "type": "按鈕",
+      "xPct": 52.5,
+      "yPct": 76.39,
+      "widthPct": 12.5,
+      "heightPct": 15.28
+    },
+    {
+      "id": "e15",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 65.83,
+      "yPct": 76.39,
+      "widthPct": 11.67,
+      "heightPct": 15.56
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

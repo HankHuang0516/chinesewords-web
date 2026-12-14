@@ -1,0 +1,163 @@
+{
+  "screen": "k1b-02",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.25,
+      "yPct": 0.83,
+      "widthPct": 11.25,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 23.33,
+      "yPct": 0.56,
+      "widthPct": 50.83,
+      "heightPct": 17.22
+    },
+    {
+      "id": "e03",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 77.29,
+      "yPct": 0.56,
+      "widthPct": 22.08,
+      "heightPct": 8.89
+    },
+    {
+      "id": "e04",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 77.71,
+      "yPct": 9.72,
+      "widthPct": 21.67,
+      "heightPct": 8.06
+    },
+    {
+      "id": "e05",
+      "name": "完成站 1",
+      "type": "站點",
+      "xPct": 13.54,
+      "yPct": 37.78,
+      "widthPct": 9.17,
+      "heightPct": 10.56
+    },
+    {
+      "id": "e06",
+      "name": "完成站 2",
+      "type": "站點",
+      "xPct": 23.33,
+      "yPct": 39.44,
+      "widthPct": 9.79,
+      "heightPct": 11.39
+    },
+    {
+      "id": "e07",
+      "name": "完成站 3",
+      "type": "站點",
+      "xPct": 32.92,
+      "yPct": 42.78,
+      "widthPct": 10.0,
+      "heightPct": 11.94
+    },
+    {
+      "id": "e08",
+      "name": "當前站",
+      "type": "站點",
+      "xPct": 42.92,
+      "yPct": 47.5,
+      "widthPct": 10.83,
+      "heightPct": 13.06
+    },
+    {
+      "id": "e09",
+      "name": "鎖定站 1",
+      "type": "站點",
+      "xPct": 53.12,
+      "yPct": 53.89,
+      "widthPct": 10.83,
+      "heightPct": 12.78
+    },
+    {
+      "id": "e10",
+      "name": "鎖定站 2",
+      "type": "站點",
+      "xPct": 64.17,
+      "yPct": 58.06,
+      "widthPct": 11.25,
+      "heightPct": 13.33
+    },
+    {
+      "id": "e11",
+      "name": "鎖定站 3",
+      "type": "站點",
+      "xPct": 75.83,
+      "yPct": 63.06,
+      "widthPct": 11.46,
+      "heightPct": 13.06
+    },
+    {
+      "id": "e12",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 0.62,
+      "yPct": 64.72,
+      "widthPct": 20.0,
+      "heightPct": 30.28
+    },
+    {
+      "id": "e13",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 82.5,
+      "yPct": 75.0,
+      "widthPct": 17.08,
+      "heightPct": 21.67
+    },
+    {
+      "id": "e14",
+      "name": "芽圖示",
+      "type": "可見元素",
+      "xPct": 23.12,
+      "yPct": 72.5,
+      "widthPct": 10.62,
+      "heightPct": 11.67
+    },
+    {
+      "id": "e15",
+      "name": "水滴圖示",
+      "type": "可見元素",
+      "xPct": 19.38,
+      "yPct": 79.17,
+      "widthPct": 9.38,
+      "heightPct": 12.22
+    },
+    {
+      "id": "e16",
+      "name": "泥土圖示",
+      "type": "可見元素",
+      "xPct": 28.33,
+      "yPct": 79.17,
+      "widthPct": 10.21,
+      "heightPct": 12.78
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

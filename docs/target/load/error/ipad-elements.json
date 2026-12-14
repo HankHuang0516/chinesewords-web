@@ -1,0 +1,73 @@
+{
+  "screen": "load-error",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.0,
+      "yPct": 0.0,
+      "widthPct": 16.46,
+      "heightPct": 21.11
+    },
+    {
+      "id": "e02",
+      "name": "警告圖示",
+      "type": "可見元素",
+      "xPct": 44.17,
+      "yPct": 9.17,
+      "widthPct": 17.92,
+      "heightPct": 19.72
+    },
+    {
+      "id": "e03",
+      "name": "提示框",
+      "type": "文字框",
+      "xPct": 30.0,
+      "yPct": 19.44,
+      "widthPct": 47.71,
+      "heightPct": 64.44
+    },
+    {
+      "id": "e04",
+      "name": "重讀",
+      "type": "按鈕",
+      "xPct": 46.46,
+      "yPct": 58.61,
+      "widthPct": 15.21,
+      "heightPct": 20.0
+    },
+    {
+      "id": "e05",
+      "name": "回首頁",
+      "type": "按鈕",
+      "xPct": 78.12,
+      "yPct": 55.28,
+      "widthPct": 18.12,
+      "heightPct": 22.5
+    },
+    {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 0.21,
+      "yPct": 22.78,
+      "widthPct": 34.38,
+      "heightPct": 73.89
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

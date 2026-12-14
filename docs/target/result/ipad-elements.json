@@ -1,0 +1,91 @@
+{
+  "screen": "result",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 24.58,
+      "yPct": 2.5,
+      "widthPct": 50.62,
+      "heightPct": 16.94
+    },
+    {
+      "id": "e02",
+      "name": "獎勵星 1",
+      "type": "可見元素",
+      "xPct": 30.83,
+      "yPct": 25.0,
+      "widthPct": 15.42,
+      "heightPct": 21.94
+    },
+    {
+      "id": "e03",
+      "name": "獎勵星 2",
+      "type": "可見元素",
+      "xPct": 45.42,
+      "yPct": 24.17,
+      "widthPct": 17.08,
+      "heightPct": 23.06
+    },
+    {
+      "id": "e04",
+      "name": "獎勵星 3",
+      "type": "可見元素",
+      "xPct": 62.5,
+      "yPct": 26.11,
+      "widthPct": 15.0,
+      "heightPct": 22.22
+    },
+    {
+      "id": "e05",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 31.25,
+      "yPct": 54.72,
+      "widthPct": 45.0,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e06",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 3.12,
+      "yPct": 31.67,
+      "widthPct": 28.12,
+      "heightPct": 41.39
+    },
+    {
+      "id": "e07",
+      "name": "返回地圖",
+      "type": "按鈕",
+      "xPct": 26.88,
+      "yPct": 70.56,
+      "widthPct": 21.25,
+      "heightPct": 26.11
+    },
+    {
+      "id": "e08",
+      "name": "重新播放",
+      "type": "按鈕",
+      "xPct": 52.08,
+      "yPct": 70.28,
+      "widthPct": 20.83,
+      "heightPct": 26.39
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

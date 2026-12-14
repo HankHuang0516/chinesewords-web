@@ -1,0 +1,118 @@
+{
+  "screen": "k1-03",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.04,
+      "yPct": 0.83,
+      "widthPct": 11.04,
+      "heightPct": 13.89
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 20.21,
+      "yPct": 0.0,
+      "widthPct": 37.92,
+      "heightPct": 19.17
+    },
+    {
+      "id": "e03",
+      "name": "愛心列",
+      "type": "圖示組",
+      "xPct": 62.71,
+      "yPct": 1.67,
+      "widthPct": 18.33,
+      "heightPct": 11.67
+    },
+    {
+      "id": "e04",
+      "name": "星星列",
+      "type": "圖示組",
+      "xPct": 81.67,
+      "yPct": 1.67,
+      "widthPct": 17.71,
+      "heightPct": 11.67
+    },
+    {
+      "id": "e05",
+      "name": "完成站 1",
+      "type": "站點",
+      "xPct": 27.92,
+      "yPct": 72.78,
+      "widthPct": 18.75,
+      "heightPct": 16.67
+    },
+    {
+      "id": "e06",
+      "name": "當前站",
+      "type": "站點",
+      "xPct": 50.42,
+      "yPct": 54.72,
+      "widthPct": 16.25,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e07",
+      "name": "鎖定站 1",
+      "type": "站點",
+      "xPct": 67.71,
+      "yPct": 45.0,
+      "widthPct": 13.12,
+      "heightPct": 11.11
+    },
+    {
+      "id": "e08",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 0.83,
+      "yPct": 71.67,
+      "widthPct": 21.46,
+      "heightPct": 28.33
+    },
+    {
+      "id": "e09",
+      "name": "前往下一步",
+      "type": "可見元素",
+      "xPct": 74.79,
+      "yPct": 78.06,
+      "widthPct": 25.0,
+      "heightPct": 18.89
+    },
+    {
+      "id": "e10",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 0.83,
+      "yPct": 29.72,
+      "widthPct": 21.04,
+      "heightPct": 44.17
+    },
+    {
+      "id": "e11",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 17.29,
+      "yPct": 31.39,
+      "widthPct": 19.79,
+      "heightPct": 41.94
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

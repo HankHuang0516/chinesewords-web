@@ -1,0 +1,178 @@
+{
+  "target": "characters.jpg",
+  "viewportPx": {
+    "width": 1440,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "name": "橘衣男孩",
+      "pose": "正面",
+      "xPct": 0.0,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "橘衣男孩",
+      "pose": "側面",
+      "xPct": 14.29,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "橘衣男孩",
+      "pose": "開心",
+      "xPct": 28.57,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "橘衣男孩",
+      "pose": "鼓勵",
+      "xPct": 42.86,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "橘衣男孩",
+      "pose": "答對",
+      "xPct": 57.14,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "橘衣男孩",
+      "pose": "答錯安慰",
+      "xPct": 71.43,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "橘衣男孩",
+      "pose": "休息",
+      "xPct": 85.71,
+      "yPct": 0.0,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "正面",
+      "xPct": 0.0,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "側面",
+      "xPct": 14.29,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "開心",
+      "xPct": 28.57,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "鼓勵",
+      "xPct": 42.86,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "答對",
+      "xPct": 57.14,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "答錯安慰",
+      "xPct": 71.43,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "藍蝴蝶結女孩",
+      "pose": "休息",
+      "xPct": 85.71,
+      "yPct": 33.33,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "正面",
+      "xPct": 0.0,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "側面",
+      "xPct": 14.29,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "開心",
+      "xPct": 28.57,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "鼓勵",
+      "xPct": 42.86,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "答對",
+      "xPct": 57.14,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "答錯安慰",
+      "xPct": 71.43,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    },
+    {
+      "name": "小芽",
+      "pose": "休息",
+      "xPct": 85.71,
+      "yPct": 66.67,
+      "widthPct": 14.28,
+      "heightPct": 33.33
+    }
+  ],
+  "note": "角色設定依 3×7 格排列，座標為格位；角色沒有介面。"
+}

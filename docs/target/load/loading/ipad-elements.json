@@ -1,0 +1,64 @@
+{
+  "screen": "loading",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 0.83,
+      "yPct": 1.11,
+      "widthPct": 13.54,
+      "heightPct": 16.94
+    },
+    {
+      "id": "e02",
+      "name": "讀取轉圈",
+      "type": "圖示",
+      "xPct": 22.71,
+      "yPct": 0.0,
+      "widthPct": 54.38,
+      "heightPct": 73.61
+    },
+    {
+      "id": "e03",
+      "name": "小芽",
+      "type": "角色",
+      "xPct": 36.25,
+      "yPct": 9.44,
+      "widthPct": 27.29,
+      "heightPct": 27.22
+    },
+    {
+      "id": "e04",
+      "name": "提示框",
+      "type": "文字框",
+      "xPct": 28.54,
+      "yPct": 33.06,
+      "widthPct": 42.71,
+      "heightPct": 26.39
+    },
+    {
+      "id": "e05",
+      "name": "進度點列",
+      "type": "圖示組",
+      "xPct": 23.33,
+      "yPct": 71.67,
+      "widthPct": 53.12,
+      "heightPct": 13.33
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "screen": "locked-version",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.04,
+      "yPct": 0.28,
+      "widthPct": 14.17,
+      "heightPct": 16.94
+    },
+    {
+      "id": "e02",
+      "name": "版本分頁 1",
+      "type": "分頁",
+      "xPct": 23.96,
+      "yPct": 6.11,
+      "widthPct": 19.79,
+      "heightPct": 25.28
+    },
+    {
+      "id": "e03",
+      "name": "版本分頁 2",
+      "type": "分頁",
+      "xPct": 41.88,
+      "yPct": 6.11,
+      "widthPct": 19.58,
+      "heightPct": 25.0
+    },
+    {
+      "id": "e04",
+      "name": "版本分頁 3",
+      "type": "分頁",
+      "xPct": 59.79,
+      "yPct": 5.83,
+      "widthPct": 20.83,
+      "heightPct": 25.28
+    },
+    {
+      "id": "e05",
+      "name": "鎖定面板",
+      "type": "可見元素",
+      "xPct": 26.88,
+      "yPct": 35.56,
+      "widthPct": 45.62,
+      "heightPct": 54.72
+    },
+    {
+      "id": "e06",
+      "name": "課本鎖頭",
+      "type": "可見元素",
+      "xPct": 37.08,
+      "yPct": 41.94,
+      "widthPct": 23.96,
+      "heightPct": 24.44
+    },
+    {
+      "id": "e07",
+      "name": "說明框",
+      "type": "文字框",
+      "xPct": 30.21,
+      "yPct": 65.0,
+      "widthPct": 38.54,
+      "heightPct": 11.39
+    },
+    {
+      "id": "e08",
+      "name": "返回選擇",
+      "type": "可見元素",
+      "xPct": 37.29,
+      "yPct": 76.39,
+      "widthPct": 23.33,
+      "heightPct": 11.94
+    },
+    {
+      "id": "e09",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 72.5,
+      "yPct": 64.44,
+      "widthPct": 27.5,
+      "heightPct": 35.56
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}

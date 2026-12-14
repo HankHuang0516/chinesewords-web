@@ -1,0 +1,109 @@
+{
+  "screen": "about",
+  "device": "ipad",
+  "viewportPx": {
+    "width": 1024,
+    "height": 768
+  },
+  "target": "ipad.jpg",
+  "background": "ipad-background.jpg",
+  "coordinateSystem": "左上角 (0,0)；x/w 以畫面寬為分母，y/h 以畫面高為分母；以目標圖可見外框估量，包含被畫面切齊的元素。",
+  "elements": [
+    {
+      "id": "e01",
+      "name": "返回",
+      "type": "按鈕",
+      "xPct": 1.67,
+      "yPct": 0.0,
+      "widthPct": 12.29,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e02",
+      "name": "標題框",
+      "type": "文字框",
+      "xPct": 29.79,
+      "yPct": 0.83,
+      "widthPct": 39.79,
+      "heightPct": 15.28
+    },
+    {
+      "id": "e03",
+      "name": "故事按鈕",
+      "type": "可見元素",
+      "xPct": 75.62,
+      "yPct": 0.0,
+      "widthPct": 11.46,
+      "heightPct": 15.0
+    },
+    {
+      "id": "e04",
+      "name": "說明按鈕",
+      "type": "可見元素",
+      "xPct": 87.29,
+      "yPct": 0.0,
+      "widthPct": 11.67,
+      "heightPct": 15.28
+    },
+    {
+      "id": "e05",
+      "name": "說明框",
+      "type": "文字框",
+      "xPct": 19.38,
+      "yPct": 29.17,
+      "widthPct": 59.17,
+      "heightPct": 51.94
+    },
+    {
+      "id": "e06",
+      "name": "彩虹章",
+      "type": "可見元素",
+      "xPct": 38.12,
+      "yPct": 22.5,
+      "widthPct": 22.71,
+      "heightPct": 15.83
+    },
+    {
+      "id": "e07",
+      "name": "確認按鈕",
+      "type": "可見元素",
+      "xPct": 36.67,
+      "yPct": 63.61,
+      "widthPct": 24.17,
+      "heightPct": 10.83
+    },
+    {
+      "id": "e08",
+      "name": "藍蝴蝶女孩",
+      "type": "角色",
+      "xPct": 68.75,
+      "yPct": 38.06,
+      "widthPct": 26.04,
+      "heightPct": 57.22
+    },
+    {
+      "id": "e09",
+      "name": "橘衣男孩",
+      "type": "角色",
+      "xPct": 6.25,
+      "yPct": 66.39,
+      "widthPct": 23.33,
+      "heightPct": 31.39
+    },
+    {
+      "id": "e10",
+      "name": "旁聽女孩",
+      "type": "可見元素",
+      "xPct": 24.38,
+      "yPct": 71.94,
+      "widthPct": 18.75,
+      "heightPct": 26.39
+    }
+  ],
+  "acceptance": {
+    "positionToleranceWidthPct": 5,
+    "minimumMatchingElementsPct": 90,
+    "ssimThreshold": null,
+    "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  }
+}
