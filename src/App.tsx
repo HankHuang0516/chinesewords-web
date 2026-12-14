@@ -1,0 +1,300 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Lesson, LessonIndex } from './data/types';
+import { loadIndex, loadLesson } from './data/load';
+import {
+  addSeconds,
+  emptyProgress,
+  loadProgress,
+  markLearned,
+  markStoryRead,
+  recordQuiz,
+  recordWriting,
+  saveProgress,
+  type Progress,
+} from './progress/progress';
+import {
+  SettingsContext,
+  loadSettings,
+  saveSettings,
+  setCurrentSettings,
+  type Settings as SettingsType,
+} from './settings/settings';
+import { Home } from './screens/Home';
+import { LessonMap } from './screens/LessonMap';
+import { CharFlow, type FlowStep } from './screens/CharFlow';
+import { Quiz } from './screens/Quiz';
+import { Storybook } from './screens/Storybook';
+import { Parent } from './screens/Parent';
+import { Settings } from './screens/Settings';
+import { About } from './screens/About';
+import { say } from './speech/say';
+
+type Route =
+  | { name: 'home' }
+  | { name: 'settings' }
+  | { name: 'about' }
+  | { name: 'parent' }
+  | { name: 'map'; lessonId: string }
+  | { name: 'char'; lessonId: string; char: string; step: FlowStep }
+  | { name: 'quiz'; lessonId: string; quizIndex: number }
+  | { name: 'story'; lessonId: string };
+
+function parseHash(): Route {
+  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  if (parts[0] === 'settings') return { name: 'settings' };
+  if (parts[0] === 'about') return { name: 'about' };
+  if (parts[0] === 'parent') return { name: 'parent' };
+  if (parts[0] === 'lesson' && parts[1]) {
+    if (parts[2] === 'char' && parts[3]) {
+      const step = (['stroke', 'word', 'sentence'] as const).includes(parts[4] as FlowStep)
+        ? (parts[4] as FlowStep)
+        : 'stroke';
+      return { name: 'char', lessonId: parts[1], char: parts[3], step };
+    }
+    if (parts[2] === 'quiz') {
+      const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
+      return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
+    }
+    if (parts[2] === 'story') return { name: 'story', lessonId: parts[1] };
+    return { name: 'map', lessonId: parts[1] };
+  }
+  return { name: 'home' };
+}
+
+function go(route: Route) {
+  if (route.name === 'home') location.hash = '#/';
+  else if (route.name === 'settings') location.hash = '#/settings';
+  else if (route.name === 'about') location.hash = '#/about';
+  else if (route.name === 'parent') location.hash = '#/parent';
+  else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
+  else if (route.name === 'quiz')
+    location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  else if (route.name === 'story') location.hash = `#/lesson/${route.lessonId}/story`;
+  else
+    location.hash = `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
+}
+
+export default function App() {
+  const [route, setRoute] = useState<Route>(parseHash);
+  const [index, setIndex] = useState<LessonIndex | null>(null);
+  const [lessons, setLessons] = useState<Record<string, Lesson>>({});
+  const [progress, setProgress] = useState<Progress>(loadProgress);
+  const [settings, setSettings] = useState<SettingsType>(() => {
+    const s = loadSettings();
+    setCurrentSettings(s);
+    return s;
+  });
+  const [error, setError] = useState('');
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+
+  useEffect(() => {
+    const onHash = () => {
+      setError('');
+      setRoute(parseHash());
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    loadIndex().then(setIndex).catch((e) => { console.error(e); setError('load-failed'); });
+  }, []);
+
+  const lessonId = 'lessonId' in route ? route.lessonId : null;
+  useEffect(() => {
+    if (lessonId && !lessons[lessonId]) {
+      loadLesson(lessonId)
+        .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
+        .catch((e) => { console.error(e); setError('load-failed'); });
+    }
+  }, [lessonId, lessons]);
+
+  const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
+    setProgress((prev) => {
+      const next = fn(prev);
+      saveProgress(next);
+      return next;
+    });
+  }, []);
+
+  // 總學習時間：分頁在前景才計時，每 10 秒存一次
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        updateProgress((p) => addSeconds(p, 10));
+      }
+    }, 10_000);
+    return () => clearInterval(t);
+  }, [updateProgress]);
+
+  const updateSettings = useCallback((s: SettingsType) => {
+    setSettings(s);
+    setCurrentSettings(s);
+    saveSettings(s);
+  }, []);
+
+  let body: React.ReactNode;
+  if (error) {
+    body = (
+      <main className="screen center-screen">
+        <p className="big-message">🌱 這一課還沒準備好</p>
+        <p>先回首頁選別的課玩吧！</p>
+        <div className="sentence-actions">
+          <button
+            type="button"
+            className="big-btn big-btn-primary"
+            data-testid="btn-error-home"
+            onClick={() => {
+              setError('');
+              go({ name: 'home' });
+            }}
+          >
+            🏠 回首頁
+          </button>
+          <button type="button" className="big-btn" onClick={() => location.reload()}>
+            再試一次
+          </button>
+        </div>
+      </main>
+    );
+  } else if (!index) {
+    body = (
+      <main className="screen center-screen">
+        <p className="big-message">🌈 載入中…</p>
+        <button
+          type="button"
+          className="big-btn big-btn-primary"
+          data-testid="btn-loading-home"
+          onClick={() => go({ name: 'home' })}
+        >
+          🏠 回首頁
+        </button>
+      </main>
+    );
+  } else if (route.name === 'home') {
+    body = (
+      <Home
+        index={index}
+        progress={progress}
+        onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
+        onOpenSettings={() => go({ name: 'settings' })}
+        onOpenParent={() => go({ name: 'parent' })}
+        onOpenAbout={() => go({ name: 'about' })}
+      />
+    );
+  } else if (route.name === 'settings') {
+    body = (
+      <Settings
+        settings={settings}
+        onChange={updateSettings}
+        onBack={() => go({ name: 'home' })}
+      />
+    );
+  } else if (route.name === 'about') {
+    body = <About onBack={() => go({ name: 'home' })} />;
+  } else if (route.name === 'parent') {
+    body = (
+      <Parent
+        index={index}
+        progress={progress}
+        onBack={() => go({ name: 'home' })}
+        onClearProgress={() => updateProgress(() => emptyProgress())}
+      />
+    );
+  } else {
+    const lesson = lessons[route.lessonId];
+    if (!lesson) {
+      body = (
+        <main className="screen center-screen">
+          <p className="big-message">🌈 載入中…</p>
+          <button
+            type="button"
+            className="big-btn big-btn-primary"
+            data-testid="btn-loading-home"
+            onClick={() => go({ name: 'home' })}
+          >
+            🏠 回首頁
+          </button>
+        </main>
+      );
+    } else if (route.name === 'map') {
+      body = (
+        <LessonMap
+          lesson={lesson}
+          progress={progress}
+          onBack={() => go({ name: 'home' })}
+          onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
+          onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
+          onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
+        />
+      );
+    } else if (route.name === 'quiz') {
+      body = (
+        <Quiz
+          key={`${lesson.id}-quiz-${route.quizIndex}`}
+          lesson={lesson}
+          quizIndex={route.quizIndex}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onFinish={(result) =>
+            updateProgress((p) =>
+              recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
+            )
+          }
+        />
+      );
+    } else if (route.name === 'story') {
+      body = (
+        <Storybook
+          lesson={lesson}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
+        />
+      );
+    } else {
+      const data = lesson.chars.find((c) => c.char === route.char);
+      body = !data ? (
+        <main className="screen center-screen">
+          <p className="big-message">找不到這個字</p>
+          <button
+            type="button"
+            className="big-btn"
+            onClick={() => go({ name: 'map', lessonId: lesson.id })}
+          >
+            回地圖
+          </button>
+        </main>
+      ) : (
+        <CharFlow
+          key={`${lesson.id}-${data.char}-${route.step}`}
+          lesson={lesson}
+          data={data}
+          step={route.step}
+          onStepChange={(step) => go({ name: 'char', lessonId: lesson.id, char: data.char, step })}
+          onBack={() => {
+            // 返回鍵回上一步：拼句→拼詞→筆順→地圖（WEB-PLAN 第 5 節）
+            if (route.step === 'sentence' && data.words.length > 0)
+              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
+            else if (route.step !== 'stroke')
+              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
+            else go({ name: 'map', lessonId: lesson.id });
+          }}
+          onWritingDone={(mistakes) =>
+            updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
+          }
+          onFinish={() => {
+            updateProgress((p) => markLearned(p, lesson.id, data.char));
+            say(`「${data.char}」學完了！`);
+            go({ name: 'map', lessonId: lesson.id });
+          }}
+        />
+      );
+    }
+  }
+
+  return (
+    <SettingsContext.Provider value={settings}>
+      <div className={settings.hand === 'left' ? 'hand-left' : 'hand-right'}>{body}</div>
+    </SettingsContext.Provider>
+  );
+}

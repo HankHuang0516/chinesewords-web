@@ -15,3 +15,17 @@ python3 -I tools/build_lessons.py .
 ```
 
 教材原稿在 `tools/content_src.py`（詞語、例句、測驗、故事書）。字庫（生字、注音、部首、筆畫、筆順）在 `data/k1-lessons.json`，由 `tools/extract_k1.py` 從 kids-chinese 抽出。
+
+## 開發（M1）
+
+```
+npm ci
+npm run dev      # 本機開發
+npm run build    # 型別檢查 + 打包
+npm run test     # Vitest 單元測試
+npm run e2e      # Playwright e2e（iPad 1024×768 + 手機 390×844，先 npx playwright install chromium）
+```
+
+- 首頁完全照 `public/content/index.json` 畫：版本/年級鎖定、一下 `ready:false` 顯示「準備中」，教材推上來不用改程式。
+- 畫面用 hash 路由（`#/lesson/k1-01/char/拍/stroke`），之後 M3 上線不用改伺服器設定。
+- 截圖：`npm run build && npm run preview` 後跑 `node scripts/screenshots.mjs`，存 `docs/pr-assets/m1/`。

@@ -1,0 +1,226 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { RubyChar } from '../data/types';
+import { Ruby } from './Ruby';
+import { say } from '../speech/say';
+
+export interface Tile {
+  id: string;
+  item: RubyChar;
+  rotate: number;
+}
+
+/** 穩定的洗牌：同一題每次進來順序一樣，e2e 也好寫。 */
+export function seededShuffle<T>(arr: T[], seedText: string): T[] {
+  let seed = 0;
+  for (const ch of seedText) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) >>> 0;
+    return seed / 0xffffffff;
+  };
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function hitSlot(
+  x: number,
+  y: number,
+  rects: ({ left: number; top: number; right: number; bottom: number } | null)[],
+  pad = 14,
+): number {
+  for (let i = 0; i < rects.length; i++) {
+    const r = rects[i];
+    if (r && x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+interface DragState {
+  tileId: string;
+  x: number;
+  y: number;
+  startX: number;
+  startY: number;
+}
+
+export function TileBoard({
+  slots,
+  tiles,
+  ghost = false,
+  onComplete,
+  onWrong,
+  hintAfter = 2,
+  slotSize = 84,
+  beforeSlots,
+  afterSlots,
+  middle,
+}: {
+  slots: RubyChar[];
+  tiles: Tile[];
+  ghost?: boolean;
+  onComplete: () => void;
+  /** 放錯時通知外面（測驗碎心、記錯題用）；回傳 true 表示外面已處理念話 */
+  onWrong?: (tileChar: string, slotIndex: number) => boolean | void;
+  /** 同一格錯幾次後正確字卡發光；測驗傳 Infinity 不給提示 */
+  hintAfter?: number;
+  slotSize?: number;
+  /** 格子列前後要一起排的內容（測驗的句子前後段） */
+  beforeSlots?: ReactNode;
+  afterSlots?: ReactNode;
+  /** 格子列與字卡區之間（測驗的圖） */
+  middle?: ReactNode;
+}) {
+  const [placed, setPlaced] = useState<(string | null)[]>(() => slots.map(() => null));
+  const [drag, setDrag] = useState<DragState | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [shakeId, setShakeId] = useState<string | null>(null);
+  const [mistakes, setMistakes] = useState<number[]>(() => slots.map(() => 0));
+  const [done, setDone] = useState(false);
+  const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const dragRef = useRef<DragState | null>(null);
+  dragRef.current = drag;
+
+  const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
+  const usedIds = new Set(placed.filter(Boolean) as string[]);
+  const hintChars = new Set(
+    slots.filter((_s, i) => mistakes[i] >= hintAfter && !placed[i]).map((s) => s.c),
+  );
+
+  const tryPlace = useCallback(
+    (tileId: string, slotIndex: number) => {
+      if (done || slotIndex < 0 || placed[slotIndex]) return;
+      const tile = tileById.get(tileId);
+      if (!tile) return;
+      if (tile.item.c === slots[slotIndex].c) {
+        const next = [...placed];
+        next[slotIndex] = tileId;
+        setPlaced(next);
+        setSelected(null);
+        if (next.every(Boolean)) {
+          setDone(true);
+          setTimeout(onComplete, 400);
+        }
+      } else {
+        setShakeId(tileId);
+        setTimeout(() => setShakeId(null), 450);
+        setMistakes((m) => m.map((v, i) => (i === slotIndex ? v + 1 : v)));
+        if (!onWrong?.(tile.item.c, slotIndex)) say('再試一次');
+      }
+    },
+    [done, placed, slots, tileById, onComplete, onWrong],
+  );
+
+  useEffect(() => {
+    if (!drag) return;
+    const move = (e: PointerEvent) => {
+      setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY } : d));
+    };
+    const up = (e: PointerEvent) => {
+      const d = dragRef.current;
+      setDrag(null);
+      if (!d) return;
+      const dist = Math.hypot(e.clientX - d.startX, e.clientY - d.startY);
+      if (dist < 8) {
+        // 輕點：選起來，再點格子放
+        setSelected((s) => (s === d.tileId ? null : d.tileId));
+        return;
+      }
+      const rects = slotRefs.current.map((el) => el?.getBoundingClientRect() ?? null);
+      tryPlace(d.tileId, hitSlot(e.clientX, e.clientY, rects));
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+  }, [drag !== null, tryPlace]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const dragTile = drag ? tileById.get(drag.tileId) : null;
+
+  return (
+    <div className="tile-board">
+      <div className="slots" role="group" aria-label="格子">
+        {beforeSlots}
+        {slots.map((s, i) => {
+          const placedTile = placed[i] ? tileById.get(placed[i]!) : null;
+          return (
+            <div
+              key={i}
+              ref={(el) => {
+                slotRefs.current[i] = el;
+              }}
+              className={`slot${placedTile ? ' slot-filled' : ''}`}
+              data-testid="slot"
+              data-index={i}
+              data-expected={s.c}
+              data-filled={placedTile ? 'true' : 'false'}
+              style={{ width: slotSize, height: slotSize }}
+              onPointerDown={() => {
+                if (selected) tryPlace(selected, i);
+              }}
+            >
+              {placedTile ? (
+                <Ruby item={placedTile.item} size={slotSize * 0.62} />
+              ) : ghost ? (
+                <span className="slot-ghost">
+                  <Ruby item={s} size={slotSize * 0.62} showZhuyin={false} />
+                </span>
+              ) : null}
+            </div>
+          );
+        })}
+        {afterSlots}
+      </div>
+      {middle}
+      <div className="tray" role="group" aria-label="字卡">
+        {tiles.map((t) =>
+          usedIds.has(t.id) ? (
+            // 拿走的卡留空位，其他卡位置不動
+            <span key={t.id} className="tile tile-placeholder" aria-hidden />
+          ) : (
+            <button
+              key={t.id}
+              type="button"
+              className={`tile${shakeId === t.id ? ' tile-shake' : ''}${
+                hintChars.has(t.item.c) ? ' tile-hint' : ''
+              }${selected === t.id ? ' tile-selected' : ''}${
+                drag?.tileId === t.id ? ' tile-dragging-source' : ''
+              }`}
+              data-testid="tile"
+              data-char={t.item.c}
+              style={{ transform: `rotate(${t.rotate}deg)` }}
+              aria-label={`字卡 ${t.item.c}`}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                setDrag({
+                  tileId: t.id,
+                  x: e.clientX,
+                  y: e.clientY,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                });
+              }}
+            >
+              <Ruby item={t.item} size={44} />
+            </button>
+          ),
+        )}
+      </div>
+      {drag && dragTile && (
+        <div
+          className="tile tile-floating"
+          style={{ left: drag.x, top: drag.y }}
+          aria-hidden
+        >
+          <Ruby item={dragTile.item} size={44} />
+        </div>
+      )}
+    </div>
+  );
+}
