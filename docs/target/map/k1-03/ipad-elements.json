@@ -13,100 +13,64 @@
       "id": "e01",
       "name": "返回",
       "type": "按鈕",
-      "xPct": 1.04,
-      "yPct": 0.83,
-      "widthPct": 11.04,
-      "heightPct": 13.89
+      "xPct": 0.83,
+      "yPct": 0.28,
+      "widthPct": 12.92,
+      "heightPct": 17.5
     },
     {
       "id": "e02",
       "name": "標題框",
       "type": "文字框",
-      "xPct": 20.21,
-      "yPct": 0.0,
+      "xPct": 28.96,
+      "yPct": 0.28,
       "widthPct": 37.92,
-      "heightPct": 19.17
+      "heightPct": 16.67
     },
     {
       "id": "e03",
       "name": "愛心列",
       "type": "圖示組",
-      "xPct": 62.71,
-      "yPct": 1.67,
-      "widthPct": 18.33,
-      "heightPct": 11.67
+      "xPct": 67.92,
+      "yPct": 0.28,
+      "widthPct": 28.96,
+      "heightPct": 8.89
     },
     {
       "id": "e04",
       "name": "星星列",
       "type": "圖示組",
-      "xPct": 81.67,
-      "yPct": 1.67,
-      "widthPct": 17.71,
-      "heightPct": 11.67
+      "xPct": 68.54,
+      "yPct": 8.89,
+      "widthPct": 28.54,
+      "heightPct": 7.5
     },
     {
-      "id": "e05",
-      "name": "完成站 1",
-      "type": "站點",
-      "xPct": 27.92,
-      "yPct": 72.78,
-      "widthPct": 18.75,
-      "heightPct": 16.67
-    },
-    {
-      "id": "e06",
-      "name": "當前站",
-      "type": "站點",
-      "xPct": 50.42,
-      "yPct": 54.72,
-      "widthPct": 16.25,
-      "heightPct": 15.0
-    },
-    {
-      "id": "e07",
-      "name": "鎖定站 1",
-      "type": "站點",
-      "xPct": 67.71,
-      "yPct": 45.0,
-      "widthPct": 13.12,
-      "heightPct": 11.11
-    },
-    {
-      "id": "e08",
+      "id": "e12",
       "name": "小芽",
       "type": "角色",
       "xPct": 0.83,
-      "yPct": 71.67,
-      "widthPct": 21.46,
-      "heightPct": 28.33
+      "yPct": 58.06,
+      "widthPct": 29.58,
+      "heightPct": 40.83
     },
     {
-      "id": "e09",
+      "id": "e13",
       "name": "前往下一步",
       "type": "可見元素",
-      "xPct": 74.79,
-      "yPct": 78.06,
-      "widthPct": 25.0,
-      "heightPct": 18.89
+      "xPct": 77.71,
+      "yPct": 74.72,
+      "widthPct": 21.67,
+      "heightPct": 24.17
     },
     {
-      "id": "e10",
-      "name": "橘衣男孩",
-      "type": "角色",
-      "xPct": 0.83,
-      "yPct": 29.72,
-      "widthPct": 21.04,
-      "heightPct": 44.17
-    },
-    {
-      "id": "e11",
-      "name": "藍蝴蝶女孩",
-      "type": "角色",
-      "xPct": 17.29,
-      "yPct": 31.39,
-      "widthPct": 19.79,
-      "heightPct": 41.94
+      "id": "route-template",
+      "name": "路線樣板",
+      "type": "路線",
+      "xPct": 11.08,
+      "yPct": 50.84,
+      "widthPct": 74.96,
+      "heightPct": 29.99
     }
   ],
   "acceptance": {
@@ -114,5 +78,41 @@
     "minimumMatchingElementsPct": 90,
     "ssimThreshold": null,
     "targetText": "白框留給真正教材；檢查框的外觀、字型風格、位置，不比文字內容。"
+  },
+  "routeTemplate": {
+    "elementName": "路線樣板",
+    "start": {
+      "xPct": 11.08,
+      "yPct": 50.84
+    },
+    "end": {
+      "xPct": 24.96,
+      "yPct": 80.83
+    },
+    "shape": "上方左到右，右側平滑折回下一排，向左收尾。以背景路徑做位置參照。",
+    "controlGuidePct": [
+      {
+        "xPct": 45,
+        "yPct": 51.53
+      },
+      {
+        "xPct": 86.04,
+        "yPct": 61.18
+      },
+      {
+        "xPct": 57,
+        "yPct": 70.83
+      }
+    ],
+    "stationSizePct": {
+      "widthPct": 14.17,
+      "heightPct": 18.89
+    },
+    "distribution": "依該課實際生字資料與既有流程計算站數，沿曲線按弧長分布；起終點不等同固定索引。中間點是路線控制參考，不是站點座標。",
+    "visualStates": [
+      "金黃＋勾：已完成",
+      "亮藍＋播放：目前可進行",
+      "灰色＋鎖頭：未解鎖"
+    ]
   }
 }
