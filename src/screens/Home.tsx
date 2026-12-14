@@ -95,7 +95,7 @@ export function Home({
           aria-label={`${label} ${l.title}，準備中`}
         >
           <span className="lesson-emoji" aria-hidden>
-            🌱
+            {l.icon ?? '🌱'}
           </span>
           <span className="lesson-no">{label}</span>
           <span className="lesson-title">{l.title}</span>
@@ -116,7 +116,7 @@ export function Home({
         onClick={() => onOpenLesson(l.id)}
       >
         <span className="lesson-emoji" aria-hidden>
-          {LESSON_EMOJI[i % LESSON_EMOJI.length]}
+          {l.icon ?? LESSON_EMOJI[i % LESSON_EMOJI.length]}
         </span>
         <span className="lesson-no">{label}</span>
         <span className="lesson-title">{l.title}</span>

@@ -64,6 +64,8 @@ export interface LessonIndexEntry {
   chars: string;
   ready: boolean;
   theme?: string;
+  /** 課卡圖示（emoji），由教材來源 content_src/build_lessons 產生；Dot 配圖也讀此欄位 */
+  icon?: string;
   file?: string;
 }
 

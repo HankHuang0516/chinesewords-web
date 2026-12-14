@@ -26,14 +26,16 @@ async function fillSlots(page: Page, expected: string[]) {
   }
 }
 
-test('首頁：版本與年級鎖定、一下準備中', async ({ page }, testInfo) => {
+test('首頁：版本與年級鎖定、準備中課數照 index', async ({ page }, testInfo) => {
   test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   await page.goto('./#/');
   await expect(page.locator('[data-testid="version-chip"][data-open="true"]')).toHaveCount(1);
   await expect(page.locator('[data-testid="version-chip"][data-open="false"]')).toHaveCount(2);
   await expect(page.locator('[data-testid="grade-card"][data-open="false"]')).toHaveCount(5);
   await expect(page.getByText('即將推出').first()).toBeVisible();
-  await expect(page.locator('[data-testid="lesson-card"][data-ready="false"]')).toHaveCount(12);
+  await expect(page.locator('[data-testid="lesson-card"][data-ready="false"]')).toHaveCount(
+    19 - ready.length,
+  );
   await expect(page.locator('[data-testid="lesson-card"][data-ready="true"]')).toHaveCount(
     ready.length,
   );

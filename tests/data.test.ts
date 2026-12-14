@@ -28,6 +28,18 @@ describe('課程清單 index.json', () => {
     }
     expect(ready.length).toBeGreaterThanOrEqual(7);
   });
+
+  it('ready 的課都有 icon 圖示，同一學期不重複', () => {
+    for (const g of index.grades.filter((g) => g.open)) {
+      for (const t of g.terms) {
+        const icons = t.lessons.filter((l) => l.ready).map((l) => l.icon);
+        for (const [i, icon] of icons.entries()) {
+          expect(icon, t.lessons.filter((l) => l.ready)[i].id).toBeTruthy();
+        }
+        expect(new Set(icons).size, `${t.term}學期 icon 不重複`).toBe(icons.length);
+      }
+    }
+  });
 });
 
 describe('教材資料（ready 的課）', () => {

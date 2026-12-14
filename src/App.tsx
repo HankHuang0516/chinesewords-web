@@ -162,6 +162,14 @@ export default function App() {
     body = (
       <main className="screen center-screen">
         <p className="big-message">🌈 載入中…</p>
+        <button
+          type="button"
+          className="big-btn big-btn-primary"
+          data-testid="btn-loading-home"
+          onClick={() => go({ name: 'home' })}
+        >
+          🏠 回首頁
+        </button>
       </main>
     );
   } else if (route.name === 'home') {
@@ -200,6 +208,14 @@ export default function App() {
       body = (
         <main className="screen center-screen">
           <p className="big-message">🌈 載入中…</p>
+          <button
+            type="button"
+            className="big-btn big-btn-primary"
+            data-testid="btn-loading-home"
+            onClick={() => go({ name: 'home' })}
+          >
+            🏠 回首頁
+          </button>
         </main>
       );
     } else if (route.name === 'map') {

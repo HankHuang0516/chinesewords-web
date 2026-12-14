@@ -144,7 +144,7 @@ describe('設定', () => {
   });
 });
 
-import { fetchJsonWithRetry } from '../src/data/load';
+import { fetchJsonWithRetry, HttpError } from '../src/data/load';
 
 describe('fetchJsonWithRetry（M3 下載失敗自動重試）', () => {
   it('失敗兩次後成功，等待照 1、2 秒級距（測試用縮小值）', async () => {
@@ -166,6 +166,18 @@ describe('fetchJsonWithRetry（M3 下載失敗自動重試）', () => {
     expect(out.hello).toBe('world');
     expect(calls).toBe(3);
     expect(sleeps).toEqual([1000, 2000]);
+  });
+
+  it('404（課不存在）不重試，直接丟 HttpError', async () => {
+    let calls = 0;
+    const fakeFetch = (async () => {
+      calls += 1;
+      return { ok: false, status: 404, json: async () => ({}) };
+    }) as unknown as typeof fetch;
+    await expect(
+      fetchJsonWithRetry('content/k9-99.json', [1, 1], fakeFetch, async () => {}),
+    ).rejects.toBeInstanceOf(HttpError);
+    expect(calls).toBe(1);
   });
 });
 

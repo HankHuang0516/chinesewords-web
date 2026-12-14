@@ -6,6 +6,12 @@ const cache = new Map<string, Promise<unknown>>();
 // 畫面只顯示載入中，不出現「請稍後再試」（WEB-PLAN 第 10 節）。
 export const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000];
 
+export class HttpError extends Error {
+  constructor(public status: number, url: string) {
+    super(`載入失敗 ${url} HTTP ${status}`);
+  }
+}
+
 export async function fetchJsonWithRetry<T>(
   url: string,
   delays: number[] = RETRY_DELAYS_MS,
@@ -16,9 +22,12 @@ export async function fetchJsonWithRetry<T>(
   for (;;) {
     try {
       const r = await doFetch(url);
-      if (!r.ok) throw new Error(`載入失敗 ${url} HTTP ${r.status}`);
+      if (!r.ok) throw new HttpError(r.status, url);
       return (await r.json()) as T;
     } catch (e) {
+      // 404＝課不存在，不要一直重試，直接讓畫面顯示「還沒準備好」；
+      // 網路錯誤/5xx 才一直重試，恢復後自動進得去。
+      if (e instanceof HttpError && e.status === 404) throw e;
       const delay = delays[Math.min(attempt, delays.length - 1)];
       attempt += 1;
       await sleep(delay);
@@ -32,6 +41,8 @@ function fetchJson<T>(url: string): Promise<T> {
   if (!p) {
     p = fetchJsonWithRetry<T>(url);
     cache.set(url, p);
+    // 失敗（404）不要留在 cache，下次進來重新試
+    p.catch(() => cache.delete(url));
   }
   return p;
 }

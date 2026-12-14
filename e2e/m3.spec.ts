@@ -143,3 +143,61 @@ test('家長頁只展開有進度的課，其餘收合可點開', async ({ page 
   await expect(collapsed).toHaveAttribute('data-expanded', 'true');
   await expect(collapsed.locator('table')).toHaveCount(1);
 });
+
+test('課不存在（404）：顯示還沒準備好＋回首頁，不一直重試', async ({ page }, testInfo) => {
+  test.skip(
+    !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
+    '只在 iPad（Chromium/WebKit）跑',
+  );
+  let calls = 0;
+  await page.route('**/content/k9-99.json', async (route) => {
+    calls += 1;
+    await route.fulfill({ status: 404, body: 'not found' });
+  });
+  await page.goto('./#/lesson/k9-99');
+  await expect(page.getByText('這一課還沒準備好')).toBeVisible({ timeout: 10_000 });
+  const home = page.locator('[data-testid="btn-error-home"]');
+  await expect(home).toBeVisible();
+  const box = await home.boundingBox();
+  expect(box && box.height).toBeGreaterThanOrEqual(56);
+  await page.waitForTimeout(2500);
+  expect(calls).toBe(1);
+  await home.click();
+  await expect(page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]')).toBeVisible();
+});
+
+test('斷網進課：載入畫面有回首頁，恢復網路後自動進得去', async ({ page }, testInfo) => {
+  test.skip(
+    !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
+    '只在 iPad（Chromium/WebKit）跑',
+  );
+  let offline = true;
+  await page.route('**/content/k1b-09.json', async (route) => {
+    if (offline) await route.abort('internetdisconnected');
+    else await route.continue();
+  });
+  await page.goto('./#/lesson/k1b-09');
+  await expect(page.getByText('載入中')).toBeVisible();
+  const home = page.locator('[data-testid="btn-loading-home"]');
+  await expect(home).toBeVisible();
+  const box = await home.boundingBox();
+  expect(box && box.height).toBeGreaterThanOrEqual(56);
+  await expect(page.getByText('請稍後再試')).toHaveCount(0);
+  offline = false;
+  await expect(page.locator('[data-testid="station"]').first()).toBeVisible({ timeout: 30_000 });
+});
+
+test('首頁課卡圖示照 index.json icon 欄位，一下不重複', async ({ page }, testInfo) => {
+  test.skip(
+    !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
+    '只在 iPad（Chromium/WebKit）跑',
+  );
+  await page.goto('./#/');
+  const card = (id: string) => page.locator(`[data-testid="lesson-card"][data-lesson="${id}"]`);
+  await expect(card('k1b-01')).toContainText('👀');
+  await expect(card('k1b-02')).toContainText('🌷');
+  await expect(card('k1b-03')).toContainText('🎵');
+  await expect(card('k1b-05')).toContainText('🌱');
+  await expect(card('k1b-08')).toContainText('☔');
+  await expect(card('k1-01')).toContainText('👏');
+});
