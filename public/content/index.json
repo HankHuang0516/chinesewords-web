@@ -187,7 +187,9 @@
        "lesson": 9,
        "title": "七彩的虹",
        "chars": "彩虹太國掃除洗淨馬低刷樹葉很認送",
-       "ready": false
+       "ready": true,
+       "theme": "七彩的虹：雨後天上有彩虹，我們掃地洗手，樹葉乾淨",
+       "file": "content/k1b-09.json"
       },
       {
        "id": "k1b-10",
@@ -195,7 +197,9 @@
        "lesson": 10,
        "title": "和你在一起",
        "chars": "地化趣線風箏升神奇跑跳笑每件事情",
-       "ready": false
+       "ready": true,
+       "theme": "和你在一起：草地上放風箏，一起跑跳笑",
+       "file": "content/k1b-10.json"
       },
       {
        "id": "k1b-11",
@@ -203,7 +207,9 @@
        "lesson": 11,
        "title": "生日快樂",
        "chars": "生日今記時知道嗎學收張祝福第次謝",
-       "ready": false
+       "ready": true,
+       "theme": "生日快樂：今天是生日，收到卡片和祝福",
+       "file": "content/k1b-11.json"
       },
       {
        "id": "k1b-12",
@@ -211,7 +217,9 @@
        "lesson": 12,
        "title": "小黑",
        "chars": "想燈前點半清楚停休息兒吧幫加油慢",
-       "ready": false
+       "ready": true,
+       "theme": "小黑：天黑了點燈，休息一下，慢慢走回家",
+       "file": "content/k1b-12.json"
       }
      ]
     }
