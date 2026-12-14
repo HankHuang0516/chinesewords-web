@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { chromium, webkit } from '@playwright/test';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -13,7 +13,8 @@ const start = '2026-12-14T00:00:00Z';
 const progress = { version: 1, chars: { 'k1-01': Object.fromEntries(lesson.groups[0].map(c => [
   c, { learnedAt: start, lastPracticedAt: start, writeCount: 0, mistakes: 0 },
 ])) }, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
-const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {});
+const engine = process.env.SCREENSHOT_ENGINE === 'webkit' ? webkit : chromium;
+const browser = await engine.launch(engine === chromium && process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {});
 try {
   for (const [label, width, height] of [['ipad', 1024, 768], ['mobile', 390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: label === 'mobile' });
@@ -31,13 +32,37 @@ try {
       if (scenario === 'after') {
         await pic.waitFor({ state: 'visible' });
         await pic.evaluate(img => img.decode());
-        const outside = await pic.evaluate(img => {
-          const r = img.getBoundingClientRect();
-          return r.left < 0 || r.right > window.innerWidth || r.top < 0 || r.bottom > window.innerHeight;
+        const geometry = await pic.evaluate(img => {
+          const bounds = img.getBoundingClientRect();
+          const cue = img.parentElement.getBoundingClientRect();
+          const text = img.nextElementSibling.getBoundingClientRect();
+          const gap = Math.max(text.left - bounds.right, text.top - bounds.bottom);
+          const inset = Math.min(text.left - cue.left, cue.right - text.right,
+            text.top - cue.top, cue.bottom - text.bottom);
+          const tiles = [...document.querySelectorAll('[data-testid="tile"]')].map(el => el.getBoundingClientRect());
+          const overlaps = tiles.some(r => r.left < cue.right && r.right > cue.left && r.top < cue.bottom && r.bottom > cue.top);
+          return {
+            width: bounds.width, height: bounds.height, gap, inset, overlaps,
+            overflow: document.documentElement.scrollWidth > window.innerWidth ||
+              cue.left < 0 || cue.right > window.innerWidth || cue.top < 0 || cue.bottom > window.innerHeight,
+          };
         });
-        if (outside) throw new Error(`小芽超出畫面：${label}/${name}`);
+        const expected = label === 'ipad' ? 96 : 72;
+        if (geometry.width !== expected || geometry.height !== expected || geometry.gap < 5.99 ||
+            geometry.inset < 5.99 || geometry.overlaps || geometry.overflow) {
+          throw new Error(`小芽版面不符：${label}/${name} ${JSON.stringify(geometry)}`);
+        }
+        console.log(`${engine.name()} ${label}/${name} ${JSON.stringify(geometry)}`);
+        if (process.env.XIAOYA_ALL_STATES === '1') {
+          await page.screenshot({ path: resolve(output, `${label}-${name}.jpg`), type: 'jpeg', quality: 92, animations: 'disabled' });
+        }
       } else if (await pic.count()) throw new Error('修改前畫面不該有小芽');
     };
+    if (process.env.XIAOYA_ALL_STATES === '1') {
+      const demo = page.getByTestId('quiz-demo');
+      await demo.waitFor({ state: 'attached' });
+      await demo.waitFor({ state: 'detached' });
+    }
     await check('encourage');
     const drag = async (char) => {
       const tile = page.locator(`[data-testid=tile][data-char="${char}"]`).first();

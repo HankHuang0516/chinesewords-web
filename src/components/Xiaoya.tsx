@@ -10,8 +10,8 @@ export function Xiaoya({ expression }: { expression: XiaoyaExpression }) {
       className="xiaoya"
       data-xiaoya={expression}
       src={`${import.meta.env.BASE_URL}art/common/xiaoya-${expression}.webp`}
-      width="56"
-      height="56"
+      width="96"
+      height="96"
       alt=""
       aria-hidden="true"
       decoding="async"

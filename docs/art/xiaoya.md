@@ -51,3 +51,13 @@
 - 5 張透明 WebP：10,376 至 15,456 B，皆小於 30,000 B；5 張首幀均 1024×1024，檢查每張外圈 15% 的每個像素都是 `#FF00FF`。
 - 最終版另重跑兩種引擎的小測驗及手機四張字卡：3 項通過。手動檢查 iPad 直向 768×1024；愛心用完後下一題答錯也會顯示安慰，不改剩餘愛心或評分。
 - 概念圖、站點、教材、課卡圖示、載入器和動畫未改；CapCut 動畫尚未開始。
+
+## 物件 1 驗收補修：放大小芽
+
+只調整角色顯示尺寸與提示留白：iPad 96×96 px、手機 72×72 px；保持 390 px 作答提示與小芽同一排。五張 WebP／CapCut 首幀、教材、評分、載入與課卡均未修改。
+
+- [iPad 1024×768 四個狀態](../pr-assets/art/01/ipad-states.jpg)
+- [手機 390×844 四個狀態](../pr-assets/art/01/mobile-states.jpg)
+- 原尺寸單張各四張，檔名為 `ipad-{encourage,comfort,correct,happy}.jpg` 與 `mobile-{encourage,comfort,correct,happy}.jpg`。
+
+`XIAOYA_ALL_STATES=1` 開啟截四個畫面；`SCREENSHOT_ENGINE=webkit` 可用 WebKit 複核。Chromium 和 WebKit 在兩種尺寸的四個狀態共通過 16 次量測：文字到提示框邊界及文字到小芽均至少 6 px，沒有字卡重疊或超出畫面。兩引擎均實際答錯、改答正確並做完五題，四顆心結算兩顆星，無對外請求。建置成功；單元維持 28 過、1 個基準已知 icon 失敗。

@@ -5,18 +5,20 @@
   justify-content: center;
   gap: 6px;
   max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: 6px;
 }
 .xiaoya {
   display: block;
   flex: 0 0 auto;
-  inline-size: 56px;
-  block-size: 56px;
+  inline-size: 96px;
+  block-size: 96px;
   object-fit: contain;
   pointer-events: none;
 }
 @media (max-width: 600px) {
   .xiaoya {
-    inline-size: 42px;
-    block-size: 42px;
+    inline-size: 72px;
+    block-size: 72px;
   }
 }
