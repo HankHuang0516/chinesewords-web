@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
-import { say } from '../speech/say';
+import { hasTaiwanVoice, say } from '../speech/say';
 
 const LESSON_EMOJI = ['🔢', '👏', '🧸', '🌳', '🐸', '🔍', '🌸'];
 const LESSON_COLORS = ['#fff3bf', '#ffe3ec', '#fff3bf', '#d3f9d8', '#d0ebff', '#e5dbff', '#ffe8cc'];
@@ -13,18 +13,49 @@ export function Home({
   onOpenLesson,
   onOpenSettings,
   onOpenParent,
+  onOpenAbout,
 }: {
   index: LessonIndex;
   progress: Progress;
   onOpenLesson: (id: string) => void;
   onOpenSettings: () => void;
   onOpenParent: () => void;
+  onOpenAbout: () => void;
 }) {
   const [toast, setToast] = useState('');
-  const [showAbout, setShowAbout] = useState(false);
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
+  const [showVoiceNote, setShowVoiceNote] = useState(false);
+
+  // 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳（WEB-PLAN 第 10 節）
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = localStorage.getItem('chinesewords-voice-note-seen') === '1';
+    } catch {
+      seen = false;
+    }
+    if (seen) return;
+    const check = () => {
+      if (!hasTaiwanVoice()) setShowVoiceNote(true);
+    };
+    const t = setTimeout(check, 800);
+    window.speechSynthesis?.addEventListener?.('voiceschanged', check);
+    return () => {
+      clearTimeout(t);
+      window.speechSynthesis?.removeEventListener?.('voiceschanged', check);
+    };
+  }, []);
+
+  const dismissVoiceNote = () => {
+    setShowVoiceNote(false);
+    try {
+      localStorage.setItem('chinesewords-voice-note-seen', '1');
+    } catch {
+      // 存不進去就這次關掉
+    }
+  };
 
   // 家長鎖：長按 2 秒才進家長頁，短按只提示
   const startHold = () => {
@@ -133,7 +164,20 @@ export function Home({
         </div>
       </header>
 
-      <div className="version-row" role="group" aria-label="選版本">
+            {showVoiceNote && (
+        <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
+          <p>🔊 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
+          <p>
+            iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android
+            可在系統文字轉語音設定安裝中文（台灣）語音。
+          </p>
+          <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
+            知道了
+          </button>
+        </div>
+      )}
+
+<div className="version-row" role="group" aria-label="選版本">
         {index.versions.map((v) => (
           <button
             key={v.id}
@@ -193,17 +237,9 @@ export function Home({
         )}
 
       <footer className="home-footer">
-        <button type="button" className="chip-btn" onClick={() => setShowAbout((s) => !s)}>
+        <button type="button" className="chip-btn" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>
-        {showAbout && (
-          <div className="about-box">
-            <p>
-              資料來源與致謝：kids-chinese、教育部、g0v、Hanzi Writer。生字與注音照康軒一年級教材整理，例句自己寫。
-            </p>
-            <p>隱私：進度只存在這台裝置，不收集任何資料，沒有廣告、沒有追蹤。</p>
-          </div>
-        )}
       </footer>
       {toast && (
         <div className="toast" role="status">

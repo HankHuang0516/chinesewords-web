@@ -26,11 +26,13 @@ import { Quiz } from './screens/Quiz';
 import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
+import { About } from './screens/About';
 import { say } from './speech/say';
 
 type Route =
   | { name: 'home' }
   | { name: 'settings' }
+  | { name: 'about' }
   | { name: 'parent' }
   | { name: 'map'; lessonId: string }
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
@@ -40,6 +42,7 @@ type Route =
 function parseHash(): Route {
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   if (parts[0] === 'settings') return { name: 'settings' };
+  if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
   if (parts[0] === 'lesson' && parts[1]) {
     if (parts[2] === 'char' && parts[3]) {
@@ -61,6 +64,7 @@ function parseHash(): Route {
 function go(route: Route) {
   if (route.name === 'home') location.hash = '#/';
   else if (route.name === 'settings') location.hash = '#/settings';
+  else if (route.name === 'about') location.hash = '#/about';
   else if (route.name === 'parent') location.hash = '#/parent';
   else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
   else if (route.name === 'quiz')
@@ -168,6 +172,7 @@ export default function App() {
         onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
+        onOpenAbout={() => go({ name: 'about' })}
       />
     );
   } else if (route.name === 'settings') {
@@ -178,6 +183,8 @@ export default function App() {
         onBack={() => go({ name: 'home' })}
       />
     );
+  } else if (route.name === 'about') {
+    body = <About onBack={() => go({ name: 'home' })} />;
   } else if (route.name === 'parent') {
     body = (
       <Parent

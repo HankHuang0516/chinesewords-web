@@ -4,6 +4,25 @@ import { RubyLine } from '../components/Ruby';
 import { StarBurst } from '../components/Stars';
 import { say, stopSaying } from '../speech/say';
 
+// 故事圖照該頁句子挑：關鍵字對應 emoji（教材 story.pages 沒有 pic 欄位，前端對應）
+const STORY_PICS: [string, string][] = [
+  ['秋千', '🛝'], ['青蛙', '🐸'], ['星星', '⭐'], ['紅花', '🌹'], ['白花', '🌼'],
+  ['花', '🌸'], ['魚', '🐟'], ['小鳥', '🐦'], ['拍拍手', '👏'], ['手指', '🖐️'],
+  ['球', '⚽'], ['腳', '🦶'], ['大海', '🌊'], ['山', '⛰️'], ['朋友', '🧑‍🤝‍🧑'],
+  ['門', '🚪'], ['早上', '🌅'], ['晚上', '🌙'], ['王子', '🤴'], ['小路', '🛤️'],
+  ['路', '🛤️'], ['走', '🚶'], ['說', '💬'], ['開心', '😊'], ['小心', '⚠️'],
+  ['看', '👀'], ['找', '🔍'], ['下課', '🏫'], ['大個子', '🧍'], ['小個子', '🧒'],
+  ['數', '🔢'], ['誰', '❓'], ['分你', '🍰'], ['好多', '🎁'], ['手', '✋'],
+  ['心', '❤️'], ['頭', '🙆'], ['玩', '🎈'], ['比一比', '⚖️'], ['不同', '🔀'],
+];
+
+export function storyPic(text: string): string {
+  for (const [kw, pic] of STORY_PICS) {
+    if (text.includes(kw)) return pic;
+  }
+  return '🌈';
+}
+
 /** 故事書：每頁一句、進頁自動念、左右翻頁，最後一頁撒星星。 */
 export function Storybook({
   lesson,
@@ -18,8 +37,6 @@ export function Storybook({
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const isLast = page === pages.length - 1;
-  // 圖從這課例句的 emoji 輪流挑
-  const pics = lesson.chars.flatMap((c) => c.sentences.map((s) => s.pic));
 
   useEffect(() => {
     say(pages[page].text);
@@ -47,7 +64,7 @@ export function Storybook({
 
       <section className="story-body" data-testid="story-page" data-page={page}>
         <div className="emoji-pic story-pic" aria-hidden>
-          {pics[page % pics.length] ?? '🌈'}
+          {storyPic(pages[page].text)}
         </div>
         <RubyLine ruby={pages[page].ruby} size={58} />
         {isLast && (

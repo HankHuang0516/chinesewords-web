@@ -23,6 +23,8 @@ export function Parent({
 }) {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [confirmClear, setConfirmClear] = useState(false);
+  // 只展開有進度的課，其餘收合（家長頁不要太長）；點標題可展開/收合
+  const [expandedOverride, setExpandedOverride] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let alive = true;
@@ -58,9 +60,27 @@ export function Parent({
       {lessons.map((lesson) => {
         const learned = learnedCount(progress, lesson.id);
         const mistakes = progress.quizMistakes.filter((m) => m.lessonId === lesson.id);
+        const hasProgress =
+          learned > 0 ||
+          mistakes.length > 0 ||
+          !!progress.storyRead[lesson.id] ||
+          lesson.quizzes.some((_, qi) => quizStarsOf(progress, lesson.id, qi) > 0) ||
+          Object.values(progress.chars[lesson.id] ?? {}).some((cp) => cp.writeCount > 0);
+        const expanded = expandedOverride[lesson.id] ?? hasProgress;
         return (
-          <section key={lesson.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={lesson.id}>
+          <section key={lesson.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={lesson.id} data-expanded={String(expanded)}>
             <h2 className="parent-lesson-title">
+              <button
+                type="button"
+                className="parent-lesson-toggle"
+                data-testid="parent-lesson-toggle"
+                aria-expanded={expanded}
+                onClick={() =>
+                  setExpandedOverride((prev) => ({ ...prev, [lesson.id]: !expanded }))
+                }
+              >
+                {expanded ? '▾' : '▸'}
+              </button>
               {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
               <span className="parent-lesson-meta">
                 完成 {learned}／{lesson.chars.length} 個字
@@ -75,6 +95,8 @@ export function Parent({
                 {progress.storyRead[lesson.id] && <span className="parent-quiz-stars">故事書：讀完了 📖</span>}
               </span>
             </h2>
+            {expanded && (
+              <>
             <table className="parent-table">
               <thead>
                 <tr>
@@ -115,6 +137,8 @@ export function Parent({
                   })}
                 </ul>
               </div>
+            )}
+              </>
             )}
           </section>
         );

@@ -143,3 +143,41 @@ describe('設定', () => {
     expect(migrateSettings({ speed: '超快' }).speed).toBe('mid');
   });
 });
+
+import { fetchJsonWithRetry } from '../src/data/load';
+
+describe('fetchJsonWithRetry（M3 下載失敗自動重試）', () => {
+  it('失敗兩次後成功，等待照 1、2 秒級距（測試用縮小值）', async () => {
+    let calls = 0;
+    const sleeps: number[] = [];
+    const fakeFetch = (async () => {
+      calls += 1;
+      if (calls < 3) return { ok: false, status: 500, json: async () => ({}) };
+      return { ok: true, status: 200, json: async () => ({ hello: 'world' }) };
+    }) as unknown as typeof fetch;
+    const out = await fetchJsonWithRetry<{ hello: string }>(
+      'content/index.json',
+      [1000, 2000, 4000, 8000],
+      fakeFetch,
+      async (ms) => {
+        sleeps.push(ms);
+      },
+    );
+    expect(out.hello).toBe('world');
+    expect(calls).toBe(3);
+    expect(sleeps).toEqual([1000, 2000]);
+  });
+});
+
+import { storyPic } from '../src/screens/Storybook';
+
+describe('storyPic（故事圖對應該頁句子）', () => {
+  it('關鍵字對應', () => {
+    expect(storyPic('拍拍手。')).toBe('👏');
+    expect(storyPic('這是誰的秋千？')).toBe('🛝');
+    expect(storyPic('你看！我看到兩隻青蛙。')).toBe('🐸');
+    expect(storyPic('路上有紅花，也有白花。')).toBe('🌹');
+    expect(storyPic('早上好！晚上好！')).toBe('🌅');
+    expect(storyPic('這是小路，小路好長。')).toBe('🛤️');
+  });
+});

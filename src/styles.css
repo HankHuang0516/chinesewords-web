@@ -1064,4 +1064,61 @@ html, body, #root, button, .screen {
     transform-origin: top center;
     transform: translate(-50%, -14px) scaleX(0.42) scaleY(0.76);
   }
+
+/* M3：關於頁與首次語音提示 */
+.about-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+.about-link-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 3px solid #ced4da;
+  border-radius: 20px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.about-link-btn.holding {
+  border-color: #fab005;
+  background: #fff9db;
+}
+.about-link-label {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.about-link-note {
+  color: #666;
+}
+.home-voice-note {
+  max-width: 760px;
+  margin: 0 auto 14px;
+}
+
+/* M3 心得修正：手機字卡一排四張、家長頁收合鈕 */
+@media (max-width: 640px) {
+  .tile { width: 78px; height: 78px; }
+  .tray { gap: 10px; }
+}
+.parent-lesson-toggle {
+  min-width: 48px;
+  min-height: 48px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255,255,255,.7);
+  font-size: 22px;
+  font-weight: 800;
+  vertical-align: middle;
 }

@@ -1,0 +1,97 @@
+import { useRef, useState } from 'react';
+import { say } from '../speech/say';
+
+const LINKS: { label: string; url: string; note: string }[] = [
+  {
+    label: 'kids-chinese（生字資料整理）',
+    url: 'https://github.com/leyleyaiink/kids-chinese',
+    note: '生字表、注音、部首、筆畫資料來源',
+  },
+  {
+    label: 'g0v zh-stroke-data（筆順資料）',
+    url: 'https://github.com/g0v/zh-stroke-data',
+    note: '筆順中線與外框資料來源',
+  },
+  {
+    label: 'Hanzi Writer（筆順動畫）',
+    url: 'https://github.com/chanind/hanzi-writer',
+    note: '筆順動畫與描寫判定（MIT 授權）',
+  },
+];
+
+/** 關於頁：資料來源、隱私；外部連結要家長長按 2 秒才打得開（WEB-PLAN 第 10 節）。 */
+export function About({ onBack }: { onBack: () => void }) {
+  const [toast, setToast] = useState('');
+  const [holdingUrl, setHoldingUrl] = useState('');
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fired = useRef(false);
+
+  const startHold = (url: string) => {
+    fired.current = false;
+    setHoldingUrl(url);
+    timer.current = setTimeout(() => {
+      fired.current = true;
+      setHoldingUrl('');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }, 2000);
+  };
+  const endHold = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    setHoldingUrl('');
+    if (!fired.current) {
+      setToast('外部連結要請家長長按 2 秒喔');
+      say('長按兩秒');
+      setTimeout(() => setToast(''), 2200);
+    }
+  };
+
+  return (
+    <main className="screen about-screen">
+      <header className="topbar">
+        <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
+          ⬅️
+        </button>
+        <h1 className="map-title">ℹ️ 關於</h1>
+        <span className="topbar-spacer" />
+      </header>
+
+      <section className="about-list">
+        <div className="about-box">
+          <p>
+            資料來源與致謝：kids-chinese、教育部、g0v、Hanzi
+            Writer。生字與注音照康軒一年級教材整理，例句、小測驗、故事書自己寫，不抄課本課文。
+          </p>
+          <p>隱私：進度只存在這台裝置，不收集任何資料，沒有廣告、沒有追蹤、不用 cookie。</p>
+        </div>
+
+        <h2 className="term-title">資料來源連結（家長長按 2 秒開啟）</h2>
+        {LINKS.map((l) => (
+          <button
+            key={l.url}
+            type="button"
+            className={`about-link-btn${holdingUrl === l.url ? ' holding' : ''}`}
+            data-testid="about-link"
+            data-url={l.url}
+            aria-label={`${l.label}，家長長按 2 秒開啟`}
+            onPointerDown={() => startHold(l.url)}
+            onPointerUp={endHold}
+            onPointerLeave={() => {
+              if (timer.current) clearTimeout(timer.current);
+              setHoldingUrl('');
+            }}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <span className="about-link-label">🔗 {l.label}</span>
+            <span className="about-link-note">{l.note}</span>
+          </button>
+        ))}
+      </section>
+      {toast && (
+        <div className="toast" role="status">
+          {toast}
+        </div>
+      )}
+    </main>
+  );
+}

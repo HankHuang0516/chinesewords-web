@@ -1,0 +1,145 @@
+import { expect, test } from '@playwright/test';
+
+// M3 可上線要求（WEB-PLAN 第 10 節）：base 路徑、無第三方請求、載入重試、
+// 關於頁外部連結長按、無台灣語音首次提示一次。
+
+test('base 路徑下首頁與課程 JSON 載入，且不連第三方', async ({ page }, testInfo) => {
+  test.skip(
+    !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
+    '只在 iPad（Chromium/WebKit）跑',
+  );
+  const external: string[] = [];
+  const requested: string[] = [];
+  page.on('request', (r) => {
+    const u = new URL(r.url());
+    requested.push(u.pathname);
+    if (u.origin !== 'http://localhost:4173') external.push(r.url());
+  });
+  await page.goto('./#/');
+  await expect(page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]')).toBeVisible();
+  // 進課才下載該課 JSON
+  expect(requested.some((p) => p.endsWith('/content/index.json'))).toBe(true);
+  expect(requested.some((p) => p.endsWith('/content/k1-01.json'))).toBe(false);
+  await page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]').click();
+  await expect(page.locator('[data-testid="station"]').first()).toBeVisible();
+  expect(requested.some((p) => p === '/AiHankApps/chinesewords/content/k1-01.json')).toBe(true);
+  // 重新整理（hash 路由）不會 404
+  await page.reload();
+  await expect(page.locator('[data-testid="station"]').first()).toBeVisible();
+  expect(external).toEqual([]);
+});
+
+test('課程清單下載失敗自動重試，不出現請稍後再試', async ({ page }, testInfo) => {
+  test.skip(
+    !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
+    '只在 iPad（Chromium/WebKit）跑',
+  );
+  let calls = 0;
+  await page.route('**/content/index.json', async (route) => {
+    calls += 1;
+    if (calls <= 2) {
+      await route.fulfill({ status: 500, body: 'err' });
+    } else {
+      await route.continue();
+    }
+  });
+  await page.goto('./#/');
+  await expect(page.getByText('載入中')).toBeVisible();
+  await expect(page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]')).toBeVisible({
+    timeout: 20_000,
+  });
+  expect(calls).toBe(3);
+  await expect(page.getByText('請稍後再試')).toHaveCount(0);
+});
+
+test('關於頁：外部連結短按不開、長按 2 秒才開', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', 'popup 行為只在 Chromium iPad 驗，WebKit 跑其餘 M3 項');
+  // 外部站以 route 攔截，避免測試依賴外網連通
+  await page.context().route('https://github.com/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<title>external</title>ok' }),
+  );
+  await page.goto('./#/');
+  await page.locator('[data-testid="btn-about"]').click();
+  await expect(page.getByText('資料來源連結')).toBeVisible();
+  const link = page.locator('[data-testid="about-link"]').first();
+  await expect(link).toBeVisible();
+  // 短按：只提示，不開新頁
+  await link.click();
+  await expect(page.getByText('外部連結要請家長長按 2 秒喔')).toBeVisible();
+  // 長按 2 秒：開新分頁到外部連結
+  const box = await link.boundingBox();
+  if (!box) throw new Error('about-link 不見了');
+  const popupPromise = page.waitForEvent('popup', { timeout: 10_000 });
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  const popup = await popupPromise;
+  await page.mouse.up();
+  expect(popup.url()).toContain('github.com/leyleyaiink/kids-chinese');
+  await popup.close();
+});
+
+test('沒有台灣語音時首次提示一次，關掉後不再跳', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '語音環境只在 Chromium iPad 驗');
+  await page.goto('./#/');
+  const hasTw = await page.evaluate(() => {
+    const voices = window.speechSynthesis?.getVoices() ?? [];
+    return voices.some(
+      (v) => v.lang === 'zh-TW' || /Taiwan|臺灣|台灣|HsiaoChen|美佳|Mei-Jia/i.test(v.name),
+    );
+  });
+  test.skip(hasTw, '這台測試機有台灣語音，提示本來就不該跳');
+  const note = page.locator('[data-testid="voice-first-note"]');
+  await expect(note).toBeVisible({ timeout: 10_000 });
+  await page.locator('[data-testid="voice-note-dismiss"]').click();
+  await expect(note).toHaveCount(0);
+  await page.reload();
+  await page.waitForTimeout(1500);
+  await expect(page.locator('[data-testid="voice-first-note"]')).toHaveCount(0);
+});
+
+test('手機測驗四張字卡一排整齊', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', '只在手機跑');
+  await page.goto('./#/lesson/k1-01/quiz/0');
+  const tiles = page.locator('[data-testid="tile"]');
+  await expect(tiles).toHaveCount(4);
+  const ys = await tiles.evaluateAll((els) =>
+    els.map((e) => Math.round(e.getBoundingClientRect().y)),
+  );
+  expect(new Set(ys).size).toBe(1);
+});
+
+test('家長頁只展開有進度的課，其餘收合可點開', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'chinesewords-progress',
+      JSON.stringify({
+        version: 1,
+        chars: {
+          'k1-01': {
+            拍: {
+              learnedAt: '2026-12-14T00:00:00Z',
+              writeCount: 1,
+              mistakes: 0,
+              lastPracticedAt: '2026-12-14T00:00:00Z',
+            },
+          },
+        },
+        quizStars: {},
+        quizMistakes: [],
+        storyRead: {},
+        totalSeconds: 60,
+      }),
+    );
+  });
+  await page.goto('./#/parent');
+  await expect(
+    page.locator('[data-testid="parent-lesson"][data-lesson="k1-01"]'),
+  ).toHaveAttribute('data-expanded', 'true');
+  const collapsed = page.locator('[data-testid="parent-lesson"][data-lesson="k1-02"]');
+  await expect(collapsed).toHaveAttribute('data-expanded', 'false');
+  await expect(collapsed.locator('table')).toHaveCount(0);
+  await collapsed.locator('[data-testid="parent-lesson-toggle"]').click();
+  await expect(collapsed).toHaveAttribute('data-expanded', 'true');
+  await expect(collapsed.locator('table')).toHaveCount(1);
+});

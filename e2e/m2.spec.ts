@@ -60,9 +60,9 @@ async function playQuiz(page: Page, quizIndex: number) {
 }
 
 test('小測驗：先答錯碎一顆心，再全答對拿星星', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   await seedProgress(page, learnedProgress(lesson1.groups[0]));
-  await page.goto('/#/lesson/k1-01');
+  await page.goto('./#/lesson/k1-01');
   const quizStation = page.locator('[data-testid="quiz-station"][data-quiz-index="0"]');
   await expect(quizStation).toHaveAttribute('data-state', 'unlocked');
   // 第二段還沒學，測驗與故事書鎖著
@@ -98,9 +98,9 @@ test('小測驗：先答錯碎一顆心，再全答對拿星星', async ({ page 
 });
 
 test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   test.setTimeout(600_000);
-  await page.goto('/#/');
+  await page.goto('./#/');
   await page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]').click();
 
   for (let gi = 0; gi < lesson1.groups.length; gi++) {
@@ -151,7 +151,7 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
 });
 
 test('家長頁長按 2 秒進入、看得到錯題；設定關注音生效', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
+  test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   await seedProgress(
     page,
     learnedProgress(['拍', '手'], {
@@ -167,7 +167,7 @@ test('家長頁長按 2 秒進入、看得到錯題；設定關注音生效', as
       ],
     }),
   );
-  await page.goto('/#/');
+  await page.goto('./#/');
   // 短按進不去
   await page.locator('[data-testid="btn-parent"]').click();
   await expect(page.getByText('長按 2 秒')).toBeVisible();
@@ -188,7 +188,7 @@ test('家長頁長按 2 秒進入、看得到錯題；設定關注音生效', as
   await page.locator('[data-testid="btn-settings"]').click();
   await page.locator('[data-testid="setting-zhuyin"]').click();
   await expect(page.locator('[data-testid="setting-zhuyin"]')).toHaveText('關');
-  await page.goto(`/#/lesson/k1-01/char/${encodeURIComponent('拍')}/word`);
+  await page.goto(`./#/lesson/k1-01/char/${encodeURIComponent('拍')}/word`);
   await expect(page.locator('[data-testid="tile"]').first()).toBeVisible();
   await expect(page.locator('.ruby-zhuyin')).toHaveCount(0);
 });
