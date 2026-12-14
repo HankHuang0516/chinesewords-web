@@ -1,0 +1,110 @@
+// 產生美術清單 docs/art/manifest.json。
+// 教材圖以 art 描述為準：同一課 art 描述相同合併成一張。
+// 用法：node scripts/gen-art-manifest.mjs
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+
+const KB = 1024;
+const entries = [];
+// id 由 art 描述雜湊決定（與 src/art/Art.tsx 的 artIdFor 相同演算法），程式不用帶對照表。
+export function artHash(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36).padStart(7, '0');
+}
+
+function add({ id, kind, lesson, art, maxBytes, screens }) {
+  const path = `public/art/${id}.webp`;
+  entries.push({ id, path, kind, lesson, art, maxBytes, screens });
+  return id;
+}
+
+// 介面圖示（id 固定，程式以 ui/<name> 引用）
+const UI = [
+  ['rainbow', '彩虹', ['首頁標題', '載入畫面']],
+  ['sprout', '小芽苗', ['首頁課卡預設', '這一課還沒準備好']],
+  ['home', '房子', ['回首頁按鈕']],
+  ['heart', '紅心', ['小測驗心']],
+  ['heart-broken', '碎掉的心', ['小測驗心']],
+  ['star', '金色星星', ['星星計分', '撒星星', '地圖站點']],
+  ['star-empty', '空心星星', ['小測驗星星']],
+  ['arrow-left', '左箭頭', ['返回按鈕', '故事書上一頁']],
+  ['arrow-right', '右箭頭', ['下一步/下一題/下一頁按鈕']],
+  ['link', '連結符號', ['關於頁外部連結']],
+  ['eye', '眼睛', ['生字頁看筆順提示']],
+  ['pencil', '鉛筆', ['生字頁寫字']],
+  ['speaker', '喇叭', ['念字/聽聽看按鈕', '無台灣語音提示']],
+  ['puzzle', '拼圖', ['開始拼按鈕']],
+  ['lock', '鎖頭', ['未開放版本/年級/站點']],
+  ['gear', '齒輪', ['設定']],
+  ['family', '一家人', ['家長頁入口與標題']],
+  ['balloon', '氣球', ['小測驗站點與標題']],
+  ['book', '故事書', ['故事書站點/標題', '家長頁故事進度']],
+  ['map', '地圖', ['回地圖按鈕']],
+  ['party', '慶祝彩帶', ['答對了', '課程完成']],
+  ['info', '資訊符號', ['關於頁標題']],
+  ['play', '播放三角形', ['筆順重播按鈕']],
+  ['finger-up', '手指往上指', ['小測驗第一題示範']],
+];
+for (const [name, art, screens] of UI) {
+  add({ id: `ui/${name}`, kind: '介面圖示', lesson: null, art, maxBytes: 20 * KB, screens });
+}
+
+// 課卡圖示 + 教材圖
+const index = readJson('public/content/index.json');
+const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));
+for (const l of lessons) {
+  add({
+    id: `${l.id}/cover`,
+    kind: '課卡圖示',
+    lesson: l.id,
+    art: `《${l.title}》課卡圖：${l.theme ?? l.title}`,
+    maxBytes: 80 * KB,
+    screens: ['首頁課卡'],
+  });
+}
+
+const lessonFiles = readdirSync(join(root, 'public/content')).filter((f) => /^k1b?-\d\d\.json$/.test(f)).sort();
+for (const file of lessonFiles) {
+  const lesson = readJson(`public/content/${file}`);
+  const seen = new Map(); // art -> entry
+  const ensure = (art, kind, screen) => {
+    if (seen.has(art)) {
+      const e = seen.get(art);
+      if (!e.screens.includes(screen)) e.screens.push(screen);
+      return e.id;
+    }
+    const id = `${lesson.id}/${artHash(art)}`;
+    const entry = { id, path: `public/art/${id}.webp`, kind, lesson: lesson.id, art, maxBytes: kind === '故事圖' ? 120 * KB : 60 * KB, screens: [screen] };
+    entries.push(entry);
+    seen.set(art, entry);
+    return id;
+  };
+  for (const c of lesson.chars) {
+    for (const s of c.sentences ?? []) ensure(s.art, '生字句子圖', '生字頁拼句');
+  }
+  for (const q of lesson.quizzes) {
+    for (const item of q.items) ensure(item.art, '測驗圖', '小測驗');
+  }
+  lesson.story.pages.forEach((p, i) => {
+    const art = `故事《${lesson.story.title}》第${i + 1}頁：${p.text}`;
+    ensure(art, '故事圖', '故事書');
+  });
+}
+
+const counts = {};
+for (const e of entries) counts[e.kind] = (counts[e.kind] ?? 0) + 1;
+const manifest = {
+  note: 'Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。',
+  total: entries.length,
+  counts,
+  entries,
+};
+mkdirSync(join(root, 'docs/art'), { recursive: true });
+writeFileSync(join(root, 'docs/art/manifest.json'), JSON.stringify(manifest, null, 1) + '\n');
+
+console.log(`manifest total ${entries.length}`, counts);

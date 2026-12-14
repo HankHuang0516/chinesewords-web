@@ -1,5 +1,6 @@
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
+import { Art, ArtStars } from '../art/Art';
 
 type Station =
   | { kind: 'char'; char: string }
@@ -66,7 +67,7 @@ export function LessonMap({
     <main className="screen map-screen">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
           {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
@@ -113,14 +114,14 @@ export function LessonMap({
                   }
                   onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : onOpenStory())}
                 >
-                  <span className="station-icon">{isQuiz ? '🎈' : '📖'}</span>
+                  <span className="station-icon">{isQuiz ? <Art id="ui/balloon" alt="氣球" decorative /> : <Art id="ui/book" alt="故事書" decorative />}</span>
                   <span className="station-label">
                     {st.label}
-                    {!unlocked && ' 🔒'}
+                    {!unlocked && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
                   </span>
                   {isQuiz && stars > 0 && (
                     <span className="station-quiz-stars" aria-hidden>
-                      {'⭐'.repeat(stars)}
+                      <ArtStars count={stars} />
                     </span>
                   )}
                 </button>
@@ -147,7 +148,7 @@ export function LessonMap({
                 <span className="station-char">{st.char}</span>
                 {learned && (
                   <span className="station-star" aria-hidden>
-                    ⭐
+                    <Art id="ui/star" alt="金色星星" decorative />
                   </span>
                 )}
               </button>

@@ -3,25 +3,9 @@ import type { Lesson } from '../data/types';
 import { RubyLine } from '../components/Ruby';
 import { StarBurst } from '../components/Stars';
 import { say, stopSaying } from '../speech/say';
+import { Art, storyArtId } from '../art/Art';
 
-// 故事圖照該頁句子挑：關鍵字對應 emoji（教材 story.pages 沒有 pic 欄位，前端對應）
-const STORY_PICS: [string, string][] = [
-  ['秋千', '🛝'], ['青蛙', '🐸'], ['星星', '⭐'], ['紅花', '🌹'], ['白花', '🌼'],
-  ['花', '🌸'], ['魚', '🐟'], ['小鳥', '🐦'], ['拍拍手', '👏'], ['手指', '🖐️'],
-  ['球', '⚽'], ['腳', '🦶'], ['大海', '🌊'], ['山', '⛰️'], ['朋友', '🧑‍🤝‍🧑'],
-  ['門', '🚪'], ['早上', '🌅'], ['晚上', '🌙'], ['王子', '🤴'], ['小路', '🛤️'],
-  ['路', '🛤️'], ['走', '🚶'], ['說', '💬'], ['開心', '😊'], ['小心', '⚠️'],
-  ['看', '👀'], ['找', '🔍'], ['下課', '🏫'], ['大個子', '🧍'], ['小個子', '🧒'],
-  ['數', '🔢'], ['誰', '❓'], ['分你', '🍰'], ['好多', '🎁'], ['手', '✋'],
-  ['心', '❤️'], ['頭', '🙆'], ['玩', '🎈'], ['比一比', '⚖️'], ['不同', '🔀'],
-];
-
-export function storyPic(text: string): string {
-  for (const [kw, pic] of STORY_PICS) {
-    if (text.includes(kw)) return pic;
-  }
-  return '🌈';
-}
+// 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
 /** 故事書：每頁一句、進頁自動念、左右翻頁，最後一頁撒星星。 */
 export function Storybook({
@@ -56,20 +40,20 @@ export function Storybook({
     <main className="screen flow-screen story-screen">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">📖《{lesson.story.title}》</h1>
+        <h1 className="map-title"><Art id="ui/book" alt="故事書" decorative />《{lesson.story.title}》</h1>
         <span className="topbar-spacer" />
       </header>
 
       <section className="story-body" data-testid="story-page" data-page={page}>
-        <div className="emoji-pic story-pic" aria-hidden>
-          {storyPic(pages[page].text)}
+        <div className="emoji-pic story-pic">
+          <Art id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
         </div>
         <RubyLine ruby={pages[page].ruby} size={58} />
         {isLast && (
           <p className="story-done" data-testid="story-done" role="status">
-            🎉 {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
+            <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
           </p>
         )}
       </section>
@@ -82,7 +66,7 @@ export function Storybook({
           disabled={page === 0}
           onClick={() => goPage(page - 1)}
         >
-          ⬅️ 上一頁
+          <Art id="ui/arrow-left" alt="左箭頭" decorative /> 上一頁
         </button>
         <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
           {page + 1}／{pages.length}
@@ -94,7 +78,7 @@ export function Storybook({
             data-testid="btn-back-map"
             onClick={onBack}
           >
-            回地圖 🗺️
+            回地圖 <Art id="ui/map" alt="地圖" decorative />
           </button>
         ) : (
           <button
@@ -103,7 +87,7 @@ export function Storybook({
             data-testid="btn-next-page"
             onClick={() => goPage(page + 1)}
           >
-            下一頁 ➡️
+            下一頁 <Art id="ui/arrow-right" alt="右箭頭" decorative />
           </button>
         )}
       </footer>

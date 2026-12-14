@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
 import { hasTaiwanVoice, say } from '../speech/say';
+import { Art, ArtStars } from '../art/Art';
 
-const LESSON_EMOJI = ['🔢', '👏', '🧸', '🌳', '🐸', '🔍', '🌸'];
 const LESSON_COLORS = ['#fff3bf', '#ffe3ec', '#fff3bf', '#d3f9d8', '#d0ebff', '#e5dbff', '#ffe8cc'];
 const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
 
@@ -94,8 +94,8 @@ export function Home({
           disabled
           aria-label={`${label} ${l.title}，準備中`}
         >
-          <span className="lesson-emoji" aria-hidden>
-            {l.icon ?? '🌱'}
+          <span className="lesson-emoji">
+            <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
           </span>
           <span className="lesson-no">{label}</span>
           <span className="lesson-title">{l.title}</span>
@@ -115,14 +115,14 @@ export function Home({
         style={{ background: LESSON_COLORS[i % LESSON_COLORS.length] }}
         onClick={() => onOpenLesson(l.id)}
       >
-        <span className="lesson-emoji" aria-hidden>
-          {l.icon ?? LESSON_EMOJI[i % LESSON_EMOJI.length]}
+        <span className="lesson-emoji">
+          <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
         </span>
         <span className="lesson-no">{label}</span>
         <span className="lesson-title">{l.title}</span>
         <span className="lesson-chars">{[...l.chars].join(' ')}</span>
         <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
-          {'⭐'.repeat(Math.min(learned, 5))}
+          <ArtStars count={Math.min(learned, 5)} />
           {learned > 5 ? ` ×${learned}` : ''}
           <span className="lesson-count">
             {learned}/{total}
@@ -135,7 +135,7 @@ export function Home({
   return (
     <main className="screen home">
       <header className="topbar">
-        <h1 className="app-title">🌈 認字小路</h1>
+        <h1 className="app-title"><Art id="ui/rainbow" alt="彩虹" decorative /> 認字小路</h1>
         <div className="topbar-actions">
           <button
             type="button"
@@ -144,7 +144,7 @@ export function Home({
             data-testid="btn-settings"
             onClick={onOpenSettings}
           >
-            ⚙️
+            <Art id="ui/gear" alt="齒輪" decorative />
           </button>
           <button
             type="button"
@@ -159,14 +159,14 @@ export function Home({
             }}
             onContextMenu={(e) => e.preventDefault()}
           >
-            👨‍👩‍👧
+            <Art id="ui/family" alt="一家人" decorative />
           </button>
         </div>
       </header>
 
             {showVoiceNote && (
         <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
-          <p>🔊 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
+          <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
           <p>
             iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android
             可在系統文字轉語音設定安裝中文（台灣）語音。
@@ -190,7 +190,7 @@ export function Home({
             aria-label={v.open ? v.name : `${v.name}，即將推出`}
           >
             {v.name}
-            {!v.open && ' 🔒'}
+            {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
           </button>
         ))}
       </div>
@@ -217,7 +217,7 @@ export function Home({
                 {g.lessonCount} 課・{g.charCount} 字
               </span>
             ) : (
-              <span className="grade-meta">🔒 即將推出</span>
+              <span className="grade-meta"><Art id="ui/lock" alt="鎖頭" decorative /> 即將推出</span>
             )}
           </button>
         ))}

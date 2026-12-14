@@ -5,6 +5,7 @@ import { Ruby, RubyLine } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, stopSaying } from '../speech/say';
+import { Art, lessonArtId } from '../art/Art';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -124,9 +125,9 @@ function CharStroke({
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
         <p className="stroke-hint" role="status">
-          {phase === 'animating' && '看筆順 👀'}
-          {phase === 'quiz' && '換你寫寫看 ✏️'}
-          {phase === 'done' && '寫完了，好棒！⭐'}
+          {phase === 'animating' && <>看筆順 <Art id="ui/eye" alt="眼睛" decorative /></>}
+          {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
+          {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
       <aside className="stroke-side">
@@ -154,7 +155,7 @@ function CharStroke({
         )}
         <div className="stroke-buttons">
           <button type="button" className="big-btn" data-testid="btn-replay" onClick={playAnimation}>
-            ▶️ 筆順
+            <Art id="ui/play" alt="播放三角形" decorative /> 筆順
           </button>
           <button
             type="button"
@@ -166,10 +167,10 @@ function CharStroke({
               startQuiz();
             }}
           >
-            ✏️ 寫字
+            <Art id="ui/pencil" alt="鉛筆" decorative /> 寫字
           </button>
           <button type="button" className="big-btn" data-testid="btn-say" onClick={() => say(data.say)}>
-            🔊 念
+            <Art id="ui/speaker" alt="喇叭" decorative /> 念
           </button>
         </div>
       </aside>
@@ -273,7 +274,7 @@ export function CharFlow({
     <main className="screen flow-screen">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
           「{data.char}」{stepLabel}
@@ -292,7 +293,7 @@ export function CharFlow({
           <p className="build-prompt">
             把字卡拖進格子，拼出一個詞
             <button type="button" className="chip-btn" onClick={() => say(word.w)}>
-              🔊 聽聽看
+              <Art id="ui/speaker" alt="喇叭" decorative /> 聽聽看
             </button>
           </p>
           <TileBoard
@@ -315,7 +316,7 @@ export function CharFlow({
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
               <div className="sentence-actions">
                 <button type="button" className="big-btn" onClick={() => say(sentence.text)}>
-                  🔊 念一次
+                  <Art id="ui/speaker" alt="喇叭" decorative /> 念一次
                 </button>
                 <button
                   type="button"
@@ -323,7 +324,7 @@ export function CharFlow({
                   data-testid="btn-scatter"
                   onClick={() => setSentPhase('build')}
                 >
-                  🧩 開始拼
+                  <Art id="ui/puzzle" alt="拼圖" decorative /> 開始拼
                 </button>
               </div>
             </div>
@@ -347,8 +348,8 @@ export function CharFlow({
           )}
           {sentPhase === 'done' && (
             <div className="sentence-done">
-              <div className="emoji-pic" data-testid="emoji-pic" aria-hidden>
-                {sentence.pic}
+              <div className="emoji-pic" data-testid="emoji-pic">
+                <Art id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
               </div>
               <RubyLine ruby={sentence.ruby} size={56} highlight={data.char} />
             </div>
@@ -364,7 +365,7 @@ export function CharFlow({
           data-testid="btn-next"
           onClick={next}
         >
-          下一步 ➡️
+          下一步 <Art id="ui/arrow-right" alt="右箭頭" decorative />
         </button>
       </footer>
     </main>

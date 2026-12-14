@@ -1,0 +1,8988 @@
+{
+ "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
+ "total": 803,
+ "counts": {
+  "介面圖示": 24,
+  "課卡圖示": 19,
+  "生字句子圖": 481,
+  "測驗圖": 184,
+  "故事圖": 95
+ },
+ "entries": [
+  {
+   "id": "ui/rainbow",
+   "path": "public/art/ui/rainbow.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "彩虹",
+   "maxBytes": 20480,
+   "screens": [
+    "首頁標題",
+    "載入畫面"
+   ]
+  },
+  {
+   "id": "ui/sprout",
+   "path": "public/art/ui/sprout.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "小芽苗",
+   "maxBytes": 20480,
+   "screens": [
+    "首頁課卡預設",
+    "這一課還沒準備好"
+   ]
+  },
+  {
+   "id": "ui/home",
+   "path": "public/art/ui/home.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "房子",
+   "maxBytes": 20480,
+   "screens": [
+    "回首頁按鈕"
+   ]
+  },
+  {
+   "id": "ui/heart",
+   "path": "public/art/ui/heart.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "紅心",
+   "maxBytes": 20480,
+   "screens": [
+    "小測驗心"
+   ]
+  },
+  {
+   "id": "ui/heart-broken",
+   "path": "public/art/ui/heart-broken.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "碎掉的心",
+   "maxBytes": 20480,
+   "screens": [
+    "小測驗心"
+   ]
+  },
+  {
+   "id": "ui/star",
+   "path": "public/art/ui/star.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "金色星星",
+   "maxBytes": 20480,
+   "screens": [
+    "星星計分",
+    "撒星星",
+    "地圖站點"
+   ]
+  },
+  {
+   "id": "ui/star-empty",
+   "path": "public/art/ui/star-empty.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "空心星星",
+   "maxBytes": 20480,
+   "screens": [
+    "小測驗星星"
+   ]
+  },
+  {
+   "id": "ui/arrow-left",
+   "path": "public/art/ui/arrow-left.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "左箭頭",
+   "maxBytes": 20480,
+   "screens": [
+    "返回按鈕",
+    "故事書上一頁"
+   ]
+  },
+  {
+   "id": "ui/arrow-right",
+   "path": "public/art/ui/arrow-right.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "右箭頭",
+   "maxBytes": 20480,
+   "screens": [
+    "下一步/下一題/下一頁按鈕"
+   ]
+  },
+  {
+   "id": "ui/link",
+   "path": "public/art/ui/link.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "連結符號",
+   "maxBytes": 20480,
+   "screens": [
+    "關於頁外部連結"
+   ]
+  },
+  {
+   "id": "ui/eye",
+   "path": "public/art/ui/eye.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "眼睛",
+   "maxBytes": 20480,
+   "screens": [
+    "生字頁看筆順提示"
+   ]
+  },
+  {
+   "id": "ui/pencil",
+   "path": "public/art/ui/pencil.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "鉛筆",
+   "maxBytes": 20480,
+   "screens": [
+    "生字頁寫字"
+   ]
+  },
+  {
+   "id": "ui/speaker",
+   "path": "public/art/ui/speaker.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "喇叭",
+   "maxBytes": 20480,
+   "screens": [
+    "念字/聽聽看按鈕",
+    "無台灣語音提示"
+   ]
+  },
+  {
+   "id": "ui/puzzle",
+   "path": "public/art/ui/puzzle.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "拼圖",
+   "maxBytes": 20480,
+   "screens": [
+    "開始拼按鈕"
+   ]
+  },
+  {
+   "id": "ui/lock",
+   "path": "public/art/ui/lock.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "鎖頭",
+   "maxBytes": 20480,
+   "screens": [
+    "未開放版本/年級/站點"
+   ]
+  },
+  {
+   "id": "ui/gear",
+   "path": "public/art/ui/gear.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "齒輪",
+   "maxBytes": 20480,
+   "screens": [
+    "設定"
+   ]
+  },
+  {
+   "id": "ui/family",
+   "path": "public/art/ui/family.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "一家人",
+   "maxBytes": 20480,
+   "screens": [
+    "家長頁入口與標題"
+   ]
+  },
+  {
+   "id": "ui/balloon",
+   "path": "public/art/ui/balloon.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "氣球",
+   "maxBytes": 20480,
+   "screens": [
+    "小測驗站點與標題"
+   ]
+  },
+  {
+   "id": "ui/book",
+   "path": "public/art/ui/book.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "故事書",
+   "maxBytes": 20480,
+   "screens": [
+    "故事書站點/標題",
+    "家長頁故事進度"
+   ]
+  },
+  {
+   "id": "ui/map",
+   "path": "public/art/ui/map.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "地圖",
+   "maxBytes": 20480,
+   "screens": [
+    "回地圖按鈕"
+   ]
+  },
+  {
+   "id": "ui/party",
+   "path": "public/art/ui/party.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "慶祝彩帶",
+   "maxBytes": 20480,
+   "screens": [
+    "答對了",
+    "課程完成"
+   ]
+  },
+  {
+   "id": "ui/info",
+   "path": "public/art/ui/info.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "資訊符號",
+   "maxBytes": 20480,
+   "screens": [
+    "關於頁標題"
+   ]
+  },
+  {
+   "id": "ui/play",
+   "path": "public/art/ui/play.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "播放三角形",
+   "maxBytes": 20480,
+   "screens": [
+    "筆順重播按鈕"
+   ]
+  },
+  {
+   "id": "ui/finger-up",
+   "path": "public/art/ui/finger-up.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "手指往上指",
+   "maxBytes": 20480,
+   "screens": [
+    "小測驗第一題示範"
+   ]
+  },
+  {
+   "id": "k1-00/cover",
+   "path": "public/art/k1-00/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-00",
+   "art": "《國字真簡單》課卡圖：數一數：數水果、小鳥、手指",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-01/cover",
+   "path": "public/art/k1-01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-01",
+   "art": "《拍拍手》課卡圖：拍手遊戲：兩個小朋友面對面玩拍手",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-02/cover",
+   "path": "public/art/k1-02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-02",
+   "art": "《這是誰的》課卡圖：玩具大集合：地上好多玩具，大家問「這是誰的？」",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-03/cover",
+   "path": "public/art/k1-03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-03",
+   "art": "《秋千》課卡圖：公園盪秋千：越盪越高，好像看到山和海",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-04/cover",
+   "path": "public/art/k1-04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-04",
+   "art": "《大個子，小個子》課卡圖：下課時間：大個子和小個子一起去池塘找青蛙",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-05/cover",
+   "path": "public/art/k1-05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-05",
+   "art": "《比一比》課卡圖：找不同：門裡門外、早上晚上，兩張圖比一比",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-06/cover",
+   "path": "public/art/k1-06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1-06",
+   "art": "《小路》課卡圖：走小路：路邊開著紅花白花，一路走一路看",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-01/cover",
+   "path": "public/art/k1b-01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-01",
+   "art": "《看》課卡圖：靜靜看天空：白雲、水裡的青蛙、草裡的小蟲、天上的小鳥",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-02/cover",
+   "path": "public/art/k1b-02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-02",
+   "art": "《花園裡有什麼》課卡圖：花園裡：聽小鳥唱歌、看新芽、聞花香",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-03/cover",
+   "path": "public/art/k1b-03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-03",
+   "art": "《媽媽的音樂會》課卡圖：媽媽的音樂會：在家聽音樂、一起吃菜",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-04/cover",
+   "path": "public/art/k1b-04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-04",
+   "art": "《鞋》課卡圖：回到家：脫鞋、靠著爸爸、看鞋子像小船",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-05/cover",
+   "path": "public/art/k1b-05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-05",
+   "art": "《小種子快長大》課卡圖：小種子：種下種子、澆水、曬陽光，慢慢長大",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-06/cover",
+   "path": "public/art/k1b-06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-06",
+   "art": "《奶奶的小跟班》課卡圖：奶奶的小跟班：跟著奶奶、寫卡片送給奶奶",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-07/cover",
+   "path": "public/art/k1b-07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-07",
+   "art": "《作夢的雲》課卡圖：作夢的雲：躺在草地上看雲，雲變成棉花糖和天鵝",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-08/cover",
+   "path": "public/art/k1b-08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-08",
+   "art": "《妹妹的紅雨鞋》課卡圖：妹妹的紅雨鞋：下雨天穿雨鞋，看水滴和金魚",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-09/cover",
+   "path": "public/art/k1b-09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-09",
+   "art": "《七彩的虹》課卡圖：七彩的虹：雨後天上有彩虹，我們掃地洗手，樹葉乾淨",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-10/cover",
+   "path": "public/art/k1b-10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-10",
+   "art": "《和你在一起》課卡圖：和你在一起：草地上放風箏，一起跑跳笑",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-11/cover",
+   "path": "public/art/k1b-11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-11",
+   "art": "《生日快樂》課卡圖：生日快樂：今天是生日，收到卡片和祝福",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1b-12/cover",
+   "path": "public/art/k1b-12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "k1b-12",
+   "art": "《小黑》課卡圖：小黑：天黑了點燈，休息一下，慢慢走回家",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "k1-00/1usdqy5",
+   "path": "public/art/k1-00/1usdqy5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "一顆紅蘋果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/1350h58",
+   "path": "public/art/k1-00/1350h58.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "小朋友踏步走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/1dlpo0w",
+   "path": "public/art/k1-00/1dlpo0w.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "三隻小鳥站在樹枝上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/0rn5cth",
+   "path": "public/art/k1-00/0rn5cth.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "四條魚在游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/0k8sbux",
+   "path": "public/art/k1-00/0k8sbux.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "張開一隻手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/07771am",
+   "path": "public/art/k1-00/07771am.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "六朵粉紅色的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/0y7bbde",
+   "path": "public/art/k1-00/0y7bbde.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "七顆星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/13yfom1",
+   "path": "public/art/k1-00/13yfom1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "章魚有八隻腳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/0wk75sz",
+   "path": "public/art/k1-00/0wk75sz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "九顆球排成一排",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-00/1ffmp4m",
+   "path": "public/art/k1-00/1ffmp4m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-00",
+   "art": "張開兩隻手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/0ixhk0h",
+   "path": "public/art/k1-00/0ixhk0h.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "兩顆蘋果",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/1hlyo55",
+   "path": "public/art/k1-00/1hlyo55.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "三隻小鳥",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/10sqoq5",
+   "path": "public/art/k1-00/10sqoq5.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "四條魚",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/0jgcszo",
+   "path": "public/art/k1-00/0jgcszo.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "一顆蘋果",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/1gqoxrm",
+   "path": "public/art/k1-00/1gqoxrm.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "六朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/1pabxc4",
+   "path": "public/art/k1-00/1pabxc4.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "章魚的八隻腳",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/0kp37zf",
+   "path": "public/art/k1-00/0kp37zf.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-00",
+   "art": "九顆球",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-00/10dqx97",
+   "path": "public/art/k1-00/10dqx97.webp",
+   "kind": "故事圖",
+   "lesson": "k1-00",
+   "art": "故事《數一數》第1頁：一、二、三，數一數。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-00/0kewi0n",
+   "path": "public/art/k1-00/0kewi0n.webp",
+   "kind": "故事圖",
+   "lesson": "k1-00",
+   "art": "故事《數一數》第2頁：三隻小鳥，四條魚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-00/1eedbkw",
+   "path": "public/art/k1-00/1eedbkw.webp",
+   "kind": "故事圖",
+   "lesson": "k1-00",
+   "art": "故事《數一數》第3頁：五根手指，六朵花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-00/1inq37n",
+   "path": "public/art/k1-00/1inq37n.webp",
+   "kind": "故事圖",
+   "lesson": "k1-00",
+   "art": "故事《數一數》第4頁：七顆星星，八隻腳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-00/0dp22q2",
+   "path": "public/art/k1-00/0dp22q2.webp",
+   "kind": "故事圖",
+   "lesson": "k1-00",
+   "art": "故事《數一數》第5頁：九顆球，十根手指，數到十！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-01/1dna4ql",
+   "path": "public/art/k1-01/1dna4ql.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "女孩雙手拍一下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/1wokd0a",
+   "path": "public/art/k1-01/1wokd0a.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "女孩笑著連拍兩下手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/1j604qe",
+   "path": "public/art/k1-01/1j604qe.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "女孩舉起畫面左邊那隻手拍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/08lyqzn",
+   "path": "public/art/k1-01/08lyqzn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "女孩舉起畫面右邊那隻手拍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0cife13",
+   "path": "public/art/k1-01/0cife13.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "兩手在胸前相拍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0xuy2gu",
+   "path": "public/art/k1-01/0xuy2gu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "大人指著畫面外的你，請你拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0t74aud",
+   "path": "public/art/k1-01/0t74aud.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "旁邊一個男孩在拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0ize5xu",
+   "path": "public/art/k1-01/0ize5xu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "男孩跟著女孩一起拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0ba7aed",
+   "path": "public/art/k1-01/0ba7aed.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "兩個小朋友都在拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0033ubs",
+   "path": "public/art/k1-01/0033ubs.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "女孩左手舉高、右手放低",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/0fpxhva",
+   "path": "public/art/k1-01/0fpxhva.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "拍一下手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/12kfm67",
+   "path": "public/art/k1-01/12kfm67.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-01",
+   "art": "換成右手舉高、左手放低",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-01/1h2ktnx",
+   "path": "public/art/k1-01/1h2ktnx.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "女孩拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/037m0kz",
+   "path": "public/art/k1-01/037m0kz.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "畫面左邊那隻手舉起來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/176267m",
+   "path": "public/art/k1-01/176267m.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "畫面右邊那隻手舉起來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/0jgdlhi",
+   "path": "public/art/k1-01/0jgdlhi.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "指著畫面前的小朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/06bd3cm",
+   "path": "public/art/k1-01/06bd3cm.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "兩手相拍",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/1jddl28",
+   "path": "public/art/k1-01/1jddl28.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "兩個小朋友拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/0am7dwj",
+   "path": "public/art/k1-01/0am7dwj.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "男孩跟著拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/1df7k7j",
+   "path": "public/art/k1-01/1df7k7j.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "左手舉高",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/1sao7f7",
+   "path": "public/art/k1-01/1sao7f7.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-01",
+   "art": "右手放低",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-01/035zgni",
+   "path": "public/art/k1-01/035zgni.webp",
+   "kind": "故事圖",
+   "lesson": "k1-01",
+   "art": "故事《拍拍手》第1頁：拍拍手。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-01/15orjqb",
+   "path": "public/art/k1-01/15orjqb.webp",
+   "kind": "故事圖",
+   "lesson": "k1-01",
+   "art": "故事《拍拍手》第2頁：左手拍一下，右手拍一下。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-01/12dyxl8",
+   "path": "public/art/k1-01/12dyxl8.webp",
+   "kind": "故事圖",
+   "lesson": "k1-01",
+   "art": "故事《拍拍手》第3頁：你拍拍手，他也拍拍手。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-01/1otqcrc",
+   "path": "public/art/k1-01/1otqcrc.webp",
+   "kind": "故事圖",
+   "lesson": "k1-01",
+   "art": "故事《拍拍手》第4頁：左手上，右手下。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-01/0vcc6o3",
+   "path": "public/art/k1-01/0vcc6o3.webp",
+   "kind": "故事圖",
+   "lesson": "k1-01",
+   "art": "故事《拍拍手》第5頁：拍一拍，拍拍手！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-02/0serta8",
+   "path": "public/art/k1-02/0serta8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "手指著一隻小熊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0yoyaoe",
+   "path": "public/art/k1-02/0yoyaoe.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "女孩舉起左手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0nyz477",
+   "path": "public/art/k1-02/0nyz477.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "女孩舉起右手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/13irc69",
+   "path": "public/art/k1-02/13irc69.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "門口站著一個男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0w8luyw",
+   "path": "public/art/k1-02/0w8luyw.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "一個看不清楚的影子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0uoome3",
+   "path": "public/art/k1-02/0uoome3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "指著小朋友的手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/1unwzuh",
+   "path": "public/art/k1-02/1unwzuh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "一隻小熊，旁邊有問號",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/00nbn1e",
+   "path": "public/art/k1-02/00nbn1e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "女孩抱著小熊說是自己的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/1h2ktnx",
+   "path": "public/art/k1-02/1h2ktnx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "女孩拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/14i5mlh",
+   "path": "public/art/k1-02/14i5mlh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "兩個小朋友分餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/05al4yu",
+   "path": "public/art/k1-02/05al4yu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "女孩把一塊餅乾給男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0g0kblf",
+   "path": "public/art/k1-02/0g0kblf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "兩個小朋友揮手打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/1srvdq3",
+   "path": "public/art/k1-02/1srvdq3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "餅乾分成兩堆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/050n9ez",
+   "path": "public/art/k1-02/050n9ez.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "拍完手比讚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0w9isri",
+   "path": "public/art/k1-02/0w9isri.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "男孩開心點頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/04d1yc3",
+   "path": "public/art/k1-02/04d1yc3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "打開門看到好朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/1g6k4c0",
+   "path": "public/art/k1-02/1g6k4c0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "地上好多玩具",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0k9q1vy",
+   "path": "public/art/k1-02/0k9q1vy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "又多給一塊餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/0liv7us",
+   "path": "public/art/k1-02/0liv7us.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "給男孩一塊餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/09jkkbl",
+   "path": "public/art/k1-02/09jkkbl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-02",
+   "art": "一台玩具車，旁邊有問號",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-02/051f2og",
+   "path": "public/art/k1-02/051f2og.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "小熊旁邊有問號",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/1arncjx",
+   "path": "public/art/k1-02/1arncjx.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "一隻手，旁邊有問號",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/17fie3o",
+   "path": "public/art/k1-02/17fie3o.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "門口的男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/1qw1j0q",
+   "path": "public/art/k1-02/1qw1j0q.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "女孩指著自己拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/00om9c8",
+   "path": "public/art/k1-02/00om9c8.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "餅乾分完",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/0wk0qs5",
+   "path": "public/art/k1-02/0wk0qs5.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "拍完手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/1dly39a",
+   "path": "public/art/k1-02/1dly39a.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "分餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/15121tz",
+   "path": "public/art/k1-02/15121tz.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "女孩指著自己抱著小熊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/07ifr66",
+   "path": "public/art/k1-02/07ifr66.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "好多玩具",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/1cv6s2s",
+   "path": "public/art/k1-02/1cv6s2s.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "給一塊餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/1oz7z7d",
+   "path": "public/art/k1-02/1oz7z7d.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "玩具車",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/0guodj2",
+   "path": "public/art/k1-02/0guodj2.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-02",
+   "art": "開門看到好朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-02/06v5dcq",
+   "path": "public/art/k1-02/06v5dcq.webp",
+   "kind": "故事圖",
+   "lesson": "k1-02",
+   "art": "故事《這是誰的？》第1頁：好多啊！這是誰的？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-02/01e2230",
+   "path": "public/art/k1-02/01e2230.webp",
+   "kind": "故事圖",
+   "lesson": "k1-02",
+   "art": "故事《這是誰的？》第2頁：這是你的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-02/150sj8e",
+   "path": "public/art/k1-02/150sj8e.webp",
+   "kind": "故事圖",
+   "lesson": "k1-02",
+   "art": "故事《這是誰的？》第3頁：這是我的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-02/19pxfva",
+   "path": "public/art/k1-02/19pxfva.webp",
+   "kind": "故事圖",
+   "lesson": "k1-02",
+   "art": "故事《這是誰的？》第4頁：我分你一個。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-02/0hngap3",
+   "path": "public/art/k1-02/0hngap3.webp",
+   "kind": "故事圖",
+   "lesson": "k1-02",
+   "art": "故事《這是誰的？》第5頁：你好！好啊！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-03/03410w4",
+   "path": "public/art/k1-03/03410w4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "公園裡的秋千",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1w8on35",
+   "path": "public/art/k1-03/1w8on35.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "空空的秋千",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1htnsi8",
+   "path": "public/art/k1-03/1htnsi8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩個小朋友牽手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1vaeq5a",
+   "path": "public/art/k1-03/1vaeq5a.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩個人分餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1nqxd7b",
+   "path": "public/art/k1-03/1nqxd7b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩人一起坐秋千",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0o703n5",
+   "path": "public/art/k1-03/0o703n5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "女孩在秋千上大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0bpgjzc",
+   "path": "public/art/k1-03/0bpgjzc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "男孩陪女孩玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1ccbpz8",
+   "path": "public/art/k1-03/1ccbpz8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "女孩一個人站在秋千旁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/013nqd8",
+   "path": "public/art/k1-03/013nqd8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "秋千盪得很高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/0dq5d9r",
+   "path": "public/art/k1-03/0dq5d9r.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "一座很高的山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/17mea24",
+   "path": "public/art/k1-03/17mea24.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩人一起爬山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0enncxl",
+   "path": "public/art/k1-03/0enncxl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "走到終點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0pq89kq",
+   "path": "public/art/k1-03/0pq89kq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "小朋友站在山頂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0zglof6",
+   "path": "public/art/k1-03/0zglof6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "一座又寬又大的山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0xv7r0y",
+   "path": "public/art/k1-03/0xv7r0y.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "藍藍的海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/0dzb111",
+   "path": "public/art/k1-03/0dzb111.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "一望無際的海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/06ymfvp",
+   "path": "public/art/k1-03/06ymfvp.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩個小朋友勾肩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1yx08lm",
+   "path": "public/art/k1-03/1yx08lm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩人笑著抱在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/0d5g02y",
+   "path": "public/art/k1-03/0d5g02y.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩人牽手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/01luue9",
+   "path": "public/art/k1-03/01luue9.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-03",
+   "art": "兩人一起盪秋千",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-03/1n4vt9n",
+   "path": "public/art/k1-03/1n4vt9n.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "秋千",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/12aolho",
+   "path": "public/art/k1-03/12aolho.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "在秋千上玩",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/1pjrmsm",
+   "path": "public/art/k1-03/1pjrmsm.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "女孩一個人",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/1vswc63",
+   "path": "public/art/k1-03/1vswc63.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "一座山",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/0hp9iw7",
+   "path": "public/art/k1-03/0hp9iw7.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "站在山頂",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/1uo3d1f",
+   "path": "public/art/k1-03/1uo3d1f.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "又寬又大的山",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/0zomxp2",
+   "path": "public/art/k1-03/0zomxp2.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "好朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/17a4bvw",
+   "path": "public/art/k1-03/17a4bvw.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "一起盪秋千",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/1ehfcua",
+   "path": "public/art/k1-03/1ehfcua.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-03",
+   "art": "兩人抱在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-03/0sw1mdj",
+   "path": "public/art/k1-03/0sw1mdj.webp",
+   "kind": "故事圖",
+   "lesson": "k1-03",
+   "art": "故事《秋千》第1頁：這是誰的秋千？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-03/0a55jc1",
+   "path": "public/art/k1-03/0a55jc1.webp",
+   "kind": "故事圖",
+   "lesson": "k1-03",
+   "art": "故事《秋千》第2頁：我和你玩秋千。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-03/0zuhks8",
+   "path": "public/art/k1-03/0zuhks8.webp",
+   "kind": "故事圖",
+   "lesson": "k1-03",
+   "art": "故事《秋千》第3頁：秋千好高啊！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-03/0gwguni",
+   "path": "public/art/k1-03/0gwguni.webp",
+   "kind": "故事圖",
+   "lesson": "k1-03",
+   "art": "故事《秋千》第4頁：我到山上了。大海好大啊！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-03/0jyg5xg",
+   "path": "public/art/k1-03/0jyg5xg.webp",
+   "kind": "故事圖",
+   "lesson": "k1-03",
+   "art": "故事《秋千》第5頁：我們是好朋友，我們一起玩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-04/0rtzo13",
+   "path": "public/art/k1-04/0rtzo13.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "高高的男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/0wpmreb",
+   "path": "public/art/k1-04/0wpmreb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "矮矮的女孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/0c0r1bw",
+   "path": "public/art/k1-04/0c0r1bw.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "下課鐘響，小朋友跑出教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/1w5ohuf",
+   "path": "public/art/k1-04/1w5ohuf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "大個子和小個子站在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/18ip7hk",
+   "path": "public/art/k1-04/18ip7hk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "兩人一起踢球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/0jv6dix",
+   "path": "public/art/k1-04/0jv6dix.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "兩手拉在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/07xwb9h",
+   "path": "public/art/k1-04/07xwb9h.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "大個子牽著小個子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/16xq7d8",
+   "path": "public/art/k1-04/16xq7d8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "女孩指著前面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/11g2d5s",
+   "path": "public/art/k1-04/11g2d5s.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "男孩彎腰看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/0mi7xk8",
+   "path": "public/art/k1-04/0mi7xk8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "男孩跑來找女孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/066bgse",
+   "path": "public/art/k1-04/066bgse.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "兩人在草叢裡找",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/1u0lzto",
+   "path": "public/art/k1-04/1u0lzto.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "兩隻青蛙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/17hrzxq",
+   "path": "public/art/k1-04/17hrzxq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "綠綠的山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/10myubo",
+   "path": "public/art/k1-04/10myubo.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "池塘邊兩隻青蛙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/0srgb14",
+   "path": "public/art/k1-04/0srgb14.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "小朋友跳起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/0j6x8xh",
+   "path": "public/art/k1-04/0j6x8xh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "快要踩到青蛙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/1nsmwj7",
+   "path": "public/art/k1-04/1nsmwj7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-04",
+   "art": "兩人笑得好開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-04/0few8k0",
+   "path": "public/art/k1-04/0few8k0.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "下課鐘",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/1p7ct56",
+   "path": "public/art/k1-04/1p7ct56.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "兩人站在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/0hcmuwh",
+   "path": "public/art/k1-04/0hcmuwh.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "兩人踢球",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/1m59w0o",
+   "path": "public/art/k1-04/1m59w0o.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "指著前面",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/0t5l70w",
+   "path": "public/art/k1-04/0t5l70w.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "跑來找女孩",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/119imzs",
+   "path": "public/art/k1-04/119imzs.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "彎腰看",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/1207395",
+   "path": "public/art/k1-04/1207395.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "一隻青蛙",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/06f53n3",
+   "path": "public/art/k1-04/06f53n3.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-04",
+   "art": "開心大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-04/0dc3q5t",
+   "path": "public/art/k1-04/0dc3q5t.webp",
+   "kind": "故事圖",
+   "lesson": "k1-04",
+   "art": "故事《大個子和小個子》第1頁：他是大個子，我是小個子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-04/0qyi7ld",
+   "path": "public/art/k1-04/0qyi7ld.webp",
+   "kind": "故事圖",
+   "lesson": "k1-04",
+   "art": "故事《大個子和小個子》第2頁：下課了！我們兩個人一起玩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-04/0kebf7s",
+   "path": "public/art/k1-04/0kebf7s.webp",
+   "kind": "故事圖",
+   "lesson": "k1-04",
+   "art": "故事《大個子和小個子》第3頁：大個子拉小個子。我們一起找。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-04/1irbdf8",
+   "path": "public/art/k1-04/1irbdf8.webp",
+   "kind": "故事圖",
+   "lesson": "k1-04",
+   "art": "故事《大個子和小個子》第4頁：你看！我看到兩隻青蛙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-04/019nlfq",
+   "path": "public/art/k1-04/019nlfq.webp",
+   "kind": "故事圖",
+   "lesson": "k1-04",
+   "art": "故事《大個子和小個子》第5頁：小心！下課了，好開心！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-05/0r35ved",
+   "path": "public/art/k1-05/0r35ved.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "兩人背靠背比身高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/18o7y7i",
+   "path": "public/art/k1-05/18o7y7i.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "一扇門打開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/0b3v41j",
+   "path": "public/art/k1-05/0b3v41j.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "門裡面站著小朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1q2c4bj",
+   "path": "public/art/k1-05/1q2c4bj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "門外有影子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1nhnp8f",
+   "path": "public/art/k1-05/1nhnp8f.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "門外站著男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1xepbef",
+   "path": "public/art/k1-05/1xepbef.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "房間裡兩隻青蛙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1mhi3tw",
+   "path": "public/art/k1-05/1mhi3tw.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "一個包起來的盒子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1c31qop",
+   "path": "public/art/k1-05/1c31qop.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "女孩拿望遠鏡看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/0ck9pug",
+   "path": "public/art/k1-05/0ck9pug.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "女孩搖頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0466mut",
+   "path": "public/art/k1-05/0466mut.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "男孩歪頭問",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1vdgu9w",
+   "path": "public/art/k1-05/1vdgu9w.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "兩張很像的圖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/12yqyun",
+   "path": "public/art/k1-05/12yqyun.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "兩人一起玩球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/17lsyh7",
+   "path": "public/art/k1-05/17lsyh7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "早上起床打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/0k27jth",
+   "path": "public/art/k1-05/0k27jth.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "窗外有月亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1iwce1f",
+   "path": "public/art/k1-05/1iwce1f.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "小朋友戴著紙皇冠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/1vxe30d",
+   "path": "public/art/k1-05/1vxe30d.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "戴皇冠的青蛙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0svewr7",
+   "path": "public/art/k1-05/0svewr7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "小朋友站在自己家門口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/11qjvkj",
+   "path": "public/art/k1-05/11qjvkj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "又遇到同一個朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/0dijxdd",
+   "path": "public/art/k1-05/0dijxdd.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-05",
+   "art": "女孩盯著兩張圖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-05/13oflsw",
+   "path": "public/art/k1-05/13oflsw.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "比身高",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/1muc55z",
+   "path": "public/art/k1-05/1muc55z.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "打開的門",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0k60ojb",
+   "path": "public/art/k1-05/0k60ojb.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "人站在門裡面",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/1ti4ubw",
+   "path": "public/art/k1-05/1ti4ubw.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "人站在門外面",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/1rdw3qs",
+   "path": "public/art/k1-05/1rdw3qs.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "門外有人",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0clrev3",
+   "path": "public/art/k1-05/0clrev3.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "盒子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/1mu0g1b",
+   "path": "public/art/k1-05/1mu0g1b.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "兩張圖",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0tl8zc5",
+   "path": "public/art/k1-05/0tl8zc5.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "太陽剛出來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0i8fs0b",
+   "path": "public/art/k1-05/0i8fs0b.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "月亮出來了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0c8w677",
+   "path": "public/art/k1-05/0c8w677.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "站在家門口",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/06nhg0e",
+   "path": "public/art/k1-05/06nhg0e.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "又遇到朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0ap9uas",
+   "path": "public/art/k1-05/0ap9uas.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-05",
+   "art": "盯著圖看",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-05/0qky6yo",
+   "path": "public/art/k1-05/0qky6yo.webp",
+   "kind": "故事圖",
+   "lesson": "k1-05",
+   "art": "故事《比一比》第1頁：我們比一比。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-05/17onepk",
+   "path": "public/art/k1-05/17onepk.webp",
+   "kind": "故事圖",
+   "lesson": "k1-05",
+   "art": "故事《比一比》第2頁：門裡有什麼？門外有什麼？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-05/17yr4aa",
+   "path": "public/art/k1-05/17yr4aa.webp",
+   "kind": "故事圖",
+   "lesson": "k1-05",
+   "art": "故事《比一比》第3頁：有什麼不同？我看了又看。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-05/116u41g",
+   "path": "public/art/k1-05/116u41g.webp",
+   "kind": "故事圖",
+   "lesson": "k1-05",
+   "art": "故事《比一比》第4頁：早上好！晚上好！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-05/1h09e8e",
+   "path": "public/art/k1-05/1h09e8e.webp",
+   "kind": "故事圖",
+   "lesson": "k1-05",
+   "art": "故事《比一比》第5頁：我是青蛙王子。又是你！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-06/07z73nc",
+   "path": "public/art/k1-06/07z73nc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "一條彎彎的小路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/1sqlte8",
+   "path": "public/art/k1-06/1sqlte8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "小路一直延伸到遠方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/1djapey",
+   "path": "public/art/k1-06/1djapey.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "小朋友量身高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/1yif7ox",
+   "path": "public/art/k1-06/1yif7ox.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "一朵白雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/1aztgwg",
+   "path": "public/art/k1-06/1aztgwg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "路邊開著白花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/04h0o0o",
+   "path": "public/art/k1-06/04h0o0o.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "路邊紅花白花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/1lt94fq",
+   "path": "public/art/k1-06/1lt94fq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "兩人在小路上走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/1bhymu1",
+   "path": "public/art/k1-06/1bhymu1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "女孩舉手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/1whpaja",
+   "path": "public/art/k1-06/1whpaja.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "花開在路邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/00w8mlg",
+   "path": "public/art/k1-06/00w8mlg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "抬頭看天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/0wm06l1",
+   "path": "public/art/k1-06/0wm06l1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "男孩把手放在耳邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/189mys0",
+   "path": "public/art/k1-06/189mys0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "一朵紅花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0349hhz",
+   "path": "public/art/k1-06/0349hhz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "手指著小路的起點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/16fgwk3",
+   "path": "public/art/k1-06/16fgwk3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "女孩頭上戴著一朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1-06/0xml4jk",
+   "path": "public/art/k1-06/0xml4jk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "指著遠方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/16u1v1f",
+   "path": "public/art/k1-06/16u1v1f.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1-06",
+   "art": "指著遠處的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/1op6rqk",
+   "path": "public/art/k1-06/1op6rqk.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "一條小路",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0k57fj6",
+   "path": "public/art/k1-06/0k57fj6.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "很長的小路",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0gdwdrs",
+   "path": "public/art/k1-06/0gdwdrs.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "一朵白花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/00jc0sm",
+   "path": "public/art/k1-06/00jc0sm.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "路邊白花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0zpr2ar",
+   "path": "public/art/k1-06/0zpr2ar.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "兩人走路",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0e2rr2z",
+   "path": "public/art/k1-06/0e2rr2z.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "抬頭看",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/1nw0uj9",
+   "path": "public/art/k1-06/1nw0uj9.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "手放耳邊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/13d280r",
+   "path": "public/art/k1-06/13d280r.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "路邊的花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0d5m5ra",
+   "path": "public/art/k1-06/0d5m5ra.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "小路起點",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/19ax2d1",
+   "path": "public/art/k1-06/19ax2d1.webp",
+   "kind": "測驗圖",
+   "lesson": "k1-06",
+   "art": "頭上戴花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1-06/0at8522",
+   "path": "public/art/k1-06/0at8522.webp",
+   "kind": "故事圖",
+   "lesson": "k1-06",
+   "art": "故事《小路》第1頁：這是小路，小路好長。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-06/1aj4ap1",
+   "path": "public/art/k1-06/1aj4ap1.webp",
+   "kind": "故事圖",
+   "lesson": "k1-06",
+   "art": "故事《小路》第2頁：路上有紅花，也有白花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-06/0s167hf",
+   "path": "public/art/k1-06/0s167hf.webp",
+   "kind": "故事圖",
+   "lesson": "k1-06",
+   "art": "故事《小路》第3頁：我們一起走，從這裡走到那裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-06/1dbujqz",
+   "path": "public/art/k1-06/1dbujqz.webp",
+   "kind": "故事圖",
+   "lesson": "k1-06",
+   "art": "故事《小路》第4頁：頭上有一朵花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1-06/1dmgm7y",
+   "path": "public/art/k1-06/1dmgm7y.webp",
+   "kind": "故事圖",
+   "lesson": "k1-06",
+   "art": "故事《小路》第5頁：你說什麼？那是什麼？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-01/0qixrt4",
+   "path": "public/art/k1b-01/0qixrt4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友指著大海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1ikorp0",
+   "path": "public/art/k1b-01/1ikorp0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "大人問小朋友想要什麼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/0ds4fwe",
+   "path": "public/art/k1b-01/0ds4fwe.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友安靜地看著前面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/0h4npui",
+   "path": "public/art/k1b-01/0h4npui.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "手指放在嘴巴前面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/13751xy",
+   "path": "public/art/k1b-01/13751xy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "藍藍的天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/14x4spx",
+   "path": "public/art/k1b-01/14x4spx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "天上有一朵白雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1vmyzrr",
+   "path": "public/art/k1b-01/1vmyzrr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "天空裡有白雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/0lm9ogj",
+   "path": "public/art/k1b-01/0lm9ogj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "一個空空的鳥巢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/0swo529",
+   "path": "public/art/k1b-01/0swo529.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "白雲飄在天上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/19k8107",
+   "path": "public/art/k1b-01/19k8107.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "天上有兩朵雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1v4s7jg",
+   "path": "public/art/k1b-01/1v4s7jg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "水花濺得好高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/0pz6zs3",
+   "path": "public/art/k1b-01/0pz6zs3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "青蛙在水裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1e8yodp",
+   "path": "public/art/k1b-01/1e8yodp.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "草叢裡一隻小蟲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/0giop5g",
+   "path": "public/art/k1b-01/0giop5g.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小蟲爬在草葉上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/02vg5nx",
+   "path": "public/art/k1b-01/02vg5nx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小鳥在天上飛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1s2f2fh",
+   "path": "public/art/k1b-01/1s2f2fh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "兩隻小鳥站在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/129b68b",
+   "path": "public/art/k1b-01/129b68b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "一株小草",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/0tzdfq7",
+   "path": "public/art/k1b-01/0tzdfq7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "草地上開著花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/10p6mcz",
+   "path": "public/art/k1b-01/10p6mcz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友走在最前面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1jowe58",
+   "path": "public/art/k1b-01/1jowe58.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友先看一看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/18qoawd",
+   "path": "public/art/k1b-01/18qoawd.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友看完一本書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1wd5bcy",
+   "path": "public/art/k1b-01/1wd5bcy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "玩具收好了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1qlhbhr",
+   "path": "public/art/k1b-01/1qlhbhr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友揮手說再見",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/08x3icb",
+   "path": "public/art/k1b-01/08x3icb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友再看一次",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1409uqv",
+   "path": "public/art/k1b-01/1409uqv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "小朋友跑去玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1iu2eo3",
+   "path": "public/art/k1b-01/1iu2eo3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-01",
+   "art": "兩個小朋友一起走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-01/1of9uqp",
+   "path": "public/art/k1b-01/1of9uqp.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "指著大海",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1yif7ox",
+   "path": "public/art/k1b-01/1yif7ox.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "一朵白雲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1o6vozd",
+   "path": "public/art/k1b-01/1o6vozd.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "安靜地看",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/08pxb2s",
+   "path": "public/art/k1b-01/08pxb2s.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "水花濺高",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/07ixwa0",
+   "path": "public/art/k1b-01/07ixwa0.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "草裡的小蟲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/18nfqpj",
+   "path": "public/art/k1b-01/18nfqpj.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "一隻小鳥在天上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1hlyo55",
+   "path": "public/art/k1b-01/1hlyo55.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "三隻小鳥",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1g703pa",
+   "path": "public/art/k1b-01/1g703pa.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "排第一個",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1gn8aym",
+   "path": "public/art/k1b-01/1gn8aym.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "看完書",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1r00xk8",
+   "path": "public/art/k1b-01/1r00xk8.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "揮手說再見",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/1x2toew",
+   "path": "public/art/k1b-01/1x2toew.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "一起走",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/0wk0qs5",
+   "path": "public/art/k1b-01/0wk0qs5.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-01",
+   "art": "拍完手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-01/0y953p2",
+   "path": "public/art/k1b-01/0y953p2.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-01",
+   "art": "故事《靜靜看》第1頁：我靜靜的看天空。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-01/1nqrbcj",
+   "path": "public/art/k1b-01/1nqrbcj.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-01",
+   "art": "故事《靜靜看》第2頁：天上有白雲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-01/0z0ev8y",
+   "path": "public/art/k1b-01/0z0ev8y.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-01",
+   "art": "故事《靜靜看》第3頁：水裡有青蛙，草裡有小蟲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-01/01tbbuz",
+   "path": "public/art/k1b-01/01tbbuz.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-01",
+   "art": "故事《靜靜看》第4頁：小鳥在天上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-01/10mt1f5",
+   "path": "public/art/k1b-01/10mt1f5.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-01",
+   "art": "故事《靜靜看》第5頁：看完了，再見！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-02/1bmv8ye",
+   "path": "public/art/k1b-02/1bmv8ye.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "花園裡開滿花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0n9e8zm",
+   "path": "public/art/k1b-02/0n9e8zm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友走去花園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0u6wyf2",
+   "path": "public/art/k1b-02/0u6wyf2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友聽小鳥唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/14j4q1m",
+   "path": "public/art/k1b-02/14j4q1m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "手放在耳朵旁邊聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1oasrjy",
+   "path": "public/art/k1b-02/1oasrjy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "花園裡沒有人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/10hmmbb",
+   "path": "public/art/k1b-02/10hmmbb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "花盆裡沒有花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/07fr6g7",
+   "path": "public/art/k1b-02/07fr6g7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友正在看花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0b9twti",
+   "path": "public/art/k1b-02/0b9twti.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "剛好遇到你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/09x5yjq",
+   "path": "public/art/k1b-02/09x5yjq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小鳥在唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1hgzfru",
+   "path": "public/art/k1b-02/1hgzfru.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友拿麥克風唱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1ll0cat",
+   "path": "public/art/k1b-02/1ll0cat.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友看著花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1so6757",
+   "path": "public/art/k1b-02/1so6757.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小鳥唱著歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0e70ji2",
+   "path": "public/art/k1b-02/0e70ji2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友輕輕地走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1p02ydj",
+   "path": "public/art/k1b-02/1p02ydj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "音符跳來跳去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1crnpay",
+   "path": "public/art/k1b-02/1crnpay.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友開心大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1xdbvcg",
+   "path": "public/art/k1b-02/1xdbvcg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友快步走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0a69kjq",
+   "path": "public/art/k1b-02/0a69kjq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友聽著歌聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/02ae780",
+   "path": "public/art/k1b-02/02ae780.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小鳥唱的歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0mjy79g",
+   "path": "public/art/k1b-02/0mjy79g.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小鳥從巢裡出來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/0crqiqy",
+   "path": "public/art/k1b-02/0crqiqy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友出門去玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/062l2eu",
+   "path": "public/art/k1b-02/062l2eu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "土裡冒出新芽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/036ctlx",
+   "path": "public/art/k1b-02/036ctlx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "一隻新的小熊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1ub827q",
+   "path": "public/art/k1b-02/1ub827q.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小小的新芽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/1iahvgn",
+   "path": "public/art/k1b-02/1iahvgn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "豆芽長高了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1yuocg5",
+   "path": "public/art/k1b-02/1yuocg5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友聞花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/16tmbs6",
+   "path": "public/art/k1b-02/16tmbs6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友聞到香味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/06q9vdm",
+   "path": "public/art/k1b-02/06q9vdm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "花瓣落在衣服上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1djapey",
+   "path": "public/art/k1b-02/1djapey.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "小朋友量身高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1rm34aq",
+   "path": "public/art/k1b-02/1rm34aq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "花香香的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1ehijdf",
+   "path": "public/art/k1b-02/1ehijdf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "一朵香香的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1qac2yq",
+   "path": "public/art/k1b-02/1qac2yq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "指著你問",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0g4mib4",
+   "path": "public/art/k1b-02/0g4mib4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-02",
+   "art": "找一找他在哪裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-02/1cxdu7u",
+   "path": "public/art/k1b-02/1cxdu7u.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "花園裡的花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/1v4rb99",
+   "path": "public/art/k1b-02/1v4rb99.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "聽小鳥唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0uytnoq",
+   "path": "public/art/k1b-02/0uytnoq.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "正在看花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0gc5acb",
+   "path": "public/art/k1b-02/0gc5acb.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "手放耳朵旁",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/056za38",
+   "path": "public/art/k1b-02/056za38.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "小鳥唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0vepmsi",
+   "path": "public/art/k1b-02/0vepmsi.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "看著花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/1fhyyme",
+   "path": "public/art/k1b-02/1fhyyme.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "輕快的音符",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/13t0v13",
+   "path": "public/art/k1b-02/13t0v13.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "快步走",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0br39g9",
+   "path": "public/art/k1b-02/0br39g9.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "拿麥克風唱",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0q75tgp",
+   "path": "public/art/k1b-02/0q75tgp.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "小鳥的歌",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0x8l9ph",
+   "path": "public/art/k1b-02/0x8l9ph.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "小鳥出來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/04bgqn2",
+   "path": "public/art/k1b-02/04bgqn2.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "冒出新芽",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/1ix09nb",
+   "path": "public/art/k1b-02/1ix09nb.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "出門去玩",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0jfruvk",
+   "path": "public/art/k1b-02/0jfruvk.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "聞花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/11invs3",
+   "path": "public/art/k1b-02/11invs3.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "花瓣在衣服上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/1a6ehuw",
+   "path": "public/art/k1b-02/1a6ehuw.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "香香的花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0fhrd6d",
+   "path": "public/art/k1b-02/0fhrd6d.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-02",
+   "art": "量身高",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-02/0400epw",
+   "path": "public/art/k1b-02/0400epw.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-02",
+   "art": "故事《花園裡有什麼》第1頁：花園裡有好多花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-02/1ffy68s",
+   "path": "public/art/k1b-02/1ffy68s.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-02",
+   "art": "故事《花園裡有什麼》第2頁：我聽小鳥唱著歌。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-02/1e6ys9m",
+   "path": "public/art/k1b-02/1e6ys9m.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-02",
+   "art": "故事《花園裡有什麼》第3頁：新芽出來了，小小的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-02/14hjftf",
+   "path": "public/art/k1b-02/14hjftf.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-02",
+   "art": "故事《花園裡有什麼》第4頁：我聞一聞，花好香啊！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-02/09te3bv",
+   "path": "public/art/k1b-02/09te3bv.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-02",
+   "art": "故事《花園裡有什麼》第5頁：我們一起去花園！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-03/18zm2a5",
+   "path": "public/art/k1b-03/18zm2a5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "媽媽走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1ddfelm",
+   "path": "public/art/k1b-03/1ddfelm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小朋友牽著媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1b5couu",
+   "path": "public/art/k1b-03/1b5couu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小朋友聽音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0qm1wo6",
+   "path": "public/art/k1b-03/0qm1wo6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "音樂很好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/12hyuo7",
+   "path": "public/art/k1b-03/12hyuo7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "音樂會開始",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1crnpay",
+   "path": "public/art/k1b-03/1crnpay.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小朋友開心大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0rcw9vc",
+   "path": "public/art/k1b-03/0rcw9vc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小朋友會唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/19og10i",
+   "path": "public/art/k1b-03/19og10i.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "媽媽唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/0gg5c5h",
+   "path": "public/art/k1b-03/0gg5c5h.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "音樂開始播放",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/07lc1vn",
+   "path": "public/art/k1b-03/07lc1vn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "大家開始唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1bwe5uk",
+   "path": "public/art/k1b-03/1bwe5uk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "招手請你過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1d5zpsq",
+   "path": "public/art/k1b-03/1d5zpsq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小鳥飛來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0z122s2",
+   "path": "public/art/k1b-03/0z122s2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "抱著很重的東西",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0yzdqck",
+   "path": "public/art/k1b-03/0yzdqck.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "一張重重的桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1r0v1k5",
+   "path": "public/art/k1b-03/1r0v1k5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "一首短短的歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0fibsl1",
+   "path": "public/art/k1b-03/0fibsl1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "一長一短兩條線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0krbbpf",
+   "path": "public/art/k1b-03/0krbbpf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "一陣風吹來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1na2hvy",
+   "path": "public/art/k1b-03/1na2hvy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "下起一陣雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0ccgua1",
+   "path": "public/art/k1b-03/0ccgua1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "風吹過去了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0bikl6k",
+   "path": "public/art/k1b-03/0bikl6k.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "媽媽站在後面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1bufjmz",
+   "path": "public/art/k1b-03/1bufjmz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "最後一道是青菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0l9zw37",
+   "path": "public/art/k1b-03/0l9zw37.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小朋友吃青菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1gu7il9",
+   "path": "public/art/k1b-03/1gu7il9.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "青菜很好吃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0kxqif6",
+   "path": "public/art/k1b-03/0kxqif6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "桌上有一盤菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/042crs2",
+   "path": "public/art/k1b-03/042crs2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "小朋友馬上過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/041ent1",
+   "path": "public/art/k1b-03/041ent1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "指著媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/0s636lu",
+   "path": "public/art/k1b-03/0s636lu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "一張桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1ut3vpf",
+   "path": "public/art/k1b-03/1ut3vpf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "桌上放著花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1hbfd7b",
+   "path": "public/art/k1b-03/1hbfd7b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "音樂真好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-03/1lq0kqs",
+   "path": "public/art/k1b-03/1lq0kqs.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-03",
+   "art": "比一個讚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/0lwevll",
+   "path": "public/art/k1b-03/0lwevll.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "聽音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/0cys6oe",
+   "path": "public/art/k1b-03/0cys6oe.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "音樂好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/14k17fy",
+   "path": "public/art/k1b-03/14k17fy.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "音樂開始",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/0vx6mjb",
+   "path": "public/art/k1b-03/0vx6mjb.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "媽媽來了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1f4ihlh",
+   "path": "public/art/k1b-03/1f4ihlh.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "重重的桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1olwj6v",
+   "path": "public/art/k1b-03/1olwj6v.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "短短的歌",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/153pla0",
+   "path": "public/art/k1b-03/153pla0.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "小鳥飛來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/0e4s2hg",
+   "path": "public/art/k1b-03/0e4s2hg.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "一陣風",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1hr4tkl",
+   "path": "public/art/k1b-03/1hr4tkl.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "風吹過去",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/10w1juz",
+   "path": "public/art/k1b-03/10w1juz.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "媽媽在後面",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/1m8wlys",
+   "path": "public/art/k1b-03/1m8wlys.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "吃青菜",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/04lz303",
+   "path": "public/art/k1b-03/04lz303.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "馬上過來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/03yhiy3",
+   "path": "public/art/k1b-03/03yhiy3.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "桌上的菜",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/00nkbyr",
+   "path": "public/art/k1b-03/00nkbyr.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-03",
+   "art": "青菜好吃",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-03/0a7bh6g",
+   "path": "public/art/k1b-03/0a7bh6g.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-03",
+   "art": "故事《媽媽的音樂會》第1頁：媽媽的音樂會開始了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-03/145noez",
+   "path": "public/art/k1b-03/145noez.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-03",
+   "art": "故事《媽媽的音樂會》第2頁：媽媽唱歌，我聽音樂。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-03/01cmbjv",
+   "path": "public/art/k1b-03/01cmbjv.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-03",
+   "art": "故事《媽媽的音樂會》第3頁：一陣風來了，歌短短的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-03/1tkauw1",
+   "path": "public/art/k1b-03/1tkauw1.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-03",
+   "art": "故事《媽媽的音樂會》第4頁：音樂過了，我們吃菜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-03/0talzql",
+   "path": "public/art/k1b-03/0talzql.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-03",
+   "art": "故事《媽媽的音樂會》第5頁：菜真好吃，我好快樂！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-04/0oz229d",
+   "path": "public/art/k1b-04/0oz229d.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "一雙鞋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0yjc966",
+   "path": "public/art/k1b-04/0yjc966.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友脫鞋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1k04k24",
+   "path": "public/art/k1b-04/1k04k24.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友回到家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1wzltiv",
+   "path": "public/art/k1b-04/1wzltiv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "爸爸回到家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1lan0dd",
+   "path": "public/art/k1b-04/1lan0dd.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友指著自己的家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0nnt045",
+   "path": "public/art/k1b-04/0nnt045.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "大家一起回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1t2wyqu",
+   "path": "public/art/k1b-04/1t2wyqu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "把鞋子脫下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0c669mm",
+   "path": "public/art/k1b-04/0c669mm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "門上的把手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1joivky",
+   "path": "public/art/k1b-04/1joivky.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友把鞋脫了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/17lm14s",
+   "path": "public/art/k1b-04/17lm14s.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "脫下鞋子穿著襪子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/061agkc",
+   "path": "public/art/k1b-04/061agkc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友牽著爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1vh0kcr",
+   "path": "public/art/k1b-04/1vh0kcr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "爸爸在家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/09voy81",
+   "path": "public/art/k1b-04/09voy81.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友靠著爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1gwz6k3",
+   "path": "public/art/k1b-04/1gwz6k3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友靠著媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0net20e",
+   "path": "public/art/k1b-04/0net20e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友看見小鳥",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1w5kbmf",
+   "path": "public/art/k1b-04/1w5kbmf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友見到爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0m3eejf",
+   "path": "public/art/k1b-04/0m3eejf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "鞋子看起來像小船",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/02ggkei",
+   "path": "public/art/k1b-04/02ggkei.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "看起來好像花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1od6gou",
+   "path": "public/art/k1b-04/1od6gou.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小船開過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/1a435rj",
+   "path": "public/art/k1b-04/1a435rj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "船上坐了好多人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0x0uz75",
+   "path": "public/art/k1b-04/0x0uz75.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "港口邊停著船",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/16s3uwg",
+   "path": "public/art/k1b-04/16s3uwg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小船開到港口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/12irhdg",
+   "path": "public/art/k1b-04/12irhdg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友站在門口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/07fflmx",
+   "path": "public/art/k1b-04/07fflmx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "港口裡有小船",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1sdcg7b",
+   "path": "public/art/k1b-04/1sdcg7b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友享受音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1nwmdql",
+   "path": "public/art/k1b-04/1nwmdql.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "曬著暖暖的太陽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0ckea8m",
+   "path": "public/art/k1b-04/0ckea8m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友很享受",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0g8b3tq",
+   "path": "public/art/k1b-04/0g8b3tq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "小朋友接過禮物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/0sfoirz",
+   "path": "public/art/k1b-04/0sfoirz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "一杯溫水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/1taym1e",
+   "path": "public/art/k1b-04/1taym1e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "溫暖的家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1a1nrbk",
+   "path": "public/art/k1b-04/1a1nrbk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "家裡暖暖的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0aft3ne",
+   "path": "public/art/k1b-04/0aft3ne.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-04",
+   "art": "媽媽的手暖暖的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-04/1yge32n",
+   "path": "public/art/k1b-04/1yge32n.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "回到家",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/1ambg2q",
+   "path": "public/art/k1b-04/1ambg2q.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "自己的家",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/088q018",
+   "path": "public/art/k1b-04/088q018.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "一起回家",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0ajq9lj",
+   "path": "public/art/k1b-04/0ajq9lj.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "把鞋脫了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0hkw2xh",
+   "path": "public/art/k1b-04/0hkw2xh.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "牽著爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0ebhgdk",
+   "path": "public/art/k1b-04/0ebhgdk.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "靠著爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/1j4p6eb",
+   "path": "public/art/k1b-04/1j4p6eb.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "看見小鳥",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/14y6vny",
+   "path": "public/art/k1b-04/14y6vny.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "見到爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/09q72bb",
+   "path": "public/art/k1b-04/09q72bb.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "鞋子像小船",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/1i8e9hj",
+   "path": "public/art/k1b-04/1i8e9hj.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "港口",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0u4p8x9",
+   "path": "public/art/k1b-04/0u4p8x9.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "站在門口",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/1slydep",
+   "path": "public/art/k1b-04/1slydep.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "港口的小船",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/0m22dx6",
+   "path": "public/art/k1b-04/0m22dx6.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "享受音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/05ecfax",
+   "path": "public/art/k1b-04/05ecfax.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "很享受",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/03lgqm7",
+   "path": "public/art/k1b-04/03lgqm7.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-04",
+   "art": "接過禮物",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-04/16xpfs7",
+   "path": "public/art/k1b-04/16xpfs7.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-04",
+   "art": "故事《回到家》第1頁：我回家了，把鞋子脫了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-04/0daglx3",
+   "path": "public/art/k1b-04/0daglx3.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-04",
+   "art": "故事《回到家》第2頁：我靠著爸爸，好溫暖。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-04/1szpi1k",
+   "path": "public/art/k1b-04/1szpi1k.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-04",
+   "art": "故事《回到家》第3頁：鞋子像小船。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-04/0vxlux6",
+   "path": "public/art/k1b-04/0vxlux6.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-04",
+   "art": "故事《回到家》第4頁：小船到港口，船上有好多人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-04/0bh1x5g",
+   "path": "public/art/k1b-04/0bh1x5g.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-04",
+   "art": "故事《回到家》第5頁：我享受溫暖的家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-05/1dbqp48",
+   "path": "public/art/k1b-05/1dbqp48.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友把種子種進土裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0u0rjip",
+   "path": "public/art/k1b-05/0u0rjip.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "一顆小小的種子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1ggpkjn",
+   "path": "public/art/k1b-05/1ggpkjn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友問媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1wyjkwh",
+   "path": "public/art/k1b-05/1wyjkwh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友問爸爸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0qijykl",
+   "path": "public/art/k1b-05/0qijykl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友看著種子問",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1q7r1qw",
+   "path": "public/art/k1b-05/1q7r1qw.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "看到朋友來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1s2n91o",
+   "path": "public/art/k1b-05/1s2n91o.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友想一想",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0msfoyu",
+   "path": "public/art/k1b-05/0msfoyu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "兩個人一起做",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/12fnv7m",
+   "path": "public/art/k1b-05/12fnv7m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小蟲在草裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0u57635",
+   "path": "public/art/k1b-05/0u57635.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "兩隻小鳥來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0nrxkzv",
+   "path": "public/art/k1b-05/0nrxkzv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小鳥剛飛來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0s3bopt",
+   "path": "public/art/k1b-05/0s3bopt.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友開心玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0zq3z2c",
+   "path": "public/art/k1b-05/0zq3z2c.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "種子需要水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/1m2xroe",
+   "path": "public/art/k1b-05/1m2xroe.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友抱著媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0kek9f3",
+   "path": "public/art/k1b-05/0kek9f3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "大家一起走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0gv3qmb",
+   "path": "public/art/k1b-05/0gv3qmb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小芽長大了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0jcduxq",
+   "path": "public/art/k1b-05/0jcduxq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友澆水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1k3dzr1",
+   "path": "public/art/k1b-05/1k3dzr1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友澆花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0alw1p9",
+   "path": "public/art/k1b-05/0alw1p9.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "陽光暖暖的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0wlw0w7",
+   "path": "public/art/k1b-05/0wlw0w7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "陽光照在花上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1ta7b9t",
+   "path": "public/art/k1b-05/1ta7b9t.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "暖暖的陽光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0m8gvfy",
+   "path": "public/art/k1b-05/0m8gvfy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "水裡有亮亮的光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0bzsb35",
+   "path": "public/art/k1b-05/0bzsb35.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友放下種子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1qugkco",
+   "path": "public/art/k1b-05/1qugkco.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "花放在桌上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/0av5k7b",
+   "path": "public/art/k1b-05/0av5k7b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "院子裡開著花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/13tshfh",
+   "path": "public/art/k1b-05/13tshfh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友在院子裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1dnh3x9",
+   "path": "public/art/k1b-05/1dnh3x9.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "外公走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/12kgwkr",
+   "path": "public/art/k1b-05/12kgwkr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友去公園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1hxgyv5",
+   "path": "public/art/k1b-05/1hxgyv5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "兩個小朋友說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0k103qf",
+   "path": "public/art/k1b-05/0k103qf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友和朋友說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1q0ddmd",
+   "path": "public/art/k1b-05/1q0ddmd.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "小朋友陪著朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-05/1htnsi8",
+   "path": "public/art/k1b-05/1htnsi8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-05",
+   "art": "兩個小朋友牽手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/023x05s",
+   "path": "public/art/k1b-05/023x05s.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "種下種子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/19uvrgs",
+   "path": "public/art/k1b-05/19uvrgs.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "問媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/1gt3ga2",
+   "path": "public/art/k1b-05/1gt3ga2.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "看著種子問",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/054tg3q",
+   "path": "public/art/k1b-05/054tg3q.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "一起做",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0uncftf",
+   "path": "public/art/k1b-05/0uncftf.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "小小的種子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/1oxszbi",
+   "path": "public/art/k1b-05/1oxszbi.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "小芽需要水",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0tkkiev",
+   "path": "public/art/k1b-05/0tkkiev.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "澆水",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/09c34u8",
+   "path": "public/art/k1b-05/09c34u8.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "放下種子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/1rznjko",
+   "path": "public/art/k1b-05/1rznjko.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "澆花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0q6raht",
+   "path": "public/art/k1b-05/0q6raht.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "院子裡的花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/0dhvm0g",
+   "path": "public/art/k1b-05/0dhvm0g.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-05",
+   "art": "去公園",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-05/1jpdstp",
+   "path": "public/art/k1b-05/1jpdstp.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-05",
+   "art": "故事《小種子》第1頁：我種下小小的種子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-05/03jnolw",
+   "path": "public/art/k1b-05/03jnolw.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-05",
+   "art": "故事《小種子》第2頁：種子需要水，我澆水。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-05/10y2psp",
+   "path": "public/art/k1b-05/10y2psp.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-05",
+   "art": "故事《小種子》第3頁：陽光好暖，院子裡有花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-05/0thydwy",
+   "path": "public/art/k1b-05/0thydwy.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-05",
+   "art": "故事《小種子》第4頁：於是它長大了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-05/0wg5lsx",
+   "path": "public/art/k1b-05/0wg5lsx.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-05",
+   "art": "故事《小種子》第5頁：我們是同伴，一起看它長大。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-06/13necqf",
+   "path": "public/art/k1b-06/13necqf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "奶奶走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0v0bmxb",
+   "path": "public/art/k1b-06/0v0bmxb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友和奶奶玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/142uufm",
+   "path": "public/art/k1b-06/142uufm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友跟著奶奶走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/1g8v8x1",
+   "path": "public/art/k1b-06/1g8v8x1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友跟在奶奶後面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0qvx9rl",
+   "path": "public/art/k1b-06/0qvx9rl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小跟班跑過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0xyceyj",
+   "path": "public/art/k1b-06/0xyceyj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友在班上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/11qy160",
+   "path": "public/art/k1b-06/11qy160.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友在床上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0p01glp",
+   "path": "public/art/k1b-06/0p01glp.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "奶奶坐在床上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0fhwd21",
+   "path": "public/art/k1b-06/0fhwd21.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "弟弟走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/144kbwt",
+   "path": "public/art/k1b-06/144kbwt.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友和弟弟玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/1ty5bdr",
+   "path": "public/art/k1b-06/1ty5bdr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "女孩在花園裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/1ysjvld",
+   "path": "public/art/k1b-06/1ysjvld.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "兩個女孩來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0mwb9sf",
+   "path": "public/art/k1b-06/0mwb9sf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友玩家家酒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/07qslct",
+   "path": "public/art/k1b-06/07qslct.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "家家酒很好玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/1174ccy",
+   "path": "public/art/k1b-06/1174ccy.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友拿著卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/19v1vt8",
+   "path": "public/art/k1b-06/19v1vt8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "奶奶拿著花走來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0rldz1a",
+   "path": "public/art/k1b-06/0rldz1a.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "一張卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0eqy1pt",
+   "path": "public/art/k1b-06/0eqy1pt.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友寫卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0ue3six",
+   "path": "public/art/k1b-06/0ue3six.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "卡片放在桌上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/1wlwl33",
+   "path": "public/art/k1b-06/1wlwl33.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "一片大大的葉子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/1imy3h7",
+   "path": "public/art/k1b-06/1imy3h7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友把花給朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/08cw0yt",
+   "path": "public/art/k1b-06/08cw0yt.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "把卡片給奶奶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/183pobh",
+   "path": "public/art/k1b-06/183pobh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友寫卡片給奶奶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/00vnk6k",
+   "path": "public/art/k1b-06/00vnk6k.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友抱著奶奶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/19bh2dj",
+   "path": "public/art/k1b-06/19bh2dj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "奶奶開心大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/06j30zi",
+   "path": "public/art/k1b-06/06j30zi.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友比愛心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/105fkx2",
+   "path": "public/art/k1b-06/105fkx2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "大家開心大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0ridh0z",
+   "path": "public/art/k1b-06/0ridh0z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "小朋友向奶奶打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0pfz333",
+   "path": "public/art/k1b-06/0pfz333.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "大家都來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/1tu1e5m",
+   "path": "public/art/k1b-06/1tu1e5m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-06",
+   "art": "花都開了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-06/0ze7bx5",
+   "path": "public/art/k1b-06/0ze7bx5.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "跟著奶奶走",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/19gwhzg",
+   "path": "public/art/k1b-06/19gwhzg.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "跟在奶奶後面",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0d8aplq",
+   "path": "public/art/k1b-06/0d8aplq.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "和奶奶玩",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/1ougiom",
+   "path": "public/art/k1b-06/1ougiom.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "玩家家酒",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0jbxoh7",
+   "path": "public/art/k1b-06/0jbxoh7.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "拿著卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/19ov6gd",
+   "path": "public/art/k1b-06/19ov6gd.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "卡片在桌上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/08tg2es",
+   "path": "public/art/k1b-06/08tg2es.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "把花給朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/01fr06a",
+   "path": "public/art/k1b-06/01fr06a.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "寫卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0cu7a5l",
+   "path": "public/art/k1b-06/0cu7a5l.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "抱著奶奶",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/1o46g7l",
+   "path": "public/art/k1b-06/1o46g7l.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "比愛心",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/158jhra",
+   "path": "public/art/k1b-06/158jhra.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-06",
+   "art": "向奶奶打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-06/0rbf2xm",
+   "path": "public/art/k1b-06/0rbf2xm.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-06",
+   "art": "故事《奶奶的小跟班》第1頁：奶奶來了，我跟著奶奶。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-06/0682s45",
+   "path": "public/art/k1b-06/0682s45.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-06",
+   "art": "故事《奶奶的小跟班》第2頁：我是奶奶的小跟班。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-06/0k0ylt1",
+   "path": "public/art/k1b-06/0k0ylt1.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-06",
+   "art": "故事《奶奶的小跟班》第3頁：我寫卡片，卡片給奶奶。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-06/1fdwn17",
+   "path": "public/art/k1b-06/1fdwn17.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-06",
+   "art": "故事《奶奶的小跟班》第4頁：奶奶您好，我喜歡您。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-06/1ljja2o",
+   "path": "public/art/k1b-06/1ljja2o.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-06",
+   "art": "故事《奶奶的小跟班》第5頁：奶奶好歡喜，我們都好歡喜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-07/03tqwc6",
+   "path": "public/art/k1b-07/03tqwc6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友作夢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1gn94ki",
+   "path": "public/art/k1b-07/1gn94ki.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友睡著作夢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/17uiuy6",
+   "path": "public/art/k1b-07/17uiuy6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "夢裡有一朵雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/140shua",
+   "path": "public/art/k1b-07/140shua.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友笑著作夢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0u5tsa7",
+   "path": "public/art/k1b-07/0u5tsa7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友躺在草地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0y2kv1z",
+   "path": "public/art/k1b-07/0y2kv1z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友躺下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1j8x6jv",
+   "path": "public/art/k1b-07/1j8x6jv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友自己走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1d7kzsm",
+   "path": "public/art/k1b-07/1d7kzsm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友自己看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0had06l",
+   "path": "public/art/k1b-07/0had06l.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友自己來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1qqna6x",
+   "path": "public/art/k1b-07/1qqna6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友自己做",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/00e1r7u",
+   "path": "public/art/k1b-07/00e1r7u.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "雲變得好大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0k4f1ma",
+   "path": "public/art/k1b-07/0k4f1ma.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "它變成一朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0pdrin6",
+   "path": "public/art/k1b-07/0pdrin6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友完成了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1eu0gtx",
+   "path": "public/art/k1b-07/1eu0gtx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "雲變成天鵝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0yh02jc",
+   "path": "public/art/k1b-07/0yh02jc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "雲像棉花一樣白",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1jr2kl7",
+   "path": "public/art/k1b-07/1jr2kl7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "白白的棉花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0r7x02b",
+   "path": "public/art/k1b-07/0r7x02b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友吃棉花糖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1gpl0uv",
+   "path": "public/art/k1b-07/1gpl0uv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "白白的棉花糖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/00jvpws",
+   "path": "public/art/k1b-07/00jvpws.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "天黑了有月亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0w29i8m",
+   "path": "public/art/k1b-07/0w29i8m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "一朵黑黑的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1d2ecpx",
+   "path": "public/art/k1b-07/1d2ecpx.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "白鵝游過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0ejh8m6",
+   "path": "public/art/k1b-07/0ejh8m6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "天鵝在水裡游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/032b5hr",
+   "path": "public/art/k1b-07/032b5hr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友得到一朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/0rjfdap",
+   "path": "public/art/k1b-07/0rjfdap.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "小朋友得到棉花糖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1p00kh7",
+   "path": "public/art/k1b-07/1p00kh7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "雲變得更大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/13xr5f9",
+   "path": "public/art/k1b-07/13xr5f9.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "花變得更漂亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1tm5t4q",
+   "path": "public/art/k1b-07/1tm5t4q.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "漂亮的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0c33947",
+   "path": "public/art/k1b-07/0c33947.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "漂亮的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0ltkhsz",
+   "path": "public/art/k1b-07/0ltkhsz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "太陽出來天亮了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-07/1e4xo8t",
+   "path": "public/art/k1b-07/1e4xo8t.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-07",
+   "art": "陽光亮亮的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1270t3y",
+   "path": "public/art/k1b-07/1270t3y.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "夢裡的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0qf6tck",
+   "path": "public/art/k1b-07/0qf6tck.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "躺在草地上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1a3b3n3",
+   "path": "public/art/k1b-07/1a3b3n3.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "笑著作夢",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1tk88ov",
+   "path": "public/art/k1b-07/1tk88ov.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "睡著作夢",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0dnr9x8",
+   "path": "public/art/k1b-07/0dnr9x8.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "自己走",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1ypd9ae",
+   "path": "public/art/k1b-07/1ypd9ae.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "自己來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0ge4j1a",
+   "path": "public/art/k1b-07/0ge4j1a.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "雲變大",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0042vhh",
+   "path": "public/art/k1b-07/0042vhh.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "完成了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0gd1rlo",
+   "path": "public/art/k1b-07/0gd1rlo.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "雲像棉花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1bomj2q",
+   "path": "public/art/k1b-07/1bomj2q.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "吃棉花糖",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1b8qo0w",
+   "path": "public/art/k1b-07/1b8qo0w.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "天黑有月亮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/1rv3gmw",
+   "path": "public/art/k1b-07/1rv3gmw.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-07",
+   "art": "得到一朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-07/0fvxahu",
+   "path": "public/art/k1b-07/0fvxahu.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-07",
+   "art": "故事《作夢的雲》第1頁：我躺在草上，看天上的雲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-07/1c18pce",
+   "path": "public/art/k1b-07/1c18pce.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-07",
+   "art": "故事《作夢的雲》第2頁：雲像棉花，白白的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-07/1t93stz",
+   "path": "public/art/k1b-07/1t93stz.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-07",
+   "art": "故事《作夢的雲》第3頁：雲變大了，變成棉花糖。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-07/0zxuxb7",
+   "path": "public/art/k1b-07/0zxuxb7.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-07",
+   "art": "故事《作夢的雲》第4頁：雲又變成天鵝，更漂亮了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-07/0g89t7b",
+   "path": "public/art/k1b-07/0g89t7b.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-07",
+   "art": "故事《作夢的雲》第5頁：天亮了，我作了好夢。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-08/0qlzjg5",
+   "path": "public/art/k1b-08/0qlzjg5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "妹妹走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1ft8m9p",
+   "path": "public/art/k1b-08/1ft8m9p.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "小朋友和妹妹玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/1dmxfdt",
+   "path": "public/art/k1b-08/1dmxfdt.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "天上下雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1gnd10s",
+   "path": "public/art/k1b-08/1gnd10s.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "妹妹穿著雨鞋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/117clrz",
+   "path": "public/art/k1b-08/117clrz.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "一雙雨鞋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/0il0sep",
+   "path": "public/art/k1b-08/0il0sep.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "雙手拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/03crqh4",
+   "path": "public/art/k1b-08/03crqh4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "小朋友穿雨鞋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/1shsd5x",
+   "path": "public/art/k1b-08/1shsd5x.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "穿上雨鞋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/0i4sb15",
+   "path": "public/art/k1b-08/0i4sb15.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "雨滴落下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/023kt88",
+   "path": "public/art/k1b-08/023kt88.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "水滴在花上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/1ii3tjb",
+   "path": "public/art/k1b-08/1ii3tjb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "小朋友玩遊戲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/0k5zazm",
+   "path": "public/art/k1b-08/0k5zazm.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "遊玩很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/1bq8g4t",
+   "path": "public/art/k1b-08/1bq8g4t.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "遊戲很好玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/0q5burq",
+   "path": "public/art/k1b-08/0q5burq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "妹妹玩遊戲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/02i54x2",
+   "path": "public/art/k1b-08/02i54x2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "一顆珍珠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1pxl7ye",
+   "path": "public/art/k1b-08/1pxl7ye.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "兩顆水滴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1lwpn8c",
+   "path": "public/art/k1b-08/1lwpn8c.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "白白的珍珠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/022l32f",
+   "path": "public/art/k1b-08/022l32f.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "珍珠在水裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1bxefaj",
+   "path": "public/art/k1b-08/1bxefaj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "雨落下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1w26mk8",
+   "path": "public/art/k1b-08/1w26mk8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "珍珠落進水裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/1dfe351",
+   "path": "public/art/k1b-08/1dfe351.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "水面上有花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/082a1mj",
+   "path": "public/art/k1b-08/082a1mj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "魚缸裡面有魚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1tx9xcv",
+   "path": "public/art/k1b-08/1tx9xcv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "金魚在水裡游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/0zhn0x8",
+   "path": "public/art/k1b-08/0zhn0x8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "魚在魚缸裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/1vza6iu",
+   "path": "public/art/k1b-08/1vza6iu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "魚缸裡有金魚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/0uypggh",
+   "path": "public/art/k1b-08/0uypggh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "大大的水缸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/14f9bia",
+   "path": "public/art/k1b-08/14f9bia.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "金魚游過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1el755n",
+   "path": "public/art/k1b-08/1el755n.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "金光在水面上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-08/15iwbfi",
+   "path": "public/art/k1b-08/15iwbfi.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "金魚游水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1rqtm2e",
+   "path": "public/art/k1b-08/1rqtm2e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-08",
+   "art": "魚游來游去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1n01tsr",
+   "path": "public/art/k1b-08/1n01tsr.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-08",
+   "art": "穿雨鞋",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/0t0jght",
+   "path": "public/art/k1b-08/0t0jght.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-08",
+   "art": "妹妹穿雨鞋",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/1bqpyso",
+   "path": "public/art/k1b-08/1bqpyso.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-08",
+   "art": "玩遊戲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-08/0tnn8m8",
+   "path": "public/art/k1b-08/0tnn8m8.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-08",
+   "art": "故事《妹妹的雨鞋》第1頁：下雨了，妹妹穿上雨鞋。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-08/1avap2e",
+   "path": "public/art/k1b-08/1avap2e.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-08",
+   "art": "故事《妹妹的雨鞋》第2頁：一雙雨鞋，雨滴落下來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-08/0vdfitq",
+   "path": "public/art/k1b-08/0vdfitq.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-08",
+   "art": "故事《妹妹的雨鞋》第3頁：水滴像珍珠，落在水面。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-08/0mzsw09",
+   "path": "public/art/k1b-08/0mzsw09.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-08",
+   "art": "故事《妹妹的雨鞋》第4頁：魚缸裡的金魚游來游去。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-08/0wnzgse",
+   "path": "public/art/k1b-08/0wnzgse.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-08",
+   "art": "故事《妹妹的雨鞋》第5頁：妹妹玩遊戲，好快樂。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-09/16u24cu",
+   "path": "public/art/k1b-09/16u24cu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "天上有一道彩虹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1itcr4p",
+   "path": "public/art/k1b-09/1itcr4p.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "彩虹很漂亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/07soag7",
+   "path": "public/art/k1b-09/07soag7.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友看彩虹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/03fubk2",
+   "path": "public/art/k1b-09/03fubk2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "彩虹在天上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1k65k3e",
+   "path": "public/art/k1b-09/1k65k3e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "太陽出來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/1ddjitu",
+   "path": "public/art/k1b-09/1ddjitu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1u2ni1c",
+   "path": "public/art/k1b-09/1u2ni1c.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "他是國王",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/1qdxnlo",
+   "path": "public/art/k1b-09/1qdxnlo.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友上國小",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0ffzhda",
+   "path": "public/art/k1b-09/0ffzhda.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友一起掃除",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0pdc9kf",
+   "path": "public/art/k1b-09/0pdc9kf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "掃一掃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1dhkk5t",
+   "path": "public/art/k1b-09/1dhkk5t.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "掃除好了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/00z2t0e",
+   "path": "public/art/k1b-09/00z2t0e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友洗手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/10gy0jc",
+   "path": "public/art/k1b-09/10gy0jc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "洗手好了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/114pf31",
+   "path": "public/art/k1b-09/114pf31.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "手洗乾淨了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/114emv4",
+   "path": "public/art/k1b-09/114emv4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "樹葉洗乾淨了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1ccobyu",
+   "path": "public/art/k1b-09/1ccobyu.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小馬走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0w2uf5i",
+   "path": "public/art/k1b-09/0w2uf5i.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友看小馬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0vf9vu5",
+   "path": "public/art/k1b-09/0vf9vu5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友低頭看花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0dfwycb",
+   "path": "public/art/k1b-09/0dfwycb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "雲低低的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/12bxdka",
+   "path": "public/art/k1b-09/12bxdka.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友刷鞋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/16pjt6k",
+   "path": "public/art/k1b-09/16pjt6k.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "鞋子刷好了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1ut686d",
+   "path": "public/art/k1b-09/1ut686d.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "大樹很高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/0cre61z",
+   "path": "public/art/k1b-09/0cre61z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "樹下有花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1xbpu27",
+   "path": "public/art/k1b-09/1xbpu27.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "葉子在樹上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/00dehix",
+   "path": "public/art/k1b-09/00dehix.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "一片葉子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0pz0kgi",
+   "path": "public/art/k1b-09/0pz0kgi.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "很多花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/09ffgw3",
+   "path": "public/art/k1b-09/09ffgw3.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友很好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0h77yny",
+   "path": "public/art/k1b-09/0h77yny.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "我認得他",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0kysaql",
+   "path": "public/art/k1b-09/0kysaql.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "小朋友認真看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/0uze3ow",
+   "path": "public/art/k1b-09/0uze3ow.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "送一朵花給你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-09/1v3djyd",
+   "path": "public/art/k1b-09/1v3djyd.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-09",
+   "art": "媽媽送我來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/1s5yf8r",
+   "path": "public/art/k1b-09/1s5yf8r.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "天上有彩虹",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/0ireq74",
+   "path": "public/art/k1b-09/0ireq74.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "看彩虹",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/16x2frz",
+   "path": "public/art/k1b-09/16x2frz.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "一起掃除",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/05sbvfr",
+   "path": "public/art/k1b-09/05sbvfr.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "洗手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/02gufwi",
+   "path": "public/art/k1b-09/02gufwi.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "小馬來了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/1rpiuqc",
+   "path": "public/art/k1b-09/1rpiuqc.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "低頭看花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/0rlleb9",
+   "path": "public/art/k1b-09/0rlleb9.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "刷鞋子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/18ab2vd",
+   "path": "public/art/k1b-09/18ab2vd.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "看小馬",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/0u16vma",
+   "path": "public/art/k1b-09/0u16vma.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "花很多",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/00vktp1",
+   "path": "public/art/k1b-09/00vktp1.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "我認識他",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/1teujsm",
+   "path": "public/art/k1b-09/1teujsm.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-09",
+   "art": "送一朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-09/0qu8tvz",
+   "path": "public/art/k1b-09/0qu8tvz.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-09",
+   "art": "故事《七彩的虹》第1頁：下雨了，太陽出來了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-09/094fa9d",
+   "path": "public/art/k1b-09/094fa9d.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-09",
+   "art": "故事《七彩的虹》第2頁：天上有彩虹，好漂亮。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-09/1f5u6wh",
+   "path": "public/art/k1b-09/1f5u6wh.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-09",
+   "art": "故事《七彩的虹》第3頁：我們掃地，洗手洗乾淨。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-09/1fvow80",
+   "path": "public/art/k1b-09/1fvow80.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-09",
+   "art": "故事《七彩的虹》第4頁：樹葉洗淨了，大樹下有花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-09/0rxq3wz",
+   "path": "public/art/k1b-09/0rxq3wz.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-09",
+   "art": "故事《七彩的虹》第5頁：我送給你一朵花。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-10/1dva8io",
+   "path": "public/art/k1b-10/1dva8io.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "草地上有花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/11u7snn",
+   "path": "public/art/k1b-10/11u7snn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "地上有葉子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/01rd83p",
+   "path": "public/art/k1b-10/01rd83p.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "雲的變化很多",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/17eeh92",
+   "path": "public/art/k1b-10/17eeh92.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "天變化了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/133mfvn",
+   "path": "public/art/k1b-10/133mfvn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "遊戲很有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1e9eggo",
+   "path": "public/art/k1b-10/1e9eggo.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "風箏很有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/0grl20n",
+   "path": "public/art/k1b-10/0grl20n.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "風箏線很長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1tyt142",
+   "path": "public/art/k1b-10/1tyt142.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "線在手上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/1q1oeli",
+   "path": "public/art/k1b-10/1q1oeli.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "大風來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/00t4nx0",
+   "path": "public/art/k1b-10/00t4nx0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "風箏升上天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/1by6etr",
+   "path": "public/art/k1b-10/1by6etr.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "小朋友放風箏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/1jqvuyb",
+   "path": "public/art/k1b-10/1jqvuyb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "風箏在天上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/0m9hnna",
+   "path": "public/art/k1b-10/0m9hnna.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "太陽升起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1trmhjb",
+   "path": "public/art/k1b-10/1trmhjb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "風箏很神奇",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/0jm0aj4",
+   "path": "public/art/k1b-10/0jm0aj4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "神奇的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/10an1vw",
+   "path": "public/art/k1b-10/10an1vw.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "小朋友很好奇",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/12emjwj",
+   "path": "public/art/k1b-10/12emjwj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "神奇的風箏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/0bb5vw0",
+   "path": "public/art/k1b-10/0bb5vw0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "跑得很快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1jflz36",
+   "path": "public/art/k1b-10/1jflz36.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "弟弟跑來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1vbe6x8",
+   "path": "public/art/k1b-10/1vbe6x8.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "小朋友跳一跳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/1wdz9wn",
+   "path": "public/art/k1b-10/1wdz9wn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "跳得很高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/0xdjny4",
+   "path": "public/art/k1b-10/0xdjny4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "妹妹笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/187emhf",
+   "path": "public/art/k1b-10/187emhf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "我們大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/10c7ez5",
+   "path": "public/art/k1b-10/10c7ez5.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "每天都快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/0svp31e",
+   "path": "public/art/k1b-10/0svp31e.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "每個人都來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/0p9g53z",
+   "path": "public/art/k1b-10/0p9g53z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "一件事情",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1gl9juk",
+   "path": "public/art/k1b-10/1gl9juk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "這是一件事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/0jnvmpi",
+   "path": "public/art/k1b-10/0jnvmpi.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "這件事情",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/0mpakuv",
+   "path": "public/art/k1b-10/0mpakuv.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "事情做完了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-10/0ckg8gi",
+   "path": "public/art/k1b-10/0ckg8gi.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-10",
+   "art": "心情很快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/1epwe3r",
+   "path": "public/art/k1b-10/1epwe3r.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-10",
+   "art": "雲的變化多",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/0bmudgs",
+   "path": "public/art/k1b-10/0bmudgs.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-10",
+   "art": "放風箏",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/14qdo0s",
+   "path": "public/art/k1b-10/14qdo0s.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-10",
+   "art": "我很好奇",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/0vumdzj",
+   "path": "public/art/k1b-10/0vumdzj.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-10",
+   "art": "跳一跳",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-10/11nj3v3",
+   "path": "public/art/k1b-10/11nj3v3.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-10",
+   "art": "故事《和你在一起》第1頁：草地上有花，我們放風箏。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-10/1gzz44k",
+   "path": "public/art/k1b-10/1gzz44k.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-10",
+   "art": "故事《和你在一起》第2頁：大風來了，風箏升上天。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-10/1iphh7w",
+   "path": "public/art/k1b-10/1iphh7w.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-10",
+   "art": "故事《和你在一起》第3頁：風箏好神奇，我們跑一跑，跳一跳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-10/1p9d9di",
+   "path": "public/art/k1b-10/1p9d9di.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-10",
+   "art": "故事《和你在一起》第4頁：你笑，我也笑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-10/19c4srg",
+   "path": "public/art/k1b-10/19c4srg.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-10",
+   "art": "故事《和你在一起》第5頁：每天和你在一起，好快樂。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-11/1lpw1xo",
+   "path": "public/art/k1b-11/1lpw1xo.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "今天是我的生日",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0i15pgk",
+   "path": "public/art/k1b-11/0i15pgk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "學生來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0p53l5w",
+   "path": "public/art/k1b-11/0p53l5w.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "生日快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1pkdui9",
+   "path": "public/art/k1b-11/1pkdui9.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "今天是好日子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1sudrdh",
+   "path": "public/art/k1b-11/1sudrdh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "今天很快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/12o5ezd",
+   "path": "public/art/k1b-11/12o5ezd.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "今天我長大了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/06zgu4z",
+   "path": "public/art/k1b-11/06zgu4z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我記得你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/16y7bpk",
+   "path": "public/art/k1b-11/16y7bpk.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "記得這一天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0sd6ldf",
+   "path": "public/art/k1b-11/0sd6ldf.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "唱歌時很快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1tl44vg",
+   "path": "public/art/k1b-11/1tl44vg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "這時我唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1vxte8o",
+   "path": "public/art/k1b-11/1vxte8o.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我知道",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/0kdvuln",
+   "path": "public/art/k1b-11/0kdvuln.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "你知道嗎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0nboi9m",
+   "path": "public/art/k1b-11/0nboi9m.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我知道了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1j6nkby",
+   "path": "public/art/k1b-11/1j6nkby.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "道路很長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0j706m0",
+   "path": "public/art/k1b-11/0j706m0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "你好嗎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1looi7w",
+   "path": "public/art/k1b-11/1looi7w.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "是你嗎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/14na2yn",
+   "path": "public/art/k1b-11/14na2yn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "小朋友上學去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0kw89dp",
+   "path": "public/art/k1b-11/0kw89dp.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我們是學生",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/10yq8le",
+   "path": "public/art/k1b-11/10yq8le.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我收到卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0ygqmps",
+   "path": "public/art/k1b-11/0ygqmps.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "收好卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0rldz1a",
+   "path": "public/art/k1b-11/0rldz1a.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "一張卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/0ayl5tl",
+   "path": "public/art/k1b-11/0ayl5tl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "張開雙手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0e4mt3d",
+   "path": "public/art/k1b-11/0e4mt3d.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "祝你生日快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/12y1ce4",
+   "path": "public/art/k1b-11/12y1ce4.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我祝福你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0sc8i7z",
+   "path": "public/art/k1b-11/0sc8i7z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "祝福你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/02kaxpc",
+   "path": "public/art/k1b-11/02kaxpc.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "我有福",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1esfbse",
+   "path": "public/art/k1b-11/1esfbse.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "第一個",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/0wt6oaw",
+   "path": "public/art/k1b-11/0wt6oaw.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "第二次來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/14diilj",
+   "path": "public/art/k1b-11/14diilj.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "這一次",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/0yputte",
+   "path": "public/art/k1b-11/0yputte.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "下一次見",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0uu3hz1",
+   "path": "public/art/k1b-11/0uu3hz1.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "謝謝你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/0doyhdq",
+   "path": "public/art/k1b-11/0doyhdq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-11",
+   "art": "多謝媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-11/0qintev",
+   "path": "public/art/k1b-11/0qintev.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-11",
+   "art": "今天我生日",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1lrvkng",
+   "path": "public/art/k1b-11/1lrvkng.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-11",
+   "art": "上學去",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/0dqode3",
+   "path": "public/art/k1b-11/0dqode3.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-11",
+   "art": "收到卡片",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-11/1xn0vz2",
+   "path": "public/art/k1b-11/1xn0vz2.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-11",
+   "art": "故事《生日快樂》第1頁：今天是我的生日。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-11/0u88u97",
+   "path": "public/art/k1b-11/0u88u97.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-11",
+   "art": "故事《生日快樂》第2頁：媽媽送我一張卡片。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-11/0rnk5g4",
+   "path": "public/art/k1b-11/0rnk5g4.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-11",
+   "art": "故事《生日快樂》第3頁：我收到卡片，好快樂。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-11/06y0k9b",
+   "path": "public/art/k1b-11/06y0k9b.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-11",
+   "art": "故事《生日快樂》第4頁：朋友說：祝你生日快樂！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-11/0r5fjkh",
+   "path": "public/art/k1b-11/0r5fjkh.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-11",
+   "art": "故事《生日快樂》第5頁：我說：謝謝你！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-12/1s2n91o",
+   "path": "public/art/k1b-12/1s2n91o.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "小朋友想一想",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0jyhk43",
+   "path": "public/art/k1b-12/0jyhk43.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我想你了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/1jxiaam",
+   "path": "public/art/k1b-12/1jxiaam.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "大燈亮了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0q3j148",
+   "path": "public/art/k1b-12/0q3j148.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "燈光很亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1m769je",
+   "path": "public/art/k1b-12/1m769je.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "小朋友向前走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/1hili70",
+   "path": "public/art/k1b-12/1hili70.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "前面有花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0iw9vbp",
+   "path": "public/art/k1b-12/0iw9vbp.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "一點一點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0zu603z",
+   "path": "public/art/k1b-12/0zu603z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "小朋友點點頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/00s7ofl",
+   "path": "public/art/k1b-12/00s7ofl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "一半給你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/19zcpfn",
+   "path": "public/art/k1b-12/19zcpfn.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "半天過去了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/17ygwft",
+   "path": "public/art/k1b-12/17ygwft.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "看清楚了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/12t93qb",
+   "path": "public/art/k1b-12/12t93qb.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "水清清的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/019u126",
+   "path": "public/art/k1b-12/019u126.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我看清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1wog72a",
+   "path": "public/art/k1b-12/1wog72a.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "清楚了嗎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/1a8cj9h",
+   "path": "public/art/k1b-12/1a8cj9h.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "小朋友停下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0rr8x3g",
+   "path": "public/art/k1b-12/0rr8x3g.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "不停地走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/1tq8k8w",
+   "path": "public/art/k1b-12/1tq8k8w.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "休息一下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1n45hiq",
+   "path": "public/art/k1b-12/1n45hiq.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "休一休再走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/00nds5q",
+   "path": "public/art/k1b-12/00nds5q.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "休息好了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/10nkvu0",
+   "path": "public/art/k1b-12/10nkvu0.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1mzopvl",
+   "path": "public/art/k1b-12/1mzopvl.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "魚兒游水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0enyn5z",
+   "path": "public/art/k1b-12/0enyn5z.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "兒子來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0ttbaql",
+   "path": "public/art/k1b-12/0ttbaql.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "好吧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0qemyg6",
+   "path": "public/art/k1b-12/0qemyg6.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我們走吧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0nq1b0v",
+   "path": "public/art/k1b-12/0nq1b0v.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我幫你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1arrx1b",
+   "path": "public/art/k1b-12/1arrx1b.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我幫媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1s8zkjh",
+   "path": "public/art/k1b-12/1s8zkjh.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "加油加油",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1uahhor",
+   "path": "public/art/k1b-12/1uahhor.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "加上一朵花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0pnea6c",
+   "path": "public/art/k1b-12/0pnea6c.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "我們加油",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1gy95zg",
+   "path": "public/art/k1b-12/1gy95zg.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "油亮亮的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/0ndznan",
+   "path": "public/art/k1b-12/0ndznan.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "慢慢走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0f6jjm2",
+   "path": "public/art/k1b-12/0f6jjm2.webp",
+   "kind": "生字句子圖",
+   "lesson": "k1b-12",
+   "art": "慢一點好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "k1b-12/1qa7f4f",
+   "path": "public/art/k1b-12/1qa7f4f.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-12",
+   "art": "想一想",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0lwkcq2",
+   "path": "public/art/k1b-12/0lwkcq2.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-12",
+   "art": "電燈亮了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/1bcc7op",
+   "path": "public/art/k1b-12/1bcc7op.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-12",
+   "art": "向前走",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0j0yr7m",
+   "path": "public/art/k1b-12/0j0yr7m.webp",
+   "kind": "測驗圖",
+   "lesson": "k1b-12",
+   "art": "停下來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "k1b-12/0g71045",
+   "path": "public/art/k1b-12/0g71045.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-12",
+   "art": "故事《小黑》第1頁：天黑了，我點起電燈。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-12/09fpzol",
+   "path": "public/art/k1b-12/09fpzol.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-12",
+   "art": "故事《小黑》第2頁：燈光亮亮的，看得清楚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-12/00u5qck",
+   "path": "public/art/k1b-12/00u5qck.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-12",
+   "art": "故事《小黑》第3頁：小黑停下來，休息一下。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-12/04cnmdc",
+   "path": "public/art/k1b-12/04cnmdc.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-12",
+   "art": "故事《小黑》第4頁：我幫小黑加油。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "k1b-12/1c5dcxm",
+   "path": "public/art/k1b-12/1c5dcxm.webp",
+   "kind": "故事圖",
+   "lesson": "k1b-12",
+   "art": "故事《小黑》第5頁：我們慢慢走回家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  }
+ ]
+}

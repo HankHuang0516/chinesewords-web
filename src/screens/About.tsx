@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { say } from '../speech/say';
+import { Art } from '../art/Art';
 
 const LINKS: { label: string; url: string; note: string }[] = [
   {
@@ -50,9 +51,9 @@ export function About({ onBack }: { onBack: () => void }) {
     <main className="screen about-screen">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">ℹ️ 關於</h1>
+        <h1 className="map-title"><Art id="ui/info" alt="資訊符號" decorative /> 關於</h1>
         <span className="topbar-spacer" />
       </header>
 
@@ -82,7 +83,7 @@ export function About({ onBack }: { onBack: () => void }) {
             }}
             onContextMenu={(e) => e.preventDefault()}
           >
-            <span className="about-link-label">🔗 {l.label}</span>
+            <span className="about-link-label"><Art id="ui/link" alt="連結符號" decorative /> {l.label}</span>
             <span className="about-link-note">{l.note}</span>
           </button>
         ))}

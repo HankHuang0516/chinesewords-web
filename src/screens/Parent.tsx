@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
+import { Art, ArtStars } from '../art/Art';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -44,9 +45,9 @@ export function Parent({
     <main className="screen parent-screen">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">👨‍👩‍👧 家長頁</h1>
+        <h1 className="map-title"><Art id="ui/family" alt="一家人" decorative /> 家長頁</h1>
         <span className="topbar-spacer" />
       </header>
 
@@ -88,11 +89,11 @@ export function Parent({
                   const s = quizStarsOf(progress, lesson.id, qi);
                   return (
                     <span key={qi} className="parent-quiz-stars">
-                      測驗{qi + 1}：{s > 0 ? '⭐'.repeat(s) : '未完成'}
+                      測驗{qi + 1}：{s > 0 ? <ArtStars count={s} /> : '未完成'}
                     </span>
                   );
                 })}
-                {progress.storyRead[lesson.id] && <span className="parent-quiz-stars">故事書：讀完了 📖</span>}
+                {progress.storyRead[lesson.id] && <span className="parent-quiz-stars">故事書：讀完了 <Art id="ui/book" alt="故事書" decorative /></span>}
               </span>
             </h2>
             {expanded && (

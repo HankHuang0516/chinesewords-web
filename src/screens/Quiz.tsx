@@ -6,6 +6,7 @@ import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { say, stopSaying } from '../speech/say';
+import { Art, ArtStars, lessonArtId } from '../art/Art';
 
 export interface QuizResult {
   stars: number;
@@ -115,9 +116,9 @@ export function Quiz({
     <main className="screen flow-screen quiz-screen" onPointerDown={() => setDemo(null)}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">🎈 小測驗</h1>
+        <h1 className="map-title"><Art id="ui/balloon" alt="氣球" decorative /> 小測驗</h1>
         <Hearts left={hearts} />
       </header>
 
@@ -142,22 +143,22 @@ export function Quiz({
                 .slice(item.blank + 1)
                 .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
               middle={
-                <div className="emoji-pic quiz-pic" data-testid="quiz-pic" aria-hidden>
-                  {item.pic}
+                <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
+                  <Art id={lessonArtId(lesson.id, item.art)} alt={item.art} />
                 </div>
               }
             />
           </div>
           {phase === 'correct' ? (
             <div className="quiz-correct" role="status">
-              <p className="quiz-correct-text">🎉 答對了！</p>
+              <p className="quiz-correct-text"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
               <button
                 type="button"
                 className="big-btn big-btn-primary next-btn"
                 data-testid="btn-next"
                 onClick={next}
               >
-                {itemIdx + 1 < quiz.items.length ? '下一題 ➡️' : '看星星 ⭐'}
+                {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id="ui/arrow-right" alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
               </button>
             </div>
           ) : (
@@ -168,8 +169,7 @@ export function Quiz({
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
           <p className="big-message">測驗做完了！</p>
           <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
-            {'⭐'.repeat(stars)}
-            <span className="quiz-stars-empty">{'☆'.repeat(3 - stars)}</span>
+            <ArtStars count={stars} empty={3 - stars} />
           </div>
           <Hearts left={hearts} />
           <button
@@ -178,7 +178,7 @@ export function Quiz({
             data-testid="btn-back-map"
             onClick={onBack}
           >
-            回地圖 🗺️
+            回地圖 <Art id="ui/map" alt="地圖" decorative />
           </button>
         </section>
       )}
@@ -197,7 +197,7 @@ export function Quiz({
           }
         >
           <span className="quiz-demo-card">？</span>
-          <span className="quiz-demo-finger">👆</span>
+          <span className="quiz-demo-finger"><Art id="ui/finger-up" alt="手指往上指" decorative /></span>
         </div>
       )}
       {burst && <StarBurst onDone={() => setBurst(false)} />}

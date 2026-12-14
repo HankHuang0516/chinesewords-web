@@ -1122,3 +1122,35 @@ html, body, #root, button, .screen {
   font-weight: 800;
   vertical-align: middle;
 }
+
+}
+
+/* 美術插槽（Art 元件）：圖未生出時中性佔位框＋id 小字，不退回 emoji */
+.art-slot {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: -0.12em;
+  flex: none;
+}
+.art-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 1.9em;
+  padding: 0 0.35em;
+  background: #e9ecef;
+  border-radius: 0.28em;
+  color: #868e96;
+  overflow: hidden;
+}
+.art-placeholder-id {
+  font-size: clamp(9px, 0.22em, 14px);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.emoji-pic .art-slot { width: 1.7em; height: 1.15em; }
+.emoji-pic .art-placeholder { width: auto; min-width: 2.4em; }
+.art-inline { margin: 0 0.04em; }

@@ -28,6 +28,7 @@ import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { say } from './speech/say';
+import { Art } from './art/Art';
 
 type Route =
   | { name: 'home' }
@@ -138,7 +139,7 @@ export default function App() {
   if (error) {
     body = (
       <main className="screen center-screen">
-        <p className="big-message">🌱 這一課還沒準備好</p>
+        <p className="big-message"><Art id="ui/sprout" alt="小芽苗" decorative /> 這一課還沒準備好</p>
         <p>先回首頁選別的課玩吧！</p>
         <div className="sentence-actions">
           <button
@@ -150,7 +151,7 @@ export default function App() {
               go({ name: 'home' });
             }}
           >
-            🏠 回首頁
+            <Art id="ui/home" alt="房子" decorative /> 回首頁
           </button>
           <button type="button" className="big-btn" onClick={() => location.reload()}>
             再試一次
@@ -161,14 +162,14 @@ export default function App() {
   } else if (!index) {
     body = (
       <main className="screen center-screen">
-        <p className="big-message">🌈 載入中…</p>
+        <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> 載入中…</p>
         <button
           type="button"
           className="big-btn big-btn-primary"
           data-testid="btn-loading-home"
           onClick={() => go({ name: 'home' })}
         >
-          🏠 回首頁
+          <Art id="ui/home" alt="房子" decorative /> 回首頁
         </button>
       </main>
     );
@@ -207,14 +208,14 @@ export default function App() {
     if (!lesson) {
       body = (
         <main className="screen center-screen">
-          <p className="big-message">🌈 載入中…</p>
+          <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> 載入中…</p>
           <button
             type="button"
             className="big-btn big-btn-primary"
             data-testid="btn-loading-home"
             onClick={() => go({ name: 'home' })}
           >
-            🏠 回首頁
+            <Art id="ui/home" alt="房子" decorative /> 回首頁
           </button>
         </main>
       );

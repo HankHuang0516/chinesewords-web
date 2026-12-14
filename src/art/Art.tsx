@@ -1,0 +1,77 @@
+import { useState } from 'react';
+
+/**
+ * 美術插槽：用 id 讀 public/art/<id>.webp（清單見 docs/art/manifest.json）。
+ * 圖還沒生出來時顯示中性佔位框（淺灰圓角＋id 小字），不退回 emoji。
+ * alt 用 art 描述；純裝飾圖傳 decorative（aria-hidden、alt 空）。
+ */
+export function artHash(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36).padStart(7, '0');
+}
+
+/** 教材圖 id：同一課 art 描述相同就是同一張（與 scripts/gen-art-manifest.mjs 相同演算法）。 */
+export function lessonArtId(lessonId: string, art: string): string {
+  return `${lessonId}/${artHash(art)}`;
+}
+
+export function storyArtId(lessonId: string, storyTitle: string, pageIndex: number, text: string): string {
+  return lessonArtId(lessonId, `故事《${storyTitle}》第${pageIndex + 1}頁：${text}`);
+}
+
+export function Art({
+  id,
+  alt,
+  decorative,
+  className,
+}: {
+  id: string;
+  alt?: string;
+  decorative?: boolean;
+  className?: string;
+}) {
+  const [missing, setMissing] = useState(false);
+  const label = decorative ? '' : (alt ?? id);
+  if (missing) {
+    return (
+      <span
+        className={`art-slot art-placeholder${className ? ` ${className}` : ''}`}
+        data-art-id={id}
+        role={decorative ? undefined : 'img'}
+        aria-label={decorative ? undefined : label}
+        aria-hidden={decorative || undefined}
+      >
+        <span className="art-placeholder-id">{id}</span>
+      </span>
+    );
+  }
+  return (
+    <img
+      className={`art-slot${className ? ` ${className}` : ''}`}
+      data-art-id={id}
+      src={`${import.meta.env.BASE_URL}art/${id}.webp`}
+      alt={label}
+      aria-hidden={decorative || undefined}
+      draggable={false}
+      onError={() => setMissing(true)}
+    />
+  );
+}
+
+/** 一排星星（計分用），取代文字星星。 */
+export function ArtStars({ count, empty = 0 }: { count: number; empty?: number }) {
+  return (
+    <>
+      {Array.from({ length: count }, (_, i) => (
+        <Art key={`s${i}`} id="ui/star" alt="星星" decorative className="art-inline" />
+      ))}
+      {Array.from({ length: empty }, (_, i) => (
+        <Art key={`e${i}`} id="ui/star-empty" alt="空心星星" decorative className="art-inline" />
+      ))}
+    </>
+  );
+}

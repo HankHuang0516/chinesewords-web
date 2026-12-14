@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
 import { hasTaiwanVoice, say } from '../speech/say';
+import { Art } from '../art/Art';
 
 /** 設定：注音顯示、語音開關與速度、慣用手。 */
 export function Settings({
@@ -30,9 +31,9 @@ export function Settings({
     <main className="screen settings-screen">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          ⬅️
+          <Art id="ui/arrow-left" alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">⚙️ 設定</h1>
+        <h1 className="map-title"><Art id="ui/gear" alt="齒輪" decorative /> 設定</h1>
         <span className="topbar-spacer" />
       </header>
 
@@ -113,7 +114,7 @@ export function Settings({
         <div className="setting-row">
           <span className="setting-label">試聽</span>
           <button type="button" className="big-btn" onClick={() => say('拍，拍手的拍')}>
-            🔊 念一次
+            <Art id="ui/speaker" alt="喇叭" decorative /> 念一次
           </button>
         </div>
 
