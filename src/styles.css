@@ -1122,3 +1122,6 @@ html, body, #root, button, .screen {
   font-weight: 800;
   vertical-align: middle;
 }
+
+/* 明確結束既有手機規則，避免 Vite 合併時把後面的共用外觀包進來。 */
+}

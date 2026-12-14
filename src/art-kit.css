@@ -1,0 +1,159 @@
+/* 蠟筆繪本共用外觀。關卡、計分、觸控及動畫時序仍由原元件處理。 */
+:root {
+  --art-paper: #fff8e9;
+  --art-ink: #253f34;
+  --art-blue: #caecf5;
+  --art-blue-line: #477f95;
+  --art-grass: #cbe694;
+  --art-grass-line: #648245;
+  --art-amber: #f6d76b;
+  --art-amber-line: #9b692f;
+  --art-paper-line: #a58762;
+  --art-card-radius: 20px;
+  --art-button-radius: 24px;
+  --art-line-width: 2px;
+  --art-inset: 6px;
+  --art-grain: repeating-linear-gradient(37deg, #8553150a 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(127deg, #fffdf16e 0 1px, transparent 1px 6px);
+  --art-raised: 0 3px 0 #695d4752, inset 0 0 0 2px #fffaf284;
+}
+
+/* 不縮小任何既有點擊目標；原本小於規格的共用按鈕提高到 56 px。 */
+:where(.screen button) {
+  min-inline-size: 56px;
+  min-block-size: 56px;
+}
+:where(.screen button):focus-visible {
+  outline: 3px solid #306989;
+  outline-offset: 3px;
+}
+.big-btn, .round-btn, .chip-btn, .version-chip, .grade-card,
+.lesson-card, .station, .parent-lesson-toggle, .about-link-btn {
+  color: var(--art-ink);
+  border-width: var(--art-line-width);
+  border-style: solid;
+  border-color: var(--art-paper-line);
+  background-image: var(--art-grain);
+  box-shadow: var(--art-raised);
+}
+.big-btn, .round-btn, .chip-btn, .parent-lesson-toggle, .about-link-btn {
+  background-color: var(--art-paper);
+}
+.big-btn, .chip-btn, .version-chip { border-radius: var(--art-button-radius); }
+.big-btn-primary, .version-open {
+  background-color: var(--art-grass);
+  border-color: var(--art-grass-line);
+}
+.grade-open { background-color: #ffe6a5; border-color: var(--art-amber-line); }
+.lesson-card { border-radius: var(--art-card-radius); }
+.lesson-card-notready, .grade-locked, .version-locked {
+  background-color: #f0ebdf;
+  border-color: #a2967d;
+}
+.lesson-notready {
+  background: var(--art-paper);
+  padding-block: var(--art-inset);
+}
+
+.round-btn[aria-label^="回"] {
+  position: relative;
+  color: transparent;
+  background-color: var(--art-blue);
+  border-color: var(--art-blue-line);
+}
+.round-btn[aria-label^="回"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 27px;
+  block-size: 27px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 5 2.8 15.8 13 27v-7.4l14.5.3V12l-14.5.3z' fill='%234a8196' stroke='%23284751' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m7 15.6 4.5-4.7m5 3.7 7.8-.2' stroke='%23e8f7fa' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.station { background-color: #eee9de; border-color: #9b9077; }
+.station-current, .station-unlocked {
+  background-color: var(--art-blue);
+  border-color: var(--art-blue-line);
+}
+.station-learned, .station-done {
+  background-color: var(--art-amber);
+  border-color: var(--art-amber-line);
+}
+.station-star { right: 0; }
+.dot { background-color: var(--art-paper); border-color: var(--art-paper-line); }
+.dot-on { background-color: var(--art-blue-line); border-color: var(--art-blue-line); }
+
+.writer-box {
+  background-color: #fffdf4;
+  border-color: var(--art-amber-line);
+  box-shadow: var(--art-raised);
+}
+.writer-flash {
+  border-color: #b8504a;
+  box-shadow: 0 0 0 6px #e6394659;
+}
+.emoji-pic {
+  background-color: var(--art-paper);
+  border: 2px solid var(--art-paper-line);
+  background-image: var(--art-grain);
+  box-shadow: var(--art-raised);
+}
+
+.tile, .slot {
+  border-width: 2px;
+  border-radius: 17px;
+  color: var(--art-ink);
+  background-image: var(--art-grain);
+}
+.tile {
+  min-inline-size: 72px;
+  min-block-size: 72px;
+  border-color: var(--art-paper-line);
+  background-color: var(--art-paper);
+  box-shadow: var(--art-raised);
+}
+.tile-shake { background-color: #fbd9d2; border-color: #a8554c; }
+.tile-selected { outline-color: var(--art-blue-line); }
+.tile-floating { box-shadow: 0 8px 15px #483d3355; }
+.slot {
+  border-color: var(--art-blue-line);
+  background-color: #eff9fb;
+  min-inline-size: 84px;
+}
+.quiz-screen .slot { min-inline-size: 96px; }
+.slot-filled { background-color: #f1f8de; border-color: var(--art-grass-line); }
+
+/* 注音聲調的寬度一起置中，不把右邊聲調擠靠框線。 */
+:where(.tile, .slot) .ruby-zhuyin { padding-inline-end: .43em; }
+:where(.tile, .slot) .ruby-tone { right: -0.08em; }
+
+.art-stars { display: inline-flex; gap: .13em; align-items: center; vertical-align: middle; }
+.art-mark { display: inline-block; inline-size: 1em; block-size: 1em; vertical-align: -.12em; }
+.art-mark-fill { stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.art-mark-shine, .art-heart-crack { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.art-star .art-mark-fill { fill: #f9d65f; stroke: #98652b; }
+.art-star .art-mark-shine { stroke: #fff4bd; }
+.art-star-empty .art-mark-fill { fill: #fff8e9; stroke: #8f836c; }
+.art-heart .art-mark-fill { fill: #e98277; stroke: #8b4542; }
+.art-heart .art-mark-shine { stroke: #ffe5d0; }
+.heart-lost { opacity: 1; filter: none; }
+.heart-lost .art-mark-fill { fill: #eee5d9; stroke: #8b7a6c; }
+.art-heart-crack { stroke: #877468; }
+
+.heart { display: inline-flex; align-items: center; }
+.quiz-stars { letter-spacing: normal; }
+
+@media (min-width: 390px) and (max-width: 640px) {
+  /* 390 px 仍可放下 4 × 84 px + 3 × 10 px；不縮小字卡來塞。 */
+  .tile { inline-size: 84px; block-size: 84px; }
+}
+@media (max-width: 520px) {
+  .grade-card { padding-inline: var(--art-inset); }
+}
+
+.parent-lesson-toggle {
+  min-inline-size: 56px;
+  min-block-size: 56px;
+}

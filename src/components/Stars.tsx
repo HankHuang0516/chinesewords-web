@@ -1,3 +1,4 @@
+import { ArtStar } from './ArtMarks';
 import { useEffect } from 'react';
 
 /** 撒星星：≤1.2 秒，點一下跳過。 */
@@ -31,7 +32,7 @@ export function StarBurst({ onDone }: { onDone: () => void }) {
             } as React.CSSProperties
           }
         >
-          ⭐
+          <ArtStar />
         </span>
       ))}
     </div>

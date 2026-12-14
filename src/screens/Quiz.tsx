@@ -1,3 +1,4 @@
+import { ArtStars } from '../components/ArtMarks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { Ruby } from '../components/Ruby';
@@ -183,8 +184,7 @@ export function Quiz({
             <span>測驗做完了！</span>
           </p>
           <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
-            {'⭐'.repeat(stars)}
-            <span className="quiz-stars-empty">{'☆'.repeat(3 - stars)}</span>
+            <ArtStars count={stars} total={3} />
           </div>
           <Hearts left={hearts} />
           <button

@@ -1,3 +1,4 @@
+import { ArtStars } from '../components/ArtMarks';
 import { useEffect, useRef, useState } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
@@ -112,7 +113,7 @@ export function Home({
         data-testid="lesson-card"
         data-lesson={l.id}
         data-ready="true"
-        style={{ background: LESSON_COLORS[i % LESSON_COLORS.length] }}
+        style={{ backgroundColor: LESSON_COLORS[i % LESSON_COLORS.length] }}
         onClick={() => onOpenLesson(l.id)}
       >
         <span className="lesson-emoji" aria-hidden>
@@ -122,7 +123,7 @@ export function Home({
         <span className="lesson-title">{l.title}</span>
         <span className="lesson-chars">{[...l.chars].join(' ')}</span>
         <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
-          {'⭐'.repeat(Math.min(learned, 5))}
+          <ArtStars count={Math.min(learned, 5)} />
           {learned > 5 ? ` ×${learned}` : ''}
           <span className="lesson-count">
             {learned}/{total}

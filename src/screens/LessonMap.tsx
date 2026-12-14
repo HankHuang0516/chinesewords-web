@@ -1,3 +1,4 @@
+import { ArtStar, ArtStars } from '../components/ArtMarks';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
 
@@ -120,7 +121,7 @@ export function LessonMap({
                   </span>
                   {isQuiz && stars > 0 && (
                     <span className="station-quiz-stars" aria-hidden>
-                      {'⭐'.repeat(stars)}
+                      <ArtStars count={stars} />
                     </span>
                   )}
                 </button>
@@ -147,7 +148,7 @@ export function LessonMap({
                 <span className="station-char">{st.char}</span>
                 {learned && (
                   <span className="station-star" aria-hidden>
-                    ⭐
+                    <ArtStar />
                   </span>
                 )}
               </button>

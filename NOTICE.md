@@ -13,3 +13,5 @@
 `docs/concept/k1-01/` 是使用 OpenAI ImageGen 依本專案教材情境與指派提供的 B 版參考圖製作的原創生成素材。未使用第三方圖庫或課本插畫，也未引入外部授權素材或字型檔。生成輸出受 [OpenAI 使用條款](https://openai.com/policies/terms-of-use/) 規範；這份註記不把素材另行授權為 CC0 或 MIT。生成方式見 [概念圖生成紀錄](docs/concept/prompts.md)。
 
 小芽五種表情與 CapCut 首幀沿用同一個原創角色，使用 OpenAI ImageGen 以本案已驗收的封面、角色設定圖作參考。透明 WebP 與洋紅底 PNG 是同一角色圖稿的不同輸出；來源、檔案用途與檢查見 [小芽表情說明](docs/art/xiaoya.md)。未新增圖庫、外部字型或網頁執行期依賴。
+
+物件 2 的返回箭頭、愛心、星星是本專案的原創 SVG；紙面筆觸使用本地 CSS。無外部素材、字型檔或網頁執行期連線。
