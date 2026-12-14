@@ -162,9 +162,11 @@ export function TileBoard({
         })}
       </div>
       <div className="tray" role="group" aria-label="字卡">
-        {tiles
-          .filter((t) => !usedIds.has(t.id))
-          .map((t) => (
+        {tiles.map((t) =>
+          usedIds.has(t.id) ? (
+            // 拿走的卡留空位，其他卡位置不動
+            <span key={t.id} className="tile tile-placeholder" aria-hidden />
+          ) : (
             <button
               key={t.id}
               type="button"
@@ -190,7 +192,8 @@ export function TileBoard({
             >
               <Ruby item={t.item} size={44} />
             </button>
-          ))}
+          ),
+        )}
       </div>
       {drag && dragTile && (
         <div

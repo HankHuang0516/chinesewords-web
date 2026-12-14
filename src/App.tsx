@@ -47,20 +47,23 @@ export default function App() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const onHash = () => setRoute(parseHash());
+    const onHash = () => {
+      setError('');
+      setRoute(parseHash());
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   useEffect(() => {
-    loadIndex().then(setIndex).catch((e) => setError(String(e)));
+    loadIndex().then(setIndex).catch((e) => { console.error(e); setError('load-failed'); });
   }, []);
 
   useEffect(() => {
     if (route.name !== 'home' && !lessons[route.lessonId]) {
       loadLesson(route.lessonId)
         .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
-        .catch((e) => setError(String(e)));
+        .catch((e) => { console.error(e); setError('load-failed'); });
     }
   }, [route, lessons]);
 
@@ -75,11 +78,24 @@ export default function App() {
   if (error) {
     return (
       <main className="screen center-screen">
-        <p className="big-message">😢 載入出問題了</p>
-        <p>{error}</p>
-        <button type="button" className="big-btn" onClick={() => location.reload()}>
-          再試一次
-        </button>
+        <p className="big-message">🌱 這一課還沒準備好</p>
+        <p>先回首頁選別的課玩吧！</p>
+        <div className="sentence-actions">
+          <button
+            type="button"
+            className="big-btn big-btn-primary"
+            data-testid="btn-error-home"
+            onClick={() => {
+              setError('');
+              go({ name: 'home' });
+            }}
+          >
+            🏠 回首頁
+          </button>
+          <button type="button" className="big-btn" onClick={() => location.reload()}>
+            再試一次
+          </button>
+        </div>
       </main>
     );
   }
@@ -142,8 +158,16 @@ export default function App() {
       key={`${lesson.id}-${data.char}-${route.step}`}
       lesson={lesson}
       data={data}
-      initialStep={route.step}
-      onBack={() => go({ name: 'map', lessonId: lesson.id })}
+      step={route.step}
+      onStepChange={(step) => go({ name: 'char', lessonId: lesson.id, char: data.char, step })}
+      onBack={() => {
+        // 返回鍵回上一步：拼句→拼詞→筆順→地圖（WEB-PLAN 第 5 節）
+        if (route.step === 'sentence' && data.words.length > 0)
+          go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
+        else if (route.step !== 'stroke')
+          go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
+        else go({ name: 'map', lessonId: lesson.id });
+      }}
       onWritingDone={(mistakes) =>
         updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
       }
