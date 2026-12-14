@@ -242,3 +242,172 @@
 
 > Set in: small pond beside a Taiwan school playground at recess, round gray rocks, reeds, broad shallow blue water, cream school building only in far distance, sky and grass in fresh green. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 小心！下課了，好開心！ Children take a small careful step back from the wet pond edge together and smile, enjoying recess; avoid peril. The pair of frogs are downstream background and tiny.
 
+
+### 局部補修（比一比）
+
+> Precisely edit the supplied crayon book illustration. Preserve all characters exactly, the actions, door, colors and composition. The red diamond-shaped decoration on the wall beside the door has ornamental marks that look like handwriting. Remove the red decoration completely and replace it with matching plain wall painted in the same palette and paper texture. Remove any other marks resembling letters, numbers or writing from the art. Do not change anything else. 4:3.
+
+## k1-02〈這是誰的〉
+
+- 教材：`web/m3@bfce2d67f:public/content/k1-02.json`。場景：玩具大集合：地上好多玩具，大家問「這是誰的？」。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1-02/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1-02/cover.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Square 1:1 square lesson cover with a strong small-size silhouette. Children sit on rug surrounded by a few carefully spaced toys: boy reaches toward a green train as girl picks up a striped ball with a curious expression. Xiaoya peeks beside toy basket.
+
+### 平板地圖
+
+[map-ipad.jpg](k1-02/map-ipad.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 background only. wide pale sky-blue play mat with sparse texture filling center; shelves, scattered simple toys and children playing near far outer edge. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1-02/map-phone.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. wide pale sky-blue play mat with sparse texture filling center; shelves, scattered simple toys and children playing near far outer edge. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜好多啊！這是誰的？
+
+[story-01.jpg](k1-02/story-01.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 好多啊！這是誰的？ Girl opens a basket of toys and holds a bright red toy car out; boy looks over curiously. Colorful but keep each toy readable.
+
+### 故事 2｜這是你的。
+
+[story-02.jpg](k1-02/story-02.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 這是你的。 Girl hands the red toy car to the happy boy, open palms clearly indicate transfer. Their toys stay in the same playroom.
+
+### 故事 3｜這是我的。
+
+[story-03.jpg](k1-02/story-03.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 這是我的。 Boy hugs his own red toy car close to chest with two hands, girl watches as Xiaoya sits nearby. The car is clearly with him now.
+
+### 故事 4｜我分你一個。
+
+[story-04.jpg](k1-02/story-04.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我分你一個。 Boy shares one bright yellow building block with open-handed girl. Her original toy stays on the rug; show give-and-receive gesture clearly.
+
+### 故事 5｜你好！好啊！
+
+[story-05.jpg](k1-02/story-05.jpg)
+
+> Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 你好！好啊！ Beside the toys, the two children face each other with relaxed friendly waves and smiles. The red car and one shared yellow block are on the rug, Xiaoya waves too.
+
+
+## k1-05〈比一比〉
+
+- 教材：`web/m3@bfce2d67f:public/content/k1-05.json`。場景：找不同：門裡門外、早上晚上，兩張圖比一比。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1-05/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1-05/cover.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Square 1:1 square lesson cover with a strong small-size silhouette. Girl and boy each peer from one side of a single open doorway, one bright terrace, one cozy interior. Xiaoya near threshold.
+
+### 平板地圖
+
+[map-ipad.jpg](k1-05/map-ipad.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Landscape 4:3 background only. threshold and door on outer left edge, potted plants and windows at borders, broad warm cream tiled open space in center. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1-05/map-phone.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. threshold and door on outer left edge, potted plants and windows at borders, broad warm cream tiled open space in center. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜我們比一比。
+
+[story-01.jpg](k1-05/story-01.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我們比一比。 In their entryway, two children compare a short blue mug and a taller yellow mug side-by-side at eye level. No other mugs.
+
+### 故事 2｜門裡有什麼？門外有什麼？
+
+[story-02.jpg](k1-05/story-02.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 門裡有什麼？門外有什麼？ Wide view of one open door showing left interior with slippers and umbrella, right exterior terrace with plant and sky; the children turn heads to each side.
+
+### 故事 3｜有什麼不同？我看了又看。
+
+[story-03.jpg](k1-05/story-03.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 有什麼不同？我看了又看。 Girl takes a closer look around the open doorway; show her examining indoor slippers and contrasting outdoor potted flowers.
+
+### 故事 4｜早上好！晚上好！
+
+[story-04.jpg](k1-05/story-04.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 早上好！晚上好！ Two distinct moments same scene, left daylight with sun and brighter blue sky, right nighttime blue and moon with a softly lit door, no text.
+
+### 故事 5｜我是青蛙王子。又是你！
+
+[story-05.jpg](k1-05/story-05.jpg)
+
+> Set in: cozy Taiwanese home entryway with mustard-wood open front door, sky-blue wall and leafy tiled stoop; color scheme warm sunrise vs soft indigo at night suited to comparing. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我是青蛙王子。又是你！ Orange-shirt boy playfully holds plain green paper frog crown (two round frog eyes, no writing), blue-bow girl recognizes him and smiles. Both at doorway.
+
+
+## k1b-01〈看〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-01.json`。場景：靜靜看天空：白雲、水裡的青蛙、草裡的小蟲、天上的小鳥。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-01/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1b-01/cover.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Square 1:1 square lesson cover with a strong small-size silhouette. Blue-bow girl quietly looking up at sky; one small bird above and one frog near water edge. Xiaoya sits next to her.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-01/map-ipad.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 background only. calm misty pale blue transitioning to pale pond-bank grass, water and reeds at edges, small girl looking up near edge. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-01/map-phone.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. calm misty pale blue transitioning to pale pond-bank grass, water and reeds at edges, small girl looking up near edge. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜我靜靜的看天空。
+
+[story-01.jpg](k1b-01/story-01.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我靜靜的看天空。 Girl in medium profile stands very still and looks up to spacious sky, small shoulders relaxed.
+
+### 故事 2｜天上有白雲。
+
+[story-02.jpg](k1b-01/story-02.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 天上有白雲。 Almost all frame is quiet cyan sky with a few soft white clouds of varied shapes, girl's tiny bow visible at bottom, do not add birds.
+
+### 故事 3｜水裡有青蛙，草裡有小蟲。
+
+[story-03.jpg](k1b-01/story-03.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 水裡有青蛙，草裡有小蟲。 One friendly clearly drawn green frog in water by a lilypad and distinct tiny ladybug and beetle in grass on bank, with water vs grass separation. Mascot not visually mistaken for another frog.
+
+### 故事 4｜小鳥在天上。
+
+[story-04.jpg](k1b-01/story-04.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 小鳥在天上。 One distinct little bird with spread wings in the open sky, girl glimpsed looking up near lower edge, no other flying objects.
+
+### 故事 5｜看完了，再見！
+
+[story-05.jpg](k1b-01/story-05.jpg)
+
+> Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 看完了，再見！ Girl gives a quiet farewell wave toward the pond birds with Xiaoya beside her at the path exit.
+
