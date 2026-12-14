@@ -411,3 +411,182 @@
 
 > Set in: quiet pond walk under big sky, subtle cloud reflections, reeds teal and moss, far hills, the viewer close to water, calm muted cyan with warm straw accents. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 看完了，再見！ Girl gives a quiet farewell wave toward the pond birds with Xiaoya beside her at the path exit.
 
+
+### 局部補修（這是誰的、花園裡有什麼、鞋）
+
+> Create one separate original picture-book illustration for Taiwanese six-year-old beginning readers. Tactile wax crayon and colored pencil marks, soft outlines, warm ivory paper, sky blue and grass green accents, yellow where stars appear. Match the established cast from provided cover precisely, do not copy the pose or outdoor setting of that reference. Two children when called for: sky-blue bow, chestnut bob, yellow shirt and denim short overalls girl; tousled dark hair, coral shirt, brown shorts and navy sneakers boy. Keep Xiaoya small, same pear-green round sprout with light belly, two leaves, pink cheeks and glossy black eyes; this is not a frog. No written text, letters, digits, labels, signs, numbers, zhuyin, UI, frame or signature anywhere. A real setting with a clear teaching action; do not insert a generic background. Set in: home playroom on Taiwan, sea-blue rug and soft yellow walls, low wood shelves, mint window curtains, plain wooden blocks, toy train and ball, warm afternoon, no writing on any toys. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 你好！好啊！ Beside the toys, the two children face each other with relaxed friendly waves and smiles. The red car and one shared yellow block are on the rug, Xiaoya waves too. In the last page there is clearly a friendly greeting, not a high five. One open wave per child, eye contact. Keep the same toy-room view as first reference; use second image only for original cast.
+
+> Revise this original wax-crayon garden background, retaining the flowers, warm cream gravel, garden gate, blue sky and cast design. Move the entire group (boy, girl, green sprout mascot and terracotta pot) away from the middle: make them only about one quarter their current apparent size, and move the group all the way to the upper-right foreground edge, tucked just in front of the border by the gate, no closer to the center than 80% image width. Fill their former location with continuous quiet plain pale gravel from the surrounding surface, no rocks in middle. Leave a very generous continuous open middle seventy percent in both directions for interface nodes. No stepping stones, route, graphics or text. Landscape 4:3.
+
+> Create a RECOMPOSED environmental background, matching the provided crayon illustration's exact things and colors but with the entire middle clear. Landscape 4:3. No group of people in the middle or foreground: show only the same blue-shirt dad and orange-shirt boy, VERY small in the far upper corner at the low shoe shelf, no other people at all. More than two thirds of the image is the plain pale softly textured continuous tile floor of their home, low detail. Put shoes and sofa right on the far perimeter; warm lavender window. Keep visual rest for an overlay of station buttons. No dots, paths, icons, words or captions. Original crayon picture book, gentle warm paper texture.
+
+> Create a RECOMPOSED environmental background, matching the provided crayon illustration's exact things and colors but with the entire middle clear. Portrait very tall 9:19.5. No group of people in the middle or foreground: show only the same blue-shirt dad and orange-shirt boy, VERY small in the far upper corner at the low shoe shelf, no other people at all. More than two thirds of the image is the plain pale softly textured continuous tile floor of their home, low detail. Put shoes and sofa right on the far perimeter; warm lavender window. Keep visual rest for an overlay of station buttons. No dots, paths, icons, words or captions. Original crayon picture book, gentle warm paper texture.
+
+## k1b-02〈花園裡有什麼〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-02.json`。場景：花園裡：聽小鳥唱歌、看新芽、聞花香。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-02/contact-sheet.jpg)。
+
+### 課卡封面
+
+[cover.jpg](k1b-02/cover.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Square 1:1 square lesson cover with a strong small-size silhouette. Blue-bow girl bends to smell a daisy, orange-shirt boy sees a songbird in a branch. Xiaoya unobtrusive at lower edge, not a real new shoot.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-02/map-ipad.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Landscape 4:3 background only. soft pale gravel clearing for all stations in the middle, abundant flowers, tall pots and branches only at perimeter, clear mobile corridor. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-02/map-phone.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. soft pale gravel clearing for all stations in the middle, abundant flowers, tall pots and branches only at perimeter, clear mobile corridor. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜花園裡有好多花。
+
+[story-01.jpg](k1b-02/story-01.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 花園裡有好多花。 Wide garden filled with many recognizable simple flowers, children entering gate.
+
+### 故事 2｜我聽小鳥唱著歌。
+
+[story-02.jpg](k1b-02/story-02.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我聽小鳥唱著歌。 Girl holds a hand near her ear and looks toward one bird with open beak perched at eye level, no musical symbols.
+
+### 故事 3｜新芽出來了，小小的。
+
+[story-03.jpg](k1b-02/story-03.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 新芽出來了，小小的。 Close-up one real tiny rooted sprout breaking soil in a terracotta pot, girl's face partly visible nearby; if mascot included, place tiny at far side and clearly a character with eyes, not the planted sprout.
+
+### 故事 4｜我聞一聞，花好香啊！
+
+[story-04.jpg](k1b-02/story-04.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我聞一聞，花好香啊！ Girl gently leans toward and smells a yellow flower without picking it, eyes closed, soft breeze.
+
+### 故事 5｜我們一起去花園！
+
+[story-05.jpg](k1b-02/story-05.jpg)
+
+> Set in: lush flower garden with curved narrow edging, terracotta pots and muted rose, yellow, blue flowers, a wood garden gate with no labels, morning sky and textured foliage. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我們一起去花園！ Both children step through the low garden gate together excitedly, Xiaoya just inside the gate.
+
+
+## k1b-03〈媽媽的音樂會〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-03.json`。場景：媽媽的音樂會：在家聽音樂、一起吃菜。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-03/contact-sheet.jpg)。
+
+人物另以 [家人角色設定](cast.jpg) 參考，按奶奶、媽媽、爸爸、姊姊、男孩、妹妹、弟弟、小芽的角色辨識順序維持造型。
+
+### 課卡封面
+
+[cover.jpg](k1b-03/cover.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Square 1:1 square lesson cover with a strong small-size silhouette. Apricot cardigan mother stands singing at home while blue-bow girl watches, Xiaoya at rug edge, vegetables set on folded tablecloth in background.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-03/map-ipad.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Landscape 4:3 background only. broad open rug floor in center, potted plant by window, simplified side table near margins only, mother sings near an outer edge, no stage or stepping stones. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-03/map-phone.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. broad open rug floor in center, potted plant by window, simplified side table near margins only, mother sings near an outer edge, no stage or stepping stones. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜媽媽的音樂會開始了。
+
+[story-01.jpg](k1b-03/story-01.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 媽媽的音樂會開始了。 Mother in apricot starts an informal living-room concert; girl on rug settles to listen, no performance stage.
+
+### 故事 2｜媽媽唱歌，我聽音樂。
+
+[story-02.jpg](k1b-03/story-02.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 媽媽唱歌，我聽音樂。 Mother visibly singing warmly with open mouth, girl with a cupped ear sitting on rug, calm home atmosphere.
+
+### 故事 3｜一陣風來了，歌短短的。
+
+[story-03.jpg](k1b-03/story-03.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 一陣風來了，歌短短的。 Curtains billow gently inward as mother finishes a quick song, a few plants tilt with the breeze; no note symbols or lines that could look like writing.
+
+### 故事 4｜音樂過了，我們吃菜。
+
+[story-04.jpg](k1b-03/story-04.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 音樂過了，我們吃菜。 Now mother and girl are sitting at dining table after song, sharing a dish of visible leafy green vegetables.
+
+### 故事 5｜菜真好吃，我好快樂！
+
+[story-05.jpg](k1b-03/story-05.jpg)
+
+> Set in: cozy Taiwanese family living/dining room in warm apricot and teal, wood floor, window with pale cream curtain, shared table for greens, no sheet music or words. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 菜真好吃，我好快樂！ Girl smiles at a tasty bite of green vegetables, mother watches warmly. Safe ordinary table setting.
+
+
+## k1b-04〈鞋〉
+
+- 教材：`content/k1b@0b975e009:public/content/k1b-04.json`。場景：回到家：脫鞋、靠著爸爸、看鞋子像小船。
+- 封面 1024×1024、平板地圖與五張故事頁 1024×768、手機地圖 450×975。全數單圖無字，地圖的站點由程式繪製。
+- [總覽](k1b-04/contact-sheet.jpg)。
+
+人物另以 [家人角色設定](cast.jpg) 參考，按奶奶、媽媽、爸爸、姊姊、男孩、妹妹、弟弟、小芽的角色辨識順序維持造型。
+
+### 課卡封面
+
+[cover.jpg](k1b-04/cover.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Square 1:1 square lesson cover with a strong small-size silhouette. Orange-shirt boy sits beside father in sky-blue overshirt taking off shoes at home, two shoes resemble tiny boats in his imagination; Xiaoya near entry rug.
+
+### 平板地圖
+
+[map-ipad.jpg](k1b-04/map-ipad.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 background only. roomy cream tile and airy midtone centers, shoe shelf and cozy couch at opposite marginal corners, entry gently shaded. Keep its middle 65 percent clear and low contrast; no route, no markers or buttons. Carefully balance prop scale so all overlay space stays clear.
+
+### 手機地圖
+
+[map-phone.jpg](k1b-04/map-phone.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Precisely very tall portrait 9:19.5 background only, composition reframed not a cropped wide view. roomy cream tile and airy midtone centers, shoe shelf and cozy couch at opposite marginal corners, entry gently shaded. Keep middle 65 percent a clear continuous vertical corridor, subjects small at outer edges. No route, no markers or buttons.
+
+### 故事 1｜我回家了，把鞋子脫了。
+
+[story-01.jpg](k1b-04/story-01.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我回家了，把鞋子脫了。 Boy just returned, sits and removes one navy sneaker while the other is already beside entry mat.
+
+### 故事 2｜我靠著爸爸，好溫暖。
+
+[story-02.jpg](k1b-04/story-02.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我靠著爸爸，好溫暖。 Boy leans warmly against father on rug or couch, father's rectangular glasses and muted blue overshirt distinct.
+
+### 故事 3｜鞋子像小船。
+
+[story-03.jpg](k1b-04/story-03.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 鞋子像小船。 A pair of real navy sneakers on floor, one with laces curving like a small boat at water's edge suggested inside subtle daydream; not wearing shoe on water.
+
+### 故事 4｜小船到港口，船上有好多人。
+
+[story-04.jpg](k1b-04/story-04.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 小船到港口，船上有好多人。 Dreamlike small navy shoe-shaped boat reaches a spacious harbor pier, several distinct friendly passengers visible on the vessel, do not put printed graphics on boat.
+
+### 故事 5｜我享受溫暖的家。
+
+[story-05.jpg](k1b-04/story-05.jpg)
+
+> Set in: warm Taiwanese family home with low shoe shelf and tiled entry, wood living room beyond, lavender sunset window; imagined harbor uses teal ocean and pale sand. Landscape 4:3 individual storybook page. Exact story meaning to illustrate (do not print sentence): 我享受溫暖的家。 Boy with father resting in warm wood family room, shoes set by entrance and Xiaoya tucked nearby.
+
