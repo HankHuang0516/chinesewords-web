@@ -28,7 +28,7 @@ import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { say } from './speech/say';
-import { Art } from './art/Art';
+import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
   | { name: 'home' }
@@ -293,9 +293,19 @@ export default function App() {
     }
   }
 
+  const bgScreen: BgScreen =
+    error || !index
+      ? 'home'
+      : route.name === 'map'
+        ? `map-${route.lessonId}`
+        : route.name === 'char'
+          ? (`char-${route.step}` as BgScreen)
+          : route.name;
+
   return (
     <SettingsContext.Provider value={settings}>
-      <div className={settings.hand === 'left' ? 'hand-left' : 'hand-right'}>{body}</div>
+      <ScreenBg screen={bgScreen} />
+      <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
     </SettingsContext.Provider>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /**
  * 美術插槽：用 id 讀 public/art/<id>.webp（清單見 docs/art/manifest.json）。
@@ -73,5 +73,56 @@ export function ArtStars({ count, empty = 0 }: { count: number; empty?: number }
         <Art key={`e${i}`} id="ui/star-empty" alt="空心星星" decorative className="art-inline" />
       ))}
     </>
+  );
+}
+
+/**
+ * 全螢幕背景圖插槽：public/art/bg/<畫面>-tablet.webp / -phone.webp
+ * （地圖是 bg/map-<課號>-tablet/phone，清單見 docs/art/manifest.json 背景圖）。
+ * 圖還沒生出來時顯示中性佔位底色，不退回 emoji、不破版面。
+ * 版面之後照目標圖調整：位置/遮罩濃度集中在 styles.css 的 --bg-* 變數。
+ */
+export type BgScreen =
+  | 'home' | 'char-stroke' | 'char-word' | 'char-sentence'
+  | 'quiz' | 'story' | 'parent' | 'settings' | 'about'
+  | `map-${string}`;
+
+export function bgId(screen: BgScreen, variant: 'tablet' | 'phone'): string {
+  return `bg/${screen}-${variant}`;
+}
+
+export function ScreenBg({ screen }: { screen: BgScreen }) {
+  const [variant, setVariant] = useState<'tablet' | 'phone'>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
+      ? 'phone'
+      : 'tablet',
+  );
+  const [missing, setMissing] = useState(false);
+  // 畫面或裝置尺寸變了就重新試載對應背景
+  const id = bgId(screen, variant);
+  const [triedId, setTriedId] = useState(id);
+  if (triedId !== id) {
+    setTriedId(id);
+    setMissing(false);
+  }
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const onChange = (e: MediaQueryListEvent) => setVariant(e.matches ? 'phone' : 'tablet');
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return (
+    <div className="screen-bg" data-testid="screen-bg" data-bg-id={id} aria-hidden="true">
+      {!missing && (
+        <img
+          className="screen-bg-img"
+          src={`${import.meta.env.BASE_URL}art/${id}.webp`}
+          alt=""
+          draggable={false}
+          onError={() => setMissing(true)}
+        />
+      )}
+      <div className="screen-bg-overlay" />
+    </div>
   );
 }

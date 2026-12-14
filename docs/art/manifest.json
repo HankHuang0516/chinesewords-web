@@ -1,12 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 803,
+ "total": 859,
  "counts": {
   "介面圖示": 24,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
-  "故事圖": 95
+  "故事圖": 95,
+  "背景圖": 56
  },
  "entries": [
   {
@@ -8982,6 +8983,622 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "bg/home-tablet",
+   "path": "public/art/bg/home-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "首頁全螢幕背景（iPad 橫向 4:3）：認字小路入口全景：黏土小路、彩虹、小芽苗，中央留白放課卡",
+   "maxBytes": 256000,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "bg/home-phone",
+   "path": "public/art/bg/home-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "首頁全螢幕背景（手機直向 9:19.5）：認字小路入口全景：黏土小路、彩虹、小芽苗，中央留白放課卡",
+   "maxBytes": 184320,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "bg/char-stroke-tablet",
+   "path": "public/art/bg/char-stroke-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "生字頁筆順全螢幕背景（iPad 橫向 4:3）：安靜的書桌場景，中央留白放米字格",
+   "maxBytes": 256000,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "bg/char-stroke-phone",
+   "path": "public/art/bg/char-stroke-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "生字頁筆順全螢幕背景（手機直向 9:19.5）：安靜的書桌場景，中央留白放米字格",
+   "maxBytes": 184320,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "bg/char-word-tablet",
+   "path": "public/art/bg/char-word-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "生字頁拼詞全螢幕背景（iPad 橫向 4:3）：拼圖桌場景，中央留白放字卡與格子",
+   "maxBytes": 256000,
+   "screens": [
+    "生字頁拼詞"
+   ]
+  },
+  {
+   "id": "bg/char-word-phone",
+   "path": "public/art/bg/char-word-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "生字頁拼詞全螢幕背景（手機直向 9:19.5）：拼圖桌場景，中央留白放字卡與格子",
+   "maxBytes": 184320,
+   "screens": [
+    "生字頁拼詞"
+   ]
+  },
+  {
+   "id": "bg/char-sentence-tablet",
+   "path": "public/art/bg/char-sentence-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "生字頁拼句全螢幕背景（iPad 橫向 4:3）：句子小劇場場景，中央留白放句子與字卡",
+   "maxBytes": 256000,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "bg/char-sentence-phone",
+   "path": "public/art/bg/char-sentence-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "生字頁拼句全螢幕背景（手機直向 9:19.5）：句子小劇場場景，中央留白放句子與字卡",
+   "maxBytes": 184320,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "bg/quiz-tablet",
+   "path": "public/art/bg/quiz-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "小測驗全螢幕背景（iPad 橫向 4:3）：氣球派對場景，中央留白放題目圖與選項",
+   "maxBytes": 256000,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "bg/quiz-phone",
+   "path": "public/art/bg/quiz-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "小測驗全螢幕背景（手機直向 9:19.5）：氣球派對場景，中央留白放題目圖與選項",
+   "maxBytes": 184320,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "bg/story-tablet",
+   "path": "public/art/bg/story-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "故事書全螢幕背景（iPad 橫向 4:3）：翻開的故事書場景，中央留白放故事圖與文字",
+   "maxBytes": 256000,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/story-phone",
+   "path": "public/art/bg/story-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "故事書全螢幕背景（手機直向 9:19.5）：翻開的故事書場景，中央留白放故事圖與文字",
+   "maxBytes": 184320,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/parent-tablet",
+   "path": "public/art/bg/parent-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "家長頁全螢幕背景（iPad 橫向 4:3）：溫和的家庭書房場景，中央留白放進度表",
+   "maxBytes": 256000,
+   "screens": [
+    "家長頁"
+   ]
+  },
+  {
+   "id": "bg/parent-phone",
+   "path": "public/art/bg/parent-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "家長頁全螢幕背景（手機直向 9:19.5）：溫和的家庭書房場景，中央留白放進度表",
+   "maxBytes": 184320,
+   "screens": [
+    "家長頁"
+   ]
+  },
+  {
+   "id": "bg/settings-tablet",
+   "path": "public/art/bg/settings-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "設定全螢幕背景（iPad 橫向 4:3）：簡單的工具桌場景，中央留白放設定選項",
+   "maxBytes": 256000,
+   "screens": [
+    "設定"
+   ]
+  },
+  {
+   "id": "bg/settings-phone",
+   "path": "public/art/bg/settings-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "設定全螢幕背景（手機直向 9:19.5）：簡單的工具桌場景，中央留白放設定選項",
+   "maxBytes": 184320,
+   "screens": [
+    "設定"
+   ]
+  },
+  {
+   "id": "bg/about-tablet",
+   "path": "public/art/bg/about-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "關於全螢幕背景（iPad 橫向 4:3）：小芽苗與認字小路的簡潔場景，中央留白放說明文字",
+   "maxBytes": 256000,
+   "screens": [
+    "關於"
+   ]
+  },
+  {
+   "id": "bg/about-phone",
+   "path": "public/art/bg/about-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "關於全螢幕背景（手機直向 9:19.5）：小芽苗與認字小路的簡潔場景，中央留白放說明文字",
+   "maxBytes": 184320,
+   "screens": [
+    "關於"
+   ]
+  },
+  {
+   "id": "bg/map-k1-00-tablet",
+   "path": "public/art/bg/map-k1-00-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-00",
+   "art": "《國字真簡單》課程地圖全螢幕背景（iPad 橫向 4:3）：數一數：數水果、小鳥、手指主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-00-phone",
+   "path": "public/art/bg/map-k1-00-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-00",
+   "art": "《國字真簡單》課程地圖全螢幕背景（手機直向 9:19.5）：數一數：數水果、小鳥、手指主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-01-tablet",
+   "path": "public/art/bg/map-k1-01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-01",
+   "art": "《拍拍手》課程地圖全螢幕背景（iPad 橫向 4:3）：拍手遊戲：兩個小朋友面對面玩拍手主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-01-phone",
+   "path": "public/art/bg/map-k1-01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-01",
+   "art": "《拍拍手》課程地圖全螢幕背景（手機直向 9:19.5）：拍手遊戲：兩個小朋友面對面玩拍手主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-02-tablet",
+   "path": "public/art/bg/map-k1-02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-02",
+   "art": "《這是誰的》課程地圖全螢幕背景（iPad 橫向 4:3）：玩具大集合：地上好多玩具，大家問「這是誰的？」主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-02-phone",
+   "path": "public/art/bg/map-k1-02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-02",
+   "art": "《這是誰的》課程地圖全螢幕背景（手機直向 9:19.5）：玩具大集合：地上好多玩具，大家問「這是誰的？」主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-03-tablet",
+   "path": "public/art/bg/map-k1-03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-03",
+   "art": "《秋千》課程地圖全螢幕背景（iPad 橫向 4:3）：公園盪秋千：越盪越高，好像看到山和海主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-03-phone",
+   "path": "public/art/bg/map-k1-03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-03",
+   "art": "《秋千》課程地圖全螢幕背景（手機直向 9:19.5）：公園盪秋千：越盪越高，好像看到山和海主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-04-tablet",
+   "path": "public/art/bg/map-k1-04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-04",
+   "art": "《大個子，小個子》課程地圖全螢幕背景（iPad 橫向 4:3）：下課時間：大個子和小個子一起去池塘找青蛙主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-04-phone",
+   "path": "public/art/bg/map-k1-04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-04",
+   "art": "《大個子，小個子》課程地圖全螢幕背景（手機直向 9:19.5）：下課時間：大個子和小個子一起去池塘找青蛙主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-05-tablet",
+   "path": "public/art/bg/map-k1-05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-05",
+   "art": "《比一比》課程地圖全螢幕背景（iPad 橫向 4:3）：找不同：門裡門外、早上晚上，兩張圖比一比主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-05-phone",
+   "path": "public/art/bg/map-k1-05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-05",
+   "art": "《比一比》課程地圖全螢幕背景（手機直向 9:19.5）：找不同：門裡門外、早上晚上，兩張圖比一比主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-06-tablet",
+   "path": "public/art/bg/map-k1-06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1-06",
+   "art": "《小路》課程地圖全螢幕背景（iPad 橫向 4:3）：走小路：路邊開著紅花白花，一路走一路看主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1-06-phone",
+   "path": "public/art/bg/map-k1-06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1-06",
+   "art": "《小路》課程地圖全螢幕背景（手機直向 9:19.5）：走小路：路邊開著紅花白花，一路走一路看主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-01-tablet",
+   "path": "public/art/bg/map-k1b-01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-01",
+   "art": "《看》課程地圖全螢幕背景（iPad 橫向 4:3）：靜靜看天空：白雲、水裡的青蛙、草裡的小蟲、天上的小鳥主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-01-phone",
+   "path": "public/art/bg/map-k1b-01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-01",
+   "art": "《看》課程地圖全螢幕背景（手機直向 9:19.5）：靜靜看天空：白雲、水裡的青蛙、草裡的小蟲、天上的小鳥主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-02-tablet",
+   "path": "public/art/bg/map-k1b-02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-02",
+   "art": "《花園裡有什麼》課程地圖全螢幕背景（iPad 橫向 4:3）：花園裡：聽小鳥唱歌、看新芽、聞花香主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-02-phone",
+   "path": "public/art/bg/map-k1b-02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-02",
+   "art": "《花園裡有什麼》課程地圖全螢幕背景（手機直向 9:19.5）：花園裡：聽小鳥唱歌、看新芽、聞花香主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-03-tablet",
+   "path": "public/art/bg/map-k1b-03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-03",
+   "art": "《媽媽的音樂會》課程地圖全螢幕背景（iPad 橫向 4:3）：媽媽的音樂會：在家聽音樂、一起吃菜主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-03-phone",
+   "path": "public/art/bg/map-k1b-03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-03",
+   "art": "《媽媽的音樂會》課程地圖全螢幕背景（手機直向 9:19.5）：媽媽的音樂會：在家聽音樂、一起吃菜主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-04-tablet",
+   "path": "public/art/bg/map-k1b-04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-04",
+   "art": "《鞋》課程地圖全螢幕背景（iPad 橫向 4:3）：回到家：脫鞋、靠著爸爸、看鞋子像小船主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-04-phone",
+   "path": "public/art/bg/map-k1b-04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-04",
+   "art": "《鞋》課程地圖全螢幕背景（手機直向 9:19.5）：回到家：脫鞋、靠著爸爸、看鞋子像小船主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-05-tablet",
+   "path": "public/art/bg/map-k1b-05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-05",
+   "art": "《小種子快長大》課程地圖全螢幕背景（iPad 橫向 4:3）：小種子：種下種子、澆水、曬陽光，慢慢長大主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-05-phone",
+   "path": "public/art/bg/map-k1b-05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-05",
+   "art": "《小種子快長大》課程地圖全螢幕背景（手機直向 9:19.5）：小種子：種下種子、澆水、曬陽光，慢慢長大主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-06-tablet",
+   "path": "public/art/bg/map-k1b-06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-06",
+   "art": "《奶奶的小跟班》課程地圖全螢幕背景（iPad 橫向 4:3）：奶奶的小跟班：跟著奶奶、寫卡片送給奶奶主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-06-phone",
+   "path": "public/art/bg/map-k1b-06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-06",
+   "art": "《奶奶的小跟班》課程地圖全螢幕背景（手機直向 9:19.5）：奶奶的小跟班：跟著奶奶、寫卡片送給奶奶主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-07-tablet",
+   "path": "public/art/bg/map-k1b-07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-07",
+   "art": "《作夢的雲》課程地圖全螢幕背景（iPad 橫向 4:3）：作夢的雲：躺在草地上看雲，雲變成棉花糖和天鵝主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-07-phone",
+   "path": "public/art/bg/map-k1b-07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-07",
+   "art": "《作夢的雲》課程地圖全螢幕背景（手機直向 9:19.5）：作夢的雲：躺在草地上看雲，雲變成棉花糖和天鵝主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-08-tablet",
+   "path": "public/art/bg/map-k1b-08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-08",
+   "art": "《妹妹的紅雨鞋》課程地圖全螢幕背景（iPad 橫向 4:3）：妹妹的紅雨鞋：下雨天穿雨鞋，看水滴和金魚主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-08-phone",
+   "path": "public/art/bg/map-k1b-08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-08",
+   "art": "《妹妹的紅雨鞋》課程地圖全螢幕背景（手機直向 9:19.5）：妹妹的紅雨鞋：下雨天穿雨鞋，看水滴和金魚主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-09-tablet",
+   "path": "public/art/bg/map-k1b-09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-09",
+   "art": "《七彩的虹》課程地圖全螢幕背景（iPad 橫向 4:3）：七彩的虹：雨後天上有彩虹，我們掃地洗手，樹葉乾淨主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-09-phone",
+   "path": "public/art/bg/map-k1b-09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-09",
+   "art": "《七彩的虹》課程地圖全螢幕背景（手機直向 9:19.5）：七彩的虹：雨後天上有彩虹，我們掃地洗手，樹葉乾淨主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-10-tablet",
+   "path": "public/art/bg/map-k1b-10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-10",
+   "art": "《和你在一起》課程地圖全螢幕背景（iPad 橫向 4:3）：和你在一起：草地上放風箏，一起跑跳笑主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-10-phone",
+   "path": "public/art/bg/map-k1b-10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-10",
+   "art": "《和你在一起》課程地圖全螢幕背景（手機直向 9:19.5）：和你在一起：草地上放風箏，一起跑跳笑主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-11-tablet",
+   "path": "public/art/bg/map-k1b-11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-11",
+   "art": "《生日快樂》課程地圖全螢幕背景（iPad 橫向 4:3）：生日快樂：今天是生日，收到卡片和祝福主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-11-phone",
+   "path": "public/art/bg/map-k1b-11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-11",
+   "art": "《生日快樂》課程地圖全螢幕背景（手機直向 9:19.5）：生日快樂：今天是生日，收到卡片和祝福主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-12-tablet",
+   "path": "public/art/bg/map-k1b-12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-12",
+   "art": "《小黑》課程地圖全螢幕背景（iPad 橫向 4:3）：小黑：天黑了點燈，休息一下，慢慢走回家主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-k1b-12-phone",
+   "path": "public/art/bg/map-k1b-12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "k1b-12",
+   "art": "《小黑》課程地圖全螢幕背景（手機直向 9:19.5）：小黑：天黑了點燈，休息一下，慢慢走回家主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   }
  ]

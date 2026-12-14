@@ -25,3 +25,24 @@ test('地圖與測驗圖是 Art 插槽，畫面無 emoji', async ({ page }, test
   const bodyText = await page.locator('body').innerText();
   expect(EMOJI.test(bodyText)).toBe(false);
 });
+
+test('每種畫面有全螢幕背景插槽（佔位底色、裝置對應路徑）', async ({ page }, testInfo) => {
+  const variant = testInfo.project.name === 'mobile' ? 'phone' : 'tablet';
+  await page.goto('./#/');
+  await expect(page.locator('[data-testid="screen-bg"]')).toHaveAttribute(
+    'data-bg-id',
+    `bg/home-${variant}`,
+  );
+  await page.goto('./#/lesson/k1-01');
+  await expect(page.locator('[data-testid="screen-bg"]')).toHaveAttribute(
+    'data-bg-id',
+    `bg/map-k1-01-${variant}`,
+  );
+  await page.goto('./#/lesson/k1-01/quiz/0');
+  await expect(page.locator('[data-testid="screen-bg"]')).toHaveAttribute(
+    'data-bg-id',
+    `bg/quiz-${variant}`,
+  );
+  const bodyText = await page.locator('body').innerText();
+  expect(EMOJI.test(bodyText)).toBe(false);
+});

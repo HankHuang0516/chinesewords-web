@@ -181,7 +181,7 @@ describe('fetchJsonWithRetry（M3 下載失敗自動重試）', () => {
   });
 });
 
-import { artHash, lessonArtId, storyArtId } from '../src/art/Art';
+import { artHash, bgId, lessonArtId, storyArtId } from '../src/art/Art';
 
 describe('美術插槽 id（與 docs/art/manifest.json 相同演算法）', () => {
   it('同一課 art 描述相同就是同一張，不同描述不同張', () => {
@@ -194,5 +194,14 @@ describe('美術插槽 id（與 docs/art/manifest.json 相同演算法）', () =
       lessonArtId('k1-01', '故事《拍拍手》第1頁：拍拍手。'),
     );
     expect(artHash('彩虹')).toHaveLength(7);
+  });
+});
+
+describe('全螢幕背景圖插槽 id', () => {
+  it('畫面與地圖各有 tablet/phone 路徑', () => {
+    expect(bgId('home', 'tablet')).toBe('bg/home-tablet');
+    expect(bgId('home', 'phone')).toBe('bg/home-phone');
+    expect(bgId('map-k1-01', 'tablet')).toBe('bg/map-k1-01-tablet');
+    expect(bgId('char-stroke', 'phone')).toBe('bg/char-stroke-phone');
   });
 });

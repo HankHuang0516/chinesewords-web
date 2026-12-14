@@ -96,6 +96,44 @@ for (const file of lessonFiles) {
   });
 }
 
+
+// 全螢幕背景圖（B 3D 黏土風，照目標圖 docs/target/ 生；每畫面 iPad/手機各一張）
+const BG_SCREENS = [
+  ['home', '首頁', '認字小路入口全景：黏土小路、彩虹、小芽苗，中央留白放課卡'],
+  ['char-stroke', '生字頁筆順', '安靜的書桌場景，中央留白放米字格'],
+  ['char-word', '生字頁拼詞', '拼圖桌場景，中央留白放字卡與格子'],
+  ['char-sentence', '生字頁拼句', '句子小劇場場景，中央留白放句子與字卡'],
+  ['quiz', '小測驗', '氣球派對場景，中央留白放題目圖與選項'],
+  ['story', '故事書', '翻開的故事書場景，中央留白放故事圖與文字'],
+  ['parent', '家長頁', '溫和的家庭書房場景，中央留白放進度表'],
+  ['settings', '設定', '簡單的工具桌場景，中央留白放設定選項'],
+  ['about', '關於', '小芽苗與認字小路的簡潔場景，中央留白放說明文字'],
+];
+for (const [screen, label, art] of BG_SCREENS) {
+  for (const [variant, size, maxBytes] of [['tablet', 'iPad 橫向 4:3', 250 * KB], ['phone', '手機直向 9:19.5', 180 * KB]]) {
+    add({
+      id: `bg/${screen}-${variant}`,
+      kind: '背景圖',
+      lesson: null,
+      art: `${label}全螢幕背景（${size}）：${art}`,
+      maxBytes,
+      screens: [label],
+    });
+  }
+}
+for (const l of lessons) {
+  for (const [variant, size, maxBytes] of [['tablet', 'iPad 橫向 4:3', 250 * KB], ['phone', '手機直向 9:19.5', 180 * KB]]) {
+    add({
+      id: `bg/map-${l.id}-${variant}`,
+      kind: '背景圖',
+      lesson: l.id,
+      art: `《${l.title}》課程地圖全螢幕背景（${size}）：${l.theme ?? l.title}主題的黏土場景，中央留空讓程式畫路線與站點`,
+      maxBytes,
+      screens: ['課程地圖'],
+    });
+  }
+}
+
 const counts = {};
 for (const e of entries) counts[e.kind] = (counts[e.kind] ?? 0) + 1;
 const manifest = {
