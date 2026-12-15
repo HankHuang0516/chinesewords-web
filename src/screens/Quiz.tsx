@@ -14,6 +14,7 @@ import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 
 import './clay-r2-quiz.css';
+import './r3-quiz.css';
 
 const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 
@@ -223,10 +224,11 @@ export function Quiz({
                   ? <div className="quiz-picture-celebration" data-testid="quiz-celebration-board">
                       <Art id="ui/stage-skins/quiz-cheer-board" decorative />
                     </div>
-                  : <div className="r2-quiz-scene"><div className="emoji-pic quiz-pic" data-testid="quiz-pic">
+                  : <><div className="r2-quiz-scene"><div className="emoji-pic quiz-pic" data-testid="quiz-pic">
                       <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
 
                     </div></div>
+                    <div className="r3-quiz-mascot-mobile"><Art id="ui/stage-skins/map-mascot" decorative /></div></>
               }
             />
           </div>
@@ -300,4 +302,5 @@ export function Quiz({
     </main>
   );
 }
+
 

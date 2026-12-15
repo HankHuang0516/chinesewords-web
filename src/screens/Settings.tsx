@@ -4,6 +4,7 @@ import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-settings.css';
+import './r3-settings.css';
 
 /** 設定：注音顯示、語音開關與速度、慣用手。 */
 export function Settings({
@@ -91,7 +92,7 @@ export function Settings({
           </button>
         </div>
 
-        <div className="setting-row">
+        <div className="setting-row r3-settings-zhuyin">
           <span className="setting-label">注音顯示</span>
           <button
             type="button"
@@ -105,7 +106,7 @@ export function Settings({
           </button>
         </div>
 
-        <div className="setting-row">
+        <div className="setting-row r3-settings-stroke">
           <span className="setting-label">筆順速度</span>
           <div className="setting-options" role="group" aria-label="筆順速度">
             {(
@@ -129,7 +130,7 @@ export function Settings({
           </div>
         </div>
 
-        <div className="setting-row">
+        <div className="setting-row r3-settings-hand">
           <span className="setting-label">慣用手</span>
           <div className="setting-options" role="group" aria-label="慣用手">
             {(

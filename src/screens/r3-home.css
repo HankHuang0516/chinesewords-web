@@ -1,0 +1,49 @@
+/* Keep approved course artwork whole; the text plaque is a separate row. */
+.home.screen .lesson-card {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(6px, 1vw, 10px);
+}
+.home.screen .lesson-emoji {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.96;
+  flex: none;
+  background: #fff0cb;
+}
+.home.screen .lesson-emoji .art-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.home.screen .lesson-info {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 7px;
+}
+.home.screen .lesson-text { padding: 0; }
+@media (max-width: 640px) {
+  .home.screen .lesson-card { min-height: 0; }
+  .home.screen .lesson-info .lesson-no,
+  .home.screen .r3-home-desktop-copy { display: none; }
+  .home.screen .lesson-text { min-height: 0; }
+  .home.screen .lesson-title { font-size: clamp(16px, 4.3vw, 19px); }
+}
+
+@media (min-width: 761px) {
+  .home.screen { position: relative; }
+  .home.screen .home-quiz-stars {
+    position: absolute;
+    inset: 82px 15px auto auto;
+    margin: 0;
+  }
+  .hand-left .home.screen .home-quiz-stars { inset-inline: 15px auto; }
+  .home.screen .grade-card { min-height: 64px; }
+}

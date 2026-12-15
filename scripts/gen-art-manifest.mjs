@@ -176,6 +176,12 @@ add({id:'ui/stage-skins/stroke-mascot-r2',kind:'介面圖示',lesson:null,
 add({id:'ui/stage-skins/stroke-repeat-r2',kind:'介面圖示',lesson:null,
   art:'從核准筆順目標裁切的紫色重播鈕',maxBytes:30 * KB,screens:['筆順']});
 
+add({id:'ui/stage-skins/story-sleeping-basket',kind:'介面圖示',lesson:null,
+  art:'從核准故事書目標裁切的籃中睡覺小芽',maxBytes:30 * KB,screens:['故事書']});
+
+add({id:'ui/stage-skins/word-mascot-r3',kind:'介面圖示',lesson:null,
+  art:'從核准拼詞目標裁切的拿指揮棒小芽',maxBytes:30 * KB,screens:['拼詞']});
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));

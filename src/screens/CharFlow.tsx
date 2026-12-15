@@ -10,6 +10,7 @@ import { Art, isArtBundled, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
+import './clay-r3-word.css';
 import './clay-r2-stroke.css';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
@@ -367,19 +368,22 @@ export function CharFlow({
         <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
           <Art id={clay || clayPractice ? step === 'sentence' ? "ui/stage-skins/sentence-back" : "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">
+        <h1 className={step === 'word' ? 'r3-word-sr' : 'map-title'}>
           「{data.char}」{stepLabel}
         </h1>
-        {!clay && <span className="flow-dots" aria-hidden>
-          <span className="dot" />
-          <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
-          <span className={step === 'sentence' ? 'dot dot-on' : 'dot'} />
+        {step === 'word' && prompt && (
+          <button type="button" className="round-btn r3-word-replay" data-testid="btn-prompt-replay" aria-label="點我聽" onClick={() => say(prompt)}>
+            <Art id="ui/stage-skins/stroke-say" decorative />
+          </button>
+        )}
+        {step === 'sentence' && <span className="flow-dots" aria-hidden>
+          <span className="dot" /><span className="dot" /><span className="dot dot-on" />
         </span>}
       </header>
 
       {step === 'stroke' && <CharStroke data={data} alreadyWritten={strokeDone} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
 
-      {(step === 'word' || step === 'sentence') && prompt && (
+      {step === 'sentence' && prompt && (
         <div className="flow-prompt-audio">
           <button type="button" className="chip-btn" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
             <Art id="ui/speaker" decorative /> 點我聽
@@ -388,14 +392,22 @@ export function CharFlow({
       )}
 
       {step === 'word' && word && (
-        <section className="build-section">
-          {clayPractice && <WordCountingArt word={word.w} />}
-          <p className="build-prompt flow-mascot-inline">
-            把字卡拖進格子，拼出一個詞
-          </p>
+        <section className="build-section r3-word-stage" data-word-length={word.ruby.length} data-long={wordTiles.length > 4} aria-label="把字卡拖進格子，拼出一個詞">
+          <WordCountingArt word={word.w} />
           <TileBoard
             key={`w-${wordIdx}`}
             slots={word.ruby}
+            slotSize={72}
+            middle={
+              <div className="r3-word-actions">
+                <Art id="ui/stage-skins/word-mascot-r3" decorative className="r3-word-mascot" />
+                <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next r3-word-next"
+                  aria-label="下一步" data-testid="btn-next" disabled={!canAdvance} onClick={next}>
+                  <Art id="ui/stage-skins/practice-next" decorative />
+                  <span className="r1-next-label">下一步</span>
+                </button>
+              </div>
+            }
             completed={wordDone}
             hintAfter={2}
             tiles={wordTiles}
@@ -458,7 +470,7 @@ export function CharFlow({
         </section>
       )}
 
-      <footer className="flow-footer r1-learning-footer">
+      {(step !== 'word' || !word) && <footer className="flow-footer r1-learning-footer">
         {step !== 'stroke' && <Art id="ui/stage-skins/map-mascot" decorative className="r1-learning-mascot" />}
         <button
           type="button"
@@ -469,7 +481,7 @@ export function CharFlow({
         >
           <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/stage-skins/practice-next"} decorative /><span className="r1-next-label">下一步</span>
         </button>
-      </footer>
+      </footer>}
     </main>
   );
 }

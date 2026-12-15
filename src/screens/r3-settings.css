@@ -1,0 +1,30 @@
+/* Reserve a left lane for the clay girl so she never covers settings. */
+@media (max-width: 640px) {
+  .clay-settings {
+    --r3-settings-girl-width: clamp(108px, calc(14.7dvh + 18px), 143px);
+    --settings-panel-width: min(calc(100% - 26px), 420px);
+  }
+  .clay-settings .clay-settings-girl {
+    top: calc(clamp(65px, calc((100dvh - 640px) * .61 + 65px), 190px) + 244px);
+    left: 0;
+    width: var(--r3-settings-girl-width);
+    max-width: none;
+  }
+  .clay-settings .settings-list {
+    margin-inline: auto 12px;
+    padding-inline: 18px;
+  }
+  .clay-settings :is(.r3-settings-zhuyin, .r3-settings-stroke, .r3-settings-hand) {
+    margin-inline-start: max(0px, calc(var(--r3-settings-girl-width) - 47px));
+  }
+  .clay-settings .r3-settings-stroke {
+    display: grid;
+    justify-content: stretch;
+    justify-items: end;
+    gap: 0;
+  }
+  .clay-settings .r3-settings-stroke .setting-label { justify-self: start; }
+  .clay-settings .r3-settings-stroke .setting-options { gap: 4px; }
+  .clay-settings .r2-settings-listen-btn { width: min(60%, 220px); }
+  .clay-settings .r2-speed-row .setting-label img { width: 22px; }
+}

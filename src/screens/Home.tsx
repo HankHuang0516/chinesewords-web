@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import './r3-home.css';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
 import { hasVivianVoice } from '../speech/voice-library';
@@ -121,7 +122,7 @@ export function Home({
           <span className="lesson-text">
             <span className="lesson-title">{l.title}</span>
             <span className="lesson-no">{label}</span>
-            <span className="lesson-chars">{[...l.chars].join(' ')}</span>
+            <span className="lesson-chars r3-home-desktop-copy">{[...l.chars].join(' ')}</span>
           </span>
           <span className="lesson-card-bottom">
             {l.ready ? (
