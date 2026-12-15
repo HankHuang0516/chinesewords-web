@@ -63,3 +63,30 @@ test('首課及下學期的筆順、拼詞、拼句、測驗與故事都有黏�
     await expect(page.locator('.clay-story')).toBeVisible();
   }
 });
+
+test('站數較多的首課沿黏土小路排列，沒有蓋住背景的白板', async ({page}, info) => {
+  const [width,height] = info.project.name === 'mobile' ? [412,915] : [1024,768];
+  await page.setViewportSize({width,height});
+  await page.goto('./#/lesson/k1-00');
+  const map = page.locator('.clay-lesson-map-dense');
+  const path = map.locator('.map-path');
+  await expect(path).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(path.locator('.station-wrap')).toHaveCount(13);
+  await expect(path.locator(`.dense-map-trail-${width < 640 ? 'phone' : 'tablet'} .dense-map-trail-clay`)).toBeVisible();
+  const alignment = await path.evaluate(el => {
+    const route = el.querySelector<SVGPathElement>(innerWidth <= 640 ? '#long-trail-phone' : '#long-trail-tablet')!;
+    const points = Array.from({length: 1001}, (_, i) => route.getPointAtLength(route.getTotalLength() * i / 1000));
+    const r = el.getBoundingClientRect();
+    return Array.from(el.querySelectorAll('.station-wrap'), node => {
+      const rect = node.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      return Math.min(...points.map(p => Math.hypot(x - r.left - p.x * r.width / 100, y - r.top - p.y * r.height / 100)));
+    });
+  });
+  expect(Math.max(...alignment)).toBeLessThan(3);
+  const story = page.getByTestId('story-station');
+  await story.scrollIntoViewIfNeeded();
+  await expect(story).toBeInViewport();
+  await expect(page.getByRole('button', {name:'繼續這一課'})).toBeEnabled();
+});

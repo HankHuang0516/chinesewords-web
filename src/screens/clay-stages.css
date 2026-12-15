@@ -234,16 +234,15 @@
 .clay-quiz .tray { background:none; padding-inline:4px; }
 
 .clay-lesson-map.clay-lesson-map-dense {
-  padding: clamp(170px, 30dvh, 246px) 12px calc(min(33vw, 332px) + 16px);
+  padding: clamp(240px, 41dvh, 350px) 12px calc(min(33vw, 332px) + 16px);
 }
 .clay-lesson-map-dense .map-path {
   position: relative;
   inset: auto;
   width: min(100%, 920px);
-  height: calc(var(--dense-rows-tablet) * 94px);
+  height: calc(var(--dense-rows-tablet) * 116px);
   margin: 0 auto;
-  border-radius: 30px;
-  background: #fff0caa3;
+  /* No panel: let the artwork show through around the clay path. */
 }
 .clay-lesson-map-dense .dense-map-trail {
   position: absolute;
@@ -251,25 +250,27 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #a7622d;
-  stroke-width: 3;
-  stroke-dasharray: 5 7;
   stroke-linecap: round;
   stroke-linejoin: round;
+  overflow: visible;
 }
+.dense-map-trail-edge { stroke: #aa6334; stroke-width: 35px; }
+.dense-map-trail-clay { stroke: #edba75; stroke-width: 30px; }
+.dense-map-trail-highlight { stroke: #ffdc9b; stroke-width: 2px; stroke-dasharray: 2 6; }
 .clay-lesson-map-dense .dense-map-trail-phone { display: none; }
 .clay-lesson-map-dense .station-wrap { width: 68px; height: 68px; }
-.clay-lesson-map-dense .clay-map-kids { top: 100px; width: min(14%, 135px); }
+.clay-lesson-map-dense .clay-map-kids { top: 122px; width: min(22%, 180px); }
 .clay-lesson-map-dense .clay-map-mascot { width: min(33%, 332px); bottom: 8px; }
 .clay-lesson-map-dense .clay-map-next { width: min(17%, 122px); bottom: 8px; }
-.clay-lesson-map-dense .map-title { top: 1%; height: min(15%, 110px); }
+.clay-lesson-map-dense .map-title { top: 10px; height: 105px; }
+.clay-lesson-map-dense .clay-map-stars { top: 60px; }
 @media (max-width: 640px) {
-  .clay-lesson-map.clay-lesson-map-dense { padding: clamp(190px, 28dvh, 240px) 10px calc(min(49vw, 208px) + 16px); }
+  .clay-lesson-map.clay-lesson-map-dense { padding: clamp(275px, 40dvh, 370px) 10px calc(min(49vw, 208px) + 16px); }
   .clay-lesson-map-dense > .topbar > .round-btn { top: 11px; width: 56px; height: 56px; }
   .clay-lesson-map-dense .map-title { top: 70px; height: 63px; }
   .clay-lesson-map-dense .clay-map-stars { top: 138px; }
-  .clay-lesson-map-dense .clay-map-kids { display: none; }
-  .clay-lesson-map-dense .map-path { height: calc(var(--dense-rows-phone) * 76px); }
+  .clay-lesson-map-dense .clay-map-kids { display: inline-block; top: 195px; left: 12%; width: clamp(84px, 27vw, 126px); }
+  .clay-lesson-map-dense .map-path { height: calc(var(--dense-rows-phone) * 106px); }
   .clay-lesson-map-dense .dense-map-trail-tablet { display: none; }
   .clay-lesson-map-dense .dense-map-trail-phone { display: inline; }
   .clay-lesson-map-dense .station-wrap { width: 56px; height: 56px; }

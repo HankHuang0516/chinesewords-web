@@ -67,17 +67,31 @@ export function distributeTrail(points: readonly Point[], count: number, aspect:
   });
 }
 
-function denseTrail(count: number, columns: number): Point[] {
+// Extra-long lessons use a continuous stroll through the scene. Alternating
+// arcs leave room for labels and preserve the order while the page scrolls.
+function longTrail(count: number, sweep: readonly Point[]): Point[] {
+  const rows = Math.ceil(count / sweep.length);
   return Array.from({ length: count }, (_, i) => {
-    const row = Math.floor(i / columns);
-    const col = i % columns;
-    const x = row % 2 ? columns - col - 1 : col;
-    return [(x + .5) * 100 / columns, (row + .5) * 100 / Math.ceil(count / columns)];
+    const row = Math.floor(i / sweep.length);
+    const [x, offset] = sweep[i % sweep.length];
+    return [row % 2 ? 100 - x : x, (row + offset) * 100 / rows];
   });
 }
 
+const phoneSweep = [[14, .34], [36, .12], [63, .19], [86, .42]] as const;
+const tabletSweep = [[10, .24], [30, .12], [51, .13], [72, .22], [90, .39]] as const;
+
 function trailLine(points: Point[]) {
-  return points.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+  return points.map(([x, y], i) => {
+    if (!i) return `M ${x} ${y}`;
+    const [px, py] = points[i - 1];
+    if (Math.abs(x - px) < 1) {
+      const turn = x < 50 ? x - 6 : x + 6;
+      return `C ${turn} ${py + (y - py) * .24}, ${turn} ${y - (y - py) * .24}, ${x} ${y}`;
+    }
+    const dx = (x - px) / 2;
+    return `C ${px + dx} ${py}, ${x - dx} ${y}, ${x} ${y}`;
+  }).join(' ');
 }
 
 export function LessonMap({
@@ -108,8 +122,8 @@ export function LessonMap({
     return () => media.removeEventListener('change', update);
   }, []);
   const dense = stations.length > 12 || (narrow && stations.length >= 12);
-  const desktopPoints = dense ? denseTrail(stations.length, 6) : distributeTrail(tabletTrail, stations.length, 1024 / 768, tabletBlocked);
-  const mobilePoints = dense ? denseTrail(stations.length, 4) : distributeTrail(phoneTrail, stations.length, 390 / 844, phoneBlocked);
+  const desktopPoints = dense ? longTrail(stations.length, tabletSweep) : distributeTrail(tabletTrail, stations.length, 1024 / 768, tabletBlocked);
+  const mobilePoints = dense ? longTrail(stations.length, phoneSweep) : distributeTrail(phoneTrail, stations.length, 390 / 844, phoneBlocked);
   if (!dense && stations.length === 12) {
     // Prevent 56px targets from pinching together at the two end bends.
     const phoneX: Record<number, number> = {3: 59.5, 4: 75, 6: 75, 7: 60.5, 8: 46, 11: 59};
@@ -138,23 +152,9 @@ export function LessonMap({
   const [lockedNotice, setLockedNotice] = useState('');
   const hintLocked = (text: string) => { setLockedNotice(text); say(text); };
   const earned = lesson.quizzes.reduce((sum, _, i) => sum + quizStarsOf(progress, lesson.id, i), 0);
-  const offsets = [0, 90, 130, 90, 0, -90, -130, -90];
-  // 彎彎的小路：SVG 虛線經過每一站中心（站高 96、間距 20、上 padding 18）
-  const rowH = 116;
-  const pathH = 18 + stations.length * rowH;
-  const pts = stations.map((_, i) => ({ x: offsets[i % offsets.length], y: 18 + 48 + i * rowH }));
-  const pathD = pts
-    .map((pt, i) => {
-      if (i === 0) return `M ${pt.x} ${pt.y}`;
-      const prev = pts[i - 1];
-      const midY = (prev.y + pt.y) / 2;
-      return `C ${prev.x} ${midY}, ${pt.x} ${midY}, ${pt.x} ${pt.y}`;
-    })
-    .join(' ');
-
   return (
     <main className={`screen map-screen clay-lesson-map${dense ? ' clay-lesson-map-dense' : ''}`}
-      style={{ '--dense-rows-tablet': Math.ceil(stations.length / 6), '--dense-rows-phone': Math.ceil(stations.length / 4) } as CSSProperties}>
+      style={{ '--dense-rows-tablet': Math.ceil(stations.length / tabletSweep.length), '--dense-rows-phone': Math.ceil(stations.length / phoneSweep.length) } as CSSProperties}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
@@ -176,21 +176,17 @@ export function LessonMap({
       <p className="sr-only" role="status">{lockedNotice}</p>
       <div className="map-path">
         {dense && <svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path className="dense-map-trail-tablet" d={trailLine(desktopPoints)} vectorEffect="non-scaling-stroke" />
-          <path className="dense-map-trail-phone" d={trailLine(mobilePoints)} vectorEffect="non-scaling-stroke" />
+          {(['tablet', 'phone'] as const).map(variant => {
+            const d = trailLine(variant === 'tablet' ? desktopPoints : mobilePoints);
+            return <g key={variant} className={`dense-map-trail-${variant}`}>
+              <path d={d} className="dense-map-trail-edge" vectorEffect="non-scaling-stroke" />
+              <path d={d} id={`long-trail-${variant}`} className="dense-map-trail-clay" vectorEffect="non-scaling-stroke" />
+              <path d={d} className="dense-map-trail-highlight" vectorEffect="non-scaling-stroke" />
+            </g>;
+          })}
         </svg>}
-        <svg
-          className="map-route"
-          viewBox={`-260 0 520 ${pathH}`}
-          width="520"
-          height={pathH}
-          aria-hidden
-        >
-          <path d={pathD} fill="none" stroke="rgba(255,255,255,0.95)" strokeWidth="7" strokeDasharray="2 16" strokeLinecap="round" />
-        </svg>
         {stations.map((st, i) => {
           const style = {
-            '--off': offsets[i % offsets.length],
             ...(clay ? {'--map-x': `${desktopPoints[i][0]}%`, '--map-y': `${desktopPoints[i][1]}%`, '--map-mx': `${mobilePoints[i][0]}%`, '--map-my': `${mobilePoints[i][1]}%`} : {}),
           } as CSSProperties;
           if (st.kind !== 'char') {
