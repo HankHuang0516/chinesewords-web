@@ -5,3 +5,6 @@
 
 ## k1-02 37張（重生5次）
 總覽：https://muse.ai/files/1477116658819407/2352475755606281/8zhrkageu7apmi2f6tnra753/k1-02-overview.jpg （2026-12-17到期）用量：完成後每週剩52%
+
+## k1-03 34張（重生4次）
+總覽：https://muse.ai/files/1477116658819407/998841642946210/tptayy7h237hu3dsodqtk91g/k1-03-overview.jpg （2026-12-17到期）用量：完成後每週剩46%
