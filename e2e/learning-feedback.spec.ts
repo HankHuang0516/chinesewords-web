@@ -3,22 +3,25 @@ import { expect, test, type Page } from '@playwright/test';
 const base = './#/lesson/k1-01';
 const char = `${base}/char/%E6%8B%8D`;
 
-async function mockVoice(page: Page) {
-  await page.addInitScript(() => {
+async function mockVoice(page: Page, finishUtterance = false) {
+  await page.addInitScript((finish) => {
     const root = window as Window & { speechLog?: string[] };
     root.speechLog = [];
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
       cancel: () => root.speechLog!.push('stop'),
       resume: () => {}, getVoices: () => [],
       addEventListener: () => {}, removeEventListener: () => {},
-      speak: (utterance: SpeechSynthesisUtterance) => root.speechLog!.push(utterance.text),
+      speak: (utterance: SpeechSynthesisUtterance) => {
+        root.speechLog!.push(utterance.text);
+        if (finish) queueMicrotask(() => utterance.onend?.({} as SpeechSynthesisEvent));
+      },
     }});
     if (!window.SpeechSynthesisUtterance) {
       Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {
         constructor(public text: string) {}
       }});
     }
-  });
+  }, finishUtterance);
 }
 const readSpeech = (page: Page) =>
   page.evaluate(() => (window as Window & {speechLog?: string[]}).speechLog ?? []);
@@ -103,4 +106,33 @@ test('關掉朗讀後仍可進題，不呼叫語音', async ({ page }) => {
   await page.goto(`${char}/word`);
   await expect(page.getByTestId('btn-next')).toBeDisabled();
   expect((await readSpeech(page)).filter(v => v !== 'stop')).toEqual([]);
+});
+
+
+test('沒有錄音檔時，連續七次拖錯也會輪流鼓勵', async ({ page }) => {
+  await mockVoice(page);
+  await page.route('**/audio/feedback/*.mp3', route => route.abort());
+  await page.goto(`${char}/word`);
+  await expect.poll(() => readSpeech(page)).toContain('拍手');
+  const start = (await readSpeech(page)).length;
+  for (let attempt = 0; attempt < 7; attempt += 1) {
+    await place(page, '手');
+    await expect.poll(async () => (await readSpeech(page)).slice(start).filter(s => s !== 'stop' && s !== '。').length)
+      .toBe(attempt + 1);
+  }
+  const played = (await readSpeech(page)).slice(start).filter(s => s !== 'stop' && s !== '。');
+  expect(new Set(played).size).toBeGreaterThanOrEqual(3);
+  expect(played.every((line, index) => index === 0 || line !== played[index - 1])).toBeTruthy();
+});
+
+test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ page }) => {
+  await mockVoice(page, true);
+  await page.route('**/audio/feedback/*.mp3', route => route.abort());
+  await page.goto(`${base}/story`);
+  const next = page.getByTestId('btn-next-page');
+  await expect(next).toBeVisible();
+  for (let i = 0; i < 4; i++) await next.click();
+  await expect(page.getByTestId('story-done')).toBeVisible();
+  await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop').slice(-1)[0])
+    .toContain('這一課完成了 你好棒');
 });

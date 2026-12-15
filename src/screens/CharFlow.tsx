@@ -50,7 +50,7 @@ function CharStroke({
         const now = Date.now();
         if (now - lastSayRef.current > 1600) {
           lastSayRef.current = now;
-          sayFeedback('wrong', '再試一次');
+          sayFeedback('wrong');
         }
         if (mistakesRef.current >= 3) {
           // 同一筆錯 3 次：示範那一筆
@@ -60,7 +60,7 @@ function CharStroke({
       onComplete: () => {
         setPhase('done');
         setBurst(true);
-        sayFeedback('complete', '寫得好！');
+        sayFeedback('correct');
         onWritingDone(mistakesRef.current);
       },
     });

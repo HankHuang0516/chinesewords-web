@@ -33,14 +33,16 @@ export function hasTaiwanVoice(): boolean {
   );
 }
 
-export function say(text: string): void {
+export function say(text: string, onDone?: () => void): void {
   if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { stopSaying(); return; }
   const settings = currentSettings();
   if (!settings.voice) return;
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean) return;
   stopSaying();
+  const id = playbackId;
   const u = new SpeechSynthesisUtterance(clean);
+  if (onDone) u.onend = () => { if (id === playbackId && currentSettings().voice) onDone(); };
   u.lang = 'zh-TW';
   u.rate = SPEED_RATE[settings.speed];
   const v = pickVoice();
@@ -52,6 +54,7 @@ export function stopSaying(): void {
   playbackId += 1;
   if (feedbackAudio) {
     feedbackAudio.onerror = null;
+    feedbackAudio.onended = null;
     feedbackAudio.pause();
   }
   window.speechSynthesis?.cancel();
@@ -63,11 +66,12 @@ declare const __FEEDBACK_FILES__: string[];
 const feedbackFiles = new Set(__FEEDBACK_FILES__);
 const nextFeedback = createFeedbackRotation();
 
-export function sayFeedback(kind: FeedbackKind, fallback: string): void {
+export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
   stopSaying();
   const id = playbackId;
-  const { file } = nextFeedback(kind);
+  const { file, text } = nextFeedback(kind);
+  const fallback = detail ? text + '。' + detail : text;
   if (!feedbackFiles.has(file) || typeof Audio === 'undefined') { say(fallback); return; }
 
   const audio = feedbackAudio ??= new Audio();
@@ -77,6 +81,7 @@ export function sayFeedback(kind: FeedbackKind, fallback: string): void {
     say(fallback);
   };
   audio.onerror = useFallback;
+  if (detail) audio.onended = () => { if (playbackId === id && currentSettings().voice) say(detail); };
   audio.volume = 1;
   audio.playbackRate = SPEED_RATE[currentSettings().speed];
   audio.src = `${import.meta.env.BASE_URL}audio/feedback/${file}`;

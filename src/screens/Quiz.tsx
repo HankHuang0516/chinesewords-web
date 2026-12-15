@@ -113,7 +113,7 @@ export function Quiz({
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
-      sayFeedback('wrong', '再看一看圖，想一想');
+      sayFeedback('wrong');
     }
     return true;
   };
@@ -138,7 +138,7 @@ export function Quiz({
     setWrongArtwork(false);
     setPhase('correct');
     setBurst(true);
-    sayFeedback('correct', `答對了！${item.sentence}`);
+    sayFeedback('correct', item.sentence);
   };
 
   const next = () => {

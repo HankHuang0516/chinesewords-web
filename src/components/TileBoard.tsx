@@ -116,7 +116,7 @@ export function TileBoard({
         if (shakeTimer.current) clearTimeout(shakeTimer.current);
         shakeTimer.current = setTimeout(() => setShakeId(null), 450);
         setMistakes((m) => m.map((v, i) => (i === slotIndex ? v + 1 : v)));
-        if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong', '再試一次');
+        if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong');
       }
     },
     [done, placed, slots, tileById, onComplete, onWrong],
