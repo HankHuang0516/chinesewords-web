@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art } from '../art/Art';
+import './clay-settings.css';
 
 /** 設定：注音顯示、語音開關與速度、慣用手。 */
 export function Settings({
@@ -28,12 +29,12 @@ export function Settings({
   const toggle = (key: 'zhuyin' | 'voice') => onChange({ ...settings, [key]: !settings[key] });
 
   return (
-    <main className="screen settings-screen">
+    <main className="screen settings-screen clay-settings">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id="ui/stage-skins/back" decorative />
         </button>
-        <h1 className="map-title"><Art id="ui/gear" alt="齒輪" decorative /> 設定</h1>
+        <h1 className="map-title"><Art id="ui/stage-skins/settings-title" decorative /><span>設定</span></h1>
         <span className="topbar-spacer" />
       </header>
 
