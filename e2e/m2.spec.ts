@@ -131,7 +131,7 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
     await expect(quizStation).toHaveAttribute('data-state', 'unlocked');
     await quizStation.click();
     for (const item of lesson1.quizzes[gi].items) {
-      await expectLessonImage(page, '[data-testid="quiz-pic"] img');
+      await expectLessonImage(page, '[data-testid="quiz-pic"] img[data-art-id^="k1-01/"]');
       await dragTileToSlot(page, item.answer, 0);
       await page.getByTestId('btn-next').click();
     }

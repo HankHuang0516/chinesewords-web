@@ -11,3 +11,12 @@
 | `public/art/ui/stage-skins/sprout-comfort.webp` | 320×320 | 是 | 小芽張開雙手微笑鼓勵，不畫眼淚，亮黃綠色、臉頰粉紅。與零顆心面板和答錯同用。 |
 | `public/art/ui/stage-skins/sprout-pencil.webp`、`sprout-story.webp` | 各 320×320 | 是 | 小芽拿鉛筆、在籃子裡抱小書，分別對應 `docs/target/stroke/mobile.jpg` 和 `docs/target/story/mobile.jpg`。 |
 | `public/art/ui/stage-skins/parent-hold-family.webp` | 640×340 | 是 | 根據角色表把爸爸媽媽和小芽放成一組，對應家長長按入口的插圖；保留現有按鈕和進度圈，不要畫進圖。 |
+
+## 清單內的介面圖缺口
+
+依目前 GitHub 樹對照 docs/art/manifest.json，尚未有三個清單路徑，檔案上限各 20 KB：
+- ui/eye.webp：看筆順，以總指揮審核的黑點眼版本為準。
+- ui/link.webp：站內說明的外連。
+- ui/info.webp：資訊提示。
+
+透明 WebP，沿用小圖標的 256×256 與 8% 留白。既有 19 課地圖背景不必再生。
