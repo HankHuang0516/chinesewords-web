@@ -73,6 +73,7 @@ export function About({ onBack }: { onBack: () => void }) {
             Writer。注音符號的讀音是教育部《國語注音符號手冊》所附的音檔，筆畫數依手冊說明表，筆順字形是自己畫的。
           </p>
           <p>隱私：進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
+          <p data-testid="about-build-time">這一版的更新時間：{__BUILD_TIME__}</p>
         </div>
 
         <h2 className="term-title">資料來源連結（家長長按 2 秒開啟）</h2>

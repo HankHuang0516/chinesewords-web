@@ -244,6 +244,7 @@ export function Home({
         <button type="button" className="chip-btn" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>
+        <span className="build-time" data-testid="build-time">更新 {__BUILD_TIME__}</span>
       </footer>
       {supportOpen && <SupportPanel onClose={() => setSupportOpen(false)} onConfirm={() => {
         onConfirmSupport();

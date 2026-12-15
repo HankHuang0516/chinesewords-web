@@ -1529,3 +1529,14 @@ html, body, #root, button, .screen {
     object-fit: contain;
   }
 }
+
+/* 首頁最下面的更新時間：給家長和測試的人看這一版是不是最新的 */
+.build-time {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(40, 40, 60, 0.72);
+  font-variant-numeric: tabular-nums;
+}
