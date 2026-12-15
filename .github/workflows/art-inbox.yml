@@ -1,0 +1,41 @@
+name: 解碼 muse 推上來的教材圖
+# Muse 的 GitHub 連線只能推文字：生好的 WebP 以 base64 文字推到 art/gen-* 分支，
+# 這裡自動解回真正的 WebP、核對 manifest 與大小上限，再推回同一個分支。
+on:
+  push:
+    branches: ['art/gen-*']
+    paths: ['public/art/**', 'art-inbox/**']
+permissions:
+  contents: write
+concurrency:
+  group: art-inbox-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 解碼並核對
+        id: decode
+        run: |
+          set +e
+          node scripts/decode-art-inbox.mjs | tee decode.log
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: 推回分支
+        run: |
+          git config user.name "art-inbox bot"
+          git config user.email "art-inbox@users.noreply.github.com"
+          git add -A public/art art-inbox
+          if git diff --cached --quiet; then echo "沒有要解碼的圖"; exit 0; fi
+          git commit -m "art: 解碼 muse 推上來的 base64 教材圖" -m "$(cat decode.log)"
+          git push
+      - name: 有不合格的圖就標紅
+        if: steps.decode.outputs.status != '0'
+        run: |
+          cat decode.log
+          exit 1
