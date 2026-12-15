@@ -26,6 +26,18 @@ async function mold(page: Page, index: number) {
 }
 
 test('首頁 10 關、第 10 關最後一個符號能聽、看筆順、捏完', async ({ page }) => {
+  // Record the real play() promise so a replay served from browser cache counts.
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const src = this.currentSrc || this.src;
+      const result = play.call(this);
+      if (src.endsWith('/audio/bpmf/sym-er.mp3')) {
+        void result.then(() => { document.body.dataset.lastBpmfAudio = src; }, () => {});
+      }
+      return result;
+    };
+  });
   await page.goto('./');
   const cards = page.getByTestId('lesson-card');
   await expect(cards).toHaveCount(10);
@@ -40,9 +52,11 @@ test('首頁 10 關、第 10 關最後一個符號能聽、看筆順、捏完', 
   await expect(page.getByTestId('station').last()).toBeEnabled();
   await page.getByTestId('station').last().click();
 
-  const mp3 = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/audio/bpmf/sym-er.mp3') && [200,206,304].includes(r.status()));
+  // 等自動示範結束，才另按筆順（Hanzi Writer 播放中不開第二段）。
+  await expect(page.getByTestId('writer-box')).toHaveAttribute('data-phase', 'quiz');
+  await page.evaluate(() => { delete document.body.dataset.lastBpmfAudio; });
   await page.getByTestId('btn-say').click();
-  await mp3;
+  await expect(page.locator('body')).toHaveAttribute('data-last-bpmf-audio', /\/audio\/bpmf\/sym-er\.mp3$/);
   await page.getByTestId('btn-replay').click();
   await expect(page.getByTestId('writer-box')).toHaveAttribute('data-phase', 'animating');
   await mold(page,1);
