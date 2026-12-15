@@ -1,7 +1,7 @@
-// 幼稚園ㄅㄆㄇ：產生第 1～3 關教材（public/content/bpmf-0N.json、index.json）。
+// 幼稚園ㄅㄆㄇ：產生第 1～10 關教材（public/content/bpmf-*.json、index.json）。
 // 筆畫數依教育部注音符號說明（ㄅ 1 畫、ㄆ 2 畫、ㄇ 2 畫且末筆無鉤）。
 // 筆形是自己畫的單線字（看著官方字形自己畫中線），不取用任何字型檔或官方筆順檔；座標是 1024 方格、y 向下。
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 const HW = 46;            // 筆畫半寬
 const SCALE = 1.1, CX = 512, CY0 = 500, CY1 = 512;
 
@@ -88,10 +88,16 @@ function outline(center) {
   return poly;
 }
 const toData = ([x, y]) => [Math.round(x), Math.round(900 - y)];
+// 第 4～10 關：對照教育部手冊逐筆重畫的圓角單線，統一留出寫字邊距。
+const laterSymbols = JSON.parse(readFileSync(new URL('../../docs/bpmf/strokes-l4-10.json', import.meta.url), 'utf8'));
+for (const sym of laterSymbols) {
+  if (sym.strokes.length !== sym.strokeCount) throw new Error(`${sym.char} 筆畫數不符`);
+}
+const fitLater = ([x, y]) => [512 + (x - 512) * 0.82, 512 + (y - 512) * 0.82];
 function build(sym) {
   const strokes = [], medians = [];
   for (const raw of sym.strokes) {
-    const center = resample(chaikin(raw.map(tf)), 12);
+    const center = resample(chaikin(raw.map(sym.strokeCount === undefined ? tf : fitLater)), 12);
     const poly = outline(center).map(toData);
     strokes.push('M ' + poly.map(([x, y]) => `${x} ${y}`).join(' L ') + ' Z');
     const step = Math.max(1, Math.floor(center.length / 9));
@@ -104,9 +110,16 @@ const LESSONS = [
   { id: 'bpmf-01', lesson: 1, chars: 'ㄅㄆㄇ' },
   { id: 'bpmf-02', lesson: 2, chars: 'ㄧㄚㄊㄉ' },
   { id: 'bpmf-03', lesson: 3, chars: 'ㄨㄠㄝㄌ' },
+  { id: 'bpmf-04', lesson: 4, chars: 'ㄏㄩㄢㄈ' },
+  { id: 'bpmf-05', lesson: 5, chars: 'ㄋㄐㄓㄘ' },
+  { id: 'bpmf-06', lesson: 6, chars: 'ㄜㄟㄒㄔ' },
+  { id: 'bpmf-07', lesson: 7, chars: 'ㄕㄗㄤㄍ' },
+  { id: 'bpmf-08', lesson: 8, chars: 'ㄛㄞㄡㄑ' },
+  { id: 'bpmf-09', lesson: 9, chars: 'ㄖㄥㄎㄙ' },
+  { id: 'bpmf-10', lesson: 10, chars: 'ㄣㄦ' },
 ];
-const bySym = new Map(SYMBOLS.map((s) => [s.char, s]));
-const QUIZ_ORDER = { 3: [0, 2, 1, 2, 0], 4: [0, 2, 1, 3, 2, 0] };
+const bySym = new Map([...SYMBOLS, ...laterSymbols].map((s) => [s.char, s]));
+const QUIZ_ORDER = { 2: [0, 1, 0, 1, 0], 3: [0, 2, 1, 2, 0], 4: [0, 2, 1, 3, 2, 0] };
 mkdirSync('public/content', { recursive: true });
 const indexLessons = [];
 for (const L of LESSONS) {
