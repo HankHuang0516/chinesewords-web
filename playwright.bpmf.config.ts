@@ -1,0 +1,13 @@
+import { defineConfig } from '@playwright/test';
+import base from './playwright.config';
+
+const baseURL = 'http://localhost:4173/AiHankApps/bpmf/';
+export default defineConfig({
+  ...base,
+  testMatch: 'bpmf-writing-space.spec.ts',
+  use: { ...base.use, baseURL },
+  webServer: base.webServer && !Array.isArray(base.webServer)
+    ? { ...base.webServer, url: baseURL }
+    : base.webServer,
+});
+

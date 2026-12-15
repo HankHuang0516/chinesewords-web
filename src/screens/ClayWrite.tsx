@@ -72,7 +72,13 @@ function popSound() {
 const OFF = 150;      // 離凹槽多遠算推偏（1024 座標）
 const BACK = 60;      // 往回推多少算推反
 
-export function ClayWrite({ data, onDone }: { data: CharData; onDone: (mistakes: number) => void }) {
+export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruction }: {
+  data: CharData;
+  onDone: (mistakes: number) => void;
+  onMistake: (stroke: number) => void;
+  onCorrectStroke: () => void;
+  onInstruction: (text: string) => void;
+}) {
   const strokes = useMemo(() => strokePoints(data), [data]);
   const cums = useMemo(() => strokes.map(cumLen), [strokes]);
   const totals = cums.map((c) => c[c.length - 1]);
@@ -114,6 +120,7 @@ export function ClayWrite({ data, onDone }: { data: CharData; onDone: (mistakes:
 
   const registerFail = () => {
     totalFails.current += 1;
+    onMistake(cur);
     encourage();
     setFails((f) => {
       const nf = f + 1;
@@ -123,6 +130,7 @@ export function ClayWrite({ data, onDone }: { data: CharData; onDone: (mistakes:
   };
 
   const finishStroke = (idx: number) => {
+    onCorrectStroke();
     popSound();
     setBounce((b) => b + 1);
     setFails(0);
@@ -167,7 +175,11 @@ export function ClayWrite({ data, onDone }: { data: CharData; onDone: (mistakes:
       }
       return;
     }
-    if (d < progress[cur] - BACK) { setState('reverse'); return; }
+    if (d < progress[cur] - BACK) {
+      if (state !== 'reverse') onMistake(cur);
+      setState('reverse');
+      return;
+    }
     if (state === 'reverse' || state === 'off') setState('ready');
     if (d > progress[cur]) {
       const nd = Math.min(d, totals[cur]);
@@ -182,6 +194,18 @@ export function ClayWrite({ data, onDone }: { data: CharData; onDone: (mistakes:
   const onUp = () => { dragRef.current = false; };
 
   useEffect(() => { setProgress(strokes.map(() => 0)); setStrokeIdx(0); setFails(0); setState('ready'); doneRef.current = false; totalFails.current = 0; }, [data.char, strokes]);
+
+  useEffect(() => {
+    const instruction = {
+      off: '推偏了，回到黏土球',
+      reverse: '方向反囉，照綠色箭頭推',
+      demo: '看小芽推一小段',
+      'stroke-done': '這一筆推好了！',
+      done: '寫完了，好棒！',
+      ready: `沿凹槽推第 ${cur + 1} 筆`,
+    };
+    onInstruction(instruction[state]);
+  }, [cur, state, onInstruction]);
 
   return (
     <div className="clay-board" data-testid="clay-board" data-state={state} data-stroke={cur}
@@ -236,14 +260,7 @@ export function ClayWrite({ data, onDone }: { data: CharData; onDone: (mistakes:
           </g>
         )}
       </svg>
-      <p className="clay-status" role="status">
-        {state === 'off' && '哎呀，推偏了，回到黏土球再試一次'}
-        {state === 'reverse' && '方向反囉，照綠色箭頭推'}
-        {state === 'demo' && '看小芽示範推一小段'}
-        {state === 'stroke-done' && '這一筆推好了！'}
-        {state === 'done' && '寫完了，好棒！'}
-        {state === 'ready' && `按住黏土球，沿凹槽推第 ${cur + 1} 筆`}
-      </p>
     </div>
   );
 }
+

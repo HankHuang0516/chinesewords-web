@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isClayLesson } from '../appInfo';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
-import { Ruby, RubyLine } from '../components/Ruby';
+import { RubyLine } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
@@ -11,13 +11,11 @@ import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { ClayWrite } from './ClayWrite';
+import './writing-space.css';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
-function writerSize(): number {
-  const v = Math.min(window.innerWidth, window.innerHeight);
-  return Math.max(240, Math.min(360, v - 190));
-}
+const WRITER_PADDING = 12;
 
 function CharStroke({
   data,
@@ -35,37 +33,42 @@ function CharStroke({
   const mistakesRef = useRef(0);
   const lastSayRef = useRef(0);
   const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>('animating');
-  const [flash, setFlash] = useState(false);
+  const [hint, setHint] = useState<{ stroke: number; revision: number } | null>(null);
+  const hintRevision = useRef(0);
+  const autoStart = useRef<ReturnType<typeof setTimeout>>();
+  const [surfaceSize, setSurfaceSize] = useState(0);
+  const showHint = useCallback((stroke: number) => {
+    setHint({ stroke, revision: ++hintRevision.current });
+  }, []);
+  const clearHint = useCallback(() => setHint(null), []);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
   const [clayKey, setClayKey] = useState(0);
-  const size = useMemo(() => clay ? Math.min(writerSize(), 308) : writerSize(), [clay]);
+  const [clayInstruction, setClayInstruction] = useState('');
 
   const startQuiz = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    clearTimeout(autoStart.current);
+    clearHint();
     mistakesRef.current = 0;
     setPhase('quiz');
     if (clayMode) return; // 方案 B：寫的步驟改黏土捏字，不啟動描寫 quiz
     w.quiz({
-      showHintAfterMisses: 3,
+      showHintAfterMisses: false,
       leniency: 1.2,
       onMistake: (strokeData) => {
         mistakesRef.current += 1;
-        const n = strokeData.strokeNum;
-        setFlash(true);
-        setTimeout(() => setFlash(false), 350);
+        showHint(strokeData.strokeNum);
         const now = Date.now();
         if (now - lastSayRef.current > 1600) {
           lastSayRef.current = now;
           sayFeedback('wrong', '再試一次');
         }
-        if (mistakesRef.current >= 3) {
-          // 同一筆錯 3 次：示範那一筆
-          writerRef.current?.highlightStroke(n);
-        }
       },
+      onCorrectStroke: clearHint,
       onComplete: () => {
+        clearHint();
         setPhase('done');
         setBurst(true);
         celebrate('done', centerOf(boxRef.current));
@@ -73,26 +76,30 @@ function CharStroke({
         onWritingDone(mistakesRef.current);
       },
     });
-  }, [onWritingDone, clayMode]);
+  }, [onWritingDone, clayMode, showHint, clearHint]);
 
   const playAnimation = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    clearTimeout(autoStart.current);
+    clearHint();
     w.cancelQuiz();
     setPhase('animating');
     w.animateCharacter({
       onComplete: () => { if (writerRef.current === w) startQuiz(); },
     });
-  }, [startQuiz]);
+  }, [startQuiz, clearHint]);
 
   useEffect(() => {
-    if (!boxRef.current) return;
-    boxRef.current.innerHTML = '';
-    const surfaceSize = boxRef.current.clientWidth || size;
-    const writer = HanziWriter.create(boxRef.current, data.char, {
-      width: surfaceSize,
-      height: surfaceSize,
-      padding: 12,
+    const host = boxRef.current;
+    if (!host) return;
+    host.replaceChildren();
+    let edge = host.clientWidth;
+    setSurfaceSize(edge);
+    const writer = HanziWriter.create(host, data.char, {
+      width: edge,
+      height: edge,
+      padding: WRITER_PADDING,
       showOutline: true,
       showCharacter: false,
       strokeAnimationSpeed: STROKE_SPEED[currentSettings().strokeSpeed].speed,
@@ -105,9 +112,18 @@ function CharStroke({
       charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
     });
     writerRef.current = writer;
-    const t = setTimeout(() => playAnimation(), 250);
+    const observer = new ResizeObserver(() => {
+      const next = host.clientWidth;
+      if (next < 1 || next === edge || writerRef.current !== writer) return;
+      edge = next;
+      writer.updateDimensions({ width: edge, height: edge, padding: WRITER_PADDING });
+      setSurfaceSize(edge);
+    });
+    observer.observe(host);
+    autoStart.current = setTimeout(() => playAnimation(), 250);
     return () => {
-      clearTimeout(t);
+      observer.disconnect();
+      clearTimeout(autoStart.current);
       writerRef.current = null;
       writer.cancelQuiz();
     };
@@ -115,13 +131,12 @@ function CharStroke({
   }, [data.char]);
 
   return (
-    <div className="stroke-layout">
+    <div className="stroke-layout writing-space">
       <div className="stroke-main">
         <div
-          className={`writer-box${flash ? ' writer-flash' : ''}`}
+          className="writer-box"
           data-testid="writer-box"
           data-phase={phase}
-          style={{ width: size, height: size }}
         >
           <div className="mizige" aria-hidden>
             <span className="mizige-h" />
@@ -132,10 +147,28 @@ function CharStroke({
           <div ref={boxRef} className="writer-host" style={clayMode && phase !== 'animating' ? { visibility: 'hidden' } : undefined} />
           {clayMode && phase !== 'animating' && (
             <div style={{ position: 'absolute', inset: 0 }}>
-              <ClayWrite key={`${data.char}-${clayKey}`} data={data} onDone={(mistakes) => {
+              <ClayWrite key={`${data.char}-${clayKey}`} data={data} onMistake={showHint} onCorrectStroke={clearHint} onInstruction={setClayInstruction} onDone={(mistakes) => {
                 setPhase('done'); setBurst(true);
                 onWritingDone(mistakes);
               }} />
+            </div>
+          )}
+          {phase === 'quiz' && hint && surfaceSize > 0 && (
+            <div key={hint.revision} className="stroke-mistake-hint" data-testid="stroke-mistake-hint"
+              data-revision={hint.revision} aria-hidden="true"
+              onAnimationEnd={() => setHint(current => current?.revision === hint.revision ? null : current)}>
+              {clayMode ? (
+                <svg viewBox="0 0 1024 1024" focusable="false">
+                  <polyline className="stroke-hint-groove"
+                    points={data.hanziWriter.medians[hint.stroke].map(([x, y]) => `${x},${900 - y}`).join(' ')} />
+                </svg>
+              ) : (
+                <svg viewBox={`0 0 ${surfaceSize} ${surfaceSize}`} focusable="false">
+                  <path className="stroke-hint-trace" d={data.hanziWriter.strokes[hint.stroke]}
+                    transform={HanziWriter.getScalingTransform(surfaceSize, surfaceSize, WRITER_PADDING).transform} />
+                </svg>
+              )}
+              <div className="stroke-hint-frame" />
             </div>
           )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
@@ -143,17 +176,16 @@ function CharStroke({
         </div>
         <p className="stroke-hint" role="status">
           {phase === 'animating' && <>看筆順 {!clay && <Art id="ui/eye" alt="眼睛" decorative />}</>}
-          {phase === 'quiz' && <>{clayMode ? '換你捏黏土' : '換你寫寫看'} <Art id="ui/pencil" alt="鉛筆" decorative /></>}
+          {phase === 'quiz' && <>{clayMode ? clayInstruction || '換你捏黏土' : '換你寫寫看'} <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
       <aside className="stroke-side">
-        <div className="stroke-example">
-          <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
-          <p className="stroke-meta">
-            {data.radical ? `部首：${data.radical}　` : ''}{data.strokeCount} 畫
-          </p>
-        </div>
+        <p className="stroke-meta" data-testid="stroke-meta">
+          {data.zhuyin && <span>注音：{data.zhuyin}</span>}
+          {data.radical && <span>部首：{data.radical}</span>}
+          <span>{data.strokeCount} 畫</span>
+        </p>
         {data.otherReadings.length > 0 && (
           <div className="other-readings">
             <button
@@ -407,3 +439,4 @@ export function CharFlow({
     </main>
   );
 }
+
