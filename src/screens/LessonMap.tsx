@@ -41,15 +41,22 @@ type Point = readonly [number, number];
 const tabletTrail = [[10,42],[17,44],[25,45],[33,48],[43,47],[53,44],[65,44],[75,46],[81,50],[85,54],[85,60],[81,65],[74,69],[65,71],[55,69],[46,66],[38,67],[33,70],[28,76],[20,80]] as const;
 const phoneTrail = [[10,50.6],[18,50.4],[29,51.4],[42,52.6],[56,52.8],[68,51.4],[80,52.4],[89,55],[94,59],[89,62],[78,64.4],[65,65.8],[53,65.9],[40,64.8],[28,64.5],[17,65.1],[10,67],[6,70],[8,73],[17,75.8],[30,77.5],[42,79.6],[55,81.6],[69,82.4],[78,84],[84,87]] as const;
 
-export function distributeTrail(points: readonly Point[], count: number, aspect: number): Point[] {
+/** 站不能放的區域（畫面百分比）：右下角的大播放鈕、左下角的吉祥物。 */
+export const tabletBlocked = (p: Point): boolean => (p[0] > 68 && p[1] > 58) || (p[0] < 26 && p[1] > 66);
+export const phoneBlocked = (p: Point): boolean => (p[0] > 60 && p[1] > 78) || (p[0] < 42 && p[1] > 69);
+
+export function distributeTrail(points: readonly Point[], count: number, aspect: number, blocked?: (p: Point) => boolean): Point[] {
   if (count < 1 || !points.length) return [];
   const lengths = [0];
   for (let i=1; i<points.length; i++) {
-    lengths.push(lengths[i-1] + Math.hypot((points[i][0]-points[i-1][0])*aspect, points[i][1]-points[i-1][1]));
+    // 兩端有一端在禁區的路段不算長度，站就不會落在上面。
+    const skip = blocked ? blocked(points[i]) || blocked(points[i-1]) : false;
+    lengths.push(lengths[i-1] + (skip ? 0 : Math.hypot((points[i][0]-points[i-1][0])*aspect, points[i][1]-points[i-1][1])));
   }
   return Array.from({length:count}, (_, i) => {
     if (i === 0 || lengths.length < 2) return points[0];
-    const at = lengths[lengths.length-1] * i / (count-1);
+    const total = lengths[lengths.length-1];
+    const at = Math.min(total, total * i / (count-1));
     const seg = lengths.findIndex((length, j) => j > 0 && length >= at);
     if (seg < 1) return points[points.length-1];
     const [x,y] = points[seg-1];
@@ -77,8 +84,8 @@ export function LessonMap({
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
   const clay = lesson.id === 'k1-01';
-  const desktopPoints = clay ? distributeTrail(tabletTrail, stations.length, 1024/768) : [];
-  const mobilePoints = clay ? distributeTrail(phoneTrail, stations.length, 390/844) : [];
+  const desktopPoints = clay ? distributeTrail(tabletTrail, stations.length, 1024/768, tabletBlocked) : [];
+  const mobilePoints = clay ? distributeTrail(phoneTrail, stations.length, 390/844, phoneBlocked) : [];
   const resume = () => {
     // Continue invokes the same existing action as the reachable station.
     const next = stations.find((st) => st.kind === 'char'

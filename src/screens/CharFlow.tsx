@@ -7,6 +7,8 @@ import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, lessonArtId } from '../art/Art';
+import { STROKE_SPEED, currentSettings } from '../settings/settings';
+import { celebrate, centerOf } from '../fx/celebrate';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -60,6 +62,7 @@ function CharStroke({
       onComplete: () => {
         setPhase('done');
         setBurst(true);
+        celebrate('done', centerOf(boxRef.current));
         sayFeedback('correct');
         onWritingDone(mistakesRef.current);
       },
@@ -86,8 +89,8 @@ function CharStroke({
       padding: 12,
       showOutline: true,
       showCharacter: false,
-      strokeAnimationSpeed: 1.6,
-      delayBetweenStrokes: 260,
+      strokeAnimationSpeed: STROKE_SPEED[currentSettings().strokeSpeed].speed,
+      delayBetweenStrokes: STROKE_SPEED[currentSettings().strokeSpeed].gap,
       strokeColor: '#22223b',
       outlineColor: '#c9d6df',
       highlightColor: '#ffb703',
@@ -318,6 +321,7 @@ export function CharFlow({
               setWordDone(true);
               sayFeedback('complete', word.w);
               setBurst(true);
+              celebrate('correct');
             }}
           />
           {burst && <StarBurst onDone={() => setBurst(false)} />}
@@ -355,6 +359,7 @@ export function CharFlow({
                   setSentPhase('done');
                   sayFeedback('complete', sentence.text);
                   setBurst(true);
+                  celebrate('correct');
                 }}
               />
             </>
