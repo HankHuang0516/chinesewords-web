@@ -10,6 +10,7 @@ import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
+import { ClayWrite } from './ClayWrite';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -22,10 +23,12 @@ function CharStroke({
   data,
   onWritingDone,
   clay,
+  clayMode,
 }: {
   data: CharData;
   onWritingDone: (mistakes: number) => void;
   clay: boolean;
+  clayMode: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
@@ -35,6 +38,7 @@ function CharStroke({
   const [flash, setFlash] = useState(false);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
+  const [clayKey, setClayKey] = useState(0);
   const size = useMemo(() => clay ? Math.min(writerSize(), 308) : writerSize(), [clay]);
 
   const startQuiz = useCallback(() => {
@@ -42,6 +46,7 @@ function CharStroke({
     if (!w) return;
     mistakesRef.current = 0;
     setPhase('quiz');
+    if (clayMode) return; // 方案 B：寫的步驟改黏土捏字，不啟動描寫 quiz
     w.quiz({
       showHintAfterMisses: 3,
       leniency: 1.2,
@@ -68,7 +73,7 @@ function CharStroke({
         onWritingDone(mistakesRef.current);
       },
     });
-  }, [onWritingDone]);
+  }, [onWritingDone, clayMode]);
 
   const playAnimation = useCallback(() => {
     const w = writerRef.current;
@@ -124,13 +129,21 @@ function CharStroke({
             <span className="mizige-d1" />
             <span className="mizige-d2" />
           </div>
-          <div ref={boxRef} className="writer-host" />
+          <div ref={boxRef} className="writer-host" style={clayMode && phase !== 'animating' ? { visibility: 'hidden' } : undefined} />
+          {clayMode && phase !== 'animating' && (
+            <div style={{ position: 'absolute', inset: 0 }}>
+              <ClayWrite key={`${data.char}-${clayKey}`} data={data} onDone={(mistakes) => {
+                setPhase('done'); setBurst(true);
+                onWritingDone(mistakes);
+              }} />
+            </div>
+          )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
         <p className="stroke-hint" role="status">
           {phase === 'animating' && <>看筆順 {!clay && <Art id="ui/eye" alt="眼睛" decorative />}</>}
-          {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
+          {phase === 'quiz' && <>{clayMode ? '換你捏黏土' : '換你寫寫看'} <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
@@ -170,6 +183,7 @@ function CharStroke({
             onClick={() => {
               writerRef.current?.cancelQuiz();
               writerRef.current?.hideCharacter();
+              setClayKey((k) => k + 1);
               startQuiz();
             }}
           >
@@ -300,7 +314,7 @@ export function CharFlow({
         </span>
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
+      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
 
       {(step === 'word' || step === 'sentence') && prompt && (
         <div className="flow-prompt-audio">
