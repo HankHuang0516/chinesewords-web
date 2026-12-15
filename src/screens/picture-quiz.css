@@ -40,3 +40,11 @@
   .picture-quiz .picquiz-target .art-slot { width: min(220px, 70vw); }
   .bpmf-rep .art-slot { width: min(200px, 60vw); }
 }
+/* iPad 768 高：代表圖+字+答案卡不重疊，字與答案卡至少隔12px */
+.picture-quiz .picquiz-target { max-height: 30vh; }
+.picture-quiz .picquiz-target .art-slot { max-height: 24vh; }
+.picture-quiz .picquiz-options { margin-top: 12px; position: relative; }
+@media (max-height: 800px) {
+  .picture-quiz .picquiz-target .art-slot { width: min(240px, 60vw); max-height: 22vh; }
+  .picture-quiz .picquiz-option { width: 120px; height: 120px; }
+}
