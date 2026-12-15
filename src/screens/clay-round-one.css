@@ -250,3 +250,8 @@
 @media (max-width:640px) {
   #root .quiz-finished .r1-result-kids { left:-2%; width:min(29vw,127px); bottom:20%; }
 }
+@media (max-height:690px) and (max-width:500px) {
+  /* Four or more slots can wrap on short phones. Give those live controls
+     the space rather than scaling down their hit targets. */
+  #root .clay-sentence.flow-screen .practice-lesson-art { height:clamp(50px,9dvh,63px); }
+}
