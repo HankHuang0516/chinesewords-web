@@ -31,7 +31,8 @@ jobs:
         run: |
           git config user.name "art-inbox bot"
           git config user.email "art-inbox@users.noreply.github.com"
-          git add -A public/art art-inbox
+          git add -A public/art
+          if [ -d art-inbox ] || git ls-files --error-unmatch art-inbox >/dev/null 2>&1; then git add -A art-inbox; fi
           if git diff --cached --quiet; then echo "沒有要解碼的圖"; exit 0; fi
           git commit -m "art: 解碼 muse 推上來的 base64 教材圖" -m "$(cat decode.log)"
           git push
