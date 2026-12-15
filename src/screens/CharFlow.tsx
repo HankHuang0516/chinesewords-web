@@ -131,7 +131,7 @@ function CharStroke({
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
         <p className="stroke-hint flow-mascot-inline" role="status">
-          <MascotReaction reaction={phase === "done" ? "cheer" : flash ? "comfort" : "idle"} />
+          <span className="stroke-mascot"><MascotReaction reaction={phase === "done" ? "cheer" : flash ? "comfort" : "idle"} /></span>
           {phase === 'animating' && <>看筆順 <Art id="ui/eye" className="stroke-step-eye" decorative /></>}
           {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}

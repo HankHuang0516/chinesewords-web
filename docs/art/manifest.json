@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 920,
+ "total": 922,
  "counts": {
-  "介面圖示": 73,
+  "介面圖示": 75,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
@@ -825,6 +825,28 @@
    "maxBytes": 30720,
    "screens": [
     "設定"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-cheer-board",
+   "path": "public/art/ui/stage-skins/quiz-cheer-board.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "小朋友在綠色黏土板裡歡呼",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗答對"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-podium",
+   "path": "public/art/ui/stage-skins/quiz-podium.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "紅毯金邊黏土領獎台",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗結算"
    ]
   },
   {

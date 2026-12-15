@@ -1747,3 +1747,18 @@ html, body, #root, button, .screen {
   object-fit: contain;
   flex: 0 0 40px;
 }
+
+/* Enlarge the approved pair without spending space from the drag targets. */
+.flow-sentence.flow-screen .practice-lesson-art {
+  height: clamp(70px, 14.5dvh, 170px);
+}
+@media (min-width: 760px) {
+  .flow-sentence.flow-screen .practice-lesson-art {
+    height: clamp(118px, 21dvh, 210px);
+  }
+}
+@media (max-height: 680px) and (max-width: 759px) {
+  .flow-sentence.flow-screen .practice-lesson-art {
+    height: clamp(62px, 12dvh, 85px);
+  }
+}

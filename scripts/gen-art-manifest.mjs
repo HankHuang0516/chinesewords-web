@@ -89,6 +89,15 @@ for (const [name, art] of Object.entries(STAGE_SKINS)) {
 add({id:'ui/stage-skins/settings-panel',kind:'介面圖示',lesson:null,
   art:'設定頁綠色黏土框與奶油色面板',maxBytes:30 * KB,screens:['設定']});
 
+// 裁自已核准的目標圖；獎座上的星星、愛心由實際作答結果另畫。
+for (const [id, art, screen] of [
+  ['quiz-cheer-board', '小朋友在綠色黏土板裡歡呼', '小測驗答對'],
+  ['quiz-podium', '紅毯金邊黏土領獎台', '小測驗結算'],
+]) {
+  add({id:`ui/stage-skins/${id}`,kind:'介面圖示',lesson:null,
+    art,maxBytes:60 * KB,screens:[screen]});
+}
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));

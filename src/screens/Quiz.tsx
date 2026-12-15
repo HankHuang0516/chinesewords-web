@@ -217,10 +217,14 @@ export function Quiz({
                 .slice(item.blank + 1)
                 .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
               middle={
-                <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
-                  <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
-                  {phase === "answer" && <div className="quiz-idle-mascot"><MascotReaction /></div>}
-                </div>
+                phase === 'correct'
+                  ? <div className="quiz-picture-celebration" data-testid="quiz-celebration-board">
+                      <Art id="ui/stage-skins/quiz-cheer-board" decorative />
+                    </div>
+                  : <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
+                      <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
+                      <div className="quiz-idle-mascot"><MascotReaction /></div>
+                    </div>
               }
             />
           </div>
@@ -241,10 +245,15 @@ export function Quiz({
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
           <h1 className="big-message">測驗做完了！</h1>
-          <div className="quiz-stars quiz-result-platform" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
-            <ArtStars count={stars} empty={3 - stars} />
+          <div className="quiz-result-platform" data-testid="quiz-podium">
+            <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
+              <ArtStars count={stars} empty={3 - stars} />
+            </div>
+            <div className="quiz-podium-base">
+              <Art id="ui/stage-skins/quiz-podium" decorative />
+              <div className="quiz-finished-hearts"><Hearts left={hearts} /></div>
+            </div>
           </div>
-          <Hearts left={hearts} />
           <div className="quiz-result-mascot"><MascotReaction reaction="cheer" /></div>
           <div className="quiz-result-controls">
           <button
