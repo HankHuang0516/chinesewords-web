@@ -1,0 +1,22 @@
+# 12/16 總指揮：chinesewords-web 原本沒有 CI，#53 審過合併後 npm test 失敗才在部署時被擋。
+# 每個 PR、每次推到長期分支都跑 npm test（check-art＋vitest）和 build；審查者看這個檢查綠才合併。
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main, art/b-impl, bpmf/main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
