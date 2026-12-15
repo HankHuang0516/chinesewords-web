@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
+import type { StrokeSpeed, Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-settings.css';
@@ -85,6 +85,30 @@ export function Settings({
                 data-testid={`setting-speed-${v}`}
                 aria-pressed={settings.speed === v}
                 onClick={() => onChange({ ...settings, speed: v })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="setting-row">
+          <span className="setting-label">筆順速度</span>
+          <div className="setting-options" role="group" aria-label="筆順速度">
+            {(
+              [
+                ['slow', '慢'],
+                ['mid', '中'],
+                ['fast', '快'],
+              ] as [StrokeSpeed, string][]
+            ).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                className={`option-btn${settings.strokeSpeed === v ? ' option-on' : ''}`}
+                data-testid={`setting-stroke-speed-${v}`}
+                aria-pressed={settings.strokeSpeed === v}
+                onClick={() => onChange({ ...settings, strokeSpeed: v })}
               >
                 {label}
               </button>

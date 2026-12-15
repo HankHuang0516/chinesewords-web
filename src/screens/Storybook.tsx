@@ -4,6 +4,7 @@ import type { Lesson } from '../data/types';
 import { RubyLine } from '../components/Ruby';
 import { StarBurst } from '../components/Stars';
 import { say, stopSaying } from '../speech/say';
+import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
@@ -28,6 +29,7 @@ export function Storybook({
     say(pages[page].text);
     if (isLast) {
       setBurst(true);
+      celebrate('finish');
       onRead();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

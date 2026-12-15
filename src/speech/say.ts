@@ -33,25 +33,63 @@ export function hasTaiwanVoice(): boolean {
   );
 }
 
+const CLIP = /\[\[([^\]]+)\]\]/;
+
+/** 念一段話。文字裡的 [[audio/xxx.mp3]] 會播那個錄音檔（例如教育部的注音符號讀音），其餘用語音合成念，照順序接著播。 */
 export function say(text: string): void {
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { stopSaying(); return; }
   const settings = currentSettings();
   if (!settings.voice) return;
+  if (CLIP.test(text)) { sayParts(text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim())); return; }
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { stopSaying(); return; }
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean) return;
   stopSaying();
+  utter(clean);
+}
+
+function utter(clean: string, onEnd?: () => void): void {
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd?.(); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
-  u.rate = SPEED_RATE[settings.speed];
+  u.rate = SPEED_RATE[currentSettings().speed];
   const v = pickVoice();
   if (v) u.voice = v;
+  if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
   window.speechSynthesis.speak(u);
+}
+
+function sayParts(parts: string[]): void {
+  stopSaying();
+  const id = playbackId;
+  let i = 0;
+  const next = () => {
+    if (playbackId !== id || i >= parts.length) return;
+    const part = parts[i++];
+    const clip = CLIP.exec(part)?.[1];
+    if (!clip) {
+      const clean = part.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
+      if (clean) utter(clean, next); else next();
+      return;
+    }
+    if (typeof Audio === 'undefined') { next(); return; }
+    const audio = feedbackAudio ??= new Audio();
+    let moved = false;
+    const go = () => { if (moved) return; moved = true; audio.onended = null; audio.onerror = null; next(); };
+    audio.onended = go;
+    audio.onerror = go;
+    audio.volume = 1;
+    audio.playbackRate = 1;
+    audio.src = `${import.meta.env.BASE_URL}${clip}`;
+    audio.play().catch(go);
+  };
+  next();
 }
 
 export function stopSaying(): void {
   playbackId += 1;
   if (feedbackAudio) {
     feedbackAudio.onerror = null;
+    feedbackAudio.onended = null;
     feedbackAudio.pause();
   }
   window.speechSynthesis?.cancel();

@@ -9,6 +9,7 @@ import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
+import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 
 const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
@@ -140,6 +141,7 @@ export function Quiz({
     setWrongArtwork(false);
     setPhase('correct');
     setBurst(true);
+    celebrate('correct', centerOf(document.querySelector('[data-testid="slot"]')));
     sayFeedback('correct', `答對了！${item.sentence}`);
   };
 
@@ -153,6 +155,7 @@ export function Quiz({
     } else {
       setPhase('finished');
       setBurst(true);
+      celebrate('finish');
       sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星！`);
       if (!finishedRef.current) {
         finishedRef.current = true;

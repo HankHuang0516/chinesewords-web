@@ -3,6 +3,7 @@ import { createContext, useContext } from 'react';
 // 設定存 localStorage 一個 JSON（跟進度分開，清進度不會清設定）。
 export type VoiceSpeed = 'slow' | 'mid' | 'fast';
 export type Hand = 'left' | 'right';
+export type StrokeSpeed = 'slow' | 'mid' | 'fast';
 
 export interface Settings {
   version: 1;
@@ -10,14 +11,22 @@ export interface Settings {
   voice: boolean;
   speed: VoiceSpeed;
   hand: Hand;
+  /** 筆順示範動畫的速度 */
+  strokeSpeed: StrokeSpeed;
 }
 
 export const SPEED_RATE: Record<VoiceSpeed, number> = { slow: 0.65, mid: 0.8, fast: 1.0 };
+/** 筆順示範：speed 是 Hanzi Writer 的筆畫速度倍率，gap 是兩筆之間停多久（毫秒）。 */
+export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> = {
+  slow: { speed: 0.3, gap: 900 },
+  mid: { speed: 0.6, gap: 550 },
+  fast: { speed: 1.3, gap: 300 },
+};
 
 const KEY = 'bpmf-settings';
 
 export function defaultSettings(): Settings {
-  return { version: 1, zhuyin: true, voice: true, speed: 'mid', hand: 'right' };
+  return { version: 1, zhuyin: true, voice: true, speed: 'mid', hand: 'right', strokeSpeed: 'mid' };
 }
 
 export function migrateSettings(raw: unknown): Settings {
@@ -30,6 +39,7 @@ export function migrateSettings(raw: unknown): Settings {
     voice: typeof r.voice === 'boolean' ? r.voice : d.voice,
     speed: r.speed === 'slow' || r.speed === 'fast' ? r.speed : 'mid',
     hand: r.hand === 'left' ? 'left' : 'right',
+    strokeSpeed: r.strokeSpeed === 'slow' || r.strokeSpeed === 'fast' ? r.strokeSpeed : 'mid',
   };
 }
 
