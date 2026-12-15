@@ -9,6 +9,7 @@ import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
 import './clay-r2-complete.css';
+import './r3-story.css';
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
@@ -34,7 +35,6 @@ export function Storybook({
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const isLast = page === pages.length - 1;
-  const clay = true;
   const arrived = completedView && page === 0 && pages.length > 1;
 
   useEffect(() => {
@@ -76,64 +76,51 @@ export function Storybook({
     </main>
   );
   return (
-    <main className={`screen flow-screen story-screen${clay ? ' clay-practice clay-story' : ''}`}>
+    <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
-          <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
+          <Art id="ui/stage-skins/back" decorative />
         </button>
-        <h1 className="map-title">{!clay && <Art id="ui/book" alt="故事書" decorative />}《{lesson.story.title}》</h1>
-        {clay ? <button className="round-btn clay-story-say" aria-label="朗讀本頁" type="button" onClick={() => { stopSaying(); say(pages[page].text); }}>
+        <h1 className="r3-story-visually-hidden">《{lesson.story.title}》</h1>
+        <button className="round-btn clay-story-say" aria-label="朗讀本頁" type="button" onClick={() => { stopSaying(); say(pages[page].text); }}>
           <Art id="ui/stage-skins/story-say" decorative />
-        </button> : <span className="topbar-spacer" />}
+        </button>
       </header>
 
       <section className="story-body" data-testid="story-page" data-page={page}>
         <div className="emoji-pic story-pic">
-          <Art key={page} missingText={clay ? "插圖準備中" : undefined} id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
+          <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
         </div>
-        <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} keepPunctuation /></div>
-        <div className="flow-mascot-inline"><MascotReaction /></div>
-        {isLast && (
-          <p className="story-done" data-testid="story-done" role="status">
-            <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
-          </p>
-        )}
-      </section>
-
-      <footer className="story-footer">
-        <button
-          type="button"
-          className="big-btn"
-          data-testid="btn-prev-page"
-          disabled={page === 0}
-          onClick={() => goPage(page - 1)}
-        >
-          <Art id={clay ? "ui/stage-skins/story-prev" : "ui/arrow-left"} alt="左箭頭" decorative /> 上一頁
+        <div className="story-words">
+          <RubyLine ruby={pages[page].ruby} size={38} keepPunctuation />
+        </div>
+        <button type="button" className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
+          data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
+          <Art id="ui/stage-skins/story-prev" decorative />
         </button>
+        {!isLast && (
+          <button type="button" className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
+            data-testid="btn-next-page" onClick={() => goPage(page + 1)}>
+            <Art id="ui/stage-skins/story-next" decorative />
+          </button>
+        )}
         <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
           {page + 1}／{pages.length}
         </span>
-        {isLast ? (
+      </section>
+      <Art id="ui/stage-skins/story-sleeping-basket" className="r3-story-sleeping" decorative />
+
+      <footer className="story-footer r3-story-finish">
+        {isLast && (
           <>
-          <button type="button" className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</button>
-          <button
-            type="button"
-            className="big-btn big-btn-primary"
-            data-testid="btn-back-map"
-            onClick={onBack}
-          >
-            回地圖 <Art id="ui/map" alt="地圖" decorative />
-          </button>
+            <p className="story-done" data-testid="story-done" role="status">
+              <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
+            </p>
+            <button type="button" className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</button>
+            <button type="button" className="big-btn big-btn-primary" data-testid="btn-back-map" onClick={onBack}>
+              回地圖 <Art id="ui/map" alt="地圖" decorative />
+            </button>
           </>
-        ) : (
-          <button
-            type="button"
-            className="big-btn big-btn-primary"
-            data-testid="btn-next-page"
-            onClick={() => goPage(page + 1)}
-          >
-            下一頁 <Art id={clay ? "ui/stage-skins/story-next" : "ui/arrow-right"} alt="右箭頭" decorative />
-          </button>
         )}
       </footer>
       {burst && <StarBurst onDone={() => setBurst(false)} />}

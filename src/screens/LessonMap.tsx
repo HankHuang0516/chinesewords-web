@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './clay-stages.css';
+import './r3-map.css';
 import type { Lesson } from '../data/types';
 import { isLearned, lessonQuizStarTotal, quizStarsOf, type Progress } from '../progress/progress';
 import { say } from '../speech/say';
@@ -141,12 +142,13 @@ export function LessonMap({
   const desktopPoints = dense ? longTrail(stations.length, tabletSweep) : distributeTrail(tabletTrail, stations.length, 1024 / 768, tabletBlocked);
   const mobilePoints = dense ? longTrail(stations.length, phoneSweep) : distributeTrail(phoneTrail, stations.length, 390 / 844, phoneBlocked);
   if (!dense && stations.length === 12) {
-    // Prevent 56px targets from pinching together at the two end bends.
-    const phoneX: Record<number, number> = {3: 59.5, 4: 75, 6: 75, 7: 60.5, 8: 46, 11: 59};
-    for (const [i, x] of Object.entries(phoneX)) mobilePoints[Number(i)] = [x, mobilePoints[Number(i)][1]];
-    // Clear the full-size mascot at the left while keeping the last
-    // station well away from the playback button on the bottom right.
-    mobilePoints[10] = [mobilePoints[10][0], mobilePoints[10][1] - 1];
+    // Two readable rows with a separate bend. The phone canvas is at least
+    // 730px tall, so the turn leaves room for the station and its label.
+    const phoneTwelve: Point[] = [
+      [10, 50], [27, 51], [44, 52.2], [61, 51.8], [78, 51.5], [90, 60.4],
+      [78, 70.1], [61, 67.8], [44, 67.4], [27, 66.8], [10, 67.2], [59, 82],
+    ];
+    mobilePoints.splice(0, mobilePoints.length, ...phoneTwelve);
     desktopPoints[10] = [37.5, desktopPoints[10][1]];
     desktopPoints[11] = [42, 82];
   }
@@ -178,9 +180,13 @@ export function LessonMap({
         <h1 className="map-title">
           {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
         </h1>
-        {clay ? <div className="clay-map-stars" data-testid="map-star-slots" aria-label={`本課已得 ${earned} 顆星`}>
+        {clay ? <div className="r3-map-rewards">
+          <div className="r3-map-hearts" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => <Art key={i} id={i === 3 ? 'ui/heart-broken' : 'ui/heart'} decorative />)}
+          </div>
+          <div className="clay-map-stars" data-testid="map-star-slots" aria-label={`本課已得 ${earned} 顆星`}>
           <ArtStars count={Math.min(earned, starSlots)} empty={Math.max(0, starSlots-earned)} />
-        </div> : <span className="topbar-spacer" />}
+        </div></div> : <span className="topbar-spacer" />}
       </header>
       {clay && <>
         <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />

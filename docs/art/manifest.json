@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 938,
+ "total": 940,
  "counts": {
-  "介面圖示": 89,
+  "介面圖示": 91,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
@@ -847,6 +847,182 @@
    "maxBytes": 61440,
    "screens": [
     "小測驗結算"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/about-help",
+   "path": "public/art/ui/stage-skins/about-help.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從關於頁目標圖裁切的粉色黏土問號",
+   "maxBytes": 30720,
+   "screens": [
+    "關於"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-result-title-r2",
+   "path": "public/art/ui/stage-skins/quiz-result-title-r2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "測驗結算置中的黏土標題牌",
+   "maxBytes": 30720,
+   "screens": [
+    "測驗結算"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-result-flags-left-r2",
+   "path": "public/art/ui/stage-skins/quiz-result-flags-left-r2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "測驗結算左上彩旗",
+   "maxBytes": 30720,
+   "screens": [
+    "測驗結算"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-result-flags-right-r2",
+   "path": "public/art/ui/stage-skins/quiz-result-flags-right-r2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "測驗結算右上彩旗",
+   "maxBytes": 30720,
+   "screens": [
+    "測驗結算"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/r2-settings-headphones",
+   "path": "public/art/ui/stage-skins/r2-settings-headphones.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "黏土耳機",
+   "maxBytes": 30720,
+   "screens": [
+    "設定"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/r2-settings-megaphone",
+   "path": "public/art/ui/stage-skins/r2-settings-megaphone.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "黏土喇叭",
+   "maxBytes": 30720,
+   "screens": [
+    "設定"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/r2-settings-orange",
+   "path": "public/art/ui/stage-skins/r2-settings-orange.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "橘色黏土試聽鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "設定"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/complete-back",
+   "path": "public/art/ui/stage-skins/complete-back.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "藍色圓形返回故事書按鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "課程完成"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/complete-title",
+   "path": "public/art/ui/stage-skins/complete-title.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "毛邊奶油黏土標題牌",
+   "maxBytes": 30720,
+   "screens": [
+    "課程完成"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/complete-home",
+   "path": "public/art/ui/stage-skins/complete-home.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "藍色黏土回家鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "課程完成"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/complete-kids",
+   "path": "public/art/ui/stage-skins/complete-kids.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "課程完成歡呼的兩位主角",
+   "maxBytes": 61440,
+   "screens": [
+    "課程完成"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-result-replay-r2",
+   "path": "public/art/ui/stage-skins/quiz-result-replay-r2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從核准結算目標裁切的藍色循環箭頭",
+   "maxBytes": 30720,
+   "screens": [
+    "測驗結算"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-mascot-r2",
+   "path": "public/art/ui/stage-skins/stroke-mascot-r2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從核准筆順目標裁切的小芽抱鉛筆",
+   "maxBytes": 30720,
+   "screens": [
+    "筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-repeat-r2",
+   "path": "public/art/ui/stage-skins/stroke-repeat-r2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從核准筆順目標裁切的紫色重播鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/story-sleeping-basket",
+   "path": "public/art/ui/stage-skins/story-sleeping-basket.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從核准故事書目標裁切的籃中睡覺小芽",
+   "maxBytes": 30720,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/word-mascot-r3",
+   "path": "public/art/ui/stage-skins/word-mascot-r3.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從核准拼詞目標裁切的拿指揮棒小芽",
+   "maxBytes": 30720,
+   "screens": [
+    "拼詞"
    ]
   },
   {
@@ -9663,6 +9839,28 @@
    ]
   },
   {
+   "id": "bg/locked-grade-tablet",
+   "path": "public/art/bg/locked-grade-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "未開放年級全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版年級鎖定純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "未開放年級"
+   ]
+  },
+  {
+   "id": "bg/locked-grade-phone",
+   "path": "public/art/bg/locked-grade-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "未開放年級全螢幕背景（手機直向 9:19.5）：使用核准的 B 版年級鎖定純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "未開放年級"
+   ]
+  },
+  {
    "id": "bg/load-loading-tablet",
    "path": "public/art/bg/load-loading-tablet.webp",
    "kind": "背景圖",
@@ -10298,182 +10496,6 @@
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/about-help",
-   "path": "public/art/ui/stage-skins/about-help.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "從關於頁目標圖裁切的粉色黏土問號",
-   "maxBytes": 30720,
-   "screens": [
-    "關於"
-   ]
-  },
-  {
-   "id": "bg/locked-grade-tablet",
-   "path": "public/art/bg/locked-grade-tablet.webp",
-   "kind": "背景圖",
-   "lesson": null,
-   "art": "未開放年級全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版年級鎖定純背景",
-   "maxBytes": 256000,
-   "screens": [
-    "未開放年級"
-   ]
-  },
-  {
-   "id": "bg/locked-grade-phone",
-   "path": "public/art/bg/locked-grade-phone.webp",
-   "kind": "背景圖",
-   "lesson": null,
-   "art": "未開放年級全螢幕背景（手機直向 9:19.5）：使用核准的 B 版年級鎖定純背景",
-   "maxBytes": 184320,
-   "screens": [
-    "未開放年級"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/quiz-result-title-r2",
-   "path": "public/art/ui/stage-skins/quiz-result-title-r2.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "測驗結算置中的黏土標題牌",
-   "maxBytes": 30720,
-   "screens": [
-    "測驗結算"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/quiz-result-flags-left-r2",
-   "path": "public/art/ui/stage-skins/quiz-result-flags-left-r2.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "測驗結算左上彩旗",
-   "maxBytes": 30720,
-   "screens": [
-    "測驗結算"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/quiz-result-flags-right-r2",
-   "path": "public/art/ui/stage-skins/quiz-result-flags-right-r2.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "測驗結算右上彩旗",
-   "maxBytes": 30720,
-   "screens": [
-    "測驗結算"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/r2-settings-headphones",
-   "path": "public/art/ui/stage-skins/r2-settings-headphones.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "黏土耳機",
-   "maxBytes": 30720,
-   "screens": [
-    "設定"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/r2-settings-megaphone",
-   "path": "public/art/ui/stage-skins/r2-settings-megaphone.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "黏土喇叭",
-   "maxBytes": 30720,
-   "screens": [
-    "設定"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/r2-settings-orange",
-   "path": "public/art/ui/stage-skins/r2-settings-orange.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "橘色黏土試聽鈕",
-   "maxBytes": 30720,
-   "screens": [
-    "設定"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/complete-back",
-   "path": "public/art/ui/stage-skins/complete-back.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "藍色圓形返回故事書按鈕",
-   "maxBytes": 30720,
-   "screens": [
-    "課程完成"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/complete-title",
-   "path": "public/art/ui/stage-skins/complete-title.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "毛邊奶油黏土標題牌",
-   "maxBytes": 30720,
-   "screens": [
-    "課程完成"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/complete-home",
-   "path": "public/art/ui/stage-skins/complete-home.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "藍色黏土回家鈕",
-   "maxBytes": 30720,
-   "screens": [
-    "課程完成"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/complete-kids",
-   "path": "public/art/ui/stage-skins/complete-kids.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "課程完成歡呼的兩位主角",
-   "maxBytes": 61440,
-   "screens": [
-    "課程完成"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/quiz-result-replay-r2",
-   "path": "public/art/ui/stage-skins/quiz-result-replay-r2.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "從核准結算目標裁切的藍色循環箭頭",
-   "maxBytes": 30720,
-   "screens": [
-    "測驗結算"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/stroke-mascot-r2",
-   "path": "public/art/ui/stage-skins/stroke-mascot-r2.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "從核准筆順目標裁切的小芽抱鉛筆",
-   "maxBytes": 30720,
-   "screens": [
-    "筆順"
-   ]
-  },
-  {
-   "id": "ui/stage-skins/stroke-repeat-r2",
-   "path": "public/art/ui/stage-skins/stroke-repeat-r2.webp",
-   "kind": "介面圖示",
-   "lesson": null,
-   "art": "從核准筆順目標裁切的紫色重播鈕",
-   "maxBytes": 30720,
-   "screens": [
-    "筆順"
    ]
   }
  ]
