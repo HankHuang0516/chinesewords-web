@@ -137,3 +137,33 @@
   #root .clay-r3-story .r3-story-next { right: -22px; }
   #root .clay-r3-story .r3-story-sleeping { bottom: 24%; }
 }
+
+/* Use more of the real pages; the turn buttons still have their own edge lanes. */
+@media (min-width: 761px) {
+  #root .clay-r3-story .story-body { width: min(calc(100% - var(--story-turn)), 778px); height: clamp(260px, 55dvh, 432px); }
+  #root .clay-r3-story .story-pic > img { max-height: min(42dvh, 350px); }
+}
+@media (max-width: 640px) and (min-height: 780px) {
+  #root .clay-r3-story .story-body { width: calc(100% - 42px); height: clamp(260px, 33dvh, 306px); padding-inline: 9px; }
+  #root .clay-r3-story .story-pic { padding-inline-start: 18px; }
+  #root .clay-r3-story .story-pic > img { max-height: 26dvh; }
+  #root .clay-r3-story .r3-story-sleeping { bottom: 26%; width: min(27vw, 100px); }
+}
+
+#root .clay-r3-story .r3-story-turn .r4-story-turn-label {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 6px;
+  white-space: nowrap;
+  color: #43250d;
+  background: #fff4d9;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.1;
+}
+@media (max-width: 640px) and (min-height: 780px) {
+  #root .clay-r3-story .story-pic { transform: translateY(-12px); }
+}

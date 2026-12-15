@@ -31,8 +31,6 @@
 .home.screen .lesson-text { padding: 0; }
 @media (max-width: 640px) {
   .home.screen .lesson-card { min-height: 0; }
-  .home.screen .lesson-info .lesson-no,
-  .home.screen .r3-home-desktop-copy { display: none; }
   .home.screen .lesson-text { min-height: 0; }
   .home.screen .lesson-title { font-size: clamp(16px, 4.3vw, 19px); }
 }
@@ -46,4 +44,31 @@
   }
   .hand-left .home.screen .home-quiz-stars { inset-inline: 15px auto; }
   .home.screen .grade-card { min-height: 64px; }
+}
+
+/* Match the phone target's narrow gutters without shrinking the tap area. */
+@media (max-width: 640px) {
+  #root .home.screen { position: relative; padding-inline: 9px; }
+  #root .home.screen .topbar { min-height: 154px; }
+  #root .home.screen .app-title { top: 76px; }
+  #root .home.screen .home-quiz-stars {
+    position: absolute; top: 18px; left: 9px; right: auto;
+    max-width: 29%; margin: 0; z-index: 2;
+    white-space: normal; text-align: center;
+  }
+  #root .hand-left .home.screen .home-quiz-stars { inset-inline: auto 9px; }
+  #root .home.screen .grade-row { margin: 0 2px 6px; column-gap: 5px; row-gap: 3px; }
+  #root .home.screen .grade-card { min-height: 56px; height: 56px; }
+  #root .home.screen .grade-card .grade-meta { display: none; }
+  #root .home.screen .lesson-grid { gap: 6px; }
+  #root .home.screen .lesson-card { padding: 6px; gap: 2px; }
+  #root .home.screen .lesson-emoji { aspect-ratio: 1.83; }
+  #root .home.screen .lesson-info { padding: 6px; }
+  #root .home.screen .lesson-card-bottom { min-height: 27px; }
+  #root .home.screen .lesson-no { display: inline; font-size: 13px; }
+  #root .home.screen .lesson-chars {
+    display: block; font-size: 16px; line-height: 1.35; padding-block-start: 3px;
+    overflow-wrap: anywhere;
+  }
+  #root .home.screen .lesson-play { width: 29px; }
 }

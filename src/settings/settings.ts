@@ -2,6 +2,8 @@ import { createContext, useContext } from 'react';
 
 // 設定存 localStorage 一個 JSON（跟進度分開，清進度不會清設定）。
 export type VoiceSpeed = 'slow' | 'mid' | 'fast';
+export type VoiceVolume = 'quiet' | 'normal' | 'loud';
+export const VOICE_VOLUME: Record<VoiceVolume, number> = { quiet: 0.35, normal: 0.65, loud: 1 };
 export type Hand = 'left' | 'right';
 export type StrokeSpeed = 'slow' | 'mid' | 'fast';
 
@@ -10,6 +12,7 @@ export interface Settings {
   zhuyin: boolean;
   voice: boolean;
   speed: VoiceSpeed;
+  volume: VoiceVolume;
   hand: Hand;
   /** 筆順示範動畫的速度 */
   strokeSpeed: StrokeSpeed;
@@ -26,7 +29,7 @@ export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> =
 const KEY = 'chinesewords-settings';
 
 export function defaultSettings(): Settings {
-  return { version: 1, zhuyin: true, voice: true, speed: 'mid', hand: 'right', strokeSpeed: 'mid' };
+  return { version: 1, zhuyin: true, voice: true, speed: 'mid', volume: 'loud', hand: 'right', strokeSpeed: 'mid' };
 }
 
 export function migrateSettings(raw: unknown): Settings {
@@ -38,6 +41,7 @@ export function migrateSettings(raw: unknown): Settings {
     zhuyin: typeof r.zhuyin === 'boolean' ? r.zhuyin : d.zhuyin,
     voice: typeof r.voice === 'boolean' ? r.voice : d.voice,
     speed: r.speed === 'slow' || r.speed === 'fast' ? r.speed : 'mid',
+    volume: r.volume === 'quiet' || r.volume === 'normal' ? r.volume : d.volume,
     hand: r.hand === 'left' ? 'left' : 'right',
     strokeSpeed: r.strokeSpeed === 'slow' || r.strokeSpeed === 'fast' ? r.strokeSpeed : 'mid',
   };

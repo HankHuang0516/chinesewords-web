@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { StrokeSpeed, Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
+import type { StrokeSpeed, Hand, Settings as SettingsType, VoiceSpeed, VoiceVolume } from '../settings/settings';
 import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art } from '../art/Art';
@@ -78,7 +78,8 @@ export function Settings({
           </div>
         </div>
 
-        <div className="setting-row">
+        <div className="r4-settings-sound">
+        <div className="setting-row r4-settings-voice">
           <span className="setting-label"><Art id="ui/stage-skins/r2-settings-headphones" decorative />語音</span>
           <button
             type="button"
@@ -90,6 +91,18 @@ export function Settings({
             <Art id={settings.voice ? 'ui/stage-skins/settings-toggle-on' : 'ui/stage-skins/settings-toggle-off'} className="clay-switch-skin" decorative />
             <span className="clay-switch-label">{settings.voice ? '開' : '關'}</span>
           </button>
+        </div>
+
+        <div className="setting-row r4-settings-volume">
+          <span className="setting-label">音量</span>
+          <div className="setting-options" role="group" aria-label="語音音量">
+            {([['quiet', '小'], ['normal', '中'], ['loud', '大']] as [VoiceVolume, string][]).map(([v, label]) => (
+              <button key={v} type="button" className={`option-btn${settings.volume === v ? ' option-on' : ''}`}
+                data-testid={`setting-volume-${v}`} aria-pressed={settings.volume === v}
+                onClick={() => onChange({ ...settings, volume: v })}>{label}</button>
+            ))}
+          </div>
+        </div>
         </div>
 
         <div className="setting-row r3-settings-zhuyin">

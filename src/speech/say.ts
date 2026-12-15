@@ -1,5 +1,5 @@
 // Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
-import { SPEED_RATE, currentSettings } from '../settings/settings';
+import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
 import { createCompanionFeedbackRotation } from './companions';
 import { findRecording } from './voice-library';
@@ -41,6 +41,29 @@ let speechGap: ReturnType<typeof setTimeout> | undefined;
 const CLIP = /\[\[([^\]]+)\]\]/;
 
 let audioElement: HTMLAudioElement | null = null;
+let volumeContext: AudioContext | undefined;
+let recordingGain: GainNode | undefined;
+
+// iOS can ignore an HTML media element's volume. Use a local gain node
+// when an AudioContext has been unlocked by the same trusted gesture.
+function prepareRecordingGain(audio: HTMLAudioElement): void {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || typeof AudioContext === 'undefined') return;
+  try {
+    const context = volumeContext ??= new AudioContext();
+    if (recordingGain && context.state === 'running') return;
+    void context.resume().then(() => {
+      if (recordingGain || context.state !== 'running') return;
+      const gain = context.createGain();
+      gain.gain.value = VOICE_VOLUME[currentSettings().volume];
+      gain.connect(context.destination);
+      context.createMediaElementSource(audio).connect(gain);
+      recordingGain = gain;
+      audio.volume = 1;
+    }).catch(() => { /* Keep normal media playback if the graph cannot unlock. */ });
+  } catch { /* Keep normal media playback if Web Audio is unavailable. */ }
+}
 let playbackId = 0;
 const failedRecordings = new Set<string>();
 const nextCompanionFeedback = createCompanionFeedbackRotation();
@@ -64,6 +87,7 @@ function utter(text: string, onEnd: () => void) {
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
   u.rate = SPEED_RATE[currentSettings().speed];
+  u.volume = VOICE_VOLUME[currentSettings().volume];
   const v = pickVoice();
   if (v) u.voice = v;
   let finished = false;
@@ -154,7 +178,9 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
     if (!active() || finished) return;
     audio.onended = () => settle(next);
     audio.onerror = () => settle(fallback);
-    audio.volume = 1;
+    const volume = VOICE_VOLUME[currentSettings().volume];
+    if (recordingGain) recordingGain.gain.value = volume;
+    audio.volume = recordingGain ? 1 : volume;
     audio.src = resolved;
     audio.playbackRate = rate;
     audio.preservesPitch = true;
@@ -193,7 +219,9 @@ const SILENT_AUDIO = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8A
 
 /** Call inside a trusted gesture. An engine that still blocks audio keeps the replay button. */
 export function unlockSpeech(): void {
-  if (warmed || !currentSettings().voice) return;
+  if (!currentSettings().voice) return;
+  if (typeof Audio !== 'undefined') prepareRecordingGain(audioElement ??= new Audio());
+  if (warmed) return;
   warmed = true;
   const synth = window.speechSynthesis;
   if (synth && typeof SpeechSynthesisUtterance !== 'undefined') {
