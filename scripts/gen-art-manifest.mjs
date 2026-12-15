@@ -54,6 +54,18 @@ for (const [name, art, screens] of UI) {
   add({ id: `ui/${name}`, kind: '介面圖示', lesson: null, art, maxBytes: 20 * KB, screens });
 }
 
+// 首頁專用：從核准目標圖取出的原始黏土零件。
+const HOME_SKINS = [
+  ['title-tablet','平板橘色標題牌'], ['title-phone','手機橘色標題牌'],
+  ['mascot-tablet','平板首頁小芽'], ['mascot-phone','手機首頁小芽'],
+  ['play','課卡橘色播放鈕'], ['plaque','課卡奶油文字牌'],
+  ...Array.from({length:6}, (_,i)=>[`grade-${i+1}`,`第 ${i+1} 個年級分頁`]),
+  ...Array.from({length:6}, (_,i)=>[`card-${i+1}`,`第 ${i+1} 種課卡邊框`]),
+];
+for (const [name, art] of HOME_SKINS) {
+  add({id:`ui/home-skins/${name}`,kind:'介面圖示',lesson:null,art,maxBytes:30 * KB,screens:['首頁']});
+}
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));

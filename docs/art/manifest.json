@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 871,
+ "total": 889,
  "counts": {
-  "介面圖示": 24,
+  "介面圖示": 42,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
@@ -280,6 +280,204 @@
    "maxBytes": 20480,
    "screens": [
     "小測驗第一題示範"
+   ]
+  },
+  {
+   "id": "ui/home-skins/title-tablet",
+   "path": "public/art/ui/home-skins/title-tablet.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "平板橘色標題牌",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/title-phone",
+   "path": "public/art/ui/home-skins/title-phone.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "手機橘色標題牌",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/mascot-tablet",
+   "path": "public/art/ui/home-skins/mascot-tablet.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "平板首頁小芽",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/mascot-phone",
+   "path": "public/art/ui/home-skins/mascot-phone.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "手機首頁小芽",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/play",
+   "path": "public/art/ui/home-skins/play.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "課卡橘色播放鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/plaque",
+   "path": "public/art/ui/home-skins/plaque.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "課卡奶油文字牌",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/grade-1",
+   "path": "public/art/ui/home-skins/grade-1.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 1 個年級分頁",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/grade-2",
+   "path": "public/art/ui/home-skins/grade-2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 2 個年級分頁",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/grade-3",
+   "path": "public/art/ui/home-skins/grade-3.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 3 個年級分頁",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/grade-4",
+   "path": "public/art/ui/home-skins/grade-4.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 4 個年級分頁",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/grade-5",
+   "path": "public/art/ui/home-skins/grade-5.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 5 個年級分頁",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/grade-6",
+   "path": "public/art/ui/home-skins/grade-6.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 6 個年級分頁",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/card-1",
+   "path": "public/art/ui/home-skins/card-1.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 1 種課卡邊框",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/card-2",
+   "path": "public/art/ui/home-skins/card-2.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 2 種課卡邊框",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/card-3",
+   "path": "public/art/ui/home-skins/card-3.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 3 種課卡邊框",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/card-4",
+   "path": "public/art/ui/home-skins/card-4.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 4 種課卡邊框",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/card-5",
+   "path": "public/art/ui/home-skins/card-5.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 5 種課卡邊框",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
+   ]
+  },
+  {
+   "id": "ui/home-skins/card-6",
+   "path": "public/art/ui/home-skins/card-6.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "第 6 種課卡邊框",
+   "maxBytes": 30720,
+   "screens": [
+    "首頁"
    ]
   },
   {

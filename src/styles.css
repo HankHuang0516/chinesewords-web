@@ -1195,3 +1195,168 @@ html, body, #root, button, .screen {
   position: relative;
   z-index: 1;
 }
+
+/* Homepage pieces cropped from the approved clay target. Route, actions and progress are unchanged. */
+.home.screen {
+  max-width: 1100px;
+  padding: 0 7px 28px;
+}
+.home .topbar {
+  position: relative;
+  min-height: clamp(114px,13.2vw,140px);
+}
+.home .app-title {
+  position: absolute;
+  left: 31.9%;
+  top: 4px;
+  width: 37.1%;
+  height: clamp(104px,11.8vw,126px);
+  padding: 6px 18px;
+  display: grid;
+  place-items: center;
+  background: var(--home-title-tablet) center / 100% 100% no-repeat;
+  font: 800 clamp(32px,4.25vw,51px) var(--kai);
+  text-align: center;
+}
+.home .home-mascot {
+  position: absolute;
+  left: 7.8%;
+  top: 0;
+  width: 19.9%;
+  pointer-events: none;
+}
+.home .home-mascot img { display: block; width: 100%; }
+.home .topbar-actions {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  gap: 6px;
+}
+.hand-left .home .topbar-actions { left: 7px; right: auto; }
+.hand-left .home .home-mascot { left: auto; right: 7.8%; }
+.home .round-btn { min-width: 56px; min-height: 56px; width: 56px; height: 56px; }
+.home .grade-row {
+  margin: 0 4.6% 5px;
+  gap: 4px;
+}
+.home .grade-card {
+  justify-content: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 28px;
+  min-height: 56px;
+  min-width: 0;
+  gap: 0;
+  background-color: transparent;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.home .grade-card:disabled { opacity: 1; }
+.home .grade-name { font-size: 18px; }
+.home .grade-meta { font-size: 12px; opacity: 1; }
+.home .term-title {
+  font: 800 14px/1.15 var(--kai);
+  margin: 2px 12px 3px;
+  color: #14351c;
+}
+.home .lesson-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.home .lesson-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  min-height: clamp(205px,25.3vw,281px);
+  padding: 10px 10px 10px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: none;
+  gap: 0;
+  color: #24160b;
+  text-align: start;
+  overflow: hidden;
+}
+.home .lesson-card::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: var(--home-card-skin) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.home .lesson-emoji {
+  position: absolute;
+  inset: 9px 9px auto;
+  height: 72%;
+  min-height: 84px;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+}
+.home .lesson-emoji .art-slot { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.home .lesson-info {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0 7px 2px;
+  border-radius: 15px;
+  background-size: cover;
+}
+.home .lesson-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 5px;
+  padding: 6px 1px 0;
+  line-height: 1.1;
+}
+.home .lesson-title { font-size: clamp(18px,2.4vw,26px); overflow-wrap: anywhere; }
+.home .lesson-no { font-size: 12px; }
+.home .lesson-chars { width:100%; text-align:start; line-height:1.15; font-size:13px; letter-spacing:0; padding-top:2px; }
+.home .lesson-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px 0 4px;
+  min-height: clamp(38px,4.7vw,52px);
+  gap: 3px;
+}
+.home .lesson-stars { display: flex; align-items: center; flex-wrap: wrap; gap: 1px; min-height: 0; }
+.home .lesson-stars .art-slot { width: clamp(17px,3.5vw,32px); height: clamp(17px,3.5vw,32px); object-fit: contain; }
+.home .lesson-count { font-size: 13px; }
+.home .lesson-play { display: block; width: clamp(36px,5vw,52px); height: auto; flex: none; }
+.home .lesson-notready { font-size: 14px; padding: 3px 6px; }
+.home .home-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.home .home-footer { background: #fff5dd; padding: 12px; border-radius: 18px; }
+@media (max-width: 640px) {
+  .home.screen { padding-inline: 5px; }
+  .home .topbar { min-height: 167px; }
+  .home .app-title {
+    top: 89px;
+    left: 16.8%;
+    width: 66.4%;
+    height: 77px;
+    font-size: clamp(28px,8vw,38px);
+    background-image: var(--home-title-phone);
+  }
+  .home .home-mascot, .hand-left .home .home-mascot { left: 31.2%; right: auto; top: 2px; width: 35.5%; max-width: 140px; }
+  .home .topbar-actions { right: 3px; top: 6px; }
+  .hand-left .home .topbar-actions { left: 3px; right: auto; }
+  .home .grade-row { grid-template-columns: repeat(3,minmax(0,1fr)); margin-inline: 10px; }
+  .home .lesson-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .home .lesson-card {
+    min-height: 159px;
+    padding: 7px;
+    border-radius: 18px;
+  }
+  .home .lesson-emoji { inset: 7px 7px auto; height: 68%; }
+  .home .lesson-title { font-size: 17px; }
+  .home .lesson-text { min-height: 24px; padding: 6px 0 0; }
+  .home .lesson-chars { font-size:11px; }
+  .home .lesson-no { font-size: 11px; }
+  .home .lesson-card-bottom { min-height: 35px; }
+  .home .lesson-stars .art-slot { width: 17px; height: 17px; }
+  .home .lesson-count { font-size: 11px; margin-left: 2px; }
+  .home .lesson-play { width: 35px; }
+  .home .lesson-info { padding-inline: 6px; }
+}

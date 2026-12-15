@@ -4,7 +4,7 @@ import { learnedCount, type Progress } from '../progress/progress';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 
-const LESSON_COLORS = ['#fff3bf', '#ffe3ec', '#fff3bf', '#d3f9d8', '#d0ebff', '#e5dbff', '#ffe8cc'];
+const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
 
 export function Home({
@@ -82,50 +82,37 @@ export function Home({
     const learned = learnedCount(progress, l.id);
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
-    if (!l.ready) {
-      return (
-        <button
-          key={l.id}
-          type="button"
-          className="lesson-card lesson-card-notready"
-          data-testid="lesson-card"
-          data-lesson={l.id}
-          data-ready="false"
-          disabled
-          aria-label={`${label} ${l.title}，準備中`}
-        >
-          <span className="lesson-emoji">
-            <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
-          </span>
-          <span className="lesson-no">{label}</span>
-          <span className="lesson-title">{l.title}</span>
-          <span className="lesson-chars">{[...l.chars].join(' ')}</span>
-          <span className="lesson-notready">準備中</span>
-        </button>
-      );
-    }
+    const asset=String(i % 6 + 1);
     return (
       <button
         key={l.id}
         type="button"
-        className="lesson-card"
+        className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}`}
         data-testid="lesson-card"
         data-lesson={l.id}
-        data-ready="true"
-        style={{ background: LESSON_COLORS[i % LESSON_COLORS.length] }}
+        data-ready={String(l.ready)}
+        aria-label={l.ready ? undefined : `${label} ${l.title}，準備中`}
+        disabled={!l.ready}
+        style={{ '--home-card-skin': `url(${HOME_SKINS}card-${asset}.webp)` } as React.CSSProperties}
         onClick={() => onOpenLesson(l.id)}
       >
         <span className="lesson-emoji">
           <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
         </span>
-        <span className="lesson-no">{label}</span>
-        <span className="lesson-title">{l.title}</span>
-        <span className="lesson-chars">{[...l.chars].join(' ')}</span>
-        <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
-          <ArtStars count={Math.min(learned, 5)} />
-          {learned > 5 ? ` ×${learned}` : ''}
-          <span className="lesson-count">
-            {learned}/{total}
+        <span className="lesson-info" style={{ backgroundImage: `url(${HOME_SKINS}plaque.webp)` }}>
+          <span className="lesson-text">
+            <span className="lesson-title">{l.title}</span>
+            <span className="lesson-no">{label}</span>
+            <span className="lesson-chars">{[...l.chars].join(' ')}</span>
+          </span>
+          <span className="lesson-card-bottom">
+            {l.ready ? (
+              <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
+                <ArtStars count={Math.min(learned, 3)} empty={Math.max(0, 3 - learned)} />
+                <span className="lesson-count">{learned}/{total}</span>
+              </span>
+            ) : <span className="lesson-notready">準備中</span>}
+            {l.ready && <img className="lesson-play" src={`${HOME_SKINS}play.webp`} alt="" aria-hidden />}
           </span>
         </span>
       </button>
@@ -133,9 +120,13 @@ export function Home({
   };
 
   return (
-    <main className="screen home">
+    <main className="screen home" style={{'--home-title-tablet':`url(${HOME_SKINS}title-tablet.webp)`,'--home-title-phone':`url(${HOME_SKINS}title-phone.webp)`} as React.CSSProperties}>
       <header className="topbar">
-        <h1 className="app-title"><Art id="ui/rainbow" alt="彩虹" decorative /> 認字小路</h1>
+        <picture className="home-mascot" aria-hidden="true">
+          <source media="(max-width: 640px)" srcSet={`${HOME_SKINS}mascot-phone.webp`} />
+          <img src={`${HOME_SKINS}mascot-tablet.webp`} alt="" />
+        </picture>
+        <h1 className="app-title">認字小路</h1>
         <div className="topbar-actions">
           <button
             type="button"
@@ -164,7 +155,7 @@ export function Home({
         </div>
       </header>
 
-            {showVoiceNote && (
+      {showVoiceNote && (
         <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
           <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
           <p>
@@ -177,30 +168,13 @@ export function Home({
         </div>
       )}
 
-<div className="version-row" role="group" aria-label="選版本">
-        {index.versions.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            className={`version-chip${v.open ? ' version-open' : ' version-locked'}`}
-            data-testid="version-chip"
-            data-version={v.id}
-            data-open={String(v.open)}
-            disabled={!v.open}
-            aria-label={v.open ? v.name : `${v.name}，即將推出`}
-          >
-            {v.name}
-            {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
-          </button>
-        ))}
-      </div>
-
       <div className="grade-row" role="group" aria-label="選年級">
         {index.grades.map((g) => (
           <button
             key={g.grade}
             type="button"
             className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}`}
+            style={{ backgroundImage: `url(${HOME_SKINS}grade-${g.grade}.webp)` }}
             data-testid="grade-card"
             data-grade={g.grade}
             data-open={String(g.open)}
@@ -228,7 +202,7 @@ export function Home({
         .map((g) =>
           g.terms.map((t) => (
             <section key={`${g.grade}-${t.term}`} className="term-section">
-              <h2 className="term-title">
+              <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
                 {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
               </h2>
               <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
@@ -237,6 +211,23 @@ export function Home({
         )}
 
       <footer className="home-footer">
+        <div className="version-row" role="group" aria-label="選版本">
+          {index.versions.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className={`version-chip${v.open ? ' version-open' : ' version-locked'}`}
+              data-testid="version-chip"
+              data-version={v.id}
+              data-open={String(v.open)}
+              disabled={!v.open}
+              aria-label={v.open ? v.name : `${v.name}，即將推出`}
+            >
+              {v.name}
+              {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
+            </button>
+          ))}
+        </div>
         <button type="button" className="chip-btn" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>
