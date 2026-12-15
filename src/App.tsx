@@ -29,6 +29,7 @@ import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { stopSaying, unlockSpeech } from './speech/say';
+import { useHashNavigation } from './navigation/useHashNavigation';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
@@ -63,17 +64,13 @@ function parseHash(): Route {
   return { name: 'home' };
 }
 
-function go(route: Route) {
-  if (route.name === 'home') location.hash = '#/';
-  else if (route.name === 'settings') location.hash = '#/settings';
-  else if (route.name === 'about') location.hash = '#/about';
-  else if (route.name === 'parent') location.hash = '#/parent';
-  else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
-  else if (route.name === 'quiz')
-    location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
-  else if (route.name === 'story') location.hash = `#/lesson/${route.lessonId}/story`;
-  else
-    location.hash = `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
+function routeHash(route: Route): string {
+  if (route.name === 'home') return '#/';
+  if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
+  if (route.name === 'map') return `#/lesson/${route.lessonId}`;
+  if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  if (route.name === 'story') return `#/lesson/${route.lessonId}/story`;
+  return `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
 }
 
 export default function App() {
@@ -86,7 +83,10 @@ export default function App() {
       window.removeEventListener('keydown', unlock, true);
     };
   }, []);
-  const [route, setRoute] = useState<Route>(parseHash);
+  const quizInProgress = useRef(false);
+  const canLeave = useCallback(() => !quizInProgress.current || window.confirm('要離開嗎？這一輪不會記分'), []);
+  const { route, go } = useHashNavigation(parseHash, routeHash, canLeave);
+  const goBack = (target: Route) => go(target, { back: true });
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [progress, setProgress] = useState<Progress>(loadProgress);
@@ -100,15 +100,7 @@ export default function App() {
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
-  useEffect(() => {
-    const onHash = () => {
-      stopSaying();
-      setError('');
-      setRoute(parseHash());
-    };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
+  useEffect(() => setError(''), [route]);
 
   useEffect(() => {
     const update = () => setIsOnline(navigator.onLine);
@@ -127,7 +119,7 @@ export default function App() {
   const lessonId = 'lessonId' in route ? route.lessonId : null;
   const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
   useEffect(() => {
-    if (routeLocked) go({ name: 'home' });
+    if (routeLocked) go({ name: 'home' }, { replace: true });
   }, [routeLocked]);
   useEffect(() => {
     if (!routeLocked && lessonId && !lessons[lessonId]) {
@@ -217,17 +209,17 @@ export default function App() {
       <Settings
         settings={settings}
         onChange={updateSettings}
-        onBack={() => go({ name: 'home' })}
+        onBack={() => goBack({ name: 'home' })}
       />
     );
   } else if (route.name === 'about') {
-    body = <About onBack={() => go({ name: 'home' })} />;
+    body = <About onBack={() => goBack({ name: 'home' })} />;
   } else if (route.name === 'parent') {
     body = (
       <Parent
         index={index}
         progress={progress}
-        onBack={() => go({ name: 'home' })}
+        onBack={() => goBack({ name: 'home' })}
         onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p)}
@@ -254,7 +246,7 @@ export default function App() {
         <LessonMap
           lesson={lesson}
           progress={progress}
-          onBack={() => go({ name: 'home' })}
+          onBack={() => goBack({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
@@ -266,7 +258,8 @@ export default function App() {
           key={`${lesson.id}-quiz-${route.quizIndex}`}
           lesson={lesson}
           quizIndex={route.quizIndex}
-          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          setInProgress={(value) => { quizInProgress.current = value; }}
+          onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
           onFinish={(result) =>
             updateProgress((p) =>
               recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
@@ -278,7 +271,7 @@ export default function App() {
       body = (
         <Storybook
           lesson={lesson}
-          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
           onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
         />
       );
@@ -297,7 +290,7 @@ export default function App() {
         </main>
       ) : (
         <CharFlow
-          key={`${lesson.id}-${data.char}-${route.step}`}
+          key={`${lesson.id}-${data.char}`}
           lesson={lesson}
           data={data}
           step={route.step}
@@ -305,17 +298,17 @@ export default function App() {
           onBack={() => {
             // 返回鍵回上一步：拼句→拼詞→筆順→地圖（WEB-PLAN 第 5 節）
             if (route.step === 'sentence' && data.words.length > 0)
-              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
+              goBack({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
             else if (route.step !== 'stroke')
-              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
-            else go({ name: 'map', lessonId: lesson.id });
+              goBack({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
+            else goBack({ name: 'map', lessonId: lesson.id });
           }}
           onWritingDone={(mistakes) =>
             updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
           }
           onFinish={() => {
             updateProgress((p) => markLearned(p, lesson.id, data.char));
-            go({ name: 'map', lessonId: lesson.id });
+            goBack({ name: 'map', lessonId: lesson.id });
           }}
         />
       );

@@ -52,6 +52,7 @@ export function TileBoard({
   slots,
   tiles,
   ghost = false,
+  completed = false,
   onComplete,
   onWrong,
   hintAfter = 3,
@@ -63,6 +64,7 @@ export function TileBoard({
   slots: RubyChar[];
   tiles: Tile[];
   ghost?: boolean;
+  completed?: boolean;
   onComplete: () => void;
   /** 放錯時通知外面（測驗碎心、記錯題用）；回傳 true 表示外面已處理念話 */
   onWrong?: (tileChar: string, slotIndex: number) => boolean | void;
@@ -75,12 +77,19 @@ export function TileBoard({
   /** 格子列與字卡區之間（測驗的圖） */
   middle?: ReactNode;
 }) {
-  const [placed, setPlaced] = useState<(string | null)[]>(() => slots.map(() => null));
+  const [placed, setPlaced] = useState<(string | null)[]>(() => {
+    if (!completed) return slots.map(() => null);
+    const available = [...tiles];
+    return slots.map(slot => {
+      const index = available.findIndex(tile => tile.item.c === slot.c);
+      return index < 0 ? null : available.splice(index, 1)[0].id;
+    });
+  });
   const [drag, setDrag] = useState<DragState | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [shakeId, setShakeId] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState<number[]>(() => slots.map(() => 0));
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(completed);
   const completionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {

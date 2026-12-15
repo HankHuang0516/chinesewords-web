@@ -93,6 +93,8 @@ test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', as
     'data-state',
     'learned',
   );
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/$/);
 });
 
 test('ready 的每一課地圖打得開、每字筆數 = hanziWriter.strokes 長度', async (
@@ -136,6 +138,7 @@ test('返回鍵回上一步：拼句→拼詞→筆順→地圖，網址同步',
     `/#/lesson/k1-01/char/${encodeURIComponent('拍')}/${step}`;
   await page.goto(charUrl('sentence'));
   await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/sentence$/);
+  const length = await page.evaluate(() => history.length);
   await page.locator('[data-testid="btn-flow-back"]').click();
   await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/word$/);
   await expect(page.locator('[data-testid="tile"]').first()).toBeVisible();
@@ -145,11 +148,8 @@ test('返回鍵回上一步：拼句→拼詞→筆順→地圖，網址同步',
   await page.locator('[data-testid="btn-flow-back"]').click();
   await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
   await expect(page.locator('[data-testid="station"]').first()).toBeVisible();
-  // 瀏覽器返回也要照網址退
-  await page.goBack();
-  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/stroke$/);
-  await page.goBack();
-  await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\/.+\/word$/);
+  // 直接進深連結沒有前一個 App 畫面，返回應替換當前項目，不能新增歷史。
+  expect(await page.evaluate(() => history.length)).toBe(length);
 });
 
 test('載入失敗不死路：自動重試中可回首頁（M3 重試取代錯誤畫面）', async ({ page }, testInfo) => {

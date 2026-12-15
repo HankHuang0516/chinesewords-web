@@ -1,0 +1,108 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { stopSaying } from '../speech/say';
+
+type Entry = { hash: string; index: number; session: string };
+const currentHash = () => location.hash || '#/';
+
+export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Route) => string, canLeave: () => boolean) {
+  const [route, setRoute] = useState(parse);
+  const [revision, setRevision] = useState(0);
+  const active = useRef<Entry>({ hash: currentHash(), index: 0, session: Math.random().toString(36) });
+  const stack = useRef(new Map<number, string>());
+  const positions = useRef(new Map<number, number>());
+  const reversing = useRef(false);
+  const restore = useRef<number | null>(null);
+  const sameSession = (entry?: Entry) => entry?.session === active.current.session;
+  const read = () => history.state?.chinesewordsNav as Entry | undefined;
+  const apply = (entry: Entry, behavior: 'new' | 'restore') => {
+    stopSaying();
+    active.current = entry;
+    restore.current = behavior === 'restore' ? positions.current.get(entry.index) ?? 0 : 0;
+    setRoute(parse());
+    setRevision(r => r + 1);
+  };
+  const write = (entry: Entry, replace: boolean) => {
+    const update = replace ? history.replaceState.bind(history) : history.pushState.bind(history);
+    update({ ...(history.state || {}), chinesewordsNav: entry }, '', entry.hash);
+    stack.current.set(entry.index, entry.hash);
+  };
+
+  useEffect(() => {
+    const oldRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    write(active.current, true);
+    const savePosition = () => {
+      if (currentHash() === active.current.hash && !reversing.current) {
+        positions.current.set(active.current.index, scrollY);
+      }
+    };
+    const sync = () => {
+      const from = active.current;
+      const hash = currentHash();
+      const entry = read();
+      if (reversing.current && hash === from.hash) {
+        reversing.current = false;
+        return;
+      }
+      if (reversing.current || hash === from.hash) return;
+      if (!canLeave()) {
+        if (sameSession(entry) && entry!.index !== from.index) {
+          reversing.current = true;
+          history.go(from.index - entry!.index);
+        } else {
+          write(from, true);
+        }
+        return;
+      }
+      if (sameSession(entry) && entry!.hash === hash) {
+        apply(entry!, 'restore');
+      } else {
+        // Direct hash edits and deep links were not pushed by the app.
+        const fresh = { ...from, hash, index: from.index + 1 };
+        stack.current.set(fresh.index, fresh.hash);
+        positions.current.delete(fresh.index);
+        apply(fresh, 'new');
+      }
+    };
+    window.addEventListener('scroll', savePosition, { passive: true });
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      history.scrollRestoration = oldRestoration;
+      window.removeEventListener('scroll', savePosition);
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+    // Callbacks are app-level parsers and a stable guard reading a ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useLayoutEffect(() => {
+    if (restore.current === null) return;
+    window.scrollTo(0, restore.current);
+    restore.current = null;
+  }, [revision]);
+
+  const go = (target: Route, options: { back?: boolean; replace?: boolean } = {}) => {
+    const hash = hashFor(target);
+    const from = active.current;
+    if (hash === from.hash || reversing.current) return;
+    positions.current.set(from.index, scrollY);
+    if (options.back) {
+      for (let i = from.index - 1; i >= 0; i -= 1) {
+        if (stack.current.get(i) === hash) {
+          history.go(i - from.index);
+          return;
+        }
+      }
+    }
+    if (!canLeave()) return;
+    const replace = options.back || options.replace || false;
+    const entry = { ...from, hash, index: replace ? from.index : from.index + 1 };
+    positions.current.delete(entry.index);
+    write(entry, replace);
+    apply(entry, 'new');
+  };
+
+  return { route, go };
+}

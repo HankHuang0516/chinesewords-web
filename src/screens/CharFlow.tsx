@@ -20,17 +20,19 @@ function writerSize(): number {
 function CharStroke({
   data,
   onWritingDone,
+  alreadyWritten,
   clay,
 }: {
   data: CharData;
   onWritingDone: (mistakes: number) => void;
+  alreadyWritten: boolean;
   clay: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
   const mistakesRef = useRef(0);
   const lastSayRef = useRef(0);
-  const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>('animating');
+  const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>(alreadyWritten ? 'done' : 'animating');
   const [flash, setFlash] = useState(false);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
@@ -88,7 +90,7 @@ function CharStroke({
       height: surfaceSize,
       padding: 12,
       showOutline: true,
-      showCharacter: false,
+      showCharacter: alreadyWritten,
       strokeAnimationSpeed: STROKE_SPEED[currentSettings().strokeSpeed].speed,
       delayBetweenStrokes: STROKE_SPEED[currentSettings().strokeSpeed].gap,
       strokeColor: '#22223b',
@@ -99,7 +101,7 @@ function CharStroke({
       charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
     });
     writerRef.current = writer;
-    const t = setTimeout(() => playAnimation(), 250);
+    const t = alreadyWritten ? undefined : setTimeout(() => playAnimation(), 250);
     return () => {
       clearTimeout(t);
       writerRef.current = null;
@@ -297,7 +299,7 @@ export function CharFlow({
         </span>
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
+      {step === 'stroke' && <CharStroke data={data} alreadyWritten={strokeDone} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
 
       {(step === 'word' || step === 'sentence') && prompt && (
         <div className="flow-prompt-audio">
@@ -316,6 +318,7 @@ export function CharFlow({
           <TileBoard
             key={`w-${wordIdx}`}
             slots={word.ruby}
+            completed={wordDone}
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);

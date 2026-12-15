@@ -23,11 +23,13 @@ export function Quiz({
   lesson,
   quizIndex,
   onBack,
+  setInProgress,
   onFinish,
 }: {
   lesson: Lesson;
   quizIndex: number;
   onBack: () => void;
+  setInProgress?: (value: boolean) => void;
   onFinish: (result: QuizResult) => void;
 }) {
   const quiz = lesson.quizzes[quizIndex];
@@ -47,6 +49,7 @@ export function Quiz({
   // Pause at the blank without telling the child which tile to pick.
   const prompt = item ? item.ruby.map((r, i) => i === item.blank ? SPOKEN_PAUSE : r.c).join('') : '';
   usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
+  useEffect(() => () => setInProgress?.(false), []);
   useEffect(() => {
     if (phase === 'exhausted') {
       retryRef.current?.focus({ preventScroll: true });
@@ -108,6 +111,7 @@ export function Quiz({
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
     const remaining = --heartsRef.current;
     setHearts(remaining);
+    setInProgress?.(remaining > 0);
     if (remaining === 0) {
       setDemo(null);
       setPhase('exhausted');
@@ -130,6 +134,7 @@ export function Quiz({
     setWrongArtwork(false);
     setItemIdx(0);
     setHearts(5);
+    setInProgress?.(false);
     setAttempt((n) => n + 1);
     setPhase('answer');
   };
@@ -138,6 +143,7 @@ export function Quiz({
     if (heartsRef.current <= 0) return;
     setWrongArtwork(false);
     setPhase('correct');
+    setInProgress?.(true);
     setBurst(true);
     celebrate('correct', centerOf(document.querySelector('[data-testid="slot"]')));
     sayFeedback('correct', item.sentence);
@@ -152,6 +158,7 @@ export function Quiz({
       setPhase('answer');
     } else {
       setPhase('finished');
+      setInProgress?.(false);
       setBurst(true);
       celebrate('finish');
       sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星！`);
