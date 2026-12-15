@@ -53,8 +53,9 @@ for (const viewport of [
       const s=e as SVGSVGElement;
       return [s.width.baseVal.value,s.height.baseVal.value];
     });
-    expect(Math.abs(svg[0]-bounds.width)).toBeLessThanOrEqual(2);
-    expect(Math.abs(svg[1]-bounds.height)).toBeLessThanOrEqual(2);
+    const drawable = (await page.locator('.writer-host').boundingBox())!;
+    expect(Math.abs(svg[0]-drawable.width)).toBeLessThanOrEqual(2);
+    expect(Math.abs(svg[1]-drawable.height)).toBeLessThanOrEqual(2);
     const buttons=['btn-flow-back','btn-next','btn-replay','btn-rewrite','btn-say'];
     for(const id of buttons){
       const btn=page.getByTestId(id);

@@ -101,6 +101,81 @@ for (const [id, art, screen] of [
 add({id:'ui/stage-skins/about-help',kind:'介面圖示',lesson:null,
   art:'從關於頁目標圖裁切的粉色黏土問號',maxBytes:30 * KB,screens:['關於']});
 
+// 第 2 輪：由已驗收的 B 版目標圖裁切，所有文字仍由網頁呈現。
+for (const [name, art, screen, limit] of [
+  [
+    "quiz-result-title-r2",
+    "測驗結算置中的黏土標題牌",
+    "測驗結算",
+    30
+  ],
+  [
+    "quiz-result-flags-left-r2",
+    "測驗結算左上彩旗",
+    "測驗結算",
+    30
+  ],
+  [
+    "quiz-result-flags-right-r2",
+    "測驗結算右上彩旗",
+    "測驗結算",
+    30
+  ],
+  [
+    "r2-settings-headphones",
+    "黏土耳機",
+    "設定",
+    30
+  ],
+  [
+    "r2-settings-megaphone",
+    "黏土喇叭",
+    "設定",
+    30
+  ],
+  [
+    "r2-settings-orange",
+    "橘色黏土試聽鈕",
+    "設定",
+    30
+  ],
+  [
+    "complete-back",
+    "藍色圓形返回故事書按鈕",
+    "課程完成",
+    30
+  ],
+  [
+    "complete-title",
+    "毛邊奶油黏土標題牌",
+    "課程完成",
+    30
+  ],
+  [
+    "complete-home",
+    "藍色黏土回家鈕",
+    "課程完成",
+    30
+  ],
+  [
+    "complete-kids",
+    "課程完成歡呼的兩位主角",
+    "課程完成",
+    60
+  ]
+]) {
+  add({id:`ui/stage-skins/${name}`,kind:"介面圖示",lesson:null,art,maxBytes:limit * KB,screens:[screen]});
+}
+
+add({id:'ui/stage-skins/quiz-result-replay-r2',kind:'介面圖示',lesson:null,
+  art:'從核准結算目標裁切的藍色循環箭頭',maxBytes:30 * KB,screens:['測驗結算']});
+
+add({id:'ui/stage-skins/stroke-mascot-r2',kind:'介面圖示',lesson:null,
+  art:'從核准筆順目標裁切的小芽抱鉛筆',maxBytes:30 * KB,screens:['筆順']});
+
+add({id:'ui/stage-skins/stroke-repeat-r2',kind:'介面圖示',lesson:null,
+  art:'從核准筆順目標裁切的紫色重播鈕',maxBytes:30 * KB,screens:['筆順']});
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));
