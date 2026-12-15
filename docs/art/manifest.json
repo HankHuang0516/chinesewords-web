@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 859,
+ "total": 871,
  "counts": {
   "介面圖示": 24,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
   "故事圖": 95,
-  "背景圖": 56
+  "背景圖": 68
  },
  "entries": [
   {
@@ -9093,6 +9093,138 @@
    "maxBytes": 184320,
    "screens": [
     "小測驗"
+   ]
+  },
+  {
+   "id": "bg/load-loading-tablet",
+   "path": "public/art/bg/load-loading-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "載入中全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版載入畫面純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "載入中"
+   ]
+  },
+  {
+   "id": "bg/load-loading-phone",
+   "path": "public/art/bg/load-loading-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "載入中全螢幕背景（手機直向 9:19.5）：使用核准的 B 版載入畫面純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "載入中"
+   ]
+  },
+  {
+   "id": "bg/load-error-tablet",
+   "path": "public/art/bg/load-error-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "載入失敗全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版載入失敗純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "載入失敗"
+   ]
+  },
+  {
+   "id": "bg/load-error-phone",
+   "path": "public/art/bg/load-error-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "載入失敗全螢幕背景（手機直向 9:19.5）：使用核准的 B 版載入失敗純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "載入失敗"
+   ]
+  },
+  {
+   "id": "bg/load-offline-tablet",
+   "path": "public/art/bg/load-offline-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "離線全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版離線純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "離線"
+   ]
+  },
+  {
+   "id": "bg/load-offline-phone",
+   "path": "public/art/bg/load-offline-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "離線全螢幕背景（手機直向 9:19.5）：使用核准的 B 版離線純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "離線"
+   ]
+  },
+  {
+   "id": "bg/quiz-correct-tablet",
+   "path": "public/art/bg/quiz-correct-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "測驗答對全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版答對純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "測驗答對"
+   ]
+  },
+  {
+   "id": "bg/quiz-correct-phone",
+   "path": "public/art/bg/quiz-correct-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "測驗答對全螢幕背景（手機直向 9:19.5）：使用核准的 B 版答對純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "測驗答對"
+   ]
+  },
+  {
+   "id": "bg/quiz-wrong-tablet",
+   "path": "public/art/bg/quiz-wrong-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "測驗答錯全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版答錯純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "測驗答錯"
+   ]
+  },
+  {
+   "id": "bg/quiz-wrong-phone",
+   "path": "public/art/bg/quiz-wrong-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "測驗答錯全螢幕背景（手機直向 9:19.5）：使用核准的 B 版答錯純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "測驗答錯"
+   ]
+  },
+  {
+   "id": "bg/quiz-result-tablet",
+   "path": "public/art/bg/quiz-result-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "測驗結算全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版結算純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "測驗結算"
+   ]
+  },
+  {
+   "id": "bg/quiz-result-phone",
+   "path": "public/art/bg/quiz-result-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "測驗結算全螢幕背景（手機直向 9:19.5）：使用核准的 B 版結算純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "測驗結算"
    ]
   },
   {

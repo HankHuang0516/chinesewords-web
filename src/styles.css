@@ -1159,7 +1159,7 @@ html, body, #root, button, .screen {
    版面照目標圖調整時改這裡的變數，不要在各畫面寫死位置。 */
 :root {
   --bg-placeholder: linear-gradient(180deg, #dfe9f2 0%, #eef3ec 100%);
-  --bg-overlay: rgba(255, 255, 255, 0.22);
+  --bg-overlay: transparent;
   --bg-position: center;
   --bg-size: cover;
 }
@@ -1185,6 +1185,13 @@ html, body, #root, button, .screen {
   background: var(--bg-overlay);
 }
 .app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Quiz artwork changes with response feedback; keep controls above the fixed image. */
+.quiz-screen > .topbar,
+.quiz-screen > .quiz-body {
   position: relative;
   z-index: 1;
 }

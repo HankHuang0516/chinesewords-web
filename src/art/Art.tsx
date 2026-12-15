@@ -84,6 +84,8 @@ export function ArtStars({ count, empty = 0 }: { count: number; empty?: number }
  */
 export type BgScreen =
   | 'home' | 'char-stroke' | 'char-word' | 'char-sentence'
+  | 'load-loading' | 'load-error' | 'load-offline'
+  | 'quiz-correct' | 'quiz-wrong' | 'quiz-result'
   | 'quiz' | 'story' | 'parent' | 'settings' | 'about'
   | `map-${string}`;
 

@@ -6,7 +6,7 @@ import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { say, stopSaying } from '../speech/say';
-import { Art, ArtStars, lessonArtId } from '../art/Art';
+import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 
 export interface QuizResult {
   stars: number;
@@ -29,6 +29,7 @@ export function Quiz({
   const [itemIdx, setItemIdx] = useState(0);
   const [hearts, setHearts] = useState(5);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
+  const [wrongArtwork, setWrongArtwork] = useState(false);
   const [burst, setBurst] = useState(false);
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
@@ -84,6 +85,7 @@ export function Quiz({
   const stars = starsForHearts(hearts);
 
   const handleWrong = (chose: string) => {
+    setWrongArtwork(true);
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
     setHearts((h) => Math.max(0, h - 1));
     say('再看一看圖，想一想');
@@ -91,6 +93,7 @@ export function Quiz({
   };
 
   const handleCorrect = () => {
+    setWrongArtwork(false);
     setPhase('correct');
     setBurst(true);
     say(`答對了！${item.sentence}`);
@@ -114,6 +117,7 @@ export function Quiz({
 
   return (
     <main className="screen flow-screen quiz-screen" onPointerDown={() => setDemo(null)}>
+      <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/arrow-left" alt="左箭頭" decorative />

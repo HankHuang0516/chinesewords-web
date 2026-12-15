@@ -86,6 +86,7 @@ export default function App() {
     return s;
   });
   const [error, setError] = useState('');
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
@@ -96,6 +97,16 @@ export default function App() {
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    const update = () => setIsOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
   }, []);
 
   useEffect(() => {
@@ -293,18 +304,20 @@ export default function App() {
     }
   }
 
-  const bgScreen: BgScreen =
-    error || !index
-      ? 'home'
-      : route.name === 'map'
-        ? `map-${route.lessonId}`
-        : route.name === 'char'
-          ? (`char-${route.step}` as BgScreen)
-          : route.name;
+  const lessonPending = 'lessonId' in route && !lessons[route.lessonId];
+  // Use the artwork matching the existing route state; no change to route or retry behavior.
+  const bgScreen: BgScreen | null =
+    (error || !index || lessonPending) && !isOnline ? 'load-offline'
+    : error ? 'load-error'
+    : !index || lessonPending ? 'load-loading'
+      : route.name === 'quiz' ? null
+        : route.name === 'map' ? `map-${route.lessonId}`
+          : route.name === 'char' ? (`char-${route.step}` as BgScreen)
+            : route.name;
 
   return (
     <SettingsContext.Provider value={settings}>
-      <ScreenBg screen={bgScreen} />
+      {bgScreen && <ScreenBg screen={bgScreen} />}
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
     </SettingsContext.Provider>
   );
