@@ -1,6 +1,8 @@
-// Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
+// 語音：提示句與代表詞用 AI 生成錄音（Vivian，public/voice/bpmf/），
+// 回饋由陪伴角色圓圓用自己的固定聲音念（public/voice/companions/yuanyuan/），
+// 注音符號本身維持教育部錄音（[[audio/bpmf/...]]），查不到錄音才退回瀏覽器朗讀。
 import { SPEED_RATE, currentSettings } from '../settings/settings';
-import { createFeedbackRotation, type FeedbackKind } from './feedback-manifest';
+import type { FeedbackKind } from './feedback-manifest';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -35,90 +37,165 @@ export function hasTaiwanVoice(): boolean {
 
 const CLIP = /\[\[([^\]]+)\]\]/;
 
-/** 念一段話。文字裡的 [[audio/xxx.mp3]] 會播那個錄音檔（例如教育部的注音符號讀音），其餘用語音合成念，照順序接著播。 */
-export function say(text: string): void {
-  const settings = currentSettings();
-  if (!settings.voice) return;
-  if (CLIP.test(text)) { sayParts(text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim())); return; }
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { stopSaying(); return; }
-  const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
-  if (!clean) return;
-  stopSaying();
-  utter(clean);
+let audioElement: HTMLAudioElement | null = null;
+let playbackId = 0;
+const failedRecordings = new Set<string>();
+
+interface VoiceIndex { version: string; files: Record<string, string> }
+let indexPromise: Promise<VoiceIndex | null> | null = null;
+function loadIndex(): Promise<VoiceIndex | null> {
+  indexPromise ??= fetch(`${import.meta.env.BASE_URL}voice/bpmf/index.json`)
+    .then((res) => (res.ok ? res.json() as Promise<VoiceIndex> : null))
+    .catch(() => null);
+  return indexPromise;
 }
 
-function utter(clean: string, onEnd?: () => void): void {
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd?.(); return; }
+async function findRecording(text: string): Promise<{ url: string; key: string } | null> {
+  const index = await loadIndex();
+  if (!index || !Object.prototype.hasOwnProperty.call(index.files, text)) return null;
+  const path = index.files[text];
+  return { url: `${import.meta.env.BASE_URL}voice/${path}?v=${index.version}`, key: path };
+}
+
+type Part = { kind: 'text' | 'clip'; value: string };
+
+/** 念一段話。[[audio/xxx.mp3]] 播教育部注音錄音，其餘文字先查 AI 錄音、查不到退回瀏覽器朗讀，照順序接著播。 */
+export function say(text: string): void {
+  if (!currentSettings().voice) return;
+  const parts: Part[] = text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim()).map((part) => {
+    const clip = CLIP.exec(part)?.[1];
+    return clip ? { kind: 'clip', value: clip } : { kind: 'text', value: part };
+  });
+  playParts(parts);
+}
+
+function utter(text: string, onEnd: () => void) {
+  const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
+  if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
   u.rate = SPEED_RATE[currentSettings().speed];
   const v = pickVoice();
   if (v) u.voice = v;
-  if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
+  let finished = false;
+  const done = () => { if (!finished) { finished = true; onEnd(); } };
+  u.onend = done;
+  u.onerror = done;
   window.speechSynthesis.speak(u);
 }
 
-function sayParts(parts: string[]): void {
+function playParts(parts: Part[], voiceOverride?: (text: string) => string | undefined) {
+  if (!currentSettings().voice) return;
   stopSaying();
   const id = playbackId;
+  const active = () => playbackId === id && currentSettings().voice;
   let i = 0;
   const next = () => {
-    if (playbackId !== id || i >= parts.length) return;
+    if (!active()) return;
     const part = parts[i++];
-    const clip = CLIP.exec(part)?.[1];
-    if (!clip) {
-      const clean = part.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
-      if (clean) utter(clean, next); else next();
+    if (!part) return;
+    if (part.kind === 'clip') {
+      playFile(`${import.meta.env.BASE_URL}${part.value}`, 1, active, next, next);
       return;
     }
-    if (typeof Audio === 'undefined') { next(); return; }
-    const audio = feedbackAudio ??= new Audio();
-    let moved = false;
-    const go = () => { if (moved) return; moved = true; audio.onended = null; audio.onerror = null; next(); };
-    audio.onended = go;
-    audio.onerror = go;
-    audio.volume = 1;
-    audio.playbackRate = 1;
-    audio.src = `${import.meta.env.BASE_URL}${clip}`;
-    audio.play().catch(go);
+    const fallback = () => { if (active()) utter(part.value, next); };
+    const override = i === 1 ? voiceOverride?.(part.value) : undefined;
+    const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
+      if (!active()) return;
+      if (!recording || failedRecordings.has(recording.key)) { onFail(); return; }
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
+        failedRecordings.add(recording.key);
+        onFail();
+      });
+    };
+    if (override) {
+      // 圓圓錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
+      playRecording({ url: override, key: override }, () => {
+        void findRecording(part.value).then((recording) => playRecording(recording, fallback), fallback);
+      });
+    } else {
+      void findRecording(part.value).then((recording) => playRecording(recording, fallback), fallback);
+    }
   };
   next();
 }
 
+const decodedRecordings = new Map<string, Promise<string>>();
+
+/** .mp3.b64 是單行 base64 文字檔（connector 推不了二進位）；解碼成 blob URL 播放並快取。 */
+function resolveRecordingUrl(url: string): Promise<string> {
+  const path = url.split('?')[0];
+  if (!path.endsWith('.mp3.b64')) return Promise.resolve(url);
+  let promise = decodedRecordings.get(url);
+  if (!promise) {
+    promise = fetch(url)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`recording ${res.status}`);
+        const binary = atob((await res.text()).trim());
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+      })
+      .catch((error) => {
+        decodedRecordings.delete(url);
+        throw error;
+      });
+    decodedRecordings.set(url, promise);
+  }
+  return promise;
+}
+
+function playFile(url: string, rate: number, active: () => boolean, next: () => void, fallback: () => void) {
+  if (typeof Audio === 'undefined') { fallback(); return; }
+  const audio = audioElement ??= new Audio();
+  let finished = false;
+  const settle = (action?: () => void) => {
+    if (!active() || finished) return;
+    finished = true;
+    audio.onended = null;
+    audio.onerror = null;
+    action?.();
+  };
+  void resolveRecordingUrl(url).then((resolved) => {
+    if (!active() || finished) return;
+    audio.onended = () => settle(next);
+    audio.onerror = () => settle(fallback);
+    audio.volume = 1;
+    audio.src = resolved;
+    audio.playbackRate = rate;
+    audio.preservesPitch = true;
+    void audio.play().catch((error: unknown) => {
+      // A gesture restriction is not a missing file. Replay remains available.
+      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
+    });
+  }, () => settle(fallback));
+}
+
 export function stopSaying(): void {
-  playbackId += 1;
-  if (feedbackAudio) {
-    feedbackAudio.onerror = null;
-    feedbackAudio.onended = null;
-    feedbackAudio.pause();
+  playbackId++;
+  if (audioElement) {
+    audioElement.onerror = null;
+    audioElement.onended = null;
+    audioElement.pause();
+    audioElement.currentTime = 0;
   }
   window.speechSynthesis?.cancel();
 }
 
-let feedbackAudio: HTMLAudioElement | null = null;
-let playbackId = 0;
-declare const __FEEDBACK_FILES__: string[];
-const feedbackFiles = new Set(__FEEDBACK_FILES__);
-const nextFeedback = createFeedbackRotation();
+// 回饋由陪伴角色圓圓用自己的固定聲音念（答錯 03、答對 02、完成 05）；
+// detail 句維持 Vivian 錄音，作為第二段播放。
+const YUANYUAN_FEEDBACK: Record<FeedbackKind, { file: string; text: string }> = {
+  wrong: { file: '03', text: '我也常常選錯。' },
+  correct: { file: '02', text: '沒關係，慢慢來。' },
+  complete: { file: '05', text: '我多一個本領了！' },
+};
 
-export function sayFeedback(kind: FeedbackKind, fallback: string): void {
+export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
-  stopSaying();
-  const id = playbackId;
-  const { file } = nextFeedback(kind);
-  if (!feedbackFiles.has(file) || typeof Audio === 'undefined') { say(fallback); return; }
-
-  const audio = feedbackAudio ??= new Audio();
-  const useFallback = () => {
-    if (playbackId !== id) return;
-    stopSaying();
-    say(fallback);
-  };
-  audio.onerror = useFallback;
-  audio.volume = 1;
-  audio.playbackRate = SPEED_RATE[currentSettings().speed];
-  audio.src = `${import.meta.env.BASE_URL}audio/feedback/${file}`;
-  audio.play().catch(useFallback);
+  const line = YUANYUAN_FEEDBACK[kind];
+  const url = `${import.meta.env.BASE_URL}voice/companions/yuanyuan/${line.file}.mp3.b64`;
+  playParts(detail ? [{ kind: 'text', value: line.text }, { kind: 'text', value: detail }]
+    : [{ kind: 'text', value: line.text }], () => url);
 }
 
 let warmed = false;
@@ -137,7 +214,7 @@ export function unlockSpeech(): void {
     synth.speak(warmUp);
   }
   if (typeof Audio !== 'undefined') {
-    const audio = feedbackAudio ??= new Audio();
+    const audio = audioElement ??= new Audio();
     audio.volume = 0;
     audio.src = SILENT_AUDIO;
     audio.play().catch(() => {});
