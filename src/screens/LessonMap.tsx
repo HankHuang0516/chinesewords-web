@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import './clay-stages.css';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
@@ -66,6 +66,19 @@ export function distributeTrail(points: readonly Point[], count: number, aspect:
   });
 }
 
+function denseTrail(count: number, columns: number): Point[] {
+  return Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / columns);
+    const col = i % columns;
+    const x = row % 2 ? columns - col - 1 : col;
+    return [(x + .5) * 100 / columns, (row + .5) * 100 / Math.ceil(count / columns)];
+  });
+}
+
+function trailLine(points: Point[]) {
+  return points.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+}
+
 export function LessonMap({
   lesson,
   progress,
@@ -83,9 +96,19 @@ export function LessonMap({
 }) {
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
-  const clay = lesson.id === 'k1-01';
-  const desktopPoints = clay ? distributeTrail(tabletTrail, stations.length, 1024/768, tabletBlocked) : [];
-  const mobilePoints = clay ? distributeTrail(phoneTrail, stations.length, 390/844, phoneBlocked) : [];
+  const clay = true;
+  // The same clay assets are used throughout. Longer courses get wider
+  // spacing instead of stacking targets on the short tutorial trail.
+  const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 375px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 375px)');
+    const update = () => setNarrow(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const dense = stations.length > 12 || (narrow && stations.length >= 12);
+  const desktopPoints = dense ? denseTrail(stations.length, 6) : distributeTrail(tabletTrail, stations.length, 1024 / 768, tabletBlocked);
+  const mobilePoints = dense ? denseTrail(stations.length, 4) : distributeTrail(phoneTrail, stations.length, 390 / 844, phoneBlocked);
   const resume = () => {
     // Continue invokes the same existing action as the reachable station.
     const next = stations.find((st) => st.kind === 'char'
@@ -116,7 +139,8 @@ export function LessonMap({
     .join(' ');
 
   return (
-    <main className={`screen map-screen${clay ? ' clay-lesson-map' : ''}`}>
+    <main className={`screen map-screen clay-lesson-map${dense ? ' clay-lesson-map-dense' : ''}`}
+      style={{ '--dense-rows-tablet': Math.ceil(stations.length / 6), '--dense-rows-phone': Math.ceil(stations.length / 4) } as CSSProperties}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
@@ -136,6 +160,10 @@ export function LessonMap({
         </button>}
       </>}
       <div className="map-path">
+        {dense && <svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path className="dense-map-trail-tablet" d={trailLine(desktopPoints)} vectorEffect="non-scaling-stroke" />
+          <path className="dense-map-trail-phone" d={trailLine(mobilePoints)} vectorEffect="non-scaling-stroke" />
+        </svg>}
         <svg
           className="map-route"
           viewBox={`-260 0 520 ${pathH}`}

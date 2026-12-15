@@ -279,8 +279,8 @@ export function CharFlow({
     }
   };
 
-  const clay = step === 'stroke' && lesson.id === 'k1-01';
-  const clayPractice = step !== 'stroke' && lesson.id === 'k1-01';
+  const clay = step === 'stroke';
+  const clayPractice = step !== 'stroke';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
   return (

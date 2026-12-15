@@ -22,7 +22,7 @@ export function Storybook({
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const isLast = page === pages.length - 1;
-  const clay = lesson.id === 'k1-01';
+  const clay = true;
 
   useEffect(() => {
     say(pages[page].text, isLast ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined);

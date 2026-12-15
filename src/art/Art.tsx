@@ -122,7 +122,11 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
   );
   const [missing, setMissing] = useState(false);
   // 畫面或裝置尺寸變了就重新試載對應背景
-  const id = bgId(screen, variant);
+  const requestedId = bgId(screen, variant);
+  const sharedMap = bgId('map-k1-01', variant);
+  const id = screen.startsWith('map-') && !availableArt.has(requestedId) && availableArt.has(sharedMap)
+    ? sharedMap
+    : requestedId;
   const [triedId, setTriedId] = useState(id);
   if (triedId !== id) {
     setTriedId(id);
@@ -135,9 +139,10 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
   return (
-    <div className="screen-bg" data-testid="screen-bg" data-bg-id={id} data-art-missing={missing || !hasArt(id) || undefined} aria-hidden="true">
+    <div className="screen-bg" data-testid="screen-bg" data-bg-id={id} data-requested-bg-id={requestedId} data-art-missing={missing || !hasArt(id) || undefined} aria-hidden="true">
       {!missing && hasArt(id) && (
         <img
+          key={id}
           className="screen-bg-img"
           src={`${import.meta.env.BASE_URL}art/${id}.webp`}
           alt=""

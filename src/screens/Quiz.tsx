@@ -103,7 +103,7 @@ export function Quiz({
   }
 
   const stars = starsForHearts(hearts);
-  const clay = lesson.id === 'k1-01';
+  const clay = true;
 
   const handleWrong = (chose: string) => {
     if (heartsRef.current <= 0) return true;
