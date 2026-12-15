@@ -1,1100 +1,1137 @@
 {
-  "version": 2,
-  "note": "重核版(2026-12-15)：筆畫數逐一對照教育部《國語注音符號手冊》聲符/韻符說明表。ㄅ手冊列一畫(非二畫)，ㄆ二畫末筆不捺，ㄇ二畫末筆不鉤。教學讀音統一台灣學校傳統念法：ㄅㄆㄇㄈ加ㄜ(ㄅㄜㄆㄜㄇㄜㄈㄜ)，ㄉㄊㄋㄌㄍㄎㄏ加ㄜ，ㄐㄑㄒ加ㄧ，ㄓㄔㄕㄖㄗㄘㄙ單念本音；另有加ㄛ念法(ㄅㄛ等)本表不取。正式描寫軌跡用手冊動畫SVG/XML(CC BY 4.0，標示教育部)萃取。ㄓ/ㄖ手冊4筆可省3筆。 其餘34符號筆畫數已逐一對照手冊聲符/韻符說明表：ㄑ2、ㄕ3、ㄙ2、ㄗ2、ㄒ1、ㄋ1、ㄖ4(可省3)、ㄜ2、ㄠ3 皆與手冊一致，未改。每筆方向描述依字形與手冊說明(handbookNote)撰寫，精確軌跡以手冊SVG/XML為準；方向細節未逐筆查證者不另標，描寫程式勿只靠文字描述。",
-  "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-  "symbols": [
+ "version": 3,
+ "note": "再重核版(2026-12-15)：筆畫數逐列對照教育部《國語注音符號手冊》聲符/韻符說明表原表(language.moe.gov.tw juyin html_ch，聲符21列、韻符16列，含每列筆順動畫圖數)，並對照教育部筆順學習網注音筆順(stroke-order.learningweb.moe.edu.tw/phonetic.jsp，體式依手冊，ㄓ/ㄖ預設4畫可省3畫)。更正：ㄑ一畫(原誤寫2)、ㄒ二畫(原誤寫1)，兩者對調；ㄏ/ㄐ的handbookNote與筆畫描述原對調，已互換修正(ㄏ第一筆與第二筆起筆相接；ㄐ第一筆豎挑不過第二筆)。ㄅ一畫、ㄆ二畫末筆不捺、ㄇ二畫末筆不鉤，與最小可玩版一致。其餘筆畫數與總指揮表一致。原表vs筆順學習網：筆畫數無不一致(學習網明言依手冊體式，ㄓ/ㄖ兩種寫法3/4畫為唯一彈性)；學習網動畫為逐筆播放，文字走向描述依手冊說明+字形撰寫，精確軌跡以手冊SVG/XML(CC BY 4.0)或學習網動畫為準，未逐幀查證。教學讀音統一台灣學校傳統加ㄜ套：ㄅㄜㄆㄜㄇㄜㄈㄜㄉㄜㄊㄜㄋㄜㄌㄜㄍㄜㄎㄜㄏㄜ、ㄐㄧㄑㄧㄒㄧ、ㄓㄔㄕㄖㄗㄘㄙ單念本音；出處：維基教科書《現代標準漢語/語音/注音符號與漢語拼音》註明台灣學校教ㄅㄆㄇㄈ與ㄜ相拼、傳統讀音亦作ㄅㄜ等，教育部手冊本身未明文規定呼讀音(未查證官方明文)，另有ㄅㄛㄆㄛㄇㄛㄈㄛ一套本表不取，待總指揮/Hank確認是否改ㄛ套。",
+ "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+ "symbols": [
+  {
+   "symbol": "ㄅ",
+   "type": "聲母",
+   "teachingReading": "ㄅㄜ",
+   "ttsSubstitute": "玻",
+   "examples": [
     {
-      "symbol": "ㄅ",
-      "type": "聲母",
-      "teachingReading": "ㄅㄜ",
-      "ttsSubstitute": "玻",
-      "examples": [
-        {
-          "word": "爸爸",
-          "zhuyin": "ㄅㄚˋ ㄅㄚ˙"
-        },
-        {
-          "word": "杯子",
-          "zhuyin": "ㄅㄟ ㄗ˙"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "一筆（豎橫折鉤）：起筆左上，先短豎向下，折橫向右，再折向下、末端向左勾出；中途不提筆"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
+     "word": "爸爸",
+     "zhuyin": "ㄅㄚˋ ㄅㄚ˙"
     },
     {
-      "symbol": "ㄆ",
-      "type": "聲母",
-      "teachingReading": "ㄆㄜ",
-      "ttsSubstitute": "坡",
-      "examples": [
-        {
-          "word": "蘋果",
-          "zhuyin": "ㄆㄧㄥˊ ㄍㄨㄛˇ"
-        },
-        {
-          "word": "葡萄",
-          "zhuyin": "ㄆㄨˊ ㄊㄠˊ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，撇向右下接橫向右（橫筆約在上三分之一處），再折成長撇向左下收筆"
-        },
-        {
-          "order": 2,
-          "description": "起筆中間偏右，長頓點向右下斜落，末筆不捺"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不捺"
-    },
-    {
-      "symbol": "ㄇ",
-      "type": "聲母",
-      "teachingReading": "ㄇㄜ",
-      "ttsSubstitute": "摸",
-      "examples": [
-        {
-          "word": "媽媽",
-          "zhuyin": "ㄇㄚ ㄇㄚ˙"
-        },
-        {
-          "word": "帽子",
-          "zhuyin": "ㄇㄠˋ ㄗ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎直向下"
-        },
-        {
-          "order": 2,
-          "description": "起筆與第一筆起筆相接（左上），橫向右，折豎向下，末筆不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不鉤"
-    },
-    {
-      "symbol": "ㄈ",
-      "type": "聲母",
-      "teachingReading": "ㄈㄜ",
-      "ttsSubstitute": "佛",
-      "examples": [
-        {
-          "word": "飛機",
-          "zhuyin": "ㄈㄟ ㄐㄧ"
-        },
-        {
-          "word": "風箏",
-          "zhuyin": "ㄈㄥ ㄓㄥ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆與第一筆相接，豎下、彎向右上勾出（豎彎鉤）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "第二筆與第一筆起筆相接"
-    },
-    {
-      "symbol": "ㄉ",
-      "type": "聲母",
-      "teachingReading": "ㄉㄜ",
-      "ttsSubstitute": "得",
-      "examples": [
-        {
-          "word": "大象",
-          "zhuyin": "ㄉㄚˋ ㄒㄧㄤˋ"
-        },
-        {
-          "word": "蛋糕",
-          "zhuyin": "ㄉㄢˋ ㄍㄠ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折向下向左勾出（橫折鉤）"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，撇向左下收筆"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄊ",
-      "type": "聲母",
-      "teachingReading": "ㄊㄜ",
-      "ttsSubstitute": "特",
-      "examples": [
-        {
-          "word": "兔子",
-          "zhuyin": "ㄊㄨˋ ㄗ˙"
-        },
-        {
-          "word": "太陽",
-          "zhuyin": "ㄊㄞˋ ㄧㄤˊ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，斜貫向下向左（中筆斜貫而下）"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間偏右，點向右下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "中筆斜貫而下"
-    },
-    {
-      "symbol": "ㄋ",
-      "type": "聲母",
-      "teachingReading": "ㄋㄜ",
-      "ttsSubstitute": "呢",
-      "examples": [
-        {
-          "word": "牛奶",
-          "zhuyin": "ㄋㄧㄡˊ ㄋㄞˇ"
-        },
-        {
-          "word": "鳥",
-          "zhuyin": "ㄋㄧㄠˇ"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折撇向左下（一筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄌ",
-      "type": "聲母",
-      "teachingReading": "ㄌㄜ",
-      "ttsSubstitute": "勒",
-      "examples": [
-        {
-          "word": "老師",
-          "zhuyin": "ㄌㄠˇ ㄕ"
-        },
-        {
-          "word": "梨子",
-          "zhuyin": "ㄌㄧˊ ㄗ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折下向左勾（橫折鉤）"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，長撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄍ",
-      "type": "聲母",
-      "teachingReading": "ㄍㄜ",
-      "ttsSubstitute": "哥",
-      "examples": [
-        {
-          "word": "哥哥",
-          "zhuyin": "ㄍㄜ ㄍㄜ˙"
-        },
-        {
-          "word": "狗狗",
-          "zhuyin": "ㄍㄡˇ ㄍㄡ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，豎下、彎向右上勾出"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄎ",
-      "type": "聲母",
-      "teachingReading": "ㄎㄜ",
-      "ttsSubstitute": "科",
-      "examples": [
-        {
-          "word": "嘴巴",
-          "zhuyin": "ㄗㄨㄟˇ ㄅㄚ"
-        },
-        {
-          "word": "褲子",
-          "zhuyin": "ㄎㄨˋ ㄗ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎直向下"
-        },
-        {
-          "order": 2,
-          "description": "起筆與第一筆相接，橫向右、折豎下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄏ",
-      "type": "聲母",
-      "teachingReading": "ㄏㄜ",
-      "ttsSubstitute": "喝",
-      "examples": [
-        {
-          "word": "喝水",
-          "zhuyin": "ㄏㄜ ㄕㄨㄟˇ"
-        },
-        {
-          "word": "花朵",
-          "zhuyin": "ㄏㄨㄚ ㄉㄨㄛˇ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎下、挑向右上（豎挑，不過第二筆）"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，橫向右、折下向左勾"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "第一筆豎挑不過第二筆"
-    },
-    {
-      "symbol": "ㄐ",
-      "type": "聲母",
-      "teachingReading": "ㄐㄧ",
-      "ttsSubstitute": "機",
-      "examples": [
-        {
-          "word": "小雞",
-          "zhuyin": "ㄒㄧㄠˇ ㄐㄧ"
-        },
-        {
-          "word": "積木",
-          "zhuyin": "ㄐㄧ ㄇㄨˋ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折下向左勾"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，豎直向下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "第一筆與第二筆起筆相接"
-    },
-    {
-      "symbol": "ㄑ",
-      "type": "聲母",
-      "teachingReading": "ㄑㄧ",
-      "ttsSubstitute": "七",
-      "examples": [
-        {
-          "word": "氣球",
-          "zhuyin": "ㄑㄧˋ ㄑㄧㄡˊ"
-        },
-        {
-          "word": "茄子",
-          "zhuyin": "ㄑㄧㄝˊ ㄗ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，撇向左下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右、折下、彎向左勾"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄒ",
-      "type": "聲母",
-      "teachingReading": "ㄒㄧ",
-      "ttsSubstitute": "西",
-      "examples": [
-        {
-          "word": "西瓜",
-          "zhuyin": "ㄒㄧ ㄍㄨㄚ"
-        },
-        {
-          "word": "鞋子",
-          "zhuyin": "ㄒㄧㄝˊ ㄗ˙"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折撇向左下（一筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄓ",
-      "type": "聲母",
-      "teachingReading": "ㄓ",
-      "ttsSubstitute": "知",
-      "examples": [
-        {
-          "word": "蜘蛛",
-          "zhuyin": "ㄓ ㄓㄨ"
-        },
-        {
-          "word": "紙飛機",
-          "zhuyin": "ㄓˇ ㄈㄟ ㄐㄧ"
-        }
-      ],
-      "strokeCount": 4,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，豎下"
-        },
-        {
-          "order": 3,
-          "description": "起筆左中，橫向右"
-        },
-        {
-          "order": 4,
-          "description": "起筆中下，橫向右（手冊4筆，可省作3筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "四畫，可省作三畫"
-    },
-    {
-      "symbol": "ㄔ",
-      "type": "聲母",
-      "teachingReading": "ㄔ",
-      "ttsSubstitute": "吃",
-      "examples": [
-        {
-          "word": "火車",
-          "zhuyin": "ㄏㄨㄛˇ ㄔㄜ"
-        },
-        {
-          "word": "炒飯",
-          "zhuyin": "ㄔㄠˇ ㄈㄢˋ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎下、提向右上"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，橫向右、折豎下"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間，撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄕ",
-      "type": "聲母",
-      "teachingReading": "ㄕ",
-      "ttsSubstitute": "詩",
-      "examples": [
-        {
-          "word": "獅子",
-          "zhuyin": "ㄕ ㄗ˙"
-        },
-        {
-          "word": "書本",
-          "zhuyin": "ㄕㄨ ㄅㄣˇ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，豎直向下"
-        },
-        {
-          "order": 3,
-          "description": "起筆與第二筆相接，橫向右、折豎下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "第三筆與第二筆起筆相接"
-    },
-    {
-      "symbol": "ㄖ",
-      "type": "聲母",
-      "teachingReading": "ㄖ",
-      "ttsSubstitute": "日",
-      "examples": [
-        {
-          "word": "日曆",
-          "zhuyin": "ㄖˋ ㄌㄧˋ"
-        },
-        {
-          "word": "熱狗",
-          "zhuyin": "ㄖㄜˋ ㄍㄡˇ"
-        }
-      ],
-      "strokeCount": 4,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎下、折橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中間，點"
-        },
-        {
-          "order": 3,
-          "description": "起筆左下，橫向右"
-        },
-        {
-          "order": 4,
-          "description": "起筆右上，豎下（手冊4筆，可省作3筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "四畫，中為一點，可省作三畫"
-    },
-    {
-      "symbol": "ㄗ",
-      "type": "聲母",
-      "teachingReading": "ㄗ",
-      "ttsSubstitute": "資",
-      "examples": [
-        {
-          "word": "紫色",
-          "zhuyin": "ㄗˇ ㄙㄜˋ"
-        },
-        {
-          "word": "粽子",
-          "zhuyin": "ㄗㄨㄥˋ ㄗ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折豎下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左下，橫向右"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄘ",
-      "type": "聲母",
-      "teachingReading": "ㄘ",
-      "ttsSubstitute": "次",
-      "examples": [
-        {
-          "word": "草莓",
-          "zhuyin": "ㄘㄠˇ ㄇㄟˊ"
-        },
-        {
-          "word": "刺蝟",
-          "zhuyin": "ㄘˋ ㄨㄟˋ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折豎下"
-        },
-        {
-          "order": 2,
-          "description": "起筆中間，撇向左下，不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不鉤"
-    },
-    {
-      "symbol": "ㄙ",
-      "type": "聲母",
-      "teachingReading": "ㄙ",
-      "ttsSubstitute": "思",
-      "examples": [
-        {
-          "word": "雨傘",
-          "zhuyin": "ㄩˇ ㄙㄢˇ"
-        },
-        {
-          "word": "三明治",
-          "zhuyin": "ㄙㄢ ㄇㄧㄥˊ ㄓˋ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，撇下、折橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中間，撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄚ",
-      "type": "韻母",
-      "teachingReading": "ㄚ",
-      "ttsSubstitute": "啊",
-      "examples": [
-        {
-          "word": "鴨子",
-          "zhuyin": "ㄧㄚ ㄗ˙"
-        },
-        {
-          "word": "牙齒",
-          "zhuyin": "ㄧㄚˊ ㄔˇ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，豎直向下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右、折豎下"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間，撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄛ",
-      "type": "韻母",
-      "teachingReading": "ㄛ",
-      "ttsSubstitute": "喔",
-      "examples": [
-        {
-          "word": "波浪",
-          "zhuyin": "ㄅㄛ ㄌㄤˋ"
-        },
-        {
-          "word": "菠菜",
-          "zhuyin": "ㄅㄛ ㄘㄞˋ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎下、提向右上"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，橫向右、折撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄜ",
-      "type": "韻母",
-      "teachingReading": "ㄜ",
-      "ttsSubstitute": "鵝",
-      "examples": [
-        {
-          "word": "白鵝",
-          "zhuyin": "ㄅㄞˊ ㄜˊ"
-        },
-        {
-          "word": "耳朵",
-          "zhuyin": "ㄦˇ ㄉㄨㄛ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折下向左勾"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄝ",
-      "type": "韻母",
-      "teachingReading": "ㄝ",
-      "ttsSubstitute": "耶",
-      "examples": [
-        {
-          "word": "葉子",
-          "zhuyin": "ㄧㄝˋ ㄗ˙"
-        },
-        {
-          "word": "鞋子",
-          "zhuyin": "ㄒㄧㄝˊ ㄗ˙"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折豎下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間，撇向左下，不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不鉤"
-    },
-    {
-      "symbol": "ㄞ",
-      "type": "韻母",
-      "teachingReading": "ㄞ",
-      "ttsSubstitute": "哀",
-      "examples": [
-        {
-          "word": "愛心",
-          "zhuyin": "ㄞˋ ㄒㄧㄣ"
-        },
-        {
-          "word": "白雲",
-          "zhuyin": "ㄅㄞˊ ㄩㄣˊ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，撇向左下"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，豎下、提向右上"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間，撇向左下，右下不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "右下不鉤"
-    },
-    {
-      "symbol": "ㄟ",
-      "type": "韻母",
-      "teachingReading": "ㄟ",
-      "ttsSubstitute": "欸",
-      "examples": [
-        {
-          "word": "杯子",
-          "zhuyin": "ㄅㄟ ㄗ˙"
-        },
-        {
-          "word": "飛機",
-          "zhuyin": "ㄈㄟ ㄐㄧ"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折撇向左下（一筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄠ",
-      "type": "韻母",
-      "teachingReading": "ㄠ",
-      "ttsSubstitute": "熬",
-      "examples": [
-        {
-          "word": "小貓",
-          "zhuyin": "ㄒㄧㄠˇ ㄇㄠ"
-        },
-        {
-          "word": "蛋糕",
-          "zhuyin": "ㄉㄢˋ ㄍㄠ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，撇向左下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右、折下向左勾"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間，撇向左下"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄡ",
-      "type": "韻母",
-      "teachingReading": "ㄡ",
-      "ttsSubstitute": "歐",
-      "examples": [
-        {
-          "word": "小狗",
-          "zhuyin": "ㄒㄧㄠˇ ㄍㄡˇ"
-        },
-        {
-          "word": "猴子",
-          "zhuyin": "ㄏㄡˊ ㄗ˙"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，撇向左下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右、折下、彎向左勾，不捺、左上不封口"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不捺，左上不封口"
-    },
-    {
-      "symbol": "ㄢ",
-      "type": "韻母",
-      "teachingReading": "ㄢ",
-      "ttsSubstitute": "安",
-      "examples": [
-        {
-          "word": "蛋糕",
-          "zhuyin": "ㄉㄢˋ ㄍㄠ"
-        },
-        {
-          "word": "傘",
-          "zhuyin": "ㄙㄢˇ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，點（撇點）向左下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右、折下、彎向左勾，不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不鉤"
-    },
-    {
-      "symbol": "ㄣ",
-      "type": "韻母",
-      "teachingReading": "ㄣ",
-      "ttsSubstitute": "恩",
-      "examples": [
-        {
-          "word": "大門",
-          "zhuyin": "ㄉㄚˋ ㄇㄣˊ"
-        },
-        {
-          "word": "鉛筆",
-          "zhuyin": "ㄑㄧㄢ ㄅㄧˇ"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折下、彎向左勾（一筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄤ",
-      "type": "韻母",
-      "teachingReading": "ㄤ",
-      "ttsSubstitute": "昂",
-      "examples": [
-        {
-          "word": "糖果",
-          "zhuyin": "ㄊㄤˊ ㄍㄨㄛˇ"
-        },
-        {
-          "word": "大象",
-          "zhuyin": "ㄉㄚˋ ㄒㄧㄤˋ"
-        }
-      ],
-      "strokeCount": 3,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆中上，點向左下"
-        },
-        {
-          "order": 2,
-          "description": "起筆左中，橫向右、折豎下"
-        },
-        {
-          "order": 3,
-          "description": "起筆中間，撇向左下，不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不鉤"
-    },
-    {
-      "symbol": "ㄥ",
-      "type": "韻母",
-      "teachingReading": "ㄥ",
-      "ttsSubstitute": "鞥",
-      "examples": [
-        {
-          "word": "電燈",
-          "zhuyin": "ㄉㄧㄢˋ ㄉㄥ"
-        },
-        {
-          "word": "風箏",
-          "zhuyin": "ㄈㄥ ㄓㄥ"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右、折下向左勾（一筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄦ",
-      "type": "韻母",
-      "teachingReading": "ㄦ",
-      "ttsSubstitute": "兒",
-      "examples": [
-        {
-          "word": "耳朵",
-          "zhuyin": "ㄦˇ ㄉㄨㄛ˙"
-        },
-        {
-          "word": "兒童",
-          "zhuyin": "ㄦˊ ㄊㄨㄥˊ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，撇向左下，不鉤"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "末筆不鉤"
-    },
-    {
-      "symbol": "ㄧ",
-      "type": "介音",
-      "teachingReading": "ㄧ",
-      "ttsSubstitute": "衣",
-      "examples": [
-        {
-          "word": "衣服",
-          "zhuyin": "ㄧ ㄈㄨˊ"
-        },
-        {
-          "word": "椅子",
-          "zhuyin": "ㄧˇ ㄗ˙"
-        }
-      ],
-      "strokeCount": 1,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左中，橫向右（一筆）"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
-    },
-    {
-      "symbol": "ㄨ",
-      "type": "介音",
-      "teachingReading": "ㄨ",
-      "ttsSubstitute": "烏",
-      "examples": [
-        {
-          "word": "烏龜",
-          "zhuyin": "ㄨ ㄍㄨㄟ"
-        },
-        {
-          "word": "五角星",
-          "zhuyin": "ㄨˇ ㄐㄧㄠˇ ㄒㄧㄥ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，橫向右"
-        },
-        {
-          "order": 2,
-          "description": "起筆中上，撇向左下，不捺"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": "第二筆不捺"
-    },
-    {
-      "symbol": "ㄩ",
-      "type": "介音",
-      "teachingReading": "ㄩ",
-      "ttsSubstitute": "魚",
-      "examples": [
-        {
-          "word": "小魚",
-          "zhuyin": "ㄒㄧㄠˇ ㄩˊ"
-        },
-        {
-          "word": "雨傘",
-          "zhuyin": "ㄩˇ ㄙㄢˇ"
-        }
-      ],
-      "strokeCount": 2,
-      "strokes": [
-        {
-          "order": 1,
-          "description": "起筆左上，豎直向下"
-        },
-        {
-          "order": 2,
-          "description": "起筆與第一筆相接，橫向右、折下向左勾"
-        }
-      ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
-      "handbookNote": ""
+     "word": "杯子",
+     "zhuyin": "ㄅㄟ ㄗ˙"
     }
-  ]
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "一筆（豎橫折鉤）：起筆左上，先短豎向下，折橫向右，再折向下、末端向左勾出；中途不提筆"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄆ",
+   "type": "聲母",
+   "teachingReading": "ㄆㄜ",
+   "ttsSubstitute": "坡",
+   "examples": [
+    {
+     "word": "蘋果",
+     "zhuyin": "ㄆㄧㄥˊ ㄍㄨㄛˇ"
+    },
+    {
+     "word": "葡萄",
+     "zhuyin": "ㄆㄨˊ ㄊㄠˊ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，撇向右下接橫向右（橫筆約在上三分之一處），再折成長撇向左下收筆"
+    },
+    {
+     "order": 2,
+     "description": "起筆中間偏右，長頓點向右下斜落，末筆不捺"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不捺",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄇ",
+   "type": "聲母",
+   "teachingReading": "ㄇㄜ",
+   "ttsSubstitute": "摸",
+   "examples": [
+    {
+     "word": "媽媽",
+     "zhuyin": "ㄇㄚ ㄇㄚ˙"
+    },
+    {
+     "word": "帽子",
+     "zhuyin": "ㄇㄠˋ ㄗ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎直向下"
+    },
+    {
+     "order": 2,
+     "description": "起筆與第一筆起筆相接（左上），橫向右，折豎向下，末筆不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄈ",
+   "type": "聲母",
+   "teachingReading": "ㄈㄜ",
+   "ttsSubstitute": "佛",
+   "examples": [
+    {
+     "word": "飛機",
+     "zhuyin": "ㄈㄟ ㄐㄧ"
+    },
+    {
+     "word": "風箏",
+     "zhuyin": "ㄈㄥ ㄓㄥ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆與第一筆相接，豎下、彎向右上勾出（豎彎鉤）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "第二筆與第一筆起筆相接",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄉ",
+   "type": "聲母",
+   "teachingReading": "ㄉㄜ",
+   "ttsSubstitute": "得",
+   "examples": [
+    {
+     "word": "大象",
+     "zhuyin": "ㄉㄚˋ ㄒㄧㄤˋ"
+    },
+    {
+     "word": "蛋糕",
+     "zhuyin": "ㄉㄢˋ ㄍㄠ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折向下向左勾出（橫折鉤）"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，撇向左下收筆"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄊ",
+   "type": "聲母",
+   "teachingReading": "ㄊㄜ",
+   "ttsSubstitute": "特",
+   "examples": [
+    {
+     "word": "兔子",
+     "zhuyin": "ㄊㄨˋ ㄗ˙"
+    },
+    {
+     "word": "太陽",
+     "zhuyin": "ㄊㄞˋ ㄧㄤˊ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，斜貫向下向左（中筆斜貫而下）"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間偏右，點向右下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "中筆斜貫而下",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄋ",
+   "type": "聲母",
+   "teachingReading": "ㄋㄜ",
+   "ttsSubstitute": "呢",
+   "examples": [
+    {
+     "word": "牛奶",
+     "zhuyin": "ㄋㄧㄡˊ ㄋㄞˇ"
+    },
+    {
+     "word": "鳥",
+     "zhuyin": "ㄋㄧㄠˇ"
+    }
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折撇向左下（一筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄌ",
+   "type": "聲母",
+   "teachingReading": "ㄌㄜ",
+   "ttsSubstitute": "勒",
+   "examples": [
+    {
+     "word": "老師",
+     "zhuyin": "ㄌㄠˇ ㄕ"
+    },
+    {
+     "word": "梨子",
+     "zhuyin": "ㄌㄧˊ ㄗ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折下向左勾（橫折鉤）"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，長撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄍ",
+   "type": "聲母",
+   "teachingReading": "ㄍㄜ",
+   "ttsSubstitute": "哥",
+   "examples": [
+    {
+     "word": "哥哥",
+     "zhuyin": "ㄍㄜ ㄍㄜ˙"
+    },
+    {
+     "word": "狗狗",
+     "zhuyin": "ㄍㄡˇ ㄍㄡ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，豎下、彎向右上勾出"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄎ",
+   "type": "聲母",
+   "teachingReading": "ㄎㄜ",
+   "ttsSubstitute": "科",
+   "examples": [
+    {
+     "word": "嘴巴",
+     "zhuyin": "ㄗㄨㄟˇ ㄅㄚ"
+    },
+    {
+     "word": "褲子",
+     "zhuyin": "ㄎㄨˋ ㄗ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎直向下"
+    },
+    {
+     "order": 2,
+     "description": "起筆與第一筆相接，橫向右、折豎下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄏ",
+   "type": "聲母",
+   "teachingReading": "ㄏㄜ",
+   "ttsSubstitute": "喝",
+   "examples": [
+    {
+     "word": "喝水",
+     "zhuyin": "ㄏㄜ ㄕㄨㄟˇ"
+    },
+    {
+     "word": "花朵",
+     "zhuyin": "ㄏㄨㄚ ㄉㄨㄛˇ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折下向左勾"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，豎直向下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "第一筆與第二筆起筆相接",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄐ",
+   "type": "聲母",
+   "teachingReading": "ㄐㄧ",
+   "ttsSubstitute": "機",
+   "examples": [
+    {
+     "word": "小雞",
+     "zhuyin": "ㄒㄧㄠˇ ㄐㄧ"
+    },
+    {
+     "word": "積木",
+     "zhuyin": "ㄐㄧ ㄇㄨˋ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎下、挑向右上（豎挑，不過第二筆）"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，橫向右、折下向左勾"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "第一筆豎挑不過第二筆",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄑ",
+   "type": "聲母",
+   "teachingReading": "ㄑㄧ",
+   "ttsSubstitute": "七",
+   "examples": [
+    {
+     "word": "氣球",
+     "zhuyin": "ㄑㄧˋ ㄑㄧㄡˊ"
+    },
+    {
+     "word": "茄子",
+     "zhuyin": "ㄑㄧㄝˊ ㄗ˙"
+    }
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "一筆：起筆中上，撇向左下，折橫向右，再折向下、彎向左勾出；中途不提筆"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄒ",
+   "type": "聲母",
+   "teachingReading": "ㄒㄧ",
+   "ttsSubstitute": "西",
+   "examples": [
+    {
+     "word": "西瓜",
+     "zhuyin": "ㄒㄧ ㄍㄨㄚ"
+    },
+    {
+     "word": "鞋子",
+     "zhuyin": "ㄒㄧㄝˊ ㄗ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上（橫筆中段），撇向左下收筆"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄓ",
+   "type": "聲母",
+   "teachingReading": "ㄓ",
+   "ttsSubstitute": "知",
+   "examples": [
+    {
+     "word": "蜘蛛",
+     "zhuyin": "ㄓ ㄓㄨ"
+    },
+    {
+     "word": "紙飛機",
+     "zhuyin": "ㄓˇ ㄈㄟ ㄐㄧ"
+    }
+   ],
+   "strokeCount": 4,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，豎下"
+    },
+    {
+     "order": 3,
+     "description": "起筆左中，橫向右"
+    },
+    {
+     "order": 4,
+     "description": "起筆中下，橫向右（手冊4筆，可省作3筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "四畫，可省作三畫",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄔ",
+   "type": "聲母",
+   "teachingReading": "ㄔ",
+   "ttsSubstitute": "吃",
+   "examples": [
+    {
+     "word": "火車",
+     "zhuyin": "ㄏㄨㄛˇ ㄔㄜ"
+    },
+    {
+     "word": "炒飯",
+     "zhuyin": "ㄔㄠˇ ㄈㄢˋ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎下、提向右上"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，橫向右、折豎下"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間，撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄕ",
+   "type": "聲母",
+   "teachingReading": "ㄕ",
+   "ttsSubstitute": "詩",
+   "examples": [
+    {
+     "word": "獅子",
+     "zhuyin": "ㄕ ㄗ˙"
+    },
+    {
+     "word": "書本",
+     "zhuyin": "ㄕㄨ ㄅㄣˇ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，豎直向下"
+    },
+    {
+     "order": 3,
+     "description": "起筆與第二筆相接，橫向右、折豎下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "第三筆與第二筆起筆相接",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄖ",
+   "type": "聲母",
+   "teachingReading": "ㄖ",
+   "ttsSubstitute": "日",
+   "examples": [
+    {
+     "word": "日曆",
+     "zhuyin": "ㄖˋ ㄌㄧˋ"
+    },
+    {
+     "word": "熱狗",
+     "zhuyin": "ㄖㄜˋ ㄍㄡˇ"
+    }
+   ],
+   "strokeCount": 4,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎下、折橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中間，點"
+    },
+    {
+     "order": 3,
+     "description": "起筆左下，橫向右"
+    },
+    {
+     "order": 4,
+     "description": "起筆右上，豎下（手冊4筆，可省作3筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "四畫，中為一點，可省作三畫",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄗ",
+   "type": "聲母",
+   "teachingReading": "ㄗ",
+   "ttsSubstitute": "資",
+   "examples": [
+    {
+     "word": "紫色",
+     "zhuyin": "ㄗˇ ㄙㄜˋ"
+    },
+    {
+     "word": "粽子",
+     "zhuyin": "ㄗㄨㄥˋ ㄗ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折豎下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左下，橫向右"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄘ",
+   "type": "聲母",
+   "teachingReading": "ㄘ",
+   "ttsSubstitute": "次",
+   "examples": [
+    {
+     "word": "草莓",
+     "zhuyin": "ㄘㄠˇ ㄇㄟˊ"
+    },
+    {
+     "word": "刺蝟",
+     "zhuyin": "ㄘˋ ㄨㄟˋ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折豎下"
+    },
+    {
+     "order": 2,
+     "description": "起筆中間，撇向左下，不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄙ",
+   "type": "聲母",
+   "teachingReading": "ㄙ",
+   "ttsSubstitute": "思",
+   "examples": [
+    {
+     "word": "雨傘",
+     "zhuyin": "ㄩˇ ㄙㄢˇ"
+    },
+    {
+     "word": "三明治",
+     "zhuyin": "ㄙㄢ ㄇㄧㄥˊ ㄓˋ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，撇下、折橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中間，撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄚ",
+   "type": "韻母",
+   "teachingReading": "ㄚ",
+   "ttsSubstitute": "啊",
+   "examples": [
+    {
+     "word": "鴨子",
+     "zhuyin": "ㄧㄚ ㄗ˙"
+    },
+    {
+     "word": "牙齒",
+     "zhuyin": "ㄧㄚˊ ㄔˇ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，豎直向下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左中，橫向右、折豎下"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間，撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄛ",
+   "type": "韻母",
+   "teachingReading": "ㄛ",
+   "ttsSubstitute": "喔",
+   "examples": [
+    {
+     "word": "波浪",
+     "zhuyin": "ㄅㄛ ㄌㄤˋ"
+    },
+    {
+     "word": "菠菜",
+     "zhuyin": "ㄅㄛ ㄘㄞˋ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎下、提向右上"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，橫向右、折撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄜ",
+   "type": "韻母",
+   "teachingReading": "ㄜ",
+   "ttsSubstitute": "鵝",
+   "examples": [
+    {
+     "word": "白鵝",
+     "zhuyin": "ㄅㄞˊ ㄜˊ"
+    },
+    {
+     "word": "耳朵",
+     "zhuyin": "ㄦˇ ㄉㄨㄛ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折下向左勾"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄝ",
+   "type": "韻母",
+   "teachingReading": "ㄝ",
+   "ttsSubstitute": "耶",
+   "examples": [
+    {
+     "word": "葉子",
+     "zhuyin": "ㄧㄝˋ ㄗ˙"
+    },
+    {
+     "word": "鞋子",
+     "zhuyin": "ㄒㄧㄝˊ ㄗ˙"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折豎下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左中，橫向右"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間，撇向左下，不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄞ",
+   "type": "韻母",
+   "teachingReading": "ㄞ",
+   "ttsSubstitute": "哀",
+   "examples": [
+    {
+     "word": "愛心",
+     "zhuyin": "ㄞˋ ㄒㄧㄣ"
+    },
+    {
+     "word": "白雲",
+     "zhuyin": "ㄅㄞˊ ㄩㄣˊ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，撇向左下"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，豎下、提向右上"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間，撇向左下，右下不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "右下不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄟ",
+   "type": "韻母",
+   "teachingReading": "ㄟ",
+   "ttsSubstitute": "欸",
+   "examples": [
+    {
+     "word": "杯子",
+     "zhuyin": "ㄅㄟ ㄗ˙"
+    },
+    {
+     "word": "飛機",
+     "zhuyin": "ㄈㄟ ㄐㄧ"
+    }
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折撇向左下（一筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄠ",
+   "type": "韻母",
+   "teachingReading": "ㄠ",
+   "ttsSubstitute": "熬",
+   "examples": [
+    {
+     "word": "小貓",
+     "zhuyin": "ㄒㄧㄠˇ ㄇㄠ"
+    },
+    {
+     "word": "蛋糕",
+     "zhuyin": "ㄉㄢˋ ㄍㄠ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，撇向左下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左中，橫向右、折下向左勾"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間，撇向左下"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄡ",
+   "type": "韻母",
+   "teachingReading": "ㄡ",
+   "ttsSubstitute": "歐",
+   "examples": [
+    {
+     "word": "小狗",
+     "zhuyin": "ㄒㄧㄠˇ ㄍㄡˇ"
+    },
+    {
+     "word": "猴子",
+     "zhuyin": "ㄏㄡˊ ㄗ˙"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，撇向左下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左中，橫向右、折下、彎向左勾，不捺、左上不封口"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不捺，左上不封口",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄢ",
+   "type": "韻母",
+   "teachingReading": "ㄢ",
+   "ttsSubstitute": "安",
+   "examples": [
+    {
+     "word": "蛋糕",
+     "zhuyin": "ㄉㄢˋ ㄍㄠ"
+    },
+    {
+     "word": "傘",
+     "zhuyin": "ㄙㄢˇ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，點（撇點）向左下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左中，橫向右、折下、彎向左勾，不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄣ",
+   "type": "韻母",
+   "teachingReading": "ㄣ",
+   "ttsSubstitute": "恩",
+   "examples": [
+    {
+     "word": "大門",
+     "zhuyin": "ㄉㄚˋ ㄇㄣˊ"
+    },
+    {
+     "word": "鉛筆",
+     "zhuyin": "ㄑㄧㄢ ㄅㄧˇ"
+    }
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折下、彎向左勾（一筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄤ",
+   "type": "韻母",
+   "teachingReading": "ㄤ",
+   "ttsSubstitute": "昂",
+   "examples": [
+    {
+     "word": "糖果",
+     "zhuyin": "ㄊㄤˊ ㄍㄨㄛˇ"
+    },
+    {
+     "word": "大象",
+     "zhuyin": "ㄉㄚˋ ㄒㄧㄤˋ"
+    }
+   ],
+   "strokeCount": 3,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆中上，點向左下"
+    },
+    {
+     "order": 2,
+     "description": "起筆左中，橫向右、折豎下"
+    },
+    {
+     "order": 3,
+     "description": "起筆中間，撇向左下，不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄥ",
+   "type": "韻母",
+   "teachingReading": "ㄥ",
+   "ttsSubstitute": "鞥",
+   "examples": [
+    {
+     "word": "電燈",
+     "zhuyin": "ㄉㄧㄢˋ ㄉㄥ"
+    },
+    {
+     "word": "風箏",
+     "zhuyin": "ㄈㄥ ㄓㄥ"
+    }
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右、折下向左勾（一筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄦ",
+   "type": "韻母",
+   "teachingReading": "ㄦ",
+   "ttsSubstitute": "兒",
+   "examples": [
+    {
+     "word": "耳朵",
+     "zhuyin": "ㄦˇ ㄉㄨㄛ˙"
+    },
+    {
+     "word": "兒童",
+     "zhuyin": "ㄦˊ ㄊㄨㄥˊ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，撇向左下，不鉤"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "末筆不鉤",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄧ",
+   "type": "介音",
+   "teachingReading": "ㄧ",
+   "ttsSubstitute": "衣",
+   "examples": [
+    {
+     "word": "衣服",
+     "zhuyin": "ㄧ ㄈㄨˊ"
+    },
+    {
+     "word": "椅子",
+     "zhuyin": "ㄧˇ ㄗ˙"
+    }
+   ],
+   "strokeCount": 1,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左中，橫向右（一筆）"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄨ",
+   "type": "介音",
+   "teachingReading": "ㄨ",
+   "ttsSubstitute": "烏",
+   "examples": [
+    {
+     "word": "烏龜",
+     "zhuyin": "ㄨ ㄍㄨㄟ"
+    },
+    {
+     "word": "五角星",
+     "zhuyin": "ㄨˇ ㄐㄧㄠˇ ㄒㄧㄥ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，橫向右"
+    },
+    {
+     "order": 2,
+     "description": "起筆中上，撇向左下，不捺"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "第二筆不捺",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  },
+  {
+   "symbol": "ㄩ",
+   "type": "介音",
+   "teachingReading": "ㄩ",
+   "ttsSubstitute": "魚",
+   "examples": [
+    {
+     "word": "小魚",
+     "zhuyin": "ㄒㄧㄠˇ ㄩˊ"
+    },
+    {
+     "word": "雨傘",
+     "zhuyin": "ㄩˇ ㄙㄢˇ"
+    }
+   ],
+   "strokeCount": 2,
+   "strokes": [
+    {
+     "order": 1,
+     "description": "起筆左上，豎直向下"
+    },
+    {
+     "order": 2,
+     "description": "起筆與第一筆相接，橫向右、折下向左勾"
+    }
+   ],
+   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+   "handbookNote": "",
+   "strokeOrderSource": "https://stroke-order.learningweb.moe.edu.tw/phonetic.jsp"
+  }
+ ]
 }
