@@ -141,7 +141,15 @@
 .clay-about .about-link-btn { gap:2px; background:#ffdf9e; box-shadow:inset 0 -4px 0 #d6974b78; padding:6px 10px; }
 .clay-about .about-link-btn img { width:26px; height:26px; vertical-align:middle; }
 .clay-about > img { pointer-events:none; position:absolute; object-fit:contain; }
-.r1-about-rainbow.art-slot { z-index:1; width:clamp(66px,14vw,150px); top:clamp(133px,18dvh,159px); left:50%; transform:translateX(-50%); }
+/* Reserve a real row between the header and plaque so the emblem cannot
+   collide with real translated text, the build stamp or header buttons. */
+.clay-about .r1-about-emblem {
+  width:clamp(64px,8vw,90px); margin:clamp(16px,4dvh,40px) auto 6px;
+}
+.clay-about .r1-about-emblem > img.art-slot {
+  display:block; width:100%; height:auto; pointer-events:none;
+}
+.clay-about .r1-about-emblem + .about-list { margin-top:0; }
 .r1-about-kids.art-slot { width:clamp(128px,26vw,288px); left:0; top:clamp(410px,69dvh,570px); }
 .r1-about-girl.art-slot { width:clamp(100px,22vw,205px); right:0; top:clamp(300px,45dvh,380px); }
 @media (max-width:640px) {
@@ -153,7 +161,6 @@
   .r1-parent-mom.art-slot { right:2%; bottom:0; width:27%; }
   .r1-parent-sprout.art-slot { bottom:0; left:39%; width:23%; }
   .clay-about .about-list { width:min(94%,410px); margin-top:36px; }
-  .r1-about-rainbow.art-slot { top:169px; }
   .r1-about-kids.art-slot,.r1-about-girl.art-slot { position:static!important; display:none!important; }
   .clay-about .r1-about-mobile-cast { display:flex; align-items:flex-end; justify-content:space-around; margin:8px auto 0; }
   .clay-about .r1-about-mobile-cast > img { width:34%; max-height:180px; object-fit:contain; }
@@ -180,7 +187,6 @@
 #root .quiz-screen .r1-quiz-controls .r1-learning-mascot { width:var(--r1-next-size,clamp(65px,10vw,110px)); height:auto; }
 #root .quiz-screen .r1-quiz-controls .chip-btn { margin-inline:auto 0; }
 #root .quiz-screen .r1-quiz-controls .r1-next-label { position:absolute; }
-#root .quiz-finished .r1-result-kids { width:min(48vw,350px); max-height:24dvh; object-fit:contain; }
 #root .course-award { position:relative; isolation:isolate; width:min(88vw,710px); }
 #root .course-award .r1-complete-kids { position:absolute; left:0; bottom:0; z-index:-1; width:100%; max-height:38dvh; object-fit:contain; }
 #root .course-award .course-trophy { width:min(34vw,260px); }
@@ -216,11 +222,8 @@
 @media (max-width:640px) {
   #root .clay-stroke .r1-learning-footer { justify-content:flex-end; }
   .clay-about .about-list { margin-top:clamp(75px,14dvh,115px); }
-  .r1-about-rainbow.art-slot { top:clamp(187px,29dvh,252px); width:clamp(84px,25vw,112px); }
+  .clay-about .r1-about-emblem { width:clamp(62px,19vw,88px); }
   .clay-about .r1-about-mobile-cast { margin-top:0; }
-}
-@media (min-width:641px) {
-  .r1-about-rainbow.art-slot { top:clamp(148px,21dvh,190px); }
 }
 #root .clay-stroke .stroke-hint .stroke-mascot { bottom:13%; }
 @media (min-width:900px) {
@@ -241,17 +244,25 @@
   .clay-about .r1-about-mobile-cast > img:first-child { width:49%; }
   .clay-about .r1-about-mobile-cast > img:last-child { width:33%; }
 }
-/* Result characters flank the existing podium without pushing replay below the screen. */
+/* Anchor the characters to the podium, never to the bottom of the button stack. */
+#root .quiz-finished .quiz-result-platform { position:relative; }
 #root .quiz-finished .r1-result-kids {
-  position:absolute; left:0; bottom:17%; width:min(36vw,310px);
-  max-height:22dvh; object-position:left bottom; pointer-events:none;
+  position:absolute; left:0; top:0; width:min(22vw,102px);
+  height:auto; max-height:100%; object-fit:contain; pointer-events:none;
+}
+@media (min-width:761px) {
+  #root .quiz-finished .r1-result-kids {
+    left:auto; right:calc(100% + 6px); top:20%; width:min(17vw,190px); max-height:80%;
+  }
 }
 #root .quiz-finished .quiz-result-mascot .mascot-reaction { width:clamp(66px,12dvh,110px); height:auto; }
-@media (max-width:640px) {
-  #root .quiz-finished .r1-result-kids { left:-2%; width:min(29vw,127px); bottom:20%; }
-}
 @media (max-height:690px) and (max-width:500px) {
   /* Four or more slots can wrap on short phones. Give those live controls
      the space rather than scaling down their hit targets. */
   #root .clay-sentence.flow-screen .practice-lesson-art { height:clamp(50px,9dvh,63px); }
+}
+
+/* At 360px the result buttons own the full lower row. */
+@media (max-width:380px) {
+  #root .quiz-finished .r1-result-kids { display:none; }
 }
