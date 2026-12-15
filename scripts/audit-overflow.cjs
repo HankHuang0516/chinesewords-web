@@ -2,7 +2,7 @@
 // 用法：node cw-audit.cjs <網址，結尾要有 /> <輸出資料夾> [--quick]
 //   每個畫面、每一題小測驗（作答中／答對後／做完）在 360、390、412 寬的手機和 1024×768 平板各看一次：
 //   1. 任何看得到的圖、字、按鈕超出螢幕左右邊   2. 被外層容器裁掉（overflow hidden 也算）
-//   3. 整頁可以左右捲   4. 頁面不能捲、按鈕卻在螢幕下方   5. 圖沒載到（佔位框）
+//   3. 整頁可以左右捲   4. 頁面不能捲、按鈕卻在螢幕下方   5. 圖沒載到（佔位框）   6. 要拖的字卡或空格有一部分在螢幕外
 //   有問題的畫面會存截圖；結束碼 1＝有問題。--quick 只跑前兩課（部署前的快檢）。
 const path = require('path'), fs = require('fs'), os = require('os');
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(path.dirname(fs.realpathSync(path.join(os.homedir(), '.local/share/aihankapps-report-runner/pw/package.json'))), 'node_modules/playwright')); }
@@ -16,9 +16,14 @@ function auditInPage() {
   const vw = innerWidth, vh = innerHeight, out = [];
   const sig = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '') +
     (el.dataset && el.dataset.testid ? `[${el.dataset.testid}]` : '') + (el.dataset && el.dataset.artId ? `<${el.dataset.artId}>` : '');
-  const skip = (el) => el.closest('.screen-bg, .quiz-demo, .star-burst, [data-audit-ignore]');
+  const skip = (el) => el.closest('.screen-bg, .quiz-demo, .star-burst, [data-audit-ignore], [class*="visually-hidden"], .sr-only');
   const pageScrollY = document.scrollingElement.scrollHeight > vh + 2;
   if (document.documentElement.scrollWidth > vw + 1) out.push({ kind: '整頁可左右捲', what: 'html', over: document.documentElement.scrollWidth - vw });
+  // 要拖的字卡和空格一定要整個在螢幕裡（要捲才看得到就拖不了）
+  for (const t of document.querySelectorAll('[data-testid="tile"], [data-testid="slot"]')) {
+    const r = t.getBoundingClientRect(); if (r.width < 2) continue;
+    if (r.bottom > vh + 2 || r.top < -2) out.push({ kind: '字卡或空格在螢幕外', what: sig(t) + (t.dataset.char ? `「${t.dataset.char}」` : ''), over: Math.round(Math.max(r.bottom - vh, -r.top)) });
+  }
   const els = [...document.querySelectorAll('img, svg, button, a, [data-testid], p, h1, h2, h3, span, ruby, rt, label, input')];
   for (const el of els) {
     if (skip(el)) continue;
@@ -102,15 +107,18 @@ function auditInPage() {
           const it = L.quizzes[qi].items[ii];
           await check(`${id} 測驗${qi + 1} 第${ii + 1}題 作答中`);
           let ok = await drag(it.answer);
-          const nextBtn = page.locator('[data-testid="btn-next"]');
+          const nextBtn = page.locator('[data-testid="btn-next"]:not([disabled])');
           if (ok) await nextBtn.waitFor({ timeout: 1500 }).catch(() => { });
-          if (ok && !(await nextBtn.count())) { await page.waitForTimeout(1500); ok = await drag(it.answer); await nextBtn.waitFor({ timeout: 1500 }).catch(() => { }); }
+          if (ok && !(await nextBtn.count())) {
+            findings.push({ vp: vn, screen: `${id} 測驗${qi + 1} 第${ii + 1}題`, kind: '拖一次沒成功', what: `把「${it.answer}」拖進空格第一次沒算答對`, over: 0 });
+            await page.waitForTimeout(1500); ok = await drag(it.answer); await nextBtn.waitFor({ timeout: 1500 }).catch(() => { }); ok = ok && !!(await nextBtn.count());
+          }
           if (!ok) {
             const have = await page.evaluate(() => ({ tiles: [...document.querySelectorAll('[data-testid="tile"]')].map((t) => t.dataset.char), prog: document.querySelector('[data-testid="quiz-progress"]')?.textContent, next: !!document.querySelector('[data-testid="btn-next"]'), fin: !!document.querySelector('[data-testid="quiz-finished"]') }));
             const shot = `${vn}-stuck-${id}-q${qi}-${ii}.png`; await page.screenshot({ path: path.join(OUT, shot) });
             findings.push({ vp: vn, screen: `${id} 測驗${qi + 1} 第${ii + 1}題`, kind: '走不下去', what: `要拖「${it.answer}」，畫面上是 ${JSON.stringify(have)}`, over: 0, shot }); break; }
           await check(`${id} 測驗${qi + 1} 第${ii + 1}題 答對後`);
-          const nx = page.locator('[data-testid="btn-next"]'); if (await nx.count()) await nx.click(); await page.waitForTimeout(150);
+          if (await nextBtn.count()) await nextBtn.click({ timeout: 3000 }).catch(() => { }); await page.waitForTimeout(150);
         }
         await check(`${id} 測驗${qi + 1} 做完`);
       }
@@ -124,5 +132,5 @@ function auditInPage() {
   const top = {}; for (const f of findings) { const k = f.kind + ' | ' + f.what; (top[k] = top[k] || { n: 0, vps: new Set(), ex: f.screen, over: 0 }); top[k].n++; top[k].vps.add(f.vp); top[k].over = Math.max(top[k].over, f.over); }
   for (const [k, v] of Object.entries(top).sort((a, b) => b[1].n - a[1].n).slice(0, 40)) console.log(`${v.n}× [${[...v.vps].join(',')}] 最多超出 ${v.over}px｜${k}｜例：${v.ex}`);
   if (consoleErrs.size) console.log('console 錯誤', [...consoleErrs].slice(0, 6));
-  process.exit(findings.some((f) => f.kind !== '圖沒載到') ? 1 : 0);
+  process.exit(findings.some((f) => f.kind !== '圖沒載到' && f.kind !== '拖一次沒成功') ? 1 : 0);
 })().catch((e) => { console.error('ERR', e); process.exit(3); });
