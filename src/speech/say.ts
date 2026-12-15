@@ -113,8 +113,13 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
 const decodedRecordings = new Map<string, Promise<string>>();
 
 /** .mp3.b64 是單行 base64 文字檔（connector 推不了二進位）；解碼成 blob URL 播放並快取。 */
+export function isEncodedRecording(url: string): boolean {
+  // 語音索引的網址會帶 ?v=版本，只看路徑結尾會漏判，整段 base64 文字被當成音檔播放而失敗。
+  return /\.mp3\.b64(?:[?#]|$)/.test(url);
+}
+
 function resolveRecordingUrl(url: string): Promise<string> {
-  if (!url.endsWith('.mp3.b64')) return Promise.resolve(url);
+  if (!isEncodedRecording(url)) return Promise.resolve(url);
   let promise = decodedRecordings.get(url);
   if (!promise) {
     promise = fetch(url)
