@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
-import { Ruby, RubyLine } from '../components/Ruby';
+import { RubyLine } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
@@ -13,10 +13,7 @@ import { celebrate, centerOf } from '../fx/celebrate';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
-function writerSize(): number {
-  const v = Math.min(window.innerWidth, window.innerHeight);
-  return Math.max(240, Math.min(360, v - 190));
-}
+const WRITER_PADDING = 12;
 
 function CharStroke({
   data,
@@ -33,36 +30,37 @@ function CharStroke({
   const writerRef = useRef<HanziWriter | null>(null);
   const mistakesRef = useRef(0);
   const lastSayRef = useRef(0);
+  const autoStart = useRef<ReturnType<typeof setTimeout> | undefined>();
   const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>(alreadyWritten ? 'done' : 'animating');
-  const [flash, setFlash] = useState(false);
+  const [mistake, setMistake] = useState<{ stroke: number; revision: number } | null>(null);
+  const mistakeRevision = useRef(0);
+  const [surfaceSize, setSurfaceSize] = useState(0);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
-  const size = useMemo(() => clay ? Math.min(writerSize(), 308) : writerSize(), [clay]);
 
   const startQuiz = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    clearTimeout(autoStart.current);
     mistakesRef.current = 0;
+    setMistake(null);
     setPhase('quiz');
     w.quiz({
-      showHintAfterMisses: 3,
+      // An overlay handles the hint from the first mistake without changing scoring.
+      showHintAfterMisses: false,
       leniency: 1.2,
       onMistake: (strokeData) => {
         mistakesRef.current += 1;
-        const n = strokeData.strokeNum;
-        setFlash(true);
-        setTimeout(() => setFlash(false), 350);
+        setMistake({ stroke: strokeData.strokeNum, revision: ++mistakeRevision.current });
         const now = Date.now();
         if (now - lastSayRef.current > 1600) {
           lastSayRef.current = now;
           sayFeedback('wrong');
         }
-        if (mistakesRef.current >= 3) {
-          // 同一筆錯 3 次：示範那一筆
-          writerRef.current?.highlightStroke(n);
-        }
       },
+      onCorrectStroke: () => setMistake(null),
       onComplete: () => {
+        setMistake(null);
         setPhase('done');
         setBurst(true);
         celebrate('done', centerOf(boxRef.current));
@@ -75,7 +73,9 @@ function CharStroke({
   const playAnimation = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    clearTimeout(autoStart.current);
     w.cancelQuiz();
+    setMistake(null);
     setPhase('animating');
     w.animateCharacter({
       onComplete: () => { if (writerRef.current === w) startQuiz(); },
@@ -83,13 +83,15 @@ function CharStroke({
   }, [startQuiz]);
 
   useEffect(() => {
-    if (!boxRef.current) return;
-    boxRef.current.innerHTML = '';
-    const surfaceSize = boxRef.current.clientWidth || size;
-    const writer = HanziWriter.create(boxRef.current, data.char, {
-      width: surfaceSize,
-      height: surfaceSize,
-      padding: 12,
+    const host = boxRef.current;
+    if (!host) return;
+    host.replaceChildren();
+    const edge = host.clientWidth;
+    setSurfaceSize(edge);
+    const writer = HanziWriter.create(host, data.char, {
+      width: edge,
+      height: edge,
+      padding: WRITER_PADDING,
       showOutline: true,
       showCharacter: alreadyWritten,
       strokeAnimationSpeed: STROKE_SPEED[currentSettings().strokeSpeed].speed,
@@ -102,9 +104,19 @@ function CharStroke({
       charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
     });
     writerRef.current = writer;
-    const t = alreadyWritten ? undefined : setTimeout(() => playAnimation(), 250);
+    let measured = edge;
+    const observer = new ResizeObserver(() => {
+      const next = host.clientWidth;
+      if (next < 1 || next === measured || writerRef.current !== writer) return;
+      measured = next;
+      writer.updateDimensions({ width: next, height: next, padding: WRITER_PADDING });
+      setSurfaceSize(next);
+    });
+    observer.observe(host);
+    autoStart.current = alreadyWritten ? undefined : setTimeout(() => playAnimation(), 250);
     return () => {
-      clearTimeout(t);
+      observer.disconnect();
+      clearTimeout(autoStart.current);
       writerRef.current = null;
       writer.cancelQuiz();
     };
@@ -115,10 +127,9 @@ function CharStroke({
     <div className="stroke-layout">
       <div className="stroke-main">
         <div
-          className={`writer-box${flash ? ' writer-flash' : ''}`}
+          className="writer-box"
           data-testid="writer-box"
           data-phase={phase}
-          style={{ width: size, height: size }}
         >
           <div className="mizige" aria-hidden>
             <span className="mizige-h" />
@@ -127,41 +138,60 @@ function CharStroke({
             <span className="mizige-d2" />
           </div>
           <div ref={boxRef} className="writer-host" />
+          {phase === 'quiz' && mistake && surfaceSize > 0 && (
+            <div
+              key={mistake.revision}
+              className="stroke-mistake-hint"
+              data-testid="stroke-mistake-hint"
+              data-revision={mistake.revision}
+              aria-hidden="true"
+              onAnimationEnd={() => setMistake(current => current?.revision === mistake.revision ? null : current)}
+            >
+              <svg viewBox={`0 0 ${surfaceSize} ${surfaceSize}`} focusable="false">
+                <path
+                  d={data.hanziWriter.strokes[mistake.stroke]}
+                  transform={HanziWriter.getScalingTransform(surfaceSize, surfaceSize, WRITER_PADDING).transform}
+                />
+              </svg>
+              <div className="stroke-hint-frame" />
+            </div>
+          )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
         <p className="stroke-hint flow-mascot-inline" role="status">
-          <span className="stroke-mascot"><MascotReaction reaction={phase === "done" ? "cheer" : flash ? "comfort" : "idle"} /></span>
+          <span className="stroke-mascot"><MascotReaction reaction={phase === "done" ? "cheer" : mistake ? "comfort" : "idle"} /></span>
           {phase === 'animating' && <>看筆順 <Art id="ui/eye" className="stroke-step-eye" decorative /></>}
           {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
       <aside className="stroke-side">
-        <div className="stroke-example">
-          <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
-          <p className="stroke-meta">
-            部首：{data.radical}　<span className="stroke-count">{data.strokeCount} 畫</span>
+        <div className="stroke-reference">
+          <p className="stroke-meta stroke-meta-inline" data-testid="stroke-meta-inline">
+            <span>注音：{data.zhuyin}</span>
+            <span>部首：{data.radical}</span>
+            <span className="stroke-count">{data.strokeCount} 畫</span>
           </p>
+          {data.otherReadings.length > 0 && (
+            <div className="other-readings">
+              <button
+                type="button"
+                className="chip-btn"
+                onClick={() => setShowOther((s) => !s)}
+                aria-expanded={showOther}
+              >
+                另一個讀音
+              </button>
+              {showOther &&
+                data.otherReadings.map(([z, words]) => (
+                  <p key={z} className="other-reading-line">
+                    {z}：{words.join('、')}
+                  </p>
+                ))}
+            </div>
+          )}
         </div>
-        {data.otherReadings.length > 0 && (
-          <div className="other-readings">
-            <button
-              type="button"
-              className="chip-btn"
-              onClick={() => setShowOther((s) => !s)}
-              aria-expanded={showOther}
-            >
-              另一個讀音
-            </button>
-            {showOther &&
-              data.otherReadings.map(([z, words]) => (
-                <p key={z} className="other-reading-line">
-                  {z}：{words.join('、')}
-                </p>
-              ))}
-          </div>
-        )}
         <div className="stroke-buttons">
           <button type="button" className="big-btn" data-testid="btn-replay" onClick={() => { say(data.say); playAnimation(); }}>
             <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} alt="播放三角形" decorative /> <span>筆順</span>

@@ -368,10 +368,6 @@ button {
   touch-action: none;
 }
 
-.writer-flash {
-  border-color: #e63946;
-  box-shadow: 0 0 0 6px rgba(230, 57, 70, 0.35);
-}
 
 .writer-host {
   position: relative;
@@ -1603,23 +1599,10 @@ html, body, #root, button, .screen {
 .flow-stroke.flow-screen .stroke-layout { padding-block: 4px; }
 .flow-stroke.flow-screen .stroke-buttons .art-slot { width: 56px; height: 56px; }
 .flow-stroke.flow-screen .next-btn .art-slot { width: 108px; }
-@media (max-height: 780px) {
-  .flow-stroke.flow-screen .writer-box {
-    width: min(100%, 265px, 34dvh) !important;
-    height: auto !important;
-    aspect-ratio: 1;
-  }
-}
 @media (max-width: 650px) {
-  .flow-stroke.flow-screen .writer-box {
-    --practice-writer: clamp(168px, 29dvh, 244px);
-    width: var(--practice-writer) !important;
-    height: var(--practice-writer) !important;
-  }
   .flow-stroke.flow-screen .stroke-layout,
   .flow-stroke.flow-screen .stroke-main,
   .flow-stroke.flow-screen .stroke-side { gap: 6px; }
-  .flow-stroke.flow-screen .stroke-example .ruby { font-size: 56px !important; }
   .flow-stroke.flow-screen .stroke-meta { font-size: 16px; }
   .flow-stroke.flow-screen .stroke-buttons {
     display: grid;
@@ -1638,9 +1621,6 @@ html, body, #root, button, .screen {
     white-space: nowrap;
   }
   .flow-stroke.flow-screen .stroke-buttons .art-slot { width: 34px; height: 34px; }
-}
-@media (min-width: 651px) and (max-height: 780px) {
-  .flow-stroke.flow-screen .writer-box { height: min(265px, 34dvh) !important; }
 }
 
 /* Labels children read should stay legible against illustrated backgrounds. */
@@ -1786,38 +1766,98 @@ html, body, #root, button, .screen {
 }
 
 @media (min-width: 380px) and (max-width: 640px) and (min-height: 700px) {
-  .flow-stroke.flow-screen .stroke-layout {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    grid-template-rows: auto auto auto auto;
-    justify-items: center;
-    align-items: center;
-    align-content: center;
-    gap: 8px;
-    max-width: 560px;
-  }
-  .flow-stroke.flow-screen .stroke-main,
-  .flow-stroke.flow-screen .stroke-side { display: contents; }
-  .flow-stroke.flow-screen .writer-box {
-    grid-area: 1 / 1;
-    width: min(100%,224px) !important;
-    height: auto !important;
-    aspect-ratio: 1;
-  }
-  .flow-stroke.flow-screen .stroke-example {
-    grid-area: 1 / 2;
-    width: min(100%,224px);
-    min-height: 0;
-    aspect-ratio: 1;
-    background-image: url('/art/ui/stage-skins/stroke-frame.webp');
-    flex-direction: column;
-    gap: 12px;
-  }
-  .flow-stroke.flow-screen .stroke-example .ruby { transform: none; margin: 0; }
-  .flow-stroke.flow-screen .stroke-hint { grid-area: 2 / 1 / 3 / -1; }
-  .flow-stroke.flow-screen .stroke-buttons { grid-area: 3 / 1 / 4 / -1; width: min(100%,420px); }
-  .flow-stroke.flow-screen .other-readings { grid-area: 4 / 1 / 5 / -1; }
   .flow-word.flow-screen .practice-lesson-art { height: clamp(100px, 18dvh, 160px); }
   .flow-sentence.flow-screen .practice-lesson-art { height: clamp(100px, 18dvh, 152px); }
   .quiz-screen.flow-screen .quiz-pic { --quiz-picture-height: clamp(100px, 16.5dvh, 138px); }
+}
+
+/* The writing board owns the available space; writer-host is measured directly. */
+.flow-stroke.flow-screen {
+  --stroke-edge: min(calc(100vw - 24px), clamp(228px, calc(100dvh - 390px), 332px));
+}
+.flow-stroke.flow-screen .stroke-layout {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+.flow-stroke.flow-screen .stroke-main,
+.flow-stroke.flow-screen .stroke-side { gap: 6px; min-width: 0; }
+.flow-stroke.flow-screen .writer-box {
+  flex: none;
+  width: var(--stroke-edge);
+  height: var(--stroke-edge);
+}
+.writer-host { width: 100%; height: 100%; }
+.flow-stroke.flow-screen .stroke-meta-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 10px;
+  margin: 0;
+  border-radius: 12px;
+  padding: 6px 9px;
+  background: #fff4d9;
+  color: #4d2b14;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.stroke-meta-inline > span { white-space: nowrap; }
+.flow-stroke.flow-screen .other-readings > button { min-height: 56px; min-width: 56px; }
+.flow-stroke.flow-screen .stroke-buttons .big-btn { min-height: 56px; min-width: 56px; }
+@media (min-width: 900px) {
+  .flow-stroke.flow-screen { --stroke-edge: min(48vw, max(300px, calc(100dvh - 326px)), 460px); }
+  .flow-stroke.flow-screen .stroke-layout {
+    display: grid;
+    grid-template-columns: var(--stroke-edge) minmax(0, 1fr);
+    column-gap: clamp(12px, 2.8vw, 28px);
+    padding-inline-start: clamp(80px, 11vw, 120px);
+  }
+}
+.stroke-mistake-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: stroke-mistake-pulse 3s steps(1, end);
+}
+.stroke-mistake-hint > svg,
+.stroke-hint-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stroke-mistake-hint path { fill: #ffb703; }
+.stroke-hint-frame { border: 4px solid #b82935; border-radius: 16px; }
+@keyframes stroke-mistake-pulse {
+  0%, 33.333%, 66.666% { opacity: 1; }
+  20%, 53.333%, 86.666%, 100% { opacity: 0; }
+}
+@keyframes stroke-mistake-steady {
+  0%, 90.909% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stroke-mistake-hint { animation: stroke-mistake-steady 2.2s linear; }
+  .stroke-hint-frame { display: none; }
+}
+
+.flow-stroke.flow-screen .stroke-reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.flow-stroke.flow-screen .other-readings > button {
+  margin: 0;
+  padding-inline: 6px;
+  font-size: 16px;
+}
+.flow-stroke.flow-screen .other-reading-line {
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: #4d2b14;
+  background: #fff4d9;
+  font-size: 16px;
 }

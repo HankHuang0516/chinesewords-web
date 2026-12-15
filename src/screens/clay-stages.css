@@ -72,13 +72,9 @@
   gap:clamp(9px,2.6vw,27px); width:min(100%,790px); margin:0 auto; align-content:center;
 }
 .clay-stroke .stroke-side, .clay-stroke .stroke-main { width:100%; min-width:0; }
-.clay-stroke .stroke-example, .clay-stroke .writer-box {
+.clay-stroke .writer-box {
   background: url('/art/ui/stage-skins/stroke-frame.webp') center/100% 100% no-repeat;
   border:0; border-radius:0; aspect-ratio:1;
-}
-.clay-stroke .stroke-example {
-  width:100%; max-width:360px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px;
 }
 .clay-stroke .stroke-meta { padding:7px; margin:0; color:#4d2b14; }
 .clay-stroke .stroke-hint {
@@ -101,12 +97,7 @@
 @media (max-width:760px) {
   .clay-stroke .stroke-layout { display:flex; flex-wrap:nowrap; flex-direction:column; gap:6px; }
   .clay-stroke .stroke-side { gap:6px; }
-  .clay-stroke .stroke-example {
-    aspect-ratio:auto; width:min(205px,100%); min-height:82px; flex-direction:row; gap:5px;
-    background-image:url('/art/ui/stage-skins/stroke-title.webp');
-  }
-  .clay-stroke .stroke-example .ruby { transform:scale(.62); transform-origin:center; margin:-20px -17px; }
-  .clay-stroke .stroke-meta { font-size:12px; }
+
 }
 @media (max-width:640px) {
   .clay-stroke > .topbar { grid-template-columns:56px minmax(0,1fr) 44px; gap:6px; }
@@ -115,7 +106,6 @@
   .clay-stroke .dot { width:12px; height:12px; }
 }
 
-.clay-stroke .stroke-example { max-width:308px; }
 .clay-stroke .stroke-buttons .art-slot { width:clamp(56px,8vw,86px); height:clamp(56px,8vw,86px); }
 @media (min-width:761px) { .clay-stroke .next-btn .art-slot { width:clamp(118px,20vw,196px); } }
 
