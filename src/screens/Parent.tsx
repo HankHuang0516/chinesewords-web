@@ -1,4 +1,4 @@
-import { isSupporter } from '../support/lesson-access';
+import { isSupporter, totalQuizStars } from '../support/lesson-access';
 import { deserializeProgress, serializeProgress } from '../progress/backup';
 import { useEffect, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
@@ -104,10 +104,19 @@ export function Parent({
         <span className="topbar-spacer" />
       </header>
 
+      <div className="r1-parent-scene">
+      <Art id="ui/stage-skins/parent-character-left" className="r1-parent-dad" decorative />
+      <Art id="ui/stage-skins/parent-character-right" className="r1-parent-mom" decorative />
+      <Art id="ui/stage-skins/map-mascot" className="r1-parent-sprout" decorative />
       <section className="parent-progress-board" aria-label="學習時間與進度備份">
         <h2 className="parent-app-name">國小認字寫字</h2>
+        <p className="r1-parent-stars" aria-label={`測驗共 ${totalQuizStars(progress)} 顆星`}>
+          <Art id="ui/book" decorative />
+          <ArtStars count={Math.min(3, totalQuizStars(progress))} empty={3 - Math.min(3, totalQuizStars(progress))} />
+          <strong>{totalQuizStars(progress)} 顆星</strong>
+        </p>
         <p className="parent-total" data-testid="parent-total-time">
-          總學習時間：<span className="stroke-count">{elapsed}</span>
+          <Art id="ui/pencil" decorative /> 總學習時間：<span className="stroke-count">{elapsed}</span>
         </p>
 
         {isSupporter(progress) && (
@@ -118,8 +127,8 @@ export function Parent({
         )}
 
         <section className="parent-total parent-support-status">
-          <button type="button" className="big-btn" onClick={exportBackup}>匯出進度</button>
-          <label className="big-btn parent-backup-label">匯入進度
+          <button type="button" className="big-btn" onClick={exportBackup}><Art id="ui/book" decorative /> 匯出進度</button>
+          <label className="big-btn parent-backup-label"><Art id="ui/puzzle" decorative /> 匯入進度
             <input type="file" accept=".json,application/json" onChange={(event) => {
               const file = event.currentTarget.files?.[0];
               event.currentTarget.value = '';
@@ -140,6 +149,8 @@ export function Parent({
           {backupStatus && <p role="status">{backupStatus}</p>}
         </section>
       </section>
+
+      </div>
 
       {entries.map(entry => {
         const lesson = lessons[entry.id];
@@ -177,29 +188,19 @@ export function Parent({
             </h2>
             {expanded && (
               <>
-            <table className="parent-table">
-              <thead>
-                <tr>
-                  <th>字</th>
-                  <th>描寫次數</th>
-                  <th>錯幾筆</th>
-                  <th>最後練習</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...entry.chars].map((char) => {
-                  const cp = progress.chars[entry.id]?.[char];
-                  return (
-                    <tr key={char}>
-                      <td className="parent-char">{char}</td>
-                      <td>{cp?.writeCount ?? 0}</td>
-                      <td>{cp?.mistakes ?? 0}</td>
-                      <td>{formatDate(cp?.lastPracticedAt ?? '')}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <ul className="r1-practice-records" aria-label="逐字練習紀錄">
+              {[...entry.chars].map((char) => {
+                const cp = progress.chars[entry.id]?.[char];
+                return <li key={char} className="r1-practice-card">
+                  <strong className="parent-char">{char}</strong>
+                  <dl>
+                    <div><dt>描寫次數</dt><dd>{cp?.writeCount ?? 0}</dd></div>
+                    <div><dt>錯幾筆</dt><dd>{cp?.mistakes ?? 0}</dd></div>
+                    <div><dt>最後練習</dt><dd>{formatDate(cp?.lastPracticedAt ?? '')}</dd></div>
+                  </dl>
+                </li>;
+              })}
+            </ul>
             {mistakes.length > 0 && (
               <div className="parent-mistakes">
                 <h3>測驗錯過的題目</h3>

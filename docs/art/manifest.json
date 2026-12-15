@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 922,
+ "total": 925,
  "counts": {
-  "介面圖示": 75,
+  "介面圖示": 76,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
   "故事圖": 95,
-  "背景圖": 68
+  "背景圖": 70
  },
  "entries": [
   {
@@ -10298,6 +10298,39 @@
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/about-help",
+   "path": "public/art/ui/stage-skins/about-help.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "從關於頁目標圖裁切的粉色黏土問號",
+   "maxBytes": 30720,
+   "screens": [
+    "關於"
+   ]
+  },
+  {
+   "id": "bg/locked-grade-tablet",
+   "path": "public/art/bg/locked-grade-tablet.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "未開放年級全螢幕背景（iPad 橫向 4:3）：使用核准的 B 版年級鎖定純背景",
+   "maxBytes": 256000,
+   "screens": [
+    "未開放年級"
+   ]
+  },
+  {
+   "id": "bg/locked-grade-phone",
+   "path": "public/art/bg/locked-grade-phone.webp",
+   "kind": "背景圖",
+   "lesson": null,
+   "art": "未開放年級全螢幕背景（手機直向 9:19.5）：使用核准的 B 版年級鎖定純背景",
+   "maxBytes": 184320,
+   "screens": [
+    "未開放年級"
    ]
   }
  ]

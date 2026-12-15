@@ -64,11 +64,12 @@ export function Storybook({
         <h1>這一課完成了！</h1>
       </header>
       <div className="course-award">
+        <Art id="ui/stage-skins/map-kids" className="r1-complete-kids" decorative />
         <Art id="ui/stage-skins/course-trophy" className="course-trophy" alt="金色星星獎盃" />
         <MascotReaction reaction="cheer" />
       </div>
       <footer className="course-award-actions">
-        {onNextLesson && <button type="button" className="big-btn big-btn-primary" onClick={onNextLesson}>下一課</button>}
+        {onNextLesson && <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" onClick={onNextLesson}><Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一課</span></button>}
         <button type="button" className="big-btn" onClick={onHome}>回首頁</button>
       </footer>
     </main>

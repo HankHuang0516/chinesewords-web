@@ -106,7 +106,7 @@ export function ArtStars({ count, empty = 0 }: { count: number; empty?: number }
  */
 export type BgScreen =
   | 'home' | 'char-stroke' | 'char-word' | 'char-sentence'
-  | 'load-loading' | 'load-error' | 'load-offline'
+  | 'load-loading' | 'load-error' | 'load-offline' | 'locked-grade'
   | 'quiz-correct' | 'quiz-wrong' | 'quiz-result'
   | 'quiz' | 'story' | 'complete' | 'parent' | 'settings' | 'about'
   | `map-${string}`;

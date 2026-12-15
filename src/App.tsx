@@ -21,6 +21,7 @@ import {
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
+import { ClayLoading, LockedGrade } from './screens/ClayEntry';
 import { LessonMap, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
@@ -37,6 +38,7 @@ import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
   | { name: 'home' }
+  | { name: 'locked-grade'; grade: number }
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'parent' }
@@ -49,6 +51,7 @@ function parseHash(): Route {
   let parts: string[];
   try { parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
   catch { return { name: 'home' }; }
+  if (parts[0] === 'grade' && /^[1-6]$/.test(parts[1] ?? '')) return { name: 'locked-grade', grade: Number(parts[1]) };
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
@@ -71,6 +74,7 @@ function parseHash(): Route {
 
 function routeHash(route: Route): string {
   if (route.name === 'home') return '#/';
+  if (route.name === 'locked-grade') return `#/grade/${route.grade}`;
   if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
   if (route.name === 'map') return `#/lesson/${route.lessonId}`;
   if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
@@ -188,25 +192,24 @@ export default function App() {
       </main>
     );
   } else if (!index) {
-    body = (
-      <main className="screen center-screen">
-        <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> {isOnline ? "載入中…" : "目前沒有網路"}</p>
-        <button
-          type="button"
-          className="big-btn big-btn-primary"
-          data-testid="btn-loading-home"
-          onClick={() => go({ name: 'home' })}
-        >
-          <Art id="ui/stage-skins/back" decorative /> 回首頁
-        </button>
-      </main>
-    );
+    body = <ClayLoading online={isOnline} onBack={() => goBack({ name: 'home' })} />;
+  } else if (route.name === 'locked-grade') {
+    body = <LockedGrade
+      grade={route.grade}
+      index={index}
+      onSelect={(grade) => index.grades.some((g) => g.grade === grade && g.open)
+        ? goBack({ name: 'home' })
+        : go({ name: 'locked-grade', grade }, { replace: true })}
+      onBack={() => goBack({ name: 'home' })}
+      onHome={() => goBack({ name: 'home' })}
+    />;
   } else if (route.name === 'home' || routeLocked) {
     body = (
       <Home
         index={index}
         progress={progress}
         onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
+        onOpenLockedGrade={(grade) => go({ name: 'locked-grade', grade })}
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
@@ -239,19 +242,7 @@ export default function App() {
   } else {
     const lesson = lessons[route.lessonId];
     if (!lesson) {
-      body = (
-        <main className="screen center-screen">
-          <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> {isOnline ? "載入中…" : "目前沒有網路"}</p>
-          <button
-            type="button"
-            className="big-btn big-btn-primary"
-            data-testid="btn-loading-home"
-            onClick={() => go({ name: 'home' })}
-          >
-            <Art id="ui/stage-skins/back" decorative /> 回首頁
-          </button>
-        </main>
-      );
+      body = <ClayLoading online={isOnline} onBack={() => goBack({ name: 'home' })} />;
     } else if (route.name === 'map') {
       body = (
         <LessonMap

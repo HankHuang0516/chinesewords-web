@@ -98,6 +98,9 @@ for (const [id, art, screen] of [
     art,maxBytes:60 * KB,screens:[screen]});
 }
 
+add({id:'ui/stage-skins/about-help',kind:'介面圖示',lesson:null,
+  art:'從關於頁目標圖裁切的粉色黏土問號',maxBytes:30 * KB,screens:['關於']});
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));
@@ -148,6 +151,7 @@ const BG_SCREENS = [
   ['char-word', '生字頁拼詞', '拼圖桌場景，中央留白放字卡與格子'],
   ['char-sentence', '生字頁拼句', '句子小劇場場景，中央留白放句子與字卡'],
   ['quiz', '小測驗', '氣球派對場景，中央留白放題目圖與選項'],
+  ['locked-grade', '未開放年級', '使用核准的 B 版年級鎖定純背景'],
   ['load-loading', '載入中', '使用核准的 B 版載入畫面純背景'],
   ['load-error', '載入失敗', '使用核准的 B 版載入失敗純背景'],
   ['load-offline', '離線', '使用核准的 B 版離線純背景'],
