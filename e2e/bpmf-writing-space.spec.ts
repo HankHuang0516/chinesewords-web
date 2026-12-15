@@ -46,11 +46,39 @@ for (const viewport of sizes) {
         return { edge: boardBox.width, height: boardBox.height, actual: surface.getBoundingClientRect().width, inside, overlap, smallest: Math.min(...surfaces.slice(1).flatMap(r=>[r.width,r.height])) };
       });
       expect(geo.height).toBeCloseTo(geo.edge);
-      expect(geo.edge).toBeGreaterThanOrEqual(viewport.width === 1024 ? 420 : 312);
+      const writingEdges: Record<number, number> = { 1024: 448, 390: 362, 412: 370, 360: 332 };
+      expect(geo.edge).toBeCloseTo(writingEdges[viewport.width], 0);
       expect(geo.edge - geo.actual).toBeLessThanOrEqual(10);
       expect(geo.inside).toBe(true);
       expect(geo.overlap).toBe(false);
       expect(geo.smallest).toBeGreaterThanOrEqual(56);
+      for (const id of ['btn-replay', 'btn-rewrite', 'btn-say', 'btn-next']) {
+        const button = page.getByTestId(id);
+        const pill = await button.locator(':scope > span:not(.art-slot)').boundingBox();
+        expect(pill?.height, `${id} visible label height`).toBeGreaterThanOrEqual(48);
+        const art = button.locator('img.art-slot');
+        await expect.poll(() => art.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+        const visibleArt = await art.evaluate((img: HTMLImageElement) => {
+          const canvas = document.createElement('canvas');
+          const { naturalWidth: width, naturalHeight: height } = img;
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d')!;
+          ctx.drawImage(img, 0, 0);
+          const { data } = ctx.getImageData(0, 0, width, height);
+          let l = width, t = height, r = -1, b = -1;
+          for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+            if (data[(y * width + x) * 4 + 3] < 128) continue;
+            l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x); b = Math.max(b, y);
+          }
+          const box = img.getBoundingClientRect();
+          const scaleX = box.width / width;
+          const scaleY = box.height / height;
+          const scale = getComputedStyle(img).objectFit === 'contain' ? Math.min(scaleX, scaleY) : null;
+          return Math.min((r - l + 1) * (scale ?? scaleX), (b - t + 1) * (scale ?? scaleY));
+        });
+        expect(visibleArt, `${id} visible artwork short dimension`).toBeGreaterThanOrEqual(44);
+      }
     });
   }
 }

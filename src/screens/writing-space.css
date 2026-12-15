@@ -44,15 +44,14 @@
   .flow-stroke .topbar { min-height: 56px; margin-bottom: 0; }
   .flow-stroke .writing-space .stroke-buttons .big-btn {
     flex-direction: row;
-    padding: 6px;
+    gap: 4px;
+    padding: 4px 0;
   }
   .flow-stroke .writing-space .stroke-buttons .art-slot:not(.art-slot-placeholder) {
-    width: 28px; height: 28px;
+    width: 48px; height: 48px;
+    object-fit: contain;
   }
-  .flow-stroke .writing-space .stroke-buttons .big-btn > span { padding: 6px; font-size: 16px; }
   .flow-stroke .flow-footer { margin: 0; padding-block: 4px; }
-  .flow-stroke.clay-stroke .next-btn { flex-direction: row; }
-  .flow-stroke.clay-stroke .next-btn .art-slot { width: 72px; height: 56px; }
 }
 @media (min-width: 761px) {
   .flow-stroke .writing-space {
@@ -89,7 +88,31 @@
   .stroke-hint-frame { display: none; }
 }
 
+/* The labels themselves are full-height pills, not just the invisible hit areas. */
+.flow-stroke.clay-stroke .writing-space .stroke-buttons .big-btn > span:not(.art-slot),
+.flow-stroke.clay-stroke .flow-footer .next-btn > span:not(.art-slot) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: clamp(16px, 2.1vw, 20px);
+  white-space: nowrap;
+}
+.flow-stroke.clay-stroke .flow-footer .next-btn {
+  flex-direction: row;
+  min-height: 56px;
+  gap: 4px;
+}
+.flow-stroke.clay-stroke .flow-footer .next-btn .art-slot {
+  width: 98px;
+  height: 48px;
+  object-fit: contain;
+}
+
 @media (min-width: 761px) {
-  .flow-stroke.clay-stroke .next-btn .art-slot { width: 152px; height: 72px; object-fit: contain; }
+  .flow-stroke.clay-stroke .flow-footer .next-btn .art-slot { width: 152px; height: 72px; }
 }
 
