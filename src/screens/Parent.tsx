@@ -3,6 +3,7 @@ import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
+import './clay-parent.css';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -42,12 +43,12 @@ export function Parent({
   const minutes = Math.floor(progress.totalSeconds / 60);
 
   return (
-    <main className="screen parent-screen">
+    <main className="screen parent-screen clay-parent">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id="ui/stage-skins/back" decorative />
         </button>
-        <h1 className="map-title"><Art id="ui/family" alt="一家人" decorative /> 家長頁</h1>
+        <h1 className="map-title"><Art id="ui/stage-skins/parent-title" decorative /><span>家長頁</span></h1>
         <span className="topbar-spacer" />
       </header>
 
@@ -76,11 +77,12 @@ export function Parent({
                 className="parent-lesson-toggle"
                 data-testid="parent-lesson-toggle"
                 aria-expanded={expanded}
+                aria-label={expanded ? '收合課程紀錄' : '展開課程紀錄'}
                 onClick={() =>
                   setExpandedOverride((prev) => ({ ...prev, [lesson.id]: !expanded }))
                 }
               >
-                {expanded ? '▾' : '▸'}
+                <Art id="ui/arrow-right" decorative className={expanded ? "clay-parent-expanded" : undefined} />
               </button>
               {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
               <span className="parent-lesson-meta">
