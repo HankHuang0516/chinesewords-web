@@ -17,9 +17,11 @@ function writerSize(): number {
 function CharStroke({
   data,
   onWritingDone,
+  clay,
 }: {
   data: CharData;
   onWritingDone: (mistakes: number) => void;
+  clay: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
@@ -30,7 +32,7 @@ function CharStroke({
   const [flash, setFlash] = useState(false);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
-  const size = useMemo(writerSize, []);
+  const size = useMemo(() => clay ? Math.min(writerSize(), 308) : writerSize(), [clay]);
 
   const startQuiz = useCallback(() => {
     const w = writerRef.current;
@@ -125,16 +127,18 @@ function CharStroke({
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
         <p className="stroke-hint" role="status">
-          {phase === 'animating' && <>看筆順 <Art id="ui/eye" alt="眼睛" decorative /></>}
+          {phase === 'animating' && <>看筆順 {!clay && <Art id="ui/eye" alt="眼睛" decorative />}</>}
           {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
       <aside className="stroke-side">
-        <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
-        <p className="stroke-meta">
-          部首：{data.radical}　{data.strokeCount} 畫
-        </p>
+        <div className="stroke-example">
+          <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
+          <p className="stroke-meta">
+            部首：{data.radical}　{data.strokeCount} 畫
+          </p>
+        </div>
         {data.otherReadings.length > 0 && (
           <div className="other-readings">
             <button
@@ -155,7 +159,7 @@ function CharStroke({
         )}
         <div className="stroke-buttons">
           <button type="button" className="big-btn" data-testid="btn-replay" onClick={playAnimation}>
-            <Art id="ui/play" alt="播放三角形" decorative /> 筆順
+            <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} alt="播放三角形" decorative /> <span>筆順</span>
           </button>
           <button
             type="button"
@@ -167,10 +171,10 @@ function CharStroke({
               startQuiz();
             }}
           >
-            <Art id="ui/pencil" alt="鉛筆" decorative /> 寫字
+            <Art id={clay ? "ui/stage-skins/stroke-write" : "ui/pencil"} alt="鉛筆" decorative /> <span>寫字</span>
           </button>
           <button type="button" className="big-btn" data-testid="btn-say" onClick={() => say(data.say)}>
-            <Art id="ui/speaker" alt="喇叭" decorative /> 念
+            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} alt="喇叭" decorative /> <span>念</span>
           </button>
         </div>
       </aside>
@@ -268,13 +272,14 @@ export function CharFlow({
     }
   }, [step, sentPhase, sentence]);
 
+  const clay = step === 'stroke' && lesson.id === 'k1-01';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
   return (
-    <main className="screen flow-screen">
+    <main className={`screen flow-screen${clay ? ' clay-stroke' : ''}`}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
           「{data.char}」{stepLabel}
@@ -286,7 +291,7 @@ export function CharFlow({
         </span>
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={onWritingDone} />}
+      {step === 'stroke' && <CharStroke data={data} onWritingDone={onWritingDone} clay={clay} />}
 
       {step === 'word' && word && (
         <section className="build-section">
@@ -365,7 +370,7 @@ export function CharFlow({
           data-testid="btn-next"
           onClick={next}
         >
-          下一步 <Art id="ui/arrow-right" alt="右箭頭" decorative />
+          <span>下一步</span> <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/arrow-right"} alt="右箭頭" decorative />
         </button>
       </footer>
     </main>

@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 889,
+ "total": 902,
  "counts": {
-  "介面圖示": 42,
+  "介面圖示": 55,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
@@ -478,6 +478,150 @@
    "maxBytes": 30720,
    "screens": [
     "首頁"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/back",
+   "path": "public/art/ui/stage-skins/back.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "橘色黏土返回鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖",
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-done",
+   "path": "public/art/ui/stage-skins/map-done.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "金黃完成站和綠色勾勾",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-current",
+   "path": "public/art/ui/stage-skins/map-current.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "藍色目前站",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-locked",
+   "path": "public/art/ui/stage-skins/map-locked.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "灰色鎖住站",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-kids",
+   "path": "public/art/ui/stage-skins/map-kids.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拍拍手的兩位小朋友",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-mascot",
+   "path": "public/art/ui/stage-skins/map-mascot.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "地圖小芽",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-next",
+   "path": "public/art/ui/stage-skins/map-next.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "地圖繼續按鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-title",
+   "path": "public/art/ui/stage-skins/stroke-title.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "生字頁的奶油標題牌",
+   "maxBytes": 30720,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-frame",
+   "path": "public/art/ui/stage-skins/stroke-frame.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "米字格橘色黏土畫架",
+   "maxBytes": 30720,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-replay",
+   "path": "public/art/ui/stage-skins/stroke-replay.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "藍色筆順播放鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-write",
+   "path": "public/art/ui/stage-skins/stroke-write.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "黃色寫字鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-say",
+   "path": "public/art/ui/stage-skins/stroke-say.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "藍色朗讀鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/stroke-next",
+   "path": "public/art/ui/stage-skins/stroke-next.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "橘色下一步黏土鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "生字頁筆順"
    ]
   },
   {

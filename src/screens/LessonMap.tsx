@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+import './clay-stages.css';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
@@ -32,6 +34,31 @@ export function storyUnlocked(lesson: Lesson, progress: Progress): boolean {
   return allChars && allQuizzes;
 }
 
+type Point = readonly [number, number];
+
+// Sample the approved background's clay trail. Length is measured in the
+// target aspect ratio, so a taller phone path does not cluster the nodes.
+const tabletTrail = [[10,42],[17,44],[25,45],[33,48],[43,47],[53,44],[65,44],[75,46],[81,50],[85,54],[85,60],[81,65],[74,69],[65,71],[55,69],[46,66],[38,67],[33,70],[28,76],[20,80]] as const;
+const phoneTrail = [[10,50.6],[18,50.4],[29,51.4],[42,52.6],[56,52.8],[68,51.4],[80,52.4],[89,55],[94,59],[89,62],[78,64.4],[65,65.8],[53,65.9],[40,64.8],[28,64.5],[17,65.1],[10,67],[6,70],[8,73],[17,75.8],[30,77.5],[42,79.6],[55,81.6],[69,82.4],[78,84],[84,87]] as const;
+
+export function distributeTrail(points: readonly Point[], count: number, aspect: number): Point[] {
+  if (count < 1 || !points.length) return [];
+  const lengths = [0];
+  for (let i=1; i<points.length; i++) {
+    lengths.push(lengths[i-1] + Math.hypot((points[i][0]-points[i-1][0])*aspect, points[i][1]-points[i-1][1]));
+  }
+  return Array.from({length:count}, (_, i) => {
+    if (i === 0 || lengths.length < 2) return points[0];
+    const at = lengths[lengths.length-1] * i / (count-1);
+    const seg = lengths.findIndex((length, j) => j > 0 && length >= at);
+    if (seg < 1) return points[points.length-1];
+    const [x,y] = points[seg-1];
+    const [nx,ny] = points[seg];
+    const ratio = lengths[seg] === lengths[seg-1] ? 0 : (at-lengths[seg-1])/(lengths[seg]-lengths[seg-1]);
+    return [x+(nx-x)*ratio,y+(ny-y)*ratio];
+  });
+}
+
 export function LessonMap({
   lesson,
   progress,
@@ -49,6 +76,24 @@ export function LessonMap({
 }) {
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
+  const clay = lesson.id === 'k1-01';
+  const desktopPoints = clay ? distributeTrail(tabletTrail, stations.length, 1024/768) : [];
+  const mobilePoints = clay ? distributeTrail(phoneTrail, stations.length, 390/844) : [];
+  const resume = () => {
+    // Continue invokes the same existing action as the reachable station.
+    const next = stations.find((st) => st.kind === 'char'
+      ? st.char === firstUnlearned
+      : st.kind === 'quiz'
+        ? quizUnlocked(lesson, progress, st.quizIndex) && quizStarsOf(progress, lesson.id, st.quizIndex) === 0
+        : storyUnlocked(lesson, progress));
+    if (next?.kind === 'char') onOpenChar(next.char);
+    if (next?.kind === 'quiz') onOpenQuiz(next.quizIndex);
+    if (next?.kind === 'story') onOpenStory();
+  };
+  const canContinue = Boolean(firstUnlearned)
+    || lesson.quizzes.some((_, i) => quizUnlocked(lesson, progress, i) && !quizStarsOf(progress, lesson.id, i))
+    || storyUnlocked(lesson, progress);
+  const earned = lesson.quizzes.reduce((sum, _, i) => sum + quizStarsOf(progress, lesson.id, i), 0);
   const offsets = [0, 90, 130, 90, 0, -90, -130, -90];
   // 彎彎的小路：SVG 虛線經過每一站中心（站高 96、間距 20、上 padding 18）
   const rowH = 116;
@@ -64,16 +109,25 @@ export function LessonMap({
     .join(' ');
 
   return (
-    <main className="screen map-screen">
+    <main className={`screen map-screen${clay ? ' clay-lesson-map' : ''}`}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
           {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
         </h1>
-        <span className="topbar-spacer" />
+        {clay ? <div className="clay-map-stars" aria-label={`本課已得 ${earned} 顆星`}>
+          <ArtStars count={Math.min(earned, 5)} empty={Math.max(0, 5-earned)} />
+        </div> : <span className="topbar-spacer" />}
       </header>
+      {clay && <>
+        <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />
+        <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />
+        {canContinue && <button className="clay-map-next" type="button" aria-label="繼續這一課" onClick={resume}>
+          <Art id="ui/stage-skins/map-next" decorative />
+        </button>}
+      </>}
       <div className="map-path">
         <svg
           className="map-route"
@@ -87,7 +141,8 @@ export function LessonMap({
         {stations.map((st, i) => {
           const style = {
             '--off': offsets[i % offsets.length],
-          } as React.CSSProperties;
+            ...(clay ? {'--map-x': `${desktopPoints[i][0]}%`, '--map-y': `${desktopPoints[i][1]}%`, '--map-mx': `${mobilePoints[i][0]}%`, '--map-my': `${mobilePoints[i][1]}%`} : {}),
+          } as CSSProperties;
           if (st.kind !== 'char') {
             const isQuiz = st.kind === 'quiz';
             const unlocked = isQuiz
@@ -114,10 +169,10 @@ export function LessonMap({
                   }
                   onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : onOpenStory())}
                 >
-                  <span className="station-icon">{isQuiz ? <Art id="ui/balloon" alt="氣球" decorative /> : <Art id="ui/book" alt="故事書" decorative />}</span>
+                  <span className="station-icon">{clay ? <Art id={`ui/stage-skins/map-${state === 'unlocked' ? 'current' : state}`} decorative /> : isQuiz ? <Art id="ui/balloon" alt="氣球" decorative /> : <Art id="ui/book" alt="故事書" decorative />}</span>
                   <span className="station-label">
                     {st.label}
-                    {!unlocked && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
+                    {!unlocked && !clay && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
                   </span>
                   {isQuiz && stars > 0 && (
                     <span className="station-quiz-stars" aria-hidden>
@@ -145,8 +200,9 @@ export function LessonMap({
                 }
                 onClick={() => onOpenChar(st.char)}
               >
+                {clay && <Art id={`ui/stage-skins/map-${learned ? 'done' : state}`} className="clay-station-art" decorative />}
                 <span className="station-char">{st.char}</span>
-                {learned && (
+                {learned && !clay && (
                   <span className="station-star" aria-hidden>
                     <Art id="ui/star" alt="金色星星" decorative />
                   </span>

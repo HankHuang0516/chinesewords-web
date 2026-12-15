@@ -66,6 +66,19 @@ for (const [name, art] of HOME_SKINS) {
   add({id:`ui/home-skins/${name}`,kind:'介面圖示',lesson:null,art,maxBytes:30 * KB,screens:['首頁']});
 }
 
+// 黏土關卡和生字頁的零件來自核准目標圖，只在已接上美術的課載入。
+const STAGE_SKINS = {
+  back:'橘色黏土返回鈕', 'map-done':'金黃完成站和綠色勾勾', 'map-current':'藍色目前站',
+  'map-locked':'灰色鎖住站', 'map-kids':'拍拍手的兩位小朋友', 'map-mascot':'地圖小芽',
+  'map-next':'地圖繼續按鈕', 'stroke-title':'生字頁的奶油標題牌', 'stroke-frame':'米字格橘色黏土畫架',
+  'stroke-replay':'藍色筆順播放鈕', 'stroke-write':'黃色寫字鈕', 'stroke-say':'藍色朗讀鈕',
+  'stroke-next':'橘色下一步黏土鈕',
+};
+for (const [name, art] of Object.entries(STAGE_SKINS)) {
+  add({id:`ui/stage-skins/${name}`,kind:'介面圖示',lesson:'k1-01',art,maxBytes:30 * KB,
+    screens:name.startsWith('map-') ? ['課程地圖'] : name.startsWith('stroke-') ? ['生字頁筆順'] : ['課程地圖','生字頁筆順']});
+}
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));
