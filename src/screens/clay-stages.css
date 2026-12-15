@@ -51,6 +51,8 @@
   .clay-lesson-map { min-height:max(730px,100dvh); }
   .clay-lesson-map > .topbar > .round-btn { left:3.5%; top:3.7%; width:clamp(56px,18vw,76px); height:clamp(56px,18vw,76px); }
   .clay-lesson-map .map-title { left:19%; top:11.7%; width:62%; height:8.9%; font-size:clamp(16px,5vw,22px); }
+  /* 四個符號的關名比較長（第 2 關〈認識ㄧㄚㄊㄉ〉），縮一點字、不換行，才不會掉到第二行。 */
+  .clay-lesson-map .map-title[data-long] { font-size:clamp(13px,4.2vw,20px); white-space:nowrap; }
   .clay-map-stars { top:25.6%; inset-inline:0; justify-content:center; font-size:36px; }
   .clay-lesson-map .clay-map-kids { top:32.2%; left:12%; width:49%; }
   .clay-lesson-map .clay-map-mascot { bottom:4%; left:0; width:38%; }

@@ -1,6 +1,6 @@
-// 幼稚園ㄅㄆㄇ：產生第 1 關教材（public/content/bpmf-01.json、index.json）。
+// 幼稚園ㄅㄆㄇ：產生第 1～3 關教材（public/content/bpmf-0N.json、index.json）。
 // 筆畫數依教育部注音符號說明（ㄅ 1 畫、ㄆ 2 畫、ㄇ 2 畫且末筆無鉤）。
-// 筆形是自己畫的單線字（照標楷體字形描中線），不取用任何字型檔；座標是 1024 方格、y 向下。
+// 筆形是自己畫的單線字（看著官方字形自己畫中線），不取用任何字型檔或官方筆順檔；座標是 1024 方格、y 向下。
 import { writeFileSync, mkdirSync } from 'node:fs';
 const HW = 46;            // 筆畫半寬
 const SCALE = 1.1, CX = 512, CY0 = 500, CY1 = 512;
@@ -16,6 +16,42 @@ const SYMBOLS = [
   { char: 'ㄇ', key: 'm', read: '摸', word: '媽媽', strokes: [
     [[244,282],[252,400],[262,540],[274,716]],
     [[256,318],[400,288],[560,262],[706,244],[738,262],[742,400],[738,580],[728,768]],
+  ] },
+  // 第 2、3 關：筆畫數、先後、每一筆包含哪幾段，逐個對過教育部《國語注音符號手冊》聲符／韻符說明表的分步圖。
+  { char: 'ㄧ', key: 'i', read: '衣', word: '衣服', strokes: [
+    [[252,505],[432,498],[612,490],[777,485]],
+  ] },
+  { char: 'ㄚ', key: 'a', read: '啊', word: '鴨子', strokes: [
+    [[302,245],[412,325],[507,400]],
+    [[712,230],[612,315],[512,400]],
+    [[512,395],[512,580],[512,775]],
+  ] },
+  { char: 'ㄊ', key: 't', read: '特', word: '兔子', strokes: [
+    [[262,465],[422,450],[592,440],[752,430]],
+    [[522,260],[502,360],[472,460],[432,570],[387,665],[357,720],[442,715],[552,690],[652,670]],
+    [[622,580],[672,655],[712,720]],
+  ] },
+  { char: 'ㄉ', key: 'd', read: '得', word: '大象', strokes: [
+    [[377,230],[342,310],[292,405],[417,395],[567,375],[692,360],[737,390],[727,480],[692,590],[632,700],[567,760],[512,755],[467,705]],
+    [[502,420],[472,510],[412,610],[342,680],[277,725]],
+  ] },
+  { char: 'ㄨ', key: 'u', read: '屋', word: '烏龜', strokes: [
+    [[702,245],[652,360],[572,480],[472,600],[352,700],[222,760]],
+    [[287,305],[417,390],[552,490],[672,620],[777,735]],
+  ] },
+  { char: 'ㄠ', key: 'ao', read: '凹', word: '小貓', strokes: [
+    [[522,230],[452,310],[372,390],[302,455],[382,490],[482,535]],
+    [[667,365],[582,450],[482,550],[382,650],[292,740],[417,720],[542,705],[667,690]],
+    [[642,590],[692,680],[722,760]],
+  ] },
+  { char: 'ㄝ', key: 'eh', read: '耶', word: '葉子', strokes: [
+    [[237,485],[422,470],[612,455],[782,445]],
+    [[627,240],[622,430],[612,630]],
+    [[367,260],[377,430],[382,590],[402,690],[442,740],[567,745],[727,735]],
+  ] },
+  { char: 'ㄌ', key: 'l', read: '勒', word: '老師', strokes: [
+    [[357,240],[327,320],[287,405],[417,395],[582,370],[707,355],[742,390],[732,510],[692,640],[632,730],[572,765],[532,755],[497,715]],
+    [[562,220],[532,360],[482,490],[402,620],[272,745]],
   ] },
 ];
 
@@ -64,23 +100,33 @@ function build(sym) {
   }
   return { strokes, medians };
 }
-const chars = SYMBOLS.map((s) => ({
-  char: s.char, zhuyin: '', radical: '', strokeCount: s.strokes.length, hanziWriter: build(s), strokeCheck: true, strokeNote: null,
-  words: [], sentences: [], say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, word: s.word, audioKey: s.key,
-  otherReadings: [], gloss: [], mainWord: null, moreWords: [], textbookWords: [],
-}));
-const opts = SYMBOLS.map((s) => s.char);
-const order = [0, 2, 1, 2, 0];
-const items = order.map((i, n) => { const s = SYMBOLS[i]; const o = [...opts]; for (let k = 0; k < n; k++) o.push(o.shift());
-  return { sentence: s.read, say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, blank: 0, answer: s.char, options: o, pic: '', art: s.word, ruby: [{ c: s.char, z: null }] }; });
-const lesson = { id: 'bpmf-01', version: '注音', grade: 1, term: '上', lesson: 1, title: '認識ㄅㄆㄇ', theme: 'ㄅ、ㄆ、ㄇ：爸爸、蘋果、媽媽', groups: [opts], chars,
-  quizzes: [{ afterChars: opts, items }], story: { title: '', pages: [] } };
-const index = { versions: [{ id: 'bpmf', name: '注音符號', open: true }], grades: [{ grade: 1, open: true, lessonCount: 1, charCount: 3, terms: [{ term: '上', lessons: [
-  { id: 'bpmf-01', term: '上', lesson: 1, title: '認識ㄅㄆㄇ', chars: 'ㄅㄆㄇ', ready: true, theme: 'ㄅ、ㄆ、ㄇ：爸爸、蘋果、媽媽', file: 'content/bpmf-01.json' },
-  { id: 'bpmf-02', term: '上', lesson: 2, title: '認識ㄈㄉㄊㄋ', chars: 'ㄈㄉㄊㄋ', ready: false },
-  { id: 'bpmf-03', term: '上', lesson: 3, title: '認識ㄌㄍㄎㄏ', chars: 'ㄌㄍㄎㄏ', ready: false },
-] }] }] };
+const LESSONS = [
+  { id: 'bpmf-01', lesson: 1, chars: 'ㄅㄆㄇ' },
+  { id: 'bpmf-02', lesson: 2, chars: 'ㄧㄚㄊㄉ' },
+  { id: 'bpmf-03', lesson: 3, chars: 'ㄨㄠㄝㄌ' },
+];
+const bySym = new Map(SYMBOLS.map((s) => [s.char, s]));
+const QUIZ_ORDER = { 3: [0, 2, 1, 2, 0], 4: [0, 2, 1, 3, 2, 0] };
 mkdirSync('public/content', { recursive: true });
-writeFileSync('public/content/bpmf-01.json', JSON.stringify(lesson));
+const indexLessons = [];
+for (const L of LESSONS) {
+  const syms = [...L.chars].map((c) => bySym.get(c));
+  if (syms.some((s) => !s)) throw new Error(`${L.id} 有符號沒有筆順資料`);
+  const chars = syms.map((s) => ({
+    char: s.char, zhuyin: '', radical: '', strokeCount: s.strokes.length, hanziWriter: build(s), strokeCheck: true, strokeNote: null,
+    words: [], sentences: [], say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, word: s.word, audioKey: s.key,
+    otherReadings: [], gloss: [], mainWord: null, moreWords: [], textbookWords: [],
+  }));
+  const opts = syms.map((s) => s.char);
+  const items = QUIZ_ORDER[syms.length].map((i, n) => { const s = syms[i]; const o = [...opts]; for (let k = 0; k < n; k++) o.push(o.shift());
+    return { sentence: s.read, say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, blank: 0, answer: s.char, options: o, pic: '', art: s.word, ruby: [{ c: s.char, z: null }] }; });
+  const title = `認識${L.chars}`, theme = `${opts.join('、')}：${syms.map((s) => s.word).join('、')}`;
+  const lesson = { id: L.id, version: '注音', grade: 1, term: '上', lesson: L.lesson, title, theme, groups: [opts], chars,
+    quizzes: [{ afterChars: opts, items }], story: { title: '', pages: [] } };
+  writeFileSync(`public/content/${L.id}.json`, JSON.stringify(lesson));
+  indexLessons.push({ id: L.id, term: '上', lesson: L.lesson, title, chars: L.chars, ready: true, theme, file: `content/${L.id}.json` });
+  console.log('ok', L.id, chars.map((c) => `${c.char}:${c.strokeCount}畫`).join(' '));
+}
+const index = { versions: [{ id: 'bpmf', name: '注音符號', open: true }], grades: [{ grade: 1, open: true, lessonCount: LESSONS.length,
+  charCount: LESSONS.reduce((a, L) => a + [...L.chars].length, 0), terms: [{ term: '上', lessons: indexLessons }] }] };
 writeFileSync('public/content/index.json', JSON.stringify(index));
-console.log('ok', chars.map((c) => `${c.char}:${c.strokeCount}畫`).join(' '));

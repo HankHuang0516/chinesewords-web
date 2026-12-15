@@ -122,7 +122,7 @@ export function LessonMap({
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title">
+        <h1 className="map-title" data-long={lesson.title.length > 5 ? 'true' : undefined}>
           {`第 ${lesson.lesson} 關`}〈{lesson.title}〉
         </h1>
         {clay ? <div className="clay-map-stars" aria-label={`本課已得 ${earned} 顆星`}>
