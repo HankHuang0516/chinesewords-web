@@ -7,7 +7,9 @@
   justify-items: center;
   gap: 4px;
 }
-.clay-lesson-map .r3-map-hearts { display: flex; gap: 4px; }
+/* Lives belong to the quiz attempt, not the lesson map (any width): do not
+   suggest that a child has lost a heart before starting. */
+.clay-lesson-map .r3-map-hearts { display: none; }
 .clay-lesson-map .r3-map-hearts .art-slot,
 .clay-lesson-map .r3-map-rewards .art-slot {
   width: clamp(22px, 3.8vw, 46px);
@@ -96,9 +98,4 @@
   }
 }
 
-/* Lives belong to the quiz attempt, not the phone lesson map. Do not
-   suggest that a child has lost a heart before starting. */
-@media (max-width: 640px) {
-  .clay-lesson-map .r3-map-hearts { display: none; }
-  .clay-lesson-map .r3-map-rewards { row-gap: 0; }
-}
+.clay-lesson-map .r3-map-rewards { row-gap: 0; }
