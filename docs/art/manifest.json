@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 902,
+ "total": 919,
  "counts": {
-  "介面圖示": 55,
+  "介面圖示": 72,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
@@ -489,7 +489,9 @@
    "maxBytes": 30720,
    "screens": [
     "課程地圖",
-    "生字頁筆順"
+    "生字頁筆順",
+    "拼詞",
+    "拼句"
    ]
   },
   {
@@ -622,6 +624,196 @@
    "maxBytes": 30720,
    "screens": [
     "生字頁筆順"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/word-art",
+   "path": "public/art/ui/stage-skins/word-art.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼詞畫架與拍拍手場景",
+   "maxBytes": 30720,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/word-tray",
+   "path": "public/art/ui/stage-skins/word-tray.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼詞綠色字卡托盤",
+   "maxBytes": 30720,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/word-slot",
+   "path": "public/art/ui/stage-skins/word-slot.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼詞黃色放置格",
+   "maxBytes": 30720,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/word-tile",
+   "path": "public/art/ui/stage-skins/word-tile.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼詞奶油字卡",
+   "maxBytes": 30720,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/practice-next",
+   "path": "public/art/ui/stage-skins/practice-next.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "練習下一步橘色黏土鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "課程地圖",
+    "生字頁筆順",
+    "拼詞",
+    "拼句"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/sentence-title",
+   "path": "public/art/ui/stage-skins/sentence-title.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼句黃色標題框",
+   "maxBytes": 30720,
+   "screens": [
+    "拼句"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/sentence-back",
+   "path": "public/art/ui/stage-skins/sentence-back.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼句藍色返回鈕",
+   "maxBytes": 30720,
+   "screens": [
+    "拼句"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/sentence-art",
+   "path": "public/art/ui/stage-skins/sentence-art.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "拼句草地上的拍拍手場景",
+   "maxBytes": 30720,
+   "screens": [
+    "拼句"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-panel",
+   "path": "public/art/ui/stage-skins/quiz-panel.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "小測驗黃色牌匾",
+   "maxBytes": 30720,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-tile",
+   "path": "public/art/ui/stage-skins/quiz-tile.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "小測驗橘色字卡",
+   "maxBytes": 30720,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-next",
+   "path": "public/art/ui/stage-skins/quiz-next.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "小測驗藍色下一步",
+   "maxBytes": 30720,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-dot-done",
+   "path": "public/art/ui/stage-skins/quiz-dot-done.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "小測驗黃色進度點",
+   "maxBytes": 30720,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/quiz-dot-todo",
+   "path": "public/art/ui/stage-skins/quiz-dot-todo.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "小測驗奶油色進度點",
+   "maxBytes": 30720,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/story-paper",
+   "path": "public/art/ui/stage-skins/story-paper.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "展開的故事書右側紙頁",
+   "maxBytes": 30720,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/story-prev",
+   "path": "public/art/ui/stage-skins/story-prev.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "故事書上一頁",
+   "maxBytes": 30720,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/story-next",
+   "path": "public/art/ui/stage-skins/story-next.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "故事書下一頁",
+   "maxBytes": 30720,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/story-say",
+   "path": "public/art/ui/stage-skins/story-say.webp",
+   "kind": "介面圖示",
+   "lesson": "k1-01",
+   "art": "故事書朗讀",
+   "maxBytes": 30720,
+   "screens": [
+    "故事書"
    ]
   },
   {

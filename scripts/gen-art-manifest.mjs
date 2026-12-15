@@ -73,10 +73,16 @@ const STAGE_SKINS = {
   'map-next':'地圖繼續按鈕', 'stroke-title':'生字頁的奶油標題牌', 'stroke-frame':'米字格橘色黏土畫架',
   'stroke-replay':'藍色筆順播放鈕', 'stroke-write':'黃色寫字鈕', 'stroke-say':'藍色朗讀鈕',
   'stroke-next':'橘色下一步黏土鈕',
+  'word-art':'拼詞畫架與拍拍手場景','word-tray':'拼詞綠色字卡托盤',
+  'word-slot':'拼詞黃色放置格','word-tile':'拼詞奶油字卡','practice-next':'練習下一步橘色黏土鈕',
+  'sentence-title':'拼句黃色標題框','sentence-back':'拼句藍色返回鈕','sentence-art':'拼句草地上的拍拍手場景',
+  'quiz-panel':'小測驗黃色牌匾','quiz-tile':'小測驗橘色字卡','quiz-next':'小測驗藍色下一步',
+  'quiz-dot-done':'小測驗黃色進度點','quiz-dot-todo':'小測驗奶油色進度點',
+  'story-paper':'展開的故事書右側紙頁','story-prev':'故事書上一頁','story-next':'故事書下一頁','story-say':'故事書朗讀',
 };
 for (const [name, art] of Object.entries(STAGE_SKINS)) {
   add({id:`ui/stage-skins/${name}`,kind:'介面圖示',lesson:'k1-01',art,maxBytes:30 * KB,
-    screens:name.startsWith('map-') ? ['課程地圖'] : name.startsWith('stroke-') ? ['生字頁筆順'] : ['課程地圖','生字頁筆順']});
+    screens:name.startsWith('map-') ? ['課程地圖'] : name.startsWith('stroke-') ? ['生字頁筆順'] : name.startsWith('word-') ? ['拼詞'] : name.startsWith('sentence-') ? ['拼句'] : name.startsWith('quiz-') ? ['小測驗'] : name.startsWith('story-') ? ['故事書'] : ['課程地圖','生字頁筆順','拼詞','拼句']});
 }
 
 // 課卡圖示 + 教材圖

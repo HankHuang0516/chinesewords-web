@@ -21,6 +21,7 @@ export function Storybook({
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const isLast = page === pages.length - 1;
+  const clay = lesson.id === 'k1-01';
 
   useEffect(() => {
     say(pages[page].text);
@@ -37,20 +38,22 @@ export function Storybook({
   };
 
   return (
-    <main className="screen flow-screen story-screen">
+    <main className={`screen flow-screen story-screen${clay ? ' clay-practice clay-story' : ''}`}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title"><Art id="ui/book" alt="故事書" decorative />《{lesson.story.title}》</h1>
-        <span className="topbar-spacer" />
+        <h1 className="map-title">{!clay && <Art id="ui/book" alt="故事書" decorative />}《{lesson.story.title}》</h1>
+        {clay ? <button className="round-btn clay-story-say" aria-label="朗讀本頁" type="button" onClick={() => { stopSaying(); say(pages[page].text); }}>
+          <Art id="ui/stage-skins/story-say" decorative />
+        </button> : <span className="topbar-spacer" />}
       </header>
 
       <section className="story-body" data-testid="story-page" data-page={page}>
         <div className="emoji-pic story-pic">
-          <Art id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
+          <Art key={page} missingText={clay ? "插圖準備中" : undefined} id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
         </div>
-        <RubyLine ruby={pages[page].ruby} size={58} />
+        <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} /></div>
         {isLast && (
           <p className="story-done" data-testid="story-done" role="status">
             <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
@@ -66,7 +69,7 @@ export function Storybook({
           disabled={page === 0}
           onClick={() => goPage(page - 1)}
         >
-          <Art id="ui/arrow-left" alt="左箭頭" decorative /> 上一頁
+          <Art id={clay ? "ui/stage-skins/story-prev" : "ui/arrow-left"} alt="左箭頭" decorative /> 上一頁
         </button>
         <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
           {page + 1}／{pages.length}
@@ -87,7 +90,7 @@ export function Storybook({
             data-testid="btn-next-page"
             onClick={() => goPage(page + 1)}
           >
-            下一頁 <Art id="ui/arrow-right" alt="右箭頭" decorative />
+            下一頁 <Art id={clay ? "ui/stage-skins/story-next" : "ui/arrow-right"} alt="右箭頭" decorative />
           </button>
         )}
       </footer>

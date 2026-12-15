@@ -273,13 +273,14 @@ export function CharFlow({
   }, [step, sentPhase, sentence]);
 
   const clay = step === 'stroke' && lesson.id === 'k1-01';
+  const clayPractice = step !== 'stroke' && lesson.id === 'k1-01';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
   return (
-    <main className={`screen flow-screen${clay ? ' clay-stroke' : ''}`}>
+    <main className={`screen flow-screen${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
-          <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
+          <Art id={clay || clayPractice ? step === 'sentence' ? "ui/stage-skins/sentence-back" : "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
           「{data.char}」{stepLabel}
@@ -295,6 +296,7 @@ export function CharFlow({
 
       {step === 'word' && word && (
         <section className="build-section">
+          {clayPractice && <Art id="ui/stage-skins/word-art" decorative className="practice-lesson-art" />}
           <p className="build-prompt">
             把字卡拖進格子，拼出一個詞
             <button type="button" className="chip-btn" onClick={() => say(word.w)}>
@@ -316,6 +318,7 @@ export function CharFlow({
 
       {step === 'sentence' && sentence && (
         <section className="build-section">
+          {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
@@ -329,7 +332,7 @@ export function CharFlow({
                   data-testid="btn-scatter"
                   onClick={() => setSentPhase('build')}
                 >
-                  <Art id="ui/puzzle" alt="拼圖" decorative /> 開始拼
+                  <Art id={clayPractice ? "ui/stage-skins/quiz-next" : "ui/puzzle"} alt="拼圖" decorative /> 開始拼
                 </button>
               </div>
             </div>
@@ -354,7 +357,7 @@ export function CharFlow({
           {sentPhase === 'done' && (
             <div className="sentence-done">
               <div className="emoji-pic" data-testid="emoji-pic">
-                <Art id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
+                <Art missingText={clayPractice ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
               </div>
               <RubyLine ruby={sentence.ruby} size={56} highlight={data.char} />
             </div>
@@ -370,7 +373,7 @@ export function CharFlow({
           data-testid="btn-next"
           onClick={next}
         >
-          <span>下一步</span> <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/arrow-right"} alt="右箭頭" decorative />
+          <span>下一步</span> <Art id={clay ? "ui/stage-skins/stroke-next" : clayPractice ? "ui/stage-skins/practice-next" : "ui/arrow-right"} alt="右箭頭" decorative />
         </button>
       </footer>
     </main>

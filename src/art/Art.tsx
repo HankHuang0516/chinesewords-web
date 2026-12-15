@@ -28,11 +28,13 @@ export function Art({
   alt,
   decorative,
   className,
+  missingText,
 }: {
   id: string;
   alt?: string;
   decorative?: boolean;
   className?: string;
+  missingText?: string;
 }) {
   const [missing, setMissing] = useState(false);
   const label = decorative ? '' : (alt ?? id);
@@ -45,7 +47,7 @@ export function Art({
         aria-label={decorative ? undefined : label}
         aria-hidden={decorative || undefined}
       >
-        <span className="art-placeholder-id">{id}</span>
+        <span className="art-placeholder-id">{missingText ?? id}</span>
       </span>
     );
   }

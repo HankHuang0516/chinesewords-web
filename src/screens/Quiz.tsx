@@ -83,6 +83,7 @@ export function Quiz({
   }
 
   const stars = starsForHearts(hearts);
+  const clay = lesson.id === 'k1-01';
 
   const handleWrong = (chose: string) => {
     setWrongArtwork(true);
@@ -116,11 +117,11 @@ export function Quiz({
   };
 
   return (
-    <main className="screen flow-screen quiz-screen" onPointerDown={() => setDemo(null)}>
+    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz' : ''}`} onPointerDown={() => setDemo(null)}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title"><Art id="ui/balloon" alt="氣球" decorative /> 小測驗</h1>
         <Hearts left={hearts} />
@@ -129,7 +130,10 @@ export function Quiz({
       {phase !== 'finished' ? (
         <section className="quiz-body">
           <p className="quiz-progress" data-testid="quiz-progress">
-            第 {itemIdx + 1} 題／共 {quiz.items.length} 題
+            {clay && <span className="clay-quiz-track" aria-hidden="true">{quiz.items.map((_, i) =>
+              <Art key={i} id={`ui/stage-skins/quiz-dot-${i <= itemIdx ? 'done' : 'todo'}`} decorative />
+            )}</span>}
+            <span>第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
           <div className="quiz-sentence" aria-label={`句子：${item.sentence}，空格要填哪個字`}>
             <TileBoard
@@ -148,7 +152,7 @@ export function Quiz({
                 .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
               middle={
                 <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
-                  <Art id={lessonArtId(lesson.id, item.art)} alt={item.art} />
+                  <Art missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
                 </div>
               }
             />
@@ -162,7 +166,7 @@ export function Quiz({
                 data-testid="btn-next"
                 onClick={next}
               >
-                {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id="ui/arrow-right" alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
+                {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
               </button>
             </div>
           ) : (
