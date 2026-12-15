@@ -66,3 +66,5 @@
 }
 .clay-support-action .art-slot { display: inline-block; width: 32px; height: 32px; object-fit: contain; }
 .clay-support-dialog .clay-support-action.big-btn-primary { background: #ffe88f; }
+
+[data-testid="locked-story-panel"] p { font-size: max(16px, 1rem); }

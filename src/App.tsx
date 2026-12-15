@@ -31,6 +31,7 @@ import { About } from './screens/About';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
 import { OrientationNotice } from './components/OrientationNotice';
+import { ClayPanel } from './components/ClayPanel';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
@@ -275,9 +276,13 @@ export default function App() {
     } else if (route.name === 'story' && !storyUnlocked(lesson, progress)) {
       body = (
         <main className="screen center-screen" data-testid="locked-story">
-          <p className="big-message">故事書還沒開啟</p>
-          <p>先完成這一課的生字和小測驗，就能讀故事。</p>
-          <button type="button" className="big-btn" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+          <ClayPanel titleId="locked-story-title" testId="locked-story-panel">
+            <h2 id="locked-story-title">故事書還沒開啟</h2>
+            <p>先完成這一課的生字和小測驗，就能讀故事。</p>
+            <div className="clay-panel-actions">
+              <button type="button" className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+            </div>
+          </ClayPanel>
         </main>
       );
     } else if (route.name === 'story') {
