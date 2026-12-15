@@ -251,6 +251,7 @@ export function Quiz({
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
           <h1 className="big-message">測驗做完了！</h1>
           <div className="quiz-result-platform" data-testid="quiz-podium">
+            <Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative />
             <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
               <ArtStars count={stars} empty={3 - stars} />
             </div>
@@ -259,7 +260,6 @@ export function Quiz({
               <div className="quiz-finished-hearts"><Hearts left={hearts} /></div>
             </div>
           </div>
-          <Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative />
           <div className="quiz-result-mascot"><MascotReaction reaction="cheer" /></div>
           <div className="quiz-result-controls">
           <button

@@ -100,9 +100,11 @@ export function About({ onBack }: { onBack: () => void }) {
         </div>
       </header>
 
-      <Art id="ui/rainbow" className="r1-about-rainbow" decorative />
       <Art id="ui/stage-skins/map-kids" className="r1-about-kids" decorative />
       <Art id="ui/stage-skins/settings-girl" className="r1-about-girl" decorative />
+      <div className="r1-about-emblem" aria-hidden="true">
+        <Art id="ui/rainbow" className="r1-about-rainbow" decorative />
+      </div>
       <section className="about-list">
         <div className="about-box">
           {builtAt !== undefined && (
