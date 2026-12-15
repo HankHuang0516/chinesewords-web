@@ -32,3 +32,9 @@ test('關於頁能載入核准背景、標題牌和來源，回首頁不改流�
   await back.click();
   await expect(page.getByRole('heading', { name: '國小認字寫字' })).toBeVisible();
 });
+
+test('關於頁區分儲存於本機的進度與主機流量統計', async ({ page }) => {
+  await page.goto('./#/about');
+  await expect(page.getByText('進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。', { exact: true })).toBeVisible();
+  await expect(page.getByText('沒有追蹤')).toHaveCount(0);
+});
