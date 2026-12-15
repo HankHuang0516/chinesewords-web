@@ -1,6 +1,7 @@
 // Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
 import { SPEED_RATE, currentSettings } from '../settings/settings';
 import { createFeedbackRotation, type FeedbackKind } from './feedback-manifest';
+import { findRecording } from './voice-library';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -38,100 +39,113 @@ let speechGap: ReturnType<typeof setTimeout> | undefined;
 
 const CLIP = /\[\[([^\]]+)\]\]/;
 
-/** 念一段話。文字裡的 [[audio/xxx.mp3]] 會播那個錄音檔（例如教育部的注音符號讀音），其餘用語音合成念，照順序接著播。 */
+let audioElement: HTMLAudioElement | null = null;
+let playbackId = 0;
+const failedRecordings = new Set<string>();
+const nextFeedback = createFeedbackRotation();
+
+type Part = { kind: 'text' | 'clip' | 'pause'; value: string };
+const textPart = (value: string): Part => ({ kind: 'text', value });
+
+/** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
 export function say(text: string, onDone?: () => void): void {
-  const settings = currentSettings();
-  if (!settings.voice) return;
-  if (CLIP.test(text) || text.includes(SPOKEN_PAUSE)) {
-    sayParts(text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()), onDone);
-    return;
-  }
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { stopSaying(); return; }
-  const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
-  if (!clean) return;
-  stopSaying();
-  const id = playbackId;
-  utter(clean, onDone ? () => { if (id === playbackId && currentSettings().voice) onDone(); } : undefined);
+  const parts: Part[] = text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()).map(part => {
+    const clip = CLIP.exec(part)?.[1];
+    return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :
+      clip ? { kind: 'clip', value: clip } : textPart(part);
+  });
+  playParts(parts, onDone);
 }
 
-function utter(clean: string, onEnd?: () => void): void {
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd?.(); return; }
+function utter(text: string, onEnd: () => void) {
+  const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
+  if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
   u.rate = SPEED_RATE[currentSettings().speed];
   const v = pickVoice();
   if (v) u.voice = v;
-  if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
+  let finished = false;
+  const done = () => { if (!finished) { finished = true; onEnd(); } };
+  u.onend = done;
+  u.onerror = done;
   window.speechSynthesis.speak(u);
 }
 
-function sayParts(parts: string[], onDone?: () => void): void {
+function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined) {
+  if (!currentSettings().voice) return;
   stopSaying();
   const id = playbackId;
+  const active = () => playbackId === id && currentSettings().voice;
   let i = 0;
   const next = () => {
-    if (playbackId !== id || !currentSettings().voice) return;
-    if (i >= parts.length) { if (currentSettings().voice) onDone?.(); return; }
+    if (!active()) return;
     const part = parts[i++];
-    if (part === SPOKEN_PAUSE) { speechGap = setTimeout(next, 300); return; }
-    const clip = CLIP.exec(part)?.[1];
-    if (!clip) {
-      const clean = part.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
-      if (clean) utter(clean, next); else next();
+    if (!part) { onDone?.(); return; }
+    if (part.kind === 'pause') { speechGap = setTimeout(next, 300); return; }
+    if (part.kind === 'clip') {
+      playFile(`${import.meta.env.BASE_URL}${part.value}`, 1, active, next, next);
       return;
     }
-    if (typeof Audio === 'undefined') { next(); return; }
-    const audio = feedbackAudio ??= new Audio();
-    let moved = false;
-    const go = () => { if (moved || playbackId !== id) return; moved = true; audio.onended = null; audio.onerror = null; next(); };
-    audio.onended = go;
-    audio.onerror = go;
-    audio.volume = 1;
-    audio.playbackRate = 1;
-    audio.src = `${import.meta.env.BASE_URL}${clip}`;
-    audio.play().catch(go);
+    const fallback = () => { if (active()) utter(part.value, next); };
+    const override = i === 1 ? voiceOverride?.(part.value) : undefined;
+    const result = override ? Promise.resolve({ url: override, key: override }) : findRecording(part.value);
+    void result.then(recording => {
+      if (!active()) return;
+      if (!recording || failedRecordings.has(recording.key)) { fallback(); return; }
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
+        failedRecordings.add(recording.key);
+        fallback();
+      });
+    }, fallback);
   };
   next();
 }
 
+function playFile(url: string, rate: number, active: () => boolean, next: () => void, fallback: () => void) {
+  if (typeof Audio === 'undefined') { fallback(); return; }
+  const audio = audioElement ??= new Audio();
+  let finished = false;
+  const settle = (action?: () => void) => {
+    if (!active() || finished) return;
+    finished = true;
+    audio.onended = null;
+    audio.onerror = null;
+    action?.();
+  };
+  audio.onended = () => settle(next);
+  audio.onerror = () => settle(fallback);
+  audio.volume = 1;
+  audio.src = url;
+  audio.playbackRate = rate;
+  audio.preservesPitch = true;
+  void audio.play().catch((error: unknown) => {
+    // A gesture restriction is not a missing file. Replay remains available.
+    settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
+  });
+}
+
 export function stopSaying(): void {
-  playbackId += 1;
+  playbackId++;
   clearTimeout(speechGap);
   speechGap = undefined;
-  if (feedbackAudio) {
-    feedbackAudio.onerror = null;
-    feedbackAudio.onended = null;
-    feedbackAudio.pause();
+  if (audioElement) {
+    audioElement.onerror = null;
+    audioElement.onended = null;
+    audioElement.pause();
+    audioElement.currentTime = 0;
   }
   window.speechSynthesis?.cancel();
 }
 
-let feedbackAudio: HTMLAudioElement | null = null;
-let playbackId = 0;
-declare const __FEEDBACK_FILES__: string[];
-const feedbackFiles = new Set(__FEEDBACK_FILES__);
-const nextFeedback = createFeedbackRotation();
-
+// Next wave can map exact feedback lines to fixed character recordings here.
+// Detail text remains in Vivian and is played as a separate, cancellable part.
+const feedbackCharacterVoices: Readonly<Record<string, string>> = {};
 export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
-  stopSaying();
-  const id = playbackId;
-  const { file, text } = nextFeedback(kind);
-  const fallback = detail ? text + '。' + detail : text;
-  if (!feedbackFiles.has(file) || typeof Audio === 'undefined') { say(fallback); return; }
-
-  const audio = feedbackAudio ??= new Audio();
-  const useFallback = () => {
-    if (playbackId !== id) return;
-    stopSaying();
-    say(fallback);
-  };
-  audio.onerror = useFallback;
-  if (detail) audio.onended = () => { if (playbackId === id && currentSettings().voice) say(detail); };
-  audio.volume = 1;
-  audio.playbackRate = SPEED_RATE[currentSettings().speed];
-  audio.src = `${import.meta.env.BASE_URL}audio/feedback/${file}`;
-  audio.play().catch(useFallback);
+  const { text } = nextFeedback(kind);
+  playParts(detail ? [textPart(text), textPart(detail)] : [textPart(text)],
+    undefined, line => feedbackCharacterVoices[line]);
 }
 
 let warmed = false;
@@ -150,9 +164,13 @@ export function unlockSpeech(): void {
     synth.speak(warmUp);
   }
   if (typeof Audio !== 'undefined') {
-    const audio = feedbackAudio ??= new Audio();
+    const audio = audioElement ??= new Audio();
+    if (!audio.paused) return;
+    const id = playbackId;
     audio.volume = 0;
     audio.src = SILENT_AUDIO;
-    audio.play().catch(() => {});
+    void audio.play().catch((error: unknown) => {
+      if (playbackId === id && error instanceof DOMException && error.name === 'NotAllowedError') warmed = false;
+    });
   }
 }

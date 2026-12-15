@@ -24,7 +24,8 @@
     "test": "node scripts/check-art.mjs --allow-missing && vitest run",
     "check:art": "node scripts/check-art.mjs",
     "gen:art": "node scripts/gen-art-manifest.mjs",
-    "audit:overflow": "node scripts/run-overflow-audit.mjs"
+    "audit:overflow": "node scripts/run-overflow-audit.mjs",
+    "check:voice": "node tools/check_voice.mjs"
   },
   "type": "module",
   "version": "0.1.0"

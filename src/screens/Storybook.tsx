@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { RubyLine } from '../components/Ruby';
 import { StarBurst } from '../components/Stars';
+import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
@@ -38,6 +39,7 @@ export function Storybook({
   useEffect(() => {
     if (completedView) return stopSaying;
     say(pages[page].text, isLast ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined);
+    if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     if (isLast) {
       setBurst(true);
       celebrate('finish');

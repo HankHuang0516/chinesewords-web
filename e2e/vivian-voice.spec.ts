@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+
+const lesson = './#/lesson/k1-01/char/%E6%8B%8D/stroke';
+const recording = /\/voice\/k1-01\/k1-l01-char-01\.mp3(?:\?|$)/;
+
+test('首頁不載課程音檔，進生字頁播放 Vivian，試聽速度可調', async ({ page }) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.includes('k1-l01-char-01.mp3')) {
+        document.documentElement.dataset.voiceRate = String(this.playbackRate);
+      }
+      return play.call(this);
+    };
+  });
+  const paths: string[] = [];
+  page.on('request', req => { if (req.url().includes('/voice/')) paths.push(new URL(req.url()).pathname); });
+  await page.goto('./');
+  await expect.poll(() => paths.some(path => path.includes('/voice/common/') && path.endsWith('.mp3'))).toBe(true);
+  expect(paths.every(path => path.includes('/voice/common/'))).toBe(true);
+  const requested = page.waitForRequest(req => recording.test(req.url()));
+  await page.goto(lesson);
+  await page.getByTestId('btn-say').click();
+  await requested;
+  await expect(page.locator('html')).toHaveAttribute('data-voice-rate', '1');
+  expect(paths.filter(path => path.endsWith('/index.json')).every(path =>
+    path.includes('/voice/common/') || path.includes('/voice/k1-01/'))).toBe(true);
+
+  await page.goto('./#/settings');
+  await page.reload();
+  for (const [setting, rate] of [['slow', '0.8125'], ['mid', '1'], ['fast', '1.25']]) {
+    await page.getByTestId(`setting-speed-${setting}`).click();
+    await page.getByRole('button', { name: '念一次' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-voice-rate', rate);
+  }
+});
+
+test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放', async ({ page }) => {
+  await page.addInitScript(() => {
+    const root = document.documentElement;
+    const record = (key: string, value: string) => (document.documentElement ?? root).setAttribute(key, value);
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+      cancel() {}, resume() {}, getVoices() { return []; },
+      speak(u: SpeechSynthesisUtterance) { record('data-spoken', u.text); },
+      addEventListener() {}, removeEventListener() {},
+    }});
+    if (!window.SpeechSynthesisUtterance) {
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {value: class { constructor(public text: string) {} }});
+    }
+    let attempts = 0;
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.src.includes('k1-l01-char-01.mp3')) return Promise.resolve();
+      record('data-attempts', String(++attempts));
+      if (attempts === 1) return Promise.reject(new DOMException('gesture required', 'NotAllowedError'));
+      return Promise.reject(new DOMException('bad recording', 'NotSupportedError'));
+    };
+  });
+  await page.goto(lesson);
+  await expect(page.locator('html')).toHaveAttribute('data-attempts', '1');
+  await expect(page.locator('html')).not.toHaveAttribute('data-spoken', '拍 拍手的拍');
+  await page.getByTestId('btn-say').click();
+  await expect(page.locator('html')).toHaveAttribute('data-spoken', '拍 拍手的拍');
+  await page.getByTestId('btn-say').click();
+  await expect(page.locator('html')).toHaveAttribute('data-attempts', '2');
+});

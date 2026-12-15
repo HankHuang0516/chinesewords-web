@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
-import { learnedCount, lessonQuizStarTotal, type Progress } from '../progress/progress';
+import { learnedCount, type Progress } from '../progress/progress';
+import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
-import { Art } from '../art/Art';
+import { Art, ArtStars } from '../art/Art';
 import { ParentHoldGate } from '../components/ParentHoldGate';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
@@ -48,12 +49,15 @@ export function Home({
       seen = false;
     }
     if (seen) return;
-    const check = () => {
-      if (!hasTaiwanVoice()) setShowVoiceNote(true);
+    let alive = true;
+    const check = async () => {
+      const recorded = await hasVivianVoice();
+      if (alive) setShowVoiceNote(!recorded && !hasTaiwanVoice());
     };
     const t = setTimeout(check, 800);
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
     return () => {
+      alive = false;
       clearTimeout(t);
       window.speechSynthesis?.removeEventListener?.('voiceschanged', check);
     };
@@ -90,7 +94,6 @@ export function Home({
 
   const lessonCard = (l: LessonIndexEntry, i: number) => {
     const learned = learnedCount(progress, l.id);
-    const stars = lessonQuizStarTotal(progress, l.id);
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
     const asset=String(i % 6 + 1);
@@ -120,9 +123,9 @@ export function Home({
           </span>
           <span className="lesson-card-bottom">
             {l.ready ? (
-              <span className="lesson-stars">
-                <span className="lesson-star-count" data-testid="card-star-count"><Art id={stars > 0 ? "ui/star" : "ui/star-empty"} decorative />{stars} 顆星</span>
-                <span className="lesson-count" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>{learned}/{total}</span>
+              <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
+                <ArtStars count={Math.min(learned, 3)} empty={Math.max(0, 3 - learned)} />
+                <span className="lesson-count">{learned}/{total}</span>
               </span>
             ) : <span className="lesson-notready">準備中</span>}
             {l.ready && (locked
@@ -175,14 +178,15 @@ export function Home({
       </header>
 
       {showVoiceNote && (
-        <details className="voice-note home-voice-note" data-testid="voice-first-note">
-          <summary><Art id="ui/speaker" decorative /> 台灣語音設定</summary>
-          <div className="home-voice-help">
-            <p>這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
+        <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
+          <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
+          <details><summary>怎麼裝台灣國語聲音</summary>
             <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
-            <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>知道了</button>
-          </div>
-        </details>
+          </details>
+          <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
+            知道了
+          </button>
+        </div>
       )}
 
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
@@ -219,28 +223,14 @@ export function Home({
       {index.grades
         .filter((g) => g.open)
         .map((g) =>
-          <div key={g.grade} className="home-grade-lessons">
-            {g.terms.length > 1 && (
-              <nav className="home-term-links" aria-label={`${GRADE_NAMES[g.grade - 1]}年級學期`}>
-                {g.terms.map(t => (
-                  <button key={t.term} type="button" className="chip-btn" onClick={() => {
-                    const section = document.getElementById(`home-term-${g.grade}-${t.term}`);
-                    section?.focus({ preventScroll: true });
-                    section?.scrollIntoView({ block: 'start' });
-                  }}>{t.term}學期</button>
-                ))}
-              </nav>
-            )}
-            {g.terms.map((t) => (
-              <section key={t.term} className="term-section" id={`home-term-${g.grade}-${t.term}`} tabIndex={-1}
-                aria-labelledby={`home-term-title-${g.grade}-${t.term}`}>
-                <h2 id={`home-term-title-${g.grade}-${t.term}`} className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
-                  {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
-                </h2>
-                <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
-              </section>
-            ))}
-          </div>,
+          g.terms.map((t) => (
+            <section key={`${g.grade}-${t.term}`} className="term-section">
+              <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
+                {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
+              </h2>
+              <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
+            </section>
+          )),
         )}
 
       <footer className="home-footer">

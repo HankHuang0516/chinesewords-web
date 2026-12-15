@@ -21,15 +21,15 @@ import {
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
-import { LessonMap, quizUnlocked, storyUnlocked } from './screens/LessonMap';
+import { LessonMap, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
+import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
-import { trackForegroundTime } from './progress/foreground-time';
 import { useHashNavigation } from './navigation/useHashNavigation';
 import { OrientationNotice } from './components/OrientationNotice';
 import { ClayPanel } from './components/ClayPanel';
@@ -60,8 +60,8 @@ function parseHash(): Route {
       return { name: 'char', lessonId: parts[1], char: parts[3], step };
     }
     if (parts[2] === 'quiz') {
-      const quiz = parts[3] ?? '0';
-      return { name: 'quiz', lessonId: parts[1], quizIndex: /^\d+$/.test(quiz) ? Number(quiz) : -1 };
+      const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
+      return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
     }
     if (parts[2] === 'story') return { name: 'story', lessonId: parts[1], complete: parts[3] === 'complete' };
     return { name: 'map', lessonId: parts[1] };
@@ -81,16 +81,19 @@ function routeHash(route: Route): string {
 export default function App() {
   useEffect(() => {
     const unlock = (event: Event) => { if (event.isTrusted) unlockSpeech(); };
+    window.addEventListener('pointerdown', unlock, true);
     window.addEventListener('pointerup', unlock, true);
     window.addEventListener('keydown', unlock, true);
     return () => {
+      window.removeEventListener('pointerdown', unlock, true);
       window.removeEventListener('pointerup', unlock, true);
       window.removeEventListener('keydown', unlock, true);
     };
   }, []);
+  useEffect(() => preloadVoice(null), []);
   const quizInProgress = useRef(false);
   const canLeave = useCallback(() => !quizInProgress.current || window.confirm('要離開嗎？這一輪不會記分'), []);
-  const { route, go, backOne, priorEntry, previousHash } = useHashNavigation(parseHash, routeHash, canLeave);
+  const { route, go } = useHashNavigation(parseHash, routeHash, canLeave);
   const goBack = (target: Route) => go(target, { back: true });
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
@@ -102,8 +105,8 @@ export default function App() {
   });
   const [error, setError] = useState('');
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
-  const [timeEpoch, clearTime] = useState(0);
   const progressRef = useRef(progress);
+  progressRef.current = progress;
 
   useEffect(() => {
     setError('');
@@ -126,6 +129,7 @@ export default function App() {
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
   const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
+  useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
   useEffect(() => {
     if (!routeLocked && lessonId && !lessons[lessonId]) {
       loadLesson(lessonId)
@@ -135,14 +139,22 @@ export default function App() {
   }, [lessonId, lessons, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
-    const next = fn(progressRef.current);
-    progressRef.current = next;
-    saveProgress(next);
-    setProgress(next);
+    setProgress((prev) => {
+      const next = fn(prev);
+      saveProgress(next);
+      return next;
+    });
   }, []);
 
-  // Only visible milliseconds count, including partial ticks before hiding.
-  useEffect(() => trackForegroundTime(seconds => updateProgress(p => addSeconds(p, seconds))), [updateProgress, timeEpoch]);
+  // 總學習時間：分頁在前景才計時，每 10 秒存一次
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        updateProgress((p) => addSeconds(p, 10));
+      }
+    }, 10_000);
+    return () => clearInterval(t);
+  }, [updateProgress]);
 
   const updateSettings = useCallback((s: SettingsType) => {
     if (!s.voice) stopSaying();
@@ -219,10 +231,7 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => goBack({ name: 'home' })}
-        onClearProgress={() => {
-          clearTime(epoch => epoch + 1);
-          updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)));
-        }}
+        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p)}
       />
@@ -247,26 +256,12 @@ export default function App() {
       body = (
         <LessonMap
           lesson={lesson}
-          returnToStory={previousHash === routeHash({ name: 'story', lessonId: lesson.id }) || previousHash === routeHash({ name: 'story', lessonId: lesson.id, complete: true })}
           progress={progress}
-          onBack={() => backOne({ name: 'home' })}
-          backLabel={priorEntry && priorEntry !== '#/' ? '返回上一步' : '回首頁'}
+          onBack={() => goBack({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
-      );
-    } else if (route.name === 'quiz' && !quizUnlocked(lesson, progress, route.quizIndex)) {
-      body = (
-        <main className="screen center-screen" data-testid="locked-quiz">
-          <ClayPanel titleId="locked-quiz-title" testId="locked-quiz-panel">
-            <h2 id="locked-quiz-title">小測驗還沒開啟</h2>
-            <p>先完成這一段的生字，就能玩小測驗。</p>
-            <div className="clay-panel-actions">
-              <button type="button" className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
-            </div>
-          </ClayPanel>
-        </main>
       );
     } else if (route.name === 'quiz') {
       body = (
@@ -306,8 +301,8 @@ export default function App() {
           lesson={lesson}
           completedView={Boolean(completedView)}
           onShowCompletion={() => go({ name: 'story', lessonId: lesson.id, complete: true })}
-          onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }) : undefined}
-          onHome={() => go({ name: 'home' }, { back: true, resetScroll: true })}
+          onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }, {replace:true}) : undefined}
+          onHome={() => goBack({ name: 'home' })}
           onBack={() => completedView ? goBack({ name: 'story', lessonId: lesson.id }) : goBack({ name: 'map', lessonId: lesson.id })}
           onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
         />
@@ -358,7 +353,7 @@ export default function App() {
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' ? (quizUnlocked(lessons[route.lessonId], progress, route.quizIndex) ? null : `map-${route.lessonId}`)
+      : route.name === 'quiz' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
             : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
