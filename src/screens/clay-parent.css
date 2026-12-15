@@ -97,3 +97,15 @@
 }
 .clay-parent .parent-progress-board .parent-total { background: none; margin: 6px 0; }
 .clay-parent .parent-progress-board .parent-support-status { padding-block: 6px; }
+
+.clay-parent .parent-lesson-toggle {
+  font: 750 16px/1.2 system-ui, sans-serif;
+  padding: 6px 8px;
+  color: #4c2e14;
+  background: #fff5dc;
+  border: 2px solid #aa734c;
+}
+.clay-parent .parent-lesson[data-expanded="true"] { padding-block-end: 20px; }
+.clay-parent .parent-table { table-layout: fixed; overflow-wrap: anywhere; }
+.clay-parent .parent-table th, .clay-parent .parent-table td { padding: 7px 6px; }
+.clay-parent .parent-table th:last-child { width: 34%; }

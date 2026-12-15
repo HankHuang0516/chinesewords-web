@@ -174,15 +174,14 @@ export function Home({
       </header>
 
       {showVoiceNote && (
-        <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
-          <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
-          <details><summary>怎麼裝台灣國語聲音</summary>
+        <details className="voice-note home-voice-note" data-testid="voice-first-note">
+          <summary><Art id="ui/speaker" decorative /> 台灣語音設定</summary>
+          <div className="home-voice-help">
+            <p>這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
             <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
-          </details>
-          <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
-            知道了
-          </button>
-        </div>
+            <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>知道了</button>
+          </div>
+        </details>
       )}
 
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
@@ -219,14 +218,28 @@ export function Home({
       {index.grades
         .filter((g) => g.open)
         .map((g) =>
-          g.terms.map((t) => (
-            <section key={`${g.grade}-${t.term}`} className="term-section">
-              <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
-                {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
-              </h2>
-              <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
-            </section>
-          )),
+          <div key={g.grade} className="home-grade-lessons">
+            {g.terms.length > 1 && (
+              <nav className="home-term-links" aria-label={`${GRADE_NAMES[g.grade - 1]}年級學期`}>
+                {g.terms.map(t => (
+                  <button key={t.term} type="button" className="chip-btn" onClick={() => {
+                    const section = document.getElementById(`home-term-${g.grade}-${t.term}`);
+                    section?.focus({ preventScroll: true });
+                    section?.scrollIntoView({ block: 'start' });
+                  }}>{t.term}學期</button>
+                ))}
+              </nav>
+            )}
+            {g.terms.map((t) => (
+              <section key={t.term} className="term-section" id={`home-term-${g.grade}-${t.term}`} tabIndex={-1}
+                aria-labelledby={`home-term-title-${g.grade}-${t.term}`}>
+                <h2 id={`home-term-title-${g.grade}-${t.term}`} className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
+                  {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
+                </h2>
+                <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
+              </section>
+            ))}
+          </div>,
         )}
 
       <footer className="home-footer">

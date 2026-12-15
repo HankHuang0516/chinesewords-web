@@ -33,7 +33,8 @@ type ArtProps = {
 
 declare const __ART_FILES__: string[];
 const availableArt = new Set(__ART_FILES__);
-const hasArt = (id: string) => import.meta.env.DEV || availableArt.has(id);
+export const isArtBundled = (id: string) => availableArt.has(id);
+const hasArt = (id: string) => import.meta.env.DEV || isArtBundled(id);
 const optionalFallback: Record<string, string | null> = {
   party: 'star', book: null, puzzle: 'play', eye: null, 'finger-up': null, home: 'stage-skins/back',
 };

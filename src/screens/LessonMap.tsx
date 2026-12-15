@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './clay-stages.css';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
@@ -110,6 +110,7 @@ export function LessonMap({
   onOpenStory: () => void;
 }) {
   const stations = buildStations(lesson);
+  const lastStation = useRef<HTMLButtonElement>(null);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
   const clay = true;
   // The same clay assets are used throughout. Longer courses get wider
@@ -171,9 +172,17 @@ export function LessonMap({
         <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />
         {canContinue && <button className="clay-map-next" type="button" aria-label="繼續這一課" onClick={resume}>
           <Art id="ui/stage-skins/map-next" decorative />
+          <span>繼續學習</span>
         </button>}
       </>}
       <p className="sr-only" role="status">{lockedNotice}</p>
+      {dense && <div className="map-scroll-row">
+        <button className="chip-btn map-scroll-cue" type="button" onClick={() => {
+          const story = lastStation.current;
+          story?.focus({ preventScroll: true });
+          story?.scrollIntoView({ block: 'center' });
+        }}>往下還有故事書</button>
+      </div>}
       <div className="map-path">
         {dense && <svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
           {(['tablet', 'phone'] as const).map(variant => {
@@ -202,6 +211,7 @@ export function LessonMap({
                 <button
                   type="button"
                   className={`station station-special station-${state}`}
+                  ref={isQuiz ? undefined : lastStation}
                   data-testid={isQuiz ? 'quiz-station' : 'story-station'}
                   data-quiz-index={isQuiz ? st.quizIndex : undefined}
                   data-state={state}

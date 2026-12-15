@@ -90,6 +90,7 @@ test('沒有台灣語音時首次提示一次，關掉後不再跳', async ({ pa
   test.skip(hasTw, '這台測試機有台灣語音，提示本來就不該跳');
   const note = page.locator('[data-testid="voice-first-note"]');
   await expect(note).toBeVisible({ timeout: 10_000 });
+  await note.locator("summary").click();
   await page.locator('[data-testid="voice-note-dismiss"]').click();
   await expect(note).toHaveCount(0);
   await page.reload();

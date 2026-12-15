@@ -6,7 +6,7 @@ import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
-import { Art, lessonArtId } from '../art/Art';
+import { Art, isArtBundled, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { MascotReaction } from '../components/MascotReaction';
 import { celebrate, centerOf } from '../fx/celebrate';
@@ -311,6 +311,7 @@ export function CharFlow({
     }
   };
 
+  const sentenceArt = sentence ? lessonArtId(lesson.id, sentence.art) : "";
   const clay = step === 'stroke';
   const clayPractice = step !== 'stroke';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
@@ -365,7 +366,7 @@ export function CharFlow({
 
       {step === 'sentence' && sentence && (
         <section className="build-section">
-          {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
+          {clayPractice && sentPhase !== 'done' && <Art id={isArtBundled(sentenceArt) ? sentenceArt : "ui/stage-skins/sentence-art"} decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />

@@ -1861,3 +1861,67 @@ html, body, #root, button, .screen {
   background: #fff4d9;
   font-size: 16px;
 }
+
+/* Put the lesson cards first; speech setup stays available on request. */
+.home .home-voice-note {
+  width: max-content;
+  max-width: calc(100% - 20px);
+  margin: 0 auto 6px;
+  padding: 0;
+  font-size: 16px;
+  border-radius: 16px;
+  color: #422912;
+  background: #fff4d9;
+}
+.home .home-voice-note[open] { width: min(580px, calc(100% - 20px)); }
+.home .home-voice-note summary {
+  min-height: 56px;
+  padding: 15px 12px;
+  text-decoration: none;
+  font-weight: 750;
+}
+.home-voice-help { padding: 0 12px 10px; }
+.home .home-voice-help button { min-width: 56px; min-height: 56px; }
+.home .topbar-actions {
+  z-index: 2;
+  padding: 6px;
+  background: #fff5dd;
+  border: 2px solid #ae7342;
+  border-radius: 24px;
+  box-shadow: 0 3px 0 #70452166;
+}
+@media (max-width: 640px) {
+  .home .home-mascot, .hand-left .home .home-mascot {
+    left: 45.5%; right: auto; transform: translateX(-50%);
+    width: 28%;
+  }
+  .hand-left .home .home-mascot { left: 54.5%; }
+}
+.home-term-links { display: flex; justify-content: center; gap: 8px; margin: 4px 8px 8px; }
+.home-term-links button { min-height: 56px; min-width: 90px; padding: 6px 12px; font-size: 16px; }
+.home .term-title:not(.home-visually-hidden) { font-size: 18px; padding: 6px 8px; }
+
+/* Question numbers get their own row, including when a slot wraps. */
+.quiz-screen.flow-screen .quiz-progress,
+.quiz-screen.flow-screen .quiz-sentence { flex: 0 0 auto; }
+.quiz-screen.flow-screen .quiz-progress { opacity: 1; }
+.quiz-screen.flow-screen .quiz-progress .quiz-question-count { line-height: 1.2; padding: 6px 10px; }
+.quiz-screen.flow-screen .quiz-body { row-gap: 8px; }
+.quiz-screen.flow-screen .quiz-sentence .slots { padding-block: 8px; }
+.quiz-screen.flow-screen .clay-quiz-track { font-size: clamp(17px, 3.8dvh, 28px); }
+
+.flow-sentence.flow-screen .practice-lesson-art {
+  flex: none; align-self: center; position: static; max-width: 90%; object-position: center;
+}
+.flow-sentence.flow-screen .sentence-show { flex-shrink: 0; }
+.flow-word.flow-screen .practice-lesson-art { flex: none; justify-self: center; }
+@media (min-height: 700px) {
+  .flow-word.flow-screen .practice-lesson-art { height: clamp(122px, 22dvh, 196px); }
+}
+@media (min-width: 761px) and (min-height: 700px) {
+  .flow-word.flow-screen .practice-lesson-art { height: clamp(155px, 30dvh, 236px); }
+}
+@media (max-height: 699px) {
+  .flow-word.flow-screen .practice-lesson-art { height: clamp(76px, 14dvh, 112px); }
+}
+.clay-stroke .stroke-hint .stroke-step-eye { width: 49px; height: 44px; flex-basis: 49px; }

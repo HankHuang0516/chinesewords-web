@@ -156,7 +156,7 @@ export function Parent({
                   setExpandedOverride((prev) => ({ ...prev, [lesson.id]: !expanded }))
                 }
               >
-                <Art id="ui/arrow-right" decorative className={expanded ? "clay-parent-expanded" : undefined} />
+                {expanded ? "收合" : "展開"}
               </button>
               {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
               <span className="parent-lesson-meta">

@@ -160,3 +160,48 @@
   }
   .clay-settings .settings-list { padding-block: 134px; }
 }
+
+.clay-settings > .topbar {
+  min-height: 64px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+.clay-settings > .topbar .map-title {
+  position: relative;
+  inset: auto; transform: none;
+  width: min(51%, 330px);
+  margin: 0 auto;
+}
+.clay-settings .clay-settings-girl {
+  top: 8px;
+  left: auto;
+  right: 3%;
+  width: clamp(56px, 16vw, 116px);
+}
+.clay-settings .settings-list {
+  margin-block-start: 4px;
+  padding: clamp(60px, 10dvh, 76px) max(8%, 23px);
+  gap: 3px;
+}
+.clay-settings .setting-row {
+  padding: 3px 0;
+  gap: 6px;
+}
+.clay-settings .setting-row > * { min-width: 0; }
+.clay-settings .setting-label { padding-inline: 2px; font-size: clamp(16px, 2.1vw, 23px); }
+.clay-settings .setting-options { flex-wrap: nowrap; gap: 5px; }
+.clay-settings .setting-options .option-btn { min-height: 56px; min-width: 56px; padding-inline: 6px; }
+.clay-settings .settings-voice-help {
+  width: min(100%, 640px);
+  margin: 5px auto 0;
+  padding: 0 12px;
+  font-size: 16px;
+}
+.clay-settings p.settings-voice-help { padding-block: 8px; }
+.clay-settings .settings-voice-help summary { min-height: 56px; padding: 15px 6px; font-weight: 750; }
+@media (max-width: 640px) {
+  .clay-settings .settings-list { padding-inline: max(8%, 24px); }
+  .clay-settings .setting-row:has(.setting-options) { display: flex; }
+}
+.clay-settings .setting-row .toggle-btn { min-width: 56px; }
+.clay-settings .setting-row .toggle-btn.toggle-on { min-width: 98px; }

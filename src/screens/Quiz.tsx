@@ -200,7 +200,7 @@ export function Quiz({
             {clay && <span className="clay-quiz-track" aria-hidden="true">{quiz.items.map((_, i) =>
               <Art key={i} id={`ui/stage-skins/quiz-dot-${i <= itemIdx ? 'done' : 'todo'}`} decorative />
             )}</span>}
-            <span>第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
+            <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
           <div className="quiz-sentence" aria-label={`句子：${item.sentence}，空格要填哪個字`}>
             <TileBoard
