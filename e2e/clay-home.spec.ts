@@ -71,5 +71,5 @@ test('新名稱單行顯示在首頁標題牌，也用於頁籤、描述、關�
   await page.getByTestId('btn-about').click();
   await expect(page.locator('.about-list')).toContainText(name);
   await page.goto('./#/parent');
-  await expect(page.getByTestId('parent-total-time')).toContainText(name);
+  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 });

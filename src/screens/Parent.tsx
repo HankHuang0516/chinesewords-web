@@ -75,6 +75,18 @@ export function Parent({
     };
   }, [index]);
 
+  const recent = lessons.map(lesson => {
+    const chars = Object.values(progress.chars[lesson.id] ?? {});
+    const mistakes = progress.quizMistakes.filter(m => m.lessonId === lesson.id);
+    const hasActivity = chars.some(c => c.learnedAt || c.writeCount > 0)
+      || mistakes.length > 0 || Boolean(progress.storyRead[lesson.id])
+      || lesson.quizzes.some((_, i) => quizStarsOf(progress, lesson.id, i) > 0);
+    return {
+      id: lesson.id,
+      hasActivity,
+      latest: [...chars.map(c => c.lastPracticedAt), ...mistakes.map(m => m.at)].sort().pop() ?? '',
+    };
+  }).filter(item => item.hasActivity).sort((a, b) => b.latest.localeCompare(a.latest))[0]?.id;
   const minutes = Math.floor(progress.totalSeconds / 60);
 
   return (
@@ -87,8 +99,9 @@ export function Parent({
         <span className="topbar-spacer" />
       </header>
 
-      <p className="parent-total" data-testid="parent-total-time">
-        國小認字寫字的總學習時間：{minutes} 分鐘
+      <h2 className="parent-app-name">國小認字寫字</h2>
+      <p className="parent-total" data-testid="parent-total-time" aria-label={`總學習時間：${minutes} 分鐘`}>
+        總學習時間：<span className="stroke-count">{minutes} 分鐘</span>
         {progress.totalSeconds % 60 > 0 && minutes === 0
           ? `（${progress.totalSeconds} 秒）`
           : ''}
@@ -127,13 +140,7 @@ export function Parent({
       {lessons.map((lesson) => {
         const learned = learnedCount(progress, lesson.id);
         const mistakes = progress.quizMistakes.filter((m) => m.lessonId === lesson.id);
-        const hasProgress =
-          learned > 0 ||
-          mistakes.length > 0 ||
-          !!progress.storyRead[lesson.id] ||
-          lesson.quizzes.some((_, qi) => quizStarsOf(progress, lesson.id, qi) > 0) ||
-          Object.values(progress.chars[lesson.id] ?? {}).some((cp) => cp.writeCount > 0);
-        const expanded = expandedOverride[lesson.id] ?? hasProgress;
+        const expanded = expandedOverride[lesson.id] ?? lesson.id === recent;
         return (
           <section key={lesson.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={lesson.id} data-expanded={String(expanded)}>
             <h2 className="parent-lesson-title">

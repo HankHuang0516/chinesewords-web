@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import './clay-stages.css';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
+import { say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 
 type Station =
@@ -122,7 +123,10 @@ export function LessonMap({
   };
   const canContinue = Boolean(firstUnlearned)
     || lesson.quizzes.some((_, i) => quizUnlocked(lesson, progress, i) && !quizStarsOf(progress, lesson.id, i))
-    || storyUnlocked(lesson, progress);
+    || (storyUnlocked(lesson, progress) && !progress.storyRead[lesson.id]);
+  const starSlots = lesson.quizzes.length * 3;
+  const [lockedNotice, setLockedNotice] = useState('');
+  const hintLocked = (text: string) => { setLockedNotice(text); say(text); };
   const earned = lesson.quizzes.reduce((sum, _, i) => sum + quizStarsOf(progress, lesson.id, i), 0);
   const offsets = [0, 90, 130, 90, 0, -90, -130, -90];
   // 彎彎的小路：SVG 虛線經過每一站中心（站高 96、間距 20、上 padding 18）
@@ -148,8 +152,8 @@ export function LessonMap({
         <h1 className="map-title">
           {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
         </h1>
-        {clay ? <div className="clay-map-stars" aria-label={`本課已得 ${earned} 顆星`}>
-          <ArtStars count={Math.min(earned, 5)} empty={Math.max(0, 5-earned)} />
+        {clay ? <div className="clay-map-stars" data-testid="map-star-slots" aria-label={`本課已得 ${earned} 顆星`}>
+          <ArtStars count={Math.min(earned, starSlots)} empty={Math.max(0, starSlots-earned)} />
         </div> : <span className="topbar-spacer" />}
       </header>
       {clay && <>
@@ -159,6 +163,7 @@ export function LessonMap({
           <Art id="ui/stage-skins/map-next" decorative />
         </button>}
       </>}
+      <p className="sr-only" role="status">{lockedNotice}</p>
       <div className="map-path">
         {dense && <svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
           <path className="dense-map-trail-tablet" d={trailLine(desktopPoints)} vectorEffect="non-scaling-stroke" />
@@ -187,7 +192,7 @@ export function LessonMap({
             const done = isQuiz ? stars > 0 : Boolean(progress.storyRead[lesson.id]);
             const state = done ? 'done' : unlocked ? 'unlocked' : 'locked';
             return (
-              <div key={i} className="station-wrap" style={style}>
+              <div key={i} className="station-wrap" style={style} onClick={!unlocked ? () => hintLocked(isQuiz ? "先學完這一段的字喔" : "先完成生字和小測驗喔") : undefined}>
                 <button
                   type="button"
                   className={`station station-special station-${state}`}
@@ -222,7 +227,7 @@ export function LessonMap({
           const current = st.char === firstUnlearned;
           const state = learned ? 'learned' : current ? 'current' : 'locked';
           return (
-            <div key={i} className="station-wrap" style={style}>
+            <div key={i} className="station-wrap" style={style} onClick={state === "locked" ? () => hintLocked("先學完前面的字喔") : undefined}>
               <button
                 type="button"
                 className={`station station-${state}`}

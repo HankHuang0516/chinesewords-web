@@ -5,7 +5,7 @@
 | 路徑 | 建議尺寸 | 去背 | 畫什麼／對應目標圖 |
 |---|---|---|---|
 | `public/art/ui/stage-skins/quiz-podium.webp` | 640×280 | 是 | 奶油色雙層黏土領獎台、紅色中帶；不含星星、心或字。 `docs/target/result/mobile.jpg` 中央。 |
-| `public/art/ui/stage-skins/quiz-cheer-board.webp` | 640×320 | 是 | 大綠色慶祝板與黏土亮點，中央留空放由程式顯示的稱讚。 `docs/target/quiz/*-correct.jpg`，依核准的答對圖。|
+| `public/art/ui/stage-skins/quiz-cheer-board.webp` | 640×320 | 是 | 大綠色慶祝板與黏土亮點，中央留空放由程式顯示的稱讚。 `docs/target/quiz/correct/{ipad,mobile}.jpg`，依核准的答對圖。|
 | `public/art/ui/stage-skins/cheering-pair.webp` | 680×450 | 是 | 橘衣男孩、藍蝴蝶結女孩開心舉手，大頭黑點眼，以角色表為準。供答對和 `docs/target/complete/ipad.jpg`。 |
 | `public/art/ui/stage-skins/sprout-cheer.webp` | 320×320 | 是 | 亮黃綠色小芽跳起，配一圈小光芒，不要陰影背景。 `docs/target/result/mobile.jpg`。 |
 | `public/art/ui/stage-skins/sprout-comfort.webp` | 320×320 | 是 | 小芽張開雙手微笑鼓勵，不畫眼淚，亮黃綠色、臉頰粉紅。與零顆心面板和答錯同用。 |

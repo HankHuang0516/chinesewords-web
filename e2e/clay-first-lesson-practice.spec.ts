@@ -1,3 +1,4 @@
+import { unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test } from '@playwright/test';
 const start='./#/lesson/k1-01';
 
@@ -18,6 +19,7 @@ test('黏土拼詞、拼句保留原字卡和進入練習的控制', async ({pag
 });
 
 test('故事書第 1 頁載入核准插圖，可朗讀、翻頁及回地圖', async ({page}) => {
+  await unlockStoriesForTest(page, 'k1-01');
   await page.goto(`${start}/story`);
   const story=page.locator('.clay-story');
   await expect(story.getByTestId('story-page')).toHaveAttribute('data-page','0');

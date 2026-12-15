@@ -82,3 +82,5 @@
 .clay-parent .parent-backup-label { position: relative; }
 .clay-parent .parent-backup-label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .clay-parent .parent-backup-label:focus-within { outline: 3px solid #0b597b; outline-offset: 2px; }
+
+.clay-parent .parent-app-name { text-align:center; font-size: 18px; margin: 4px 0; color:#38271b; }

@@ -1,3 +1,4 @@
+import { unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
 const base = './#/lesson/k1-01';
@@ -128,6 +129,7 @@ test('沒有錄音檔時，連續七次拖錯也會輪流鼓勵', async ({ page 
 
 test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ page }) => {
   await mockVoice(page, true);
+  await unlockStoriesForTest(page, 'k1-01');
   await page.route('**/audio/feedback/*.mp3', route => route.abort());
   await page.goto(`${base}/story`);
   const next = page.getByTestId('btn-next-page');
@@ -154,6 +156,7 @@ test('測驗中間留白不念答案；換畫面會取消待播的後半段', as
 
 test('設定關閉朗讀即停止；關閉時試聽顯示提示；故事返回也停止', async ({ page }) => {
   await mockVoice(page);
+  await unlockStoriesForTest(page, 'k1-01');
   await page.goto('./#/settings');
   const preview = page.getByRole('button', { name: '念一次' });
   await preview.click();

@@ -1,3 +1,4 @@
+import { unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
 async function stubSound(page: Page) {
@@ -26,6 +27,7 @@ test('答對吉祥物歡呼，結算可再玩，已得星星保留', async ({pag
     await page.getByTestId('btn-next').click();
   }
   await expect(page.getByTestId('quiz-finished')).toBeVisible();
+  await expect(page.getByTestId('hearts')).toHaveCount(1);
   await expect(page.locator('html')).toHaveAttribute('data-notes-played','4');
   await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars','3');
   await page.getByRole('button',{name:'再玩一次'}).click();
@@ -37,6 +39,7 @@ test('答對吉祥物歡呼，結算可再玩，已得星星保留', async ({pag
 test('故事讀完才有獎盃場景，返回保留最後一頁', async ({page}) => {
   await stubSound(page);
   await page.emulateMedia({reducedMotion:'reduce'});
+  await unlockStoriesForTest(page, 'k1-01');
   await page.goto('./#/lesson/k1-01/story');
   for(let i=0;i<4;i++) await page.getByTestId('btn-next-page').click();
   await page.getByTestId('btn-course-complete').click();

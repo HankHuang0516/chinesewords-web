@@ -87,7 +87,7 @@ export function Storybook({
         <div className="emoji-pic story-pic">
           <Art key={page} missingText={clay ? "插圖準備中" : undefined} id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
         </div>
-        <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} /></div>
+        <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} keepPunctuation /></div>
         <div className="flow-mascot-inline"><MascotReaction /></div>
         {isLast && (
           <p className="story-done" data-testid="story-done" role="status">

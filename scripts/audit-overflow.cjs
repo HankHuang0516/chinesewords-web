@@ -172,7 +172,7 @@ function auditInPage() {
           await check(`${id} ${c.char} 拼句拖字卡`);
         }
       }
-      if (L.story || L.stories) { await goto(`/lesson/${id}/story`); await check(`${id} 故事書`); }
+
       for (let qi = 0; qi < L.quizzes.length; qi++) {
         await goto(`/lesson/${id}/quiz/${qi}`);
         for (let ii = 0; ii < L.quizzes[qi].items.length; ii++) {
@@ -193,6 +193,19 @@ function auditInPage() {
           const nx = page.locator('[data-testid="btn-next"]'); if (await nx.count()) await nx.click(); await page.waitForTimeout(150);
         }
         await check(`${id} 測驗${qi + 1} 做完`);
+      }
+      if (L.story || L.stories) {
+        await page.evaluate(({ key, chars }) => {
+          // This audit tests layout, not earning each stroke. Seed the
+          // prerequisite explicitly, preserving the actual quiz scores above.
+          const p = JSON.parse(localStorage.getItem('chinesewords-progress') ?? '{"version":1}');
+          p.chars ??= {};
+          p.chars[key] = Object.fromEntries(chars.map(c => [c, {learnedAt:'2026-01-01T00:00:00.000Z'}]));
+          localStorage.setItem('chinesewords-progress', JSON.stringify(p));
+        }, { key: id, chars: L.chars.map(c => c.char) });
+        await page.reload();
+        await goto(`/lesson/${id}/story`);
+        await check(`${id} 故事書`);
       }
     }
     await ctx.close();

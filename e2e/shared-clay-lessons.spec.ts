@@ -1,3 +1,4 @@
+import { unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { LessonIndex, Lesson } from '../src/data/types';
@@ -32,6 +33,7 @@ test('每一課使用同一套黏土地圖，缺專屬背景不請求 404，路�
 });
 
 test('首課及下學期的筆順、拼詞、拼句、測驗與故事都有黏土樣式', async ({page}) => {
+  await unlockStoriesForTest(page, 'k1-00', 'k1b-12');
   for (const id of ['k1-00','k1b-12']) {
     const lesson = JSON.parse(readFileSync(`public/content/${id}.json`, 'utf8')) as Lesson;
     const char = encodeURIComponent(lesson.chars[0].char);

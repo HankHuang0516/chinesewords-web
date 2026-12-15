@@ -179,8 +179,10 @@ export function Quiz({
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
-        <h1 className="map-title"><Art id="ui/balloon" alt="氣球" decorative /> 小測驗</h1>
-        <Hearts left={hearts} />
+        {phase !== "finished" && <>
+          <h1 className="map-title"><Art id="ui/balloon" alt="氣球" decorative /> 小測驗</h1>
+          <Hearts left={hearts} />
+        </>}
       </header>
 
       {phase === 'exhausted' ? (
@@ -238,7 +240,7 @@ export function Quiz({
         </section>
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
-          <p className="big-message">測驗做完了！</p>
+          <h1 className="big-message">測驗做完了！</h1>
           <div className="quiz-stars quiz-result-platform" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
             <ArtStars count={stars} empty={3 - stars} />
           </div>

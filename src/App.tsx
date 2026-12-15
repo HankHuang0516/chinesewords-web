@@ -21,7 +21,7 @@ import {
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
-import { LessonMap } from './screens/LessonMap';
+import { LessonMap, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { Storybook } from './screens/Storybook';
@@ -44,7 +44,9 @@ type Route =
   | { name: 'story'; lessonId: string; complete?: boolean };
 
 function parseHash(): Route {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  let parts: string[];
+  try { parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
+  catch { return { name: 'home' }; }
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
@@ -101,7 +103,10 @@ export default function App() {
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
-  useEffect(() => setError(''), [route]);
+  useEffect(() => {
+    setError('');
+    if (route.name === 'home' && location.hash && location.hash !== '#/') go({ name: 'home' }, { replace: true });
+  }, [route]);
 
   useEffect(() => {
     const update = () => setIsOnline(navigator.onLine);
@@ -179,7 +184,7 @@ export default function App() {
   } else if (!index) {
     body = (
       <main className="screen center-screen">
-        <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> 載入中…</p>
+        <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> {isOnline ? "載入中…" : "目前沒有網路"}</p>
         <button
           type="button"
           className="big-btn big-btn-primary"
@@ -230,7 +235,7 @@ export default function App() {
     if (!lesson) {
       body = (
         <main className="screen center-screen">
-          <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> 載入中…</p>
+          <p className="big-message"><Art id="ui/rainbow" alt="彩虹" decorative /> {isOnline ? "載入中…" : "目前沒有網路"}</p>
           <button
             type="button"
             className="big-btn big-btn-primary"
@@ -266,6 +271,14 @@ export default function App() {
             )
           }
         />
+      );
+    } else if (route.name === 'story' && !storyUnlocked(lesson, progress)) {
+      body = (
+        <main className="screen center-screen" data-testid="locked-story">
+          <p className="big-message">故事書還沒開啟</p>
+          <p>先完成這一課的生字和小測驗，就能讀故事。</p>
+          <button type="button" className="big-btn" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+        </main>
       );
     } else if (route.name === 'story') {
       const readyLessons = index.grades.flatMap(grade => grade.terms.flatMap(term => term.lessons)).filter(entry => entry.ready);
