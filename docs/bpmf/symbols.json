@@ -1,7 +1,7 @@
 {
-  "version": 1,
-  "note": "教學讀音依首冊教法（聲母加韻念，如ㄅ念ㄅㄜ）；筆畫數與走向依教育部國語注音符號手冊，正式描寫軌跡用手冊動畫SVG/XML（CC BY 4.0，標示教育部）萃取。ㄓ/ㄖ手冊4筆可省3筆。",
-  "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html",
+  "version": 2,
+  "note": "重核版(2026-12-15)：筆畫數逐一對照教育部《國語注音符號手冊》聲符/韻符說明表。ㄅ手冊列一畫(非二畫)，ㄆ二畫末筆不捺，ㄇ二畫末筆不鉤。教學讀音統一台灣學校傳統念法：ㄅㄆㄇㄈ加ㄜ(ㄅㄜㄆㄜㄇㄜㄈㄜ)，ㄉㄊㄋㄌㄍㄎㄏ加ㄜ，ㄐㄑㄒ加ㄧ，ㄓㄔㄕㄖㄗㄘㄙ單念本音；另有加ㄛ念法(ㄅㄛ等)本表不取。正式描寫軌跡用手冊動畫SVG/XML(CC BY 4.0，標示教育部)萃取。ㄓ/ㄖ手冊4筆可省3筆。",
+  "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
   "symbols": [
     {
       "symbol": "ㄅ",
@@ -22,15 +22,15 @@
       "strokes": [
         {
           "order": 1,
-          "description": "起筆左上，橫向右，折向左下，再折向右下方收筆（一筆多轉彎）"
+          "description": "一筆（豎橫折鉤）：起筆左上，先短豎向下，折橫向右，再折向下、末端向左勾出；中途不提筆"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
     },
     {
       "symbol": "ㄆ",
       "type": "聲母",
-      "teachingReading": "ㄆㄛ",
+      "teachingReading": "ㄆㄜ",
       "ttsSubstitute": "坡",
       "examples": [
         {
@@ -46,19 +46,19 @@
       "strokes": [
         {
           "order": 1,
-          "description": "起筆左上，橫向右、折下、向左勾出（橫折鉤）"
+          "description": "起筆左上，撇向右下接橫向右（橫筆約在上三分之一處），再折成長撇向左下收筆"
         },
         {
           "order": 2,
-          "description": "起筆中上，撇向左下收筆，不捺"
+          "description": "起筆中間偏右，長頓點向右下斜落，末筆不捺"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
     },
     {
       "symbol": "ㄇ",
       "type": "聲母",
-      "teachingReading": "ㄇㄛ",
+      "teachingReading": "ㄇㄜ",
       "ttsSubstitute": "摸",
       "examples": [
         {
@@ -78,15 +78,15 @@
         },
         {
           "order": 2,
-          "description": "起筆與第一筆相接，橫向右、折豎向下，不鉤"
+          "description": "起筆與第一筆起筆相接（左上），橫向右，折豎向下，末筆不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
     },
     {
       "symbol": "ㄈ",
       "type": "聲母",
-      "teachingReading": "ㄈㄛ",
+      "teachingReading": "ㄈㄜ",
       "ttsSubstitute": "佛",
       "examples": [
         {
@@ -109,7 +109,7 @@
           "description": "起筆與第一筆相接，豎下、彎向右上勾出（豎彎鉤）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
     },
     {
       "symbol": "ㄉ",
