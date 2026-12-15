@@ -40,3 +40,23 @@
   .picture-quiz .picquiz-target .art-slot { width: min(220px, 70vw); }
   .bpmf-rep .art-slot { width: min(200px, 60vw); }
 }
+/* 總指揮 12/16（看板 #53）：容器不設高度上限（以前 38vh 讓圖＋字溢出、蓋到答案卡），
+   圖高依畫面剩餘高度算；字與答案卡至少隔 12px；1024×768、1366×1024、390×844、412×730、360×640 整頁不捲動。 */
+.picture-quiz .picquiz-target { max-height: none; margin: 4px auto 0; gap: 4px; }
+.picture-quiz .picquiz-target .art-slot {
+  width: auto; max-width: min(320px, 80vw); max-height: none; aspect-ratio: 1 / 1; object-fit: contain;
+  height: clamp(200px, calc(100dvh - 495px), 320px);
+}
+.picture-quiz .picquiz-word { font-size: 36px; line-height: 1.2; }
+.picture-quiz .picquiz-options { margin-top: 12px; }
+@media (max-width: 640px) {
+  .picture-quiz .picquiz-target .art-slot { height: clamp(120px, calc(100dvh - 560px), 280px); }
+  .picture-quiz .picquiz-word { font-size: 30px; }
+  .picture-quiz .picquiz-options { gap: 12px; padding: 4px; }
+  .picture-quiz .picquiz-option { width: 96px; height: 96px; min-width: 96px; min-height: 96px; }
+  .picture-quiz .picquiz-option-symbol { font-size: 56px; }
+  .picture-quiz .picquiz-symbol { font-size: min(120px, 22vh); }
+  /* 選圖題：圖卡比符號卡大，三張一列剛好填滿寬度 */
+  .picture-quiz .picquiz-option:has(img) { width: min(calc((100vw - 56px) / 3), 132px); height: min(calc((100vw - 56px) / 3), 132px); border-width: 5px; }
+  .picture-quiz .picquiz-option:has(img) .art-slot { width: 94%; height: 94%; }
+}
