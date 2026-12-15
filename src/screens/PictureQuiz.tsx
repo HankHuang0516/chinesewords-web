@@ -18,7 +18,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   lesson: Lesson;
   groupIndex: number;
   onBack: () => void;
-  onFinish: (result: { stars: number; mistakes: number }) => void;
+  onFinish: (result: { stars: number; mistakes: { itemIndex: number; chose: string }[] }) => void;
 }) {
   const group = lesson.groups[groupIndex] ?? [];
   const chars = group
@@ -36,11 +36,16 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   const [solved, setSolved] = useState(false);
-  const [mistakes, setMistakes] = useState(0);
+  const [mistakes, setMistakes] = useState<{ itemIndex: number; chose: string }[]>([]);
   const [burst, setBurst] = useState(false);
   const q = questions[idx];
   const options = useMemo(
-    () => (q ? seededShuffle(chars, `picquiz-${lesson.id}-${groupIndex}-${idx}`) : []),
+    () => {
+      if (!q) return [];
+      const others = seededShuffle(chars.filter((c) => c.char !== q.target.char),
+        `picquiz-others-${lesson.id}-${groupIndex}-${idx}`).slice(0, 2);
+      return seededShuffle([q.target, ...others], `picquiz-${lesson.id}-${groupIndex}-${idx}`);
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [lesson.id, groupIndex, idx],
   );
@@ -49,7 +54,9 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
     if (!q) return;
     setWrong([]);
     setSolved(false);
-    say(q.target.say);
+    say(q.kind === 'sym-to-pic'
+      ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
+      : repWord(q.target.say));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx]);
 
@@ -64,7 +71,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
       celebrate('correct');
       sayFeedback('correct', `答對了！${word}的${q.target.char}`);
     } else {
-      setMistakes((m) => m + 1);
+      setMistakes((m) => [...m, { itemIndex: idx, chose: c }]);
       setWrong((w) => (w.includes(c) ? w : [...w, c]));
       sayFeedback('wrong', '再看一看，想一想');
     }
@@ -74,7 +81,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
     stopSaying();
     if (idx + 1 < questions.length) setIdx(idx + 1);
     else {
-      onFinish({ stars: mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1, mistakes });
+      onFinish({ stars: mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1, mistakes });
       onBack();
     }
   };
@@ -91,7 +98,9 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
 
       <p className="build-prompt">
         {q.kind === 'pic-to-sym' ? `這是${word}，哪一個是${word}的符號？` : `聽一聽，哪一張圖是這個符號的圖？`}
-        <button type="button" className="chip-btn" data-testid="btn-picquiz-replay" onClick={() => say(q.target.say)}>
+        <button type="button" className="chip-btn" data-testid="btn-picquiz-replay" onClick={() => say(q.kind === 'sym-to-pic'
+          ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
+          : repWord(q.target.say))}>
           <Art id="ui/speaker" decorative /> 點我聽
         </button>
       </p>
@@ -110,7 +119,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
       <div className="picquiz-options">
         {options.map((c) => {
           const isRight = c.char === q.target.char;
-          const state = solved && isRight ? ' is-right' : wrong.includes(c.char) ? ' is-wrong' : '';
+          const state = (solved || wrong.length > 0) && isRight ? ' is-right' : wrong.includes(c.char) ? ' is-wrong' : '';
           return (
             <button
               key={c.char}

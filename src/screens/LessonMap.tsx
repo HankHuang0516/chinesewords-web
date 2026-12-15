@@ -206,7 +206,11 @@ export function LessonMap({
           }
           const learned = isLearned(progress, lesson.id, st.char);
           const current = st.char === firstUnlearned;
-          const state = learned ? 'learned' : current ? 'current' : 'locked';
+          // 圖卡複習沒過不能往下走（審查修4）：上一組圖卡站未完成，本組符號鎖住
+          const gi = lesson.groups.findIndex((g) => g.includes(st.char));
+          const gated = lesson.id.startsWith('bpmf') && gi > 0 &&
+            quizStarsOf(progress, lesson.id, 10 + gi - 1) === 0;
+          const state = learned ? 'learned' : current && !gated ? 'current' : 'locked';
           return (
             <div key={i} className="station-wrap" style={style}>
               <button

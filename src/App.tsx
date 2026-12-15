@@ -349,7 +349,7 @@ export default function App() {
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' ? null
+      : route.name === 'quiz' || route.name === 'picquiz' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
             : route.name;
