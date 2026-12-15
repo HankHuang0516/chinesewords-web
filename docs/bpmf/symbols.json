@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "note": "教學讀音依首冊教法（聲母加韻念，如ㄅ念ㄅㄜ）；筆畫數與走向依教育部國語注音符號手冊，正式描寫軌跡用手冊動畫SVG/XML（CC BY 4.0，標示教育部）萃取。ㄓ/ㄖ手冊4筆可省3筆。",
+  "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html",
+  "symbols": [
+    {
+      "symbol": "ㄅ",
+      "type": "聲母",
+      "teachingReading": "ㄅㄜ",
+      "ttsSubstitute": "玻",
+      "examples": [
+        {
+          "word": "爸爸",
+          "zhuyin": "ㄅㄚˋ ㄅㄚ˙"
+        },
+        {
+          "word": "杯子",
+          "zhuyin": "ㄅㄟ ㄗ˙"
+        }
+      ],
+      "strokeCount": 1,
+      "strokes": [
+        {
+          "order": 1,
+          "description": "起筆左上，橫向右，折向左下，再折向右下方收筆（一筆多轉彎）"
+        }
+      ],
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+    },
+    {
+      "symbol": "ㄆ",
+      "type": "聲母",
+      "teachingReading": "ㄆㄛ",
+      "ttsSubstitute": "坡",
+      "examples": [
+        {
+          "word": "蘋果",
+          "zhuyin": "ㄆㄧㄥˊ ㄍㄨㄛˇ"
+        },
+        {
+          "word": "葡萄",
+          "zhuyin": "ㄆㄨˊ ㄊㄠˊ"
+        }
+      ],
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "description": "起筆左上，橫向右、折下、向左勾出（橫折鉤）"
+        },
+        {
+          "order": 2,
+          "description": "起筆中上，撇向左下收筆，不捺"
+        }
+      ],
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+    },
+    {
+      "symbol": "ㄇ",
+      "type": "聲母",
+      "teachingReading": "ㄇㄛ",
+      "ttsSubstitute": "摸",
+      "examples": [
+        {
+          "word": "媽媽",
+          "zhuyin": "ㄇㄚ ㄇㄚ˙"
+        },
+        {
+          "word": "帽子",
+          "zhuyin": "ㄇㄠˋ ㄗ˙"
+        }
+      ],
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "description": "起筆左上，豎直向下"
+        },
+        {
+          "order": 2,
+          "description": "起筆與第一筆相接，橫向右、折豎向下，不鉤"
+        }
+      ],
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+    },
+    {
+      "symbol": "ㄈ",
+      "type": "聲母",
+      "teachingReading": "ㄈㄛ",
+      "ttsSubstitute": "佛",
+      "examples": [
+        {
+          "word": "飛機",
+          "zhuyin": "ㄈㄟ ㄐㄧ"
+        },
+        {
+          "word": "風箏",
+          "zhuyin": "ㄈㄥ ㄓㄥ"
+        }
+      ],
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "description": "起筆左上，橫向右"
+        },
+        {
+          "order": 2,
+          "description": "起筆與第一筆相接，豎下、彎向右上勾出（豎彎鉤）"
+        }
+      ],
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+    }
+  ]
+}
