@@ -5,7 +5,8 @@ import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
-import { say, stopSaying } from '../speech/say';
+import { say, sayFeedback, stopSaying } from '../speech/say';
+import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 
 export interface QuizResult {
@@ -36,6 +37,9 @@ export function Quiz({
   const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
 
   const item = quiz?.items[itemIdx];
+  // Pause at the blank without telling the child which tile to pick.
+  const prompt = item ? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
+  usePromptSpeech(`${lesson.id}/${quizIndex}/${itemIdx}`, prompt);
 
   const tiles: Tile[] = useMemo(() => {
     if (!item) return [];
@@ -89,7 +93,7 @@ export function Quiz({
     setWrongArtwork(true);
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
     setHearts((h) => Math.max(0, h - 1));
-    say('再看一看圖，想一想');
+    sayFeedback('wrong', '再看一看圖，想一想');
     return true;
   };
 
@@ -97,10 +101,11 @@ export function Quiz({
     setWrongArtwork(false);
     setPhase('correct');
     setBurst(true);
-    say(`答對了！${item.sentence}`);
+    sayFeedback('correct', `答對了！${item.sentence}`);
   };
 
   const next = () => {
+    if (phase !== 'correct') return;
     stopSaying();
     if (itemIdx + 1 < quiz.items.length) {
       setItemIdx(itemIdx + 1);
@@ -108,7 +113,7 @@ export function Quiz({
     } else {
       setPhase('finished');
       setBurst(true);
-      say(`測驗做完了，得到 ${stars} 顆星！`);
+      sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星！`);
       if (!finishedRef.current) {
         finishedRef.current = true;
         onFinish({ stars, mistakes: mistakesRef.current });
@@ -141,7 +146,6 @@ export function Quiz({
               slots={[item.ruby[item.blank]]}
               tiles={tiles}
               slotSize={84}
-              hintAfter={Infinity}
               onWrong={handleWrong}
               onComplete={handleCorrect}
               beforeSlots={item.ruby
@@ -157,21 +161,16 @@ export function Quiz({
               }
             />
           </div>
-          {phase === 'correct' ? (
-            <div className="quiz-correct" role="status">
-              <p className="quiz-correct-text"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
-              <button
-                type="button"
-                className="big-btn big-btn-primary next-btn"
-                data-testid="btn-next"
-                onClick={next}
-              >
-                {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
-              </button>
-            </div>
-          ) : (
-            <p className="build-prompt">看圖，把對的字拖進空格</p>
-          )}
+          <div className="quiz-correct">
+            {phase === 'correct' ? (
+              <p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
+            ) : (
+              <p className="build-prompt">看圖，把對的字拖進空格 <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
+            )}
+            <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
+              {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
+            </button>
+          </div>
         </section>
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">

@@ -31,7 +31,7 @@ test('拍拍手每個關卡都在黏土路線上，原來的解鎖狀態不變',
   await expect(map).toBeVisible();
 });
 
-test('生字頁仍可重播、進描寫、到拼詞，手機寬度不溢出', async ({ page }) => {
+test('生字頁可重播、進描寫，未寫完不能跳關，手機寬度不溢出', async ({ page }) => {
   await page.goto('./#/lesson/k1-01');
   await page.locator('[data-state="current"]').click();
   const stroke = page.locator('.clay-stroke');
@@ -59,6 +59,7 @@ test('生字頁仍可重播、進描寫、到拼詞，手機寬度不溢出', as
   await expect(writer).toHaveAttribute('data-observed-replay','yes');
   await stroke.getByTestId('btn-rewrite').click();
   await expect(page.getByTestId('writer-box')).toHaveAttribute('data-phase','quiz');
-  await stroke.getByTestId('btn-next').click();
-  await expect(page.locator('.flow-screen h1')).toContainText('拼詞');
+  await expect(stroke.getByTestId('btn-next')).toBeDisabled();
+  await stroke.getByTestId('btn-flow-back').click();
+  await expect(page.locator('.clay-lesson-map')).toBeVisible();
 });

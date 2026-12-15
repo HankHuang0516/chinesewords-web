@@ -1,3 +1,4 @@
+import { writeCharacter } from './write-character';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Lesson } from '../src/data/types';
@@ -106,8 +107,8 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
     for (const char of lesson1.groups[gi]) {
       const data = lesson1.chars.find((c) => c.char === char)!;
       await page.locator(`[data-testid="station"][data-char="${char}"]`).click();
-      // 筆順頁直接下一步（描寫不是必做）
-      await expect(page.locator('[data-testid="writer-box"]')).toBeVisible();
+      await expect(page.getByTestId('btn-next')).toBeDisabled();
+      await writeCharacter(page, data);
       await page.locator('[data-testid="btn-next"]').click();
       for (const word of data.words) {
         await fillSlots(page, [...word.w]);

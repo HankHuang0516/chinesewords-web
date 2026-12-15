@@ -606,7 +606,9 @@ button {
 }
 
 .tile-hint {
-  animation: tile-glow 0.8s ease-in-out infinite alternate;
+  outline: 3px solid #1f6d3d;
+  outline-offset: 2px;
+  animation: tile-glow 360ms ease-out;
 }
 
 .tile-shake {
@@ -1381,4 +1383,29 @@ html, body, #root, button, .screen {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
+}
+
+.flow-screen .next-btn:disabled {
+  filter: grayscale(1);
+  opacity: .6;
+  cursor: not-allowed;
+}
+.flow-screen .next-btn:not(:disabled) { animation: lesson-next-ready 260ms ease-out; }
+@keyframes lesson-next-ready {
+  from { transform: scale(.95); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-screen .next-btn:not(:disabled) { animation: none; }
+}
+.flow-prompt-audio {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 6px;
+}
+.flow-prompt-audio button,
+.quiz-screen .build-prompt button {
+  min-width: 56px;
+  min-height: 56px;
+  padding: 6px 12px;
 }

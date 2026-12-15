@@ -4,7 +4,8 @@ import type { CharData, Lesson, RubyChar } from '../data/types';
 import { Ruby, RubyLine } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
-import { say, stopSaying } from '../speech/say';
+import { say, sayFeedback, stopSaying } from '../speech/say';
+import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, lessonArtId } from '../art/Art';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
@@ -26,7 +27,6 @@ function CharStroke({
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
   const mistakesRef = useRef(0);
-  const perStrokeRef = useRef<Record<number, number>>({});
   const lastSayRef = useRef(0);
   const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>('animating');
   const [flash, setFlash] = useState(false);
@@ -38,23 +38,21 @@ function CharStroke({
     const w = writerRef.current;
     if (!w) return;
     mistakesRef.current = 0;
-    perStrokeRef.current = {};
     setPhase('quiz');
     w.quiz({
-      showHintAfterMisses: 1,
+      showHintAfterMisses: 3,
       leniency: 1.2,
       onMistake: (strokeData) => {
         mistakesRef.current += 1;
         const n = strokeData.strokeNum;
-        perStrokeRef.current[n] = (perStrokeRef.current[n] ?? 0) + 1;
         setFlash(true);
         setTimeout(() => setFlash(false), 350);
         const now = Date.now();
         if (now - lastSayRef.current > 1600) {
           lastSayRef.current = now;
-          say('再試一次');
+          sayFeedback('wrong', '再試一次');
         }
-        if (perStrokeRef.current[n] >= 3) {
+        if (mistakesRef.current >= 3) {
           // 同一筆錯 3 次：示範那一筆
           writerRef.current?.highlightStroke(n);
         }
@@ -62,7 +60,7 @@ function CharStroke({
       onComplete: () => {
         setPhase('done');
         setBurst(true);
-        say('寫得好！');
+        sayFeedback('complete', '寫得好！');
         onWritingDone(mistakesRef.current);
       },
     });
@@ -73,11 +71,10 @@ function CharStroke({
     if (!w) return;
     w.cancelQuiz();
     setPhase('animating');
-    say(data.say);
     w.animateCharacter({
-      onComplete: () => startQuiz(),
+      onComplete: () => { if (writerRef.current === w) startQuiz(); },
     });
-  }, [data.say, startQuiz]);
+  }, [startQuiz]);
 
   useEffect(() => {
     if (!boxRef.current) return;
@@ -101,8 +98,8 @@ function CharStroke({
     const t = setTimeout(() => playAnimation(), 250);
     return () => {
       clearTimeout(t);
+      writerRef.current = null;
       writer.cancelQuiz();
-      stopSaying();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.char]);
@@ -158,7 +155,7 @@ function CharStroke({
           </div>
         )}
         <div className="stroke-buttons">
-          <button type="button" className="big-btn" data-testid="btn-replay" onClick={playAnimation}>
+          <button type="button" className="big-btn" data-testid="btn-replay" onClick={() => { say(data.say); playAnimation(); }}>
             <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} alt="播放三角形" decorative /> <span>筆順</span>
           </button>
           <button
@@ -174,7 +171,7 @@ function CharStroke({
             <Art id={clay ? "ui/stage-skins/stroke-write" : "ui/pencil"} alt="鉛筆" decorative /> <span>寫字</span>
           </button>
           <button type="button" className="big-btn" data-testid="btn-say" onClick={() => say(data.say)}>
-            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} alt="喇叭" decorative /> <span>念</span>
+            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} alt="喇叭" decorative /> <span>點我聽</span>
           </button>
         </div>
       </aside>
@@ -213,6 +210,8 @@ export function CharFlow({
   onFinish: () => void;
   onWritingDone: (mistakes: number) => void;
 }) {
+  const [strokeDone, setStrokeDone] = useState(false);
+  const [wordDone, setWordDone] = useState(false);
   const [wordIdx, setWordIdx] = useState(0);
   const [sentIdx, setSentIdx] = useState(0);
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
@@ -220,6 +219,9 @@ export function CharFlow({
 
   const word = data.words[wordIdx];
   const sentence = data.sentences[sentIdx];
+  const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
+  const prompt = step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
+  usePromptSpeech(`${lesson.id}/${data.char}/${step}/${wordIdx}/${sentIdx}`, prompt ?? '');
 
   const wordTiles = useMemo(() => {
     if (!word) return [];
@@ -247,13 +249,17 @@ export function CharFlow({
   );
 
   const next = () => {
+    if (!canAdvance) return;
     stopSaying();
     if (step === 'stroke') {
       if (data.words.length > 0) onStepChange('word');
       else if (data.sentences.length > 0) onStepChange('sentence');
       else onFinish();
     } else if (step === 'word') {
-      if (wordIdx + 1 < data.words.length) setWordIdx(wordIdx + 1);
+      if (wordIdx + 1 < data.words.length) {
+        setWordDone(false);
+        setWordIdx(wordIdx + 1);
+      }
       else if (data.sentences.length > 0) {
         onStepChange('sentence');
         setSentPhase('show');
@@ -265,12 +271,6 @@ export function CharFlow({
       } else onFinish();
     }
   };
-
-  useEffect(() => {
-    if (step === 'sentence' && sentPhase === 'show' && sentence) {
-      say(sentence.text);
-    }
-  }, [step, sentPhase, sentence]);
 
   const clay = step === 'stroke' && lesson.id === 'k1-01';
   const clayPractice = step !== 'stroke' && lesson.id === 'k1-01';
@@ -292,23 +292,29 @@ export function CharFlow({
         </span>
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={onWritingDone} clay={clay} />}
+      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
+
+      {(step === 'word' || step === 'sentence') && prompt && (
+        <div className="flow-prompt-audio">
+          <button type="button" className="chip-btn" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
+            <Art id="ui/speaker" decorative /> 點我聽
+          </button>
+        </div>
+      )}
 
       {step === 'word' && word && (
         <section className="build-section">
           {clayPractice && <Art id="ui/stage-skins/word-art" decorative className="practice-lesson-art" />}
           <p className="build-prompt">
             把字卡拖進格子，拼出一個詞
-            <button type="button" className="chip-btn" onClick={() => say(word.w)}>
-              <Art id="ui/speaker" alt="喇叭" decorative /> 聽聽看
-            </button>
           </p>
           <TileBoard
             key={`w-${wordIdx}`}
             slots={word.ruby}
             tiles={wordTiles}
             onComplete={() => {
-              say(word.w);
+              setWordDone(true);
+              sayFeedback('complete', word.w);
               setBurst(true);
             }}
           />
@@ -323,9 +329,6 @@ export function CharFlow({
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
               <div className="sentence-actions">
-                <button type="button" className="big-btn" onClick={() => say(sentence.text)}>
-                  <Art id="ui/speaker" alt="喇叭" decorative /> 念一次
-                </button>
                 <button
                   type="button"
                   className="big-btn big-btn-primary"
@@ -348,7 +351,7 @@ export function CharFlow({
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');
-                  say(sentence.text);
+                  sayFeedback('complete', sentence.text);
                   setBurst(true);
                 }}
               />
@@ -371,6 +374,7 @@ export function CharFlow({
           type="button"
           className="big-btn big-btn-primary next-btn"
           data-testid="btn-next"
+          disabled={!canAdvance}
           onClick={next}
         >
           <span>下一步</span> <Art id={clay ? "ui/stage-skins/stroke-next" : clayPractice ? "ui/stage-skins/practice-next" : "ui/arrow-right"} alt="右箭頭" decorative />

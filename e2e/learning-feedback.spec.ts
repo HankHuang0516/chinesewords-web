@@ -1,0 +1,106 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const base = './#/lesson/k1-01';
+const char = `${base}/char/%E6%8B%8D`;
+
+async function mockVoice(page: Page) {
+  await page.addInitScript(() => {
+    const root = window as Window & { speechLog?: string[] };
+    root.speechLog = [];
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+      cancel: () => root.speechLog!.push('stop'),
+      resume: () => {}, getVoices: () => [],
+      addEventListener: () => {}, removeEventListener: () => {},
+      speak: (utterance: SpeechSynthesisUtterance) => root.speechLog!.push(utterance.text),
+    }});
+    if (!window.SpeechSynthesisUtterance) {
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {
+        constructor(public text: string) {}
+      }});
+    }
+  });
+}
+const readSpeech = (page: Page) =>
+  page.evaluate(() => (window as Window & {speechLog?: string[]}).speechLog ?? []);
+
+async function place(page: Page, char: string, i = 0) {
+  const tile = page.getByTestId('tile').and(page.locator(`[data-char="${char}"]`)).first();
+  const slot = page.getByTestId('slot').nth(i);
+  // Clicking a selected wrong tile again deselects it. Drag every attempt
+  // so the test counts actual drops, not alternating selection toggles.
+  await slot.scrollIntoViewIfNeeded();
+  await tile.scrollIntoViewIfNeeded();
+  const from = (await tile.boundingBox())!;
+  const to = (await slot.boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+  await page.mouse.up();
+}
+
+test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', async ({ page }, info) => {
+  await mockVoice(page);
+  await page.goto(`${char}/word`);
+  await expect.poll(() => readSpeech(page)).toContain('拍手');
+  await expect(page.getByRole('button', { name:'點我聽' })).toBeVisible();
+  const next = page.getByTestId('btn-next');
+  await expect(next).toBeDisabled();
+  if (process.env.CLAY_FLOW_CAPTURE && info.project.name !== 'webkit-ipad') {
+    await next.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${process.env.CLAY_FLOW_CAPTURE}/${info.project.name}-disabled.png` });
+  }
+  await place(page, '手');
+  await place(page, '手');
+  await expect(page.locator('[data-hint="true"]')).toHaveCount(0);
+  await place(page, '手');
+  await expect(page.locator('[data-hint="true"]')).toHaveAttribute('data-char', '拍');
+  await expect(next).toBeDisabled();
+  await place(page, '拍', 0);
+  await place(page, '手', 1);
+  await expect(next).toBeEnabled();
+  if (process.env.CLAY_FLOW_CAPTURE && info.project.name !== 'webkit-ipad') {
+    await page.screenshot({ path: `${process.env.CLAY_FLOW_CAPTURE}/${info.project.name}-enabled.png` });
+  }
+  const last = (await readSpeech(page)).length;
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect.poll(async () => (await readSpeech(page)).slice(last).slice(-1)[0]).toBe('拍一拍');
+});
+
+test('生字、拼句、小測驗進題自動朗讀；返回不受限制', async ({ page }) => {
+  await mockVoice(page);
+  await page.goto(`${char}/stroke`);
+  await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').join(' ')).toContain('拍');
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
+  await page.getByTestId('btn-flow-back').click();
+  await expect(page.locator('.clay-lesson-map')).toBeVisible();
+  await page.goto(`${char}/sentence`);
+  await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').slice(-1)[0]).toContain('拍一拍');
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
+  const replay = page.getByTestId('btn-prompt-replay');
+  await expect(replay).toBeVisible();
+  expect((await replay.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  await page.getByTestId('btn-scatter').click();
+  const previousEvents = (await readSpeech(page)).length;
+  await replay.click();
+  await expect.poll(async () => (await readSpeech(page)).slice(previousEvents).slice(-1)[0]).toContain('拍一拍');
+  await page.goto(`${base}/quiz/0`);
+  await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').slice(-1)[0]).toContain('空格');
+  const next = page.getByTestId('btn-next');
+  await expect(next).toBeDisabled();
+  const right = (await page.getByTestId('slot').getAttribute('data-expected'))!;
+  const wrong = (await page.getByTestId('tile').and(page.locator(`:not([data-char="${right}"])`)).first().getAttribute('data-char'))!;
+  for (let i = 0; i < 3; i++) await place(page, wrong);
+  await expect(page.locator('[data-hint="true"]')).toHaveAttribute('data-char', right);
+  await expect(next).toBeDisabled();
+  await place(page, right);
+  await expect(next).toBeEnabled();
+});
+
+test('關掉朗讀後仍可進題，不呼叫語音', async ({ page }) => {
+  await mockVoice(page);
+  await page.addInitScript(() => localStorage.setItem('chinesewords-settings', JSON.stringify({ voice: false })));
+  await page.goto(`${char}/word`);
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
+  expect((await readSpeech(page)).filter(v => v !== 'stop')).toEqual([]);
+});

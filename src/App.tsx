@@ -27,7 +27,7 @@ import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
-import { say } from './speech/say';
+import { unlockSpeech } from './speech/say';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
@@ -76,6 +76,15 @@ function go(route: Route) {
 }
 
 export default function App() {
+  useEffect(() => {
+    const unlock = (event: Event) => { if (event.isTrusted) unlockSpeech(); };
+    window.addEventListener('pointerup', unlock, true);
+    window.addEventListener('keydown', unlock, true);
+    return () => {
+      window.removeEventListener('pointerup', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    };
+  }, []);
   const [route, setRoute] = useState<Route>(parseHash);
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
@@ -162,7 +171,7 @@ export default function App() {
               go({ name: 'home' });
             }}
           >
-            <Art id="ui/home" alt="房子" decorative /> 回首頁
+            <Art id="ui/stage-skins/back" decorative /> 回首頁
           </button>
           <button type="button" className="big-btn" onClick={() => location.reload()}>
             再試一次
@@ -180,7 +189,7 @@ export default function App() {
           data-testid="btn-loading-home"
           onClick={() => go({ name: 'home' })}
         >
-          <Art id="ui/home" alt="房子" decorative /> 回首頁
+          <Art id="ui/stage-skins/back" decorative /> 回首頁
         </button>
       </main>
     );
@@ -226,7 +235,7 @@ export default function App() {
             data-testid="btn-loading-home"
             onClick={() => go({ name: 'home' })}
           >
-            <Art id="ui/home" alt="房子" decorative /> 回首頁
+            <Art id="ui/stage-skins/back" decorative /> 回首頁
           </button>
         </main>
       );
@@ -296,7 +305,6 @@ export default function App() {
           }
           onFinish={() => {
             updateProgress((p) => markLearned(p, lesson.id, data.char));
-            say(`「${data.char}」學完了！`);
             go({ name: 'map', lessonId: lesson.id });
           }}
         />
