@@ -29,3 +29,14 @@
 .bpmf-rep { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 10px; }
 .bpmf-rep img { max-width: min(220px, 60vw); max-height: 26vh; object-fit: contain; }
 .bpmf-rep span { font-size: 28px; font-weight: 700; }
+/* 退回修：代表圖要大、返回鍵/喇叭套尺寸（art-slot 預設 16px） */
+.picture-quiz .picquiz-target .art-slot { width: min(320px, 70vw); height: auto; max-height: 36vh; object-fit: contain; }
+.picture-quiz .picquiz-option .art-slot { width: 90%; height: 90%; object-fit: contain; }
+.picture-quiz .topbar .round-btn { min-width: 72px; min-height: 72px; width: 72px; height: 72px; }
+.picture-quiz .topbar .round-btn .art-slot { width: 100%; height: 100%; display: block; }
+.picture-quiz .chip-btn .art-slot { width: 32px; height: 32px; }
+.bpmf-rep .art-slot { width: min(260px, 60vw); height: auto; max-height: 28vh; object-fit: contain; }
+@media (max-width: 640px) {
+  .picture-quiz .picquiz-target .art-slot { width: min(220px, 70vw); }
+  .bpmf-rep .art-slot { width: min(200px, 60vw); }
+}
