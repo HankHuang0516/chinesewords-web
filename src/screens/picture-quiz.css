@@ -40,3 +40,26 @@
   .picture-quiz .picquiz-target .art-slot { width: min(220px, 70vw); }
   .bpmf-rep .art-slot { width: min(200px, 60vw); }
 }
+/* iPad 768 高：代表圖+字+答案卡不重疊，字與答案卡至少隔12px */
+.picture-quiz .picquiz-target { max-height: 30vh; }
+.picture-quiz .picquiz-target .art-slot { max-height: 24vh; }
+.picture-quiz .picquiz-options { margin-top: 12px; position: relative; }
+@media (max-height: 800px) {
+  .picture-quiz .picquiz-target .art-slot { width: min(240px, 60vw); max-height: 22vh; }
+  .picture-quiz .picquiz-option { width: 120px; height: 120px; }
+}
+/* 退回2：圖保持大、短畫面整頁不捲 */
+.picture-quiz .picquiz-target .art-slot {
+  width: min(320px, 70vw); height: min(320px, calc(100dvh - 500px));
+  min-height: 200px; max-height: none; object-fit: contain;
+}
+@media (max-height: 800px) and (min-width: 641px) {
+  .picture-quiz .picquiz-target .art-slot { width: 280px; height: 250px; min-height: 240px; }
+}
+@media (max-height: 760px) {
+  .picture-quiz { padding-top: 4px; }
+  .picture-quiz .picquiz-target .art-slot { width: 180px; height: 170px; min-height: 160px; }
+  .picture-quiz .picquiz-word { font-size: 32px; }
+  .picture-quiz .picquiz-option { width: 96px; height: 96px; min-width: 96px; min-height: 96px; }
+  .picture-quiz .build-prompt { margin: 4px 0; }
+}
