@@ -18,7 +18,9 @@ test('每一課使用同一套黏土地圖，缺專屬背景不請求 404，路�
     const map = page.locator('.clay-lesson-map');
     await expect(map).toBeVisible();
     const bg = page.getByTestId('screen-bg');
-    await expect(bg).toHaveAttribute('data-requested-bg-id', new RegExp(`^bg/map-${id}-`));
+    const variant = info.project.name === 'mobile' ? 'phone' : 'tablet';
+    await expect(bg).toHaveAttribute('data-requested-bg-id', `bg/map-${id}-${variant}`);
+    await expect(bg).toHaveAttribute('data-bg-id', `bg/map-${id}-${variant}`);
     await expect.poll(() => bg.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const issues = await map.evaluate(root => {
       const boxes = Array.from(root.querySelectorAll('.station-wrap, .clay-map-next'), el => ({rect: el.getBoundingClientRect(), label: el.textContent}));
