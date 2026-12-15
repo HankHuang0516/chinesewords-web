@@ -69,3 +69,16 @@
   .clay-parent .parent-table th,
   .clay-parent .parent-table td { padding-inline: 4px; }
 }
+
+.clay-parent .parent-support-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.clay-parent .parent-support-status .big-btn { min-width: 56px; min-height: 56px; }
+.clay-parent .parent-backup-label { position: relative; }
+.clay-parent .parent-backup-label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.clay-parent .parent-backup-label:focus-within { outline: 3px solid #0b597b; outline-offset: 2px; }

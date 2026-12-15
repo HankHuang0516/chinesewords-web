@@ -1,24 +1,49 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SUPPORT_COPY, SUPPORT_URL } from '../support/lesson-access';
 import { ClayPanel } from './ClayPanel';
 
 const HOLD_MS = 2000;
 
-export function SupportPanel({ onClose }: { onClose: () => void }) {
+export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onConfirm: () => void }) {
+  const [returned, setReturned] = useState(false);
+  const requested = useRef(false);
+  const foregroundFallback = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const confirmButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<{ id: number | 'keyboard'; at: number } | null>(null);
   useEffect(() => {
     const el = dialog.current;
     el?.showModal();
-    return () => el?.close();
+    const onReturn = () => {
+      if (requested.current && document.visibilityState === 'visible' && document.hasFocus()) setReturned(true);
+    };
+    window.addEventListener('focus', onReturn);
+    document.addEventListener('visibilitychange', onReturn);
+    return () => {
+      if (foregroundFallback.current !== null) clearTimeout(foregroundFallback.current);
+      window.removeEventListener('focus', onReturn);
+      document.removeEventListener('visibilitychange', onReturn);
+      el?.close();
+    };
   }, []);
+
+  useEffect(() => {
+    if (returned) confirmButton.current?.focus();
+  }, [returned]);
 
   const finish = (id: number | 'keyboard') => {
     const held = start.current;
     start.current = null;
     // Pointer/key release runs on a trusted user gesture and can safely open the link.
     if (held?.id === id && performance.now() - held.at >= HOLD_MS) {
+      requested.current = true;
       window.open(SUPPORT_URL, '_blank', 'noopener,noreferrer');
+      // Some browsers leave a newly opened tab in the background. Don't wait
+      // forever for a focus event in that case.
+      if (foregroundFallback.current !== null) clearTimeout(foregroundFallback.current);
+      foregroundFallback.current = setTimeout(() => {
+        if (document.visibilityState === 'visible' && document.hasFocus()) setReturned(true);
+      }, 400);
     }
   };
 
@@ -26,6 +51,13 @@ export function SupportPanel({ onClose }: { onClose: () => void }) {
     <dialog ref={dialog} className="clay-support-dialog" aria-labelledby="support-title"
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <ClayPanel titleId="support-title" testId="support-panel">
+        {returned ? <>
+          <h2 id="support-title">加入兩隻小豬福利社了嗎？謝謝您的支持！</h2>
+          <div className="clay-panel-actions">
+            <button ref={confirmButton} type="button" className="big-btn big-btn-primary" onClick={onConfirm}>我已加入，解鎖</button>
+            <button type="button" className="big-btn" onClick={onClose}>還沒，先返回</button>
+          </div>
+        </> : <>
         <h2 id="support-title">給爸爸媽媽</h2>
         <p data-testid="support-copy">{SUPPORT_COPY}</p>
         <p id="support-hold-help">請爸爸媽媽長按 2 秒</p>
@@ -57,6 +89,7 @@ export function SupportPanel({ onClose }: { onClose: () => void }) {
             }}>查看兩隻小豬福利社</a>
           <button type="button" className="big-btn" onClick={onClose} autoFocus>返回</button>
         </div>
+        </>}
       </ClayPanel>
     </dialog>
   );

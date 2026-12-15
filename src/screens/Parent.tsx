@@ -1,3 +1,5 @@
+import { isSupporter } from '../support/lesson-access';
+import { deserializeProgress, serializeProgress } from '../progress/backup';
 import { useEffect, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
@@ -17,14 +19,47 @@ export function Parent({
   progress,
   onBack,
   onClearProgress,
+  onCancelSupport,
+  onRestoreProgress,
 }: {
   index: LessonIndex;
   progress: Progress;
   onBack: () => void;
   onClearProgress: () => void;
+  onCancelSupport: () => void;
+  onRestoreProgress: (p: Progress) => void;
 }) {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [backupStatus, setBackupStatus] = useState('');
+  const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
+
+  const exportBackup = () => {
+    const url = URL.createObjectURL(new Blob([serializeProgress(progress)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '國小認字寫字-學習進度.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  };
+
+  const chooseBackup = async (file?: File) => {
+    if (!file) return;
+    setPendingRestore(null);
+    if (file.size > 10 * 1024 * 1024) {
+      setBackupStatus('這份進度檔太大，沒有匯入。');
+      return;
+    }
+    try {
+      const restored = deserializeProgress(await file.text());
+      setBackupStatus('');
+      setPendingRestore(restored);
+    } catch {
+      setBackupStatus('這不是可讀取的學習進度檔，沒有匯入。');
+    }
+  };
   // 只展開有進度的課，其餘收合（家長頁不要太長）；點標題可展開/收合
   const [expandedOverride, setExpandedOverride] = useState<Record<string, boolean>>({});
 
@@ -58,6 +93,36 @@ export function Parent({
           ? `（${progress.totalSeconds} 秒）`
           : ''}
       </p>
+
+      {isSupporter(progress) && (
+        <section className="parent-total parent-support-status" data-testid="parent-support-status">
+          <span>已加入兩隻小豬福利社（這台裝置）</span>
+          <button type="button" className="big-btn" onClick={onCancelSupport}>取消</button>
+        </section>
+      )}
+
+      <section className="parent-total parent-support-status">
+        <button type="button" className="big-btn" onClick={exportBackup}>匯出進度</button>
+        <label className="big-btn parent-backup-label">匯入進度
+          <input type="file" accept=".json,application/json" onChange={(event) => {
+            const file = event.currentTarget.files?.[0];
+            event.currentTarget.value = '';
+            void chooseBackup(file);
+          }} />
+        </label>
+        {pendingRestore && (
+          <div role="group" aria-label="確認匯入">
+            <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
+            <button type="button" className="big-btn" onClick={() => {
+              onRestoreProgress(pendingRestore);
+              setPendingRestore(null);
+              setBackupStatus('已匯入學習進度。');
+            }}>確認匯入</button>
+            <button type="button" className="big-btn" onClick={() => setPendingRestore(null)}>不要匯入</button>
+          </div>
+        )}
+        {backupStatus && <p role="status">{backupStatus}</p>}
+      </section>
 
       {lessons.map((lesson) => {
         const learned = learnedCount(progress, lesson.id);

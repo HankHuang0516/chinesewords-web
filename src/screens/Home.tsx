@@ -16,6 +16,7 @@ export function Home({
   onOpenSettings,
   onOpenParent,
   onOpenAbout,
+  onConfirmSupport,
 }: {
   index: LessonIndex;
   progress: Progress;
@@ -23,6 +24,7 @@ export function Home({
   onOpenSettings: () => void;
   onOpenParent: () => void;
   onOpenAbout: () => void;
+  onConfirmSupport: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const totalStars = totalQuizStars(progress);
@@ -243,7 +245,11 @@ export function Home({
           關於
         </button>
       </footer>
-      {supportOpen && <SupportPanel onClose={() => setSupportOpen(false)} />}
+      {supportOpen && <SupportPanel onClose={() => setSupportOpen(false)} onConfirm={() => {
+        onConfirmSupport();
+        setSupportOpen(false);
+        say('謝謝您的支持');
+      }} />}
       {toast && (
         <div className="toast" role="status">
           {toast}

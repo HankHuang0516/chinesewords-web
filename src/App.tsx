@@ -1,4 +1,4 @@
-import { isLessonSupportLocked } from './support/lesson-access';
+import { confirmSupporter, isLessonSupportLocked, isSupporter } from './support/lesson-access';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
 import { loadIndex, loadLesson } from './data/load';
@@ -207,6 +207,7 @@ export default function App() {
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
+        onConfirmSupport={() => updateProgress((p) => confirmSupporter(p, true))}
       />
     );
   } else if (route.name === 'settings') {
@@ -225,7 +226,9 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => go({ name: 'home' })}
-        onClearProgress={() => updateProgress(() => emptyProgress())}
+        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
+        onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
+        onRestoreProgress={(p) => updateProgress(() => p)}
       />
     );
   } else {

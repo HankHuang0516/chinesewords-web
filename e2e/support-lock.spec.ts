@@ -10,7 +10,11 @@ async function seed(page: Page, stars: number) {
   await page.addInitScript(p => {
     const progress = { ...p, quizStars: { ...p.quizStars } };
     if (new URLSearchParams(location.search).get('stars') === '40') progress.quizStars['k1b-03'] = [3, 1];
-    localStorage.setItem('chinesewords-progress', JSON.stringify(progress));
+    const fixtureKey = 'support-test-fixture-' + (new URLSearchParams(location.search).get('stars') ?? 'default');
+    if (!sessionStorage.getItem(fixtureKey)) {
+      localStorage.setItem('chinesewords-progress', JSON.stringify(progress));
+      sessionStorage.setItem(fixtureKey, '1');
+    }
     localStorage.setItem('chinesewords-voice-note-seen', '1');
     window.open = (url, target, features) => {
       const root = document.documentElement.dataset;
@@ -58,7 +62,7 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await expect(page.locator('html')).toHaveAttribute('data-opened-url', SUPPORT_URL);
   await expect(page.locator('html')).toHaveAttribute('data-opened-target', '_blank');
   await expect(page.locator('html')).toHaveAttribute('data-opened-features', 'noopener,noreferrer');
-  await panel.getByRole('button', { name: '返回' }).click();
+  await panel.getByRole('button', { name: '還沒，先返回' }).click();
   await expect(panel).toHaveCount(0);
   await expect(page).toHaveURL(/#\/$/);
   // Direct hashes cannot bypass the lock and do not open the support panel.
@@ -90,4 +94,61 @@ test('360px 支持面板字距至少 6px，沒有橫向溢出', async ({ page },
     return null;
   });
   expect(issue).toBeNull();
+});
+
+test('家長自助解鎖可保存、備份匯入與取消', async ({ page }, info) => {
+  await seed(page, 40);
+  await page.goto('./?stars=40#/');
+  const card = page.locator('[data-lesson="k1-00"]');
+  await expect(card).toHaveAttribute('data-support-locked', 'true');
+  await card.click();
+  const panel = page.getByTestId('support-panel');
+  const confirm = panel.getByRole('button', { name: '我已加入，解鎖' });
+  await expect(confirm).toHaveCount(0);
+  const external = panel.getByTestId('support-external');
+  await external.click();
+  await expect(confirm).toHaveCount(0);
+  const pos = (await external.boundingBox())!;
+  await page.mouse.move(pos.x + pos.width/2, pos.y + pos.height/2);
+  await page.mouse.down();
+  await page.waitForTimeout(2070);
+  await page.mouse.up();
+  await expect(panel.getByRole('heading')).toHaveText('加入兩隻小豬福利社了嗎？謝謝您的支持！');
+  if (process.env.CLAY_SUPPORT_CONFIRM_SHOTS && ['ipad', 'mobile'].includes(info.project.name)) {
+    await page.screenshot({ path: `${process.env.CLAY_SUPPORT_CONFIRM_SHOTS}/${info.project.name}.png` });
+  }
+  await confirm.click();
+  await expect(panel).toHaveCount(0);
+  await expect(card).toHaveAttribute('data-support-locked', 'false');
+  await card.click();
+  await expect(page).toHaveURL(/#\/lesson\/k1-00$/);
+  await page.goto('./?stars=40#/');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-support-locked', 'false');
+  await page.goto('./?stars=40#/parent');
+  const status = page.getByTestId('parent-support-status');
+  await expect(status).toContainText('已加入兩隻小豬福利社（這台裝置）');
+
+  const downloadWaiting = page.waitForEvent('download');
+  await page.getByRole('button', { name: '匯出進度' }).click();
+  const download = await downloadWaiting;
+  const stream = await download.createReadStream();
+  const pieces: Buffer[] = [];
+  for await (const chunk of stream) pieces.push(Buffer.from(chunk));
+  const backup = Buffer.concat(pieces);
+  expect(JSON.parse(backup.toString()).supporterConfirmed).toBe(true);
+
+  await status.getByRole('button', { name: '取消' }).click();
+  await expect(status).toHaveCount(0);
+  await page.goto('./?stars=40#/');
+  await expect(card).toHaveAttribute('data-support-locked', 'true');
+
+  await page.goto('./?stars=40#/parent');
+  const file = page.getByLabel('匯入進度');
+  await file.setInputFiles({ name: 'progress.json', mimeType: 'application/json', buffer: backup });
+  await expect(status).toHaveCount(0); // Choosing a file cannot silently replace progress.
+  await page.getByRole('button', { name: '確認匯入' }).click();
+  await expect(status).toContainText('已加入兩隻小豬福利社（這台裝置）');
+  await page.goto('./?stars=40#/');
+  await expect(card).toHaveAttribute('data-support-locked', 'false');
 });

@@ -113,8 +113,18 @@ function auditInPage() {
       version: 1, quizStars: { 'k1-01': Array(14).fill(3) },
     })));
     await goto('/'); await page.reload(); await page.locator('[data-support-locked="true"]').first().click();
-    await page.getByTestId('support-panel').waitFor(); await check('四十星家長面板');
-    await page.getByTestId('support-panel').getByRole('button', { name: '返回' }).click();
+    const supportPanel = page.getByTestId('support-panel');
+    await supportPanel.waitFor(); await check('四十星家長面板');
+    // The real link is never opened: remain in the preview while checking step 2.
+    await page.evaluate(() => { window.open = () => null; });
+    const supportLink = page.getByTestId('support-external');
+    await supportLink.hover();
+    await page.mouse.down();
+    await page.waitForTimeout(2050);
+    await page.mouse.up();
+    await supportPanel.getByRole('button', { name: '我已加入，解鎖' }).waitFor();
+    await check('家長自助確認面板');
+    await supportPanel.getByRole('button', { name: '還沒，先返回' }).click();
     await page.evaluate(() => localStorage.removeItem('chinesewords-progress'));
     await page.reload();
 
@@ -135,6 +145,10 @@ function auditInPage() {
     await page.locator('[data-hearts="5"]').waitFor({ timeout: 4000 });
 
     for (const id of ids) {
+      // Isolate each lesson like a separate QA case so earlier earned stars
+      // do not lock later lessons. The lock itself is tested above.
+      await page.evaluate(() => localStorage.removeItem('chinesewords-progress'));
+      await page.reload();
       const L = lessons[id];
       await goto(`/lesson/${id}`); await check(`${id} 地圖`);
       const chars = L.chars.slice(0, QUICK ? 1 : 3);

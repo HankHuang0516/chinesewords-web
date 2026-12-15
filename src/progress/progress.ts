@@ -16,6 +16,7 @@ export interface Progress {
   // 故事書讀完的課：lessonId -> true
   storyRead: Record<string, boolean>;
   totalSeconds: number;
+  supporterConfirmed?: boolean;
 }
 
 const KEY = 'chinesewords-progress';
@@ -35,6 +36,7 @@ export function migrate(raw: unknown): Progress {
       quizMistakes: r.quizMistakes ?? [],
       storyRead: r.storyRead ?? {},
       totalSeconds: r.totalSeconds ?? 0,
+      ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
     };
   }
   // 未來版本在這裡升級；不認得的就從頭開始，不讓小朋友卡住
