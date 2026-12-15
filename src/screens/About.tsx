@@ -1,6 +1,9 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { say } from '../speech/say';
 import { Art } from '../art/Art';
+import './clay-about.css';
+
+const STAGE_ART = `${import.meta.env.BASE_URL}art/ui/stage-skins/`;
 
 const LINKS: { label: string; url: string; note: string }[] = [
   {
@@ -27,6 +30,11 @@ export function About({ onBack }: { onBack: () => void }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fired = useRef(false);
 
+  useLayoutEffect(() => {
+    // The home list and this page share a document; don't carry the list's scroll offset.
+    window.scrollTo(0, 0);
+  }, []);
+
   const startHold = (url: string) => {
     fired.current = false;
     setHoldingUrl(url);
@@ -48,12 +56,18 @@ export function About({ onBack }: { onBack: () => void }) {
   };
 
   return (
-    <main className="screen about-screen">
+    <main className="screen about-screen clay-about">
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
-          <Art id="ui/arrow-left" alt="左箭頭" decorative />
+          <Art id="ui/stage-skins/back" decorative />
         </button>
-        <h1 className="map-title"><Art id="ui/info" alt="資訊符號" decorative /> 關於</h1>
+        <h1 className="map-title">
+          <picture aria-hidden="true">
+            <source media="(max-width: 640px)" srcSet={`${STAGE_ART}about-title-mobile.webp`} />
+            <img src={`${STAGE_ART}about-title-ipad.webp`} alt="" />
+          </picture>
+          <span>關於</span>
+        </h1>
         <span className="topbar-spacer" />
       </header>
 
@@ -83,7 +97,7 @@ export function About({ onBack }: { onBack: () => void }) {
             }}
             onContextMenu={(e) => e.preventDefault()}
           >
-            <span className="about-link-label"><Art id="ui/link" alt="連結符號" decorative /> {l.label}</span>
+            <span className="about-link-label"><Art id="ui/arrow-right" decorative /> {l.label}</span>
             <span className="about-link-note">{l.note}</span>
           </button>
         ))}

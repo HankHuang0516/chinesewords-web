@@ -1,0 +1,90 @@
+.clay-about {
+  --about-ink: #43270f;
+  color: var(--about-ink);
+}
+.clay-about .topbar {
+  position: relative;
+  justify-content: space-between;
+  min-height: 114px;
+}
+.clay-about .topbar > .round-btn {
+  flex: none;
+  width: clamp(64px, 10vw, 104px);
+  height: clamp(64px, 10vw, 104px);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.clay-about .topbar > .round-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.clay-about .map-title {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: min(41vw, 410px);
+  aspect-ratio: 407 / 119;
+  display: grid;
+  place-items: center;
+  font-size: clamp(24px, 4vw, 42px);
+}
+.clay-about .map-title picture,
+.clay-about .map-title img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.clay-about .map-title span {
+  position: relative;
+  padding: 6px;
+}
+.clay-about .about-list {
+  width: min(64vw, 650px);
+  margin: clamp(32px, 9vh, 92px) auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #fff4dff5;
+  border-radius: 24px;
+}
+.clay-about .about-box {
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  padding: 4px 8px;
+  line-height: 1.6;
+}
+.clay-about .about-box p { margin: 6px 0; }
+.clay-about .about-link-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 2px solid #c28238;
+  border-radius: 18px;
+  text-align: left;
+  touch-action: none;
+  user-select: none;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 10px 14px;
+  color: var(--about-ink);
+  background: #fffbf1;
+  overflow-wrap: anywhere;
+}
+.clay-about .about-link-btn.holding { background: #fff1b5; border-color: #a45114; }
+.clay-about .about-link-note { color: #563820; }
+@media (max-width: 640px) {
+  .clay-about { padding: 10px 12px 26px; }
+  .clay-about .topbar { min-height: 170px; align-items: flex-start; }
+  .clay-about .map-title { top: 86px; width: min(64vw, 290px); aspect-ratio: 251 / 83; }
+  .clay-about .about-list { width: min(100%, 440px); margin-top: clamp(22px, 8vh, 80px); padding: 10px; }
+  .clay-about .about-box { font-size: 16px; }
+}
