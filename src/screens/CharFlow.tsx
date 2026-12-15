@@ -314,7 +314,7 @@ export function CharFlow({
         </span>
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
+      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') === 'clay'} />}
 
       {(step === 'word' || step === 'sentence') && prompt && (
         <div className="flow-prompt-audio">
