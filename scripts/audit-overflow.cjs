@@ -18,6 +18,16 @@ function auditInPage() {
   const sig = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '') +
     (el.dataset && el.dataset.testid ? `[${el.dataset.testid}]` : '') + (el.dataset && el.dataset.artId ? `<${el.dataset.artId}>` : '');
   const skip = (el) => (modal && !modal.contains(el)) || el.closest('.screen-bg, .quiz-demo, .star-burst, [class*="visually-hidden"], .sr-only, [data-audit-ignore]');
+  const practice = document.querySelector('.flow-stroke, .flow-word, .flow-sentence, .quiz-screen:has([data-testid="btn-next"])');
+  if (practice && !modal) {
+    for (const el of practice.querySelectorAll('[data-testid="btn-next"], [data-testid="btn-say"], [data-testid="btn-replay"], [data-testid="btn-rewrite"], .flow-prompt-audio button, [data-testid="writer-box"], .quiz-pic, .practice-lesson-art, .sentence-done .emoji-pic, [data-testid="tile"], [data-testid="slot"]')) {
+      if (skip(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 1 && r.height > 1 && (r.bottom > vh + 2 || r.top < -2)) {
+        out.push({ kind: '練習主要內容不在首屏', what: sig(el), over: Math.round(Math.max(r.bottom - vh, -r.top)) });
+      }
+    }
+  }
   const pageScrollY = document.scrollingElement.scrollHeight > vh + 2;
   if (document.documentElement.scrollWidth > vw + 1) out.push({ kind: '整頁可左右捲', what: 'html', over: document.documentElement.scrollWidth - vw });
   // Check reachability separately from actual clipping during a drag task.
@@ -93,8 +103,9 @@ function auditInPage() {
       if (f.length) {
         if (process.env.AUDIT_DEBUG) console.log(vn, label, JSON.stringify(f));
         const shot = `${vn}-${screens}-${label.replace(/[^\w一-鿿-]+/g, '_')}.png`;
-        await page.screenshot({ path: path.join(OUT, shot) });
-        for (const x of f) findings.push({ vp: vn, screen: label, ...x, shot });
+        const capture = !process.env.AUDIT_SKIP_MISSING_ART_SHOTS || f.some(x => x.kind !== '圖沒載到');
+        if (capture) await page.screenshot({ path: path.join(OUT, shot) });
+        for (const x of f) findings.push({ vp: vn, screen: label, ...x, ...(capture ? { shot } : {}) });
       }
     };
     const goto = async (hash) => { await page.goto(BASE + '#' + hash, { waitUntil: 'load' }); await page.evaluate((hh) => { if (location.hash !== '#' + hh) location.hash = hh; }, hash); await page.waitForLoadState('networkidle').catch(() => { }); await page.waitForTimeout(350); };

@@ -1529,3 +1529,116 @@ html, body, #root, button, .screen {
     object-fit: contain;
   }
 }
+
+
+/* Practice pages share the same height budget, including landscape tablets.
+   Compress decoration and whitespace before interactive targets. */
+:is(.flow-word, .flow-sentence, .quiz-screen, .flow-stroke).flow-screen {
+  padding-block: 6px max(6px, env(safe-area-inset-bottom));
+}
+:is(.flow-word, .flow-sentence, .quiz-screen, .flow-stroke).flow-screen > .topbar {
+  min-height: 56px;
+  margin-block: 0;
+  padding-block: 0;
+  gap: 6px;
+}
+:is(.flow-word, .flow-sentence, .quiz-screen, .flow-stroke).flow-screen > .topbar .round-btn {
+  width: 56px;
+  height: 56px;
+}
+:is(.flow-word, .flow-sentence, .quiz-screen, .flow-stroke).flow-screen > .topbar .map-title {
+  min-height: 46px;
+  padding-block: 6px;
+  font-size: clamp(17px, 2.6vw, 27px);
+}
+:is(.flow-word, .flow-sentence, .quiz-screen).flow-screen .tile-board { gap: 8px; }
+:is(.flow-word, .flow-sentence, .quiz-screen).flow-screen .tray {
+  min-height: 0;
+  max-width: 100%;
+  padding-block: 4px;
+}
+:is(.flow-word, .flow-sentence).flow-screen .build-section {
+  gap: 6px;
+  padding-block: 4px;
+  justify-content: center;
+}
+:is(.flow-word, .flow-sentence).flow-screen .flow-prompt-audio { margin-block: 2px; }
+:is(.flow-word, .flow-sentence).flow-screen .practice-lesson-art {
+  width: auto;
+  max-width: 100%;
+  height: clamp(62px, 12dvh, 130px);
+  object-fit: contain;
+}
+.flow-sentence.flow-screen :is(.sentence-show, .sentence-done) { gap: 6px; max-width: 100%; }
+.flow-sentence.flow-screen .sentence-done .emoji-pic > img {
+  height: clamp(70px, 15dvh, 150px);
+  max-width: 100%;
+  object-fit: contain;
+}
+:is(.flow-word, .flow-sentence, .flow-stroke).flow-screen .flow-footer { padding-block: 4px 0; }
+:is(.flow-word, .flow-sentence, .quiz-screen).flow-screen .next-btn { min-height: 56px; }
+.quiz-screen.flow-screen .quiz-body { gap: 6px; padding-block: 3px; }
+.quiz-screen.flow-screen .quiz-correct { gap: 5px; width: 100%; }
+.quiz-screen.flow-screen .quiz-progress { margin-block: 0; }
+.quiz-screen.flow-screen .quiz-pic { padding-block: 5px; }
+.quiz-screen.flow-screen .quiz-pic > img {
+  display: block;
+  width: 100%;
+  height: clamp(65px, 15dvh, 153px);
+  object-fit: contain;
+}
+.quiz-screen.flow-screen .quiz-actions {
+  width: min(100%, 420px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.quiz-screen.flow-screen .quiz-actions button {
+  min-width: 56px;
+  min-height: 56px;
+  width: 100%;
+  padding: 6px;
+}
+.quiz-screen.flow-screen .quiz-actions .chip-btn { font-size: 16px; }
+.flow-stroke.flow-screen .stroke-layout { padding-block: 4px; }
+.flow-stroke.flow-screen .stroke-buttons .art-slot { width: 56px; height: 56px; }
+.flow-stroke.flow-screen .next-btn .art-slot { width: 108px; }
+@media (max-height: 780px) {
+  .flow-stroke.flow-screen .writer-box {
+    width: min(100%, 265px, 34dvh) !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 650px) {
+  .flow-stroke.flow-screen .writer-box {
+    --practice-writer: clamp(168px, 29dvh, 244px);
+    width: var(--practice-writer) !important;
+    height: var(--practice-writer) !important;
+  }
+  .flow-stroke.flow-screen .stroke-layout,
+  .flow-stroke.flow-screen .stroke-main,
+  .flow-stroke.flow-screen .stroke-side { gap: 6px; }
+  .flow-stroke.flow-screen .stroke-example .ruby { font-size: 56px !important; }
+  .flow-stroke.flow-screen .stroke-meta { font-size: 16px; }
+  .flow-stroke.flow-screen .stroke-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .flow-stroke.flow-screen .stroke-buttons .big-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 56px;
+    min-height: 56px;
+    padding: 5px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .flow-stroke.flow-screen .stroke-buttons .art-slot { width: 34px; height: 34px; }
+}
+@media (min-width: 651px) and (max-height: 780px) {
+  .flow-stroke.flow-screen .writer-box { height: min(265px, 34dvh) !important; }
+}

@@ -212,11 +212,14 @@ export function Quiz({
             {phase === 'correct' ? (
               <p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
             ) : (
-              <p className="build-prompt">看圖，把對的字拖進空格 <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
+              <p className="build-prompt">看圖，把對的字拖進空格</p>
             )}
-            <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
-              {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
-            </button>
+            <div className="quiz-actions">
+              <button type="button" className="chip-btn" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
+                {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
+              </button>
+            </div>
           </div>
         </section>
       ) : (
