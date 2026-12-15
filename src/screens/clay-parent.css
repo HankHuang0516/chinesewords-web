@@ -84,3 +84,16 @@
 .clay-parent .parent-backup-label:focus-within { outline: 3px solid #0b597b; outline-offset: 2px; }
 
 .clay-parent .parent-app-name { text-align:center; font-size: 18px; margin: 4px 0; color:#38271b; }
+
+.clay-parent .parent-progress-board {
+  width: min(100%, 680px);
+  margin: 0 auto 18px;
+  padding: 13px clamp(10px, 3vw, 24px);
+  color: #3f2d23;
+  background: #fff5de;
+  border: 9px solid transparent;
+  border-image: url('/art/ui/stage-skins/quiz-panel.webp') 18 fill stretch;
+  border-radius: 20px;
+}
+.clay-parent .parent-progress-board .parent-total { background: none; margin: 6px 0; }
+.clay-parent .parent-progress-board .parent-support-status { padding-block: 6px; }

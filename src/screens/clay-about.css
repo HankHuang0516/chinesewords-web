@@ -88,3 +88,13 @@
   .clay-about .about-list { width: min(100%, 440px); margin-top: clamp(22px, 8vh, 80px); padding: 10px; }
   .clay-about .about-box { font-size: 16px; }
 }
+
+/* Keep the About copy on the illustrated frame instead of a flat card. */
+.clay-about .about-list {
+  border: 9px solid transparent;
+  border-image: url('/art/ui/stage-skins/quiz-panel.webp') 18 fill stretch;
+  background: #fff5df;
+}
+@media (max-width: 640px) {
+  .clay-about .about-list { width: min(94%, 440px); padding: 10px; }
+}

@@ -262,10 +262,10 @@ export function Quiz({
             data-testid="btn-back-map"
             onClick={onBack}
           >
-            回地圖 <Art id="ui/map" alt="地圖" decorative />
+            <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
           </button>
             <button className="big-btn big-btn-primary next-btn" type="button" onClick={retry}>
-              <Art id="ui/stage-skins/stroke-replay" decorative /> 再玩一次
+              <Art id="ui/stage-skins/stroke-replay" decorative /><span>再玩一次</span>
             </button>
           </div>
 

@@ -99,42 +99,44 @@ export function Parent({
         <span className="topbar-spacer" />
       </header>
 
-      <h2 className="parent-app-name">國小認字寫字</h2>
-      <p className="parent-total" data-testid="parent-total-time" aria-label={`總學習時間：${minutes} 分鐘`}>
-        總學習時間：<span className="stroke-count">{minutes} 分鐘</span>
-        {progress.totalSeconds % 60 > 0 && minutes === 0
-          ? `（${progress.totalSeconds} 秒）`
-          : ''}
-      </p>
+      <section className="parent-progress-board" aria-label="學習時間與進度備份">
+        <h2 className="parent-app-name">國小認字寫字</h2>
+        <p className="parent-total" data-testid="parent-total-time" aria-label={`總學習時間：${minutes} 分鐘`}>
+          總學習時間：<span className="stroke-count">{minutes} 分鐘</span>
+          {progress.totalSeconds % 60 > 0 && minutes === 0
+            ? `（${progress.totalSeconds} 秒）`
+            : ''}
+        </p>
 
-      {isSupporter(progress) && (
-        <section className="parent-total parent-support-status" data-testid="parent-support-status">
-          <span>已加入兩隻小豬福利社（這台裝置）</span>
-          <button type="button" className="big-btn" onClick={onCancelSupport}>取消</button>
-        </section>
-      )}
-
-      <section className="parent-total parent-support-status">
-        <button type="button" className="big-btn" onClick={exportBackup}>匯出進度</button>
-        <label className="big-btn parent-backup-label">匯入進度
-          <input type="file" accept=".json,application/json" onChange={(event) => {
-            const file = event.currentTarget.files?.[0];
-            event.currentTarget.value = '';
-            void chooseBackup(file);
-          }} />
-        </label>
-        {pendingRestore && (
-          <div role="group" aria-label="確認匯入">
-            <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
-            <button type="button" className="big-btn" onClick={() => {
-              onRestoreProgress(pendingRestore);
-              setPendingRestore(null);
-              setBackupStatus('已匯入學習進度。');
-            }}>確認匯入</button>
-            <button type="button" className="big-btn" onClick={() => setPendingRestore(null)}>不要匯入</button>
-          </div>
+        {isSupporter(progress) && (
+          <section className="parent-total parent-support-status" data-testid="parent-support-status">
+            <span>已加入兩隻小豬福利社（這台裝置）</span>
+            <button type="button" className="big-btn" onClick={onCancelSupport}>取消</button>
+          </section>
         )}
-        {backupStatus && <p role="status">{backupStatus}</p>}
+
+        <section className="parent-total parent-support-status">
+          <button type="button" className="big-btn" onClick={exportBackup}>匯出進度</button>
+          <label className="big-btn parent-backup-label">匯入進度
+            <input type="file" accept=".json,application/json" onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = '';
+              void chooseBackup(file);
+            }} />
+          </label>
+          {pendingRestore && (
+            <div role="group" aria-label="確認匯入">
+              <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
+              <button type="button" className="big-btn" onClick={() => {
+                onRestoreProgress(pendingRestore);
+                setPendingRestore(null);
+                setBackupStatus('已匯入學習進度。');
+              }}>確認匯入</button>
+              <button type="button" className="big-btn" onClick={() => setPendingRestore(null)}>不要匯入</button>
+            </div>
+          )}
+          {backupStatus && <p role="status">{backupStatus}</p>}
+        </section>
       </section>
 
       {lessons.map((lesson) => {

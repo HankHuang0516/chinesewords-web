@@ -112,3 +112,30 @@
   .flow-stroke .stroke-hint.flow-mascot-inline .mascot-reaction { width: 24px; height: 24px; }
   .flow-stroke .stroke-hint.flow-mascot-inline { padding-block: 4px; }
 }
+
+.quiz-screen .quiz-result-controls .next-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  min-width: 76px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.quiz-screen .quiz-result-controls .next-btn .art-slot {
+  display: block;
+  width: clamp(62px, 10dvh, 96px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.quiz-screen .quiz-result-controls .next-btn span {
+  color: #4e2d17;
+  font-size: 16px;
+  line-height: 1.25;
+  background: #fff4d9;
+  border-radius: 12px;
+  padding: 4px 7px;
+}
