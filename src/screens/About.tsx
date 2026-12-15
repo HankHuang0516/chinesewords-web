@@ -7,14 +7,9 @@ const STAGE_ART = `${import.meta.env.BASE_URL}art/ui/stage-skins/`;
 
 const LINKS: { label: string; url: string; note: string }[] = [
   {
-    label: 'kids-chinese（生字資料整理）',
-    url: 'https://github.com/leyleyaiink/kids-chinese',
-    note: '生字表、注音、部首、筆畫資料來源',
-  },
-  {
-    label: 'g0v zh-stroke-data（筆順資料）',
-    url: 'https://github.com/g0v/zh-stroke-data',
-    note: '筆順中線與外框資料來源',
+    label: '教育部《國語注音符號手冊》（讀音音檔、筆畫數）',
+    url: 'https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/index.html',
+    note: '注音符號的讀音使用手冊所附音檔（創用 CC 姓名標示 4.0 國際），筆畫數依手冊說明表',
   },
   {
     label: 'Hanzi Writer（筆順動畫）',
@@ -75,9 +70,9 @@ export function About({ onBack }: { onBack: () => void }) {
         <div className="about-box">
           <p>
             <strong>幼稚園ㄅㄆㄇ</strong>的資料來源與致謝：教育部、Hanzi
-            Writer。注音符號的筆畫數依教育部公布的注音符號說明，筆順字形是自己畫的。
+            Writer。注音符號的讀音是教育部《國語注音符號手冊》所附的音檔，筆畫數依手冊說明表，筆順字形是自己畫的。
           </p>
-          <p>隱私：進度只存在這台裝置，不收集任何資料，沒有廣告、沒有追蹤、不用 cookie。</p>
+          <p>隱私：進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
         </div>
 
         <h2 className="term-title">資料來源連結（家長長按 2 秒開啟）</h2>

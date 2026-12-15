@@ -66,13 +66,13 @@ function build(sym) {
 }
 const chars = SYMBOLS.map((s) => ({
   char: s.char, zhuyin: '', radical: '', strokeCount: s.strokes.length, hanziWriter: build(s), strokeCheck: true, strokeNote: null,
-  words: [], sentences: [], say: `${s.read}，${s.word}的${s.read}`, word: s.word, audioKey: s.key,
+  words: [], sentences: [], say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, word: s.word, audioKey: s.key,
   otherReadings: [], gloss: [], mainWord: null, moreWords: [], textbookWords: [],
 }));
 const opts = SYMBOLS.map((s) => s.char);
 const order = [0, 2, 1, 2, 0];
 const items = order.map((i, n) => { const s = SYMBOLS[i]; const o = [...opts]; for (let k = 0; k < n; k++) o.push(o.shift());
-  return { sentence: s.read, say: `哪一個是${s.read}？${s.word}的${s.read}`, blank: 0, answer: s.char, options: o, pic: '', art: s.word, ruby: [{ c: s.char, z: null }] }; });
+  return { sentence: s.read, say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, blank: 0, answer: s.char, options: o, pic: '', art: s.word, ruby: [{ c: s.char, z: null }] }; });
 const lesson = { id: 'bpmf-01', version: '注音', grade: 1, term: '上', lesson: 1, title: '認識ㄅㄆㄇ', theme: 'ㄅ、ㄆ、ㄇ：爸爸、蘋果、媽媽', groups: [opts], chars,
   quizzes: [{ afterChars: opts, items }], story: { title: '', pages: [] } };
 const index = { versions: [{ id: 'bpmf', name: '注音符號', open: true }], grades: [{ grade: 1, open: true, lessonCount: 1, charCount: 3, terms: [{ term: '上', lessons: [
