@@ -4,7 +4,8 @@ name: 解碼 muse 推上來的教材圖
 on:
   push:
     branches: ['art/gen-*']
-    paths: ['public/art/**', 'art-inbox/**']
+    paths: ['public/art/**', 'art-inbox/**', 'scripts/decode-art-inbox.mjs', '.github/workflows/art-inbox.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
