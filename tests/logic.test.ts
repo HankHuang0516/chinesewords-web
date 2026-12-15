@@ -91,7 +91,7 @@ describe('測驗星星與紀錄', () => {
     expect(starsForHearts(4)).toBe(2);
     expect(starsForHearts(3)).toBe(2);
     expect(starsForHearts(2)).toBe(1);
-    expect(starsForHearts(0)).toBe(1);
+    expect(starsForHearts(0)).toBe(0);
   });
   it('星星取最好、錯題追加', () => {
     let p = emptyProgress();

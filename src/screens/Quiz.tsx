@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { Ruby } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
+import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
+
+const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 
 export interface QuizResult {
   stars: number;
@@ -29,7 +32,10 @@ export function Quiz({
   const quiz = lesson.quizzes[quizIndex];
   const [itemIdx, setItemIdx] = useState(0);
   const [hearts, setHearts] = useState(5);
-  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
+  const heartsRef = useRef(5);
+  const retryRef = useRef<HTMLButtonElement>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished' | 'exhausted'>('answer');
   const [wrongArtwork, setWrongArtwork] = useState(false);
   const [burst, setBurst] = useState(false);
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
@@ -39,7 +45,13 @@ export function Quiz({
   const item = quiz?.items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
   const prompt = item ? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
-  usePromptSpeech(`${lesson.id}/${quizIndex}/${itemIdx}`, prompt);
+  usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
+  useEffect(() => {
+    if (phase === 'exhausted') {
+      retryRef.current?.focus({ preventScroll: true });
+      say(OUT_OF_HEARTS);
+    }
+  }, [phase]);
 
   const tiles: Tile[] = useMemo(() => {
     if (!item) return [];
@@ -90,14 +102,38 @@ export function Quiz({
   const clay = lesson.id === 'k1-01';
 
   const handleWrong = (chose: string) => {
+    if (heartsRef.current <= 0) return true;
     setWrongArtwork(true);
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
-    setHearts((h) => Math.max(0, h - 1));
-    sayFeedback('wrong', '再看一看圖，想一想');
+    const remaining = --heartsRef.current;
+    setHearts(remaining);
+    if (remaining === 0) {
+      setDemo(null);
+      setPhase('exhausted');
+      finishedRef.current = true;
+      onFinish({ stars: 0, mistakes: mistakesRef.current });
+    } else {
+      sayFeedback('wrong', '再看一看圖，想一想');
+    }
     return true;
   };
 
+  const retry = () => {
+    stopSaying();
+    heartsRef.current = 5;
+    mistakesRef.current = [];
+    finishedRef.current = false;
+    setDemo(null);
+    setBurst(false);
+    setWrongArtwork(false);
+    setItemIdx(0);
+    setHearts(5);
+    setAttempt((n) => n + 1);
+    setPhase('answer');
+  };
+
   const handleCorrect = () => {
+    if (heartsRef.current <= 0) return;
     setWrongArtwork(false);
     setPhase('correct');
     setBurst(true);
@@ -132,7 +168,16 @@ export function Quiz({
         <Hearts left={hearts} />
       </header>
 
-      {phase !== 'finished' ? (
+      {phase === 'exhausted' ? (
+        <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted">
+          <Art id="ui/home-skins/mascot-phone" className="clay-panel-mascot" decorative />
+          <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
+          <div className="clay-panel-actions">
+            <button ref={retryRef} type="button" className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</button>
+            <button type="button" className="big-btn" onClick={onBack}>回地圖</button>
+          </div>
+        </ClayPanel>
+      ) : phase !== 'finished' ? (
         <section className="quiz-body">
           <p className="quiz-progress" data-testid="quiz-progress">
             {clay && <span className="clay-quiz-track" aria-hidden="true">{quiz.items.map((_, i) =>
@@ -142,7 +187,7 @@ export function Quiz({
           </p>
           <div className="quiz-sentence" aria-label={`句子：${item.sentence}，空格要填哪個字`}>
             <TileBoard
-              key={`quiz-${itemIdx}`}
+              key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}
               tiles={tiles}
               slotSize={84}

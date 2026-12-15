@@ -97,8 +97,9 @@ export function recordWriting(
   return { ...p, chars: { ...p.chars, [lessonId]: lesson } };
 }
 
-/** 測驗剩幾顆心換幾顆星：5 顆 3 星、3～4 顆 2 星、其他 1 星（心用完也給 1 星，不卡關）。 */
+/** 測驗剩幾顆心換幾顆星：5 顆 3 星、3～4 顆 2 星、1～2 顆 1 星，心用完不給星。 */
 export function starsForHearts(heartsLeft: number): number {
+  if (heartsLeft <= 0) return 0;
   if (heartsLeft >= 5) return 3;
   if (heartsLeft >= 3) return 2;
   return 1;
@@ -121,7 +122,7 @@ export function recordQuiz(
   prev[quizIndex] = Math.max(prev[quizIndex] ?? 0, stars);
   return {
     ...p,
-    quizStars: { ...p.quizStars, [lessonId]: prev },
+    quizStars: stars > 0 ? { ...p.quizStars, [lessonId]: prev } : p.quizStars,
     quizMistakes: [
       ...p.quizMistakes,
       ...mistakes.map((m) => ({ lessonId, quizIndex, itemIndex: m.itemIndex, chose: m.chose, at: now })),

@@ -1,5 +1,5 @@
 import { Art } from '../art/Art';
-/** 5 顆心：答錯碎一顆（變灰），心用完也要讓他做完。 */
+/** 5 顆心：答錯碎一顆（變灰），心用完由測驗顯示再挑戰選項。 */
 export function Hearts({ left, total = 5 }: { left: number; total?: number }) {
   return (
     <div
