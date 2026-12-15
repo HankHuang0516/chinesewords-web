@@ -31,8 +31,9 @@ type ArtProps = {
   missingText?: string;
 };
 
-declare const __OPTIONAL_UI__: string[];
-const availableUi = new Set(__OPTIONAL_UI__);
+declare const __ART_FILES__: string[];
+const availableArt = new Set(__ART_FILES__);
+const hasArt = (id: string) => import.meta.env.DEV || availableArt.has(id);
 const optionalFallback: Record<string, string | null> = {
   party: 'star', book: null, puzzle: 'play', eye: null, 'finger-up': null, home: 'stage-skins/back',
 };
@@ -40,8 +41,7 @@ const optionalFallback: Record<string, string | null> = {
 export function Art(props: ArtProps) {
   const name = props.id.startsWith('ui/') ? props.id.slice(3) : '';
   const fallback = optionalFallback[name];
-  if (Object.hasOwnProperty.call(optionalFallback, name) && !availableUi.has(name)) {
-    if (!fallback) return null;
+  if (Object.hasOwnProperty.call(optionalFallback, name) && !hasArt(props.id) && fallback && hasArt(`ui/${fallback}`)) {
     const id = `ui/${fallback}`;
     return <ArtImage key={id} {...props} id={id} />;
   }
@@ -56,8 +56,8 @@ function ArtImage({
   missingText,
 }: ArtProps) {
   const [missing, setMissing] = useState(false);
-  const label = decorative ? '' : (alt ?? id);
-  if (missing) {
+  const label = decorative ? '' : (alt ?? '插圖');
+  if (missing || !hasArt(id)) {
     return (
       <span
         className={`art-slot art-placeholder${decorative ? ' art-placeholder-decoration' : ''}${className ? ` ${className}` : ''}`}
@@ -66,7 +66,7 @@ function ArtImage({
         aria-label={decorative ? undefined : label}
         aria-hidden={decorative || undefined}
       >
-        {!decorative && <span className="art-placeholder-id">{missingText ?? '插圖準備中'}</span>}
+        {!decorative && <span className="art-placeholder-id">{import.meta.env.DEV ? id : (missingText ?? '插圖準備中')}</span>}
       </span>
     );
   }
@@ -135,8 +135,8 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
   return (
-    <div className="screen-bg" data-testid="screen-bg" data-bg-id={id} aria-hidden="true">
-      {!missing && (
+    <div className="screen-bg" data-testid="screen-bg" data-bg-id={id} data-art-missing={missing || !hasArt(id) || undefined} aria-hidden="true">
+      {!missing && hasArt(id) && (
         <img
           className="screen-bg-img"
           src={`${import.meta.env.BASE_URL}art/${id}.webp`}

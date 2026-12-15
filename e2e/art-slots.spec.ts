@@ -50,3 +50,29 @@ test('首頁、〈拍拍手〉地圖和測驗載入對應裝置背景', async ({
   const bodyText = await page.locator('body').innerText();
   expect(EMOJI.test(bodyText)).toBe(false);
 });
+
+test('正式版缺教材圖不發請求、不顯示代號，稽核仍能用 data-art-id 辨識', async ({ page }) => {
+  const fakeArt = 'Browser test only placeholder without an asset';
+  const id = 'k1-01/0nxygbj';
+  let requests = 0;
+  page.on('request', request => { if (request.url().endsWith('/art/' + id + '.webp')) requests += 1; });
+  await page.route('**/content/k1-01.json', async route => {
+    const response = await route.fetch();
+    const lesson = await response.json();
+    lesson.quizzes[0].items[0].art = fakeArt;
+    await route.fulfill({ response, json: lesson });
+  });
+  await page.goto('./#/lesson/k1-01/quiz/0');
+  const fallback = page.locator(`[data-art-id="${id}"]`);
+  await expect(fallback).toHaveClass(/art-placeholder/);
+  await expect(fallback).toHaveText('插圖準備中');
+  expect(requests).toBe(0);
+});
+
+test('部署後圖檔取不到時，裝飾用代號不出現在畫面', async ({ page }) => {
+  await page.route('**/art/ui/stage-skins/quiz-dot-todo.webp', route => route.fulfill({status:404}));
+  await page.goto('./#/lesson/k1-01/quiz/0');
+  const fallback = page.locator('.art-placeholder[data-art-id="ui/stage-skins/quiz-dot-todo"]').first();
+  await expect(fallback).toHaveAttribute('aria-hidden','true');
+  await expect(fallback).toHaveText('');
+});

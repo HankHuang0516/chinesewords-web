@@ -10,12 +10,19 @@ const feedbackFiles = existsSync(feedbackDir)
       .map(entry => entry.name).sort()
   : [];
 
-const uiDir = fileURLToPath(new URL('./public/art/ui/', import.meta.url));
-const optionalUi = ['party', 'book', 'puzzle', 'eye', 'finger-up', 'home'].filter(name =>
-  existsSync(`${uiDir}${name}.webp`));
+const artRoot = fileURLToPath(new URL('./public/art/', import.meta.url));
+function collectArt(dir: string, prefix = ''): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const id = prefix + entry.name;
+    if (entry.isDirectory()) return collectArt(dir + entry.name + '/', id + '/');
+    return entry.isFile() && id.endsWith('.webp') ? [id.slice(0, -5)] : [];
+  });
+}
+const artFiles = collectArt(artRoot).sort();
 
 export default defineConfig({
-  define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi) },
+  define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __ART_FILES__: JSON.stringify(artFiles) },
   plugins: [react()],
   base: '/AiHankApps/chinesewords/',
   test: {
