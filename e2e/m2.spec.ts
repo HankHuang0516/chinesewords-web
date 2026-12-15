@@ -49,16 +49,6 @@ function learnedProgress(chars: string[], extra: Record<string, unknown> = {}) {
   };
 }
 
-async function playQuiz(page: Page, quizIndex: number) {
-  const quiz = lesson1.quizzes[quizIndex];
-  for (const item of quiz.items) {
-    await dragTileToSlot(page, item.answer, 0);
-    await page.locator('[data-testid="btn-next"]').click();
-  }
-  await expect(page.locator('[data-testid="quiz-finished"]')).toBeVisible();
-  await page.locator('[data-testid="btn-back-map"]').click();
-}
-
 test('小測驗：先答錯碎一顆心，再全答對拿星星', async ({ page }, testInfo) => {
   test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   await seedProgress(page, learnedProgress(lesson1.groups[0]));
@@ -97,6 +87,15 @@ test('小測驗：先答錯碎一顆心，再全答對拿星星', async ({ page 
   await expect(quizStation).toHaveAttribute('data-state', 'done');
 });
 
+async function expectLessonImage(page: Page, selector: string) {
+  const img = page.locator(selector);
+  await expect(img).toBeVisible();
+  await expect(img).toHaveAttribute('data-art-id', /^k1-01\//);
+  await expect.poll(() => img.evaluate((element: HTMLImageElement) =>
+    element.complete && element.naturalWidth > 0 && element.naturalHeight > 0,
+  )).toBe(true);
+}
+
 test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
   test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   test.setTimeout(600_000);
@@ -120,7 +119,7 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
           .filter((r) => r.z !== null || /[一-鿿]/.test(r.c))
           .map((r) => r.c);
         await fillSlots(page, expected);
-        await expect(page.locator('[data-testid="emoji-pic"]')).toBeVisible();
+        await expectLessonImage(page, '[data-testid="emoji-pic"] img');
         await page.locator('[data-testid="btn-next"]').click();
       }
       await expect(
@@ -130,7 +129,13 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
     const quizStation = page.locator(`[data-testid="quiz-station"][data-quiz-index="${gi}"]`);
     await expect(quizStation).toHaveAttribute('data-state', 'unlocked');
     await quizStation.click();
-    await playQuiz(page, gi);
+    for (const item of lesson1.quizzes[gi].items) {
+      await expectLessonImage(page, '[data-testid="quiz-pic"] img');
+      await dragTileToSlot(page, item.answer, 0);
+      await page.getByTestId('btn-next').click();
+    }
+    await expect(page.getByTestId('quiz-finished')).toBeVisible();
+    await page.getByTestId('btn-back-map').click();
     await expect(quizStation).toHaveAttribute('data-state', 'done');
   }
 
@@ -138,12 +143,14 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
   await expect(storyStation).toHaveAttribute('data-state', 'unlocked');
   await storyStation.click();
   await expect(page.locator('[data-testid="story-page"]')).toHaveAttribute('data-page', '0');
+  await expectLessonImage(page, '.story-pic img');
   for (let i = 1; i < lesson1.story.pages.length; i++) {
     await page.locator('[data-testid="btn-next-page"]').click();
     await expect(page.locator('[data-testid="story-page"]')).toHaveAttribute(
       'data-page',
       String(i),
     );
+    await expectLessonImage(page, '.story-pic img');
   }
   await expect(page.locator('[data-testid="story-done"]')).toContainText('第 1 課完成');
   await page.locator('[data-testid="btn-back-map"]').click();
