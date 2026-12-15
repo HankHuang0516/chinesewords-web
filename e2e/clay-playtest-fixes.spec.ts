@@ -1,3 +1,4 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test, type Locator } from '@playwright/test';
 
 function box(locator: Locator) {
@@ -7,6 +8,7 @@ function box(locator: Locator) {
 const sizes = [[1024, 768], [390, 844], [412, 730], [360, 640]] as const;
 for (const [width, height] of sizes) {
   test(`試玩清單：${width}×${height} 首頁、課程地圖、測驗及設定`, async ({ page }, info) => {
+    await unlockQuizzesForTest(page, 'k1-01');
     test.skip(info.project.name === 'ipad' && width < 1024 || info.project.name === 'mobile' && width === 1024);
     await page.setViewportSize({ width, height });
     await page.addInitScript(() => {
@@ -58,6 +60,8 @@ for (const [width, height] of sizes) {
     await page.goto('./#/parent');
     const card = page.locator('[data-lesson="k1-01"]');
     const toggle = card.getByTestId('parent-lesson-toggle');
+    await expect(toggle).toHaveText('收合');
+    await toggle.click();
     await expect(toggle).toHaveText('展開');
     await toggle.click();
     await expect(toggle).toHaveText('收合');

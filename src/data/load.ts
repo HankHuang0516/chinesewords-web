@@ -1,4 +1,4 @@
-import type { Lesson, LessonIndex } from './types';
+import type { Lesson, LessonIndex, RubyChar } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 
@@ -55,6 +55,26 @@ export function loadIndex(): Promise<LessonIndex> {
   return fetchJson<LessonIndex>(`${CONTENT_BASE}index.json`);
 }
 
+// Instructor-approved Taiwanese classifier reading. The base character and
+// the noun 個子 retain their authored pronunciation.
+export function classifierReading(ruby: RubyChar[]): RubyChar[] {
+  return ruby.map((item, i) => item.c === '個' && item.z === 'ㄍㄜˋ' && /[一二三四五六七八九十百千萬億零兩這那每幾某各]/.test(ruby[i - 1]?.c ?? '')
+    ? { ...item, z: '˙ㄍㄜ' }
+    : item);
+}
+
+const lessons = new Map<string, Promise<Lesson>>();
 export function loadLesson(id: string): Promise<Lesson> {
-  return fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`);
+  const cached = lessons.get(id);
+  if (cached) return cached;
+  const fix = <T extends { ruby: RubyChar[] }>(item: T): T => ({ ...item, ruby: classifierReading(item.ruby) });
+  const p = fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`).then(lesson => ({
+    ...lesson,
+    chars: lesson.chars.map(char => ({ ...char, words: char.words.map(fix), sentences: char.sentences.map(fix) })),
+    quizzes: lesson.quizzes.map(quiz => ({ ...quiz, items: quiz.items.map(fix) })),
+    story: { ...lesson.story, pages: lesson.story.pages.map(fix) },
+  }));
+  lessons.set(id, p);
+  p.catch(() => lessons.delete(id));
+  return p;
 }

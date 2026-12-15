@@ -1,0 +1,32 @@
+.flow-word.flow-screen .practice-counting-art {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 5px;
+  padding: 3px 4px;
+  background: #fff1ce;
+  border-radius: 14px;
+  border: 2px solid #c0803a;
+  height: auto;
+}
+.practice-counting-group {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 0 1px;
+  flex: 0 1 auto;
+  padding: 2px;
+  border: 1px solid transparent;
+}
+.practice-counting-ten {
+  background: #ffdb9a;
+  border-color: #bf7933;
+  border-radius: 7px;
+}
+.practice-counting-group > img {
+  display: block;
+  width: clamp(9px, 2.2vw, 20px);
+  height: clamp(9px, 2.2vw, 20px);
+  object-fit: contain;
+}

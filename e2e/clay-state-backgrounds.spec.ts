@@ -1,3 +1,4 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Lesson } from '../src/data/types';
@@ -51,6 +52,7 @@ test('離線時保留原本的載入流程並顯示離線背景', async ({ page 
 });
 
 test('測驗錯誤、答對及結算只換背景，仍依原規則扣心與計星', async ({ page }, testInfo) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await page.goto('./#/lesson/k1-01/quiz/0');
   const size = variant(testInfo.project.name);
   await expectArt(page, `bg/quiz-${size}`);
@@ -71,6 +73,7 @@ test('測驗錯誤、答對及結算只換背景，仍依原規則扣心與計�
 });
 
 test('缺少未完成圖示，不會擋住換題後有效的完成圖示', async ({ page }) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await page.route('**/art/ui/stage-skins/quiz-dot-todo.webp', (route) => route.fulfill({ status: 404 }));
   await page.goto('./#/lesson/k1-01/quiz/0');
   const dots = page.getByTestId('quiz-progress').locator('.clay-quiz-track > *');

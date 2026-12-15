@@ -107,6 +107,10 @@ export function starsForHearts(heartsLeft: number): number {
   return 1;
 }
 
+export function lessonQuizStarTotal(p: Progress, lessonId: string): number {
+  return (p.quizStars[lessonId] ?? []).reduce((sum, n) => sum + (Number.isFinite(n) && n > 0 ? n : 0), 0);
+}
+
 export function quizStarsOf(p: Progress, lessonId: string, quizIndex: number): number {
   return p.quizStars[lessonId]?.[quizIndex] ?? 0;
 }

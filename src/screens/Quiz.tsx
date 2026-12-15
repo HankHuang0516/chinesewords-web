@@ -232,7 +232,10 @@ export function Quiz({
             {phase === 'correct' ? (
               <div className="quiz-answer-celebration"><MascotReaction reaction="cheer" /><p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p></div>
             ) : (
-              <p className="build-prompt">看圖，把對的字拖進空格</p>
+              <p className={`build-prompt${wrongArtwork ? ' quiz-answer-feedback' : ''}`} role="status"
+                data-testid={wrongArtwork ? 'quiz-answer-feedback' : undefined}>
+                {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
+              </p>
             )}
             <div className="quiz-actions">
               <button type="button" className="chip-btn" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>

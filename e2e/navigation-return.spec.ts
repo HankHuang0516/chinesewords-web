@@ -1,3 +1,4 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
 const map = '#/lesson/k1-01';
@@ -59,6 +60,7 @@ test('拼句返回原來的最後一個詞，保留完成狀態', async ({ page 
 });
 
 test('小測驗進行中，畫面和瀏覽器返回都先確認，取消保留題目', async ({ page }) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await page.goto('./#/');
   await page.locator(card('k1-01')).click();
   await page.evaluate(() => { location.hash += '/quiz/0'; });

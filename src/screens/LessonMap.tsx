@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './clay-stages.css';
 import type { Lesson } from '../data/types';
-import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
+import { isLearned, lessonQuizStarTotal, quizStarsOf, type Progress } from '../progress/progress';
 import { say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 
@@ -22,6 +22,7 @@ export function buildStations(lesson: Lesson): Station[] {
 
 /** 這一段的字都學完，測驗才解開。 */
 export function quizUnlocked(lesson: Lesson, progress: Progress, quizIndex: number): boolean {
+  if (!Number.isInteger(quizIndex) || !lesson.quizzes[quizIndex]) return false;
   const group = lesson.groups[quizIndex] ?? [];
   return group.length > 0 && group.every((c) => isLearned(progress, lesson.id, c));
 }
@@ -101,6 +102,8 @@ export function LessonMap({
   onOpenChar,
   onOpenQuiz,
   onOpenStory,
+  returnToStory = false,
+  backLabel = '回首頁',
 }: {
   lesson: Lesson;
   progress: Progress;
@@ -108,9 +111,21 @@ export function LessonMap({
   onOpenChar: (char: string) => void;
   onOpenQuiz: (quizIndex: number) => void;
   onOpenStory: () => void;
+  returnToStory?: boolean;
+  backLabel?: string;
 }) {
   const stations = buildStations(lesson);
   const lastStation = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!returnToStory) return;
+    const frame = requestAnimationFrame(() => {
+      const station = lastStation.current;
+      if (!station || station.disabled) return;
+      station.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      station.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [returnToStory]);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
   const clay = true;
   // The same clay assets are used throughout. Longer courses get wider
@@ -152,12 +167,12 @@ export function LessonMap({
   const starSlots = lesson.quizzes.length * 3;
   const [lockedNotice, setLockedNotice] = useState('');
   const hintLocked = (text: string) => { setLockedNotice(text); say(text); };
-  const earned = lesson.quizzes.reduce((sum, _, i) => sum + quizStarsOf(progress, lesson.id, i), 0);
+  const earned = lessonQuizStarTotal(progress, lesson.id);
   return (
     <main className={`screen map-screen clay-lesson-map${dense ? ' clay-lesson-map-dense' : ''}`}
       style={{ '--dense-rows-tablet': Math.ceil(stations.length / tabletSweep.length), '--dense-rows-phone': Math.ceil(stations.length / phoneSweep.length) } as CSSProperties}>
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
+        <button type="button" className="round-btn" aria-label={backLabel} onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">

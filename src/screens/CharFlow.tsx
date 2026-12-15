@@ -10,6 +10,7 @@ import { Art, isArtBundled, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { MascotReaction } from '../components/MascotReaction';
 import { celebrate, centerOf } from '../fx/celebrate';
+import { WordCountingArt } from '../components/WordCountingArt';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -344,7 +345,7 @@ export function CharFlow({
 
       {step === 'word' && word && (
         <section className="build-section">
-          {clayPractice && <Art id="ui/stage-skins/word-art" decorative className="practice-lesson-art" />}
+          {clayPractice && <WordCountingArt word={word.w} />}
           <p className="build-prompt flow-mascot-inline">
             <MascotReaction reaction={wordDone ? "cheer" : "idle"} /> 把字卡拖進格子，拼出一個詞
           </p>
@@ -352,6 +353,7 @@ export function CharFlow({
             key={`w-${wordIdx}`}
             slots={word.ruby}
             completed={wordDone}
+            hintAfter={2}
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);
@@ -389,7 +391,7 @@ export function CharFlow({
                 key={`s-${sentIdx}`}
                 slots={sentSlots}
                 tiles={sentTiles}
-                ghost
+                hintAfter={2}
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');

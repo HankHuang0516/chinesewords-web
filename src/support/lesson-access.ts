@@ -1,4 +1,4 @@
-import { learnedCount, type Progress } from '../progress/progress';
+import { learnedCount, lessonQuizStarTotal, type Progress } from '../progress/progress';
 
 export const SUPPORT_STAR_THRESHOLD = 40;
 export const SUPPORT_URL = 'https://www.facebook.com/twopiggyhavefun/subscribe/';
@@ -12,7 +12,7 @@ export function confirmSupporter(progress: Progress, confirmed: boolean): Progre
 }
 
 export function totalQuizStars(progress: Progress): number {
-  return Object.values(progress.quizStars).flat().reduce((sum, n) => sum + (Number.isFinite(n) && n > 0 ? n : 0), 0);
+  return Object.keys(progress.quizStars).reduce((sum, id) => sum + lessonQuizStarTotal(progress, id), 0);
 }
 
 export function isLessonSupportLocked(progress: Progress, lessonId: string, total = totalQuizStars(progress)): boolean {

@@ -1,0 +1,22 @@
+/* Keep rotated cards' tray positions while making each new miss replay. */
+.tile-board .tile.tile-shake {
+  animation: practice-shake-a 420ms ease-in-out;
+}
+.tile-board .tile.tile-shake-alternate {
+  animation-name: practice-shake-b;
+}
+@keyframes practice-shake-a {
+  25% { translate: -7px; }
+  75% { translate: 7px; }
+}
+@keyframes practice-shake-b {
+  25% { translate: -7px; }
+  75% { translate: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-board .tile.tile-shake { animation: none; }
+}
+.quiz-screen .quiz-answer-feedback {
+  color: #872331;
+  font-weight: 800;
+}

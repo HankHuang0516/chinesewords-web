@@ -1,6 +1,8 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test } from '@playwright/test';
 
 test('插圖與框同為正方形，窄手機和直式平板不用捲就可按下一步', async ({page}, info) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   test.skip(info.project.name !== 'mobile', '以相同引擎核對三種使用者指定尺寸');
   for (const [width, height] of [[360,640],[412,730],[768,1024]]) {
     await page.setViewportSize({width,height});

@@ -1925,3 +1925,6 @@ html, body, #root, button, .screen {
   .flow-word.flow-screen .practice-lesson-art { height: clamp(76px, 14dvh, 112px); }
 }
 .clay-stroke .stroke-hint .stroke-step-eye { width: 49px; height: 44px; flex-basis: 49px; }
+
+/* These are earned quiz stars, not the character-completion tally. */
+.home .lesson-star-count { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font-size:clamp(16px,2.5vw,18px); }

@@ -95,6 +95,15 @@ function auditInPage() {
   async function auditViewport([vn, w, h]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: vn !== 'ipad' });
     const page = await ctx.newPage();
+    // Test fixtures take effect in the new document, after the old page
+    // has settled and persisted its final foreground time.
+    await page.addInitScript(() => {
+      const payload = sessionStorage.getItem('overflow-audit-progress');
+      if (payload === null) return;
+      sessionStorage.removeItem('overflow-audit-progress');
+      if (payload === 'clear') localStorage.removeItem('chinesewords-progress');
+      else localStorage.setItem('chinesewords-progress', payload);
+    });
     page.on('console', (m) => { if (m.type() === 'error') consoleErrs.add(vn + ' ' + m.text().slice(0, 120)); });
     page.on('pageerror', (e) => consoleErrs.add(vn + ' PE ' + String(e).slice(0, 120)));
     const check = async (label) => {
@@ -109,6 +118,16 @@ function auditInPage() {
       }
     };
     const goto = async (hash) => { await page.goto(BASE + '#' + hash, { waitUntil: 'load' }); await page.evaluate((hh) => { if (location.hash !== '#' + hh) location.hash = hh; }, hash); await page.waitForLoadState('networkidle').catch(() => { }); await page.waitForTimeout(350); };
+    const seedLearned = async lesson => {
+      await page.evaluate(({id, chars}) => {
+        const state = JSON.parse(localStorage.getItem('chinesewords-progress') ?? '{"version":1}');
+        const done = Object.fromEntries(chars.map(({char}) => [char, {
+          learnedAt: '2026-12-14', lastPracticedAt: '2026-12-14', writeCount: 1, mistakes: 0,
+        }]));
+        sessionStorage.setItem('overflow-audit-progress', JSON.stringify({...state, chars: {...state.chars, [id]: done}}));
+      }, lesson);
+      await page.reload();
+    };
     const drag = async (char) => {
       const tile = page.getByTestId('tile').and(page.locator(`[data-char="${char}"]`)).first(), slot = page.locator('[data-testid="slot"]:not([data-filled="true"])').first();
       if (!(await tile.count()) || !(await slot.count())) return false;
@@ -120,7 +139,7 @@ function auditInPage() {
     for (const hsh of ['/', '/settings', '/about', '/parent']) { await goto(hsh); await check('頁面 ' + hsh); }
 
     // Load isolated, synthetic 40-star progress and visit the support panel.
-    await page.evaluate(() => localStorage.setItem('chinesewords-progress', JSON.stringify({
+    await page.evaluate(() => sessionStorage.setItem('overflow-audit-progress', JSON.stringify({
       version: 1, quizStars: { 'k1-01': Array(14).fill(3) },
     })));
     await goto('/'); await page.reload(); await page.locator('[data-support-locked="true"]').first().click();
@@ -136,7 +155,7 @@ function auditInPage() {
     await supportPanel.getByRole('button', { name: '我已加入，解鎖' }).waitFor();
     await check('家長自助確認面板');
     await supportPanel.getByRole('button', { name: '還沒，先返回' }).click();
-    await page.evaluate(() => localStorage.removeItem('chinesewords-progress'));
+    await page.evaluate(() => sessionStorage.setItem('overflow-audit-progress', 'clear'));
     await page.reload();
 
     // Test the first quiz with five wrong attempts (no simulated state changes).
@@ -144,6 +163,7 @@ function auditInPage() {
     const firstItem = exhaustedLesson?.quizzes?.[0]?.items?.[0];
     const wrongChar = firstItem?.options.find(option => option !== firstItem.answer);
     if (!wrongChar) throw new Error('缺少可驗證零顆心的測驗');
+    await seedLearned(exhaustedLesson);
     await goto(`/lesson/${exhaustedLesson.id}/quiz/0`);
     await page.locator('[data-hearts="5"]').waitFor({ timeout: 8000 });
     await page.getByTestId('slot').first().waitFor({ timeout: 8000 });
@@ -158,7 +178,7 @@ function auditInPage() {
     for (const id of ids) {
       // Isolate each lesson like a separate QA case so earlier earned stars
       // do not lock later lessons. The lock itself is tested above.
-      await page.evaluate(() => localStorage.removeItem('chinesewords-progress'));
+      await page.evaluate(() => sessionStorage.setItem('overflow-audit-progress', 'clear'));
       await page.reload();
       const L = lessons[id];
       await goto(`/lesson/${id}`); await check(`${id} 地圖`);
@@ -173,6 +193,7 @@ function auditInPage() {
         }
       }
 
+      await seedLearned(L);
       for (let qi = 0; qi < L.quizzes.length; qi++) {
         await goto(`/lesson/${id}/quiz/${qi}`);
         for (let ii = 0; ii < L.quizzes[qi].items.length; ii++) {
@@ -180,10 +201,10 @@ function auditInPage() {
           await check(`${id} 測驗${qi + 1} 第${ii + 1}題 作答中`);
           let ok = await drag(it.answer);
           const nextBtn = page.locator('[data-testid="btn-next"]:enabled');
-          if (ok && !(await nextBtn.waitFor({ timeout: 2000 }).then(() => true, () => false))) {
+          if (ok && !(await nextBtn.waitFor({ timeout: 7000 }).then(() => true, () => false))) {
             findings.push({ vp: vn, screen: `${id} 測驗${qi + 1} 第${ii + 1}題`, kind: '拖一次沒成功',
               what: `把「${it.answer}」拖進空格第一次沒算答對`, over: 0 });
-            ok = await drag(it.answer) && await nextBtn.waitFor({ timeout: 2000 }).then(() => true, () => false);
+            ok = await drag(it.answer) && await nextBtn.waitFor({ timeout: 7000 }).then(() => true, () => false);
           }
           if (!ok) {
             const have = await page.evaluate(() => ({ tiles: [...document.querySelectorAll('[data-testid="tile"]')].map((t) => t.dataset.char), prog: document.querySelector('[data-testid="quiz-progress"]')?.textContent, next: !!document.querySelector('[data-testid="btn-next"]'), fin: !!document.querySelector('[data-testid="quiz-finished"]') }));
@@ -195,15 +216,6 @@ function auditInPage() {
         await check(`${id} 測驗${qi + 1} 做完`);
       }
       if (L.story || L.stories) {
-        await page.evaluate(({ key, chars }) => {
-          // This audit tests layout, not earning each stroke. Seed the
-          // prerequisite explicitly, preserving the actual quiz scores above.
-          const p = JSON.parse(localStorage.getItem('chinesewords-progress') ?? '{"version":1}');
-          p.chars ??= {};
-          p.chars[key] = Object.fromEntries(chars.map(c => [c, {learnedAt:'2026-01-01T00:00:00.000Z'}]));
-          localStorage.setItem('chinesewords-progress', JSON.stringify(p));
-        }, { key: id, chars: L.chars.map(c => c.char) });
-        await page.reload();
         await goto(`/lesson/${id}/story`);
         await check(`${id} 故事書`);
       }

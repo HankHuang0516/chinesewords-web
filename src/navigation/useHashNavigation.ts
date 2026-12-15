@@ -11,11 +11,14 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const stack = useRef(new Map<number, string>());
   const positions = useRef(new Map<number, number>());
   const reversing = useRef(false);
+  const resetOnRestore = useRef<number | null>(null);
+  const previousHash = useRef('');
   const restore = useRef<number | null>(null);
   const sameSession = (entry?: Entry) => entry?.session === active.current.session;
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
     stopSaying();
+    previousHash.current = active.current.hash;
     active.current = entry;
     restore.current = behavior === 'restore' ? positions.current.get(entry.index) ?? 0 : 0;
     setRoute(parse());
@@ -55,11 +58,14 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         return;
       }
       if (sameSession(entry) && entry!.hash === hash) {
-        apply(entry!, 'restore');
+        const reset = resetOnRestore.current === entry!.index;
+        resetOnRestore.current = null;
+        if (reset) positions.current.delete(entry!.index);
+        apply(entry!, reset ? 'new' : 'restore');
       } else {
         // Direct hash edits and deep links were not pushed by the app.
         const fresh = { ...from, hash, index: from.index + 1 };
-        stack.current.set(fresh.index, fresh.hash);
+        write(fresh, true);
         positions.current.delete(fresh.index);
         apply(fresh, 'new');
       }
@@ -83,7 +89,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     restore.current = null;
   }, [revision]);
 
-  const go = (target: Route, options: { back?: boolean; replace?: boolean } = {}) => {
+  const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean } = {}) => {
     const hash = hashFor(target);
     const from = active.current;
     if (hash === from.hash || reversing.current) return;
@@ -91,6 +97,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     if (options.back) {
       for (let i = from.index - 1; i >= 0; i -= 1) {
         if (stack.current.get(i) === hash) {
+          if (options.resetScroll) resetOnRestore.current = i;
           history.go(i - from.index);
           return;
         }
@@ -104,5 +111,10 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     apply(entry, 'new');
   };
 
-  return { route, go };
+  const priorEntry = stack.current.get(active.current.index - 1);
+  const backOne = (fallback: Route) => {
+    if (priorEntry && !reversing.current) history.back();
+    else go(fallback, { back: true });
+  };
+  return { route, go, backOne, priorEntry, previousHash: previousHash.current };
 }

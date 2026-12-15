@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test('測驗五次答錯停止；重來回第一題；舊星星不變而錯題保留', async ({ page }, info) => {
-  await page.addInitScript(() => localStorage.setItem('chinesewords-progress', JSON.stringify({
+  const group = JSON.parse(readFileSync('public/content/k1-00.json', 'utf8')).groups[0] as string[];
+  await page.addInitScript((group) => localStorage.setItem('chinesewords-progress', JSON.stringify({
     version: 1, quizStars: { 'k1-00': [3, 2] },
-  })));
+    chars: { 'k1-00': Object.fromEntries(group.map(char => [char, {learnedAt:'2026-12-14', writeCount:1, mistakes:0, lastPracticedAt:'2026-12-14'}])) },
+  })), group);
   await page.goto('./#/lesson/k1-00/quiz/0');
   const getProgress = () => page.evaluate(() => JSON.parse(localStorage.getItem('chinesewords-progress')!));
   const slot = page.getByTestId('slot');

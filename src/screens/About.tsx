@@ -105,7 +105,7 @@ export function About({ onBack }: { onBack: () => void }) {
           <p>進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
         </div>
 
-        <h2 className="term-title">資料來源連結（家長長按 2 秒開啟）</h2>
+        <h2 className="term-title about-hold-heading">資料來源連結（家長長按 <span className="about-hold-duration">2 秒</span>開啟）</h2>
         {LINKS.map((l) => (
           <button
             key={l.url}

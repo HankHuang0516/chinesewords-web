@@ -1,3 +1,4 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
 async function fits(page: Page, next: boolean) {
@@ -18,6 +19,7 @@ async function fits(page: Page, next: boolean) {
 
 for (const viewport of [{ width:360, height:640 }, { width:360,height:740 }, {width:390,height:700}, {width:390,height:844}, {width:412,height:730}, {width:412,height:915}, {width:1024,height:768}]) {
   test(`${viewport.width}×${viewport.height} 小測驗、拼詞、拼句不用捲就能操作`, async ({page}, info) => {
+    await unlockQuizzesForTest(page, 'k1-01');
     test.skip(viewport.width === 1024 ? info.project.name === 'mobile' : info.project.name !== 'mobile', '由對應裝置測量');
     await page.setViewportSize(viewport);
     await page.goto('./#/lesson/k1-01/char/%E6%8B%8D/stroke');

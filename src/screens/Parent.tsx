@@ -29,7 +29,9 @@ export function Parent({
   onCancelSupport: () => void;
   onRestoreProgress: (p: Progress) => void;
 }) {
-  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [lessons, setLessons] = useState<Record<string, Lesson>>({});
+  const [unavailable, setUnavailable] = useState<Record<string, boolean>>({});
+  const entries = readyLessons(index);
   const [confirmClear, setConfirmClear] = useState(false);
   const [backupStatus, setBackupStatus] = useState('');
   const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
@@ -65,29 +67,32 @@ export function Parent({
 
   useEffect(() => {
     let alive = true;
-    Promise.all(readyLessons(index).map((l) => loadLesson(l.id)))
-      .then((ls) => {
-        if (alive) setLessons(ls);
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
+    // One slow or missing lesson must not hide any of the other records.
+    for (const { id } of readyLessons(index)) {
+      loadLesson(id).then(lesson => {
+        if (alive) setLessons(current => ({ ...current, [id]: lesson }));
+      }).catch(() => {
+        if (alive) setUnavailable(current => ({ ...current, [id]: true }));
+      });
+    }
+    return () => { alive = false; };
   }, [index]);
 
-  const recent = lessons.map(lesson => {
-    const chars = Object.values(progress.chars[lesson.id] ?? {});
-    const mistakes = progress.quizMistakes.filter(m => m.lessonId === lesson.id);
+  const recent = entries.map(({ id }) => {
+    const chars = Object.values(progress.chars[id] ?? {});
+    const mistakes = progress.quizMistakes.filter(m => m.lessonId === id);
     const hasActivity = chars.some(c => c.learnedAt || c.writeCount > 0)
-      || mistakes.length > 0 || Boolean(progress.storyRead[lesson.id])
-      || lesson.quizzes.some((_, i) => quizStarsOf(progress, lesson.id, i) > 0);
+      || mistakes.length > 0 || Boolean(progress.storyRead[id])
+      || progress.quizStars[id]?.some(stars => stars > 0);
     return {
-      id: lesson.id,
+      id,
       hasActivity,
       latest: [...chars.map(c => c.lastPracticedAt), ...mistakes.map(m => m.at)].sort().pop() ?? '',
     };
   }).filter(item => item.hasActivity).sort((a, b) => b.latest.localeCompare(a.latest))[0]?.id;
   const minutes = Math.floor(progress.totalSeconds / 60);
+  const seconds = progress.totalSeconds % 60;
+  const elapsed = minutes > 0 ? `${minutes} 分鐘 ${seconds} 秒` : `${seconds} 秒`;
 
   return (
     <main className="screen parent-screen clay-parent">
@@ -101,11 +106,8 @@ export function Parent({
 
       <section className="parent-progress-board" aria-label="學習時間與進度備份">
         <h2 className="parent-app-name">國小認字寫字</h2>
-        <p className="parent-total" data-testid="parent-total-time" aria-label={`總學習時間：${minutes} 分鐘`}>
-          總學習時間：<span className="stroke-count">{minutes} 分鐘</span>
-          {progress.totalSeconds % 60 > 0 && minutes === 0
-            ? `（${progress.totalSeconds} 秒）`
-            : ''}
+        <p className="parent-total" data-testid="parent-total-time">
+          總學習時間：<span className="stroke-count">{elapsed}</span>
         </p>
 
         {isSupporter(progress) && (
@@ -139,12 +141,13 @@ export function Parent({
         </section>
       </section>
 
-      {lessons.map((lesson) => {
-        const learned = learnedCount(progress, lesson.id);
-        const mistakes = progress.quizMistakes.filter((m) => m.lessonId === lesson.id);
-        const expanded = expandedOverride[lesson.id] ?? lesson.id === recent;
+      {entries.map(entry => {
+        const lesson = lessons[entry.id];
+        const learned = learnedCount(progress, entry.id);
+        const mistakes = progress.quizMistakes.filter((m) => m.lessonId === entry.id);
+        const expanded = expandedOverride[entry.id] ?? entry.id === recent;
         return (
-          <section key={lesson.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={lesson.id} data-expanded={String(expanded)}>
+          <section key={entry.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={entry.id} data-expanded={String(expanded)}>
             <h2 className="parent-lesson-title">
               <button
                 type="button"
@@ -153,23 +156,23 @@ export function Parent({
                 aria-expanded={expanded}
                 aria-label={expanded ? '收合課程紀錄' : '展開課程紀錄'}
                 onClick={() =>
-                  setExpandedOverride((prev) => ({ ...prev, [lesson.id]: !expanded }))
+                  setExpandedOverride((prev) => ({ ...prev, [entry.id]: !expanded }))
                 }
               >
                 {expanded ? "收合" : "展開"}
               </button>
-              {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
+              {entry.lesson === 0 ? '首課' : `第 ${entry.lesson} 課`}〈{entry.title}〉
               <span className="parent-lesson-meta">
-                完成 {learned}／{lesson.chars.length} 個字
-                {lesson.quizzes.map((_, qi) => {
-                  const s = quizStarsOf(progress, lesson.id, qi);
+                完成 {learned}／{[...entry.chars].length} 個字
+                {(lesson?.quizzes ?? progress.quizStars[entry.id] ?? []).map((_, qi) => {
+                  const s = quizStarsOf(progress, entry.id, qi);
                   return (
                     <span key={qi} className="parent-quiz-stars">
-                      測驗{qi + 1}：{s > 0 ? <ArtStars count={s} /> : '未完成'}
+                      測驗{qi + 1}：{s > 0 ? <><ArtStars count={s} /><span>{s} 顆星</span></> : '未完成'}
                     </span>
                   );
                 })}
-                {progress.storyRead[lesson.id] && <span className="parent-quiz-stars">故事書：讀完了 <Art id="ui/book" alt="故事書" decorative /></span>}
+                {progress.storyRead[entry.id] && <span className="parent-quiz-stars">故事書：讀完了 <Art id="ui/book" alt="故事書" decorative /></span>}
               </span>
             </h2>
             {expanded && (
@@ -184,11 +187,11 @@ export function Parent({
                 </tr>
               </thead>
               <tbody>
-                {lesson.chars.map((c) => {
-                  const cp = progress.chars[lesson.id]?.[c.char];
+                {[...entry.chars].map((char) => {
+                  const cp = progress.chars[entry.id]?.[char];
                   return (
-                    <tr key={c.char}>
-                      <td className="parent-char">{c.char}</td>
+                    <tr key={char}>
+                      <td className="parent-char">{char}</td>
                       <td>{cp?.writeCount ?? 0}</td>
                       <td>{cp?.mistakes ?? 0}</td>
                       <td>{formatDate(cp?.lastPracticedAt ?? '')}</td>
@@ -202,8 +205,8 @@ export function Parent({
                 <h3>測驗錯過的題目</h3>
                 <ul>
                   {mistakes.map((m, i) => {
-                    const item = lesson.quizzes[m.quizIndex]?.items[m.itemIndex];
-                    if (!item) return null;
+                    const item = lesson?.quizzes[m.quizIndex]?.items[m.itemIndex];
+                    if (!item) return <li key={i} data-testid="parent-mistake">測驗 {m.quizIndex + 1} 第 {m.itemIndex + 1} 題，選了「{m.chose}」。{lesson || unavailable[entry.id] ? '原題目前無法顯示。' : '題目載入中。'}</li>;
                     const shown =
                       item.sentence.slice(0, item.blank) + '＿' + item.sentence.slice(item.blank + 1);
                     return (

@@ -109,3 +109,4 @@
 .clay-parent .parent-table { table-layout: fixed; overflow-wrap: anywhere; }
 .clay-parent .parent-table th, .clay-parent .parent-table td { padding: 7px 6px; }
 .clay-parent .parent-table th:last-child { width: 34%; }
+.clay-parent .parent-quiz-stars > span { margin-inline-start: 4px; }

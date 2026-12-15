@@ -15,7 +15,12 @@ async function dragTileToSlot(page: Page, char: string, slotIndex: number, fille
   await page.mouse.down();
   await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2, { steps: 12 });
   await page.mouse.up();
-  if (filled) await expect(slot).toHaveAttribute('data-filled', 'true');
+  if (filled) {
+    // After the last slot, sentence completion unmounts the board. The
+    // enabled Next button is the durable success signal if polling was late.
+    await expect(slot.and(page.locator('[data-filled="true"]'))
+      .or(page.locator('[data-testid="btn-next"]:enabled')).first()).toBeVisible();
+  }
 }
 
 async function fillSlots(page: Page, expected: string[]) {

@@ -1,3 +1,4 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -16,6 +17,7 @@ async function stubSound(page: Page) {
 }
 
 test('答對吉祥物歡呼，結算可再玩，已得星星保留', async ({page}) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await stubSound(page);
   await page.goto('./#/lesson/k1-01/quiz/0');
   for (let i=0; i<5; i++){

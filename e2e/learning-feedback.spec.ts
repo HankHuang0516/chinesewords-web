@@ -1,4 +1,4 @@
-import { unlockStoriesForTest } from './story-progress-fixture';
+import { unlockQuizzesForTest, unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
 const base = './#/lesson/k1-01';
@@ -42,7 +42,7 @@ async function place(page: Page, char: string, i = 0) {
   await page.mouse.up();
 }
 
-test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', async ({ page }, info) => {
+test('進拼詞朗讀、同格錯兩次提示、拼完才亮、下一題換聲音', async ({ page }, info) => {
   await mockVoice(page);
   await page.goto(`${char}/word`);
   await expect.poll(() => readSpeech(page)).toContain('拍手');
@@ -53,7 +53,6 @@ test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', as
     await next.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${process.env.CLAY_FLOW_CAPTURE}/${info.project.name}-disabled.png` });
   }
-  await place(page, '手');
   await place(page, '手');
   await expect(page.locator('[data-hint="true"]')).toHaveCount(0);
   await place(page, '手');
@@ -72,6 +71,7 @@ test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', as
 });
 
 test('生字、拼句、小測驗進題自動朗讀；返回不受限制', async ({ page }) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await mockVoice(page);
   await page.goto(`${char}/stroke`);
   await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').join(' ')).toContain('拍');
@@ -141,6 +141,7 @@ test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ pa
 });
 
 test('測驗中間留白不念答案；換畫面會取消待播的後半段', async ({ page }) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await mockVoice(page, true);
   await page.goto(`${base}/quiz/1`);
   await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop')).toContain('你拍手');

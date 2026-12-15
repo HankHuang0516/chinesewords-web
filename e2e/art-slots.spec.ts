@@ -1,3 +1,4 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test } from '@playwright/test';
 
 // 正式版不顯示缺圖代號，但可以用 data-art-id 稽核。
@@ -16,6 +17,7 @@ test('首頁〈拍拍手〉有已載入的美術封面，畫面無 emoji', async
 });
 
 test('地圖與測驗圖是 Art 插槽，畫面無 emoji', async ({ page }, testInfo) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   test.skip(testInfo.project.name !== 'ipad', '只在 iPad 跑');
   await page.goto('./#/lesson/k1-01');
   await expect(page.locator('[data-testid="station"]').first()).toBeVisible();
@@ -28,6 +30,7 @@ test('地圖與測驗圖是 Art 插槽，畫面無 emoji', async ({ page }, test
 });
 
 test('首頁、〈拍拍手〉地圖和測驗載入對應裝置背景', async ({ page }, testInfo) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   const variant = testInfo.project.name === 'mobile' ? 'phone' : 'tablet';
   await page.goto('./#/');
   await expect(page.locator('[data-testid="screen-bg"]')).toHaveAttribute(
@@ -52,6 +55,7 @@ test('首頁、〈拍拍手〉地圖和測驗載入對應裝置背景', async ({
 });
 
 test('正式版缺教材圖不發請求、不顯示代號，稽核仍能用 data-art-id 辨識', async ({ page }) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   const fakeArt = 'Browser test only placeholder without an asset';
   const id = 'k1-01/0nxygbj';
   let requests = 0;
@@ -70,6 +74,7 @@ test('正式版缺教材圖不發請求、不顯示代號，稽核仍能用 data
 });
 
 test('部署後圖檔取不到時，裝飾用代號不出現在畫面', async ({ page }) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   await page.route('**/art/ui/stage-skins/quiz-dot-todo.webp', route => route.fulfill({status:404}));
   await page.goto('./#/lesson/k1-01/quiz/0');
   const fallback = page.locator('.art-placeholder[data-art-id="ui/stage-skins/quiz-dot-todo"]').first();
