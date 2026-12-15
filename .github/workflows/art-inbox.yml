@@ -35,7 +35,16 @@ jobs:
           if [ -d art-inbox ] || git ls-files --error-unmatch art-inbox >/dev/null 2>&1; then git add -A art-inbox; fi
           if git diff --cached --quiet; then echo "沒有要解碼的圖"; exit 0; fi
           git commit -m "art: 解碼 muse 推上來的 base64 教材圖" -m "$(cat decode.log)"
-          git push
+          # muse 常一張一張連續推：分支在解碼時又有新推送，就接到最新的上面再推；
+          # 接不上（同一張又被重推）就不推，交給那次推送觸發的下一次執行。
+          BR="${GITHUB_REF_NAME}"
+          for i in 1 2 3; do
+            if git push origin "HEAD:${BR}"; then exit 0; fi
+            git fetch -q origin "${BR}"
+            if ! git rebase -q "origin/${BR}"; then git rebase --abort; echo "分支上有更新的推送，交給下一次執行"; exit 0; fi
+            sleep 3
+          done
+          echo "推不上去，交給下一次執行"
       - name: 有不合格的圖就標紅
         if: steps.decode.outputs.status != '0'
         run: |
