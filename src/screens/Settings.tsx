@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { StrokeSpeed, Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
+import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-settings.css';
@@ -17,11 +18,16 @@ export function Settings({
   const [voiceOffNotice, setVoiceOffNotice] = useState(false);
   const [twVoice, setTwVoice] = useState<boolean | null>(null);
   useEffect(() => {
-    const check = () => setTwVoice(hasTaiwanVoice());
+    let alive = true;
+    const check = async () => {
+      const recorded = await hasVivianVoice();
+      if (alive) setTwVoice(recorded || hasTaiwanVoice());
+    };
     check();
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
     const t = setTimeout(check, 800);
     return () => {
+      alive = false;
       clearTimeout(t);
       window.speechSynthesis?.removeEventListener?.('voiceschanged', check);
     };
@@ -154,16 +160,17 @@ export function Settings({
           </button>
         </div>
 
-      </section>
-      {voiceOffNotice && <p className="voice-note settings-voice-help" role="status">語音已關閉，打開「語音」就能試聽。</p>}
+        {voiceOffNotice && <p className="voice-note" role="status">語音已關閉，打開「語音」就能試聽。</p>}
 
-      {twVoice === false && (
-        <details className="voice-note settings-voice-help" data-testid="voice-note">
-          <summary>台灣語音安裝方法</summary>
-          <p>這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
-          <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
-        </details>
-      )}
+        {twVoice === false && (
+          <div className="voice-note" data-testid="voice-note">
+            <p>這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
+            <p>
+              iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。
+            </p>
+          </div>
+        )}
+      </section>
     </main>
   );
 }
