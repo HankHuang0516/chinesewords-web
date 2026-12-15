@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-about.css';
@@ -26,6 +26,7 @@ const LINKS: { label: string; url: string; note: string }[] = [
 /** 關於頁：資料來源、隱私；外部連結要家長長按 2 秒才打得開（WEB-PLAN 第 10 節）。 */
 export function About({ onBack }: { onBack: () => void }) {
   const [toast, setToast] = useState('');
+  const [builtAt, setBuiltAt] = useState<string | null | undefined>(undefined);
   const [holdingUrl, setHoldingUrl] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fired = useRef(false);
@@ -33,6 +34,25 @@ export function About({ onBack }: { onBack: () => void }) {
   useLayoutEffect(() => {
     // The home list and this page share a document; don't carry the list's scroll offset.
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    // BUILD.txt is placed next to index.html by the existing release process.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      if (!controller.signal.aborted) setBuiltAt(null);
+      controller.abort();
+    }, 5000);
+    fetch(`${import.meta.env.BASE_URL}BUILD.txt`, { cache: 'no-store', signal: controller.signal })
+      .then(response => response.ok ? response.text() : '')
+      .then(text => {
+        const line = text.split(/\r?\n/, 2)[1]?.trim();
+        const built = line?.match(/^built:\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})? [+-]\d{4})$/)?.[1];
+        if (!controller.signal.aborted) setBuiltAt(built ?? null);
+      })
+      .catch(() => { if (!controller.signal.aborted) setBuiltAt(null); })
+      .finally(() => clearTimeout(timer));
+    return () => { clearTimeout(timer); controller.abort(); };
   }, []);
 
   const startHold = (url: string) => {
@@ -73,6 +93,11 @@ export function About({ onBack }: { onBack: () => void }) {
 
       <section className="about-list">
         <div className="about-box">
+          {builtAt !== undefined && (
+            <p className="about-build" data-testid="about-build">
+              {builtAt ? <><strong>本版更新：</strong>{builtAt.endsWith(' +0800') ? `${builtAt.slice(0, -6)}（台灣時間）` : builtAt}</> : '目前無法讀取本版更新時間'}
+            </p>
+          )}
           <p>
             <strong>國小認字寫字</strong>的資料來源與致謝：kids-chinese、教育部、g0v、Hanzi
             Writer。生字與注音照康軒一年級教材整理，例句、小測驗、故事書自己寫，不抄課本課文。
