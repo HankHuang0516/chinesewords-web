@@ -8,9 +8,9 @@ import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, isArtBundled, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
-import { MascotReaction } from '../components/MascotReaction';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
+import './clay-r2-stroke.css';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -29,6 +29,10 @@ function CharStroke({
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
+  const demoHostRef = useRef<HTMLDivElement>(null);
+  const demoWriterRef = useRef<HanziWriter | null>(null);
+  const demoRun = useRef(0);
+  const [focusWriting, setFocusWriting] = useState(false);
   const mistakesRef = useRef(0);
   const lastSayRef = useRef(0);
   const autoStart = useRef<ReturnType<typeof setTimeout> | undefined>();
@@ -72,29 +76,40 @@ function CharStroke({
   }, [onWritingDone]);
 
   const playAnimation = useCallback(() => {
+    const demo = demoWriterRef.current;
     const w = writerRef.current;
-    if (!w) return;
+    if (!w || !demo) return;
     clearTimeout(autoStart.current);
+    const run = ++demoRun.current;
+    setFocusWriting(false);
     w.cancelQuiz();
+    if (!alreadyWritten) void w.hideCharacter({ duration: 0 });
     setMistake(null);
+    // The demonstration is a separate, read-only board; it never awards progress.
     setPhase('animating');
-    w.animateCharacter({
-      onComplete: () => { if (writerRef.current === w) startQuiz(); },
+    demo.animateCharacter({
+      onComplete: () => {
+        if (demoWriterRef.current !== demo || run !== demoRun.current) return;
+        if (alreadyWritten) setPhase('done');
+        else startQuiz();
+      },
     });
-  }, [startQuiz]);
+  }, [startQuiz, alreadyWritten]);
 
   useEffect(() => {
     const host = boxRef.current;
-    if (!host) return;
+    const demoHost = demoHostRef.current;
+    if (!host || !demoHost) return;
     host.replaceChildren();
+    demoHost.replaceChildren();
     const edge = host.clientWidth;
     setSurfaceSize(edge);
-    const writer = HanziWriter.create(host, data.char, {
-      width: edge,
-      height: edge,
+    const createWriter = (target: HTMLDivElement, size: number, showCharacter: boolean) => HanziWriter.create(target, data.char, {
+      width: size,
+      height: size,
       padding: WRITER_PADDING,
       showOutline: true,
-      showCharacter: alreadyWritten,
+      showCharacter,
       strokeAnimationSpeed: STROKE_SPEED[currentSettings().strokeSpeed].speed,
       delayBetweenStrokes: STROKE_SPEED[currentSettings().strokeSpeed].gap,
       strokeColor: '#22223b',
@@ -104,29 +119,60 @@ function CharStroke({
       drawingWidth: 26,
       charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
     });
+    const writer = createWriter(host, edge, alreadyWritten);
+    const demo = createWriter(demoHost, demoHost.clientWidth, true);
     writerRef.current = writer;
+    demoWriterRef.current = demo;
     let measured = edge;
+    let demoMeasured = demoHost.clientWidth;
     const observer = new ResizeObserver(() => {
       const next = host.clientWidth;
-      if (next < 1 || next === measured || writerRef.current !== writer) return;
-      measured = next;
-      writer.updateDimensions({ width: next, height: next, padding: WRITER_PADDING });
-      setSurfaceSize(next);
+      if (writerRef.current !== writer) return;
+      if (next > 0 && next !== measured) {
+        measured = next;
+        writer.updateDimensions({ width: next, height: next, padding: WRITER_PADDING });
+        setSurfaceSize(next);
+      }
+      const demoEdge = demoHost.clientWidth;
+      if (demoEdge > 0 && demoEdge !== demoMeasured) {
+        demoMeasured = demoEdge;
+        demo.updateDimensions({ width: demoEdge, height: demoEdge, padding: WRITER_PADDING });
+      }
     });
     observer.observe(host);
+    observer.observe(demoHost);
     autoStart.current = alreadyWritten ? undefined : setTimeout(() => playAnimation(), 250);
     return () => {
       observer.disconnect();
       clearTimeout(autoStart.current);
       writerRef.current = null;
+      demoWriterRef.current = null;
+      ++demoRun.current;
       writer.cancelQuiz();
+      demo.cancelQuiz();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.char]);
 
   return (
-    <div className="stroke-layout">
-      <div className="stroke-main">
+    <div className={`stroke-layout r2-dual-stroke${focusWriting ? ' r2-writing-focus' : ''}`}>
+      <div className="r2-stroke-controls">
+        <button type="button" className="r2-stroke-action" data-testid="btn-say" aria-label="點我聽" onClick={() => say(data.say)}>
+          <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> <span>點我聽</span>
+        </button>
+        <button type="button" className="r2-stroke-action" aria-label="重新播放筆順" onClick={playAnimation}>
+          <Art id="ui/stage-skins/stroke-repeat-r2" decorative />
+        </button>
+      </div>
+      <div className="r2-stroke-demo">
+        <div className="writer-box r2-demo-box" data-testid="stroke-demo-board" aria-hidden="true">
+          <div ref={demoHostRef} className="r2-demo-host" />
+        </div>
+        <button type="button" className="r2-stroke-action" data-testid="btn-replay" onClick={() => { say(data.say); playAnimation(); }}>
+          <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} decorative /> <span>筆順</span>
+        </button>
+      </div>
+      <div className="stroke-main r2-writing-easel">
         <div
           className="writer-box"
           data-testid="writer-box"
@@ -160,8 +206,25 @@ function CharStroke({
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
+        <button
+          type="button"
+          className="r2-stroke-action"
+          data-testid="btn-rewrite"
+          onClick={() => {
+            ++demoRun.current;
+            setFocusWriting(true);
+            // First tap enlarges the board without discarding a partially written character.
+            if (!focusWriting && phase === 'quiz') return;
+            writerRef.current?.cancelQuiz();
+            void writerRef.current?.hideCharacter({ duration: 0 });
+            startQuiz();
+          }}
+        >
+          <Art id={clay ? "ui/stage-skins/stroke-write" : "ui/pencil"} decorative /> <span>寫字</span>
+        </button>
+      </div>
+      <div className="r2-stroke-message">
         <p className="stroke-hint flow-mascot-inline" role="status">
-          <span className="stroke-mascot"><MascotReaction reaction={phase === "done" ? "cheer" : mistake ? "comfort" : "idle"} /></span>
           {phase === 'animating' && <>看筆順 <Art id="ui/eye" className="stroke-step-eye" decorative /></>}
           {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
@@ -193,27 +256,8 @@ function CharStroke({
             </div>
           )}
         </div>
-        <div className="stroke-buttons">
-          <button type="button" className="big-btn" data-testid="btn-replay" onClick={() => { say(data.say); playAnimation(); }}>
-            <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} alt="播放三角形" decorative /> <span>筆順</span>
-          </button>
-          <button
-            type="button"
-            className="big-btn"
-            data-testid="btn-rewrite"
-            onClick={() => {
-              writerRef.current?.cancelQuiz();
-              writerRef.current?.hideCharacter();
-              startQuiz();
-            }}
-          >
-            <Art id={clay ? "ui/stage-skins/stroke-write" : "ui/pencil"} alt="鉛筆" decorative /> <span>寫字</span>
-          </button>
-          <button type="button" className="big-btn" data-testid="btn-say" onClick={() => say(data.say)}>
-            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} alt="喇叭" decorative /> <span>點我聽</span>
-          </button>
-        </div>
       </aside>
+      <Art id="ui/stage-skins/stroke-mascot-r2" className="r2-stroke-mascot" decorative />
     </div>
   );
 }
@@ -326,11 +370,11 @@ export function CharFlow({
         <h1 className="map-title">
           「{data.char}」{stepLabel}
         </h1>
-        <span className="flow-dots" aria-hidden>
-          <span className={step === 'stroke' ? 'dot dot-on' : 'dot'} />
+        {!clay && <span className="flow-dots" aria-hidden>
+          <span className="dot" />
           <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
           <span className={step === 'sentence' ? 'dot dot-on' : 'dot'} />
-        </span>
+        </span>}
       </header>
 
       {step === 'stroke' && <CharStroke data={data} alreadyWritten={strokeDone} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
@@ -423,9 +467,10 @@ export function CharFlow({
           disabled={!canAdvance}
           onClick={next}
         >
-          <Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一步</span>
+          <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/stage-skins/practice-next"} decorative /><span className="r1-next-label">下一步</span>
         </button>
       </footer>
     </main>
   );
 }
+

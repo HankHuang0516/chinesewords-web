@@ -49,39 +49,13 @@ export function Settings({
       </header>
 
       <Art id="ui/stage-skins/settings-girl" className="clay-settings-girl" decorative />
-      <section className="settings-list">
+      <section className="settings-list r2-settings-list" aria-label="學習設定">
         <Art id="ui/stage-skins/settings-panel" className="clay-settings-panel" decorative />
-        <div className="setting-row">
-          <span className="setting-label">注音顯示</span>
-          <button
-            type="button"
-            className={`toggle-btn${settings.zhuyin ? ' toggle-on' : ''}`}
-            data-testid="setting-zhuyin"
-            aria-pressed={settings.zhuyin}
-            onClick={() => toggle('zhuyin')}
-          >
-            {settings.zhuyin && <Art id="ui/stage-skins/settings-toggle-on" className="clay-switch-skin" decorative />}
-            <span className="clay-switch-label">{settings.zhuyin ? '開' : '關'}</span>
-          </button>
-        </div>
-
-        <div className="setting-row">
-          <span className="setting-label">語音</span>
-          <button
-            type="button"
-            className={`toggle-btn${settings.voice ? ' toggle-on' : ''}`}
-            data-testid="setting-voice"
-            aria-pressed={settings.voice}
-            onClick={() => toggle('voice')}
-          >
-            {settings.voice && <Art id="ui/stage-skins/settings-toggle-on" className="clay-switch-skin" decorative />}
-            <span className="clay-switch-label">{settings.voice ? '開' : '關'}</span>
-          </button>
-        </div>
-
-        <div className="setting-row">
-          <span className="setting-label">語音速度</span>
+        <div className="setting-row r2-speed-row">
+          <span className="setting-label"><Art id="ui/stage-skins/r2-settings-megaphone" decorative />語音速度</span>
           <div className="setting-options" role="group" aria-label="語音速度">
+            <Art id="ui/stage-skins/settings-slider-track" decorative className="r2-settings-track" />
+            <Art id="ui/stage-skins/settings-slider-knob" decorative className={`r2-settings-knob r2-settings-knob-${settings.speed}`} />
             {(
               [
                 ['slow', '慢'],
@@ -101,6 +75,34 @@ export function Settings({
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="setting-row">
+          <span className="setting-label"><Art id="ui/stage-skins/r2-settings-headphones" decorative />語音</span>
+          <button
+            type="button"
+            className={`toggle-btn${settings.voice ? ' toggle-on' : ''}`}
+            data-testid="setting-voice"
+            aria-pressed={settings.voice} aria-label="語音"
+            onClick={() => toggle('voice')}
+          >
+            <Art id={settings.voice ? 'ui/stage-skins/settings-toggle-on' : 'ui/stage-skins/settings-toggle-off'} className="clay-switch-skin" decorative />
+            <span className="clay-switch-label">{settings.voice ? '開' : '關'}</span>
+          </button>
+        </div>
+
+        <div className="setting-row">
+          <span className="setting-label">注音顯示</span>
+          <button
+            type="button"
+            className={`toggle-btn${settings.zhuyin ? ' toggle-on' : ''}`}
+            data-testid="setting-zhuyin"
+            aria-pressed={settings.zhuyin} aria-label="注音顯示"
+            onClick={() => toggle('zhuyin')}
+          >
+            <Art id={settings.zhuyin ? 'ui/stage-skins/settings-toggle-on' : 'ui/stage-skins/settings-toggle-off'} className="clay-switch-skin" decorative />
+            <span className="clay-switch-label">{settings.zhuyin ? '開' : '關'}</span>
+          </button>
         </div>
 
         <div className="setting-row">
@@ -150,17 +152,17 @@ export function Settings({
           </div>
         </div>
 
-        <div className="setting-row">
-          <span className="setting-label">試聽</span>
-          <button type="button" className="big-btn" onClick={() => {
+        <div className="r2-settings-listen">
+          <button type="button" className="big-btn r2-settings-listen-btn" onClick={() => {
             if (!settings.voice) { setVoiceOffNotice(true); return; }
             say('拍，拍手的拍');
           }}>
-            <Art id="ui/speaker" alt="喇叭" decorative /> 念一次
+            <Art id="ui/stage-skins/r2-settings-orange" decorative /><span>念一次</span>
           </button>
         </div>
 
-        {voiceOffNotice && <p className="voice-note" role="status">語音已關閉，打開「語音」就能試聽。</p>}
+      </section>
+        {voiceOffNotice && <p className="voice-note settings-voice-help" role="status">語音已關閉，打開「語音」就能試聽。</p>}
 
         {twVoice === false && (
           <div className="voice-note" data-testid="voice-note">
@@ -170,7 +172,6 @@ export function Settings({
             </p>
           </div>
         )}
-      </section>
     </main>
   );
 }

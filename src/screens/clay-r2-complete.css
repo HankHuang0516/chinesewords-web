@@ -1,0 +1,168 @@
+/* Completion target anchors. Artwork is decorative except for the trophy. */
+#root .clay-r2-complete {
+  position: relative;
+  display: block;
+  padding: 0;
+  isolation: isolate;
+}
+#root .clay-r2-complete .topbar {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+#root .clay-r2-complete .round-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--round-size);
+  height: var(--round-size);
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: auto;
+}
+#root .clay-r2-complete .round-btn > .art-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#root .clay-r2-complete .r2-complete-back {
+  --round-size: clamp(64px, 11vw, 110px);
+  inset: 2% auto auto 2%;
+}
+#root .clay-r2-complete h1 {
+  position: absolute;
+  left: 50%;
+  top: 1%;
+  width: min(43%, 440px);
+  aspect-ratio: 436 / 126;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #502d1e;
+  background: none;
+  box-shadow: none;
+  font-size: clamp(20px, 3.4vw, 36px);
+}
+#root .clay-r2-complete h1 > .art-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#root .clay-r2-complete h1 > span {
+  position: relative;
+  padding: 6px;
+  white-space: nowrap;
+}
+#root .clay-r2-complete .course-award,
+#root .clay-r2-complete .course-award-actions {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: block;
+  isolation: auto;
+  height: 100%;
+  align-self: stretch;
+  pointer-events: none;
+}
+#root .clay-r2-complete .course-award > .art-slot,
+#root .clay-r2-complete .course-award > .mascot-reaction {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+}
+#root .clay-r2-complete .r2-complete-kids {
+  width: 70%;
+  height: 56%;
+  left: 16%;
+  bottom: 21.5%;
+}
+#root .clay-r2-complete .course-trophy {
+  width: 25%;
+  height: 41%;
+  left: 37.5%;
+  top: 16%;
+}
+#root .clay-r2-complete .course-award .mascot-reaction {
+  width: 22%;
+  height: 26%;
+  left: 39%;
+  bottom: 21%;
+}
+#root .clay-r2-complete .r2-complete-next {
+  --round-size: clamp(78px, 13vw, 132px);
+  bottom: 4%;
+  left: calc(50% - var(--round-size) / 2);
+}
+#root .clay-r2-complete .r2-complete-home {
+  --round-size: clamp(62px, 12vw, 120px);
+  bottom: 5%;
+  left: calc(78% - var(--round-size) / 2);
+}
+#root .clay-r2-complete .r2-complete-home:only-child {
+  left: calc(50% - var(--round-size) / 2);
+}
+@media (max-width: 640px) {
+  #root .clay-r2-complete .r2-complete-back {
+    --round-size: clamp(60px, 17vw, 72px);
+    top: 3%;
+    left: 5%;
+  }
+  #root .clay-r2-complete h1 {
+    top: max(12%, 83px);
+    width: 51%;
+    min-height: 60px;
+    font-size: clamp(19px, 5vw, 25px);
+  }
+  #root .clay-r2-complete .r2-complete-kids {
+    width: 94%;
+    height: 30%;
+    left: 3%;
+    bottom: 26%;
+  }
+  #root .clay-r2-complete .course-trophy {
+    width: 26%;
+    height: 25%;
+    left: 37%;
+    top: 34%;
+  }
+  #root .clay-r2-complete .course-award .mascot-reaction {
+    width: 33%;
+    height: 17%;
+    left: 33.5%;
+    bottom: 26%;
+  }
+  #root .clay-r2-complete .r2-complete-next {
+    --round-size: clamp(70px, 20vw, 88px);
+    bottom: 9%;
+    left: calc(45% - var(--round-size) / 2);
+  }
+  #root .clay-r2-complete .r2-complete-home {
+    --round-size: clamp(62px, 19vw, 80px);
+    bottom: 9%;
+    left: calc(83% - var(--round-size) / 2);
+  }
+}
+
+#root .clay-r2-complete .r2-complete-next {
+  --next-width: min(24vw, 245px);
+  width: var(--next-width);
+  left: calc(50% - var(--next-width) / 2);
+}
+@media (max-width: 640px) {
+  #root .clay-r2-complete .r2-complete-next {
+    --next-width: min(50vw, 220px);
+    --round-size: clamp(76px, 22vw, 98px);
+    left: calc(44% - var(--next-width) / 2);
+  }
+}

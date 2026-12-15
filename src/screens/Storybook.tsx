@@ -8,6 +8,7 @@ import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
+import './clay-r2-complete.css';
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
@@ -55,22 +56,22 @@ export function Storybook({
   };
 
   if (completedView) return (
-    <main className="screen course-finished" data-testid="course-finished">
+    <main className="screen course-finished clay-r2-complete" data-testid="course-finished">
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回故事書" onClick={() => {
+        <button type="button" className="round-btn r2-complete-back" aria-label="回故事書" onClick={() => {
           if (arrived) setPage(pages.length - 1);
           onBack();
-        }}><Art id="ui/stage-skins/back" decorative /></button>
-        <h1>這一課完成了！</h1>
+        }}><Art id="ui/stage-skins/complete-back" decorative /></button>
+        <h1><Art id="ui/stage-skins/complete-title" decorative /><span>這一課完成了！</span></h1>
       </header>
       <div className="course-award">
-        <Art id="ui/stage-skins/map-kids" className="r1-complete-kids" decorative />
+        <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids" decorative />
         <Art id="ui/stage-skins/course-trophy" className="course-trophy" alt="金色星星獎盃" />
         <MascotReaction reaction="cheer" />
       </div>
       <footer className="course-award-actions">
-        {onNextLesson && <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" onClick={onNextLesson}><Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一課</span></button>}
-        <button type="button" className="big-btn" onClick={onHome}>回首頁</button>
+        {onNextLesson && <button type="button" className="round-btn r2-complete-next" aria-label="下一課" onClick={onNextLesson}><Art id="ui/stage-skins/stroke-next" decorative /></button>}
+        <button type="button" className="round-btn r2-complete-home" aria-label="回首頁" onClick={onHome}><Art id="ui/stage-skins/complete-home" decorative /></button>
       </footer>
     </main>
   );

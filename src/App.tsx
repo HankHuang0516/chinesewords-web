@@ -35,6 +35,7 @@ import { useHashNavigation } from './navigation/useHashNavigation';
 import { OrientationNotice } from './components/OrientationNotice';
 import { ClayPanel } from './components/ClayPanel';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
+import { useQuizPhoneBackground } from './art/preload-quiz-phone';
 
 type Route =
   | { name: 'home' }
@@ -133,6 +134,8 @@ export default function App() {
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
   const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
+  const readyQuizPhoneBackground = useQuizPhoneBackground(routeLocked ? null : lessonId);
+  const quizBackgroundPending = route.name === 'quiz' && !readyQuizPhoneBackground;
   useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
   useEffect(() => {
     if (!routeLocked && lessonId && !lessons[lessonId]) {
@@ -241,7 +244,7 @@ export default function App() {
     );
   } else {
     const lesson = lessons[route.lessonId];
-    if (!lesson) {
+    if (!lesson || quizBackgroundPending) {
       body = <ClayLoading online={isOnline} onBack={() => goBack({ name: 'home' })} />;
     } else if (route.name === 'map') {
       body = (
@@ -338,7 +341,7 @@ export default function App() {
     }
   }
 
-  const lessonPending = !routeLocked && 'lessonId' in route && !lessons[route.lessonId];
+  const lessonPending = !routeLocked && 'lessonId' in route && (!lessons[route.lessonId] || quizBackgroundPending);
   // Use the artwork matching the existing route state; no change to route or retry behavior.
   const bgScreen: BgScreen | null = routeLocked ? 'home' :
     (error || !index || lessonPending) && !isOnline ? 'load-offline'

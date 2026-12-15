@@ -13,6 +13,8 @@ import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 
+import './clay-r2-quiz.css';
+
 const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 
 export interface QuizResult {
@@ -173,7 +175,7 @@ export function Quiz({
   };
 
   return (
-    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz' : ''}`} onPointerDown={() => setDemo(null)}>
+    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz clay-r2-quiz' : ''}${phase === 'finished' ? ' clay-r2-quiz-finished' : ''}`} onPointerDown={() => setDemo(null)}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
@@ -202,7 +204,7 @@ export function Quiz({
             )}</span>}
             <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
-          <div className="quiz-sentence" aria-label={`句子：${item.sentence}，空格要填哪個字`}>
+          <div className={`quiz-sentence${phase === 'correct' ? ' r2-quiz-correct' : ''}`} aria-label={`句子：${item.sentence}，空格要填哪個字`}>
             <TileBoard
               key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}
@@ -221,10 +223,10 @@ export function Quiz({
                   ? <div className="quiz-picture-celebration" data-testid="quiz-celebration-board">
                       <Art id="ui/stage-skins/quiz-cheer-board" decorative />
                     </div>
-                  : <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
+                  : <div className="r2-quiz-scene"><div className="emoji-pic quiz-pic" data-testid="quiz-pic">
                       <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
 
-                    </div>
+                    </div></div>
               }
             />
           </div>
@@ -237,8 +239,8 @@ export function Quiz({
                 {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
               </p>
             )}
-            <div className="quiz-actions r1-quiz-controls">
-              {phase !== 'correct' && <Art id="ui/stage-skins/map-mascot" className="r1-learning-mascot" decorative />}
+            <div className="quiz-actions">
+              <div className="r2-quiz-mascot"><Art id="ui/stage-skins/map-mascot" decorative /></div>
               <button type="button" className="chip-btn" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
               <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
                 <Art id="ui/stage-skins/practice-next" decorative />
@@ -251,7 +253,6 @@ export function Quiz({
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
           <h1 className="big-message">測驗做完了！</h1>
           <div className="quiz-result-platform" data-testid="quiz-podium">
-            <Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative />
             <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
               <ArtStars count={stars} empty={3 - stars} />
             </div>
@@ -260,7 +261,7 @@ export function Quiz({
               <div className="quiz-finished-hearts"><Hearts left={hearts} /></div>
             </div>
           </div>
-          <div className="quiz-result-mascot"><MascotReaction reaction="cheer" /></div>
+          <div className="quiz-result-mascot"><Art id="ui/stage-skins/map-mascot" decorative /><Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative /></div>
           <div className="quiz-result-controls">
           <button
             type="button"
@@ -271,7 +272,7 @@ export function Quiz({
             <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
           </button>
             <button className="big-btn big-btn-primary next-btn" type="button" onClick={retry}>
-              <Art id="ui/stage-skins/stroke-replay" decorative /><span>再玩一次</span>
+              <Art id="ui/stage-skins/quiz-result-replay-r2" decorative /><span>再玩一次</span>
             </button>
           </div>
 
@@ -299,3 +300,4 @@ export function Quiz({
     </main>
   );
 }
+
