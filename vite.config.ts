@@ -10,8 +10,12 @@ const feedbackFiles = existsSync(feedbackDir)
       .map(entry => entry.name).sort()
   : [];
 
+const uiDir = fileURLToPath(new URL('./public/art/ui/', import.meta.url));
+const optionalUi = ['party', 'book', 'puzzle', 'eye', 'finger-up', 'home'].filter(name =>
+  existsSync(`${uiDir}${name}.webp`));
+
 export default defineConfig({
-  define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles) },
+  define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi) },
   plugins: [react()],
   base: '/AiHankApps/chinesewords/',
   test: {

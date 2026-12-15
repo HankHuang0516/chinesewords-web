@@ -1,28 +1,36 @@
 // 國小認字寫字：畫面超出／被裁切稽核（Hank 12/15：「注意這個圖超出畫面的現象 要增加驗證避免」）
-// 用法：node cw-audit.cjs <網址，結尾要有 /> <輸出資料夾> [--quick]
+// 用法：node scripts/audit-overflow.cjs <網址，結尾要有 /> <輸出資料夾> [--quick]
 //   每個畫面、每一題小測驗（作答中／答對後／做完）在 360、390、412 寬的手機和 1024×768 平板各看一次：
 //   1. 任何看得到的圖、字、按鈕超出螢幕左右邊   2. 被外層容器裁掉（overflow hidden 也算）
-//   3. 整頁可以左右捲   4. 頁面不能捲、按鈕卻在螢幕下方   5. 圖沒載到（佔位框）   6. 要拖的字卡或空格有一部分在螢幕外
+//   3. 整頁可以左右捲   4. 頁面不能捲、按鈕卻在螢幕下方   5. 圖沒載到（佔位框）
 //   有問題的畫面會存截圖；結束碼 1＝有問題。--quick 只跑前兩課（部署前的快檢）。
 const path = require('path'), fs = require('fs'), os = require('os');
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(path.dirname(fs.realpathSync(path.join(os.homedir(), '.local/share/aihankapps-report-runner/pw/package.json'))), 'node_modules/playwright')); }
-const CHANNEL = process.env.AUDIT_CHANNEL === 'none' ? undefined : (process.env.AUDIT_CHANNEL || 'chrome');
+const CHANNEL = process.env.AUDIT_CHANNEL === 'none' ? undefined : process.env.AUDIT_CHANNEL;
 const BASE = process.argv[2], OUT = process.argv[3], QUICK = process.argv.includes('--quick');
-if (!BASE || !OUT) { console.error('用法：node cw-audit.cjs <網址/> <輸出資料夾> [--quick]'); process.exit(2); }
+if (!BASE || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/> <輸出資料夾> [--quick]'); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
-const VIEWPORTS = [['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]];
+const VIEWPORTS = [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]];
 
 function auditInPage() {
   const vw = innerWidth, vh = innerHeight, out = [];
+  const modal = document.querySelector('dialog[open]');
   const sig = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '') +
     (el.dataset && el.dataset.testid ? `[${el.dataset.testid}]` : '') + (el.dataset && el.dataset.artId ? `<${el.dataset.artId}>` : '');
-  const skip = (el) => el.closest('.screen-bg, .quiz-demo, .star-burst, [data-audit-ignore], [class*="visually-hidden"], .sr-only');
+  const skip = (el) => (modal && !modal.contains(el)) || el.closest('.screen-bg, .quiz-demo, .star-burst, [class*="visually-hidden"], .sr-only, [data-audit-ignore]');
   const pageScrollY = document.scrollingElement.scrollHeight > vh + 2;
   if (document.documentElement.scrollWidth > vw + 1) out.push({ kind: '整頁可左右捲', what: 'html', over: document.documentElement.scrollWidth - vw });
-  // 要拖的字卡和空格一定要整個在螢幕裡（要捲才看得到就拖不了）
-  for (const t of document.querySelectorAll('[data-testid="tile"], [data-testid="slot"]')) {
-    const r = t.getBoundingClientRect(); if (r.width < 2) continue;
-    if (r.bottom > vh + 2 || r.top < -2) out.push({ kind: '字卡或空格在螢幕外', what: sig(t) + (t.dataset.char ? `「${t.dataset.char}」` : ''), over: Math.round(Math.max(r.bottom - vh, -r.top)) });
+  // Check reachability separately from actual clipping during a drag task.
+  if (!document.querySelector('[data-testid="btn-next"]:enabled')) {
+    for (const t of document.querySelectorAll('[data-testid="tile"], [data-testid="slot"]')) {
+      if (skip(t)) continue;
+      const r = t.getBoundingClientRect();
+      if (r.width < 2) continue;
+      if (r.bottom > vh + 2 || r.top < -2) out.push({
+        kind: '字卡或空格在螢幕外', what: sig(t) + (t.dataset.char ? `「${t.dataset.char}」` : ''),
+        over: Math.round(Math.max(r.bottom - vh, -r.top)),
+      });
+    }
   }
   const els = [...document.querySelectorAll('img, svg, button, a, [data-testid], p, h1, h2, h3, span, ruby, rt, label, input')];
   for (const el of els) {
@@ -64,42 +72,81 @@ function auditInPage() {
 }
 
 (async () => {
-  const browser = await pw.chromium.launch(CHANNEL ? { channel: CHANNEL } : {});
+  const browser = await pw.chromium.launch({
+    ...(CHANNEL ? { channel: CHANNEL } : {}),
+    ...(process.env.AUDIT_EXECUTABLE ? { executablePath: process.env.AUDIT_EXECUTABLE } : {}),
+  });
   const findings = []; let screens = 0; const consoleErrs = new Set();
   const get = async (p) => (await (await fetch(BASE + p)).json());
   const index = await get('content/index.json');
   const lessonIds = []; JSON.stringify(index, (k, v) => { if (k === 'id' && typeof v === 'string' && /^k\d/.test(v)) lessonIds.push(v); return v; });
   const lessons = {}; for (const id of [...new Set(lessonIds)]) { try { lessons[id] = await get(`content/${id}.json`); } catch { } }
   const ids = Object.keys(lessons).slice(0, QUICK ? 2 : 999);
-  for (const [vn, w, h] of VIEWPORTS) {
+  async function auditViewport([vn, w, h]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: vn !== 'ipad' });
     const page = await ctx.newPage();
     page.on('console', (m) => { if (m.type() === 'error') consoleErrs.add(vn + ' ' + m.text().slice(0, 120)); });
     page.on('pageerror', (e) => consoleErrs.add(vn + ' PE ' + String(e).slice(0, 120)));
     const check = async (label) => {
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(75);
       const f = await page.evaluate(auditInPage); screens++;
       if (f.length) {
-        const shot = `${vn}-${label.replace(/[^\w一-鿿-]+/g, '_')}.png`;
+        if (process.env.AUDIT_DEBUG) console.log(vn, label, JSON.stringify(f));
+        const shot = `${vn}-${screens}-${label.replace(/[^\w一-鿿-]+/g, '_')}.png`;
         await page.screenshot({ path: path.join(OUT, shot) });
         for (const x of f) findings.push({ vp: vn, screen: label, ...x, shot });
       }
     };
     const goto = async (hash) => { await page.goto(BASE + '#' + hash, { waitUntil: 'load' }); await page.evaluate((hh) => { if (location.hash !== '#' + hh) location.hash = hh; }, hash); await page.waitForLoadState('networkidle').catch(() => { }); await page.waitForTimeout(350); };
     const drag = async (char) => {
-      const tile = page.locator(`[data-testid="tile"][data-char="${char}"]`).first(), slot = page.locator('[data-testid="slot"]:not([data-filled="true"])').first();
+      const tile = page.getByTestId('tile').and(page.locator(`[data-char="${char}"]`)).first(), slot = page.locator('[data-testid="slot"]:not([data-filled="true"])').first();
       if (!(await tile.count()) || !(await slot.count())) return false;
+      await slot.scrollIntoViewIfNeeded(); await tile.scrollIntoViewIfNeeded();
       const tb = await tile.boundingBox(), sb = await slot.boundingBox(); if (!tb || !sb) return false;
       await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2); await page.mouse.down();
       await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(200); return true;
     };
     for (const hsh of ['/', '/settings', '/about', '/parent']) { await goto(hsh); await check('頁面 ' + hsh); }
-    const full = vn === 'p360' || vn === 'ipad';
-    for (const id of (full ? ids : ids.slice(0, 2))) {
+
+    // Load isolated, synthetic 40-star progress and visit the support panel.
+    await page.evaluate(() => localStorage.setItem('chinesewords-progress', JSON.stringify({
+      version: 1, quizStars: { 'k1-01': Array(14).fill(3) },
+    })));
+    await goto('/'); await page.reload(); await page.locator('[data-support-locked="true"]').first().click();
+    await page.getByTestId('support-panel').waitFor(); await check('四十星家長面板');
+    await page.getByTestId('support-panel').getByRole('button', { name: '返回' }).click();
+    await page.evaluate(() => localStorage.removeItem('chinesewords-progress'));
+    await page.reload();
+
+    // Test the first quiz with five wrong attempts (no simulated state changes).
+    const exhaustedLesson = lessons['k1-00'] ?? lessons[ids[0]];
+    const firstItem = exhaustedLesson?.quizzes?.[0]?.items?.[0];
+    const wrongChar = firstItem?.options.find(option => option !== firstItem.answer);
+    if (!wrongChar) throw new Error('缺少可驗證零顆心的測驗');
+    await goto(`/lesson/${exhaustedLesson.id}/quiz/0`);
+    await page.locator('[data-hearts="5"]').waitFor({ timeout: 8000 });
+    await page.getByTestId('slot').first().waitFor({ timeout: 8000 });
+    for (let i = 0; i < 5; i += 1) {
+      if (!(await drag(wrongChar))) throw new Error('零顆心的測驗未走完：' + JSON.stringify(await page.getByTestId('tile').evaluateAll(els => els.map(el => el.dataset.char))));
+      await page.locator(`[data-testid="hearts"][data-hearts="${4-i}"]`).waitFor({ timeout: 4000 });
+    }
+    await page.getByTestId('quiz-exhausted').waitFor(); await check('零顆心面板');
+    await page.getByTestId('quiz-exhausted').getByRole('button', { name: '再挑戰一次' }).click();
+    await page.locator('[data-hearts="5"]').waitFor({ timeout: 4000 });
+
+    for (const id of ids) {
       const L = lessons[id];
       await goto(`/lesson/${id}`); await check(`${id} 地圖`);
-      const chars = L.chars.slice(0, full ? 3 : 1);
-      for (const c of chars) for (const step of ['stroke', 'word', 'sentence']) { await goto(`/lesson/${id}/char/${encodeURIComponent(c.char)}/${step}`); await check(`${id} ${c.char} ${step}`); }
+      const chars = L.chars.slice(0, QUICK ? 1 : 3);
+      for (const c of chars) for (const step of ['stroke', 'word', 'sentence']) {
+        await goto(`/lesson/${id}/char/${encodeURIComponent(c.char)}/${step}`);
+        await check(`${id} ${c.char} ${step}`);
+        const scatter = page.getByTestId('btn-scatter');
+        if (step === 'sentence' && await scatter.isVisible()) {
+          await scatter.click();
+          await check(`${id} ${c.char} 拼句拖字卡`);
+        }
+      }
       if (L.story || L.stories) { await goto(`/lesson/${id}/story`); await check(`${id} 故事書`); }
       for (let qi = 0; qi < L.quizzes.length; qi++) {
         await goto(`/lesson/${id}/quiz/${qi}`);
@@ -107,23 +154,26 @@ function auditInPage() {
           const it = L.quizzes[qi].items[ii];
           await check(`${id} 測驗${qi + 1} 第${ii + 1}題 作答中`);
           let ok = await drag(it.answer);
-          const nextBtn = page.locator('[data-testid="btn-next"]:not([disabled])');
-          if (ok) await nextBtn.waitFor({ timeout: 1500 }).catch(() => { });
-          if (ok && !(await nextBtn.count())) {
-            findings.push({ vp: vn, screen: `${id} 測驗${qi + 1} 第${ii + 1}題`, kind: '拖一次沒成功', what: `把「${it.answer}」拖進空格第一次沒算答對`, over: 0 });
-            await page.waitForTimeout(1500); ok = await drag(it.answer); await nextBtn.waitFor({ timeout: 1500 }).catch(() => { }); ok = ok && !!(await nextBtn.count());
+          const nextBtn = page.locator('[data-testid="btn-next"]:enabled');
+          if (ok && !(await nextBtn.waitFor({ timeout: 2000 }).then(() => true, () => false))) {
+            findings.push({ vp: vn, screen: `${id} 測驗${qi + 1} 第${ii + 1}題`, kind: '拖一次沒成功',
+              what: `把「${it.answer}」拖進空格第一次沒算答對`, over: 0 });
+            ok = await drag(it.answer) && await nextBtn.waitFor({ timeout: 2000 }).then(() => true, () => false);
           }
           if (!ok) {
             const have = await page.evaluate(() => ({ tiles: [...document.querySelectorAll('[data-testid="tile"]')].map((t) => t.dataset.char), prog: document.querySelector('[data-testid="quiz-progress"]')?.textContent, next: !!document.querySelector('[data-testid="btn-next"]'), fin: !!document.querySelector('[data-testid="quiz-finished"]') }));
             const shot = `${vn}-stuck-${id}-q${qi}-${ii}.png`; await page.screenshot({ path: path.join(OUT, shot) });
             findings.push({ vp: vn, screen: `${id} 測驗${qi + 1} 第${ii + 1}題`, kind: '走不下去', what: `要拖「${it.answer}」，畫面上是 ${JSON.stringify(have)}`, over: 0, shot }); break; }
           await check(`${id} 測驗${qi + 1} 第${ii + 1}題 答對後`);
-          if (await nextBtn.count()) await nextBtn.click({ timeout: 3000 }).catch(() => { }); await page.waitForTimeout(150);
+          const nx = page.locator('[data-testid="btn-next"]'); if (await nx.count()) await nx.click(); await page.waitForTimeout(150);
         }
         await check(`${id} 測驗${qi + 1} 做完`);
       }
     }
     await ctx.close();
+  }
+  for (let i = 0; i < VIEWPORTS.length; i += 5) {
+    await Promise.all(VIEWPORTS.slice(i, i + 5).map(auditViewport));
   }
   await browser.close();
   const byKind = {}; for (const f of findings) byKind[f.kind] = (byKind[f.kind] || 0) + 1;
@@ -132,5 +182,6 @@ function auditInPage() {
   const top = {}; for (const f of findings) { const k = f.kind + ' | ' + f.what; (top[k] = top[k] || { n: 0, vps: new Set(), ex: f.screen, over: 0 }); top[k].n++; top[k].vps.add(f.vp); top[k].over = Math.max(top[k].over, f.over); }
   for (const [k, v] of Object.entries(top).sort((a, b) => b[1].n - a[1].n).slice(0, 40)) console.log(`${v.n}× [${[...v.vps].join(',')}] 最多超出 ${v.over}px｜${k}｜例：${v.ex}`);
   if (consoleErrs.size) console.log('console 錯誤', [...consoleErrs].slice(0, 6));
-  process.exit(findings.some((f) => f.kind !== '圖沒載到' && f.kind !== '拖一次沒成功') ? 1 : 0);
+  const advisory = ['拖一次沒成功'];
+  process.exit(findings.some((f) => !QUICK || (f.kind !== '圖沒載到' && !advisory.includes(f.kind))) ? 1 : 0);
 })().catch((e) => { console.error('ERR', e); process.exit(3); });

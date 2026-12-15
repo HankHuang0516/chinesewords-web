@@ -1409,3 +1409,123 @@ html, body, #root, button, .screen {
   min-height: 56px;
   padding: 6px 12px;
 }
+
+.art-placeholder-decoration { visibility: hidden; }
+/* Reserve the visible tone mark rather than letting it hang past the line edge. */
+.ruby:has(.ruby-zhuyin) { padding-inline-end: .15em; }
+.ruby-line,
+.quiz-sentence .slots { max-width: 100%; }
+
+/* On short phones, save height on art and gaps, not on draggable targets. */
+@media (max-width: 480px) {
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen {
+    padding: 6px 10px max(10px, env(safe-area-inset-bottom));
+  }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .topbar {
+    min-height: 56px;
+    padding-block: 0;
+    margin-block: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .topbar .map-title {
+    min-height: 36px;
+    width: auto;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: clamp(16px, 4.6vw, 20px);
+  }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .flow-dots { display: none; }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .tile-board { gap: 8px; }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .tray {
+    width: 100%;
+    max-width: 100%;
+    gap: 5px;
+    min-height: 0;
+    padding: 4px 2px;
+  }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .tile {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+  }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .slot {
+    width: clamp(64px, 17vw, 76px) !important;
+    height: clamp(64px, 17vw, 76px) !important;
+    min-width: 64px;
+    min-height: 64px;
+  }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .slots { gap: 6px; max-width: 100%; }
+  .quiz-screen.flow-screen .quiz-body { gap: 7px; padding: 4px 0; }
+  .quiz-screen.flow-screen .quiz-progress { margin: 0; font-size: 16px; }
+  .quiz-screen.flow-screen .quiz-progress > span:last-child { padding: 3px 8px; }
+  .quiz-screen.flow-screen .clay-quiz-track { font-size: 22px; }
+  .quiz-screen.flow-screen .quiz-sentence .slots {
+    width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+    align-content: center;
+  }
+  .quiz-screen.flow-screen .quiz-sentence .slots > .ruby {
+    font-size: clamp(27px, 8.5vw, 36px) !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .quiz-screen.flow-screen .quiz-pic {
+    width: min(100%, 355px);
+    min-height: 0;
+    padding: 6px 10px;
+    box-sizing: border-box;
+  }
+  .quiz-screen.flow-screen .quiz-pic > img {
+    display: block;
+    width: 100%;
+    height: clamp(72px, 17dvh, 150px);
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .quiz-screen.flow-screen .quiz-correct { gap: 5px; max-width: 100%; }
+  .quiz-screen.flow-screen .quiz-correct-text { padding: 3px 8px; font-size: 21px; }
+  .quiz-screen.flow-screen .build-prompt {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    font-size: 16px;
+  }
+  .quiz-screen.flow-screen .build-prompt .chip-btn { margin-left: 4px; }
+  :is(.quiz-screen, .flow-word, .flow-sentence).flow-screen .next-btn {
+    min-height: 56px;
+    font-size: 20px;
+    padding: 5px 12px;
+  }
+  :is(.flow-word, .flow-sentence).flow-screen .flow-prompt-audio { margin: 2px 0; }
+  :is(.flow-word, .flow-sentence).flow-screen .build-section {
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  :is(.flow-word, .flow-sentence).flow-screen .build-prompt {
+    font-size: 17px;
+    padding: 5px 8px;
+  }
+  :is(.flow-word, .flow-sentence).flow-screen .practice-lesson-art {
+    width: auto;
+    max-width: min(66vw, 275px);
+    height: clamp(66px, 13dvh, 110px);
+    object-fit: contain;
+  }
+  .flow-sentence.flow-screen :is(.sentence-show, .sentence-done) { gap: 6px; max-width: 100%; }
+  .flow-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line { padding: 6px; }
+  .flow-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby-line > .ruby {
+    font-size: clamp(27px, 8.5vw, 36px) !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .flow-sentence.flow-screen .sentence-done .emoji-pic > img {
+    height: clamp(90px, 22dvh, 160px);
+    max-width: 100%;
+    object-fit: contain;
+  }
+}

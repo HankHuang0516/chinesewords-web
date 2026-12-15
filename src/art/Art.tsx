@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /**
  * 美術插槽：用 id 讀 public/art/<id>.webp（清單見 docs/art/manifest.json）。
- * 圖還沒生出來時顯示中性佔位框（淺灰圓角＋id 小字），不退回 emoji。
+ * 缺少裝飾圖時不顯示檔名，也不退回 emoji。
  * alt 用 art 描述；純裝飾圖傳 decorative（aria-hidden、alt 空）。
  */
 export function artHash(s: string): string {
@@ -31,7 +31,20 @@ type ArtProps = {
   missingText?: string;
 };
 
+declare const __OPTIONAL_UI__: string[];
+const availableUi = new Set(__OPTIONAL_UI__);
+const optionalFallback: Record<string, string | null> = {
+  party: 'star', book: null, puzzle: 'play', eye: null, 'finger-up': null, home: 'stage-skins/back',
+};
+
 export function Art(props: ArtProps) {
+  const name = props.id.startsWith('ui/') ? props.id.slice(3) : '';
+  const fallback = optionalFallback[name];
+  if (Object.hasOwnProperty.call(optionalFallback, name) && !availableUi.has(name)) {
+    if (!fallback) return null;
+    const id = `ui/${fallback}`;
+    return <ArtImage key={id} {...props} id={id} />;
+  }
   return <ArtImage key={props.id} {...props} />;
 }
 
@@ -47,13 +60,13 @@ function ArtImage({
   if (missing) {
     return (
       <span
-        className={`art-slot art-placeholder${className ? ` ${className}` : ''}`}
+        className={`art-slot art-placeholder${decorative ? ' art-placeholder-decoration' : ''}${className ? ` ${className}` : ''}`}
         data-art-id={id}
         role={decorative ? undefined : 'img'}
         aria-label={decorative ? undefined : label}
         aria-hidden={decorative || undefined}
       >
-        <span className="art-placeholder-id">{missingText ?? id}</span>
+        {!decorative && <span className="art-placeholder-id">{missingText ?? '插圖準備中'}</span>}
       </span>
     );
   }

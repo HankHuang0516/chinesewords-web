@@ -5,7 +5,7 @@ export async function writeCharacter(page: Page, data: CharData) {
   const writer = page.getByTestId('writer-box');
   await expect(writer).toHaveAttribute('data-phase', 'quiz', { timeout: 30_000 });
   await writer.scrollIntoViewIfNeeded();
-  const box = (await writer.boundingBox())!;
+  const box = (await page.locator('.writer-host svg').boundingBox())!;
   const scale = (box.width - 24) / 1024;
   for (const stroke of data.hanziWriter.medians) {
     const pts = stroke.map(([x, y]) => ({ x: box.x + 12 + x * scale, y: box.y + 12 + (900 - y) * scale }));

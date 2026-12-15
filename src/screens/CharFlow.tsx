@@ -79,9 +79,10 @@ function CharStroke({
   useEffect(() => {
     if (!boxRef.current) return;
     boxRef.current.innerHTML = '';
+    const surfaceSize = boxRef.current.clientWidth || size;
     const writer = HanziWriter.create(boxRef.current, data.char, {
-      width: size,
-      height: size,
+      width: surfaceSize,
+      height: surfaceSize,
       padding: 12,
       showOutline: true,
       showCharacter: false,
@@ -251,6 +252,7 @@ export function CharFlow({
   const next = () => {
     if (!canAdvance) return;
     stopSaying();
+    window.scrollTo(0, 0);
     if (step === 'stroke') {
       if (data.words.length > 0) onStepChange('word');
       else if (data.sentences.length > 0) onStepChange('sentence');
@@ -277,7 +279,7 @@ export function CharFlow({
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
   return (
-    <main className={`screen flow-screen${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
+    <main className={`screen flow-screen flow-${step}${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
           <Art id={clay || clayPractice ? step === 'sentence' ? "ui/stage-skins/sentence-back" : "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />

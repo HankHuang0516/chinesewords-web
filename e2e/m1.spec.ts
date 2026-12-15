@@ -55,7 +55,7 @@ test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', as
   });
 
   // 沿 medians 用滑鼠描寫
-  const box = await page.locator('[data-testid="writer-box"]').boundingBox();
+  const box = await page.locator('.writer-host svg').boundingBox();
   if (!box) throw new Error('writer-box 不見了');
   const scale = (box.width - 24) / 1024;
   for (const stroke of pai.hanziWriter.medians) {

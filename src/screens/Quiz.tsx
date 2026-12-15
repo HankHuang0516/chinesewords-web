@@ -120,6 +120,7 @@ export function Quiz({
 
   const retry = () => {
     stopSaying();
+    window.scrollTo(0, 0);
     heartsRef.current = 5;
     mistakesRef.current = [];
     finishedRef.current = false;
@@ -143,6 +144,7 @@ export function Quiz({
   const next = () => {
     if (phase !== 'correct') return;
     stopSaying();
+    window.scrollTo(0, 0);
     if (itemIdx + 1 < quiz.items.length) {
       setItemIdx(itemIdx + 1);
       setPhase('answer');
