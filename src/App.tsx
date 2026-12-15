@@ -30,6 +30,7 @@ import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
+import { OrientationNotice } from './components/OrientationNotice';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
@@ -329,6 +330,7 @@ export default function App() {
     <SettingsContext.Provider value={settings}>
       {bgScreen && <ScreenBg screen={bgScreen} />}
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
+      <OrientationNotice />
     </SettingsContext.Provider>
   );
 }
