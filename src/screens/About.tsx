@@ -60,7 +60,7 @@ export function About({ onBack }: { onBack: () => void }) {
       <section className="about-list">
         <div className="about-box">
           <p>
-            資料來源與致謝：kids-chinese、教育部、g0v、Hanzi
+            <strong>國小認字寫字</strong>的資料來源與致謝：kids-chinese、教育部、g0v、Hanzi
             Writer。生字與注音照康軒一年級教材整理，例句、小測驗、故事書自己寫，不抄課本課文。
           </p>
           <p>隱私：進度只存在這台裝置，不收集任何資料，沒有廣告、沒有追蹤、不用 cookie。</p>

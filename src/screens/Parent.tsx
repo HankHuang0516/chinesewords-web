@@ -53,7 +53,7 @@ export function Parent({
       </header>
 
       <p className="parent-total" data-testid="parent-total-time">
-        總學習時間：{minutes} 分鐘
+        國小認字寫字的總學習時間：{minutes} 分鐘
         {progress.totalSeconds % 60 > 0 && minutes === 0
           ? `（${progress.totalSeconds} 秒）`
           : ''}

@@ -1,6 +1,6 @@
 # 3D 黏土風：優先補齊的介面素材
 
-給 Muse 的交付規格。以下是經現有檔案和目標圖對照後，尚需拆層的介面元素；不是請再生教材。來源均為 art/v1 的 docs/target，人物以 cast/characters.jpg 為準。尺寸是原稿（寬 × 高），全部單張交透明 WebP 或 PNG，無文字、無背景、邊緣不可沾底色。交付前端的靜態圖再依用途壓縮，不用先把圖示與按鈕合在一起。
+給 Muse 的交付規格。以下是經現有檔案和目標圖對照後，尚需拆層的介面元素；不是請再生教材。來源均為 art/v1 的 docs/target，人物以 cast/characters.jpg 為準。尺寸是原稿（寬 × 高），全部單張交透明 WebP 或 PNG，無文字、無背景、邊緣不可沾底色。交付前端的靜態圖再依用途壓縮，不用先把圖示與按鈕合在一起。這些素材已交由 Muse-7 製作，由總指揮驗收後併入。
 
 | 交付路徑（相對 repo） | 原稿尺寸 | 去背 | 圖像需求 | 對應目標（同目錄亦有 mobile.jpg） |
 | --- | --- | --- | --- | --- |
@@ -23,4 +23,11 @@
 | 路徑 | 尺寸 | 去背 | 內容 | 對應目標 |
 | --- | --- | --- | --- | --- |
 | public/art/ui/stage-skins/map-kids.webp | 640×480 | 要 | 藍蝴蝶結女孩和橘衣男孩全身互拍、同框；不帶天空草地 | map/k1-01/ipad.jpg |
-| public/art/ui/stage-skins/map-mascot.webp | 384×384 | 要 | 深綠小芽球狀身體、兩片葉子、兩顆小黑眼和粉紅腮紅，全身輪廓完整 | map/k1-01/ipad.jpg |
+| public/art/ui/stage-skins/map-mascot.webp | 384×384 | 要 | 亮黃綠色小芽球狀身體、兩片葉子、兩顆小黑眼和粉紅腮紅，全身輪廓完整 | map/k1-01/ipad.jpg |
+
+總指揮另外加派：
+
+| 路徑 | 尺寸 | 去背 | 內容 | 對應目標 |
+| --- | --- | --- | --- | --- |
+| public/art/ui/stage-skins/parent-hold-disc.webp | 512×512 | 要 | 橘色黏土長按鈕正圓版，留白，不畫青色進度環 | parent/hold/ipad.jpg |
+| public/art/ui/stage-skins/settings-girl.webp | 384×640 | 要 | 角色表女孩全身，右手朝面板介紹，左手叉腰，需保留白鞋 | settings/ipad.jpg |

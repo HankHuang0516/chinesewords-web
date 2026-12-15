@@ -126,7 +126,7 @@ export function Home({
           <source media="(max-width: 640px)" srcSet={`${HOME_SKINS}mascot-phone.webp`} />
           <img src={`${HOME_SKINS}mascot-tablet.webp`} alt="" />
         </picture>
-        <h1 className="app-title">認字小路</h1>
+        <h1 className="app-title"><span>國小認字寫字</span></h1>
         <div className="topbar-actions">
           <button
             type="button"

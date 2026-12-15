@@ -29,3 +29,47 @@ test('黏土首頁的首學期課卡可讀，保留進課與回首頁', async ({
   await page.getByRole('button',{name:'回首頁'}).click();
   await expect(firstLesson).toBeVisible();
 });
+
+test('新名稱單行顯示在首頁標題牌，也用於頁籤、描述、關於和家長頁', async ({ page }, info) => {
+  const name = '國小認字寫字';
+  await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
+  await page.goto('./#/');
+  const plaque = page.locator('.home .app-title');
+  await expect(plaque).toHaveText(name);
+  await expect(page).toHaveTitle(name);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^國小認字寫字：/);
+  await page.evaluate(() => document.fonts.ready);
+  const metrics = await plaque.evaluate((element) => {
+    const span = element.querySelector('span')!;
+    const plaque = element.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(span);
+    const lines = Array.from(range.getClientRects());
+    const ink = range.getBoundingClientRect();
+    // The plaque has an illustrated rim inside its image box, not a CSS border.
+    const dx = plaque.width * .12;
+    const dy = plaque.height * .12;
+    return {
+      lines: lines.length,
+      left: ink.left - plaque.left - dx,
+      right: plaque.right - ink.right - dx,
+      top: ink.top - plaque.top - dy,
+      bottom: plaque.bottom - ink.bottom - dy,
+      width: document.documentElement.scrollWidth,
+    };
+  });
+  expect(metrics.lines).toBe(1);
+  for (const gap of [metrics.left, metrics.right, metrics.top, metrics.bottom]) {
+    expect(gap).toBeGreaterThanOrEqual(6);
+  }
+  expect(metrics.width).toBe(page.viewportSize()!.width);
+  const capture = process.env.RENAME_HOME_CAPTURE;
+  if (capture && info.project.name !== 'webkit-ipad') {
+    await page.screenshot({ path: `${capture}/home-${info.project.name}.png`, animations: 'disabled' });
+    console.log(`首頁標題 ${info.project.name}：${JSON.stringify(metrics)}`);
+  }
+  await page.getByTestId('btn-about').click();
+  await expect(page.locator('.about-list')).toContainText(name);
+  await page.goto('./#/parent');
+  await expect(page.getByTestId('parent-total-time')).toContainText(name);
+});

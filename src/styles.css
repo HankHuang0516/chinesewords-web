@@ -1211,12 +1211,17 @@ html, body, #root, button, .screen {
   top: 4px;
   width: 37.1%;
   height: clamp(104px,11.8vw,126px);
-  padding: 6px 18px;
+  padding: 0;
   display: grid;
   place-items: center;
+  container-type: inline-size;
   background: var(--home-title-tablet) center / 100% 100% no-repeat;
-  font: 800 clamp(32px,4.25vw,51px) var(--kai);
+  font: 800 32px/1.15 var(--kai);
   text-align: center;
+}
+.home .app-title > span {
+  font-size: min(46px, 11.5cqi);
+  white-space: nowrap;
 }
 .home .home-mascot {
   position: absolute;
@@ -1336,7 +1341,6 @@ html, body, #root, button, .screen {
     left: 16.8%;
     width: 66.4%;
     height: 77px;
-    font-size: clamp(28px,8vw,38px);
     background-image: var(--home-title-phone);
   }
   .home .home-mascot, .hand-left .home .home-mascot { left: 31.2%; right: auto; top: 2px; width: 35.5%; max-width: 140px; }
