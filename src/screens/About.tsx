@@ -7,17 +7,17 @@ const STAGE_ART = `${import.meta.env.BASE_URL}art/ui/stage-skins/`;
 
 const LINKS: { label: string; url: string; note: string }[] = [
   {
-    label: 'kids-chinese（生字資料整理）',
+    label: 'kids-chinese',
     url: 'https://github.com/leyleyaiink/kids-chinese',
     note: '生字表、注音、部首、筆畫資料來源',
   },
   {
-    label: 'g0v zh-stroke-data（筆順資料）',
+    label: 'g0v zh-stroke-data',
     url: 'https://github.com/g0v/zh-stroke-data',
     note: '筆順中線與外框資料來源',
   },
   {
-    label: 'Hanzi Writer（筆順動畫）',
+    label: 'Hanzi Writer',
     url: 'https://github.com/chanind/hanzi-writer',
     note: '筆順動畫與描寫判定（MIT 授權）',
   },
@@ -28,6 +28,8 @@ export function About({ onBack }: { onBack: () => void }) {
   const [toast, setToast] = useState('');
   const [builtAt, setBuiltAt] = useState<string | null | undefined>(undefined);
   const [holdingUrl, setHoldingUrl] = useState('');
+  const sources = useRef<HTMLHeadingElement>(null);
+  const help = useRef<HTMLParagraphElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fired = useRef(false);
 
@@ -54,6 +56,8 @@ export function About({ onBack }: { onBack: () => void }) {
       .finally(() => clearTimeout(timer));
     return () => { clearTimeout(timer); controller.abort(); };
   }, []);
+
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   const startHold = (url: string) => {
     fired.current = false;
@@ -88,9 +92,17 @@ export function About({ onBack }: { onBack: () => void }) {
           </picture>
           <span>關於</span>
         </h1>
-        <span className="topbar-spacer" />
+        <div className="r1-about-tools">
+          <button type="button" className="round-btn" aria-label="資料來源" onClick={() => sources.current?.focus()}><Art id="ui/book" decorative /></button>
+          <button type="button" className="round-btn" aria-label="使用說明" onClick={() => help.current?.focus()}>
+            <img src={`${STAGE_ART}about-help.webp`} alt="" />
+          </button>
+        </div>
       </header>
 
+      <Art id="ui/rainbow" className="r1-about-rainbow" decorative />
+      <Art id="ui/stage-skins/map-kids" className="r1-about-kids" decorative />
+      <Art id="ui/stage-skins/settings-girl" className="r1-about-girl" decorative />
       <section className="about-list">
         <div className="about-box">
           {builtAt !== undefined && (
@@ -98,14 +110,15 @@ export function About({ onBack }: { onBack: () => void }) {
               {builtAt ? <><strong>本版更新：</strong>{builtAt.endsWith(' +0800') ? `${builtAt.slice(0, -6)}（台灣時間）` : builtAt}</> : '目前無法讀取本版更新時間'}
             </p>
           )}
-          <p>
-            <strong>國小認字寫字</strong>的資料來源與致謝：kids-chinese、教育部、g0v、Hanzi
-            Writer。生字與注音照康軒一年級教材整理，例句、小測驗、故事書自己寫，不抄課本課文。
-          </p>
+          <p ref={help} tabIndex={-1}><strong>國小認字寫字</strong>：聽讀、寫字、拼詞，一步一步學。教材另作例句、測驗與故事。</p>
           <p>進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
         </div>
 
-        <h2 className="term-title about-hold-heading">資料來源連結（家長長按 <span className="about-hold-duration">2 秒</span>開啟）</h2>
+        <div className="r1-about-mobile-cast" aria-hidden="true">
+          <Art id="ui/stage-skins/map-kids" decorative />
+          <Art id="ui/stage-skins/settings-girl" decorative />
+        </div>
+        <h2 className="term-title about-hold-heading" ref={sources} tabIndex={-1}>資料來源連結（家長長按 <span className="about-hold-duration">2 秒</span>開啟）</h2>
         {LINKS.map((l) => (
           <button
             key={l.url}
@@ -120,9 +133,10 @@ export function About({ onBack }: { onBack: () => void }) {
               if (timer.current) clearTimeout(timer.current);
               setHoldingUrl('');
             }}
+            onPointerCancel={() => { if (timer.current) clearTimeout(timer.current); timer.current = null; setHoldingUrl(''); }}
             onContextMenu={(e) => e.preventDefault()}
           >
-            <span className="about-link-label"><Art id="ui/arrow-right" decorative /> {l.label}</span>
+            <span className="about-link-label"><Art id="ui/book" decorative /> {l.label}</span>
             <span className="about-link-note">{l.note}</span>
           </button>
         ))}

@@ -223,7 +223,7 @@ export function Quiz({
                     </div>
                   : <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
                       <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
-                      <div className="quiz-idle-mascot"><MascotReaction /></div>
+
                     </div>
               }
             />
@@ -237,10 +237,12 @@ export function Quiz({
                 {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
               </p>
             )}
-            <div className="quiz-actions">
+            <div className="quiz-actions r1-quiz-controls">
+              {phase !== 'correct' && <Art id="ui/stage-skins/map-mascot" className="r1-learning-mascot" decorative />}
               <button type="button" className="chip-btn" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
-              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
-                {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
+              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
+                <Art id="ui/stage-skins/practice-next" decorative />
+                <span className="r1-next-label">{itemIdx + 1 < quiz.items.length ? '下一題' : '看星星'}</span>
               </button>
             </div>
           </div>
@@ -257,6 +259,7 @@ export function Quiz({
               <div className="quiz-finished-hearts"><Hearts left={hearts} /></div>
             </div>
           </div>
+          <Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative />
           <div className="quiz-result-mascot"><MascotReaction reaction="cheer" /></div>
           <div className="quiz-result-controls">
           <button

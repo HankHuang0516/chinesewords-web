@@ -4,17 +4,18 @@ import { learnedCount, type Progress } from '../progress/progress';
 import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
+import { GRADE_NAMES } from './ClayEntry';
 import { ParentHoldGate } from '../components/ParentHoldGate';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
-const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
 
 export function Home({
   index,
   progress,
   onOpenLesson,
+  onOpenLockedGrade,
   onOpenSettings,
   onOpenParent,
   onOpenAbout,
@@ -25,6 +26,7 @@ export function Home({
   index: LessonIndex;
   progress: Progress;
   onOpenLesson: (id: string) => void;
+  onOpenLockedGrade: (grade: number) => void;
   onOpenSettings: () => void;
   onOpenParent: () => void;
   onOpenAbout: () => void;
@@ -201,7 +203,7 @@ export function Home({
             data-testid="grade-card"
             data-grade={g.grade}
             data-open={String(g.open)}
-            disabled={!g.open}
+            onClick={g.open ? undefined : () => onOpenLockedGrade(g.grade)}
             aria-label={
               g.open
                 ? `${GRADE_NAMES[g.grade - 1]}年級，${g.lessonCount} 課，${g.charCount} 字`

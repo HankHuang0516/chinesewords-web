@@ -347,7 +347,7 @@ export function CharFlow({
         <section className="build-section">
           {clayPractice && <WordCountingArt word={word.w} />}
           <p className="build-prompt flow-mascot-inline">
-            <MascotReaction reaction={wordDone ? "cheer" : "idle"} /> 把字卡拖進格子，拼出一個詞
+            把字卡拖進格子，拼出一個詞
           </p>
           <TileBoard
             key={`w-${wordIdx}`}
@@ -368,7 +368,7 @@ export function CharFlow({
 
       {step === 'sentence' && sentence && (
         <section className="build-section">
-          {clayPractice && sentPhase !== 'done' && <Art id={isArtBundled(sentenceArt) ? sentenceArt : "ui/stage-skins/sentence-art"} decorative className="practice-lesson-art" />}
+          {clayPractice && sentPhase !== 'done' && <Art id={lesson.id === 'k1-01' && data.char === '拍' && sentIdx === 0 ? 'ui/stage-skins/sentence-art' : isArtBundled(sentenceArt) ? sentenceArt : 'ui/stage-skins/sentence-art'} decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
@@ -386,7 +386,7 @@ export function CharFlow({
           )}
           {sentPhase === 'build' && (
             <>
-              <p className="build-prompt flow-mascot-inline"><MascotReaction /> 把字卡拖回格子裡</p>
+              <p className="build-prompt flow-mascot-inline">把字卡拖回格子裡</p>
               <TileBoard
                 key={`s-${sentIdx}`}
                 slots={sentSlots}
@@ -414,15 +414,16 @@ export function CharFlow({
         </section>
       )}
 
-      <footer className="flow-footer">
+      <footer className="flow-footer r1-learning-footer">
+        {step !== 'stroke' && <Art id="ui/stage-skins/map-mascot" decorative className="r1-learning-mascot" />}
         <button
           type="button"
-          className="big-btn big-btn-primary next-btn"
+          className="big-btn big-btn-primary next-btn r1-orange-next" aria-label="下一步"
           data-testid="btn-next"
           disabled={!canAdvance}
           onClick={next}
         >
-          <span>下一步</span> <Art id={clay ? "ui/stage-skins/stroke-next" : clayPractice ? "ui/stage-skins/practice-next" : "ui/arrow-right"} alt="右箭頭" decorative />
+          <Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一步</span>
         </button>
       </footer>
     </main>
