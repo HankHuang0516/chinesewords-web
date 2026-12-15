@@ -24,6 +24,7 @@ import { Home } from './screens/Home';
 import { LessonMap } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
+import { PictureQuiz } from './screens/PictureQuiz';
 import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
@@ -39,6 +40,7 @@ type Route =
   | { name: 'map'; lessonId: string }
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
   | { name: 'quiz'; lessonId: string; quizIndex: number }
+  | { name: 'picquiz'; lessonId: string; groupIndex: number }
   | { name: 'story'; lessonId: string };
 
 function parseHash(): Route {
@@ -57,6 +59,10 @@ function parseHash(): Route {
       const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
       return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
     }
+    if (parts[2] === 'picquiz') {
+      const groupIndex = Number.parseInt(parts[3] ?? '0', 10);
+      return { name: 'picquiz', lessonId: parts[1], groupIndex: Number.isNaN(groupIndex) ? 0 : groupIndex };
+    }
     if (parts[2] === 'story') return { name: 'story', lessonId: parts[1] };
     return { name: 'map', lessonId: parts[1] };
   }
@@ -71,6 +77,8 @@ function go(route: Route) {
   else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
   else if (route.name === 'quiz')
     location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  else if (route.name === 'picquiz')
+    location.hash = `#/lesson/${route.lessonId}/picquiz/${route.groupIndex}`;
   else if (route.name === 'story') location.hash = `#/lesson/${route.lessonId}/story`;
   else
     location.hash = `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
@@ -255,6 +263,7 @@ export default function App() {
           onBack={() => go({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
+          onOpenPicQuiz={(groupIndex) => go({ name: 'picquiz', lessonId: lesson.id, groupIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
       );
@@ -268,6 +277,20 @@ export default function App() {
           onFinish={(result) =>
             updateProgress((p) =>
               recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
+            )
+          }
+        />
+      );
+    } else if (route.name === 'picquiz') {
+      body = (
+        <PictureQuiz
+          key={`${lesson.id}-picquiz-${route.groupIndex}`}
+          lesson={lesson}
+          groupIndex={route.groupIndex}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onFinish={(result) =>
+            updateProgress((p) =>
+              recordQuiz(p, lesson.id, 10 + route.groupIndex, result.stars, result.mistakes),
             )
           }
         />

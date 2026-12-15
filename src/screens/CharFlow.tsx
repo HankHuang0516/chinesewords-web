@@ -12,17 +12,20 @@ import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { ClayWrite } from './ClayWrite';
 import './writing-space.css';
+import './picture-quiz.css';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
 const WRITER_PADDING = 12;
 
 function CharStroke({
+  lessonId,
   data,
   onWritingDone,
   clay,
   clayMode,
 }: {
+  lessonId: string;
   data: CharData;
   onWritingDone: (mistakes: number) => void;
   clay: boolean;
@@ -181,6 +184,13 @@ function CharStroke({
         </p>
       </div>
       <aside className="stroke-side">
+        {lessonId.startsWith('bpmf') && (
+          <div className="bpmf-rep" data-testid="bpmf-rep">
+            <Art id={lessonArtId(lessonId, data.say.replace(/\[\[[^\]]*\]\]/g, ''))}
+              alt={data.say.replace(/\[\[[^\]]*\]\]/g, '')} />
+            <span>{data.char}，{data.say.replace(/\[\[[^\]]*\]\]/g, '')}的{data.char}</span>
+          </div>
+        )}
         <p className="stroke-meta" data-testid="stroke-meta">
           {data.zhuyin && <span>注音：{data.zhuyin}</span>}
           {data.radical && <span>部首：{data.radical}</span>}
@@ -346,7 +356,7 @@ export function CharFlow({
         </span>
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
+      {step === 'stroke' && <CharStroke lessonId={lesson.id} data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
 
       {(step === 'word' || step === 'sentence') && prompt && (
         <div className="flow-prompt-audio">

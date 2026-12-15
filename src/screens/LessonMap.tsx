@@ -8,6 +8,7 @@ import { Art, ArtStars } from '../art/Art';
 type Station =
   | { kind: 'char'; char: string }
   | { kind: 'quiz'; label: string; quizIndex: number }
+  | { kind: 'picquiz'; label: string; groupIndex: number }
   | { kind: 'story'; label: string };
 
 export function buildStations(lesson: Lesson): Station[] {
@@ -15,6 +16,9 @@ export function buildStations(lesson: Lesson): Station[] {
   lesson.groups.forEach((group, gi) => {
     group.forEach((char) => stations.push({ kind: 'char', char }));
     stations.push({ kind: 'quiz', label: '小測驗', quizIndex: gi });
+    // 注音課每組後插一關圖卡複習（看板 #53）
+    if (lesson.id.startsWith('bpmf'))
+      stations.push({ kind: 'picquiz', label: '圖卡複習', groupIndex: gi });
   });
   if (lesson.story?.pages?.length) stations.push({ kind: 'story', label: '故事書' });
   return stations;
@@ -73,6 +77,7 @@ export function LessonMap({
   onBack,
   onOpenChar,
   onOpenQuiz,
+  onOpenPicQuiz,
   onOpenStory,
 }: {
   lesson: Lesson;
@@ -80,6 +85,7 @@ export function LessonMap({
   onBack: () => void;
   onOpenChar: (char: string) => void;
   onOpenQuiz: (quizIndex: number) => void;
+  onOpenPicQuiz: (groupIndex: number) => void;
   onOpenStory: () => void;
 }) {
   const stations = buildStations(lesson);
@@ -93,9 +99,12 @@ export function LessonMap({
       ? st.char === firstUnlearned
       : st.kind === 'quiz'
         ? quizUnlocked(lesson, progress, st.quizIndex) && quizStarsOf(progress, lesson.id, st.quizIndex) === 0
-        : storyUnlocked(lesson, progress));
+        : st.kind === 'picquiz'
+          ? quizUnlocked(lesson, progress, st.groupIndex) && quizStarsOf(progress, lesson.id, 10 + st.groupIndex) === 0
+          : storyUnlocked(lesson, progress));
     if (next?.kind === 'char') onOpenChar(next.char);
     if (next?.kind === 'quiz') onOpenQuiz(next.quizIndex);
+    if (next?.kind === 'picquiz') onOpenPicQuiz(next.groupIndex);
     if (next?.kind === 'story') onOpenStory();
   };
   const canContinue = Boolean(firstUnlearned)
@@ -153,18 +162,22 @@ export function LessonMap({
           } as CSSProperties;
           if (st.kind !== 'char') {
             const isQuiz = st.kind === 'quiz';
+            const isPic = st.kind === 'picquiz';
             const unlocked = isQuiz
               ? quizUnlocked(lesson, progress, st.quizIndex)
-              : storyUnlocked(lesson, progress);
-            const stars = isQuiz ? quizStarsOf(progress, lesson.id, st.quizIndex) : 0;
-            const done = isQuiz ? stars > 0 : Boolean(progress.storyRead[lesson.id]);
+              : isPic
+                ? quizUnlocked(lesson, progress, st.groupIndex)
+                : storyUnlocked(lesson, progress);
+            const stars = isQuiz ? quizStarsOf(progress, lesson.id, st.quizIndex)
+              : isPic ? quizStarsOf(progress, lesson.id, 10 + st.groupIndex) : 0;
+            const done = isQuiz || isPic ? stars > 0 : Boolean(progress.storyRead[lesson.id]);
             const state = done ? 'done' : unlocked ? 'unlocked' : 'locked';
             return (
               <div key={i} className="station-wrap" style={style}>
                 <button
                   type="button"
                   className={`station station-special station-${state}`}
-                  data-testid={isQuiz ? 'quiz-station' : 'story-station'}
+                  data-testid={isQuiz ? 'quiz-station' : isPic ? 'picquiz-station' : 'story-station'}
                   data-quiz-index={isQuiz ? st.quizIndex : undefined}
                   data-state={state}
                   disabled={!unlocked}
@@ -175,14 +188,14 @@ export function LessonMap({
                         : st.label
                       : `${st.label}（還沒解鎖）`
                   }
-                  onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : onOpenStory())}
+                  onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : isPic ? onOpenPicQuiz(st.groupIndex) : onOpenStory())}
                 >
                   <span className="station-icon">{clay ? <Art id={`ui/stage-skins/map-${state === 'unlocked' ? 'current' : state}`} decorative /> : isQuiz ? <Art id="ui/balloon" alt="氣球" decorative /> : <Art id="ui/book" alt="故事書" decorative />}</span>
                   <span className="station-label">
                     {st.label}
                     {!unlocked && !clay && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
                   </span>
-                  {isQuiz && stars > 0 && (
+                  {(isQuiz || isPic) && stars > 0 && (
                     <span className="station-quiz-stars" aria-hidden>
                       <ArtStars count={stars} />
                     </span>
