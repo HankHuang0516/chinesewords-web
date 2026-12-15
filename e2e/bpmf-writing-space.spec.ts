@@ -11,7 +11,7 @@ const lesson = JSON.parse(readFileSync(new URL('../public/content/bpmf-01.json',
 const start = lesson.chars[0].hanziWriter.medians[0][0] as [number, number];
 
 async function openWriting(page: Page, useClay: boolean) {
-  await page.goto(`./${useClay ? '?mode=clay' : ''}#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/stroke`);
+  await page.goto(`./${useClay ? '?mode=clay' : '?mode=trace'}#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/stroke`);
   await page.getByTestId('btn-rewrite').click();
   await expect(page.getByTestId('writer-box')).toHaveAttribute('data-phase', 'quiz');
 }

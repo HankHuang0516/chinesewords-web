@@ -6,12 +6,15 @@ const index = JSON.parse(readFileSync('public/content/index.json', 'utf-8')) as 
 const ready = readyLessons(index);
 const lessons = ready.map((l) => JSON.parse(readFileSync(`public/${l.file}`, 'utf-8')) as Lesson);
 
-// 教育部《國語注音符號手冊》聲符／韻符說明表的筆畫數（第 1～3 關用到的 11 個，逐個對過分步圖）
-const MOE_STROKES: Record<string, number> = { ㄅ: 1, ㄆ: 2, ㄇ: 2, ㄧ: 1, ㄚ: 3, ㄊ: 3, ㄉ: 2, ㄨ: 2, ㄠ: 3, ㄝ: 3, ㄌ: 2 };
+// 教育部《國語注音符號手冊》聲符／韻符說明表的筆畫數（全 37 個，逐個對過分步圖）
+const MOE_STROKES: Record<string, number> = { ㄅ: 1, ㄆ: 2, ㄇ: 2, ㄧ: 1, ㄚ: 3, ㄊ: 3, ㄉ: 2, ㄨ: 2, ㄠ: 3, ㄝ: 3, ㄌ: 2,
+  ㄏ: 2, ㄩ: 2, ㄢ: 2, ㄈ: 2, ㄋ: 1, ㄐ: 2, ㄓ: 4, ㄘ: 2,
+  ㄜ: 2, ㄟ: 1, ㄒ: 2, ㄔ: 3, ㄕ: 3, ㄗ: 2, ㄤ: 3, ㄍ: 2,
+  ㄛ: 2, ㄞ: 3, ㄡ: 2, ㄑ: 1, ㄖ: 4, ㄥ: 1, ㄎ: 2, ㄙ: 2, ㄣ: 1, ㄦ: 2 };
 
 describe('幼稚園ㄅㄆㄇ 教材', () => {
-  it('第 1～3 關可以玩，其他關顯示準備中', () => {
-    expect(ready.map((l) => l.id)).toEqual(['bpmf-01', 'bpmf-02', 'bpmf-03']);
+  it('第 1～10 關都可以玩', () => {
+    expect(ready.map((l) => l.id)).toEqual(Array.from({ length: 10 }, (_, i) => `bpmf-${String(i + 1).padStart(2, '0')}`));
     for (const g of index.grades) for (const t of g.terms) for (const l of t.lessons) {
       if (l.ready) expect(l.file, l.id).toBeTruthy();
     }
