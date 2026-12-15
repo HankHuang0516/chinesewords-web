@@ -97,3 +97,38 @@
   #root .hand-left .flow-word.clay-word .r3-word-mascot { grid-area:2 / 4; justify-self:end; max-width:100%; }
 }
 
+
+/* Keep the two blocks and the tray centered over the workbench artwork. */
+@media (min-width: 761px) {
+  #root .flow-word.clay-word .r3-word-stage {
+    grid-template-columns: 15% minmax(0,25%) minmax(0,43%) minmax(0,17%);
+  }
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art { width: min(100%, 251px); height: min(40dvh, 306px); }
+  #root .flow-word.clay-word .r3-word-stage .slots { margin-bottom: min(2dvh, 16px); }
+}
+@media (max-width: 640px) and (min-height: 780px) {
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art { height: clamp(160px, 25dvh, 226px); }
+  #root .flow-word.clay-word .r3-word-stage:not([data-long='true']) .slots { gap: clamp(8px, 3vw, 14px); }
+  #root .flow-word.clay-word .r3-word-stage[data-word-length='2'] .slot {
+    width: clamp(72px, 36vw, 145px) !important;
+    height: clamp(72px, 15.6dvh, 145px) !important;
+  }
+  #root .flow-word.clay-word .r3-word-actions { width: min(84%, 380px); }
+}
+
+#root .r4-word-heading {
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 18px;
+  text-align: center;
+  color: #492c16;
+  background: #fff5dd;
+  font-size: clamp(18px, 5vw, 25px);
+  line-height: 1.2;
+}
+#root .r4-word-hint { display: block; font-size: 16px; margin-top: 2px; }
+@media (max-width: 640px) and (min-height: 780px) {
+  #root .flow-word.clay-word .r3-word-stage[data-word-length='2'] > .practice-lesson-art,
+  #root .flow-word.clay-word .r3-word-stage[data-word-length='2'] .slots { transform: translateY(-8px); }
+}

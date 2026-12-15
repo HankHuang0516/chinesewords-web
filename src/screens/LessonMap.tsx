@@ -145,8 +145,8 @@ export function LessonMap({
     // Two readable rows with a separate bend. The phone canvas is at least
     // 730px tall, so the turn leaves room for the station and its label.
     const phoneTwelve: Point[] = [
-      [10, 50], [27, 51], [44, 52.2], [61, 51.8], [78, 51.5], [90, 60.4],
-      [78, 70.1], [61, 67.8], [44, 67.4], [27, 66.8], [10, 67.2], [59, 82],
+      [10, 50], [27, 49.9], [44, 50.3], [61, 51], [78, 51.9], [90, 60.4],
+      [78, 70.1], [61, 67.8], [44, 67.2], [27, 66.5], [10, 67.2], [53, 82],
     ];
     mobilePoints.splice(0, mobilePoints.length, ...phoneTwelve);
     desktopPoints[10] = [37.5, desktopPoints[10][1]];

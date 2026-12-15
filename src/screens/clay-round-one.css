@@ -266,3 +266,35 @@
 @media (max-width:380px) {
   #root .quiz-finished .r1-result-kids { display:none; }
 }
+
+/* Reserve the action lane while the activity is in progress, but don't
+   invite a tap on an action that cannot run yet. */
+#root :is(.flow-stroke, .flow-sentence) .r4-next-reveal:disabled { visibility: hidden; }
+
+@media (max-width: 640px) {
+  .clay-parent .r1-parent-scene {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    row-gap: 7px;
+    padding-bottom: 0;
+  }
+  .clay-parent .r1-parent-scene > img.art-slot {
+    position: static;
+    grid-row: 2;
+    justify-self: center;
+    width: min(91%, 113px);
+    max-height: 150px;
+  }
+  .clay-parent .r1-parent-dad { grid-column: 1; }
+  .clay-parent .r1-parent-mom { grid-column: 3; }
+  .clay-parent .r1-parent-sprout { grid-column: 2; }
+  .clay-parent .r1-parent-scene .parent-progress-board { grid-area: 1 / 1 / 2 / 4; }
+}
+
+@media (min-width: 900px) {
+  .clay-about .about-box { font-size: 20px; }
+  .clay-about .about-hold-heading,
+  .clay-about .about-link-label { font-size: 20px; }
+  .clay-about .about-link-note, .clay-about .about-build { font-size: 17px; }
+}

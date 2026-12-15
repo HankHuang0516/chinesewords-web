@@ -28,3 +28,47 @@
   .clay-settings .r2-settings-listen-btn { width: min(60%, 220px); }
   .clay-settings .r2-speed-row .setting-label img { width: 22px; }
 }
+
+/* Leave the girl's pose in the left landscape lane and group the rows more
+   tightly inside the green panel. Labels and active controls keep their size. */
+@media (min-width: 761px) {
+  .clay-settings .clay-settings-girl {
+    top: clamp(215px, 27dvh, 234px);
+    left: 1%;
+    width: clamp(174px, 24vw, 252px);
+  }
+  .clay-settings .settings-list {
+    margin-right: max(11%, calc((100% - 690px) / 2 - 34px));
+    padding-block: 69px 41px;
+    gap: 5px;
+  }
+  .clay-settings .setting-row { min-height: 62px; padding-block: 2px; }
+  .clay-settings .r2-settings-listen { margin-block: 2px -18px; }
+  .clay-settings .r2-settings-listen-btn { height: 68px; }
+}
+@media (max-width: 640px) {
+  .clay-settings .settings-list { --r4-settings-text-inset: max(0px, calc(var(--r3-settings-girl-width) - 44px)); gap: 4px; }
+  .clay-settings :is(.r3-settings-zhuyin, .r3-settings-stroke, .r3-settings-hand) {
+    margin-inline-start: var(--r4-settings-text-inset);
+  }
+  .clay-settings .r3-settings-stroke .setting-label { padding-inline-start: 6px; }
+  .clay-settings .r3-settings-stroke .option-btn { padding-inline: 6px; }
+}
+
+.clay-settings .r4-settings-sound { display: grid; gap: 5px; }
+.clay-settings .r4-settings-volume .setting-options { gap: 4px; }
+@media (min-width: 900px) {
+  .clay-settings .r4-settings-sound { grid-template-columns: minmax(0, 1fr) minmax(0, 1.19fr); }
+  .clay-settings .r4-settings-voice .setting-label img { width: 36px; }
+  .clay-settings .r4-settings-sound .setting-row { padding-inline: 7px; gap: 4px; }
+}
+@media (max-width: 640px) {
+  .clay-settings .r4-settings-volume { margin-inline-start: var(--r4-settings-text-inset); }
+  .clay-settings .r4-settings-sound { gap: 4px; }
+  /* The extra volume row also uses the left lane when needed. */
+  .clay-settings .clay-settings-girl { width: min(var(--r3-settings-girl-width), 110px); }
+  .clay-settings .settings-list { --r4-settings-text-inset: 62px; }
+}
+@media (max-width: 640px) {
+  .clay-settings .settings-list { padding-block-start: 57px; }
+}

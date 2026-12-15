@@ -97,11 +97,13 @@ export function Storybook({
         <button type="button" className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
           data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
           <Art id="ui/stage-skins/story-prev" decorative />
+          <span className="r4-story-turn-label">上一頁</span>
         </button>
         {!isLast && (
           <button type="button" className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
             data-testid="btn-next-page" onClick={() => goPage(page + 1)}>
             <Art id="ui/stage-skins/story-next" decorative />
+            <span className="r4-story-turn-label">下一頁</span>
           </button>
         )}
         <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>

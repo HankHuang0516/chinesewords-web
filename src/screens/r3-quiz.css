@@ -73,3 +73,31 @@
   #root .clay-r2-quiz { --r2-picture: clamp(151px, 24dvh, 210px); }
   #root .clay-r2-quiz .r2-quiz-scene { padding-top: 17px; }
 }
+
+/* On the approved proportions, the canopy widens and the learning picture
+   supplies more of the visual weight. Compact layouts keep the r3 budgets. */
+@media (min-width: 900px) and (min-height: 730px) {
+  #root .clay-r2-quiz:not(.clay-r2-quiz-finished) {
+    --r2-picture: clamp(204px, 29dvh, 244px);
+  }
+  #root .clay-r2-quiz .tile-board::before { inset-inline: 18%; }
+  #root .clay-r2-quiz .quiz-actions .chip-btn { left: 2%; }
+  #root .clay-r2-quiz .quiz-actions .r1-orange-next { right: 0; bottom: 30px; }
+}
+@media (max-width: 640px) and (min-height: 801px) {
+  #root .clay-r2-quiz { --r2-picture: clamp(180px, 26.3dvh, 223px); }
+  #root .clay-r2-quiz .tile-board::before { inset-inline: 8%; }
+  #root .clay-r2-quiz .quiz-sentence { margin-top: 2dvh; }
+  #root .clay-r2-quiz .quiz-actions .chip-btn { justify-self: center; align-self: center; height: 56px; }
+}
+
+@media (max-width: 640px) and (min-height: 801px) {
+  /* Give wrapped sentences back the height needed for the second text row. */
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='true'] {
+    --r2-picture: clamp(154px, 22.5dvh, 192px);
+  }
+}
+@media (max-width: 640px) and (min-height: 820px) {
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] { --r2-picture: clamp(187px, 22.5dvh, 202px); }
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] .r2-quiz-scene { padding-top: 56px; }
+}

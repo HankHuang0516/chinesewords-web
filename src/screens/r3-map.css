@@ -78,3 +78,27 @@
     width: min(40%, 163px);
   }
 }
+
+/* The orange clay arrow scales with the target while its readable label
+   remains in the same button and outside the icon's footprint. */
+@media (min-width: 761px) {
+  .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-next {
+    width: clamp(112px, 20vw, 202px);
+    inset-inline-end: 1.2%;
+  }
+}
+@media (max-width: 640px) and (min-height: 770px) {
+  .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-next {
+    width: clamp(104px, 32vw, 130px);
+    inset-inline-end: 4.4%;
+    top: max(calc(70.1% + 38px), 73%);
+    bottom: auto;
+  }
+}
+
+/* Lives belong to the quiz attempt, not the phone lesson map. Do not
+   suggest that a child has lost a heart before starting. */
+@media (max-width: 640px) {
+  .clay-lesson-map .r3-map-hearts { display: none; }
+  .clay-lesson-map .r3-map-rewards { row-gap: 0; }
+}

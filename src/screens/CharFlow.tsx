@@ -368,8 +368,8 @@ export function CharFlow({
         <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
           <Art id={clay || clayPractice ? step === 'sentence' ? "ui/stage-skins/sentence-back" : "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
-        <h1 className={step === 'word' ? 'r3-word-sr' : 'map-title'}>
-          「{data.char}」{stepLabel}
+        <h1 className={step === 'word' ? 'r4-word-heading' : 'map-title'}>
+          {step === 'word' ? <>拼詞 <span className="r4-word-hint">把字卡拖進空格</span></> : <>「{data.char}」{stepLabel}</>}
         </h1>
         {step === 'word' && prompt && (
           <button type="button" className="round-btn r3-word-replay" data-testid="btn-prompt-replay" aria-label="點我聽" onClick={() => say(prompt)}>
@@ -393,7 +393,7 @@ export function CharFlow({
 
       {step === 'word' && word && (
         <section className="build-section r3-word-stage" data-word-length={word.ruby.length} data-long={wordTiles.length > 4} aria-label="把字卡拖進格子，拼出一個詞">
-          <WordCountingArt word={word.w} />
+          <WordCountingArt word={word.w} lesson={lesson} />
           <TileBoard
             key={`w-${wordIdx}`}
             slots={word.ruby}
@@ -474,7 +474,7 @@ export function CharFlow({
         {step !== 'stroke' && <Art id="ui/stage-skins/map-mascot" decorative className="r1-learning-mascot" />}
         <button
           type="button"
-          className="big-btn big-btn-primary next-btn r1-orange-next" aria-label="下一步"
+          className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" aria-label="下一步"
           data-testid="btn-next"
           disabled={!canAdvance}
           onClick={next}

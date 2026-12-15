@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('首頁課卡保留每課的完整封面，窄版省略生字預覽、不省略課名', async ({ page }, info) => {
+test('首頁課卡保留每課的完整封面，窄版保留課號與生字預覽', async ({ page }, info) => {
   await page.goto('./#/');
   const cards = page.getByTestId('lesson-card');
   for (const id of ['k1-00', 'k1-01', 'k1-02', 'k1-03', 'k1-04', 'k1-05']) {
@@ -10,7 +10,10 @@ test('首頁課卡保留每課的完整封面，窄版省略生字預覽、不�
     await expect(image).toHaveAttribute('data-art-id', `${id}/cover`);
     await expect(image).toHaveCSS('object-fit', 'contain');
     await expect(card.locator('.lesson-title')).toBeVisible();
-    if (info.project.name === 'mobile') await expect(card.locator('.lesson-chars')).toBeHidden();
+    if (info.project.name === 'mobile') {
+      await expect(card.locator('.lesson-chars')).toBeVisible();
+      await expect(card.locator('.lesson-no')).toBeVisible();
+    }
   }
 });
 

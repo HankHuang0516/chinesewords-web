@@ -205,7 +205,7 @@ export function Quiz({
             )}</span>}
             <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
-          <div className={`quiz-sentence${phase === 'correct' ? ' r2-quiz-correct' : ''}`} aria-label={`句子：${item.sentence}，空格要填哪個字`}>
+          <div className={`quiz-sentence${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} aria-label={`句子：${item.sentence}，空格要填哪個字`}>
             <TileBoard
               key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}

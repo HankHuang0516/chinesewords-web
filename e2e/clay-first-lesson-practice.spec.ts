@@ -5,7 +5,7 @@ const start='./#/lesson/k1-01';
 test('黏土拼詞、拼句保留原字卡和進入練習的控制', async ({page}) => {
   await page.goto(`${start}/char/%E6%8B%8D/word`);
   const word=page.locator('.clay-word');
-  await expect(word.locator('img[data-art-id$="/word-art"]')).toBeVisible();
+  await expect(word.locator('img.practice-lesson-art[data-art-id^="k1-01/"]:not([data-art-id$="/cover"])')).toBeVisible();
   await expect(word.getByTestId('slot')).toHaveCount(2);
   for(const tile of await word.getByTestId('tile').all()){
     const box=(await tile.boundingBox())!;
