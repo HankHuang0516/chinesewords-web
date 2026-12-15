@@ -1,3 +1,4 @@
+import { isLessonSupportLocked } from './support/lesson-access';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
 import { loadIndex, loadLesson } from './data/load';
@@ -123,13 +124,17 @@ export default function App() {
   }, []);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
+  const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
   useEffect(() => {
-    if (lessonId && !lessons[lessonId]) {
+    if (routeLocked) go({ name: 'home' });
+  }, [routeLocked]);
+  useEffect(() => {
+    if (!routeLocked && lessonId && !lessons[lessonId]) {
       loadLesson(lessonId)
         .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
         .catch((e) => { console.error(e); setError('load-failed'); });
     }
-  }, [lessonId, lessons]);
+  }, [lessonId, lessons, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
     setProgress((prev) => {
@@ -193,7 +198,7 @@ export default function App() {
         </button>
       </main>
     );
-  } else if (route.name === 'home') {
+  } else if (route.name === 'home' || routeLocked) {
     body = (
       <Home
         index={index}
@@ -312,9 +317,9 @@ export default function App() {
     }
   }
 
-  const lessonPending = 'lessonId' in route && !lessons[route.lessonId];
+  const lessonPending = !routeLocked && 'lessonId' in route && !lessons[route.lessonId];
   // Use the artwork matching the existing route state; no change to route or retry behavior.
-  const bgScreen: BgScreen | null =
+  const bgScreen: BgScreen | null = routeLocked ? 'home' :
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'

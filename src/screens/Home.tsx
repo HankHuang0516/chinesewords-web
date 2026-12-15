@@ -3,6 +3,8 @@ import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
+import { SupportPanel } from '../components/SupportPanel';
+import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
@@ -22,6 +24,8 @@ export function Home({
   onOpenParent: () => void;
   onOpenAbout: () => void;
 }) {
+  const [supportOpen, setSupportOpen] = useState(false);
+  const totalStars = totalQuizStars(progress);
   const [toast, setToast] = useState('');
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -83,18 +87,20 @@ export function Home({
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
     const asset=String(i % 6 + 1);
+    const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
     return (
       <button
         key={l.id}
         type="button"
-        className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}`}
+        className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
         data-testid="lesson-card"
         data-lesson={l.id}
         data-ready={String(l.ready)}
-        aria-label={l.ready ? undefined : `${label} ${l.title}，準備中`}
+        data-support-locked={String(locked)}
+        aria-label={locked ? `${label} ${l.title}，尚未開放` : l.ready ? undefined : `${label} ${l.title}，準備中`}
         disabled={!l.ready}
         style={{ '--home-card-skin': `url(${HOME_SKINS}card-${asset}.webp)` } as React.CSSProperties}
-        onClick={() => onOpenLesson(l.id)}
+        onClick={() => locked ? setSupportOpen(true) : onOpenLesson(l.id)}
       >
         <span className="lesson-emoji">
           <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
@@ -112,7 +118,9 @@ export function Home({
                 <span className="lesson-count">{learned}/{total}</span>
               </span>
             ) : <span className="lesson-notready">準備中</span>}
-            {l.ready && <img className="lesson-play" src={`${HOME_SKINS}play.webp`} alt="" aria-hidden />}
+            {l.ready && (locked
+              ? <Art id="ui/stage-skins/map-locked" className="lesson-play" decorative />
+              : <img className="lesson-play" src={`${HOME_SKINS}play.webp`} alt="" aria-hidden />)}
           </span>
         </span>
       </button>
@@ -168,6 +176,8 @@ export function Home({
           </button>
         </div>
       )}
+
+      <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
       <div className="grade-row" role="group" aria-label="選年級">
         {index.grades.map((g) => (
@@ -233,6 +243,7 @@ export function Home({
           關於
         </button>
       </footer>
+      {supportOpen && <SupportPanel onClose={() => setSupportOpen(false)} />}
       {toast && (
         <div className="toast" role="status">
           {toast}
