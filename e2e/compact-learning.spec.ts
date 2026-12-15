@@ -45,6 +45,7 @@ for (const viewport of [{ width:360, height:640 }, { width:360,height:740 }, {wi
     if (process.env.CLAY_COMPACT_SHOTS) {
       await page.screenshot({path:`${process.env.CLAY_COMPACT_SHOTS}/${viewport.width}x${viewport.height}.png`});
     }
+    page.once("dialog", dialog => dialog.accept());
     await page.goto('./#/lesson/k1-01/char/%E4%B9%9F/word');
     await fits(page, true);
     await page.goto('./#/lesson/k1-06/char/%E7%B4%85/sentence');

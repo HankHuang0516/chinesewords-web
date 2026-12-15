@@ -1642,3 +1642,35 @@ html, body, #root, button, .screen {
 @media (min-width: 651px) and (max-height: 780px) {
   .flow-stroke.flow-screen .writer-box { height: min(265px, 34dvh) !important; }
 }
+
+/* Labels children read should stay legible against illustrated backgrounds. */
+.home .grade-meta,
+.home .lesson-no,
+.home .lesson-chars,
+.home .lesson-count,
+.home .lesson-notready,
+.clay-lesson-map .station-wrap .station-char,
+.clay-lesson-map .station-wrap .station-label,
+.flow-stroke.flow-screen .stroke-meta,
+.flow-stroke.flow-screen .stroke-buttons .big-btn > span,
+.flow-stroke.flow-screen .next-btn > span,
+.clay-about .about-link-btn {
+  font-size: max(16px, 1rem);
+}
+.home .grade-meta { white-space: normal; line-height: 1.2; color: #233821; }
+.home .lesson-no, .home .lesson-chars, .home .lesson-count {
+  color: #302218;
+}
+.clay-lesson-map .station-wrap .station-char,
+.clay-lesson-map .station-wrap .station-label { color:#302218; background:#fff5df; line-height:1.2; }
+.flow-stroke.flow-screen .stroke-meta {
+  color:#412918;
+  background:#fff5df;
+  border-radius: 12px;
+  padding: 6px;
+}
+.stroke-count { white-space: nowrap; display: inline-block; }
+@media (max-width: 640px) {
+  .home .lesson-card { min-height: 177px; }
+  .home .lesson-text { line-height: 1.22; }
+}

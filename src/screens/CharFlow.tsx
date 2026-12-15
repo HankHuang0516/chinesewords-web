@@ -139,7 +139,7 @@ function CharStroke({
         <div className="stroke-example">
           <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
           <p className="stroke-meta">
-            部首：{data.radical}　{data.strokeCount} 畫
+            部首：{data.radical}　<span className="stroke-count">{data.strokeCount} 畫</span>
           </p>
         </div>
         {data.otherReadings.length > 0 && (
