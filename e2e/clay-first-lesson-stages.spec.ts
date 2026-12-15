@@ -19,7 +19,10 @@ test('拍拍手每個關卡都在黏土路線上，原來的解鎖狀態不變',
     expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 0.01);
     expect(await button.evaluate((el) => {
       const {x,y,width,height} = el.getBoundingClientRect();
-      return el.contains(document.elementFromPoint(x+width/2,y+height/2));
+      const hit = document.elementFromPoint(x+width/2,y+height/2);
+      // A locked station is still disabled; its wrapper owns the helpful
+      // pointer response, not the button's normal navigation handler.
+      return (el instanceof HTMLButtonElement && el.disabled ? el.parentElement : el)?.contains(hit) ?? false;
     })).toBe(true);
   }
   for (const img of await map.locator('img').all()) {

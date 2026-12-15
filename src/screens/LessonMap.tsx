@@ -110,6 +110,12 @@ export function LessonMap({
   const dense = stations.length > 12 || (narrow && stations.length >= 12);
   const desktopPoints = dense ? denseTrail(stations.length, 6) : distributeTrail(tabletTrail, stations.length, 1024 / 768, tabletBlocked);
   const mobilePoints = dense ? denseTrail(stations.length, 4) : distributeTrail(phoneTrail, stations.length, 390 / 844, phoneBlocked);
+  if (!dense && stations.length === 12) {
+    // Prevent 56px targets from pinching together at the two end bends.
+    const phoneX: Record<number, number> = {3: 61, 4: 76, 6: 77, 7: 62, 8: 47};
+    for (const [i, x] of Object.entries(phoneX)) mobilePoints[Number(i)] = [x, mobilePoints[Number(i)][1]];
+    desktopPoints[11] = [27, desktopPoints[11][1]];
+  }
   const resume = () => {
     // Continue invokes the same existing action as the reachable station.
     const next = stations.find((st) => st.kind === 'char'

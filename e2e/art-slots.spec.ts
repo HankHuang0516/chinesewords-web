@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// 美術插槽：圖未生出時顯示佔位框＋id，畫面不再出現 emoji。
+// 正式版不顯示缺圖代號，但可以用 data-art-id 稽核。
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 
 test('首頁〈拍拍手〉有已載入的美術封面，畫面無 emoji', async ({ page }) => {
@@ -20,7 +20,7 @@ test('地圖與測驗圖是 Art 插槽，畫面無 emoji', async ({ page }, test
   await page.goto('./#/lesson/k1-01');
   await expect(page.locator('[data-testid="station"]').first()).toBeVisible();
   await page.goto('./#/lesson/k1-01/quiz/0');
-  const pic = page.locator('[data-testid="quiz-pic"] [data-art-id]');
+  const pic = page.locator('[data-testid="quiz-pic"] [data-art-id^="k1-01/"]');
   await expect(pic).toBeVisible();
   await expect(pic).toHaveAttribute('data-art-id', /^k1-01\/[0-9a-z]{7}$/);
   const bodyText = await page.locator('body').innerText();
