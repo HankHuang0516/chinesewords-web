@@ -1,10 +1,7 @@
 # gen-muse-7 生圖紀錄（風格鎖定後放量）
 
-## k1-01 修正2張
-037m0kz 女孩改深棕及肩髮；0xuy2gu 改大人老師/媽媽、手指朝鏡頭。
-總覽：https://muse.ai/files/1477116658819407/1805106714046635/n45mjjoousvcvx7dv0352uoz/k1-01-fix-overview.jpg （2026-12-17到期）
+## k1-01修正2張+k1-00 22張
+總覽 k1-00 https://muse.ai/files/1477116658819407/1464850468627523/pov4v75z7xxy2gjq71wndo28/k1-00-overview.jpg ；k1-01-fix https://muse.ai/files/1477116658819407/1805106714046635/n45mjjoousvcvx7dv0352uoz/k1-01-fix-overview.jpg （2026-12-17到期）用量剩59%
 
-## k1-00《數一數》22張
-生字句子10＋測驗7＋故事5，題圖512x512≤60KB、故事1024x768≤120KB，數量逐張自查。
-總覽：https://muse.ai/files/1477116658819407/1464850468627523/pov4v75z7xxy2gjq71wndo28/k1-00-overview.jpg （2026-12-17到期）
-用量：k1-00完成後每週剩59%。
+## k1-02 37張（重生5次）
+總覽：https://muse.ai/files/1477116658819407/2352475755606281/8zhrkageu7apmi2f6tnra753/k1-02-overview.jpg （2026-12-17到期）用量：完成後每週剩52%
