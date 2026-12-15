@@ -150,6 +150,7 @@ export function Home({
             }}
             onContextMenu={(e) => e.preventDefault()}
           >
+            <Art id="ui/stage-skins/parent-hold-disc" className="clay-parent-hold-disc" decorative />
             <Art id="ui/family" alt="一家人" decorative />
           </button>
         </div>

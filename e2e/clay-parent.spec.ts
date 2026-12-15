@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 test('家長頁仍須長按，課程紀錄可展開，取消不會清除', async ({ page }, info) => {
   await page.goto('./#/');
   const entry = page.getByTestId('btn-parent');
+  const disc = entry.locator('img[data-art-id="ui/stage-skins/parent-hold-disc"]');
+  await expect.poll(() => disc.evaluate(e => e instanceof HTMLImageElement && e.naturalWidth > 0)).toBe(true);
+  if (process.env.CLAY_PARENT_CAPTURE && info.project.name !== 'webkit-ipad') {
+    await page.screenshot({ path: `${process.env.CLAY_PARENT_CAPTURE}/entry-${info.project.name}.png` });
+  }
   await entry.click();
   await expect(page.getByText('長按 2 秒')).toBeVisible();
   await expect(page.getByTestId('parent-total-time')).toHaveCount(0);

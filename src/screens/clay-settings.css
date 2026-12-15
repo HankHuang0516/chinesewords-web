@@ -82,3 +82,55 @@
     gap: 6px;
   }
 }
+
+.clay-settings {
+  position: relative;
+}
+.clay-settings .clay-settings-girl {
+  position: absolute;
+  top: clamp(175px, 29vh, 245px);
+  left: 0;
+  width: min(19vw, 210px);
+  height: auto;
+  pointer-events: none;
+}
+@media (min-width: 641px) {
+  .clay-settings .settings-list {
+    width: min(64vw, 640px);
+    margin-inline: auto;
+  }
+}
+.clay-settings .toggle-btn {
+  position: relative;
+  isolation: isolate;
+  min-height: 56px;
+}
+.clay-settings .toggle-btn.toggle-on {
+  min-width: 98px;
+  padding-inline: 14px 46px;
+  color: #142d19;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.clay-settings .clay-switch-skin {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+.clay-settings .toggle-on .clay-switch-label {
+  color: #fff;
+  text-shadow: 0 1px 3px #124d2e, 0 1px 3px #124d2e;
+}
+@media (max-width: 640px) {
+  .clay-settings .clay-settings-girl {
+    top: 6px;
+    left: auto;
+    right: 8%;
+    width: min(17vw, 72px);
+  }
+}

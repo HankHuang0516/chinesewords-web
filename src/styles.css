@@ -1364,3 +1364,21 @@ html, body, #root, button, .screen {
   .home .lesson-play { width: 35px; }
   .home .lesson-info { padding-inline: 6px; }
 }
+
+/* Approved clay disc behind the existing two-second parent control. */
+.home .parent-hold-btn {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.home .parent-hold-btn .clay-parent-hold-disc {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}

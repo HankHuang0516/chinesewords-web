@@ -7,6 +7,12 @@ test('設定接入核准背景，不改語音、注音與慣用手操作', async
   for (const img of [bg.locator('img'), page.locator('h1 img')]) {
     await expect.poll(() => img.evaluate(e => e instanceof HTMLImageElement && e.naturalWidth > 0)).toBe(true);
   }
+  for (const img of [
+    page.locator('img[data-art-id="ui/stage-skins/settings-girl"]'),
+    page.locator('img[data-art-id="ui/stage-skins/settings-toggle-on"]').first(),
+  ]) {
+    await expect.poll(() => img.evaluate(e => e instanceof HTMLImageElement && e.naturalWidth > 0)).toBe(true);
+  }
   if (process.env.CLAY_SETTINGS_CAPTURE && info.project.name !== 'webkit-ipad') {
     await page.screenshot({ path: `${process.env.CLAY_SETTINGS_CAPTURE}/${info.project.name}.png` });
   }

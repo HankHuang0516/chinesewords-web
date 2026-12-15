@@ -38,6 +38,7 @@ export function Settings({
         <span className="topbar-spacer" />
       </header>
 
+      <Art id="ui/stage-skins/settings-girl" className="clay-settings-girl" decorative />
       <section className="settings-list">
         <div className="setting-row">
           <span className="setting-label">注音顯示</span>
@@ -48,7 +49,8 @@ export function Settings({
             aria-pressed={settings.zhuyin}
             onClick={() => toggle('zhuyin')}
           >
-            {settings.zhuyin ? '開' : '關'}
+            {settings.zhuyin && <Art id="ui/stage-skins/settings-toggle-on" className="clay-switch-skin" decorative />}
+            <span className="clay-switch-label">{settings.zhuyin ? '開' : '關'}</span>
           </button>
         </div>
 
@@ -61,7 +63,8 @@ export function Settings({
             aria-pressed={settings.voice}
             onClick={() => toggle('voice')}
           >
-            {settings.voice ? '開' : '關'}
+            {settings.voice && <Art id="ui/stage-skins/settings-toggle-on" className="clay-switch-skin" decorative />}
+            <span className="clay-switch-label">{settings.voice ? '開' : '關'}</span>
           </button>
         </div>
 
