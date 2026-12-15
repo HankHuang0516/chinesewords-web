@@ -142,6 +142,7 @@ export function stopSaying(): void {
 // Detail text remains in Vivian and is played as a separate, cancellable part.
 const feedbackCharacterVoices: Readonly<Record<string, string>> = {};
 export function sayFeedback(kind: FeedbackKind, detail?: string): void {
+  if (!currentSettings().voice) return;
   const { text } = nextFeedback(kind);
   playParts(detail ? [textPart(text), textPart(detail)] : [textPart(text)],
     undefined, line => feedbackCharacterVoices[line]);
@@ -164,8 +165,12 @@ export function unlockSpeech(): void {
   }
   if (typeof Audio !== 'undefined') {
     const audio = audioElement ??= new Audio();
+    if (!audio.paused) return;
+    const id = playbackId;
     audio.volume = 0;
     audio.src = SILENT_AUDIO;
-    audio.play().catch(() => {});
+    void audio.play().catch((error: unknown) => {
+      if (playbackId === id && error instanceof DOMException && error.name === 'NotAllowedError') warmed = false;
+    });
   }
 }

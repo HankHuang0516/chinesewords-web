@@ -81,9 +81,11 @@ function routeHash(route: Route): string {
 export default function App() {
   useEffect(() => {
     const unlock = (event: Event) => { if (event.isTrusted) unlockSpeech(); };
+    window.addEventListener('pointerdown', unlock, true);
     window.addEventListener('pointerup', unlock, true);
     window.addEventListener('keydown', unlock, true);
     return () => {
+      window.removeEventListener('pointerdown', unlock, true);
       window.removeEventListener('pointerup', unlock, true);
       window.removeEventListener('keydown', unlock, true);
     };
