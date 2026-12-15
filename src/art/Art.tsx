@@ -23,19 +23,25 @@ export function storyArtId(lessonId: string, storyTitle: string, pageIndex: numb
   return lessonArtId(lessonId, `故事《${storyTitle}》第${pageIndex + 1}頁：${text}`);
 }
 
-export function Art({
-  id,
-  alt,
-  decorative,
-  className,
-  missingText,
-}: {
+type ArtProps = {
   id: string;
   alt?: string;
   decorative?: boolean;
   className?: string;
   missingText?: string;
-}) {
+};
+
+export function Art(props: ArtProps) {
+  return <ArtImage key={props.id} {...props} />;
+}
+
+function ArtImage({
+  id,
+  alt,
+  decorative,
+  className,
+  missingText,
+}: ArtProps) {
   const [missing, setMissing] = useState(false);
   const label = decorative ? '' : (alt ?? id);
   if (missing) {

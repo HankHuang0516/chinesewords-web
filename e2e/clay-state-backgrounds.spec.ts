@@ -69,3 +69,16 @@ test('測驗錯誤、答對及結算只換背景，仍依原規則扣心與計�
   await page.getByTestId('btn-back-map').click();
   await expectArt(page, `bg/map-k1-01-${size}`);
 });
+
+test('缺少未完成圖示，不會擋住換題後有效的完成圖示', async ({ page }) => {
+  await page.route('**/art/ui/stage-skins/quiz-dot-todo.webp', (route) => route.fulfill({ status: 404 }));
+  await page.goto('./#/lesson/k1-01/quiz/0');
+  const dots = page.getByTestId('quiz-progress').locator('.clay-quiz-track > *');
+  await expect(dots.nth(1)).toHaveClass(/art-placeholder/);
+  await drop(page, lesson.quizzes[0].items[0].answer);
+  await page.getByTestId('btn-next').click();
+  await expect(dots.nth(1)).toHaveAttribute('data-art-id', 'ui/stage-skins/quiz-dot-done');
+  await expect.poll(() => dots.nth(1).evaluate((element) =>
+    element instanceof HTMLImageElement && element.naturalWidth > 0)).toBe(true);
+  await expect(dots.nth(2)).toHaveClass(/art-placeholder/);
+});
