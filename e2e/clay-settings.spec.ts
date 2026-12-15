@@ -8,13 +8,22 @@ test('設定接入核准背景，不改語音、注音與慣用手操作', async
     await expect.poll(() => img.evaluate(e => e instanceof HTMLImageElement && e.naturalWidth > 0)).toBe(true);
   }
   for (const img of [
+    page.locator('img[data-art-id="ui/stage-skins/settings-panel"]'),
     page.locator('img[data-art-id="ui/stage-skins/settings-girl"]'),
     page.locator('img[data-art-id="ui/stage-skins/settings-toggle-on"]').first(),
   ]) {
     await expect.poll(() => img.evaluate(e => e instanceof HTMLImageElement && e.naturalWidth > 0)).toBe(true);
   }
+  const panel = (await page.locator('.clay-settings-panel').boundingBox())!;
+  for (const row of await page.locator('.setting-row > *, .settings-list > .voice-note').all()) {
+    const b = (await row.boundingBox())!;
+    expect(b.x - panel.x).toBeGreaterThanOrEqual(panel.width * .075);
+    expect(panel.x + panel.width - b.x - b.width).toBeGreaterThanOrEqual(panel.width * .075);
+    expect(b.y - panel.y).toBeGreaterThanOrEqual(panel.height * .12);
+    expect(panel.y + panel.height - b.y - b.height).toBeGreaterThanOrEqual(panel.height * .12);
+  }
   if (process.env.CLAY_SETTINGS_CAPTURE && info.project.name !== 'webkit-ipad') {
-    await page.screenshot({ path: `${process.env.CLAY_SETTINGS_CAPTURE}/${info.project.name}.png` });
+    await page.screenshot({ path: `${process.env.CLAY_SETTINGS_CAPTURE}/settings-${info.project.name}.png`, fullPage:true });
   }
   const toggle = page.getByTestId('setting-zhuyin');
   const prev = await toggle.getAttribute('aria-pressed');

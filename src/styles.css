@@ -1705,3 +1705,45 @@ html, body, #root, button, .screen {
 .clay-lesson-map .station:disabled { pointer-events: none; }
 
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Keep the lesson illustration and its frame square without increasing the
+   old picture row height. Do not put decorative art inside its measured box. */
+.quiz-screen.flow-screen .quiz-pic {
+  width: min(100%, calc(var(--quiz-picture-height) + 10px));
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  padding: 5px;
+  border-radius: 16px;
+  background: #fff5df;
+  box-shadow: 0 0 0 2px #c38e55, 0 3px 0 2px #9a6438;
+}
+.quiz-screen.flow-screen .quiz-pic > .quiz-lesson-picture {
+  width: 100%;
+  min-width: 0;
+  height: var(--quiz-picture-height);
+  box-sizing: border-box;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.quiz-screen.flow-screen .quiz-idle-mascot {
+  bottom: 0;
+  right: -46px;
+}
+
+.clay-lesson-map .clay-map-stars {
+  box-sizing: border-box;
+  width: max-content;
+  gap: 3px;
+  justify-content: center;
+  padding: 5px 9px;
+  border: 2px solid #af7138;
+  border-radius: 999px;
+  background: #fff5df;
+  box-shadow: 0 3px 0 #89592566;
+}
+.clay-stroke .stroke-hint .stroke-step-eye {
+  width: 40px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 40px;
+}

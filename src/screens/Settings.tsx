@@ -44,6 +44,7 @@ export function Settings({
 
       <Art id="ui/stage-skins/settings-girl" className="clay-settings-girl" decorative />
       <section className="settings-list">
+        <Art id="ui/stage-skins/settings-panel" className="clay-settings-panel" decorative />
         <div className="setting-row">
           <span className="setting-label">注音顯示</span>
           <button

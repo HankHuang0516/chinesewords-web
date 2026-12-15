@@ -218,7 +218,7 @@ export function Quiz({
                 .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
               middle={
                 <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
-                  <Art missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
+                  <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
                   {phase === "answer" && <div className="quiz-idle-mascot"><MascotReaction /></div>}
                 </div>
               }

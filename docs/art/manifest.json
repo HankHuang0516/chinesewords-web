@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 919,
+ "total": 920,
  "counts": {
-  "介面圖示": 72,
+  "介面圖示": 73,
   "課卡圖示": 19,
   "生字句子圖": 481,
   "測驗圖": 184,
@@ -814,6 +814,17 @@
    "maxBytes": 30720,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/settings-panel",
+   "path": "public/art/ui/stage-skins/settings-panel.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "設定頁綠色黏土框與奶油色面板",
+   "maxBytes": 30720,
+   "screens": [
+    "設定"
    ]
   },
   {

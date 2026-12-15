@@ -112,9 +112,13 @@ export function LessonMap({
   const mobilePoints = dense ? denseTrail(stations.length, 4) : distributeTrail(phoneTrail, stations.length, 390 / 844, phoneBlocked);
   if (!dense && stations.length === 12) {
     // Prevent 56px targets from pinching together at the two end bends.
-    const phoneX: Record<number, number> = {3: 61, 4: 76, 6: 77, 7: 62, 8: 47};
+    const phoneX: Record<number, number> = {3: 59.5, 4: 75, 6: 75, 7: 60.5, 8: 46, 11: 59};
     for (const [i, x] of Object.entries(phoneX)) mobilePoints[Number(i)] = [x, mobilePoints[Number(i)][1]];
-    desktopPoints[11] = [27, desktopPoints[11][1]];
+    // Clear the full-size mascot at the left while keeping the last
+    // station well away from the playback button on the bottom right.
+    mobilePoints[10] = [mobilePoints[10][0], mobilePoints[10][1] - 1];
+    desktopPoints[10] = [37.5, desktopPoints[10][1]];
+    desktopPoints[11] = [42, 82];
   }
   const resume = () => {
     // Continue invokes the same existing action as the reachable station.

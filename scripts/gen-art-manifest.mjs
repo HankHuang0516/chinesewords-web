@@ -85,6 +85,10 @@ for (const [name, art] of Object.entries(STAGE_SKINS)) {
     screens:name.startsWith('map-') ? ['課程地圖'] : name.startsWith('stroke-') ? ['生字頁筆順'] : name.startsWith('word-') ? ['拼詞'] : name.startsWith('sentence-') ? ['拼句'] : name.startsWith('quiz-') ? ['小測驗'] : name.startsWith('story-') ? ['故事書'] : ['課程地圖','生字頁筆順','拼詞','拼句']});
 }
 
+// 驗收過的設定面板是共用介面素材，不屬於某一課。
+add({id:'ui/stage-skins/settings-panel',kind:'介面圖示',lesson:null,
+  art:'設定頁綠色黏土框與奶油色面板',maxBytes:30 * KB,screens:['設定']});
+
 // 課卡圖示 + 教材圖
 const index = readJson('public/content/index.json');
 const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons));

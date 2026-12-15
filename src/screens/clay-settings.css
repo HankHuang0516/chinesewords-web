@@ -134,3 +134,29 @@
     width: min(17vw, 72px);
   }
 }
+
+.clay-settings .settings-list {
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, 640px);
+  padding: clamp(120px, 12vw, 134px) clamp(28px, 7vw, 68px);
+  gap: 7px;
+}
+.clay-settings .clay-settings-panel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.clay-settings .setting-row { background: transparent; }
+@media (max-width: 640px) {
+  .clay-settings .setting-row:has(.setting-options) {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+  }
+  .clay-settings .settings-list { padding-block: 134px; }
+}
