@@ -28,7 +28,7 @@ import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
-import { unlockSpeech } from './speech/say';
+import { stopSaying, unlockSpeech } from './speech/say';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
@@ -102,6 +102,7 @@ export default function App() {
 
   useEffect(() => {
     const onHash = () => {
+      stopSaying();
       setError('');
       setRoute(parseHash());
     };
@@ -155,6 +156,7 @@ export default function App() {
   }, [updateProgress]);
 
   const updateSettings = useCallback((s: SettingsType) => {
+    if (!s.voice) stopSaying();
     setSettings(s);
     setCurrentSettings(s);
     saveSettings(s);

@@ -6,7 +6,7 @@ import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
-import { say, sayFeedback, stopSaying } from '../speech/say';
+import { SPOKEN_PAUSE, say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
@@ -45,7 +45,7 @@ export function Quiz({
 
   const item = quiz?.items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
-  const prompt = item ? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
+  const prompt = item ? item.ruby.map((r, i) => i === item.blank ? SPOKEN_PAUSE : r.c).join('') : '';
   usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
   useEffect(() => {
     if (phase === 'exhausted') {

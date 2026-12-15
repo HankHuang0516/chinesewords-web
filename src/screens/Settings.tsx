@@ -14,6 +14,7 @@ export function Settings({
   onChange: (s: SettingsType) => void;
   onBack: () => void;
 }) {
+  const [voiceOffNotice, setVoiceOffNotice] = useState(false);
   const [twVoice, setTwVoice] = useState<boolean | null>(null);
   useEffect(() => {
     const check = () => setTwVoice(hasTaiwanVoice());
@@ -26,7 +27,10 @@ export function Settings({
     };
   }, []);
 
-  const toggle = (key: 'zhuyin' | 'voice') => onChange({ ...settings, [key]: !settings[key] });
+  const toggle = (key: 'zhuyin' | 'voice') => {
+    if (key === 'voice') setVoiceOffNotice(false);
+    onChange({ ...settings, [key]: !settings[key] });
+  };
 
   return (
     <main className="screen settings-screen clay-settings">
@@ -141,10 +145,15 @@ export function Settings({
 
         <div className="setting-row">
           <span className="setting-label">試聽</span>
-          <button type="button" className="big-btn" onClick={() => say('拍，拍手的拍')}>
+          <button type="button" className="big-btn" onClick={() => {
+            if (!settings.voice) { setVoiceOffNotice(true); return; }
+            say('拍，拍手的拍');
+          }}>
             <Art id="ui/speaker" alt="喇叭" decorative /> 念一次
           </button>
         </div>
+
+        {voiceOffNotice && <p className="voice-note" role="status">語音已關閉，打開「語音」就能試聽。</p>}
 
         {twVoice === false && (
           <div className="voice-note" data-testid="voice-note">

@@ -33,13 +33,19 @@ export function hasTaiwanVoice(): boolean {
   );
 }
 
+export const SPOKEN_PAUSE = '\u0000';
+let speechGap: ReturnType<typeof setTimeout> | undefined;
+
 const CLIP = /\[\[([^\]]+)\]\]/;
 
 /** 念一段話。文字裡的 [[audio/xxx.mp3]] 會播那個錄音檔（例如教育部的注音符號讀音），其餘用語音合成念，照順序接著播。 */
 export function say(text: string, onDone?: () => void): void {
   const settings = currentSettings();
   if (!settings.voice) return;
-  if (CLIP.test(text)) { sayParts(text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim()), onDone); return; }
+  if (CLIP.test(text) || text.includes(SPOKEN_PAUSE)) {
+    sayParts(text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()), onDone);
+    return;
+  }
   if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { stopSaying(); return; }
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean) return;
@@ -64,9 +70,10 @@ function sayParts(parts: string[], onDone?: () => void): void {
   const id = playbackId;
   let i = 0;
   const next = () => {
-    if (playbackId !== id) return;
+    if (playbackId !== id || !currentSettings().voice) return;
     if (i >= parts.length) { if (currentSettings().voice) onDone?.(); return; }
     const part = parts[i++];
+    if (part === SPOKEN_PAUSE) { speechGap = setTimeout(next, 300); return; }
     const clip = CLIP.exec(part)?.[1];
     if (!clip) {
       const clean = part.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
@@ -76,7 +83,7 @@ function sayParts(parts: string[], onDone?: () => void): void {
     if (typeof Audio === 'undefined') { next(); return; }
     const audio = feedbackAudio ??= new Audio();
     let moved = false;
-    const go = () => { if (moved) return; moved = true; audio.onended = null; audio.onerror = null; next(); };
+    const go = () => { if (moved || playbackId !== id) return; moved = true; audio.onended = null; audio.onerror = null; next(); };
     audio.onended = go;
     audio.onerror = go;
     audio.volume = 1;
@@ -89,6 +96,8 @@ function sayParts(parts: string[], onDone?: () => void): void {
 
 export function stopSaying(): void {
   playbackId += 1;
+  clearTimeout(speechGap);
+  speechGap = undefined;
   if (feedbackAudio) {
     feedbackAudio.onerror = null;
     feedbackAudio.onended = null;

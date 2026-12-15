@@ -88,7 +88,8 @@ test('生字、拼句、小測驗進題自動朗讀；返回不受限制', async
   await replay.click();
   await expect.poll(async () => (await readSpeech(page)).slice(previousEvents).slice(-1)[0]).toContain('拍一拍');
   await page.goto(`${base}/quiz/0`);
-  await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').slice(-1)[0]).toContain('空格');
+  await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').slice(-1)[0]).toBe('拍拍');
+  expect((await readSpeech(page)).join(' ')).not.toContain('空格');
   const next = page.getByTestId('btn-next');
   await expect(next).toBeDisabled();
   const right = (await page.getByTestId('slot').getAttribute('data-expected'))!;
@@ -135,4 +136,65 @@ test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ pa
   await expect(page.getByTestId('story-done')).toBeVisible();
   await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop').slice(-1)[0])
     .toContain('這一課完成了 你好棒');
+});
+
+test('測驗中間留白不念答案；換畫面會取消待播的後半段', async ({ page }) => {
+  await mockVoice(page, true);
+  await page.goto(`${base}/quiz/1`);
+  await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop')).toContain('你拍手');
+  await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop')).toContain('也拍手');
+  expect((await readSpeech(page)).join(' ')).not.toMatch(/空格|他也拍手/);
+  await page.getByTestId('btn-say').click();
+  await page.getByRole('button', { name: '回地圖' }).click();
+  await expect(page.locator('.clay-lesson-map')).toBeVisible();
+  await expect.poll(async () => (await readSpeech(page)).slice(-1)[0]).toBe('stop');
+  await page.waitForTimeout(350);
+  expect((await readSpeech(page)).slice(-1)[0]).toBe('stop');
+});
+
+test('設定關閉朗讀即停止；關閉時試聽顯示提示；故事返回也停止', async ({ page }) => {
+  await mockVoice(page);
+  await page.goto('./#/settings');
+  const preview = page.getByRole('button', { name: '念一次' });
+  await preview.click();
+  await expect.poll(async () => (await readSpeech(page)).slice(-1)[0]).toContain('拍手的拍');
+  await page.getByTestId('setting-voice').click();
+  expect((await readSpeech(page)).slice(-1)[0]).toBe('stop');
+  await preview.click();
+  await expect(page.getByText('語音已關閉，打開「語音」就能試聽。')).toBeVisible();
+  expect((await readSpeech(page)).slice(-1)[0]).toBe('stop');
+  await page.getByTestId('setting-voice').click();
+  await page.goto(`${base}/story`);
+  await page.getByTestId('btn-next-page').click();
+  await expect.poll(async () => (await readSpeech(page)).slice(-1)[0]).not.toBe('stop');
+  await page.getByRole('button',{ name:'回地圖' }).click();
+  await expect(page.locator('.clay-lesson-map')).toBeVisible();
+  expect((await readSpeech(page)).slice(-1)[0]).toBe('stop');
+});
+
+test('共用語音可依序播出文字、站內錄音、文字', async ({ page }) => {
+  await mockVoice(page, true);
+  await page.addInitScript(() => {
+    const root = window as Window & { speechLog?: string[] };
+    Object.defineProperty(window, 'Audio', { configurable: true, value: class {
+      src = '';
+      onended: (() => void) | null = null;
+      pause() {}
+      play() {
+        root.speechLog?.push(new URL(this.src, location.href).pathname);
+        queueMicrotask(() => this.onended?.());
+        return Promise.resolve();
+      }
+    }});
+  });
+  await page.route('**/content/k1-01.json', async route => {
+    const response = await route.fetch();
+    const lesson = await response.json();
+    lesson.chars[0].say = '前面[[audio/test-phonics.mp3]]後面';
+    await route.fulfill({ response, json: lesson });
+  });
+  await page.goto(`${char}/stroke`);
+  await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop')).toEqual([
+    '前面', '/AiHankApps/chinesewords/audio/test-phonics.mp3', '後面',
+  ]);
 });
