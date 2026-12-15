@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { isClayLesson } from '../appInfo';
 import './clay-stages.css';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
@@ -15,7 +16,7 @@ export function buildStations(lesson: Lesson): Station[] {
     group.forEach((char) => stations.push({ kind: 'char', char }));
     stations.push({ kind: 'quiz', label: '小測驗', quizIndex: gi });
   });
-  stations.push({ kind: 'story', label: '故事書' });
+  if (lesson.story?.pages?.length) stations.push({ kind: 'story', label: '故事書' });
   return stations;
 }
 
@@ -76,7 +77,7 @@ export function LessonMap({
 }) {
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
-  const clay = lesson.id === 'k1-01';
+  const clay = isClayLesson(lesson.id);
   const desktopPoints = clay ? distributeTrail(tabletTrail, stations.length, 1024/768) : [];
   const mobilePoints = clay ? distributeTrail(phoneTrail, stations.length, 390/844) : [];
   const resume = () => {
@@ -115,7 +116,7 @@ export function LessonMap({
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
-          {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
+          {`第 ${lesson.lesson} 關`}〈{lesson.title}〉
         </h1>
         {clay ? <div className="clay-map-stars" aria-label={`本課已得 ${earned} 顆星`}>
           <ArtStars count={Math.min(earned, 5)} empty={Math.max(0, 5-earned)} />

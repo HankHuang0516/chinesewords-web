@@ -38,7 +38,7 @@ export function Home({
   useEffect(() => {
     let seen = false;
     try {
-      seen = localStorage.getItem('chinesewords-voice-note-seen') === '1';
+      seen = localStorage.getItem('bpmf-voice-note-seen') === '1';
     } catch {
       seen = false;
     }
@@ -57,7 +57,7 @@ export function Home({
   const dismissVoiceNote = () => {
     setShowVoiceNote(false);
     try {
-      localStorage.setItem('chinesewords-voice-note-seen', '1');
+      localStorage.setItem('bpmf-voice-note-seen', '1');
     } catch {
       // 存不進去就這次關掉
     }
@@ -87,7 +87,7 @@ export function Home({
   const lessonCard = (l: LessonIndexEntry, i: number) => {
     const learned = learnedCount(progress, l.id);
     const total = [...l.chars].length;
-    const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
+    const label = `第 ${l.lesson} 關`;
     const asset=String(i % 6 + 1);
     const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
     return (
@@ -115,7 +115,7 @@ export function Home({
           </span>
           <span className="lesson-card-bottom">
             {l.ready ? (
-              <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
+              <span className="lesson-stars" aria-label={`學了 ${learned} 個符號，共 ${total} 個`}>
                 <ArtStars count={Math.min(learned, 3)} empty={Math.max(0, 3 - learned)} />
                 <span className="lesson-count">{learned}/{total}</span>
               </span>
@@ -136,7 +136,7 @@ export function Home({
           <source media="(max-width: 640px)" srcSet={`${HOME_SKINS}mascot-phone.webp`} />
           <img src={`${HOME_SKINS}mascot-tablet.webp`} alt="" />
         </picture>
-        <h1 className="app-title"><span>國小認字寫字</span></h1>
+        <h1 className="app-title"><span>幼稚園ㄅㄆㄇ</span></h1>
         <div className="topbar-actions">
           <button
             type="button"
@@ -181,7 +181,7 @@ export function Home({
 
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
-      <div className="grade-row" role="group" aria-label="選年級">
+      {index.grades.length > 1 && <div className="grade-row" role="group" aria-label="選年級">
         {index.grades.map((g) => (
           <button
             key={g.grade}
@@ -208,15 +208,15 @@ export function Home({
             )}
           </button>
         ))}
-      </div>
+      </div>}
 
       {index.grades
         .filter((g) => g.open)
         .map((g) =>
           g.terms.map((t) => (
             <section key={`${g.grade}-${t.term}`} className="term-section">
-              <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
-                {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
+              <h2 className="term-title home-visually-hidden">
+                注音符號關卡
               </h2>
               <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
             </section>
@@ -224,7 +224,7 @@ export function Home({
         )}
 
       <footer className="home-footer">
-        <div className="version-row" role="group" aria-label="選版本">
+        {index.versions.length > 1 && <div className="version-row" role="group" aria-label="選版本">
           {index.versions.map((v) => (
             <button
               key={v.id}
@@ -240,7 +240,7 @@ export function Home({
               {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
             </button>
           ))}
-        </div>
+        </div>}
         <button type="button" className="chip-btn" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>

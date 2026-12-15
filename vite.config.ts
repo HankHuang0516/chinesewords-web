@@ -17,7 +17,7 @@ const optionalUi = ['party', 'book', 'puzzle', 'eye', 'finger-up', 'home'].filte
 export default defineConfig({
   define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi) },
   plugins: [react()],
-  base: '/AiHankApps/chinesewords/',
+  base: '/AiHankApps/bpmf/',
   test: {
     include: ['tests/**/*.test.ts'],
   },

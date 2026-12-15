@@ -64,7 +64,9 @@ describe('地圖站點', () => {
   it('每段後有測驗、終點故事書', () => {
     const lesson = {
       groups: [['拍', '手'], ['左']],
-    } as Lesson;
+      story: { title: '故事', pages: [{}] },
+    } as unknown as Lesson;
+    expect(buildStations({ groups: [['ㄅ']], story: { title: '', pages: [] } } as unknown as Lesson).map((s) => s.kind)).toEqual(['char', 'quiz']);
     expect(buildStations(lesson).map((s) => s.kind)).toEqual([
       'char',
       'char',

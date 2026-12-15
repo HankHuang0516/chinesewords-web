@@ -4,90 +4,43 @@ import { readyLessons, type Lesson, type LessonIndex } from '../src/data/types';
 
 const index = JSON.parse(readFileSync('public/content/index.json', 'utf-8')) as LessonIndex;
 const ready = readyLessons(index);
-const lessons = ready.map(
-  (l) => JSON.parse(readFileSync(`public/${l.file}`, 'utf-8')) as Lesson,
-);
+const lessons = ready.map((l) => JSON.parse(readFileSync(`public/${l.file}`, 'utf-8')) as Lesson);
 
-describe('課程清單 index.json', () => {
-  it('版本與年級照 index 畫：康軒與一年級 open，其餘鎖住', () => {
-    expect(index.versions.filter((v) => v.open).map((v) => v.name)).toEqual(['康軒版']);
-    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1]);
-    const g1 = index.grades[0];
-    expect(g1.lessonCount).toBe(19);
-    expect(g1.charCount).toBe(272);
-    expect(g1.terms.map((t) => t.lessons.length)).toEqual([7, 12]);
-  });
+// 教育部注音符號說明的筆畫數（第 1 關用到的三個）
+const MOE_STROKES: Record<string, number> = { ㄅ: 1, ㄆ: 2, ㄇ: 2 };
 
-  it('ready 的課都有 file，沒 ready 的顯示準備中（無 file）', () => {
-    for (const g of index.grades.filter((g) => g.open)) {
-      for (const t of g.terms) {
-        for (const l of t.lessons) {
-          if (l.ready) expect(l.file, l.id).toBeTruthy();
-        }
-      }
-    }
-    expect(ready.length).toBeGreaterThanOrEqual(7);
-  });
-
-  it('ready 的課都有 icon 圖示，同一學期不重複', () => {
-    for (const g of index.grades.filter((g) => g.open)) {
-      for (const t of g.terms) {
-        const icons = t.lessons.filter((l) => l.ready).map((l) => l.icon);
-        for (const [i, icon] of icons.entries()) {
-          expect(icon, t.lessons.filter((l) => l.ready)[i].id).toBeTruthy();
-        }
-        expect(new Set(icons).size, `${t.term}學期 icon 不重複`).toBe(icons.length);
-      }
+describe('幼稚園ㄅㄆㄇ 教材', () => {
+  it('第 1 關可以玩，其他關顯示準備中', () => {
+    expect(ready.map((l) => l.id)).toEqual(['bpmf-01']);
+    for (const g of index.grades) for (const t of g.terms) for (const l of t.lessons) {
+      if (l.ready) expect(l.file, l.id).toBeTruthy();
     }
   });
-});
 
-describe('教材資料（ready 的課）', () => {
-  it('每課生字數與 index 的 chars 一致', () => {
-    lessons.forEach((lesson, i) => {
-      expect(lesson.chars.map((c) => c.char).join('')).toBe(ready[i].chars);
-    });
-  });
-
-  it('筆順 path 數 = hanziWriter.strokes 長度 = medians 數', () => {
+  it('每個符號的筆畫數照教育部，筆順資料的筆數一致', () => {
     for (const lesson of lessons) {
+      expect(lesson.groups.flat()).toEqual(lesson.chars.map((c) => c.char));
       for (const c of lesson.chars) {
-        expect(c.hanziWriter.medians.length, `${lesson.id} ${c.char}`).toBe(
-          c.hanziWriter.strokes.length,
-        );
-        // strokeCount 是字典筆畫；「裡」等字字典多一畫，資料有 strokeNote 說明
-        if (c.strokeCount !== c.hanziWriter.strokes.length) {
-          expect(
-            (c as { strokeNote?: string }).strokeNote,
-            `${lesson.id} ${c.char} 應有 strokeNote`,
-          ).toBeTruthy();
+        expect(c.strokeCount, c.char).toBe(MOE_STROKES[c.char]);
+        expect(c.hanziWriter.strokes.length, c.char).toBe(c.strokeCount);
+        expect(c.hanziWriter.medians.length, c.char).toBe(c.strokeCount);
+        for (const m of c.hanziWriter.medians) {
+          expect(m.length).toBeGreaterThan(1);
+          for (const [x, y] of m) { expect(x).toBeGreaterThanOrEqual(0); expect(x).toBeLessThanOrEqual(1024); expect(y).toBeGreaterThanOrEqual(-124); expect(y).toBeLessThanOrEqual(900); }
         }
+        expect(c.say.length).toBeGreaterThan(0);
       }
     }
   });
 
-  it('groups 蓋住全部生字且不重複', () => {
-    for (const lesson of lessons) {
-      const grouped = lesson.groups.flat();
-      expect([...grouped].sort()).toEqual(lesson.chars.map((c) => c.char).sort());
-    }
-  });
-
-  it('詞語與例句 ruby 對得上文字，例句字卡 ≤7', () => {
-    for (const lesson of lessons) {
-      for (const c of lesson.chars) {
-        expect(c.words.length, `${c.char} words`).toBeGreaterThan(0);
-        for (const w of c.words) {
-          expect(w.ruby.map((r) => r.c).join('')).toBe(w.w);
-        }
-        expect(c.sentences.length, `${c.char} sentences`).toBeGreaterThan(0);
-        for (const s of c.sentences) {
-          expect(s.ruby.map((r) => r.c).join('')).toBe(s.text);
-          const cards = s.ruby.filter((r) => r.z !== null);
-          expect(cards.length).toBeLessThanOrEqual(7);
-          expect(s.pic.length).toBeGreaterThan(0);
-        }
-        expect(c.say).toContain(c.char);
+  it('小測驗：答案在選項裡，題目有要念的話', () => {
+    for (const lesson of lessons) for (const q of lesson.quizzes) {
+      expect(q.items.length).toBeGreaterThanOrEqual(3);
+      for (const it of q.items) {
+        expect(it.options).toContain(it.answer);
+        expect(new Set(it.options).size).toBe(it.options.length);
+        expect(it.ruby[it.blank].c).toBe(it.answer);
+        expect(it.say).toBeTruthy();
       }
     }
   });

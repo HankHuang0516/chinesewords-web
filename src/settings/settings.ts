@@ -14,7 +14,7 @@ export interface Settings {
 
 export const SPEED_RATE: Record<VoiceSpeed, number> = { slow: 0.65, mid: 0.8, fast: 1.0 };
 
-const KEY = 'chinesewords-settings';
+const KEY = 'bpmf-settings';
 
 export function defaultSettings(): Settings {
   return { version: 1, zhuyin: true, voice: true, speed: 'mid', hand: 'right' };

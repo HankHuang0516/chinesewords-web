@@ -38,7 +38,7 @@ export function Parent({
     const url = URL.createObjectURL(new Blob([serializeProgress(progress)], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = '國小認字寫字-學習進度.json';
+    link.download = '幼稚園ㄅㄆㄇ-學習進度.json';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -88,7 +88,7 @@ export function Parent({
       </header>
 
       <p className="parent-total" data-testid="parent-total-time">
-        國小認字寫字的總學習時間：{minutes} 分鐘
+        幼稚園ㄅㄆㄇ的總學習時間：{minutes} 分鐘
         {progress.totalSeconds % 60 > 0 && minutes === 0
           ? `（${progress.totalSeconds} 秒）`
           : ''}
@@ -149,7 +149,7 @@ export function Parent({
               >
                 <Art id="ui/arrow-right" decorative className={expanded ? "clay-parent-expanded" : undefined} />
               </button>
-              {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}〈{lesson.title}〉
+              {`第 ${lesson.lesson} 關`}〈{lesson.title}〉
               <span className="parent-lesson-meta">
                 完成 {learned}／{lesson.chars.length} 個字
                 {lesson.quizzes.map((_, qi) => {

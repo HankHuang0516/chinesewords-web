@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { isClayLesson } from '../appInfo';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
 import { Ruby, RubyLine } from '../components/Ruby';
@@ -134,7 +135,7 @@ function CharStroke({
         <div className="stroke-example">
           <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
           <p className="stroke-meta">
-            部首：{data.radical}　{data.strokeCount} 畫
+            {data.radical ? `部首：${data.radical}　` : ''}{data.strokeCount} 畫
           </p>
         </div>
         {data.otherReadings.length > 0 && (
@@ -274,8 +275,8 @@ export function CharFlow({
     }
   };
 
-  const clay = step === 'stroke' && lesson.id === 'k1-01';
-  const clayPractice = step !== 'stroke' && lesson.id === 'k1-01';
+  const clay = step === 'stroke' && isClayLesson(lesson.id);
+  const clayPractice = step !== 'stroke' && isClayLesson(lesson.id);
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
   return (
@@ -288,9 +289,11 @@ export function CharFlow({
           「{data.char}」{stepLabel}
         </h1>
         <span className="flow-dots" aria-hidden>
-          <span className={step === 'stroke' ? 'dot dot-on' : 'dot'} />
-          <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
-          <span className={step === 'sentence' ? 'dot dot-on' : 'dot'} />
+          {(data.words.length > 0 || data.sentences.length > 0) && <>
+            <span className={step === 'stroke' ? 'dot dot-on' : 'dot'} />
+            <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
+            <span className={step === 'sentence' ? 'dot dot-on' : 'dot'} />
+          </>}
         </span>
       </header>
 

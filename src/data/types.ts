@@ -43,6 +43,8 @@ export interface QuizItem {
   pic: string;
   art: string;
   ruby: RubyChar[];
+  /** 注音關卡：題目要念的話（聽音選符號） */
+  say?: string;
 }
 
 export interface Lesson {

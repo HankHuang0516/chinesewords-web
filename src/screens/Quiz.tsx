@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { isClayLesson } from '../appInfo';
 import type { Lesson } from '../data/types';
 import { Ruby } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
@@ -44,7 +45,8 @@ export function Quiz({
 
   const item = quiz?.items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
-  const prompt = item ? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
+  const listen = Boolean(item?.say); // 注音關卡：聽音選符號，沒有句子
+  const prompt = item ? item.say ?? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
   usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
   useEffect(() => {
     if (phase === 'exhausted') {
@@ -99,7 +101,7 @@ export function Quiz({
   }
 
   const stars = starsForHearts(hearts);
-  const clay = lesson.id === 'k1-01';
+  const clay = isClayLesson(lesson.id);
 
   const handleWrong = (chose: string) => {
     if (heartsRef.current <= 0) return true;
@@ -113,7 +115,7 @@ export function Quiz({
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
-      sayFeedback('wrong', '再看一看圖，想一想');
+      sayFeedback('wrong', listen ? '再聽一次，想一想' : '再看一看圖，想一想');
     }
     return true;
   };
@@ -201,18 +203,22 @@ export function Quiz({
               afterSlots={item.ruby
                 .slice(item.blank + 1)
                 .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
-              middle={
+              middle={listen && !item.art ? (
+                <button type="button" className="big-btn quiz-listen" data-testid="quiz-listen" onClick={() => say(prompt)}>
+                  <Art id="ui/speaker" decorative /> 再聽一次
+                </button>
+              ) : (
                 <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
                   <Art missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
                 </div>
-              }
+              )}
             />
           </div>
           <div className="quiz-correct">
             {phase === 'correct' ? (
               <p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
             ) : (
-              <p className="build-prompt">看圖，把對的字拖進空格 <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
+              <p className="build-prompt">{listen ? '聽聲音，把對的符號拖進空格' : '看圖，把對的字拖進空格'} <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
             )}
             <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
               {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}

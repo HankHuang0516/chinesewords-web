@@ -232,3 +232,7 @@
 }
 .clay-practice .tray { border-radius:22px; }
 .clay-quiz .tray { background:none; padding-inline:4px; }
+
+/* 幼稚園ㄅㄆㄇ：題目圖是正方形黏土圖，圓角置中 */
+.clay-quiz .quiz-pic > img[src*="/bpmf-"] { width:auto; max-width:100%; aspect-ratio:1/1; border-radius:22px; }
+.clay-quiz .quiz-listen { font-size:22px; padding:14px 22px; }

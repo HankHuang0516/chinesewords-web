@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isClayLesson } from '../appInfo';
 import type { Lesson } from '../data/types';
 import { RubyLine } from '../components/Ruby';
 import { StarBurst } from '../components/Stars';
@@ -21,7 +22,7 @@ export function Storybook({
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const isLast = page === pages.length - 1;
-  const clay = lesson.id === 'k1-01';
+  const clay = isClayLesson(lesson.id);
 
   useEffect(() => {
     say(pages[page].text);
@@ -56,7 +57,7 @@ export function Storybook({
         <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} /></div>
         {isLast && (
           <p className="story-done" data-testid="story-done" role="status">
-            <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
+            <Art id="ui/party" alt="慶祝彩帶" decorative /> {`第 ${lesson.lesson} 關`}完成！
           </p>
         )}
       </section>

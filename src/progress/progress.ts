@@ -19,7 +19,7 @@ export interface Progress {
   supporterConfirmed?: boolean;
 }
 
-const KEY = 'chinesewords-progress';
+const KEY = 'bpmf-progress';
 
 export function emptyProgress(): Progress {
   return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
