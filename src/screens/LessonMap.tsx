@@ -17,7 +17,7 @@ export function buildStations(lesson: Lesson): Station[] {
     group.forEach((char) => stations.push({ kind: 'char', char }));
     stations.push({ kind: 'quiz', label: '小測驗', quizIndex: gi });
     // 注音課每組後插一關圖卡複習（看板 #53）
-    if (lesson.id.startsWith('bpmf'))
+    if (lesson.id?.startsWith('bpmf'))
       stations.push({ kind: 'picquiz', label: '圖卡複習', groupIndex: gi });
   });
   if (lesson.story?.pages?.length) stations.push({ kind: 'story', label: '故事書' });
