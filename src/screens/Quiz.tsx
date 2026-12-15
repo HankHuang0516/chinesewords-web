@@ -8,6 +8,8 @@ import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { SPOKEN_PAUSE, say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
+import { MascotReaction } from '../components/MascotReaction';
+import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 
@@ -160,6 +162,7 @@ export function Quiz({
       setPhase('finished');
       setInProgress?.(false);
       setBurst(true);
+      playCelebrationSound();
       celebrate('finish');
       sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星！`);
       if (!finishedRef.current) {
@@ -182,7 +185,7 @@ export function Quiz({
 
       {phase === 'exhausted' ? (
         <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted">
-          <Art id="ui/home-skins/mascot-phone" className="clay-panel-mascot" decorative />
+          <div className="quiz-comfort-mascot"><MascotReaction reaction="comfort" /></div>
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
             <button ref={retryRef} type="button" className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</button>
@@ -214,13 +217,14 @@ export function Quiz({
               middle={
                 <div className="emoji-pic quiz-pic" data-testid="quiz-pic">
                   <Art missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
+                  {phase === "answer" && <div className="quiz-idle-mascot"><MascotReaction /></div>}
                 </div>
               }
             />
           </div>
           <div className="quiz-correct">
             {phase === 'correct' ? (
-              <p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
+              <div className="quiz-answer-celebration"><MascotReaction reaction="cheer" /><p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p></div>
             ) : (
               <p className="build-prompt">看圖，把對的字拖進空格</p>
             )}
@@ -235,10 +239,12 @@ export function Quiz({
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
           <p className="big-message">測驗做完了！</p>
-          <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
+          <div className="quiz-stars quiz-result-platform" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
             <ArtStars count={stars} empty={3 - stars} />
           </div>
           <Hearts left={hearts} />
+          <div className="quiz-result-mascot"><MascotReaction reaction="cheer" /></div>
+          <div className="quiz-result-controls">
           <button
             type="button"
             className="big-btn big-btn-primary next-btn"
@@ -247,6 +253,11 @@ export function Quiz({
           >
             回地圖 <Art id="ui/map" alt="地圖" decorative />
           </button>
+            <button className="big-btn big-btn-primary next-btn" type="button" onClick={retry}>
+              <Art id="ui/stage-skins/stroke-replay" decorative /> 再玩一次
+            </button>
+          </div>
+
         </section>
       )}
       {demo && phase === 'answer' && (

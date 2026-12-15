@@ -181,7 +181,7 @@ test('家長頁長按 2 秒進入、看得到錯題；設定關注音生效', as
   await expect(page.getByText('長按 2 秒')).toBeVisible();
   await expect(page.locator('[data-testid="parent-total-time"]')).toHaveCount(0);
   // 長按 2 秒進去
-  const btn = page.locator('[data-testid="btn-parent"]');
+  const btn = page.getByTestId('btn-parent-hold-modal');
   const box = await btn.boundingBox();
   if (!box) throw new Error('家長按鈕不見了');
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

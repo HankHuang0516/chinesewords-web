@@ -41,7 +41,7 @@ type Route =
   | { name: 'map'; lessonId: string }
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
   | { name: 'quiz'; lessonId: string; quizIndex: number }
-  | { name: 'story'; lessonId: string };
+  | { name: 'story'; lessonId: string; complete?: boolean };
 
 function parseHash(): Route {
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
@@ -59,7 +59,7 @@ function parseHash(): Route {
       const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
       return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
     }
-    if (parts[2] === 'story') return { name: 'story', lessonId: parts[1] };
+    if (parts[2] === 'story') return { name: 'story', lessonId: parts[1], complete: parts[3] === 'complete' };
     return { name: 'map', lessonId: parts[1] };
   }
   return { name: 'home' };
@@ -70,7 +70,7 @@ function routeHash(route: Route): string {
   if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
   if (route.name === 'map') return `#/lesson/${route.lessonId}`;
   if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
-  if (route.name === 'story') return `#/lesson/${route.lessonId}/story`;
+  if (route.name === 'story') return `#/lesson/${route.lessonId}/story${route.complete ? '/complete' : ''}`;
   return `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
 }
 
@@ -268,10 +268,19 @@ export default function App() {
         />
       );
     } else if (route.name === 'story') {
+      const readyLessons = index.grades.flatMap(grade => grade.terms.flatMap(term => term.lessons)).filter(entry => entry.ready);
+      const position = readyLessons.findIndex(entry => entry.id === lesson.id);
+      const nextLesson = position < 0 ? undefined : readyLessons[position + 1];
+      const completedView = route.complete && progress.storyRead[lesson.id];
       body = (
         <Storybook
+          key={lesson.id}
           lesson={lesson}
-          onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
+          completedView={Boolean(completedView)}
+          onShowCompletion={() => go({ name: 'story', lessonId: lesson.id, complete: true })}
+          onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }, {replace:true}) : undefined}
+          onHome={() => goBack({ name: 'home' })}
+          onBack={() => completedView ? goBack({ name: 'story', lessonId: lesson.id }) : goBack({ name: 'map', lessonId: lesson.id })}
           onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
         />
       );
@@ -324,7 +333,7 @@ export default function App() {
       : route.name === 'quiz' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
-            : route.name;
+            : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
 
   return (
     <SettingsContext.Provider value={settings}>

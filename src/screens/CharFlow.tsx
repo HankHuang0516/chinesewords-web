@@ -8,6 +8,7 @@ import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
+import { MascotReaction } from '../components/MascotReaction';
 import { celebrate, centerOf } from '../fx/celebrate';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
@@ -129,7 +130,8 @@ function CharStroke({
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </div>
-        <p className="stroke-hint" role="status">
+        <p className="stroke-hint flow-mascot-inline" role="status">
+          <MascotReaction reaction={phase === "done" ? "cheer" : flash ? "comfort" : "idle"} />
           {phase === 'animating' && <>看筆順 {!clay && <Art id="ui/eye" alt="眼睛" decorative />}</>}
           {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
@@ -312,8 +314,8 @@ export function CharFlow({
       {step === 'word' && word && (
         <section className="build-section">
           {clayPractice && <Art id="ui/stage-skins/word-art" decorative className="practice-lesson-art" />}
-          <p className="build-prompt">
-            把字卡拖進格子，拼出一個詞
+          <p className="build-prompt flow-mascot-inline">
+            <MascotReaction reaction={wordDone ? "cheer" : "idle"} /> 把字卡拖進格子，拼出一個詞
           </p>
           <TileBoard
             key={`w-${wordIdx}`}
@@ -351,7 +353,7 @@ export function CharFlow({
           )}
           {sentPhase === 'build' && (
             <>
-              <p className="build-prompt">把字卡拖回格子裡</p>
+              <p className="build-prompt flow-mascot-inline"><MascotReaction /> 把字卡拖回格子裡</p>
               <TileBoard
                 key={`s-${sentIdx}`}
                 slots={sentSlots}

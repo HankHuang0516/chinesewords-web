@@ -107,7 +107,7 @@ export type BgScreen =
   | 'home' | 'char-stroke' | 'char-word' | 'char-sentence'
   | 'load-loading' | 'load-error' | 'load-offline'
   | 'quiz-correct' | 'quiz-wrong' | 'quiz-result'
-  | 'quiz' | 'story' | 'parent' | 'settings' | 'about'
+  | 'quiz' | 'story' | 'complete' | 'parent' | 'settings' | 'about'
   | `map-${string}`;
 
 export function bgId(screen: BgScreen, variant: 'tablet' | 'phone'): string {

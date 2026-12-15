@@ -3,6 +3,7 @@ import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
+import { ParentHoldGate } from '../components/ParentHoldGate';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
 
@@ -32,7 +33,7 @@ export function Home({
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const totalStars = totalQuizStars(progress);
-  const [toast, setToast] = useState('');
+  const [parentGate, setParentGate] = useState(false);
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
@@ -82,9 +83,8 @@ export function Home({
     holdTimer.current = null;
     setHolding(false);
     if (!holdFired.current) {
-      setToast('家長頁要長按 2 秒喔');
+      setParentGate(true);
       say('長按兩秒');
-      setTimeout(() => setToast(''), 2200);
     }
   };
 
@@ -156,10 +156,13 @@ export function Home({
             className={`round-btn parent-hold-btn${holding ? ' holding' : ''}`}
             aria-label="家長頁（長按 2 秒）"
             data-testid="btn-parent"
-            onPointerDown={startHold}
-            onPointerUp={endHold}
+            onPointerDown={(event) => { if (event.isPrimary && event.button === 0) startHold(); }}
+            onPointerUp={(event) => { if (event.isPrimary && event.button === 0 && holdTimer.current) endHold(); }}
+            onPointerCancel={() => { if (holdTimer.current) clearTimeout(holdTimer.current); holdTimer.current = null; setHolding(false); }}
+            onClick={(event) => { if (event.detail === 0) setParentGate(true); }}
             onPointerLeave={() => {
               if (holdTimer.current) clearTimeout(holdTimer.current);
+              holdTimer.current = null;
               setHolding(false);
             }}
             onContextMenu={(e) => e.preventDefault()}
@@ -257,11 +260,7 @@ export function Home({
         setSupportOpen(false);
         say('謝謝您的支持');
       }} />}
-      {toast && (
-        <div className="toast" role="status">
-          {toast}
-        </div>
-      )}
+      {parentGate && <ParentHoldGate onOpen={() => { setParentGate(false); onOpenParent(); }} onClose={() => setParentGate(false)} />}
     </main>
   );
 }

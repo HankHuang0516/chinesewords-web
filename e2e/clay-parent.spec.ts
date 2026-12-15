@@ -11,10 +11,13 @@ test('家長頁仍須長按，課程紀錄可展開，取消不會清除', async
   await entry.click();
   await expect(page.getByText('長按 2 秒')).toBeVisible();
   await expect(page.getByTestId('parent-total-time')).toHaveCount(0);
-  const pos = (await entry.boundingBox())!;
+  const gate = page.getByTestId('parent-hold-panel');
+  await expect(gate).toBeVisible();
+  const pos = (await page.getByTestId('btn-parent-hold-modal').boundingBox())!;
   await page.mouse.move(pos.x + pos.width / 2, pos.y + pos.height / 2);
   await page.mouse.down();
   try {
+    await expect(gate.locator('.parent-hold-progress')).toBeVisible();
     await expect(page.getByTestId('parent-total-time')).toBeVisible();
   } finally {
     await page.mouse.up();

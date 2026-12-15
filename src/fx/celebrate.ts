@@ -42,7 +42,7 @@ function burst(now: number, cx: number, cy: number, count: number, power: number
       x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
       rot: rand(0, Math.PI * 2), vr: rand(-9, 9), size: firework ? rand(4, 7) : rand(8, 15),
       color: pick(COLORS), shape: firework ? 'spark' : pick(['paper', 'paper', 'dot', 'flower', 'star'] as const),
-      born: now, life: firework ? rand(0.9, 1.3) : rand(1.3, 1.9), gravity: firework ? 260 : 900, drag: firework ? 1.6 : 0.9,
+      born: now, life: firework ? rand(0.58, 0.86) : rand(0.65, 0.95), gravity: firework ? 260 : 900, drag: firework ? 1.6 : 0.9,
     });
   }
 }
@@ -52,7 +52,7 @@ function rain(now: number, w: number, count: number) {
     pieces.push({
       x: rand(0, w), y: rand(-80, -10), vx: rand(-40, 40), vy: rand(90, 220),
       rot: rand(0, Math.PI * 2), vr: rand(-4, 4), size: rand(10, 18), color: pick(COLORS),
-      shape: pick(['flower', 'flower', 'paper', 'star'] as const), born: now + rand(0, 0.9), life: rand(2.2, 3.2), gravity: 120, drag: 0.4,
+      shape: pick(['flower', 'flower', 'paper', 'star'] as const), born: now + rand(0, .19), life: rand(.63, .92), gravity: 120, drag: 0.4,
     });
   }
 }
@@ -111,12 +111,11 @@ function frame(c: HTMLCanvasElement, last: number) {
 
 /** 放一段慶祝效果。origin 是畫面座標（預設畫面中間偏上）。 */
 export function celebrate(kind: CelebrateKind = 'correct', origin?: { x: number; y: number }): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (typeof window === 'undefined' || typeof document === 'undefined' || reducedMotion()) return;
   const c = ensureCanvas();
   if (!c || !c.getContext) return;
   const w = window.innerWidth, h = window.innerHeight;
-  const calm = reducedMotion();
-  const scale = calm ? 0.3 : 1;
+  const scale = 1;
   const now = performance.now() / 1000;
   const ox = origin?.x ?? w / 2, oy = origin?.y ?? h * 0.42;
   const later = (ms: number, fn: () => void) => {
@@ -130,9 +129,9 @@ export function celebrate(kind: CelebrateKind = 'correct', origin?: { x: number;
     rain(now, w, Math.round(26 * scale));
   } else {
     rain(now, w, Math.round(60 * scale));
-    const shots = calm ? 1 : 5;
+    const shots = 3;
     for (let i = 0; i < shots; i++) {
-      later(i * 380, () => {
+      later(i * 100, () => {
         const t = performance.now() / 1000;
         burst(t, rand(w * 0.18, w * 0.82), rand(h * 0.16, h * 0.45), 34, Math.min(w, h) * 0.62, true);
         burst(t, w / 2, h * 0.55, Math.round(18 * scale), Math.min(w, h) * 1.1, false);

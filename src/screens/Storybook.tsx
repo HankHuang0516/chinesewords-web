@@ -3,6 +3,8 @@ import type { Lesson } from '../data/types';
 import { RubyLine } from '../components/Ruby';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
+import { MascotReaction } from '../components/MascotReaction';
+import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
 
@@ -13,18 +15,28 @@ export function Storybook({
   lesson,
   onBack,
   onRead,
+  completedView,
+  onShowCompletion,
+  onNextLesson,
+  onHome,
 }: {
   lesson: Lesson;
   onBack: () => void;
   onRead: () => void;
+  completedView: boolean;
+  onShowCompletion: () => void;
+  onNextLesson?: () => void;
+  onHome: () => void;
 }) {
   const pages = lesson.story.pages;
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const isLast = page === pages.length - 1;
   const clay = true;
+  const arrived = completedView && page === 0 && pages.length > 1;
 
   useEffect(() => {
+    if (completedView) return stopSaying;
     say(pages[page].text, isLast ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined);
     if (isLast) {
       setBurst(true);
@@ -33,13 +45,32 @@ export function Storybook({
     }
     return stopSaying;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page]);
+  }, [page, completedView]);
 
   const goPage = (n: number) => {
     stopSaying();
     setPage(Math.max(0, Math.min(pages.length - 1, n)));
   };
 
+  if (completedView) return (
+    <main className="screen course-finished" data-testid="course-finished">
+      <header className="topbar">
+        <button type="button" className="round-btn" aria-label="回故事書" onClick={() => {
+          if (arrived) setPage(pages.length - 1);
+          onBack();
+        }}><Art id="ui/stage-skins/back" decorative /></button>
+        <h1>這一課完成了！</h1>
+      </header>
+      <div className="course-award">
+        <Art id="ui/stage-skins/course-trophy" className="course-trophy" alt="金色星星獎盃" />
+        <MascotReaction reaction="cheer" />
+      </div>
+      <footer className="course-award-actions">
+        {onNextLesson && <button type="button" className="big-btn big-btn-primary" onClick={onNextLesson}>下一課</button>}
+        <button type="button" className="big-btn" onClick={onHome}>回首頁</button>
+      </footer>
+    </main>
+  );
   return (
     <main className={`screen flow-screen story-screen${clay ? ' clay-practice clay-story' : ''}`}>
       <header className="topbar">
@@ -57,6 +88,7 @@ export function Storybook({
           <Art key={page} missingText={clay ? "插圖準備中" : undefined} id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
         </div>
         <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} /></div>
+        <div className="flow-mascot-inline"><MascotReaction /></div>
         {isLast && (
           <p className="story-done" data-testid="story-done" role="status">
             <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
@@ -78,6 +110,8 @@ export function Storybook({
           {page + 1}／{pages.length}
         </span>
         {isLast ? (
+          <>
+          <button type="button" className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</button>
           <button
             type="button"
             className="big-btn big-btn-primary"
@@ -86,6 +120,7 @@ export function Storybook({
           >
             回地圖 <Art id="ui/map" alt="地圖" decorative />
           </button>
+          </>
         ) : (
           <button
             type="button"

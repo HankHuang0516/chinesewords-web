@@ -1,0 +1,49 @@
+import { useEffect, useRef, useState } from 'react';
+import { Art } from '../art/Art';
+import { ClayPanel } from './ClayPanel';
+import './parent-hold.css';
+
+export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: () => void}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>();
+  const [holding, setHolding] = useState(false);
+  const stop = () => { clearTimeout(timer.current); timer.current = undefined; setHolding(false); };
+  const begin = () => {
+    if (timer.current !== undefined) return;
+    setHolding(true);
+    timer.current = setTimeout(onOpen, 2000);
+  };
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    return () => { clearTimeout(timer.current); dialog?.close(); };
+  }, []);
+  return (
+    <dialog ref={ref} className="clay-support-dialog parent-hold-gate" aria-labelledby="parent-gate-title"
+      onCancel={event => { event.preventDefault(); onClose(); }}>
+      <ClayPanel titleId="parent-gate-title" testId="parent-hold-panel">
+        <h2 id="parent-gate-title">請爸爸媽媽長按 2 秒</h2>
+        <div className="parent-hold-family">
+          <Art id="ui/stage-skins/parent-character-left" decorative />
+          <Art id="ui/stage-skins/parent-character-right" decorative />
+        </div>
+        <button type="button" data-testid="btn-parent-hold-modal" className={`parent-hold-big${holding ? ' holding' : ''}`}
+          aria-label="長按 2 秒進家長頁"
+          onPointerDown={event => { if (event.isPrimary && event.button === 0) begin(); }}
+          onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop} onBlur={stop}
+          onKeyDown={event => {
+            if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); if (!event.repeat) begin(); }
+          }}
+          onKeyUp={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); stop(); } }}
+          onContextMenu={event => event.preventDefault()}>
+          <Art id="ui/stage-skins/parent-hold-disc" decorative />
+          <Art id="ui/family" className="parent-hold-icon" decorative />
+          {holding && <svg className="parent-hold-progress" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" pathLength="100" />
+          </svg>}
+        </button>
+        <div className="clay-panel-actions"><button type="button" className="big-btn" onClick={onClose}>返回</button></div>
+      </ClayPanel>
+    </dialog>
+  );
+}
