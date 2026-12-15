@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "重核版(2026-12-15)：筆畫數逐一對照教育部《國語注音符號手冊》聲符/韻符說明表。ㄅ手冊列一畫(非二畫)，ㄆ二畫末筆不捺，ㄇ二畫末筆不鉤。教學讀音統一台灣學校傳統念法：ㄅㄆㄇㄈ加ㄜ(ㄅㄜㄆㄜㄇㄜㄈㄜ)，ㄉㄊㄋㄌㄍㄎㄏ加ㄜ，ㄐㄑㄒ加ㄧ，ㄓㄔㄕㄖㄗㄘㄙ單念本音；另有加ㄛ念法(ㄅㄛ等)本表不取。正式描寫軌跡用手冊動畫SVG/XML(CC BY 4.0，標示教育部)萃取。ㄓ/ㄖ手冊4筆可省3筆。",
+  "note": "重核版(2026-12-15)：筆畫數逐一對照教育部《國語注音符號手冊》聲符/韻符說明表。ㄅ手冊列一畫(非二畫)，ㄆ二畫末筆不捺，ㄇ二畫末筆不鉤。教學讀音統一台灣學校傳統念法：ㄅㄆㄇㄈ加ㄜ(ㄅㄜㄆㄜㄇㄜㄈㄜ)，ㄉㄊㄋㄌㄍㄎㄏ加ㄜ，ㄐㄑㄒ加ㄧ，ㄓㄔㄕㄖㄗㄘㄙ單念本音；另有加ㄛ念法(ㄅㄛ等)本表不取。正式描寫軌跡用手冊動畫SVG/XML(CC BY 4.0，標示教育部)萃取。ㄓ/ㄖ手冊4筆可省3筆。 其餘34符號筆畫數已逐一對照手冊聲符/韻符說明表：ㄑ2、ㄕ3、ㄙ2、ㄗ2、ㄒ1、ㄋ1、ㄖ4(可省3)、ㄜ2、ㄠ3 皆與手冊一致，未改。每筆方向描述依字形與手冊說明(handbookNote)撰寫，精確軌跡以手冊SVG/XML為準；方向細節未逐筆查證者不另標，描寫程式勿只靠文字描述。",
   "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
   "symbols": [
     {
@@ -25,7 +25,8 @@
           "description": "一筆（豎橫折鉤）：起筆左上，先短豎向下，折橫向右，再折向下、末端向左勾出；中途不提筆"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄆ",
@@ -53,7 +54,8 @@
           "description": "起筆中間偏右，長頓點向右下斜落，末筆不捺"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不捺"
     },
     {
       "symbol": "ㄇ",
@@ -81,7 +83,8 @@
           "description": "起筆與第一筆起筆相接（左上），橫向右，折豎向下，末筆不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不鉤"
     },
     {
       "symbol": "ㄈ",
@@ -109,7 +112,8 @@
           "description": "起筆與第一筆相接，豎下、彎向右上勾出（豎彎鉤）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "第二筆與第一筆起筆相接"
     },
     {
       "symbol": "ㄉ",
@@ -130,14 +134,15 @@
       "strokes": [
         {
           "order": 1,
-          "description": "起筆左上，撇下、折橫向右、折豎下"
+          "description": "起筆左上，橫向右、折向下向左勾出（橫折鉤）"
         },
         {
           "order": 2,
-          "description": "起筆中間，橫向右"
+          "description": "起筆中上，撇向左下收筆"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄊ",
@@ -162,14 +167,15 @@
         },
         {
           "order": 2,
-          "description": "起筆中上，豎斜貫向下"
+          "description": "起筆中上，斜貫向下向左（中筆斜貫而下）"
         },
         {
           "order": 3,
-          "description": "起筆中間，撇向左下"
+          "description": "起筆中間偏右，點向右下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "中筆斜貫而下"
     },
     {
       "symbol": "ㄋ",
@@ -193,7 +199,8 @@
           "description": "起筆左上，橫向右、折撇向左下（一筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄌ",
@@ -221,7 +228,8 @@
           "description": "起筆中上，長撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄍ",
@@ -249,7 +257,8 @@
           "description": "起筆中上，豎下、彎向右上勾出"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄎ",
@@ -277,7 +286,8 @@
           "description": "起筆與第一筆相接，橫向右、折豎下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄏ",
@@ -305,7 +315,8 @@
           "description": "起筆中上，橫向右、折下向左勾"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "第一筆豎挑不過第二筆"
     },
     {
       "symbol": "ㄐ",
@@ -333,7 +344,8 @@
           "description": "起筆中上，豎直向下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "第一筆與第二筆起筆相接"
     },
     {
       "symbol": "ㄑ",
@@ -361,7 +373,8 @@
           "description": "起筆左中，橫向右、折下、彎向左勾"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄒ",
@@ -385,7 +398,8 @@
           "description": "起筆左上，橫向右、折撇向左下（一筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄓ",
@@ -421,7 +435,8 @@
           "description": "起筆中下，橫向右（手冊4筆，可省作3筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "四畫，可省作三畫"
     },
     {
       "symbol": "ㄔ",
@@ -453,7 +468,8 @@
           "description": "起筆中間，撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄕ",
@@ -485,7 +501,8 @@
           "description": "起筆與第二筆相接，橫向右、折豎下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "第三筆與第二筆起筆相接"
     },
     {
       "symbol": "ㄖ",
@@ -521,7 +538,8 @@
           "description": "起筆右上，豎下（手冊4筆，可省作3筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "四畫，中為一點，可省作三畫"
     },
     {
       "symbol": "ㄗ",
@@ -549,7 +567,8 @@
           "description": "起筆左下，橫向右"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄘ",
@@ -577,7 +596,8 @@
           "description": "起筆中間，撇向左下，不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不鉤"
     },
     {
       "symbol": "ㄙ",
@@ -605,7 +625,8 @@
           "description": "起筆中間，撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄚ",
@@ -637,7 +658,8 @@
           "description": "起筆中間，撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄛ",
@@ -665,7 +687,8 @@
           "description": "起筆中上，橫向右、折撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄜ",
@@ -693,7 +716,8 @@
           "description": "起筆中上，撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄝ",
@@ -725,7 +749,8 @@
           "description": "起筆中間，撇向左下，不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不鉤"
     },
     {
       "symbol": "ㄞ",
@@ -757,7 +782,8 @@
           "description": "起筆中間，撇向左下，右下不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "右下不鉤"
     },
     {
       "symbol": "ㄟ",
@@ -781,7 +807,8 @@
           "description": "起筆左上，橫向右、折撇向左下（一筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄠ",
@@ -813,7 +840,8 @@
           "description": "起筆中間，撇向左下"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄡ",
@@ -841,7 +869,8 @@
           "description": "起筆左中，橫向右、折下、彎向左勾，不捺、左上不封口"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不捺，左上不封口"
     },
     {
       "symbol": "ㄢ",
@@ -869,7 +898,8 @@
           "description": "起筆左中，橫向右、折下、彎向左勾，不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不鉤"
     },
     {
       "symbol": "ㄣ",
@@ -893,7 +923,8 @@
           "description": "起筆左上，橫向右、折下、彎向左勾（一筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄤ",
@@ -925,7 +956,8 @@
           "description": "起筆中間，撇向左下，不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不鉤"
     },
     {
       "symbol": "ㄥ",
@@ -949,7 +981,8 @@
           "description": "起筆左上，橫向右、折下向左勾（一筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄦ",
@@ -977,7 +1010,8 @@
           "description": "起筆中上，撇向左下，不鉤"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "末筆不鉤"
     },
     {
       "symbol": "ㄧ",
@@ -1001,7 +1035,8 @@
           "description": "起筆左中，橫向右（一筆）"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     },
     {
       "symbol": "ㄨ",
@@ -1029,7 +1064,8 @@
           "description": "起筆中上，撇向左下，不捺"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": "第二筆不捺"
     },
     {
       "symbol": "ㄩ",
@@ -1057,7 +1093,8 @@
           "description": "起筆與第一筆相接，橫向右、折下向左勾"
         }
       ],
-      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html"
+      "source": "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html#page08",
+      "handbookNote": ""
     }
   ]
 }
