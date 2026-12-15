@@ -1,6 +1,7 @@
 // Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
 import { SPEED_RATE, currentSettings } from '../settings/settings';
-import { createFeedbackRotation, type FeedbackKind } from './feedback-manifest';
+import type { FeedbackKind } from './feedback-manifest';
+import { createCompanionFeedbackRotation } from './companions';
 import { findRecording } from './voice-library';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
@@ -42,7 +43,7 @@ const CLIP = /\[\[([^\]]+)\]\]/;
 let audioElement: HTMLAudioElement | null = null;
 let playbackId = 0;
 const failedRecordings = new Set<string>();
-const nextFeedback = createFeedbackRotation();
+const nextCompanionFeedback = createCompanionFeedbackRotation();
 
 type Part = { kind: 'text' | 'clip' | 'pause'; value: string };
 const textPart = (value: string): Part => ({ kind: 'text', value });
@@ -89,17 +90,48 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
     }
     const fallback = () => { if (active()) utter(part.value, next); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
-    const result = override ? Promise.resolve({ url: override, key: override }) : findRecording(part.value);
-    void result.then(recording => {
+    const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
-      if (!recording || failedRecordings.has(recording.key)) { fallback(); return; }
+      if (!recording || failedRecordings.has(recording.key)) { onFail(); return; }
       playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
         failedRecordings.add(recording.key);
-        fallback();
+        onFail();
       });
-    }, fallback);
+    };
+    if (override) {
+      // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
+      playRecording({ url: override, key: override }, () => {
+        void findRecording(part.value).then(recording => playRecording(recording, fallback), fallback);
+      });
+    } else {
+      void findRecording(part.value).then(recording => playRecording(recording, fallback), fallback);
+    }
   };
   next();
+}
+
+const decodedRecordings = new Map<string, Promise<string>>();
+
+/** .mp3.b64 是單行 base64 文字檔（connector 推不了二進位）；解碼成 blob URL 播放並快取。 */
+function resolveRecordingUrl(url: string): Promise<string> {
+  if (!url.endsWith('.mp3.b64')) return Promise.resolve(url);
+  let promise = decodedRecordings.get(url);
+  if (!promise) {
+    promise = fetch(url)
+      .then(async res => {
+        if (!res.ok) throw new Error(`recording ${res.status}`);
+        const binary = atob((await res.text()).trim());
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+      })
+      .catch(error => {
+        decodedRecordings.delete(url);
+        throw error;
+      });
+    decodedRecordings.set(url, promise);
+  }
+  return promise;
 }
 
 function playFile(url: string, rate: number, active: () => boolean, next: () => void, fallback: () => void) {
@@ -113,16 +145,19 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
     audio.onerror = null;
     action?.();
   };
-  audio.onended = () => settle(next);
-  audio.onerror = () => settle(fallback);
-  audio.volume = 1;
-  audio.src = url;
-  audio.playbackRate = rate;
-  audio.preservesPitch = true;
-  void audio.play().catch((error: unknown) => {
-    // A gesture restriction is not a missing file. Replay remains available.
-    settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
-  });
+  void resolveRecordingUrl(url).then(resolved => {
+    if (!active() || finished) return;
+    audio.onended = () => settle(next);
+    audio.onerror = () => settle(fallback);
+    audio.volume = 1;
+    audio.src = resolved;
+    audio.playbackRate = rate;
+    audio.preservesPitch = true;
+    void audio.play().catch((error: unknown) => {
+      // A gesture restriction is not a missing file. Replay remains available.
+      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
+    });
+  }, () => settle(fallback));
 }
 
 export function stopSaying(): void {
@@ -138,14 +173,14 @@ export function stopSaying(): void {
   window.speechSynthesis?.cancel();
 }
 
-// Next wave can map exact feedback lines to fixed character recordings here.
-// Detail text remains in Vivian and is played as a separate, cancellable part.
-const feedbackCharacterVoices: Readonly<Record<string, string>> = {};
+// 回饋由陪伴角色用自己的固定聲音念（國小 4 位輪替）；
+// detail 句維持 Vivian，作為分開、可取消的第二段播放。
 export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
-  const { text } = nextFeedback(kind);
-  playParts(detail ? [textPart(text), textPart(detail)] : [textPart(text)],
-    undefined, line => feedbackCharacterVoices[line]);
+  const line = nextCompanionFeedback(kind);
+  const url = `${import.meta.env.BASE_URL}voice/${line.file}`;
+  playParts(detail ? [textPart(line.text), textPart(detail)] : [textPart(line.text)],
+    undefined, () => url);
 }
 
 let warmed = false;
