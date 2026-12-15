@@ -119,9 +119,6 @@ export default function App() {
   const lessonId = 'lessonId' in route ? route.lessonId : null;
   const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
   useEffect(() => {
-    if (routeLocked) go({ name: 'home' }, { replace: true });
-  }, [routeLocked]);
-  useEffect(() => {
     if (!routeLocked && lessonId && !lessons[lessonId]) {
       loadLesson(lessonId)
         .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
@@ -201,6 +198,8 @@ export default function App() {
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
+        forceSupportPanel={routeLocked}
+        onDismissLockedLink={() => go({ name: 'home' }, { replace: true })}
         onConfirmSupport={() => updateProgress((p) => confirmSupporter(p, true))}
       />
     );

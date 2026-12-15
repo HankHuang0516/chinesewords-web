@@ -17,6 +17,8 @@ export function Home({
   onOpenParent,
   onOpenAbout,
   onConfirmSupport,
+  forceSupportPanel = false,
+  onDismissLockedLink,
 }: {
   index: LessonIndex;
   progress: Progress;
@@ -25,6 +27,8 @@ export function Home({
   onOpenParent: () => void;
   onOpenAbout: () => void;
   onConfirmSupport: () => void;
+  forceSupportPanel?: boolean;
+  onDismissLockedLink?: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const totalStars = totalQuizStars(progress);
@@ -245,7 +249,10 @@ export function Home({
           關於
         </button>
       </footer>
-      {supportOpen && <SupportPanel onClose={() => setSupportOpen(false)} onConfirm={() => {
+      {(supportOpen || forceSupportPanel) && <SupportPanel onClose={() => {
+        setSupportOpen(false);
+        if (forceSupportPanel) onDismissLockedLink?.();
+      }} onConfirm={() => {
         onConfirmSupport();
         setSupportOpen(false);
         say('謝謝您的支持');

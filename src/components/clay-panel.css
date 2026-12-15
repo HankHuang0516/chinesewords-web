@@ -51,3 +51,18 @@
 }
 .home .home-quiz-stars img { width: 24px; height: 24px; object-fit: contain; }
 .home .lesson-support-locked .lesson-play { object-fit: contain; }
+
+.clay-support-dialog .clay-support-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 7px 12px;
+  color: #452914;
+  border-color: #fff2c8;
+  text-decoration: none;
+  font-size: clamp(16px, 4vw, 19px);
+}
+.clay-support-action .art-slot { display: inline-block; width: 32px; height: 32px; object-fit: contain; }
+.clay-support-dialog .clay-support-action.big-btn-primary { background: #ffe88f; }

@@ -48,6 +48,8 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await expect(external).toHaveAttribute('href', SUPPORT_URL);
   await expect(external).toHaveAttribute('rel', 'noopener noreferrer');
   await external.click();
+  await expect(panel.getByRole('status')).toHaveText('請爸爸媽媽長按兩秒');
+  await expect(external).toHaveCSS('text-decoration-line', 'none');
   await expect(page.locator('html')).not.toHaveAttribute('data-opened-count', /.+/);
 
   if (process.env.CLAY_SUPPORT_SHOTS && ['ipad', 'mobile'].includes(info.project.name)) {
@@ -65,8 +67,11 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await panel.getByRole('button', { name: '還沒，先返回' }).click();
   await expect(panel).toHaveCount(0);
   await expect(page).toHaveURL(/#\/$/);
-  // Direct hashes cannot bypass the lock and do not open the support panel.
+  // Direct hashes cannot bypass the lock and receive the same support panel.
   await page.goto('./?stars=40#/lesson/k1-00');
+  await expect(panel.getByTestId('support-copy')).toHaveText(SUPPORT_COPY);
+  await expect(page.getByTestId('station')).toHaveCount(0);
+  await panel.getByRole('button', {name:'返回'}).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(panel).toHaveCount(0);
 });
