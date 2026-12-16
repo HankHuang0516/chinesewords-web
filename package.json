@@ -21,10 +21,11 @@
     "dev": "vite",
     "e2e": "playwright test",
     "preview": "vite preview --port 4173",
-    "test": "node scripts/check-art.mjs --allow-missing && vitest run",
+    "test": "node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && vitest run",
     "check:art": "node scripts/check-art.mjs",
     "gen:art": "node scripts/gen-art-manifest.mjs",
-    "audit:overflow": "node scripts/run-overflow-audit.mjs"
+    "audit:overflow": "node scripts/run-overflow-audit.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "type": "module",
   "version": "0.1.0"
