@@ -17,13 +17,15 @@ test('首頁課卡保留每課的完整封面，窄版保留課號與生字預�
   }
 });
 
-test('地圖星星和佈景愛心分行、續玩標籤完整、站點不會搶走彼此的點擊', async ({ page }, info) => {
+test('地圖不顯示心、星星保留、續玩標籤完整、站點不會搶走彼此的點擊', async ({ page }, info) => {
   const sizes = info.project.name === 'mobile' ? [[360, 640], [390, 700], [412, 730], [390, 844]] : [[1024, 768]];
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await page.goto('./#/lesson/k1-01');
     const rewards = page.locator('.r3-map-rewards');
     await expect(rewards.locator('.r3-map-hearts img')).toHaveCount(4);
+    // 還沒開始玩之前地圖不顯示心（iPad 比照手機，不暗示已扣心）
+    await expect(rewards.locator('.r3-map-hearts')).toBeHidden();
     await expect(rewards.getByTestId('map-star-slots')).toBeVisible();
     const result = await page.locator('.clay-lesson-map').evaluate(main => {
       const get = (selector: string) => main.querySelector(selector)!.getBoundingClientRect();

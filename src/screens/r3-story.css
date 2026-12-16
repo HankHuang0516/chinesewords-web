@@ -167,3 +167,10 @@
 @media (max-width: 640px) and (min-height: 780px) {
   #root .clay-r3-story .story-pic { transform: translateY(-12px); }
 }
+
+/* Phone: keep the page-turn labels clear of the screen edge (>= 6px);
+   nudge each label toward the book instead of centring it on the button. */
+@media (max-width: 640px) {
+  #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + 10px)); }
+  #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - 10px)); }
+}

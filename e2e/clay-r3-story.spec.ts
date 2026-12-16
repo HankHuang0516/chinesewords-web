@@ -24,6 +24,14 @@ for (const [width, height] of [[360, 640], [360, 780], [412, 730], [390, 844], [
         && right.left > page.x + page.width * 2 / 3;
     });
     expect(aligns).toBe(true);
+    // 翻頁標籤與畫面邊緣至少 6px（手機上一頁標籤曾被左緣切掉）
+    const labelEdges = await story.evaluate(book => {
+      const prev = book.querySelector('.r3-story-prev .r4-story-turn-label')!.getBoundingClientRect();
+      const next = book.querySelector('.r3-story-next .r4-story-turn-label')!.getBoundingClientRect();
+      return { prevLeft: prev.left, nextRightGap: innerWidth - next.right };
+    });
+    expect(labelEdges.prevLeft).toBeGreaterThanOrEqual(6);
+    expect(labelEdges.nextRightGap).toBeGreaterThanOrEqual(6);
     const headingSize = await page.getByRole('heading', { name: /《/ }).boundingBox();
     expect(headingSize?.width).toBeLessThan(2);
     await next.click();
