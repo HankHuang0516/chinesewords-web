@@ -17,6 +17,8 @@ export interface Progress {
   storyRead: Record<string, boolean>;
   totalSeconds: number;
   supporterConfirmed?: boolean;
+  // 休息提醒上次提醒日期 YYYY-MM-DD（同日只提醒一次；舊存檔沒有此欄位）
+  restRemindedOn?: string;
 }
 
 const KEY = 'bpmf-progress';
@@ -37,6 +39,7 @@ export function migrate(raw: unknown): Progress {
       storyRead: r.storyRead ?? {},
       totalSeconds: r.totalSeconds ?? 0,
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
+      ...(typeof r.restRemindedOn === 'string' ? { restRemindedOn: r.restRemindedOn } : {}),
     };
   }
   // 未來版本在這裡升級；不認得的就從頭開始，不讓小朋友卡住

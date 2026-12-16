@@ -4,6 +4,8 @@ import './clay-stages.css';
 import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
+import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
+import { storyStageFor } from '../companions/story';
 
 type Station =
   | { kind: 'char'; char: string }
@@ -111,6 +113,9 @@ export function LessonMap({
     || lesson.quizzes.some((_, i) => quizUnlocked(lesson, progress, i) && !quizStarsOf(progress, lesson.id, i))
     || storyUnlocked(lesson, progress);
   const earned = lesson.quizzes.reduce((sum, _, i) => sum + quizStarsOf(progress, lesson.id, i), 0);
+  const stage = storyStageFor(lesson.lesson - 1);
+  const lessonLearned = lesson.chars.every((c) => isLearned(progress, lesson.id, c.char));
+  const promptLine = useCompanionLine(lessonLearned ? 'story' : 'prompt');
   const offsets = [0, 90, 130, 90, 0, -90, -130, -90];
   // 彎彎的小路：SVG 虛線經過每一站中心（站高 96、間距 20、上 padding 18）
   const rowH = 116;
@@ -138,6 +143,11 @@ export function LessonMap({
           <ArtStars count={Math.min(earned, 5)} empty={Math.max(0, 5-earned)} />
         </div> : <span className="topbar-spacer" />}
       </header>
+      <section className="story-progress" data-testid="map-story" aria-label="這一組的故事">
+        <p>{stage.segment}</p>
+        <p>學會這一組，圓圓多一個本領：{stage.ability}</p>
+      </section>
+      <CompanionBubble line={promptLine} testId="map-prompt" />
       {clay && <>
         <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />
         <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />

@@ -29,7 +29,16 @@ import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
-import { unlockSpeech } from './speech/say';
+import { unlockSpeech, sayCompanionLine } from './speech/say';
+import {
+  createPlayClock,
+  tickPlayClock,
+  shouldRemindRest,
+  localDateKey,
+  type PlayClock,
+} from './companions/rest';
+import { nextCompanionLine } from './components/CompanionBubble';
+import type { CompanionLine } from './companions/lines';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
 type Route =
@@ -161,6 +170,42 @@ export default function App() {
     }, 10_000);
     return () => clearInterval(t);
   }, [updateProgress]);
+
+  // 休息提醒：實際遊玩 12 分鐘（前景＋有互動）後，圓圓溫和說今天到這裡。
+  // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
+  const playClockRef = useRef<PlayClock>(createPlayClock(Date.now()));
+  const [restLine, setRestLine] = useState<CompanionLine | null>(null);
+  const restPendingRef = useRef(false);
+  useEffect(() => {
+    const interact = () => {
+      playClockRef.current = tickPlayClock(
+        playClockRef.current, Date.now(), document.visibilityState === 'visible', true,
+      );
+    };
+    window.addEventListener('pointerdown', interact, true);
+    window.addEventListener('keydown', interact, true);
+    const t = setInterval(() => {
+      playClockRef.current = tickPlayClock(
+        playClockRef.current, Date.now(), document.visibilityState === 'visible',
+      );
+      const today = localDateKey(new Date());
+      if (shouldRemindRest(playClockRef.current, progressRef.current.restRemindedOn, today)) {
+        restPendingRef.current = true;
+      }
+      if (restPendingRef.current && (route.name === 'home' || route.name === 'map')) {
+        restPendingRef.current = false;
+        const line = nextCompanionLine('ending');
+        setRestLine(line);
+        updateProgress((p) => ({ ...p, restRemindedOn: today }));
+        sayCompanionLine(line);
+      }
+    }, 5000);
+    return () => {
+      window.removeEventListener('pointerdown', interact, true);
+      window.removeEventListener('keydown', interact, true);
+      clearInterval(t);
+    };
+  }, [route.name, updateProgress]);
 
   const updateSettings = useCallback((s: SettingsType) => {
     setSettings(s);
@@ -358,6 +403,20 @@ export default function App() {
     <SettingsContext.Provider value={settings}>
       {bgScreen && <ScreenBg screen={bgScreen} />}
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
+      {restLine && (
+        <div className="rest-banner" data-testid="rest-banner" role="status">
+          <p>{restLine.text}</p>
+          <p>眼睛休息一下，去跟爸爸媽媽說學會的。</p>
+          <button
+            type="button"
+            className="big-btn big-btn-primary"
+            data-testid="rest-dismiss"
+            onClick={() => setRestLine(null)}
+          >
+            好，休息一下
+          </button>
+        </div>
+      )}
     </SettingsContext.Provider>
   );
 }

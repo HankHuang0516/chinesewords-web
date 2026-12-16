@@ -3,6 +3,7 @@
 // 注音符號本身維持教育部錄音（[[audio/bpmf/...]]），查不到錄音才退回瀏覽器朗讀。
 import { SPEED_RATE, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
+import { createLineRotation, type CompanionLine, type CompanionLineCategory } from '../companions/lines';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -182,20 +183,47 @@ export function stopSaying(): void {
   window.speechSynthesis?.cancel();
 }
 
-// 回饋由陪伴角色圓圓用自己的固定聲音念（答錯 03、答對 02、完成 05）；
-// detail 句維持 Vivian 錄音，作為第二段播放。
-const YUANYUAN_FEEDBACK: Record<FeedbackKind, { file: string; text: string }> = {
-  wrong: { file: '03', text: '我也常常選錯。' },
-  correct: { file: '02', text: '沒關係，慢慢來。' },
-  complete: { file: '05', text: '我多一個本領了！' },
-};
+// 回饋由陪伴角色圓圓用自己的固定聲音念，照 lines.md 分類輪替不連續重複：
+// 第一次錯 wrong1、連續第二次錯 wrong2（幫孩子說出情緒）、答對 correct、
+// 完成 correct、 心用完 rest。detail 句維持 Vivian 錄音，作為第二段播放。
+const feedbackRotation = createLineRotation(new Date().getDate());
+let consecutiveWrong = 0;
 
 export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
-  const line = YUANYUAN_FEEDBACK[kind];
-  const url = `${import.meta.env.BASE_URL}voice/companions/yuanyuan/${line.file}.mp3.b64`;
-  playParts(detail ? [{ kind: 'text', value: line.text }, { kind: 'text', value: detail }]
-    : [{ kind: 'text', value: line.text }], () => url);
+  let category: CompanionLineCategory;
+  if (kind === 'wrong') {
+    consecutiveWrong += 1;
+    category = consecutiveWrong >= 2 ? 'wrong2' : 'wrong1';
+  } else {
+    consecutiveWrong = 0;
+    category = 'correct';
+  }
+  sayCompanionLine(feedbackRotation(category), detail);
+}
+
+/** 心用完或休息：圓圓 rest 分類台詞。 */
+export function sayRestLine(detail?: string): void {
+  if (!currentSettings().voice) return;
+  consecutiveWrong = 0;
+  sayCompanionLine(feedbackRotation('rest'), detail);
+}
+
+// 圓圓台詞（9 分類 40 句）：固定聲音 .mp3.b64，帶 ?v= 版本參數也要解碼播放
+// （resolveRecordingUrl 先切掉 ? 再判 .mp3.b64）。錄音失敗才退回瀏覽器朗讀。
+export function companionLineUrl(line: CompanionLine): string {
+  return `${import.meta.env.BASE_URL}voice/companions/yuanyuan/${line.file}?v=101`;
+}
+
+export function sayCompanionLine(line: CompanionLine, detail?: string): void {
+  if (!currentSettings().voice) return;
+  const url = companionLineUrl(line);
+  playParts(
+    detail
+      ? [{ kind: 'text', value: line.text }, { kind: 'text', value: detail }]
+      : [{ kind: 'text', value: line.text }],
+    () => url,
+  );
 }
 
 let warmed = false;

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { Art, lessonArtId } from '../art/Art';
 import { say, sayFeedback, stopSaying } from '../speech/say';
+import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { seededShuffle } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { celebrate } from '../fx/celebrate';
@@ -35,6 +36,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   );
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
+  const hintLine = useCompanionLine('hint');
   const [solved, setSolved] = useState(false);
   const [mistakes, setMistakes] = useState<{ itemIndex: number; chose: string }[]>([]);
   const [burst, setBurst] = useState(false);
@@ -105,6 +107,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
         </button>
       </p>
 
+      <CompanionBubble line={hintLine} testId="picquiz-hint" />
       {q.kind === 'pic-to-sym' ? (
         <div className="picquiz-target" data-testid="picquiz-target">
           <Art id={lessonArtId(lesson.id, word)} alt={word} />
