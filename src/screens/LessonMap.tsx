@@ -5,6 +5,7 @@ import type { Lesson } from '../data/types';
 import { isLearned, lessonQuizStarTotal, quizStarsOf, type Progress } from '../progress/progress';
 import { say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
+import { CompanionStage } from '../components/CompanionStage';
 
 type Station =
   | { kind: 'char'; char: string }
@@ -196,6 +197,7 @@ export function LessonMap({
           <span>繼續學習</span>
         </button>}
       </>}
+      <div className="map-companions"><CompanionStage roles={['aju']} category="prompt" testId="map-companions" /></div>
       <p className="sr-only" role="status">{lockedNotice}</p>
       {dense && <div className="map-scroll-row">
         <button className="chip-btn map-scroll-cue" type="button" onClick={() => {
