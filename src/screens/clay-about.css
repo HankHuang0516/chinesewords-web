@@ -98,3 +98,21 @@
 @media (max-width: 640px) {
   .clay-about .about-list { width: min(94%, 440px); padding: 10px; }
 }
+
+/* about */
+.clay-about{position:relative}
+.clay-about .r1-about-emblem{position:absolute;left:41%;top:21%;width:17%;z-index:2;pointer-events:none}
+.clay-about .r1-about-emblem img,.clay-about .r1-about-rainbow{width:100%;height:auto;display:block}
+.clay-about .r1-about-girl{position:absolute;right:1%;top:36%;width:27%;z-index:1;pointer-events:none}
+.clay-about .r1-about-kids{position:absolute;left:5%;bottom:0;width:42%;z-index:1;pointer-events:none}
+.clay-about .about-list{margin-top:112px;position:relative;z-index:0;transform:translateY(96px)}
+.clay-about .r1-about-tools{display:flex;gap:6px;margin-right:2%}
+.clay-about .r1-about-tools .round-btn{width:clamp(72px,11vw,118px);height:clamp(72px,11vw,118px)}
+@media (max-width:640px){
+ .clay-about .r1-about-emblem{left:34%;top:253px;width:36%}
+ .clay-about .about-list{margin-top:162px;transform:translateY(152px)}
+ .clay-about .r1-about-mobile-cast{margin-top:70px}
+ .clay-about .r1-about-tools{margin-right:0}
+ .clay-about .r1-about-tools .round-btn{width:72px;height:72px}
+ .clay-about .topbar>.round-btn{width:80px;height:80px}
+}

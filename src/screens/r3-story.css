@@ -174,3 +174,13 @@
   #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + 10px)); }
   #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - 10px)); }
 }
+
+/* story */
+#root .clay-r3-story .story-words{align-self:start;padding-top:18px}
+#root .clay-r3-story .story-page-no{left:44.5%}
+@media (max-width:640px){
+ #root .clay-r3-story .topbar{padding-right:20px}
+ #root .clay-r3-story .story-page-no{bottom:22px}
+ #root .clay-r3-story .story-page-no{left:43%}
+ #root .clay-r3-story .r3-story-sleeping{bottom:24%}
+}

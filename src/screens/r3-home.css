@@ -72,3 +72,18 @@
   }
   #root .home.screen .lesson-play { width: 29px; }
 }
+
+/* #69 D pages: align element anchors to target (home/story/about/complete) */
+@media (min-width:761px){
+ .home.screen .lesson-emoji{aspect-ratio:2.35}
+ .home.screen .lesson-card{padding:6px}
+}
+@media (max-width:640px){
+ #root .home.screen .lesson-emoji{aspect-ratio:2.9}
+ #root .home.screen .lesson-info{padding:4px 6px}
+ #root .home.screen .lesson-title{font-size:16px;line-height:1.15}
+ #root .home.screen .lesson-chars{font-size:13px;line-height:1.2;padding-block-start:1px}
+ #root .home.screen .lesson-card-bottom{min-height:22px}
+ #root .home.screen .lesson-play{width:24px}
+ #root .home.screen .lesson-stars{font-size:13px}
+}
