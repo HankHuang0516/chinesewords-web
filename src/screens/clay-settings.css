@@ -160,3 +160,21 @@
 @media (min-width: 761px) { .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
 @media (max-width: 740px) { .clay-settings.clay-settings .setting-row { min-height: 60px; } .clay-settings.clay-settings .setting-label img { width: 40px; height: 40px; } }
 @media (min-width: 761px) { .clay-settings.clay-settings .toggle-btn { min-width: 190px; } .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
+@media (max-width: 740px) { .clay-settings.clay-settings .setting-row { min-height: 60px; } .clay-settings.clay-settings .setting-label img { width: 40px; height: 40px; } }
+@media (min-width: 761px) { .clay-settings.clay-settings .toggle-btn { min-width: 190px; } .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .r4-settings-voice .toggle-btn { transform: translateX(105px); z-index: 2; }
+  .clay-settings.clay-settings .r4-settings-volume { padding-left: 86px; }
+  .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 52px; }
+}
+@media (max-width: 740px) {
+  .clay-settings.clay-settings .settings-list { padding-top: 34px; padding-bottom: 40px; gap: 3px; }
+  .clay-settings.clay-settings .setting-row { min-height: 56px; }
+  .clay-settings.clay-settings .map-title { margin-top: clamp(52px, calc((100dvh - 640px) * .5 + 52px), 150px); }
+}
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .setting-label img { width: 64px; height: 64px; }
+  .clay-settings.clay-settings .r2-speed-row .option-btn { min-height: 56px; }
+  .clay-settings.clay-settings .toggle-btn { min-height: 56px; }
+  .clay-settings.clay-settings .settings-list { padding-top: 62px; }
+}
