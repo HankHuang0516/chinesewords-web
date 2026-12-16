@@ -9,6 +9,7 @@ import { GRADE_NAMES } from './ClayEntry';
 import { ParentHoldGate } from '../components/ParentHoldGate';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
+import { townState } from '../story/town';
 import { storageKey } from '../support/qa-mode';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
@@ -193,6 +194,10 @@ export function Home({
         </div>
       )}
 
+      {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons))); return (
+        <p className="home-town" data-testid="home-town" role="note" style={{ background: "rgba(255,248,230,.92)", borderRadius: 999, padding: "6px 14px", margin: "4px auto", width: "fit-content", maxWidth: "92%", fontWeight: 700 }}>
+          小鎮招牌亮了 {town.litCount}/{town.totalSigns} 塊。{town.storyLine}
+        </p> ); })()}
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
       <div className="grade-row" role="group" aria-label="選年級">
