@@ -1,0 +1,244 @@
+/* Sentence stage layout matched to docs/target/sentence (art/v1).
+   Positions use vw/dvh so elements land on the target coordinates at
+   1024x768 and 390x844. Later-added controls (title text, 點我聽 chip,
+   progress dots, hint pill) stay, styled like the target rows. */
+#root .flow-sentence.clay-sentence.flow-screen.flow-screen {
+  position: relative;
+  min-height: 100dvh;
+  max-width: none;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+#root .flow-sentence.clay-sentence.flow-screen > .topbar {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  align-items: flex-start;
+}
+#root .flow-sentence.clay-sentence.flow-screen > .topbar .round-btn {
+  width: 12.3vw;
+  height: 15.6dvh;
+  min-width: 56px;
+  min-height: 56px;
+  margin: 0.6dvh 0 0 1.25vw;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  flex: 0 0 auto;
+}
+#root .flow-sentence.clay-sentence.flow-screen > .topbar .round-btn .art-slot {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title {
+  position: absolute;
+  left: 26.7vw;
+  top: 0.8dvh;
+  width: 45.8vw;
+  min-height: 16.4dvh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-dots {
+  position: absolute;
+  top: 16.8dvh;
+  right: 2vw;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio {
+  position: absolute;
+  top: 1.4dvh;
+  right: 0.9vw;
+  z-index: 3;
+  margin: 0;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
+  width: 14.8vw;
+  height: 14.4dvh;
+  min-width: 96px;
+  min-height: 56px;
+  border-radius: 999px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 800;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn .art-slot {
+  width: 34%;
+  height: auto;
+}
+#root .flow-sentence.clay-sentence.flow-screen .build-section {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+  width: 53.8vw;
+  height: 33.3dvh;
+  max-height: none;
+  object-fit: contain;
+  margin: 0 auto;
+}
+#root .flow-sentence.clay-sentence.flow-screen .build-prompt {
+  position: absolute;
+  top: 26.5dvh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  padding: 4px 14px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+#root .flow-sentence.clay-sentence.flow-screen .tile-board {
+  width: 100%;
+  gap: 0;
+  margin-top: -2.2dvh;
+}
+#root .flow-sentence.clay-sentence.flow-screen .slots {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+#root .flow-sentence.clay-sentence.flow-screen .slot {
+  flex: 0 0 auto;
+  width: 15.5vw !important;
+  height: 17.5dvh !important;
+  min-width: 72px;
+  min-height: 72px;
+  padding: 6px;
+}
+#root .flow-sentence.clay-sentence.flow-screen .tray {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.6vw;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  min-height: 0;
+}
+#root .flow-sentence.clay-sentence.flow-screen .tile {
+  flex: 0 0 auto;
+  width: 14.2vw !important;
+  height: 20.8dvh !important;
+  min-width: 72px;
+  min-height: 72px;
+  padding: 6px;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-footer {
+  position: static;
+  padding: 0;
+  margin: 0;
+}
+#root .flow-sentence.clay-sentence.flow-screen .r1-learning-mascot {
+  position: absolute;
+  left: 0.8vw;
+  bottom: 9dvh;
+  width: 19.8vw;
+  height: 28dvh;
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-footer .next-btn {
+  position: absolute;
+  right: 1vw;
+  bottom: 4.5dvh;
+  --r1-next-size: 13.8vw;
+  min-width: 56px;
+  min-height: 56px;
+}
+#root .flow-sentence.clay-sentence.flow-screen .sentence-show,
+#root .flow-sentence.clay-sentence.flow-screen .sentence-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2dvh;
+  padding-top: 1dvh;
+}
+
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen > .topbar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen > .topbar .round-btn {
+    width: 24.1vw;
+    height: 10dvh;
+    margin: 1.7dvh 0 0 3.1vw;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title {
+    position: static;
+    order: 3;
+    width: 88.2vw;
+    min-height: 11.1dvh;
+    margin: 0.6dvh auto 0;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .flow-dots {
+    top: 23.5dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio {
+    top: 1.4dvh;
+    right: 2.1vw;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
+    width: 28.2vw;
+    height: 10.2dvh;
+    min-width: 96px;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+    width: 96vw;
+    height: 20dvh;
+    margin-bottom: -6.5dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .build-prompt {
+    top: 19.6dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board {
+    margin-top: 0.4dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .slot {
+    width: 24vw !important;
+    height: 11.9dvh !important;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile {
+    width: 24.4vw !important;
+    height: 12.1dvh !important;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .r1-learning-mascot {
+    left: 2.6vw;
+    bottom: 7.5dvh;
+    width: 40vw;
+    height: 18dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .flow-footer .next-btn {
+    right: 1vw;
+    bottom: 1.2dvh;
+    --r1-next-size: 28.7vw;
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art { height: 18dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .build-prompt { top: 18.4dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .r1-learning-mascot { height: 13dvh; bottom: 9dvh; }
+}
+/* Target shows the next arrow before completion; keep it visible but dimmed. */
+#root .flow-sentence.clay-sentence.flow-screen .r4-next-reveal:disabled {
+  visibility: visible;
+  opacity: .85;
+  filter: saturate(.82) brightness(.9);
+}
