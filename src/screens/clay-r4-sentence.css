@@ -242,3 +242,35 @@
   opacity: .85;
   filter: saturate(.82) brightness(.9);
 }
+
+/* Round 2: sentence-art stage skin (boy/girl) aligned to target coordinates. */
+#root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+    width: 79vw;
+    height: 22.1dvh;
+    align-self: flex-start;
+    margin: 0 0 -6.5dvh 0.7vw;
+    object-fit: contain;
+    transform: translateY(-13dvh);
+  }
+  /* Rotated tray cards overflowed the phone edges; shrink slightly. */
+  #root .flow-sentence.clay-sentence.flow-screen .tile {
+    width: 22.6vw !important;
+    height: 11.4dvh !important;
+  }
+}
+@media (max-width: 760px) {
+  /* Taller stage-skin art pushed slots down; pull the board back up. */
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+    margin-bottom: -8.6dvh;
+  }
+}
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+    margin-bottom: -9.8dvh;
+  }
+}
