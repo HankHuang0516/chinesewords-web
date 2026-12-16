@@ -115,7 +115,9 @@ export function About({ onBack }: { onBack: () => void }) {
           <p ref={help} tabIndex={-1}><strong>國小認字寫字</strong>：聽讀、寫字、拼詞，一步一步學。教材另作例句、測驗與故事。</p>
           <p>進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
         </div>
-
+      </section>
+      <Art id="ui/stage-skins/settings-girl" className="r1-about-listener" decorative />
+      <div className="about-links">
         <div className="r1-about-mobile-cast" aria-hidden="true">
           <Art id="ui/stage-skins/map-kids" decorative />
           <Art id="ui/stage-skins/settings-girl" decorative />
@@ -142,7 +144,8 @@ export function About({ onBack }: { onBack: () => void }) {
             <span className="about-link-note">{l.note}</span>
           </button>
         ))}
-      </section>
+      </div>
+      <button type="button" className="r1-about-confirm" onClick={onBack}>確認</button>
       {toast && (
         <div className="toast" role="status">
           {toast}
