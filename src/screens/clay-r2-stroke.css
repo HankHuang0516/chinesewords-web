@@ -411,7 +411,7 @@
 /* Round 2: iPad next button label was cut at the bottom edge. */
 @media (min-width: 761px) {
   #root .flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn {
-    transform: translateY(-2.4dvh);
+    transform: translateY(-3dvh);
   }
 }
 
