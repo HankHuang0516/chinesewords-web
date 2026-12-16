@@ -214,6 +214,14 @@ export function sayFeedback(kind: FeedbackKind, detail?: string): void {
     undefined, () => url);
 }
 
+// 白紙默寫語音提示（看板 #113）：同人隨機版前綴音檔 + 該字既有讀音。
+// 尊重靜音/音量設定（playParts 內檢查）；自動播放被擋時靜默停下，
+// 畫面重聽按鈕可再點，不卡流程。
+export function sayDictationPrompt(variantFile: string, charSay: string): void {
+  if (!currentSettings().voice) return;
+  playParts([{ kind: 'clip', value: variantFile }, textPart(charSay)]);
+}
+
 let warmed = false;
 const SILENT_AUDIO = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 
