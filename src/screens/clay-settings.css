@@ -186,9 +186,9 @@
   .clay-settings.clay-settings .settings-list { padding-top: 62px; }
 }
 @media (min-width: 761px) {
-  .clay-settings.clay-settings .r4-settings-voice .toggle-btn { transform: translateX(48px); }
-  .clay-settings.clay-settings .r4-settings-volume { padding-left: 150px; }
-  .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 46px; }
+  .clay-settings.clay-settings .r4-settings-voice .toggle-btn { transform: none; }
+  .clay-settings.clay-settings .r4-settings-volume { padding-left: 18px; }
+  .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 52px; }
 }
 @media (max-width: 740px) {
   .clay-settings.clay-settings .settings-list { padding-top: 24px; padding-bottom: 32px; gap: 0; }
