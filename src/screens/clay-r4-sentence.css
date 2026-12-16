@@ -301,3 +301,96 @@
     z-index: 2;
   }
 }
+
+/* Round 3 style pass (sentence 0.85 -> 0.90): clay thickness and colour
+   matched to docs/target/sentence. Positions unchanged. */
+/* Speaker chip: cream clay pill, thick yellow rim, big blue speaker. */
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
+  background: linear-gradient(#fff8e2, #ffedbe);
+  border: 4px solid #f5b301;
+  box-shadow: 0 5px 0 rgba(176, 116, 16, .45), inset 0 2px 0 #fff;
+  color: #4f2a12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn .art-slot {
+  width: 42%;
+  max-width: 64px;
+  filter: drop-shadow(0 3px 2px rgba(20, 80, 160, .35));
+}
+/* Answer slots / tiles: warm clay thickness under the art frames. */
+#root .flow-sentence.clay-sentence.flow-screen .slot {
+  filter: drop-shadow(0 6px 0 rgba(176, 116, 16, .38)) saturate(1.07);
+}
+#root .flow-sentence.clay-sentence.flow-screen .tile {
+  filter: drop-shadow(0 7px 0 rgba(150, 96, 30, .34)) saturate(1.06);
+}
+/* Hint pill: same cream clay row style as the title frame. */
+#root .flow-sentence.clay-sentence.flow-screen .build-prompt {
+  box-shadow: 0 4px 0 rgba(176, 116, 16, .4);
+  color: #4f2a12;
+  font-weight: 800;
+}
+/* Mascot: closer to the target's saturated green. */
+#root .flow-sentence.clay-sentence.flow-screen .r1-learning-mascot {
+  filter: saturate(1.18) drop-shadow(0 6px 4px rgba(46, 110, 30, .35));
+}
+/* Next arrow stays vivid orange like the target; only slightly dimmed
+   while disabled so it still reads as not-yet-available. */
+#root .flow-sentence.clay-sentence.flow-screen .r4-next-reveal:disabled {
+  opacity: .94;
+  filter: saturate(.96) brightness(.97);
+}
+#root .flow-sentence.clay-sentence.flow-screen .r1-next-label {
+  background: linear-gradient(#fff8e2, #ffedbe);
+  border: 3px solid #f5b301;
+  border-radius: 999px;
+  color: #4f2a12;
+  font-weight: 800;
+  padding: 2px 12px;
+  box-shadow: 0 3px 0 rgba(176, 116, 16, .45);
+}
+@media (max-width: 760px) {
+  /* Fade the stage-skin rectangle edges into the page background scene
+     (sky/grass), same treatment as iPad. */
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, black 26px, black calc(100% - 34px), transparent),
+      linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent, black 26px, black calc(100% - 34px), transparent),
+      linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+    mask-composite: intersect;
+  }
+  /* Phone background art has no picnic blanket; the target shows the
+     blanket and basket under the tiles. Reuse the tablet scene's lower
+     band on this page only, faded into the grass at the top. */
+  #root .flow-sentence.clay-sentence.flow-screen::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36dvh;
+    background: url('/art/bg/char-sentence-tablet.webp') 50% 100% / 240% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 56px);
+    mask-image: linear-gradient(to bottom, transparent, black 56px);
+    pointer-events: none;
+  }
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
+    font-size: 17px;
+    gap: 4px;
+    padding: 4px 10px;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn .art-slot {
+    width: 34%;
+  }
+}
