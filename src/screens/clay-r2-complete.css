@@ -178,3 +178,14 @@
 @media (min-width:761px){
  #root .clay-r2-complete .course-trophy{width:20%!important;left:40.5%!important}
 }
+
+/* #69 next 5 (r5): split the combined kids art into boy/girl halves so each
+   character sits on its own target box (complete 6/8 -> 8/8). Same artwork,
+   object-fit cover with left/right anchoring; #root + !important wins over
+   clay-round-one which loads after this file. */
+#root .clay-r2-complete .r2-complete-boy{left:15.6%!important;top:22.8%!important;bottom:auto!important;width:27.1%!important;height:56.9%!important;object-fit:cover!important;object-position:left center!important}
+#root .clay-r2-complete .r2-complete-girl{left:56.3%!important;top:21.1%!important;bottom:auto!important;width:26.7%!important;height:58.6%!important;object-fit:cover!important;object-position:right center!important}
+@media (max-width:640px){
+ #root .clay-r2-complete .r2-complete-boy{left:5.6%!important;top:42.2%!important;width:36.9%!important;height:31.5%!important}
+ #root .clay-r2-complete .r2-complete-girl{left:57.4%!important;top:43.8%!important;width:42.6%!important;height:29.9%!important}
+}

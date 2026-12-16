@@ -65,7 +65,8 @@ export function Storybook({
         <h1><Art id="ui/stage-skins/complete-title" decorative /><span>這一課完成了！</span></h1>
       </header>
       <div className="course-award">
-        <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids" decorative />
+        <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids r2-complete-boy" decorative />
+        <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids r2-complete-girl" decorative />
         <Art id="ui/stage-skins/course-trophy" className="course-trophy" alt="金色星星獎盃" />
         <MascotReaction reaction="cheer" />
       </div>
