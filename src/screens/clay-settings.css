@@ -159,3 +159,4 @@
 }
 @media (min-width: 761px) { .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
 @media (max-width: 740px) { .clay-settings.clay-settings .setting-row { min-height: 60px; } .clay-settings.clay-settings .setting-label img { width: 40px; height: 40px; } }
+@media (min-width: 761px) { .clay-settings.clay-settings .toggle-btn { min-width: 190px; } .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
