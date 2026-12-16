@@ -221,3 +221,16 @@
  #root .clay-about .about-links{width:min(94%,410px);transform:translateY(153px);margin-top:-4px}
  #root .clay-about .about-links>*{width:89%;margin-inline:auto}
 }
+
+/* cw#68 re-review fix: on mobile the confirm button covered the last
+   paragraph (geometric sample 4/21 at 390, 6/21 at 360). Tighten the
+   copy block (top padding 32->20, still clear of the rainbow bbox;
+   line-height 1.35, paragraph margin 3px) and move the confirm button
+   down 28px (top 534->562, centre still within the 5% target band).
+   Last paragraph now ends above the button at 390/360/412; panel and
+   section boxes unchanged, build-line occlusion stays 0/21. */
+@media (max-width:640px){
+ #root .clay-about .about-box{padding-top:20px!important;line-height:1.35!important}
+ #root .clay-about .about-box p{margin:3px 0!important}
+ #root .clay-about .r1-about-confirm{top:562px!important}
+}
