@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData } from '../data/types';
 import { Art } from '../art/Art';
 import { celebrate, centerOf } from '../fx/celebrate';
-import { sayFeedback } from '../speech/say';
+import { sayDictationPrompt, sayFeedback } from '../speech/say';
+import { dictationPromptVariants, pickDictationPromptVariant } from '../dictation/prompt';
 import {
   dictationBand,
   scoreDictation,
@@ -37,6 +38,16 @@ export function DictationRecall({
   const [strokes, setStrokes] = useState<Pt[][]>([]);
   const [current, setCurrent] = useState<Pt[]>([]);
   const [result, setResult] = useState<DictationScore | null>(null);
+  // 語音提示（#113）：進默寫隨機挑一版自動播（含當下字讀音，畫面不顯示答案）；
+  // 重現默寫重新掛載也會再隨機、盡量不與上次同一版。
+  const [promptVariant] = useState(() => pickDictationPromptVariant());
+  const playPrompt = () =>
+    sayDictationPrompt(dictationPromptVariants[promptVariant].file, data.say);
+  useEffect(() => {
+    playPrompt();
+    // 只在進場播一次；重聽走按鈕
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const toBoard = (e: React.PointerEvent): Pt => {
     const rect = boardRef.current!.getBoundingClientRect();
@@ -91,7 +102,7 @@ export function DictationRecall({
   const weak = new Set(result?.weakStrokes ?? []);
 
   return (
-    <main className="screen flow-screen dictation-screen">
+    <main className="screen flow-screen dictation-screen" data-prompt-variant={promptVariant}>
       <header className="topbar">
         <button
           type="button"
@@ -173,6 +184,15 @@ export function DictationRecall({
       <div className="dictation-actions">
         {!result ? (
           <>
+            <button
+              type="button"
+              className="big-btn"
+              data-testid="btn-dictation-replay"
+              aria-label="再聽一次提示"
+              onClick={playPrompt}
+            >
+              再聽一次
+            </button>
             <button
               type="button"
               className="big-btn"

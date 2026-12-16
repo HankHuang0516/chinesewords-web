@@ -64,3 +64,51 @@ test('三：白卷交卷重現提示，隔拼詞一關再默寫，寫對過關',
   await page.getByTestId('btn-dictation-next').click();
   await expect(page.locator('[data-testid="slot"]')).toHaveCount(2);
 });
+
+// 白紙默寫語音提示（#113）：進場自動播隨機版前綴+字音、重聽鈕、畫面無答案字
+test('默寫語音提示自動播放、重聽可用、畫面不顯示答案', async ({ page }) => {
+  await page.addInitScript(() => {
+    const plays: { src: string; duration: number }[] = [];
+    (window as unknown as { __plays: typeof plays }).__plays = plays;
+    const orig = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const el = this as HTMLAudioElement;
+      const record = () => plays.push({ src: el.src.slice(0, 40), duration: el.duration });
+      if (Number.isFinite(el.duration) && el.duration > 0) record();
+      else el.addEventListener('loadedmetadata', record, { once: true });
+      return orig.call(this);
+    };
+  });
+  await page.goto(`./#/lesson/k1-00/char/${encodeURIComponent('三')}/stroke`);
+  await writeCharacter(page, san);
+  await page.locator('[data-testid="btn-next"]').click();
+  await expect(page.getByTestId('dictation-board')).toBeVisible();
+
+  // 畫面不顯示答案字（提示文案不含「三」）
+  await expect(page.locator('.dictation-prompt')).not.toContainText('三');
+  const variant = await page.locator('.dictation-screen').getAttribute('data-prompt-variant');
+  expect(['0', '1']).toContain(variant);
+
+  // 自動播放：前綴音檔實際播放（blob 解碼、duration>0），接著字音
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { __plays: { duration: number }[] }).__plays.some(
+        (p) => p.duration > 0.5,
+      ),
+    undefined,
+    { timeout: 8000 },
+  );
+  const plays = await page.evaluate(
+    () => (window as unknown as { __plays: { src: string; duration: number }[] }).__plays,
+  );
+  expect(plays.some((p) => p.duration > 0.5)).toBe(true);
+
+  // 重聽鈕：再播一次
+  const before = plays.length;
+  await page.getByTestId('btn-dictation-replay').click();
+  await page.waitForFunction(
+    (n) => (window as unknown as { __plays: unknown[] }).__plays.length > n,
+    before,
+    { timeout: 8000 },
+  );
+});
