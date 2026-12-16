@@ -185,3 +185,11 @@
   .clay-settings.clay-settings .toggle-btn { min-height: 56px; }
   .clay-settings.clay-settings .settings-list { padding-top: 62px; }
 }
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .r4-settings-voice .toggle-btn { transform: translateX(132px); }
+  .clay-settings.clay-settings .r4-settings-volume { padding-left: 134px; }
+}
+@media (max-width: 740px) {
+  .clay-settings.clay-settings .settings-list { padding-top: 24px; padding-bottom: 32px; gap: 0; }
+  .clay-settings.clay-settings .map-title { margin-top: clamp(36px, calc((100dvh - 640px) * .5 + 36px), 120px); }
+}
