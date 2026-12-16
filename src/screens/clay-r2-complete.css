@@ -189,3 +189,17 @@
  #root .clay-r2-complete .r2-complete-boy{left:5.6%!important;top:42.2%!important;width:36.9%!important;height:31.5%!important}
  #root .clay-r2-complete .r2-complete-girl{left:57.4%!important;top:43.8%!important;width:42.6%!important;height:29.9%!important}
 }
+
+/* #69 r8 style pass: boy/girl already sit on their target boxes
+   (.r2-complete-boy/.r2-complete-girl, cw#64 split); bring the
+   back/home/next buttons up to target size keeping centres
+   (home 120->140 iPad, 74->100 mobile; back 110->115 / 66->84). */
+@media (min-width:761px){
+ #root .clay-r2-complete .r2-complete-back{--round-size:115px}
+ #root .clay-r2-complete .r2-complete-home{--round-size:140px;left:calc(78% - 70px);bottom:26px}
+}
+@media (max-width:640px){
+ #root .clay-r2-complete .r2-complete-back{--round-size:84px}
+ #root .clay-r2-complete .r2-complete-home{--round-size:100px;left:calc(82.6% - 50px);bottom:60px}
+ #root .clay-r2-complete .r2-complete-next{--next-width:min(56vw,220px);height:100px;left:calc(44.6% - var(--next-width)/2);bottom:64px}
+}

@@ -193,7 +193,7 @@
  #root .clay-about .r1-about-girl{top:303px!important}
 }
 @media (max-width:640px){
- #root .clay-about .about-list{transform:translateY(38px)!important}
+ #root .clay-about .about-list{transform:translateY(20px)!important}
  #root .clay-about .r1-about-mobile-cast{margin-top:10px!important}
 }
 @media (max-width:640px){#root .clay-about .r1-about-mobile-cast{transform:translateY(-71px)!important}}
@@ -242,3 +242,33 @@
  #root .clay-about .about-list{padding-left:6px!important;padding-right:6px!important}
  #root .clay-about .r1-about-confirm{top:534px!important}
 }
+
+/* #69 r8 style pass: about elements were centre-correct but far under
+   target size (rainbow 82x72 vs target 233x122, tool buttons 72 vs
+   117, mobile girl 101x168 vs 150x232), copy sat in the top third of
+   a tall empty panel, and the combined kids art duplicated the girl
+   behind the listener. Enlarge to target boxes keeping centres,
+   crop kids art to the boy, larger copy. #root + !important beats
+   clay-round-one which loads after this file. */
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem{left:407px!important;top:153px!important;width:200px!important;height:100px!important}
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:200px!important;height:100px!important;max-height:100px!important;object-fit:cover!important}
+ #root .clay-about .about-box{padding-top:128px!important;font-size:20px!important;line-height:1.65!important}
+ #root .clay-about .r1-about-tools{position:absolute!important;left:761px;top:3px;width:232px;margin:0!important;gap:12px!important;z-index:3}
+ #root .clay-about .r1-about-tools .round-btn{width:110px!important;height:110px!important;flex:none}
+ #root .clay-about .topbar>.round-btn{width:115px!important;height:115px!important;transform:translate(6px,-6px)}
+ #root .clay-about .r1-about-kids{left:64px!important;top:510px!important;bottom:auto!important;width:239px!important;height:241px!important;object-fit:cover!important;object-position:left center!important}
+ #root .clay-about .about-links{transform:translateY(20px)!important}
+}
+@media (max-width:640px){
+ #root .clay-about .r1-about-emblem{left:134px!important;top:252px!important;width:140px!important;height:96px!important}
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:140px!important;height:96px!important;max-height:96px!important;object-fit:cover!important}
+ #root .clay-about .r1-about-tools{position:absolute!important;left:206px;top:24px;width:168px;margin:0!important;gap:8px!important;transform:none!important;z-index:3}
+ #root .clay-about .r1-about-tools .round-btn{width:80px!important;height:80px!important;flex:none}
+ #root .clay-about .topbar>.round-btn{width:88px!important;height:88px!important;transform:translate(7px,11px)}
+ #root .clay-about .r1-about-mobile-cast img:first-child{width:144px!important;height:166px!important;object-fit:cover!important;object-position:left center!important;transform:translate(-29px,6px)!important}
+ #root .clay-about .r1-about-mobile-cast img:last-child{width:140px!important;height:auto!important;transform:translate(37px,-65px)!important}
+}
+#root .clay-about .r1-about-confirm{box-shadow:0 6px 0 #d96a1e,inset 0 3px 0 #ffd9a8!important;border-bottom:4px solid #e07b2a!important}
+
+#root .clay-about .r1-about-listener{z-index:3!important}
