@@ -194,7 +194,7 @@ export function Home({
       )}
 
       {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons))); return (
-        <p className="home-town" data-testid="home-town" role="note">
+        <p className="home-town home-quiz-stars" data-testid="home-town" role="note">
           小鎮招牌亮了 {town.litCount}/{town.totalSigns} 塊。{town.storyLine}
         </p> ); })()}
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>

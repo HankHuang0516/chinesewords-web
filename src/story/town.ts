@@ -6,10 +6,10 @@ import { learnedCount, type Progress } from '../progress/progress';
 export interface TownSign { lessonId: string; lit: boolean; learned: number; total: number }
 export interface TownState { signs: TownSign[]; litCount: number; totalSigns: number; celebration: boolean; storyLine: string }
 
-export function townState(progress: Progress, lessons: readonly { id: string; chars: readonly string[] }[]): TownState {
+export function townState(progress: Progress, lessons: readonly { id: string; chars: string | readonly string[] }[]): TownState {
   const signs = lessons.map((l) => {
     const learned = learnedCount(progress, l.id);
-    return { lessonId: l.id, lit: l.chars.length > 0 && learned >= l.chars.length, learned, total: l.chars.length };
+    return { lessonId: l.id, lit: [...l.chars].length > 0 && learned >= [...l.chars].length, learned, total: [...l.chars].length };
   });
   const litCount = signs.filter((s) => s.lit).length;
   const celebration = signs.length > 0 && litCount === signs.length;
@@ -31,6 +31,6 @@ export interface RestState { playedSeconds: number; remindedOn: string | null }
 export function shouldRemindRest(state: RestState, today: string): boolean {
   return state.playedSeconds >= REST_AFTER_SECONDS && state.remindedOn !== today;
 }
-export function markRestReminded(state: RestState, today: string): RestState {
+export function markRestReminded(_state: RestState, today: string): RestState {
   return { playedSeconds: 0, remindedOn: today };
 }
