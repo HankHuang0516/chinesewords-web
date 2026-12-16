@@ -3,16 +3,22 @@ import { SUPPORT_COPY, SUPPORT_URL } from '../src/support/lesson-access';
 import { emptyProgress, markLearned } from '../src/progress/progress';
 
 async function seed(page: Page, stars: number) {
-  const played = markLearned(emptyProgress(), 'k1-01', '拍');
-  const earned = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...(stars === 40 ? [1] : [])];
-  const sets = ['k1-03', 'k1-04', 'k1-05', 'k1-06', 'k1b-01', 'k1b-02', 'k1b-03'];
-  const quizStars = Object.fromEntries(sets.map((id, i) => [id, earned.slice(i * 2, i * 2 + 2)]));
+  // 幼稚園ㄅㄆㄇ：進度存 bpmf-progress；bpmf-01 玩過，星星分佈在 bpmf-01～07，
+  // bpmf-08 是沒玩過的關（40 星時被鎖）。
+  const played = markLearned(emptyProgress(), 'bpmf-01', 'ㄅ');
+  const quizStars: Record<string, number[]> = {};
+  let left = stars;
+  for (let i = 1; i <= 7 && left > 0; i++) {
+    const first = Math.min(3, left); left -= first;
+    const second = Math.min(3, left); left -= second;
+    quizStars[`bpmf-0${i}`] = second > 0 ? [first, second] : [first];
+  }
   await page.addInitScript(p => {
     const progress = { ...p, quizStars: { ...p.quizStars } };
-    if (new URLSearchParams(location.search).get('stars') === '40') progress.quizStars['k1b-03'] = [3, 1];
+    if (new URLSearchParams(location.search).get('stars') === '40') progress.quizStars['bpmf-07'] = [3, 1];
     const fixtureKey = 'support-test-fixture-' + (new URLSearchParams(location.search).get('stars') ?? 'default');
     if (!sessionStorage.getItem(fixtureKey)) {
-      localStorage.setItem('chinesewords-progress', JSON.stringify(progress));
+      localStorage.setItem('bpmf-progress', JSON.stringify(progress));
       sessionStorage.setItem(fixtureKey, '1');
     }
     localStorage.setItem('chinesewords-voice-note-seen', '1');
@@ -35,10 +41,10 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await expect(page.getByTestId('support-panel')).toHaveCount(0);
   await page.goto('./?stars=40#/');
   await expect(page.getByTestId('home-quiz-stars')).toContainText('40 顆星');
-  const locked = page.locator('[data-lesson="k1-00"][data-support-locked="true"]');
+  const locked = page.locator('[data-lesson="bpmf-08"][data-support-locked="true"]');
   await expect(locked).toBeEnabled();
-  await expect(page.locator('[data-lesson="k1-01"]')).toHaveAttribute('data-support-locked','false');
-  await expect(page.locator('[data-lesson="k1-03"]')).toHaveAttribute('data-support-locked','false');
+  await expect(page.locator('[data-lesson="bpmf-01"]')).toHaveAttribute('data-support-locked','false');
+  await expect(page.locator('[data-lesson="bpmf-03"]')).toHaveAttribute('data-support-locked','false');
   await expect(page.getByTestId('support-panel')).toHaveCount(0);
   await locked.click();
   const panel = page.getByTestId('support-panel');
@@ -66,7 +72,7 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await expect(panel).toHaveCount(0);
   await expect(page).toHaveURL(/#\/$/);
   // Direct hashes cannot bypass the lock and do not open the support panel.
-  await page.goto('./?stars=40#/lesson/k1-00');
+  await page.goto('./?stars=40#/lesson/bpmf-08');
   await expect(page).toHaveURL(/#\/$/);
   await expect(panel).toHaveCount(0);
 });
@@ -76,7 +82,7 @@ test('360px 支持面板字距至少 6px，沒有橫向溢出', async ({ page },
   await page.setViewportSize({ width: 360, height: 740 });
   await seed(page, 40);
   await page.goto('./#/');
-  await page.locator('[data-lesson="k1-00"]').click();
+  await page.locator('[data-lesson="bpmf-08"]').click();
   const panel = page.getByTestId('support-panel');
   await expect(panel).toBeVisible();
   const issue = await panel.evaluate((el) => {
@@ -99,7 +105,7 @@ test('360px 支持面板字距至少 6px，沒有橫向溢出', async ({ page },
 test('家長自助解鎖可保存、備份匯入與取消', async ({ page }, info) => {
   await seed(page, 40);
   await page.goto('./?stars=40#/');
-  const card = page.locator('[data-lesson="k1-00"]');
+  const card = page.locator('[data-lesson="bpmf-08"]');
   await expect(card).toHaveAttribute('data-support-locked', 'true');
   await card.click();
   const panel = page.getByTestId('support-panel');
@@ -121,7 +127,7 @@ test('家長自助解鎖可保存、備份匯入與取消', async ({ page }, inf
   await expect(panel).toHaveCount(0);
   await expect(card).toHaveAttribute('data-support-locked', 'false');
   await card.click();
-  await expect(page).toHaveURL(/#\/lesson\/k1-00$/);
+  await expect(page).toHaveURL(/#\/lesson\/bpmf-08$/);
   await page.goto('./?stars=40#/');
   await page.reload();
   await expect(card).toHaveAttribute('data-support-locked', 'false');
