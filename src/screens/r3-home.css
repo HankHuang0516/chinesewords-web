@@ -93,3 +93,46 @@
  #root .home.screen .topbar{min-height:163px!important}
  #root .home.screen .app-title{top:91px!important}
 }
+
+/* #69 r7: town sign row must not push grade tabs/cards off target.
+   Keep the feature, take it out of flow like .home-quiz-stars and
+   shrink it to a small pill straddling the title/grade seam.
+   #root + !important beats the inline margin/padding in Home.tsx and
+   clay-round-one.css, which loads after this file. */
+#root .home.screen { position: relative; }
+#root .home.screen .home-town {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  z-index: 3;
+  margin: 0 auto !important;
+  padding: 3px 12px !important;
+  max-width: 94% !important;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  #root .home.screen .home-town { top: 119px; }
+}
+@media (max-width: 760px) {
+  #root .home.screen .home-town {
+    top: 152px;
+    padding: 3px 10px !important;
+    font-size: clamp(10px, 3vw, 12px);
+  }
+}
+
+/* #69 r7: kids-accessibility padding (lesson-info/lesson-no/grade-card
+   12px/10px !important) also grew home cards +26px iPad / +12px phone
+   and shifted stars right; restore the f167b719f insets on home only. */
+#root .home.screen .lesson-info { padding: 6px 7px !important; }
+#root .home.screen .lesson-no { padding: 0 !important; }
+@media (min-width: 761px) {
+  #root .home.screen .grade-card { padding: 6px 8px !important; }
+}
+@media (max-width: 640px) {
+  #root .home.screen .lesson-info { padding: 4px 6px !important; }
+}
