@@ -107,6 +107,7 @@
  #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size:152px}
  #root .clay-r2-quiz-finished .quiz-finished-hearts .hearts{font-size:76px}
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:262px;height:262px}
+ #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translateY(48px)}
  #root .clay-r2-quiz-finished .quiz-result-controls{gap:70px}
  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:178px;height:178px}
 }
