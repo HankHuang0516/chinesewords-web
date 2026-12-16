@@ -206,3 +206,8 @@
   .clay-settings.clay-settings .setting-row { min-height: 56px; }
   .clay-settings.clay-settings .map-title { margin-top: 72px; }
 }
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .map-title, .clay-settings.clay-settings .map-title img { pointer-events: none; }
+  .clay-settings.clay-settings .r2-speed-row { position: relative; z-index: 3; }
+  .clay-settings.clay-settings .settings-list { padding-top: 58px; }
+}
