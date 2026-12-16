@@ -166,3 +166,9 @@
     left: calc(44% - var(--next-width) / 2);
   }
 }
+
+/* complete */
+@media (min-width:761px){
+ #root .clay-r2-complete .course-trophy{width:20%;height:32%;left:40.5%;top:23%}
+ #root .clay-r2-complete .r2-complete-next{--next-width:min(39vw,400px);left:30.5%}
+}

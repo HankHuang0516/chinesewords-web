@@ -98,3 +98,25 @@
 @media (max-width: 640px) {
   .clay-about .about-list { width: min(94%, 440px); padding: 10px; }
 }
+
+/* about */
+.clay-about{position:relative}
+.clay-about .r1-about-emblem{position:absolute;left:42%;top:13%;width:15%;z-index:2;pointer-events:none}
+.clay-about .r1-about-emblem img,.clay-about .r1-about-rainbow{width:100%;height:auto;display:block}
+.clay-about .r1-about-girl{position:absolute;right:1%;top:36%;width:27%;z-index:1;pointer-events:none}
+.clay-about .r1-about-kids{position:absolute;left:5%;bottom:0;width:42%;z-index:1;pointer-events:none}
+.clay-about .about-list{margin-top:112px;position:relative;z-index:0;transform:translateY(96px)}
+.clay-about .r1-about-tools{display:flex;gap:6px;margin-right:2%}
+.clay-about .r1-about-tools .round-btn{width:clamp(72px,11vw,118px);height:clamp(72px,11vw,118px)}
+@media (max-width:640px){
+ .clay-about .r1-about-emblem{left:35%;top:198px;width:32%}
+ .clay-about .about-list{margin-top:162px;transform:translateY(152px)}
+ .clay-about .r1-about-mobile-cast{margin-top:70px}
+ .clay-about .r1-about-tools{margin-right:0}
+ .clay-about .r1-about-tools .round-btn{width:72px;height:72px}
+ .clay-about .topbar>.round-btn{width:80px;height:80px}
+}
+
+/* #69 review fix: keep emblem clear of about copy */
+.clay-about .about-box{padding-top:54px}
+@media (max-width:640px){.clay-about .about-box{padding-top:64px}}
