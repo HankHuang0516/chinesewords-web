@@ -1,0 +1,141 @@
+/* 白紙默寫（#100） */
+.dictation-screen {
+  align-items: center;
+  gap: 8px;
+}
+
+.dictation-screen .map-title,
+.dictation-prompt,
+.dictation-score {
+  background: rgba(255, 253, 247, 0.88);
+  border-radius: 999px;
+  padding: 4px 18px;
+}
+
+.dictation-prompt {
+  margin: 2px 0 0;
+  font-size: clamp(19px, 2.6dvh, 25px);
+  font-weight: 800;
+  text-align: center;
+}
+
+.dictation-board {
+  position: relative;
+  flex: none;
+  width: min(92vw, 54dvh, 540px);
+  height: min(92vw, 54dvh, 540px);
+  background: #fffdf7;
+  border: 5px solid #f08c00;
+  border-radius: 22px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.dictation-cross-h,
+.dictation-cross-v {
+  position: absolute;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(240, 140, 0, 0.22) 0 8px,
+    transparent 8px 16px
+  );
+}
+.dictation-cross-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+}
+.dictation-cross-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(240, 140, 0, 0.22) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.dictation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dictation-ink {
+  fill: none;
+  stroke: #4361ee;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 交卷後原字慢慢浮現與筆跡重疊 */
+.dictation-ref {
+  opacity: 0;
+  animation: dictation-fade-in 1.2s ease-out forwards;
+}
+.dictation-ref-stroke {
+  fill: #22223b;
+  fill-opacity: 0.5;
+}
+@keyframes dictation-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 缺/錯筆畫閃紅 3 次後停在半透明紅，不刺眼、不無限閃 */
+.dictation-weak-stroke {
+  fill: #e03131;
+  opacity: 0;
+  animation: dictation-weak-flash 0.55s ease-in-out 1.25s 3 forwards;
+}
+@keyframes dictation-weak-flash {
+  0% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}
+
+.dictation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-height: 72px;
+}
+
+.dictation-score {
+  margin: 0;
+  font-size: clamp(22px, 3.4dvh, 30px);
+  font-weight: 900;
+}
+.dictation-again {
+  display: block;
+  font-size: 0.62em;
+  font-weight: 800;
+  color: #e8590c;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dictation-ref {
+    animation: none;
+    opacity: 1;
+  }
+  .dictation-weak-stroke {
+    animation: none;
+    opacity: 0.75;
+  }
+}

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { readyLessons, type Lesson, type LessonIndex } from '../src/data/types';
+import { passDictation } from './write-character';
 
 const index = JSON.parse(readFileSync('public/content/index.json', 'utf-8')) as LessonIndex;
 const ready = readyLessons(index);
@@ -75,8 +76,8 @@ test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', as
     timeout: 15_000,
   });
 
-  // 拼詞：拍手、拍一拍
-  await page.locator('[data-testid="btn-next"]').click();
+  // 白紙默寫寫對交卷後進拼詞：拍手、拍一拍
+  await passDictation(page, pai);
   await fillSlots(page, ['拍', '手']);
   await page.locator('[data-testid="btn-next"]').click();
   await fillSlots(page, ['拍', '一', '拍']);

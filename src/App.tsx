@@ -4,10 +4,12 @@ import type { Lesson, LessonIndex } from './data/types';
 import { loadIndex, loadLesson } from './data/load';
 import {
   addSeconds,
+  dictationPending,
   emptyProgress,
   loadProgress,
   markLearned,
   markStoryRead,
+  recordDictation,
   recordQuiz,
   recordWriting,
   saveProgress,
@@ -330,6 +332,11 @@ export default function App() {
               goBack({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
             else goBack({ name: 'map', lessonId: lesson.id });
           }}
+          onBackToMap={() => goBack({ name: 'map', lessonId: lesson.id })}
+          dictationPending={dictationPending(progress, lesson.id, data.char)}
+          onDictationResult={(score, pending) =>
+            updateProgress((p) => recordDictation(p, lesson.id, data.char, score, pending))
+          }
           onWritingDone={(mistakes) =>
             updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
           }

@@ -8,10 +8,20 @@ export interface CharProgress {
   lastPracticedAt: string;
 }
 
+/** 白紙默寫重現佇列（#100）：pending 表示該字還要再默寫一次。 */
+export interface DictationEntry {
+  pending: boolean;
+  attempts: number;
+  lastScore: number;
+  updatedAt: string;
+}
+
 export interface Progress {
   version: 1;
   // lessonId -> char -> CharProgress
   chars: Record<string, Record<string, CharProgress>>;
+  // lessonId -> char -> DictationEntry（舊存檔沒有這欄，migrate 給 {}）
+  dictation: Record<string, Record<string, DictationEntry>>;
   // 之後 M2 用：測驗星星與錯題，先留欄位
   quizStars: Record<string, number[]>;
   quizMistakes: { lessonId: string; quizIndex: number; itemIndex: number; chose: string; at: string }[];
@@ -25,7 +35,36 @@ export interface Progress {
 const KEY = storageKey('chinesewords-progress');
 
 export function emptyProgress(): Progress {
-  return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
+  return {
+    version: 1,
+    chars: {},
+    dictation: {},
+    quizStars: {},
+    quizMistakes: [],
+    storyRead: {},
+    totalSeconds: 0,
+  };
+}
+
+function migrateDictation(raw: unknown): Record<string, Record<string, DictationEntry>> {
+  if (!raw || typeof raw !== 'object') return {};
+  const out: Record<string, Record<string, DictationEntry>> = {};
+  for (const [lessonId, chars] of Object.entries(raw as Record<string, unknown>)) {
+    if (!chars || typeof chars !== 'object') continue;
+    const lesson: Record<string, DictationEntry> = {};
+    for (const [char, entry] of Object.entries(chars as Record<string, unknown>)) {
+      if (!entry || typeof entry !== 'object') continue;
+      const e = entry as Partial<DictationEntry>;
+      lesson[char] = {
+        pending: e.pending === true,
+        attempts: Number.isFinite(e.attempts) ? Math.max(0, Math.floor(e.attempts!)) : 0,
+        lastScore: Number.isFinite(e.lastScore) ? Math.min(100, Math.max(0, e.lastScore!)) : 0,
+        updatedAt: typeof e.updatedAt === 'string' ? e.updatedAt : '',
+      };
+    }
+    if (Object.keys(lesson).length > 0) out[lessonId] = lesson;
+  }
+  return out;
 }
 
 export function migrate(raw: unknown): Progress {
@@ -35,6 +74,7 @@ export function migrate(raw: unknown): Progress {
     return {
       version: 1,
       chars: r.chars ?? {},
+      dictation: migrateDictation(r.dictation),
       quizStars: r.quizStars ?? {},
       quizMistakes: r.quizMistakes ?? [],
       storyRead: r.storyRead ?? {},
@@ -147,4 +187,30 @@ export function markStoryRead(p: Progress, lessonId: string): Progress {
 export function addSeconds(p: Progress, seconds: number): Progress {
   if (seconds <= 0) return p;
   return { ...p, totalSeconds: p.totalSeconds + seconds };
+}
+
+/**
+ * 記一次白紙默寫結果（#100）。pending=true 表示 <60 分、隔一關要重現；
+ * 同一字只有一筆（key 是字），不會重複排入。不扣星、不影響 learned。
+ */
+export function recordDictation(
+  p: Progress,
+  lessonId: string,
+  char: string,
+  score: number,
+  pending: boolean,
+): Progress {
+  const lesson = { ...(p.dictation?.[lessonId] ?? {}) };
+  const prev = lesson[char];
+  lesson[char] = {
+    pending,
+    attempts: (prev?.attempts ?? 0) + 1,
+    lastScore: Math.min(100, Math.max(0, Math.round(score))),
+    updatedAt: new Date().toISOString(),
+  };
+  return { ...p, dictation: { ...(p.dictation ?? {}), [lessonId]: lesson } };
+}
+
+export function dictationPending(p: Progress, lessonId: string, char: string): boolean {
+  return p.dictation?.[lessonId]?.[char]?.pending === true;
 }

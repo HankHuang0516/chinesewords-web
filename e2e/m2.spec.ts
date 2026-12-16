@@ -1,4 +1,4 @@
-import { writeCharacter } from './write-character';
+import { passDictation, writeCharacter } from './write-character';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Lesson } from '../src/data/types';
@@ -134,7 +134,7 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
         await shot('writing');
       }
       await writeCharacter(page, data);
-      await page.locator('[data-testid="btn-next"]').click();
+      await passDictation(page, data);
       await shot('word');
       for (const word of data.words) {
         await fillSlots(page, [...word.w]);
