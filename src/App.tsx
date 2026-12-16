@@ -24,7 +24,7 @@ import {
 } from './settings/settings';
 import { Home } from './screens/Home';
 import { ClayLoading, LockedGrade } from './screens/ClayEntry';
-import { LessonMap, storyUnlocked } from './screens/LessonMap';
+import { LessonMap, quizUnlocked, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { Storybook } from './screens/Storybook';
@@ -259,6 +259,18 @@ export default function App() {
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
+      );
+    } else if (route.name === 'quiz' && !quizUnlocked(lesson, progress, route.quizIndex)) {
+      body = (
+        <main className="screen center-screen" data-testid="locked-quiz">
+          <ClayPanel titleId="locked-quiz-title" testId="locked-quiz-panel">
+            <h2 id="locked-quiz-title">小測驗還沒開啟</h2>
+            <p>先學完這一組生字，就能做小測驗。</p>
+            <div className="clay-panel-actions">
+              <button type="button" className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+            </div>
+          </ClayPanel>
+        </main>
       );
     } else if (route.name === 'quiz') {
       body = (
