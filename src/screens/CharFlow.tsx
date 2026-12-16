@@ -392,7 +392,7 @@ export function CharFlow({
       {step === 'sentence' && prompt && (
         <div className="flow-prompt-audio">
           <button type="button" className="chip-btn" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
-            <Art id="ui/speaker" decorative /> 點我聽
+            <Art id={clayPractice ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> 點我聽
           </button>
         </div>
       )}
