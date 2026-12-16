@@ -155,3 +155,19 @@
  #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:100%!important;height:72px!important;max-height:72px!important;object-fit:cover!important;object-position:center!important}
  #root .clay-about .about-box{padding-top:78px!important}
 }
+
+/* #69 next 5 (r4): rainbow/girl anchors to target; copy column narrowed so
+   the larger girl never covers text. #root + !important beats clay-round-one
+   which loads after this file in the bundle. */
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem{top:calc(13% + 22px)!important}
+ #root .clay-about .r1-about-girl{width:26%!important;right:5%!important;top:38%!important}
+ #root .clay-about .about-box{padding-right:72px!important}
+ #root .clay-about .about-link-btn{padding-top:4px!important;padding-bottom:4px!important}
+ #root .clay-about .about-list{transform:translateY(14px)!important}
+}
+@media (max-width:640px){
+ #root .clay-about .r1-about-mobile-cast img:first-child{transform:translate(-24px,14px)!important}
+ #root .clay-about .r1-about-mobile-cast img:last-child{transform:translate(20px,-50px)!important}
+ #root .clay-about .about-hold-heading{margin-top:36px!important}
+}

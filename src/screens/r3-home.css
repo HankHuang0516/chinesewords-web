@@ -87,3 +87,9 @@
  #root .home.screen .lesson-play{width:24px}
  #root .home.screen .lesson-stars{font-size:13px}
 }
+
+/* #69 next 5 (r4): phone title/tabs/cards down to target anchors. */
+@media (max-width:640px){
+ #root .home.screen .topbar{min-height:163px!important}
+ #root .home.screen .app-title{top:91px!important}
+}
