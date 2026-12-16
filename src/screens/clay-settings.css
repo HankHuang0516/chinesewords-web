@@ -142,3 +142,21 @@
     height: calc(100% + 14px);
   }
 }
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .clay-settings-girl { width: min(29vw, 298px); top: 30dvh; left: 0; }
+  .clay-settings.clay-settings .setting-label img { width: 78px; height: 78px; }
+  .clay-settings.clay-settings .r2-speed-row .option-btn { min-width: 94px; min-height: 64px; }
+  .clay-settings.clay-settings .toggle-btn { min-width: 132px; min-height: 64px; }
+  .clay-settings.clay-settings .r2-settings-listen-btn { width: min(62%, 360px); height: 84px; }
+}
+@media (max-width: 740px) {
+  .clay-settings.clay-settings .clay-settings-girl { width: min(34vw, 134px); max-width: none; }
+  .clay-settings.clay-settings .setting-label img { width: 46px; height: 46px; }
+  .clay-settings.clay-settings .toggle-btn { min-width: 112px; }
+  .clay-settings.clay-settings .r2-settings-listen { justify-items: center; }
+  .clay-settings.clay-settings .r2-settings-listen-btn { width: 92%; height: 72px; }
+  .clay-settings.clay-settings .setting-row { min-height: 66px; }
+}
+@media (min-width: 761px) { .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
+@media (max-width: 740px) { .clay-settings.clay-settings .setting-row { min-height: 60px; } .clay-settings.clay-settings .setting-label img { width: 40px; height: 40px; } }
+@media (min-width: 761px) { .clay-settings.clay-settings .toggle-btn { min-width: 190px; } .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
