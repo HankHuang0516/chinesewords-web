@@ -1,0 +1,7692 @@
+{
+ "version": "art/b-impl 54e6044df",
+ "target": "art/v1 docs/target",
+ "date": "2026-12-16",
+ "method": "iPad 1024x768 / 手機 390x844 Chromium 截圖；直連正式站受雲端 proxy 限制，以本機反向代理抓正式站同一版（b/54e6044df）資產渲染；進度以 localStorage 種子（k1-01 全字學完、測驗三星、故事讀完）；分數=對的元素比例×風格係數，元素位置誤差≤5%畫面寬算對，逐元素判定見 elements；只讀未寫正式資料",
+ "pages": {
+  "home": {
+   "diff": "課卡多了課名/生字/進度文字列（目標只有星星列），標題框較窄、右上多設定/家長鈕與星星數",
+   "fix": "課卡文字列壓縮或移至星星列同高；標題框加寬至目標寬度",
+   "ipad": {
+    "score": 92,
+    "elementRatio": 0.948,
+    "style": 0.97,
+    "elementsTotal": 26,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "小芽",
+      "target": {
+       "xPct": 7.29,
+       "yPct": 1.39,
+       "widthPct": 19.58,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 29.79,
+       "yPct": 0.56,
+       "widthPct": 46.04,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "年級分頁 1",
+      "target": {
+       "xPct": 5.62,
+       "yPct": 17.22,
+       "widthPct": 16.04,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e04",
+      "name": "年級分頁 2",
+      "target": {
+       "xPct": 21.46,
+       "yPct": 17.22,
+       "widthPct": 15.0,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e05",
+      "name": "年級分頁 3",
+      "target": {
+       "xPct": 35.83,
+       "yPct": 17.5,
+       "widthPct": 16.04,
+       "heightPct": 8.33
+      }
+     },
+     {
+      "id": "e06",
+      "name": "年級分頁 4",
+      "target": {
+       "xPct": 51.04,
+       "yPct": 17.5,
+       "widthPct": 16.04,
+       "heightPct": 8.33
+      }
+     },
+     {
+      "id": "e07",
+      "name": "年級分頁 5",
+      "target": {
+       "xPct": 66.25,
+       "yPct": 17.5,
+       "widthPct": 15.21,
+       "heightPct": 8.33
+      }
+     },
+     {
+      "id": "e08",
+      "name": "年級分頁 6",
+      "target": {
+       "xPct": 80.83,
+       "yPct": 17.5,
+       "widthPct": 14.58,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e09",
+      "name": "課卡 1",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 26.11,
+       "widthPct": 33.75,
+       "heightPct": 33.89
+      }
+     },
+     {
+      "id": "e10",
+      "name": "課卡 2",
+      "target": {
+       "xPct": 34.38,
+       "yPct": 25.83,
+       "widthPct": 31.67,
+       "heightPct": 34.17
+      }
+     },
+     {
+      "id": "e11",
+      "name": "課卡 3",
+      "target": {
+       "xPct": 65.83,
+       "yPct": 26.11,
+       "widthPct": 33.75,
+       "heightPct": 33.89
+      }
+     },
+     {
+      "id": "e12",
+      "name": "課卡 4",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 60.0,
+       "widthPct": 33.33,
+       "heightPct": 36.67
+      }
+     },
+     {
+      "id": "e13",
+      "name": "課卡 5",
+      "target": {
+       "xPct": 33.96,
+       "yPct": 60.0,
+       "widthPct": 32.08,
+       "heightPct": 36.67
+      }
+     },
+     {
+      "id": "e14",
+      "name": "課卡 6",
+      "target": {
+       "xPct": 66.04,
+       "yPct": 60.0,
+       "widthPct": 33.54,
+       "heightPct": 36.39
+      }
+     },
+     {
+      "id": "e15",
+      "name": "星星列 1",
+      "target": {
+       "xPct": 3.12,
+       "yPct": 52.5,
+       "widthPct": 14.79,
+       "heightPct": 5.28
+      }
+     },
+     {
+      "id": "e16",
+      "name": "星星列 2",
+      "target": {
+       "xPct": 36.67,
+       "yPct": 52.5,
+       "widthPct": 14.17,
+       "heightPct": 5.28
+      }
+     },
+     {
+      "id": "e17",
+      "name": "星星列 3",
+      "target": {
+       "xPct": 68.75,
+       "yPct": 52.5,
+       "widthPct": 14.17,
+       "heightPct": 5.28
+      }
+     },
+     {
+      "id": "e18",
+      "name": "星星列 4",
+      "target": {
+       "xPct": 3.12,
+       "yPct": 88.33,
+       "widthPct": 13.75,
+       "heightPct": 6.39
+      }
+     },
+     {
+      "id": "e19",
+      "name": "星星列 5",
+      "target": {
+       "xPct": 36.88,
+       "yPct": 88.33,
+       "widthPct": 14.17,
+       "heightPct": 6.11
+      }
+     },
+     {
+      "id": "e20",
+      "name": "星星列 6",
+      "target": {
+       "xPct": 68.75,
+       "yPct": 88.61,
+       "widthPct": 14.38,
+       "heightPct": 6.11
+      }
+     },
+     {
+      "id": "e21",
+      "name": "播放 1",
+      "target": {
+       "xPct": 24.58,
+       "yPct": 49.72,
+       "widthPct": 7.5,
+       "heightPct": 9.72
+      }
+     },
+     {
+      "id": "e22",
+      "name": "播放 2",
+      "target": {
+       "xPct": 57.29,
+       "yPct": 49.72,
+       "widthPct": 6.88,
+       "heightPct": 9.72
+      }
+     },
+     {
+      "id": "e23",
+      "name": "播放 3",
+      "target": {
+       "xPct": 90.21,
+       "yPct": 49.72,
+       "widthPct": 7.5,
+       "heightPct": 9.44
+      }
+     },
+     {
+      "id": "e24",
+      "name": "播放 4",
+      "target": {
+       "xPct": 24.58,
+       "yPct": 85.0,
+       "widthPct": 7.5,
+       "heightPct": 10.0
+      }
+     },
+     {
+      "id": "e25",
+      "name": "播放 5",
+      "target": {
+       "xPct": 57.08,
+       "yPct": 85.0,
+       "widthPct": 7.08,
+       "heightPct": 9.72
+      }
+     },
+     {
+      "id": "e26",
+      "name": "播放 6",
+      "target": {
+       "xPct": 90.0,
+       "yPct": 84.72,
+       "widthPct": 7.5,
+       "heightPct": 10.0
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 90,
+    "elementRatio": 0.928,
+    "style": 0.97,
+    "elementsTotal": 26,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "小芽",
+      "target": {
+       "xPct": 28.72,
+       "yPct": 0.24,
+       "widthPct": 33.33,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 15.38,
+       "yPct": 10.66,
+       "widthPct": 68.72,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e03",
+      "name": "年級分頁 1",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 20.38,
+       "widthPct": 31.28,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e04",
+      "name": "年級分頁 2",
+      "target": {
+       "xPct": 33.85,
+       "yPct": 20.38,
+       "widthPct": 32.82,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e05",
+      "name": "年級分頁 3",
+      "target": {
+       "xPct": 65.64,
+       "yPct": 20.38,
+       "widthPct": 31.79,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e06",
+      "name": "年級分頁 4",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 26.3,
+       "widthPct": 31.28,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e07",
+      "name": "年級分頁 5",
+      "target": {
+       "xPct": 34.36,
+       "yPct": 26.3,
+       "widthPct": 31.79,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e08",
+      "name": "年級分頁 6",
+      "target": {
+       "xPct": 65.64,
+       "yPct": 26.54,
+       "widthPct": 31.79,
+       "heightPct": 6.16
+      }
+     },
+     {
+      "id": "e09",
+      "name": "課卡 1",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 33.18,
+       "widthPct": 50.26,
+       "heightPct": 19.43
+      }
+     },
+     {
+      "id": "e10",
+      "name": "課卡 2",
+      "target": {
+       "xPct": 49.23,
+       "yPct": 33.18,
+       "widthPct": 50.77,
+       "heightPct": 19.43
+      }
+     },
+     {
+      "id": "e11",
+      "name": "課卡 3",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 52.61,
+       "widthPct": 50.26,
+       "heightPct": 19.19
+      }
+     },
+     {
+      "id": "e12",
+      "name": "課卡 4",
+      "target": {
+       "xPct": 49.23,
+       "yPct": 52.61,
+       "widthPct": 50.77,
+       "heightPct": 19.19
+      }
+     },
+     {
+      "id": "e13",
+      "name": "課卡 5",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 71.56,
+       "widthPct": 50.26,
+       "heightPct": 19.67
+      }
+     },
+     {
+      "id": "e14",
+      "name": "課卡 6",
+      "target": {
+       "xPct": 49.23,
+       "yPct": 71.56,
+       "widthPct": 50.77,
+       "heightPct": 19.67
+      }
+     },
+     {
+      "id": "e15",
+      "name": "播放 1",
+      "target": {
+       "xPct": 33.85,
+       "yPct": 45.5,
+       "widthPct": 14.36,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e16",
+      "name": "播放 2",
+      "target": {
+       "xPct": 84.1,
+       "yPct": 45.5,
+       "widthPct": 13.85,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e17",
+      "name": "播放 3",
+      "target": {
+       "xPct": 34.87,
+       "yPct": 64.45,
+       "widthPct": 13.33,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e18",
+      "name": "播放 4",
+      "target": {
+       "xPct": 84.1,
+       "yPct": 64.45,
+       "widthPct": 13.85,
+       "heightPct": 6.16
+      }
+     },
+     {
+      "id": "e19",
+      "name": "播放 5",
+      "target": {
+       "xPct": 34.87,
+       "yPct": 83.89,
+       "widthPct": 13.33,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e20",
+      "name": "播放 6",
+      "target": {
+       "xPct": 84.62,
+       "yPct": 83.89,
+       "widthPct": 13.33,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e21",
+      "name": "星星列 1",
+      "target": {
+       "xPct": 4.62,
+       "yPct": 46.45,
+       "widthPct": 20.51,
+       "heightPct": 4.5
+      }
+     },
+     {
+      "id": "e22",
+      "name": "星星列 2",
+      "target": {
+       "xPct": 53.33,
+       "yPct": 45.97,
+       "widthPct": 21.54,
+       "heightPct": 4.98
+      }
+     },
+     {
+      "id": "e23",
+      "name": "星星列 3",
+      "target": {
+       "xPct": 5.13,
+       "yPct": 65.64,
+       "widthPct": 19.49,
+       "heightPct": 4.03
+      }
+     },
+     {
+      "id": "e24",
+      "name": "星星列 4",
+      "target": {
+       "xPct": 53.85,
+       "yPct": 65.64,
+       "widthPct": 20.51,
+       "heightPct": 4.03
+      }
+     },
+     {
+      "id": "e25",
+      "name": "星星列 5",
+      "target": {
+       "xPct": 4.62,
+       "yPct": 85.07,
+       "widthPct": 20.51,
+       "heightPct": 4.27
+      }
+     },
+     {
+      "id": "e26",
+      "name": "星星列 6",
+      "target": {
+       "xPct": 53.85,
+       "yPct": 85.07,
+       "widthPct": 20.51,
+       "heightPct": 4.5
+      }
+     }
+    ]
+   }
+  },
+  "stroke": {
+   "diff": "小芽約目標 1/2 大；底部大橘色下一步箭頭缺（改小標籤）；畫板下多注音/部首小字列",
+   "fix": "小芽放大至目標高約 28%；補底部大箭頭鈕；小字列併入標題框",
+   "ipad": {
+    "score": 88,
+    "elementRatio": 0.917,
+    "style": 0.96,
+    "elementsTotal": 10,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.25,
+       "yPct": 0.56,
+       "widthPct": 11.88,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.75,
+       "yPct": 1.67,
+       "widthPct": 42.29,
+       "heightPct": 16.11
+      }
+     },
+     {
+      "id": "e03",
+      "name": "喇叭",
+      "target": {
+       "xPct": 75.21,
+       "yPct": 0.0,
+       "widthPct": 12.08,
+       "heightPct": 15.83
+      }
+     },
+     {
+      "id": "e04",
+      "name": "重新播放",
+      "target": {
+       "xPct": 87.08,
+       "yPct": 0.83,
+       "widthPct": 12.5,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e05",
+      "name": "筆順米字格",
+      "target": {
+       "xPct": 24.79,
+       "yPct": 22.78,
+       "widthPct": 28.96,
+       "heightPct": 39.44
+      }
+     },
+     {
+      "id": "e06",
+      "name": "描寫米字格",
+      "target": {
+       "xPct": 53.54,
+       "yPct": 22.22,
+       "widthPct": 29.38,
+       "heightPct": 40.0
+      }
+     },
+     {
+      "id": "e07",
+      "name": "播放",
+      "target": {
+       "xPct": 31.88,
+       "yPct": 58.61,
+       "widthPct": 14.79,
+       "heightPct": 19.72
+      }
+     },
+     {
+      "id": "e08",
+      "name": "鉛筆",
+      "target": {
+       "xPct": 62.71,
+       "yPct": 58.89,
+       "widthPct": 13.12,
+       "heightPct": 19.17
+      }
+     },
+     {
+      "id": "e09",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 38.33,
+       "yPct": 81.39,
+       "widthPct": 27.5,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e10",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.42,
+       "yPct": 46.67,
+       "widthPct": 25.0,
+       "heightPct": 42.5
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 86,
+    "elementRatio": 0.896,
+    "style": 0.96,
+    "elementsTotal": 10,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 3.32,
+       "widthPct": 23.08,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e02",
+      "name": "喇叭",
+      "target": {
+       "xPct": 55.38,
+       "yPct": 3.32,
+       "widthPct": 22.05,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e03",
+      "name": "重新播放",
+      "target": {
+       "xPct": 77.44,
+       "yPct": 3.08,
+       "widthPct": 22.05,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 18.97,
+       "yPct": 15.17,
+       "widthPct": 62.05,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e05",
+      "name": "筆順米字格",
+      "target": {
+       "xPct": 10.77,
+       "yPct": 31.99,
+       "widthPct": 40.51,
+       "heightPct": 21.33
+      }
+     },
+     {
+      "id": "e06",
+      "name": "描寫米字格",
+      "target": {
+       "xPct": 50.26,
+       "yPct": 31.99,
+       "widthPct": 41.03,
+       "heightPct": 21.09
+      }
+     },
+     {
+      "id": "e07",
+      "name": "播放",
+      "target": {
+       "xPct": 20.0,
+       "yPct": 51.9,
+       "widthPct": 21.54,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e08",
+      "name": "鉛筆",
+      "target": {
+       "xPct": 57.44,
+       "yPct": 52.13,
+       "widthPct": 23.08,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e09",
+      "name": "小芽",
+      "target": {
+       "xPct": 3.59,
+       "yPct": 63.74,
+       "widthPct": 38.46,
+       "heightPct": 23.7
+      }
+     },
+     {
+      "id": "e10",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 53.33,
+       "yPct": 80.81,
+       "widthPct": 45.13,
+       "heightPct": 12.32
+      }
+     }
+    ]
+   }
+  },
+  "word": {
+   "diff": "圖卡只有女孩一人（目標雙人＋小芽、帶畫架框）；字卡 3 張（目標 4 格）；下一步鈕小且半透明",
+   "fix": "圖卡換雙人圖＋畫架框；字卡托盤照目標 4 格寬度；下一步鈕放大不透明",
+   "ipad": {
+    "score": 82,
+    "elementRatio": 0.872,
+    "style": 0.94,
+    "elementsTotal": 13,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.56,
+       "widthPct": 12.08,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e02",
+      "name": "喇叭",
+      "target": {
+       "xPct": 86.67,
+       "yPct": 0.28,
+       "widthPct": 12.5,
+       "heightPct": 15.56
+      }
+     },
+     {
+      "id": "e03",
+      "name": "題圖",
+      "target": {
+       "xPct": 13.96,
+       "yPct": 21.39,
+       "widthPct": 25.83,
+       "heightPct": 42.5
+      }
+     },
+     {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 15.83,
+       "yPct": 25.28,
+       "widthPct": 13.54,
+       "heightPct": 32.22
+      }
+     },
+     {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 25.42,
+       "yPct": 26.94,
+       "widthPct": 13.54,
+       "heightPct": 30.56
+      }
+     },
+     {
+      "id": "e06",
+      "name": "答案空格 1",
+      "target": {
+       "xPct": 41.67,
+       "yPct": 36.94,
+       "widthPct": 22.29,
+       "heightPct": 29.44
+      }
+     },
+     {
+      "id": "e07",
+      "name": "答案空格 2",
+      "target": {
+       "xPct": 64.38,
+       "yPct": 36.67,
+       "widthPct": 21.25,
+       "heightPct": 30.0
+      }
+     },
+     {
+      "id": "e08",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 22.29,
+       "yPct": 70.28,
+       "widthPct": 14.79,
+       "heightPct": 21.67
+      }
+     },
+     {
+      "id": "e09",
+      "name": "字卡 2",
+      "target": {
+       "xPct": 37.5,
+       "yPct": 70.28,
+       "widthPct": 14.58,
+       "heightPct": 21.67
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 52.5,
+       "yPct": 70.56,
+       "widthPct": 14.58,
+       "heightPct": 21.11
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 67.5,
+       "yPct": 70.56,
+       "widthPct": 14.79,
+       "heightPct": 21.11
+      }
+     },
+     {
+      "id": "e12",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 85.42,
+       "yPct": 70.28,
+       "widthPct": 13.33,
+       "heightPct": 20.0
+      }
+     },
+     {
+      "id": "e13",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 57.5,
+       "widthPct": 23.75,
+       "heightPct": 33.61
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 80,
+    "elementRatio": 0.851,
+    "style": 0.94,
+    "elementsTotal": 11,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 2.37,
+       "widthPct": 21.03,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "喇叭",
+      "target": {
+       "xPct": 78.46,
+       "yPct": 2.37,
+       "widthPct": 21.03,
+       "heightPct": 9.72
+      }
+     },
+     {
+      "id": "e03",
+      "name": "題圖",
+      "target": {
+       "xPct": 24.1,
+       "yPct": 28.2,
+       "widthPct": 52.31,
+       "heightPct": 23.46
+      }
+     },
+     {
+      "id": "e04",
+      "name": "答案格 1",
+      "target": {
+       "xPct": 7.69,
+       "yPct": 53.08,
+       "widthPct": 41.54,
+       "heightPct": 18.01
+      }
+     },
+     {
+      "id": "e05",
+      "name": "答案格 2",
+      "target": {
+       "xPct": 48.21,
+       "yPct": 53.32,
+       "widthPct": 43.59,
+       "heightPct": 17.77
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 14.36,
+       "yPct": 70.62,
+       "widthPct": 42.05,
+       "heightPct": 16.82
+      }
+     },
+     {
+      "id": "e07",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 64.62,
+       "yPct": 74.88,
+       "widthPct": 26.15,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e08",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 6.67,
+       "yPct": 86.97,
+       "widthPct": 21.54,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e09",
+      "name": "字卡 2",
+      "target": {
+       "xPct": 27.18,
+       "yPct": 87.2,
+       "widthPct": 21.54,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 47.69,
+       "yPct": 87.2,
+       "widthPct": 21.54,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 69.23,
+       "yPct": 86.73,
+       "widthPct": 21.03,
+       "heightPct": 10.43
+      }
+     }
+    ]
+   }
+  },
+  "sentence": {
+   "diff": "雙人主圖約目標 60% 大且下移；目標 4 空格＋4 圖卡列不存在，改句子膠囊＋開始拼小鈕；小芽小",
+   "fix": "主圖放大至目標寬約 55%；拼句區照目標空格列＋圖卡列排版；開始鈕改大橘箭頭",
+   "ipad": {
+    "score": 72,
+    "elementRatio": 0.774,
+    "style": 0.93,
+    "elementsTotal": 16,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.25,
+       "yPct": 0.56,
+       "widthPct": 12.29,
+       "heightPct": 15.56
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 26.67,
+       "yPct": 0.83,
+       "widthPct": 45.83,
+       "heightPct": 16.39
+      }
+     },
+     {
+      "id": "e03",
+      "name": "喇叭",
+      "target": {
+       "xPct": 84.58,
+       "yPct": 1.39,
+       "widthPct": 14.79,
+       "heightPct": 14.44
+      }
+     },
+     {
+      "id": "e04",
+      "name": "題圖",
+      "target": {
+       "xPct": 22.71,
+       "yPct": 16.94,
+       "widthPct": 53.75,
+       "heightPct": 33.33
+      }
+     },
+     {
+      "id": "e05",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 23.12,
+       "yPct": 16.67,
+       "widthPct": 26.46,
+       "heightPct": 34.72
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 47.29,
+       "yPct": 16.39,
+       "widthPct": 28.54,
+       "heightPct": 35.83
+      }
+     },
+     {
+      "id": "e07",
+      "name": "答案格 1",
+      "target": {
+       "xPct": 20.0,
+       "yPct": 48.33,
+       "widthPct": 15.62,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e08",
+      "name": "答案格 2",
+      "target": {
+       "xPct": 35.0,
+       "yPct": 48.33,
+       "widthPct": 15.42,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e09",
+      "name": "答案格 3",
+      "target": {
+       "xPct": 49.79,
+       "yPct": 48.33,
+       "widthPct": 15.42,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e10",
+      "name": "答案格 4",
+      "target": {
+       "xPct": 64.38,
+       "yPct": 48.33,
+       "widthPct": 15.42,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 21.88,
+       "yPct": 65.83,
+       "widthPct": 14.79,
+       "heightPct": 20.83
+      }
+     },
+     {
+      "id": "e12",
+      "name": "字卡 2",
+      "target": {
+       "xPct": 36.46,
+       "yPct": 65.83,
+       "widthPct": 13.96,
+       "heightPct": 20.83
+      }
+     },
+     {
+      "id": "e13",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 50.62,
+       "yPct": 65.83,
+       "widthPct": 13.75,
+       "heightPct": 20.83
+      }
+     },
+     {
+      "id": "e14",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 64.58,
+       "yPct": 65.56,
+       "widthPct": 14.17,
+       "heightPct": 21.11
+      }
+     },
+     {
+      "id": "e15",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 60.0,
+       "widthPct": 19.79,
+       "heightPct": 28.06
+      }
+     },
+     {
+      "id": "e16",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 85.21,
+       "yPct": 75.28,
+       "widthPct": 13.75,
+       "heightPct": 18.06
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 70,
+    "elementRatio": 0.753,
+    "style": 0.93,
+    "elementsTotal": 15,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 1.66,
+       "widthPct": 24.1,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "喇叭",
+      "target": {
+       "xPct": 69.74,
+       "yPct": 1.42,
+       "widthPct": 28.21,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e03",
+      "name": "標題框",
+      "target": {
+       "xPct": 6.15,
+       "yPct": 11.61,
+       "widthPct": 88.21,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 26.07,
+       "widthPct": 52.82,
+       "heightPct": 26.07
+      }
+     },
+     {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 41.03,
+       "yPct": 26.78,
+       "widthPct": 57.44,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "e06",
+      "name": "答案格 1",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 49.29,
+       "widthPct": 24.1,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e07",
+      "name": "答案格 2",
+      "target": {
+       "xPct": 26.15,
+       "yPct": 49.53,
+       "widthPct": 22.56,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e08",
+      "name": "答案格 3",
+      "target": {
+       "xPct": 48.21,
+       "yPct": 49.29,
+       "widthPct": 24.62,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e09",
+      "name": "答案格 4",
+      "target": {
+       "xPct": 71.79,
+       "yPct": 49.53,
+       "widthPct": 26.15,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 60.9,
+       "widthPct": 24.62,
+       "heightPct": 12.32
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 2",
+      "target": {
+       "xPct": 26.15,
+       "yPct": 61.37,
+       "widthPct": 24.1,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e12",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 49.23,
+       "yPct": 61.14,
+       "widthPct": 24.62,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e13",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 73.33,
+       "yPct": 61.37,
+       "widthPct": 26.67,
+       "heightPct": 12.09
+      }
+     },
+     {
+      "id": "e14",
+      "name": "小芽",
+      "target": {
+       "xPct": 2.56,
+       "yPct": 72.51,
+       "widthPct": 44.1,
+       "heightPct": 18.01
+      }
+     },
+     {
+      "id": "e15",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 70.77,
+       "yPct": 84.6,
+       "widthPct": 28.72,
+       "heightPct": 14.45
+      }
+     }
+    ]
+   }
+  },
+  "quiz-answering": {
+   "diff": "舞台圖只有女孩小圖（目標雙人滿版）；字卡較小；下一題鈕小；多題目膠囊與提示列",
+   "fix": "舞台圖滿版雙人；字卡放大至目標格寬；下一題改大圓箭頭",
+   "ipad": {
+    "score": 80,
+    "elementRatio": 0.851,
+    "style": 0.94,
+    "elementsTotal": 13,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.25,
+       "yPct": 0.56,
+       "widthPct": 12.71,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度點列",
+      "target": {
+       "xPct": 31.67,
+       "yPct": 1.67,
+       "widthPct": 32.29,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 64.58,
+       "yPct": 0.83,
+       "widthPct": 32.5,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e04",
+      "name": "題圖",
+      "target": {
+       "xPct": 31.88,
+       "yPct": 21.67,
+       "widthPct": 41.88,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "e05",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 32.08,
+       "yPct": 22.22,
+       "widthPct": 21.25,
+       "heightPct": 25.56
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 51.88,
+       "yPct": 21.94,
+       "widthPct": 20.0,
+       "heightPct": 26.39
+      }
+     },
+     {
+      "id": "e07",
+      "name": "答案空格",
+      "target": {
+       "xPct": 30.42,
+       "yPct": 48.61,
+       "widthPct": 43.75,
+       "heightPct": 9.17
+      }
+     },
+     {
+      "id": "e08",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 23.12,
+       "yPct": 69.72,
+       "widthPct": 14.58,
+       "heightPct": 21.67
+      }
+     },
+     {
+      "id": "e09",
+      "name": "字卡 2",
+      "target": {
+       "xPct": 38.12,
+       "yPct": 70.0,
+       "widthPct": 14.17,
+       "heightPct": 21.39
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 53.12,
+       "yPct": 69.72,
+       "widthPct": 13.96,
+       "heightPct": 21.39
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 67.29,
+       "yPct": 70.0,
+       "widthPct": 14.58,
+       "heightPct": 21.39
+      }
+     },
+     {
+      "id": "e12",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 82.5,
+       "yPct": 68.89,
+       "widthPct": 16.88,
+       "heightPct": 21.67
+      }
+     },
+     {
+      "id": "e13",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 54.72,
+       "widthPct": 22.29,
+       "heightPct": 34.17
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 78,
+    "elementRatio": 0.83,
+    "style": 0.94,
+    "elementsTotal": 11,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 2.13,
+       "widthPct": 23.08,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度點列",
+      "target": {
+       "xPct": 22.05,
+       "yPct": 11.37,
+       "widthPct": 55.38,
+       "heightPct": 5.45
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 22.56,
+       "yPct": 16.82,
+       "widthPct": 55.9,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e04",
+      "name": "題圖",
+      "target": {
+       "xPct": 17.44,
+       "yPct": 28.91,
+       "widthPct": 66.15,
+       "heightPct": 24.41
+      }
+     },
+     {
+      "id": "e05",
+      "name": "答案空格",
+      "target": {
+       "xPct": 24.62,
+       "yPct": 45.73,
+       "widthPct": 52.31,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 32.31,
+       "yPct": 54.03,
+       "widthPct": 33.85,
+       "heightPct": 18.01
+      }
+     },
+     {
+      "id": "e07",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 5.64,
+       "yPct": 70.85,
+       "widthPct": 24.1,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e08",
+      "name": "字卡 2",
+      "target": {
+       "xPct": 28.21,
+       "yPct": 70.85,
+       "widthPct": 22.56,
+       "heightPct": 10.9
+      }
+     },
+     {
+      "id": "e09",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 49.74,
+       "yPct": 70.62,
+       "widthPct": 23.08,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 71.79,
+       "yPct": 70.85,
+       "widthPct": 22.05,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e11",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 35.38,
+       "yPct": 81.75,
+       "widthPct": 30.77,
+       "heightPct": 14.69
+      }
+     }
+    ]
+   }
+  },
+  "quiz-correct": {
+   "diff": "答對綠勾圖縮小置中（目標滿版舞台）；字卡列與答對膠囊擠壓舞台",
+   "fix": "答對圖滿版舞台；回饋膠囊移至舞台下方不佔舞台高",
+   "ipad": {
+    "score": 78,
+    "elementRatio": 0.83,
+    "style": 0.94,
+    "elementsTotal": 14,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.5,
+       "heightPct": 17.78
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度點列",
+      "target": {
+       "xPct": 28.75,
+       "yPct": 1.39,
+       "widthPct": 29.38,
+       "heightPct": 7.78
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 61.25,
+       "yPct": 0.83,
+       "widthPct": 35.62,
+       "heightPct": 9.17
+      }
+     },
+     {
+      "id": "e04",
+      "name": "題圖",
+      "target": {
+       "xPct": 23.12,
+       "yPct": 19.72,
+       "widthPct": 55.62,
+       "heightPct": 41.11
+      }
+     },
+     {
+      "id": "e05",
+      "name": "正確勾",
+      "target": {
+       "xPct": 42.92,
+       "yPct": 30.83,
+       "widthPct": 16.04,
+       "heightPct": 16.94
+      }
+     },
+     {
+      "id": "e06",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 26.04,
+       "yPct": 23.89,
+       "widthPct": 17.71,
+       "heightPct": 26.94
+      }
+     },
+     {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 58.75,
+       "yPct": 22.22,
+       "widthPct": 17.71,
+       "heightPct": 29.17
+      }
+     },
+     {
+      "id": "e08",
+      "name": "星星列",
+      "target": {
+       "xPct": 40.62,
+       "yPct": 47.5,
+       "widthPct": 20.42,
+       "heightPct": 9.17
+      }
+     },
+     {
+      "id": "e09",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.21,
+       "yPct": 53.33,
+       "widthPct": 24.58,
+       "heightPct": 34.17
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 22.92,
+       "yPct": 68.61,
+       "widthPct": 15.21,
+       "heightPct": 22.22
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 2 正確",
+      "target": {
+       "xPct": 37.71,
+       "yPct": 68.61,
+       "widthPct": 15.0,
+       "heightPct": 22.22
+      }
+     },
+     {
+      "id": "e12",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 52.08,
+       "yPct": 68.61,
+       "widthPct": 15.21,
+       "heightPct": 22.22
+      }
+     },
+     {
+      "id": "e13",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 67.08,
+       "yPct": 68.33,
+       "widthPct": 15.21,
+       "heightPct": 22.5
+      }
+     },
+     {
+      "id": "e14",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 82.5,
+       "yPct": 67.78,
+       "widthPct": 16.25,
+       "heightPct": 23.06
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 76,
+    "elementRatio": 0.809,
+    "style": 0.94,
+    "elementsTotal": 14,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 1.42,
+       "widthPct": 23.59,
+       "heightPct": 10.9
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度點列",
+      "target": {
+       "xPct": 21.03,
+       "yPct": 9.95,
+       "widthPct": 61.54,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 20.51,
+       "yPct": 15.88,
+       "widthPct": 62.05,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e04",
+      "name": "成功框",
+      "target": {
+       "xPct": 10.26,
+       "yPct": 28.91,
+       "widthPct": 80.0,
+       "heightPct": 23.93
+      }
+     },
+     {
+      "id": "e05",
+      "name": "正確勾",
+      "target": {
+       "xPct": 37.44,
+       "yPct": 34.12,
+       "widthPct": 22.56,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e06",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 14.36,
+       "yPct": 33.41,
+       "widthPct": 27.18,
+       "heightPct": 13.98
+      }
+     },
+     {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 57.44,
+       "yPct": 32.7,
+       "widthPct": 27.18,
+       "heightPct": 15.17
+      }
+     },
+     {
+      "id": "e08",
+      "name": "星星列",
+      "target": {
+       "xPct": 32.82,
+       "yPct": 43.84,
+       "widthPct": 32.31,
+       "heightPct": 6.16
+      }
+     },
+     {
+      "id": "e09",
+      "name": "小芽",
+      "target": {
+       "xPct": 31.79,
+       "yPct": 53.08,
+       "widthPct": 36.41,
+       "heightPct": 17.54
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 2.56,
+       "yPct": 69.67,
+       "widthPct": 25.13,
+       "heightPct": 12.8
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 2 正確",
+      "target": {
+       "xPct": 25.64,
+       "yPct": 69.91,
+       "widthPct": 25.64,
+       "heightPct": 12.09
+      }
+     },
+     {
+      "id": "e12",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 49.23,
+       "yPct": 69.91,
+       "widthPct": 25.64,
+       "heightPct": 12.32
+      }
+     },
+     {
+      "id": "e13",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 73.33,
+       "yPct": 69.67,
+       "widthPct": 24.62,
+       "heightPct": 12.8
+      }
+     },
+     {
+      "id": "e14",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 33.33,
+       "yPct": 82.23,
+       "widthPct": 32.31,
+       "heightPct": 13.98
+      }
+     }
+    ]
+   }
+  },
+  "quiz-wrong": {
+   "diff": "答錯無紅 X 字卡（目標第 2 格紅 X）；舞台圖小單人；回饋改膠囊",
+   "fix": "答錯字卡顯示紅 X 框；舞台圖滿版；回饋位置照目標",
+   "ipad": {
+    "score": 76,
+    "elementRatio": 0.809,
+    "style": 0.94,
+    "elementsTotal": 13,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.42,
+       "yPct": 0.28,
+       "widthPct": 13.12,
+       "heightPct": 16.94
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度點列",
+      "target": {
+       "xPct": 30.62,
+       "yPct": 1.11,
+       "widthPct": 31.88,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 64.79,
+       "yPct": 0.83,
+       "widthPct": 32.29,
+       "heightPct": 9.17
+      }
+     },
+     {
+      "id": "e04",
+      "name": "題圖",
+      "target": {
+       "xPct": 32.08,
+       "yPct": 23.33,
+       "widthPct": 41.46,
+       "heightPct": 25.56
+      }
+     },
+     {
+      "id": "e05",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 31.88,
+       "yPct": 23.33,
+       "widthPct": 20.83,
+       "heightPct": 25.56
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 50.62,
+       "yPct": 23.06,
+       "widthPct": 22.5,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "e07",
+      "name": "答案空格",
+      "target": {
+       "xPct": 30.21,
+       "yPct": 48.06,
+       "widthPct": 42.92,
+       "heightPct": 9.72
+      }
+     },
+     {
+      "id": "e08",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 23.12,
+       "yPct": 69.44,
+       "widthPct": 14.58,
+       "heightPct": 21.11
+      }
+     },
+     {
+      "id": "e09",
+      "name": "字卡 2 做錯",
+      "target": {
+       "xPct": 37.29,
+       "yPct": 69.72,
+       "widthPct": 15.42,
+       "heightPct": 20.83
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 51.88,
+       "yPct": 69.72,
+       "widthPct": 15.42,
+       "heightPct": 20.83
+      }
+     },
+     {
+      "id": "e11",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 66.88,
+       "yPct": 69.72,
+       "widthPct": 15.0,
+       "heightPct": 21.39
+      }
+     },
+     {
+      "id": "e12",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 82.08,
+       "yPct": 68.89,
+       "widthPct": 16.04,
+       "heightPct": 21.67
+      }
+     },
+     {
+      "id": "e13",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.21,
+       "yPct": 54.72,
+       "widthPct": 23.54,
+       "heightPct": 33.06
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 74,
+    "elementRatio": 0.787,
+    "style": 0.94,
+    "elementsTotal": 11,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 1.66,
+       "widthPct": 26.15,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度點列",
+      "target": {
+       "xPct": 21.54,
+       "yPct": 12.32,
+       "widthPct": 57.95,
+       "heightPct": 5.69
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 22.05,
+       "yPct": 18.25,
+       "widthPct": 57.44,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e04",
+      "name": "題圖",
+      "target": {
+       "xPct": 18.97,
+       "yPct": 35.31,
+       "widthPct": 63.08,
+       "heightPct": 20.38
+      }
+     },
+     {
+      "id": "e05",
+      "name": "答案空格",
+      "target": {
+       "xPct": 23.08,
+       "yPct": 50.95,
+       "widthPct": 54.87,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 33.33,
+       "yPct": 58.29,
+       "widthPct": 35.38,
+       "heightPct": 16.35
+      }
+     },
+     {
+      "id": "e07",
+      "name": "字卡 1",
+      "target": {
+       "xPct": 4.1,
+       "yPct": 74.41,
+       "widthPct": 24.62,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e08",
+      "name": "字卡 2 做錯",
+      "target": {
+       "xPct": 27.69,
+       "yPct": 74.41,
+       "widthPct": 25.13,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e09",
+      "name": "字卡 3",
+      "target": {
+       "xPct": 49.74,
+       "yPct": 74.17,
+       "widthPct": 26.15,
+       "heightPct": 12.09
+      }
+     },
+     {
+      "id": "e10",
+      "name": "字卡 4",
+      "target": {
+       "xPct": 73.85,
+       "yPct": 74.17,
+       "widthPct": 23.08,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e11",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 35.9,
+       "yPct": 84.83,
+       "widthPct": 28.21,
+       "heightPct": 12.56
+      }
+     }
+    ]
+   }
+  },
+  "result": {
+   "diff": "星星/頒獎台約目標 70% 大；底部兩鈕小；小芽造型不同、多小雙人",
+   "fix": "星星台放大；底部鈕放大至目標直徑；移除小雙人或放大至目標比例",
+   "ipad": {
+    "score": 86,
+    "elementRatio": 0.905,
+    "style": 0.95,
+    "elementsTotal": 8,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "標題框",
+      "target": {
+       "xPct": 24.58,
+       "yPct": 2.5,
+       "widthPct": 50.62,
+       "heightPct": 16.94
+      }
+     },
+     {
+      "id": "e02",
+      "name": "獎勵星 1",
+      "target": {
+       "xPct": 30.83,
+       "yPct": 25.0,
+       "widthPct": 15.42,
+       "heightPct": 21.94
+      }
+     },
+     {
+      "id": "e03",
+      "name": "獎勵星 2",
+      "target": {
+       "xPct": 45.42,
+       "yPct": 24.17,
+       "widthPct": 17.08,
+       "heightPct": 23.06
+      }
+     },
+     {
+      "id": "e04",
+      "name": "獎勵星 3",
+      "target": {
+       "xPct": 62.5,
+       "yPct": 26.11,
+       "widthPct": 15.0,
+       "heightPct": 22.22
+      }
+     },
+     {
+      "id": "e05",
+      "name": "愛心列",
+      "target": {
+       "xPct": 31.25,
+       "yPct": 54.72,
+       "widthPct": 45.0,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 3.12,
+       "yPct": 31.67,
+       "widthPct": 28.12,
+       "heightPct": 41.39
+      }
+     },
+     {
+      "id": "e07",
+      "name": "返回地圖",
+      "target": {
+       "xPct": 26.88,
+       "yPct": 70.56,
+       "widthPct": 21.25,
+       "heightPct": 26.11
+      }
+     },
+     {
+      "id": "e08",
+      "name": "重新播放",
+      "target": {
+       "xPct": 52.08,
+       "yPct": 70.28,
+       "widthPct": 20.83,
+       "heightPct": 26.39
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 88,
+    "elementRatio": 0.926,
+    "style": 0.95,
+    "elementsTotal": 8,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "標題框",
+      "target": {
+       "xPct": 8.21,
+       "yPct": 10.66,
+       "widthPct": 83.59,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e02",
+      "name": "獎勵星 1",
+      "target": {
+       "xPct": 18.46,
+       "yPct": 32.23,
+       "widthPct": 24.1,
+       "heightPct": 13.51
+      }
+     },
+     {
+      "id": "e03",
+      "name": "獎勵星 2",
+      "target": {
+       "xPct": 39.49,
+       "yPct": 31.52,
+       "widthPct": 24.62,
+       "heightPct": 14.22
+      }
+     },
+     {
+      "id": "e04",
+      "name": "獎勵星 3",
+      "target": {
+       "xPct": 60.51,
+       "yPct": 33.18,
+       "widthPct": 23.59,
+       "heightPct": 13.03
+      }
+     },
+     {
+      "id": "e05",
+      "name": "愛心列",
+      "target": {
+       "xPct": 18.97,
+       "yPct": 47.87,
+       "widthPct": 64.1,
+       "heightPct": 8.53
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 21.54,
+       "yPct": 55.45,
+       "widthPct": 46.67,
+       "heightPct": 24.41
+      }
+     },
+     {
+      "id": "e07",
+      "name": "返回地圖",
+      "target": {
+       "xPct": 11.28,
+       "yPct": 78.44,
+       "widthPct": 35.38,
+       "heightPct": 15.88
+      }
+     },
+     {
+      "id": "e08",
+      "name": "重新播放",
+      "target": {
+       "xPct": 52.82,
+       "yPct": 78.44,
+       "widthPct": 33.33,
+       "heightPct": 15.88
+      }
+     }
+    ]
+   }
+  },
+  "complete": {
+   "diff": "下一步鈕較窄，其餘元素位置/大小接近目標",
+   "fix": "下一步鈕加寬至目標寬約 30%",
+   "ipad": {
+    "score": 95,
+    "elementRatio": 0.969,
+    "style": 0.98,
+    "elementsTotal": 8,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.46,
+       "yPct": 1.39,
+       "widthPct": 11.88,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.12,
+       "yPct": 0.0,
+       "widthPct": 44.38,
+       "heightPct": 18.33
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星獎盃",
+      "target": {
+       "xPct": 40.42,
+       "yPct": 23.61,
+       "widthPct": 19.79,
+       "heightPct": 31.39
+      }
+     },
+     {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 15.62,
+       "yPct": 22.78,
+       "widthPct": 27.08,
+       "heightPct": 56.94
+      }
+     },
+     {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 56.25,
+       "yPct": 21.11,
+       "widthPct": 26.67,
+       "heightPct": 58.61
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 41.04,
+       "yPct": 53.89,
+       "widthPct": 18.75,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "e07",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 30.62,
+       "yPct": 79.44,
+       "widthPct": 38.96,
+       "heightPct": 17.78
+      }
+     },
+     {
+      "id": "e08",
+      "name": "回首頁",
+      "target": {
+       "xPct": 71.04,
+       "yPct": 78.33,
+       "widthPct": 13.96,
+       "heightPct": 18.33
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 95,
+    "elementRatio": 0.969,
+    "style": 0.98,
+    "elementsTotal": 8,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 3.59,
+       "yPct": 1.9,
+       "widthPct": 22.05,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 22.05,
+       "yPct": 11.14,
+       "widthPct": 57.44,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星獎盃",
+      "target": {
+       "xPct": 34.36,
+       "yPct": 32.23,
+       "widthPct": 34.36,
+       "heightPct": 28.91
+      }
+     },
+     {
+      "id": "e04",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 5.64,
+       "yPct": 42.18,
+       "widthPct": 36.92,
+       "heightPct": 31.52
+      }
+     },
+     {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 57.44,
+       "yPct": 43.84,
+       "widthPct": 42.56,
+       "heightPct": 29.86
+      }
+     },
+     {
+      "id": "e06",
+      "name": "小芽",
+      "target": {
+       "xPct": 31.79,
+       "yPct": 57.82,
+       "widthPct": 35.38,
+       "heightPct": 16.82
+      }
+     },
+     {
+      "id": "e07",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 16.41,
+       "yPct": 80.81,
+       "widthPct": 56.41,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e08",
+      "name": "回首頁",
+      "target": {
+       "xPct": 69.23,
+       "yPct": 80.81,
+       "widthPct": 26.67,
+       "heightPct": 12.32
+      }
+     }
+    ]
+   }
+  },
+  "story": {
+   "diff": "左頁圖為方形滿版（目標圓角內嵌雙人近景）；頁碼 1/5 取代圓點；翻頁標籤小字",
+   "fix": "左頁圖加圓角內距；頁碼改圓點或併入書脊下",
+   "ipad": {
+    "score": 90,
+    "elementRatio": 0.938,
+    "style": 0.96,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 0.28,
+       "widthPct": 11.46,
+       "heightPct": 15.56
+      }
+     },
+     {
+      "id": "e02",
+      "name": "喇叭",
+      "target": {
+       "xPct": 87.5,
+       "yPct": 0.83,
+       "widthPct": 11.88,
+       "heightPct": 15.28
+      }
+     },
+     {
+      "id": "e03",
+      "name": "書本外框",
+      "target": {
+       "xPct": 12.92,
+       "yPct": 20.83,
+       "widthPct": 73.54,
+       "heightPct": 57.5
+      }
+     },
+     {
+      "id": "e04",
+      "name": "故事插圖",
+      "target": {
+       "xPct": 16.88,
+       "yPct": 26.94,
+       "widthPct": 31.04,
+       "heightPct": 39.44
+      }
+     },
+     {
+      "id": "e05",
+      "name": "右頁文字區",
+      "target": {
+       "xPct": 48.75,
+       "yPct": 25.0,
+       "widthPct": 32.92,
+       "heightPct": 41.67
+      }
+     },
+     {
+      "id": "e06",
+      "name": "翻上一頁",
+      "target": {
+       "xPct": 8.75,
+       "yPct": 41.67,
+       "widthPct": 10.62,
+       "heightPct": 13.33
+      }
+     },
+     {
+      "id": "e07",
+      "name": "翻下一頁",
+      "target": {
+       "xPct": 78.96,
+       "yPct": 41.11,
+       "widthPct": 10.42,
+       "heightPct": 14.72
+      }
+     },
+     {
+      "id": "e08",
+      "name": "進度點列",
+      "target": {
+       "xPct": 41.88,
+       "yPct": 69.17,
+       "widthPct": 13.75,
+       "heightPct": 8.61
+      }
+     },
+     {
+      "id": "e09",
+      "name": "小芽",
+      "target": {
+       "xPct": 78.96,
+       "yPct": 52.22,
+       "widthPct": 18.75,
+       "heightPct": 24.44
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 88,
+    "elementRatio": 0.917,
+    "style": 0.96,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 8.29,
+       "widthPct": 20.51,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "喇叭",
+      "target": {
+       "xPct": 77.95,
+       "yPct": 8.29,
+       "widthPct": 22.05,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e03",
+      "name": "書本外框",
+      "target": {
+       "xPct": 2.56,
+       "yPct": 35.78,
+       "widthPct": 94.36,
+       "heightPct": 33.41
+      }
+     },
+     {
+      "id": "e04",
+      "name": "故事插圖",
+      "target": {
+       "xPct": 10.77,
+       "yPct": 39.34,
+       "widthPct": 41.03,
+       "heightPct": 23.7
+      }
+     },
+     {
+      "id": "e05",
+      "name": "右頁文字區",
+      "target": {
+       "xPct": 50.26,
+       "yPct": 36.73,
+       "widthPct": 43.08,
+       "heightPct": 26.3
+      }
+     },
+     {
+      "id": "e06",
+      "name": "翻上一頁",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 46.21,
+       "widthPct": 14.87,
+       "heightPct": 8.77
+      }
+     },
+     {
+      "id": "e07",
+      "name": "翻下一頁",
+      "target": {
+       "xPct": 82.56,
+       "yPct": 46.21,
+       "widthPct": 17.44,
+       "heightPct": 8.77
+      }
+     },
+     {
+      "id": "e08",
+      "name": "進度點列",
+      "target": {
+       "xPct": 37.44,
+       "yPct": 61.61,
+       "widthPct": 27.18,
+       "heightPct": 7.58
+      }
+     },
+     {
+      "id": "e09",
+      "name": "小芽",
+      "target": {
+       "xPct": 77.95,
+       "yPct": 62.8,
+       "widthPct": 22.05,
+       "heightPct": 10.43
+      }
+     }
+    ]
+   }
+  },
+  "parent-hold": {
+   "diff": "只有素色彈窗（目標整頁秋天小屋場景＋大面板）；爸媽圖小且分開；長按圓鈕約目標 1/3、無進度環",
+   "fix": "彈窗換目標場景背景與大面板；長按鈕放大加青色進度環；爸媽合照圖置中放大",
+   "ipad": {
+    "score": 55,
+    "elementRatio": 0.688,
+    "style": 0.8,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 1.11,
+       "widthPct": 12.5,
+       "heightPct": 16.11
+      }
+     },
+     {
+      "id": "e02",
+      "name": "長按入口框",
+      "target": {
+       "xPct": 21.04,
+       "yPct": 9.17,
+       "widthPct": 57.08,
+       "heightPct": 83.89
+      }
+     },
+     {
+      "id": "e03",
+      "name": "家長圖示",
+      "target": {
+       "xPct": 37.08,
+       "yPct": 12.22,
+       "widthPct": 23.96,
+       "heightPct": 29.17
+      }
+     },
+     {
+      "id": "e04",
+      "name": "關閉",
+      "target": {
+       "xPct": 66.46,
+       "yPct": 7.78,
+       "widthPct": 10.42,
+       "heightPct": 13.33
+      }
+     },
+     {
+      "id": "e05",
+      "name": "長按",
+      "target": {
+       "xPct": 30.42,
+       "yPct": 41.11,
+       "widthPct": 37.5,
+       "heightPct": 47.5
+      }
+     },
+     {
+      "id": "e06",
+      "name": "長按進度環",
+      "target": {
+       "xPct": 31.46,
+       "yPct": 40.28,
+       "widthPct": 37.08,
+       "heightPct": 48.89
+      }
+     },
+     {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 2.71,
+       "yPct": 41.94,
+       "widthPct": 21.25,
+       "heightPct": 44.17
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 55,
+    "elementRatio": 0.688,
+    "style": 0.8,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 6.87,
+       "widthPct": 22.56,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e02",
+      "name": "長按面板",
+      "target": {
+       "xPct": 8.72,
+       "yPct": 19.19,
+       "widthPct": 84.62,
+       "heightPct": 51.18
+      }
+     },
+     {
+      "id": "e03",
+      "name": "家長圖示",
+      "target": {
+       "xPct": 31.79,
+       "yPct": 22.51,
+       "widthPct": 43.59,
+       "heightPct": 17.3
+      }
+     },
+     {
+      "id": "e04",
+      "name": "關閉",
+      "target": {
+       "xPct": 72.31,
+       "yPct": 18.48,
+       "widthPct": 20.51,
+       "heightPct": 9.0
+      }
+     },
+     {
+      "id": "e05",
+      "name": "長按",
+      "target": {
+       "xPct": 22.05,
+       "yPct": 37.91,
+       "widthPct": 60.51,
+       "heightPct": 28.44
+      }
+     },
+     {
+      "id": "e06",
+      "name": "長按進度環",
+      "target": {
+       "xPct": 18.97,
+       "yPct": 37.44,
+       "widthPct": 65.64,
+       "heightPct": 29.62
+      }
+     },
+     {
+      "id": "e07",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 60.9,
+       "widthPct": 43.08,
+       "heightPct": 27.25
+      }
+     }
+    ]
+   }
+  },
+  "parent-panel": {
+   "diff": "上半面板接近但爸媽/小芽小；下半是一般網頁表格列（目標圖示磚面板）；標題框位置偏上",
+   "fix": "下半改圖示磚排版或收合預設只顯示面板；爸媽放大至目標高",
+   "ipad": {
+    "score": 62,
+    "elementRatio": 0.729,
+    "style": 0.85,
+    "elementsTotal": 15,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "標題框",
+      "target": {
+       "xPct": 23.12,
+       "yPct": 5.0,
+       "widthPct": 38.33,
+       "heightPct": 19.72
+      }
+     },
+     {
+      "id": "e02",
+      "name": "家長圖示 1",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 31.11,
+       "widthPct": 22.5,
+       "heightPct": 50.56
+      }
+     },
+     {
+      "id": "e03",
+      "name": "家長圖示 2",
+      "target": {
+       "xPct": 77.71,
+       "yPct": 43.89,
+       "widthPct": 22.29,
+       "heightPct": 50.56
+      }
+     },
+     {
+      "id": "e04",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.46,
+       "yPct": 65.0,
+       "widthPct": 22.5,
+       "heightPct": 32.5
+      }
+     },
+     {
+      "id": "e05",
+      "name": "進度卡",
+      "target": {
+       "xPct": 19.17,
+       "yPct": 25.83,
+       "widthPct": 61.25,
+       "heightPct": 25.56
+      }
+     },
+     {
+      "id": "e06",
+      "name": "星星列",
+      "target": {
+       "xPct": 40.62,
+       "yPct": 37.78,
+       "widthPct": 33.96,
+       "heightPct": 9.17
+      }
+     },
+     {
+      "id": "e07",
+      "name": "教材選擇卡",
+      "target": {
+       "xPct": 18.75,
+       "yPct": 50.83,
+       "widthPct": 61.67,
+       "heightPct": 25.28
+      }
+     },
+     {
+      "id": "e08",
+      "name": "教材入口 1",
+      "target": {
+       "xPct": 21.04,
+       "yPct": 52.78,
+       "widthPct": 18.12,
+       "heightPct": 20.28
+      }
+     },
+     {
+      "id": "e09",
+      "name": "教材入口 2",
+      "target": {
+       "xPct": 40.21,
+       "yPct": 54.17,
+       "widthPct": 12.5,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e10",
+      "name": "教材入口 3",
+      "target": {
+       "xPct": 52.5,
+       "yPct": 54.17,
+       "widthPct": 12.71,
+       "heightPct": 17.78
+      }
+     },
+     {
+      "id": "e11",
+      "name": "教材入口 4",
+      "target": {
+       "xPct": 65.21,
+       "yPct": 53.89,
+       "widthPct": 12.5,
+       "heightPct": 18.06
+      }
+     },
+     {
+      "id": "e12",
+      "name": "設定按鈕",
+      "target": {
+       "xPct": 21.25,
+       "yPct": 74.44,
+       "widthPct": 18.33,
+       "heightPct": 21.94
+      }
+     },
+     {
+      "id": "e13",
+      "name": "返回",
+      "target": {
+       "xPct": 41.46,
+       "yPct": 76.39,
+       "widthPct": 11.04,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e14",
+      "name": "播放",
+      "target": {
+       "xPct": 52.5,
+       "yPct": 76.39,
+       "widthPct": 12.5,
+       "heightPct": 15.28
+      }
+     },
+     {
+      "id": "e15",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 65.83,
+       "yPct": 76.39,
+       "widthPct": 11.67,
+       "heightPct": 15.56
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 60,
+    "elementRatio": 0.706,
+    "style": 0.85,
+    "elementsTotal": 17,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "標題框",
+      "target": {
+       "xPct": 21.54,
+       "yPct": 16.35,
+       "widthPct": 58.46,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e02",
+      "name": "進度卡",
+      "target": {
+       "xPct": 8.21,
+       "yPct": 27.25,
+       "widthPct": 82.56,
+       "heightPct": 14.45
+      }
+     },
+     {
+      "id": "e03",
+      "name": "教材卡",
+      "target": {
+       "xPct": 7.18,
+       "yPct": 40.76,
+       "widthPct": 84.62,
+       "heightPct": 21.33
+      }
+     },
+     {
+      "id": "e04",
+      "name": "控制卡",
+      "target": {
+       "xPct": 8.21,
+       "yPct": 61.85,
+       "widthPct": 83.08,
+       "heightPct": 13.74
+      }
+     },
+     {
+      "id": "e05",
+      "name": "星星列",
+      "target": {
+       "xPct": 40.0,
+       "yPct": 32.23,
+       "widthPct": 43.59,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e06",
+      "name": "書本入口",
+      "target": {
+       "xPct": 13.33,
+       "yPct": 28.44,
+       "widthPct": 27.18,
+       "heightPct": 12.32
+      }
+     },
+     {
+      "id": "e07",
+      "name": "教材入口 1",
+      "target": {
+       "xPct": 11.79,
+       "yPct": 40.76,
+       "widthPct": 27.69,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e08",
+      "name": "教材入口 2",
+      "target": {
+       "xPct": 41.03,
+       "yPct": 42.42,
+       "widthPct": 21.54,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e09",
+      "name": "教材入口 3",
+      "target": {
+       "xPct": 63.59,
+       "yPct": 42.42,
+       "widthPct": 23.08,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e10",
+      "name": "尋找",
+      "target": {
+       "xPct": 18.97,
+       "yPct": 52.84,
+       "widthPct": 30.26,
+       "heightPct": 9.48
+      }
+     },
+     {
+      "id": "e11",
+      "name": "設定按鈕",
+      "target": {
+       "xPct": 52.31,
+       "yPct": 53.32,
+       "widthPct": 30.26,
+       "heightPct": 9.0
+      }
+     },
+     {
+      "id": "e12",
+      "name": "返回",
+      "target": {
+       "xPct": 17.95,
+       "yPct": 62.8,
+       "widthPct": 22.56,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e13",
+      "name": "播放",
+      "target": {
+       "xPct": 38.97,
+       "yPct": 62.8,
+       "widthPct": 20.51,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e14",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 60.0,
+       "yPct": 62.8,
+       "widthPct": 23.59,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e15",
+      "name": "小芽",
+      "target": {
+       "xPct": 31.79,
+       "yPct": 77.49,
+       "widthPct": 36.41,
+       "heightPct": 18.25
+      }
+     },
+     {
+      "id": "e16",
+      "name": "家長角色 1",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 72.04,
+       "widthPct": 38.97,
+       "heightPct": 25.59
+      }
+     },
+     {
+      "id": "e17",
+      "name": "家長角色 2",
+      "target": {
+       "xPct": 65.64,
+       "yPct": 72.27,
+       "widthPct": 34.36,
+       "heightPct": 25.59
+      }
+     }
+    ]
+   }
+  },
+  "settings": {
+   "diff": "面板內改網頁列（目標大圖示滑桿/開關）；女孩約目標 60% 大；標題框窄",
+   "fix": "設定列改大圖示＋滑桿/開關造型；女孩放大；標題框加寬",
+   "ipad": {
+    "score": 84,
+    "elementRatio": 0.903,
+    "style": 0.93,
+    "elementsTotal": 14,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 0.28,
+       "widthPct": 13.33,
+       "heightPct": 16.39
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 30.21,
+       "yPct": 10.83,
+       "widthPct": 37.71,
+       "heightPct": 16.94
+      }
+     },
+     {
+      "id": "e03",
+      "name": "齒輪",
+      "target": {
+       "xPct": 62.29,
+       "yPct": 10.28,
+       "widthPct": 13.75,
+       "heightPct": 18.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "設定面板",
+      "target": {
+       "xPct": 20.62,
+       "yPct": 23.33,
+       "widthPct": 64.17,
+       "heightPct": 62.22
+      }
+     },
+     {
+      "id": "e05",
+      "name": "音量列",
+      "target": {
+       "xPct": 24.58,
+       "yPct": 27.22,
+       "widthPct": 55.62,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e06",
+      "name": "音量圖示",
+      "target": {
+       "xPct": 27.29,
+       "yPct": 29.17,
+       "widthPct": 16.25,
+       "heightPct": 14.17
+      }
+     },
+     {
+      "id": "e07",
+      "name": "音量滑桿",
+      "target": {
+       "xPct": 47.92,
+       "yPct": 31.67,
+       "widthPct": 28.33,
+       "heightPct": 9.17
+      }
+     },
+     {
+      "id": "e08",
+      "name": "聽力列",
+      "target": {
+       "xPct": 25.0,
+       "yPct": 42.78,
+       "widthPct": 55.42,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e09",
+      "name": "耳機圖示",
+      "target": {
+       "xPct": 31.04,
+       "yPct": 42.5,
+       "widthPct": 12.92,
+       "heightPct": 16.39
+      }
+     },
+     {
+      "id": "e10",
+      "name": "聽力開關",
+      "target": {
+       "xPct": 57.29,
+       "yPct": 45.83,
+       "widthPct": 16.88,
+       "heightPct": 10.83
+      }
+     },
+     {
+      "id": "e11",
+      "name": "第三列設定",
+      "target": {
+       "xPct": 25.42,
+       "yPct": 58.61,
+       "widthPct": 55.0,
+       "heightPct": 15.28
+      }
+     },
+     {
+      "id": "e12",
+      "name": "第三列開關",
+      "target": {
+       "xPct": 57.5,
+       "yPct": 60.28,
+       "widthPct": 17.29,
+       "heightPct": 11.67
+      }
+     },
+     {
+      "id": "e13",
+      "name": "確認按鈕",
+      "target": {
+       "xPct": 35.42,
+       "yPct": 73.33,
+       "widthPct": 34.17,
+       "heightPct": 14.44
+      }
+     },
+     {
+      "id": "e14",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 31.39,
+       "widthPct": 30.83,
+       "heightPct": 60.83
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 80,
+    "elementRatio": 0.86,
+    "style": 0.93,
+    "elementsTotal": 11,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 2.84,
+       "widthPct": 24.1,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 25.64,
+       "yPct": 25.12,
+       "widthPct": 57.95,
+       "heightPct": 9.72
+      }
+     },
+     {
+      "id": "e03",
+      "name": "齒輪",
+      "target": {
+       "xPct": 62.56,
+       "yPct": 25.83,
+       "widthPct": 23.59,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e04",
+      "name": "設定面板",
+      "target": {
+       "xPct": 10.26,
+       "yPct": 30.57,
+       "widthPct": 81.54,
+       "heightPct": 49.53
+      }
+     },
+     {
+      "id": "e05",
+      "name": "音量圖示",
+      "target": {
+       "xPct": 16.41,
+       "yPct": 35.55,
+       "widthPct": 28.72,
+       "heightPct": 9.0
+      }
+     },
+     {
+      "id": "e06",
+      "name": "音量滑桿",
+      "target": {
+       "xPct": 44.1,
+       "yPct": 35.55,
+       "widthPct": 40.51,
+       "heightPct": 8.29
+      }
+     },
+     {
+      "id": "e07",
+      "name": "耳機圖示",
+      "target": {
+       "xPct": 18.46,
+       "yPct": 43.36,
+       "widthPct": 23.59,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e08",
+      "name": "聽力開關",
+      "target": {
+       "xPct": 54.36,
+       "yPct": 44.55,
+       "widthPct": 28.21,
+       "heightPct": 8.29
+      }
+     },
+     {
+      "id": "e09",
+      "name": "第三列開關",
+      "target": {
+       "xPct": 53.85,
+       "yPct": 53.32,
+       "widthPct": 29.74,
+       "heightPct": 8.29
+      }
+     },
+     {
+      "id": "e10",
+      "name": "確認按鈕",
+      "target": {
+       "xPct": 16.41,
+       "yPct": 66.11,
+       "widthPct": 68.72,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e11",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 51.66,
+       "widthPct": 47.18,
+       "heightPct": 32.46
+      }
+     }
+    ]
+   }
+  },
+  "about": {
+   "diff": "說明框改文字＋連結列（目標空白大框＋藍鈕）；雙人/女孩小；彩虹章小",
+   "fix": "說明框照目標比例、角色放大；連結列收合或移至框下",
+   "ipad": {
+    "score": 74,
+    "elementRatio": 0.822,
+    "style": 0.9,
+    "elementsTotal": 10,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.67,
+       "yPct": 0.0,
+       "widthPct": 12.29,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 29.79,
+       "yPct": 0.83,
+       "widthPct": 39.79,
+       "heightPct": 15.28
+      }
+     },
+     {
+      "id": "e03",
+      "name": "故事按鈕",
+      "target": {
+       "xPct": 75.62,
+       "yPct": 0.0,
+       "widthPct": 11.46,
+       "heightPct": 15.0
+      }
+     },
+     {
+      "id": "e04",
+      "name": "說明按鈕",
+      "target": {
+       "xPct": 87.29,
+       "yPct": 0.0,
+       "widthPct": 11.67,
+       "heightPct": 15.28
+      }
+     },
+     {
+      "id": "e05",
+      "name": "說明框",
+      "target": {
+       "xPct": 19.38,
+       "yPct": 29.17,
+       "widthPct": 59.17,
+       "heightPct": 51.94
+      }
+     },
+     {
+      "id": "e06",
+      "name": "彩虹章",
+      "target": {
+       "xPct": 38.12,
+       "yPct": 22.5,
+       "widthPct": 22.71,
+       "heightPct": 15.83
+      }
+     },
+     {
+      "id": "e07",
+      "name": "確認按鈕",
+      "target": {
+       "xPct": 36.67,
+       "yPct": 63.61,
+       "widthPct": 24.17,
+       "heightPct": 10.83
+      }
+     },
+     {
+      "id": "e08",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 68.75,
+       "yPct": 38.06,
+       "widthPct": 26.04,
+       "heightPct": 57.22
+      }
+     },
+     {
+      "id": "e09",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 6.25,
+       "yPct": 66.39,
+       "widthPct": 23.33,
+       "heightPct": 31.39
+      }
+     },
+     {
+      "id": "e10",
+      "name": "旁聽女孩",
+      "target": {
+       "xPct": 24.38,
+       "yPct": 71.94,
+       "widthPct": 18.75,
+       "heightPct": 26.39
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 70,
+    "elementRatio": 0.778,
+    "style": 0.9,
+    "elementsTotal": 10,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 4.62,
+       "yPct": 2.37,
+       "widthPct": 23.08,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e02",
+      "name": "故事按鈕",
+      "target": {
+       "xPct": 55.38,
+       "yPct": 2.37,
+       "widthPct": 21.54,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e03",
+      "name": "說明按鈕",
+      "target": {
+       "xPct": 76.41,
+       "yPct": 2.37,
+       "widthPct": 21.54,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 20.0,
+       "yPct": 11.85,
+       "widthPct": 64.1,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e05",
+      "name": "說明框",
+      "target": {
+       "xPct": 9.23,
+       "yPct": 39.34,
+       "widthPct": 76.41,
+       "heightPct": 34.83
+      }
+     },
+     {
+      "id": "e06",
+      "name": "彩虹章",
+      "target": {
+       "xPct": 34.36,
+       "yPct": 33.89,
+       "widthPct": 35.9,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e07",
+      "name": "確認按鈕",
+      "target": {
+       "xPct": 28.21,
+       "yPct": 62.09,
+       "widthPct": 36.92,
+       "heightPct": 7.11
+      }
+     },
+     {
+      "id": "e08",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 61.54,
+       "yPct": 55.69,
+       "widthPct": 38.46,
+       "heightPct": 27.49
+      }
+     },
+     {
+      "id": "e09",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 4.1,
+       "yPct": 70.62,
+       "widthPct": 36.92,
+       "heightPct": 19.67
+      }
+     },
+     {
+      "id": "e10",
+      "name": "旁聽女孩",
+      "target": {
+       "xPct": 32.31,
+       "yPct": 75.12,
+       "widthPct": 31.28,
+       "heightPct": 16.11
+      }
+     }
+    ]
+   }
+  },
+  "load-loading": {
+   "diff": "圓環較細、黃點小；小芽較小；底部進度點小",
+   "fix": "圓環加粗、黃點與小芽放大至目標",
+   "ipad": {
+    "score": 88,
+    "elementRatio": 0.926,
+    "style": 0.95,
+    "elementsTotal": 5,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 1.11,
+       "widthPct": 13.54,
+       "heightPct": 16.94
+      }
+     },
+     {
+      "id": "e02",
+      "name": "讀取轉圈",
+      "target": {
+       "xPct": 22.71,
+       "yPct": 0.0,
+       "widthPct": 54.38,
+       "heightPct": 73.61
+      }
+     },
+     {
+      "id": "e03",
+      "name": "小芽",
+      "target": {
+       "xPct": 36.25,
+       "yPct": 9.44,
+       "widthPct": 27.29,
+       "heightPct": 27.22
+      }
+     },
+     {
+      "id": "e04",
+      "name": "提示框",
+      "target": {
+       "xPct": 28.54,
+       "yPct": 33.06,
+       "widthPct": 42.71,
+       "heightPct": 26.39
+      }
+     },
+     {
+      "id": "e05",
+      "name": "進度點列",
+      "target": {
+       "xPct": 23.33,
+       "yPct": 71.67,
+       "widthPct": 53.12,
+       "heightPct": 13.33
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 86,
+    "elementRatio": 0.905,
+    "style": 0.95,
+    "elementsTotal": 5,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 6.67,
+       "yPct": 8.06,
+       "widthPct": 24.1,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e02",
+      "name": "讀取轉圈",
+      "target": {
+       "xPct": 4.62,
+       "yPct": 18.96,
+       "widthPct": 90.77,
+       "heightPct": 47.63
+      }
+     },
+     {
+      "id": "e03",
+      "name": "提示框",
+      "target": {
+       "xPct": 16.92,
+       "yPct": 39.81,
+       "widthPct": 66.15,
+       "heightPct": 17.3
+      }
+     },
+     {
+      "id": "e04",
+      "name": "小芽",
+      "target": {
+       "xPct": 26.15,
+       "yPct": 26.07,
+       "widthPct": 49.23,
+       "heightPct": 16.82
+      }
+     },
+     {
+      "id": "e05",
+      "name": "進度點列",
+      "target": {
+       "xPct": 7.18,
+       "yPct": 66.35,
+       "widthPct": 84.62,
+       "heightPct": 8.29
+      }
+     }
+    ]
+   }
+  },
+  "load-error": {
+   "diff": "內容載入失敗時只剩素色「載入中…」圓圈，無目標錯誤場景（女孩、警告牌、重試/首頁鈕皆缺）；本次以擋內容請求觸發，逾 5 秒仍停在載入中",
+   "fix": "補錯誤狀態畫面：目標場景＋警告牌＋重試/首頁大鈕；載入逾時要切錯誤態不要無限載入",
+   "ipad": {
+    "score": 18,
+    "elementRatio": 0.36,
+    "style": 0.5,
+    "elementsTotal": 6,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 0.0,
+       "widthPct": 16.46,
+       "heightPct": 21.11
+      }
+     },
+     {
+      "id": "e02",
+      "name": "警告圖示",
+      "target": {
+       "xPct": 44.17,
+       "yPct": 9.17,
+       "widthPct": 17.92,
+       "heightPct": 19.72
+      }
+     },
+     {
+      "id": "e03",
+      "name": "提示框",
+      "target": {
+       "xPct": 30.0,
+       "yPct": 19.44,
+       "widthPct": 47.71,
+       "heightPct": 64.44
+      }
+     },
+     {
+      "id": "e04",
+      "name": "重讀",
+      "target": {
+       "xPct": 46.46,
+       "yPct": 58.61,
+       "widthPct": 15.21,
+       "heightPct": 20.0
+      }
+     },
+     {
+      "id": "e05",
+      "name": "回首頁",
+      "target": {
+       "xPct": 78.12,
+       "yPct": 55.28,
+       "widthPct": 18.12,
+       "heightPct": 22.5
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 0.21,
+       "yPct": 22.78,
+       "widthPct": 34.38,
+       "heightPct": 73.89
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 18,
+    "elementRatio": 0.36,
+    "style": 0.5,
+    "elementsTotal": 6,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 1.9,
+       "widthPct": 29.74,
+       "heightPct": 13.27
+      }
+     },
+     {
+      "id": "e02",
+      "name": "警告圖示",
+      "target": {
+       "xPct": 33.33,
+       "yPct": 12.32,
+       "widthPct": 34.87,
+       "heightPct": 13.27
+      }
+     },
+     {
+      "id": "e03",
+      "name": "提示框",
+      "target": {
+       "xPct": 8.72,
+       "yPct": 17.77,
+       "widthPct": 82.05,
+       "heightPct": 41.0
+      }
+     },
+     {
+      "id": "e04",
+      "name": "重讀",
+      "target": {
+       "xPct": 35.9,
+       "yPct": 45.73,
+       "widthPct": 28.72,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e05",
+      "name": "回首頁",
+      "target": {
+       "xPct": 63.59,
+       "yPct": 61.85,
+       "widthPct": 31.28,
+       "heightPct": 14.22
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 56.4,
+       "widthPct": 62.05,
+       "heightPct": 36.02
+      }
+     }
+    ]
+   }
+  },
+  "load-offline": {
+   "diff": "離線只有素色底＋載入圓環小芽（目標室內場景、斷網圖示、女孩、重試/首頁鈕皆缺）",
+   "fix": "離線畫面換目標場景與斷網圖示，補重試/首頁大鈕",
+   "ipad": {
+    "score": 45,
+    "elementRatio": 0.6,
+    "style": 0.75,
+    "elementsTotal": 5,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "離線圖示",
+      "target": {
+       "xPct": 32.71,
+       "yPct": 6.67,
+       "widthPct": 39.17,
+       "heightPct": 31.39
+      }
+     },
+     {
+      "id": "e02",
+      "name": "提示框",
+      "target": {
+       "xPct": 22.08,
+       "yPct": 36.67,
+       "widthPct": 51.46,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "e03",
+      "name": "重讀",
+      "target": {
+       "xPct": 28.54,
+       "yPct": 62.5,
+       "widthPct": 20.0,
+       "heightPct": 26.39
+      }
+     },
+     {
+      "id": "e04",
+      "name": "回首頁",
+      "target": {
+       "xPct": 49.79,
+       "yPct": 62.22,
+       "widthPct": 19.17,
+       "heightPct": 26.67
+      }
+     },
+     {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 69.38,
+       "yPct": 37.22,
+       "widthPct": 28.75,
+       "heightPct": 53.33
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 45,
+    "elementRatio": 0.6,
+    "style": 0.75,
+    "elementsTotal": 5,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "離線圖示",
+      "target": {
+       "xPct": 22.05,
+       "yPct": 22.75,
+       "widthPct": 54.36,
+       "heightPct": 17.06
+      }
+     },
+     {
+      "id": "e02",
+      "name": "提示框",
+      "target": {
+       "xPct": 5.64,
+       "yPct": 39.1,
+       "widthPct": 87.69,
+       "heightPct": 14.45
+      }
+     },
+     {
+      "id": "e03",
+      "name": "重讀",
+      "target": {
+       "xPct": 16.92,
+       "yPct": 53.32,
+       "widthPct": 32.31,
+       "heightPct": 13.74
+      }
+     },
+     {
+      "id": "e04",
+      "name": "回首頁",
+      "target": {
+       "xPct": 50.77,
+       "yPct": 53.08,
+       "widthPct": 31.79,
+       "heightPct": 14.22
+      }
+     },
+     {
+      "id": "e05",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 49.23,
+       "yPct": 62.32,
+       "widthPct": 49.74,
+       "heightPct": 29.62
+      }
+     }
+    ]
+   }
+  },
+  "locked-grade": {
+   "diff": "鎖定面板較扁、鎖較小；多小芽與說明字；首頁鈕小",
+   "fix": "面板加高、鎖放大；首頁鈕放大至目標",
+   "ipad": {
+    "score": 90,
+    "elementRatio": 0.938,
+    "style": 0.96,
+    "elementsTotal": 11,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.71,
+       "yPct": 3.89,
+       "widthPct": 12.71,
+       "heightPct": 16.39
+      }
+     },
+     {
+      "id": "e02",
+      "name": "年級分頁 1",
+      "target": {
+       "xPct": 15.0,
+       "yPct": 10.56,
+       "widthPct": 13.33,
+       "heightPct": 12.22
+      }
+     },
+     {
+      "id": "e03",
+      "name": "年級分頁 2",
+      "target": {
+       "xPct": 27.92,
+       "yPct": 10.56,
+       "widthPct": 13.33,
+       "heightPct": 12.22
+      }
+     },
+     {
+      "id": "e04",
+      "name": "年級分頁 3",
+      "target": {
+       "xPct": 40.62,
+       "yPct": 10.83,
+       "widthPct": 13.12,
+       "heightPct": 11.94
+      }
+     },
+     {
+      "id": "e05",
+      "name": "年級分頁 4",
+      "target": {
+       "xPct": 53.54,
+       "yPct": 10.56,
+       "widthPct": 13.12,
+       "heightPct": 12.22
+      }
+     },
+     {
+      "id": "e06",
+      "name": "年級分頁 5",
+      "target": {
+       "xPct": 66.46,
+       "yPct": 10.56,
+       "widthPct": 13.75,
+       "heightPct": 11.94
+      }
+     },
+     {
+      "id": "e07",
+      "name": "年級分頁 6",
+      "target": {
+       "xPct": 79.38,
+       "yPct": 9.72,
+       "widthPct": 15.0,
+       "heightPct": 13.89
+      }
+     },
+     {
+      "id": "e08",
+      "name": "提示框",
+      "target": {
+       "xPct": 21.04,
+       "yPct": 27.22,
+       "widthPct": 59.17,
+       "heightPct": 50.83
+      }
+     },
+     {
+      "id": "e09",
+      "name": "課程鎖頭",
+      "target": {
+       "xPct": 40.21,
+       "yPct": 35.0,
+       "widthPct": 19.17,
+       "heightPct": 28.61
+      }
+     },
+     {
+      "id": "e10",
+      "name": "小芽葉片",
+      "target": {
+       "xPct": 63.54,
+       "yPct": 58.06,
+       "widthPct": 16.25,
+       "heightPct": 20.0
+      }
+     },
+     {
+      "id": "e11",
+      "name": "回首頁",
+      "target": {
+       "xPct": 2.29,
+       "yPct": 81.67,
+       "widthPct": 13.54,
+       "heightPct": 17.78
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 88,
+    "elementRatio": 0.917,
+    "style": 0.96,
+    "elementsTotal": 11,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 6.15,
+       "yPct": 2.84,
+       "widthPct": 24.62,
+       "heightPct": 12.09
+      }
+     },
+     {
+      "id": "e02",
+      "name": "年級分頁 1",
+      "target": {
+       "xPct": 34.87,
+       "yPct": 11.85,
+       "widthPct": 31.28,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e03",
+      "name": "年級分頁 2",
+      "target": {
+       "xPct": 35.38,
+       "yPct": 17.54,
+       "widthPct": 31.28,
+       "heightPct": 7.11
+      }
+     },
+     {
+      "id": "e04",
+      "name": "年級分頁 3",
+      "target": {
+       "xPct": 34.87,
+       "yPct": 23.46,
+       "widthPct": 31.79,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e05",
+      "name": "年級分頁 4",
+      "target": {
+       "xPct": 34.87,
+       "yPct": 29.15,
+       "widthPct": 31.79,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e06",
+      "name": "年級分頁 5",
+      "target": {
+       "xPct": 35.38,
+       "yPct": 34.6,
+       "widthPct": 31.28,
+       "heightPct": 6.16
+      }
+     },
+     {
+      "id": "e07",
+      "name": "年級分頁 6",
+      "target": {
+       "xPct": 32.31,
+       "yPct": 40.05,
+       "widthPct": 36.92,
+       "heightPct": 8.29
+      }
+     },
+     {
+      "id": "e08",
+      "name": "提示框",
+      "target": {
+       "xPct": 7.18,
+       "yPct": 52.61,
+       "widthPct": 85.64,
+       "heightPct": 27.49
+      }
+     },
+     {
+      "id": "e09",
+      "name": "鎖頭圖示",
+      "target": {
+       "xPct": 34.36,
+       "yPct": 56.87,
+       "widthPct": 33.33,
+       "heightPct": 16.35
+      }
+     },
+     {
+      "id": "e10",
+      "name": "小芽葉片",
+      "target": {
+       "xPct": 66.15,
+       "yPct": 70.38,
+       "widthPct": 25.13,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e11",
+      "name": "回首頁",
+      "target": {
+       "xPct": 34.87,
+       "yPct": 81.52,
+       "widthPct": 30.77,
+       "heightPct": 16.59
+      }
+     }
+    ]
+   }
+  },
+  "locked-version": {
+   "diff": "點南一/翰林版沒有鎖定版畫面，停在首頁（目標圖書館場景＋版本書卡＋鎖定面板皆缺）",
+   "fix": "補版本鎖定畫面：三版本書卡＋鎖定面板＋返回鈕",
+   "ipad": {
+    "score": 25,
+    "elementRatio": 0.357,
+    "style": 0.7,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.04,
+       "yPct": 0.28,
+       "widthPct": 14.17,
+       "heightPct": 16.94
+      }
+     },
+     {
+      "id": "e02",
+      "name": "版本分頁 1",
+      "target": {
+       "xPct": 23.96,
+       "yPct": 6.11,
+       "widthPct": 19.79,
+       "heightPct": 25.28
+      }
+     },
+     {
+      "id": "e03",
+      "name": "版本分頁 2",
+      "target": {
+       "xPct": 41.88,
+       "yPct": 6.11,
+       "widthPct": 19.58,
+       "heightPct": 25.0
+      }
+     },
+     {
+      "id": "e04",
+      "name": "版本分頁 3",
+      "target": {
+       "xPct": 59.79,
+       "yPct": 5.83,
+       "widthPct": 20.83,
+       "heightPct": 25.28
+      }
+     },
+     {
+      "id": "e05",
+      "name": "鎖定面板",
+      "target": {
+       "xPct": 26.88,
+       "yPct": 35.56,
+       "widthPct": 45.62,
+       "heightPct": 54.72
+      }
+     },
+     {
+      "id": "e06",
+      "name": "課本鎖頭",
+      "target": {
+       "xPct": 37.08,
+       "yPct": 41.94,
+       "widthPct": 23.96,
+       "heightPct": 24.44
+      }
+     },
+     {
+      "id": "e07",
+      "name": "說明框",
+      "target": {
+       "xPct": 30.21,
+       "yPct": 65.0,
+       "widthPct": 38.54,
+       "heightPct": 11.39
+      }
+     },
+     {
+      "id": "e08",
+      "name": "返回選擇",
+      "target": {
+       "xPct": 37.29,
+       "yPct": 76.39,
+       "widthPct": 23.33,
+       "heightPct": 11.94
+      }
+     },
+     {
+      "id": "e09",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 72.5,
+       "yPct": 64.44,
+       "widthPct": 27.5,
+       "heightPct": 35.56
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 25,
+    "elementRatio": 0.357,
+    "style": 0.7,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 2.61,
+       "widthPct": 25.13,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e02",
+      "name": "版本分頁 1",
+      "target": {
+       "xPct": 10.26,
+       "yPct": 14.69,
+       "widthPct": 31.28,
+       "heightPct": 14.69
+      }
+     },
+     {
+      "id": "e03",
+      "name": "版本分頁 2",
+      "target": {
+       "xPct": 37.44,
+       "yPct": 14.69,
+       "widthPct": 27.18,
+       "heightPct": 14.69
+      }
+     },
+     {
+      "id": "e04",
+      "name": "版本分頁 3",
+      "target": {
+       "xPct": 61.03,
+       "yPct": 14.93,
+       "widthPct": 28.21,
+       "heightPct": 13.98
+      }
+     },
+     {
+      "id": "e05",
+      "name": "鎖定面板",
+      "target": {
+       "xPct": 12.82,
+       "yPct": 48.34,
+       "widthPct": 74.36,
+       "heightPct": 33.89
+      }
+     },
+     {
+      "id": "e06",
+      "name": "課本鎖頭",
+      "target": {
+       "xPct": 27.18,
+       "yPct": 50.71,
+       "widthPct": 48.21,
+       "heightPct": 15.88
+      }
+     },
+     {
+      "id": "e07",
+      "name": "說明框",
+      "target": {
+       "xPct": 18.46,
+       "yPct": 66.11,
+       "widthPct": 63.08,
+       "heightPct": 7.35
+      }
+     },
+     {
+      "id": "e08",
+      "name": "返回選擇",
+      "target": {
+       "xPct": 26.67,
+       "yPct": 72.04,
+       "widthPct": 46.15,
+       "heightPct": 8.06
+      }
+     },
+     {
+      "id": "e09",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 58.97,
+       "yPct": 76.07,
+       "widthPct": 41.03,
+       "heightPct": 23.93
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-00": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 0.83,
+       "widthPct": 13.33,
+       "heightPct": 17.22
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 29.17,
+       "yPct": 0.28,
+       "widthPct": 37.29,
+       "heightPct": 15.83
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 68.75,
+       "yPct": 0.56,
+       "widthPct": 27.71,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.96,
+       "yPct": 8.89,
+       "widthPct": 28.12,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 57.5,
+       "widthPct": 26.46,
+       "heightPct": 41.94
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.92,
+       "yPct": 75.56,
+       "widthPct": 21.67,
+       "heightPct": 24.17
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.54,
+       "yPct": 48.05,
+       "widthPct": 78.18,
+       "heightPct": 33.89
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 1.9,
+       "widthPct": 23.59,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 19.49,
+       "yPct": 11.85,
+       "widthPct": 60.51,
+       "heightPct": 9.0
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 51.79,
+       "yPct": 1.66,
+       "widthPct": 46.15,
+       "heightPct": 5.69
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 51.79,
+       "yPct": 5.92,
+       "widthPct": 46.15,
+       "heightPct": 5.69
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 72.75,
+       "widthPct": 53.85,
+       "heightPct": 26.07
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 55.9,
+       "yPct": 77.96,
+       "widthPct": 41.54,
+       "heightPct": 18.48
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 12.1,
+       "yPct": 45.86,
+       "widthPct": 69.7,
+       "heightPct": 48.09
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-01": {
+   "diff": "背景場景與目標一致；但節點約目標 1/3 大、排成 3 列捲動（目標 7 大節點一屏）；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺；雙人小圖多加在場景上",
+   "fix": "節點放大至目標直徑約 11% 寬、減少同屏列數或分頁；補右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 74,
+    "elementRatio": 0.779,
+    "style": 0.95,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 0.28,
+       "widthPct": 13.33,
+       "heightPct": 17.78
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.5,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 68.12,
+       "yPct": 1.39,
+       "widthPct": 28.12,
+       "heightPct": 8.33
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.75,
+       "yPct": 9.44,
+       "widthPct": 28.12,
+       "heightPct": 7.22
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 52.5,
+       "widthPct": 29.38,
+       "heightPct": 44.44
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.29,
+       "yPct": 70.28,
+       "widthPct": 21.88,
+       "heightPct": 29.17
+      }
+     },
+     {
+      "id": "e14",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 20.62,
+       "yPct": 15.28,
+       "widthPct": 15.0,
+       "heightPct": 21.67
+      }
+     },
+     {
+      "id": "e15",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 33.33,
+       "yPct": 18.06,
+       "widthPct": 16.25,
+       "heightPct": 20.0
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.75,
+       "yPct": 43.88,
+       "widthPct": 80.06,
+       "heightPct": 33.49
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 72,
+    "elementRatio": 0.758,
+    "style": 0.95,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.56,
+       "yPct": 3.08,
+       "widthPct": 20.0,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 18.46,
+       "yPct": 11.61,
+       "widthPct": 64.1,
+       "heightPct": 9.24
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 25.13,
+       "yPct": 20.62,
+       "widthPct": 52.31,
+       "heightPct": 5.69
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 24.62,
+       "yPct": 24.64,
+       "widthPct": 51.79,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e05",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 11.79,
+       "yPct": 32.7,
+       "widthPct": 27.18,
+       "heightPct": 12.09
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 30.26,
+       "yPct": 32.23,
+       "widthPct": 26.15,
+       "heightPct": 12.56
+      }
+     },
+     {
+      "id": "e14",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 69.67,
+       "widthPct": 44.62,
+       "heightPct": 23.7
+      }
+     },
+     {
+      "id": "e15",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 60.51,
+       "yPct": 72.75,
+       "widthPct": 36.41,
+       "heightPct": 18.48
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 6.59,
+       "yPct": 50.95,
+       "widthPct": 82.39,
+       "heightPct": 38.75
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-02": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 2.29,
+       "yPct": 65.0,
+       "widthPct": 27.71,
+       "heightPct": 35.0
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 80.62,
+       "yPct": 80.0,
+       "widthPct": 18.96,
+       "heightPct": 20.0
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.54,
+       "yPct": 56.66,
+       "widthPct": 78.5,
+       "heightPct": 31.95
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 1.66,
+       "widthPct": 22.05,
+       "heightPct": 10.66
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 26.67,
+       "yPct": 1.42,
+       "widthPct": 68.72,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 38.97,
+       "yPct": 10.9,
+       "widthPct": 50.77,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 38.46,
+       "yPct": 15.88,
+       "widthPct": 51.79,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 76.07,
+       "widthPct": 53.33,
+       "heightPct": 23.93
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 54.36,
+       "yPct": 81.04,
+       "widthPct": 41.54,
+       "heightPct": 18.48
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 9.93,
+       "yPct": 50.47,
+       "widthPct": 78.02,
+       "heightPct": 46.53
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-03": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 58.06,
+       "widthPct": 29.58,
+       "heightPct": 40.83
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.71,
+       "yPct": 74.72,
+       "widthPct": 21.67,
+       "heightPct": 24.17
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 11.08,
+       "yPct": 50.84,
+       "widthPct": 74.96,
+       "heightPct": 29.99
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 0.71,
+       "widthPct": 21.54,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 20.51,
+       "yPct": 2.13,
+       "widthPct": 48.72,
+       "heightPct": 8.29
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 70.26,
+       "yPct": 1.9,
+       "widthPct": 28.72,
+       "heightPct": 4.74
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 70.26,
+       "yPct": 5.69,
+       "widthPct": 29.23,
+       "heightPct": 5.21
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 72.99,
+       "widthPct": 43.59,
+       "heightPct": 19.67
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 64.1,
+       "yPct": 77.96,
+       "widthPct": 30.77,
+       "heightPct": 15.17
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 12.36,
+       "yPct": 44.31,
+       "widthPct": 71.75,
+       "heightPct": 48.58
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-04": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 58.61,
+       "widthPct": 29.17,
+       "heightPct": 40.56
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.71,
+       "yPct": 73.33,
+       "widthPct": 21.67,
+       "heightPct": 26.67
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.54,
+       "yPct": 48.6,
+       "widthPct": 78.5,
+       "heightPct": 32.51
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 1.9,
+       "widthPct": 22.56,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 15.38,
+       "yPct": 9.95,
+       "widthPct": 70.26,
+       "heightPct": 9.24
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 27.18,
+       "yPct": 18.48,
+       "widthPct": 46.15,
+       "heightPct": 5.21
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 28.21,
+       "yPct": 23.46,
+       "widthPct": 46.15,
+       "heightPct": 4.74
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 73.22,
+       "widthPct": 47.18,
+       "heightPct": 23.46
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 55.38,
+       "yPct": 78.67,
+       "widthPct": 41.03,
+       "heightPct": 18.72
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 11.34,
+       "yPct": 47.16,
+       "widthPct": 77.12,
+       "heightPct": 47.86
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-05": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.21,
+       "yPct": 57.78,
+       "widthPct": 30.21,
+       "heightPct": 40.0
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.96,
+       "yPct": 74.72,
+       "widthPct": 20.62,
+       "heightPct": 24.72
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.75,
+       "yPct": 49.16,
+       "widthPct": 78.29,
+       "heightPct": 31.39
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.03,
+       "yPct": 2.84,
+       "widthPct": 23.08,
+       "heightPct": 10.9
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 38.97,
+       "yPct": 2.84,
+       "widthPct": 58.97,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 26.15,
+       "yPct": 11.37,
+       "widthPct": 47.18,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 26.67,
+       "yPct": 15.88,
+       "widthPct": 47.18,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 3.59,
+       "yPct": 70.38,
+       "widthPct": 47.69,
+       "heightPct": 25.59
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 54.36,
+       "yPct": 74.17,
+       "widthPct": 41.03,
+       "heightPct": 20.14
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 8.26,
+       "yPct": 43.24,
+       "widthPct": 71.74,
+       "heightPct": 47.87
+      }
+     }
+    ]
+   }
+  },
+  "map-k1-06": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.04,
+       "yPct": 0.56,
+       "widthPct": 12.71,
+       "heightPct": 17.22
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.0,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.12,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.33,
+       "widthPct": 28.12,
+       "heightPct": 8.33
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 56.11,
+       "widthPct": 27.92,
+       "heightPct": 41.11
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.92,
+       "yPct": 73.33,
+       "widthPct": 21.25,
+       "heightPct": 26.11
+      }
+     },
+     {
+      "id": "e14",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 20.62,
+       "yPct": 18.61,
+       "widthPct": 14.38,
+       "heightPct": 20.0
+      }
+     },
+     {
+      "id": "e15",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 33.12,
+       "yPct": 18.06,
+       "widthPct": 15.62,
+       "heightPct": 20.56
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.44,
+       "yPct": 46.53,
+       "widthPct": 78.18,
+       "heightPct": 33.89
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.03,
+       "yPct": 1.9,
+       "widthPct": 23.08,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e02",
+      "name": "愛心列",
+      "target": {
+       "xPct": 50.77,
+       "yPct": 1.66,
+       "widthPct": 48.72,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星星列",
+      "target": {
+       "xPct": 50.26,
+       "yPct": 6.16,
+       "widthPct": 48.21,
+       "heightPct": 7.11
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 12.31,
+       "yPct": 12.56,
+       "widthPct": 76.41,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e05",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 12.82,
+       "yPct": 27.01,
+       "widthPct": 27.18,
+       "heightPct": 16.59
+      }
+     },
+     {
+      "id": "e06",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 32.31,
+       "yPct": 28.44,
+       "widthPct": 37.44,
+       "heightPct": 15.64
+      }
+     },
+     {
+      "id": "e13",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 66.11,
+       "widthPct": 50.77,
+       "heightPct": 27.96
+      }
+     },
+     {
+      "id": "e14",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 51.79,
+       "yPct": 72.75,
+       "widthPct": 44.62,
+       "heightPct": 21.09
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 11.59,
+       "yPct": 47.63,
+       "widthPct": 76.35,
+       "heightPct": 39.57
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-01": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 52.78,
+       "widthPct": 30.0,
+       "heightPct": 43.06
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.08,
+       "yPct": 69.72,
+       "widthPct": 22.71,
+       "heightPct": 29.72
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.12,
+       "yPct": 45.83,
+       "widthPct": 78.92,
+       "heightPct": 31.39
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.56,
+       "yPct": 2.13,
+       "widthPct": 22.56,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 24.1,
+       "yPct": 2.13,
+       "widthPct": 72.82,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 31.79,
+       "yPct": 12.8,
+       "widthPct": 47.18,
+       "heightPct": 6.16
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 29.23,
+       "yPct": 17.54,
+       "widthPct": 53.33,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 72.27,
+       "widthPct": 51.79,
+       "heightPct": 22.99
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 54.36,
+       "yPct": 76.07,
+       "widthPct": 36.92,
+       "heightPct": 17.3
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 13.01,
+       "yPct": 48.94,
+       "widthPct": 73.91,
+       "heightPct": 44.9
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-02": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 55.0,
+       "widthPct": 30.21,
+       "heightPct": 40.0
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.75,
+       "yPct": 72.5,
+       "widthPct": 21.04,
+       "heightPct": 26.11
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 10.66,
+       "yPct": 47.23,
+       "widthPct": 75.17,
+       "heightPct": 31.38
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 2.61,
+       "widthPct": 22.05,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 38.97,
+       "yPct": 3.08,
+       "widthPct": 59.49,
+       "heightPct": 9.48
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 38.46,
+       "yPct": 13.27,
+       "widthPct": 51.79,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 37.44,
+       "yPct": 17.77,
+       "widthPct": 53.85,
+       "heightPct": 5.69
+      }
+     },
+     {
+      "id": "e11",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 66.35,
+       "widthPct": 49.23,
+       "heightPct": 24.88
+      }
+     },
+     {
+      "id": "e12",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 56.92,
+       "yPct": 70.38,
+       "widthPct": 38.97,
+       "heightPct": 17.54
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 11.59,
+       "yPct": 44.79,
+       "widthPct": 73.02,
+       "heightPct": 39.69
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-03": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 62.78,
+       "widthPct": 30.21,
+       "heightPct": 37.22
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 79.58,
+       "yPct": 77.5,
+       "widthPct": 20.0,
+       "heightPct": 22.5
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 6.91,
+       "yPct": 54.45,
+       "widthPct": 78.5,
+       "heightPct": 30.55
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 9,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 1.66,
+       "widthPct": 24.62,
+       "heightPct": 12.09
+      }
+     },
+     {
+      "id": "e02",
+      "name": "愛心列",
+      "target": {
+       "xPct": 50.26,
+       "yPct": 1.18,
+       "widthPct": 47.69,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星星列",
+      "target": {
+       "xPct": 50.77,
+       "yPct": 6.16,
+       "widthPct": 47.69,
+       "heightPct": 7.11
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 15.9,
+       "yPct": 13.27,
+       "widthPct": 72.31,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e11",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 73.22,
+       "widthPct": 55.38,
+       "heightPct": 25.36
+      }
+     },
+     {
+      "id": "e12",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 53.85,
+       "yPct": 77.73,
+       "widthPct": 42.05,
+       "heightPct": 19.91
+      }
+     },
+     {
+      "id": "e13",
+      "name": "橘衣男孩",
+      "target": {
+       "xPct": 29.74,
+       "yPct": 28.2,
+       "widthPct": 23.08,
+       "heightPct": 13.74
+      }
+     },
+     {
+      "id": "e14",
+      "name": "藍蝴蝶女孩",
+      "target": {
+       "xPct": 52.31,
+       "yPct": 27.96,
+       "widthPct": 22.56,
+       "heightPct": 14.22
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 12.37,
+       "yPct": 55.45,
+       "widthPct": 75.32,
+       "heightPct": 38.5
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-04": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 60.0,
+       "widthPct": 29.38,
+       "heightPct": 39.17
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.92,
+       "yPct": 75.83,
+       "widthPct": 21.88,
+       "heightPct": 24.17
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.54,
+       "yPct": 50.27,
+       "widthPct": 78.29,
+       "heightPct": 34.17
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 0.71,
+       "widthPct": 25.13,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e02",
+      "name": "愛心列",
+      "target": {
+       "xPct": 49.74,
+       "yPct": 0.47,
+       "widthPct": 49.23,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星星列",
+      "target": {
+       "xPct": 48.21,
+       "yPct": 5.45,
+       "widthPct": 51.79,
+       "heightPct": 7.11
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 15.38,
+       "yPct": 10.43,
+       "widthPct": 69.23,
+       "heightPct": 10.43
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 72.75,
+       "widthPct": 53.85,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 53.33,
+       "yPct": 76.3,
+       "widthPct": 43.59,
+       "heightPct": 19.91
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 14.15,
+       "yPct": 46.92,
+       "widthPct": 71.23,
+       "heightPct": 47.28
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-05": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 53.33,
+       "widthPct": 30.42,
+       "heightPct": 43.06
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.12,
+       "yPct": 69.72,
+       "widthPct": 21.67,
+       "heightPct": 29.44
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 6.91,
+       "yPct": 46.39,
+       "widthPct": 79.13,
+       "heightPct": 30.83
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 5.64,
+       "yPct": 2.61,
+       "widthPct": 22.05,
+       "heightPct": 9.48
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 15.38,
+       "yPct": 10.9,
+       "widthPct": 70.77,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 28.21,
+       "yPct": 20.38,
+       "widthPct": 45.64,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 24.62,
+       "yPct": 25.59,
+       "widthPct": 50.77,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 73.46,
+       "widthPct": 45.13,
+       "heightPct": 25.12
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 54.36,
+       "yPct": 77.25,
+       "widthPct": 41.03,
+       "heightPct": 20.14
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 10.69,
+       "yPct": 49.06,
+       "widthPct": 76.49,
+       "heightPct": 45.61
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-06": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.62,
+       "yPct": 58.61,
+       "widthPct": 29.17,
+       "heightPct": 40.0
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.12,
+       "yPct": 73.06,
+       "widthPct": 21.67,
+       "heightPct": 26.94
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.34,
+       "yPct": 48.6,
+       "widthPct": 78.28,
+       "heightPct": 32.23
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 1.42,
+       "widthPct": 23.59,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 38.97,
+       "yPct": 2.13,
+       "widthPct": 60.0,
+       "heightPct": 9.0
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 5.13,
+       "yPct": 10.66,
+       "widthPct": 45.13,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 51.79,
+       "yPct": 10.9,
+       "widthPct": 46.67,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 73.93,
+       "widthPct": 50.77,
+       "heightPct": 25.36
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 56.92,
+       "yPct": 77.73,
+       "widthPct": 41.03,
+       "heightPct": 19.91
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 10.81,
+       "yPct": 47.39,
+       "widthPct": 79.45,
+       "heightPct": 48.59
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-07": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 54.17,
+       "widthPct": 30.0,
+       "heightPct": 41.67
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.5,
+       "yPct": 70.56,
+       "widthPct": 22.08,
+       "heightPct": 28.61
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.54,
+       "yPct": 44.45,
+       "widthPct": 78.5,
+       "heightPct": 32.49
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 1.18,
+       "widthPct": 26.15,
+       "heightPct": 12.32
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 25.13,
+       "yPct": 1.18,
+       "widthPct": 73.33,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 38.97,
+       "yPct": 11.85,
+       "widthPct": 50.77,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 37.95,
+       "yPct": 16.35,
+       "widthPct": 52.82,
+       "heightPct": 6.4
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.51,
+       "yPct": 66.59,
+       "widthPct": 53.85,
+       "heightPct": 27.25
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 52.82,
+       "yPct": 72.99,
+       "widthPct": 44.1,
+       "heightPct": 21.09
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 12.1,
+       "yPct": 38.98,
+       "widthPct": 77.65,
+       "heightPct": 51.54
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-08": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 60.56,
+       "widthPct": 30.0,
+       "heightPct": 39.44
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.12,
+       "yPct": 77.22,
+       "widthPct": 21.67,
+       "heightPct": 22.78
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.54,
+       "yPct": 51.38,
+       "widthPct": 78.08,
+       "heightPct": 32.51
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 2.05,
+       "yPct": 1.66,
+       "widthPct": 24.62,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e02",
+      "name": "愛心列",
+      "target": {
+       "xPct": 32.31,
+       "yPct": 0.95,
+       "widthPct": 58.46,
+       "heightPct": 6.16
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星星列",
+      "target": {
+       "xPct": 32.82,
+       "yPct": 5.69,
+       "widthPct": 57.44,
+       "heightPct": 6.64
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 11.79,
+       "yPct": 11.61,
+       "widthPct": 76.92,
+       "heightPct": 12.56
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 75.36,
+       "widthPct": 57.44,
+       "heightPct": 24.41
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 53.85,
+       "yPct": 79.15,
+       "widthPct": 43.59,
+       "heightPct": 19.91
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 11.84,
+       "yPct": 49.65,
+       "widthPct": 74.32,
+       "heightPct": 47.35
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-09": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.42,
+       "yPct": 54.44,
+       "widthPct": 30.42,
+       "heightPct": 41.39
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.54,
+       "yPct": 70.83,
+       "widthPct": 21.04,
+       "heightPct": 26.39
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 10.67,
+       "yPct": 45.83,
+       "widthPct": 75.79,
+       "heightPct": 31.95
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 4.62,
+       "yPct": 3.32,
+       "widthPct": 20.51,
+       "heightPct": 9.95
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 23.08,
+       "yPct": 9.0,
+       "widthPct": 67.69,
+       "heightPct": 10.19
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 30.77,
+       "yPct": 18.25,
+       "widthPct": 49.23,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 30.26,
+       "yPct": 22.75,
+       "widthPct": 50.77,
+       "heightPct": 5.92
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 73.22,
+       "widthPct": 50.77,
+       "heightPct": 25.12
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 56.41,
+       "yPct": 78.91,
+       "widthPct": 36.92,
+       "heightPct": 17.77
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 10.18,
+       "yPct": 50.0,
+       "widthPct": 76.75,
+       "heightPct": 44.31
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-10": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.21,
+       "yPct": 60.83,
+       "widthPct": 29.79,
+       "heightPct": 37.22
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 77.71,
+       "yPct": 73.89,
+       "widthPct": 21.88,
+       "heightPct": 26.11
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.75,
+       "yPct": 49.72,
+       "widthPct": 78.71,
+       "heightPct": 31.94
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 1.03,
+       "yPct": 1.66,
+       "widthPct": 22.05,
+       "heightPct": 10.9
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 42.05,
+       "yPct": 2.84,
+       "widthPct": 57.44,
+       "heightPct": 9.24
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 29.23,
+       "yPct": 11.37,
+       "widthPct": 47.69,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 28.72,
+       "yPct": 16.35,
+       "widthPct": 49.23,
+       "heightPct": 7.35
+      }
+     },
+     {
+      "id": "e11",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 70.85,
+       "widthPct": 55.9,
+       "heightPct": 26.78
+      }
+     },
+     {
+      "id": "e12",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 55.9,
+       "yPct": 77.01,
+       "widthPct": 41.03,
+       "heightPct": 20.38
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 12.11,
+       "yPct": 46.33,
+       "widthPct": 75.08,
+       "heightPct": 45.73
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-11": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.21,
+       "yPct": 58.06,
+       "widthPct": 29.79,
+       "heightPct": 40.56
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.12,
+       "yPct": 74.17,
+       "widthPct": 21.67,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.12,
+       "yPct": 50.27,
+       "widthPct": 78.09,
+       "heightPct": 31.39
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.0,
+       "yPct": 1.66,
+       "widthPct": 24.1,
+       "heightPct": 11.61
+      }
+     },
+     {
+      "id": "e02",
+      "name": "愛心列",
+      "target": {
+       "xPct": 48.21,
+       "yPct": 1.18,
+       "widthPct": 49.74,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e03",
+      "name": "星星列",
+      "target": {
+       "xPct": 50.77,
+       "yPct": 6.16,
+       "widthPct": 47.69,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e04",
+      "name": "標題框",
+      "target": {
+       "xPct": 15.9,
+       "yPct": 11.61,
+       "widthPct": 70.77,
+       "heightPct": 11.37
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.03,
+       "yPct": 71.8,
+       "widthPct": 50.77,
+       "heightPct": 24.88
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 52.82,
+       "yPct": 76.3,
+       "widthPct": 40.0,
+       "heightPct": 17.77
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 6,
+       "yPct": 48.34,
+       "widthPct": 81.43,
+       "heightPct": 46.33
+      }
+     }
+    ]
+   }
+  },
+  "map-k1b-12": {
+   "diff": "背景場景與目標一致；節點約目標 1/3 大、3 列捲動（目標 7 大節點一屏）；左下小芽缺；心已依 #64 移除、星星列改小膠囊；右下大播放鈕缺",
+   "fix": "節點放大至目標直徑約 11% 寬；補左下小芽與右下大播放鈕；星星列照目標大小（心移除是 #64 定案，不算缺）",
+   "ipad": {
+    "score": 68,
+    "elementRatio": 0.716,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 0.83,
+       "yPct": 0.28,
+       "widthPct": 12.92,
+       "heightPct": 17.5
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 28.96,
+       "yPct": 0.28,
+       "widthPct": 37.92,
+       "heightPct": 16.67
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 67.92,
+       "yPct": 0.28,
+       "widthPct": 28.96,
+       "heightPct": 8.89
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 68.54,
+       "yPct": 8.89,
+       "widthPct": 28.54,
+       "heightPct": 7.5
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 0.42,
+       "yPct": 59.17,
+       "widthPct": 29.58,
+       "heightPct": 39.72
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 78.12,
+       "yPct": 74.17,
+       "widthPct": 21.67,
+       "heightPct": 25.83
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 7.34,
+       "yPct": 49.45,
+       "widthPct": 78.7,
+       "heightPct": 32.22
+      }
+     }
+    ]
+   },
+   "mobile": {
+    "score": 66,
+    "elementRatio": 0.695,
+    "style": 0.95,
+    "elementsTotal": 7,
+    "elements": [
+     {
+      "id": "e01",
+      "name": "返回",
+      "target": {
+       "xPct": 3.08,
+       "yPct": 2.61,
+       "widthPct": 27.69,
+       "heightPct": 11.85
+      }
+     },
+     {
+      "id": "e02",
+      "name": "標題框",
+      "target": {
+       "xPct": 29.74,
+       "yPct": 2.61,
+       "widthPct": 66.15,
+       "heightPct": 11.14
+      }
+     },
+     {
+      "id": "e03",
+      "name": "愛心列",
+      "target": {
+       "xPct": 28.72,
+       "yPct": 13.03,
+       "widthPct": 51.79,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e04",
+      "name": "星星列",
+      "target": {
+       "xPct": 29.74,
+       "yPct": 17.06,
+       "widthPct": 51.79,
+       "heightPct": 6.87
+      }
+     },
+     {
+      "id": "e12",
+      "name": "小芽",
+      "target": {
+       "xPct": 1.54,
+       "yPct": 72.75,
+       "widthPct": 55.38,
+       "heightPct": 24.64
+      }
+     },
+     {
+      "id": "e13",
+      "name": "前往下一步",
+      "target": {
+       "xPct": 53.85,
+       "yPct": 76.78,
+       "widthPct": 40.51,
+       "heightPct": 19.67
+      }
+     },
+     {
+      "id": "route-template",
+      "name": "路線樣板",
+      "target": {
+       "xPct": 10.57,
+       "yPct": 43.25,
+       "widthPct": 79.95,
+       "heightPct": 50.71
+      }
+     }
+    ]
+   }
+  }
+ },
+ "overall": 69.6,
+ "overallIpad": 70.5,
+ "overallMobile": 68.7,
+ "pass90": false
+}
