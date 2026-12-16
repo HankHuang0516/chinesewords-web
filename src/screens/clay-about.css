@@ -291,3 +291,12 @@
 @media (min-width:641px){
  #root .clay-about .about-box{padding-top:124px!important;line-height:1.45!important}
 }
+
+/* #112 second deploy quick-check fix (kids.deploy #333, 1 finding):
+   [ipad]/about heading "資料來源連結（家長..." was covered by the
+   decorative listener girl: r8 set her z-index:3!important while
+   .about-links (heading + source buttons) sits at z-index:2.
+   Raise .about-links above her; she stays above the kids art (z1).
+   Geometry unchanged, so element centres/sizes and the about
+   score are unchanged. */
+#root .clay-about .about-links{z-index:4!important}
