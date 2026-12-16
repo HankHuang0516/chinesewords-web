@@ -10,6 +10,7 @@ import { ParentHoldGate } from '../components/ParentHoldGate';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
 import { townState } from '../story/town';
+import { storageKey } from '../support/qa-mode';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 
@@ -48,7 +49,7 @@ export function Home({
   useEffect(() => {
     let seen = false;
     try {
-      seen = localStorage.getItem('chinesewords-voice-note-seen') === '1';
+      seen = localStorage.getItem(storageKey('chinesewords-voice-note-seen')) === '1';
     } catch {
       seen = false;
     }
@@ -70,7 +71,7 @@ export function Home({
   const dismissVoiceNote = () => {
     setShowVoiceNote(false);
     try {
-      localStorage.setItem('chinesewords-voice-note-seen', '1');
+      localStorage.setItem(storageKey('chinesewords-voice-note-seen'), '1');
     } catch {
       // 存不進去就這次關掉
     }
