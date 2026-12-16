@@ -1,3 +1,5 @@
+import { storageKey } from '../support/qa-mode';
+
 // 進度存 localStorage 一個 JSON，帶 version 方便之後升級。
 export interface CharProgress {
   learnedAt: string;
@@ -19,7 +21,8 @@ export interface Progress {
   supporterConfirmed?: boolean;
 }
 
-const KEY = 'chinesewords-progress';
+// QA 版（?qa=1）用 -qa 後綴 key 與正式存檔隔離；正式模式 key 與舊版逐字相同。
+const KEY = storageKey('chinesewords-progress');
 
 export function emptyProgress(): Progress {
   return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };

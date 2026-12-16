@@ -33,6 +33,7 @@ import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
 import { OrientationNotice } from './components/OrientationNotice';
+import { QaBadge } from './components/QaBadge';
 import { ClayPanel } from './components/ClayPanel';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 import { useQuizPhoneBackground } from './art/preload-quiz-phone';
@@ -357,6 +358,7 @@ export default function App() {
       {bgScreen && <ScreenBg screen={bgScreen} />}
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
       <OrientationNotice />
+      <QaBadge />
     </SettingsContext.Provider>
   );
 }
