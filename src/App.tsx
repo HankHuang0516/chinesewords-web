@@ -35,6 +35,7 @@ import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
 import { OrientationNotice } from './components/OrientationNotice';
+import { RestReminder } from './components/RestReminder';
 import { QaBadge } from './components/QaBadge';
 import { ClayPanel } from './components/ClayPanel';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
@@ -376,6 +377,7 @@ export default function App() {
     <SettingsContext.Provider value={settings}>
       {bgScreen && <ScreenBg screen={bgScreen} />}
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
+      <RestReminder />
       <OrientationNotice />
       <QaBadge />
     </SettingsContext.Provider>

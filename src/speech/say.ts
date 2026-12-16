@@ -1,7 +1,7 @@
 // Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
 import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
-import { createCompanionFeedbackRotation } from './companions';
+import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
 import { findRecording } from './voice-library';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
@@ -206,6 +206,14 @@ export function stopSaying(): void {
 
 // 回饋由陪伴角色用自己的固定聲音念（國小 4 位輪替）；
 // detail 句維持 Vivian，作為分開、可取消的第二段播放。
+// 看板 #118：點角色播該角色固定聲音（#54 音檔 .mp3.b64，?v=118 解碼播放）。
+export function sayCompanion(role: CompanionRole, category: number): void {
+  if (!currentSettings().voice) return;
+  const line = companionLine(role, category);
+  const url = `${import.meta.env.BASE_URL}voice/${line.file}?v=118`;
+  playParts([textPart(line.text)], undefined, () => url);
+}
+
 export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
   const line = nextCompanionFeedback(kind);

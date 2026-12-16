@@ -5,6 +5,7 @@ import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { MascotReaction } from '../components/MascotReaction';
+import { CompanionStage } from '../components/CompanionStage';
 import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
@@ -64,6 +65,7 @@ export function Storybook({
         }}><Art id="ui/stage-skins/complete-back" decorative /></button>
         <h1><Art id="ui/stage-skins/complete-title" decorative /><span>這一課完成了！</span></h1>
       </header>
+      <div className="complete-companions"><CompanionStage roles={['teacher', 'xiaoya', 'xiaocheng']} category="correct" testId="complete-companions" /></div>
       <div className="course-award">
         <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids r2-complete-boy" decorative />
         <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids r2-complete-girl" decorative />
