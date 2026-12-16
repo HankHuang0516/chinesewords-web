@@ -214,3 +214,8 @@
 @media (max-width: 740px) {
   .clay-settings.clay-settings .map-title { transform: scale(0.84) translateX(-12px); }
 }
+@media (max-width: 400px) {
+  .clay-settings.clay-settings .r2-speed-row .setting-label, .clay-settings.clay-settings .r4-settings-volume .setting-label { flex: 0 0 auto; font-size: 15px; margin-right: 8px; }
+  .clay-settings.clay-settings .r2-speed-row .setting-label img { width: 20px; height: 20px; }
+  .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; }
+}
