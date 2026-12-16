@@ -1540,3 +1540,71 @@ html, body, #root, button, .screen {
   color: rgba(40, 40, 60, 0.72);
   font-variant-numeric: tabular-nums;
 }
+
+/* Hank #57: text-frame safety margin — glyph box to frame inner edge
+   iPad >=10px, phone >=8px. Padding only; no layout positions changed. */
+#root .station-label, #root .station-char,
+#root .r1-next-label,
+#root .home-quiz-stars,
+#root .quiz-question-count,
+#root .r4-word-heading,
+#root .stroke-meta,
+#root .lesson-no {
+  padding: 12px 12px !important;
+  line-height: 1.25 !important;
+}
+#root .home .lesson-info { padding: 12px 12px 12px !important; }
+#root .stroke-hint { padding-inline: 12px !important; }
+#root .about-link-btn { padding: 12px 14px !important; }
+#root .about-hold-heading { padding: 12px 12px !important; }
+#root .big-btn { padding: 12px 24px !important; }
+#root .chip-btn { padding: 12px 18px !important; }
+#root .map-title { padding: 12px 18px !important; }
+#root .ruby-line { padding: 14px 18px !important; }
+#root .home .grade-card { padding: 12px 8px !important; }
+#root .option-btn { min-inline-size: 64px !important; padding-inline: 10px !important; }
+#root .setting-row { padding-inline: 14px !important; }
+@media (max-width: 760px) {
+  #root .station-label, #root .station-char,
+  #root .r1-next-label,
+  #root .home-quiz-stars,
+  #root .quiz-question-count,
+  #root .r4-word-heading,
+  #root .stroke-meta,
+  #root .lesson-no {
+    padding: 10px 10px !important;
+  }
+  #root .home .lesson-info { padding: 10px 10px 10px !important; }
+  #root .stroke-hint { padding-inline: 10px !important; }
+  #root .about-link-btn { padding: 10px 12px !important; }
+  #root .about-hold-heading { padding: 10px 10px !important; }
+  #root .big-btn { padding: 10px 16px !important; }
+  #root .chip-btn { padding: 10px 14px !important; }
+  #root .map-title { padding: 10px 14px !important; }
+  #root .ruby-line { padding: 10px 12px !important; }
+  #root .home .grade-card { padding: 10px 6px !important; }
+  #root .setting-row { padding: 10px 12px !important; }
+  #root .tile { min-inline-size: 80px !important; }
+}
+#root .clay-stroke .stroke-buttons .big-btn > span,
+#root .clay-stroke .stroke-buttons .next-btn > span,
+#root .clay-stroke .r2-stroke-action > span:not(.art-slot),
+#root .clay-quiz .quiz-progress > span:last-child,
+#root .clay-story .story-page-no,
+#root .other-reading-line {
+  padding: 12px 12px !important;
+}
+#root .clay-stroke .stroke-buttons .big-btn,
+#root .clay-stroke .stroke-buttons .next-btn { padding: 0 !important; }
+@media (max-width: 760px) {
+  #root .clay-stroke .stroke-buttons .big-btn > span,
+  #root .clay-stroke .stroke-buttons .next-btn > span,
+  #root .clay-stroke .r2-stroke-action > span:not(.art-slot),
+  #root .clay-quiz .quiz-progress > span:last-child,
+  #root .clay-story .story-page-no,
+  #root .other-reading-line {
+    padding: 10px 10px !important;
+  }
+}
+#root .clay-map-next > span { padding: 14px 12px !important; }
+@media (max-width: 760px) { #root .clay-map-next > span { padding: 10px 10px !important; } }
