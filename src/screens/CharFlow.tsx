@@ -10,6 +10,7 @@ import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
+import { DictationRecall } from './DictationRecall';
 import './clay-r3-word.css';
 import './clay-r2-stroke.css';
 import './clay-r4-sentence.css';
@@ -284,16 +285,23 @@ export function CharFlow({
   step,
   onStepChange,
   onBack,
+  onBackToMap,
   onFinish,
   onWritingDone,
+  dictationPending,
+  onDictationResult,
 }: {
   lesson: Lesson;
   data: CharData;
   step: FlowStep;
   onStepChange: (step: FlowStep) => void;
   onBack: () => void;
+  onBackToMap: () => void;
   onFinish: () => void;
   onWritingDone: (mistakes: number) => void;
+  /** 存檔裡這個字還欠一次默寫重現（中斷續玩） */
+  dictationPending: boolean;
+  onDictationResult: (score: number, pending: boolean) => void;
 }) {
   const [strokeDone, setStrokeDone] = useState(false);
   const [wordDone, setWordDone] = useState(false);
@@ -301,12 +309,27 @@ export function CharFlow({
   const [sentIdx, setSentIdx] = useState(0);
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
   const [burst, setBurst] = useState(false);
+  // 白紙默寫（#100）：寫字關下一步先默寫；<60 分隔一關重現，
+  // 每重現一次消耗一關，最後一關後的默寫低分就結束，不無限循環。
+  const [recallActive, setRecallActive] = useState(false);
+  const [recallSeq, setRecallSeq] = useState(0);
+  const [recallIsRepeat, setRecallIsRepeat] = useState(false);
+  const [recallCanReappear, setRecallCanReappear] = useState(false);
+  const [initialRecallDone, setInitialRecallDone] = useState(false);
+  const [reappearDue, setReappearDue] = useState(false);
+  const [pendingFinish, setPendingFinish] = useState(false);
 
   const word = data.words[wordIdx];
   const sentence = data.sentences[sentIdx];
   const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
   const prompt = step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
-  usePromptSpeech(`${lesson.id}/${data.char}/${step}/${wordIdx}/${sentIdx}`, prompt ?? '');
+  // 默寫中不念答案：提示語音整段停掉，默寫結束進下一關才念那一關的題目
+  usePromptSpeech(
+    recallActive
+      ? `${lesson.id}/${data.char}/dictation/${recallSeq}`
+      : `${lesson.id}/${data.char}/${step}/${wordIdx}/${sentIdx}`,
+    recallActive ? '' : prompt ?? '',
+  );
 
   const wordTiles = useMemo(() => {
     if (!word) return [];
@@ -339,34 +362,98 @@ export function CharFlow({
     [sentence],
   );
 
+  type ResumeKind = 'word' | 'sentence' | 'finish';
+  const nextKind = (): ResumeKind => {
+    if (step === 'stroke') {
+      if (data.words.length > 0) return 'word';
+      if (data.sentences.length > 0) return 'sentence';
+      return 'finish';
+    }
+    if (step === 'word') {
+      if (wordIdx + 1 < data.words.length) return 'word';
+      if (data.sentences.length > 0) return 'sentence';
+      return 'finish';
+    }
+    return sentIdx + 1 < data.sentences.length ? 'sentence' : 'finish';
+  };
+
+  /** 把底層關卡推進到下一關（默寫畫面蓋在上面，默寫完直接露出那一關）。 */
+  const advanceRegular = (): ResumeKind => {
+    const kind = nextKind();
+    if (kind === 'word') {
+      if (step === 'stroke') onStepChange('word');
+      else {
+        setWordDone(false);
+        setWordIdx(wordIdx + 1);
+      }
+    } else if (kind === 'sentence') {
+      if (step !== 'sentence') onStepChange('sentence');
+      else setSentIdx(sentIdx + 1);
+      setSentPhase('show');
+    }
+    return kind;
+  };
+
+  const showRecall = (isRepeat: boolean) => {
+    const kind = advanceRegular();
+    // 後面還有 regular 關才排得下重現；默寫後直接結束的低分不重現
+    setRecallCanReappear(kind !== 'finish');
+    setPendingFinish(kind === 'finish');
+    setRecallIsRepeat(isRepeat);
+    setRecallSeq((s) => s + 1);
+    setRecallActive(true);
+  };
+
   const next = () => {
     if (!canAdvance) return;
     stopSaying();
     window.scrollTo(0, 0);
-    if (step === 'stroke') {
-      if (data.words.length > 0) onStepChange('word');
-      else if (data.sentences.length > 0) onStepChange('sentence');
-      else onFinish();
-    } else if (step === 'word') {
-      if (wordIdx + 1 < data.words.length) {
-        setWordDone(false);
-        setWordIdx(wordIdx + 1);
-      }
-      else if (data.sentences.length > 0) {
-        onStepChange('sentence');
-        setSentPhase('show');
-      } else onFinish();
-    } else {
-      if (sentIdx + 1 < data.sentences.length) {
-        setSentIdx(sentIdx + 1);
-        setSentPhase('show');
-      } else onFinish();
+    if (step === 'stroke' && !initialRecallDone) {
+      showRecall(dictationPending);
+      return;
+    }
+    if (reappearDue) {
+      setReappearDue(false);
+      showRecall(true);
+      return;
+    }
+    if (advanceRegular() === 'finish') onFinish();
+  };
+
+  const handleDictationResult = (score: number) => {
+    const reappear = score < 60 && recallCanReappear;
+    setInitialRecallDone(true);
+    setReappearDue(reappear);
+    onDictationResult(score, reappear);
+  };
+
+  const handleDictationNext = () => {
+    stopSaying();
+    window.scrollTo(0, 0);
+    setRecallActive(false);
+    if (pendingFinish) {
+      setPendingFinish(false);
+      onFinish();
     }
   };
 
   const clay = step === 'stroke';
   const clayPractice = step !== 'stroke';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
+
+  if (recallActive) {
+    return (
+      <DictationRecall
+        key={recallSeq}
+        data={data}
+        isRepeat={recallIsRepeat}
+        canReappear={recallCanReappear}
+        onResult={handleDictationResult}
+        onNext={handleDictationNext}
+        onBackToMap={onBackToMap}
+      />
+    );
+  }
 
   return (
     <main className={`screen flow-screen flow-${step}${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
