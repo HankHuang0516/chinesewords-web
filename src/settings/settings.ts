@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { storageKey } from '../support/qa-mode';
 
 // 設定存 localStorage 一個 JSON（跟進度分開，清進度不會清設定）。
 export type VoiceSpeed = 'slow' | 'mid' | 'fast';
@@ -26,7 +27,8 @@ export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> =
   fast: { speed: 1.3, gap: 300 },
 };
 
-const KEY = 'chinesewords-settings';
+// QA 版（?qa=1）用 -qa 後綴 key 與正式設定隔離；正式模式 key 與舊版逐字相同。
+const KEY = storageKey('chinesewords-settings');
 
 export function defaultSettings(): Settings {
   return { version: 1, zhuyin: true, voice: true, speed: 'mid', volume: 'loud', hand: 'right', strokeSpeed: 'mid' };
