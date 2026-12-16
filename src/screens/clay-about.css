@@ -197,3 +197,27 @@
  #root .clay-about .r1-about-mobile-cast{margin-top:10px!important}
 }
 @media (max-width:640px){#root .clay-about .r1-about-mobile-cast{transform:translateY(-71px)!important}}
+
+/* cw#68 review fix: listener must not sit between emblem and .about-list
+   (it broke clay-round-one's adjacent-sibling margin-top:0, pushing the
+   panel down 92.16px iPad / 115px mobile). Listener now follows the
+   section; margin-top is pinned to 0 and the r6 translateY values are
+   compensated (+92/+115) so the panel stays at its measured anchor.
+   Source links moved out of the section into .about-links so the
+   section box is the explanation panel itself; links keep their place
+   and paint above the listening girl. Extra top padding keeps the
+   build line clear of the rainbow emblem bbox. */
+#root .clay-about .r1-about-listener{z-index:0}
+#root .clay-about .about-list{margin-top:0!important}
+#root .clay-about .about-links{position:relative;z-index:2;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+@media (min-width:641px){
+ #root .clay-about .about-list{transform:translateY(14px)!important}
+ #root .clay-about .about-box{padding-top:98px!important}
+ #root .clay-about .about-links{width:min(59vw,610px);transform:translateY(14px);margin-top:-15px}
+}
+@media (max-width:640px){
+ #root .clay-about .about-list{transform:translateY(153px)!important}
+ #root .clay-about .about-box{padding-top:32px!important}
+ #root .clay-about .about-links{width:min(94%,410px);transform:translateY(153px);margin-top:-4px}
+ #root .clay-about .about-links>*{width:89%;margin-inline:auto}
+}
