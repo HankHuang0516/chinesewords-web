@@ -64,17 +64,22 @@ test('音量設定保留，進生字頁自動念與點我聽都用同一個音�
   await expect(page.locator('html')).toHaveAttribute('data-voice-volume', '0.35');
 });
 
-test('沒有完成寫字或拼句時，不顯示不可操作的下一步', async ({ page }) => {
+// Target images show the next arrow before completion (看板 #68), so the
+// button stays visible but disabled/dimmed until the stage is finished.
+test('沒有完成寫字或拼句時，下一步可見但不可操作', async ({ page }) => {
   const start = './#/lesson/k1-01/char/%E6%8B%8D/';
   await page.goto(start + 'stroke');
   await expect(page.getByTestId('writer-box')).toBeVisible();
-  await expect(page.getByTestId('btn-next')).toBeHidden();
+  await expect(page.getByTestId('btn-next')).toBeVisible();
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
   await page.goto(start + 'sentence');
   await expect(page.getByTestId('btn-scatter')).toBeVisible();
-  await expect(page.getByTestId('btn-next')).toBeHidden();
+  await expect(page.getByTestId('btn-next')).toBeVisible();
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
   await page.getByTestId('btn-scatter').click();
   await expect(page.getByTestId('slot').first()).toBeVisible();
-  await expect(page.getByTestId('btn-next')).toBeHidden();
+  await expect(page.getByTestId('btn-next')).toBeVisible();
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
 });
 
 test('手機拼詞有可見指示，新課地圖不先扣心，家長插畫各有留位', async ({ page }) => {

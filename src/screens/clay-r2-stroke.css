@@ -407,6 +407,26 @@
   .clay-stroke .r2-stroke-controls { right: 0; gap: 2vw; }
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: -5.5dvh; }
 }
+
+/* Round 2: iPad next button label was cut at the bottom edge. */
+@media (min-width: 761px) {
+  #root .flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn {
+    transform: translateY(-2.4dvh);
+  }
+}
+
+/* Short phones (e.g. 412x730): same mascot covered the 筆順 button label
+   and the 注音 row; shrink it into the bottom-left corner too.
+   390x844 and iPad keep the target-coordinate mascot. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
+    width: 24vw;
+    max-height: 15dvh;
+    bottom: 1%;
+    left: 1vw;
+  }
+}
+
 #root .flow-stroke.flow-screen.clay-stroke .r4-next-reveal:disabled {
   visibility: visible;
   opacity: .85;

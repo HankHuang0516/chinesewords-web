@@ -181,3 +181,48 @@
     min-height: 72px;
   }
 }
+
+/* Round 2: show the whole lesson picture (both children) inside the target
+   frame instead of cropping it; sky/grass gradient fills the frame below. */
+@media (min-width: 761px) {
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art {
+    object-fit: contain;
+    object-position: 50% 8%;
+    background: linear-gradient(#cdeffd 0 46%, #a5e08d 46% 100%);
+  }
+}
+@media (max-width: 760px) {
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art {
+    object-fit: contain;
+    object-position: 50% 22%;
+    background: linear-gradient(#cdeffd 0 62%, #a5e08d 62% 100%);
+  }
+}
+
+/* Round 2b: four tray cards must fit one row; picture frame hugs the image. */
+@media (min-width: 761px) {
+  #root .flow-word.clay-word .r3-word-stage .tray .tile {
+    width: clamp(80px, 13.9vw, 144px);
+  }
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art:not(.practice-counting-art) {
+    height: 21dvh;
+    object-position: 50% 50%;
+    background: #cdeffd;
+    transform: translateY(-21.5dvh);
+  }
+}
+@media (max-width: 760px) {
+  #root .flow-word.clay-word .r3-word-stage .tile {
+    width: 20.8vw;
+  }
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art:not(.practice-counting-art) {
+    height: 15dvh;
+    object-position: 50% 50%;
+    background: #cdeffd;
+  }
+}
+@media (max-width: 760px) {
+  #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art:not(.practice-counting-art) {
+    transform: translateY(-10dvh);
+  }
+}

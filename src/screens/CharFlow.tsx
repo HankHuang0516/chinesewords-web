@@ -6,7 +6,7 @@ import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
-import { Art, isArtBundled, lessonArtId } from '../art/Art';
+import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
@@ -313,10 +313,16 @@ export function CharFlow({
     const distractorPool = lesson.chars
       .map((c) => c.char)
       .filter((c) => !word.w.includes(c));
-    const distractor = distractorPool[(data.char.charCodeAt(0) + wordIdx) % distractorPool.length];
-    const dData = lesson.chars.find((c) => c.char === distractor);
     const items = [...word.ruby];
-    if (dData) items.push({ c: dData.char, z: dData.zhuyin });
+    // Target tray holds four cards; fill short words with extra distractors.
+    const needed = Math.max(1, 4 - word.ruby.length);
+    for (let i = 0; i < needed && distractorPool.length > 0; i += 1) {
+      const distractor = distractorPool[(data.char.charCodeAt(0) + wordIdx + i) % distractorPool.length];
+      const dData = lesson.chars.find((c) => c.char === distractor);
+      if (dData && !items.some((item) => item.c === dData.char)) {
+        items.push({ c: dData.char, z: dData.zhuyin });
+      }
+    }
     return makeTiles(items, `word-${lesson.id}-${data.char}-${word.w}`, false);
   }, [word, lesson, data.char, wordIdx]);
 
@@ -358,7 +364,6 @@ export function CharFlow({
     }
   };
 
-  const sentenceArt = sentence ? lessonArtId(lesson.id, sentence.art) : "";
   const clay = step === 'stroke';
   const clayPractice = step !== 'stroke';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
@@ -425,7 +430,9 @@ export function CharFlow({
 
       {step === 'sentence' && sentence && (
         <section className="build-section">
-          {clayPractice && sentPhase !== 'done' && <Art id={lesson.id === 'k1-01' && data.char === '拍' && sentIdx === 0 ? 'ui/stage-skins/sentence-art' : isArtBundled(sentenceArt) ? sentenceArt : 'ui/stage-skins/sentence-art'} decorative className="practice-lesson-art" />}
+          {/* Target sentence stage shows the boy/girl stage skin while building;
+              the lesson illustration still appears on the done screen below. */}
+          {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
