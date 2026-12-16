@@ -7,22 +7,25 @@ import type { LessonIndexEntry } from '../data/types';
 export interface StoryStage {
   lessonIndex: number; // 0 起，第幾組
   ability: string; // 學會這一組多出的本領
-  segment: string; // 這一組的故事一段（給大人/畫面看的短句）
+  segment: string; // 這一組學會後的故事一段（已完成敘述，給大人/畫面看的短句）
+  upcomingSegment: string; // 這一組還沒學會時的故事一段（未完成敘述，不可寫成已學會）
 }
 
 // 10 組關卡、10 個本領：揮手→跳→轉圈→拍手（story.md 明列前段），
 // 之後抱抱、搖一搖、唱歌、跳舞、開大門、謝謝揮手（story.md 後段唱歌跳舞、打開大門）。
+// segment 只在該組已學會時顯示；還沒學會（首頁下一組、LessonMap 未學）一律用
+// upcomingSegment 的「想學」未完成敘述，避免與「下一組學會…」自相矛盾。
 export const STORY_STAGES: Omit<StoryStage, 'lessonIndex'>[] = [
-  { ability: '揮手', segment: '圓圓剛捏好，學會揮手打招呼。' },
-  { ability: '跳', segment: '圓圓學會跳一下，好開心。' },
-  { ability: '轉圈', segment: '圓圓學會轉圈，轉得圓圓的。' },
-  { ability: '拍手', segment: '圓圓學會拍手，去野餐囉。' },
-  { ability: '抱抱', segment: '圓圓學會抱抱，去農場玩。' },
-  { ability: '搖一搖', segment: '圓圓學會搖一搖，坐小火車。' },
-  { ability: '唱歌', segment: '圓圓學會唱歌，慢慢唱。' },
-  { ability: '跳舞', segment: '圓圓學會跳舞，跟著音樂動。' },
-  { ability: '開大門', segment: '圓圓學會開大門，聽聽外面的聲音。' },
-  { ability: '謝謝揮手', segment: '圓圓謝謝你，揮揮手說再見。' },
+  { ability: '揮手', segment: '圓圓剛捏好，學會揮手打招呼。', upcomingSegment: '圓圓剛捏好，想學揮手打招呼。' },
+  { ability: '跳', segment: '圓圓學會跳一下，好開心。', upcomingSegment: '圓圓想學跳一下，跳完好開心。' },
+  { ability: '轉圈', segment: '圓圓學會轉圈，轉得圓圓的。', upcomingSegment: '圓圓想學轉圈，轉得圓圓的。' },
+  { ability: '拍手', segment: '圓圓學會拍手，去野餐囉。', upcomingSegment: '下一站野餐，圓圓想學拍手。' },
+  { ability: '抱抱', segment: '圓圓學會抱抱，去農場玩。', upcomingSegment: '下一站農場，圓圓想學抱抱。' },
+  { ability: '搖一搖', segment: '圓圓學會搖一搖，坐小火車。', upcomingSegment: '下一站小火車，圓圓想學搖一搖。' },
+  { ability: '唱歌', segment: '圓圓學會唱歌，慢慢唱。', upcomingSegment: '圓圓想學唱歌，慢慢唱給你聽。' },
+  { ability: '跳舞', segment: '圓圓學會跳舞，跟著音樂動。', upcomingSegment: '圓圓想學跳舞，跟著音樂動。' },
+  { ability: '開大門', segment: '圓圓學會開大門，聽聽外面的聲音。', upcomingSegment: '圓圓想學開大門，聽聽外面的聲音。' },
+  { ability: '謝謝揮手', segment: '圓圓謝謝你，揮揮手說再見。', upcomingSegment: '圓圓想學揮手說謝謝，跟你說再見。' },
 ];
 
 /** 這一組是否學會：該組每個符號都學過（learnedAt）。 */
@@ -38,7 +41,7 @@ export interface StoryProgress {
   abilities: string[];
   /** 下一個本領（全部學會為 null） */
   nextAbility: string | null;
-  /** 目前進行到哪一段故事（下一組的 segment；全完成為最後一段） */
+  /** 目前進行到哪一段故事（下一組的 upcomingSegment 未完成敘述；全完成為最後一段已完成敘述） */
   currentSegment: string;
 }
 
@@ -55,7 +58,9 @@ export function storyProgress(progress: Progress, lessons: LessonIndexEntry[]): 
     abilities: STORY_STAGES.slice(0, capped).map((s) => s.ability),
     nextAbility: capped < STORY_STAGES.length ? STORY_STAGES[capped].ability : null,
     currentSegment:
-      STORY_STAGES[Math.min(capped, STORY_STAGES.length - 1)].segment,
+      capped < STORY_STAGES.length
+        ? STORY_STAGES[capped].upcomingSegment
+        : STORY_STAGES[STORY_STAGES.length - 1].segment,
   };
 }
 

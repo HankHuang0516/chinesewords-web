@@ -89,6 +89,28 @@ describe('主線故事本領', () => {
     }
   });
 
+  it('currentSegment 時態：未完成用「想學」敘述、全完成用最後一段', () => {
+    // 10 組未完成敘述一致：都含「想學」、都不寫成已「學會」
+    for (const stage of STORY_STAGES) {
+      expect(stage.upcomingSegment).toContain('想學');
+      expect(stage.upcomingSegment).not.toContain('學會');
+    }
+    for (let g = 0; g < 10; g++) {
+      const s = storyProgress(learnedProgress(g), LESSONS);
+      expect(s.currentSegment).toBe(STORY_STAGES[g].upcomingSegment);
+      expect(s.currentSegment).not.toContain(`學會${s.nextAbility}`);
+    }
+    // 退回案例：學會 3 組時拍手還沒學會，不可顯示「學會拍手」
+    const s3 = storyProgress(learnedProgress(3), LESSONS);
+    expect(s3.currentSegment).toBe('下一站野餐，圓圓想學拍手。');
+    expect(s3.nextAbility).toBe('拍手');
+    // 全完成：已完成敘述的最後一段，nextAbility 為 null
+    const s10 = storyProgress(learnedProgress(10), LESSONS);
+    expect(s10.currentSegment).toBe('圓圓謝謝你，揮揮手說再見。');
+    expect(s10.currentSegment).toBe(STORY_STAGES[9].segment);
+    expect(s10.nextAbility).toBeNull();
+  });
+
   it('跳組不灌水：一組沒學完，後面學完也不算', () => {
     const p = learnedProgress(0);
     p.chars[LESSONS[2].id] = learnedProgress(3).chars[LESSONS[2].id];

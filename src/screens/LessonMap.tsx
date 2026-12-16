@@ -144,7 +144,7 @@ export function LessonMap({
         </div> : <span className="topbar-spacer" />}
       </header>
       <section className="story-progress" data-testid="map-story" aria-label="這一組的故事">
-        <p>{stage.segment}</p>
+        <p>{lessonLearned ? stage.segment : stage.upcomingSegment}</p>
         <p>學會這一組，圓圓多一個本領：{stage.ability}</p>
       </section>
       <CompanionBubble line={promptLine} testId="map-prompt" />
