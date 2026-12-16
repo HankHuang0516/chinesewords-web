@@ -274,3 +274,30 @@
     margin-bottom: -9.8dvh;
   }
 }
+/* Review fix: on iPad the stage-skin characters sat ~55px too low vs the
+   target (boy head / girl bow measured by character frame, not art frame).
+   Shift the whole art up; phone layout already matches and stays untouched. */
+@media (min-width: 761px) {
+  #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
+    /* Taller box pulled up 55px: characters rise 55px while the art
+       bottom stays behind the answer slots. object-position keeps the
+       same crop offset as before so content shifts exactly 55px. */
+    height: calc(33.3dvh + 55px);
+    margin-top: -55px;
+    object-position: 50% 51%;
+    /* Fade the art rectangle top/side edges into the page background
+       scene; bottom stays opaque behind the answer slots. */
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, black 44px),
+      linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent, black 44px),
+      linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+    mask-composite: intersect;
+  }
+  /* Title frame stays above the shifted art. */
+  #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title {
+    z-index: 2;
+  }
+}

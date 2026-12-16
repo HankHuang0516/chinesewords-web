@@ -430,3 +430,15 @@
     left: 1vw;
   }
 }
+
+/* Short phones (e.g. 412x730): same mascot covered the 筆順 button label
+   and the 注音 row; shrink it into the bottom-left corner too.
+   390x844 and iPad keep the target-coordinate mascot. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
+    width: 24vw;
+    max-height: 15dvh;
+    bottom: 1%;
+    left: 1vw;
+  }
+}
