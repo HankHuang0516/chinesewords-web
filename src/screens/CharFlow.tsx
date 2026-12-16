@@ -12,6 +12,7 @@ import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
 import './clay-r3-word.css';
 import './clay-r2-stroke.css';
+import './clay-r4-sentence.css';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
