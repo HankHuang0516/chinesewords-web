@@ -21,6 +21,19 @@
   margin:0; padding: 12px 18px; color:#552e14;
 }
 .clay-lesson-map .map-title { position:absolute; left:29%; top:1%; width:38%; height:16%; }
+/* 陪伴故事＋台詞：地圖全絕對定位，一般流會被 topbar/裝飾圖蓋字（kids-audit 36 筆）。
+   改浮層置於標題下方、站點上方，z-index 高於 topbar(4) 與裝飾圖，寬度避開回首頁鈕。 */
+.clay-lesson-map .story-progress,
+.clay-lesson-map .companion-bubble {
+  position:absolute; left:50%; transform:translateX(-50%); z-index:6;
+  width:min(620px,62vw); margin:0; box-sizing:border-box;
+}
+.clay-lesson-map .story-progress { top:17%; padding:6px 14px; }
+.clay-lesson-map .story-progress p { margin:2px 0; font-size:17px; line-height:1.3; }
+.clay-lesson-map .companion-bubble { top:calc(17% + 76px); padding:6px 12px; }
+.clay-lesson-map .companion-face { width:40px; height:40px; }
+.clay-lesson-map .companion-text { font-size:19px; }
+.clay-lesson-map .companion-say { width:44px; height:44px; }
 .clay-map-stars { position:absolute; top:9.4%; right:3.3%; display:flex; font-size:clamp(23px,5vw,54px); }
 .clay-lesson-map .clay-map-kids,
 .clay-lesson-map .clay-map-mascot { position:absolute; height:auto; pointer-events:none; }
@@ -54,6 +67,15 @@
   /* 四個符號的關名比較長（第 2 關〈認識ㄧㄚㄊㄉ〉），縮一點字、不換行，才不會掉到第二行。 */
   .clay-lesson-map .map-title[data-long] { font-size:clamp(13px,4.2vw,20px); white-space:nowrap; }
   .clay-map-stars { top:25.6%; inset-inline:0; justify-content:center; font-size:36px; }
+  /* 手機：標題到 20.6%、星星 25.6% 起，浮層放星星下方、站點（50.6% 起）上方，緊湊高度不壓站 */
+  .clay-lesson-map .story-progress,
+  .clay-lesson-map .companion-bubble { width:94vw; }
+  .clay-lesson-map .story-progress { top:30.8%; padding:5px 12px; }
+  .clay-lesson-map .story-progress p { font-size:14px; }
+  .clay-lesson-map .companion-bubble { top:calc(30.8% + 62px); padding:5px 10px; }
+  .clay-lesson-map .companion-face { width:34px; height:34px; }
+  .clay-lesson-map .companion-text { font-size:16px; }
+  .clay-lesson-map .companion-say { width:40px; height:40px; }
   .clay-lesson-map .clay-map-kids { top:32.2%; left:12%; width:49%; }
   .clay-lesson-map .clay-map-mascot { bottom:4%; left:0; width:38%; }
   .clay-map-next { width:22%; right:3%; bottom:0.8%; }
