@@ -105,6 +105,7 @@ export function About({ onBack }: { onBack: () => void }) {
       <div className="r1-about-emblem" aria-hidden="true">
         <Art id="ui/rainbow" className="r1-about-rainbow" decorative />
       </div>
+      <Art id="ui/stage-skins/settings-girl" className="r1-about-listener" decorative />
       <section className="about-list">
         <div className="about-box">
           {builtAt !== undefined && (
@@ -143,6 +144,7 @@ export function About({ onBack }: { onBack: () => void }) {
           </button>
         ))}
       </section>
+      <button type="button" className="r1-about-confirm" onClick={onBack}>確認</button>
       {toast && (
         <div className="toast" role="status">
           {toast}
