@@ -192,3 +192,8 @@
 @media (max-width:640px) and (min-height:780px){
  #root .clay-r3-story .story-pic{transform:translateY(10px)}
 }
+
+/* #69 next 5 (r4): phone speaker anchor to target centre. */
+@media (max-width:640px){
+ #root .clay-r3-story .clay-story-say{transform:translate(13px,17px)!important}
+}
