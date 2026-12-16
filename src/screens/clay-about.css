@@ -228,9 +228,17 @@
    line-height 1.35, paragraph margin 3px) and move the confirm button
    down 28px (top 534->562, centre still within the 5% target band).
    Last paragraph now ends above the button at 390/360/412; panel and
-   section boxes unchanged, build-line occlusion stays 0/21. */
+   section boxes unchanged, build-line occlusion stays 0/21.
+   r3: centre error is measured against screen width, so top 562 put
+   the centre 38px (9.7% of 390) from target and dropped the score.
+   Button returns to top 534 (centre 10px = 2.6% from target) and the
+   copy is compressed instead: 15px/1.25, paragraph margin 2px, and
+   narrower side padding widening the text column (panel/section
+   boxes and centres unchanged). Last paragraph now ends at 490.6,
+   clear of the button at 390/360/412; occlusion stays 0/21. */
 @media (max-width:640px){
- #root .clay-about .about-box{padding-top:20px!important;line-height:1.35!important}
- #root .clay-about .about-box p{margin:3px 0!important}
- #root .clay-about .r1-about-confirm{top:562px!important}
+ #root .clay-about .about-box{padding-top:20px!important;font-size:15px!important;line-height:1.25!important;padding-left:2px!important;padding-right:2px!important}
+ #root .clay-about .about-box p{margin:2px 0!important}
+ #root .clay-about .about-list{padding-left:6px!important;padding-right:6px!important}
+ #root .clay-about .r1-about-confirm{top:534px!important}
 }
