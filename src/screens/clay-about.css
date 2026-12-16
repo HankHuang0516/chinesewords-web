@@ -141,3 +141,17 @@
  .clay-about .r1-about-emblem img.r1-about-rainbow{height:84px;max-height:84px;object-fit:cover;object-position:center}
  .clay-about .about-box{padding-top:70px}
 }
+
+/* #69 deploy quick-check fix (cw#52 merged defd8e594, still 6/21 on iPad):
+   clay-round-one.css is imported after this file in main.tsx, so its equal-
+   specificity rules (.r1-about-emblem > img.art-slot height:auto,
+   .about-box padding:6px) override the cw#52 block above in the real
+   bundle -- injected-CSS measurement missed that. Use #root specificity
+   plus !important so the crop/padding win regardless of bundle order,
+   move the emblem up, and lift the build line above the emblem. */
+#root .clay-about .about-build{position:relative;z-index:5}
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem{top:13%!important;height:72px!important;overflow:hidden!important;z-index:2}
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:100%!important;height:72px!important;max-height:72px!important;object-fit:cover!important;object-position:center!important}
+ #root .clay-about .about-box{padding-top:78px!important}
+}
