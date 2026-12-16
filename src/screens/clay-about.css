@@ -134,3 +134,10 @@
  .clay-about .r1-about-mobile-cast img:first-child{transform:translate(-24px,-16px)}
  .clay-about .r1-about-mobile-cast img:last-child{width:82px;height:auto;transform:translate(20px,-76px)}
 }
+
+/* cw#52 quick-check fix: rainbow art box (transparent square) covered p.about-build on iPad; crop box to visible band and drop copy 8px */
+@media (min-width:641px){
+ .clay-about .r1-about-emblem{height:84px;overflow:hidden}
+ .clay-about .r1-about-emblem img.r1-about-rainbow{height:84px;max-height:84px;object-fit:cover;object-position:center}
+ .clay-about .about-box{padding-top:70px}
+}
