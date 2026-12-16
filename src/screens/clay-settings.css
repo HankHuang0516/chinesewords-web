@@ -194,3 +194,15 @@
   .clay-settings.clay-settings .settings-list { padding-top: 24px; padding-bottom: 32px; gap: 0; }
   .clay-settings.clay-settings .map-title { margin-top: clamp(36px, calc((100dvh - 640px) * .5 + 36px), 120px); }
 }
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .r4-settings-sound { display: flex; flex-direction: column; gap: 4px; }
+  .clay-settings.clay-settings .r4-settings-voice, .clay-settings.clay-settings .r4-settings-volume { width: 100%; }
+  .clay-settings.clay-settings .r4-settings-voice .toggle-btn { margin-left: auto; min-width: 190px; transform: none; }
+  .clay-settings.clay-settings .r4-settings-volume { justify-content: flex-end; padding-left: 18px; }
+  .clay-settings.clay-settings .settings-list { padding-top: 52px; }
+}
+@media (min-width: 761px) {
+  .clay-settings.clay-settings .settings-list { gap: 2px; padding-bottom: 28px; }
+  .clay-settings.clay-settings .setting-row { min-height: 56px; }
+  .clay-settings.clay-settings .map-title { margin-top: 72px; }
+}
