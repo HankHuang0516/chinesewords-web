@@ -219,3 +219,12 @@
   .clay-settings.clay-settings .r2-speed-row .setting-label img { width: 20px; height: 20px; }
   .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; }
 }
+@media (max-width: 400px) {
+  .clay-settings.clay-settings .settings-list { padding-inline: 10px; }
+  .clay-settings.clay-settings .setting-row { padding-inline: 4px; gap: 2px; }
+  .clay-settings.clay-settings .r2-speed-row .setting-label, .clay-settings.clay-settings .r4-settings-volume .setting-label { flex: 0 0 auto; font-size: 14px; margin-right: 4px; }
+  .clay-settings.clay-settings .r2-speed-row .setting-label img { display: none; }
+  .clay-settings.clay-settings .r4-settings-volume { margin-inline-start: 0; }
+  .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; gap: 2px; }
+  .clay-settings.clay-settings .r2-speed-row .option-btn, .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 52px; padding-inline: 2px; }
+}
