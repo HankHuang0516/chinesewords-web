@@ -5,6 +5,9 @@ import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
+import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
+import { storyProgress, STORY_STAGES } from '../companions/story';
+import { readyLessons } from '../data/types';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
@@ -33,6 +36,8 @@ export function Home({
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
   const [showVoiceNote, setShowVoiceNote] = useState(false);
+  const greeting = useCompanionLine('greeting');
+  const story = storyProgress(progress, readyLessons(index));
 
   // 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳（WEB-PLAN 第 10 節）
   useEffect(() => {
@@ -180,6 +185,27 @@ export function Home({
       )}
 
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
+
+      <CompanionBubble line={greeting} testId="home-greeting" />
+      <section className="story-progress" data-testid="story-progress" aria-label="圓圓的本領">
+        <p data-testid="story-segment">{story.currentSegment}</p>
+        <p>
+          圓圓學會 {story.completedGroups} 組
+          {story.nextAbility ? `，下一組學會「${story.nextAbility}」` : '，本領都學會了'}
+        </p>
+        <div className="story-abilities">
+          {STORY_STAGES.map((stage, i) => (
+            <span
+              key={stage.ability}
+              className={`story-ability${i < story.completedGroups ? '' : ' story-ability-locked'}`}
+              data-testid="story-ability"
+              data-unlocked={String(i < story.completedGroups)}
+            >
+              {stage.ability}
+            </span>
+          ))}
+        </div>
+      </section>
 
       {index.grades.length > 1 && <div className="grade-row" role="group" aria-label="選年級">
         {index.grades.map((g) => (

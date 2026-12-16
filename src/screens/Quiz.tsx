@@ -7,7 +7,7 @@ import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
-import { say, sayFeedback, stopSaying } from '../speech/say';
+import { say, sayFeedback, sayRestLine, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
@@ -52,7 +52,7 @@ export function Quiz({
   useEffect(() => {
     if (phase === 'exhausted') {
       retryRef.current?.focus({ preventScroll: true });
-      say(OUT_OF_HEARTS);
+      sayRestLine(OUT_OF_HEARTS);
     }
   }, [phase]);
 

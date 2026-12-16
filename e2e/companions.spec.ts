@@ -1,0 +1,124 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// 看板 #101：主線故事本領、圓圓台詞固定聲音播放、10–15 分鐘休息提醒。
+
+async function seedLearnedGroups(page: Page, groups: number) {
+  await page.goto('./#/');
+  await page.evaluate(async (n) => {
+    const index = await (await fetch('content/index.json')).json();
+    const lessons = index.grades
+      .filter((g: { open: boolean }) => g.open)
+      .flatMap((g: { terms: { lessons: unknown[] }[] }) => g.terms.flatMap((t) => t.lessons))
+      .filter((l: { ready: boolean; file?: string }) => l.ready && l.file);
+    const chars: Record<string, Record<string, unknown>> = {};
+    for (const lesson of lessons.slice(0, n)) {
+      chars[lesson.id] = Object.fromEntries(
+        [...lesson.chars].map((c: string) => [
+          c,
+          {
+            learnedAt: '2026-12-16T00:00:00.000Z',
+            writeCount: 1,
+            mistakes: 0,
+            lastPracticedAt: '2026-12-16T00:00:00.000Z',
+          },
+        ]),
+      );
+    }
+    localStorage.setItem(
+      'bpmf-progress',
+      JSON.stringify({
+        version: 1, chars, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0,
+      }),
+    );
+    localStorage.setItem('chinesewords-voice-note-seen', '1');
+    localStorage.setItem('bpmf-voice-note-seen', '1');
+  }, groups);
+  await page.reload();
+}
+
+test('主線：逐組完成多一個本領，重開保留', async ({ page }, info) => {
+  await seedLearnedGroups(page, 0);
+  await expect(page.getByTestId('story-progress')).toContainText('學會 0 組');
+  await expect(page.locator('[data-testid="story-ability"][data-unlocked="true"]')).toHaveCount(0);
+
+  await seedLearnedGroups(page, 3);
+  await expect(page.getByTestId('story-progress')).toContainText('學會 3 組');
+  const unlocked = page.locator('[data-testid="story-ability"][data-unlocked="true"]');
+  await expect(unlocked).toHaveCount(3);
+  await expect(unlocked.nth(0)).toHaveText('揮手');
+  await expect(unlocked.nth(1)).toHaveText('跳');
+  await expect(unlocked.nth(2)).toHaveText('轉圈');
+  await expect(page.getByTestId('story-progress')).toContainText('拍手');
+
+  // 重開（reload）保留
+  await page.reload();
+  await expect(page.locator('[data-testid="story-ability"][data-unlocked="true"]')).toHaveCount(3);
+
+  if (process.env.COMPANION_SHOTS) {
+    await page.screenshot({ path: `${process.env.COMPANION_SHOTS}/home-${info.project.name}.png` });
+  }
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('圓圓問候台詞：點喇叭實際播放固定聲音（.mp3.b64?v= 解碼）', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __played: string[] };
+    w.__played = [];
+    const origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      w.__played.push(this.src);
+      return origPlay.call(this).catch(() => undefined);
+    };
+  });
+  await seedLearnedGroups(page, 1);
+  const bubble = page.getByTestId('home-greeting');
+  await expect(bubble).toBeVisible();
+  await expect(bubble).toHaveAttribute('data-category', 'greeting');
+  await bubble.getByTestId('companion-say').click();
+  await expect
+    .poll(async () =>
+      page.evaluate(() => (window as unknown as { __played: string[] }).__played),
+    )
+    .toEqual(expect.arrayContaining([expect.stringMatching(/^blob:/)]));
+});
+
+test('休息提醒：可控時鐘實際遊玩 12 分鐘觸發、只一次、不擋畫面', async ({ page }, info) => {
+  await page.clock.install({ time: new Date('2026-12-16T10:00:00') });
+  await seedLearnedGroups(page, 0);
+  await expect(page.getByTestId('rest-banner')).toHaveCount(0);
+  // 每分鐘互動一次，快轉 12 分鐘
+  for (let m = 0; m < 12; m++) {
+    await page.mouse.click(20, 20);
+    await page.clock.fastForward(60 * 1000);
+  }
+  await page.mouse.click(20, 20);
+  await page.clock.fastForward(10 * 1000);
+  const banner = page.getByTestId('rest-banner');
+  await expect(banner).toBeVisible();
+  await expect(banner).toContainText('休息');
+  if (process.env.COMPANION_SHOTS) {
+    await page.screenshot({ path: `${process.env.COMPANION_SHOTS}/rest-${info.project.name}.png` });
+  }
+  await page.getByTestId('rest-dismiss').click();
+  await expect(banner).toHaveCount(0);
+  // 同日再玩不重複催
+  for (let m = 0; m < 13; m++) {
+    await page.mouse.click(20, 20);
+    await page.clock.fastForward(60 * 1000);
+  }
+  await expect(page.getByTestId('rest-banner')).toHaveCount(0);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('休息提醒：閒置不誤觸', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-16T10:00:00') });
+  await seedLearnedGroups(page, 0);
+  await page.clock.fastForward(30 * 60 * 1000);
+  await expect(page.getByTestId('rest-banner')).toHaveCount(0);
+});
