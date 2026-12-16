@@ -123,3 +123,9 @@
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:118px;height:118px}
  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:83px;height:83px}
 }
+/* Result page: the finished section must not swallow clicks meant for the
+   back (round-btn) button it overlaps; only its own controls stay clickable. */
+#root .clay-r2-quiz-finished .quiz-body.quiz-finished { pointer-events: none; }
+#root .clay-r2-quiz-finished .quiz-result-controls,
+#root .clay-r2-quiz-finished .quiz-result-controls button { pointer-events: auto; }
+#root .clay-r2-quiz-finished .round-btn { z-index: 5; }
