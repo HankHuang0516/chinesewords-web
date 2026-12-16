@@ -407,27 +407,11 @@
   .clay-stroke .r2-stroke-controls { right: 0; gap: 2vw; }
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: -5.5dvh; }
 }
-#root .flow-stroke.flow-screen.clay-stroke .r4-next-reveal:disabled {
-  visibility: visible;
-  opacity: .85;
-  filter: saturate(.82) brightness(.9);
-}
 
 /* Round 2: iPad next button label was cut at the bottom edge. */
 @media (min-width: 761px) {
   #root .flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn {
     transform: translateY(-2.4dvh);
-  }
-}
-
-/* 360px phones: mascot covered the zhuyin pill; shrink it into the
-   bottom-left corner below the pills. Other widths unchanged. */
-@media (max-width: 370px) {
-  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
-    width: 24vw;
-    max-height: 15dvh;
-    bottom: 1%;
-    left: 1vw;
   }
 }
 
@@ -441,4 +425,10 @@
     bottom: 1%;
     left: 1vw;
   }
+}
+
+#root .flow-stroke.flow-screen.clay-stroke .r4-next-reveal:disabled {
+  visibility: visible;
+  opacity: .85;
+  filter: saturate(.82) brightness(.9);
 }
