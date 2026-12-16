@@ -120,3 +120,17 @@
 /* #69 review fix: keep emblem clear of about copy */
 .clay-about .about-box{padding-top:54px}
 @media (max-width:640px){.clay-about .about-box{padding-top:64px}}
+
+/* #69 next 5: panel/emblem/girl toward target, copy stays clear */
+.clay-about .about-list{transform:translateY(28px)}
+.clay-about .about-box{padding-top:62px}
+.clay-about .r1-about-emblem{left:45.5%;top:16%}
+.clay-about .r1-about-girl{right:7%;top:42%;width:18%}
+@media (max-width:640px){
+ .clay-about .about-list{transform:translateY(152px)}
+ .clay-about .about-box{padding-top:64px}
+ .clay-about .r1-about-tools{transform:translate(-28px,24px)}
+ .clay-about .r1-about-emblem{left:42%;top:262px}
+ .clay-about .r1-about-mobile-cast img:first-child{transform:translate(-24px,-16px)}
+ .clay-about .r1-about-mobile-cast img:last-child{width:82px;height:auto;transform:translate(20px,-76px)}
+}

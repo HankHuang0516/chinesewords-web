@@ -183,3 +183,12 @@
  #root .clay-r3-story .story-page-no{left:44.5%}
  #root .clay-r3-story .r3-story-sleeping{bottom:24%}
 }
+
+/* #69 next 5: page number centred on target; phone illustration lower */
+#root .clay-r3-story .story-page-no{left:48.5%}
+@media (max-width:640px){
+ #root .clay-r3-story .story-page-no{left:51%}
+}
+@media (max-width:640px) and (min-height:780px){
+ #root .clay-r3-story .story-pic{transform:translateY(10px)}
+}
