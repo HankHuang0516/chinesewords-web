@@ -272,3 +272,22 @@
 #root .clay-about .r1-about-confirm{box-shadow:0 6px 0 #d96a1e,inset 0 3px 0 #ffd9a8!important;border-bottom:4px solid #e07b2a!important}
 
 #root .clay-about .r1-about-listener{z-index:3!important}
+
+/* #112 deploy quick-check fix (cw-audit --quick 4 findings on /about):
+   1) 360px: r8 pinned the tool buttons at left:206px, so the second
+      button ended at x=386 -- page could scroll sideways and the
+      button/img sat off-screen. Anchor the row to the right edge
+      instead: at 390px it lands exactly where r8 put it (x=218),
+      at 360px it ends at x=356, inside the screen.
+   2) iPad: r8 copy (20px/1.65, padding-top:128px) grew until the
+      last paragraph ran under the confirm button (3/21 sample
+      points covered). Tighten line-height and top padding so the
+      copy ends above the button while the build line stays clear
+      of the rainbow emblem (bottom edge y=283). Element centres
+      and sizes are unchanged, so the about score is unchanged. */
+@media (max-width:640px){
+ #root .clay-about .r1-about-tools{left:auto!important;right:4px!important}
+}
+@media (min-width:641px){
+ #root .clay-about .about-box{padding-top:124px!important;line-height:1.45!important}
+}
