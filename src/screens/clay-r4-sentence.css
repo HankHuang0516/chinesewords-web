@@ -286,14 +286,17 @@
     margin-top: -55px;
     object-position: 50% 51%;
     /* Fade the art rectangle top/side edges into the page background
-       scene; bottom stays opaque behind the answer slots. */
+       scene; bottom stays opaque behind the answer slots. The art sky
+       is lighter than the page sky, so the fade is wide and eased
+       (multi-stop) — a short linear fade left a visible vertical seam
+       at each side edge (live check 2026-12-16). */
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent, black 44px),
-      linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+      linear-gradient(to bottom, transparent, rgba(0, 0, 0, .35) 22px, rgba(0, 0, 0, .75) 39px, black 56px),
+      linear-gradient(to right, transparent, rgba(0, 0, 0, .16) 14px, rgba(0, 0, 0, .45) 29px, rgba(0, 0, 0, .8) 43px, black 56px, black calc(100% - 56px), rgba(0, 0, 0, .8) calc(100% - 43px), rgba(0, 0, 0, .45) calc(100% - 29px), rgba(0, 0, 0, .16) calc(100% - 14px), transparent);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to bottom, transparent, black 44px),
-      linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+      linear-gradient(to bottom, transparent, rgba(0, 0, 0, .35) 22px, rgba(0, 0, 0, .75) 39px, black 56px),
+      linear-gradient(to right, transparent, rgba(0, 0, 0, .16) 14px, rgba(0, 0, 0, .45) 29px, rgba(0, 0, 0, .8) 43px, black 56px, black calc(100% - 56px), rgba(0, 0, 0, .8) calc(100% - 43px), rgba(0, 0, 0, .45) calc(100% - 29px), rgba(0, 0, 0, .16) calc(100% - 14px), transparent);
     mask-composite: intersect;
   }
   /* Title frame stays above the shifted art. */
@@ -354,15 +357,16 @@
 }
 @media (max-width: 760px) {
   /* Fade the stage-skin rectangle edges into the page background scene
-     (sky/grass), same treatment as iPad. */
+     (sky/grass), same treatment as iPad: wide eased multi-stop fade so
+     no seam line shows beside the girl (live check 2026-12-16). */
   #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent, black 26px, black calc(100% - 34px), transparent),
-      linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+      linear-gradient(to bottom, transparent, rgba(0, 0, 0, .4) 15px, rgba(0, 0, 0, .8) 27px, black 38px, black calc(100% - 40px), rgba(0, 0, 0, .5) calc(100% - 18px), transparent),
+      linear-gradient(to right, transparent, rgba(0, 0, 0, .18) 9px, rgba(0, 0, 0, .5) 19px, rgba(0, 0, 0, .85) 28px, black 36px, black calc(100% - 36px), rgba(0, 0, 0, .85) calc(100% - 28px), rgba(0, 0, 0, .5) calc(100% - 19px), rgba(0, 0, 0, .18) calc(100% - 9px), transparent);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to bottom, transparent, black 26px, black calc(100% - 34px), transparent),
-      linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+      linear-gradient(to bottom, transparent, rgba(0, 0, 0, .4) 15px, rgba(0, 0, 0, .8) 27px, black 38px, black calc(100% - 40px), rgba(0, 0, 0, .5) calc(100% - 18px), transparent),
+      linear-gradient(to right, transparent, rgba(0, 0, 0, .18) 9px, rgba(0, 0, 0, .5) 19px, rgba(0, 0, 0, .85) 28px, black 36px, black calc(100% - 36px), rgba(0, 0, 0, .85) calc(100% - 28px), rgba(0, 0, 0, .5) calc(100% - 19px), rgba(0, 0, 0, .18) calc(100% - 9px), transparent);
     mask-composite: intersect;
   }
   /* Phone background art has no picnic blanket; the target shows the
