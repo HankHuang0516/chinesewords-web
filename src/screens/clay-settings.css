@@ -211,3 +211,6 @@
   .clay-settings.clay-settings .r2-speed-row { position: relative; z-index: 3; }
   .clay-settings.clay-settings .settings-list { padding-top: 58px; }
 }
+@media (max-width: 740px) {
+  .clay-settings.clay-settings .map-title { transform: scale(0.84) translateX(-12px); }
+}
