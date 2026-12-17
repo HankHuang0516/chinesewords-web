@@ -485,3 +485,23 @@
     bottom: 1dvh;
   }
 }
+
+/* 看板 #127 退回修: at tablet/desktop widths the one-row six-slot board
+   spans 94vw, so the bottom-left mascot covers the first tray tile and
+   the next button presses the last tile (1024px). Narrow the six-slot
+   board budget to 66vw (820px cap, rotated tiles widen the tray bounding box) and shrink mascot/next into the side margins;
+   slots/tiles stay >=72px from 761px up. Phone 4+2 and #122 seven-slot
+   rules are untouched. */
+@media (min-width: 761px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] { transform: translateX(max(0px, calc((100vw - 980px) / 2))); }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slot { width: min(15.5vw, calc(66vw / 6), calc(820px / 6)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tile { width: min(14.2vw, calc((66vw - 5 * 0.6vw) / 6), calc((820px - 5 * 0.6vw) / 6)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="6"]) .r1-learning-mascot {
+    width: 12vw;
+    height: 20dvh;
+    bottom: 2dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="6"]) .flow-footer .next-btn {
+    --r1-next-size: 10vw;
+  }
+}
