@@ -337,3 +337,57 @@
 @media (max-width:640px){
  #root .clay-about .r1-about-tools{transform:translate(12px,-6px)!important}
 }
+/* #69 r13 style pass (about .85, muse-14 deduction list on
+   3557c8eb5): confirm/back were orange vs target blue, the
+   explanation panel was a thin straight-edged frame vs target
+   thick orange rounded frame, and the iPad rainbow sat inside
+   the panel instead of straddling its top edge. CSS-only fixes,
+   element centres/sizes kept (rainbow grows to target 233x122
+   and moves up so it crosses the frame; centre error stays
+   ~2.3% of width, inside the 5% band):
+   - confirm: blue clay pill (target #1b6fe0 family), white text
+   - back art: hue-rotate orange circle to target blue; the
+     white arrow is achromatic and stays white
+   - panel: thick orange rounded frame via inset shadow (no
+     layout shift), cream fill, rounder corners
+   - copy: rounded sans stack, warmer ink
+   - iPad tool buttons up 12px toward target row (centre dy
+     17px -> 5px); mobile back 88 -> 90 (target), centre kept */
+#root .clay-about .r1-about-confirm{background:linear-gradient(#2f8cff,#1663d9)!important;box-shadow:0 6px 0 #0f4da8,inset 0 3px 0 #9fd0ff!important;border-bottom:4px solid #1256b8!important}
+#root .clay-about .topbar>.round-btn img{filter:hue-rotate(192deg) saturate(1.15)}
+#root .clay-about .about-list{border-radius:44px!important;background:#fff3d9!important;box-shadow:inset 0 0 0 14px #f58a1f,inset 0 0 0 17px #ffb84d,0 6px 14px rgba(122,66,8,.28)!important}
+#root .clay-about .about-box{font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",sans-serif!important;font-weight:600!important;letter-spacing:.02em!important;color:#4a2c10!important}
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem{left:390px!important;top:118px!important;width:233px!important;height:122px!important}
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:233px!important;height:122px!important;max-height:122px!important}
+ #root .clay-about .r1-about-tools{top:-9px!important}
+}
+@media (max-width:640px){
+ #root .clay-about .about-list{border-radius:36px!important;box-shadow:inset 0 0 0 11px #f58a1f,inset 0 0 0 14px #ffb84d,0 6px 14px rgba(122,66,8,.28)!important}
+ #root .clay-about .topbar>.round-btn{width:90px!important;height:90px!important;transform:translate(6px,10px)!important}
+}
+/* frame fix: border-image fill covered the inset shadow; paint the
+   frame as solid border + outline (no layout shift), rainbow arc
+   uncropped, yellow burst marks beside confirm like target */
+#root .clay-about .about-list{border:9px solid #f58a1f!important;border-image:none!important;outline:5px solid #f58a1f!important;outline-offset:0!important;box-shadow:0 6px 14px rgba(122,66,8,.28)!important}
+#root .clay-about .r1-about-confirm::before,#root .clay-about .r1-about-confirm::after{content:"";position:absolute;top:50%;width:26px;height:10px;border-radius:6px;background:#ffd21f;box-shadow:0 -22px 0 #ffd21f,0 22px 0 #ffd21f;pointer-events:none}
+#root .clay-about .r1-about-confirm::before{left:-44px;transform:translateY(-50%) rotate(18deg)}
+#root .clay-about .r1-about-confirm::after{right:-44px;transform:translateY(-50%) rotate(-18deg)}
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{object-position:center 18%!important}
+}
+@media (max-width:640px){
+ #root .clay-about .about-list{outline-width:3px!important}
+ #root .clay-about .r1-about-confirm::before{left:-36px}
+ #root .clay-about .r1-about-confirm::after{right:-36px}
+}
+/* rainbow straddle: box up 8px + crop align so arc sits above the
+   frame top and clouds below it; mobile right burst hid behind
+   the girl's hair, drop it (left burst kept) */
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem{top:110px!important}
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{object-position:center 38%!important}
+}
+@media (max-width:640px){
+ #root .clay-about .r1-about-confirm::after{display:none}
+}
