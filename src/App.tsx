@@ -13,6 +13,7 @@ import {
   saveProgress,
   type Progress,
 } from './progress/progress';
+import { trackForegroundTime } from './progress/foreground-time';
 import {
   SettingsContext,
   loadSettings,
@@ -146,11 +147,15 @@ export default function App() {
     if (routeLocked) go({ name: 'home' });
   }, [routeLocked]);
   useEffect(() => {
-    if (!routeLocked && lessonId && !lessons[lessonId]) {
-      loadLesson(lessonId)
-        .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
-        .catch((e) => { console.error(e); setError('load-failed'); });
-    }
+    if (routeLocked || !lessonId || lessons[lessonId]) return;
+    // 看板 #137（Dot #37）：離開這一課後，舊請求晚回的錯誤不能蓋掉
+    // 已開啟的下一課。成功仍按課號進快取；目前課的 404 照常提示，
+    // 503 自動重取在 loadLesson 內，不受此 guard 影響。
+    let stale = false;
+    loadLesson(lessonId)
+      .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
+      .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
+    return () => { stale = true; };
   }, [lessonId, lessons, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
@@ -161,15 +166,14 @@ export default function App() {
     });
   }, []);
 
-  // 總學習時間：分頁在前景才計時，每 10 秒存一次
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        updateProgress((p) => addSeconds(p, 10));
-      }
-    }, 10_000);
-    return () => clearInterval(t);
-  }, [updateProgress]);
+  // 總學習時間：只累計前景實際經過的時間（看板 #137 / Dot #38，
+  // 沿用國小 #124）。不能在 10 秒 tick 只看當下 visible 就 +10，否則
+  // 背景 9.5 秒、回前景 0.75 秒也會多記 10 秒；visibilitychange 時先結算。
+  // 休息提醒（playClock）獨立，不受影響。
+  useEffect(
+    () => trackForegroundTime((seconds) => updateProgress((p) => addSeconds(p, seconds))),
+    [updateProgress],
+  );
 
   // 休息提醒：實際遊玩 12 分鐘（前景＋有互動）後，圓圓溫和說今天到這裡。
   // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
