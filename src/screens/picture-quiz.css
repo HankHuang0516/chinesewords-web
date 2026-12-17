@@ -82,3 +82,25 @@
   .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn { height: 56px; min-height: 56px; padding-block: 2px; }
   .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn .art-slot { flex: none; height: 48px; width: auto; }
 }
+
+/* Short phones: keep the full Next button and options in the first viewport.
+   Take the space from the illustration and vertical gaps, not touch targets. */
+@media (max-width: 640px) and (max-height: 680px) {
+  .flow-screen.picture-quiz { padding-bottom: 4px; }
+  .picture-quiz .picquiz-target .art-slot { height: clamp(108px, calc(100dvh - 528px), 120px); }
+  .picture-quiz .picquiz-options { margin-top: 8px; }
+  .picture-quiz .flow-footer { padding-top: 4px; }
+}
+
+/* Tablet landscape has a wide row, but the large illustration and cards
+   still need a shorter height budget than on large tablets. */
+@media (min-width: 641px) and (max-height: 820px) {
+  .flow-screen.picture-quiz { padding-bottom: 8px; }
+  .picture-quiz .picquiz-target .art-slot { height: clamp(144px, calc(100dvh - 572px), 244px); }
+  .picture-quiz .picquiz-option {
+    --compact-option-size: clamp(104px, calc(100dvh - 640px), 128px);
+    width: var(--compact-option-size); height: var(--compact-option-size);
+    min-width: var(--compact-option-size); min-height: var(--compact-option-size);
+  }
+  .picture-quiz .flow-footer { padding-top: 4px; }
+}
