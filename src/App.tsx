@@ -13,6 +13,8 @@ import {
   saveProgress,
   type Progress,
 } from './progress/progress';
+import { trackForegroundTime } from './progress/foreground-time';
+import { useHashNavigation } from './navigation/useHashNavigation';
 import {
   SettingsContext,
   loadSettings,
@@ -78,18 +80,17 @@ function parseHash(): Route {
   return { name: 'home' };
 }
 
-function go(route: Route) { const seal=(h:string)=>{history.replaceState(null,'',h);window.dispatchEvent(new HashChangeEvent('hashchange'));}; if(route.name==='map') return seal(`#/lesson/${route.lessonId}`); if(route.name==='home') return seal('#/');
-  else if (route.name === 'settings') location.hash = '#/settings';
-  else if (route.name === 'about') location.hash = '#/about';
-  else if (route.name === 'parent') location.hash = '#/parent';
-  else if (route.name === 'quiz')
-    location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
-  else if (route.name === 'picquiz')
-    location.hash = `#/lesson/${route.lessonId}/picquiz/${route.groupIndex}`;
-  else if (route.name === 'story') location.hash = `#/lesson/${route.lessonId}/story`;
-  else
-    location.hash = `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
+function routeHash(route: Route): string {
+  if (route.name === 'home') return '#/';
+  if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
+  if (route.name === 'map') return `#/lesson/${route.lessonId}`;
+  if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  if (route.name === 'picquiz') return `#/lesson/${route.lessonId}/picquiz/${route.groupIndex}`;
+  if (route.name === 'story') return `#/lesson/${route.lessonId}/story`;
+  return `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
 }
+
+const canLeave = () => true;
 
 export default function App() {
   useEffect(() => {
@@ -101,7 +102,7 @@ export default function App() {
       window.removeEventListener('keydown', unlock, true);
     };
   }, []);
-  const [route, setRoute] = useState<Route>(parseHash);
+  const { route, go } = useHashNavigation(parseHash, routeHash, canLeave);
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [progress, setProgress] = useState<Progress>(loadProgress);
@@ -115,14 +116,7 @@ export default function App() {
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
-  useEffect(() => {
-    const onHash = () => {
-      setError('');
-      setRoute(parseHash());
-    };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
+  useEffect(() => { setError(''); }, [route]);
 
   useEffect(() => {
     const update = () => setIsOnline(navigator.onLine);
@@ -143,13 +137,20 @@ export default function App() {
   useEffect(() => {
     if (routeLocked) go({ name: 'home' });
   }, [routeLocked]);
+  const lessonLoaded = lessonId !== null && Boolean(lessons[lessonId]);
   useEffect(() => {
-    if (!routeLocked && lessonId && !lessons[lessonId]) {
-      loadLesson(lessonId)
-        .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
-        .catch((e) => { console.error(e); setError('load-failed'); });
-    }
-  }, [lessonId, lessons, routeLocked]);
+    if (routeLocked || !lessonId || lessonLoaded) return;
+    // 舊課可完成快取，但只有目前仍在看的課才能顯示教材錯誤。
+    let active = true;
+    loadLesson(lessonId)
+      .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
+      .catch((e) => {
+        if (!active) return;
+        console.error(e);
+        setError('load-failed');
+      });
+    return () => { active = false; };
+  }, [lessonId, lessonLoaded, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
     setProgress((prev) => {
@@ -159,15 +160,11 @@ export default function App() {
     });
   }, []);
 
-  // 總學習時間：分頁在前景才計時，每 10 秒存一次
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        updateProgress((p) => addSeconds(p, 10));
-      }
-    }, 10_000);
-    return () => clearInterval(t);
-  }, [updateProgress]);
+  // 定期存檔，切換可見狀態或離開頁面也結算前景實際經過的時間。
+  useEffect(
+    () => trackForegroundTime((seconds) => updateProgress((p) => addSeconds(p, seconds))),
+    [updateProgress],
+  );
 
   // 休息提醒：實際遊玩 12 分鐘（前景＋有互動）後，圓圓溫和說今天到這裡。
   // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
@@ -390,14 +387,14 @@ export default function App() {
               go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
             else if (route.step !== 'stroke')
               go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
-            else go({ name: 'map', lessonId: lesson.id });
+            else go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true });
           }}
           onWritingDone={(mistakes) =>
             updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
           }
           onFinish={() => {
             updateProgress((p) => markLearned(p, lesson.id, data.char));
-            go({ name: 'map', lessonId: lesson.id });
+            go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true });
           }}
         />
       );
