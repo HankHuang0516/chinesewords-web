@@ -60,3 +60,25 @@
   .picture-quiz .picquiz-option:has(img) { width: min(calc((100vw - 56px) / 3), 132px); height: min(calc((100vw - 56px) / 3), 132px); border-width: 5px; }
   .picture-quiz .picquiz-option:has(img) .art-slot { width: 94%; height: 94%; }
 }
+
+/* 看板 #142 / Dot #40：窄畫面插圖與符號提示同列壓縮，下一步首屏可見（不縮寫字格）。
+   360x640 下一步下緣 942→619、412x730 939→708，寫字格維持 332/370。 */
+@media (max-width: 760px) {
+  .flow-stroke:has(.bpmf-rep) .writing-space { gap: 4px; padding-block: 2px; }
+  .flow-stroke:has(.bpmf-rep) .writing-space .stroke-main { gap: 2px; }
+  .flow-stroke:has(.bpmf-rep) .writing-space .stroke-hint { margin: 0; font-size: 16px; line-height: 1.25; }
+  .flow-stroke .bpmf-side { position: relative; }
+  .flow-stroke .bpmf-side .bpmf-rep { flex-direction: row; justify-content: center; gap: 8px; margin-bottom: 0; }
+  .flow-stroke .bpmf-side .bpmf-rep .art-slot { width: 48px; height: 48px; max-height: 48px; }
+  .flow-stroke .bpmf-side .bpmf-rep span { font-size: 20px; }
+  .flow-stroke .bpmf-side .stroke-meta {
+    position: absolute; right: 0; top: 24px; transform: translateY(-50%);
+    margin: 0; padding: 2px 8px; font-size: 14px;
+  }
+  .flow-stroke .bpmf-side .stroke-buttons { flex-wrap: nowrap; }
+  .flow-stroke .bpmf-side .stroke-buttons .big-btn { flex: 1 1 0; min-width: 0; padding: 4px 2px; }
+  .flow-stroke .bpmf-side .stroke-buttons .art-slot:not(.art-slot-placeholder) { width: 32px; height: 32px; }
+  .flow-stroke:has(.bpmf-rep) .flow-footer { padding-block: 2px; margin: 0; }
+  .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn { height: 56px; min-height: 56px; padding-block: 2px; }
+  .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn .art-slot { height: 40px; width: auto; }
+}

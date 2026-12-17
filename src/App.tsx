@@ -21,7 +21,7 @@ import {
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
-import { LessonMap } from './screens/LessonMap';
+import { LessonMap, quizUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { PictureQuiz } from './screens/PictureQuiz';
@@ -312,6 +312,15 @@ export default function App() {
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
       );
+    } else if (route.name === 'quiz' && !quizUnlocked(lesson, progress, route.quizIndex)) {
+      // 看板 #142 / Dot #39：直開小測驗與地圖同一 quizUnlocked 條件，未學完不顯示作答。
+      body = (
+        <main className="screen center-screen" data-testid="locked-quiz">
+          <h2>小測驗還沒開啟</h2>
+          <p>先學完這一組符號，就能做小測驗。</p>
+          <button type="button" className="big-btn big-btn-primary" onClick={() => go({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+        </main>
+      );
     } else if (route.name === 'quiz') {
       body = (
         <Quiz
@@ -325,6 +334,15 @@ export default function App() {
             )
           }
         />
+      );
+    } else if (route.name === 'picquiz' && !quizUnlocked(lesson, progress, route.groupIndex)) {
+      // 看板 #142 / Dot #39：圖卡複習與小測驗共用同一 quizUnlocked 條件。
+      body = (
+        <main className="screen center-screen" data-testid="locked-picquiz">
+          <h2>圖卡複習還沒開啟</h2>
+          <p>先學完這一組符號，就能做圖卡複習。</p>
+          <button type="button" className="big-btn big-btn-primary" onClick={() => go({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+        </main>
       );
     } else if (route.name === 'picquiz') {
       body = (
