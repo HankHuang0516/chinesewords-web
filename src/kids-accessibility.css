@@ -158,9 +158,22 @@
   max-width: 100% !important;
   min-width: 0 !important;
 }
-#root .clay-map-stars > img {
+/* 看板 #146: when the shared empty-star WebP 404s, Art swaps the img for
+   a span.art-slot.art-placeholder whose min-width:1.9em (at the star
+   row's large font-size) refused to shrink in the grid, overflowing
+   12-slot lessons by 27px at 390 and 47px at 1024. Apply the same
+   shrink limit to the placeholder slot, and give it the star's own
+   box (r3-map .art-slot clamp) so all 12 slots keep their size. */
+#root .clay-map-stars > img,
+#root .clay-map-stars > .art-slot {
+  box-sizing: border-box !important;
   min-width: 0 !important;
   width: 100% !important;
   height: auto !important;
   max-width: 100% !important;
+}
+#root .clay-map-stars > .art-placeholder {
+  width: clamp(23px, 3.8vw, 46px) !important;
+  aspect-ratio: 1;
+  padding: 0 !important;
 }
