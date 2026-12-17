@@ -1,8 +1,9 @@
+:root{--neg-4:calc(var(--space-4)*-1);--neg-8:calc(var(--space-8)*-1);--neg-12:calc(var(--space-12)*-1);--neg-16:calc(var(--space-16)*-1);--neg-24:calc(var(--space-24)*-1);--neg-32:calc(var(--space-32)*-1)}
 
 .clay-settings {
   position: relative;
   min-height: 100dvh;
-  padding-bottom: 12px;
+  padding-bottom:var(--space-12);
   --settings-panel-width: min(65vw, 668px);
 }
 .clay-settings > .topbar {
@@ -30,14 +31,14 @@
   aspect-ratio: 449 / 126;
   display: grid;
   place-items: center;
-  margin: clamp(64px, 12dvh, 94px) 0 0;
+  margin-top:var(--space-32);
   transform: translateX(6%);
-  font-size: clamp(24px, 4vw, 42px);
+  font-size:var(--fs-char-48);
   line-height: 1.1;
-  color: #4c2e14;
+  color:var(--ink);
 }
 .clay-settings .map-title .art-slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.clay-settings .map-title span { position: relative; margin-right: 15%; }
+.clay-settings .map-title span { position: relative; margin-right:var(--space-32); }
 .clay-settings .clay-settings-girl {
   position: absolute;
   top: clamp(172px, 30dvh, 235px);
@@ -53,38 +54,38 @@
   box-sizing: border-box;
   max-width: none;
   width: var(--settings-panel-width);
-  margin: -74px max(12%, calc((100% - 700px) / 2 - 24px)) 0 auto;
-  padding: clamp(78px, 12dvh, 94px) clamp(27px, 5.7vw, 59px) 60px;
-  gap: 8px;
+  margin-top:var(--neg-32);margin-inline:auto;
+  padding:var(--space-32) var(--space-32) var(--space-32);
+  gap:var(--space-8);
 }
 .clay-settings .clay-settings-panel { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 .clay-settings .setting-row {
   min-height: 64px;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 13px;
-  border-radius: 999px;
+  gap:var(--space-8);
+  padding:var(--space-4) var(--space-12);
+  border-radius:var(--radius-pill);
   border: 1px solid #f9e6be;
-  background: linear-gradient(#fff5de, #ffe3b4);
-  box-shadow: inset 0 2px 0 #fff9e9, 0 3px 5px #976b3f66;
+  background:transparent;
+  box-shadow:var(--shadow-1);
 }
-.clay-settings .setting-label { display: flex; align-items: center; gap: 7px; font-size: clamp(16px, 2vw, 22px); white-space: nowrap; }
+.clay-settings .setting-label { display: flex; align-items: center; gap:var(--space-8); font-size:var(--fs-md); white-space: nowrap; }
 .clay-settings .setting-label img { width: clamp(32px, 5vw, 56px); height: clamp(32px, 5vw, 56px); object-fit: contain; }
-.clay-settings .setting-options { flex-wrap: nowrap; gap: 6px; }
-.clay-settings .setting-options .option-btn { min-height: 56px; min-width: 56px; padding: 6px; font-size: clamp(16px, 1.8vw, 20px); }
-.clay-settings .option-on { box-shadow: inset 0 2px #edffaf, 0 2px 3px #44551660; }
+.clay-settings .setting-options { flex-wrap: nowrap; gap:var(--space-4); }
+.clay-settings .setting-options .option-btn { min-height: 56px; min-width: 56px; padding:var(--space-4); font-size:var(--fs-md); }
+.clay-settings .option-on { box-shadow:var(--shadow-1); }
 .clay-settings .toggle-btn {
   position: relative;
   isolation: isolate;
   min-height: 56px;
   min-width: 116px;
-  padding: 6px 10px 6px 44px;
-  color: #362718;
+  padding:var(--space-4) var(--space-8) var(--space-4) var(--space-32);
+  color:var(--ink);
   background: transparent;
   border: 0;
   box-shadow: none;
 }
-.clay-settings .toggle-on { padding-inline: 10px 44px; color: #173608; }
+.clay-settings .toggle-on { padding-inline:var(--space-8) var(--space-32); color:var(--ink); }
 .clay-settings .clay-switch-skin { position: absolute; z-index: -1; width: 100%; height: 100%; inset: 0; object-fit: contain; pointer-events: none; }
 .clay-settings .r2-speed-row .setting-options { position: relative; isolation: isolate; gap: 0; }
 .clay-settings .r2-settings-track, .clay-settings .r2-settings-knob { position: absolute; pointer-events: none; }
@@ -92,8 +93,8 @@
 .clay-settings .r2-settings-knob { z-index: -1; width: 52px; height: 52px; top: 2px; left: 2px; }
 .clay-settings .r2-settings-knob-mid { left: calc(50% - 26px); }
 .clay-settings .r2-settings-knob-fast { left: calc(100% - 54px); }
-.clay-settings .r2-speed-row .setting-options .option-btn { background: none; border-color: transparent; box-shadow: none; color: #172a37; text-shadow: 0 1px 3px #fff, 0 0 4px #fff; }
-.clay-settings .r2-settings-listen { display: grid; justify-items: center; margin: 2px 0 -32px; }
+.clay-settings .r2-speed-row .setting-options .option-btn { background: none; border-color: transparent; box-shadow: none; color:var(--ink); text-shadow: 0 1px 3px #fff, 0 0 4px #fff; }
+.clay-settings .r2-settings-listen { display: grid; justify-items: center; margin-top:var(--space-4);margin-bottom:var(--neg-32); }
 .clay-settings .r2-settings-listen-btn {
   position: relative;
   isolation: isolate;
@@ -102,34 +103,34 @@
   width: min(75%, 342px);
   min-height: 56px;
   height: clamp(68px, 11dvh, 85px);
-  padding: 6px 14px;
-  color: #48200b;
+  padding:var(--space-4) var(--space-12);
+  color:var(--ink);
   background: none;
   border: 0;
   box-shadow: none;
-  font-size: clamp(20px, 3vw, 32px);
+  font-size:var(--fs-xl);
 }
 .clay-settings .r2-settings-listen-btn img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
-.clay-settings .settings-voice-help { width: var(--settings-panel-width); margin: 4px max(12%, calc((100% - 700px) / 2 - 24px)) 0 auto; padding: 8px 12px; font-size: 16px; }
+.clay-settings .settings-voice-help { width: var(--settings-panel-width); margin-top:var(--space-4);margin-inline:auto; padding:var(--space-8) var(--space-12); font-size:var(--fs-xs); }
 @media (max-width: 740px) {
   .clay-settings { --settings-panel-width: min(calc(100% - 2px), 420px); }
-  .clay-settings .map-title { width: min(60vw, 285px); transform: translateX(4%); margin-top: clamp(65px, calc((100dvh - 640px) * .61 + 65px), 190px); }
-  .clay-settings .settings-list { margin: -29px auto 0; padding: 45px 23px 48px; gap: 5px; }
-  .clay-settings .setting-row { min-height: 60px; padding: 2px 8px; gap: 3px; }
-  .clay-settings .setting-label { gap: 3px; }
+  .clay-settings .map-title { width: min(60vw, 285px); transform: translateX(4%); margin-top:var(--space-32); }
+  .clay-settings .settings-list { margin-top:var(--neg-32);margin-bottom:0;margin-inline:auto; padding:var(--space-32) var(--space-24) var(--space-32); gap:var(--space-4); }
+  .clay-settings .setting-row { min-height: 60px; padding:var(--space-4) var(--space-8); gap:var(--space-4); }
+  .clay-settings .setting-label { gap:var(--space-4); }
   .clay-settings .setting-label img { width: 31px; height: 31px; }
-  .clay-settings .r2-settings-listen { margin: 1px 0 -22px; justify-items: end; }
+  .clay-settings .r2-settings-listen { margin-top:var(--space-4);margin-bottom:var(--neg-24); justify-items: end; }
   .clay-settings .r2-settings-listen-btn { width: 69%; min-height: 56px; height: 62px; }
   .clay-settings .clay-settings-girl {
     top: calc(clamp(65px, calc((100dvh - 640px) * .61 + 65px), 190px) + 416px);
     width: clamp(94px, 14dvh, 124px);
     z-index: 1;
   }
-  .clay-settings .settings-voice-help { margin: 5px auto 0; }
+  .clay-settings .settings-voice-help { margin-top:var(--space-4);margin-bottom:0;margin-inline:auto; }
 }
 @media (max-width: 380px) {
-  .clay-settings .settings-list { padding-inline: 18px; }
-  .clay-settings .setting-row { padding-inline: 6px; }
+  .clay-settings .settings-list { padding-inline:var(--space-16); }
+  .clay-settings .setting-row { padding-inline:var(--space-4); }
   .clay-settings .r2-speed-row .setting-label img { width: 24px; height: 29px; }
 }
 @media (max-width: 380px) {
@@ -170,61 +171,65 @@
 @media (min-width: 761px) { .clay-settings.clay-settings .toggle-btn { min-width: 190px; } .clay-settings.clay-settings .r4-settings-voice .toggle-btn { min-width: 116px; } }
 @media (min-width: 761px) {
   .clay-settings.clay-settings .r4-settings-voice .toggle-btn { transform: translateX(105px); z-index: 2; }
-  .clay-settings.clay-settings .r4-settings-volume { padding-left: 86px; }
+  .clay-settings.clay-settings .r4-settings-volume { padding-left:var(--space-32); }
   .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 56px; min-height: 56px; }
 }
 @media (max-width: 740px) {
-  .clay-settings.clay-settings .settings-list { padding-top: 34px; padding-bottom: 40px; gap: 3px; }
+  .clay-settings.clay-settings .settings-list { padding-top:var(--space-32); padding-bottom:var(--space-32); gap:var(--space-4); }
   .clay-settings.clay-settings .setting-row { min-height: 56px; }
-  .clay-settings.clay-settings .map-title { margin-top: clamp(52px, calc((100dvh - 640px) * .5 + 52px), 150px); }
+  .clay-settings.clay-settings .map-title { margin-top:var(--space-32); }
 }
 
 @media (min-width: 761px) {
   .clay-settings.clay-settings .setting-label img { width: 64px; height: 64px; }
   .clay-settings.clay-settings .r2-speed-row .option-btn { min-height: 56px; }
   .clay-settings.clay-settings .toggle-btn { min-height: 56px; }
-  .clay-settings.clay-settings .settings-list { padding-top: 62px; }
+  .clay-settings.clay-settings .settings-list { padding-top:var(--space-32); }
 }
 @media (min-width: 761px) {
   .clay-settings.clay-settings .r4-settings-voice .toggle-btn { transform: none; }
-  .clay-settings.clay-settings .r4-settings-volume { padding-left: 18px; }
+  .clay-settings.clay-settings .r4-settings-volume { padding-left:var(--space-16); }
   .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 56px; min-height: 56px; }
 }
 @media (max-width: 740px) {
-  .clay-settings.clay-settings .settings-list { padding-top: 24px; padding-bottom: 32px; gap: 0; }
-  .clay-settings.clay-settings .map-title { margin-top: clamp(36px, calc((100dvh - 640px) * .5 + 36px), 120px); }
+  .clay-settings.clay-settings .settings-list { padding-top:var(--space-24); padding-bottom:var(--space-32); gap: 0; }
+  .clay-settings.clay-settings .map-title { margin-top:var(--space-32); }
 }
 @media (min-width: 761px) {
-  .clay-settings.clay-settings .r4-settings-sound { display: flex; flex-direction: column; gap: 4px; }
+  .clay-settings.clay-settings .r4-settings-sound { display: flex; flex-direction: column; gap:var(--space-4); }
   .clay-settings.clay-settings .r4-settings-voice, .clay-settings.clay-settings .r4-settings-volume { width: 100%; }
   .clay-settings.clay-settings .r4-settings-voice .toggle-btn { margin-left: auto; min-width: 190px; transform: none; }
-  .clay-settings.clay-settings .r4-settings-volume { justify-content: flex-end; padding-left: 18px; }
-  .clay-settings.clay-settings .settings-list { padding-top: 52px; }
+  .clay-settings.clay-settings .r4-settings-volume { justify-content: flex-end; padding-left:var(--space-16); }
+  .clay-settings.clay-settings .settings-list { padding-top:var(--space-32); }
 }
 @media (min-width: 761px) {
-  .clay-settings.clay-settings .settings-list { gap: 2px; padding-bottom: 28px; }
+  .clay-settings.clay-settings .settings-list { gap:var(--space-4); padding-bottom:var(--space-24); }
   .clay-settings.clay-settings .setting-row { min-height: 56px; }
-  .clay-settings.clay-settings .map-title { margin-top: 72px; }
+  .clay-settings.clay-settings .map-title { margin-top:var(--space-32); }
 }
 @media (min-width: 761px) {
   .clay-settings.clay-settings .map-title, .clay-settings.clay-settings .map-title img { pointer-events: none; }
   .clay-settings.clay-settings .r2-speed-row { position: relative; z-index: 3; }
-  .clay-settings.clay-settings .settings-list { padding-top: 58px; }
+  .clay-settings.clay-settings .settings-list { padding-top:var(--space-32); }
 }
 @media (max-width: 740px) {
   .clay-settings.clay-settings .map-title { transform: scale(0.84) translateX(-12px); }
 }
 @media (max-width: 400px) {
-  .clay-settings.clay-settings .r2-speed-row .setting-label, .clay-settings.clay-settings .r4-settings-volume .setting-label { flex: 0 0 auto; font-size: 15px; margin-right: 8px; }
+  .clay-settings.clay-settings .r2-speed-row .setting-label, .clay-settings.clay-settings .r4-settings-volume .setting-label { flex: 0 0 auto; font-size:var(--fs-xs); margin-right:var(--space-8); }
   .clay-settings.clay-settings .r2-speed-row .setting-label img { width: 20px; height: 20px; }
   .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; }
 }
 @media (max-width: 400px) {
-  .clay-settings.clay-settings .settings-list { padding-inline: 10px; }
-  .clay-settings.clay-settings .setting-row { padding-inline: 4px; gap: 2px; }
-  .clay-settings.clay-settings .r2-speed-row .setting-label, .clay-settings.clay-settings .r4-settings-volume .setting-label { flex: 0 0 auto; font-size: 14px; margin-right: 4px; }
+  .clay-settings.clay-settings .settings-list { padding-inline:var(--space-8); }
+  .clay-settings.clay-settings .setting-row { padding-inline:var(--space-4); gap:var(--space-4); }
+  .clay-settings.clay-settings .r2-speed-row .setting-label, .clay-settings.clay-settings .r4-settings-volume .setting-label { flex: 0 0 auto; font-size:var(--fs-xs); margin-right:var(--space-4); }
   .clay-settings.clay-settings .r2-speed-row .setting-label img { display: none; }
   .clay-settings.clay-settings .r4-settings-volume { margin-inline-start: 0; }
-  .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; gap: 2px; }
-  .clay-settings.clay-settings .r2-speed-row .option-btn, .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 52px; padding-inline: 2px; }
+  .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; gap:var(--space-4); }
+  .clay-settings.clay-settings .r2-speed-row .option-btn, .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 52px; padding-inline:var(--space-4); }
 }
+#root .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+#root .clay-settings .map-title{margin-left:var(--space-32) !important}

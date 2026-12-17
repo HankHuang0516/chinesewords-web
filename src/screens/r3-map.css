@@ -5,7 +5,7 @@
   width: min(30%, 286px);
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap:var(--space-4);
 }
 /* Lives belong to the quiz attempt, not the lesson map (any width): do not
    suggest that a child has lost a heart before starting. */
@@ -21,7 +21,7 @@
   position: static;
   width: max-content;
   max-width: 100%;
-  padding: 3px 6px;
+  padding:var(--space-4) var(--space-4);
 }
 .clay-lesson-map:not(.clay-lesson-map-dense) .station-wrap {
   width: clamp(59px, 9.4vw, 110px);
@@ -34,7 +34,7 @@
   justify-content: flex-end;
   aspect-ratio: auto;
   width: clamp(92px, 19vw, 190px);
-  gap: 2px;
+  gap:var(--space-4);
 }
 .clay-lesson-map .clay-map-next .art-slot {
   width: 100%;
@@ -45,7 +45,7 @@
 .clay-lesson-map .clay-map-next > span:last-child {
   position: static;
   white-space: nowrap;
-  padding: 6px 8px;
+  padding:var(--space-4) var(--space-8);
 }
 .clay-lesson-map-dense .clay-map-next { width: clamp(92px, 15vw, 122px); }
 
@@ -56,7 +56,7 @@
     width: max-content;
     max-width: 96%;
     margin-inline: auto;
-    gap: 1px;
+    gap:var(--space-4);
   }
   .clay-lesson-map-dense .r3-map-rewards { top: 135px; }
   .clay-lesson-map .r3-map-rewards .art-slot { width: 23px; height: 23px; }
@@ -99,3 +99,31 @@
 }
 
 .clay-lesson-map .r3-map-rewards { row-gap: 0; }
+
+/* 看板 #155：五頁只用 tokens（規格第1-4節） */
+#root .clay-lesson-map, #root .clay-lesson-map * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
+#root .clay-lesson-map button,#root .clay-lesson-map section,#root .clay-lesson-map div,#root .clay-lesson-map span,#root .clay-lesson-map p,#root .clay-lesson-map li,#root .clay-lesson-map label,#root .clay-lesson-map h1,#root .clay-lesson-map h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
+#root .clay-lesson-map h1, #root .clay-lesson-map h1 * { font-size:var(--fs-xl) !important; }
+#root .clay-lesson-map h2, #root .clay-lesson-map h2 * { font-size:var(--fs-lg) !important; }
+#root .clay-lesson-map .lesson-no,#root .clay-lesson-map .lesson-chars,#root .clay-lesson-map .lesson-count,#root .clay-lesson-map .lesson-stars,#root .clay-lesson-map .grade-meta,#root .clay-lesson-map .companion-name,#root .clay-lesson-map .companion-speaker,#root .clay-lesson-map .parent-lesson-meta,#root .clay-lesson-map .parent-quiz-stars,#root .clay-lesson-map .about-link-note,#root .clay-lesson-map .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
+#root .clay-lesson-map .home-town,#root .clay-lesson-map .home-quiz-stars,#root .clay-lesson-map .lesson-title,#root .clay-lesson-map .grade-name,#root .clay-lesson-map .setting-label,#root .clay-lesson-map .clay-switch-label,#root .clay-lesson-map .station-label,#root .clay-lesson-map p,#root .clay-lesson-map li,#root .clay-lesson-map dt,#root .clay-lesson-map dd { font-size:var(--fs-sm) !important; }
+#root .clay-lesson-map .station-char { font-size:var(--fs-lg) !important; }
+#root .clay-lesson-map button { line-height:2 !important; }
+#root .clay-lesson-map .round-btn,#root .clay-lesson-map .topbar .round-btn,#root .clay-lesson-map .r1-about-tools .round-btn,#root .clay-lesson-map .topbar-actions .round-btn { width:var(--size-icon-btn) !important; height:var(--size-icon-btn) !important; min-width:var(--size-icon-btn) !important; min-height:var(--size-icon-btn) !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-2) !important; padding:var(--space-4) !important; flex:none !important; }
+#root .clay-lesson-map .big-btn,#root .clay-lesson-map .r1-about-confirm { width:280px !important; height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--primary) !important; color:var(--primary-ink) !important; box-shadow:var(--shadow-2) !important; font-size:var(--fs-md) !important; padding:var(--space-8) var(--space-24) !important; }
+#root .clay-lesson-map .chip-btn,#root .clay-lesson-map .version-chip { width:168px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-16) !important; }
+#root .clay-lesson-map .lesson-grid { grid-auto-rows:1fr !important; }
+#root .clay-lesson-map .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-lesson-map .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-lesson-map .station,#root .clay-lesson-map .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-lesson-map .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+#root .clay-lesson-map .option-btn { height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-lesson-map .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
+#root .clay-lesson-map .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-lesson-map .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
+#root .clay-lesson-map .about-list,#root .clay-lesson-map .parent-lesson,#root .clay-lesson-map .settings-list,#root .clay-lesson-map .voice-note,#root .clay-lesson-map .home-quiz-stars,#root .clay-lesson-map .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-lesson-map .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
+#root .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+#root .clay-lesson-map .companion-bubble{min-width:220px !important}

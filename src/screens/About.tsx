@@ -82,7 +82,7 @@ export function About({ onBack }: { onBack: () => void }) {
   return (
     <main className="screen about-screen clay-about">
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
+        <button type="button" className="round-btn ui-icon-btn" data-ui="icon-btn" aria-label="回首頁" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
         </button>
         <h1 className="map-title">
@@ -93,8 +93,8 @@ export function About({ onBack }: { onBack: () => void }) {
           <span>關於</span>
         </h1>
         <div className="r1-about-tools">
-          <button type="button" className="round-btn" aria-label="資料來源" onClick={() => sources.current?.focus()}><Art id="ui/book" decorative /></button>
-          <button type="button" className="round-btn" aria-label="使用說明" onClick={() => help.current?.focus()}>
+          <button type="button" className="round-btn ui-icon-btn" data-ui="icon-btn" aria-label="資料來源" onClick={() => sources.current?.focus()}><Art id="ui/book" decorative /></button>
+          <button type="button" className="round-btn ui-icon-btn" data-ui="icon-btn" aria-label="使用說明" onClick={() => help.current?.focus()}>
             <img src={`${STAGE_ART}about-help.webp`} alt="" />
           </button>
         </div>

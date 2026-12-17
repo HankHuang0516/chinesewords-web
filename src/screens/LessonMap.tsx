@@ -189,7 +189,7 @@ export function LessonMap({
     <main className={`screen map-screen clay-lesson-map${dense ? ' clay-lesson-map-dense' : ''}`}
       style={{ '--dense-rows-tablet': Math.ceil(stations.length / tabletSweep.length), '--dense-rows-phone': Math.ceil(stations.length / phoneSweep.length) } as CSSProperties}>
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label={backLabel} onClick={onBack}>
+        <button type="button" className="round-btn ui-icon-btn" data-ui="icon-btn" aria-label={backLabel} onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">
@@ -214,7 +214,7 @@ export function LessonMap({
       <div className="map-companions"><CompanionStage roles={['aju']} category="prompt" testId="map-companions" /></div>
       <p className="sr-only" role="status">{lockedNotice}</p>
       {dense && <div className="map-scroll-row">
-        <button className="chip-btn map-scroll-cue" type="button" onClick={() => {
+        <button className="chip-btn ui-chip map-scroll-cue" data-ui="chip" type="button" onClick={() => {
           const story = lastStation.current;
           story?.focus({ preventScroll: true });
           story?.scrollIntoView({ block: 'center' });

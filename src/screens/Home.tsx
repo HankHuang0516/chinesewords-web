@@ -110,7 +110,7 @@ export function Home({
         key={l.id}
         type="button"
         className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
-        data-testid="lesson-card"
+        data-testid="lesson-card" data-ui="lesson-card"
         data-lesson={l.id}
         data-ready={String(l.ready)}
         data-support-locked={String(locked)}
@@ -158,7 +158,7 @@ export function Home({
         <div className="topbar-actions">
           <button
             type="button"
-            className="round-btn"
+            className="round-btn ui-icon-btn" data-ui="icon-btn"
             aria-label="設定"
             data-testid="btn-settings"
             onClick={onOpenSettings}
@@ -167,7 +167,7 @@ export function Home({
           </button>
           <button
             type="button"
-            className={`round-btn parent-hold-btn${holding ? ' holding' : ''}`}
+            className={`round-btn ui-icon-btn parent-hold-btn${holding ? ' holding' : ''}`}
             aria-label="家長頁（長按 2 秒）"
             data-testid="btn-parent"
             onPointerDown={(event) => { if (event.isPrimary && event.button === 0) startHold(); }}
@@ -193,14 +193,14 @@ export function Home({
           <details><summary>怎麼裝台灣國語聲音</summary>
             <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
           </details>
-          <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
+          <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
             知道了
           </button>
         </div>
       )}
 
       {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons))); return (
-        <p className="home-town" data-testid="home-town" role="note" style={{ background: "rgba(255,248,230,.92)", borderRadius: 999, padding: "6px 14px", margin: "4px auto", width: "fit-content", maxWidth: "92%", fontWeight: 700 }}>
+        <p className="home-town" data-testid="home-town" role="note">
           小鎮招牌亮了 {town.litCount}/{town.totalSigns} 塊。{town.storyLine}
         </p> ); })()}
       <CompanionStage roles={['xiaocheng', 'aju', 'xiaoya']} category="greeting" testId="home-companions" />
@@ -213,7 +213,7 @@ export function Home({
             type="button"
             className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}`}
             style={{ backgroundImage: `url(${HOME_SKINS}grade-${g.grade}.webp)` }}
-            data-testid="grade-card"
+            data-testid="grade-card" data-ui="grade-btn"
             data-grade={g.grade}
             data-open={String(g.open)}
             onClick={g.open ? undefined : () => onOpenLockedGrade(g.grade)}
@@ -266,7 +266,7 @@ export function Home({
             </button>
           ))}
         </div>
-        <button type="button" className="chip-btn" data-testid="btn-about" onClick={onOpenAbout}>
+        <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>
       </footer>
