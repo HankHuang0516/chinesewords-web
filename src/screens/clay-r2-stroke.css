@@ -475,3 +475,19 @@
 #root .flow-stroke .chip-btn { height: var(--size-chip-h); min-height: var(--size-chip-h); font-size: var(--fs-sm); line-height: 1.5; border-radius: var(--radius-pill); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); margin: 0; }
 #root .flow-stroke .art-placeholder-id { font-size: var(--fs-xs); }
 #root .flow-stroke .stroke-meta { font-size: var(--fs-xs) !important; border-radius: var(--radius-tag); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+
+/* 看板 #170 快檢：手機標題框避開右側絕對定位的點我聽控制列，不蓋字 */
+@media (max-width:760px){#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title{width:calc(100% - 104px);justify-self:start}}
+
+/* 看板 #170 第四輪：刪雙重 translateY(-84px)（meta 與 count 疊加 -168px 蓋到筆順/寫字鈕），
+   meta 回原位；stroke-side padding-bottom 預留下一步鈕空間，meta max-width 避開下一步鈕 */
+@media (max-width:760px){
+#root .flow-stroke.flow-screen.clay-stroke .stroke-side{padding-bottom:110px}
+#root .flow-stroke .stroke-meta{max-width:min(100%,260px);margin-inline:auto}
+}
+
+/* 看板 #170 快檢第三輪：計數文字不擋筆順鈕（純文字不攔點擊，鈕層級提高） */
+@media (max-width:760px){
+#root .flow-stroke .stroke-meta,#root .flow-stroke .stroke-count{pointer-events:none}
+#root .flow-stroke .r2-stroke-action{position:relative;z-index:5}
+}

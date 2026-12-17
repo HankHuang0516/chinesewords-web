@@ -134,8 +134,12 @@
 #root .clay-parent .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
 #root .clay-parent .about-list,#root .clay-parent .parent-lesson,#root .clay-parent .settings-list,#root .clay-parent .voice-note,#root .clay-parent .home-quiz-stars,#root .clay-parent .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-parent .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
-#root .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .clay-parent .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
 #root .clay-parent label.big-btn{width:280px !important;flex:none !important;display:inline-flex !important;align-items:center !important;justify-content:center !important}
-#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .clay-parent .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .clay-parent .big-btn{min-width:280px !important;flex:none !important}
-#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+#root .clay-parent .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+
+/* 看板 #155 快檢：裝飾人物退到課程卡後 */
+#root .clay-parent .r1-parent-dad,#root .clay-parent .r1-parent-mom,#root .clay-parent .r1-parent-sprout{z-index:0 !important}
+#root .clay-parent .parent-lesson,#root .clay-parent .parent-progress-board{position:relative;z-index:2}

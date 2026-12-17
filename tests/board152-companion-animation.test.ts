@@ -24,4 +24,15 @@ describe('看板 #152 國小角色動畫', () => {
     expect(css).toContain('rig-talk');
     expect(css).toContain('prefers-reduced-motion');
   });
+  it('退回修：測驗單次答錯就有 encourage，完成頁 stage 不蓋返回鈕', () => {
+    const quiz = readFileSync('src/screens/Quiz.tsx', 'utf8');
+    // 單次答錯（wrongArtwork）分支直接演小芽 comfort=encourage，
+    // 不是只有心用完的 exhausted 才有。
+    expect(quiz).toContain('quiz-answer-encouragement');
+    expect(quiz).toContain('<MascotReaction reaction="comfort" />');
+    const complete = readFileSync('src/screens/clay-r2-complete.css', 'utf8');
+    // 窄寬 stage 右移縮小避開左上返回鈕欄位，topbar 墊高保險。
+    expect(complete).toContain('max-width:calc(100% - 116px)');
+    expect(complete).toContain('.clay-r2-complete .topbar{z-index:7}');
+  });
 });

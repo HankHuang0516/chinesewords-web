@@ -97,3 +97,9 @@
 #root .clay-settings .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
 #root .clay-settings .about-list,#root .clay-settings .parent-lesson,#root .clay-settings .settings-list,#root .clay-settings .voice-note,#root .clay-settings .home-quiz-stars,#root .clay-settings .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-settings .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
+
+/* 看板 #155 快檢：選項鈕同寬縮到放得下標籤，列可換行不重疊 */
+#root .clay-settings .setting-row{flex-wrap:wrap !important}
+#root .clay-settings .setting-label{flex:none !important}
+#root .clay-settings .setting-options{margin-left:auto !important}
+#root .clay-settings .option-btn{width:64px !important;min-width:64px !important;padding-left:var(--space-4) !important;padding-right:var(--space-4) !important}

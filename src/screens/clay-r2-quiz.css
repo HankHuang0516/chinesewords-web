@@ -271,3 +271,12 @@
 #root .clay-r2-quiz .quiz-demo-card { font-size: var(--fs-xl); }
 #root .clay-r2-quiz .hearts { max-width: 100%; }
 #root .clay-r2-quiz .hearts .heart { width: var(--size-icon); height: var(--size-icon); flex: none; }
+/* 看板 #156 快檢：360 寬 topbar（返回56＋標題＋5心）最小寬超過可用寬，
+   標題改可縮（min-width:0）、心距收攏，總寬回到畫面內，不藏 overflow。 */
+#root .clay-r2-quiz > .topbar { width: 100%; box-sizing: border-box; }
+#root .clay-r2-quiz > .topbar .map-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+#root .clay-r2-quiz > .topbar .map-title .art-slot { width: var(--size-icon); height: var(--size-icon); vertical-align: middle; }
+#root .clay-r2-quiz > .topbar .hearts { flex: none; gap: 0; }
+@media (max-width: 480px) {
+  #root .clay-r2-quiz > .topbar .map-title { padding-inline: var(--space-8); }
+}

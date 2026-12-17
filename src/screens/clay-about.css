@@ -496,8 +496,16 @@
 #root .clay-about .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
 #root .clay-about .r1-about-confirm{left:var(--space-16) !important;right:auto !important;max-width:calc(100vw - 32px) !important}
 #root .clay-about .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
-#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .clay-about{max-width:100vw !important;overflow-x:clip !important}
-#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-about .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important;margin:0 !important;z-index:20 !important}
 #root .clay-about .r1-about-confirm{left:50% !important;transform:translateX(-50%) !important}
+
+/* 看板 #155 快檢：確認鈕回文件流、面板不位移、裝飾圖退到面板後 */
+#root .clay-about .about-list{transform:none !important;position:relative;z-index:2}
+#root .clay-about .about-links{transform:none !important;position:relative;z-index:2}
+#root .clay-about .r1-about-mobile-cast{transform:none !important}
+#root .clay-about .r1-about-girl,#root .clay-about .r1-about-listener{z-index:0 !important}
+#root .clay-about .r1-about-confirm{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:min(280px,calc(100vw - 32px)) !important;display:block;margin-top:var(--space-16) !important;margin-bottom:var(--space-16) !important;margin-inline:auto !important;z-index:3}
+#root .clay-about .r1-about-emblem{z-index:0 !important}
+#root .clay-about .about-box{position:relative;z-index:2}
+#root .clay-about .r1-about-mobile-cast img{transform:none !important}
