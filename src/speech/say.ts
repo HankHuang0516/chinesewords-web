@@ -16,7 +16,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
     voices.find((v) => v.lang === 'zh-TW' && /美佳|Mei-Jia/i.test(v.name)) ??
     voices.find((v) => v.lang === 'zh-TW') ??
     byName(/Taiwan|臺灣|台灣|HsiaoChen/i) ??
-    voices.find((v) => v.lang.startsWith('zh')) ??
+    voices.find((v) => v.lang.startsWith('zh') && !/HK|Cantonese|粵/i.test(v.lang+v.name)) ??
     null;
   return voice;
 }
