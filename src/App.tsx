@@ -153,11 +153,11 @@ export default function App() {
   }, [lessonId, lessonLoaded, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
-    setProgress((prev) => {
-      const next = fn(prev);
-      saveProgress(next);
-      return next;
-    });
+    // A different tab may have saved progress since this screen was opened.
+    const next = fn(loadProgress(progressRef.current));
+    saveProgress(next);
+    progressRef.current = next;
+    setProgress(next);
   }, []);
 
   // 定期存檔，切換可見狀態或離開頁面也結算前景實際經過的時間。
