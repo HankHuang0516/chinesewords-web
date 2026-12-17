@@ -1,6 +1,6 @@
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { describe, expect, it } from 'vitest';
-import { abilityAction } from '../src/components/YuanyuanFigure';
+import { abilityAction, yuanyuanPoseSequences } from '../src/components/YuanyuanFigure';
 import { actionForLineCategory } from '../src/components/CompanionBubble';
 import { STORY_STAGES } from '../src/companions/story';
 
@@ -15,6 +15,17 @@ describe('看板 #152 圓圓動畫', () => {
     expect(actionForLineCategory('correct')).toBe('celebrate');
     expect(actionForLineCategory('rest')).toBe('rest');
     expect(actionForLineCategory('prompt')).toBe('idle');
+  });
+  it('AI 生圖姿勢幀齊全且序列真的切換不同姿勢', () => {
+    for (const f of ['idle', 'talking', 'celebrate', 'encourage', 'wave', 'rest',
+      'jump', 'spin', 'clap', 'hug', 'sing', 'dance', 'thanks']) {
+      const p = `public/companions-ai/yuanyuan/${f}.webp.b64`;
+      expect(existsSync(p), p).toBe(true);
+      expect(readFileSync(p, 'utf8').trim().length).toBeGreaterThan(1000);
+    }
+    for (const a of ['idle', 'talking', 'wave', 'jump', 'spin', 'clap', 'hug', 'sing', 'dance', 'door'] as const) {
+      expect(new Set(yuanyuanPoseSequences[a].frames).size, a).toBeGreaterThan(1);
+    }
   });
   it('rig CSS 有本領動作與 reduced-motion', () => {
     const css = readFileSync('src/components/companion-rig.css', 'utf8');
