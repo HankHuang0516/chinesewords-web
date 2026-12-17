@@ -1,21 +1,18 @@
-import { confirmSupporter, isLessonSupportLocked, isSupporter } from './support/lesson-access';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
 import { loadIndex, loadLesson } from './data/load';
 import {
   addSeconds,
-  dictationPending,
   emptyProgress,
   loadProgress,
+  markGuideSeen,
   markLearned,
   markStoryRead,
-  recordDictation,
   recordQuiz,
   recordWriting,
   saveProgress,
   type Progress,
 } from './progress/progress';
-import { trackForegroundTime } from './progress/foreground-time';
 import {
   SettingsContext,
   loadSettings,
@@ -24,45 +21,27 @@ import {
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
-import { ClayLoading, LockedGrade } from './screens/ClayEntry';
-import { LessonMap, quizUnlocked, storyUnlocked } from './screens/LessonMap';
+import { LessonMap } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
-import { preloadVoice } from './speech/voice-library';
-import { stopSaying, unlockSpeech } from './speech/say';
-import { useHashNavigation } from './navigation/useHashNavigation';
-import { OrientationNotice } from './components/OrientationNotice';
-import { RestReminder } from './components/RestReminder';
-import { QaBadge } from './components/QaBadge';
-import { QaJumpMenu } from './components/QaJumpMenu';
-import { ClayPanel } from './components/ClayPanel';
-import { UiShowcase } from './ui/UiShowcase';
-import { PrimaryButton } from './ui/components';
-import { Art, ScreenBg, type BgScreen } from './art/Art';
-import { useQuizPhoneBackground } from './art/preload-quiz-phone';
+import { say } from './speech/say';
 
 type Route =
   | { name: 'home' }
-  | { name: 'ui-showcase' }
-  | { name: 'locked-grade'; grade: number }
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'parent' }
   | { name: 'map'; lessonId: string }
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
   | { name: 'quiz'; lessonId: string; quizIndex: number }
-  | { name: 'story'; lessonId: string; complete?: boolean };
+  | { name: 'story'; lessonId: string };
 
 function parseHash(): Route {
-  let parts: string[];
-  try { parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
-  catch { return { name: 'home' }; }
-  if (parts[0] === 'grade' && /^[1-6]$/.test(parts[1] ?? '')) return { name: 'locked-grade', grade: Number(parts[1]) };
-  if (parts[0] === 'ui-showcase') return { name: 'ui-showcase' };
+  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
@@ -77,43 +56,27 @@ function parseHash(): Route {
       const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
       return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
     }
-    if (parts[2] === 'story') return { name: 'story', lessonId: parts[1], complete: parts[3] === 'complete' };
+    if (parts[2] === 'story') return { name: 'story', lessonId: parts[1] };
     return { name: 'map', lessonId: parts[1] };
   }
   return { name: 'home' };
 }
 
-function routeHash(route: Route): string {
-  if (route.name === 'home') return '#/';
-  if (route.name === 'ui-showcase') return '#/ui-showcase';
-  if (route.name === 'locked-grade') return `#/grade/${route.grade}`;
-  if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
-  if (route.name === 'map') return `#/lesson/${route.lessonId}`;
-  if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
-  if (route.name === 'story') return `#/lesson/${route.lessonId}/story${route.complete ? '/complete' : ''}`;
-  return `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
+function go(route: Route) {
+  if (route.name === 'home') location.hash = '#/';
+  else if (route.name === 'settings') location.hash = '#/settings';
+  else if (route.name === 'about') location.hash = '#/about';
+  else if (route.name === 'parent') location.hash = '#/parent';
+  else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
+  else if (route.name === 'quiz')
+    location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  else if (route.name === 'story') location.hash = `#/lesson/${route.lessonId}/story`;
+  else
+    location.hash = `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
 }
 
 export default function App() {
-  useEffect(() => {
-    const unlock = (event: Event) => { if (event.isTrusted) unlockSpeech(); };
-    window.addEventListener('pointerdown', unlock, true);
-    window.addEventListener('pointerup', unlock, true);
-    window.addEventListener('keydown', unlock, true);
-    return () => {
-      window.removeEventListener('pointerdown', unlock, true);
-      window.removeEventListener('pointerup', unlock, true);
-      window.removeEventListener('keydown', unlock, true);
-    };
-  }, []);
-  useEffect(() => preloadVoice(null), []);
-  const quizInProgress = useRef(false);
-  const canLeave = useCallback(() => !quizInProgress.current || window.confirm('要離開嗎？這一輪不會記分'), []);
-  const { route, go, priorEntry, previousHash } = useHashNavigation(parseHash, routeHash, canLeave);
-  const goBack = (target: Route) => go(target, { back: true });
-  // 看板 #122 (#32): closing a learning screen seals its history
-  // entries so browser back/forward cannot reopen stroke/word/sentence.
-  const goBackSealed = (target: Route) => go(target, { back: true, seal: true });
+  const [route, setRoute] = useState<Route>(parseHash);
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [progress, setProgress] = useState<Progress>(loadProgress);
@@ -123,23 +86,16 @@ export default function App() {
     return s;
   });
   const [error, setError] = useState('');
-  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
   useEffect(() => {
-    setError('');
-    if (route.name === 'home' && location.hash && location.hash !== '#/') go({ name: 'home' }, { replace: true });
-  }, [route]);
-
-  useEffect(() => {
-    const update = () => setIsOnline(navigator.onLine);
-    window.addEventListener('online', update);
-    window.addEventListener('offline', update);
-    return () => {
-      window.removeEventListener('online', update);
-      window.removeEventListener('offline', update);
+    const onHash = () => {
+      setError('');
+      setRoute(parseHash());
     };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   useEffect(() => {
@@ -147,52 +103,43 @@ export default function App() {
   }, []);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
-  const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
-  const readyQuizPhoneBackground = useQuizPhoneBackground(routeLocked ? null : lessonId);
-  const quizBackgroundPending = route.name === 'quiz' && !readyQuizPhoneBackground;
-  useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
   useEffect(() => {
-    if (routeLocked || !lessonId || lessons[lessonId]) return;
-    // 看板 #137（Dot #37）：離開這一課後，舊請求晚回的錯誤不能蓋掉
-    // 已開啟的下一課。成功仍按課號進快取；目前課的 404 照常提示，
-    // 503 自動重取在 loadLesson 內，不受此 guard 影響。
-    let stale = false;
-    loadLesson(lessonId)
-      .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
-      .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
-    return () => { stale = true; };
-  }, [lessonId, lessons, routeLocked]);
+    if (lessonId && !lessons[lessonId]) {
+      loadLesson(lessonId)
+        .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
+        .catch((e) => { console.error(e); setError('load-failed'); });
+    }
+  }, [lessonId, lessons]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
-    // A different tab may have saved progress since this screen was opened.
-    const next = fn(loadProgress(progressRef.current));
-    saveProgress(next);
-    progressRef.current = next;
-    setProgress(next);
+    setProgress((prev) => {
+      const next = fn(prev);
+      saveProgress(next);
+      return next;
+    });
   }, []);
 
-  // 總學習時間：只累計前景實際經過的時間（看板 #124）。
-  // 不能在 10 秒 tick 只看當下 visible 就 +10，否則背景 9.5 秒、
-  // 回前景 0.75 秒也會多記 10 秒；visibilitychange 時先結算。
-  useEffect(
-    () => trackForegroundTime((seconds) => updateProgress((p) => addSeconds(p, seconds))),
-    [updateProgress],
-  );
+  // 總學習時間：分頁在前景才計時，每 10 秒存一次
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        updateProgress((p) => addSeconds(p, 10));
+      }
+    }, 10_000);
+    return () => clearInterval(t);
+  }, [updateProgress]);
 
   const updateSettings = useCallback((s: SettingsType) => {
-    if (!s.voice) stopSaying();
     setSettings(s);
     setCurrentSettings(s);
     saveSettings(s);
   }, []);
 
   let body: React.ReactNode;
-  if (route.name === 'ui-showcase') {
-    body = <UiShowcase />;
-  } else if (error) {
+  if (error) {
     body = (
       <main className="screen center-screen">
-        <p className="big-message"><Art id="ui/sprout" alt="小芽苗" decorative /> 這一課還沒準備好</p>
+        <p className="big-message">🌱 這一課還沒準備好</p>
         <p>先回首頁選別的課玩吧！</p>
         <div className="sentence-actions">
           <button
@@ -204,7 +151,7 @@ export default function App() {
               go({ name: 'home' });
             }}
           >
-            <Art id="ui/stage-skins/back" decorative /> 回首頁
+            🏠 回首頁
           </button>
           <button type="button" className="big-btn" onClick={() => location.reload()}>
             再試一次
@@ -213,30 +160,28 @@ export default function App() {
       </main>
     );
   } else if (!index) {
-    body = <ClayLoading online={isOnline} onBack={() => goBack({ name: 'home' })} />;
-  } else if (route.name === 'locked-grade') {
-    body = <LockedGrade
-      grade={route.grade}
-      index={index}
-      onSelect={(grade) => index.grades.some((g) => g.grade === grade && g.open)
-        ? goBack({ name: 'home' })
-        : go({ name: 'locked-grade', grade }, { replace: true })}
-      onBack={() => goBack({ name: 'home' })}
-      onHome={() => goBack({ name: 'home' })}
-    />;
-  } else if (route.name === 'home' || routeLocked) {
+    body = (
+      <main className="screen center-screen">
+        <p className="big-message">🌈 載入中…</p>
+        <button
+          type="button"
+          className="big-btn big-btn-primary"
+          data-testid="btn-loading-home"
+          onClick={() => go({ name: 'home' })}
+        >
+          🏠 回首頁
+        </button>
+      </main>
+    );
+  } else if (route.name === 'home') {
     body = (
       <Home
         index={index}
         progress={progress}
         onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
-        onOpenLockedGrade={(grade) => go({ name: 'locked-grade', grade })}
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
-        forceSupportPanel={routeLocked}
-        onDismissLockedLink={() => go({ name: 'home' }, { replace: true })}
-        onConfirmSupport={() => updateProgress((p) => confirmSupporter(p, true))}
       />
     );
   } else if (route.name === 'settings') {
@@ -244,63 +189,56 @@ export default function App() {
       <Settings
         settings={settings}
         onChange={updateSettings}
-        onBack={() => goBack({ name: 'home' })}
+        onBack={() => go({ name: 'home' })}
       />
     );
   } else if (route.name === 'about') {
-    body = <About onBack={() => goBack({ name: 'home' })} />;
+    body = <About onBack={() => go({ name: 'home' })} />;
   } else if (route.name === 'parent') {
     body = (
       <Parent
         index={index}
         progress={progress}
-        onBack={() => goBack({ name: 'home' })}
-        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
-        onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
-        onRestoreProgress={(p) => updateProgress(() => p)}
+        onBack={() => go({ name: 'home' })}
+        onClearProgress={() => updateProgress(() => emptyProgress())}
       />
     );
   } else {
     const lesson = lessons[route.lessonId];
-    if (!lesson || quizBackgroundPending) {
-      body = <ClayLoading online={isOnline} onBack={() => goBack({ name: 'home' })} />;
+    if (!lesson) {
+      body = (
+        <main className="screen center-screen">
+          <p className="big-message">🌈 載入中…</p>
+          <button
+            type="button"
+            className="big-btn big-btn-primary"
+            data-testid="btn-loading-home"
+            onClick={() => go({ name: 'home' })}
+          >
+            🏠 回首頁
+          </button>
+        </main>
+      );
     } else if (route.name === 'map') {
-      const storyHash = routeHash({ name: 'story', lessonId: lesson.id });
-      const completionLessonId = /^#\/lesson\/([^/]+)\/story\/complete$/.exec(priorEntry ?? '')?.[1];
       body = (
         <LessonMap
           lesson={lesson}
           progress={progress}
-          returnToStory={previousHash === storyHash || previousHash === `${storyHash}/complete`}
-          backLabel={completionLessonId ? '返回上一步' : '回首頁'}
-          onBack={() => completionLessonId
-            ? goBack({ name: 'story', lessonId: completionLessonId, complete: true })
-            : goBack({ name: 'home' })}
+          onBack={() => go({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
       );
-    } else if (route.name === 'quiz' && !quizUnlocked(lesson, progress, route.quizIndex)) {
-      body = (
-        <main className="screen center-screen" data-testid="locked-quiz">
-          <ClayPanel titleId="locked-quiz-title" testId="locked-quiz-panel">
-            <h2 id="locked-quiz-title">小測驗還沒開啟</h2>
-            <p>先學完這一組生字，就能做小測驗。</p>
-            <div className="clay-panel-actions">
-              <PrimaryButton className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</PrimaryButton>
-            </div>
-          </ClayPanel>
-        </main>
-      );
     } else if (route.name === 'quiz') {
       body = (
         <Quiz
           key={`${lesson.id}-quiz-${route.quizIndex}`}
+          guidesSeen={progress.guidesSeen}
+          onGuideSeen={(k) => updateProgress((p) => markGuideSeen(p, k))}
           lesson={lesson}
           quizIndex={route.quizIndex}
-          setInProgress={(value) => { quizInProgress.current = value; }}
-          onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
           onFinish={(result) =>
             updateProgress((p) =>
               recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
@@ -308,32 +246,13 @@ export default function App() {
           }
         />
       );
-    } else if (route.name === 'story' && !storyUnlocked(lesson, progress)) {
-      body = (
-        <main className="screen center-screen" data-testid="locked-story">
-          <ClayPanel titleId="locked-story-title" testId="locked-story-panel">
-            <h2 id="locked-story-title">故事書還沒開啟</h2>
-            <p>先完成這一課的生字和小測驗，就能讀故事。</p>
-            <div className="clay-panel-actions">
-              <PrimaryButton className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</PrimaryButton>
-            </div>
-          </ClayPanel>
-        </main>
-      );
     } else if (route.name === 'story') {
-      const readyLessons = index.grades.flatMap(grade => grade.terms.flatMap(term => term.lessons)).filter(entry => entry.ready);
-      const position = readyLessons.findIndex(entry => entry.id === lesson.id);
-      const nextLesson = position < 0 ? undefined : readyLessons[position + 1];
-      const completedView = route.complete && progress.storyRead[lesson.id];
       body = (
         <Storybook
-          key={lesson.id}
           lesson={lesson}
-          completedView={Boolean(completedView)}
-          onShowCompletion={() => go({ name: 'story', lessonId: lesson.id, complete: true })}
-          onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }) : undefined}
-          onHome={() => go({ name: 'home' }, { back: true, resetScroll: true })}
-          onBack={() => completedView ? goBack({ name: 'story', lessonId: lesson.id }) : goBack({ name: 'map', lessonId: lesson.id })}
+          guidesSeen={progress.guidesSeen}
+          onGuideSeen={(k) => updateProgress((p) => markGuideSeen(p, k))}
+          onBack={() => go({ name: 'map', lessonId: lesson.id })}
           onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
         />
       );
@@ -352,7 +271,9 @@ export default function App() {
         </main>
       ) : (
         <CharFlow
-          key={`${lesson.id}-${data.char}`}
+          key={`${lesson.id}-${data.char}-${route.step}`}
+          guidesSeen={progress.guidesSeen}
+          onGuideSeen={(k) => updateProgress((p) => markGuideSeen(p, k))}
           lesson={lesson}
           data={data}
           step={route.step}
@@ -360,56 +281,27 @@ export default function App() {
           onBack={() => {
             // 返回鍵回上一步：拼句→拼詞→筆順→地圖（WEB-PLAN 第 5 節）
             if (route.step === 'sentence' && data.words.length > 0)
-              goBackSealed({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
+              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
             else if (route.step !== 'stroke')
-              goBackSealed({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
-            else goBackSealed({ name: 'map', lessonId: lesson.id });
+              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
+            else go({ name: 'map', lessonId: lesson.id });
           }}
-          onBackToMap={() => goBackSealed({ name: 'map', lessonId: lesson.id })}
-          dictationPending={dictationPending(progress, lesson.id, data.char)}
-          onDictationResult={(score, pending) =>
-            updateProgress((p) => recordDictation(p, lesson.id, data.char, score, pending))
-          }
           onWritingDone={(mistakes) =>
             updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
           }
           onFinish={() => {
             updateProgress((p) => markLearned(p, lesson.id, data.char));
-            goBackSealed({ name: 'map', lessonId: lesson.id });
+            say(`「${data.char}」學完了！`);
+            go({ name: 'map', lessonId: lesson.id });
           }}
         />
       );
     }
   }
 
-  const lessonPending = !routeLocked && 'lessonId' in route && (!lessons[route.lessonId] || quizBackgroundPending);
-  // Use the artwork matching the existing route state; no change to route or retry behavior.
-  const bgScreen: BgScreen | null = routeLocked ? 'home' :
-    (error || !index || lessonPending) && !isOnline ? 'load-offline'
-    : error ? 'load-error'
-    : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' || route.name === 'ui-showcase' ? null
-        : route.name === 'map' ? `map-${route.lessonId}`
-          : route.name === 'char' ? (`char-${route.step}` as BgScreen)
-            : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
-
   return (
     <SettingsContext.Provider value={settings}>
-      {bgScreen && <ScreenBg screen={bgScreen} />}
-      <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
-      <RestReminder />
-      <OrientationNotice />
-      <QaBadge />
-      {/* 看板 #145：QA 跳關選單，僅 ?qa=1 顯示；福利社鎖不繞過（routeLocked 照常）。 */}
-      <QaJumpMenu
-        index={index}
-        progress={progress}
-        currentLesson={lessonId ? lessons[lessonId] ?? null : null}
-        onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
-        onOpenChar={(id, char) => go({ name: 'char', lessonId: id, char, step: 'stroke' })}
-        onOpenQuiz={(id, quizIndex) => go({ name: 'quiz', lessonId: id, quizIndex })}
-        onOpenStory={(id) => go({ name: 'story', lessonId: id })}
-      />
+      <div className={settings.hand === 'left' ? 'hand-left' : 'hand-right'}>{body}</div>
     </SettingsContext.Provider>
   );
 }

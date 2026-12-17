@@ -1,5 +1,3 @@
-import { storageKey } from '../support/qa-mode';
-
 // 進度存 localStorage 一個 JSON，帶 version 方便之後升級。
 export interface CharProgress {
   learnedAt: string;
@@ -8,63 +6,24 @@ export interface CharProgress {
   lastPracticedAt: string;
 }
 
-/** 白紙默寫重現佇列（#100）：pending 表示該字還要再默寫一次。 */
-export interface DictationEntry {
-  pending: boolean;
-  attempts: number;
-  lastScore: number;
-  updatedAt: string;
-}
-
 export interface Progress {
   version: 1;
   // lessonId -> char -> CharProgress
   chars: Record<string, Record<string, CharProgress>>;
-  // lessonId -> char -> DictationEntry（舊存檔沒有這欄，migrate 給 {}）
-  dictation: Record<string, Record<string, DictationEntry>>;
   // 之後 M2 用：測驗星星與錯題，先留欄位
   quizStars: Record<string, number[]>;
   quizMistakes: { lessonId: string; quizIndex: number; itemIndex: number; chose: string; at: string }[];
   // 故事書讀完的課：lessonId -> true
   storyRead: Record<string, boolean>;
   totalSeconds: number;
-  supporterConfirmed?: boolean;
+  // 首次手勢引導看過的關卡（看板 #179）：guideKey -> true；清除進度即重設
+  guidesSeen: Record<string, boolean>;
 }
 
-// QA 版（?qa=1）用 -qa 後綴 key 與正式存檔隔離；正式模式 key 與舊版逐字相同。
-const KEY = storageKey('chinesewords-progress');
+const KEY = 'chinesewords-progress';
 
 export function emptyProgress(): Progress {
-  return {
-    version: 1,
-    chars: {},
-    dictation: {},
-    quizStars: {},
-    quizMistakes: [],
-    storyRead: {},
-    totalSeconds: 0,
-  };
-}
-
-function migrateDictation(raw: unknown): Record<string, Record<string, DictationEntry>> {
-  if (!raw || typeof raw !== 'object') return {};
-  const out: Record<string, Record<string, DictationEntry>> = {};
-  for (const [lessonId, chars] of Object.entries(raw as Record<string, unknown>)) {
-    if (!chars || typeof chars !== 'object') continue;
-    const lesson: Record<string, DictationEntry> = {};
-    for (const [char, entry] of Object.entries(chars as Record<string, unknown>)) {
-      if (!entry || typeof entry !== 'object') continue;
-      const e = entry as Partial<DictationEntry>;
-      lesson[char] = {
-        pending: e.pending === true,
-        attempts: Number.isFinite(e.attempts) ? Math.max(0, Math.floor(e.attempts!)) : 0,
-        lastScore: Number.isFinite(e.lastScore) ? Math.min(100, Math.max(0, e.lastScore!)) : 0,
-        updatedAt: typeof e.updatedAt === 'string' ? e.updatedAt : '',
-      };
-    }
-    if (Object.keys(lesson).length > 0) out[lessonId] = lesson;
-  }
-  return out;
+  return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0, guidesSeen: {} };
 }
 
 export function migrate(raw: unknown): Progress {
@@ -74,24 +33,23 @@ export function migrate(raw: unknown): Progress {
     return {
       version: 1,
       chars: r.chars ?? {},
-      dictation: migrateDictation(r.dictation),
       quizStars: r.quizStars ?? {},
       quizMistakes: r.quizMistakes ?? [],
       storyRead: r.storyRead ?? {},
       totalSeconds: r.totalSeconds ?? 0,
-      ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
+      guidesSeen: r.guidesSeen ?? {},
     };
   }
   // 未來版本在這裡升級；不認得的就從頭開始，不讓小朋友卡住
   return emptyProgress();
 }
 
-export function loadProgress(fallback: Progress = emptyProgress()): Progress {
+export function loadProgress(): Progress {
   try {
     const s = localStorage.getItem(KEY);
-    return s === null ? fallback : migrate(JSON.parse(s));
+    return migrate(s ? JSON.parse(s) : null);
   } catch {
-    return fallback;
+    return emptyProgress();
   }
 }
 
@@ -142,16 +100,11 @@ export function recordWriting(
   return { ...p, chars: { ...p.chars, [lessonId]: lesson } };
 }
 
-/** 測驗剩幾顆心換幾顆星：5 顆 3 星、3～4 顆 2 星、1～2 顆 1 星，心用完不給星。 */
+/** 測驗剩幾顆心換幾顆星：5 顆 3 星、3～4 顆 2 星、其他 1 星（心用完也給 1 星，不卡關）。 */
 export function starsForHearts(heartsLeft: number): number {
-  if (heartsLeft <= 0) return 0;
   if (heartsLeft >= 5) return 3;
   if (heartsLeft >= 3) return 2;
   return 1;
-}
-
-export function lessonQuizStarTotal(p: Progress, lessonId: string): number {
-  return (p.quizStars[lessonId] ?? []).reduce((sum, n) => sum + (Number.isFinite(n) && n > 0 ? n : 0), 0);
 }
 
 export function quizStarsOf(p: Progress, lessonId: string, quizIndex: number): number {
@@ -171,7 +124,7 @@ export function recordQuiz(
   prev[quizIndex] = Math.max(prev[quizIndex] ?? 0, stars);
   return {
     ...p,
-    quizStars: stars > 0 ? { ...p.quizStars, [lessonId]: prev } : p.quizStars,
+    quizStars: { ...p.quizStars, [lessonId]: prev },
     quizMistakes: [
       ...p.quizMistakes,
       ...mistakes.map((m) => ({ lessonId, quizIndex, itemIndex: m.itemIndex, chose: m.chose, at: now })),
@@ -189,28 +142,8 @@ export function addSeconds(p: Progress, seconds: number): Progress {
   return { ...p, totalSeconds: p.totalSeconds + seconds };
 }
 
-/**
- * 記一次白紙默寫結果（#100）。pending=true 表示 <60 分、隔一關要重現；
- * 同一字只有一筆（key 是字），不會重複排入。不扣星、不影響 learned。
- */
-export function recordDictation(
-  p: Progress,
-  lessonId: string,
-  char: string,
-  score: number,
-  pending: boolean,
-): Progress {
-  const lesson = { ...(p.dictation?.[lessonId] ?? {}) };
-  const prev = lesson[char];
-  lesson[char] = {
-    pending,
-    attempts: (prev?.attempts ?? 0) + 1,
-    lastScore: Math.min(100, Math.max(0, Math.round(score))),
-    updatedAt: new Date().toISOString(),
-  };
-  return { ...p, dictation: { ...(p.dictation ?? {}), [lessonId]: lesson } };
-}
-
-export function dictationPending(p: Progress, lessonId: string, char: string): boolean {
-  return p.dictation?.[lessonId]?.[char]?.pending === true;
+/** 首次手勢引導：看過就記住，同關第二次不再自動顯示（看板 #179）。 */
+export function markGuideSeen(p: Progress, guideKey: string): Progress {
+  if (p.guidesSeen[guideKey]) return p;
+  return { ...p, guidesSeen: { ...p.guidesSeen, [guideKey]: true } };
 }
