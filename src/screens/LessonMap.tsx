@@ -207,7 +207,7 @@ export function LessonMap({
         }}>往下還有故事書</button>
       </div>}
       <div className="map-path">
-        {dense && <svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {<svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
           {(['tablet', 'phone'] as const).map(variant => {
             const d = trailLine(variant === 'tablet' ? desktopPoints : mobilePoints);
             return <g key={variant} className={`dense-map-trail-${variant}`}>
