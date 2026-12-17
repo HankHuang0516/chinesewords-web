@@ -387,7 +387,7 @@ export default function App() {
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' ? null
+      : route.name === 'quiz' || route.name === 'ui-showcase' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
             : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
