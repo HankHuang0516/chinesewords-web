@@ -40,6 +40,7 @@ import {
   type PlayClock,
 } from './companions/rest';
 import { nextCompanionLine } from './components/CompanionBubble';
+import { YuanyuanFigure } from './components/YuanyuanFigure';
 import type { CompanionLine } from './companions/lines';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 
@@ -418,6 +419,7 @@ export default function App() {
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
       {restLine && (
         <div className="rest-banner" data-testid="rest-banner" role="status">
+          <div className="companion-figure-wrap"><YuanyuanFigure size={88} action="rest" /></div>
           <p>{restLine.text}</p>
           <p>眼睛休息一下，去跟爸爸媽媽說學會的。</p>
           <button

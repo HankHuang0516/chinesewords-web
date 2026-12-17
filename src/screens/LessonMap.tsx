@@ -5,6 +5,7 @@ import type { Lesson } from '../data/types';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
+import { abilityAction } from '../components/YuanyuanFigure';
 import { storyStageFor } from '../companions/story';
 
 type Station =
@@ -162,7 +163,8 @@ export function LessonMap({
         <p>{lessonLearned ? stage.segment : stage.upcomingSegment}</p>
         <p>學會這一組，圓圓多一個本領：{stage.ability}</p>
       </section>
-      <CompanionBubble line={promptLine} testId="map-prompt" />
+      <CompanionBubble line={promptLine} testId="map-prompt"
+        action={lessonLearned ? abilityAction(stage.ability) : undefined} />
       {clay && <>
         <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />
         <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />
