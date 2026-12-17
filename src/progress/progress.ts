@@ -86,12 +86,12 @@ export function migrate(raw: unknown): Progress {
   return emptyProgress();
 }
 
-export function loadProgress(): Progress {
+export function loadProgress(fallback: Progress = emptyProgress()): Progress {
   try {
     const s = localStorage.getItem(KEY);
-    return migrate(s ? JSON.parse(s) : null);
+    return s === null ? fallback : migrate(JSON.parse(s));
   } catch {
-    return emptyProgress();
+    return fallback;
   }
 }
 
