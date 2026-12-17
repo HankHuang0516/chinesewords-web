@@ -12,6 +12,7 @@ import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
+import { PrimaryButton, SecondaryButton } from '../ui/components';
 
 import './clay-r2-quiz.css';
 import './r3-quiz.css';
@@ -41,7 +42,6 @@ export function Quiz({
   const [itemIdx, setItemIdx] = useState(0);
   const [hearts, setHearts] = useState(5);
   const heartsRef = useRef(5);
-  const retryRef = useRef<HTMLButtonElement>(null);
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished' | 'exhausted'>('answer');
   const [wrongArtwork, setWrongArtwork] = useState(false);
@@ -57,7 +57,6 @@ export function Quiz({
   useEffect(() => () => setInProgress?.(false), []);
   useEffect(() => {
     if (phase === 'exhausted') {
-      retryRef.current?.focus({ preventScroll: true });
       say(OUT_OF_HEARTS);
     }
   }, [phase]);
@@ -193,8 +192,8 @@ export function Quiz({
           <div className="quiz-comfort-mascot"><MascotReaction reaction="comfort" /></div>
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
-            <button ref={retryRef} type="button" className="big-btn big-btn-primary" data-ui="primary-btn" onClick={retry}>再挑戰一次</button>
-            <button type="button" className="big-btn" data-ui="secondary-btn" onClick={onBack}>回地圖</button>
+            <PrimaryButton autoFocus className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</PrimaryButton>
+            <SecondaryButton className="big-btn" onClick={onBack}>回地圖</SecondaryButton>
           </div>
         </ClayPanel>
       ) : phase !== 'finished' ? (
@@ -235,19 +234,24 @@ export function Quiz({
           <div className="quiz-correct">
             {phase === 'correct' ? (
               <div className="quiz-answer-celebration"><MascotReaction reaction="cheer" /><p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p></div>
-            ) : (
-              <div className="quiz-answer-celebration quiz-wrong-feedback">
-                {wrongArtwork && <MascotReaction reaction="comfort" />}
-                <p className={`build-prompt${wrongArtwork ? ' quiz-answer-feedback' : ''}`} role="status"
-                  data-testid={wrongArtwork ? 'quiz-answer-feedback' : undefined}>
-                  {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
+            ) : wrongArtwork ? (
+              // 看板 #152 退回修：單次答錯就要有小芽 encourage 動畫，
+              // 不能等心用完（exhausted）才出現。
+              <div className="quiz-answer-encouragement">
+                <MascotReaction reaction="comfort" />
+                <p className="build-prompt quiz-answer-feedback" role="status" data-testid="quiz-answer-feedback">
+                  差一點，再想想看！
                 </p>
               </div>
+            ) : (
+              <p className="build-prompt" role="status">
+                看圖，把對的字拖進空格
+              </p>
             )}
             <div className="quiz-actions">
               <div className="r2-quiz-mascot"><Art id="ui/stage-skins/map-mascot" decorative /></div>
               <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
-              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
+              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" data-ui="next-btn" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
                 <Art id="ui/stage-skins/practice-next" decorative />
                 <span className="r1-next-label">{itemIdx + 1 < quiz.items.length ? '下一題' : '看星星'}</span>
               </button>
@@ -270,13 +274,13 @@ export function Quiz({
           <div className="quiz-result-controls">
           <button
             type="button"
-            className="big-btn big-btn-primary next-btn"
+            className="big-btn big-btn-primary next-btn" data-ui="next-btn"
             data-testid="btn-back-map"
             onClick={onBack}
           >
             <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
           </button>
-            <button className="big-btn big-btn-primary next-btn" type="button" onClick={retry}>
+            <button className="big-btn big-btn-primary next-btn" data-ui="next-btn" type="button" onClick={retry}>
               <Art id="ui/stage-skins/quiz-result-replay-r2" decorative /><span>再玩一次</span>
             </button>
           </div>

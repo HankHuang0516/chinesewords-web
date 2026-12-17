@@ -48,10 +48,10 @@
   margin: 0;
   border-radius: 0;
   padding: 0;
-  color: #502d1e;
+  color: var(--primary-ink);
   background: none;
   box-shadow: none;
-  font-size: clamp(20px, 3.4vw, 36px);
+  font-size: var(--fs-xl);
 }
 #root .clay-r2-complete h1 > .art-slot {
   position: absolute;
@@ -61,7 +61,7 @@
 }
 #root .clay-r2-complete h1 > span {
   position: relative;
-  padding: 6px;
+  padding: var(--space-4);
   white-space: nowrap;
 }
 #root .clay-r2-complete .course-award,
@@ -122,7 +122,7 @@
     top: max(12%, 83px);
     width: 51%;
     min-height: 60px;
-    font-size: clamp(19px, 5vw, 25px);
+    font-size: var(--fs-lg);
   }
   #root .clay-r2-complete .r2-complete-kids {
     width: 94%;
@@ -204,6 +204,69 @@
  #root .clay-r2-complete .r2-complete-next{--next-width:min(56vw,220px);height:100px;left:calc(44.6% - var(--next-width)/2);bottom:64px}
 }
 
+/* 看板 #157：完成頁/獎盃頁改 tokens（docs/UI-SPEC.md 第 1、3、4 節）。 */
+#root .clay-r2-complete h1 {
+  font-family: var(--font-ui);
+  color: var(--primary-ink);
+}
+#root .clay-r2-complete .round-btn {
+  border-radius: var(--radius-circle);
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+}
+#root .clay-r2-complete .course-trophy.art-placeholder {
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-1);
+}
+#root .clay-r2-complete .art-placeholder-id {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  padding: var(--space-4) var(--space-8);
+}
+/* 完成頁同伴列（慶祝）：名字/聽標籤照尺寸表 */
+#root .clay-r2-complete .companion-name {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  padding: var(--space-4) var(--space-8);
+}
+#root .clay-r2-complete .companion-speaker {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--primary-ink);
+  background: var(--star);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4) var(--space-8);
+}
+#root .clay-r2-complete .companion-bubble {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-8) var(--space-12);
+}
+#root .clay-r2-complete .companion-stage {
+  border-radius: var(--radius-card);
+  background: none;
+  box-shadow: none;
+}
+#root .clay-r2-complete .ui-icon-btn { margin: 0; padding: 0; }
+#root .clay-r2-complete .ui-icon-btn { border-radius: var(--radius-circle); }
+#root .clay-r2-complete .ui-icon-btn { border-radius: var(--radius-pill); }
+#root .clay-r2-complete img.art-slot { border-radius: var(--radius-card); }
+
 /* #69 r10: title artwork is a direct .topbar > img (same box the h1
    title frame occupied) so the title-frame element is unambiguous;
    h1 text stays overlaid in the identical box. */
@@ -211,8 +274,15 @@
 @media (max-width:640px){
  #root .clay-r2-complete .topbar > img.r2-complete-title{top:max(12%,83px);width:51%}
 }
-/* 看板 #152：完成頁返回鈕在陪伴角色舞台之上，360/390 真點得到 */
-#root .clay-r2-complete .topbar { z-index: 7; }
-@media (max-width: 640px) {
-  #root .clay-r2-complete .complete-companions { margin-top: 104px; }
+
+/* 看板 #152 退回修：手機寬 companion-stage 原本整寬置中，蓋住左上
+   回故事書返回鈕（360/390 真點不到）。窄寬把 stage 右移縮小避開
+   返回鈕欄位，topbar 再墊高一層保險，返回鈕永遠可點。 */
+#root .clay-r2-complete .topbar{z-index:7}
+@media (max-width:760px){
+ #root .clay-r2-complete .complete-companions{justify-content:flex-end;top:52px}
+ #root .clay-r2-complete .complete-companions .companion-stage{max-width:calc(100% - 116px);margin:0 var(--space-8) 0 auto}
+ #root .clay-r2-complete .complete-companions .companion-btn{min-width:48px;min-height:48px}
+ #root .clay-r2-complete .complete-companions .companion-btn svg{width:44px}
+ #root .clay-r2-complete .complete-companions .companion-bubble{font-size:var(--fs-sm);padding:var(--space-8) var(--space-12);min-height:48px}
 }
