@@ -50,7 +50,13 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         reversing.current = false;
         return;
       }
-      if (reversing.current || hash === from.hash) return;
+      if (reversing.current) return;
+      if (hash === from.hash) {
+        // #126: sealed duplicate entry — browser back landed on the
+        // original same-hash entry; pass through so one back reaches home.
+        if (sameSession(entry) && entry!.index < from.index) { history.back(); }
+        return;
+      }
       if (!canLeave()) {
         pendingSeal.current = null;
         if (sameSession(entry) && entry!.index !== from.index) {
