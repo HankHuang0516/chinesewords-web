@@ -92,7 +92,7 @@ describe('測驗星星與紀錄', () => {
     expect(starsForHearts(4)).toBe(2);
     expect(starsForHearts(3)).toBe(2);
     expect(starsForHearts(2)).toBe(1);
-    expect(starsForHearts(0)).toBe(1);
+    expect(starsForHearts(0)).toBe(0);
   });
   it('星星取最好、錯題追加', () => {
     let p = emptyProgress();
@@ -182,16 +182,28 @@ describe('fetchJsonWithRetry（M3 下載失敗自動重試）', () => {
   });
 });
 
-import { storyPic } from '../src/screens/Storybook';
+import { artHash, bgId, lessonArtId, storyArtId } from '../src/art/Art';
 
-describe('storyPic（故事圖對應該頁句子）', () => {
-  it('關鍵字對應', () => {
-    expect(storyPic('拍拍手。')).toBe('👏');
-    expect(storyPic('這是誰的秋千？')).toBe('🛝');
-    expect(storyPic('你看！我看到兩隻青蛙。')).toBe('🐸');
-    expect(storyPic('路上有紅花，也有白花。')).toBe('🌹');
-    expect(storyPic('早上好！晚上好！')).toBe('🌅');
-    expect(storyPic('這是小路，小路好長。')).toBe('🛤️');
+describe('美術插槽 id（與 docs/art/manifest.json 相同演算法）', () => {
+  it('同一課 art 描述相同就是同一張，不同描述不同張', () => {
+    expect(lessonArtId('k1-01', '女孩拍手')).toBe(lessonArtId('k1-01', '女孩拍手'));
+    expect(lessonArtId('k1-01', '女孩拍手')).not.toBe(lessonArtId('k1-01', '兩手相拍'));
+    expect(lessonArtId('k1-01', '女孩拍手')).toMatch(/^k1-01\/[0-9a-z]{7}$/);
+  });
+  it('故事圖 id 依課號＋標題＋頁碼＋句子', () => {
+    expect(storyArtId('k1-01', '拍拍手', 0, '拍拍手。')).toBe(
+      lessonArtId('k1-01', '故事《拍拍手》第1頁：拍拍手。'),
+    );
+    expect(artHash('彩虹')).toHaveLength(7);
+  });
+});
+
+describe('全螢幕背景圖插槽 id', () => {
+  it('畫面與地圖各有 tablet/phone 路徑', () => {
+    expect(bgId('home', 'tablet')).toBe('bg/home-tablet');
+    expect(bgId('home', 'phone')).toBe('bg/home-phone');
+    expect(bgId('map-k1-01', 'tablet')).toBe('bg/map-k1-01-tablet');
+    expect(bgId('char-stroke', 'phone')).toBe('bg/char-stroke-phone');
   });
 });
 

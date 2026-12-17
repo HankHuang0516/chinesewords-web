@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import './gesture-guide.css';
 
 /**
  * 首次手勢引導（看板 #179）：不阻塞步驟的動畫帶做第一步。
@@ -37,7 +38,7 @@ export function GestureGuide({
   ghostLabel?: string;
   onSeen: (guideKey: string) => void;
 }) {
-  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[] } | null>(null);
+  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number } | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [tracePos, setTracePos] = useState<Pt | null>(null);
   const [gone, setGone] = useState(false);
@@ -65,16 +66,20 @@ export function GestureGuide({
       const tr = toEl.getBoundingClientRect();
       const to = { x: tr.left + tr.width / 2, y: tr.top + tr.height / 2 };
       let from = to;
+      let fromBottom = 0;
       if (fromSelector) {
         const fr = document.querySelector(fromSelector)?.getBoundingClientRect();
-        if (fr) from = { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 };
+        if (fr) {
+          from = { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 };
+          fromBottom = fr.bottom;
+        }
       }
       const trace = (tracePoints ?? []).map((p) => ({
         x: tr.left + p.x * tr.width,
         y: tr.top + p.y * tr.height,
       }));
       if (trace.length > 0) from = trace[0];
-      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace });
+      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom });
     };
     raf = requestAnimationFrame(measure);
     const t = setTimeout(measure, 350);
@@ -149,7 +154,11 @@ export function GestureGuide({
       ? geo.to.y - 118
       : kind === 'tap'
         ? geo.to.y + 84
-        : window.innerHeight - 140;
+        : kind === 'drag' && geo.fromBottom > 0 && geo.fromBottom < window.innerHeight - 130
+          ? geo.fromBottom + 18
+          : kind === 'drag'
+            ? geo.to.y - 138
+            : window.innerHeight - 140;
   const captionX =
     kind === 'tap'
       ? Math.max(110, Math.min(window.innerWidth - 110, geo.to.x))
