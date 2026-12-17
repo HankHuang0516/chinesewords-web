@@ -482,7 +482,7 @@
 /* 看板 #170 第四輪：刪雙重 translateY(-84px)（meta 與 count 疊加 -168px 蓋到筆順/寫字鈕），
    meta 回原位；stroke-side padding-bottom 預留下一步鈕空間，meta max-width 避開下一步鈕 */
 @media (max-width:760px){
-#root .flow-stroke.flow-screen.clay-stroke .stroke-side{padding-bottom:110px}
+#root .flow-stroke.flow-screen.clay-stroke .stroke-side{--stroke-side-pad:calc(var(--size-btn-h)*2 - var(--space-4));padding-bottom:var(--stroke-side-pad)}
 #root .flow-stroke .stroke-meta{max-width:min(100%,260px);margin-inline:auto}
 }
 
@@ -519,4 +519,9 @@
     width: var(--size-icon-btn); height: var(--size-icon-btn);
     min-width: var(--size-icon-btn); min-height: var(--size-icon-btn);
   }
+}
+
+/* 看板 #156 E2E退回：390 meta 不被吉祥物蓋（層級高於裝飾圖，仍不攔點擊） */
+@media (max-width:760px){
+#root .flow-stroke .stroke-meta{position:relative;z-index:6}
 }
