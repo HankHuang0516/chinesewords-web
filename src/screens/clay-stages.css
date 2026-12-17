@@ -234,7 +234,7 @@
   margin: 0 auto;
   /* No panel: let the artwork show through around the clay path. */
 }
-.clay-lesson-map-dense .dense-map-trail {
+.clay-lesson-map .dense-map-trail {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -247,7 +247,7 @@
 .dense-map-trail-edge { stroke: #aa6334; stroke-width: 35px; }
 .dense-map-trail-clay { stroke: #edba75; stroke-width: 30px; }
 .dense-map-trail-highlight { stroke: #ffdc9b; stroke-width: 2px; stroke-dasharray: 2 6; }
-.clay-lesson-map-dense .dense-map-trail-phone { display: none; }
+.clay-lesson-map .dense-map-trail-phone { display: none; }
 .clay-lesson-map-dense .station-wrap { width: 68px; height: 68px; }
 .clay-lesson-map-dense .clay-map-kids { top: 122px; width: min(22%, 180px); }
 .clay-lesson-map-dense .clay-map-mascot { width: min(33%, 332px); bottom: 8px; }
@@ -261,8 +261,8 @@
   .clay-lesson-map-dense .clay-map-stars { top: 138px; }
   .clay-lesson-map-dense .clay-map-kids { display: inline-block; top: 195px; left: 12%; width: clamp(84px, 27vw, 126px); }
   .clay-lesson-map-dense .map-path { height: calc(var(--dense-rows-phone) * 106px); }
-  .clay-lesson-map-dense .dense-map-trail-tablet { display: none; }
-  .clay-lesson-map-dense .dense-map-trail-phone { display: inline; }
+  .clay-lesson-map .dense-map-trail-tablet { display: none; }
+  .clay-lesson-map .dense-map-trail-phone { display: inline; }
   .clay-lesson-map-dense .station-wrap { width: 56px; height: 56px; }
   .clay-lesson-map-dense .clay-map-mascot { width: min(49%, 208px); }
   .clay-lesson-map-dense .clay-map-next { width: clamp(56px,22%,104px); }
