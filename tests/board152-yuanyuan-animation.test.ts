@@ -23,4 +23,12 @@ describe('看板 #152 圓圓動畫', () => {
     }
     expect(css).toContain('prefers-reduced-motion');
   });
+  it('#163 地圖圓圓鈕縮小規則的 class 名跟 CompanionBubble 一致（漏改會蓋住第一站）', () => {
+    const bubble = readFileSync('src/components/CompanionBubble.tsx', 'utf8');
+    const clay = readFileSync('src/screens/clay-stages.css', 'utf8');
+    expect(bubble).toContain('className="companion-face-btn"');
+    expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:40px; height:40px; }');
+    expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:34px; height:34px; }');
+    expect(clay).not.toContain('.companion-face {');
+  });
 });
