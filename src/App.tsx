@@ -146,11 +146,15 @@ export default function App() {
   const quizBackgroundPending = route.name === 'quiz' && !readyQuizPhoneBackground;
   useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
   useEffect(() => {
-    if (!routeLocked && lessonId && !lessons[lessonId]) {
-      loadLesson(lessonId)
-        .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
-        .catch((e) => { console.error(e); setError('load-failed'); });
-    }
+    if (routeLocked || !lessonId || lessons[lessonId]) return;
+    // 看板 #137（Dot #37）：離開這一課後，舊請求晚回的錯誤不能蓋掉
+    // 已開啟的下一課。成功仍按課號進快取；目前課的 404 照常提示，
+    // 503 自動重取在 loadLesson 內，不受此 guard 影響。
+    let stale = false;
+    loadLesson(lessonId)
+      .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
+      .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
+    return () => { stale = true; };
   }, [lessonId, lessons, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
