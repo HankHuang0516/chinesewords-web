@@ -122,7 +122,7 @@ export default function App() {
       setError('');
       setRoute(parseHash());
     };
-    window.addEventListener('hashchange', onHash);
+    window.addEventListener('hashchange', onHash); window.addEventListener('popstate',()=>{if(location.hash===sessionStorage.getItem('bpmf-last'))history.back();});
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
