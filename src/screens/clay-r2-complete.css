@@ -204,14 +204,6 @@
  #root .clay-r2-complete .r2-complete-next{--next-width:min(56vw,220px);height:100px;left:calc(44.6% - var(--next-width)/2);bottom:64px}
 }
 
-/* #69 r10: title artwork is a direct .topbar > img (same box the h1
-   title frame occupied) so the title-frame element is unambiguous;
-   h1 text stays overlaid in the identical box. */
-#root .clay-r2-complete .topbar > img.r2-complete-title{position:absolute;left:50%;top:1%;width:min(43%,440px);aspect-ratio:436/126;height:auto;transform:translateX(-50%);object-fit:fill;pointer-events:none}
-@media (max-width:640px){
- #root .clay-r2-complete .topbar > img.r2-complete-title{top:max(12%,83px);width:51%}
-}
-
 /* 看板 #157：完成頁/獎盃頁改 tokens（docs/UI-SPEC.md 第 1、3、4 節）。 */
 #root .clay-r2-complete h1 {
   font-family: var(--font-ui);
@@ -274,6 +266,14 @@
 #root .clay-r2-complete .ui-icon-btn { border-radius: var(--radius-circle); }
 #root .clay-r2-complete .ui-icon-btn { border-radius: var(--radius-pill); }
 #root .clay-r2-complete img.art-slot { border-radius: var(--radius-card); }
+
+/* #69 r10: title artwork is a direct .topbar > img (same box the h1
+   title frame occupied) so the title-frame element is unambiguous;
+   h1 text stays overlaid in the identical box. */
+#root .clay-r2-complete .topbar > img.r2-complete-title{position:absolute;left:50%;top:1%;width:min(43%,440px);aspect-ratio:436/126;height:auto;transform:translateX(-50%);object-fit:fill;pointer-events:none}
+@media (max-width:640px){
+ #root .clay-r2-complete .topbar > img.r2-complete-title{top:max(12%,83px);width:51%}
+}
 
 /* 看板 #152 退回修：手機寬 companion-stage 原本整寬置中，蓋住左上
    回故事書返回鈕（360/390 真點不到）。窄寬把 stage 右移縮小避開
