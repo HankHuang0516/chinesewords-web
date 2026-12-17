@@ -5,7 +5,9 @@
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  --story-safe-top: max(var(--space-12), env(safe-area-inset-top));
+  --story-safe-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+  padding: var(--story-safe-top) var(--space-12) var(--story-safe-bottom);
 }
 #root .clay-r3-story .topbar {
   display: flex;
@@ -18,7 +20,8 @@
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  --story-hidden-offset: -1px;
+  margin: var(--story-hidden-offset);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -34,10 +37,11 @@
   margin: 0;
   align-self: center;
   justify-self: center;
-  padding: 14px calc(var(--story-side) + 6px);
+  --story-body-pad-x: calc(var(--story-side) + var(--space-8));
+  padding: var(--space-12) var(--story-body-pad-x);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--space-8);
   isolation: auto;
 }
 #root .clay-r3-story .story-body::before,
@@ -54,7 +58,7 @@
   width: 100%;
   max-height: min(37dvh, 340px);
 }
-#root .clay-r3-story .story-words { padding: 6px; }
+#root .clay-r3-story .story-words { padding: var(--space-8); }
 #root .clay-r3-story .story-words .ruby-line { justify-content: center; }
 #root .clay-r3-story .r3-story-turn {
   position: absolute;
@@ -84,8 +88,8 @@
   bottom: -14px;
   transform: translateX(-50%);
   margin: 0;
-  padding: 6px 10px;
-  font-size: 16px;
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 #root .clay-r3-story .r3-story-sleeping {
@@ -108,28 +112,30 @@
   justify-content: center;
   justify-items: stretch;
   grid-template-columns: repeat(2, auto);
-  gap: 6px;
+  gap: var(--space-8);
 }
 #root .clay-r3-story .r3-story-finish .story-done {
-  font-size: 16px;
+  font-size: var(--fs-sm);
   text-align: center;
   justify-self: center;
   align-self: center;
   margin: 0;
-  padding: 6px 10px;
-  border-radius: 18px;
-  color: #502514;
-  background: #fff4d9;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-card);
+  color: var(--primary-ink);
+  background: var(--panel);
+  box-shadow: var(--shadow-1);
 }
 #root .clay-r3-story .r3-story-finish .story-done .art-slot { width: 22px; height: 22px; }
-#root .clay-r3-story .r3-story-finish button { min-width: 56px; min-height: 56px; padding: 6px 12px; }
+#root .clay-r3-story .r3-story-finish button { min-width: 56px; min-height: 56px; padding: var(--space-8) var(--space-12); }
 @media (max-width: 640px) {
   #root .clay-r3-story { padding-inline: 8px; }
-  #root .clay-r3-story .topbar { margin-top: min(7dvh, 56px); }
+  #root .clay-r3-story .topbar { --story-topbar-offset: min(7dvh, 56px);
+  margin-top: var(--story-topbar-offset); }
   #root .clay-r3-story .story-body {
     width: calc(100% - 44px);
     height: clamp(241px, 35dvh, 306px);
-    padding: 10px 11px 16px;
+    padding: var(--space-8) var(--space-12) var(--space-16);
   }
   #root .clay-r3-story .story-pic { padding-inline-start: 22px; }
   #root .clay-r3-story .story-words { padding-inline-end: 26px; }
@@ -156,12 +162,13 @@
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  padding: 6px;
+  padding: var(--space-4);
   white-space: nowrap;
-  color: #43250d;
-  background: #fff4d9;
-  border-radius: 12px;
-  font-size: 16px;
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-xs);
   line-height: 1.1;
 }
 @media (max-width: 640px) and (min-height: 780px) {
@@ -178,7 +185,7 @@
 /* story */
 #root .clay-r3-story .story-page-no{left:44.5%}
 @media (max-width:640px){
- #root .clay-r3-story .topbar{padding-right:20px}
+ #root .clay-r3-story .topbar{padding-right:var(--space-24)}
  #root .clay-r3-story .story-page-no{bottom:22px}
  #root .clay-r3-story .story-page-no{left:44.5%}
  #root .clay-r3-story .r3-story-sleeping{bottom:24%}
@@ -197,3 +204,57 @@
 @media (max-width:640px){
  #root .clay-r3-story .clay-story-say{transform:translate(13px,17px)!important}
 }
+
+/* 看板 #157：故事書改 tokens（docs/UI-SPEC.md 第 1、3、4 節）。 */
+#root .clay-r3-story .story-body {
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+#root .clay-r3-story :is(.story-pic, .story-pic .art-placeholder) {
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+#root .clay-r3-story .art-placeholder-id {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  padding: var(--space-4) var(--space-8);
+}
+#root .clay-r3-story .story-page-no {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  box-shadow: var(--shadow-1);
+}
+#root .clay-r3-story .story-words .ruby { color: var(--ink); }
+/* 視覺隱藏標題：不用 1px 裁切（字不出框），改透明且不擋點擊 */
+#root .clay-r3-story .r3-story-visually-hidden {
+  width: auto;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xl);
+  color: var(--ink);
+}
+#root .clay-r3-story :is(.ui-icon-btn, .ui-primary-btn, .ui-secondary-btn) { margin: 0; }
+#root .clay-r3-story .r3-story-finish { grid-template-columns: 1fr 1fr; }
+#root .clay-r3-story .r3-story-finish :is(.ui-primary-btn, .ui-secondary-btn) {
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-2);
+  padding: var(--space-12) var(--space-16);
+}
+#root .clay-r3-story .ui-icon-btn { border-radius: var(--radius-circle); }
+#root .clay-r3-story :is(.ui-primary-btn, .ui-secondary-btn) { line-height: 3; }
+#root .clay-r3-story .ui-icon-btn { border-radius: var(--radius-pill); }
+#root .clay-r3-story img.art-slot { border-radius: var(--radius-card); }
