@@ -300,3 +300,31 @@
    Geometry unchanged, so element centres/sizes and the about
    score are unchanged. */
 #root .clay-about .about-links{z-index:4!important}
+/* #69 r11 style pass (about .85 -> target sizes, centres kept):
+   rainbow 200x100 vs target 233x122, tool buttons 110 vs 117,
+   back 115 vs 126, listener centre 30px left of target, and the
+   combined kids art shows a sliced duplicate girl behind the
+   listener. Mobile: tools 80 vs 84, girl 140x180 vs 150x232,
+   boy 15px high, listener 15px left, same duplicate slice.
+   Enlarge toward target boxes keeping centres; clip the duplicate
+   slice (box unchanged). Rainbow bottom edge stays y=284 so copy
+   clearance/occlusion unchanged. */
+@media (min-width:641px){
+ #root .clay-about .r1-about-emblem{left:395px!important;top:142px!important;width:224px!important;height:112px!important}
+ #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:224px!important;height:112px!important;max-height:112px!important}
+ #root .clay-about .r1-about-tools{left:758px!important;width:244px!important}
+ #root .clay-about .r1-about-tools .round-btn{width:116px!important;height:116px!important}
+ #root .clay-about .topbar>.round-btn{width:122px!important;height:122px!important;transform:translate(1px,-9px)!important}
+ #root .clay-about .r1-about-listener{left:238px!important}
+ #root .clay-about .r1-about-kids{clip-path:inset(0 28% 0 0)!important}
+}
+@media (max-width:640px){
+ #root .clay-about .r1-about-tools{top:20px!important;width:176px!important}
+ #root .clay-about .r1-about-tools .round-btn{width:84px!important;height:84px!important}
+ #root .clay-about .r1-about-mobile-cast img:first-child{clip-path:inset(0 22% 0 0)!important;transform:translate(-29px,-20px)!important}
+ #root .clay-about .r1-about-mobile-cast img:last-child{width:150px!important;height:216px!important;max-height:none!important;object-fit:cover!important;object-position:top center!important;transform:translate(42px,-83px)!important}
+ #root .clay-about .r1-about-listener{left:123px!important}
+}
+@media (max-width:375px){
+ #root .clay-about .r1-about-mobile-cast img:last-child{transform:translate(24px,-83px)!important}
+}
