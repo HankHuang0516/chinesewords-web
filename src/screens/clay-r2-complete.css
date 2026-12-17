@@ -211,3 +211,8 @@
 @media (max-width:640px){
  #root .clay-r2-complete .topbar > img.r2-complete-title{top:max(12%,83px);width:51%}
 }
+/* 看板 #152：完成頁返回鈕在陪伴角色舞台之上，360/390 真點得到 */
+#root .clay-r2-complete .topbar { z-index: 7; }
+@media (max-width: 640px) {
+  #root .clay-r2-complete .complete-companions { margin-top: 104px; }
+}

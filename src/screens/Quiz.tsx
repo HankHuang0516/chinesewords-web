@@ -236,10 +236,13 @@ export function Quiz({
             {phase === 'correct' ? (
               <div className="quiz-answer-celebration"><MascotReaction reaction="cheer" /><p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p></div>
             ) : (
-              <p className={`build-prompt${wrongArtwork ? ' quiz-answer-feedback' : ''}`} role="status"
-                data-testid={wrongArtwork ? 'quiz-answer-feedback' : undefined}>
-                {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
-              </p>
+              <div className="quiz-answer-celebration quiz-wrong-feedback">
+                {wrongArtwork && <MascotReaction reaction="comfort" />}
+                <p className={`build-prompt${wrongArtwork ? ' quiz-answer-feedback' : ''}`} role="status"
+                  data-testid={wrongArtwork ? 'quiz-answer-feedback' : undefined}>
+                  {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
+                </p>
+              </div>
             )}
             <div className="quiz-actions">
               <div className="r2-quiz-mascot"><Art id="ui/stage-skins/map-mascot" decorative /></div>
