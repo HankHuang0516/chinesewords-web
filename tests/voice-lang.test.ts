@@ -1,0 +1,1 @@
+import {describe,it,expect} from 'vitest';import {readFileSync} from 'fs';describe('voice lang',()=>{it('no HK',()=>{const t=readFileSync('src/speech/say.ts','utf8');expect(t).toContain('Cantonese');expect(t).toContain('if (!v)');});});
