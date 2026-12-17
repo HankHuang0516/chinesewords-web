@@ -4,7 +4,7 @@ import base from './playwright.config';
 const baseURL = 'http://localhost:4173/AiHankApps/bpmf/';
 export default defineConfig({
   ...base,
-  testMatch: ['bpmf-writing-space.spec.ts', 'bpmf-levels.spec.ts', 'support-lock.spec.ts', 'bpmf-load-timing.spec.ts', 'bpmf-writer-back.spec.ts'],
+  testMatch: ['backup-journey.spec.ts', 'bpmf-writing-space.spec.ts', 'bpmf-levels.spec.ts', 'support-lock.spec.ts', 'bpmf-load-timing.spec.ts', 'bpmf-writer-back.spec.ts'],
   use: { ...base.use, baseURL },
   webServer: base.webServer && !Array.isArray(base.webServer)
     ? { ...base.webServer, url: baseURL }
