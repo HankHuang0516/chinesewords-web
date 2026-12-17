@@ -38,6 +38,7 @@ import { useHashNavigation } from './navigation/useHashNavigation';
 import { OrientationNotice } from './components/OrientationNotice';
 import { RestReminder } from './components/RestReminder';
 import { QaBadge } from './components/QaBadge';
+import { QaJumpMenu } from './components/QaJumpMenu';
 import { ClayPanel } from './components/ClayPanel';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 import { useQuizPhoneBackground } from './art/preload-quiz-phone';
@@ -386,6 +387,16 @@ export default function App() {
       <RestReminder />
       <OrientationNotice />
       <QaBadge />
+      {/* 看板 #145：QA 跳關選單，僅 ?qa=1 顯示；福利社鎖不繞過（routeLocked 照常）。 */}
+      <QaJumpMenu
+        index={index}
+        progress={progress}
+        currentLesson={lessonId ? lessons[lessonId] ?? null : null}
+        onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
+        onOpenChar={(id, char) => go({ name: 'char', lessonId: id, char, step: 'stroke' })}
+        onOpenQuiz={(id, quizIndex) => go({ name: 'quiz', lessonId: id, quizIndex })}
+        onOpenStory={(id) => go({ name: 'story', lessonId: id })}
+      />
     </SettingsContext.Provider>
   );
 }
