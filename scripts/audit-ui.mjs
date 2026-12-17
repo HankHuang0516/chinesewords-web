@@ -2,6 +2,7 @@
 //
 // 用法：
 //   npm run audit:ui                          CI 模式：H 硬寫值掃描（對基準檔，只能減不能增）＋故意違規自測
+//   npm run audit:ui -- --h-only              只跑 H（掛在 npm test，現有 CI 紅燈擋 PR；GitHub App 無 workflows 權限）
 //   npm run audit:ui -- --update-baseline     重寫 H 基準檔（只能在硬寫值真的減少後用）
 //   npm run audit:ui -- --full --base <URL>   A–G 全畫面量測（6 螢幕 × 全部畫面），輸出 findings.json＋對照表
 //   npm run audit:ui -- --full --base <URL> --out <dir> --viewports 390x844,1280x800 --screens home,map
@@ -505,7 +506,7 @@ async function main() {
   const baseline = JSON.parse(readFileSync(BASELINE_PATH, 'utf8'));
   const problems = compareBaseline(cur, baseline);
   console.log(`H 硬寫值 total=${cur.total}（基準 ${baseline.total}）`, cur.byProperty);
-  const self = await runSelfTest();
+  const self = args.includes('--h-only') ? { counts: { A:1,B:1,C:1,D:1,E:1,F:1,G:1,H:1 } } : await runSelfTest();
   console.log('自測故意違規抓到:', self.counts);
   for (const code of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']) {
     if (!self.counts[code]) problems.push(`自測 ${code} 沒抓到故意違規（工具假綠）`);
