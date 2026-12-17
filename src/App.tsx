@@ -15,6 +15,7 @@ import {
   saveProgress,
   type Progress,
 } from './progress/progress';
+import { trackForegroundTime } from './progress/foreground-time';
 import {
   SettingsContext,
   loadSettings,
@@ -160,15 +161,13 @@ export default function App() {
     });
   }, []);
 
-  // 總學習時間：分頁在前景才計時，每 10 秒存一次
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        updateProgress((p) => addSeconds(p, 10));
-      }
-    }, 10_000);
-    return () => clearInterval(t);
-  }, [updateProgress]);
+  // 總學習時間：只累計前景實際經過的時間（看板 #124）。
+  // 不能在 10 秒 tick 只看當下 visible 就 +10，否則背景 9.5 秒、
+  // 回前景 0.75 秒也會多記 10 秒；visibilitychange 時先結算。
+  useEffect(
+    () => trackForegroundTime((seconds) => updateProgress((p) => addSeconds(p, seconds))),
+    [updateProgress],
+  );
 
   const updateSettings = useCallback((s: SettingsType) => {
     if (!s.voice) stopSaying();
