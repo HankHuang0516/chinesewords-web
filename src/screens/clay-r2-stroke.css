@@ -491,3 +491,32 @@
 #root .flow-stroke .stroke-meta,#root .flow-stroke .stroke-count{pointer-events:none}
 #root .flow-stroke .r2-stroke-action{position:relative;z-index:5}
 }
+
+/* 看板 #156 退回修（C/D）：頁首鈕距邊 16；next-btn 三畫面同尺寸。 */
+#root .flow-stroke.flow-screen.clay-stroke > .topbar .round-btn[data-ui="icon-btn"] {
+  position: fixed; top: var(--space-16); left: var(--space-16); z-index: 60;
+  width: var(--size-icon-btn); height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); margin: 0;
+}
+#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title { grid-column: 1 / -1; justify-self: center; width: min(calc(100% - 104px), 560px); }
+#root .flow-stroke .flow-footer .next-btn[data-ui="next-btn"] {
+  --r1-next-size: calc(var(--size-btn-h) * 1.25);
+  width: calc(var(--size-btn-h) * 1.25); height: calc(var(--size-btn-h) * 1.25);
+  min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);
+  flex: none; margin: 0;
+}
+@media (max-width: 760px) {
+  /* 快檢退回：標題置於返回鈕與右上控制鈕之間，文字不被「點我聽」蓋住。 */
+  #root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+    margin-top: var(--size-icon-btn);
+    margin-left: var(--size-icon-btn);
+    width: calc(100% - var(--size-icon-btn) * 3 - var(--space-16));
+    justify-self: start;
+    font-size: var(--fs-lg);
+  }
+  #root .flow-stroke .r2-stroke-controls { gap: var(--space-8); }
+  #root .flow-stroke .r2-stroke-controls .r2-stroke-action .art-slot {
+    width: var(--size-icon-btn); height: var(--size-icon-btn);
+    min-width: var(--size-icon-btn); min-height: var(--size-icon-btn);
+  }
+}

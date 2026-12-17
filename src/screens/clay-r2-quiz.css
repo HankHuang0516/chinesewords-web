@@ -280,3 +280,17 @@
 @media (max-width: 480px) {
   #root .clay-r2-quiz > .topbar .map-title { padding-inline: var(--space-8); }
 }
+
+/* 看板 #156 退回修（C/D）：頁首鈕距邊 16；next-btn 三畫面同尺寸。 */
+#root .clay-r2-quiz > .topbar { padding-inline-start: calc(var(--size-icon-btn) + var(--space-4)); }
+#root .clay-r2-quiz > .topbar .round-btn[data-ui="icon-btn"] {
+  position: fixed; top: var(--space-16); left: var(--space-16); z-index: 60;
+  width: var(--size-icon-btn); height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); margin: 0;
+}
+#root .clay-r2-quiz .next-btn[data-ui="next-btn"] {
+  --r1-next-size: calc(var(--size-btn-h) * 1.25);
+  width: calc(var(--size-btn-h) * 1.25); height: calc(var(--size-btn-h) * 1.25);
+  min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);
+  flex: none; margin: 0;
+}

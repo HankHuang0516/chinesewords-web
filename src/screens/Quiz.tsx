@@ -251,7 +251,7 @@ export function Quiz({
             <div className="quiz-actions">
               <div className="r2-quiz-mascot"><Art id="ui/stage-skins/map-mascot" decorative /></div>
               <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
-              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
+              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" data-ui="next-btn" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
                 <Art id="ui/stage-skins/practice-next" decorative />
                 <span className="r1-next-label">{itemIdx + 1 < quiz.items.length ? '下一題' : '看星星'}</span>
               </button>
@@ -274,13 +274,13 @@ export function Quiz({
           <div className="quiz-result-controls">
           <button
             type="button"
-            className="big-btn big-btn-primary next-btn"
+            className="big-btn big-btn-primary next-btn" data-ui="next-btn"
             data-testid="btn-back-map"
             onClick={onBack}
           >
             <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
           </button>
-            <button className="big-btn big-btn-primary next-btn" type="button" onClick={retry}>
+            <button className="big-btn big-btn-primary next-btn" data-ui="next-btn" type="button" onClick={retry}>
               <Art id="ui/stage-skins/quiz-result-replay-r2" decorative /><span>再玩一次</span>
             </button>
           </div>

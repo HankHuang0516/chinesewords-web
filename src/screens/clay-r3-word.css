@@ -247,3 +247,20 @@
 #root .flow-word .ruby-zhuyin { font-size: var(--fs-xs) !important; }
 #root .flow-word .tray { border-radius: var(--radius-card); }
 #root .flow-word .art-placeholder-id { font-size: var(--fs-xs); }
+
+/* 看板 #156 退回修（C/D）：頁首鈕照規格第 3 節距邊 16、同尺寸 token；
+   下一步箭頭鈕是獨立元件 next-btn（非文字 primary-btn），三畫面同尺寸。 */
+#root .flow-word.clay-word > .topbar { padding-inline: calc(var(--size-icon-btn) + var(--space-24)); }
+#root .flow-word.clay-word > .topbar .round-btn[data-ui="icon-btn"] {
+  position: fixed; top: var(--space-16); left: var(--space-16); z-index: 60;
+  width: var(--size-icon-btn); height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); margin: 0;
+}
+#root .flow-word.clay-word > .topbar .r3-word-replay[data-ui="icon-btn"] { left: auto; right: var(--space-16); }
+#root .flow-word.clay-word > .topbar .r4-word-heading { margin-inline: auto; }
+#root .flow-word .next-btn[data-ui="next-btn"] {
+  --r1-next-size: calc(var(--size-btn-h) * 1.25);
+  width: calc(var(--size-btn-h) * 1.25); height: calc(var(--size-btn-h) * 1.25);
+  min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);
+  flex: none; margin: 0;
+}
