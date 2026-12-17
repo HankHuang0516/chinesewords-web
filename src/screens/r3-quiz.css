@@ -137,3 +137,7 @@
 #root .clay-r2-quiz-finished .quiz-result-controls,
 #root .clay-r2-quiz-finished .quiz-result-controls button { pointer-events: auto; }
 #root .clay-r2-quiz-finished .round-btn { z-index: 5; }
+/* 看板 #152 退回修：單次答錯小芽 encourage 動畫與回饋文字並排，
+   高度不超過原回饋 pill，避免推擠下方按鈕。 */
+#root .clay-r2-quiz .quiz-answer-encouragement{display:flex;align-items:center;justify-content:center;gap:var(--space-8)}
+#root .clay-r2-quiz .quiz-answer-encouragement .mascot-reaction{width:48px;height:48px;flex:none}
