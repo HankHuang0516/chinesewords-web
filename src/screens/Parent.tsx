@@ -3,6 +3,7 @@ import { deserializeProgress, serializeProgress } from '../progress/backup';
 import { useEffect, useRef, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
+import { PICTURE_QUIZ_FIRST_INDEX, pictureQuizQuestions, repWord } from '../data/picture-quiz';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
@@ -132,9 +133,13 @@ export function Parent({
       {lessons.map((lesson) => {
         const learned = learnedCount(progress, lesson.id);
         const mistakes = progress.quizMistakes.filter((m) => m.lessonId === lesson.id);
+        const pictureScores = lesson.groups.map((_, groupIndex) =>
+          quizStarsOf(progress, lesson.id, PICTURE_QUIZ_FIRST_INDEX + groupIndex));
+
         const hasProgress =
           learned > 0 ||
           mistakes.length > 0 ||
+          pictureScores.some(stars => stars > 0) ||
           !!progress.storyRead[lesson.id] ||
           lesson.quizzes.some((_, qi) => quizStarsOf(progress, lesson.id, qi) > 0) ||
           Object.values(progress.chars[lesson.id] ?? {}).some((cp) => cp.writeCount > 0);
@@ -165,6 +170,11 @@ export function Parent({
                     </span>
                   );
                 })}
+                {pictureScores.map((stars, groupIndex) => stars > 0 && (
+                  <span className="parent-quiz-stars" key={`picture-${groupIndex}`}>
+                    圖卡複習 {groupIndex + 1}：{stars} 顆星
+                  </span>
+                ))}
                 {progress.storyRead[lesson.id] && <span className="parent-quiz-stars">故事書：讀完了 <Art id="ui/book" alt="故事書" decorative /></span>}
               </span>
             </h2>
@@ -198,6 +208,24 @@ export function Parent({
                 <h3>測驗錯過的題目</h3>
                 <ul>
                   {mistakes.map((m, i) => {
+                    if (m.quizIndex >= PICTURE_QUIZ_FIRST_INDEX) {
+                      const groupIndex = m.quizIndex - PICTURE_QUIZ_FIRST_INDEX;
+                      const item = pictureQuizQuestions(lesson, groupIndex)[m.itemIndex];
+                      if (!item) return null;
+                      const toSymbol = item.kind === 'pic-to-sym';
+                      const word = repWord(item.target.say);
+                      const chosen = lesson.chars.find(char => char.char === m.chose);
+                      const choice = toSymbol || !chosen ? m.chose : repWord(chosen.say);
+                      const answer = toSymbol ? item.target.char : word;
+                      const prompt = toSymbol ? `「${word}」找符號` : `「${item.target.char}」找圖片`;
+                      return (
+                        <li key={i} data-testid="parent-mistake">
+                          <span data-testid="parent-picture-mistake">
+                            圖卡複習 {groupIndex + 1}（{toSymbol ? '看圖找符號' : '聽音選圖'}）：{prompt}，他選了「{choice}」，答案是「{answer}」
+                          </span>
+                        </li>
+                      );
+                    }
                     const item = lesson.quizzes[m.quizIndex]?.items[m.itemIndex];
                     if (!item) return null;
                     const shown =

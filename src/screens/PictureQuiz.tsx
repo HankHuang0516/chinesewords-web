@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../data/types';
+import { pictureQuizQuestions, repWord } from '../data/picture-quiz';
 import { Art, lessonArtId } from '../art/Art';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
@@ -7,9 +8,6 @@ import { seededShuffle } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { celebrate } from '../fx/celebrate';
 import './picture-quiz.css';
-
-/** 代表詞：say 是「[[audio/...]]爸爸」，去掉音檔標記就是詞。 */
-export const repWord = (sayText: string): string => sayText.replace(/\[\[[^\]]*\]\]/g, '');
 
 /**
  * 圖卡複習（看板 #53）：看圖找符號、符號找圖交替出題。
@@ -21,19 +19,8 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   onBack: () => void;
   onFinish: (result: { stars: number; mistakes: { itemIndex: number; chose: string }[] }) => void;
 }) {
-  const group = lesson.groups[groupIndex] ?? [];
-  const chars = group
-    .map((c) => lesson.chars.find((x) => x.char === c))
-    .filter((x): x is NonNullable<typeof x> => Boolean(x));
-  // 每個符號兩題：先看圖找符號，再符號找圖
-  const questions = useMemo(
-    () => chars.flatMap((c) => [
-      { kind: 'pic-to-sym' as const, target: c },
-      { kind: 'sym-to-pic' as const, target: c },
-    ]),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lesson.id, groupIndex],
-  );
+  const questions = useMemo(() => pictureQuizQuestions(lesson, groupIndex), [lesson, groupIndex]);
+  const chars = useMemo(() => questions.filter(q => q.kind === 'pic-to-sym').map(q => q.target), [questions]);
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   const hintLine = useCompanionLine('hint');
