@@ -478,3 +478,10 @@
 
 /* 看板 #170 快檢：手機標題框避開右側絕對定位的點我聽控制列，不蓋字 */
 @media (max-width:760px){#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title{width:calc(100% - 104px);justify-self:start}}
+
+/* 看板 #170 快檢第二輪：stroke-count 被下一步鈕蓋，手機計數上移避開 footer */
+@media (max-width:760px){
+#root .flow-stroke .stroke-count{transform:translateY(-84px);margin-right:170px}
+#root .flow-stroke .stroke-meta{transform:translateY(-84px)}
+#root .flow-stroke.flow-screen.clay-stroke .stroke-side{padding-bottom:110px}
+}
