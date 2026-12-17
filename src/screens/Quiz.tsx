@@ -100,7 +100,7 @@ export function Quiz({
     return (
       <main className="screen center-screen">
         <p className="big-message">找不到這個測驗</p>
-        <button type="button" className="big-btn" onClick={onBack}>
+        <button type="button" className="big-btn" data-ui="secondary-btn" onClick={onBack}>
           回地圖
         </button>
       </main>
@@ -179,7 +179,7 @@ export function Quiz({
     <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz clay-r2-quiz' : ''}${phase === 'finished' ? ' clay-r2-quiz-finished' : ''}`} onPointerDown={() => setDemo(null)}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         {phase !== "finished" && <>
@@ -193,8 +193,8 @@ export function Quiz({
           <div className="quiz-comfort-mascot"><MascotReaction reaction="comfort" /></div>
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
-            <button ref={retryRef} type="button" className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</button>
-            <button type="button" className="big-btn" onClick={onBack}>回地圖</button>
+            <button ref={retryRef} type="button" className="big-btn big-btn-primary" data-ui="primary-btn" onClick={retry}>再挑戰一次</button>
+            <button type="button" className="big-btn" data-ui="secondary-btn" onClick={onBack}>回地圖</button>
           </div>
         </ClayPanel>
       ) : phase !== 'finished' ? (
@@ -243,7 +243,7 @@ export function Quiz({
             )}
             <div className="quiz-actions">
               <div className="r2-quiz-mascot"><Art id="ui/stage-skins/map-mascot" decorative /></div>
-              <button type="button" className="chip-btn" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
+              <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
               <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
                 <Art id="ui/stage-skins/practice-next" decorative />
                 <span className="r1-next-label">{itemIdx + 1 < quiz.items.length ? '下一題' : '看星星'}</span>

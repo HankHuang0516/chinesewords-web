@@ -1,53 +1,66 @@
+/* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
+:root {
+  --word-layout-1: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  --word-layout-2: 0 clamp(4px,1.1vw,12px);
+  --word-layout-3: clamp(2px,1vw,8px);
+  --word-layout-4: 0 clamp(6px,3vw,14px);
+  --word-layout-5: min(5dvh,36px);
+  --word-layout-6: min(3dvh,24px);
+  --word-layout-7: min(1.1vw,11px);
+  --word-layout-8: min(2dvh, 16px);
+  --word-layout-9: clamp(8px, 3vw, 14px);
+  --word-layout-10: 4px 0;
+}
 /* The word stage retains the approved clay assets, but reserves its own control row. */
 #root .r3-word-sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 #root .flow-word.clay-word {
-  max-width:none; min-height:100dvh; gap:4px;
-  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  max-width:none; min-height:100dvh; gap: var(--space-4);
+  padding: var(--word-layout-1);
 }
 #root .flow-word.clay-word > .topbar {
-  flex:0 0 auto; width:100%; min-height:56px; justify-content:space-between; flex-wrap:nowrap; padding:0 clamp(4px,1.1vw,12px);
+  flex:0 0 auto; width:100%; min-height:56px; justify-content:space-between; flex-wrap:nowrap; padding: var(--word-layout-2);
 }
 #root .flow-word.clay-word > .topbar .round-btn {
   width:clamp(56px,18vw,105px); height:clamp(56px,18vw,105px); box-shadow:none; background:none; padding:0;
 }
 #root .flow-word.clay-word > .topbar .round-btn .art-slot { width:100%; height:100%; object-fit:contain; }
 #root .flow-word.clay-word .r3-word-stage {
-  display:grid; width:min(100%,1120px); max-width:100%; padding:0 0 5px; margin:0 auto; gap:3px; flex:1 0 auto;
+  display:grid; width:min(100%,1120px); max-width:100%; padding: 0 0 var(--space-4); margin:0 auto; gap: var(--space-4); flex:1 0 auto;
   justify-items:center; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto auto auto; align-content:stretch;
 }
 #root .flow-word.clay-word .r3-word-stage .tile-board { display:contents; }
 #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art {
   grid-area:1 / 1; width:auto; min-width:0; height:clamp(94px,24dvh,205px); max-width:min(84%,300px);
-  object-fit:contain; align-self:end; margin:0 0 3px;
+  object-fit:contain; align-self:end; margin: 0 0 var(--space-4);
 }
 #root .flow-word.clay-word .r3-word-stage > .practice-counting-art { width:min(84%,260px); display:grid; place-content:center; }
 #root .flow-word.clay-word .r3-word-stage .slots {
-  grid-area:2 / 1; display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(2px,1vw,8px); width:100%; max-width:100%; margin:0; padding:0;
+  grid-area:2 / 1; display:flex; flex-wrap:wrap; justify-content:center; gap: var(--word-layout-3); width:100%; max-width:100%; margin:0; padding:0;
 }
 #root .flow-word.clay-word .r3-word-stage .slot {
   flex:0 0 auto; width:clamp(72px,37vw,155px)!important; height:clamp(72px,min(35vw,17dvh),152px)!important;
-  min-width:72px; min-height:72px; padding:6px;
+  min-width:72px; min-height:72px; padding: var(--space-4);
 }
 #root .flow-word.clay-word .r3-word-stage[data-word-length='3'] .slot { width:clamp(72px,28vw,114px)!important; }
 #root .flow-word.clay-word .r3-word-stage[data-long='true'] .slot { width:clamp(72px,21vw,88px)!important; height:78px!important; }
 #root .flow-word.clay-word .r3-word-stage .tray {
   grid-area:4 / 1; display:flex; flex-wrap:wrap; justify-content:center; width:min(96%,540px); max-width:100%;
-  gap:4px; padding:8px 10px; min-height:90px; background-size:100% 100%; margin:0;
+  gap: var(--space-4); padding: var(--space-8) var(--space-8); min-height:90px; background-size:100% 100%; margin:0;
 }
 #root .flow-word.clay-word .r3-word-stage .tile {
-  flex:0 0 auto; width:clamp(72px,20vw,91px); height:clamp(72px,20vw,91px); min-height:72px; min-width:72px; padding:6px;
+  flex:0 0 auto; width:clamp(72px,20vw,91px); height:clamp(72px,20vw,91px); min-height:72px; min-width:72px; padding: var(--space-4);
 }
 #root .flow-word.clay-word .r3-word-stage[data-long='true'] .tray .tile { width:72px; height:72px; }
 #root .flow-word.clay-word .r3-word-actions {
   grid-area:3 / 1; display:flex; align-items:center; justify-content:space-between; width:min(88%,410px); min-height:0;
-  max-width:100%; padding:0 clamp(6px,3vw,14px);
+  max-width:100%; padding: var(--word-layout-4);
 }
 #root .flow-word.clay-word .r3-word-mascot {
   width:clamp(65px,29vw,135px); height:min(15dvh,136px); object-fit:contain; pointer-events:none;
 }
 #root .flow-word.clay-word .r3-word-next { --r1-next-size:clamp(60px,24vw,103px); margin:0; }
 #root .flow-word.clay-word .r3-word-next:disabled { opacity:.9; filter:saturate(.82) brightness(.86); }
-#root .flow-word.clay-word .r3-word-next > .r1-next-label { font-size:16px; padding:6px 7px; margin:0; line-height:1; bottom:0; }
+#root .flow-word.clay-word .r3-word-next > .r1-next-label { font-size: var(--fs-xs); padding: var(--space-4) var(--space-8); margin:0; line-height:1; bottom:0; }
 #root .hand-left .flow-word.clay-word .r3-word-actions { flex-direction:row-reverse; }
 @media (max-width:760px) {
   #root .flow-word.clay-word .r3-word-stage[data-long='true'] > .practice-lesson-art { height:clamp(85px,20dvh,145px); }
@@ -61,12 +74,12 @@
 @media (min-width:761px) {
   #root .flow-word.clay-word .r3-word-stage {
     grid-template-columns:13% minmax(0,27%) minmax(0,44%) minmax(0,16%);
-    grid-template-rows:minmax(0,1fr) minmax(0,28dvh); gap:5px 0; align-items:center; padding-bottom:min(5dvh,36px);
+    grid-template-rows:minmax(0,1fr) minmax(0,28dvh); gap: var(--word-layout-10); align-items:center; padding-bottom: var(--word-layout-5);
   }
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art {
     grid-area:1 / 2; width:min(100%,285px); max-width:100%; height:min(43dvh,327px); margin-bottom:0; align-self:end;
   }
-  #root .flow-word.clay-word .r3-word-stage .slots { grid-area:1 / 3; align-self:end; margin-bottom:min(3dvh,24px); }
+  #root .flow-word.clay-word .r3-word-stage .slots { grid-area:1 / 3; align-self:end; margin-bottom: var(--word-layout-6); }
   #root .flow-word.clay-word .r3-word-stage .slot {
     width:clamp(100px,20vw,212px)!important; height:clamp(100px,min(20vw,28dvh),212px)!important;
   }
@@ -84,7 +97,7 @@
   }
   #root .flow-word.clay-word .r3-word-next { grid-area:2 / 4; align-self:center; --r1-next-size:clamp(75px,11.6vw,124px); }
   #root .flow-word.clay-word .r3-word-stage .tray {
-    grid-area:2 / 2 / 3 / 4; width:min(93%,680px); justify-self:end; padding:12px; gap:min(1.1vw,11px);
+    grid-area:2 / 2 / 3 / 4; width:min(93%,680px); justify-self:end; padding: var(--space-12); gap: var(--word-layout-7);
   }
   #root .flow-word.clay-word .r3-word-stage .tray .tile {
     width:clamp(80px,13.5vw,146px); height:clamp(80px,min(13.5vw,20dvh),146px);
@@ -104,11 +117,11 @@
     grid-template-columns: 15% minmax(0,25%) minmax(0,43%) minmax(0,17%);
   }
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art { width: min(100%, 251px); height: min(40dvh, 306px); }
-  #root .flow-word.clay-word .r3-word-stage .slots { margin-bottom: min(2dvh, 16px); }
+  #root .flow-word.clay-word .r3-word-stage .slots { margin-bottom: var(--word-layout-8); }
 }
 @media (max-width: 640px) and (min-height: 780px) {
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art { height: clamp(160px, 25dvh, 226px); }
-  #root .flow-word.clay-word .r3-word-stage:not([data-long='true']) .slots { gap: clamp(8px, 3vw, 14px); }
+  #root .flow-word.clay-word .r3-word-stage:not([data-long='true']) .slots { gap: var(--word-layout-9); }
   #root .flow-word.clay-word .r3-word-stage[data-word-length='2'] .slot {
     width: clamp(72px, 36vw, 145px) !important;
     height: clamp(72px, 15.6dvh, 145px) !important;
@@ -119,15 +132,15 @@
 #root .r4-word-heading {
   min-width: 0;
   margin: 0;
-  padding: 6px 8px;
-  border-radius: 18px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-card);
   text-align: center;
-  color: #492c16;
-  background: #fff5dd;
-  font-size: clamp(18px, 5vw, 25px);
+  color: var(--primary-ink);
+  background: var(--panel);
+  font-size: var(--fs-lg);
   line-height: 1.2;
 }
-#root .r4-word-hint { display: block; font-size: 16px; margin-top: 2px; }
+#root .r4-word-hint { display: block; font-size: var(--fs-xs); margin-top: var(--space-4); }
 @media (max-width: 640px) and (min-height: 780px) {
   #root .flow-word.clay-word .r3-word-stage[data-word-length='2'] > .practice-lesson-art,
   #root .flow-word.clay-word .r3-word-stage[data-word-length='2'] .slots { transform: translateY(-8px); }
@@ -140,9 +153,9 @@
     height: 42.5dvh;
     max-width: 25.8vw;
     object-fit: cover;
-    background: #cdeffd;
+    background: var(--bg);
     border: 6px solid #fff8ea;
-    border-radius: 22px;
+    border-radius: var(--radius-card);
     box-sizing: border-box;
   }
   #root .flow-word.clay-word .r3-word-stage .tray {
@@ -165,9 +178,9 @@
     height: 23.5dvh;
     max-width: 52.3vw;
     object-fit: cover;
-    background: #cdeffd;
+    background: var(--bg);
     border: 5px solid #fff8ea;
-    border-radius: 18px;
+    border-radius: var(--radius-card);
     box-sizing: border-box;
   }
   #root .flow-word.clay-word .r3-word-stage .tray {
@@ -188,14 +201,14 @@
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art {
     object-fit: contain;
     object-position: 50% 8%;
-    background: linear-gradient(#cdeffd 0 46%, #a5e08d 46% 100%);
+    background-image: linear-gradient(#cdeffd 0 46%, #a5e08d 46% 100%);
   }
 }
 @media (max-width: 760px) {
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art {
     object-fit: contain;
     object-position: 50% 22%;
-    background: linear-gradient(#cdeffd 0 62%, #a5e08d 62% 100%);
+    background-image: linear-gradient(#cdeffd 0 62%, #a5e08d 62% 100%);
   }
 }
 
@@ -207,7 +220,7 @@
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art:not(.practice-counting-art) {
     height: 21dvh;
     object-position: 50% 50%;
-    background: #cdeffd;
+    background: var(--bg);
     transform: translateY(-21.5dvh);
   }
 }
@@ -218,7 +231,7 @@
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art:not(.practice-counting-art) {
     height: 15dvh;
     object-position: 50% 50%;
-    background: #cdeffd;
+    background: var(--bg);
   }
 }
 @media (max-width: 760px) {
@@ -226,3 +239,11 @@
     transform: translateY(-10dvh);
   }
 }
+
+/* 看板 #156 tokens：字卡畫面共用元件尺寸/字級/圓角只用 tokens */
+#root .flow-word .round-btn { width: var(--size-icon-btn); height: var(--size-icon-btn); min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); border-radius: var(--radius-pill); font-size: var(--fs-md); box-shadow: var(--shadow-2); padding: var(--space-4); margin: 0; }
+#root .flow-word .r1-next-label { font-size: var(--fs-xs); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+#root .flow-word .ruby { font-size: var(--fs-char-48) !important; }
+#root .flow-word .ruby-zhuyin { font-size: var(--fs-xs) !important; }
+#root .flow-word .tray { border-radius: var(--radius-card); }
+#root .flow-word .art-placeholder-id { font-size: var(--fs-xs); }

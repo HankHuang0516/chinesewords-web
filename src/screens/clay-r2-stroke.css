@@ -1,8 +1,20 @@
+/* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
+:root {
+  --stroke-layout-1: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  --stroke-layout-2: 5.75%;
+  --stroke-layout-3: 5.5%;
+  --stroke-layout-4: 3.4dvh;
+  --stroke-layout-5: 1.2dvh;
+  --stroke-layout-6: 4vw;
+  --stroke-layout-7: 2vw;
+  --stroke-layout-8: -5.5dvh;
+  --stroke-layout-9: 88px;
+}
 /* Keep the two approved clay frames separate from the interactive SVG surfaces. */
 .flow-stroke.flow-screen.clay-stroke {
   position: relative;
   min-height: 100dvh;
-  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  padding: var(--stroke-layout-1);
   gap: 0;
 }
 .flow-stroke.flow-screen.clay-stroke > .topbar {
@@ -11,11 +23,11 @@
   min-height: 0;
   align-items: center;
   position: static;
-  padding: 0 6px;
+  padding: 0 var(--space-4);
 }
 .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
   min-height: clamp(60px, 12dvh, 110px);
-  font-size: clamp(18px, 2.6vw, 30px);
+  font-size: var(--fs-xl);
   line-height: 1.2;
   text-align: center;
   width: 100%;
@@ -33,7 +45,7 @@
   justify-items: center;
   align-items: start;
   align-content: center;
-  gap: 4px 8px;
+  gap: var(--space-4) var(--space-8);
   width: min(60%, 620px);
   padding: 0;
   box-sizing: border-box;
@@ -46,7 +58,7 @@
   min-width: 0;
   display: grid;
   justify-items: center;
-  gap: 3px;
+  gap: var(--space-4);
 }
 .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke .writer-box {
   width: min(100%, 43dvh) !important;
@@ -66,7 +78,7 @@
 .clay-stroke .r2-dual-stroke .stroke-mistake-hint svg {
   width: 88.5%;
   height: 88.5%;
-  margin: 5.75%;
+  margin: var(--stroke-layout-2);
 }
 .clay-stroke .r2-stroke-action {
   display: grid;
@@ -86,11 +98,11 @@
   object-fit: contain;
 }
 .clay-stroke .r2-stroke-action > span:not(.art-slot) {
-  padding: 6px 8px;
-  border-radius: 12px;
-  color: #442510;
-  background: #fff4d9;
-  font-size: 16px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-tag);
+  color: var(--primary-ink);
+  background: var(--panel);
+  font-size: var(--fs-xs);
   font-weight: 800;
   line-height: 1.15;
 }
@@ -105,17 +117,17 @@
   align-items: center;
   justify-content: center;
   min-height: 0;
-  padding: 6px 8px;
+  padding: var(--space-4) var(--space-8);
   margin: 0 auto;
   width: fit-content;
-  gap: 5px;
-  font-size: 16px;
+  gap: var(--space-4);
+  font-size: var(--fs-xs);
 }
 .clay-stroke .r2-dual-stroke .stroke-meta {
   justify-content: center;
-  gap: 4px 9px;
-  padding: 6px;
-  font-size: 16px;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-4);
+  font-size: var(--fs-xs);
 }
 .clay-stroke .r2-dual-stroke .other-readings {
   position: relative;
@@ -124,9 +136,9 @@
 }
 .clay-stroke .r2-dual-stroke .other-readings .chip-btn { min-height: 56px; }
 .clay-stroke .r2-dual-stroke .other-reading-line {
-  padding: 6px;
-  background: #fff4d9;
-  border-radius: 12px;
+  padding: var(--space-4);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
   margin: 0;
 }
 .clay-stroke .r2-dual-stroke .r2-stroke-mascot {
@@ -159,7 +171,7 @@
   .flow-stroke.flow-screen.clay-stroke > .topbar {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 68px auto;
-    gap: 6px;
+    gap: var(--space-4);
   }
   .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
     grid-column: 1 / -1;
@@ -178,17 +190,17 @@
     width: min(39vw, 168px);
     bottom: 1.8%;
   }
-  .flow-stroke.flow-screen.clay-stroke .flow-footer { justify-content: flex-end; padding-right: 5.5%; }
+  .flow-stroke.flow-screen.clay-stroke .flow-footer { justify-content: flex-end; padding-right: var(--stroke-layout-3); }
   .flow-stroke.flow-screen.clay-stroke .r2-writing-focus {
     grid-template-columns: 1fr;
-    row-gap: 2px;
+    row-gap: var(--space-4);
   }
   .clay-stroke .r2-writing-focus .r2-stroke-demo {
     grid-area: 2 / 1;
     align-self: end;
     justify-self: start;
     width: auto;
-    margin-left: 8px;
+    margin-left: var(--space-8);
   }
   .clay-stroke .r2-writing-focus .r2-writing-easel {
     display: contents;
@@ -199,7 +211,7 @@
   .clay-stroke .r2-writing-focus .r2-writing-easel .r2-stroke-action {
     grid-area: 2 / 1;
     justify-self: end;
-    margin-right: 8px;
+    margin-right: var(--space-8);
   }
   .clay-stroke .r2-writing-focus .r2-stroke-message {
     grid-area: 2 / 1;
@@ -231,9 +243,9 @@
   height: calc(var(--r1-next-size) * .55);
 }
 #root .flow-stroke.flow-screen .flow-footer .r1-orange-next > .r1-next-label {
-  font-size: 16px;
+  font-size: var(--fs-xs);
   bottom: 0;
-  padding: 6px 7px;
+  padding: var(--space-4) var(--space-8);
 }
 @media (max-width: 760px) {
   #root .flow-stroke.flow-screen .flow-footer .r1-orange-next {
@@ -312,7 +324,7 @@
 }
 .clay-stroke .r2-stroke-controls {
   display: flex;
-  gap: 6px;
+  gap: var(--space-4);
   right: 2.5%;
 }
 @media (max-width: 760px) and (min-height: 691px) {
@@ -331,7 +343,7 @@
    land on the target boxes at 1024x768 and 390x844. */
 @media (min-width: 761px) {
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) {
-    margin-top: 3.4dvh;
+    margin-top: var(--stroke-layout-4);
   }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
     width: min(25vw, 256px);
@@ -361,7 +373,7 @@
   }
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) {
     width: 84%;
-    margin-top: 1.2dvh;
+    margin-top: var(--stroke-layout-5);
   }
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .writer-box {
     width: min(100%, 41vw) !important;
@@ -373,7 +385,7 @@
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-writing-easel .r2-stroke-action {
     width: 23vw;
     justify-self: start;
-    margin-left: 4vw;
+    margin-left: var(--stroke-layout-6);
   }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-action .art-slot {
     width: 100%;
@@ -404,8 +416,8 @@
 }
 
 @media (max-width: 760px) {
-  .clay-stroke .r2-stroke-controls { right: 0; gap: 2vw; }
-  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: -5.5dvh; }
+  .clay-stroke .r2-stroke-controls { right: 0; gap: var(--stroke-layout-7); }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: var(--stroke-layout-8); }
 }
 
 /* Round 2: iPad next button label was cut at the bottom edge. */
@@ -448,9 +460,18 @@
    own space below it instead of overlapping the 另一個讀音 button. */
 @media (max-width: 760px) {
   .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus .other-readings) .stroke-side {
-    margin-bottom: 88px;
+    margin-bottom: var(--stroke-layout-9);
   }
   .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus .other-readings) .flow-footer {
     bottom: 1.5dvh;
   }
 }
+
+/* 看板 #156 tokens：筆順/寫字畫面共用元件尺寸/字級/圓角只用 tokens */
+#root .flow-stroke .round-btn { width: var(--size-icon-btn); height: var(--size-icon-btn); min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); border-radius: var(--radius-pill); font-size: var(--fs-md); box-shadow: var(--shadow-2); padding: var(--space-4); margin: 0; }
+#root .flow-stroke .map-title { font-size: var(--fs-xl); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-8) var(--space-16); }
+#root .flow-stroke .stroke-hint { font-size: var(--fs-md); border-radius: var(--radius-card); background: var(--panel); color: var(--ink); padding: var(--space-8) var(--space-16); }
+#root .flow-stroke .r1-next-label { font-size: var(--fs-xs); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+#root .flow-stroke .chip-btn { height: var(--size-chip-h); min-height: var(--size-chip-h); font-size: var(--fs-sm); line-height: 1.5; border-radius: var(--radius-pill); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); margin: 0; }
+#root .flow-stroke .art-placeholder-id { font-size: var(--fs-xs); }
+#root .flow-stroke .stroke-meta { font-size: var(--fs-xs) !important; border-radius: var(--radius-tag); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }

@@ -244,7 +244,7 @@ function CharStroke({
             <div className="other-readings">
               <button
                 type="button"
-                className="chip-btn"
+                className="chip-btn" data-ui="chip"
                 onClick={() => setShowOther((s) => !s)}
                 aria-expanded={showOther}
               >
@@ -458,14 +458,14 @@ export function CharFlow({
   return (
     <main className={`screen flow-screen flow-${step}${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
           <Art id={clay || clayPractice ? step === 'sentence' ? "ui/stage-skins/sentence-back" : "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className={step === 'word' ? 'r4-word-heading' : 'map-title'}>
           {step === 'word' ? <>拼詞 <span className="r4-word-hint">把字卡拖進空格</span></> : <>「{data.char}」{stepLabel}</>}
         </h1>
         {step === 'word' && prompt && (
-          <button type="button" className="round-btn r3-word-replay" data-testid="btn-prompt-replay" aria-label="點我聽" onClick={() => say(prompt)}>
+          <button type="button" className="round-btn r3-word-replay" data-ui="icon-btn" data-testid="btn-prompt-replay" aria-label="點我聽" onClick={() => say(prompt)}>
             <Art id="ui/stage-skins/stroke-say" decorative />
           </button>
         )}
@@ -478,7 +478,7 @@ export function CharFlow({
 
       {step === 'sentence' && prompt && (
         <div className="flow-prompt-audio">
-          <button type="button" className="chip-btn" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
+          <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
             <Art id={clayPractice ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> 點我聽
           </button>
         </div>
@@ -526,7 +526,7 @@ export function CharFlow({
               <div className="sentence-actions">
                 <button
                   type="button"
-                  className="big-btn big-btn-primary"
+                  className="big-btn big-btn-primary" data-ui="primary-btn"
                   data-testid="btn-scatter"
                   onClick={() => setSentPhase('build')}
                 >

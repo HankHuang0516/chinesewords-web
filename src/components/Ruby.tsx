@@ -39,7 +39,7 @@ export function Ruby({
       style={{ fontSize: size, color }}
       aria-label={z ? `${item.c} ${z}` : item.c}
     >
-      <span className="ruby-char">{item.c}</span>
+      <span className="ruby-char" data-ui="char">{item.c}</span>
       {parts && (
         <span className="ruby-zhuyin" style={{ fontSize: Math.max(11, size * 0.26) }} aria-hidden>
           {parts.light && <span className="ruby-light">˙</span>}

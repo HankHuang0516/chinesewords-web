@@ -1,20 +1,23 @@
+:root {
+  --dict-layout-1: 4px 0 0;
+}
 /* 白紙默寫（#100） */
 .dictation-screen {
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .dictation-screen .map-title,
 .dictation-prompt,
 .dictation-score {
-  background: rgba(255, 253, 247, 0.88);
-  border-radius: 999px;
-  padding: 4px 18px;
+  background: var(--panel);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4) var(--space-16);
 }
 
 .dictation-prompt {
-  margin: 2px 0 0;
-  font-size: clamp(19px, 2.6dvh, 25px);
+  margin: var(--dict-layout-1);
+  font-size: var(--fs-lg);
   font-weight: 800;
   text-align: center;
 }
@@ -24,9 +27,9 @@
   flex: none;
   width: min(92vw, 54dvh, 540px);
   height: min(92vw, 54dvh, 540px);
-  background: #fffdf7;
+  background: var(--panel);
   border: 5px solid #f08c00;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   touch-action: none;
   cursor: crosshair;
@@ -35,7 +38,7 @@
 .dictation-cross-h,
 .dictation-cross-v {
   position: absolute;
-  background: repeating-linear-gradient(
+  background-image: repeating-linear-gradient(
     to right,
     rgba(240, 140, 0, 0.22) 0 8px,
     transparent 8px 16px
@@ -52,7 +55,7 @@
   bottom: 0;
   left: 50%;
   width: 2px;
-  background: repeating-linear-gradient(
+  background-image: repeating-linear-gradient(
     to bottom,
     rgba(240, 140, 0, 0.22) 0 8px,
     transparent 8px 16px
@@ -111,21 +114,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-16);
   flex-wrap: wrap;
   min-height: 72px;
 }
 
 .dictation-score {
   margin: 0;
-  font-size: clamp(22px, 3.4dvh, 30px);
+  font-size: var(--fs-xl);
   font-weight: 900;
 }
 .dictation-again {
   display: block;
-  font-size: 0.62em;
+  font-size: var(--fs-xs);
   font-weight: 800;
-  color: #e8590c;
+  color: var(--primary);
   text-align: center;
 }
 
@@ -139,3 +142,10 @@
     opacity: 0.75;
   }
 }
+
+/* 看板 #156 tokens：聽寫畫面共用元件尺寸/字級/圓角只用 tokens */
+#root .dictation-screen .round-btn { width: var(--size-icon-btn); height: var(--size-icon-btn); min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); border-radius: var(--radius-pill); font-size: var(--fs-md); box-shadow: var(--shadow-2); padding: var(--space-4); margin: 0; }
+#root .dictation-screen .map-title { font-size: var(--fs-xl); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-8) var(--space-16); }
+#root .dictation-screen .dictation-actions { display: flex; gap: var(--space-12); }
+#root .dictation-screen .dictation-actions .big-btn { flex: 1 1 0; height: var(--size-btn-h); min-height: var(--size-btn-h); font-size: var(--fs-md); line-height: 1.5; border-radius: var(--radius-pill); background: var(--card); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-12) var(--space-24); margin: 0; }
+#root .dictation-screen .dictation-actions .big-btn-primary { background: var(--primary); color: var(--primary-ink); box-shadow: var(--shadow-2); }
