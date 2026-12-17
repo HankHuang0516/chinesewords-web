@@ -43,6 +43,19 @@
 .clay-map-next .art-slot { display:block; width:100%; height:100%; }
 .clay-lesson-map .map-path { position:absolute; inset:0; max-width:none; padding:0; display:block; pointer-events:none; background:none; }
 .clay-lesson-map .map-route, .clay-lesson-map .map-path::before { display:none; }
+/* 實際路線（看板 #140 / Dot issue #41）：依站點座標畫的黏土路線，桌機/手機各一組。 */
+.clay-lesson-map .dense-map-trail {
+  position:absolute; inset:0; width:100%; height:100%;
+  fill:none; stroke-linecap:round; stroke-linejoin:round; overflow:visible;
+}
+.dense-map-trail-edge { stroke:#aa6334; stroke-width:35px; }
+.dense-map-trail-clay { stroke:#edba75; stroke-width:30px; }
+.dense-map-trail-highlight { stroke:#ffdc9b; stroke-width:2px; stroke-dasharray:2 6; }
+.clay-lesson-map .dense-map-trail-phone { display:none; }
+@media (max-width:640px) {
+  .clay-lesson-map .dense-map-trail-tablet { display:none; }
+  .clay-lesson-map .dense-map-trail-phone { display:inline; }
+}
 .clay-lesson-map .station-wrap {
   position:absolute; top:var(--map-y); left:var(--map-x); transform:translate(-50%,-50%);
   width:clamp(56px,9vw,104px); height:clamp(56px,9vw,104px); margin:0; pointer-events:auto;

@@ -73,6 +73,21 @@ export function distributeTrail(points: readonly Point[], count: number, aspect:
   });
 }
 
+// 路線依實際站點座標畫（桌機 desktopPoints／手機 mobilePoints），
+// 背景已改非道路場景，畫面上只剩這一條實際路線（看板 #140 / Dot issue #41）。
+function trailLine(points: Point[]) {
+  return points.map(([x, y], i) => {
+    if (!i) return `M ${x} ${y}`;
+    const [px, py] = points[i - 1];
+    if (Math.abs(x - px) < 1) {
+      const turn = x < 50 ? x - 6 : x + 6;
+      return `C ${turn} ${py + (y - py) * .24}, ${turn} ${y - (y - py) * .24}, ${x} ${y}`;
+    }
+    const dx = (x - px) / 2;
+    return `C ${px + dx} ${py}, ${x - dx} ${y}, ${x} ${y}`;
+  }).join(' ');
+}
+
 export function LessonMap({
   lesson,
   progress,
@@ -156,15 +171,28 @@ export function LessonMap({
         </button>}
       </>}
       <div className="map-path">
-        <svg
-          className="map-route"
-          viewBox={`-260 0 520 ${pathH}`}
-          width="520"
-          height={pathH}
-          aria-hidden
-        >
-          <path d={pathD} fill="none" stroke="rgba(255,255,255,0.95)" strokeWidth="7" strokeDasharray="2 16" strokeLinecap="round" />
-        </svg>
+        {clay ? (
+          <svg className="dense-map-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {(['tablet', 'phone'] as const).map(variant => {
+              const d = trailLine(variant === 'tablet' ? desktopPoints : mobilePoints);
+              return <g key={variant} className={`dense-map-trail-${variant}`}>
+                <path d={d} className="dense-map-trail-edge" vectorEffect="non-scaling-stroke" />
+                <path d={d} className="dense-map-trail-clay" vectorEffect="non-scaling-stroke" />
+                <path d={d} className="dense-map-trail-highlight" vectorEffect="non-scaling-stroke" />
+              </g>;
+            })}
+          </svg>
+        ) : (
+          <svg
+            className="map-route"
+            viewBox={`-260 0 520 ${pathH}`}
+            width="520"
+            height={pathH}
+            aria-hidden
+          >
+            <path d={pathD} fill="none" stroke="rgba(255,255,255,0.95)" strokeWidth="7" strokeDasharray="2 16" strokeLinecap="round" />
+          </svg>
+        )}
         {stations.map((st, i) => {
           const style = {
             '--off': offsets[i % offsets.length],
