@@ -139,3 +139,7 @@
 #root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .clay-parent .big-btn{min-width:280px !important;flex:none !important}
 #root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+
+/* 看板 #155 快檢：裝飾人物退到課程卡後 */
+#root .clay-parent .r1-parent-dad,#root .clay-parent .r1-parent-mom,#root .clay-parent .r1-parent-sprout{z-index:0 !important}
+#root .clay-parent .parent-lesson,#root .clay-parent .parent-progress-board{position:relative;z-index:2}

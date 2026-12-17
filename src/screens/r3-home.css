@@ -235,3 +235,9 @@
 #root .home .grade-row{margin-top:var(--space-16) !important}
 #root .home .lesson-info{background-color:transparent !important}
 #root .home .topbar-actions{background-color:transparent !important;box-shadow:none !important}
+
+/* 看板 #155 快檢：home-town 回到文件流，不再以 top 偏移蓋住年級列 */
+#root .home.screen .home-town{top:auto !important;left:auto !important;right:auto !important;order:1;z-index:5 !important}
+#root .home.screen .lesson-card{height:auto !important;min-height:192px !important}
+#root .home.screen .lesson-info{position:relative;z-index:2}
+@media (min-width:768px){#root .home.screen .lesson-card{height:288px !important}}
