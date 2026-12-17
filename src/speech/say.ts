@@ -89,7 +89,7 @@ function utter(text: string, onEnd: () => void) {
   u.rate = SPEED_RATE[currentSettings().speed];
   u.volume = VOICE_VOLUME[currentSettings().volume];
   const v = pickVoice();
-  if (v) u.voice = v;
+  if (!v) { onEnd(); return; } u.voice = v;
   let finished = false;
   const done = () => { if (!finished) { finished = true; onEnd(); } };
   u.onend = done;
