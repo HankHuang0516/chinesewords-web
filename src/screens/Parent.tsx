@@ -228,8 +228,9 @@ export function Parent({
                     }
                     const item = lesson.quizzes[m.quizIndex]?.items[m.itemIndex];
                     if (!item) return null;
-                    const shown =
-                      item.sentence.slice(0, item.blank) + '＿' + item.sentence.slice(item.blank + 1);
+                    const shown = item.say
+                      ? repWord(item.say).trim() || item.art || '聽音選符號'
+                      : item.sentence.slice(0, item.blank) + '＿' + item.sentence.slice(item.blank + 1);
                     return (
                       <li key={i} data-testid="parent-mistake">
                         「{shown}」他選了「{m.chose}」，答案是「{item.answer}」
