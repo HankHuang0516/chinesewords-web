@@ -78,7 +78,7 @@ function parseHash(): Route {
   return { name: 'home' };
 }
 
-if(typeof window!=='undefined'&&!(window as any).__bpmfPop){(window as any).__bpmfPop=1;window.addEventListener('popstate',()=>{if(location.hash===sessionStorage.getItem('bpmf-seal')){sessionStorage.removeItem('bpmf-seal');history.back();}});}
+if(typeof window!=='undefined'&&!(window as unknown as Record<string,unknown>).__bpmfPop){(window as unknown as Record<string,unknown>).__bpmfPop=1;window.addEventListener('popstate',()=>{if(location.hash===sessionStorage.getItem('bpmf-seal')){sessionStorage.removeItem('bpmf-seal');history.back();}});}
 function go(route: Route) { const seal=(h:string)=>{sessionStorage.setItem('bpmf-seal',h);history.replaceState(null,'',h);window.dispatchEvent(new HashChangeEvent('hashchange'));}; if(route.name==='map') return seal(`#/lesson/${route.lessonId}`); if(route.name==='home') return seal('#/');
   else if (route.name === 'settings') location.hash = '#/settings';
   else if (route.name === 'about') location.hash = '#/about';
