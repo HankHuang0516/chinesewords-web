@@ -104,6 +104,9 @@ export default function App() {
   const canLeave = useCallback(() => !quizInProgress.current || window.confirm('要離開嗎？這一輪不會記分'), []);
   const { route, go } = useHashNavigation(parseHash, routeHash, canLeave);
   const goBack = (target: Route) => go(target, { back: true });
+  // 看板 #122 (#32): closing a learning screen seals its history
+  // entries so browser back/forward cannot reopen stroke/word/sentence.
+  const goBackSealed = (target: Route) => go(target, { back: true, seal: true });
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [progress, setProgress] = useState<Progress>(loadProgress);
@@ -340,12 +343,12 @@ export default function App() {
           onBack={() => {
             // 返回鍵回上一步：拼句→拼詞→筆順→地圖（WEB-PLAN 第 5 節）
             if (route.step === 'sentence' && data.words.length > 0)
-              goBack({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
+              goBackSealed({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
             else if (route.step !== 'stroke')
-              goBack({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
-            else goBack({ name: 'map', lessonId: lesson.id });
+              goBackSealed({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
+            else goBackSealed({ name: 'map', lessonId: lesson.id });
           }}
-          onBackToMap={() => goBack({ name: 'map', lessonId: lesson.id })}
+          onBackToMap={() => goBackSealed({ name: 'map', lessonId: lesson.id })}
           dictationPending={dictationPending(progress, lesson.id, data.char)}
           onDictationResult={(score, pending) =>
             updateProgress((p) => recordDictation(p, lesson.id, data.char, score, pending))
@@ -355,7 +358,7 @@ export default function App() {
           }
           onFinish={() => {
             updateProgress((p) => markLearned(p, lesson.id, data.char));
-            goBack({ name: 'map', lessonId: lesson.id });
+            goBackSealed({ name: 'map', lessonId: lesson.id });
           }}
         />
       );

@@ -398,3 +398,47 @@
     width: 34%;
   }
 }
+
+/* 看板 #122 (#33): long sentences (5+ slots) shrink slots/tiles to fit
+   the viewport instead of overflowing both edges. Budget 94vw leaves
+   room for tile rotation. Counts 5-10 covered; shorter sentences keep
+   the target-matched sizes above. */
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .slot { width: min(15.5vw, calc(94vw / 5), calc(940px / 5)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slot { width: min(15.5vw, calc(94vw / 6), calc(940px / 6)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slot { width: min(15.5vw, calc(94vw / 7), calc(940px / 7)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .slot { width: min(15.5vw, calc(94vw / 8), calc(940px / 8)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .slot { width: min(15.5vw, calc(94vw / 9), calc(940px / 9)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .slot { width: min(15.5vw, calc(94vw / 10), calc(940px / 10)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .tile { width: min(14.2vw, calc((94vw - 4 * 0.6vw) / 5), calc((940px - 4 * 0.6vw) / 5)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tile { width: min(14.2vw, calc((94vw - 5 * 0.6vw) / 6), calc((940px - 5 * 0.6vw) / 6)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .tile { width: min(14.2vw, calc((94vw - 6 * 0.6vw) / 7), calc((940px - 6 * 0.6vw) / 7)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .tile { width: min(14.2vw, calc((94vw - 7 * 0.6vw) / 8), calc((940px - 7 * 0.6vw) / 8)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .tile { width: min(14.2vw, calc((94vw - 8 * 0.6vw) / 9), calc((940px - 8 * 0.6vw) / 9)) !important; min-width: 0; min-inline-size: 0 !important; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .tile { width: min(14.2vw, calc((94vw - 9 * 0.6vw) / 10), calc((940px - 9 * 0.6vw) / 10)) !important; min-width: 0; min-inline-size: 0 !important; }
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .slot { width: min(24vw, calc(94vw / 5)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slot { width: min(24vw, calc(94vw / 6)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slot { width: min(24vw, calc(94vw / 7)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .slot { width: min(24vw, calc(94vw / 8)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .slot { width: min(24vw, calc(94vw / 9)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .slot { width: min(24vw, calc(94vw / 10)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .tile { width: min(22.6vw, calc((94vw - 4 * 0.6vw) / 5)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tile { width: min(22.6vw, calc((94vw - 5 * 0.6vw) / 6)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .tile { width: min(22.6vw, calc((94vw - 6 * 0.6vw) / 7)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .tile { width: min(22.6vw, calc((94vw - 7 * 0.6vw) / 8)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .tile { width: min(22.6vw, calc((94vw - 8 * 0.6vw) / 9)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .tile { width: min(22.6vw, calc((94vw - 9 * 0.6vw) / 10)) !important; }
+  /* Ruby glyphs shrink with the cards so zhuyin stays inside the tile. */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .ruby { font-size: 36px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .ruby,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .ruby,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .ruby,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby { font-size: 30px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .ruby-zhuyin,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby-zhuyin,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .ruby-zhuyin,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .ruby-zhuyin,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .ruby-zhuyin,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby-zhuyin { font-size: 10px !important; }
+}

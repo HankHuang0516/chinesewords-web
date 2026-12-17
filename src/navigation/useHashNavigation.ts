@@ -12,6 +12,9 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const positions = useRef(new Map<number, number>());
   const reversing = useRef(false);
   const resetOnRestore = useRef<number | null>(null);
+  // 看板 #122 (#32): after an in-app back that closes a learning screen,
+  // seal the forward entries so browser back/forward cannot reopen it.
+  const pendingSeal = useRef<{ index: number; hash: string } | null>(null);
   const previousHash = useRef('');
   const restore = useRef<number | null>(null);
   const sameSession = (entry?: Entry) => entry?.session === active.current.session;
@@ -49,6 +52,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
       }
       if (reversing.current || hash === from.hash) return;
       if (!canLeave()) {
+        pendingSeal.current = null;
         if (sameSession(entry) && entry!.index !== from.index) {
           reversing.current = true;
           history.go(from.index - entry!.index);
@@ -62,7 +66,20 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         resetOnRestore.current = null;
         if (reset) positions.current.delete(entry!.index);
         apply(entry!, reset ? 'new' : 'restore');
+        const seal = pendingSeal.current;
+        pendingSeal.current = null;
+        if (seal && seal.index === entry!.index && seal.hash === hash) {
+          // Push a duplicate of the landed entry: this truncates the
+          // forward stack (the closed stroke/word/sentence entries),
+          // so neither browser back nor forward reopens them. The
+          // duplicate takes the next index, matching its real
+          // position in session history for later back traversals.
+          const duplicate = { ...entry!, index: entry!.index + 1 };
+          write(duplicate, false);
+          active.current = duplicate;
+        }
       } else {
+        pendingSeal.current = null;
         // Direct hash edits and deep links were not pushed by the app.
         const fresh = { ...from, hash, index: from.index + 1 };
         write(fresh, true);
@@ -89,7 +106,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     restore.current = null;
   }, [revision]);
 
-  const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean } = {}) => {
+  const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
     const hash = hashFor(target);
     const from = active.current;
     if (hash === from.hash || reversing.current) return;
@@ -98,6 +115,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
       for (let i = from.index - 1; i >= 0; i -= 1) {
         if (stack.current.get(i) === hash) {
           if (options.resetScroll) resetOnRestore.current = i;
+          pendingSeal.current = options.seal ? { index: i, hash } : null;
           history.go(i - from.index);
           return;
         }
@@ -109,11 +127,18 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     positions.current.delete(entry.index);
     write(entry, replace);
     apply(entry, 'new');
+    if (options.back && options.seal) {
+      // No stack entry to traverse to (deep link): still truncate any
+      // forward entries with a duplicate of the landed screen.
+      const duplicate = { ...entry, index: entry.index + 1 };
+      write(duplicate, false);
+      active.current = duplicate;
+    }
   };
 
   const priorEntry = stack.current.get(active.current.index - 1);
   const backOne = (fallback: Route) => {
-    if (priorEntry && !reversing.current) history.back();
+    if (priorEntry && priorEntry !== active.current.hash && !reversing.current) history.back();
     else go(fallback, { back: true });
   };
   return { route, go, backOne, priorEntry, previousHash: previousHash.current };

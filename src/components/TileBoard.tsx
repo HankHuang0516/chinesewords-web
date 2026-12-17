@@ -164,7 +164,7 @@ export function TileBoard({
   const dragTile = drag ? tileById.get(drag.tileId) : null;
 
   return (
-    <div className="tile-board">
+    <div className="tile-board" data-count={slots.length}>
       <div className="slots" role="group" aria-label="格子">
         {beforeSlots}
         {slots.map((s, i) => {
