@@ -6,6 +6,7 @@ import { isLearned, lessonQuizStarTotal, quizStarsOf, type Progress } from '../p
 import { say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 import { CompanionStage } from '../components/CompanionStage';
+import { isQaMode } from '../support/qa-mode';
 
 type Station =
   | { kind: 'char'; char: string }
@@ -23,14 +24,27 @@ export function buildStations(lesson: Lesson): Station[] {
 }
 
 /** 這一段的字都學完，測驗才解開。 */
-export function quizUnlocked(lesson: Lesson, progress: Progress, quizIndex: number): boolean {
+export function quizUnlocked(
+  lesson: Lesson,
+  progress: Progress,
+  quizIndex: number,
+  qa: boolean = isQaMode(),
+): boolean {
   if (!Number.isInteger(quizIndex) || !lesson.quizzes[quizIndex]) return false;
+  // 看板 #145：QA 模式（?qa=1）站點可直達，不必逐站解鎖；正式模式不變。
+  if (qa) return true;
   const group = lesson.groups[quizIndex] ?? [];
   return group.length > 0 && group.every((c) => isLearned(progress, lesson.id, c));
 }
 
 /** 全部的字和測驗都完成，故事書才解開。 */
-export function storyUnlocked(lesson: Lesson, progress: Progress): boolean {
+export function storyUnlocked(
+  lesson: Lesson,
+  progress: Progress,
+  qa: boolean = isQaMode(),
+): boolean {
+  // 看板 #145：QA 模式故事站點可直達；正式模式不變。
+  if (qa) return true;
   const allChars = lesson.chars.every((c) => isLearned(progress, lesson.id, c.char));
   const allQuizzes = lesson.quizzes.every(
     (_, qi) => quizStarsOf(progress, lesson.id, qi) > 0,
@@ -264,7 +278,8 @@ export function LessonMap({
           }
           const learned = isLearned(progress, lesson.id, st.char);
           const current = st.char === firstUnlearned;
-          const state = learned ? 'learned' : current ? 'current' : 'locked';
+          // 看板 #145：QA 模式生字站點全部可直達；正式模式照進度鎖。
+          const state = learned ? 'learned' : current || isQaMode() ? 'current' : 'locked';
           return (
             <div key={i} className="station-wrap" style={style} onClick={state === "locked" ? () => hintLocked("先學完前面的字喔") : undefined}>
               <button
@@ -275,7 +290,7 @@ export function LessonMap({
                 data-state={state}
                 disabled={state === 'locked'}
                 aria-label={
-                  learned ? `${st.char}，學過了` : current ? `${st.char}，現在學這個` : `${st.char}，還沒解鎖`
+                  learned ? `${st.char}，學過了` : current ? `${st.char}，現在學這個` : state === 'current' ? `${st.char}，QA 跳關` : `${st.char}，還沒解鎖`
                 }
                 onClick={() => onOpenChar(st.char)}
               >

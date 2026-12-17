@@ -1,9 +1,10 @@
 // QA 版模式（看板 #90，方案 A）：網址加 ?qa=1 才是 QA 版。
 // QA 版與正式版共用同一份程式與部署，差別只有：
 //   1. localStorage key 加 -qa 後綴，存檔與正式版完全隔離；
-//   2. 注入 noindex,nofollow，title 加「（QA）」，畫面顯示 QA 版本徽章。
-// QA 版沒有任何解鎖／跳關能力：40 顆星福利社鎖（lesson-access.ts）
-// 在 QA 模式下行為與正式版完全相同，本檔不碰鎖定邏輯。
+//   2. 注入 noindex,nofollow，title 加「（QA）」，畫面顯示 QA 版本徽章；
+//   3. 跳關選單（看板 #145，QaJumpMenu）：課次／站點在 QA 存檔內可直達。
+// 40 顆星福利社鎖（lesson-access.ts）在 QA 模式下行為與正式版完全相同
+// （Hank #124 裁決不公開繞過），本檔不碰福利社鎖定邏輯。
 
 /** 解析 query string 是否為 QA 模式（qa=1）。抽成純函式方便單元測試。 */
 export function isQaSearch(search: string): boolean {
