@@ -42,7 +42,7 @@ export function Settings({
   return (
     <main className="screen settings-screen clay-settings">
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
+        <button type="button" className="round-btn ui-icon-btn" data-ui="icon-btn" aria-label="回首頁" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
         </button>
         <h1 className="map-title"><Art id="ui/stage-skins/settings-title" decorative /><span>設定</span></h1>
@@ -167,7 +167,7 @@ export function Settings({
         </div>
 
         <div className="r2-settings-listen">
-          <button type="button" className="big-btn r2-settings-listen-btn" onClick={() => {
+          <button type="button" className="big-btn ui-primary-btn r2-settings-listen-btn" data-ui="primary-btn" onClick={() => {
             if (!settings.voice) { setVoiceOffNotice(true); return; }
             say('拍，拍手的拍');
           }}>

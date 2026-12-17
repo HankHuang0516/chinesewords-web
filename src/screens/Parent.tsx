@@ -102,7 +102,7 @@ export function Parent({
   return (
     <main className="screen parent-screen clay-parent">
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回首頁" onClick={onBack}>
+        <button type="button" className="round-btn ui-icon-btn" data-ui="icon-btn" aria-label="回首頁" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
         </button>
         <h1 className="map-title"><Art id="ui/stage-skins/parent-title" decorative /><span>家長頁</span></h1>
@@ -127,13 +127,13 @@ export function Parent({
         {isSupporter(progress) && (
           <section className="parent-total parent-support-status" data-testid="parent-support-status">
             <span>已加入兩隻小豬福利社（這台裝置）</span>
-            <button type="button" className="big-btn" onClick={onCancelSupport}>取消</button>
+            <button type="button" className="big-btn ui-primary-btn ui-primary-btn" data-ui="primary-btn" data-ui="primary-btn" onClick={onCancelSupport}>取消</button>
           </section>
         )}
 
         <section className="parent-total parent-support-status">
-          <button type="button" className="big-btn" onClick={exportBackup}><Art id="ui/book" decorative /> 匯出進度</button>
-          <label className="big-btn parent-backup-label"><Art id="ui/puzzle" decorative /> 匯入進度
+          <button type="button" className="big-btn ui-primary-btn ui-primary-btn" data-ui="primary-btn" data-ui="primary-btn" onClick={exportBackup}><Art id="ui/book" decorative /> 匯出進度</button>
+          <label className="big-btn ui-primary-btn parent-backup-label" data-ui="primary-btn"><Art id="ui/puzzle" decorative /> 匯入進度
             <input type="file" accept=".json,application/json" onChange={(event) => {
               const file = event.currentTarget.files?.[0];
               event.currentTarget.value = '';
@@ -143,12 +143,12 @@ export function Parent({
           {pendingRestore && (
             <div role="group" aria-label="確認匯入">
               <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
-              <button type="button" className="big-btn" onClick={() => {
+              <button type="button" className="big-btn ui-primary-btn ui-primary-btn" data-ui="primary-btn" data-ui="primary-btn" onClick={() => {
                 onRestoreProgress(pendingRestore);
                 setPendingRestore(null);
                 setBackupStatus('已匯入學習進度。');
               }}>確認匯入</button>
-              <button type="button" className="big-btn" onClick={() => setPendingRestore(null)}>不要匯入</button>
+              <button type="button" className="big-btn ui-primary-btn ui-primary-btn" data-ui="primary-btn" data-ui="primary-btn" onClick={() => setPendingRestore(null)}>不要匯入</button>
             </div>
           )}
           {backupStatus && <p role="status">{backupStatus}</p>}
@@ -234,7 +234,7 @@ export function Parent({
         {!confirmClear ? (
           <button
             type="button"
-            className="big-btn parent-clear-btn"
+            className="big-btn ui-primary-btn parent-clear-btn" data-ui="primary-btn"
             data-testid="btn-clear-progress"
             onClick={() => setConfirmClear(true)}
           >
@@ -246,7 +246,7 @@ export function Parent({
             <div className="sentence-actions">
               <button
                 type="button"
-                className="big-btn parent-clear-btn"
+                className="big-btn ui-primary-btn parent-clear-btn" data-ui="primary-btn"
                 data-testid="btn-clear-confirm"
                 onClick={() => {
                   onClearProgress();
@@ -255,7 +255,7 @@ export function Parent({
               >
                 確定清除
               </button>
-              <button type="button" className="big-btn" onClick={() => setConfirmClear(false)}>
+              <button type="button" className="big-btn ui-primary-btn ui-primary-btn" data-ui="primary-btn" data-ui="primary-btn" onClick={() => setConfirmClear(false)}>
                 不要
               </button>
             </div>

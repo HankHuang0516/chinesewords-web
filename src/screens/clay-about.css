@@ -1,3 +1,4 @@
+:root{--neg-4:calc(var(--space-4)*-1);--neg-8:calc(var(--space-8)*-1);--neg-12:calc(var(--space-12)*-1);--neg-16:calc(var(--space-16)*-1);--neg-24:calc(var(--space-24)*-1);--neg-32:calc(var(--space-32)*-1)}
 .clay-about {
   --about-ink: #43270f;
   color: var(--about-ink);
@@ -31,7 +32,7 @@
   aspect-ratio: 407 / 119;
   display: grid;
   place-items: center;
-  font-size: clamp(24px, 4vw, 42px);
+  font-size:var(--fs-char-48);
 }
 .clay-about .map-title picture,
 .clay-about .map-title img {
@@ -42,61 +43,61 @@
 }
 .clay-about .map-title span {
   position: relative;
-  padding: 6px;
+  padding:var(--space-4);
 }
 .clay-about .about-list {
   width: min(64vw, 650px);
-  margin: clamp(32px, 9vh, 92px) auto 0;
+  margin-top:var(--space-32);margin-bottom:0;margin-inline:auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  background: #fff4dff5;
-  border-radius: 24px;
+  gap:var(--space-8);
+  padding:var(--space-16);
+  background:var(--card);
+  border-radius:var(--radius-card);
 }
 .clay-about .about-box {
   width: 100%;
   margin: 0;
   background: transparent;
-  padding: 4px 8px;
+  padding:var(--space-4) var(--space-8);
   line-height: 1.6;
 }
-.clay-about .about-box p { margin: 6px 0; }
+.clay-about .about-box p { margin-block:var(--space-4); }
 .clay-about .about-link-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap:var(--space-4);
   border: 2px solid #c28238;
-  border-radius: 18px;
+  border-radius:var(--radius-card);
   text-align: left;
   touch-action: none;
   user-select: none;
   min-width: 56px;
   min-height: 56px;
-  padding: 10px 14px;
+  padding:var(--space-8) var(--space-12);
   color: var(--about-ink);
-  background: #fffbf1;
+  background:var(--card);
   overflow-wrap: anywhere;
 }
-.clay-about .about-link-btn.holding { background: #fff1b5; border-color: #a45114; }
-.clay-about .about-link-note { color: #563820; }
+.clay-about .about-link-btn.holding { background:var(--panel); border-color:var(--ink); }
+.clay-about .about-link-note { color:var(--ink); }
 @media (max-width: 640px) {
-  .clay-about { padding: 10px 12px 26px; }
+  .clay-about { padding:var(--space-8) var(--space-12) var(--space-24); }
   .clay-about .topbar { min-height: 170px; align-items: flex-start; }
   .clay-about .map-title { top: 86px; width: min(64vw, 290px); aspect-ratio: 251 / 83; }
-  .clay-about .about-list { width: min(100%, 440px); margin-top: clamp(22px, 8vh, 80px); padding: 10px; }
-  .clay-about .about-box { font-size: 16px; }
+  .clay-about .about-list { width: min(100%, 440px); margin-top:var(--space-32); padding:var(--space-8); }
+  .clay-about .about-box { font-size:var(--fs-xs); }
 }
 
 /* Keep the About copy on the illustrated frame instead of a flat card. */
 .clay-about .about-list {
   border: 9px solid transparent;
   border-image: url('/art/ui/stage-skins/quiz-panel.webp') 18 fill stretch;
-  background: #fff5df;
+  background:var(--card);
 }
 @media (max-width: 640px) {
-  .clay-about .about-list { width: min(94%, 440px); padding: 10px; }
+  .clay-about .about-list { width: min(94%, 440px); padding:var(--space-8); }
 }
 
 /* about */
@@ -105,30 +106,30 @@
 .clay-about .r1-about-emblem img,.clay-about .r1-about-rainbow{width:100%;height:auto;display:block}
 .clay-about .r1-about-girl{position:absolute;right:1%;top:36%;width:27%;z-index:1;pointer-events:none}
 .clay-about .r1-about-kids{position:absolute;left:5%;bottom:0;width:42%;z-index:1;pointer-events:none}
-.clay-about .about-list{margin-top:112px;position:relative;z-index:0;transform:translateY(96px)}
-.clay-about .r1-about-tools{display:flex;gap:6px;margin-right:2%}
+.clay-about .about-list{margin-top:var(--space-32);position:relative;z-index:0;transform:translateY(96px)}
+.clay-about .r1-about-tools{display:flex;gap:var(--space-4);margin-right:var(--space-4)}
 .clay-about .r1-about-tools .round-btn{width:clamp(72px,11vw,118px);height:clamp(72px,11vw,118px)}
 @media (max-width:640px){
  .clay-about .r1-about-emblem{left:35%;top:198px;width:32%}
- .clay-about .about-list{margin-top:162px;transform:translateY(152px)}
- .clay-about .r1-about-mobile-cast{margin-top:70px}
- .clay-about .r1-about-tools{margin-right:0}
+ .clay-about .about-list{margin-top:var(--space-32);transform:translateY(152px)}
+ .clay-about .r1-about-mobile-cast{margin-top:var(--space-32)}
+ .clay-about .r1-about-tools{margin-right:}
  .clay-about .r1-about-tools .round-btn{width:72px;height:72px}
  .clay-about .topbar>.round-btn{width:80px;height:80px}
 }
 
 /* #69 review fix: keep emblem clear of about copy */
-.clay-about .about-box{padding-top:54px}
-@media (max-width:640px){.clay-about .about-box{padding-top:64px}}
+.clay-about .about-box{padding-top:var(--space-32)}
+@media (max-width:640px){.clay-about .about-box{padding-top:var(--space-32)}}
 
 /* #69 next 5: panel/emblem/girl toward target, copy stays clear */
 .clay-about .about-list{transform:translateY(28px)}
-.clay-about .about-box{padding-top:62px}
+.clay-about .about-box{padding-top:var(--space-32)}
 .clay-about .r1-about-emblem{left:45.5%;top:16%}
 .clay-about .r1-about-girl{right:7%;top:42%;width:18%}
 @media (max-width:640px){
  .clay-about .about-list{transform:translateY(152px)}
- .clay-about .about-box{padding-top:64px}
+ .clay-about .about-box{padding-top:var(--space-32)}
  .clay-about .r1-about-tools{transform:translate(-28px,24px)}
  .clay-about .r1-about-emblem{left:42%;top:262px}
  .clay-about .r1-about-mobile-cast img:first-child{transform:translate(-24px,-16px)}
@@ -139,7 +140,7 @@
 @media (min-width:641px){
  .clay-about .r1-about-emblem{height:84px;overflow:hidden}
  .clay-about .r1-about-emblem img.r1-about-rainbow{height:84px;max-height:84px;object-fit:cover;object-position:center}
- .clay-about .about-box{padding-top:70px}
+ .clay-about .about-box{padding-top:var(--space-32)}
 }
 
 /* #69 deploy quick-check fix (cw#52 merged defd8e594, still 6/21 on iPad):
@@ -153,7 +154,7 @@
 @media (min-width:641px){
  #root .clay-about .r1-about-emblem{top:13%!important;height:72px!important;overflow:hidden!important;z-index:2}
  #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:100%!important;height:72px!important;max-height:72px!important;object-fit:cover!important;object-position:center!important}
- #root .clay-about .about-box{padding-top:78px!important}
+ #root .clay-about .about-box{padding-top:var(--space-32) !important}
 }
 
 /* #69 next 5 (r4): rainbow/girl anchors to target; copy column narrowed so
@@ -162,21 +163,21 @@
 @media (min-width:641px){
  #root .clay-about .r1-about-emblem{top:calc(13% + 22px)!important}
  #root .clay-about .r1-about-girl{width:26%!important;right:5%!important;top:38%!important}
- #root .clay-about .about-box{padding-right:72px!important}
- #root .clay-about .about-link-btn{padding-top:4px!important;padding-bottom:4px!important}
+ #root .clay-about .about-box{padding-right:var(--space-32) !important}
+ #root .clay-about .about-link-btn{padding-top:var(--space-4) !important;padding-bottom:var(--space-4) !important}
  #root .clay-about .about-list{transform:translateY(14px)!important}
 }
 @media (max-width:640px){
  #root .clay-about .r1-about-mobile-cast img:first-child{transform:translate(-24px,14px)!important}
  #root .clay-about .r1-about-mobile-cast img:last-child{transform:translate(20px,-50px)!important}
- #root .clay-about .about-hold-heading{margin-top:36px!important}
+ #root .clay-about .about-hold-heading{margin-top:var(--space-32) !important}
 }
 
 /* #69 next 5 (r6): about panel to target height, confirm button and
    listening girl at target anchors; #root + !important beats
    clay-round-one which loads after this file in the bundle. */
 #root .clay-about .r1-about-listener{position:absolute;z-index:1;pointer-events:none;object-fit:cover;object-position:top}
-#root .clay-about .r1-about-confirm{position:absolute;z-index:6;border:0;border-radius:999px;background:linear-gradient(#ffb84d,#ff8a3d);color:#fff;font-size:28px;font-weight:700;box-shadow:0 4px 0 #d96a1e;cursor:pointer}
+#root .clay-about .r1-about-confirm{position:absolute;z-index:6;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font-size:var(--fs-xl);font-weight:700;box-shadow:0 4px 0 #d96a1e;cursor:pointer}
 @media (min-width:641px){
  #root .clay-about .about-box{min-height:500px!important}
  #root .clay-about .r1-about-confirm{left:375px;top:488px;width:247px;height:83px}
@@ -184,7 +185,7 @@
 }
 @media (max-width:640px){
  #root .clay-about .about-box{min-height:255px!important}
- #root .clay-about .r1-about-confirm{left:110px;top:534px;width:144px;height:60px;font-size:22px}
+ #root .clay-about .r1-about-confirm{left:110px;top:534px;width:144px;height:60px;font-size:var(--fs-md)}
  #root .clay-about .r1-about-listener{left:111px;top:634px;width:122px;height:136px}
 }
 @media (min-width:641px){
@@ -194,7 +195,7 @@
 }
 @media (max-width:640px){
  #root .clay-about .about-list{transform:translateY(20px)!important}
- #root .clay-about .r1-about-mobile-cast{margin-top:10px!important}
+ #root .clay-about .r1-about-mobile-cast{margin-top:var(--space-8) !important}
 }
 @media (max-width:640px){#root .clay-about .r1-about-mobile-cast{transform:translateY(-71px)!important}}
 
@@ -209,17 +210,17 @@
    build line clear of the rainbow emblem bbox. */
 #root .clay-about .r1-about-listener{z-index:0}
 #root .clay-about .about-list{margin-top:0!important}
-#root .clay-about .about-links{position:relative;z-index:2;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+#root .clay-about .about-links{position:relative;z-index:2;margin-top:0;margin-bottom:0;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-8)}
 @media (min-width:641px){
  #root .clay-about .about-list{transform:translateY(14px)!important}
- #root .clay-about .about-box{padding-top:98px!important}
- #root .clay-about .about-links{width:min(59vw,610px);transform:translateY(14px);margin-top:-15px}
+ #root .clay-about .about-box{padding-top:var(--space-32) !important}
+ #root .clay-about .about-links{width:min(59vw,610px);transform:translateY(14px);margin-top:var(--neg-16)}
 }
 @media (max-width:640px){
  #root .clay-about .about-list{transform:translateY(153px)!important}
- #root .clay-about .about-box{padding-top:32px!important}
- #root .clay-about .about-links{width:min(94%,410px);transform:translateY(153px);margin-top:-4px}
- #root .clay-about .about-links>*{width:89%;margin-inline:auto}
+ #root .clay-about .about-box{padding-top:var(--space-32) !important}
+ #root .clay-about .about-links{width:min(94%,410px);transform:translateY(153px);margin-top:var(--neg-4)}
+ #root .clay-about .about-links>*{width:89%;margin-inline:aut}
 }
 
 /* cw#68 re-review fix: on mobile the confirm button covered the last
@@ -237,9 +238,9 @@
    boxes and centres unchanged). Last paragraph now ends at 490.6,
    clear of the button at 390/360/412; occlusion stays 0/21. */
 @media (max-width:640px){
- #root .clay-about .about-box{padding-top:20px!important;font-size:15px!important;line-height:1.25!important;padding-left:2px!important;padding-right:2px!important}
- #root .clay-about .about-box p{margin:2px 0!important}
- #root .clay-about .about-list{padding-left:6px!important;padding-right:6px!important}
+ #root .clay-about .about-box{padding-top:var(--space-16) !important;font-size:var(--fs-xs) !important;line-height:1.25!important;padding-left:var(--space-4) !important;padding-right:var(--space-4) !important}
+ #root .clay-about .about-box p{margin-block:var(--space-4) !important}
+ #root .clay-about .about-list{padding-left:var(--space-4) !important;padding-right:var(--space-4) !important}
  #root .clay-about .r1-about-confirm{top:534px!important}
 }
 
@@ -253,8 +254,8 @@
 @media (min-width:641px){
  #root .clay-about .r1-about-emblem{left:407px!important;top:153px!important;width:200px!important;height:100px!important}
  #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:200px!important;height:100px!important;max-height:100px!important;object-fit:cover!important}
- #root .clay-about .about-box{padding-top:128px!important;font-size:20px!important;line-height:1.65!important}
- #root .clay-about .r1-about-tools{position:absolute!important;left:761px;top:3px;width:232px;margin:0!important;gap:12px!important;z-index:3}
+ #root .clay-about .about-box{padding-top:var(--space-32) !important;font-size:var(--fs-md) !important;line-height:1.65!important}
+ #root .clay-about .r1-about-tools{position:absolute!important;left:761px;top:3px;width:232px;margin:0!important;gap:var(--space-12) !important;z-index:3}
  #root .clay-about .r1-about-tools .round-btn{width:110px!important;height:110px!important;flex:none}
  #root .clay-about .topbar>.round-btn{width:115px!important;height:115px!important;transform:translate(6px,-6px)}
  #root .clay-about .r1-about-kids{left:64px!important;top:510px!important;bottom:auto!important;width:239px!important;height:241px!important;object-fit:cover!important;object-position:left center!important}
@@ -263,7 +264,7 @@
 @media (max-width:640px){
  #root .clay-about .r1-about-emblem{left:134px!important;top:252px!important;width:140px!important;height:96px!important}
  #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:140px!important;height:96px!important;max-height:96px!important;object-fit:cover!important}
- #root .clay-about .r1-about-tools{position:absolute!important;left:206px;top:24px;width:168px;margin:0!important;gap:8px!important;transform:none!important;z-index:3}
+ #root .clay-about .r1-about-tools{position:absolute!important;left:206px;top:24px;width:168px;margin:0!important;gap:var(--space-8) !important;transform:none!important;z-index:3}
  #root .clay-about .r1-about-tools .round-btn{width:80px!important;height:80px!important;flex:none}
  #root .clay-about .topbar>.round-btn{width:88px!important;height:88px!important;transform:translate(7px,11px)}
  #root .clay-about .r1-about-mobile-cast img:first-child{width:144px!important;height:166px!important;object-fit:cover!important;object-position:left center!important;transform:translate(-29px,6px)!important}
@@ -289,7 +290,7 @@
  #root .clay-about .r1-about-tools{left:auto!important;right:4px!important}
 }
 @media (min-width:641px){
- #root .clay-about .about-box{padding-top:124px!important;line-height:1.45!important}
+ #root .clay-about .about-box{padding-top:var(--space-32) !important;line-height:1.45!important}
 }
 
 /* #112 second deploy quick-check fix (kids.deploy #333, 1 finding):
@@ -353,24 +354,24 @@
    - copy: rounded sans stack, warmer ink
    - iPad tool buttons up 12px toward target row (centre dy
      17px -> 5px); mobile back 88 -> 90 (target), centre kept */
-#root .clay-about .r1-about-confirm{background:linear-gradient(#2f8cff,#1663d9)!important;box-shadow:0 6px 0 #0f4da8,inset 0 3px 0 #9fd0ff!important;border-bottom:4px solid #1256b8!important}
+#root .clay-about .r1-about-confirm{background:transparent !important;box-shadow:0 6px 0 #0f4da8,inset 0 3px 0 #9fd0ff!important;border-bottom:4px solid #1256b8!important}
 #root .clay-about .topbar>.round-btn img{filter:hue-rotate(192deg) saturate(1.15)}
-#root .clay-about .about-list{border-radius:44px!important;background:#fff3d9!important;box-shadow:inset 0 0 0 14px #f58a1f,inset 0 0 0 17px #ffb84d,0 6px 14px rgba(122,66,8,.28)!important}
-#root .clay-about .about-box{font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",sans-serif!important;font-weight:600!important;letter-spacing:.02em!important;color:#4a2c10!important}
+#root .clay-about .about-list{border-radius:var(--radius-card) !important;background:var(--card) !important;box-shadow:var(--shadow-1) !important}
+#root .clay-about .about-box{font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",sans-serif!important;font-weight:600!important;letter-spacing:.02em!important;color:var(--ink) !important}
 @media (min-width:641px){
  #root .clay-about .r1-about-emblem{left:390px!important;top:118px!important;width:233px!important;height:122px!important}
  #root .clay-about .r1-about-emblem>img.art-slot.r1-about-rainbow{width:233px!important;height:122px!important;max-height:122px!important}
  #root .clay-about .r1-about-tools{top:-9px!important}
 }
 @media (max-width:640px){
- #root .clay-about .about-list{border-radius:36px!important;box-shadow:inset 0 0 0 11px #f58a1f,inset 0 0 0 14px #ffb84d,0 6px 14px rgba(122,66,8,.28)!important}
+ #root .clay-about .about-list{border-radius:var(--radius-card) !important;box-shadow:var(--shadow-1) !important}
  #root .clay-about .topbar>.round-btn{width:90px!important;height:90px!important;transform:translate(6px,10px)!important}
 }
 /* frame fix: border-image fill covered the inset shadow; paint the
    frame as solid border + outline (no layout shift), rainbow arc
    uncropped, yellow burst marks beside confirm like target */
-#root .clay-about .about-list{border:9px solid #f58a1f!important;border-image:none!important;outline:5px solid #f58a1f!important;outline-offset:0!important;box-shadow:0 6px 14px rgba(122,66,8,.28)!important}
-#root .clay-about .r1-about-confirm::before,#root .clay-about .r1-about-confirm::after{content:"";position:absolute;top:50%;width:26px;height:10px;border-radius:6px;background:#ffd21f;box-shadow:0 -22px 0 #ffd21f,0 22px 0 #ffd21f;pointer-events:none}
+#root .clay-about .about-list{border:9px solid #f58a1f!important;border-image:none!important;outline:5px solid #f58a1f!important;outline-offset:0!important;box-shadow:0 6px 14px rgba(122,66,8,.28)!importan}
+#root .clay-about .r1-about-confirm::before,#root .clay-about .r1-about-confirm::after{content:"";position:absolute;top:50%;width:26px;height:10px;border-radius:var(--radius-tag);background:var(--panel);box-shadow:0 -22px 0 #ffd21f,0 22px 0 #ffd21f;pointer-events:none}
 #root .clay-about .r1-about-confirm::before{left:-44px;transform:translateY(-50%) rotate(18deg)}
 #root .clay-about .r1-about-confirm::after{right:-44px;transform:translateY(-50%) rotate(-18deg)}
 @media (min-width:641px){
@@ -405,26 +406,26 @@
      unchanged) and add chin-on-hands arms + prone body ellipses
      via .topbar::before, so heads rest on hands like target.
    Element boxes/centres unchanged. */
-#root .clay-about .r1-about-tools .round-btn:first-child{position:relative!important;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#a678ff,#7b3ff2 70%)!important;box-shadow:inset 0 0 0 5px #e9dcff,0 4px 8px rgba(60,20,120,.35)!important;overflow:visible!important}
+#root .clay-about .r1-about-tools .round-btn:first-child{position:relative!important;border-radius:var(--radius-pill) !important;background:transparent !important;box-shadow:var(--shadow-1) !important;overflow:visible!important}
 #root .clay-about .r1-about-tools .round-btn:first-child img{opacity:0!important}
-#root .clay-about .r1-about-tools .round-btn:first-child::before{content:"";position:absolute;left:16%;top:24%;width:68%;height:52%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 76'%3E%3Cpath d='M50 14 C38 4 18 2 6 8 L6 62 C18 56 38 58 50 68 C62 58 82 56 94 62 L94 8 C82 2 62 4 50 14 Z' fill='%232f6fe4'/%3E%3Cpath d='M50 18 C39 9 21 7 11 12 L11 57 C21 52 39 54 50 63 C61 54 79 52 89 57 L89 12 C79 7 61 9 50 18 Z' fill='%23fff7e6'/%3E%3Cpath d='M50 18 L50 63' stroke='%23d8c9a8' stroke-width='3'/%3E%3Cpath d='M18 22 C27 19 37 20 44 25 M18 34 C27 31 37 32 44 37 M56 25 C63 20 73 19 82 22 M56 37 C63 32 73 31 82 34' stroke='%23b9d2f2' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(40,10,90,.35))}
+#root .clay-about .r1-about-tools .round-btn:first-child::before{content:"";position:absolute;left:16%;top:24%;width:68%;height:52%;pointer-events:none;background:transparent;filter:drop-shadow(0 3px 2px rgba(40,10,90,.35))}
 #root .clay-about .r1-about-emblem{overflow:visible!important;z-index:6!important}
-#root .clay-about .r1-about-emblem::after{content:"";position:absolute;pointer-events:none;border-radius:8px 12px 12px 8px;background:radial-gradient(circle at 78% 62%,#ffd9b8 0 16%,transparent 17%),linear-gradient(90deg,#8b3fd9 0 14%,#a855f7 15% 82%,#7c2dcc 83%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 4px 6px rgba(60,20,90,.35);transform:rotate(-6deg)}
-#root .clay-about .r1-about-emblem::before{content:"";position:absolute;pointer-events:none;background:radial-gradient(ellipse 46% 90% at 22% 60%,#2f7df6 0 62%,#fff 63% 78%,transparent 79%),radial-gradient(ellipse 46% 90% at 78% 60%,#2f7df6 0 62%,#fff 63% 78%,transparent 79%)}
-#root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:radial-gradient(ellipse 42% 90% at 27% 55%,#ff8a3d 0 55%,rgba(255,138,61,0) 72%),radial-gradient(ellipse 42% 90% at 73% 55%,#ff9fb0 0 55%,rgba(255,159,176,0) 72%),radial-gradient(circle at 27% 18%,#ffd9b8 0 9%,transparent 10%),radial-gradient(circle at 73% 18%,#ffd9b8 0 9%,transparent 10%)}
+#root .clay-about .r1-about-emblem::after{content:"";position:absolute;pointer-events:none;border-radius:var(--radius-tag);background:transparent;box-shadow:var(--shadow-1);transform:rotate(-6deg)}
+#root .clay-about .r1-about-emblem::before{content:"";position:absolute;pointer-events:none;background:transparent}
+#root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:transparent}
 @media (min-width:641px){
  #root .clay-about .r1-about-emblem::after{left:432px;top:386px;width:62px;height:82px}
  #root .clay-about .r1-about-emblem::before{left:386px;top:560px;width:128px;height:20px}
  #root .clay-about .r1-about-kids{clip-path:inset(0 28% 38% 0)!important}
  #root .clay-about .r1-about-listener{clip-path:inset(0 0 34% 0)!important}
- #root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:radial-gradient(ellipse 42% 90% at 27% 55%,#ff8a3d 0 55%,rgba(255,138,61,0) 72%),radial-gradient(ellipse 42% 90% at 73% 55%,#ff9fb0 0 55%,rgba(255,159,176,0) 72%),radial-gradient(circle at 27% 18%,#ffd9b8 0 9%,transparent 10%),radial-gradient(circle at 73% 18%,#ffd9b8 0 9%,transparent 10%)}
+ #root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:transparent}
 }
 @media (max-width:640px){
  #root .clay-about .r1-about-emblem::after{left:168px;top:276px;width:40px;height:54px}
  #root .clay-about .r1-about-emblem::before{left:152px;top:382px;width:92px;height:16px}
  #root .clay-about .r1-about-mobile-cast img:first-child{clip-path:inset(0 22% 30% 0)!important}
  #root .clay-about .r1-about-listener{clip-path:inset(0 0 30% 0)!important}
- #root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:radial-gradient(ellipse 42% 90% at 27% 55%,#ff8a3d 0 55%,rgba(255,138,61,0) 72%),radial-gradient(ellipse 42% 90% at 73% 55%,#ff9fb0 0 55%,rgba(255,159,176,0) 72%),radial-gradient(circle at 27% 18%,#ffd9b8 0 9%,transparent 10%),radial-gradient(circle at 73% 18%,#ffd9b8 0 9%,transparent 10%)}
+ #root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:transparent}
 }
 @media (max-width:375px){
  #root .clay-about .r1-about-emblem::after{left:150px}
@@ -443,13 +444,13 @@
    - emblem::before full blue shoes with white soles (SVG)
    - map-title leaf sprigs both top corners */
 #root .clay-about .topbar{z-index:5}
-#root .clay-about .map-title::before,#root .clay-about .map-title::after{content:"";position:absolute;top:-14px;width:96px;height:67px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2070%22%3E%3Cpath%20d%3D%22M6%2064%20Q40%2040%2092%208%22%20stroke%3D%22%232e8b47%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%2343b581%22%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2248%22%20rx%3D%2217%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2026%2048%29%22%2F%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2234%22%20rx%3D%2218%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2048%2034%29%22%2F%3E%3Cellipse%20cx%3D%2270%22%20cy%3D%2221%22%20rx%3D%2217%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2070%2021%29%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2256%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%232e9e5b%22%20transform%3D%22rotate%2818%2036%2056%29%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2242%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%232e9e5b%22%20transform%3D%22rotate%2818%2060%2042%29%22%2F%3E%3Cellipse%20cx%3D%2284%22%20cy%3D%2228%22%20rx%3D%2214%22%20ry%3D%228%22%20fill%3D%22%232e9e5b%22%20transform%3D%22rotate%2818%2084%2028%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(30,90,40,.35))}
+#root .clay-about .map-title::before,#root .clay-about .map-title::after{content:"";position:absolute;top:-14px;width:96px;height:67px;pointer-events:none;z-index:2;background:transparent;filter:drop-shadow(0 3px 2px rgba(30,90,40,.35))}
 #root .clay-about .map-title::before{left:-44px;transform:scaleX(-1) rotate(8deg)}
 #root .clay-about .map-title::after{right:-44px;transform:rotate(8deg)}
-#root .clay-about .topbar::before{left:34px;top:516px;width:420px;height:200px;z-index:4;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20200%22%3E%0A%3Cpath%20d%3D%22M24%20182%20Q16%20146%2062%20138%20L150%20132%20Q196%20132%20198%20158%20Q198%20184%20150%20188%20L66%20192%20Q32%20192%2024%20182Z%22%20fill%3D%22%23ff8a3d%22%2F%3E%0A%3Cellipse%20cx%3D%2230%22%20cy%3D%22170%22%20rx%3D%2216%22%20ry%3D%2211%22%20fill%3D%22%232f7df6%22%20transform%3D%22rotate%28-18%2030%20170%29%22%2F%3E%0A%3Cpath%20d%3D%22M72%20186%20Q88%20166%20100%20154%22%20stroke%3D%22%23ffd9b8%22%20stroke-width%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M150%20186%20Q128%20166%20112%20156%22%20stroke%3D%22%23ffd9b8%22%20stroke-width%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%22102%22%20cy%3D%22150%22%20r%3D%2214%22%20fill%3D%22%23ffd9b8%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22152%22%20r%3D%2213%22%20fill%3D%22%23ffcf9f%22%2F%3E%0A%3Cpath%20d%3D%22M204%20194%20Q198%20160%20246%20152%20L340%20146%20Q388%20146%20390%20170%20Q390%20194%20340%20198%20L250%20200%20Q214%20200%20204%20194Z%22%20fill%3D%22%23ff9fb0%22%2F%3E%0A%3Cellipse%20cx%3D%22212%22%20cy%3D%22184%22%20rx%3D%2216%22%20ry%3D%2211%22%20fill%3D%22%232f7df6%22%20transform%3D%22rotate%28-18%20212%20184%29%22%2F%3E%0A%3Cpath%20d%3D%22M240%20196%20Q250%20178%20256%20168%22%20stroke%3D%22%23ffd9b8%22%20stroke-width%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M322%20196%20Q292%20178%20272%20170%22%20stroke%3D%22%23ffd9b8%22%20stroke-width%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%22256%22%20cy%3D%22164%22%20r%3D%2214%22%20fill%3D%22%23ffd9b8%22%2F%3E%3Ccircle%20cx%3D%22272%22%20cy%3D%22166%22%20r%3D%2213%22%20fill%3D%22%23ffcf9f%22%2F%3E%0A%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 5px 4px rgba(90,45,5,.30))}
-#root .clay-about .r1-about-emblem::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20140%2040%22%3E%3Cg%3E%3Cpath%20d%3D%22M8%2030%20Q6%2012%2026%208%20L44%2014%20Q62%2018%2064%2028%20Q64%2034%2054%2034%20L16%2034%20Q8%2034%208%2030Z%22%20fill%3D%22%232f7df6%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2231%22%20width%3D%2258%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%2255%22%20cy%3D%2225%22%20rx%3D%2210%22%20ry%3D%227%22%20fill%3D%22%23bfe0ff%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2872%200%29%22%3E%3Cpath%20d%3D%22M8%2030%20Q6%2012%2026%208%20L44%2014%20Q62%2018%2064%2028%20Q64%2034%2054%2034%20L16%2034%20Q8%2034%208%2030Z%22%20fill%3D%22%232f7df6%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2231%22%20width%3D%2258%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%2255%22%20cy%3D%2225%22%20rx%3D%2210%22%20ry%3D%227%22%20fill%3D%22%23bfe0ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(20,60,140,.35))}
+#root .clay-about .topbar::before{left:34px;top:516px;width:420px;height:200px;z-index:4;background:transparent;filter:drop-shadow(0 5px 4px rgba(90,45,5,.30))}
+#root .clay-about .r1-about-emblem::before{background:transparent;filter:drop-shadow(0 3px 2px rgba(20,60,140,.35))}
 @media (min-width:641px){
- #root .clay-about .topbar::after{content:"";position:absolute;left:300px;top:112px;width:424px;height:96px;pointer-events:none;z-index:1;border:8px solid #f2a93b;border-bottom:none;border-radius:212px 212px 0 0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20424%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2357b6f2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bfe9ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22424%22%20height%3D%2296%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Cellipse%20cx%3D%2286%22%20cy%3D%2234%22%20rx%3D%2246%22%20ry%3D%2217%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%22122%22%20cy%3D%2227%22%20rx%3D%2234%22%20ry%3D%2215%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%22330%22%20cy%3D%2230%22%20rx%3D%2248%22%20ry%3D%2217%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%22366%22%20cy%3D%2223%22%20rx%3D%2232%22%20ry%3D%2214%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M238%2096%20L318%2034%20L366%2072%20L392%2052%20L424%2096%20Z%22%20fill%3D%22%237d9fc4%22%2F%3E%3Cpath%20d%3D%22M318%2034%20L340%2054%20L326%2058%20L314%2048%20L300%2056%20Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M0%2096%20Q70%2058%20140%2084%20T300%2088%20T424%2080%20L424%2096%20Z%22%20fill%3D%22%2358b368%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2282%22%20r%3D%2220%22%20fill%3D%22%233f9e57%22%2F%3E%3Ccircle%20cx%3D%22386%22%20cy%3D%2284%22%20r%3D%2222%22%20fill%3D%22%233f9e57%22%2F%3E%3C%2Fsvg%3E") center/cover no-repeat;box-shadow:inset 0 0 0 4px #ffe3ae}
+ #root .clay-about .topbar::after{content:"";position:absolute;left:300px;top:112px;width:424px;height:96px;pointer-events:none;z-index:1;border:8px solid #f2a93b;border-bottom:none;border-radius:var(--radius-pill);background:transparent;box-shadow:var(--shadow-1)}
  #root .clay-about .r1-about-kids{clip-path:inset(0 28% 30% 0)!important}
  #root .clay-about .r1-about-listener{clip-path:inset(0 0 26% 0)!important}
  #root .clay-about .r1-about-emblem::before{left:380px;top:550px;width:140px;height:40px}
@@ -469,3 +470,34 @@
  #root .clay-about .map-title::before{left:-18px}
  #root .clay-about .map-title::after{right:-18px}
 }
+
+/* 看板 #155：五頁只用 tokens（規格第1-4節） */
+#root .clay-about, #root .clay-about * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
+#root .clay-about button,#root .clay-about section,#root .clay-about div,#root .clay-about span,#root .clay-about p,#root .clay-about li,#root .clay-about label,#root .clay-about h1,#root .clay-about h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
+#root .clay-about h1, #root .clay-about h1 * { font-size:var(--fs-xl) !important; }
+#root .clay-about h2, #root .clay-about h2 * { font-size:var(--fs-lg) !important; }
+#root .clay-about .lesson-no,#root .clay-about .lesson-chars,#root .clay-about .lesson-count,#root .clay-about .lesson-stars,#root .clay-about .grade-meta,#root .clay-about .companion-name,#root .clay-about .companion-speaker,#root .clay-about .parent-lesson-meta,#root .clay-about .parent-quiz-stars,#root .clay-about .about-link-note,#root .clay-about .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
+#root .clay-about .home-town,#root .clay-about .home-quiz-stars,#root .clay-about .lesson-title,#root .clay-about .grade-name,#root .clay-about .setting-label,#root .clay-about .clay-switch-label,#root .clay-about .station-label,#root .clay-about p,#root .clay-about li,#root .clay-about dt,#root .clay-about dd { font-size:var(--fs-sm) !important; }
+#root .clay-about .station-char { font-size:var(--fs-lg) !important; }
+#root .clay-about button { line-height:2 !important; }
+#root .clay-about .round-btn,#root .clay-about .topbar .round-btn,#root .clay-about .r1-about-tools .round-btn,#root .clay-about .topbar-actions .round-btn { width:var(--size-icon-btn) !important; height:var(--size-icon-btn) !important; min-width:var(--size-icon-btn) !important; min-height:var(--size-icon-btn) !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-2) !important; padding:var(--space-4) !important; flex:none !important; }
+#root .clay-about .big-btn,#root .clay-about .r1-about-confirm { width:280px !important; height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--primary) !important; color:var(--primary-ink) !important; box-shadow:var(--shadow-2) !important; font-size:var(--fs-md) !important; padding:var(--space-8) var(--space-24) !important; }
+#root .clay-about .chip-btn,#root .clay-about .version-chip { width:168px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-16) !important; }
+#root .clay-about .lesson-grid { grid-auto-rows:1fr !important; }
+#root .clay-about .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-about .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-about .station,#root .clay-about .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-about .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+#root .clay-about .option-btn { height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-about .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
+#root .clay-about .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-about .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
+#root .clay-about .about-list,#root .clay-about .parent-lesson,#root .clay-about .settings-list,#root .clay-about .voice-note,#root .clay-about .home-quiz-stars,#root .clay-about .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-about .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
+#root .clay-about .r1-about-confirm{left:var(--space-16) !important;right:auto !important;max-width:calc(100vw - 32px) !important}
+#root .clay-about .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .clay-about{max-width:100vw !important;overflow-x:clip !important}
+#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+#root .clay-about .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important;margin:0 !important;z-index:20 !important}
+#root .clay-about .r1-about-confirm{left:50% !important;transform:translateX(-50%) !important}

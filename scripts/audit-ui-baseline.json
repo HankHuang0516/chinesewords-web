@@ -1,6 +1,6 @@
 {
- "note": "H 硬寫值基準（只能減不能增）；art/b-impl 26 個 CSS 掃描；更新：npm run audit:ui -- --update-baseline",
- "total": 1087,
+ "note": "H 硬寫值基準（只能減不能增）；看板 #155 五頁負責檔歸零後更新；更新：npm run audit:ui -- --update-baseline",
+ "total": 870,
  "byProperty": {
   "gap": 184,
   "font-size": 208,
@@ -30,21 +30,15 @@
   "src/components/tile-feedback.css": 1,
   "src/components/word-counting-art.css": 7,
   "src/kids-accessibility.css": 31,
-  "src/screens/clay-about.css": 85,
   "src/screens/clay-dictation.css": 14,
-  "src/screens/clay-parent.css": 21,
   "src/screens/clay-r2-complete.css": 4,
   "src/screens/clay-r2-quiz.css": 31,
   "src/screens/clay-r2-stroke.css": 33,
   "src/screens/clay-r3-word.css": 32,
   "src/screens/clay-r4-sentence.css": 41,
   "src/screens/clay-round-one.css": 78,
-  "src/screens/clay-settings.css": 62,
   "src/screens/clay-stages.css": 110,
-  "src/screens/r3-home.css": 36,
-  "src/screens/r3-map.css": 5,
   "src/screens/r3-quiz.css": 16,
-  "src/screens/r3-settings.css": 8,
   "src/screens/r3-story.css": 22,
   "src/styles.css": 370
  }
