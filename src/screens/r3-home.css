@@ -136,3 +136,40 @@
 @media (max-width: 640px) {
   #root .home.screen .lesson-info { padding: 4px 6px !important; }
 }
+
+/* #69 r9: companion greeting row pushed grade tabs/cards 144-178px
+   off target (prod 63628a1fd home 6.92/6.92). Keep the feature:
+   move it after the lesson grid (before footer) via flex order and compact it,
+   so grade tabs/cards return to target and nothing is covered. */
+#root .home.screen { display: flex; flex-direction: column; }
+#root .home.screen > * { flex: none; }
+#root .home.screen .topbar { order: 0; }
+#root .home.screen .home-voice-note { order: 1; }
+#root .home.screen .grade-row { order: 2; }
+#root .home.screen .term-section { order: 3; }
+#root .home.screen .home-footer { order: 5; }
+#root .home.screen .companion-stage {
+  order: 4;
+  flex-wrap: nowrap;
+  margin: 10px auto 20px;
+  padding: 6px 12px;
+  gap: 6px;
+  max-width: min(640px, 94vw);
+  border-radius: 20px;
+}
+#root .home.screen .companion-btn { min-width: 56px; min-height: 56px; padding: 2px; }
+#root .home.screen .companion-btn svg { width: 48px; }
+#root .home.screen .companion-name { font-size: 12px; }
+#root .home.screen .companion-bubble {
+  padding: 8px 12px;
+  font-size: 16px;
+  min-height: 52px;
+  max-width: min(320px, 80vw);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  #root .home.screen .companion-stage { padding: 5px 8px; gap: 4px; }
+  #root .home.screen .companion-btn svg { width: 40px; }
+  #root .home.screen .companion-bubble { font-size: 14px; padding: 7px 10px; }
+}
