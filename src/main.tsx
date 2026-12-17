@@ -2,6 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles.css';
+import './ui/tokens.css';
+import './ui/components.css';
 import './kids-accessibility.css';
 import './screens/clay-round-one.css';
 import { applyQaDocumentMarks } from './support/qa-mode';

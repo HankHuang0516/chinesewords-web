@@ -40,11 +40,13 @@ import { RestReminder } from './components/RestReminder';
 import { QaBadge } from './components/QaBadge';
 import { QaJumpMenu } from './components/QaJumpMenu';
 import { ClayPanel } from './components/ClayPanel';
+import { UiShowcase } from './ui/UiShowcase';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 import { useQuizPhoneBackground } from './art/preload-quiz-phone';
 
 type Route =
   | { name: 'home' }
+  | { name: 'ui-showcase' }
   | { name: 'locked-grade'; grade: number }
   | { name: 'settings' }
   | { name: 'about' }
@@ -59,6 +61,7 @@ function parseHash(): Route {
   try { parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
   catch { return { name: 'home' }; }
   if (parts[0] === 'grade' && /^[1-6]$/.test(parts[1] ?? '')) return { name: 'locked-grade', grade: Number(parts[1]) };
+  if (parts[0] === 'ui-showcase') return { name: 'ui-showcase' };
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
@@ -81,6 +84,7 @@ function parseHash(): Route {
 
 function routeHash(route: Route): string {
   if (route.name === 'home') return '#/';
+  if (route.name === 'ui-showcase') return '#/ui-showcase';
   if (route.name === 'locked-grade') return `#/grade/${route.grade}`;
   if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
   if (route.name === 'map') return `#/lesson/${route.lessonId}`;
@@ -182,7 +186,9 @@ export default function App() {
   }, []);
 
   let body: React.ReactNode;
-  if (error) {
+  if (route.name === 'ui-showcase') {
+    body = <UiShowcase />;
+  } else if (error) {
     body = (
       <main className="screen center-screen">
         <p className="big-message"><Art id="ui/sprout" alt="小芽苗" decorative /> 這一課還沒準備好</p>
@@ -381,7 +387,7 @@ export default function App() {
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' ? null
+      : route.name === 'quiz' || route.name === 'ui-showcase' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
             : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
