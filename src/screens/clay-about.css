@@ -328,3 +328,12 @@
 @media (max-width:375px){
  #root .clay-about .r1-about-mobile-cast img:last-child{transform:translate(24px,-83px)!important}
 }
+/* #69 r12: cw#96 enlarged mobile about tool buttons 80->84 but the
+   group shifted left; story button centre (240,72) vs target
+   (258,64) = 5.05% of width (muse-14 E2E 451395bfc, limit 5%).
+   Shift the mobile tool group right 12px and up 6px: story centre
+   -> (252,66), explanation dx -8 -> +4; size 84 kept. Right edge
+   386 at 390px / 356 at 360px, inside screen. iPad untouched. */
+@media (max-width:640px){
+ #root .clay-about .r1-about-tools{transform:translate(12px,-6px)!important}
+}
