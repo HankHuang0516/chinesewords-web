@@ -76,9 +76,9 @@
     margin: 0; padding: 2px 8px; font-size: 14px;
   }
   .flow-stroke .bpmf-side .stroke-buttons { flex-wrap: nowrap; }
-  .flow-stroke .bpmf-side .stroke-buttons .big-btn { flex: 1 1 0; min-width: 0; padding: 4px 2px; }
-  .flow-stroke .bpmf-side .stroke-buttons .art-slot:not(.art-slot-placeholder) { width: 32px; height: 32px; }
+  .flow-stroke .bpmf-side .stroke-buttons .big-btn { flex: 1 1 auto; min-width: 56px; padding: 4px 2px; }
+  .flow-stroke .bpmf-side .stroke-buttons .art-slot:not(.art-slot-placeholder) { flex: none; width: 48px; height: 48px; }
   .flow-stroke:has(.bpmf-rep) .flow-footer { padding-block: 2px; margin: 0; }
   .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn { height: 56px; min-height: 56px; padding-block: 2px; }
-  .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn .art-slot { height: 40px; width: auto; }
+  .flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn .art-slot { flex: none; height: 48px; width: auto; }
 }
