@@ -11,6 +11,7 @@ import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
 import { DictationRecall } from './DictationRecall';
+import { Chip, IconButton, PrimaryButton } from '../ui/components';
 import './clay-r3-word.css';
 import './clay-r2-stroke.css';
 import './clay-r4-sentence.css';
@@ -458,9 +459,16 @@ export function CharFlow({
   return (
     <main className={`screen flow-screen flow-${step}${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
       <header className="topbar">
-        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
-          <Art id={clay || clayPractice ? step === 'sentence' ? "ui/stage-skins/sentence-back" : "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
-        </button>
+        {/* 看板 #157：拼句頁首返回改共用 IconButton；筆順/拼詞（#156）維持原鈕 */}
+        {step === 'sentence' ? (
+          <IconButton className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
+            <Art id="ui/stage-skins/sentence-back" alt="左箭頭" decorative />
+          </IconButton>
+        ) : (
+          <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
+            <Art id={clay || clayPractice ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
+          </button>
+        )}
         <h1 className={step === 'word' ? 'r4-word-heading' : 'map-title'}>
           {step === 'word' ? <>拼詞 <span className="r4-word-hint">把字卡拖進空格</span></> : <>「{data.char}」{stepLabel}</>}
         </h1>
@@ -478,9 +486,9 @@ export function CharFlow({
 
       {step === 'sentence' && prompt && (
         <div className="flow-prompt-audio">
-          <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
+          <Chip className="chip-btn" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
             <Art id={clayPractice ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> 點我聽
-          </button>
+          </Chip>
         </div>
       )}
 
@@ -524,14 +532,13 @@ export function CharFlow({
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
               <div className="sentence-actions">
-                <button
-                  type="button"
-                  className="big-btn big-btn-primary" data-ui="primary-btn"
+                <PrimaryButton
+                  className="big-btn big-btn-primary"
                   data-testid="btn-scatter"
                   onClick={() => setSentPhase('build')}
                 >
                   <Art id={clayPractice ? "ui/stage-skins/quiz-next" : "ui/puzzle"} alt="拼圖" decorative /> 開始拼
-                </button>
+                </PrimaryButton>
               </div>
             </div>
           )}
@@ -558,7 +565,7 @@ export function CharFlow({
               <div className="emoji-pic" data-testid="emoji-pic">
                 <Art missingText={clayPractice ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
               </div>
-              <RubyLine ruby={sentence.ruby} size={56} highlight={data.char} />
+              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
             </div>
           )}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
@@ -567,15 +574,26 @@ export function CharFlow({
 
       {(step !== 'word' || !word) && <footer className="flow-footer r1-learning-footer">
         {step !== 'stroke' && <Art id="ui/stage-skins/map-mascot" decorative className="r1-learning-mascot" />}
-        <button
-          type="button"
-          className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" aria-label="下一步"
-          data-testid="btn-next"
-          disabled={!canAdvance}
-          onClick={next}
-        >
-          <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/stage-skins/practice-next"} decorative /><span className="r1-next-label">下一步</span>
-        </button>
+        {step === 'sentence' ? (
+          <PrimaryButton
+            className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" aria-label="下一步"
+            data-testid="btn-next"
+            disabled={!canAdvance}
+            onClick={next}
+          >
+            <Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一步</span>
+          </PrimaryButton>
+        ) : (
+          <button
+            type="button"
+            className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" aria-label="下一步"
+            data-testid="btn-next"
+            disabled={!canAdvance}
+            onClick={next}
+          >
+            <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/stage-skins/practice-next"} decorative /><span className="r1-next-label">下一步</span>
+          </button>
+        )}
       </footer>}
     </main>
   );

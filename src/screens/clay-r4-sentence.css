@@ -22,7 +22,8 @@
   height: 15.6dvh;
   min-width: 56px;
   min-height: 56px;
-  margin: 0.6dvh 0 0 1.25vw;
+  --sentence-back-offset: 0.6dvh 0 0 1.25vw;
+  margin: var(--sentence-back-offset);
   padding: 0;
   background: none;
   box-shadow: none;
@@ -61,8 +62,8 @@
   height: 14.4dvh;
   min-width: 96px;
   min-height: 56px;
-  border-radius: 999px;
-  font-size: clamp(16px, 2vw, 22px);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
   font-weight: 800;
 }
 #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn .art-slot {
@@ -92,14 +93,15 @@
   transform: translateX(-50%);
   z-index: 2;
   margin: 0;
-  padding: 4px 14px;
-  font-size: 16px;
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 #root .flow-sentence.clay-sentence.flow-screen .tile-board {
   width: 100%;
   gap: 0;
-  margin-top: -2.2dvh;
+  --sentence-board-shift: -2.2dvh;
+  margin-top: var(--sentence-board-shift);
 }
 #root .flow-sentence.clay-sentence.flow-screen .slots {
   display: flex;
@@ -117,13 +119,13 @@
   height: 17.5dvh !important;
   min-width: 72px;
   min-height: 72px;
-  padding: 6px;
+  padding: var(--space-4);
 }
 #root .flow-sentence.clay-sentence.flow-screen .tray {
   display: flex;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: 0.6vw;
+  gap: var(--space-4);
   width: 100%;
   max-width: none;
   margin: 0;
@@ -137,7 +139,7 @@
   height: 20.8dvh !important;
   min-width: 72px;
   min-height: 72px;
-  padding: 6px;
+  padding: var(--space-4);
 }
 #root .flow-sentence.clay-sentence.flow-screen .flow-footer {
   position: static;
@@ -167,8 +169,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2dvh;
-  padding-top: 1dvh;
+  gap: var(--space-16);
+  padding-top: var(--space-8);
 }
 
 @media (max-width: 760px) {
@@ -179,14 +181,16 @@
   #root .flow-sentence.clay-sentence.flow-screen > .topbar .round-btn {
     width: 24.1vw;
     height: 10dvh;
-    margin: 1.7dvh 0 0 3.1vw;
+    --sentence-back-offset-phone: 1.7dvh 0 0 3.1vw;
+    margin: var(--sentence-back-offset-phone);
   }
   #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title {
     position: static;
     order: 3;
     width: 88.2vw;
     min-height: 11.1dvh;
-    margin: 0.6dvh auto 0;
+    --sentence-title-offset: 0.6dvh auto 0;
+    margin: var(--sentence-title-offset);
   }
   #root .flow-sentence.clay-sentence.flow-screen .flow-dots {
     top: 23.5dvh;
@@ -203,13 +207,15 @@
   #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
     width: 96vw;
     height: 20dvh;
-    margin-bottom: -6.5dvh;
+    --sentence-art-overlap: -6.5dvh;
+    margin-bottom: var(--sentence-art-overlap);
   }
   #root .flow-sentence.clay-sentence.flow-screen .build-prompt {
     top: 19.6dvh;
   }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board {
-    margin-top: 0.4dvh;
+    --sentence-board-shift-phone: 0.4dvh;
+    margin-top: var(--sentence-board-shift-phone);
   }
   #root .flow-sentence.clay-sentence.flow-screen .slot {
     width: 24vw !important;
@@ -266,12 +272,14 @@
 @media (max-width: 760px) {
   /* Taller stage-skin art pushed slots down; pull the board back up. */
   #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
-    margin-bottom: -8.6dvh;
+    --sentence-art-overlap-2: -8.6dvh;
+    margin-bottom: var(--sentence-art-overlap-2);
   }
 }
 @media (max-width: 760px) {
   #root .flow-sentence.clay-sentence.flow-screen .practice-lesson-art {
-    margin-bottom: -9.8dvh;
+    --sentence-art-overlap-3: -9.8dvh;
+    margin-bottom: var(--sentence-art-overlap-3);
   }
 }
 /* Review fix: on iPad the stage-skin characters sat ~55px too low vs the
@@ -283,7 +291,8 @@
        bottom stays behind the answer slots. object-position keeps the
        same crop offset as before so content shifts exactly 55px. */
     height: calc(33.3dvh + 55px);
-    margin-top: -55px;
+    --sentence-art-shift: -55px;
+    margin-top: var(--sentence-art-shift);
     object-position: 50% 51%;
     /* Fade the art rectangle top/side edges into the page background
        scene; bottom stays opaque behind the answer slots. The art sky
@@ -309,14 +318,14 @@
    matched to docs/target/sentence. Positions unchanged. */
 /* Speaker chip: cream clay pill, thick yellow rim, big blue speaker. */
 #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
-  background: linear-gradient(#fff8e2, #ffedbe);
-  border: 4px solid #f5b301;
-  box-shadow: 0 5px 0 rgba(176, 116, 16, .45), inset 0 2px 0 #fff;
-  color: #4f2a12;
+  background: var(--panel);
+  border: 4px solid var(--star);
+  box-shadow: var(--shadow-2);
+  color: var(--primary-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-8);
 }
 #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn .art-slot {
   width: 42%;
@@ -332,8 +341,8 @@
 }
 /* Hint pill: same cream clay row style as the title frame. */
 #root .flow-sentence.clay-sentence.flow-screen .build-prompt {
-  box-shadow: 0 4px 0 rgba(176, 116, 16, .4);
-  color: #4f2a12;
+  box-shadow: var(--shadow-1);
+  color: var(--primary-ink);
   font-weight: 800;
 }
 /* Mascot: closer to the target's saturated green. */
@@ -347,13 +356,13 @@
   filter: saturate(.96) brightness(.97);
 }
 #root .flow-sentence.clay-sentence.flow-screen .r1-next-label {
-  background: linear-gradient(#fff8e2, #ffedbe);
-  border: 3px solid #f5b301;
-  border-radius: 999px;
-  color: #4f2a12;
+  background: var(--panel);
+  border: 3px solid var(--star);
+  border-radius: var(--radius-pill);
+  color: var(--primary-ink);
   font-weight: 800;
-  padding: 2px 12px;
-  box-shadow: 0 3px 0 rgba(176, 116, 16, .45);
+  padding: var(--space-4) var(--space-12);
+  box-shadow: var(--shadow-1);
 }
 @media (max-width: 760px) {
   /* Fade the stage-skin rectangle edges into the page background scene
@@ -379,7 +388,10 @@
     right: 0;
     bottom: 0;
     height: 36dvh;
-    background: url('/art/bg/char-sentence-tablet.webp') 50% 100% / 240% auto no-repeat;
+    background-image: url('/art/bg/char-sentence-tablet.webp');
+    background-position: 50% 100%;
+    background-size: 240% auto;
+    background-repeat: no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 56px);
     mask-image: linear-gradient(to bottom, transparent, black 56px);
     pointer-events: none;
@@ -390,9 +402,9 @@
 }
 @media (max-width: 760px) {
   #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
-    font-size: 17px;
-    gap: 4px;
-    padding: 4px 10px;
+    font-size: var(--fs-xs);
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-8);
   }
   #root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn .art-slot {
     width: 34%;
@@ -429,18 +441,18 @@
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .tile { width: min(22.6vw, calc((94vw - 8 * 0.6vw) / 9)) !important; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .tile { width: min(22.6vw, calc((94vw - 9 * 0.6vw) / 10)) !important; }
   /* Ruby glyphs shrink with the cards so zhuyin stays inside the tile. */
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .ruby { font-size: 36px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .ruby { --sentence-ruby-long: 36px; font-size: var(--sentence-ruby-long) !important; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .ruby,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .ruby,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .ruby,
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby { font-size: 30px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby { --sentence-ruby-longer: 30px; font-size: var(--sentence-ruby-longer) !important; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .ruby-zhuyin,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby-zhuyin,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .ruby-zhuyin,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .ruby-zhuyin,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .ruby-zhuyin,
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby-zhuyin { font-size: 10px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby-zhuyin { --sentence-zhuyin-long: 10px; font-size: var(--sentence-zhuyin-long) !important; }
 }
 
 /* 看板 #127 (Dot issue #35): on phones a one-row six-slot board shrinks
@@ -451,7 +463,8 @@
    counts (incl. #122 seven-slot shrink) are untouched. */
 @media (max-width: 480px) {
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] {
-    margin-top: -11dvh;
+    --sentence-board-shift-six: -11dvh;
+    margin-top: var(--sentence-board-shift-six);
   }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slots,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tray {
@@ -459,8 +472,8 @@
     width: 94vw;
     margin-inline: auto;
   }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slots { row-gap: 4px; column-gap: 0.8vw; }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tray { row-gap: 6px; column-gap: 2vw; margin-top: 6px; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slots { row-gap: var(--space-4); column-gap: var(--space-4); }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tray { row-gap: var(--space-8); column-gap: var(--space-8); margin-top: var(--space-8); }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slot {
     width: 22.5vw !important;
     height: clamp(72px, 10dvh, 84px) !important;
@@ -473,8 +486,8 @@
     min-width: 72px;
     min-height: 72px;
   }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby { font-size: 36px !important; }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby-zhuyin { font-size: 12px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby { --sentence-ruby-long: 36px; font-size: var(--sentence-ruby-long) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby-zhuyin { --sentence-zhuyin-six: 12px; font-size: var(--sentence-zhuyin-six) !important; }
   /* Hint pill sat over the first slot row once the board moved up. */
   #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="6"]) .build-prompt {
     transform: translate(-50%, calc(-10dvh - 20px));
@@ -505,3 +518,70 @@
     --r1-next-size: 10vw;
   }
 }
+
+/* 看板 #157：拼句改 tokens（docs/UI-SPEC.md 第 1、3、4 節）。
+   頁面 CSS 只管位置；字級/圓角/顏色/陰影只寫 var(--…)。 */
+#root .flow-sentence.clay-sentence .map-title {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xl);
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+#root .flow-sentence.clay-sentence .build-prompt {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-pill);
+}
+#root .flow-sentence.clay-sentence .flow-dots .dot {
+  border-radius: var(--radius-circle);
+  background: var(--line);
+  box-shadow: var(--shadow-1);
+}
+#root .flow-sentence.clay-sentence .flow-dots .dot-on { background: var(--primary); }
+#root .flow-sentence.clay-sentence :is(.slot, .tile) {
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+#root .flow-sentence.clay-sentence .ruby { color: var(--ink); }
+#root .flow-sentence.clay-sentence .art-placeholder {
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-1);
+}
+#root .flow-sentence.clay-sentence .art-placeholder-id {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  padding: var(--space-4) var(--space-8);
+}
+#root .flow-sentence.clay-sentence .sentence-done .emoji-pic {
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-1);
+}
+#root .flow-sentence.clay-sentence :is(.ui-icon-btn, .ui-primary-btn, .ui-chip) { margin: 0; }
+#root .flow-sentence.clay-sentence :is(.ui-icon-btn, .dot) { border-radius: var(--radius-circle); }
+#root .flow-sentence.clay-sentence :is(.ui-primary-btn, .ui-chip) {
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 3;
+  border-radius: var(--radius-pill);
+}
+#root .flow-sentence.clay-sentence .r1-next-label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  line-height: 3;
+}
+#root .flow-sentence.clay-sentence :is(.ui-icon-btn, .dot) { border-radius: var(--radius-pill); }
+#root .flow-sentence.clay-sentence .ui-chip { line-height: 4; }
+#root .flow-sentence.clay-sentence .dot { border-radius: var(--radius-pill) !important; }
+#root .flow-sentence.clay-sentence img.art-slot { border-radius: var(--radius-card); }

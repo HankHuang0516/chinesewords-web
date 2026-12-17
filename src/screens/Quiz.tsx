@@ -12,6 +12,7 @@ import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
+import { PrimaryButton, SecondaryButton } from '../ui/components';
 
 import './clay-r2-quiz.css';
 import './r3-quiz.css';
@@ -41,7 +42,6 @@ export function Quiz({
   const [itemIdx, setItemIdx] = useState(0);
   const [hearts, setHearts] = useState(5);
   const heartsRef = useRef(5);
-  const retryRef = useRef<HTMLButtonElement>(null);
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished' | 'exhausted'>('answer');
   const [wrongArtwork, setWrongArtwork] = useState(false);
@@ -57,7 +57,6 @@ export function Quiz({
   useEffect(() => () => setInProgress?.(false), []);
   useEffect(() => {
     if (phase === 'exhausted') {
-      retryRef.current?.focus({ preventScroll: true });
       say(OUT_OF_HEARTS);
     }
   }, [phase]);
@@ -193,8 +192,8 @@ export function Quiz({
           <div className="quiz-comfort-mascot"><MascotReaction reaction="comfort" /></div>
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
-            <button ref={retryRef} type="button" className="big-btn big-btn-primary" data-ui="primary-btn" onClick={retry}>再挑戰一次</button>
-            <button type="button" className="big-btn" data-ui="secondary-btn" onClick={onBack}>回地圖</button>
+            <PrimaryButton autoFocus className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</PrimaryButton>
+            <SecondaryButton className="big-btn" onClick={onBack}>回地圖</SecondaryButton>
           </div>
         </ClayPanel>
       ) : phase !== 'finished' ? (

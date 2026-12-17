@@ -9,6 +9,7 @@ import { CompanionStage } from '../components/CompanionStage';
 import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
+import { IconButton, PrimaryButton, SecondaryButton } from '../ui/components';
 import './clay-r2-complete.css';
 import './r3-story.css';
 
@@ -59,10 +60,10 @@ export function Storybook({
   if (completedView) return (
     <main className="screen course-finished clay-r2-complete" data-testid="course-finished">
       <header className="topbar">
-        <button type="button" className="round-btn r2-complete-back" aria-label="回故事書" onClick={() => {
+        <IconButton className="round-btn r2-complete-back" aria-label="回故事書" onClick={() => {
           if (arrived) setPage(pages.length - 1);
           onBack();
-        }}><Art id="ui/stage-skins/complete-back" decorative /></button>
+        }}><Art id="ui/stage-skins/complete-back" decorative /></IconButton>
         <Art id="ui/stage-skins/complete-title" className="r2-complete-title" decorative />
         <h1><span>這一課完成了！</span></h1>
       </header>
@@ -74,21 +75,21 @@ export function Storybook({
         <MascotReaction reaction="cheer" />
       </div>
       <footer className="course-award-actions">
-        {onNextLesson && <button type="button" className="round-btn r2-complete-next" aria-label="下一課" onClick={onNextLesson}><Art id="ui/stage-skins/stroke-next" decorative /></button>}
-        <button type="button" className="round-btn r2-complete-home" aria-label="回首頁" onClick={onHome}><Art id="ui/stage-skins/complete-home" decorative /></button>
+        {onNextLesson && <IconButton className="round-btn r2-complete-next" aria-label="下一課" onClick={onNextLesson}><Art id="ui/stage-skins/stroke-next" decorative /></IconButton>}
+        <IconButton className="round-btn r2-complete-home" aria-label="回首頁" onClick={onHome}><Art id="ui/stage-skins/complete-home" decorative /></IconButton>
       </footer>
     </main>
   );
   return (
     <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story">
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
+        <IconButton className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
-        </button>
+        </IconButton>
         <h1 className="r3-story-visually-hidden">《{lesson.story.title}》</h1>
-        <button className="round-btn clay-story-say" aria-label="朗讀本頁" type="button" onClick={() => { stopSaying(); say(pages[page].text); }}>
+        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { stopSaying(); say(pages[page].text); }}>
           <Art id="ui/stage-skins/story-say" decorative />
-        </button>
+        </IconButton>
       </header>
 
       <section className="story-body" data-testid="story-page" data-page={page}>
@@ -96,19 +97,19 @@ export function Storybook({
           <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
         </div>
         <div className="story-words">
-          <RubyLine ruby={pages[page].ruby} size={38} keepPunctuation />
+          <RubyLine ruby={pages[page].ruby} size={48} keepPunctuation />
         </div>
-        <button type="button" className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
+        <IconButton className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
           data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
           <Art id="ui/stage-skins/story-prev" decorative />
           <span className="r4-story-turn-label">上一頁</span>
-        </button>
+        </IconButton>
         {!isLast && (
-          <button type="button" className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
+          <IconButton className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
             data-testid="btn-next-page" onClick={() => goPage(page + 1)}>
             <Art id="ui/stage-skins/story-next" decorative />
             <span className="r4-story-turn-label">下一頁</span>
-          </button>
+          </IconButton>
         )}
         <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
           {page + 1}／{pages.length}
@@ -122,10 +123,10 @@ export function Storybook({
             <p className="story-done" data-testid="story-done" role="status">
               <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
             </p>
-            <button type="button" className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</button>
-            <button type="button" className="big-btn big-btn-primary" data-testid="btn-back-map" onClick={onBack}>
+            <PrimaryButton className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</PrimaryButton>
+            <SecondaryButton className="big-btn" data-testid="btn-back-map" onClick={onBack}>
               回地圖 <Art id="ui/map" alt="地圖" decorative />
-            </button>
+            </SecondaryButton>
           </>
         )}
       </footer>

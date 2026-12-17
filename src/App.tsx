@@ -41,6 +41,7 @@ import { QaBadge } from './components/QaBadge';
 import { QaJumpMenu } from './components/QaJumpMenu';
 import { ClayPanel } from './components/ClayPanel';
 import { UiShowcase } from './ui/UiShowcase';
+import { PrimaryButton } from './ui/components';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
 import { useQuizPhoneBackground } from './art/preload-quiz-phone';
 
@@ -287,7 +288,7 @@ export default function App() {
             <h2 id="locked-quiz-title">小測驗還沒開啟</h2>
             <p>先學完這一組生字，就能做小測驗。</p>
             <div className="clay-panel-actions">
-              <button type="button" className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+              <PrimaryButton className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</PrimaryButton>
             </div>
           </ClayPanel>
         </main>
@@ -314,7 +315,7 @@ export default function App() {
             <h2 id="locked-story-title">故事書還沒開啟</h2>
             <p>先完成這一課的生字和小測驗，就能讀故事。</p>
             <div className="clay-panel-actions">
-              <button type="button" className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+              <PrimaryButton className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</PrimaryButton>
             </div>
           </ClayPanel>
         </main>
