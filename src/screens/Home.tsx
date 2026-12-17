@@ -1,28 +1,46 @@
 import { useEffect, useRef, useState } from 'react';
+import './r3-home.css';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
-import { learnedCount, type Progress } from '../progress/progress';
+import { learnedCount, lessonQuizStarTotal, type Progress } from '../progress/progress';
+import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
+import { Art, ArtStars } from '../art/Art';
+import { GRADE_NAMES } from './ClayEntry';
+import { ParentHoldGate } from '../components/ParentHoldGate';
+import { SupportPanel } from '../components/SupportPanel';
+import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
+import { townState } from '../story/town';
+import { CompanionStage } from '../components/CompanionStage';
+import { storageKey } from '../support/qa-mode';
 
-const LESSON_EMOJI = ['🔢', '👏', '🧸', '🌳', '🐸', '🔍', '🌸'];
-const LESSON_COLORS = ['#fff3bf', '#ffe3ec', '#fff3bf', '#d3f9d8', '#d0ebff', '#e5dbff', '#ffe8cc'];
-const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
+const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 
 export function Home({
   index,
   progress,
   onOpenLesson,
+  onOpenLockedGrade,
   onOpenSettings,
   onOpenParent,
   onOpenAbout,
+  onConfirmSupport,
+  forceSupportPanel = false,
+  onDismissLockedLink,
 }: {
   index: LessonIndex;
   progress: Progress;
   onOpenLesson: (id: string) => void;
+  onOpenLockedGrade: (grade: number) => void;
   onOpenSettings: () => void;
   onOpenParent: () => void;
   onOpenAbout: () => void;
+  onConfirmSupport: () => void;
+  forceSupportPanel?: boolean;
+  onDismissLockedLink?: () => void;
 }) {
-  const [toast, setToast] = useState('');
+  const [supportOpen, setSupportOpen] = useState(false);
+  const totalStars = totalQuizStars(progress);
+  const [parentGate, setParentGate] = useState(false);
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
@@ -32,17 +50,20 @@ export function Home({
   useEffect(() => {
     let seen = false;
     try {
-      seen = localStorage.getItem('chinesewords-voice-note-seen') === '1';
+      seen = localStorage.getItem(storageKey('chinesewords-voice-note-seen')) === '1';
     } catch {
       seen = false;
     }
     if (seen) return;
-    const check = () => {
-      if (!hasTaiwanVoice()) setShowVoiceNote(true);
+    let alive = true;
+    const check = async () => {
+      const recorded = await hasVivianVoice();
+      if (alive) setShowVoiceNote(!recorded && !hasTaiwanVoice());
     };
     const t = setTimeout(check, 800);
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
     return () => {
+      alive = false;
       clearTimeout(t);
       window.speechSynthesis?.removeEventListener?.('voiceschanged', check);
     };
@@ -51,7 +72,7 @@ export function Home({
   const dismissVoiceNote = () => {
     setShowVoiceNote(false);
     try {
-      localStorage.setItem('chinesewords-voice-note-seen', '1');
+      localStorage.setItem(storageKey('chinesewords-voice-note-seen'), '1');
     } catch {
       // 存不進去就這次關掉
     }
@@ -72,60 +93,54 @@ export function Home({
     holdTimer.current = null;
     setHolding(false);
     if (!holdFired.current) {
-      setToast('家長頁要長按 2 秒喔');
+      setParentGate(true);
       say('長按兩秒');
-      setTimeout(() => setToast(''), 2200);
     }
   };
 
   const lessonCard = (l: LessonIndexEntry, i: number) => {
     const learned = learnedCount(progress, l.id);
+    const earnedStars = lessonQuizStarTotal(progress, l.id);
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
-    if (!l.ready) {
-      return (
-        <button
-          key={l.id}
-          type="button"
-          className="lesson-card lesson-card-notready"
-          data-testid="lesson-card"
-          data-lesson={l.id}
-          data-ready="false"
-          disabled
-          aria-label={`${label} ${l.title}，準備中`}
-        >
-          <span className="lesson-emoji" aria-hidden>
-            {l.icon ?? '🌱'}
-          </span>
-          <span className="lesson-no">{label}</span>
-          <span className="lesson-title">{l.title}</span>
-          <span className="lesson-chars">{[...l.chars].join(' ')}</span>
-          <span className="lesson-notready">準備中</span>
-        </button>
-      );
-    }
+    const asset=String(i % 6 + 1);
+    const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
     return (
       <button
         key={l.id}
         type="button"
-        className="lesson-card"
-        data-testid="lesson-card"
+        className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
+        data-testid="lesson-card" data-ui="lesson-card"
         data-lesson={l.id}
-        data-ready="true"
-        style={{ background: LESSON_COLORS[i % LESSON_COLORS.length] }}
-        onClick={() => onOpenLesson(l.id)}
+        data-ready={String(l.ready)}
+        data-support-locked={String(locked)}
+        aria-label={locked ? `${label} ${l.title}，尚未開放` : l.ready ? undefined : `${label} ${l.title}，準備中`}
+        disabled={!l.ready}
+        style={{ '--home-card-skin': `url(${HOME_SKINS}card-${asset}.webp)` } as React.CSSProperties}
+        onClick={() => locked ? setSupportOpen(true) : onOpenLesson(l.id)}
       >
-        <span className="lesson-emoji" aria-hidden>
-          {l.icon ?? LESSON_EMOJI[i % LESSON_EMOJI.length]}
+        <span className="lesson-emoji">
+          <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
         </span>
-        <span className="lesson-no">{label}</span>
-        <span className="lesson-title">{l.title}</span>
-        <span className="lesson-chars">{[...l.chars].join(' ')}</span>
-        <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
-          {'⭐'.repeat(Math.min(learned, 5))}
-          {learned > 5 ? ` ×${learned}` : ''}
-          <span className="lesson-count">
-            {learned}/{total}
+        <span className="lesson-info" style={{ backgroundImage: `url(${HOME_SKINS}plaque.webp)` }}>
+          <span className="lesson-text">
+            <span className="lesson-title">{l.title}</span>
+            <span className="lesson-no">{label}</span>
+            <span className="lesson-chars r3-home-desktop-copy">{[...l.chars].join(' ')}</span>
+          </span>
+          <span className="lesson-card-bottom">
+            {l.ready ? (
+              <span className="lesson-card-stats">
+                <span className="lesson-stars" data-testid="card-star-count">
+                  <ArtStars count={earnedStars > 0 ? 1 : 0} empty={earnedStars > 0 ? 0 : 1} />
+                  <span>{earnedStars} 顆星</span>
+                </span>
+                <span className="lesson-count" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>{learned}/{total}</span>
+              </span>
+            ) : <span className="lesson-notready">準備中</span>}
+            {l.ready && (locked
+              ? <Art id="ui/stage-skins/map-locked" className="lesson-play" decorative />
+              : <img className="lesson-play" src={`${HOME_SKINS}play.webp`} alt="" aria-hidden />)}
           </span>
         </span>
       </button>
@@ -133,67 +148,63 @@ export function Home({
   };
 
   return (
-    <main className="screen home">
+    <main className="screen home" style={{'--home-title-tablet':`url(${HOME_SKINS}title-tablet.webp)`,'--home-title-phone':`url(${HOME_SKINS}title-phone.webp)`} as React.CSSProperties}>
       <header className="topbar">
-        <h1 className="app-title">🌈 認字小路</h1>
+        <picture className="home-mascot" aria-hidden="true">
+          <source media="(max-width: 640px)" srcSet={`${HOME_SKINS}mascot-phone.webp`} />
+          <img src={`${HOME_SKINS}mascot-tablet.webp`} alt="" />
+        </picture>
+        <h1 className="app-title"><span>國小認字寫字</span></h1>
         <div className="topbar-actions">
           <button
             type="button"
-            className="round-btn"
+            className="round-btn ui-icon-btn" data-ui="icon-btn"
             aria-label="設定"
             data-testid="btn-settings"
             onClick={onOpenSettings}
           >
-            ⚙️
+            <Art id="ui/gear" alt="齒輪" decorative />
           </button>
           <button
             type="button"
-            className={`round-btn parent-hold-btn${holding ? ' holding' : ''}`}
+            className={`round-btn ui-icon-btn parent-hold-btn${holding ? ' holding' : ''}`}
             aria-label="家長頁（長按 2 秒）"
             data-testid="btn-parent"
-            onPointerDown={startHold}
-            onPointerUp={endHold}
+            onPointerDown={(event) => { if (event.isPrimary && event.button === 0) startHold(); }}
+            onPointerUp={(event) => { if (event.isPrimary && event.button === 0 && holdTimer.current) endHold(); }}
+            onPointerCancel={() => { if (holdTimer.current) clearTimeout(holdTimer.current); holdTimer.current = null; setHolding(false); }}
+            onClick={(event) => { if (event.detail === 0) setParentGate(true); }}
             onPointerLeave={() => {
               if (holdTimer.current) clearTimeout(holdTimer.current);
+              holdTimer.current = null;
               setHolding(false);
             }}
             onContextMenu={(e) => e.preventDefault()}
           >
-            👨‍👩‍👧
+            <Art id="ui/stage-skins/parent-hold-disc" className="clay-parent-hold-disc" decorative />
+            <Art id="ui/family" alt="一家人" decorative />
           </button>
         </div>
       </header>
 
-            {showVoiceNote && (
+      {showVoiceNote && (
         <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
-          <p>🔊 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
-          <p>
-            iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android
-            可在系統文字轉語音設定安裝中文（台灣）語音。
-          </p>
-          <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
+          <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
+          <details><summary>怎麼裝台灣國語聲音</summary>
+            <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
+          </details>
+          <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
             知道了
           </button>
         </div>
       )}
 
-<div className="version-row" role="group" aria-label="選版本">
-        {index.versions.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            className={`version-chip${v.open ? ' version-open' : ' version-locked'}`}
-            data-testid="version-chip"
-            data-version={v.id}
-            data-open={String(v.open)}
-            disabled={!v.open}
-            aria-label={v.open ? v.name : `${v.name}，即將推出`}
-          >
-            {v.name}
-            {!v.open && ' 🔒'}
-          </button>
-        ))}
-      </div>
+      {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons))); return (
+        <p className="home-town" data-testid="home-town" role="note">
+          小鎮招牌亮了 {town.litCount}/{town.totalSigns} 塊。{town.storyLine}
+        </p> ); })()}
+      <CompanionStage roles={['xiaocheng', 'aju', 'xiaoya']} category="greeting" testId="home-companions" />
+      <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
       <div className="grade-row" role="group" aria-label="選年級">
         {index.grades.map((g) => (
@@ -201,10 +212,11 @@ export function Home({
             key={g.grade}
             type="button"
             className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}`}
-            data-testid="grade-card"
+            style={{ backgroundImage: `url(${HOME_SKINS}grade-${g.grade}.webp)` }}
+            data-testid="grade-card" data-ui="grade-btn"
             data-grade={g.grade}
             data-open={String(g.open)}
-            disabled={!g.open}
+            onClick={g.open ? undefined : () => onOpenLockedGrade(g.grade)}
             aria-label={
               g.open
                 ? `${GRADE_NAMES[g.grade - 1]}年級，${g.lessonCount} 課，${g.charCount} 字`
@@ -217,7 +229,7 @@ export function Home({
                 {g.lessonCount} 課・{g.charCount} 字
               </span>
             ) : (
-              <span className="grade-meta">🔒 即將推出</span>
+              <span className="grade-meta"><Art id="ui/lock" alt="鎖頭" decorative /> 即將推出</span>
             )}
           </button>
         ))}
@@ -228,7 +240,7 @@ export function Home({
         .map((g) =>
           g.terms.map((t) => (
             <section key={`${g.grade}-${t.term}`} className="term-section">
-              <h2 className="term-title">
+              <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
                 {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
               </h2>
               <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
@@ -237,15 +249,36 @@ export function Home({
         )}
 
       <footer className="home-footer">
-        <button type="button" className="chip-btn" data-testid="btn-about" onClick={onOpenAbout}>
+        <div className="version-row" role="group" aria-label="選版本">
+          {index.versions.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className={`version-chip${v.open ? ' version-open' : ' version-locked'}`}
+              data-testid="version-chip"
+              data-version={v.id}
+              data-open={String(v.open)}
+              disabled={!v.open}
+              aria-label={v.open ? v.name : `${v.name}，即將推出`}
+            >
+              {v.name}
+              {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>
       </footer>
-      {toast && (
-        <div className="toast" role="status">
-          {toast}
-        </div>
-      )}
+      {(supportOpen || forceSupportPanel) && <SupportPanel onClose={() => {
+        setSupportOpen(false);
+        if (forceSupportPanel) onDismissLockedLink?.();
+      }} onConfirm={() => {
+        onConfirmSupport();
+        setSupportOpen(false);
+        say('謝謝您的支持');
+      }} />}
+      {parentGate && <ParentHoldGate onOpen={() => { setParentGate(false); onOpenParent(); }} onClose={() => setParentGate(false)} />}
     </main>
   );
 }
