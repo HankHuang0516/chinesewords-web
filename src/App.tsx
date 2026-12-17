@@ -159,11 +159,11 @@ export default function App() {
   }, [lessonId, lessons, routeLocked]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
-    setProgress((prev) => {
-      const next = fn(prev);
-      saveProgress(next);
-      return next;
-    });
+    // A different tab may have saved progress since this screen was opened.
+    const next = fn(loadProgress(progressRef.current));
+    saveProgress(next);
+    progressRef.current = next;
+    setProgress(next);
   }, []);
 
   // 總學習時間：只累計前景實際經過的時間（看板 #124）。
