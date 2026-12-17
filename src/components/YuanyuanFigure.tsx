@@ -78,9 +78,13 @@ export function YuanyuanFigure({ size = 84, action = 'idle' }: {
           <path d="M88 18 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8Z" />
           <circle cx="90" cy="46" r="2.6" /><circle cx="9" cy="50" r="2.6" />
         </g>
-        <g className="rig-notes" fill="#7a8fb5" fontWeight="800">
-          <text x="78" y="30" fontSize="15">♪</text>
-          <text x="10" y="24" fontSize="12">♫</text>
+        <g className="rig-notes" fill="#7a8fb5">
+          <ellipse cx="76" cy="31" rx="3.6" ry="2.7" transform="rotate(-18 76 31)" />
+          <rect x="78.6" y="18" width="1.8" height="13" rx="0.9" />
+          <path d="M80.4 18c2.8.8 4.6 2.4 5.4 5-2-2-3.8-2.9-5.4-3.1Z" />
+          <ellipse cx="9" cy="25" rx="3" ry="2.2" transform="rotate(-18 9 25)" />
+          <rect x="11.2" y="14.5" width="1.5" height="10.5" rx="0.75" />
+          <path d="M12.7 14.5c2.3.7 3.8 2 4.5 4.1-1.7-1.6-3.1-2.4-4.5-2.6Z" />
         </g>
         <g className="rig-zzz" fill="#7a8fb5" fontWeight="800">
           <text x="78" y="26" fontSize="13">Z</text>
