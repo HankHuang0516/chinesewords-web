@@ -173,3 +173,26 @@
   #root .home.screen .companion-btn svg { width: 40px; }
   #root .home.screen .companion-bubble { font-size: 14px; padding: 7px 10px; }
 }
+
+/* The card's quiz score and learned-character count are separate readings. */
+.home .lesson-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  min-width: 0;
+  text-align: start;
+}
+#root .home.screen .lesson-card-stats .lesson-stars {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #302218;
+}
+.home .lesson-card-stats .lesson-count {
+  white-space: nowrap;
+  margin-left: 0;
+}
