@@ -485,3 +485,9 @@
 #root .flow-stroke .stroke-meta{transform:translateY(-84px)}
 #root .flow-stroke.flow-screen.clay-stroke .stroke-side{padding-bottom:110px}
 }
+
+/* 看板 #170 快檢第三輪：計數文字不擋筆順鈕（純文字不攔點擊，鈕層級提高） */
+@media (max-width:760px){
+#root .flow-stroke .stroke-meta,#root .flow-stroke .stroke-count{pointer-events:none}
+#root .flow-stroke .r2-stroke-action{position:relative;z-index:5}
+}
