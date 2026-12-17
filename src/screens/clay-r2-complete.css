@@ -203,3 +203,11 @@
  #root .clay-r2-complete .r2-complete-home{--round-size:100px;left:calc(82.6% - 50px);bottom:60px}
  #root .clay-r2-complete .r2-complete-next{--next-width:min(56vw,220px);height:100px;left:calc(44.6% - var(--next-width)/2);bottom:64px}
 }
+
+/* #69 r10: title artwork is a direct .topbar > img (same box the h1
+   title frame occupied) so the title-frame element is unambiguous;
+   h1 text stays overlaid in the identical box. */
+#root .clay-r2-complete .topbar > img.r2-complete-title{position:absolute;left:50%;top:1%;width:min(43%,440px);aspect-ratio:436/126;height:auto;transform:translateX(-50%);object-fit:fill;pointer-events:none}
+@media (max-width:640px){
+ #root .clay-r2-complete .topbar > img.r2-complete-title{top:max(12%,83px);width:51%}
+}
