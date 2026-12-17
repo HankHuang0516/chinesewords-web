@@ -122,7 +122,10 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
   );
   const [missing, setMissing] = useState(false);
   // 畫面或裝置尺寸變了就重新試載對應背景
-  const id = bgId(screen, variant);
+  // Hank #120: map backgrounds contained a painted road that never lines up
+  // with the real station route at desktop widths. Use the non-road home
+  // scene (grass/rainbow/trees) so the drawn route is the only road.
+  const id = screen.startsWith('map-') ? bgId('home', variant) : bgId(screen, variant);
   const [triedId, setTriedId] = useState(id);
   if (triedId !== id) {
     setTriedId(id);
