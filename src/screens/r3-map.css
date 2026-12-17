@@ -123,9 +123,9 @@
 #root .clay-lesson-map .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
 #root .clay-lesson-map .about-list,#root .clay-lesson-map .parent-lesson,#root .clay-lesson-map .settings-list,#root .clay-lesson-map .voice-note,#root .clay-lesson-map .home-quiz-stars,#root .clay-lesson-map .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-lesson-map .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
-#root .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
-#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
-#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+#root .clay-lesson-map .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .clay-lesson-map .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .clay-lesson-map .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-lesson-map .companion-bubble{min-width:220px !important}
 
 /* 看板 #155 快檢：陪伴列回到文件流，不再絕對定位蓋住課名 */
@@ -135,3 +135,6 @@
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{position:relative;z-index:7;margin-top:124px !important}}
 #root .clay-lesson-map .map-companions{z-index:1 !important}
 #root .clay-lesson-map .topbar>.round-btn{z-index:10 !important}
+
+/* 看板 #170 快檢：往下還有故事書 cue 與地圖路徑之間留間距，第一排 station 不被擋 */
+@media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-bottom:40px !important}}

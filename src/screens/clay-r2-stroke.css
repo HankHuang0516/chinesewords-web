@@ -475,3 +475,6 @@
 #root .flow-stroke .chip-btn { height: var(--size-chip-h); min-height: var(--size-chip-h); font-size: var(--fs-sm); line-height: 1.5; border-radius: var(--radius-pill); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); margin: 0; }
 #root .flow-stroke .art-placeholder-id { font-size: var(--fs-xs); }
 #root .flow-stroke .stroke-meta { font-size: var(--fs-xs) !important; border-radius: var(--radius-tag); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+
+/* 看板 #170 快檢：手機標題框避開右側絕對定位的點我聽控制列，不蓋字 */
+@media (max-width:760px){#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title{width:calc(100% - 104px);justify-self:start}}
