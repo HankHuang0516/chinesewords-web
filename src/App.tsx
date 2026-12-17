@@ -79,11 +79,9 @@ function parseHash(): Route {
 }
 
 function go(route: Route) { const seal=(h:string)=>{history.replaceState(null,'',h);window.dispatchEvent(new HashChangeEvent('hashchange'));}; if(route.name==='map') return seal(`#/lesson/${route.lessonId}`); if(route.name==='home') return seal('#/');
-  if (route.name === 'home') location.hash = '#/';
   else if (route.name === 'settings') location.hash = '#/settings';
   else if (route.name === 'about') location.hash = '#/about';
   else if (route.name === 'parent') location.hash = '#/parent';
-  else if (route.name === 'map') location.hash = `#/lesson/${route.lessonId}`;
   else if (route.name === 'quiz')
     location.hash = `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
   else if (route.name === 'picquiz')
