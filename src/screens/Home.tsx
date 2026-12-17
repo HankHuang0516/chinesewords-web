@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './r3-home.css';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
-import { learnedCount, type Progress } from '../progress/progress';
+import { learnedCount, lessonQuizStarTotal, type Progress } from '../progress/progress';
 import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
@@ -100,6 +100,7 @@ export function Home({
 
   const lessonCard = (l: LessonIndexEntry, i: number) => {
     const learned = learnedCount(progress, l.id);
+    const earnedStars = lessonQuizStarTotal(progress, l.id);
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
     const asset=String(i % 6 + 1);
@@ -129,9 +130,12 @@ export function Home({
           </span>
           <span className="lesson-card-bottom">
             {l.ready ? (
-              <span className="lesson-stars" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>
-                <ArtStars count={Math.min(learned, 3)} empty={Math.max(0, 3 - learned)} />
-                <span className="lesson-count">{learned}/{total}</span>
+              <span className="lesson-card-stats">
+                <span className="lesson-stars" data-testid="card-star-count">
+                  <ArtStars count={earnedStars > 0 ? 1 : 0} empty={earnedStars > 0 ? 0 : 1} />
+                  <span>{earnedStars} 顆星</span>
+                </span>
+                <span className="lesson-count" aria-label={`學了 ${learned} 個字，共 ${total} 個`}>{learned}/{total}</span>
               </span>
             ) : <span className="lesson-notready">準備中</span>}
             {l.ready && (locked
