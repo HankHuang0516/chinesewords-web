@@ -479,11 +479,11 @@
 /* 看板 #170 快檢：手機標題框避開右側絕對定位的點我聽控制列，不蓋字 */
 @media (max-width:760px){#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title{width:calc(100% - 104px);justify-self:start}}
 
-/* 看板 #170 快檢第二輪：stroke-count 被下一步鈕蓋，手機計數上移避開 footer */
+/* 看板 #170 第四輪：刪雙重 translateY(-84px)（meta 與 count 疊加 -168px 蓋到筆順/寫字鈕），
+   meta 回原位；stroke-side padding-bottom 預留下一步鈕空間，meta max-width 避開下一步鈕 */
 @media (max-width:760px){
-#root .flow-stroke .stroke-count{transform:translateY(-84px);margin-right:170px}
-#root .flow-stroke .stroke-meta{transform:translateY(-84px)}
 #root .flow-stroke.flow-screen.clay-stroke .stroke-side{padding-bottom:110px}
+#root .flow-stroke .stroke-meta{max-width:min(100%,260px);margin-inline:auto}
 }
 
 /* 看板 #170 快檢第三輪：計數文字不擋筆順鈕（純文字不攔點擊，鈕層級提高） */
