@@ -234,10 +234,18 @@ export function Quiz({
           <div className="quiz-correct">
             {phase === 'correct' ? (
               <div className="quiz-answer-celebration"><MascotReaction reaction="cheer" /><p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p></div>
+            ) : wrongArtwork ? (
+              // 看板 #152 退回修：單次答錯就要有小芽 encourage 動畫，
+              // 不能等心用完（exhausted）才出現。
+              <div className="quiz-answer-encouragement">
+                <MascotReaction reaction="comfort" />
+                <p className="build-prompt quiz-answer-feedback" role="status" data-testid="quiz-answer-feedback">
+                  差一點，再想想看！
+                </p>
+              </div>
             ) : (
-              <p className={`build-prompt${wrongArtwork ? ' quiz-answer-feedback' : ''}`} role="status"
-                data-testid={wrongArtwork ? 'quiz-answer-feedback' : undefined}>
-                {wrongArtwork ? '差一點，再想想看！' : '看圖，把對的字拖進空格'}
+              <p className="build-prompt" role="status">
+                看圖，把對的字拖進空格
               </p>
             )}
             <div className="quiz-actions">

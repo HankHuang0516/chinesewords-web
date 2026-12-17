@@ -274,3 +274,15 @@
 #root .clay-r2-complete .ui-icon-btn { border-radius: var(--radius-circle); }
 #root .clay-r2-complete .ui-icon-btn { border-radius: var(--radius-pill); }
 #root .clay-r2-complete img.art-slot { border-radius: var(--radius-card); }
+
+/* 看板 #152 退回修：手機寬 companion-stage 原本整寬置中，蓋住左上
+   回故事書返回鈕（360/390 真點不到）。窄寬把 stage 右移縮小避開
+   返回鈕欄位，topbar 再墊高一層保險，返回鈕永遠可點。 */
+#root .clay-r2-complete .topbar{z-index:7}
+@media (max-width:760px){
+ #root .clay-r2-complete .complete-companions{justify-content:flex-end;top:52px}
+ #root .clay-r2-complete .complete-companions .companion-stage{max-width:calc(100% - 116px);margin:0 var(--space-8) 0 auto}
+ #root .clay-r2-complete .complete-companions .companion-btn{min-width:48px;min-height:48px}
+ #root .clay-r2-complete .complete-companions .companion-btn svg{width:44px}
+ #root .clay-r2-complete .complete-companions .companion-bubble{font-size:var(--fs-sm);padding:var(--space-8) var(--space-12);min-height:48px}
+}
