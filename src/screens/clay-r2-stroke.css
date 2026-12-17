@@ -443,3 +443,14 @@
     left: 1vw;
   }
 }
+
+/* #128: heteronym writing-focus keeps its own reading row; Next gets its
+   own space below it instead of overlapping the 另一個讀音 button. */
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus .other-readings) .stroke-side {
+    margin-bottom: 88px;
+  }
+  .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus .other-readings) .flow-footer {
+    bottom: 1.5dvh;
+  }
+}
