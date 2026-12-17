@@ -127,3 +127,11 @@
 #root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-lesson-map .companion-bubble{min-width:220px !important}
+
+/* 看板 #155 快檢：陪伴列回到文件流，不再絕對定位蓋住課名 */
+#root .clay-lesson-map .map-companions{position:relative !important;top:auto !important;left:auto !important;display:flex;justify-content:center;margin-top:var(--space-8) !important;margin-bottom:var(--space-8) !important;margin-inline:auto !important}
+#root .clay-lesson-map .map-companions{position:absolute !important;top:148px !important;left:6px !important;margin-top:0 !important;margin-bottom:0 !important;margin-inline:0 !important}
+@media (max-width:640px){#root .clay-lesson-map .map-companions{top:216px !important}}
+@media (max-width:640px){#root .clay-lesson-map .map-scroll-row{position:relative;z-index:7;margin-top:124px !important}}
+#root .clay-lesson-map .map-companions{z-index:1 !important}
+#root .clay-lesson-map .topbar>.round-btn{z-index:10 !important}

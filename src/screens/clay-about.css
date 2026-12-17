@@ -501,3 +501,13 @@
 #root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-about .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important;margin:0 !important;z-index:20 !important}
 #root .clay-about .r1-about-confirm{left:50% !important;transform:translateX(-50%) !important}
+
+/* 看板 #155 快檢：確認鈕回文件流、面板不位移、裝飾圖退到面板後 */
+#root .clay-about .about-list{transform:none !important;position:relative;z-index:2}
+#root .clay-about .about-links{transform:none !important;position:relative;z-index:2}
+#root .clay-about .r1-about-mobile-cast{transform:none !important}
+#root .clay-about .r1-about-girl,#root .clay-about .r1-about-listener{z-index:0 !important}
+#root .clay-about .r1-about-confirm{position:relative !important;left:auto !important;top:auto !important;display:block;margin-top:var(--space-16) !important;margin-bottom:var(--space-16) !important;margin-inline:auto !important;z-index:3}
+#root .clay-about .r1-about-emblem{z-index:0 !important}
+#root .clay-about .about-box{position:relative;z-index:2}
+#root .clay-about .r1-about-mobile-cast img{transform:none !important}
