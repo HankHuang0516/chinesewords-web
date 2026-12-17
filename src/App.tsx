@@ -104,7 +104,7 @@ export default function App() {
   useEffect(() => preloadVoice(null), []);
   const quizInProgress = useRef(false);
   const canLeave = useCallback(() => !quizInProgress.current || window.confirm('要離開嗎？這一輪不會記分'), []);
-  const { route, go } = useHashNavigation(parseHash, routeHash, canLeave);
+  const { route, go, priorEntry, previousHash } = useHashNavigation(parseHash, routeHash, canLeave);
   const goBack = (target: Route) => go(target, { back: true });
   // 看板 #122 (#32): closing a learning screen seals its history
   // entries so browser back/forward cannot reopen stroke/word/sentence.
@@ -258,11 +258,17 @@ export default function App() {
     if (!lesson || quizBackgroundPending) {
       body = <ClayLoading online={isOnline} onBack={() => goBack({ name: 'home' })} />;
     } else if (route.name === 'map') {
+      const storyHash = routeHash({ name: 'story', lessonId: lesson.id });
+      const completionLessonId = /^#\/lesson\/([^/]+)\/story\/complete$/.exec(priorEntry ?? '')?.[1];
       body = (
         <LessonMap
           lesson={lesson}
           progress={progress}
-          onBack={() => goBack({ name: 'home' })}
+          returnToStory={previousHash === storyHash || previousHash === `${storyHash}/complete`}
+          backLabel={completionLessonId ? '返回上一步' : '回首頁'}
+          onBack={() => completionLessonId
+            ? goBack({ name: 'story', lessonId: completionLessonId, complete: true })
+            : goBack({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
@@ -318,8 +324,8 @@ export default function App() {
           lesson={lesson}
           completedView={Boolean(completedView)}
           onShowCompletion={() => go({ name: 'story', lessonId: lesson.id, complete: true })}
-          onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }, {replace:true}) : undefined}
-          onHome={() => goBack({ name: 'home' })}
+          onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }) : undefined}
+          onHome={() => go({ name: 'home' }, { back: true, resetScroll: true })}
           onBack={() => completedView ? goBack({ name: 'story', lessonId: lesson.id }) : goBack({ name: 'map', lessonId: lesson.id })}
           onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
         />
