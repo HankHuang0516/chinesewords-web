@@ -442,3 +442,46 @@
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .ruby-zhuyin,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .ruby-zhuyin { font-size: 10px !important; }
 }
+
+/* 看板 #127 (Dot issue #35): on phones a one-row six-slot board shrinks
+   slots/tiles below the 72px touch floor (360px: 56/55px). Wrap six
+   slots/tiles 4+2 at phone widths so each keeps >=72x72, pull the board
+   up into the empty stage area, and shrink the mascot so it cannot cover
+   the second tray row. Above 480px one row already clears 72px; other
+   counts (incl. #122 seven-slot shrink) are untouched. */
+@media (max-width: 480px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] {
+    margin-top: -11dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tray {
+    flex-wrap: wrap;
+    width: 94vw;
+    margin-inline: auto;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slots { row-gap: 4px; column-gap: 0.8vw; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tray { row-gap: 6px; column-gap: 2vw; margin-top: 6px; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slot {
+    width: 22.5vw !important;
+    height: clamp(72px, 10dvh, 84px) !important;
+    min-width: 72px;
+    min-height: 72px;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tile {
+    width: 21.5vw !important;
+    height: clamp(72px, 10dvh, 84px) !important;
+    min-width: 72px;
+    min-height: 72px;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby { font-size: 36px !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .ruby-zhuyin { font-size: 12px !important; }
+  /* Hint pill sat over the first slot row once the board moved up. */
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="6"]) .build-prompt {
+    transform: translate(-50%, calc(-10dvh - 20px));
+  }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="6"]) .r1-learning-mascot {
+    width: 24vw;
+    height: 11dvh;
+    bottom: 1dvh;
+  }
+}
