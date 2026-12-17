@@ -26,7 +26,8 @@
     "gen:art": "node scripts/gen-art-manifest.mjs",
     "audit:overflow": "node scripts/run-overflow-audit.mjs",
     "check:voice": "node tools/check_voice.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "audit:ui": "node scripts/audit-ui.mjs"
   },
   "type": "module",
   "version": "0.1.0"
