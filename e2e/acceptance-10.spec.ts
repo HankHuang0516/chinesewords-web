@@ -125,3 +125,31 @@ test('下一課地圖返回獎盃頁；完成後主動回首頁從頂端開始',
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.getByRole('heading', {name:'國小認字寫字'})).toBeInViewport({ratio:1});
 });
+
+test('從地圖開故事再用瀏覽器返回，原站仍取回鍵盤焦點', async ({ page }) => {
+  await seed(page, { chars: { [dense.id]: learned(dense.chars.map(c => c.char)) },
+    quizStars: { [dense.id]: dense.quizzes.map(() => 3) } });
+  await page.goto(`./#/lesson/${dense.id}`);
+  const story = page.getByTestId('story-station');
+  await story.click();
+  await expect(page.getByTestId('story-page')).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`#/lesson/${dense.id}$`));
+  await expect(story).toBeFocused();
+  await expect(story).toBeInViewport({ ratio: 1 });
+});
+
+test('從別課故事開地圖，不會把新課的故事站誤當返回點', async ({ page }) => {
+  const all = [dense, lesson];
+  await seed(page, { chars: Object.fromEntries(all.map(l => [l.id, learned(l.chars.map(c => c.char))])),
+    quizStars: Object.fromEntries(all.map(l => [l.id, l.quizzes.map(() => 3)])) });
+  await page.goto(`./#/lesson/${lesson.id}/story`);
+  await expect(page.getByTestId('story-page')).toBeVisible();
+  await page.evaluate(id => location.hash = `/lesson/${id}`, dense.id);
+  const story = page.getByTestId('story-station');
+  await expect(story).toBeEnabled();
+  // Wait through the deferred scroll/focus effect before checking its absence.
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await expect(story).not.toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
