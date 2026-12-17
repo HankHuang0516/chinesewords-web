@@ -229,7 +229,7 @@
   .clay-settings.clay-settings .r2-speed-row .setting-options, .clay-settings.clay-settings .r4-settings-volume .setting-options { margin-left: auto; gap:var(--space-4); }
   .clay-settings.clay-settings .r2-speed-row .option-btn, .clay-settings.clay-settings .r4-settings-volume .option-btn { min-width: 52px; padding-inline:var(--space-4); }
 }
-#root .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
-#root .topbar>.round-btn{margin:0 !important;z-index:20 !important}
-#root .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+#root .clay-settings .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .clay-settings .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .clay-settings .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-settings .map-title{margin-left:var(--space-32) !important}
