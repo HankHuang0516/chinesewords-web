@@ -106,7 +106,7 @@ export function DictationRecall({
       <header className="topbar">
         <button
           type="button"
-          className="round-btn"
+          className="round-btn" data-ui="icon-btn"
           aria-label="回地圖"
           data-testid="btn-dictation-back"
           onClick={onBackToMap}
@@ -186,7 +186,7 @@ export function DictationRecall({
           <>
             <button
               type="button"
-              className="big-btn"
+              className="big-btn" data-ui="secondary-btn"
               data-testid="btn-dictation-replay"
               aria-label="再聽一次提示"
               onClick={playPrompt}
@@ -195,7 +195,7 @@ export function DictationRecall({
             </button>
             <button
               type="button"
-              className="big-btn"
+              className="big-btn" data-ui="secondary-btn"
               data-testid="btn-dictation-clear"
               disabled={strokes.length === 0}
               onClick={() => setStrokes([])}
@@ -204,7 +204,7 @@ export function DictationRecall({
             </button>
             <button
               type="button"
-              className="big-btn big-btn-primary"
+              className="big-btn big-btn-primary" data-ui="primary-btn"
               data-testid="btn-dictation-submit"
               onClick={submit}
             >
@@ -223,7 +223,7 @@ export function DictationRecall({
             </p>
             <button
               type="button"
-              className="big-btn big-btn-primary"
+              className="big-btn big-btn-primary" data-ui="primary-btn"
               data-testid="btn-dictation-next"
               onClick={onNext}
             >

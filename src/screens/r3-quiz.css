@@ -1,3 +1,10 @@
+/* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
+:root {
+  --r3quiz-layout-1: 1.4dvh;
+  --r3quiz-layout-2: 2dvh;
+  --r3quiz-layout-3: 56px;
+  --r3quiz-layout-4: 70px;
+}
 /* Readable quiz labels stay inside the button's own box. */
 #root .clay-r2-quiz .quiz-actions .r1-orange-next {
   display: grid;
@@ -28,13 +35,13 @@
   overflow: visible;
   width: auto;
   height: auto;
-  padding: 6px 8px;
-  border-radius: 999px;
-  font-size: 16px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
   font-weight: 800;
   line-height: 1;
-  color: #492c16;
-  background: #fff5df;
+  color: var(--primary-ink);
+  background: var(--panel);
   white-space: nowrap;
 }
 #root .clay-r2-quiz .r3-quiz-mascot-mobile { display: none; }
@@ -43,7 +50,7 @@
     --r3-mascot-height: clamp(48px, 9.5dvh, 84px);
   }
   #root .clay-r2-quiz .quiz-actions .r2-quiz-mascot { display: none; }
-  #root .clay-r2-quiz .quiz-actions { gap: 5px; }
+  #root .clay-r2-quiz .quiz-actions { gap: var(--space-4); }
   #root .clay-r2-quiz .r3-quiz-mascot-mobile {
     display: grid;
     place-items: center;
@@ -65,13 +72,13 @@
     --r3-mascot-height: clamp(48px, 7.8dvh, 62px);
     --r2-picture: clamp(72px, calc(100dvh - 584px), 151px);
   }
-  #root .clay-r2-quiz .quiz-body { row-gap: 6px; }
-  #root .clay-r2-quiz .tile-board { row-gap: 5px; }
+  #root .clay-r2-quiz .quiz-body { row-gap: var(--space-4); }
+  #root .clay-r2-quiz .tile-board { row-gap: var(--space-4); }
 }
 @media (max-width:640px) and (min-height:801px) {
-  #root .clay-r2-quiz .quiz-sentence { margin-top: 1.4dvh; }
+  #root .clay-r2-quiz .quiz-sentence { margin-top: var(--r3quiz-layout-1); }
   #root .clay-r2-quiz { --r2-picture: clamp(151px, 24dvh, 210px); }
-  #root .clay-r2-quiz .r2-quiz-scene { padding-top: 17px; }
+  #root .clay-r2-quiz .r2-quiz-scene { padding-top: var(--space-16); }
 }
 
 /* On the approved proportions, the canopy widens and the learning picture
@@ -87,7 +94,7 @@
 @media (max-width: 640px) and (min-height: 801px) {
   #root .clay-r2-quiz { --r2-picture: clamp(180px, 26.3dvh, 223px); }
   #root .clay-r2-quiz .tile-board::before { inset-inline: 8%; }
-  #root .clay-r2-quiz .quiz-sentence { margin-top: 2dvh; }
+  #root .clay-r2-quiz .quiz-sentence { margin-top: var(--r3quiz-layout-2); }
   #root .clay-r2-quiz .quiz-actions .chip-btn { justify-self: center; align-self: center; height: 56px; }
 }
 
@@ -99,21 +106,21 @@
 }
 @media (max-width: 640px) and (min-height: 820px) {
   #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] { --r2-picture: clamp(187px, 22.5dvh, 202px); }
-  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] .r2-quiz-scene { padding-top: 56px; }
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] .r2-quiz-scene { padding-top: var(--r3quiz-layout-3); }
 }
 @media (min-width:641px){
  #root .clay-r2-quiz-finished .quiz-finished{transform:translateY(-25px)}
  #root .clay-r2-quiz-finished .quiz-result-platform{width:min(58vw,600px)}
- #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size:152px}
- #root .clay-r2-quiz-finished .quiz-finished-hearts .hearts{font-size:76px}
+ #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size:var(--fs-char-96)}
+ #root .clay-r2-quiz-finished .quiz-finished-hearts .hearts{font-size:var(--fs-char-72)}
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:262px;height:262px}
  #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translateY(48px)}
- #root .clay-r2-quiz-finished .quiz-result-controls{gap:70px}
+ #root .clay-r2-quiz-finished .quiz-result-controls{gap:var(--r3quiz-layout-4)}
  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:178px;height:178px}
 }
 @media (max-width:640px){
  #root .clay-r2-quiz-finished .quiz-result-platform{transform:translate(12px,20px)}
- #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size:80px;justify-content:center}
+ #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size: var(--fs-char-72);justify-content:center}
  #root .clay-r2-quiz-finished .quiz-finished-hearts{transform:translateY(12px)}
  #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translate(-16px,-14px)}
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:182px;height:182px}
