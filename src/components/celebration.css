@@ -1,6 +1,6 @@
-.mascot-reaction { width: 52px; height: 52px; object-fit: contain; }
-.mascot-cheer { animation: sprout-cheer 350ms ease-out both; }
-.mascot-comfort { animation: sprout-comfort 360ms ease-in-out both; }
+.mascot-reaction { display: inline-block; width: 52px; height: 52px; }
+.mascot-reaction svg { width: 100%; height: 100%; display: block; }
+/* #152 動作由小芽 rig 本身播放，外框不再縮放假裝 */
 @keyframes sprout-cheer {
   0% { transform: scale(.78) translateY(9px); opacity: .55; }
   55% { transform: scale(1.05) translateY(-7px); }
