@@ -506,5 +506,17 @@
   flex: none; margin: 0;
 }
 @media (max-width: 760px) {
-  #root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title { margin-top: var(--size-icon-btn); }
+  /* 快檢退回：標題置於返回鈕與右上控制鈕之間，文字不被「點我聽」蓋住。 */
+  #root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+    margin-top: var(--size-icon-btn);
+    margin-left: var(--size-icon-btn);
+    width: calc(100% - var(--size-icon-btn) * 3 - var(--space-16));
+    justify-self: start;
+    font-size: var(--fs-lg);
+  }
+  #root .flow-stroke .r2-stroke-controls { gap: var(--space-8); }
+  #root .flow-stroke .r2-stroke-controls .r2-stroke-action .art-slot {
+    width: var(--size-icon-btn); height: var(--size-icon-btn);
+    min-width: var(--size-icon-btn); min-height: var(--size-icon-btn);
+  }
 }
