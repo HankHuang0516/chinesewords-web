@@ -1,6 +1,6 @@
 import { isSupporter, totalQuizStars } from '../support/lesson-access';
 import { deserializeProgress, serializeProgress } from '../progress/backup';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
@@ -35,6 +35,7 @@ export function Parent({
   const [confirmClear, setConfirmClear] = useState(false);
   const [backupStatus, setBackupStatus] = useState('');
   const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
+  const backupSelection = useRef(0);
 
   const exportBackup = () => {
     const url = URL.createObjectURL(new Blob([serializeProgress(progress)], { type: 'application/json' }));
@@ -49,16 +50,20 @@ export function Parent({
 
   const chooseBackup = async (file?: File) => {
     if (!file) return;
+    const selection = ++backupSelection.current;
     setPendingRestore(null);
+    setBackupStatus('');
     if (file.size > 10 * 1024 * 1024) {
       setBackupStatus('這份進度檔太大，沒有匯入。');
       return;
     }
     try {
-      const restored = deserializeProgress(await file.text());
-      setBackupStatus('');
-      setPendingRestore(restored);
+      const text = await file.text();
+      // A late file read must not replace a newer selection or its status.
+      if (selection !== backupSelection.current) return;
+      setPendingRestore(deserializeProgress(text));
     } catch {
+      if (selection !== backupSelection.current) return;
       setBackupStatus('這不是可讀取的學習進度檔，沒有匯入。');
     }
   };
