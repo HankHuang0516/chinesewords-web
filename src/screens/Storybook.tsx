@@ -63,7 +63,8 @@ export function Storybook({
           if (arrived) setPage(pages.length - 1);
           onBack();
         }}><Art id="ui/stage-skins/complete-back" decorative /></button>
-        <h1><Art id="ui/stage-skins/complete-title" decorative /><span>這一課完成了！</span></h1>
+        <Art id="ui/stage-skins/complete-title" className="r2-complete-title" decorative />
+        <h1><span>這一課完成了！</span></h1>
       </header>
       <div className="complete-companions"><CompanionStage roles={['teacher', 'xiaoya', 'xiaocheng']} category="correct" testId="complete-companions" /></div>
       <div className="course-award">
