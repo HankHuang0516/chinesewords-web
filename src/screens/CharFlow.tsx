@@ -183,7 +183,7 @@ function CharStroke({
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
-      <aside className="stroke-side">
+      <aside className={`stroke-side${lessonId.startsWith('bpmf') ? ' bpmf-side' : ''}`}>
         {lessonId.startsWith('bpmf') && (
           <div className="bpmf-rep" data-testid="bpmf-rep">
             <Art id={lessonArtId(lessonId, data.say.replace(/\[\[[^\]]*\]\]/g, ''))}
