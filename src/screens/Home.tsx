@@ -6,6 +6,7 @@ import { Art, ArtStars } from '../art/Art';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
+import { abilityAction } from '../components/YuanyuanFigure';
 import { storyProgress, STORY_STAGES } from '../companions/story';
 import { readyLessons } from '../data/types';
 
@@ -186,7 +187,8 @@ export function Home({
 
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
-      <CompanionBubble line={greeting} testId="home-greeting" />
+      <CompanionBubble line={greeting} testId="home-greeting"
+        action={story.completedGroups > 0 ? abilityAction(story.abilities[story.completedGroups - 1]) : undefined} />
       <section className="story-progress" data-testid="story-progress" aria-label="圓圓的本領">
         <p data-testid="story-segment">{story.currentSegment}</p>
         <p>

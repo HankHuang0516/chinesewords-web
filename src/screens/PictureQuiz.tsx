@@ -107,7 +107,8 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
         </button>
       </p>
 
-      <CompanionBubble line={hintLine} testId="picquiz-hint" />
+      <CompanionBubble line={hintLine} testId="picquiz-hint"
+        action={solved ? 'celebrate' : wrong.length > 0 ? 'encourage' : undefined} />
       {q.kind === 'pic-to-sym' ? (
         <div className="picquiz-target" data-testid="picquiz-target">
           <Art id={lessonArtId(lesson.id, word)} alt={word} />

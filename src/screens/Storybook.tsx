@@ -6,6 +6,7 @@ import { StarBurst } from '../components/Stars';
 import { say, stopSaying } from '../speech/say';
 import { celebrate } from '../fx/celebrate';
 import { Art, storyArtId } from '../art/Art';
+import { YuanyuanFigure } from '../components/YuanyuanFigure';
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
@@ -59,6 +60,7 @@ export function Storybook({
         <div className="story-words"><RubyLine ruby={pages[page].ruby} size={clay ? 38 : 58} /></div>
         {isLast && (
           <p className="story-done" data-testid="story-done" role="status">
+            <YuanyuanFigure size={80} action="celebrate" />
             <Art id="ui/party" alt="慶祝彩帶" decorative /> {`第 ${lesson.lesson} 關`}完成！
           </p>
         )}

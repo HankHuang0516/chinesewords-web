@@ -11,6 +11,7 @@ import { say, sayFeedback, sayRestLine, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
+import { YuanyuanFigure } from '../components/YuanyuanFigure';
 
 const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 
@@ -219,7 +220,7 @@ export function Quiz({
           </div>
           <div className="quiz-correct">
             {phase === 'correct' ? (
-              <p className="quiz-correct-text" role="status"><Art id="ui/party" alt="慶祝彩帶" decorative /> 答對了！</p>
+              <p className="quiz-correct-text" role="status"><YuanyuanFigure size={64} action="celebrate" /> 答對了！</p>
             ) : (
               <p className="build-prompt">{listen ? '聽聲音，把對的符號拖進空格' : '看圖，把對的字拖進空格'} <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
             )}
@@ -230,6 +231,7 @@ export function Quiz({
         </section>
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
+          <YuanyuanFigure size={104} action="celebrate" />
           <p className="big-message">測驗做完了！</p>
           <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
             <ArtStars count={stars} empty={3 - stars} />
