@@ -3,13 +3,25 @@
 //   每個畫面、每一題小測驗（作答中／答對後／做完）在 360、390、412 寬的手機和 1024×768 平板各看一次：
 //   1. 任何看得到的圖、字、按鈕超出螢幕左右邊   2. 被外層容器裁掉（overflow hidden 也算）
 //   3. 整頁可以左右捲   4. 頁面不能捲、按鈕卻在螢幕下方   5. 圖沒載到（佔位框）
+//   6. UI 文字自動換行（看板 #177，Hank #131「ui不該自動換行，換行會影響排版」）：
+//      標題、按鈕、標籤、導覽、卡片文字等逐元件量文字行數，超過一行就記一筆；
+//      同時量 nowrap 文字被裁切/省略（scrollWidth > clientWidth 且 overflow 隱藏或 ellipsis），
+//      以及可點元件被其他元件蓋住（3×3 點 elementFromPoint，整顆要可點）。
+//      長文例外（設計上多行，逐處列明，其餘一律單行）：
+//        p 段落、.story-text 故事內文、.about-* 關於說明、.parent-* 家長頁說明文字、
+//        .setting-desc 設定說明、.support-* 家長面板說明、.companion-bubble-text 陪伴台詞氣泡（句子台詞）、.lesson-chars 課程生字清單（逐字排列字表）、
+//        ruby/rt 注音（直排在字右邊）、.ruby-line 句子注音列（逐字 ruby 排列）、
+//        textarea/input 輸入內容、.dictation-* 默寫句子（句子本身可多行排列字卡外文字）。
 //   有問題的畫面會存截圖；結束碼 1＝有問題。--quick 只跑前兩課（部署前的快檢）。
+//   AUDIT_VP=p360,p390 只跑指定螢幕（分批跑避逾時用，不放寬檢查）。
 const path = require('path'), fs = require('fs'), os = require('os');
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(path.dirname(fs.realpathSync(path.join(os.homedir(), '.local/share/aihankapps-report-runner/pw/package.json'))), 'node_modules/playwright')); }
 const CHANNEL = process.env.AUDIT_CHANNEL === 'none' ? undefined : process.env.AUDIT_CHANNEL;
 const BASE = process.argv[2], OUT = process.argv[3], QUICK = process.argv.includes('--quick');
-if (!BASE || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/> <輸出資料夾> [--quick]'); process.exit(2); }
-fs.mkdirSync(OUT, { recursive: true });
+if (require.main === module) {
+  if (!BASE || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/> <輸出資料夾> [--quick]'); process.exit(2); }
+  fs.mkdirSync(OUT, { recursive: true });
+}
 const VIEWPORTS = [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]];
 
 function auditInPage() {
@@ -77,11 +89,63 @@ function auditInPage() {
     }
   }
   for (const ph of document.querySelectorAll('.art-placeholder')) if (!skip(ph)) out.push({ kind: '圖沒載到', what: sig(ph), over: 0 });
+
+  // ───── 看板 #177：UI 文字不自動換行＋裁切＋可點被蓋 ─────
+  const LONG_FORM = 'p, .story-text, [class*="about-"], [class*="parent-"], .setting-desc, [class*="support-"], .companion-bubble-text, .lesson-chars, ruby, rt, .ruby-line, textarea, input, [class*="dictation-"]';
+  const lineTopsOf = (el) => {
+    const tops = [];
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) {
+        if (r.width < 1 || r.height < 1) continue;
+        if (!tops.some((t) => Math.abs(t - r.top) < Math.max(4, r.height * 0.4))) tops.push(r.top);
+      }
+    }
+    return tops;
+  };
+  for (const el of document.querySelectorAll('body *')) {
+    if (skip(el) || el.closest(LONG_FORM)) continue;
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    const text = el.textContent.trim().replace(/\s+/g, ' ').slice(0, 16);
+    const lines = lineTopsOf(el).length;
+    if (lines > 1) out.push({ kind: 'UI文字換行', what: `${sig(el)}「${text}」${lines}行`, over: lines, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] });
+    if ((/hidden|clip/.test(cs.overflowX) || cs.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1) {
+      out.push({ kind: 'UI文字被裁切', what: `${sig(el)}「${text}」`, over: el.scrollWidth - el.clientWidth, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] });
+    }
+  }
+  // 可點元件整顆可點：3×3 點最上層不是自己/祖先/子孫就記被蓋（對話框蓋住背景是設計，skip 已處理 modal 外）
+  const CLICK = 'button, a[href], [role="button"], input:not([type="hidden"]), select, textarea, [data-testid="tile"], [data-testid="slot"], .station';
+  for (const el of document.querySelectorAll(CLICK)) {
+    if (skip(el)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0 || cs.pointerEvents === 'none') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) continue;
+    let covered = 0, total = 0, by = null;
+    for (const fx of [0.25, 0.5, 0.75]) for (const fy of [0.25, 0.5, 0.75]) {
+      const x = r.left + r.width * fx, y = r.top + r.height * fy;
+      if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
+      total++;
+      const top = document.elementFromPoint(x, y);
+      if (top && top !== el && !el.contains(top) && !top.contains(el) && !skip(top)) { covered++; by = by || top; }
+    }
+    if (covered > 0) {
+      const name = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 12);
+      out.push({ kind: '可點被蓋住', what: `${sig(el)}「${name}」被 ${sig(by)} 蓋住 ${covered}/${total}點`, over: covered, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] });
+    }
+  }
   const seen = new Set();
   return out.filter((o) => { const k = o.kind + '|' + o.what; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-(async () => {
+// 看板 #177：匯出 auditInPage 給反例 fixture 共用同一套檢查（舊換行遮擋版面必須失敗）
+module.exports = { auditInPage };
+if (require.main === module) (async () => {
   const browser = await pw.chromium.launch({
     ...(CHANNEL ? { channel: CHANNEL } : {}),
     ...(process.env.AUDIT_EXECUTABLE ? { executablePath: process.env.AUDIT_EXECUTABLE } : {}),
@@ -222,8 +286,9 @@ function auditInPage() {
     }
     await ctx.close();
   }
-  for (let i = 0; i < VIEWPORTS.length; i += 5) {
-    await Promise.all(VIEWPORTS.slice(i, i + 5).map(auditViewport));
+  const vps = process.env.AUDIT_VP ? VIEWPORTS.filter(([vn]) => process.env.AUDIT_VP.split(',').includes(vn)) : VIEWPORTS;
+  for (let i = 0; i < vps.length; i += 5) {
+    await Promise.all(vps.slice(i, i + 5).map(auditViewport));
   }
   await browser.close();
   const byKind = {}; for (const f of findings) byKind[f.kind] = (byKind[f.kind] || 0) + 1;
