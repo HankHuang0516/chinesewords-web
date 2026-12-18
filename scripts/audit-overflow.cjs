@@ -1,4 +1,4 @@
-// 國小認字寫字／幼稚園ㄅㄆㄇ：畫面超出／被裁切稽核（看板 #168：bpmf 課程 id 一併納入部署快檢）（Hank 12/15：「注意這個圖超出畫面的現象 要增加驗證避免」）
+// 國小認字寫字／幼稚園ㄅㄆㄇ：畫面超出／被裁切／UI 互擋覆蓋稽核（看板 #168、#204）（Hank 12/15、12/18）
 // 用法：node scripts/audit-overflow.cjs <網址，結尾要有 /> <輸出資料夾> [--quick]
 //   每個畫面、每一題小測驗（作答中／答對後／做完）在 360、390、412 寬的手機和 1024×768 平板各看一次：
 //   1. 任何看得到的圖、字、按鈕超出螢幕左右邊   2. 被外層容器裁掉（overflow hidden 也算）
@@ -8,13 +8,17 @@ const path = require('path'), fs = require('fs'), os = require('os');
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(path.dirname(fs.realpathSync(path.join(os.homedir(), '.local/share/aihankapps-report-runner/pw/package.json'))), 'node_modules/playwright')); }
 const CHANNEL = process.env.AUDIT_CHANNEL === 'none' ? undefined : process.env.AUDIT_CHANNEL;
 const BASE = process.argv[2], OUT = process.argv[3], QUICK = process.argv.includes('--quick');
+const SELFTEST_BLOCKER = process.argv.includes('--selftest-blocker');
 if (!BASE || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/> <輸出資料夾> [--quick]'); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
-const VIEWPORTS = [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]];
+// 看板 #204：全數檢查固定 360／390／1280 三尺寸；--quick 保留舊部署快檢尺寸。
+const VIEWPORTS = SELFTEST_BLOCKER ? [['p390', 390, 844]]
+  : QUICK ? [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]]
+  : [['p360', 360, 640], ['p390', 390, 844], ['d1280', 1280, 800]];
 
 function auditInPage() {
-  const vw = innerWidth, vh = innerHeight, out = [];
-  const modal = document.querySelector('dialog[open]');
+  const vw = innerWidth, vh = innerHeight, out = []; let checks = 0;
+  const modal = document.querySelector('dialog[open], .rest-banner, .toast');
   const sig = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '') +
     (el.dataset && el.dataset.testid ? `[${el.dataset.testid}]` : '') + (el.dataset && el.dataset.artId ? `<${el.dataset.artId}>` : '');
   const skip = (el) => (modal && !modal.contains(el)) || el.closest('.screen-bg, .quiz-demo, .star-burst, [class*="visually-hidden"], .sr-only, [data-audit-ignore]');
@@ -53,6 +57,20 @@ function auditInPage() {
     }
     if (el.tagName === 'IMG' && el.complete && el.naturalWidth === 0) out.push({ kind: '圖沒載到', what: sig(el), over: 0 });
   }
+  // 看板 #204：可點元素中心被別的元素擋住（elementFromPoint 命中不是自己或子元素）。
+  for (const el of document.querySelectorAll('button, a, input, [role="button"]')) {
+    if (skip(el) || el.disabled || el.getAttribute('aria-hidden') === 'true') continue;
+    const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0 || cs.pointerEvents === 'none') continue;
+    const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (cx < 0 || cx >= vw || cy < 0 || cy >= vh) continue;
+    checks++;
+    const hit = document.elementFromPoint(cx, cy);
+    if (!hit || !(el === hit || el.contains(hit))) {
+      out.push({ kind: '可點元素被擋', what: sig(el), hit: hit ? sig(hit) : null,
+        label: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 30) });
+    }
+  }
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
     if (!n.textContent.trim()) continue; const el = n.parentElement; if (!el || skip(el)) continue;
@@ -60,6 +78,15 @@ function auditInPage() {
     const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
     const label = '字「' + n.textContent.trim().slice(0, 8) + '」@' + sig(el);
     if (r.left < -2 || r.right > vw + 2) out.push({ kind: '超出螢幕左右', what: label, over: Math.round(Math.max(-r.left, r.right - vw)) });
+    // 看板 #204：文字中心被裝飾圖／overlay 蓋住也算擋點。
+    const tcx = r.left + r.width / 2, tcy = r.top + r.height / 2;
+    if (tcx >= 0 && tcx < vw && tcy >= 0 && tcy < vh) {
+      checks++;
+      const hit = document.elementFromPoint(tcx, tcy);
+      if (!hit || !(el === hit || el.contains(hit) || hit.contains(el))) {
+        out.push({ kind: '文字被蓋', what: label, hit: hit ? sig(hit) : null });
+      }
+    }
     for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
       const ac = getComputedStyle(a); const ar = a.getBoundingClientRect();
       if (/hidden|clip|auto|scroll/.test(ac.overflowX) && (r.left < ar.left - 2 || r.right > ar.right + 2)) { out.push({ kind: '被容器左右裁掉', what: label + ' ⊄ ' + sig(a), over: Math.round(Math.max(ar.left - r.left, r.right - ar.right)) }); break; }
@@ -68,7 +95,8 @@ function auditInPage() {
   }
   for (const ph of document.querySelectorAll('.art-placeholder')) if (!skip(ph)) out.push({ kind: '圖沒載到', what: sig(ph), over: 0 });
   const seen = new Set();
-  return out.filter((o) => { const k = o.kind + '|' + o.what; if (seen.has(k)) return false; seen.add(k); return true; });
+  const findings = out.filter((o) => { const k = o.kind + '|' + o.what; if (seen.has(k)) return false; seen.add(k); return true; });
+  return { findings, checks };
 }
 
 (async () => {
@@ -76,7 +104,7 @@ function auditInPage() {
     ...(CHANNEL ? { channel: CHANNEL } : {}),
     ...(process.env.AUDIT_EXECUTABLE ? { executablePath: process.env.AUDIT_EXECUTABLE } : {}),
   });
-  const findings = []; let screens = 0; const consoleErrs = new Set();
+  const findings = []; let screens = 0, totalChecks = 0; const consoleErrs = new Set();
   const get = async (p) => (await (await fetch(BASE + p)).json());
   const index = await get('content/index.json');
   const lessonIds = []; JSON.stringify(index, (k, v) => { if (k === 'id' && typeof v === 'string' && /^(k\d|bpmf-)/.test(v)) lessonIds.push(v); return v; });
@@ -96,7 +124,7 @@ function auditInPage() {
     page.on('pageerror', (e) => consoleErrs.add(vn + ' PE ' + String(e).slice(0, 120)));
     const check = async (label) => {
       await page.waitForTimeout(75);
-      const f = await page.evaluate(auditInPage); screens++;
+      const { findings: f, checks } = await page.evaluate(auditInPage); screens++; totalChecks += checks;
       if (f.length) {
         if (process.env.AUDIT_DEBUG) console.log(vn, label, JSON.stringify(f));
         const shot = `${vn}-${screens}-${label.replace(/[^\w一-鿿-]+/g, '_')}.png`;
@@ -125,6 +153,61 @@ function auditInPage() {
       await page.reload();
     };
     for (const hsh of ['/', '/settings', '/about', '/parent']) { await goto(hsh); await check('頁面 ' + hsh); }
+    if (SELFTEST_BLOCKER) {
+      // 看板 #204 防再犯證明：故意放一個舊擋點（固定層蓋住設定鈕中心），
+      // 稽核必須抓到「可點元素被擋」；抓不到就以結束碼 2 失敗。
+      await goto('/');
+      await page.evaluate(() => {
+        const b = document.querySelector('[data-testid="btn-settings"]');
+        const r = b.getBoundingClientRect();
+        const d = document.createElement('div');
+        d.dataset.testid = 'selftest-blocker';
+        d.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:999;background:red`;
+        document.body.appendChild(d);
+      });
+      await check('selftest-blocker');
+      await ctx.close();
+      return;
+    }
+    // 看板 #204 overlay 狀態：首頁 toast（短按家長鈕）→ 點 toast 消失。
+    await goto('/');
+    const parentBtn = page.getByTestId('btn-parent');
+    if (await parentBtn.count()) {
+      await parentBtn.click();
+      const toast = page.getByTestId('toast');
+      if (await toast.waitFor({ timeout: 2000 }).then(() => true, () => false)) {
+        await check('首頁 toast');
+        await toast.click();
+        await page.waitForTimeout(150);
+        if (await toast.count()) findings.push({ vp: vn, screen: '首頁 toast', kind: '點擊消失失敗', what: 'toast 點了沒消失', over: 0 });
+      }
+    }
+    // 關於頁 toast 同上。
+    await goto('/about');
+    const aboutLink = page.getByTestId('about-link').first();
+    if (await aboutLink.count()) {
+      await aboutLink.click();
+      const toast = page.getByTestId('toast');
+      if (await toast.waitFor({ timeout: 2000 }).then(() => true, () => false)) {
+        await check('關於 toast');
+        await toast.click();
+        await page.waitForTimeout(150);
+        if (await toast.count()) findings.push({ vp: vn, screen: '關於 toast', kind: '點擊消失失敗', what: 'toast 點了沒消失', over: 0 });
+      }
+    }
+    // 家長頁清除確認框：點框外取消、不誤觸底下（hash 不變、進度未清）。
+    await goto('/parent');
+    const clearBtn = page.getByTestId('btn-clear-progress');
+    if (await clearBtn.count()) {
+      await clearBtn.scrollIntoViewIfNeeded();
+      await clearBtn.click();
+      await check('家長清除確認框');
+      await page.mouse.click(w - 5, 5);
+      await page.waitForTimeout(200);
+      if (await page.getByTestId('btn-clear-confirm').count()) {
+        findings.push({ vp: vn, screen: '家長清除確認框', kind: '點擊消失失敗', what: '點框外沒取消', over: 0 });
+      }
+    }
 
     // Load isolated, synthetic 40-star progress and visit the support panel.
     await page.evaluate(() => localStorage.setItem('chinesewords-progress', JSON.stringify({
@@ -138,6 +221,15 @@ function auditInPage() {
     await supportLocked.click();
     const supportPanel = page.getByTestId('support-panel');
     await supportPanel.waitFor(); await check('四十星家長面板');
+    // 看板 #204：點對話框外（backdrop）取消關閉、不誤觸底下，再點鎖住卡重開。
+    await page.mouse.click(5, 5);
+    await page.waitForTimeout(250);
+    if (await supportPanel.count()) {
+      findings.push({ vp: vn, screen: '四十星家長面板', kind: '點擊消失失敗', what: '點 backdrop 沒關閉', over: 0 });
+    } else {
+      await supportLocked.click();
+      await supportPanel.waitFor();
+    }
     // The real link is never opened: remain in the preview while checking step 2.
     await page.evaluate(() => { window.open = () => null; });
     const supportLink = page.getByTestId('support-external');
@@ -176,7 +268,11 @@ function auditInPage() {
       await page.reload();
       const L = lessons[id];
       await goto(`/lesson/${id}`); await check(`${id} 地圖`);
-      const chars = L.chars.slice(0, QUICK ? 1 : 3);
+      // 看板 #204：鎖住／無故事等狀態也逐課檢查（未種已學進度時）。
+      await goto(`/lesson/${id}/quiz/0`); await check(`${id} 小測驗鎖住`);
+      await goto(`/lesson/${id}/picquiz/0`); await check(`${id} 圖卡鎖住`);
+      if (!L.story?.pages?.length && !L.stories?.length) { await goto(`/lesson/${id}/story`); await check(`${id} 無故事書`); }
+      const chars = L.chars.slice(0, QUICK ? 1 : 999);
       for (const c of chars) for (const step of ['stroke', 'word', 'sentence']) {
         await goto(`/lesson/${id}/char/${encodeURIComponent(c.char)}/${step}`);
         await check(`${id} ${c.char} ${step}`);
@@ -212,6 +308,32 @@ function auditInPage() {
         }
         await check(`${id} 測驗${qi + 1} 做完`);
       }
+      // 看板 #204：圖卡複習逐組逐題（作答中／答錯／答對）全數檢查。
+      for (let gi = 0; gi < (L.groups?.length ?? 0); gi++) {
+        await goto(`/lesson/${id}/picquiz/${gi}`);
+        for (let guard = 0; guard < 12; guard++) {
+          await check(`${id} 圖卡${gi + 1} 第${guard + 1}題 作答中`);
+          const nextBtn = page.getByTestId('btn-picquiz-next');
+          if (!(await nextBtn.count())) break;
+          const options = page.getByTestId('picquiz-option');
+          const n = await options.count();
+          for (let oi = 0; oi < n; oi++) {
+            await options.nth(oi).click();
+            await page.waitForTimeout(200);
+            await check(`${id} 圖卡${gi + 1} 第${guard + 1}題 選後`);
+            if (await nextBtn.isEnabled()) break;
+          }
+          if (!(await nextBtn.isEnabled())) {
+            findings.push({ vp: vn, screen: `${id} 圖卡${gi + 1}`, kind: '走不下去', what: '圖卡選完仍不能下一題', over: 0 });
+            break;
+          }
+          const last = (await nextBtn.textContent())?.includes('完成');
+          await nextBtn.click();
+          await page.waitForTimeout(250);
+          if (last) break;
+        }
+        await check(`${id} 圖卡${gi + 1} 做完回地圖`);
+      }
     }
     await ctx.close();
   }
@@ -220,11 +342,16 @@ function auditInPage() {
   }
   await browser.close();
   const byKind = {}; for (const f of findings) byKind[f.kind] = (byKind[f.kind] || 0) + 1;
-  fs.writeFileSync(path.join(OUT, 'findings.json'), JSON.stringify({ base: BASE, at: new Date().toISOString(), screens, byKind, consoleErrs: [...consoleErrs], findings }, null, 1));
-  console.log(`看了 ${screens} 個畫面狀態；問題 ${findings.length} 筆`, JSON.stringify(byKind));
+  fs.writeFileSync(path.join(OUT, 'findings.json'), JSON.stringify({ base: BASE, at: new Date().toISOString(), screens, checks: totalChecks, viewports: VIEWPORTS.map(v => v[0]), byKind, consoleErrs: [...consoleErrs], findings }, null, 1));
+  console.log(`看了 ${screens} 個畫面狀態、互擋檢查 ${totalChecks} 次；問題 ${findings.length} 筆`, JSON.stringify(byKind));
   const top = {}; for (const f of findings) { const k = f.kind + ' | ' + f.what; (top[k] = top[k] || { n: 0, vps: new Set(), ex: f.screen, over: 0 }); top[k].n++; top[k].vps.add(f.vp); top[k].over = Math.max(top[k].over, f.over); }
   for (const [k, v] of Object.entries(top).sort((a, b) => b[1].n - a[1].n).slice(0, 40)) console.log(`${v.n}× [${[...v.vps].join(',')}] 最多超出 ${v.over}px｜${k}｜例：${v.ex}`);
   if (consoleErrs.size) console.log('console 錯誤', [...consoleErrs].slice(0, 6));
   const advisory = ['拖一次沒成功'];
-  process.exit(findings.some((f) => !QUICK || (f.kind !== '圖沒載到' && !advisory.includes(f.kind))) ? 1 : 0);
+  if (SELFTEST_BLOCKER) {
+    const caught = findings.some((f) => f.kind === '可點元素被擋');
+    console.log(caught ? 'selftest-blocker：舊擋點有被抓到（證明稽核會失敗）' : 'selftest-blocker：沒抓到擋點，稽核失效');
+    process.exit(caught ? 0 : 2);
+  }
+  process.exit(findings.some((f) => !QUICK || (f.kind !== '圖沒載到' && !advisory.includes(f.kind))) || (!QUICK && consoleErrs.size) ? 1 : 0);
 })().catch((e) => { console.error('ERR', e); process.exit(3); });

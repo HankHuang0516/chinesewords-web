@@ -173,7 +173,10 @@ export function Home({
       </header>
 
       {showVoiceNote && (
-        <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
+        <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note"
+          onClick={(event) => {
+            if (!(event.target as Element).closest('button')) dismissVoiceNote();
+          }}>
           <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
           <p>
             iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android
@@ -280,7 +283,7 @@ export function Home({
         say('謝謝您的支持');
       }} />}
       {toast && (
-        <div className="toast" role="status">
+        <div className="toast" role="status" data-testid="toast" onClick={() => setToast('')}>
           {toast}
         </div>
       )}

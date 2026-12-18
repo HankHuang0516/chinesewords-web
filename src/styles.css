@@ -173,6 +173,7 @@ button {
   padding: 14px 24px;
   border-radius: 999px;
   z-index: 50;
+  cursor: pointer;
 }
 
 /* 地圖 */

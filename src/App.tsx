@@ -171,6 +171,19 @@ export default function App() {
   // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
   const playClockRef = useRef<PlayClock>(createPlayClock(Date.now()));
   const [restLine, setRestLine] = useState<CompanionLine | null>(null);
+  // 看板 #204：休息提醒是對話視窗類 overlay，點視窗外或非按鈕區即消失，
+  // 且那一下不誤觸底下操作（capture 攔下），消失後底下照常可操作。
+  useEffect(() => {
+    if (!restLine) return;
+    const dismissOutside = (event: PointerEvent) => {
+      if ((event.target as Element).closest?.('[data-testid="rest-banner"]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setRestLine(null);
+    };
+    document.addEventListener('pointerdown', dismissOutside, true);
+    return () => document.removeEventListener('pointerdown', dismissOutside, true);
+  }, [restLine]);
   const restPendingRef = useRef(false);
   useEffect(() => {
     const interact = () => {
@@ -425,7 +438,10 @@ export default function App() {
       {bgScreen && <ScreenBg screen={bgScreen} />}
       <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
       {restLine && (
-        <div className="rest-banner" data-testid="rest-banner" role="status">
+        <div className="rest-banner" data-testid="rest-banner" role="status"
+          onClick={(event) => {
+            if (!(event.target as Element).closest('button')) setRestLine(null);
+          }}>
           <div className="companion-figure-wrap"><YuanyuanFigure size={88} action="rest" /></div>
           <p>{restLine.text}</p>
           <p>眼睛休息一下，去跟爸爸媽媽說學會的。</p>

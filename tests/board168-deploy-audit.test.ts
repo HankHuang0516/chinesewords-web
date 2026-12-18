@@ -10,10 +10,10 @@ import { DEPLOY_AUDIT_ARGS, shouldRunDeployAudit } from '../scripts/deploy-audit
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 describe('board168 部署快檢進 CI', () => {
-  it('npm test 尾端跑 deploy-audit-ci，audit:deploy 為 --quick', () => {
+  it('npm test 尾端跑 deploy-audit-ci，audit:deploy 為全數檢查（看板 #204）', () => {
     expect(pkg.scripts.test).toContain('node scripts/deploy-audit-ci.mjs');
-    expect(pkg.scripts['audit:deploy']).toBe('node scripts/run-overflow-audit.mjs --quick');
-    expect(DEPLOY_AUDIT_ARGS).toEqual(['scripts/run-overflow-audit.mjs', '--quick']);
+    expect(pkg.scripts['audit:deploy']).toBe('node scripts/run-overflow-audit.mjs');
+    expect(DEPLOY_AUDIT_ARGS).toEqual(['scripts/run-overflow-audit.mjs']);
   });
 
   it('空 story（ㄅㄆㄇ pages: []）快檢不硬進、Storybook 不崩潰', () => {
