@@ -16,7 +16,7 @@ const allowed = new Set(fallback.texts);
 const problems = [];
 const warn = message => console.warn('WARN', message);
 const version = createHash('sha256').update(read(manifest)).digest('hex').slice(0, 12);
-const scopePattern = /^(common|k1b?-\d{2})$/;
+const scopePattern = /^(common|k1b?-\d{2}|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d{2})$/;
 const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt']);
 const first = new Set(), names = new Set(), voiced = new Set();
 const catalogs = new Map();
@@ -89,7 +89,7 @@ if (!writing) {
 
 // New runtime sources must be reviewed rather than silently getting a free fallback.
 const dynamic = {
-  'src/screens/CharFlow.tsx': ['data.say', "prompt", "prompt ?? ''", 'word.w', 'sentence.text'],
+  'src/screens/CharFlow.tsx': ['data.say', "prompt", "prompt ?? ''", "recallActive ? '' : prompt ?? ''", 'word.w', 'sentence.text'],
   'src/screens/Quiz.tsx': ['prompt', 'OUT_OF_HEARTS', 'item.sentence', '`測驗做完了，得到 ${stars} 顆星！`', "phase === 'exhausted' ? '' : prompt"],
   'src/screens/Storybook.tsx': ['pages[page].text'],
   'src/screens/LessonMap.tsx': ['text'],
@@ -101,7 +101,7 @@ function check(text, source) {
   if (allowed.has(text)) seenFallback.add(text);
   else problems.push(`未收錄且未允許回退：${source}：${text}`);
 }
-for (const file of files('public/content').filter(f => /\/k1b?-\d\d\.json$/.test(f))) {
+for (const file of files('public/content').filter(f => /\/(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(f))) {
   const lesson = json(file);
   for (const c of lesson.chars) {
     for (const text of [c.say, ...c.words.map(w => w.w), ...c.sentences.map(s => s.text)]) check(text, file);

@@ -67,6 +67,8 @@ export interface LessonIndexEntry {
   /** 課卡圖示資料欄位（教材來源產生）；畫面改用 Art 插槽 <課號>/cover，不顯示此欄位 */
   icon?: string;
   file?: string;
+  /** 出版社（看板 #210）：kangxuan／nani／hanlin；舊 index 無此欄位視為 kangxuan */
+  publisher?: string;
 }
 
 export interface GradeEntry {

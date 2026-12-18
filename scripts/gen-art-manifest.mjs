@@ -196,7 +196,7 @@ for (const l of lessons) {
   });
 }
 
-const lessonFiles = readdirSync(join(root, 'public/content')).filter((f) => /^k1b?-\d\d\.json$/.test(f)).sort();
+const lessonFiles = readdirSync(join(root, 'public/content')).filter((f) => /^(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(f)).sort();
 for (const file of lessonFiles) {
   const lesson = readJson(`public/content/${file}`);
   const seen = new Map(); // art -> entry

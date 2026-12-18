@@ -11,3 +11,11 @@
 ## 3D 黏土風美術（看板 #10）
 
 背景、〈拍拍手〉封面及本批介面圖示源自本專案以 OpenAI ImageGen 生成並選定的 B 版圖稿，見 [目標圖](https://github.com/HankHuang0516/chinesewords-web/tree/f778d889abd34c284544ca981682842f6f05678d/docs/target) 與 [B 版圖示](https://github.com/HankHuang0516/chinesewords-web/blob/f778d889abd34c284544ca981682842f6f05678d/docs/concept/styles-v2/B-icons.jpg)。背景原圖僅轉 WebP，圖示從原圖裁切去背。未使用外部圖庫、字型或執行期服務；生成輸出依 [OpenAI 使用條款](https://openai.com/policies/terms-of-use/) 使用，此處不另授權為 CC0 或 MIT。
+
+## 南一一年級（看板 #210，2026-12-18）
+
+| 資料 | 來源 | 狀態 |
+|---|---|---|
+| 南一 1 年級上（115 學年度）/下（114 學年度，115 下官方清單查證時未上架）逐課課名、書寫字/認讀字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/nani-g1-source.json`）；國家教育研究院審定本清冊輔助確認審定狀態 | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
+| 南一字形（注音、部首、筆畫、筆順） | kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）字庫與 strokes 分片；交叉核對結果見 `data/expansion/nani-g1-source.json` crossCheck | 該 repo 無 LICENSE：不直接複製其程式/圖/音/例句文字，僅沿用字形事實資料，授權狀態同第一列（私人原型；公開或上架前取得作者同意或改從教育部原始資料重產） |
+| 南一例句、小測驗、故事書 | 本專案自己寫（`tools/content_src_nani.py`） | 不抄課本課文 |

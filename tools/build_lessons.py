@@ -221,10 +221,25 @@ for L in base['lessons']:
     open(os.path.join(root, f"docs/lessons/{L['id']}.md"), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     learned |= set(lesson_chars)
 # 課程清單：版本 → 年級 → 學期 → 課；只有一年級開放，其他鎖住（Hank 12/14：「先一年級做完整可上線版 其他年級先鎖住」）
+for e in INDEX:
+    e['publisher'] = 'kangxuan'
+# 看板 #210：南一課由 tools/build_nani_g1.py 產生，重跑本檔不得覆寫掉南一 index 條目
+_prev_index_path = os.path.join(root, 'public/content/index.json')
+_prev = json.load(open(_prev_index_path, encoding='utf-8')) if os.path.exists(_prev_index_path) else {'grades': []}
+_nani = {'上': [], '下': []}
+for _g in _prev['grades']:
+    if _g['grade'] == 1:
+        for _t in _g.get('terms', []):
+            _nani[_t['term']] = [e for e in _t['lessons'] if e.get('publisher') == 'nani']
+_terms = [{'term': t, 'lessons': [e for e in INDEX if e['term'] == t] + _nani[t]} for t in ('上', '下')]
 index = {
-    'versions': [{'id': 'k', 'name': '康軒版', 'open': True}, {'id': 'n', 'name': '南一版', 'open': False}, {'id': 'h', 'name': '翰林版', 'open': False}],
-    'grades': [{'grade': g['grade'], 'open': g['grade'] == 1, 'lessonCount': g['lessons'], 'charCount': g['chars'],
-                'terms': [{'term': t, 'lessons': [e for e in INDEX if e['term'] == t]} for t in ('上', '下')] if g['grade'] == 1 else []}
+    'versions': [{'id': 'k', 'name': '康軒版', 'open': True},
+                 {'id': 'n', 'name': '南一版', 'open': bool(_nani['上'] or _nani['下'])},
+                 {'id': 'h', 'name': '翰林版', 'open': False}],
+    'grades': [{'grade': g['grade'], 'open': g['grade'] == 1,
+                'lessonCount': sum(len(t['lessons']) for t in _terms) if g['grade'] == 1 else g['lessons'],
+                'charCount': sum(len(e['chars']) for t in _terms for e in t['lessons']) if g['grade'] == 1 else g['chars'],
+                'terms': _terms if g['grade'] == 1 else []}
                for g in base['grades']],
 }
 json.dump(index, open(os.path.join(root, 'public/content/index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

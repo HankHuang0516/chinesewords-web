@@ -1,0 +1,98 @@
+// 看板 #210：來源對照檢查。data/expansion/nani-g1-source.json（教育部教育百科
+// 生字詞彙表查證結果）與南一課檔逐筆一致：課次、課名、書寫/認讀分類、
+// 順序、學期、index 條目、books.json 登錄。缺/多/錯字一律失敗。
+// 用法：node scripts/check-nani-source.mjs
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export function validateNaniSource({ source, lessons, index, books }) {
+  const errors = [];
+  const err = (m) => errors.push(m);
+  const stats = { lessons: 0, write: 0, recognize: 0, occurrences: 0 };
+  const unique = new Set();
+  const indexById = new Map();
+  for (const grade of index?.grades ?? []) {
+    for (const term of grade.terms ?? []) {
+      for (const entry of term.lessons ?? []) indexById.set(entry.id, entry);
+    }
+  }
+  for (const L of source.lessons) {
+    stats.lessons++;
+    stats.write += L.write.length;
+    stats.recognize += L.recognize.length;
+    stats.occurrences += L.write.length + L.recognize.length;
+    for (const c of [...L.write, ...L.recognize]) unique.add(c);
+    const lesson = lessons[L.id];
+    if (!lesson) { err(`${L.id} 課檔不存在`); continue; }
+    const expectTerm = L.semester === 'a' ? '上' : '下';
+    if (lesson.term !== expectTerm) err(`${L.id} 學期 ${lesson.term} != ${expectTerm}`);
+    if (lesson.lesson !== L.lessonNo) err(`${L.id} 課次 ${lesson.lesson} != ${L.lessonNo}`);
+    const expectTitle = L.lesson.replace(/^第.+?課：/, '');
+    if (lesson.title !== expectTitle) err(`${L.id} 課名 ${lesson.title} != ${expectTitle}`);
+    const expect = [
+      ...L.write.map((c) => [c, 'write']),
+      ...L.recognize.map((c) => [c, 'recognize']),
+    ];
+    const actual = (lesson.chars ?? []).map((c) => [c.char, c.kind]);
+    if (JSON.stringify(actual) !== JSON.stringify(expect)) {
+      err(`${L.id} 生字/分類與來源不符：課檔 ${actual.map(([c, k]) => c + (k === 'recognize' ? '(認)' : '')).join('')} vs 來源 ${expect.map(([c, k]) => c + (k === 'recognize' ? '(認)' : '')).join('')}`);
+    }
+    const entry = indexById.get(L.id);
+    if (!entry) err(`${L.id} index 無條目`);
+    else {
+      if (!entry.ready) err(`${L.id} index 未 ready`);
+      if (entry.publisher !== 'nani') err(`${L.id} index publisher=${entry.publisher}`);
+      if (entry.chars !== expect.map(([c]) => c).join('')) err(`${L.id} index chars 與來源不符`);
+      if (entry.term !== expectTerm || entry.lesson !== L.lessonNo) err(`${L.id} index 學期/課次不符`);
+    }
+  }
+  stats.uniqueChars = unique.size;
+  // books.json 兩冊登錄與來源一致
+  for (const [bookId, semester] of [['nani-g1-a', 'a'], ['nani-g1-b', 'b']]) {
+    const book = (books?.books ?? []).find((b) => b.bookId === bookId);
+    if (!book) { err(`books.json 缺 ${bookId}`); continue; }
+    const bookLessons = source.lessons.filter((l) => l.semester === semester);
+    const charCount = bookLessons.reduce((n, l) => n + l.write.length + l.recognize.length, 0);
+    if (book.status !== 'live') err(`${bookId} status=${book.status} != live`);
+    if (book.lessonCount !== bookLessons.length) err(`${bookId} lessonCount=${book.lessonCount} != ${bookLessons.length}`);
+    if (book.charCount !== charCount) err(`${bookId} charCount=${book.charCount} != ${charCount}`);
+    if (JSON.stringify(book.expectedLessonIds) !== JSON.stringify(bookLessons.map((l) => l.id))) {
+      err(`${bookId} expectedLessonIds 與來源課次不符`);
+    }
+    const years = new Set(bookLessons.map((l) => l.schoolYear));
+    if (years.size !== 1 || book.source?.schoolYear !== [...years][0]) {
+      err(`${bookId} 學年度 ${book.source?.schoolYear} != 來源 ${[...years].join('/')}`);
+    }
+  }
+  const version = (index?.versions ?? []).find((v) => v.id === 'n');
+  if (!version?.open) err('index 南一版未 open');
+  return { errors, stats };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+  const source = readJson('data/expansion/nani-g1-source.json');
+  const lessons = {};
+  for (const L of source.lessons) {
+    const path = join(root, 'public/content', `${L.id}.json`);
+    if (existsSync(path)) lessons[L.id] = JSON.parse(readFileSync(path, 'utf8'));
+  }
+  const { errors, stats } = validateNaniSource({
+    source, lessons,
+    index: readJson('public/content/index.json'),
+    books: readJson('data/expansion/books.json'),
+  });
+  console.log(`check:nani-source 統計 ${JSON.stringify(stats)}`);
+  for (const L of source.lessons) {
+    console.log(`  ${L.id} ${L.lesson} 書寫${L.write.length} 認讀${L.recognize.length}`);
+  }
+  if (errors.length) {
+    console.error(`check:nani-source 失敗 ${errors.length} 項：`);
+    for (const e of errors) console.error(`  ${e}`);
+    process.exit(1);
+  }
+  console.log('check:nani-source 通過（來源對照逐筆一致）');
+}
