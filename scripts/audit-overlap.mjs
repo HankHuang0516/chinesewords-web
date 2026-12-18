@@ -184,7 +184,6 @@ function measureInPage() {
   const steps = [];
   for (let y = 0; y <= maxScroll; y += Math.max(200, vh * 0.85)) steps.push(y);
   if (!steps.length || steps[steps.length - 1] !== maxScroll) steps.push(maxScroll);
-  const origScroll = scrollY;
   for (const y of steps.slice(0, 300)) {
     scrollTo(0, y);
     for (const el of clickables) {
@@ -262,7 +261,13 @@ function measureInPage() {
     }
     sc.scrollTop = 0;
   }
-  scrollTo(0, origScroll);
+  // 配對重疊一律在捲回頂部（初始版面）量：in-flow 元件文件座標與捲動位置
+  // 無關，但 position:fixed 的返回鈕沒有文件座標，若在 setup 留下的任意
+  // 捲動位置量，捲動中從固定鈕下方通過的內容會被誤判成配對重疊，且結果
+  // 隨頁高/圖載入而變（CI 紅 1 筆：家長頁展開鈕捲到固定返回鈕下方）。
+  // 判定門檻與分類不變：固定鈕在頂部版面蓋住內容仍判真擋點，捲動中
+  // 中心是否可點由上方逐捲動步的 click-center 檢查把關。
+  scrollTo({ top: 0, left: 0, behavior: 'instant' });
   const rects = clickables.map(el => { const r = el.getBoundingClientRect(); return { el, x: r.x, y: r.y + scrollY, w: r.width, h: r.height }; });
   for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
     const a = rects[i], b = rects[j];
