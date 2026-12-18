@@ -80,7 +80,7 @@ export function Storybook({
         <MascotReaction reaction="cheer" />
       </div>
       <footer className="course-award-actions">
-        {onNextLesson && <PrimaryButton className="round-btn r2-complete-next" aria-label="下一課" onClick={onNextLesson}><Art id="ui/stage-skins/stroke-next" decorative /></PrimaryButton>}
+        {onNextLesson && <button type="button" className="round-btn next-btn r2-complete-next" data-ui="next-btn" aria-label="下一課" onClick={onNextLesson}><Art id="ui/stage-skins/stroke-next" decorative /></button>}
         <IconButton className="round-btn r2-complete-home" aria-label="回首頁" onClick={onHome}><Art id="ui/stage-skins/complete-home" decorative /></IconButton>
       </footer>
     </main>
