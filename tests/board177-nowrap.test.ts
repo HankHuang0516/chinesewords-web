@@ -46,6 +46,23 @@ describe('board177 nowrap', () => {
     expect(fixture).toContain('fixedFindings.length === 0');
   });
 
+  it('退回三處標題單行（家長課名/關於標題/福利社面板）', () => {
+    expect(css).toContain('.parent-lesson-title');
+    expect(css).toContain('.about-hold-heading');
+    expect(css).toContain('.clay-support-dialog h2');
+    expect(css).toContain('h1, h2, h3');
+  });
+
+  it('audit 長文例外不整包豁免 about-/parent-/support- 前綴', () => {
+    expect(audit).not.toContain('[class*="parent-"]');
+    expect(audit).not.toContain('[class*="about-"]');
+    expect(audit).not.toContain('[class*="support-"]');
+    expect(audit).toContain('.about-link-note');
+    expect(fixture).toContain('parent-lesson-title');
+    expect(fixture).toContain('about-hold-heading');
+    expect(fixture).toContain('福利社');
+  });
+
   it('測驗結果鈕不套固定寬（字不被擠成直排）', () => {
     const quiz = readFileSync('src/screens/clay-r2-quiz.css', 'utf8');
     expect(quiz).toContain('.quiz-actions .next-btn[data-ui="next-btn"]');
