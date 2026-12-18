@@ -1,15 +1,16 @@
 // 看板 #210：來源對照檢查。data/expansion/nani-g1-source.json（教育部教育百科
 // 生字詞彙表查證結果）與南一課檔逐筆一致：課次、課名、書寫/認讀分類、
-// 順序、學期、index 條目、books.json 登錄。缺/多/錯字一律失敗。
+// 順序、學期、語詞落點、注音/多音字（對 data/zhuyin-dict.json 逐筆）、
+// index 條目、books.json 登錄。缺/多/錯字、缺語詞、注音錯一律失敗。
 // 用法：node scripts/check-nani-source.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export function validateNaniSource({ source, lessons, index, books }) {
+export function validateNaniSource({ source, lessons, index, books, zhuyinDict }) {
   const errors = [];
   const err = (m) => errors.push(m);
-  const stats = { lessons: 0, write: 0, recognize: 0, occurrences: 0 };
+  const stats = { lessons: 0, write: 0, recognize: 0, occurrences: 0, words: 0, zhuyinChecked: 0 };
   const unique = new Set();
   const indexById = new Map();
   for (const grade of index?.grades ?? []) {
@@ -37,6 +38,39 @@ export function validateNaniSource({ source, lessons, index, books }) {
     const actual = (lesson.chars ?? []).map((c) => [c.char, c.kind]);
     if (JSON.stringify(actual) !== JSON.stringify(expect)) {
       err(`${L.id} 生字/分類與來源不符：課檔 ${actual.map(([c, k]) => c + (k === 'recognize' ? '(認)' : '')).join('')} vs 來源 ${expect.map(([c, k]) => c + (k === 'recognize' ? '(認)' : '')).join('')}`);
+    }
+    // 語詞逐筆：教育百科該課語詞必須出現在課檔生字的詞彙池
+    // （textbookWords/mainWord/moreWords/words），缺一詞失敗。
+    const wordPool = new Set();
+    for (const c of lesson.chars ?? []) {
+      for (const w of c.textbookWords ?? []) wordPool.add(w);
+      if (c.mainWord?.[0]) wordPool.add(c.mainWord[0]);
+      for (const w of c.moreWords ?? []) wordPool.add(w[0]);
+      for (const w of c.words ?? []) wordPool.add(w.w ?? w);
+    }
+    for (const w of L.words ?? []) {
+      stats.words++;
+      if (!wordPool.has(w)) err(`${L.id} 語詞「${w}」不在課檔詞彙池`);
+    }
+    // 注音逐筆：主讀音與多音字（otherReadings [注音,[例詞]] 格式）必須
+    // 在注音字典該字讀音清單內，注音錯一律失敗。
+    if (!zhuyinDict?.ZYT) err('缺注音字典，無法逐筆驗注音');
+    else {
+      for (const c of lesson.chars ?? []) {
+        stats.zhuyinChecked++;
+        const readings = zhuyinDict.ZYT[c.char];
+        if (!readings) { err(`${L.id} ${c.char} 不在注音字典`); continue; }
+        if (!readings.includes(c.zhuyin)) {
+          err(`${L.id} ${c.char} 注音 ${c.zhuyin} 不在字典讀音 ${readings.join('/')}`);
+        }
+        for (const o of c.otherReadings ?? []) {
+          const reading = Array.isArray(o) ? o[0] : String(o).split(',')[0];
+          if (!readings.includes(reading)) {
+            err(`${L.id} ${c.char} 多音字注音 ${reading} 不在字典讀音 ${readings.join('/')}`);
+          }
+          if (reading === c.zhuyin) err(`${L.id} ${c.char} 多音字與主讀音重複 ${reading}`);
+        }
+      }
     }
     const entry = indexById.get(L.id);
     if (!entry) err(`${L.id} index 無條目`);
@@ -84,10 +118,11 @@ if (isMain) {
     source, lessons,
     index: readJson('public/content/index.json'),
     books: readJson('data/expansion/books.json'),
+    zhuyinDict: readJson('data/zhuyin-dict.json'),
   });
   console.log(`check:nani-source 統計 ${JSON.stringify(stats)}`);
   for (const L of source.lessons) {
-    console.log(`  ${L.id} ${L.lesson} 書寫${L.write.length} 認讀${L.recognize.length}`);
+    console.log(`  ${L.id} ${L.lesson} 書寫${L.write.length} 認讀${L.recognize.length} 語詞${(L.words ?? []).length}`);
   }
   if (errors.length) {
     console.error(`check:nani-source 失敗 ${errors.length} 項：`);

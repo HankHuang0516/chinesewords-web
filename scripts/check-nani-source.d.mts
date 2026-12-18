@@ -3,4 +3,5 @@ export function validateNaniSource(input: {
   lessons: Record<string, any>;
   index: Record<string, any>;
   books: Record<string, any>;
+  zhuyinDict: Record<string, any>;
 }): { errors: string[]; stats: Record<string, number> };
