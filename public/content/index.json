@@ -13,15 +13,15 @@
   {
    "id": "h",
    "name": "翰林版",
-   "open": false
+   "open": true
   }
  ],
  "grades": [
   {
    "grade": 1,
    "open": true,
-   "lessonCount": 39,
-   "charCount": 584,
+   "lessonCount": 58,
+   "charCount": 884,
    "terms": [
     {
      "term": "上",
@@ -205,6 +205,90 @@
        "icon": "🧧",
        "file": "content/nani-g1-a-l07.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g1-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "一起走",
+       "chars": "起走你在左我右和向前",
+       "ready": true,
+       "theme": "一起走",
+       "icon": "🚶",
+       "file": "content/hanlin-g1-a-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "大風吹",
+       "chars": "大風吹們來玩不停的跑",
+       "ready": true,
+       "theme": "大風吹",
+       "icon": "💨",
+       "file": "content/hanlin-g1-a-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "火車過山洞",
+       "chars": "火車山洞個又出小堆開心過做",
+       "ready": true,
+       "theme": "火車過山洞",
+       "icon": "🚂",
+       "file": "content/hanlin-g1-a-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "請問",
+       "chars": "請問草天有多高星少太了水去陽珠哪",
+       "ready": true,
+       "theme": "請問",
+       "icon": "❓",
+       "file": "content/hanlin-g1-a-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "七彩滑梯",
+       "chars": "彩上好想爬看沒棉花下泡池滑梯糖",
+       "ready": true,
+       "theme": "七彩滑梯",
+       "icon": "🌈",
+       "file": "content/hanlin-g1-a-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "秋千",
+       "chars": "秋千子空說早田是誰陪他低找",
+       "ready": true,
+       "theme": "坐秋千：飛高又飛低，誰陪我玩",
+       "icon": "🎠",
+       "file": "content/hanlin-g1-a-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "回音",
+       "chars": "回音到谷叫人嗎也笑哈",
+       "ready": true,
+       "theme": "山谷裡的回音：我叫一聲，它也回一聲",
+       "icon": "⛰️",
+       "file": "content/hanlin-g1-a-l07.json",
+       "publisher": "hanlin"
       }
      ]
     },
@@ -498,6 +582,150 @@
        "icon": "🍈",
        "file": "content/nani-g1-b-l12.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g1-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "春天來了",
+       "chars": "春裡綠美呀媽弟坐還路著氣暖就園",
+       "ready": true,
+       "theme": "春天來了：花園綠了，天氣暖了",
+       "icon": "🌸",
+       "file": "content/hanlin-g1-b-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "小雨",
+       "chars": "雨唱歌過河輕快樂街興魚朋友招手愛稻苗",
+       "ready": true,
+       "theme": "小雨來了：小河唱歌，朋友招手",
+       "icon": "🌧️",
+       "file": "content/hanlin-g1-b-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "美好的一天",
+       "chars": "涼地真朵拍照粉紅色衣服妹像會動帶給鳥滿穿",
+       "ready": true,
+       "theme": "美好的一天：在草地拍照，妹妹笑得{˙ㄉㄜ}像花",
+       "icon": "🌼",
+       "file": "content/hanlin-g1-b-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "送什麼呢",
+       "chars": "送什呢生日要爸姐束做張卡片畫寫話麼",
+       "ready": true,
+       "theme": "生日送卡片",
+       "icon": "🎁",
+       "file": "content/hanlin-g1-b-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "窗外的小麻雀",
+       "chars": "窗外麻雀找字但課才可以急跳先再遊戲",
+       "ready": true,
+       "theme": "窗外小鳥",
+       "icon": "🐦",
+       "file": "content/hanlin-g1-b-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "毛毛蟲過河",
+       "chars": "毛陽光兒站中游青幫忙面葉船拉推蟲邊蛙",
+       "ready": true,
+       "theme": "毛毛蟲過河",
+       "icon": "🐛",
+       "file": "content/hanlin-g1-b-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "借筆",
+       "chars": "借筆跟她把拿很都每家今自己背書包剛整",
+       "ready": true,
+       "theme": "借筆上學",
+       "icon": "✏️",
+       "file": "content/hanlin-g1-b-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "兩張卡片",
+       "chars": "兩教室見桌等意思忍住忽然啊忘用吧對樣",
+       "ready": true,
+       "theme": "教室裡的卡片",
+       "icon": "💌",
+       "file": "content/hanlin-g1-b-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "友情的枴杖",
+       "chars": "情杖時受傷疼直步健康覺得溫雙枴蹲矮",
+       "ready": true,
+       "theme": "友情的枴杖：朋友受傷時陪他慢慢走",
+       "icon": "🤝",
+       "file": "content/hanlin-g1-b-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "一棵小樹",
+       "chars": "棵樹打雷土抖害怕長咬羊吃勇敢這發柔聽",
+       "ready": true,
+       "theme": "一棵小樹：打雷時勇敢長大",
+       "icon": "🌳",
+       "file": "content/hanlin-g1-b-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "鉛筆和橡皮擦",
+       "chars": "鉛皮常錯久哭加油試後正漂亮進需學橡擦確",
+       "ready": true,
+       "theme": "鉛筆和{ㄏㄜˊ}橡皮擦：寫錯字加油改正確",
+       "icon": "✏️",
+       "file": "content/hanlin-g1-b-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g1-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "上臺說故事",
+       "chars": "故事期全班記麼能決定狼間完段物同臺演",
+       "ready": true,
+       "theme": "上臺說故事：全班一起聽動物故事",
+       "icon": "🎤",
+       "file": "content/hanlin-g1-b-l12.json",
+       "publisher": "hanlin"
       }
      ]
     }

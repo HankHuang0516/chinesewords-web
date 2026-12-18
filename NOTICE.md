@@ -19,3 +19,12 @@
 | 南一 1 年級上（115 學年度）/下（114 學年度，115 下官方清單查證時未上架）逐課課名、書寫字/認讀字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/nani-g1-source.json`）；國家教育研究院審定本清冊輔助確認審定狀態 | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
 | 南一字形（注音、部首、筆畫、筆順） | kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）字庫與 strokes 分片；交叉核對結果見 `data/expansion/nani-g1-source.json` crossCheck | 該 repo 無 LICENSE：不直接複製其程式/圖/音/例句文字，僅沿用字形事實資料，授權狀態同第一列（私人原型；公開或上架前取得作者同意或改從教育部原始資料重產） |
 | 南一例句、小測驗、故事書 | 本專案自己寫（`tools/content_src_nani.py`） | 不抄課本課文 |
+
+## 翰林一年級（看板 #211，2026-12-18）
+
+| 資料 | 來源 | 狀態 |
+|---|---|---|
+| 翰林 1 年級上（115 學年度）/下（114 學年度，115 下官方清單查證時未上架）逐課課名、書寫字/認讀字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/hanlin-g1-source.json`）；國家教育研究院審定本清冊輔助確認審定狀態 | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
+| 翰林字形（注音、部首、筆畫、筆順）與範圍參考 | kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）整包參考做變化，交叉核對差異 0，見 `data/expansion/hanlin-g1-source.json` crossCheck | 該 repo 無 LICENSE：不直接複製其程式/圖/音/例句文字，僅沿用字形事實資料；公開或上架前取得作者同意或改從教育部原始資料重產 |
+| 翰林例句、小測驗、故事書 | 本專案自己寫（`tools/content_src_hanlin.py`） | 不抄課本課文、不照搬 kids-chinese |
+| 翰林圖片/語音 | 圖片一律 AI 生成（清單 `docs/art/manifest.json`）、語音固定聲音生成（清單 `docs/voice/manifest.json`） | 二進位資產待生成管線補齊，生成來源登錄後逐張/逐段驗 |
