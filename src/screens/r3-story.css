@@ -258,3 +258,26 @@
 #root .clay-r3-story :is(.ui-primary-btn, .ui-secondary-btn) { line-height: 3; }
 #root .clay-r3-story .ui-icon-btn { border-radius: var(--radius-pill); }
 #root .clay-r3-story img.art-slot { border-radius: var(--radius-card); }
+
+/* 看板 #196：icon-btn 跨畫面同大（56/64 token）、頁首鈕跨頁同位（16,16）。 */
+#root .clay-r3-story { --story-turn: var(--size-icon-btn); }
+#root .clay-r3-story .topbar {
+  min-height: var(--size-icon-btn);
+  margin-top: 0;
+  justify-content: flex-end;
+}
+#root .clay-r3-story .topbar .round-btn {
+  width: var(--size-icon-btn);
+  height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn);
+  min-height: var(--size-icon-btn);
+}
+#root .clay-r3-story .topbar .round-btn:first-child {
+  position: fixed;
+  top: var(--space-16);
+  left: var(--space-16);
+  z-index: 3;
+}
+@media (max-width: 640px) {
+  #root .clay-r3-story .clay-story-say { transform: none !important; }
+}
