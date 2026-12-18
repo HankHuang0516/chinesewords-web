@@ -56,6 +56,21 @@ function frameUrl(frame: string): Promise<string> {
   return hit;
 }
 
+// Hank #133：動畫裝飾一律 AI 生圖（星星/音符/Zzz 黏土圖去背切幀，
+// public/companions-ai/decor/*.webp.b64），嚴禁 CSS/SVG 幾何形狀組件。
+const decorCache = new Map<string, Promise<string>>();
+function DecorImg({ name, className }: { name: string; className: string }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => { let live = true;
+    let hit = decorCache.get(name);
+    if (!hit) { hit = fetch(`${import.meta.env.BASE_URL}companions-ai/decor/${name}.webp.b64?v=152`)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then((t) => `data:image/webp;base64,${t.trim()}`); decorCache.set(name, hit); }
+    hit.then((u) => { if (live) setSrc(u); }).catch(() => {});
+    return () => { live = false; }; }, [name]);
+  return src ? <img className={className} src={src} alt="" aria-hidden draggable={false} /> : null;
+}
+
 export function YuanyuanFigure({ size = 84, action = 'idle' }: {
   size?: number; action?: YuanyuanAction;
 }) {
@@ -80,10 +95,13 @@ export function YuanyuanFigure({ size = 84, action = 'idle' }: {
       data-testid="companion-figure" data-role="yuanyuan" data-action={action} data-frame={frame}
       style={{ '--rig-size': `${size}px` } as React.CSSProperties}>
       {src && <img className="ai-sprite-img" src={src} alt="" draggable={false} />}
-      {(action === 'celebrate' || action === 'correct' || action === 'clap') && (
-        <span className="ai-sparkles" aria-hidden />)}
-      {action === 'sing' && <span className="ai-notes" aria-hidden />}
-      {action === 'rest' && <span className="ai-zzz" aria-hidden>Z z</span>}
+      {(action === 'celebrate' || action === 'correct' || action === 'clap') && (<>
+        <DecorImg name="sparkle" className="ai-decor ai-decor-left" />
+        <DecorImg name="sparkle" className="ai-decor ai-decor-right" /></>)}
+      {action === 'sing' && (<>
+        <DecorImg name="note" className="ai-decor ai-decor-right" />
+        <DecorImg name="note" className="ai-decor ai-decor-left" /></>)}
+      {action === 'rest' && <DecorImg name="zzz" className="ai-decor ai-decor-zzz" />}
     </span>
   );
 }
