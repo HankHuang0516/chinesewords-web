@@ -1818,28 +1818,41 @@ html, body, #root, button, .screen {
     padding-inline-start: clamp(80px, 11vw, 120px);
   }
 }
+/* 看板 #183：寫錯改播該筆紅色筆順引導，照 medians 起筆到收筆方向描一次，
+   不再整筆閃爍；播完停留一小段消失，孩子重寫同一筆。overlay 不擋筆。 */
 .stroke-mistake-hint {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  animation: stroke-mistake-pulse 3s steps(1, end);
+  animation-name: stroke-guide-hold;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
-.stroke-mistake-hint > svg,
-.stroke-hint-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stroke-mistake-hint path { fill: #ffb703; }
-.stroke-hint-frame { border: 4px solid #b82935; border-radius: 16px; }
-@keyframes stroke-mistake-pulse {
-  0%, 33.333%, 66.666% { opacity: 1; }
-  20%, 53.333%, 86.666%, 100% { opacity: 0; }
+.stroke-mistake-hint > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stroke-guide-path {
+  fill: none;
+  stroke: #d62828;
+  stroke-width: 64;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: stroke-guide-draw;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
-@keyframes stroke-mistake-steady {
-  0%, 90.909% { opacity: 1; }
+@keyframes stroke-guide-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes stroke-guide-hold {
+  0%, 82% { opacity: 1; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stroke-mistake-hint { animation: stroke-mistake-steady 2.2s linear; }
-  .stroke-hint-frame { display: none; }
+  /* 方向引導本身是教學內容，保留描繪；不閃爍、不加額外動畫。 */
+  .stroke-mistake-hint { animation-name: stroke-guide-hold; }
 }
 
 .flow-stroke.flow-screen .stroke-reference {

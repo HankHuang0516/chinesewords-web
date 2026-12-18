@@ -15,6 +15,7 @@ import { Chip, IconButton, PrimaryButton } from '../ui/components';
 import './clay-r3-word.css';
 import './clay-r2-stroke.css';
 import './clay-r4-sentence.css';
+import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -55,7 +56,7 @@ function CharStroke({
     setMistake(null);
     setPhase('quiz');
     w.quiz({
-      // An overlay handles the hint from the first mistake without changing scoring.
+      // 看板 #183：每次寫錯都播該筆紅色筆順引導（overlay 不擋筆，播放中提早下筆照常判定，不改計分）。
       showHintAfterMisses: false,
       leniency: 1.2,
       onMistake: (strokeData) => {
@@ -195,16 +196,24 @@ function CharStroke({
               className="stroke-mistake-hint"
               data-testid="stroke-mistake-hint"
               data-revision={mistake.revision}
+              data-stroke={mistake.stroke}
+              data-guide="red-median"
               aria-hidden="true"
-              onAnimationEnd={() => setMistake(current => current?.revision === mistake.revision ? null : current)}
+              style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[mistake.stroke]) + GUIDE_HOLD_MS}ms` }}
+              onAnimationEnd={(e) => {
+                if (e.animationName !== 'stroke-guide-hold') return;
+                setMistake(current => current?.revision === mistake.revision ? null : current);
+              }}
             >
               <svg viewBox={`0 0 ${surfaceSize} ${surfaceSize}`} focusable="false">
                 <path
-                  d={data.hanziWriter.strokes[mistake.stroke]}
+                  className="stroke-guide-path"
+                  d={medianGuidePath(data.hanziWriter.medians[mistake.stroke])}
+                  pathLength={1}
+                  style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[mistake.stroke])}ms` }}
                   transform={HanziWriter.getScalingTransform(surfaceSize, surfaceSize, WRITER_PADDING).transform}
                 />
               </svg>
-              <div className="stroke-hint-frame" />
             </div>
           )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
