@@ -509,3 +509,18 @@
 #root .clay-about .r1-about-emblem{z-index:0 !important}
 #root .clay-about .about-box{position:relative;z-index:2}
 #root .clay-about .r1-about-mobile-cast img{transform:none !important}
+
+/* #203 muse-9 E2E return: about mobile decor boxes overlapped copy.
+   The rainbow emblem box (134,278 140x96) sits fully behind the opaque
+   panel (z0 vs panel z2) yet its box crosses both paragraph boxes;
+   hide it on mobile (no visual change, panel already covers it).
+   The listener girl box (top 634, height 136) crossed the source-links
+   heading box (top 729); lift her so the box ends above the heading. */
+@media (max-width:640px){
+ #root .clay-about .r1-about-emblem{display:none!important}
+ #root .clay-about .r1-about-listener{top:588px!important}
+}
+@media (max-width:640px){
+ /* cast girl box top 390 crossed last paragraph box bottom 408 (real font) */
+ #root .clay-about .r1-about-mobile-cast img:last-child{transform:translateY(24px)!important}
+}
