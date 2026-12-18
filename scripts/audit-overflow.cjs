@@ -186,7 +186,10 @@ function auditInPage() {
           await check(`${id} ${c.char} 拼句拖字卡`);
         }
       }
-      if (L.story || L.stories) { await goto(`/lesson/${id}/story`); await check(`${id} 故事書`); }
+      // 看板 #168：ㄅㄆㄇ 課程 story 是空佔位（pages: []，地圖也不出故事站），
+      // 沒有故事頁就不要硬進（進去 Storybook 讀 pages[0].text 會崩潰白屏，
+      // 之後測驗畫面時好時壞＝CI flaky 紅）。有頁的課程照常檢查，不放寬擋點。
+      if (L.story?.pages?.length || L.stories?.length) { await goto(`/lesson/${id}/story`); await check(`${id} 故事書`); }
       await seedLearned(L);
       for (let qi = 0; qi < L.quizzes.length; qi++) {
         await goto(`/lesson/${id}/quiz/${qi}`);
