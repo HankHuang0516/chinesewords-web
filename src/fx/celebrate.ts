@@ -1,22 +1,44 @@
-// 答對的情緒回饋：灑花、彩紙、煙火。全部用 canvas 畫（不用 emoji、不用圖檔），
+// 答對的情緒回饋：灑花、彩紙、煙火。看板 #184（Hank #133）：
+// 主體一律 AI 生黏土風素材（public/fx-ai/*.webp.b64，去背切幀），
+// 程式只做位移/旋轉/縮放/淡出，不再用 canvas 幾何形狀拼圖。
 // 蓋在畫面最上層但不擋點擊，放完自己移除。
 export type CelebrateKind = 'correct' | 'done' | 'finish';
 
 interface Piece {
   x: number; y: number; vx: number; vy: number;
-  rot: number; vr: number; size: number; color: string;
-  shape: 'paper' | 'dot' | 'flower' | 'star' | 'spark';
+  rot: number; vr: number; size: number;
+  sprite: number; // -1 = 煙火整圖，其餘為彩紙素材索引
   born: number; life: number; gravity: number; drag: number;
 }
 
-const COLORS = ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#f783ac', '#ffa94d', '#b197fc', '#ffffff'];
-const pick = <T,>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)];
+const SPRITES = [
+  'confetti-01', 'confetti-02', 'confetti-03', 'confetti-04', 'confetti-06',
+  'confetti-07', 'confetti-08', 'confetti-09', 'confetti-11', 'confetti-12',
+];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 let canvas: HTMLCanvasElement | null = null;
 let pieces: Piece[] = [];
 let timers: number[] = [];
 let raf = 0;
+
+// AI 素材載入：fetch .webp.b64 文字轉 data URI（同 companions-ai 慣例）。
+const spriteCache = new Map<string, HTMLImageElement>();
+function loadSprite(name: string): HTMLImageElement {
+  let img = spriteCache.get(name);
+  if (!img) {
+    img = new Image();
+    spriteCache.set(name, img);
+    fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then((b64) => { img!.src = `data:image/webp;base64,${b64.trim()}`; })
+      .catch(() => { /* 素材缺失就少一片，不退回幾何形狀 */ });
+  }
+  return img;
+}
+function spriteReady(img: HTMLImageElement): boolean {
+  return img.complete && img.naturalWidth > 0;
+}
 
 function reducedMotion(): boolean {
   return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,14 +57,23 @@ function ensureCanvas(): HTMLCanvasElement | null {
 }
 
 function burst(now: number, cx: number, cy: number, count: number, power: number, firework: boolean) {
+  if (firework) {
+    // 煙火：AI 整圖一張，放大＋淡出（位移/縮放/淡出）。
+    pieces.push({
+      x: cx, y: cy, vx: 0, vy: -30, rot: rand(-0.15, 0.15), vr: 0,
+      size: Math.min(window.innerWidth, window.innerHeight) * 0.55,
+      sprite: -1, born: now, life: rand(0.9, 1.3), gravity: 60, drag: 0.6,
+    });
+    count = Math.round(count / 3);
+  }
   for (let i = 0; i < count; i++) {
     const a = firework ? (Math.PI * 2 * i) / count + rand(-0.08, 0.08) : rand(-Math.PI * 0.95, -Math.PI * 0.05);
     const v = power * rand(0.45, 1);
     pieces.push({
       x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
-      rot: rand(0, Math.PI * 2), vr: rand(-9, 9), size: firework ? rand(4, 7) : rand(8, 15),
-      color: pick(COLORS), shape: firework ? 'spark' : pick(['paper', 'paper', 'dot', 'flower', 'star'] as const),
-      born: now, life: firework ? rand(0.9, 1.3) : rand(1.3, 1.9), gravity: firework ? 260 : 900, drag: firework ? 1.6 : 0.9,
+      rot: rand(0, Math.PI * 2), vr: rand(-9, 9), size: rand(22, 40),
+      sprite: Math.floor(Math.random() * SPRITES.length),
+      born: now, life: rand(1.3, 1.9), gravity: 900, drag: 0.9,
     });
   }
 }
@@ -51,39 +82,24 @@ function rain(now: number, w: number, count: number) {
   for (let i = 0; i < count; i++) {
     pieces.push({
       x: rand(0, w), y: rand(-80, -10), vx: rand(-40, 40), vy: rand(90, 220),
-      rot: rand(0, Math.PI * 2), vr: rand(-4, 4), size: rand(10, 18), color: pick(COLORS),
-      shape: pick(['flower', 'flower', 'paper', 'star'] as const), born: now + rand(0, 0.9), life: rand(2.2, 3.2), gravity: 120, drag: 0.4,
+      rot: rand(0, Math.PI * 2), vr: rand(-4, 4), size: rand(26, 46),
+      sprite: Math.floor(Math.random() * SPRITES.length),
+      born: now + rand(0, 0.9), life: rand(2.2, 3.2), gravity: 120, drag: 0.4,
     });
   }
 }
 
-function drawPiece(ctx: CanvasRenderingContext2D, p: Piece, alpha: number) {
+function drawPiece(ctx: CanvasRenderingContext2D, p: Piece, alpha: number, age: number) {
+  const img = loadSprite(p.sprite < 0 ? 'firework' : SPRITES[p.sprite]);
+  if (!spriteReady(img)) return;
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(p.x, p.y);
   ctx.rotate(p.rot);
-  ctx.fillStyle = p.color;
-  const s = p.size;
-  if (p.shape === 'paper') {
-    ctx.fillRect(-s / 2, -s / 4, s, s / 2);
-  } else if (p.shape === 'dot' || p.shape === 'spark') {
-    ctx.beginPath(); ctx.arc(0, 0, s / 2, 0, Math.PI * 2); ctx.fill();
-  } else if (p.shape === 'flower') {
-    for (let i = 0; i < 5; i++) {
-      ctx.rotate((Math.PI * 2) / 5);
-      ctx.beginPath(); ctx.ellipse(0, -s * 0.42, s * 0.24, s * 0.4, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.fillStyle = '#ffe066';
-    ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, Math.PI * 2); ctx.fill();
-  } else {
-    ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const r = i % 2 === 0 ? s * 0.6 : s * 0.26;
-      const a = (Math.PI * i) / 5 - Math.PI / 2;
-      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    ctx.closePath(); ctx.fill();
-  }
+  // 煙火整圖隨年齡放大；彩紙固定大小旋轉落下。
+  const s = p.sprite < 0 ? p.size * (0.35 + 0.65 * Math.min(1, age / (p.life * 0.7))) : p.size;
+  const ratio = img.naturalHeight / img.naturalWidth;
+  ctx.drawImage(img, -s / 2, (-s * ratio) / 2, s, s * ratio);
   ctx.restore();
 }
 
@@ -103,7 +119,7 @@ function frame(c: HTMLCanvasElement, last: number) {
     if (age < 0) continue;
     p.vx *= 1 - p.drag * dt; p.vy = p.vy * (1 - p.drag * dt) + p.gravity * dt;
     p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
-    drawPiece(ctx, p, Math.max(0, Math.min(1, (p.life - age) / 0.45)));
+    drawPiece(ctx, p, Math.max(0, Math.min(1, (p.life - age) / 0.45)), age);
   }
   if (pieces.length || timers.length) raf = requestAnimationFrame(() => frame(c, now));
   else { raf = 0; c.remove(); canvas = null; }
@@ -114,6 +130,9 @@ export function celebrate(kind: CelebrateKind = 'correct', origin?: { x: number;
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   const c = ensureCanvas();
   if (!c || !c.getContext) return;
+  // 先預載素材，第一次慶祝也不會空畫面太久。
+  for (const name of SPRITES) loadSprite(name);
+  loadSprite('firework');
   const w = window.innerWidth, h = window.innerHeight;
   const calm = reducedMotion();
   const scale = calm ? 0.3 : 1;
