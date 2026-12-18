@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -14,9 +14,24 @@ function collectArt(dir: string, prefix = ''): string[] {
 }
 const artFiles = collectArt(artRoot).sort();
 
+
+// 看板 #198：og.png 放打包結果最外層，部署帶到穩定網址 /AiHankApps/<app>/og.png。
+let ogOutDir = 'dist';
+const ogStablePlugin = {
+  name: 'og-stable',
+  apply: 'build' as const,
+  configResolved(config: { build: { outDir: string } }) { ogOutDir = config.build.outDir; },
+  closeBundle() {
+    copyFileSync(
+      fileURLToPath(new URL('./public/icons/pwa-512.png', import.meta.url)),
+      `${ogOutDir}/og.png`,
+    );
+  },
+};
+
 export default defineConfig({
   define: { __ART_FILES__: JSON.stringify(artFiles) },
-  plugins: [react()],
+  plugins: [react(), ogStablePlugin],
   base: '/AiHankApps/chinesewords/',
   test: {
     include: ['tests/**/*.test.ts'],
