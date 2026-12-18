@@ -40,9 +40,13 @@ test('寫錯播紅色引導、連續寫錯再播、寫對才進下一筆', async
   const strokeColor = await guide.evaluate((el) => getComputedStyle(el).stroke);
   expect(strokeColor).toBe('rgb(214, 40, 40)');
   // 方向描繪：dashoffset 由 1 往 0 走（不是整筆同時變色／閃爍）
-  const offsetA = await guide.evaluate((el) => Number(getComputedStyle(el).strokeDashoffset));
+  // 某些瀏覽器會將 SVG dashoffset 序列化為帶 px 的 CSS 字串。
+  const readOffset = () => guide.evaluate((el) => Number.parseFloat(getComputedStyle(el).strokeDashoffset));
+  const offsetA = await readOffset();
+  expect(Number.isFinite(offsetA)).toBe(true);
   await page.waitForTimeout(250);
-  const offsetB = await guide.evaluate((el) => Number(getComputedStyle(el).strokeDashoffset));
+  const offsetB = await readOffset();
+  expect(Number.isFinite(offsetB)).toBe(true);
   expect(offsetB).toBeLessThan(offsetA);
 
   // 引導播完消失，仍停在同一筆可重寫
