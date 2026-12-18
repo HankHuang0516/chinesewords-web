@@ -287,10 +287,25 @@
  #root .clay-r2-complete .complete-companions .companion-bubble{font-size:var(--fs-sm);padding:var(--space-8) var(--space-12);min-height:48px}
 }
 
+/* 看板 #196：icon-btn 跨畫面同大（56/64 token）、頁首鈕跨頁同位（16,16）。
+   下一課是 primary-btn（Storybook.tsx），不在 icon-btn 同類。 */
+#root .clay-r2-complete .r2-complete-back,
+#root .clay-r2-complete .r2-complete-home {
+  --round-size: var(--size-icon-btn);
+}
+#root .clay-r2-complete .r2-complete-back {
+  position: fixed;
+  inset: var(--space-16) auto auto var(--space-16);
+}
+#root .clay-r2-complete .r2-complete-next {
+  margin: 0;
+  border-radius: var(--radius-pill);
+}
+
 /* 看板 #193（#159 complete B/C/G）：完成頁三顆 icon-btn 照共用尺寸
    --size-icon-btn（手機 56／桌面 64）同寬同高，頁首返回距邊 16；
    next 置中、home 右側同底線，間距拉開不重疊。圓角用 pill token
-   （50% 計算值被 audit 誤讀為 50px）。 */
+   （50% 計算值被 audit 誤讀為 50px）。與 #196 規則併存，本段在後覆寫。 */
 #root .clay-r2-complete .round-btn[data-ui="icon-btn"] {
   width: var(--size-icon-btn) !important;
   height: var(--size-icon-btn) !important;
