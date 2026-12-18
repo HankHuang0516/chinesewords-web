@@ -20,7 +20,7 @@ const buildParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZon
 const buildTime = `${buildParts.month}/${buildParts.day} ${buildParts.hour}:${buildParts.minute}`;
 
 
-// 看板 #198：og.png 放打包結果最外層，部署帶到穩定網址 /AiHankApps/<app>/og.png。
+// 看板 #198：og.png 放打包結果最外層（vite base 底下），og:image 指 %BASE_URL%og.png 展開版本路徑 /AiHankApps/<app>/b/<版本>/og.png。
 let ogOutDir = 'dist';
 const ogStablePlugin = {
   name: 'og-stable',

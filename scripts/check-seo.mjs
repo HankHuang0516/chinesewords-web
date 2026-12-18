@@ -24,15 +24,15 @@ else { try { const j = JSON.parse(ld); if (j.url !== canonical) fail.push('JSON-
        catch { fail.push('JSON-LD 不是合法 JSON'); } }
 const ogImage = get(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
 const twImage = get(/<meta[^>]+name="twitter:image"[^>]+content="([^"]+)"/i);
-// 看板 #198：穩定 og:image 指 https://eclawbot.com/AiHankApps/bpmf/og.png，og.png 由 vite 打包複製到 dist 最外層、部署帶到固定網址；版號圖或寫死舊版號都擋。
-const ogOk = (u) => u === 'https://eclawbot.com/AiHankApps/bpmf/og.png';
+// 看板 #198：og:image 用打包版本路徑 https://eclawbot.com%BASE_URL%og.png（展開 /AiHankApps/<app>/b/<版本>/og.png），og.png 由 vite 打包複製到 dist 最外層（vite base 底下）；無版本前綴穩定網址會被部署打包檢查擋（exit 7），寫死舊版號也擋。
+const ogOk = (u) => u === 'https://eclawbot.com%BASE_URL%og.png';
 if (!ogImage) fail.push('缺 og:image');
-else if (!ogOk(ogImage)) fail.push(`og:image 必須是穩定網址 https://eclawbot.com/AiHankApps/bpmf/og.png：${ogImage}`);
+else if (!ogOk(ogImage)) fail.push(`og:image 必須是版本路徑 https://eclawbot.com%BASE_URL%og.png（打包展開版號前綴）：${ogImage}`);
 if (!twImage) fail.push('缺 twitter:image');
-else if (!ogOk(twImage)) fail.push(`twitter:image 必須與 og:image 相同穩定圖：${twImage}`);
+else if (!ogOk(twImage)) fail.push(`twitter:image 必須與 og:image 相同版號圖：${twImage}`);
 if (!/<noscript>[\s\S]*?<h1>/.test(html)) warn.push('缺 noscript 內容（SPA 無 JS 時搜尋引擎只看到空 root）');
 const viteCfg = existsSync(join(root,'vite.config.ts')) ? readFileSync(join(root,'vite.config.ts'),'utf8') : '';
-if (!viteCfg.includes('ogStablePlugin') && viteCfg.includes('/og.png') || !viteCfg.includes('public/icons/pwa-512.png')) fail.push('vite 打包未複製 public/icons/pwa-512.png 到 dist/og.png（穩定 og:image 會 404）');
+if (!viteCfg.includes('ogStablePlugin') && viteCfg.includes('/og.png') || !viteCfg.includes('public/icons/pwa-512.png')) fail.push('vite 打包未複製 public/icons/pwa-512.png 到 dist/og.png（版號 og:image 會 404）');
 const smPath = join(root, 'public/sitemap.xml');
 if (!existsSync(smPath)) fail.push('缺 public/sitemap.xml');
 else {
