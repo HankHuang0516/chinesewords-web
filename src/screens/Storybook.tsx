@@ -23,10 +23,11 @@ export function Storybook({
   const pages = lesson.story.pages;
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
-  const isLast = page === pages.length - 1;
+  const isLast = pages.length > 0 && page === pages.length - 1;
   const clay = isClayLesson(lesson.id);
 
   useEffect(() => {
+    if (!pages.length) return;
     say(pages[page].text);
     if (isLast) {
       setBurst(true);
@@ -40,6 +41,17 @@ export function Storybook({
     stopSaying();
     setPage(Math.max(0, Math.min(pages.length - 1, n)));
   };
+
+  // 看板 #168：ㄅㄆㄇ 課程 story 是空佔位（pages: []），直接打 #/lesson/<id>/story
+  // 進來不能讀 pages[0].text 崩潰白屏，給回地圖的出口。
+  if (!pages.length) {
+    return (
+      <main className="screen center-screen">
+        <p className="big-message">這一課還沒有故事書</p>
+        <button type="button" className="big-btn big-btn-primary" onClick={onBack}>回地圖</button>
+      </main>
+    );
+  }
 
   return (
     <main className={`screen flow-screen story-screen${clay ? ' clay-practice clay-story' : ''}`}>
