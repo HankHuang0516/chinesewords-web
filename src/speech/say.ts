@@ -3,6 +3,7 @@ import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings'
 import type { FeedbackKind } from './feedback-manifest';
 import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
 import { findRecording } from './voice-library';
+import { dictationPromptVariants } from '../dictation/prompt';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -68,7 +69,7 @@ let playbackId = 0;
 const failedRecordings = new Set<string>();
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause'; value: string };
+type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string };
 const textPart = (value: string): Part => ({ kind: 'text', value });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
@@ -109,7 +110,13 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
     if (!part) { onDone?.(); return; }
     if (part.kind === 'pause') { speechGap = setTimeout(next, 300); return; }
     if (part.kind === 'clip') {
-      playFile(`${import.meta.env.BASE_URL}${part.value}`, 1, active, next, next);
+      // clip 與錄音段同吃語速設定（#176：白紙提示原固定全速，與後接字音不一致）；
+      // 載入失敗退回念提示文字（zh-TW TTS，無國語聲音不播），不靜默跳過。
+      const clipFallback = part.fallbackText
+        ? () => { if (active()) utter(part.fallbackText as string, next); }
+        : next;
+      playFile(`${import.meta.env.BASE_URL}${part.value}`,
+        SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, clipFallback);
       return;
     }
     const fallback = () => { if (active()) utter(part.value, next); };
@@ -227,7 +234,12 @@ export function sayFeedback(kind: FeedbackKind, detail?: string): void {
 // 畫面重聽按鈕可再點，不卡流程。
 export function sayDictationPrompt(variantFile: string, charSay: string): void {
   if (!currentSettings().voice) return;
-  playParts([{ kind: 'clip', value: variantFile }, textPart(charSay)]);
+  const variantText = dictationPromptVariants.find(v => v.file === variantFile)?.text;
+  playParts([
+    { kind: 'clip', value: variantFile, fallbackText: variantText },
+    { kind: 'pause', value: '' },
+    textPart(charSay),
+  ]);
 }
 
 let warmed = false;
