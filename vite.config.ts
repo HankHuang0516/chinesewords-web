@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { voiceIndexAssets } from './build/voice-index-assets';
 
 const artRoot = fileURLToPath(new URL('./public/art/', import.meta.url));
 function collectArt(dir: string, prefix = ''): string[] {
@@ -31,7 +32,7 @@ const ogStablePlugin = {
 
 export default defineConfig({
   define: { __ART_FILES__: JSON.stringify(artFiles) },
-  plugins: [react(), ogStablePlugin],
+  plugins: [react(), ogStablePlugin, voiceIndexAssets()],
   base: '/AiHankApps/chinesewords/',
   test: {
     include: ['tests/**/*.test.ts'],
