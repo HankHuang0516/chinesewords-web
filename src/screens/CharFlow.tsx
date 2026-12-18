@@ -645,14 +645,15 @@ export function CharFlow({
       {(step !== 'word' || !word) && <footer className="flow-footer r1-learning-footer">
         {step !== 'stroke' && <Art id="ui/stage-skins/map-mascot" decorative className="r1-learning-mascot" />}
         {step === 'sentence' ? (
-          <PrimaryButton
-            className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" aria-label="下一步"
+          <button
+            type="button"
+            className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" data-ui="next-btn" aria-label="下一步"
             data-testid="btn-next"
             disabled={!canAdvance}
             onClick={next}
           >
             <Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一步</span>
-          </PrimaryButton>
+          </button>
         ) : (
           <button
             type="button"

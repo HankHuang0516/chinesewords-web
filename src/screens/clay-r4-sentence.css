@@ -595,3 +595,46 @@
   margin-top: var(--space-16);
   margin-left: var(--space-16);
 }
+
+/* 看板 #191：sentence A174 C18（audit-ui --full，BUILD 00b206e72）。
+   ruby 字一律大字表 char-48、注音 fs-xs（同 word/quiz），不縮到表外；
+   長句靠 ruby-line/tile-board 換行放下。下一步是圓形箭頭鈕（next-btn，
+   同 stroke/word），不再誤用 PrimaryButton 造成 primary-btn 同類不同大。
+   gesture-caption 字級/陰影改 token，消除表外 22px 與第三種陰影。 */
+#root .flow-sentence.clay-sentence .ruby { font-size: var(--fs-char-48) !important; }
+#root .flow-sentence.clay-sentence .ruby-zhuyin { font-size: var(--fs-xs) !important; }
+#root .flow-sentence.clay-sentence :is(.sentence-show, .sentence-done) > .ruby-line {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+#root .flow-sentence.clay-sentence .gesture-caption {
+  font-size: var(--fs-md);
+  box-shadow: var(--shadow-2);
+}
+@media (max-width: 760px) {
+  /* 長句字卡不縮字：slots/tray 換行、每格保 72px 觸控下限 */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .tray,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .tray,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .tray,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .tray,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .tray {
+    flex-wrap: wrap;
+    width: 94vw;
+    margin-inline: auto;
+    row-gap: var(--space-4);
+    column-gap: var(--space-4);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] :is(.slot, .tile),
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] :is(.slot, .tile),
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] :is(.slot, .tile),
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] :is(.slot, .tile),
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] :is(.slot, .tile) {
+    min-width: 72px;
+    min-height: 72px;
+  }
+}
