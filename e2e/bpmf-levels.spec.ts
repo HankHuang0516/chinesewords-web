@@ -120,3 +120,48 @@ test('看板 #188 第1關圖卡複習星計入地圖右上總數', async({page})
   await expect(total).toContainText('6');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
 });
+
+const level = 'bpmf-01';
+const lesson: { quizzes: { afterChars: string[]; items: { answer: string }[] }[] } =
+  JSON.parse(readFileSync(new URL('../public/content/bpmf-01.json', import.meta.url), 'utf8'));
+const chars: string[] = lesson.quizzes[0].afterChars;
+
+test('實際作答得六星，換關後重載仍保留在原關', async ({page,baseURL}) => {
+  // Only seed completed strokes. Both sets of stars must be earned in the actual UI.
+  const seed = new URL('dot-unit36-fixture',baseURL).href;
+  await page.route(seed, r => r.fulfill({contentType:'text/html',body:'<!doctype html><title>QA fixture</title>'}));
+  await page.goto(seed);
+  await page.evaluate(({level,chars})=>localStorage.setItem('bpmf-progress',JSON.stringify({
+    version:1,totalSeconds:0,chars:{[level]:Object.fromEntries(chars.map(c=>[c,{learnedAt:'2026-12-18T00:00:00Z',writeCount:1,mistakes:0}]))},
+    quizStars:{},quizMistakes:[],storyRead:{},
+  })),{level,chars});
+  await page.goto('./#/lesson/'+level);
+  await page.getByTestId('quiz-station').first().click();
+  for (const row of lesson.quizzes[0].items) {
+    await page.locator(`[data-testid=tile][data-char="${row.answer}"]`).click();
+    await page.getByTestId('slot').first().click();
+    await expect(page.getByTestId('btn-next')).toBeEnabled();
+    await page.getByTestId('btn-next').click();
+  }
+  await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars','3');
+  await page.goto('./#/lesson/'+level);
+  await page.getByTestId('picquiz-station').first().click();
+  for (const ch of chars) for (let kind=0;kind<2;kind++) {
+    await page.locator(`[data-testid=picquiz-option][data-char="${ch}"]`).click();
+    await page.getByTestId('btn-picquiz-next').click();
+  }
+  const mapScore=page.locator('.clay-map-stars');
+  await expect(page.getByTestId('picquiz-station')).toHaveAttribute('data-state','done');
+  await expect(mapScore).toHaveAttribute('aria-label','本課已得 6 顆星');
+  await expect(mapScore).toContainText('6');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await page.goto('./#/');
+  await expect(page.getByTestId('home-quiz-stars')).toContainText('已獲得 6 顆星');
+  await page.locator('[data-testid=lesson-card][data-lesson=bpmf-02]').click();
+  await expect(mapScore).toHaveAttribute('aria-label','本課已得 0 顆星');
+  await page.reload();
+  await expect(mapScore).toHaveAttribute('aria-label','本課已得 0 顆星');
+  await page.goto('./#/');
+  await page.locator('[data-testid=lesson-card][data-lesson=bpmf-01]').click();
+  await expect(mapScore).toHaveAttribute('aria-label','本課已得 6 顆星');
+});
