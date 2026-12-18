@@ -86,14 +86,26 @@
 }
 @media (max-width: 480px) {
   #root main.clay-r2-quiz .quiz-sentence .slots {
-    gap: var(--space-4);
+    /* 看板 #192：句子字 char-48 後寬度吃滿，長句換行不縮字、不溢出 */
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0;
     padding-inline: var(--space-4);
   }
+  #root main.clay-r2-quiz .quiz-sentence .slots > .ruby .ruby-zhuyin {
+    min-width: 0;
+    margin-left: 0;
+    width: var(--fs-xs);
+    flex: none;
+  }
+  /* 看板 #192：句子注音字同字卡用大字表 char-48（A/C），不縮到表外；
+     長句靠 slots 換行放下，不縮字。 */
   #root main.clay-r2-quiz .quiz-sentence .slots > .ruby {
-    font-size: var(--fs-lg) !important;
+    font-size: var(--fs-char-48) !important;
   }
   #root main.clay-r2-quiz .quiz-sentence[data-long-prompt="true"] .slots > .ruby {
-    font-size: var(--fs-sm) !important;
+    font-size: var(--fs-char-48) !important;
   }
 }
 
