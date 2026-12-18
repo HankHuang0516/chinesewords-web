@@ -176,8 +176,12 @@
 }
 
 /* Phone: keep the page-turn labels clear of the screen edge (>= 6px);
-   nudge each label toward the book instead of centring it on the button. */
+   nudge each label toward the book instead of centring it on the button.
+   Labels sit ABOVE the turn buttons on phones: below the button they
+   covered the first line of story text at 390px (board #203 real-art
+   audit: label over first/last ruby char). Above is the picture margin. */
 @media (max-width: 640px) {
+  #root .clay-r3-story .r3-story-turn .r4-story-turn-label { top: auto; bottom: calc(100% - 3px); }
   #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + 10px)); }
   #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - 10px)); }
 }
@@ -314,4 +318,11 @@
   #root .clay-r3-story .r3-story-next { right: calc(var(--space-16) * -1); }
   #root .clay-r3-story .story-page-no { bottom: calc(var(--space-12) * -1); }
   #root .clay-r3-story .r3-story-finish { min-height: 0; }
+}
+
+/* Board #203 real-art audit: phone turn buttons overlapped the first line
+   of story text (first/last ruby char) at 390px. Raise the buttons so
+   their bottom clears the words; labels above them stay in picture margin. */
+@media (max-width: 640px) {
+  #root .clay-r3-story .r3-story-turn { top: calc(50% - var(--story-turn) / 2 - 20px); }
 }

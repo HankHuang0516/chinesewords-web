@@ -122,7 +122,13 @@ function measureInPage() {
         break;
       }
     }
+    let fixed = false;
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const pos = getComputedStyle(n).position;
+      if (pos === 'fixed' || pos === 'sticky') { fixed = true; break; }
+    }
     return {
+      fixed,
       inModal: Boolean(el.closest?.('dialog[open]')),
       overlay: overlayOf(el),
       transient: transientOf(el),
@@ -134,6 +140,21 @@ function measureInPage() {
       clippedX,
     };
   };
+  // 繪製順序近似判定：positioned 且 z-index 較大者在上；同級比 DOM 順序。
+  // 用於 pointer-events:none 的 victim（提示 pill/toast）：elementFromPoint
+  // 穿透它，不能證明它被蓋，須看它是否畫在 blocker 之上。
+  const paintAbove = (a, b) => {
+    if (!a || !b || a === b) return false;
+    const rank = el => {
+      const st = getComputedStyle(el);
+      const positioned = st.position !== 'static';
+      const z = st.zIndex === 'auto' ? 0 : Number(st.zIndex) || 0;
+      return (positioned ? 1000 : 0) + z;
+    };
+    const ra = rank(a), rb = rank(b);
+    if (ra !== rb) return ra > rb;
+    return Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING);
+  };
   const els = [...document.querySelectorAll('body *')];
   els.forEach((el, i) => el.dataset.invId = String(i));
   const findings = []; const seen = new Set();
@@ -141,8 +162,10 @@ function measureInPage() {
   const add = (kind, victim, blocker, evidence, point) => {
     const key = `${kind}|${victim?.dataset?.invId}|${blocker?.dataset?.invId}`;
     if (seen.has(key)) return; seen.add(key);
+    const victimMeta = metaOf(victim, point);
+    if (victim && blocker) victimMeta.aboveBlocker = paintAbove(victim, blocker);
     findings.push({ kind, victim: victim ? label(victim) : '', victimRect: victim ? rectOf(victim) : null,
-      victimMeta: metaOf(victim, point),
+      victimMeta,
       blocker: blocker ? label(blocker) : '', blockerRect: blocker ? rectOf(blocker) : null,
       blockerMeta: metaOf(blocker, point),
       blockerStyle: blocker ? styleOf(blocker) : null, evidence });
@@ -178,6 +201,28 @@ function measureInPage() {
     return el.matches('img,.art-slot,.gesture-hand,.gesture-caption,.burst-star,.overlay-scrollbar-thumb,.tile-floating,.stroke-mistake-hint,.screen-bg-img,.companion-stage .ai-decor,.mascot-reaction,.r2-quiz-mascot,.r3-word-mascot,.clay-map-kids,.clay-map-mascot,.r1-about-kids,.r1-about-girl,.clay-settings-girl,.r3-story-sleeping,.practice-lesson-art,.r1-learning-mascot,.r2-stroke-mascot,.r1-parent-dad,.r1-parent-mom,.r1-parent-sprout,.quiz-result-mascot,.course-award .art-slot');
   });
   counts.clickables = clickables.length; counts.texts = textEls.length; counts.decor = decorEls.length;
+  // 文字 victim 用字形框（range rect，文件座標）而非元素框：標題/段落框
+  // 常橫跨全寬，裝飾圖壓到框邊不等于蓋字（真圖情境：筆順標題框被聽/重播
+  // 鈕圖壓邊、about 段落框被女孩圖壓角，字形皆未被蓋）。
+  const glyphRects = new Map();
+  for (const el of textEls) {
+    const rects = [];
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const range = document.createRange(); range.selectNodeContents(n);
+      for (const rr of range.getClientRects()) {
+        if (rr.width > 2 && rr.height > 2) rects.push({ x: rr.x + scrollX, y: rr.y + scrollY, w: rr.width, h: rr.height });
+      }
+    }
+    glyphRects.set(el.dataset.invId, rects.slice(0, 12));
+  }
+  const isFixedDecor = d => {
+    for (let n = d; n && n !== document.body; n = n.parentElement) {
+      const pos = getComputedStyle(n).position;
+      if (pos === 'fixed' || pos === 'sticky') return true;
+    }
+    return false;
+  };
   const checkedClick = new Set(), checkedText = new Set();
   const docH = Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0);
   const maxScroll = Math.max(0, docH - vh);
@@ -211,7 +256,8 @@ function measureInPage() {
         if (cx < 0 || cx >= vw || cy < 0 || cy >= vh) continue;
         sampled = true;
         const top = document.elementFromPoint(cx, cy);
-        if (top && top !== el && !el.contains(top) && !top.contains(el)) {
+        if (top && top !== el && !el.contains(top) && !top.contains(el)
+          && !(peNoneChain(el) && paintAbove(el, top))) {
           add('text-covered', el, top, { point: `${Math.round(cx)},${Math.round(cy)}`, textRect: { x: Math.round(rr.x), y: Math.round(rr.y), w: Math.round(rr.width), h: Math.round(rr.height) }, scrollY: Math.round(scrollY) }, { x: cx, y: cy });
         }
       }
@@ -221,22 +267,38 @@ function measureInPage() {
       const dr = d.getBoundingClientRect();
       if (dr.bottom < 0 || dr.top > vh || dr.width === 0) continue;
       if (d.closest('.screen-bg')) continue;
+      // fixed/sticky 裝飾（返回鈕圖等）只在初始版面（捲回頂部）判定：
+      // 捲動中內容從固定鈕下方通過是浮動導覽的設計，不是互擋（真圖情境
+      // 一顆返回鈕圖在長頁捲動步中壓過 526 個文字/按鈕框）。初始版面就
+      // 蓋住內容仍判真擋點；捲動中中心可點由 click-center 檢查把關。
+      if (scrollY > 2 && isFixedDecor(d)) continue;
       for (const victim of [...clickables, ...textEls]) {
         if (victim === d || victim.contains(d) || d.contains(victim)) continue;
+        const isClickable = victim.matches('button,a,input,[role="button"]');
         const vr = victim.getBoundingClientRect();
-        const ox = Math.min(dr.right, vr.right) - Math.max(dr.left, vr.left);
-        const oy = Math.min(dr.bottom, vr.bottom) - Math.max(dr.top, vr.top);
-        if (ox < 8 || oy < 8) continue;
-        const cx = Math.max(dr.left, vr.left) + ox / 2, cy = Math.max(dr.top, vr.top) + oy / 2;
-        if (cx < 0 || cx >= vw || cy < 0 || cy >= vh) continue;
-        const top = document.elementFromPoint(cx, cy);
-        const decorOnTop = top && (top === d || d.contains(top));
-        const peNone = peNoneChain(d);
-        if (decorOnTop || peNone) {
-          if (peNone && !decorOnTop && top && (top === victim || victim.contains(top))) continue;
-          if (peNone && !decorOnTop && !transientOf(d)) continue;
-          add(victim.matches('button,a,input,[role="button"]') ? 'decor-over-clickable' : 'decor-over-text', victim, d,
-            { overlap: `${Math.round(ox)}x${Math.round(oy)}`, overlapArea: Math.round(ox * oy), victimArea: Math.round(vr.width * vr.height), pct: Math.round(100 * ox * oy / Math.max(1, vr.width * vr.height)), point: `${Math.round(cx)},${Math.round(cy)}`, scrollY: Math.round(scrollY) }, { x: cx, y: cy });
+        // 文字 victim 以字形框判定（見 glyphRects），可點 victim 用元素框。
+        const boxes = isClickable
+          ? [{ x: vr.x, y: vr.y, w: vr.width, h: vr.height }]
+          : (glyphRects.get(victim.dataset.invId) || []).map(g => ({ x: g.x - scrollX, y: g.y - scrollY, w: g.w, h: g.h }));
+        for (const box of boxes) {
+          const ox = Math.min(dr.right, box.x + box.w) - Math.max(dr.left, box.x);
+          const oy = Math.min(dr.bottom, box.y + box.h) - Math.max(dr.top, box.y);
+          if (ox < 8 || oy < 8) continue;
+          const cx = Math.max(dr.left, box.x) + ox / 2, cy = Math.max(dr.top, box.y) + oy / 2;
+          if (cx < 0 || cx >= vw || cy < 0 || cy >= vh) continue;
+          const top = document.elementFromPoint(cx, cy);
+          const decorOnTop = top && (top === d || d.contains(top));
+          const peNone = peNoneChain(d);
+          if (decorOnTop || peNone) {
+            if (peNone && !decorOnTop && top && (top === victim || victim.contains(top))) continue;
+            if (peNone && !decorOnTop && !transientOf(d)) continue;
+            // victim pointer-events:none 且畫在裝飾之上（提示 pill/toast）：
+            // elementFromPoint 穿透它回報裝飾圖，文字實際可見，不算蓋。
+            if (peNoneChain(victim) && paintAbove(victim, d)) continue;
+            add(isClickable ? 'decor-over-clickable' : 'decor-over-text', victim, d,
+              { overlap: `${Math.round(ox)}x${Math.round(oy)}`, overlapArea: Math.round(ox * oy), victimArea: Math.round(box.w * box.h), pct: Math.round(100 * ox * oy / Math.max(1, box.w * box.h)), point: `${Math.round(cx)},${Math.round(cy)}`, scrollY: Math.round(scrollY) }, { x: cx, y: cy });
+            break;
+          }
         }
       }
     }
@@ -293,9 +355,24 @@ function measureInPage() {
 }
 
 // ---------- state helpers ----------
+// 等畫面穩定：字體＋已在 DOM 的圖片載完（上限封頂，不無限等）。
+// CI 有真圖（本地缺圖佔位量不到）：圖未載完就量測/點擊，版面會在量測
+// 中途位移、setup 點擊被剛載入的圖攔截，是 CI 與本地落差來源之一。
+async function settle(page, capMs = 3000) {
+  await Promise.race([
+    page.evaluate(async () => {
+      try { await document.fonts.ready; } catch {}
+      const imgs = [...document.images].filter(i => !i.complete);
+      await Promise.all(imgs.map(i => new Promise(res => { i.addEventListener('load', res, { once: true }); i.addEventListener('error', res, { once: true }); })));
+      await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+    }).catch(() => {}),
+    page.waitForTimeout(capMs).catch(() => {}),
+  ]);
+}
 async function goto(page, hash, wait = 650) {
   await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(wait);
+  await settle(page);
 }
 const clickTile = async (page, char, slotIdx = 0) => {
   await page.locator(`[data-testid="tile"][data-char="${char}"]`).first().click();
@@ -538,7 +615,7 @@ console.log(`states=${states.length}`);
 async function newSeededPage(st, vp) {
   const ctx = await browser.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true, reducedMotion: st.reducedMotion ? 'reduce' : 'no-preference' });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
   // window.confirm（離開測驗）是原生 modal，保留；稽核自動取消。
   page.on('dialog', d => d.dismiss().catch(() => {}));
   await page.route(/\.(mp3|wav|b64)(\?|$)|facebook\.com|github\.com/, r => r.abort().catch(() => {}));
@@ -561,6 +638,7 @@ async function runState(st, vp) {
   const { ctx, page } = await newSeededPage(st, vp);
   let error = '';
   try { await st.setup(page); } catch (e) { error = String(e).slice(0, 300); }
+  await settle(page);
   if (SHOTS) {
     try { await page.screenshot({ path: join(SHOTS, `${name}.png`) }); } catch (e) { error += ' shot:' + String(e).slice(0, 120); }
   }
@@ -577,7 +655,7 @@ async function runState(st, vp) {
 const jobs = states.flatMap(st => (st.viewports || VIEWPORTS).map(vp => ({ st, vp })));
 const results = new Array(jobs.length);
 let cursor = 0;
-await Promise.all(Array.from({ length: 3 }, async () => {
+await Promise.all(Array.from({ length: process.env.CI === 'true' ? 2 : 3 }, async () => {
   while (cursor < jobs.length) {
     const i = cursor++;
     results[i] = await runState(jobs[i].st, jobs[i].vp);
@@ -596,48 +674,58 @@ async function check(name, vp, st, fn) {
   await ctx.close();
 }
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+// 固定 sleep 後斷言在 CI 負載下會競態（overlay 動畫/圖片載入未完）：
+// 改輪詢等到條件成立（上限 5 秒），真的沒消失仍失敗，不放寬。
+const eventually = async (page, fn, msg) => {
+  const deadline = Date.now() + 5000;
+  for (;;) {
+    if (await fn()) return;
+    if (Date.now() > deadline) throw new Error(msg);
+    await page.waitForTimeout(100);
+  }
+};
 const cornerClick = page => page.mouse.click(6, 6);
 
 for (const vp of [[360, 640], [1280, 800]]) {
   await check('support-dialog-backdrop', vp, { seed: progress({ stars40: true }) }, async page => {
     await goto(page, '#/lesson/k1b-12', 700);
-    assert(await page.locator('dialog[open]').count() === 1, 'support dialog 未開');
-    await cornerClick(page); await page.waitForTimeout(350);
-    assert(await page.locator('dialog[open]').count() === 0, '點 backdrop 後 dialog 未關');
-    await page.getByTestId('btn-settings').click(); await page.waitForTimeout(400);
-    assert(page.url().includes('#/settings'), '關閉後底下設定鈕不可操作');
+    await eventually(page, async () => await page.locator('dialog[open]').count() === 1, 'support dialog 未開');
+    await cornerClick(page);
+    await eventually(page, async () => await page.locator('dialog[open]').count() === 0, '點 backdrop 後 dialog 未關');
+    await page.getByTestId('btn-settings').click();
+    await eventually(page, async () => page.url().includes('#/settings'), '關閉後底下設定鈕不可操作');
     return 'backdrop 關閉＋底下可操作';
   });
   await check('parent-gate-backdrop', vp, { seed: progress() }, async page => {
     await goto(page, '#/', 800);
     await page.getByTestId('btn-parent').click(); await page.waitForTimeout(400);
-    assert(await page.locator('dialog[open]').count() === 1, 'parent gate 未開');
-    await cornerClick(page); await page.waitForTimeout(350);
-    assert(await page.locator('dialog[open]').count() === 0, '點 backdrop 後未關');
-    await page.getByTestId('btn-settings').click(); await page.waitForTimeout(400);
-    assert(page.url().includes('#/settings'), '關閉後底下不可操作');
+    await eventually(page, async () => await page.locator('dialog[open]').count() === 1, 'parent gate 未開');
+    await cornerClick(page);
+    await eventually(page, async () => await page.locator('dialog[open]').count() === 0, '點 backdrop 後未關');
+    await page.getByTestId('btn-settings').click();
+    await eventually(page, async () => page.url().includes('#/settings'), '關閉後底下不可操作');
     return 'backdrop 關閉＋底下可操作';
   });
   await check('qa-menu-outside', vp, { seed: progress(), qa: true }, async page => {
     await page.goto(BASE + '?qa=1#/', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(900);
     await page.getByTestId('qa-jump-btn').click(); await page.waitForTimeout(350);
-    assert(await page.getByTestId('qa-jump-menu').count() === 1, 'QA 選單未開');
-    await page.mouse.click(vp[0] - 8, 90); await page.waitForTimeout(350);
-    assert(await page.getByTestId('qa-jump-menu').count() === 0, '點外後 QA 選單未關');
+    await eventually(page, async () => await page.getByTestId('qa-jump-menu').count() === 1, 'QA 選單未開');
+    await page.mouse.click(vp[0] - 8, 90);
+    await eventually(page, async () => await page.getByTestId('qa-jump-menu').count() === 0, '點外後 QA 選單未關');
     assert(!page.url().includes('#/settings'), '點外誤觸底下');
-    await page.getByTestId('btn-settings').click(); await page.waitForTimeout(400);
-    assert(page.url().includes('#/settings'), '關閉後底下不可操作');
+    await page.getByTestId('btn-settings').click();
+    await eventually(page, async () => page.url().includes('#/settings'), '關閉後底下不可操作');
     return '點外關閉不誤觸＋底下可操作';
   });
   await check('rest-reminder-outside', vp, { seed: progress(), clock: true }, async page => {
     await goto(page, '#/', 900);
     for (let i = 0; i < 14; i++) { await page.keyboard.press('Shift'); await page.clock.runFor(60_000); }
     await page.waitForTimeout(500);
-    assert(await page.getByTestId('rest-reminder').count() === 1, '休息提醒未出現');
-    await page.mouse.click(vp[0] - 8, 90); await page.waitForTimeout(350);
-    assert(await page.getByTestId('rest-reminder').count() === 0, '點外後休息提醒未消失');
-    await page.getByTestId('btn-settings').click(); await page.waitForTimeout(400);
-    assert(page.url().includes('#/settings'), '消失後底下不可操作');
+    await eventually(page, async () => await page.getByTestId('rest-reminder').count() === 1, '休息提醒未出現');
+    await page.mouse.click(vp[0] - 8, 90);
+    await eventually(page, async () => await page.getByTestId('rest-reminder').count() === 0, '點外後休息提醒未消失');
+    await page.getByTestId('btn-settings').click();
+    await eventually(page, async () => page.url().includes('#/settings'), '消失後底下不可操作');
     return '點外消失＋底下可操作';
   });
 }
@@ -645,58 +733,58 @@ await check('toast-click-through', [360, 640], { seed: progress() }, async page 
   await goto(page, '#/about', 900);
   const link = page.getByTestId('about-link').first();
   await link.scrollIntoViewIfNeeded(); await link.click(); await page.waitForTimeout(300);
-  assert(await page.locator('.toast').count() === 1, 'toast 未出現');
+  await eventually(page, async () => await page.locator('.toast').count() === 1, 'toast 未出現');
   const pe = await page.locator('.toast').evaluate(el => getComputedStyle(el).pointerEvents);
   assert(pe === 'none', `toast pointer-events=${pe}`);
-  await page.locator('.r1-about-confirm').click(); await page.waitForTimeout(500);
-  assert(!page.url().includes('#/about'), 'toast 擋住確認鈕');
+  await page.locator('.r1-about-confirm').click();
+  await eventually(page, async () => !page.url().includes('#/about'), 'toast 擋住確認鈕');
   return 'toast pointer-events:none，確認鈕可按';
 });
 await check('voice-note-outside', [360, 640], { seed: progress(), voiceNoteSeen: false }, async page => {
   await goto(page, '#/', 1700);
-  assert(await page.getByTestId('voice-first-note').count() === 1, '語音提示未出現');
+  await eventually(page, async () => await page.getByTestId('voice-first-note').count() === 1, '語音提示未出現');
   const card = page.getByTestId('lesson-card').first();
   await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
   const box = await card.boundingBox();
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(400);
-  assert(await page.getByTestId('voice-first-note').count() === 0, '點外後語音提示未消失');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await eventually(page, async () => await page.getByTestId('voice-first-note').count() === 0, '點外後語音提示未消失');
   assert(!page.url().includes('#/lesson/'), '點外誤觸底下課卡');
-  await card.click(); await page.waitForTimeout(600);
-  assert(page.url().includes('#/lesson/'), '消失後底下課卡不可操作');
+  await card.click();
+  await eventually(page, async () => page.url().includes('#/lesson/'), '消失後底下課卡不可操作');
   return '點外消失不誤觸＋底下可操作';
 });
 await check('parent-confirm-outside', [360, 640], { seed: progress({ full: true }) }, async page => {
   await goto(page, '#/parent', 1200);
   const btn = page.getByTestId('btn-clear-progress');
   await btn.scrollIntoViewIfNeeded(); await btn.click(); await page.waitForTimeout(350);
-  assert(await page.locator('.parent-confirm').count() === 1, '清除確認未出現');
-  await page.mouse.click(180, 60); await page.waitForTimeout(400);
-  assert(await page.locator('.parent-confirm').count() === 0, '點外後確認框未取消');
+  await eventually(page, async () => await page.locator('.parent-confirm').count() === 1, '清除確認未出現');
+  await page.mouse.click(180, 60);
+  await eventually(page, async () => await page.locator('.parent-confirm').count() === 0, '點外後確認框未取消');
   assert(page.url().includes('#/parent'), '點外誤觸離開家長頁');
   assert(await page.getByTestId('btn-clear-progress').count() === 1, '取消後清除鈕未回來');
   return '點外取消不誤觸';
 });
 await check('locked-panel-outside', [360, 640], { seed: progress() }, async page => {
   await goto(page, '#/lesson/k1-01/quiz/0', 900);
-  assert(await page.getByTestId('locked-quiz-panel').count() === 1, '鎖定面板未出現');
-  await page.mouse.click(180, 60); await page.waitForTimeout(500);
-  assert(page.url().includes('#/lesson/k1-01') && !page.url().includes('/quiz/'), '點外未回地圖');
+  await eventually(page, async () => await page.getByTestId('locked-quiz-panel').count() === 1, '鎖定面板未出現');
+  await page.mouse.click(180, 60);
+  await eventually(page, async () => page.url().includes('#/lesson/k1-01') && !page.url().includes('/quiz/'), '點外未回地圖');
   return '點外回地圖';
 });
 await check('orientation-forced-retained', [844, 390], { seed: progress() }, async page => {
   await goto(page, '#/', 900);
-  assert(await page.getByTestId('orientation-notice').count() === 1, '橫向提示未出現');
+  await eventually(page, async () => await page.getByTestId('orientation-notice').count() === 1, '橫向提示未出現');
   await cornerClick(page); await page.waitForTimeout(350);
   assert(await page.getByTestId('orientation-notice').count() === 1, '強制橫向提示被點外關掉');
   return '強制對話保留（轉直才消失）';
 });
 await check('gesture-guide-dismiss', [360, 640], { seed: progress() }, async page => {
   await goto(page, '#/lesson/k1-01/char/' + encodeURIComponent('拍') + '/word', 900);
-  assert(await page.getByTestId('gesture-guide').count() >= 1, '引導未出現');
+  await eventually(page, async () => await page.getByTestId('gesture-guide').count() >= 1, '引導未出現');
   const pe = await page.getByTestId('gesture-guide').first().evaluate(el => getComputedStyle(el).pointerEvents);
   assert(pe === 'none', `引導 pointer-events=${pe}`);
-  await page.getByTestId('tile').first().click(); await page.waitForTimeout(600);
-  assert(await page.getByTestId('gesture-guide').count() === 0, '操作後引導未消失');
+  await page.getByTestId('tile').first().click();
+  await eventually(page, async () => await page.getByTestId('gesture-guide').count() === 0, '操作後引導未消失');
   return '引導不攔點擊、操作即消失';
 });
 await check('star-burst-transient', [360, 640], { seed: unlocked('k1-01', { guidesAll: true }) }, async page => {
@@ -717,7 +805,16 @@ await browser.close();
 
 const allFindings = results.flatMap(r => r.findings || []);
 const overlayVerified = dismissalChecks.every(c => c.pass);
-const { real, exemptByReason, exempt } = classifyFindings(allFindings, { overlayVerified });
+// 逐 overlay 豁免：哪個 overlay 的點外檢查失敗，只取消它的豁免，
+// 不連坐其他 overlay（真擋點數才反映實際擋點；檢查失敗仍紅燈）。
+const checksPass = name => dismissalChecks.filter(c => c.name === name).every(c => c.pass);
+const overlayVerifiedBy = {
+  'qa-jump-menu': checksPass('qa-menu-outside'),
+  'qa-jump-btn': checksPass('qa-menu-outside'),
+  'rest-reminder': checksPass('rest-reminder-outside'),
+  toast: checksPass('toast-click-through'),
+};
+const { real, exemptByReason, exempt } = classifyFindings(allFindings, { overlayVerified: overlayVerifiedBy });
 const tot = results.reduce((a, r) => ({
   click: a.click + (r.checked?.clickables || 0),
   clickTotal: a.clickTotal + (r.counts?.clickables || 0),

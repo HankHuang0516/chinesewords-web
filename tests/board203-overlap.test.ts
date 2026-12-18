@@ -71,6 +71,43 @@ describe('board203 互擋稽核分類', () => {
     expect(classifyFinding(internal, { overlayVerified: true }).real).toBe(true);
   });
 
+  it('逐 overlay 豁免：單一 overlay 點外失敗不連坐其他 overlay', () => {
+    const qa = {
+      kind: 'click-center-blocked',
+      victimMeta: {},
+      blockerMeta: { overlay: 'qa-jump-menu' },
+    };
+    const rest = {
+      kind: 'click-center-blocked',
+      victimMeta: {},
+      blockerMeta: { overlay: 'rest-reminder' },
+    };
+    const by = { 'qa-jump-menu': false, 'rest-reminder': true };
+    expect(classifyFinding(qa, { overlayVerified: by }).real).toBe(true);
+    expect(classifyFinding(rest, { overlayVerified: by }).real).toBe(false);
+  });
+
+  it('toast 被裝飾圖壓（pointer-events:none 在最上層）豁免；pe-none 提示在圖上方豁免、無證據不豁免', () => {
+    const toastVictim = {
+      kind: 'decor-over-text',
+      victimMeta: { overlay: 'toast', peNone: true },
+      blockerMeta: {},
+    };
+    expect(classifyFinding(toastVictim, { overlayVerified: true }).real).toBe(false);
+    const pillOnTop = {
+      kind: 'text-covered',
+      victimMeta: { peNone: true, aboveBlocker: true },
+      blockerMeta: {},
+    };
+    expect(classifyFinding(pillOnTop, { overlayVerified: true }).real).toBe(false);
+    const pillNoEvidence = {
+      kind: 'text-covered',
+      victimMeta: { peNone: true },
+      blockerMeta: {},
+    };
+    expect(classifyFinding(pillNoEvidence, { overlayVerified: true }).real).toBe(true);
+  });
+
   it('全數互擋稽核接進 CI（deploy-audit-ci）與 npm script', () => {
     expect(pkg.scripts['audit:overlap']).toBe('node scripts/run-overlap-audit.mjs');
     expect(OVERLAP_AUDIT_ARGS).toEqual(['scripts/run-overlap-audit.mjs']);

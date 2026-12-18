@@ -28,6 +28,13 @@ export function classifyFinding(finding, { overlayVerified = true } = {}) {
   const v = finding.victimMeta || {};
   const b = finding.blockerMeta || {};
   const kind = finding.kind;
+  // overlayVerified 可為布林（全部）或逐 overlay 對照表：單一 overlay 的
+  // 點外檢查失敗只取消該 overlay 的豁免，不連坐其他 overlay 把真擋點數
+  // 灌水（CI 第三輪：1 項點外失敗連坐 2272 筆豁免變真擋點）。檢查本身
+  // 失敗仍由稽核結束碼擋下，不放寬。
+  const verifiedFor = name => (typeof overlayVerified === 'object' && overlayVerified !== null)
+    ? overlayVerified[name] === true
+    : overlayVerified;
 
   if (kind === 'overflowX-doc' || kind === 'overflowX-el') {
     if (v.clippedX) return { real: false, reason: 'overflow-clipped' };
@@ -40,12 +47,12 @@ export function classifyFinding(finding, { overlayVerified = true } = {}) {
 
   // 可消失 overlay 蓋住底層：互動檢查通過才豁免。
   if (b.overlay && v.overlay !== b.overlay) {
-    return overlayVerified
+    return verifiedFor(b.overlay)
       ? { real: false, reason: `dismissible-overlay:${b.overlay}` }
       : { real: true, reason: `overlay-not-dismissible:${b.overlay}` };
   }
   if (kind === 'clickable-overlap-pair' && v.overlay && v.overlay !== b.overlay) {
-    return overlayVerified
+    return verifiedFor(v.overlay)
       ? { real: false, reason: `dismissible-overlay:${v.overlay}` }
       : { real: true, reason: `overlay-not-dismissible:${v.overlay}` };
   }
@@ -53,13 +60,20 @@ export function classifyFinding(finding, { overlayVerified = true } = {}) {
   // backdrop 中心被選單本身蓋住、選單捲動區外項目中心落在 backdrop 上
   // （項目靠選單內捲動到達）同屬設計。非 backdrop 的內部真互擋不豁免。
   if (v.overlay && v.overlay === b.overlay && (v.backdrop || b.backdrop)) {
-    return overlayVerified
+    return verifiedFor(v.overlay)
       ? { real: false, reason: `dismissible-overlay-internal:${v.overlay}` }
       : { real: true, reason: `overlay-not-dismissible:${v.overlay}` };
   }
   // toast pointer-events:none：elementFromPoint 穿透它，文字實際在最上層可見。
-  if (kind === 'text-covered' && v.overlay === 'toast' && v.peNone) {
+  if ((kind === 'text-covered' || kind === 'decor-over-text') && v.overlay === 'toast' && v.peNone) {
     return { real: false, reason: 'transient-pointer-events-none' };
+  }
+  // victim 是 pointer-events:none 且繪製順序在 blocker 之上（如拼句提示
+  // pill z-index:2 蓋在練習圖上）：elementFromPoint 穿透它回報底下元素，
+  // 但文字實際可見。aboveBlocker 由量測端依 position/z-index/DOM 順序判定；
+  // 沒有此證據（舊資料）不豁免。
+  if ((kind === 'text-covered' || kind === 'decor-over-text') && v.peNone && v.aboveBlocker) {
+    return { real: false, reason: 'pointer-events-none-on-top' };
   }
 
   // transient 且真的不攔點擊。

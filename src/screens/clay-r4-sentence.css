@@ -678,3 +678,14 @@
     transform: translate(-50%, -56px);
   }
 }
+
+/* Board #203 real-art audit: on phones with 5/7-slot boards the stage art
+   (translated up 13dvh) covered the lesson title glyphs. Shrink and lower
+   the art for long boards so the title stays readable; prompt pill keeps
+   its clearance transform above. */
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board:is([data-count="5"], [data-count="7"])) .practice-lesson-art {
+    height: 16dvh;
+    transform: translateY(-8dvh);
+  }
+}
