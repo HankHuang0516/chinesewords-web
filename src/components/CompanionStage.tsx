@@ -73,7 +73,7 @@ export function companionFrameUrl(role: string, frame: string): Promise<string> 
   return hit;
 }
 
-export function CompanionFigure({ role, size = 84, action = 'idle', growth }: {
+export function CompanionFigure({ role, size, action = 'idle', growth }: {
   role: CompanionRole; size?: number; action?: CompanionAction; growth?: number;
 }) {
   const seq = poseSequences[action];
@@ -98,7 +98,7 @@ export function CompanionFigure({ role, size = 84, action = 'idle', growth }: {
   return (
     <span className="rig ai-sprite" role="img" aria-label={companionNames[role]}
       data-testid="companion-figure" data-role={role} data-action={action} data-frame={frame}
-      style={{ width: size, height: size }}>
+      style={size ? { width: size, height: size } : undefined}>
       {src && <img className="ai-sprite-img" src={src} alt="" draggable={false} />}
       {(action === 'celebrate' || action === 'correct' || action === 'laugh') && (
         <span className="ai-sparkles" aria-hidden />)}

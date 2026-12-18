@@ -47,4 +47,12 @@ describe('看板 #152 國小角色動畫（Hank #131 AI 生圖轉動畫）', () 
     expect(css).toContain('ai-jump');
     expect(css).toContain('prefers-reduced-motion');
   });
+  it('快檢退回修：sprite 尺寸由容器決定，不固定 84px 蓋字/超出', () => {
+    const tsx = readFileSync('src/components/CompanionStage.tsx', 'utf8');
+    expect(tsx).not.toContain('size = 84');
+    const css = readFileSync('src/components/companion-rig.css', 'utf8');
+    expect(css).toContain('.companion-btn .rig.ai-sprite { width: clamp(56px, 14vw, 84px)');
+    expect(css).toContain('.map-companions .companion-btn .rig.ai-sprite { width: 52px; }');
+    expect(css).toContain('.mascot-reaction > .rig.ai-sprite { width: 100%; height: 100%; }');
+  });
 });
