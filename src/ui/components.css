@@ -28,9 +28,11 @@
 }
 .ui-primary-btn,
 .ui-secondary-btn {
+  width: var(--size-btn-w);
+  min-width: var(--size-btn-w);
   height: var(--size-btn-h);
   min-height: var(--size-btn-h);
-  max-width: var(--size-btn-max);
+  max-width: var(--size-btn-w);
   border-radius: var(--radius-pill);
   font-family: var(--font-ui);
   font-size: var(--fs-md);
@@ -73,13 +75,14 @@
 }
 .ui-btn-row > .ui-primary-btn,
 .ui-btn-row > .ui-secondary-btn {
-  flex: 1 1 0;
-  max-width: none;
+  flex: none;
 }
 .ui-chip {
+  width: var(--size-chip-w);
+  max-width: var(--size-chip-w);
   height: var(--size-chip-h);
   min-height: var(--size-chip-h);
-  min-width: var(--size-chip-h);
+  min-width: var(--size-chip-w);
   border-radius: var(--radius-pill);
   border: var(--border-w) solid var(--line);
   background: var(--panel);

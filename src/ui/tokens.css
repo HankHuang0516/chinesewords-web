@@ -54,6 +54,9 @@
   --size-icon-btn: 56px;
   --size-icon: 28px;
   --size-btn-h: 56px;
+  /* 看板 #196 退回修：primary-btn/chip 跨畫面同寬（audit C 寬高差 ≤2px） */
+  --size-btn-w: 280px;
+  --size-chip-w: 168px;
   /* 規格第 2 節 chip 手機 44 與第 6 節 F 可點 ≥48 衝突，依 F 取 48 */
   --size-chip-h: 48px;
   --size-btn-max: 360px;
