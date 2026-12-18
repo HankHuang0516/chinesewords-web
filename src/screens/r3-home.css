@@ -246,3 +246,9 @@
    手機固定高 216（最高內容 212＋緩衝），lesson-info flex 撐滿、
    播放鈕列貼底；641–767 維持 auto、≥768 維持 288。 */
 @media (max-width:640px){#root .home.screen .lesson-card{height:216px !important}}
+
+/* The router restores the Home scroll offset on return. Don't let the
+   browser pick a second anchor while the lesson cards remount. */
+#root .home {
+  overflow-anchor: none;
+}
