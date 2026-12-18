@@ -65,3 +65,48 @@ describe('board210 hanlin source', () => {
     expect(errors.length).toBeGreaterThan(0);
   });
 });
+
+describe('board211 index 翰林 open 與 icon', () => {
+  type Idx = {
+    versions: { id: string; open: boolean }[];
+    grades: { terms: { term: string; lessons: { id: string; ready: boolean; icon?: string }[] }[] }[];
+  };
+  const check = (index: Idx): string[] => {
+    const errors: string[] = [];
+    if (!index.versions.find((v) => v.id === 'h')?.open) errors.push('翰林版未 open');
+    for (const g of index.grades) {
+      for (const t of g.terms) {
+        const ready = t.lessons.filter((l) => l.ready);
+        for (const l of ready) if (!l.icon) errors.push(`${l.id} 缺 icon`);
+        const icons = ready.map((l) => l.icon);
+        if (new Set(icons).size !== icons.length) errors.push(`${t.term}學期 icon 重複`);
+      }
+    }
+    return errors;
+  };
+  const clone = () => JSON.parse(JSON.stringify(readJson('public/content/index.json'))) as Idx;
+
+  it('翰林一年級 open、ready 課 icon 齊全且同一學期不重複', () => {
+    expect(check(clone())).toEqual([]);
+  });
+
+  it('故意把翰林鎖住會失敗', () => {
+    const index = clone();
+    index.versions.find((v) => v.id === 'h')!.open = false;
+    expect(check(index)).toContain('翰林版未 open');
+  });
+
+  it('故意拿掉一課 icon 會失敗', () => {
+    const index = clone();
+    delete index.grades[0].terms[0].lessons.find((l) => l.id === 'hanlin-g1-a-l06')!.icon;
+    expect(check(index)).toContain('hanlin-g1-a-l06 缺 icon');
+  });
+
+  it('故意重複 icon 會失敗', () => {
+    const index = clone();
+    const lessons = index.grades[0].terms[1].lessons;
+    lessons.find((l) => l.id === 'hanlin-g1-b-l07')!.icon =
+      lessons.find((l) => l.id === 'hanlin-g1-b-l11')!.icon;
+    expect(check(index)).toContain('下學期 icon 重複');
+  });
+});
