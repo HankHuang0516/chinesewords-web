@@ -16,6 +16,13 @@ describe('board168 部署快檢進 CI', () => {
     expect(DEPLOY_AUDIT_ARGS).toEqual(['scripts/run-overflow-audit.mjs', '--quick']);
   });
 
+  it('空 story（ㄅㄆㄇ pages: []）快檢不硬進、Storybook 不崩潰', () => {
+    const audit = readFileSync(new URL('../scripts/audit-overflow.cjs', import.meta.url), 'utf8');
+    expect(audit).toContain('L.story?.pages?.length');
+    const storybook = readFileSync(new URL('../src/screens/Storybook.tsx', import.meta.url), 'utf8');
+    expect(storybook).toContain('if (!pages.length)');
+  });
+
   it('CI 與強制模式跑、本機預設略過', () => {
     expect(shouldRunDeployAudit({ CI: 'true' })).toBe(true);
     expect(shouldRunDeployAudit({ AUDIT_DEPLOY_FORCE: '1' })).toBe(true);
