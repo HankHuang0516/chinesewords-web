@@ -65,6 +65,23 @@ test('首頁 10 關、第 10 關最後一個符號能聽、看筆順、捏完', 
   await expect(page.getByTestId('quiz-station')).toBeEnabled();
 });
 
+test('幼稚園教材沒故事書時，返回地圖，不白屏也不影響接下來的測驗',async({page})=>{
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{
+    localStorage.setItem('bpmf-progress',JSON.stringify({
+      version:1,totalSeconds:0,chars:{'bpmf-01':Object.fromEntries(['ㄅ','ㄆ','ㄇ'].map(c=>[c,{learnedAt:'2026-12-18T00:00:00Z',writeCount:1,mistakes:0}]))},
+      quizStars:{},quizMistakes:[],storyRead:{},
+    }));
+  });
+  await page.goto('./#/lesson/bpmf-01/story');
+  await expect(page.getByRole('button',{name:'回地圖',exact:true})).toBeVisible({timeout:3000});
+  expect(errors).toEqual([]);
+  await page.getByRole('button',{name:'回地圖',exact:true}).click();
+  await page.getByTestId('quiz-station').click();
+  await expect(page.getByTestId('tile').first()).toBeVisible();
+});
+
 test('圖卡複習星要計入本關星數，與首頁一致', async({page})=>{
   await page.addInitScript(()=>{
     localStorage.setItem('bpmf-progress',JSON.stringify({

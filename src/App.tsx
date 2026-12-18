@@ -354,6 +354,13 @@ export default function App() {
           }
         />
       );
+    } else if (route.name === 'story' && !lesson.story?.pages?.length) {
+      body = (
+        <main className="screen center-screen" data-testid="story-unavailable">
+          <h2>這一關沒有故事書</h2>
+          <button type="button" className="big-btn big-btn-primary" onClick={() => go({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+        </main>
+      );
     } else if (route.name === 'story') {
       body = (
         <Storybook
