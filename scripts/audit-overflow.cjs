@@ -1,4 +1,4 @@
-// 國小認字寫字：畫面超出／被裁切稽核（Hank 12/15：「注意這個圖超出畫面的現象 要增加驗證避免」）
+// 國小認字寫字／幼稚園ㄅㄆㄇ：畫面超出／被裁切稽核（看板 #168：bpmf 課程 id 一併納入部署快檢）（Hank 12/15：「注意這個圖超出畫面的現象 要增加驗證避免」）
 // 用法：node scripts/audit-overflow.cjs <網址，結尾要有 /> <輸出資料夾> [--quick]
 //   每個畫面、每一題小測驗（作答中／答對後／做完）在 360、390、412 寬的手機和 1024×768 平板各看一次：
 //   1. 任何看得到的圖、字、按鈕超出螢幕左右邊   2. 被外層容器裁掉（overflow hidden 也算）
@@ -79,7 +79,7 @@ function auditInPage() {
   const findings = []; let screens = 0; const consoleErrs = new Set();
   const get = async (p) => (await (await fetch(BASE + p)).json());
   const index = await get('content/index.json');
-  const lessonIds = []; JSON.stringify(index, (k, v) => { if (k === 'id' && typeof v === 'string' && /^k\d/.test(v)) lessonIds.push(v); return v; });
+  const lessonIds = []; JSON.stringify(index, (k, v) => { if (k === 'id' && typeof v === 'string' && /^(k\d|bpmf-)/.test(v)) lessonIds.push(v); return v; });
   const lessons = {}; for (const id of [...new Set(lessonIds)]) { try { lessons[id] = await get(`content/${id}.json`); } catch { } }
   const ids = Object.keys(lessons).slice(0, QUICK ? 2 : 999);
   async function auditViewport([vn, w, h]) {
