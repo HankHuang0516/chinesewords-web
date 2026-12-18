@@ -77,9 +77,18 @@ export function GestureGuide({
           fromBottom = fr.bottom;
           // Hank #133 快檢：引導圖不得蓋住字卡/文字/按鈕。
           // 拖曳動畫改在空格與字卡區之間的空帶內上下示範，不壓到兩端元件。
-          if (kind === 'drag' && fr.top > tr.bottom + 70) {
-            from = { x: to.x, y: fr.top - 48 };
-            to.y = tr.bottom + 48;
+          if (kind === 'drag' && fr.top > tr.bottom + 150) {
+            from = { x: to.x, y: fr.top - 52 };
+            to.y = tr.bottom + 52;
+          } else if (kind === 'drag' && tr.top > 250) {
+            // 空帶太窄：在空格上方空區示範往下拖進格子，不壓空格/字卡
+            from = { x: to.x, y: tr.top - 150 };
+            to.y = tr.top - 66;
+          } else if (kind === 'drag') {
+            // 空格太靠上：在空格左側空區示範，不壓空格/字卡/標題
+            const sideX = Math.max(36, tr.left - 44);
+            from = { x: sideX, y: to.y + 86 };
+            to.x = sideX;
           }
         }
       }
@@ -156,11 +165,11 @@ export function GestureGuide({
   const dx = geo.to.x - geo.from.x;
   const dy = geo.to.y - geo.from.y;
   // 拖曳弧線控制點：往上拱，軌跡自然不直線生硬
-  const mid = { x: (geo.from.x + geo.to.x) / 2, y: Math.min(geo.from.y, geo.to.y) - 70 };
+  const mid = { x: (geo.from.x + geo.to.x) / 2, y: (geo.from.y + geo.to.y) / 2 };
   // 文案不蓋題目/下一步：目標靠底（故事下一頁）放目標上方；拖曳/描寫放畫面下方空區；點按放目標下方
   const captionY =
     kind === 'drag'
-      ? Math.max(84, geo.toTop - 64)
+      ? Math.max(84, geo.toTop - 196)
       : geo.to.y > window.innerHeight - 190
         ? geo.to.y - 118
         : kind === 'tap'
