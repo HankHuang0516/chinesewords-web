@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
 
 /* 共用元件（docs/UI-SPEC.md 第 2 節）：全部帶 data-ui，同類同大。
    頁面只能管位置，不能改大小、圓角、顏色。 */
@@ -47,13 +47,13 @@ export function Card({ children, className, ...rest }: BoxProps) {
   );
 }
 
-export function Panel({ children, className, ...rest }: BoxProps) {
+export const Panel = forwardRef<HTMLDivElement, BoxProps>(function Panel({ children, className, ...rest }, ref) {
   return (
-    <div {...rest} data-ui="panel" className={`ui-panel${className ? ` ${className}` : ''}`}>
+    <div ref={ref} {...rest} data-ui="panel" className={`ui-panel${className ? ` ${className}` : ''}`}>
       {children}
     </div>
   );
-}
+});
 
 export type ChoiceState = 'idle' | 'selected' | 'ok' | 'warn' | 'bad' | 'locked';
 

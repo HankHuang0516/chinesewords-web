@@ -655,3 +655,21 @@
   height: var(--size-chip-h);
   min-height: var(--size-chip-h);
 }
+
+/* 看板 #203：拼句互擋修復。
+   提示 pill 是純文字（pointer-events:none），長句（5 格以上）手機版
+   上移避開第一列格子中心（原蓋住 2 格中心）；
+   字卡旋轉已降到 ±3 度，tray 間距與格子列距離加大，
+   旋轉後 bounding box 不再與鄰卡/格子重疊。 */
+#root .flow-sentence.clay-sentence.flow-screen .build-prompt { pointer-events: none; }
+#root .flow-sentence.clay-sentence.flow-screen .tray { gap: var(--space-12); margin-top: var(--space-12); }
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tray { gap: var(--space-8); margin-top: var(--space-8); }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="5"]) .build-prompt,
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="7"]) .build-prompt,
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="8"]) .build-prompt,
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="9"]) .build-prompt,
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="10"]) .build-prompt {
+    transform: translate(-50%, -56px);
+  }
+}

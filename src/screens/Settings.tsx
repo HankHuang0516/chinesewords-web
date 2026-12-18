@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { StrokeSpeed, Hand, Settings as SettingsType, VoiceSpeed, VoiceVolume } from '../settings/settings';
 import { hasVivianVoice } from '../speech/voice-library';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-settings.css';
 import './r3-settings.css';
+import { useDismissOutside } from '../components/dismiss-outside';
 
 /** 設定：注音顯示、語音開關與速度、慣用手。 */
 export function Settings({
@@ -18,6 +19,9 @@ export function Settings({
 }) {
   const [voiceOffNotice, setVoiceOffNotice] = useState(false);
   const [twVoice, setTwVoice] = useState<boolean | null>(null);
+  const voiceOffRef = useRef<HTMLParagraphElement>(null);
+  // 看板 #203：語音提示點外消失且不誤觸底下。
+  useDismissOutside(voiceOffNotice, voiceOffRef, () => setVoiceOffNotice(false));
   useEffect(() => {
     let alive = true;
     const check = async () => {
@@ -176,7 +180,7 @@ export function Settings({
         </div>
 
       </section>
-        {voiceOffNotice && <p className="voice-note settings-voice-help" role="status">語音已關閉，打開「語音」就能試聽。</p>}
+        {voiceOffNotice && <p ref={voiceOffRef} className="voice-note settings-voice-help" role="status">語音已關閉，打開「語音」就能試聽。</p>}
 
         {twVoice === false && (
           <div className="voice-note" data-testid="voice-note">

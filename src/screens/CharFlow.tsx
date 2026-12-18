@@ -302,7 +302,8 @@ function makeTiles(items: RubyChar[], seed: string, rotate: boolean): Tile[] {
   const tiles = items.map((item, i) => ({
     id: `${seed}-${i}-${item.c}`,
     item,
-    rotate: rotate ? ((i * 37) % 17) - 8 : 0,
+    // 看板 #203：旋轉 ±8 度時 bounding box 與鄰卡/格子重疊互擋，降為 ±3 度。
+    rotate: rotate ? ((i * 37) % 7) - 3 : 0,
   }));
   const shuffled = seededShuffle(tiles, seed);
   // 洗完跟答案順序一樣就轉一格，免得不用拼

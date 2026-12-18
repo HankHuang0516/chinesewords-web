@@ -374,3 +374,30 @@
   top: auto !important;
   bottom: var(--space-16) !important;
 }
+
+/* 看板 #203：完成頁夥伴列曾蓋住標題「這一課完成了！」（三種尺寸）。
+   夥伴列改單列緊湊版，絕對定位在標題下方、獎盃上方；
+   獎盃相應下移避開夥伴列。 */
+#root .clay-r2-complete .complete-companions {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 148px; z-index: 6; width: min(96vw, 680px);
+  display: flex; justify-content: center; margin: 0;
+}
+#root .clay-r2-complete .complete-companions .companion-stage {
+  flex-wrap: nowrap; max-width: 100%; margin: 0; padding: var(--space-4) var(--space-8); gap: var(--space-8);
+}
+#root .clay-r2-complete .complete-companions .companion-figures { flex: none; }
+#root .clay-r2-complete .complete-companions .companion-btn { min-width: 48px; min-height: 48px; padding: 0; }
+#root .clay-r2-complete .complete-companions .companion-btn .rig.ai-sprite,
+#root .clay-r2-complete .complete-companions .companion-btn svg { width: 40px; height: 40px; }
+#root .clay-r2-complete .complete-companions .companion-bubble {
+  min-width: 0; min-height: 48px; padding: var(--space-8) var(--space-12); font-size: var(--fs-sm);
+}
+@media (min-width: 761px) {
+  #root .clay-r2-complete .course-trophy { top: calc(23% + 76px); }
+}
+@media (max-width: 760px) {
+  #root .clay-r2-complete .complete-companions { top: max(158px, calc(12% + 74px)); justify-content: center; }
+  #root .clay-r2-complete .complete-companions .companion-stage { max-width: 100%; margin: 0; }
+  #root .clay-r2-complete .course-trophy { top: calc(34% + 32px); }
+}

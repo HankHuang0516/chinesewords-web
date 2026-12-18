@@ -525,3 +525,16 @@
 @media (max-width:760px){
 #root .flow-stroke .stroke-meta{position:relative;z-index:6}
 }
+
+/* 看板 #203：手機筆順版面曾以負 margin 上拉，透明容器/demo svg
+   幾何蓋住標題文字。改回不重疊的間距；寫字 focus 短手機
+   縮小寫字板並下移，標題與寫字板不重疊。 */
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: var(--space-8); }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus { margin-top: var(--space-32); }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(100%, 46dvh, 404px) !important;
+  }
+}

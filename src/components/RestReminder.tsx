@@ -30,11 +30,20 @@ export function RestReminder() {
   }, []);
   if (!show) return null;
   return (
-    <div className="rest-reminder" data-testid="rest-reminder" role="status">
-      <button type="button" className="rest-close" data-testid="rest-close" onClick={() => setShow(false)}>
-        好，休息一下
-      </button>
-      <CompanionStage roles={['xiaoya']} category="rest" testId="rest-companions" />
-    </div>
+    <>
+      {/* 看板 #203：點提醒外消失；backdrop 攔住這一次點擊，不誤觸底下。 */}
+      <button type="button" className="rest-backdrop" data-testid="rest-backdrop"
+        aria-label="關閉休息提醒" onClick={() => setShow(false)} />
+      <div className="rest-reminder" data-testid="rest-reminder" role="status"
+        onClick={(event) => {
+          // 點卡片非按鈕區也消失；夥伴/聆聽按鈕照常。
+          if (!(event.target as HTMLElement).closest('button')) setShow(false);
+        }}>
+        <button type="button" className="rest-close" data-testid="rest-close" onClick={() => setShow(false)}>
+          好，休息一下
+        </button>
+        <CompanionStage roles={['xiaoya']} category="rest" testId="rest-companions" />
+      </div>
+    </>
   );
 }

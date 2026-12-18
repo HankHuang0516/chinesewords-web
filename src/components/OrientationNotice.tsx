@@ -4,6 +4,7 @@ import { say, stopSaying } from '../speech/say';
 import { ClayPanel } from './ClayPanel';
 import './orientation-notice.css';
 
+// 看板 #203：橫向提示屬強制對話（轉直才消失），點 backdrop 不關閉，保留。
 const query = '(orientation: landscape) and (max-height: 499px)';
 const copy = '請把手機轉直';
 

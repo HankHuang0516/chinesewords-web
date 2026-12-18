@@ -110,6 +110,8 @@ export default function App() {
   }, []);
   useEffect(() => preloadVoice(null), []);
   const quizInProgress = useRef(false);
+  // 看板 #203：離開測驗確認保留 window.confirm（原生 modal，點外/Esc 即取消、
+  // 不誤觸底下；改自訂對話須重做 navigation guard，風險高，故保留並註明）。
   const canLeave = useCallback(() => !quizInProgress.current || window.confirm('要離開嗎？這一輪不會記分'), []);
   const { route, go, priorEntry, previousHash } = useHashNavigation(parseHash, routeHash, canLeave);
   const goBack = (target: Route) => go(target, { back: true });
@@ -286,7 +288,7 @@ export default function App() {
     } else if (route.name === 'quiz' && !quizUnlocked(lesson, progress, route.quizIndex)) {
       body = (
         <main className="screen center-screen" data-testid="locked-quiz">
-          <ClayPanel titleId="locked-quiz-title" testId="locked-quiz-panel">
+          <ClayPanel titleId="locked-quiz-title" testId="locked-quiz-panel" onDismissOutside={() => goBack({ name: 'map', lessonId: lesson.id })}>
             <h2 id="locked-quiz-title">小測驗還沒開啟</h2>
             <p>先學完這一組生字，就能做小測驗。</p>
             <div className="clay-panel-actions">
@@ -315,7 +317,7 @@ export default function App() {
     } else if (route.name === 'story' && !storyUnlocked(lesson, progress)) {
       body = (
         <main className="screen center-screen" data-testid="locked-story">
-          <ClayPanel titleId="locked-story-title" testId="locked-story-panel">
+          <ClayPanel titleId="locked-story-title" testId="locked-story-panel" onDismissOutside={() => goBack({ name: 'map', lessonId: lesson.id })}>
             <h2 id="locked-story-title">故事書還沒開啟</h2>
             <p>先完成這一課的生字和小測驗，就能讀故事。</p>
             <div className="clay-panel-actions">

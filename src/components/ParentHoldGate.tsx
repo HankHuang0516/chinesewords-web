@@ -20,7 +20,11 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
   }, []);
   return (
     <dialog ref={ref} className="clay-support-dialog parent-hold-gate" aria-labelledby="parent-gate-title"
-      onCancel={event => { event.preventDefault(); onClose(); }}>
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      onClick={event => {
+        // 看板 #203：點 backdrop 或面板非按鈕區關閉，不誤觸底下。
+        if (!(event.target as HTMLElement).closest('button, a')) { stop(); onClose(); }
+      }}>
       <ClayPanel titleId="parent-gate-title" testId="parent-hold-panel">
         <h2 id="parent-gate-title">請爸爸媽媽長按 2 秒</h2>
         <div className="parent-hold-family">

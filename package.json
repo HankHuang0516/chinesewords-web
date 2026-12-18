@@ -28,7 +28,8 @@
     "check:voice": "node tools/check_voice.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "audit:ui": "node scripts/audit-ui.mjs",
-    "audit:deploy": "node scripts/run-overflow-audit.mjs --quick"
+    "audit:deploy": "node scripts/run-overflow-audit.mjs --quick",
+    "audit:overlap": "node scripts/run-overlap-audit.mjs"
   },
   "type": "module",
   "version": "0.1.0"
