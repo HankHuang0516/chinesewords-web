@@ -36,8 +36,6 @@
   width: 4px;
   height: 4px;
   background: var(--card);
-  /* 4px 圓點用 pill（999）同樣是圓形；50% 的 computed 值會被 audit-ui
-     parseFloat 成 50px 而判 B 表外（看板 #194）。 */
   border-radius: var(--radius-pill);
   margin-top: var(--space-4);
   margin-bottom: var(--space-4);
