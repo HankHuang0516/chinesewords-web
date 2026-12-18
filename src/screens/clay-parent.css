@@ -143,3 +143,12 @@
 /* 看板 #155 快檢：裝飾人物退到課程卡後 */
 #root .clay-parent .r1-parent-dad,#root .clay-parent .r1-parent-mom,#root .clay-parent .r1-parent-sprout{z-index:0 !important}
 #root .clay-parent .parent-lesson,#root .clay-parent .parent-progress-board{position:relative;z-index:2}
+
+/* 看板 #210 部署快檢：回首頁圓鈕 fixed 在左上，家長頁課卡文字左緣留 gutter，
+   捲動時字與展開鈕不被圓鈕蓋住（圓鈕右緣 = space-16 + size-icon-btn）。 */
+#root .clay-parent .parent-lesson {
+  padding-inline-start: clamp(20px, calc(96px - max(0px, (100vw - 1100px) / 2)), calc(var(--size-icon-btn) + var(--space-16)));
+}
+
+/* 星星圖示固定 1em，佔位框 min-width 不得把 meta 列撐出卡片右緣。 */
+#root .clay-parent .parent-quiz-stars .art-slot { width: 1em; height: 1em; min-width: 0; padding: 0; }

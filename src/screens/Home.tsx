@@ -47,6 +47,22 @@ export function Home({
   const holdFired = useRef(false);
   const [showVoiceNote, setShowVoiceNote] = useState(false);
   const voiceNoteRef = useRef<HTMLDivElement>(null);
+  // 看板 #210：版本選擇（康軒／南一可選、翰林鎖定）。選擇記在 localStorage，
+  // 課卡、年級計數、小鎮招牌都只算選中版本，進度以 lessonId 分冊不串。
+  const [versionId, setVersionId] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey('chinesewords-version'));
+      if (saved && index.versions.some((v) => v.id === saved && v.open)) return saved;
+    } catch { /* 存不到就用康軒 */ }
+    return 'k';
+  });
+  const publisherOf = (l: LessonIndexEntry) => l.publisher ?? 'kangxuan';
+  const versionPublisher: Record<string, string> = { k: 'kangxuan', n: 'nani', h: 'hanlin' };
+  const inVersion = (l: LessonIndexEntry) => publisherOf(l) === versionPublisher[versionId];
+  const selectVersion = (id: string) => {
+    setVersionId(id);
+    try { localStorage.setItem(storageKey('chinesewords-version'), id); } catch { /* 略 */ }
+  };
 
   // 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳（WEB-PLAN 第 10 節）
   useEffect(() => {
@@ -204,7 +220,7 @@ export function Home({
         </div>
       )}
 
-      {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons))); return (
+      {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons.filter(inVersion)))); return (
         <p className="home-town" data-testid="home-town" role="note">
           小鎮招牌亮了 {town.litCount}/{town.totalSigns} 塊。{town.storyLine}
         </p> ); })()}
@@ -212,7 +228,11 @@ export function Home({
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
       <div className="grade-row" role="group" aria-label="選年級">
-        {index.grades.map((g) => (
+        {index.grades.map((g) => {
+          const vLessons = g.terms.flatMap((tm) => tm.lessons.filter(inVersion));
+          const vLessonCount = g.open ? vLessons.length : g.lessonCount;
+          const vCharCount = g.open ? vLessons.reduce((n, l) => n + [...l.chars].length, 0) : g.charCount;
+          return (
           <button
             key={g.grade}
             type="button"
@@ -224,20 +244,21 @@ export function Home({
             onClick={g.open ? undefined : () => onOpenLockedGrade(g.grade)}
             aria-label={
               g.open
-                ? `${GRADE_NAMES[g.grade - 1]}年級，${g.lessonCount} 課，${g.charCount} 字`
+                ? `${GRADE_NAMES[g.grade - 1]}年級，${vLessonCount} 課，${vCharCount} 字`
                 : `${GRADE_NAMES[g.grade - 1]}年級，即將推出`
             }
           >
             <span className="grade-name">{GRADE_NAMES[g.grade - 1]}年級</span>
             {g.open ? (
               <span className="grade-meta">
-                {g.lessonCount} 課・{g.charCount} 字
+                {vLessonCount} 課・{vCharCount} 字
               </span>
             ) : (
               <span className="grade-meta"><Art id="ui/lock" alt="鎖頭" decorative /> 即將推出</span>
             )}
           </button>
-        ))}
+          );
+        })}
       </div>
 
       {index.grades
@@ -248,7 +269,7 @@ export function Home({
               <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
                 {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
               </h2>
-              <div className="lesson-grid">{t.lessons.map(lessonCard)}</div>
+              <div className="lesson-grid">{t.lessons.filter(inVersion).map(lessonCard)}</div>
             </section>
           )),
         )}
@@ -264,7 +285,9 @@ export function Home({
               data-version={v.id}
               data-open={String(v.open)}
               disabled={!v.open}
+              aria-pressed={versionId === v.id}
               aria-label={v.open ? v.name : `${v.name}，即將推出`}
+              onClick={v.open ? () => selectVersion(v.id) : undefined}
             >
               {v.name}
               {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}

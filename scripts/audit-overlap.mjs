@@ -629,6 +629,9 @@ async function newSeededPage(st, vp) {
     if (vns) localStorage.setItem('chinesewords-voice-note-seen' + k, '1');
     localStorage.removeItem('chinesewords-rest-shown' + k);
   }, { seed, settings, qa, vns });
+  // 語音提示只在「無錄音＋無台灣語音」出現；common 語音齊全後合法不跳，
+  // 稽核攔截 common index 模擬無錄音情境，才能量到提示與點外消失（不放寬判定）。
+  if (!vns) await page.route(/voice\/common\/index\.json/, r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 'audit', files: {}, warm: [] }) }).catch(() => {}));
   if (st.route) await st.route(page);
   return { ctx, page };
 }

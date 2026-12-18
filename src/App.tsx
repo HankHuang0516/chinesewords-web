@@ -327,7 +327,10 @@ export default function App() {
         </main>
       );
     } else if (route.name === 'story') {
-      const readyLessons = index.grades.flatMap(grade => grade.terms.flatMap(term => term.lessons)).filter(entry => entry.ready);
+      // 看板 #210：下一課只在同出版社內接續，不跨版本串課
+      const allReady = index.grades.flatMap(grade => grade.terms.flatMap(term => term.lessons)).filter(entry => entry.ready);
+      const curPublisher = allReady.find(entry => entry.id === lesson.id)?.publisher ?? 'kangxuan';
+      const readyLessons = allReady.filter(entry => (entry.publisher ?? 'kangxuan') === curPublisher);
       const position = readyLessons.findIndex(entry => entry.id === lesson.id);
       const nextLesson = position < 0 ? undefined : readyLessons[position + 1];
       const completedView = route.complete && progress.storyRead[lesson.id];

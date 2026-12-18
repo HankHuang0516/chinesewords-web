@@ -49,7 +49,8 @@ export function preloadVoice(scope: string | null) {
   });
 }
 function routeScope() {
-  return /^#\/?lesson\/(k1b?-\d\d)(?:\/|$)/.exec(location.hash)?.[1] ?? 'common';
+  // 看板 #210：scope 由 lessonId 推導，認 legacy（k1-00）與新格式（nani-g1-a-l00）
+  return /^#\/?lesson\/(k1b?-\d\d|(?:kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)(?:\/|$)/.exec(location.hash)?.[1] ?? 'common';
 }
 export async function findRecording(text: string): Promise<Recording | null> {
   const scope = routeScope();
