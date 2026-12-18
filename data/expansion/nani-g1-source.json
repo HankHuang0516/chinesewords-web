@@ -1,0 +1,755 @@
+{
+ "meta": {
+  "publisher": "南一",
+  "grade": 1,
+  "capturedAt": "2026-12-18",
+  "source": "教育部教育百科「生字詞彙表」（教育雲線上字典）逐課查證",
+  "note": "一上 115 學年度 8 單元（魔法文字＋第一至七課）；一下 114 學年度 12 課（115 學年度下學期未上架，查證時以最新可查證版為準）。只取課次、課名、生字分類（書寫/認讀）、語詞事實；課文、例句、圖、音不複製，例句/測驗/故事原創。刷次未查，見 books.json gaps。",
+  "totals": {
+   "lessons": 20,
+   "write": 258,
+   "recognize": 54,
+   "occurrences": 312,
+   "uniqueChars": 299
+  },
+  "crossCheck": {
+   "repo": "https://github.com/leyleyaiink/kids-chinese",
+   "commit": "6170761f5436e32456e661fe51ab212b3a8f01a2",
+   "checkedAt": "2026-12-18",
+   "result": "一上 8 課：課名、生字順序、書寫(s)/認讀(r)分類與教育百科 115 學年度清單逐字一致，無差異。一下：該站一年級僅上學期清單（無下學期對應課次），無法交叉核對，以教育百科 114 學年度清單為準，不混版。字形（注音/部首/筆畫/筆順）沿用該 repo 字庫與 strokes 分片。"
+  }
+ },
+ "lessons": [
+  {
+   "id": "nani-g1-a-l00",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 0,
+   "lesson": "魔法文字",
+   "textNameId": "0102011150100",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150100",
+   "write": [
+    "日",
+    "月",
+    "山",
+    "木",
+    "水",
+    "人",
+    "手",
+    "門"
+   ],
+   "recognize": [],
+   "words": []
+  },
+  {
+   "id": "nani-g1-a-l01",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 1,
+   "lesson": "第一課：小船",
+   "textNameId": "0102011150101",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150101",
+   "write": [
+    "小",
+    "上",
+    "走",
+    "左",
+    "右",
+    "向",
+    "魚",
+    "也",
+    "來",
+    "加"
+   ],
+   "recognize": [
+    "船",
+    "前",
+    "油"
+   ],
+   "words": [
+    "向前",
+    "加油"
+   ]
+  },
+  {
+   "id": "nani-g1-a-l02",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 2,
+   "lesson": "第二課：印手印",
+   "textNameId": "0102011150102",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150102",
+   "write": [
+    "開",
+    "出",
+    "招",
+    "車",
+    "子",
+    "地",
+    "花",
+    "朵",
+    "在",
+    "笑"
+   ],
+   "recognize": [
+    "印",
+    "張",
+    "臉"
+   ],
+   "words": [
+    "張開",
+    "招手",
+    "車子",
+    "地上",
+    "笑臉"
+   ]
+  },
+  {
+   "id": "nani-g1-a-l03",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 3,
+   "lesson": "第三課：吹泡泡",
+   "textNameId": "0102011150103",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150103",
+   "write": [
+    "泡",
+    "玩",
+    "大",
+    "起",
+    "好",
+    "多",
+    "我",
+    "的",
+    "你",
+    "抱"
+   ],
+   "recognize": [
+    "吹",
+    "家",
+    "像"
+   ],
+   "words": [
+    "泡泡",
+    "大家",
+    "一起",
+    "好多",
+    "好像"
+   ]
+  },
+  {
+   "id": "nani-g1-a-l04",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 4,
+   "lesson": "第四課：你好",
+   "textNameId": "0102011150104",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150104",
+   "write": [
+    "爸",
+    "到",
+    "青",
+    "叫",
+    "下",
+    "那",
+    "和",
+    "要",
+    "他",
+    "朋",
+    "友"
+   ],
+   "recognize": [
+    "跟",
+    "頭",
+    "想",
+    "做"
+   ],
+   "words": [
+    "爸爸",
+    "一下子",
+    "朋友"
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 5,
+   "lesson": "第五課：外星人",
+   "textNameId": "0102011150105",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150105",
+   "write": [
+    "外",
+    "住",
+    "個",
+    "們",
+    "這",
+    "裡",
+    "有",
+    "沒",
+    "是",
+    "什",
+    "麼"
+   ],
+   "recognize": [
+    "星",
+    "哪",
+    "球",
+    "河",
+    "流"
+   ],
+   "words": [
+    "外星人",
+    "哪個",
+    "星球",
+    "我們",
+    "這裡",
+    "什麼",
+    "河流"
+   ]
+  },
+  {
+   "id": "nani-g1-a-l06",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 6,
+   "lesson": "第六課：小金魚",
+   "textNameId": "0102011150106",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150106",
+   "write": [
+    "金",
+    "說",
+    "句",
+    "話",
+    "兩",
+    "都",
+    "悄",
+    "尾",
+    "巴",
+    "滿",
+    "紅"
+   ],
+   "recognize": [
+    "吐",
+    "缸",
+    "搖"
+   ],
+   "words": [
+    "金魚",
+    "魚缸",
+    "悄悄話",
+    "尾巴",
+    "紅花"
+   ]
+  },
+  {
+   "id": "nani-g1-a-l07",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 7,
+   "lesson": "第七課：紅紅的春",
+   "textNameId": "0102011150107",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150107",
+   "write": [
+    "春",
+    "貼",
+    "呢",
+    "了",
+    "請",
+    "天",
+    "家",
+    "把",
+    "不",
+    "房",
+    "福"
+   ],
+   "recognize": [
+    "為",
+    "幸"
+   ],
+   "words": [
+    "為什麼",
+    "春天",
+    "家裡",
+    "好不好",
+    "房子",
+    "幸福"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 1,
+   "lesson": "第一課：太陽是充電機",
+   "textNameId": "0102011140201",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140201",
+   "write": [
+    "太",
+    "充",
+    "電",
+    "雨",
+    "過",
+    "後",
+    "為",
+    "冬",
+    "土",
+    "草",
+    "冒",
+    "哭",
+    "心"
+   ],
+   "recognize": [
+    "陽",
+    "機"
+   ],
+   "words": [
+    "太陽",
+    "過後",
+    "冬天",
+    "土地",
+    "青草",
+    "大哭",
+    "開心"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 2,
+   "lesson": "第二課：春雨是什麼顏色",
+   "textNameId": "0102011140202",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140202",
+   "write": [
+    "顏",
+    "色",
+    "細",
+    "著",
+    "問",
+    "鳥",
+    "綠",
+    "看",
+    "藍",
+    "空",
+    "媽",
+    "彩",
+    "中",
+    "虹"
+   ],
+   "recognize": [
+    "蜻",
+    "蜓"
+   ],
+   "words": [
+    "顏色",
+    "綠色",
+    "蜻蜓",
+    "藍色",
+    "天空",
+    "媽媽",
+    "彩色",
+    "空中",
+    "彩虹"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l03",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 3,
+   "lesson": "第三課：山中音樂會",
+   "textNameId": "0102011140203",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140203",
+   "write": [
+    "音",
+    "樂",
+    "會",
+    "坡",
+    "忙",
+    "布",
+    "場",
+    "入",
+    "口",
+    "河",
+    "林",
+    "間",
+    "風",
+    "跑"
+   ],
+   "recognize": [
+    "置"
+   ],
+   "words": [
+    "音樂會",
+    "山坡",
+    "布置",
+    "會場",
+    "入口"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 4,
+   "lesson": "第四課：書是我的好朋友",
+   "textNameId": "0102011140204",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140204",
+   "write": [
+    "書",
+    "打",
+    "跳",
+    "陪",
+    "去",
+    "險",
+    "海",
+    "找",
+    "歡",
+    "神",
+    "奇",
+    "猜",
+    "次",
+    "誰",
+    "跟"
+   ],
+   "recognize": [
+    "恐",
+    "龍",
+    "豚"
+   ],
+   "words": [
+    "打開",
+    "恐龍",
+    "冒險",
+    "海豚",
+    "歡樂",
+    "神奇",
+    "下次"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 5,
+   "lesson": "第五課：風喜歡和我玩",
+   "textNameId": "0102011140205",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140205",
+   "write": [
+    "喜",
+    "帶",
+    "氣",
+    "球",
+    "始",
+    "吹",
+    "突",
+    "然",
+    "得",
+    "高",
+    "樹",
+    "給",
+    "可",
+    "理",
+    "只"
+   ],
+   "recognize": [
+    "輕",
+    "飛",
+    "還"
+   ],
+   "words": [
+    "喜歡",
+    "氣球",
+    "輕輕",
+    "突然",
+    "可是",
+    "不理",
+    "只是"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 6,
+   "lesson": "第六課：鄰居的小孩",
+   "textNameId": "0102011140206",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140206",
+   "write": [
+    "居",
+    "孩",
+    "常",
+    "躲",
+    "發",
+    "現",
+    "就",
+    "頭",
+    "回",
+    "想",
+    "但",
+    "怎",
+    "知",
+    "道",
+    "先"
+   ],
+   "recognize": [
+    "鄰",
+    "縮",
+    "讓"
+   ],
+   "words": [
+    "鄰居",
+    "小孩",
+    "常常",
+    "發現",
+    "但是",
+    "怎麼",
+    "知道"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 7,
+   "lesson": "第七課：畫畫",
+   "textNameId": "0102011140207",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140207",
+   "write": [
+    "畫",
+    "愛",
+    "送",
+    "寫",
+    "祝",
+    "張",
+    "臉",
+    "感",
+    "謝",
+    "老",
+    "師",
+    "啊",
+    "還",
+    "漂",
+    "亮"
+   ],
+   "recognize": [
+    "顆",
+    "蛋",
+    "糕"
+   ],
+   "words": [
+    "畫畫",
+    "祝福",
+    "笑臉",
+    "感謝",
+    "老師",
+    "漂亮",
+    "蛋糕"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l08",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 8,
+   "lesson": "第八課：給松鼠的卡片",
+   "textNameId": "0102011140208",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140208",
+   "write": [
+    "卡",
+    "片",
+    "秋",
+    "採",
+    "果",
+    "吃",
+    "飽",
+    "方",
+    "埋",
+    "進",
+    "很",
+    "久",
+    "嗎",
+    "長",
+    "敬"
+   ],
+   "recognize": [
+    "松",
+    "鼠",
+    "從",
+    "等"
+   ],
+   "words": [
+    "松鼠",
+    "卡片",
+    "秋天",
+    "果子",
+    "地方",
+    "長大",
+    "敬上"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 9,
+   "lesson": "第九課：張奶奶的寶貝",
+   "textNameId": "0102011140209",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140209",
+   "write": [
+    "奶",
+    "貝",
+    "早",
+    "校",
+    "園",
+    "工",
+    "作",
+    "她",
+    "邊",
+    "汗",
+    "學",
+    "您",
+    "樣",
+    "當",
+    "成"
+   ],
+   "recognize": [
+    "寶",
+    "擦",
+    "澆"
+   ],
+   "words": [
+    "奶奶",
+    "寶貝",
+    "早上",
+    "校園",
+    "工作",
+    "一邊",
+    "學校",
+    "一樣",
+    "當成"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l10",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 10,
+   "lesson": "第十課：井裡的小青蛙",
+   "textNameId": "0102011140210",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140210",
+   "write": [
+    "井",
+    "隻",
+    "除",
+    "睡",
+    "覺",
+    "東",
+    "西",
+    "拍",
+    "肚",
+    "唉",
+    "幾",
+    "世",
+    "界",
+    "連",
+    "裝"
+   ],
+   "recognize": [
+    "蛙",
+    "窪"
+   ],
+   "words": [
+    "青蛙",
+    "睡覺",
+    "東西",
+    "肚子",
+    "世界"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 11,
+   "lesson": "第十一課：吃星星的小鴨子",
+   "textNameId": "0102011140211",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140211",
+   "write": [
+    "星",
+    "面",
+    "許",
+    "池",
+    "圈",
+    "波",
+    "紋",
+    "見",
+    "快",
+    "告",
+    "訴",
+    "光",
+    "拉",
+    "怪",
+    "呀"
+   ],
+   "recognize": [
+    "鴨",
+    "塘"
+   ],
+   "words": [
+    "星星",
+    "鴨子",
+    "外面",
+    "許多",
+    "池塘",
+    "波紋",
+    "不見",
+    "快樂",
+    "告訴",
+    "奇怪"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 12,
+   "lesson": "第十二課：快樂不止一半",
+   "textNameId": "0102011140212",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140212",
+   "write": [
+    "止",
+    "半",
+    "羊",
+    "田",
+    "再",
+    "瓜",
+    "苗",
+    "辛",
+    "苦",
+    "油",
+    "能",
+    "收",
+    "甜",
+    "分",
+    "享"
+   ],
+   "recognize": [
+    "豬",
+    "種",
+    "葉"
+   ],
+   "words": [
+    "不止",
+    "一半",
+    "種田",
+    "辛苦",
+    "加油",
+    "不能",
+    "收成",
+    "分享"
+   ]
+  }
+ ]
+}
