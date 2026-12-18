@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -19,9 +19,24 @@ const buildParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZon
   .formatToParts(new Date()).map((part) => [part.type, part.value]));
 const buildTime = `${buildParts.month}/${buildParts.day} ${buildParts.hour}:${buildParts.minute}`;
 
+
+// 看板 #198：og.png 放打包結果最外層（vite base 底下），og:image 指 %BASE_URL%og.png 展開版本路徑 /AiHankApps/<app>/b/<版本>/og.png。
+let ogOutDir = 'dist';
+const ogStablePlugin = {
+  name: 'og-stable',
+  apply: 'build' as const,
+  configResolved(config: { build: { outDir: string } }) { ogOutDir = config.build.outDir; },
+  closeBundle() {
+    copyFileSync(
+      fileURLToPath(new URL('./public/icons/pwa-512.png', import.meta.url)),
+      `${ogOutDir}/og.png`,
+    );
+  },
+};
+
 export default defineConfig({
   define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi), __BUILD_TIME__: JSON.stringify(buildTime) },
-  plugins: [react()],
+  plugins: [react(), ogStablePlugin],
   base: '/AiHankApps/bpmf/',
   test: {
     include: ['tests/**/*.test.ts'],
