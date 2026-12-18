@@ -23,9 +23,14 @@ if (!ld) fail.push('缺 JSON-LD');
 else { try { const j = JSON.parse(ld); if (j.url !== canonical) fail.push('JSON-LD url 與 canonical 不一致'); }
        catch { fail.push('JSON-LD 不是合法 JSON'); } }
 const ogImage = get(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
+const twImage = get(/<meta[^>]+name="twitter:image"[^>]+content="([^"]+)"/i);
+// 看板 #201：部署打包檢查要求資產網址帶 /b/<build>/ 版本前綴，og 圖改 %BASE_URL%icons/pwa-512.png，
+// 打包時展開成當版版號網址（index 永遠指向當版圖、部署後 200）；寫死舊版號或無前綴穩定路徑都擋。
+const ogOk = (u) => u === 'https://eclawbot.com%BASE_URL%icons/pwa-512.png';
 if (!ogImage) fail.push('缺 og:image');
-else if (!ogImage.startsWith('https://') || /\/b\/[0-9a-f]+\//.test(ogImage)) fail.push(`og:image 必須是穩定 https 網址（不得含 /b/<hash>/）：${ogImage}`);
-if (!/name="twitter:image"/.test(html)) fail.push('缺 twitter:image');
+else if (!ogOk(ogImage)) fail.push(`og:image 必須是 https://eclawbot.com%BASE_URL%icons/pwa-512.png（打包展開版號前綴）：${ogImage}`);
+if (!twImage) fail.push('缺 twitter:image');
+else if (!ogOk(twImage)) fail.push(`twitter:image 必須與 og:image 相同版號圖：${twImage}`);
 if (!/<noscript>[\s\S]*?<h1>/.test(html)) warn.push('缺 noscript 內容（SPA 無 JS 時搜尋引擎只看到空 root）');
 const smPath = join(root, 'public/sitemap.xml');
 if (!existsSync(smPath)) fail.push('缺 public/sitemap.xml');
