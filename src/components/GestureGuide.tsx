@@ -170,17 +170,17 @@ export function GestureGuide({
   const captionY =
     kind === 'drag'
       ? Math.max(84, geo.toTop - 196)
-      : geo.to.y > window.innerHeight - 190
-        ? geo.to.y - 118
-        : kind === 'tap'
-          ? geo.toBottom + 36 < window.innerHeight - 60
-            ? geo.toBottom + 36
-            : Math.max(84, geo.toTop - 64)
-          : window.innerHeight - 140;
+      : kind === 'trace'
+        ? Math.max(96, geo.toTop - 50)
+        : geo.toBottom + 36 < window.innerHeight - 60
+          ? geo.toBottom + 36
+          : Math.max(84, geo.toTop - 64);
   const captionX =
     kind === 'tap'
       ? Math.max(110, Math.min(window.innerWidth - 110, geo.to.x))
-      : window.innerWidth / 2;
+      : kind === 'trace' && window.innerWidth > 900
+        ? window.innerWidth * 0.26
+        : window.innerWidth / 2;
 
   return (
     <div
