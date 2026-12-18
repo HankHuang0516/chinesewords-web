@@ -42,4 +42,12 @@ describe('看板 #152 圓圓動畫', () => {
     expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:34px; height:34px; }');
     expect(clay).not.toContain('.companion-face {');
   });
+  it('快檢退回修：sprite 在 face-btn 內填滿按鈕，不固定 64px 蓋字', () => {
+    const tsx = readFileSync('src/components/YuanyuanFigure.tsx', 'utf8');
+    expect(tsx).toContain("'--rig-size'");
+    expect(tsx).not.toContain('style={{ width: size, height: size }}');
+    const css = readFileSync('src/components/companion-rig.css', 'utf8');
+    expect(css).toContain('.companion-face-btn > .rig.ai-sprite { width: 100%; height: 100%; }');
+    expect(css).toContain('width: var(--rig-size, 84px)');
+  });
 });

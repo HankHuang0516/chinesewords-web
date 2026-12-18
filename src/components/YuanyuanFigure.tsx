@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './companion-rig.css';
 
 // 看板 #152 Hank #131：圓圓改用 AI 生圖再轉動畫。AI 生黏土風姿勢圖
@@ -78,7 +78,7 @@ export function YuanyuanFigure({ size = 84, action = 'idle' }: {
   return (
     <span className="rig ai-sprite" role="img" aria-label="圓圓"
       data-testid="companion-figure" data-role="yuanyuan" data-action={action} data-frame={frame}
-      style={{ width: size, height: size }}>
+      style={{ '--rig-size': `${size}px` } as React.CSSProperties}>
       {src && <img className="ai-sprite-img" src={src} alt="" draggable={false} />}
       {(action === 'celebrate' || action === 'correct' || action === 'clap') && (
         <span className="ai-sparkles" aria-hidden />)}

@@ -1,7 +1,11 @@
 /* 看板 #152 Hank #131：AI 生圖姿勢幀 sprite 動畫。
    姿勢幀序列由 CompanionStage 切換（待機眨眼閃幀/說話嘴型幀/慶祝/鼓勵/
    揮手/休息），這裡負責分層微動：呼吸、跳躍、擺動、星星與 Zzz。 */
-.rig.ai-sprite { position: relative; display: inline-block; overflow: visible; flex: none; }
+.rig.ai-sprite { position: relative; display: inline-block; overflow: visible; flex: none;
+  width: var(--rig-size, 84px); height: var(--rig-size, 84px); }
+/* 尺寸照舊 SVG rig：face-btn 內填滿按鈕（地圖 34/40px 縮小規則才有效，
+   不用固定 64px 蓋第一站/字）。 */
+.companion-face-btn > .rig.ai-sprite { width: 100%; height: 100%; }
 .ai-sprite-img { width: 100%; height: 100%; object-fit: contain; display: block;
   transform-origin: 50% 92%; pointer-events: none; user-select: none; }
 .rig[data-action="idle"] .ai-sprite-img { animation: ai-breathe 2.6s ease-in-out infinite; }
