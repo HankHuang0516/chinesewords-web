@@ -238,7 +238,7 @@
   font-size: var(--fs-lg);
 }
 
-/* 看板 #196 二退修：.clay-panel button 的 min-width/max-width 覆寫共用 token 寬，
+/* 看板196 二退修：.clay-panel button 的 min-width/max-width 覆寫共用 token 寬，
    locked-quiz/story 面板內寬不足，單鈕 primary 被 flex 縮至 268（其餘畫面 280，audit C1）。
    面板動作列只有一顆 primary/secondary 時回 token 寬且不縮；雙鈕面板（如 quiz 結果）不受影響。 */
 .clay-panel .clay-panel-actions > .ui-primary-btn:only-child,
