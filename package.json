@@ -21,13 +21,14 @@
     "dev": "vite",
     "e2e": "playwright test",
     "preview": "vite preview --port 4173",
-    "test": "node scripts/audit-ui.mjs --h-only && node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && vitest run",
+    "test": "node scripts/audit-ui.mjs --h-only && node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && vitest run && node scripts/deploy-audit-ci.mjs",
     "check:art": "node scripts/check-art.mjs",
     "gen:art": "node scripts/gen-art-manifest.mjs",
     "audit:overflow": "node scripts/run-overflow-audit.mjs",
     "check:voice": "node tools/check_voice.mjs",
     "check:seo": "node scripts/check-seo.mjs",
-    "audit:ui": "node scripts/audit-ui.mjs"
+    "audit:ui": "node scripts/audit-ui.mjs",
+    "audit:deploy": "node scripts/run-overflow-audit.mjs --quick"
   },
   "type": "module",
   "version": "0.1.0"
