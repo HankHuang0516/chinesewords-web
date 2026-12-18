@@ -33,10 +33,10 @@ function codes(input: AnyRecord): string[] {
 }
 
 describe('看板 #209 全數內容檢查', () => {
-  it('現行一年級（康軒19課＋南一20課，584 字）通過，僅 legacy 來源缺口警告', () => {
+  it('現行一年級（康軒19課＋南一20課＋翰林19課，58 課 884 字）通過，僅 legacy 來源缺口警告', () => {
     const { errors, warnings, stats } = validateContent(loadRepo());
     expect(errors).toEqual([]);
-    expect(stats).toMatchObject({ lessons: 39, chars: 584, words: 1168, sentences: 802, quizItems: 735, storyPages: 195, books: 36 });
+    expect(stats).toMatchObject({ lessons: 58, chars: 884, words: 1768, sentences: 1102, quizItems: 1075, storyPages: 290, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 
@@ -69,11 +69,11 @@ describe('看板 #209 全數內容檢查', () => {
     }],
     ['重複 bookId', 'duplicate-book-id', (i) => { i.books.books.push({ ...i.books.books[0] }); }],
     ['未查證來源標 live', 'unverified-source-live', (i) => {
-      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g1-a');
+      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g2-a');
       book.status = 'live'; book.expectedLessonIds = [];
     }],
     ['未查證填課數', 'unverified-counts', (i) => {
-      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g1-a').lessonCount = 12;
+      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g2-a').lessonCount = 12;
     }],
   ];
 

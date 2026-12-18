@@ -9,13 +9,13 @@ const lessons = ready.map(
 );
 
 describe('課程清單 index.json', () => {
-  it('版本與年級照 index 畫：康軒、南一與一年級 open，翰林鎖住', () => {
-    expect(index.versions.filter((v) => v.open).map((v) => v.name)).toEqual(['康軒版', '南一版']);
+  it('版本與年級照 index 畫：康軒、南一、翰林與一年級 open', () => {
+    expect(index.versions.filter((v) => v.open).map((v) => v.name)).toEqual(['康軒版', '南一版', '翰林版']);
     expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1]);
     const g1 = index.grades[0];
-    expect(g1.lessonCount).toBe(39);
-    expect(g1.charCount).toBe(584);
-    expect(g1.terms.map((t) => t.lessons.length)).toEqual([15, 24]);
+    expect(g1.lessonCount).toBe(58);
+    expect(g1.charCount).toBe(884);
+    expect(g1.terms.map((t) => t.lessons.length)).toEqual([22, 36]);
   });
 
   it('ready 的課都有 file，沒 ready 的顯示準備中（無 file）', () => {

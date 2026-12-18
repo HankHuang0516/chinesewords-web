@@ -1,0 +1,724 @@
+{
+ "meta": {
+  "publisher": "翰林",
+  "grade": 1,
+  "capturedAt": "2026-12-18",
+  "source": "教育部教育百科「生字詞彙表」（教育雲線上字典）逐課查證",
+  "note": "一上 115 學年度 7 課；一下 114 學年度 12 課（115 學年度下學期官方清單查證時未上架，以最新可查證版為準，不混版）。只取課次、課名、生字分類（書寫/認讀）、語詞事實；課文、例句、圖、音不複製，例句/測驗/故事原創做變化，圖片 AI 生成、語音固定聲音生成。刷次未查，見 books.json gaps。",
+  "totals": {
+   "lessons": 19,
+   "write": 262,
+   "recognize": 38,
+   "occurrences": 300,
+   "uniqueChars": 295,
+   "words": 117
+  },
+  "crossCheck": {
+   "repo": "https://github.com/leyleyaiink/kids-chinese",
+   "commit": "6170761f5436e32456e661fe51ab212b3a8f01a2",
+   "checkedAt": "2026-12-18",
+   "result": "上下學期 19 課：課名、生字順序、書寫(s)/認讀(r)分類與教育百科清單逐字一致，差異 0。整包參考範圍/結構/練習型態並做變化；例句/版面/互動改寫不照搬，圖片不複製一律 AI 生成，音檔固定聲音生成。字形（注音/部首/筆畫/筆順）沿用該 repo 字庫與 strokes 分片，授權狀態見 NOTICE.md。"
+  }
+ },
+ "lessons": [
+  {
+   "id": "hanlin-g1-a-l01",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 1,
+   "lesson": "第一課：一起走",
+   "textNameId": "0101011150101",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150101",
+   "write": [
+    "起",
+    "走",
+    "你",
+    "在",
+    "左",
+    "我",
+    "右",
+    "和",
+    "向",
+    "前"
+   ],
+   "recognize": [],
+   "words": [
+    "一起"
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l02",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 2,
+   "lesson": "第二課：大風吹",
+   "textNameId": "0101011150102",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150102",
+   "write": [
+    "大",
+    "風",
+    "吹",
+    "們",
+    "來",
+    "玩",
+    "不",
+    "停",
+    "的",
+    "跑"
+   ],
+   "recognize": [],
+   "words": [
+    "我們",
+    "不停"
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l03",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 3,
+   "lesson": "第三課：火車過山洞",
+   "textNameId": "0101011150103",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150103",
+   "write": [
+    "火",
+    "車",
+    "山",
+    "洞",
+    "個",
+    "又",
+    "出",
+    "小",
+    "堆",
+    "開",
+    "心"
+   ],
+   "recognize": [
+    "過",
+    "做"
+   ],
+   "words": [
+    "火車",
+    "山洞",
+    "一個"
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l04",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 4,
+   "lesson": "第四課：請問",
+   "textNameId": "0101011150104",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150104",
+   "write": [
+    "請",
+    "問",
+    "草",
+    "天",
+    "有",
+    "多",
+    "高",
+    "星",
+    "少",
+    "太",
+    "了",
+    "水",
+    "去"
+   ],
+   "recognize": [
+    "陽",
+    "珠",
+    "哪"
+   ],
+   "words": [
+    "請問",
+    "小草",
+    "星星",
+    "多少",
+    "太陽",
+    "水珠"
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l05",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 5,
+   "lesson": "第五課：七彩滑梯",
+   "textNameId": "0101011150105",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150105",
+   "write": [
+    "彩",
+    "上",
+    "好",
+    "想",
+    "爬",
+    "看",
+    "沒",
+    "棉",
+    "花",
+    "下",
+    "泡",
+    "池"
+   ],
+   "recognize": [
+    "滑",
+    "梯",
+    "糖"
+   ],
+   "words": [
+    "滑梯",
+    "天上",
+    "棉花糖",
+    "下去"
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l06",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 6,
+   "lesson": "第六課：秋千",
+   "textNameId": "0101011150106",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150106",
+   "write": [
+    "秋",
+    "千",
+    "子",
+    "空",
+    "說",
+    "早",
+    "田",
+    "是",
+    "誰",
+    "陪",
+    "他"
+   ],
+   "recognize": [
+    "低",
+    "找"
+   ],
+   "words": [
+    "秋千",
+    "一下子",
+    "天空"
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l07",
+   "semester": "a",
+   "schoolYear": "115",
+   "lessonNo": 7,
+   "lesson": "第七課：回音",
+   "textNameId": "0101011150107",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150107",
+   "write": [
+    "回",
+    "音",
+    "到",
+    "谷",
+    "叫",
+    "人",
+    "嗎",
+    "也",
+    "笑",
+    "哈"
+   ],
+   "recognize": [],
+   "words": [
+    "回音",
+    "山谷",
+    "哈哈大笑"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 1,
+   "lesson": "第一課：春天來了",
+   "textNameId": "0101011140201",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140201",
+   "write": [
+    "春",
+    "裡",
+    "綠",
+    "美",
+    "呀",
+    "媽",
+    "弟",
+    "坐",
+    "還",
+    "路",
+    "著",
+    "氣",
+    "暖",
+    "就"
+   ],
+   "recognize": [
+    "園"
+   ],
+   "words": [
+    "春天",
+    "花園",
+    "媽媽",
+    "弟弟",
+    "坐車",
+    "還是",
+    "走路",
+    "天氣",
+    "暖和",
+    "就是"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 2,
+   "lesson": "第二課：小雨",
+   "textNameId": "0101011140202",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140202",
+   "write": [
+    "雨",
+    "唱",
+    "歌",
+    "過",
+    "河",
+    "輕",
+    "快",
+    "樂",
+    "街",
+    "興",
+    "魚",
+    "朋",
+    "友",
+    "招",
+    "手"
+   ],
+   "recognize": [
+    "愛",
+    "稻",
+    "苗"
+   ],
+   "words": [
+    "唱歌",
+    "輕輕",
+    "快樂",
+    "大街",
+    "高興",
+    "稻苗",
+    "小朋友",
+    "招手"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l03",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 3,
+   "lesson": "第三課：美好的一天",
+   "textNameId": "0101011140203",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140203",
+   "write": [
+    "涼",
+    "地",
+    "真",
+    "朵",
+    "拍",
+    "照",
+    "粉",
+    "紅",
+    "色",
+    "衣",
+    "服",
+    "妹",
+    "像",
+    "會",
+    "動",
+    "帶",
+    "給"
+   ],
+   "recognize": [
+    "鳥",
+    "滿",
+    "穿"
+   ],
+   "words": [
+    "草地",
+    "花朵",
+    "拍照",
+    "衣服",
+    "妹妹",
+    "好像"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l04",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 4,
+   "lesson": "第四課：送什麼呢",
+   "textNameId": "0101011140204",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140204",
+   "write": [
+    "送",
+    "什",
+    "呢",
+    "生",
+    "日",
+    "要",
+    "爸",
+    "姐",
+    "束",
+    "做",
+    "張",
+    "卡",
+    "片",
+    "畫",
+    "寫",
+    "話"
+   ],
+   "recognize": [
+    "麼"
+   ],
+   "words": [
+    "什麼",
+    "生日",
+    "爸爸",
+    "姐姐",
+    "卡片"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l05",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 5,
+   "lesson": "第五課：窗外的小麻雀",
+   "textNameId": "0101011140205",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140205",
+   "write": [
+    "窗",
+    "外",
+    "麻",
+    "雀",
+    "找",
+    "字",
+    "但",
+    "課",
+    "才",
+    "可",
+    "以",
+    "急",
+    "跳",
+    "先",
+    "再"
+   ],
+   "recognize": [
+    "遊",
+    "戲"
+   ],
+   "words": [
+    "窗外",
+    "麻雀",
+    "遊戲",
+    "但是",
+    "下課",
+    "可以",
+    "心急"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l06",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 6,
+   "lesson": "第六課：毛毛蟲過河",
+   "textNameId": "0101011140206",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140206",
+   "write": [
+    "毛",
+    "陽",
+    "光",
+    "兒",
+    "站",
+    "中",
+    "游",
+    "青",
+    "幫",
+    "忙",
+    "面",
+    "葉",
+    "船",
+    "拉",
+    "推"
+   ],
+   "recognize": [
+    "蟲",
+    "邊",
+    "蛙"
+   ],
+   "words": [
+    "毛毛蟲",
+    "陽光",
+    "風兒",
+    "河邊",
+    "青蛙",
+    "幫忙",
+    "河面",
+    "葉子"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 7,
+   "lesson": "第七課：借筆",
+   "textNameId": "0101011140207",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140207",
+   "write": [
+    "借",
+    "筆",
+    "跟",
+    "她",
+    "把",
+    "拿",
+    "很",
+    "都",
+    "每",
+    "家",
+    "今",
+    "自",
+    "己",
+    "背",
+    "書",
+    "包"
+   ],
+   "recognize": [
+    "剛",
+    "整"
+   ],
+   "words": [
+    "剛才",
+    "一整天",
+    "每天",
+    "回家",
+    "今天",
+    "自己",
+    "書包"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 8,
+   "lesson": "第八課：兩張卡片",
+   "textNameId": "0101011140208",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140208",
+   "write": [
+    "兩",
+    "教",
+    "室",
+    "見",
+    "桌",
+    "等",
+    "意",
+    "思",
+    "忍",
+    "住",
+    "忽",
+    "然",
+    "啊",
+    "忘",
+    "用",
+    "吧"
+   ],
+   "recognize": [
+    "對",
+    "樣"
+   ],
+   "words": [
+    "教室",
+    "看見",
+    "對不起",
+    "不好意思",
+    "忍不住",
+    "忽然",
+    "一樣"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 9,
+   "lesson": "第九課：友情的枴杖",
+   "textNameId": "0101011140209",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140209",
+   "write": [
+    "情",
+    "杖",
+    "時",
+    "受",
+    "傷",
+    "疼",
+    "直",
+    "步",
+    "健",
+    "康",
+    "覺",
+    "得",
+    "溫",
+    "雙"
+   ],
+   "recognize": [
+    "枴",
+    "蹲",
+    "矮"
+   ],
+   "words": [
+    "友情",
+    "枴杖",
+    "受傷",
+    "一直",
+    "健康",
+    "覺得",
+    "溫暖",
+    "一雙"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 10,
+   "lesson": "第十課：一棵小樹",
+   "textNameId": "0101011140210",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140210",
+   "write": [
+    "棵",
+    "樹",
+    "打",
+    "雷",
+    "土",
+    "抖",
+    "害",
+    "怕",
+    "長",
+    "咬",
+    "羊",
+    "吃",
+    "勇",
+    "敢",
+    "這"
+   ],
+   "recognize": [
+    "發",
+    "柔",
+    "聽"
+   ],
+   "words": [
+    "打雷",
+    "發抖",
+    "害怕",
+    "長大",
+    "溫柔",
+    "勇敢",
+    "聽見",
+    "這裡"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 11,
+   "lesson": "第十一課：鉛筆和橡皮擦",
+   "textNameId": "0101011140211",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140211",
+   "write": [
+    "鉛",
+    "皮",
+    "常",
+    "錯",
+    "久",
+    "哭",
+    "加",
+    "油",
+    "試",
+    "後",
+    "正",
+    "漂",
+    "亮",
+    "進",
+    "需",
+    "學"
+   ],
+   "recognize": [
+    "橡",
+    "擦",
+    "確"
+   ],
+   "words": [
+    "鉛筆",
+    "橡皮擦",
+    "常常",
+    "錯字",
+    "不久",
+    "加油",
+    "後來",
+    "正確",
+    "漂亮",
+    "進步",
+    "需要"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 12,
+   "lesson": "第十二課：上臺說故事",
+   "textNameId": "0101011140212",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140212",
+   "write": [
+    "故",
+    "事",
+    "期",
+    "全",
+    "班",
+    "記",
+    "麼",
+    "能",
+    "決",
+    "定",
+    "狼",
+    "間",
+    "完",
+    "段",
+    "物",
+    "同"
+   ],
+   "recognize": [
+    "臺",
+    "演"
+   ],
+   "words": [
+    "上臺",
+    "故事",
+    "星期",
+    "忘記",
+    "什麼",
+    "決定",
+    "時間",
+    "一段",
+    "動物",
+    "同學"
+   ]
+  }
+ ]
+}
