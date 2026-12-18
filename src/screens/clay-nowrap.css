@@ -2,12 +2,13 @@
    標題、按鈕、標籤、導覽、卡片文字一律單行（nowrap）；
    空間不足以縮字級（不低於規格下限 --fs-xs）、調容器寬度/間距解決，
    不得溢出、裁切、省略，也不得蓋住其他元件。
-   長文例外（設計多行，不在此列）：段落 p、故事內文、about/parent/support 說明、
+   長文例外（設計多行，不在此列）：段落 p、故事內文、about 連結註記、
    設定說明、陪伴台詞氣泡、課程生字清單、注音 ruby、默寫句子。
    檢查：scripts/audit-overflow.cjs 逐元件量行數/裁切/可點被蓋，0 筆才過。 */
 
-/* 全站 UI 文字單行（h2–h4 長說明標題屬長文例外，不強制，見檔頭清單） */
-#root :is(button, a, h1, label, .map-title, .app-title,
+/* 全站 UI 文字單行（含 h2/h3 標題：家長頁課名、關於頁標題、福利社面板標題
+   都是 UI 標題不是長文說明，捲動下方也不得換行；#177 muse-9 退回） */
+#root :is(button, a, h1, h2, h3, label, .map-title, .app-title,
   .lesson-title, .grade-title, .station-label, .station-char, .chip-btn, .big-btn) {
   white-space: nowrap;
 }
@@ -93,5 +94,57 @@
   }
   #root main.clay-r2-quiz .quiz-sentence[data-long-prompt="true"] .slots > .ruby {
     font-size: var(--fs-sm) !important;
+  }
+}
+
+/* 家長頁課名標題：展開鈕＋課名同一列單行，統計 meta 自成一列（flex 換列不是文字換行），
+   meta 內每個統計項單行。手機課名字級降至 fs-sm、展開鈕寬度 auto，
+   最長課名「第 10 課〈和你在一起〉」360 寬放得下不裁切。 */
+#root .parent-lesson-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-8);
+  row-gap: var(--space-4);
+  white-space: nowrap;
+}
+#root .parent-lesson-title .parent-lesson-meta {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-12);
+  row-gap: var(--space-4);
+  white-space: normal;
+}
+#root .parent-lesson-title .parent-quiz-stars {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  #root .clay-parent h2.parent-lesson-title {
+    font-size: var(--fs-sm) !important;
+  }
+  #root .clay-parent .parent-lesson-toggle {
+    width: auto !important;
+    min-width: 0;
+  }
+}
+
+/* 關於頁「資料來源連結（家長長按 2 秒開啟）」：手機字級降至 fs-xs 單行放下 */
+@media (max-width: 640px) {
+  #root .clay-about .about-hold-heading {
+    font-size: var(--fs-xs) !important;
+    white-space: nowrap;
+  }
+}
+
+/* 福利社自助確認面板標題「加入兩隻小豬福利社了嗎？謝謝您的支持！」：
+   面板寬有限，字級降至 fs-sm（手機 fs-xs）單行，不換行不裁切 */
+#root .clay-support-dialog h2 {
+  font-size: var(--fs-sm) !important;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  #root .clay-support-dialog h2 {
+    font-size: var(--fs-xs) !important;
   }
 }

@@ -8,8 +8,9 @@
 //      同時量 nowrap 文字被裁切/省略（scrollWidth > clientWidth 且 overflow 隱藏或 ellipsis），
 //      以及可點元件被其他元件蓋住（3×3 點 elementFromPoint，整顆要可點）。
 //      長文例外（設計上多行，逐處列明，其餘一律單行）：
-//        p 段落、.story-text 故事內文、.about-* 關於說明、.parent-* 家長頁說明文字、
-//        .setting-desc 設定說明、.support-* 家長面板說明、.companion-bubble-text 陪伴台詞氣泡（句子台詞）、.lesson-chars 課程生字清單（逐字排列字表）、
+//        p 段落、.story-text 故事內文、.about-link-note 關於頁連結註記、
+//        .setting-desc 設定說明、.companion-bubble-text 陪伴台詞氣泡（句子台詞）、.lesson-chars 課程生字清單（逐字排列字表）、
+//        （about-/parent-/support- 前綴不整包豁免：課名與面板/關於標題是 UI 標題，捲動全頁都要量）
 //        ruby/rt 注音（直排在字右邊）、.ruby-line 句子注音列（逐字 ruby 排列）、
 //        textarea/input 輸入內容、.dictation-* 默寫句子（句子本身可多行排列字卡外文字）。
 //   有問題的畫面會存截圖；結束碼 1＝有問題。--quick 只跑前兩課（部署前的快檢）。
@@ -91,7 +92,10 @@ function auditInPage() {
   for (const ph of document.querySelectorAll('.art-placeholder')) if (!skip(ph)) out.push({ kind: '圖沒載到', what: sig(ph), over: 0 });
 
   // ───── 看板 #177：UI 文字不自動換行＋裁切＋可點被蓋 ─────
-  const LONG_FORM = 'p, .story-text, [class*="about-"], [class*="parent-"], .setting-desc, [class*="support-"], .companion-bubble-text, .lesson-chars, ruby, rt, .ruby-line, textarea, input, [class*="dictation-"]';
+  // 長文例外只豁免說明文字本身（段落/故事/連結註記/設定說明/台詞/生字清單/注音/默寫），
+  // 不整包豁免 about-/parent-/support- 前綴：家長頁課名、關於頁標題、福利社面板標題
+  // 都是 UI 標題，捲動下方也要量到、不得換行（#177 muse-9 退回根因）。
+  const LONG_FORM = 'p, .story-text, .about-link-note, .setting-desc, .companion-bubble-text, .lesson-chars, ruby, rt, .ruby-line, textarea, input, [class*="dictation-"]';
   const lineTopsOf = (el) => {
     const tops = [];
     for (const n of el.childNodes) {
