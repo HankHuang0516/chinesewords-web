@@ -172,9 +172,7 @@ export function GestureGuide({
       ? Math.max(84, geo.toTop - 196)
       : kind === 'trace'
         ? Math.max(96, geo.toTop - 50)
-        : geo.toBottom + 36 < window.innerHeight - 60
-          ? geo.toBottom + 36
-          : Math.max(84, geo.toTop - 64);
+        : Math.max(84, geo.toTop - 64);
   const captionX =
     kind === 'tap'
       ? Math.max(110, Math.min(window.innerWidth - 110, geo.to.x))
