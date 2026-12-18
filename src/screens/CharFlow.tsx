@@ -13,6 +13,7 @@ import { celebrate, centerOf } from '../fx/celebrate';
 import { ClayWrite } from './ClayWrite';
 import './writing-space.css';
 import './picture-quiz.css';
+import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -158,20 +159,27 @@ function CharStroke({
           )}
           {phase === 'quiz' && hint && surfaceSize > 0 && (
             <div key={hint.revision} className="stroke-mistake-hint" data-testid="stroke-mistake-hint"
-              data-revision={hint.revision} aria-hidden="true"
-              onAnimationEnd={() => setHint(current => current?.revision === hint.revision ? null : current)}>
+              data-revision={hint.revision} data-stroke={hint.stroke} data-guide="red-median" aria-hidden="true"
+              style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[hint.stroke]) + GUIDE_HOLD_MS}ms` }}
+              onAnimationEnd={(e) => {
+                if (e.animationName !== 'stroke-guide-hold') return;
+                setHint(current => current?.revision === hint.revision ? null : current);
+              }}>
               {clayMode ? (
                 <svg viewBox="0 0 1024 1024" focusable="false">
-                  <polyline className="stroke-hint-groove"
-                    points={data.hanziWriter.medians[hint.stroke].map(([x, y]) => `${x},${900 - y}`).join(' ')} />
+                  <path className="stroke-guide-path" pathLength={1}
+                    d={medianGuidePath(data.hanziWriter.medians[hint.stroke])}
+                    style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[hint.stroke])}ms` }}
+                    transform="translate(0 900) scale(1 -1)" />
                 </svg>
               ) : (
                 <svg viewBox={`0 0 ${surfaceSize} ${surfaceSize}`} focusable="false">
-                  <path className="stroke-hint-trace" d={data.hanziWriter.strokes[hint.stroke]}
+                  <path className="stroke-guide-path" pathLength={1}
+                    d={medianGuidePath(data.hanziWriter.medians[hint.stroke])}
+                    style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[hint.stroke])}ms` }}
                     transform={HanziWriter.getScalingTransform(surfaceSize, surfaceSize, WRITER_PADDING).transform} />
                 </svg>
               )}
-              <div className="stroke-hint-frame" />
             </div>
           )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
