@@ -22,7 +22,7 @@ const lessons = ready.map(
 const allChars = lessons.flatMap((l) => l.chars);
 
 describe('board183 紅色筆順引導全數覆蓋', () => {
-  it('所有 ready 課、所有字、每一筆都有引導資料（272 字 / 2494 筆）', () => {
+  it('所有 ready 課、所有字、每一筆都有引導資料（37 字 / 79 筆）', () => {
     const coverage = assertGuideCoverage(allChars);
     expect(coverage.missing).toEqual([]);
     expect(coverage.chars).toBe(37);
@@ -81,7 +81,7 @@ describe('board183 紅色筆順引導全數覆蓋', () => {
     const css = readFileSync('src/screens/writing-space.css', 'utf8');
     // 每次 onMistake 都以新 revision 重播引導（連續寫錯每次都播）
     expect(flow).toContain('setHint({ stroke, revision: ++hintRevision.current })');
-    expect(flow).toContain('medianGuidePath(data.hanziWriter.medians[mistake.stroke])');
+    expect(flow.split('medianGuidePath(data.hanziWriter.medians[hint.stroke])').length - 1).toBe(2);
     expect(flow).toContain('data-guide="red-median"');
     expect(flow).not.toContain('stroke-hint-frame');
     expect(css).toContain('.stroke-guide-path');
