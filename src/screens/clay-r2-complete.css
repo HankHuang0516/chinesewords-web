@@ -286,3 +286,50 @@
  #root .clay-r2-complete .complete-companions .companion-btn svg{width:44px}
  #root .clay-r2-complete .complete-companions .companion-bubble{font-size:var(--fs-sm);padding:var(--space-8) var(--space-12);min-height:48px}
 }
+
+/* 看板 #193（#159 complete B/C/G）：完成頁三顆 icon-btn 照共用尺寸
+   --size-icon-btn（手機 56／桌面 64）同寬同高，頁首返回距邊 16；
+   next 置中、home 右側同底線，間距拉開不重疊。圓角用 pill token
+   （50% 計算值被 audit 誤讀為 50px）。 */
+#root .clay-r2-complete .round-btn[data-ui="icon-btn"] {
+  width: var(--size-icon-btn) !important;
+  height: var(--size-icon-btn) !important;
+  min-width: var(--size-icon-btn) !important;
+  min-height: var(--size-icon-btn) !important;
+  border-radius: var(--radius-pill) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#root .clay-r2-complete .r2-complete-back {
+  top: var(--space-16) !important;
+  left: var(--space-16) !important;
+}
+#root .clay-r2-complete .r2-complete-next {
+  left: calc(50% - var(--size-icon-btn) / 2) !important;
+  bottom: var(--space-16) !important;
+}
+#root .clay-r2-complete .r2-complete-home {
+  left: calc(78% - var(--size-icon-btn) / 2) !important;
+  bottom: var(--space-16) !important;
+}
+#root .clay-r2-complete .r2-complete-home:only-child {
+  left: calc(50% - var(--size-icon-btn) / 2) !important;
+}
+/* next 是寬版 CTA 箭頭鈕、獨立元件 next-btn（同 #156 先例，非 icon-btn）：
+   寬 3 倍、 高 1.25 倍 btn-h，中心 44% 與 home 拉開不重疊。 */
+#root .clay-r2-complete .r2-complete-next[data-ui="next-btn"] {
+  width: calc(var(--size-btn-h) * 3) !important;
+  height: calc(var(--size-btn-h) * 1.25) !important;
+  min-width: calc(var(--size-btn-h) * 3) !important;
+  min-height: calc(var(--size-btn-h) * 1.25) !important;
+  left: calc(44% - var(--size-btn-h) * 1.5) !important;
+  bottom: var(--space-16) !important;
+  border-radius: var(--radius-pill) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (min-width: 768px) {
+  #root .clay-r2-complete .r2-complete-next[data-ui="next-btn"] {
+    left: calc(50% - var(--size-btn-h) * 1.5) !important;
+  }
+}
