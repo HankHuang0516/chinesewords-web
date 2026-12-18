@@ -7,6 +7,30 @@ import './clay-write.css';
 
 type Pt = [number, number];
 
+// 看板 #184（Hank #133）：小芽臉與方向箭頭改 AI 生黏土素材
+// （public/fx-ai/*.webp.b64），程式只做位移/旋轉，不再用 SVG 幾何拼。
+const fxCache = new Map<string, Promise<string>>();
+function fxSpriteUrl(name: string): Promise<string> {
+  let hit = fxCache.get(name);
+  if (!hit) {
+    hit = fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then((b64) => `data:image/webp;base64,${b64.trim()}`);
+    fxCache.set(name, hit);
+  }
+  return hit;
+}
+function useFxSprite(name: string): string | null {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fxSpriteUrl(name).then((u) => { if (alive) setUrl(u); }).catch(() => { /* 缺圖就不顯示，不退回幾何 */ });
+    return () => { alive = false; };
+  }, [name]);
+  return url;
+}
+
+
 /** hanziWriter medians 是 1024 方格、y 向上（900-y）；轉回 y 向下。 */
 function strokePoints(data: CharData): Pt[][] {
   return data.hanziWriter.medians.map((m) => m.map(([x, y]) => [x, 900 - y] as Pt));
@@ -87,6 +111,8 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   const [fails, setFails] = useState(0);
   const [state, setState] = useState<'ready' | 'off' | 'reverse' | 'demo' | 'stroke-done' | 'done'>('ready');
   const [bounce, setBounce] = useState(0);
+  const arrowUrl = useFxSprite('arrow');
+  const xiaoyaUrl = useFxSprite('xiaoya-face');
   const dragRef = useRef(false);
   const failedThisDrag = useRef(false);
   const totalFails = useRef(0);
@@ -248,15 +274,12 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
         )}
         {(state === 'reverse' || (state === 'ready' && progress[cur] === 0)) && (
           <g transform={`translate(${head[0]} ${head[1]}) rotate(${ang})`} className="clay-arrow" aria-hidden>
-            <path d="M 84 0 L 34 -30 L 34 30 Z" fill="#2e9e5b" stroke="#fff" strokeWidth="7" strokeLinejoin="round" />
+            {arrowUrl && <image href={arrowUrl} x={30} y={-42} width={108} height={84} />}
           </g>
         )}
         {state === 'demo' && (
           <g transform={`translate(${head[0] + 70} ${head[1] - 90})`} aria-hidden>
-            <circle r="46" fill="#7ed957" stroke="#fff" strokeWidth="8" />
-            <circle cx="-14" cy="-8" r="6" fill="#234" /><circle cx="14" cy="-8" r="6" fill="#234" />
-            <path d="M -16 12 Q 0 26 16 12" fill="none" stroke="#234" strokeWidth="6" strokeLinecap="round" />
-            <path d="M 0 -46 Q 6 -78 34 -84 Q 30 -56 4 -48" fill="#3aa655" />
+            {xiaoyaUrl && <image href={xiaoyaUrl} x={-58} y={-72} width={116} height={138} />}
           </g>
         )}
       </svg>

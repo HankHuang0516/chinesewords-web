@@ -1,4 +1,4 @@
-// 國小認字寫字：畫面超出／被裁切稽核（Hank 12/15：「注意這個圖超出畫面的現象 要增加驗證避免」）
+// 國小認字寫字／幼稚園ㄅㄆㄇ：畫面超出／被裁切稽核（看板 #168：bpmf 課程 id 一併納入部署快檢）（Hank 12/15：「注意這個圖超出畫面的現象 要增加驗證避免」）
 // 用法：node scripts/audit-overflow.cjs <網址，結尾要有 /> <輸出資料夾> [--quick]
 //   每個畫面、每一題小測驗（作答中／答對後／做完）在 360、390、412 寬的手機和 1024×768 平板各看一次：
 //   1. 任何看得到的圖、字、按鈕超出螢幕左右邊   2. 被外層容器裁掉（overflow hidden 也算）
@@ -79,12 +79,19 @@ function auditInPage() {
   const findings = []; let screens = 0; const consoleErrs = new Set();
   const get = async (p) => (await (await fetch(BASE + p)).json());
   const index = await get('content/index.json');
-  const lessonIds = []; JSON.stringify(index, (k, v) => { if (k === 'id' && typeof v === 'string' && /^k\d/.test(v)) lessonIds.push(v); return v; });
+  const lessonIds = []; JSON.stringify(index, (k, v) => { if (k === 'id' && typeof v === 'string' && /^(k\d|bpmf-)/.test(v)) lessonIds.push(v); return v; });
   const lessons = {}; for (const id of [...new Set(lessonIds)]) { try { lessons[id] = await get(`content/${id}.json`); } catch { } }
   const ids = Object.keys(lessons).slice(0, QUICK ? 2 : 999);
   async function auditViewport([vn, w, h]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: vn !== 'ipad' });
     const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      const payload = sessionStorage.getItem('overflow-audit-progress');
+      if (payload === null) return;
+      sessionStorage.removeItem('overflow-audit-progress');
+      if (payload === 'clear') { localStorage.removeItem('chinesewords-progress'); localStorage.removeItem('bpmf-progress'); }
+      else { localStorage.setItem('chinesewords-progress', payload); localStorage.setItem('bpmf-progress', payload); }
+    });
     page.on('console', (m) => { if (m.type() === 'error') consoleErrs.add(vn + ' ' + m.text().slice(0, 120)); });
     page.on('pageerror', (e) => consoleErrs.add(vn + ' PE ' + String(e).slice(0, 120)));
     const check = async (label) => {
@@ -106,13 +113,29 @@ function auditInPage() {
       await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2); await page.mouse.down();
       await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(200); return true;
     };
+    // 看板 #168：ㄅㄆㄇ 小測驗學完符號才開啟，種已學進度解鎖（同國小版 seedLearned）。
+    const seedLearned = async lesson => {
+      await page.evaluate(({id, chars}) => {
+        const state = JSON.parse(localStorage.getItem('chinesewords-progress') ?? '{"version":1}');
+        const done = Object.fromEntries(chars.map(({char}) => [char, {
+          learnedAt: '2026-12-14', lastPracticedAt: '2026-12-14', writeCount: 1, mistakes: 0,
+        }]));
+        sessionStorage.setItem('overflow-audit-progress', JSON.stringify({...state, chars: {...state.chars, [id]: done}}));
+      }, lesson);
+      await page.reload();
+    };
     for (const hsh of ['/', '/settings', '/about', '/parent']) { await goto(hsh); await check('頁面 ' + hsh); }
 
     // Load isolated, synthetic 40-star progress and visit the support panel.
     await page.evaluate(() => localStorage.setItem('chinesewords-progress', JSON.stringify({
       version: 1, quizStars: { 'k1-01': Array(14).fill(3) },
     })));
-    await goto('/'); await page.reload(); await page.locator('[data-support-locked="true"]').first().click();
+    await goto('/'); await page.reload();
+    // 看板 #168：ㄅㄆㄇ 首頁無國小版 data-support-locked 入口時跳過家長面板段，
+    // 其餘畫面檢查照跑（不放寬擋點判定）。
+    const supportLocked = page.locator('[data-support-locked="true"]').first();
+    if (await supportLocked.count()) {
+    await supportLocked.click();
     const supportPanel = page.getByTestId('support-panel');
     await supportPanel.waitFor(); await check('四十星家長面板');
     // The real link is never opened: remain in the preview while checking step 2.
@@ -125,6 +148,7 @@ function auditInPage() {
     await supportPanel.getByRole('button', { name: '我已加入，解鎖' }).waitFor();
     await check('家長自助確認面板');
     await supportPanel.getByRole('button', { name: '還沒，先返回' }).click();
+    }
     await page.evaluate(() => localStorage.removeItem('chinesewords-progress'));
     await page.reload();
 
@@ -133,6 +157,7 @@ function auditInPage() {
     const firstItem = exhaustedLesson?.quizzes?.[0]?.items?.[0];
     const wrongChar = firstItem?.options.find(option => option !== firstItem.answer);
     if (!wrongChar) throw new Error('缺少可驗證零顆心的測驗');
+    await seedLearned(exhaustedLesson);
     await goto(`/lesson/${exhaustedLesson.id}/quiz/0`);
     await page.locator('[data-hearts="5"]').waitFor({ timeout: 8000 });
     await page.getByTestId('slot').first().waitFor({ timeout: 8000 });
@@ -162,6 +187,7 @@ function auditInPage() {
         }
       }
       if (L.story || L.stories) { await goto(`/lesson/${id}/story`); await check(`${id} 故事書`); }
+      await seedLearned(L);
       for (let qi = 0; qi < L.quizzes.length; qi++) {
         await goto(`/lesson/${id}/quiz/${qi}`);
         for (let ii = 0; ii < L.quizzes[qi].items.length; ii++) {
