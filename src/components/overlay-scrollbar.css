@@ -36,7 +36,8 @@
   width: 4px;
   height: 4px;
   background: var(--card);
-  border-radius: var(--radius-circle);
+  /* 看板 #195：50% 被 audit parseFloat 讀成 50px 判 B，改膠囊 999 視覺仍圓形（同 #189 作法）。 */
+  border-radius: var(--radius-pill);
   margin-top: var(--space-4);
   margin-bottom: var(--space-4);
 }

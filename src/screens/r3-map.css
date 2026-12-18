@@ -138,3 +138,14 @@
 
 /* 看板 #170 快檢：往下還有故事書 cue 與地圖路徑之間留間距，第一排 station 不被擋 */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-bottom:40px !important}}
+
+/* 看板 #195：map B26 G8。
+   G1 dense 首排 station 中心貼近 map-path 上緣（68px 站體往上溢出），
+   768/1024/1280 蓋住上方 map-scroll-cue 5px；桌面給 map-path 上間距。
+   G2 1280 非 dense 站體 110px 相鄰互疊 5px，寬螢幕縮到 100px 留間距。 */
+@media (min-width: 641px) {
+  #root .clay-lesson-map-dense .map-path { margin-top: var(--space-16); }
+}
+@media (min-width: 1200px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-wrap { width: 100px; height: 100px; }
+}
