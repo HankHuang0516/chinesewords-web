@@ -22,7 +22,10 @@ const ld = get(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
 if (!ld) fail.push('缺 JSON-LD');
 else { try { const j = JSON.parse(ld); if (j.url !== canonical) fail.push('JSON-LD url 與 canonical 不一致'); }
        catch { fail.push('JSON-LD 不是合法 JSON'); } }
-if (!/property="og:image"/.test(html)) warn.push('缺 og:image（需穩定網址，見 docs/seo-assessment.md）');
+const ogImage = get(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
+if (!ogImage) fail.push('缺 og:image');
+else if (!ogImage.startsWith('https://') || /\/b\/[0-9a-f]+\//.test(ogImage)) fail.push(`og:image 必須是穩定 https 網址（不得含 /b/<hash>/）：${ogImage}`);
+if (!/name="twitter:image"/.test(html)) fail.push('缺 twitter:image');
 if (!/<noscript>[\s\S]*?<h1>/.test(html)) warn.push('缺 noscript 內容（SPA 無 JS 時搜尋引擎只看到空 root）');
 const smPath = join(root, 'public/sitemap.xml');
 if (!existsSync(smPath)) fail.push('缺 public/sitemap.xml');
