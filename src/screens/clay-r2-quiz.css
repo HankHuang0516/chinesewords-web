@@ -288,7 +288,9 @@
   width: var(--size-icon-btn); height: var(--size-icon-btn);
   min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); margin: 0;
 }
-#root .clay-r2-quiz .next-btn[data-ui="next-btn"] {
+/* 看板 #177：固定尺寸只套作答區下一步；做完頁回地圖/再玩一次是圖＋字直排鈕，
+   套固定寬會把字擠成直排換行。 */
+#root .clay-r2-quiz .quiz-actions .next-btn[data-ui="next-btn"] {
   --r1-next-size: calc(var(--size-btn-h) * 1.25);
   width: calc(var(--size-btn-h) * 1.25); height: calc(var(--size-btn-h) * 1.25);
   min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);

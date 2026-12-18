@@ -1,0 +1,97 @@
+/* 看板 #177（Hank #131）：UI 文字不自動換行。
+   標題、按鈕、標籤、導覽、卡片文字一律單行（nowrap）；
+   空間不足以縮字級（不低於規格下限 --fs-xs）、調容器寬度/間距解決，
+   不得溢出、裁切、省略，也不得蓋住其他元件。
+   長文例外（設計多行，不在此列）：段落 p、故事內文、about/parent/support 說明、
+   設定說明、陪伴台詞氣泡、課程生字清單、注音 ruby、默寫句子。
+   檢查：scripts/audit-overflow.cjs 逐元件量行數/裁切/可點被蓋，0 筆才過。 */
+
+/* 全站 UI 文字單行（h2–h4 長說明標題屬長文例外，不強制，見檔頭清單） */
+#root :is(button, a, h1, label, .map-title, .app-title,
+  .lesson-title, .grade-title, .station-label, .station-char, .chip-btn, .big-btn) {
+  white-space: nowrap;
+}
+#root :is(button, a) span {
+  white-space: nowrap;
+}
+/* 對話框內文不繼承按鈕的 nowrap（面板可能掛在課程卡按鈕內） */
+#root dialog {
+  white-space: normal;
+}
+/* 長文例外還原：生字清單逐字排列、陪伴台詞氣泡句子多行 */
+#root :is(button, a) span:is(.lesson-chars, .companion-bubble-text),
+#root :is(.lesson-chars, .companion-bubble-text) {
+  white-space: normal;
+}
+
+/* 筆順頁標題「「X」看筆順、寫一寫」：手機獨立一列全寬單行，
+   不再被返回鈕與右上控制鈕夾窄換行撐高頁首（Hank 例）。 */
+@media (max-width: 760px) {
+  #root main.flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(100% - var(--space-32));
+    margin-top: calc(var(--size-icon-btn) + var(--space-24));
+    margin-left: 0;
+    padding-inline: var(--space-8);
+    font-size: var(--fs-lg);
+    white-space: nowrap;
+  }
+}
+
+/* 地圖標題「第 N 課〈課名〉」：手機單行，字級降至規格下限內可容納最長課名 */
+@media (max-width: 640px) {
+  #root main.clay-lesson-map .map-title {
+    padding-inline: var(--space-8);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+  }
+}
+
+/* 零顆心標題：單行，字級降至可容納全句（不低於規格下限） */
+#root .quiz-screen [data-testid="quiz-exhausted"] h2 {
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+/* 測驗做完「回地圖／再玩一次」：圖＋字直排鈕，字單行不被擠成直排；
+   #156 next-btn 固定尺寸只套作答區下一步（見 clay-r2-quiz.css），結果鈕寬度 auto。 */
+#root main.clay-r2-quiz .quiz-result-controls .next-btn {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: var(--size-btn-h);
+  flex: none;
+}
+#root main.clay-r2-quiz .quiz-result-controls .next-btn span {
+  white-space: nowrap;
+}
+
+/* 測驗句子注音列：單行不換行，長句縮注音字級，
+   避免換行把點我聽／下一步推到首屏外被遮。 */
+#root main.clay-r2-quiz .quiz-sentence .slots {
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+#root main.clay-r2-quiz .quiz-sentence .slots > .ruby {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (min-width: 481px) {
+  /* 平板長句：縮注音字級單行放下，不讓 flex 擠壓重疊標點 */
+  #root main.clay-r2-quiz .quiz-sentence[data-long-prompt="true"] .slots > .ruby {
+    font-size: var(--fs-char-48) !important;
+  }
+}
+@media (max-width: 480px) {
+  #root main.clay-r2-quiz .quiz-sentence .slots {
+    gap: var(--space-4);
+    padding-inline: var(--space-4);
+  }
+  #root main.clay-r2-quiz .quiz-sentence .slots > .ruby {
+    font-size: var(--fs-lg) !important;
+  }
+  #root main.clay-r2-quiz .quiz-sentence[data-long-prompt="true"] .slots > .ruby {
+    font-size: var(--fs-sm) !important;
+  }
+}
