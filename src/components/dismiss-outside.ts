@@ -16,7 +16,11 @@ export function useDismissOutside(
     let suppressClickUntil = 0;
     const isOutside = (event: Event) => {
       const el = ref.current;
-      return Boolean(el && event.target instanceof Node && !el.contains(event.target));
+      if (!el || !(event.target instanceof Node) || el.contains(event.target)) return false;
+      // modal dialog 開啟中（例：語音提示在支援面板開啟後才出現）：
+      // dialog 內的操作（長按連結等）不是「點外」，不得攔截或吞掉。
+      if (event.target instanceof Element && event.target.closest('dialog')) return false;
+      return true;
     };
     const onPointerDown = (event: PointerEvent) => {
       if (!isOutside(event)) return;

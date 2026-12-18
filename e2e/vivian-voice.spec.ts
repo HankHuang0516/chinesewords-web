@@ -63,3 +63,28 @@ test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放',
   await page.getByTestId('btn-say').click();
   await expect(page.locator('html')).toHaveAttribute('data-attempts', '2');
 });
+
+test('秋字的 Vivian 實際音檔照慢速與小音量設定播放',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('chinesewords-voice-note-seen','1');
+    const original=HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play=function(this:HTMLMediaElement){
+      const playing=this;
+      playing.addEventListener('timeupdate',()=>{
+        if(playing.currentTime>0 && new URL(playing.currentSrc).pathname.endsWith('/voice/k1-03/k1-l03-char-01.mp3')){
+          document.body.dataset.actualClip=[playing.playbackRate,Number(playing.volume.toFixed(3))].join('|');
+        }
+      });
+      return original.call(this);
+    };
+  });
+  await page.goto('./#/settings');
+  await page.getByTestId('setting-speed-slow').click();
+  await page.getByTestId('setting-volume-quiet').click();
+  await page.reload();
+  await expect(page.getByTestId('setting-volume-quiet')).toHaveAttribute('aria-pressed','true');
+  await page.goto('./#/lesson/k1-03');
+  await page.getByTestId('station').first().click();
+  await page.getByTestId('btn-say').click();
+  await expect(page.locator('body')).toHaveAttribute('data-actual-clip','0.8125|0.35');
+});
