@@ -638,3 +638,20 @@
     min-height: 72px;
   }
 }
+
+/* 看板 #196 退回修：primary-btn/chip 跨畫面同寬同高（280×56/64、168×48 token）。 */
+#root .flow-sentence.clay-sentence.flow-screen .flow-footer .next-btn[data-ui="primary-btn"] {
+  width: var(--size-btn-w) !important;
+  min-width: var(--size-btn-w) !important;
+  max-width: var(--size-btn-w) !important;
+  height: var(--size-btn-h);
+  min-height: var(--size-btn-h) !important;
+  border-radius: var(--radius-pill);
+}
+#root .flow-sentence.clay-sentence.flow-screen .flow-prompt-audio .chip-btn {
+  width: var(--size-chip-w);
+  min-width: var(--size-chip-w);
+  max-width: var(--size-chip-w);
+  height: var(--size-chip-h);
+  min-height: var(--size-chip-h);
+}

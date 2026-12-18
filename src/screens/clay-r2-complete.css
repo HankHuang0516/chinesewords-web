@@ -348,3 +348,29 @@
     left: calc(50% - var(--size-btn-h) * 1.5) !important;
   }
 }
+
+/* 看板 #196 退回修：下一課 primary-btn 統一 280×56/64 置中；首頁鈕移下一課左上方不重疊。 */
+#root .clay-r2-complete .r2-complete-next[data-ui="primary-btn"] {
+  width: var(--size-btn-w) !important;
+  min-width: var(--size-btn-w) !important;
+  max-width: var(--size-btn-w) !important;
+  height: var(--size-btn-h) !important;
+  min-height: var(--size-btn-h) !important;
+  left: calc(50% - var(--size-btn-w) / 2) !important;
+  bottom: var(--space-16) !important;
+  border-radius: var(--radius-pill) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#root .clay-r2-complete .r2-complete-home {
+  left: var(--space-16) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: calc(var(--space-16) + var(--size-btn-h) + var(--space-32) + var(--space-24)) !important;
+}
+#root .clay-r2-complete .r2-complete-home:only-child {
+  left: calc(50% - var(--size-icon-btn) / 2) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: var(--space-16) !important;
+}

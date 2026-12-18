@@ -296,3 +296,6 @@
   min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);
   flex: none; margin: 0;
 }
+
+/* 看板 #196 退回修：chip 跨畫面同寬。 */
+#root .clay-r2-quiz .chip-btn { width: var(--size-chip-w); min-width: var(--size-chip-w); max-width: var(--size-chip-w); }
