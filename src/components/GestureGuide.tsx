@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import './gesture-guide.css';
+import { Art } from '../art/Art';
 
 /**
  * 首次手勢引導（看板 #179）：不阻塞步驟的動畫帶做第一步。
  * - overlay 全部 pointer-events: none，不擋按鈕、不鎖畫面；
  * - 孩子任一 pointerdown（開始操作）立即淡出，並記住看過，同關不再自動顯示；
  * - 手勢軌跡對齊實際元件位置（量測 from/to 中心，拖曳走弧線、描寫沿筆畫 median）；
+ * - 動畫主體一律 AI 生成素材（Hank #133）：手指 public/art/ui/finger-up.webp、
+ *   幽靈字卡 public/art/ui/stage-skins/word-tile.webp；CSS 只做位移/縮放，不拼幾何形狀。
  * - prefers-reduced-motion：只顯示靜態手指 + 文案，不跑軌跡動畫。
  */
 export type GuideKind = 'drag' | 'tap' | 'trace';
@@ -144,10 +147,6 @@ export function GestureGuide({
   const dy = geo.to.y - geo.from.y;
   // 拖曳弧線控制點：往上拱，軌跡自然不直線生硬
   const mid = { x: (geo.from.x + geo.to.x) / 2, y: Math.min(geo.from.y, geo.to.y) - 70 };
-  const trail =
-    kind === 'trace' && geo.trace.length > 1
-      ? 'M ' + geo.trace.map((p) => `${p.x} ${p.y}`).join(' L ')
-      : `M ${geo.from.x} ${geo.from.y} Q ${mid.x} ${mid.y} ${geo.to.x} ${geo.to.y}`;
   // 文案不蓋題目/下一步：目標靠底（故事下一頁）放目標上方；拖曳/描寫放畫面下方空區；點按放目標下方
   const captionY =
     geo.to.y > window.innerHeight - 190
@@ -172,11 +171,6 @@ export function GestureGuide({
       data-guide-kind={kind}
       aria-hidden
     >
-      {!reduced && kind !== 'tap' && (
-        <svg className="gesture-trail" width="100%" height="100%">
-          <path d={trail} />
-        </svg>
-      )}
       <div
         className={`gesture-hand gesture-hand-${kind}${reduced ? ' gesture-hand-static' : ''}`}
         style={
@@ -190,9 +184,13 @@ export function GestureGuide({
           } as React.CSSProperties
         }
       >
-        {kind === 'drag' && <span className="gesture-ghost-card">{ghostLabel ?? '？'}</span>}
-        {kind === 'tap' && <span className="gesture-tap-ring" />}
-        <span className="gesture-finger">👆</span>
+        {kind === 'drag' && (
+          <span className="gesture-ghost-card">
+            <Art id="ui/stage-skins/word-tile" decorative className="gesture-ghost-art" />
+            <span className="gesture-ghost-label">{ghostLabel ?? '？'}</span>
+          </span>
+        )}
+        <Art id="ui/finger-up" decorative className="gesture-finger" />
       </div>
       <p className="gesture-caption" style={{ left: captionX, top: captionY }}>
         {caption}
