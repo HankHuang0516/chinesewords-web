@@ -40,13 +40,13 @@ export function Home({
   onDismissLockedLink?: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
+  const voiceNoteRef = useRef<HTMLDivElement>(null); // 看板 #203 語音提示點外消失
   const totalStars = totalQuizStars(progress);
   const [parentGate, setParentGate] = useState(false);
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
   const [showVoiceNote, setShowVoiceNote] = useState(false);
-  const voiceNoteRef = useRef<HTMLDivElement>(null);
   // 看板 #210：版本選擇（康軒／南一可選、翰林鎖定）。選擇記在 localStorage，
   // 課卡、年級計數、小鎮招牌都只算選中版本，進度以 lessonId 分冊不串。
   const [versionId, setVersionId] = useState<string>(() => {

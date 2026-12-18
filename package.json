@@ -17,6 +17,7 @@
   "name": "chinesewords-web",
   "private": true,
   "scripts": {
+    "audit:overlap": "node scripts/run-overlap-audit.mjs",
     "build": "tsc -b && vite build",
     "dev": "vite",
     "e2e": "playwright test",
@@ -30,7 +31,6 @@
     "check:seo": "node scripts/check-seo.mjs",
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:deploy": "node scripts/run-overflow-audit.mjs --quick",
-    "audit:overlap": "node scripts/run-overlap-audit.mjs",
     "check:nani-source": "node scripts/check-nani-source.mjs"
   },
   "type": "module",
