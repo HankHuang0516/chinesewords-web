@@ -22,11 +22,11 @@ const lessons = ready.map(
 const allChars = lessons.flatMap((l) => l.chars);
 
 describe('board183 紅色筆順引導全數覆蓋', () => {
-  it('所有 ready 課、所有字、每一筆都有引導資料（272 字 / 2494 筆）', () => {
+  it('所有 ready 課、所有字、每一筆都有引導資料（584 字 / 5439 筆）', () => {
     const coverage = assertGuideCoverage(allChars);
     expect(coverage.missing).toEqual([]);
-    expect(coverage.chars).toBe(272);
-    expect(coverage.strokes).toBe(2494);
+    expect(coverage.chars).toBe(584);
+    expect(coverage.strokes).toBe(5439);
   });
 
   it('缺資料反例必須失敗：median 缺失／單點／零長度／筆數不一致', () => {

@@ -247,8 +247,5 @@
    播放鈕列貼底；641–767 維持 auto、≥768 維持 288。 */
 @media (max-width:640px){#root .home.screen .lesson-card{height:216px !important}}
 
-/* The router restores the Home scroll offset on return. Don't let the
-   browser pick a second anchor while the lesson cards remount. */
-#root .home {
-  overflow-anchor: none;
-}
+/* 看板 #210：選中版本要看得出來（康軒/南一可切換） */
+#root .home .version-chip[aria-pressed="true"] { background-color:var(--grass) !important; box-shadow:var(--shadow-1), inset 0 0 0 3px var(--ink) !important; }
