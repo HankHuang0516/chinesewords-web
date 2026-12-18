@@ -45,7 +45,7 @@
   position: fixed; transform: translate(-50%, 0); margin: 0;
   background: rgba(255, 255, 255, .96); color: var(--ink, #22223b);
   border: 3px solid var(--accent); border-radius: 999px;
-  padding: 8px 20px; font-size: 22px; font-weight: 800; white-space: nowrap;
+  padding: 8px 20px; font-size: var(--fs-md); font-weight: 800; white-space: nowrap;
   box-shadow: 0 8px 18px rgba(34, 34, 59, .18);
   animation: gesture-caption-in .45s ease both;
 }
