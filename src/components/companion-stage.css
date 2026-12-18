@@ -13,3 +13,9 @@
 @media (max-width:480px){.companion-stage{gap:4px;padding:6px}.companion-btn{min-width:56px}.companion-bubble{padding:10px 12px}}
 .map-companions{position:absolute;top:148px;left:6px;z-index:6}.map-companions .companion-stage{flex-wrap:nowrap;padding:4px 8px}.map-companions .companion-btn svg{width:52px}.map-companions .companion-bubble{font-size:15px;padding:8px 10px;max-width:46vw}
 .complete-companions{position:relative;z-index:6;display:flex;justify-content:center;margin-top:8px}
+
+/* 看板 #203：休息提醒關閉鈕曾絕對定位壓在夥伴對話泡泡上；
+   改直排在夥伴列上方。點外/非按鈕區消失見 RestReminder backdrop。 */
+.rest-reminder{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.rest-close{position:static}
+.rest-backdrop{position:fixed;inset:0;z-index:59;background:transparent;border:0;padding:0;cursor:default}

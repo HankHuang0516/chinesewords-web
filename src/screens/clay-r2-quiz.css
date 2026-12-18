@@ -210,7 +210,9 @@
   #root .clay-r2-quiz:not(.clay-r2-quiz-finished) .quiz-progress {
     position: absolute;
     z-index: 1;
-    top: -74px;
+    /* Board #203 CI sim (no CJK font): -74px put progress dots 4px above
+       the viewport on iPad; -66px keeps them on screen in both fonts. */
+    top: -66px;
     left: 50%;
     transform: translateX(-50%);
   }

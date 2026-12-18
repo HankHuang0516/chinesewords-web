@@ -170,7 +170,7 @@ export function Quiz({
       </header>
 
       {phase === 'exhausted' ? (
-        <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted">
+        <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted" onDismissOutside={onBack}>
           <div className="quiz-comfort-mascot"><MascotReaction reaction="comfort" /></div>
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">

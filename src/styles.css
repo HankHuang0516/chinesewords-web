@@ -1941,3 +1941,34 @@ html, body, #root, button, .screen {
 
 /* These are earned quiz stars, not the character-completion tally. */
 .home .lesson-star-count { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font-size:clamp(16px,2.5vw,18px); }
+
+/* 看板 #203：互擋修復（全畫面盤點）。
+   toast 是 transient 提示：不攔點擊，底下確認鈕隨時可按；
+   缺圖佔位不得比容器寬（min-width:1.9em 在大字級星星/心會溢出畫面，
+   有圖時 img 本來就受容器寬限制，此限寬對有圖也成立）；
+   關閉的 details 內容不佔幾何（語音提示按鈕曾與隱藏段落重疊）；
+   StarBurst 是 pointer-events:none 的 transient，裁掉飛出邊界的星星。 */
+.toast { pointer-events: none; max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center; }
+.art-placeholder { box-sizing: border-box; max-width: 100%; min-width: min(1.9em, 100%); }
+.art-placeholder-decoration { min-width: 0; }
+#root .clay-quiz-track { display: flex; max-width: 100%; }
+#root .clay-quiz-track .art-slot { width: 18px; height: 18px; min-width: 0; flex: none; }
+details:not([open]) > *:not(summary) { display: none !important; }
+.star-burst { overflow: hidden; }
+#root .hearts .heart .art-slot { min-width: 0; max-width: 100%; }
+#root .quiz-stars { max-width: 100%; box-sizing: border-box; }
+#root .quiz-stars .art-slot { width: min(1em, 30%); height: auto; aspect-ratio: 1; min-width: 0; max-width: 30%; flex: 0 1 auto; }
+#root .quiz-result-platform, #root .quiz-podium-base { max-width: min(94vw, 600px); box-sizing: border-box; }
+#root .clay-lesson-map .station-quiz-stars {
+  position: absolute; top: -18px; right: 3px; display: flex; gap: 1px;
+  max-width: calc(100% + 8px); pointer-events: none;
+}
+#root .clay-lesson-map .station-quiz-stars .art-slot { width: 18px; height: 18px; min-width: 0; max-width: 18px; }
+#root .quiz-screen .quiz-pic { overflow: hidden; }
+#root .quiz-screen .quiz-pic > .quiz-lesson-picture {
+  width: min(100%, var(--quiz-picture-height)); height: auto; aspect-ratio: 1;
+  max-width: 100%; max-height: 100%; min-width: 0;
+}
+
+/* 看板 #203：手機測驗星列縮 12px，390 寬不右溢。 */
+@media (max-width:640px){#root .clay-lesson-map .station-quiz-stars .art-slot{width:12px;height:12px;max-width:12px}}

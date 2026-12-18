@@ -6,6 +6,7 @@ import { loadLesson } from '../data/load';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
+import { useDismissOutside } from '../components/dismiss-outside';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -36,6 +37,11 @@ export function Parent({
   const [backupStatus, setBackupStatus] = useState('');
   const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
   const backupSelection = useRef(0);
+  const confirmClearRef = useRef<HTMLDivElement>(null);
+  const pendingRestoreRef = useRef<HTMLDivElement>(null);
+  // 看板 #203：確認框點外取消且不誤觸底下；選擇仍只由按鈕決定。
+  useDismissOutside(confirmClear, confirmClearRef, () => setConfirmClear(false));
+  useDismissOutside(Boolean(pendingRestore), pendingRestoreRef, () => setPendingRestore(null));
 
   const exportBackup = () => {
     const url = URL.createObjectURL(new Blob([serializeProgress(progress)], { type: 'application/json' }));
@@ -141,7 +147,7 @@ export function Parent({
             }} />
           </label>
           {pendingRestore && (
-            <div role="group" aria-label="確認匯入">
+            <div ref={pendingRestoreRef} role="group" aria-label="確認匯入">
               <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
               <button type="button" className="big-btn ui-primary-btn" data-ui="primary-btn" onClick={() => {
                 onRestoreProgress(pendingRestore);
@@ -241,7 +247,7 @@ export function Parent({
             清除進度
           </button>
         ) : (
-          <div className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎">
+          <div ref={confirmClearRef} className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎">
             <p>確定要清除全部進度嗎？星星和紀錄都會不見。</p>
             <div className="sentence-actions">
               <button
