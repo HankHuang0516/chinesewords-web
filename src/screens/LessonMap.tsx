@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { isClayLesson } from '../appInfo';
 import './clay-stages.css';
 import type { Lesson } from '../data/types';
+import { PICTURE_QUIZ_FIRST_INDEX } from '../data/picture-quiz';
 import { isLearned, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
@@ -128,7 +129,13 @@ export function LessonMap({
   const canContinue = Boolean(firstUnlearned)
     || lesson.quizzes.some((_, i) => quizUnlocked(lesson, progress, i) && !quizStarsOf(progress, lesson.id, i))
     || storyUnlocked(lesson, progress);
-  const earned = lesson.quizzes.reduce((sum, _, i) => sum + quizStarsOf(progress, lesson.id, i), 0);
+  const earned = stations.reduce((sum, station) => {
+    if (station.kind === 'quiz') return sum + quizStarsOf(progress, lesson.id, station.quizIndex);
+    if (station.kind === 'picquiz') {
+      return sum + quizStarsOf(progress, lesson.id, PICTURE_QUIZ_FIRST_INDEX + station.groupIndex);
+    }
+    return sum;
+  }, 0);
   const stage = storyStageFor(lesson.lesson - 1);
   const lessonLearned = lesson.chars.every((c) => isLearned(progress, lesson.id, c.char));
   const promptLine = useCompanionLine(lessonLearned ? 'story' : 'prompt');
@@ -155,8 +162,13 @@ export function LessonMap({
         <h1 className="map-title" data-long={lesson.title.length > 5 ? 'true' : undefined}>
           {`第 ${lesson.lesson} 關`}〈{lesson.title}〉
         </h1>
-        {clay ? <div className="clay-map-stars" aria-label={`本課已得 ${earned} 顆星`}>
-          <ArtStars count={Math.min(earned, 5)} empty={Math.max(0, 5-earned)} />
+        {clay ? <div className="clay-map-stars" role="img" aria-label={`本課已得 ${earned} 顆星`}>
+          {earned > 5 ? (
+            <span className="clay-map-star-total" aria-hidden>
+              <ArtStars count={1} />
+              <span>× {earned}</span>
+            </span>
+          ) : <ArtStars count={earned} empty={5 - earned} />}
         </div> : <span className="topbar-spacer" />}
       </header>
       <section className="story-progress" data-testid="map-story" aria-label="這一組的故事">

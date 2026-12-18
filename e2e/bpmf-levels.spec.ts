@@ -81,3 +81,21 @@ test('幼稚園教材沒故事書時，返回地圖，不白屏也不影響接�
   await page.getByTestId('quiz-station').click();
   await expect(page.getByTestId('tile').first()).toBeVisible();
 });
+
+test('圖卡複習星要計入本關星數，與首頁一致', async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('bpmf-progress',JSON.stringify({
+      version:1,totalSeconds:0,chars:{},quizStars:{'bpmf-10':[3,0,0,0,0,0,0,0,0,0,3]},
+      storyRead:{},quizMistakes:[],
+    }));
+  });
+  await page.goto('./#/');
+  await expect(page.getByTestId('home-quiz-stars')).toContainText('已獲得 6 顆星');
+  await page.locator('[data-testid=lesson-card][data-lesson=bpmf-10]').click();
+  const total = page.locator('.clay-map-stars');
+  await expect(total).toBeVisible();
+  await expect(page.getByTestId('picquiz-station')).toHaveAttribute('data-state','done');
+  await expect(total).toHaveAttribute('aria-label','本課已得 6 顆星',{timeout:2000});
+  await expect(total).toContainText('6');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+});
