@@ -310,3 +310,12 @@
 }
 .r1-lock-panel > h1 { font-size: var(--fs-xl); }
 .r1-load-message { font-size: var(--fs-lg); }
+/* 看板 #196：icon-btn 跨畫面同大（56/64 token）、頁首鈕跨頁同位（16,16）。 */
+.r1-entry .round-btn {
+  width: var(--size-icon-btn);
+  height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn);
+  min-height: var(--size-icon-btn);
+}
+.r1-entry-back { position: fixed; inset: var(--space-16) auto auto var(--space-16); }
+.r1-entry .round-btn { border-radius: var(--radius-pill); }

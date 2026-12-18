@@ -585,3 +585,13 @@
 #root .flow-sentence.clay-sentence .ui-chip { line-height: 4; }
 #root .flow-sentence.clay-sentence .dot { border-radius: var(--radius-pill) !important; }
 #root .flow-sentence.clay-sentence img.art-slot { border-radius: var(--radius-card); }
+
+/* 看板 #196：icon-btn 跨畫面同大（56/64 token）、頁首鈕跨頁同位（16,16）。 */
+#root .flow-sentence.clay-sentence.flow-screen > .topbar .round-btn {
+  width: var(--size-icon-btn);
+  height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn);
+  min-height: var(--size-icon-btn);
+  margin-top: var(--space-16);
+  margin-left: var(--space-16);
+}
