@@ -41,7 +41,7 @@ export function GestureGuide({
   ghostLabel?: string;
   onSeen: (guideKey: string) => void;
 }) {
-  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number } | null>(null);
+  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number; toTop: number; toBottom: number } | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [tracePos, setTracePos] = useState<Pt | null>(null);
   const [gone, setGone] = useState(false);
@@ -75,14 +75,24 @@ export function GestureGuide({
         if (fr) {
           from = { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 };
           fromBottom = fr.bottom;
+          // Hank #133 快檢：引導圖不得蓋住字卡/文字/按鈕。
+          // 拖曳動畫改在空格與字卡區之間的空帶內上下示範，不壓到兩端元件。
+          if (kind === 'drag' && fr.top > tr.bottom + 70) {
+            from = { x: to.x, y: fr.top - 48 };
+            to.y = tr.bottom + 48;
+          }
         }
+      }
+      // 點按：手放在按鈕左側指著按鈕，不蓋住按鈕本身
+      if (kind === 'tap') {
+        to.x = Math.max(34, tr.left - 30);
       }
       const trace = (tracePoints ?? []).map((p) => ({
         x: tr.left + p.x * tr.width,
         y: tr.top + p.y * tr.height,
       }));
       if (trace.length > 0) from = trace[0];
-      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom });
+      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom, toTop: tr.top, toBottom: tr.bottom });
     };
     raf = requestAnimationFrame(measure);
     const t = setTimeout(measure, 350);
@@ -149,15 +159,15 @@ export function GestureGuide({
   const mid = { x: (geo.from.x + geo.to.x) / 2, y: Math.min(geo.from.y, geo.to.y) - 70 };
   // 文案不蓋題目/下一步：目標靠底（故事下一頁）放目標上方；拖曳/描寫放畫面下方空區；點按放目標下方
   const captionY =
-    geo.to.y > window.innerHeight - 190
-      ? geo.to.y - 118
-      : kind === 'tap'
-        ? geo.to.y + 84
-        : kind === 'drag' && geo.fromBottom > 0 && geo.fromBottom < window.innerHeight - 130
-          ? geo.fromBottom + 18
-          : kind === 'drag'
-            ? geo.to.y - 138
-            : window.innerHeight - 140;
+    kind === 'drag'
+      ? Math.max(84, geo.toTop - 64)
+      : geo.to.y > window.innerHeight - 190
+        ? geo.to.y - 118
+        : kind === 'tap'
+          ? geo.toBottom + 36 < window.innerHeight - 60
+            ? geo.toBottom + 36
+            : Math.max(84, geo.toTop - 64)
+          : window.innerHeight - 140;
   const captionX =
     kind === 'tap'
       ? Math.max(110, Math.min(window.innerWidth - 110, geo.to.x))
