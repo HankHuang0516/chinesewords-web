@@ -248,3 +248,9 @@
   min-width: var(--size-btn-w);
   max-width: var(--size-btn-w);
 }
+
+/* 看板 203：ui-showcase 手機寬兩顆 280px 按鈕並排溢出畫面（scrollW 604），
+   按鈕列改換行；choice 寬 100% 加 margin 也不得超出格子。 */
+.ui-btn-row { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+.ui-choice { box-sizing: border-box; max-width: calc(100% - var(--space-8)); }
+.ui-showcase, .ui-showcase-inner { box-sizing: border-box; max-width: 100%; }

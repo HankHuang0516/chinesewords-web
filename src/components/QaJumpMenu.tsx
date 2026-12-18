@@ -111,6 +111,11 @@ export function QaJumpMenu({
         QA 跳關
       </button>
       {open && (
+        <>
+        {/* 看板 #203：點選單外關閉；backdrop 攔住這一次點擊，不誤觸底下。 */}
+        <button type="button" aria-label="關閉跳關選單" data-testid="qa-jump-backdrop"
+          onClick={() => setOpen(false)}
+          style={{ position: 'fixed', inset: 0, zIndex: 9997, background: 'transparent', border: 0, padding: 0, cursor: 'default' }} />
         <div style={panel} data-testid="qa-jump-menu" role="dialog" aria-label="QA 跳關選單">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <strong>QA 跳關</strong>
@@ -185,6 +190,7 @@ export function QaJumpMenu({
             </div>
           )}
         </div>
+        </>
       )}
     </>
   );

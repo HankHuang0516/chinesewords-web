@@ -166,6 +166,9 @@ if (require.main === module) (async () => {
     // Test fixtures take effect in the new document, after the old page
     // has settled and persisted its final foreground time.
     await page.addInitScript(() => {
+      // 看板 #203：語音提示點外消失會吞掉第一次點擊；稽核 fixture 先標已看，
+      // 避免提示出現時機（800ms）與支援面板點擊競態。提示本身由互擋稽核覆蓋。
+      localStorage.setItem('chinesewords-voice-note-seen', '1');
       const payload = sessionStorage.getItem('overflow-audit-progress');
       if (payload === null) return;
       sessionStorage.removeItem('overflow-audit-progress');

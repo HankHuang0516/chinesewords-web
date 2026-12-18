@@ -12,6 +12,7 @@ import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access'
 import { townState } from '../story/town';
 import { CompanionStage } from '../components/CompanionStage';
 import { storageKey } from '../support/qa-mode';
+import { useDismissOutside } from '../components/dismiss-outside';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 
@@ -39,6 +40,7 @@ export function Home({
   onDismissLockedLink?: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
+  const voiceNoteRef = useRef<HTMLDivElement>(null); // 看板 #203 語音提示點外消失
   const totalStars = totalQuizStars(progress);
   const [parentGate, setParentGate] = useState(false);
   const [holding, setHolding] = useState(false);
@@ -93,6 +95,9 @@ export function Home({
       // 存不進去就這次關掉
     }
   };
+
+  // 看板 #203：語音提示點外消失且不誤觸底下（第一次點外只關提示）。
+  useDismissOutside(showVoiceNote, voiceNoteRef, dismissVoiceNote);
 
   // 家長鎖：長按 2 秒才進家長頁，短按只提示
   const startHold = () => {
@@ -204,7 +209,7 @@ export function Home({
       </header>
 
       {showVoiceNote && (
-        <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
+        <div ref={voiceNoteRef} className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
           <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
           <details><summary>怎麼裝台灣國語聲音</summary>
             <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
