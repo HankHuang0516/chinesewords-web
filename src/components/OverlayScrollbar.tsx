@@ -5,7 +5,7 @@ import './overlay-scrollbar.css';
 // fixed overlay、pointer-events: none，版面零位移、不擋邊緣按鈕點擊；
 // 只在目前捲動容器真的可捲時顯示，thumb 長度/位置反映可視比例與進度。
 // 拖曳：window capture 監聽，起點落在 thumb 附近且真的移動才接管捲動，
-// 單純點擊照常穿透到下面的按鈕；拖曳後抑制緊接的那一次 click。
+// 單純點擊照常穿透；觸控用可取消的 touchmove，避免瀏覽器把拖曳接管成原生捲動。
 export function computeThumb(scrollHeight: number, clientHeight: number, scrollTop: number, trackHeight: number) {
   if (scrollHeight <= clientHeight + 1 || trackHeight <= 0) return null;
   const thumbHeight = Math.min(trackHeight, Math.max(48, (trackHeight * clientHeight) / scrollHeight));
@@ -61,8 +61,31 @@ export function OverlayScrollbar() {
       window.setTimeout(update, 350);
     };
 
-    // 拖曳 thumb：不 preventDefault pointerdown，點擊穿透；移動超過門檻才捲動。
-    let drag: { id: number; startY: number; startScroll: number; moved: boolean } | null = null;
+    type Drag = { id: number; startY: number; startScroll: number; moved: boolean };
+    let drag: Drag | null = null;
+    let touchDrag: Drag | null = null;
+    const startDrag = (id: number, x: number, y: number): Drag | null => {
+      const current = thumbRef.current;
+      const root = rootRef.current;
+      if (!current || !root) return null;
+      const thumbTop = root.getBoundingClientRect().top + current.thumbTop;
+      if (x < window.innerWidth - 22 || y < thumbTop - 6 || y > thumbTop + current.thumbHeight + 6) return null;
+      return { id, startY: y, startScroll: activeRef.current?.scrollTop ?? 0, moved: false };
+    };
+    const moveDrag = (gesture: Drag, y: number, cancelDefault: () => void) => {
+      const el = activeRef.current;
+      const current = thumbRef.current;
+      const root = rootRef.current;
+      if (!el || !el.isConnected || !current || !root) return;
+      const dy = y - gesture.startY;
+      if (!gesture.moved && Math.abs(dy) <= 3) return;
+      gesture.moved = true;
+      cancelDefault();
+      const travel = Math.max(1, root.clientHeight - current.thumbHeight);
+      const ratio = (el.scrollHeight - el.clientHeight) / travel;
+      el.scrollTop = gesture.startScroll + dy * ratio;
+      update();
+    };
     const suppressNextClick = () => {
       const handler = (event: MouseEvent) => {
         event.preventDefault();
@@ -73,36 +96,35 @@ export function OverlayScrollbar() {
       window.setTimeout(() => window.removeEventListener('click', handler, true), 400);
     };
     const onPointerDown = (event: PointerEvent) => {
-      const current = thumbRef.current;
-      const root = rootRef.current;
-      if (!current || !root || drag) return;
-      const rect = root.getBoundingClientRect();
-      const thumbTop = rect.top + current.thumbTop;
-      const thumbBottom = thumbTop + current.thumbHeight;
-      if (event.clientX >= window.innerWidth - 22 && event.clientY >= thumbTop - 6 && event.clientY <= thumbBottom + 6) {
-        drag = { id: event.pointerId, startY: event.clientY, startScroll: activeRef.current?.scrollTop ?? 0, moved: false };
-      }
+      if (event.pointerType === 'touch' || event.button !== 0 || drag) return;
+      drag = startDrag(event.pointerId, event.clientX, event.clientY);
     };
     const onPointerMove = (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return;
-      const el = activeRef.current;
-      const current = thumbRef.current;
-      const root = rootRef.current;
-      if (!el || !current || !root) return;
-      const dy = event.clientY - drag.startY;
-      if (!drag.moved && Math.abs(dy) <= 3) return;
-      drag.moved = true;
-      event.preventDefault();
-      const travel = Math.max(1, root.clientHeight - current.thumbHeight);
-      const ratio = (el.scrollHeight - el.clientHeight) / travel;
-      el.scrollTop = drag.startScroll + dy * ratio;
-      update();
+      moveDrag(drag, event.clientY, () => event.preventDefault());
     };
     const onPointerUp = (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return;
-      if (drag.moved) suppressNextClick();
+      if (drag.moved && event.type === 'pointerup') suppressNextClick();
       drag = null;
     };
+
+    // Keep taps and ordinary content swipes native. A non-passive touchmove
+    // cancels native scrolling only when a touch started on the thumb and moved.
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches.length === 1 ? event.touches[0] : null;
+      touchDrag = touch ? startDrag(touch.identifier, touch.clientX, touch.clientY) : null;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches.length === 1 ? event.touches[0] : null;
+      if (!touch || !touchDrag || touch.identifier !== touchDrag.id) return;
+      if (!event.cancelable) {
+        touchDrag = null;
+        return;
+      }
+      moveDrag(touchDrag, touch.clientY, () => event.preventDefault());
+    };
+    const onTouchEnd = () => { touchDrag = null; };
 
     document.addEventListener('scroll', onScroll, true);
     window.addEventListener('resize', update);
@@ -111,6 +133,10 @@ export function OverlayScrollbar() {
     window.addEventListener('pointermove', onPointerMove, { capture: true, passive: false });
     window.addEventListener('pointerup', onPointerUp, true);
     window.addEventListener('pointercancel', onPointerUp, true);
+    window.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
+    window.addEventListener('touchmove', onTouchMove, { capture: true, passive: false });
+    window.addEventListener('touchend', onTouchEnd, true);
+    window.addEventListener('touchcancel', onTouchEnd, true);
     const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
     if (document.body) resizeObserver?.observe(document.body);
     const mutationObserver = new MutationObserver((records) => {
@@ -131,6 +157,10 @@ export function OverlayScrollbar() {
       window.removeEventListener('pointermove', onPointerMove, true);
       window.removeEventListener('pointerup', onPointerUp, true);
       window.removeEventListener('pointercancel', onPointerUp, true);
+      window.removeEventListener('touchstart', onTouchStart, true);
+      window.removeEventListener('touchmove', onTouchMove, true);
+      window.removeEventListener('touchend', onTouchEnd, true);
+      window.removeEventListener('touchcancel', onTouchEnd, true);
       resizeObserver?.disconnect();
       mutationObserver.disconnect();
       window.clearInterval(timer);
