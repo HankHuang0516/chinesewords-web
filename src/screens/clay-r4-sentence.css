@@ -655,3 +655,11 @@
   height: var(--size-chip-h);
   min-height: var(--size-chip-h);
 }
+
+/* Five-character phone boards place the top slot row above the old hint.
+   Keep the hint visible, but outside the answer targets. */
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="5"]) .build-prompt {
+    transform: translate(-50%, calc(-7dvh - var(--space-12)));
+  }
+}
