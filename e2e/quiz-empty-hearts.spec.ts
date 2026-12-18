@@ -1,12 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test('測驗五次答錯停止；重來回第一題；舊星星不變而錯題保留', async ({ page }, info) => {
-  await page.addInitScript(() => localStorage.setItem('chinesewords-progress', JSON.stringify({
-    version: 1, quizStars: { 'k1-00': [3, 2] },
+  await page.addInitScript(() => localStorage.setItem('bpmf-progress', JSON.stringify({
+    version: 1, totalSeconds: 0, quizStars: { 'bpmf-01': [3] },
+    chars: { 'bpmf-01': Object.fromEntries(['ㄅ','ㄆ','ㄇ'].map(char => [char, { learnedAt: '2026-12-18T00:00:00Z', writeCount: 1, mistakes: 0 }])) },
+    quizMistakes: [], storyRead: {},
   })));
-  await page.goto('./#/lesson/k1-00/quiz/0');
-  const getProgress = () => page.evaluate(() => JSON.parse(localStorage.getItem('chinesewords-progress')!));
+  await page.goto('./#/lesson/bpmf-01');
+  await page.getByTestId('quiz-station').first().click();
+  const getProgress = () => page.evaluate(() => JSON.parse(localStorage.getItem('bpmf-progress')!));
   const slot = page.getByTestId('slot');
+  await expect(slot).toBeVisible();
   const right = await slot.getAttribute('data-expected');
   const wrong = page.locator(`[data-testid="tile"]:not([data-char="${right}"])`).first();
   for (let i = 4; i >= 0; i--) {
@@ -25,7 +29,7 @@ test('測驗五次答錯停止；重來回第一題；舊星星不變而錯題�
   await expect(page.getByTestId('tile')).toHaveCount(0);
   await expect(page.getByTestId('btn-next')).toHaveCount(0);
   await expect(page.getByTestId('quiz-stars')).toHaveCount(0);
-  expect((await getProgress()).quizStars).toEqual({ 'k1-00': [3, 2] });
+  expect((await getProgress()).quizStars).toEqual({ 'bpmf-01': [3] });
   expect((await getProgress()).quizMistakes).toHaveLength(5);
   for (const button of await panel.getByRole('button').all()) {
     expect(Math.min((await button.boundingBox())!.height, (await button.boundingBox())!.width)).toBeGreaterThanOrEqual(56);
@@ -39,5 +43,5 @@ test('測驗五次答錯停止；重來回第一題；舊星星不變而錯題�
   await expect(page.getByTestId('tile').first()).toBeEnabled();
   expect((await getProgress()).quizMistakes).toHaveLength(5);
   await page.getByRole('button', { name: '回地圖' }).click();
-  await expect(page).toHaveURL(/#\/lesson\/k1-00$/);
+  await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
 });
