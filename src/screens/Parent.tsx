@@ -35,6 +35,20 @@ export function Parent({
   const [backupStatus, setBackupStatus] = useState('');
   const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
   const backupSelection = useRef(0);
+  // 看板 #204：確認框（清除進度／確認匯入）點框外即取消，
+  // 且那一下不誤觸底下操作；框內按鈕照常。
+  useEffect(() => {
+    if (!confirmClear && !pendingRestore) return;
+    const cancelOutside = (event: PointerEvent) => {
+      if ((event.target as Element).closest?.('[data-confirm-box]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setConfirmClear(false);
+      setPendingRestore(null);
+    };
+    document.addEventListener('pointerdown', cancelOutside, true);
+    return () => document.removeEventListener('pointerdown', cancelOutside, true);
+  }, [confirmClear, pendingRestore]);
 
   const exportBackup = () => {
     const url = URL.createObjectURL(new Blob([serializeProgress(progress)], { type: 'application/json' }));
@@ -117,7 +131,7 @@ export function Parent({
           }} />
         </label>
         {pendingRestore && (
-          <div role="group" aria-label="確認匯入">
+          <div role="group" aria-label="確認匯入" data-confirm-box data-testid="restore-confirm">
             <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
             <button type="button" className="big-btn" onClick={() => {
               onRestoreProgress(pendingRestore);
@@ -257,7 +271,7 @@ export function Parent({
             清除進度
           </button>
         ) : (
-          <div className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎">
+          <div className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎" data-confirm-box>
             <p>確定要清除全部進度嗎？星星和紀錄都會不見。</p>
             <div className="sentence-actions">
               <button

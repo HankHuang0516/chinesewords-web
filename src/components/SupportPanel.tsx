@@ -48,8 +48,13 @@ export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onCo
   };
 
   return (
-    <dialog ref={dialog} className="clay-support-dialog" aria-labelledby="support-title"
-      onCancel={(event) => { event.preventDefault(); onClose(); }}>
+    <dialog ref={dialog} className="clay-support-dialog" aria-labelledby="support-title" data-testid="support-dialog"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => {
+        // 看板 #204：點對話框外（backdrop，事件目標是 dialog 本身）即取消關閉，
+        // 不誤觸底下操作；框內按鈕照常，框內非按鈕區不關（需做選擇）。
+        if (event.target === dialog.current) onClose();
+      }}>
       <ClayPanel titleId="support-title" testId="support-panel">
         {returned ? <>
           <h2 id="support-title">加入兩隻小豬福利社了嗎？謝謝您的支持！</h2>

@@ -99,7 +99,7 @@ export function About({ onBack }: { onBack: () => void }) {
         ))}
       </section>
       {toast && (
-        <div className="toast" role="status">
+        <div className="toast" role="status" data-testid="toast" onClick={() => setToast('')}>
           {toast}
         </div>
       )}

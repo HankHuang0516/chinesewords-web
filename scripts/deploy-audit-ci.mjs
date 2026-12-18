@@ -1,7 +1,7 @@
 // 看板 #168：部署快檢進 CI（綠燈＝能部署）。
 // GitHub App 無 workflows 權限（push .github/workflows 回 403，#154 前例），
 // 因此掛在既有 CI 必跑的 npm test 尾端：CI 環境裝 Playwright Chromium 後跑
-// scripts/run-overflow-audit.mjs --quick（build＋preview＋audit-overflow.cjs --quick，
+// scripts/run-overflow-audit.mjs（build＋preview＋audit-overflow.cjs 全數，
 // 即執行器 cw-audit --quick 的 repo 內等效入口）。擋點 >0 時 audit 以結束碼 1
 // 失敗並在 log 列明細（頁面/尺寸/元素），npm test 隨之紅；0 筆才綠。
 // 不得放寬快檢、不得用基準掩蓋新擋點：本檔只負責在 CI 執行與傳遞結束碼。
@@ -17,7 +17,8 @@ export function shouldRunDeployAudit(env = process.env) {
   return env.CI === 'true' || env.AUDIT_DEPLOY_FORCE === '1';
 }
 
-export const DEPLOY_AUDIT_ARGS = ['scripts/run-overflow-audit.mjs', '--quick'];
+export const DEPLOY_AUDIT_ARGS = ['scripts/run-overflow-audit.mjs'];
+export const SELFTEST_ARGS = ['scripts/run-overflow-audit.mjs', '--selftest-blocker'];
 
 function run(command, args, env) {
   const result = spawnSync(command, args, { stdio: 'inherit', env, shell: process.platform === 'win32' });
@@ -35,7 +36,12 @@ export function main(env = process.env) {
     console.error(`部署快檢：Chromium 安裝失敗，結束碼 ${install}`);
     return install;
   }
-  console.log('部署快檢：audit-overflow --quick（擋點 >0 即紅）…');
+  // 看板 #204：先證明舊擋點會被抓到，再跑全數檢查（全部畫面×overlay×360/390/1280，
+  // 不再只跑 --quick 抽樣）；任一擋點 >0 即紅。
+  console.log('部署稽核：selftest-blocker（舊擋點證明）…');
+  const selftest = run(process.execPath, SELFTEST_ARGS, { ...env, AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' });
+  if (selftest !== 0) return selftest;
+  console.log('部署稽核：audit-overflow 全數檢查（擋點 >0 即紅）…');
   return run(process.execPath, DEPLOY_AUDIT_ARGS, { ...env, AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' });
 }
 
