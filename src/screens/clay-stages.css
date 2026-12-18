@@ -36,6 +36,11 @@
 .clay-lesson-map .companion-text { font-size:19px; }
 .clay-lesson-map .companion-say { width:44px; height:44px; }
 .clay-map-stars { position:absolute; top:9.4%; right:3.3%; display:flex; font-size:clamp(23px,5vw,54px); }
+.clay-map-star-total { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.clay-map-star-total > span:last-child {
+  padding:2px 8px; border-radius:999px; background:#fff3d3; color:#66380d;
+  font-size:clamp(18px,3vw,28px); font-weight:900; line-height:1.2;
+}
 .clay-lesson-map .clay-map-kids,
 .clay-lesson-map .clay-map-mascot { position:absolute; height:auto; pointer-events:none; }
 .clay-lesson-map .clay-map-kids { top:16.5%; left:21%; width:29%; }
