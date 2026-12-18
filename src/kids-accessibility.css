@@ -66,8 +66,8 @@
     min-height: clamp(268px, 79vw, 364px);
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
   }
-  .clay-story .story-words .ruby { font-size: clamp(22px, 6.3vw, 34px) !important; }
-  .clay-story .story-words .ruby-zhuyin { font-size: clamp(12px, 3vw, 14px) !important; }
+  .clay-story .story-words .ruby { font-size: var(--fs-char-48) !important; }
+  .clay-story .story-words .ruby-zhuyin { font-size: var(--fs-xs) !important; }
 }
 
 /* Hank #57: text-frame safety margin — glyph box to frame inner edge
