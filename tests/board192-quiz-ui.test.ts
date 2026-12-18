@@ -19,3 +19,13 @@ describe('board192 quiz ruby char size', () => {
     expect(css).toMatch(/\.quiz-sentence \.slots \{[^}]*max-width: 100%;/);
   });
 });
+
+describe('board192 quiz shadow kinds (退回 B18)', () => {
+  const guide = readFileSync(new URL('../src/components/gesture-guide.css', import.meta.url), 'utf8');
+  it('gesture-caption 陰影用 --shadow-2 token（與 round-btn 同種）', () => {
+    expect(guide).toMatch(/\.gesture-caption \{[^}]*box-shadow: var\(--shadow-2\);/);
+  });
+  it('不再有自訂柔陰影（quiz 第 3 種陰影）', () => {
+    expect(guide).not.toMatch(/box-shadow: 0 8px 18px/);
+  });
+});
