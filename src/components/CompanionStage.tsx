@@ -73,6 +73,16 @@ export function companionFrameUrl(role: string, frame: string): Promise<string> 
   return hit;
 }
 
+// Hank #133：動畫裝飾一律 AI 生圖（星星/Zzz 黏土圖去背切幀，
+// public/companions-ai/decor/*.webp.b64），嚴禁 CSS/SVG 幾何形狀組件。
+function DecorImg({ name, className }: { name: string; className: string }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => { let live = true;
+    companionFrameUrl('decor', name).then((u) => { if (live) setSrc(u); }).catch(() => {});
+    return () => { live = false; }; }, [name]);
+  return src ? <img className={className} src={src} alt="" aria-hidden draggable={false} /> : null;
+}
+
 export function CompanionFigure({ role, size, action = 'idle', growth }: {
   role: CompanionRole; size?: number; action?: CompanionAction; growth?: number;
 }) {
@@ -100,9 +110,10 @@ export function CompanionFigure({ role, size, action = 'idle', growth }: {
       data-testid="companion-figure" data-role={role} data-action={action} data-frame={frame}
       style={size ? { width: size, height: size } : undefined}>
       {src && <img className="ai-sprite-img" src={src} alt="" draggable={false} />}
-      {(action === 'celebrate' || action === 'correct' || action === 'laugh') && (
-        <span className="ai-sparkles" aria-hidden />)}
-      {action === 'rest' && <span className="ai-zzz" aria-hidden>Z z</span>}
+      {(action === 'celebrate' || action === 'correct' || action === 'laugh') && (<>
+        <DecorImg name="sparkle" className="ai-decor ai-decor-left" />
+        <DecorImg name="sparkle" className="ai-decor ai-decor-right" /></>)}
+      {action === 'rest' && <DecorImg name="zzz" className="ai-decor ai-decor-zzz" />}
     </span>);
 }
 

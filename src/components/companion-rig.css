@@ -19,14 +19,11 @@
 .rig[data-action="wave"] .ai-sprite-img { animation: ai-wave 1.04s ease-in-out infinite; }
 .rig[data-action="rest"] .ai-sprite-img { animation: ai-breathe 4.2s ease-in-out infinite; }
 .rig[data-action="fist"] .ai-sprite-img { animation: ai-lean 0.9s ease-in-out infinite; }
-.ai-sparkles { position: absolute; inset: 0; pointer-events: none; }
-.ai-sparkles::before, .ai-sparkles::after { content: ""; position: absolute; width: 9px; height: 9px;
-  background: #f5b942; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+.ai-decor { position: absolute; width: 26%; pointer-events: none; user-select: none;
   animation: ai-sparkle 0.9s ease-in-out infinite; }
-.ai-sparkles::before { left: 2%; top: 8%; }
-.ai-sparkles::after { right: 2%; top: 16%; animation-delay: 0.45s; }
-.ai-zzz { position: absolute; right: 2%; top: 0; color: #7a8fb5; font-weight: 800;
-  animation: ai-zzz 2.6s ease-in-out infinite; pointer-events: none; }
+.ai-decor-left { left: -2%; top: 4%; }
+.ai-decor-right { right: -2%; top: 12%; animation-delay: 0.45s; }
+.ai-decor-zzz { right: 0; top: -2%; width: 32%; animation: ai-zzz 2.6s ease-in-out infinite; }
 @keyframes ai-breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
 @keyframes ai-nod { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2deg) translateY(1.5%); } }
 @keyframes ai-jump { 0%,100% { transform: translateY(0) scaleY(0.97); } 45% { transform: translateY(-9%) scaleY(1.02); } }
