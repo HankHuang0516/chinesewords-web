@@ -241,3 +241,8 @@
 #root .home.screen .lesson-card{height:auto !important;min-height:192px !important}
 #root .home.screen .lesson-info{position:relative;z-index:2}
 @media (min-width:768px){#root .home.screen .lesson-card{height:288px !important}}
+/* 看板 #194：手機兩學期各一組 grid，grid-auto-rows:1fr 只等高同組，
+   360 寬下學期字多換行使卡高 193 vs 212（audit-ui C）。
+   手機固定高 216（最高內容 212＋緩衝），lesson-info flex 撐滿、
+   播放鈕列貼底；641–767 維持 auto、≥768 維持 288。 */
+@media (max-width:640px){#root .home.screen .lesson-card{height:216px !important}}
