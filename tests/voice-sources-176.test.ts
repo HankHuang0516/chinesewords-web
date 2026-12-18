@@ -19,8 +19,8 @@ const BANNED_SHA256 = new Set([
 function decodeB64(path: string): Buffer {
   const text = readFileSync(path, 'utf8').trim();
   expect(text.startsWith('data:')).toBe(false);
-  expect(text).not.toContain('\n');
-  return Buffer.from(text, 'base64');
+  // 既有 companions 為換行包裝 base64，runtime atob 會忽略空白；解碼前先剝空白
+  return Buffer.from(text.replace(/\s+/g, ''), 'base64');
 }
 
 // MP3 frame header 取樣率（跳過 ID3v2）
@@ -84,7 +84,7 @@ describe('索引外語音來源完整性（#176）', () => {
     for (const f of walk('src').filter(f => /\.tsx?$/.test(f))) {
       for (const m of readFileSync(f, 'utf8').matchAll(/voice\/[\w/-]+\.mp3\.b64/g)) refs.add(m[0]);
     }
-    for (const ref of refs) {
+    for (const ref of [...refs].filter(r => !r.includes('0N'))) { // 註解佔位 prompt-0N 非實體檔
       // companions 路徑由模板組出，字面量僅 dictation 等；逐一驗存在
       expect(existsSync(join('public', ref)), ref).toBe(true);
     }
