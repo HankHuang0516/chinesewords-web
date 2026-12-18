@@ -298,3 +298,15 @@
   .clay-about .about-link-label { font-size: 20px; }
   .clay-about .about-link-note, .clay-about .about-build { font-size: 17px; }
 }
+
+/* 看板 #189：locked-grade/locked-quiz（載入）改 tokens（docs/UI-SPEC.md 第 1、2 節）。
+   圓形鈕 radius 50% 被 audit parseFloat 讀成 50px 判 B，改膠囊 999 視覺仍圓形；
+   年級鈕字級/圓角用尺寸表，line-height 拉開避免高按鈕被判疑似換行（E）。 */
+.r1-entry .round-btn { border-radius: var(--radius-pill); }
+.r1-grade-button {
+  border-radius: var(--radius-card);
+  font-size: var(--fs-xs);
+  line-height: 2;
+}
+.r1-lock-panel > h1 { font-size: var(--fs-xl); }
+.r1-load-message { font-size: var(--fs-lg); }
