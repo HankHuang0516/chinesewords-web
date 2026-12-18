@@ -12,12 +12,16 @@ import {
   type Pt,
 } from '../dictation/similarity';
 import './clay-dictation.css';
+import { GestureGuide } from '../components/GestureGuide';
 
 // 白紙默寫（#100）：框內無提示字、無注音、無筆畫數，不念答案。
 // 可白卷交卷、可自由默寫、交卷前可清除重寫。
 // 交卷後原字慢慢浮現重疊，缺/錯的筆劃閃紅（有限次，減少動態時只靜態標紅）。
 export function DictationRecall({
   data,
+  guideKey,
+  guideSeen,
+  onGuideSeen,
   isRepeat,
   canReappear,
   onResult,
@@ -25,6 +29,9 @@ export function DictationRecall({
   onBackToMap,
 }: {
   data: CharData;
+  guideKey: string;
+  guideSeen: boolean;
+  onGuideSeen: (guideKey: string) => void;
   /** 這次是不是低分重現（或上次中斷續玩） */
   isRepeat: boolean;
   /** 後面還有其他關，<60 分可以隔一關重現 */
@@ -181,6 +188,19 @@ export function DictationRecall({
         </svg>
       </div>
 
+      {!result && !guideSeen && (
+        <GestureGuide
+          guideKey={guideKey}
+          kind="trace"
+          caption="聽一聽，在白紙上寫寫看"
+          toSelector='[data-testid="dictation-board"]'
+          tracePoints={[
+            { x: 0.3, y: 0.32 }, { x: 0.45, y: 0.26 }, { x: 0.62, y: 0.3 },
+            { x: 0.7, y: 0.42 }, { x: 0.58, y: 0.52 }, { x: 0.42, y: 0.6 },
+          ]}
+          onSeen={onGuideSeen}
+        />
+      )}
       <div className="dictation-actions">
         {!result ? (
           <>

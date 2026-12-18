@@ -12,12 +12,15 @@ import { Art, storyArtId } from '../art/Art';
 import { IconButton, PrimaryButton, SecondaryButton } from '../ui/components';
 import './clay-r2-complete.css';
 import './r3-story.css';
+import { GestureGuide } from '../components/GestureGuide';
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
 /** 故事書：每頁一句、進頁自動念、左右翻頁，最後一頁撒星星。 */
 export function Storybook({
   lesson,
+  guidesSeen,
+  onGuideSeen,
   onBack,
   onRead,
   completedView,
@@ -26,6 +29,8 @@ export function Storybook({
   onHome,
 }: {
   lesson: Lesson;
+  guidesSeen: Record<string, boolean>;
+  onGuideSeen: (guideKey: string) => void;
   onBack: () => void;
   onRead: () => void;
   completedView: boolean;
@@ -130,6 +135,15 @@ export function Storybook({
           </>
         )}
       </footer>
+      {page === 0 && !isLast && !completedView && !guidesSeen[`story:${lesson.id}`] && (
+        <GestureGuide
+          guideKey={`story:${lesson.id}`}
+          kind="tap"
+          caption="點下一頁，聽故事"
+          toSelector='[data-testid="btn-next-page"]'
+          onSeen={onGuideSeen}
+        />
+      )}
       {burst && <StarBurst onDone={() => setBurst(false)} />}
     </main>
   );

@@ -13,6 +13,7 @@ import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 import { PrimaryButton, SecondaryButton } from '../ui/components';
+import { GestureGuide } from '../components/GestureGuide';
 
 import './clay-r2-quiz.css';
 import './r3-quiz.css';
@@ -28,12 +29,16 @@ export interface QuizResult {
 export function Quiz({
   lesson,
   quizIndex,
+  guidesSeen,
+  onGuideSeen,
   onBack,
   setInProgress,
   onFinish,
 }: {
   lesson: Lesson;
   quizIndex: number;
+  guidesSeen: Record<string, boolean>;
+  onGuideSeen: (guideKey: string) => void;
   onBack: () => void;
   setInProgress?: (value: boolean) => void;
   onFinish: (result: QuizResult) => void;
@@ -48,7 +53,6 @@ export function Quiz({
   const [burst, setBurst] = useState(false);
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
-  const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
 
   const item = quiz?.items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
@@ -75,26 +79,6 @@ export function Quiz({
     }));
   }, [item, lesson, quizIndex, itemIdx]);
 
-  // 第一題手指示範：假字卡從字卡區滑到空格再消失，不洩漏答案
-  useEffect(() => {
-    if (itemIdx !== 0 || phase !== 'answer') return;
-    const t = setTimeout(() => {
-      const slot = document.querySelector('[data-testid="slot"]')?.getBoundingClientRect();
-      const tray = document.querySelector('.tray')?.getBoundingClientRect();
-      if (!slot || !tray) return;
-      const x = tray.left + tray.width / 2;
-      const y = tray.top + tray.height / 2;
-      setDemo({
-        x,
-        y,
-        dx: slot.left + slot.width / 2 - x,
-        dy: slot.top + slot.height / 2 - y,
-      });
-      setTimeout(() => setDemo(null), 1700);
-    }, 450);
-    return () => clearTimeout(t);
-  }, [itemIdx, phase]);
-
   if (!quiz || !item) {
     return (
       <main className="screen center-screen">
@@ -117,7 +101,6 @@ export function Quiz({
     setHearts(remaining);
     setInProgress?.(remaining > 0);
     if (remaining === 0) {
-      setDemo(null);
       setPhase('exhausted');
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
@@ -133,7 +116,6 @@ export function Quiz({
     heartsRef.current = 5;
     mistakesRef.current = [];
     finishedRef.current = false;
-    setDemo(null);
     setBurst(false);
     setWrongArtwork(false);
     setItemIdx(0);
@@ -175,7 +157,7 @@ export function Quiz({
   };
 
   return (
-    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz clay-r2-quiz' : ''}${phase === 'finished' ? ' clay-r2-quiz-finished' : ''}`} onPointerDown={() => setDemo(null)}>
+    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz clay-r2-quiz' : ''}${phase === 'finished' ? ' clay-r2-quiz-finished' : ''}`}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
         <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={onBack}>
@@ -287,23 +269,16 @@ export function Quiz({
 
         </section>
       )}
-      {demo && phase === 'answer' && (
-        <div
-          className="quiz-demo"
-          data-testid="quiz-demo"
-          aria-hidden
-          style={
-            {
-              left: demo.x,
-              top: demo.y,
-              '--dx': `${demo.dx}px`,
-              '--dy': `${demo.dy}px`,
-            } as React.CSSProperties
-          }
-        >
-          <span className="quiz-demo-card">？</span>
-          <span className="quiz-demo-finger"><Art id="ui/finger-up" alt="手指往上指" decorative /></span>
-        </div>
+      {phase === 'answer' && itemIdx === 0 && !guidesSeen[`quiz:${lesson.id}:${quizIndex}`] && (
+        <GestureGuide
+          guideKey={`quiz:${lesson.id}:${quizIndex}`}
+          kind="drag"
+          caption="看圖，把對的字拖進空格"
+          fromSelector=".tray"
+          toSelector='[data-testid="slot"]'
+          ghostLabel="？"
+          onSeen={onGuideSeen}
+        />
       )}
       {burst && <StarBurst onDone={() => setBurst(false)} />}
     </main>

@@ -4,6 +4,7 @@ import { hitSlot, seededShuffle } from '../src/components/TileBoard';
 import {
   emptyProgress,
   isLearned,
+  markGuideSeen,
   markLearned,
   migrate,
   recordWriting,
@@ -203,5 +204,19 @@ describe('全螢幕背景圖插槽 id', () => {
     expect(bgId('home', 'phone')).toBe('bg/home-phone');
     expect(bgId('map-k1-01', 'tablet')).toBe('bg/map-k1-01-tablet');
     expect(bgId('char-stroke', 'phone')).toBe('bg/char-stroke-phone');
+  });
+});
+
+describe('首次手勢引導 guidesSeen（看板 #179）', () => {
+  it('舊進度沒有 guidesSeen 也能 migrate', () => {
+    const p = migrate({ version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 5 });
+    expect(p.guidesSeen).toEqual({});
+    expect(p.totalSeconds).toBe(5);
+  });
+  it('markGuideSeen 記住該關、重複呼叫不變、清除進度即重設', () => {
+    const p1 = markGuideSeen(emptyProgress(), 'word:k1-01:拍');
+    expect(p1.guidesSeen['word:k1-01:拍']).toBe(true);
+    expect(markGuideSeen(p1, 'word:k1-01:拍')).toBe(p1);
+    expect(emptyProgress().guidesSeen).toEqual({});
   });
 });

@@ -29,6 +29,8 @@ export interface Progress {
   storyRead: Record<string, boolean>;
   totalSeconds: number;
   supporterConfirmed?: boolean;
+  // 首次手勢引導看過的關卡（看板 #179）：guideKey -> true；清除進度即重設
+  guidesSeen: Record<string, boolean>;
 }
 
 // QA 版（?qa=1）用 -qa 後綴 key 與正式存檔隔離；正式模式 key 與舊版逐字相同。
@@ -43,6 +45,7 @@ export function emptyProgress(): Progress {
     quizMistakes: [],
     storyRead: {},
     totalSeconds: 0,
+    guidesSeen: {},
   };
 }
 
@@ -79,6 +82,7 @@ export function migrate(raw: unknown): Progress {
       quizMistakes: r.quizMistakes ?? [],
       storyRead: r.storyRead ?? {},
       totalSeconds: r.totalSeconds ?? 0,
+      guidesSeen: r.guidesSeen ?? {},
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
     };
   }
@@ -213,4 +217,10 @@ export function recordDictation(
 
 export function dictationPending(p: Progress, lessonId: string, char: string): boolean {
   return p.dictation?.[lessonId]?.[char]?.pending === true;
+}
+
+/** 首次手勢引導：看過就記住，同關第二次不再自動顯示（看板 #179）。 */
+export function markGuideSeen(p: Progress, guideKey: string): Progress {
+  if (p.guidesSeen[guideKey]) return p;
+  return { ...p, guidesSeen: { ...p.guidesSeen, [guideKey]: true } };
 }

@@ -7,6 +7,7 @@ import {
   dictationPending,
   emptyProgress,
   loadProgress,
+  markGuideSeen,
   markLearned,
   markStoryRead,
   recordDictation,
@@ -297,6 +298,8 @@ export default function App() {
     } else if (route.name === 'quiz') {
       body = (
         <Quiz
+          guidesSeen={progress.guidesSeen}
+          onGuideSeen={(k) => updateProgress((p) => markGuideSeen(p, k))}
           key={`${lesson.id}-quiz-${route.quizIndex}`}
           lesson={lesson}
           quizIndex={route.quizIndex}
@@ -328,6 +331,8 @@ export default function App() {
       const completedView = route.complete && progress.storyRead[lesson.id];
       body = (
         <Storybook
+          guidesSeen={progress.guidesSeen}
+          onGuideSeen={(k) => updateProgress((p) => markGuideSeen(p, k))}
           key={lesson.id}
           lesson={lesson}
           completedView={Boolean(completedView)}
@@ -353,6 +358,8 @@ export default function App() {
         </main>
       ) : (
         <CharFlow
+          guidesSeen={progress.guidesSeen}
+          onGuideSeen={(k) => updateProgress((p) => markGuideSeen(p, k))}
           key={`${lesson.id}-${data.char}`}
           lesson={lesson}
           data={data}

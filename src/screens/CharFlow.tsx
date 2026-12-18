@@ -11,6 +11,7 @@ import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { WordCountingArt } from '../components/WordCountingArt';
 import { DictationRecall } from './DictationRecall';
+import { GestureGuide } from '../components/GestureGuide';
 import { Chip, IconButton, PrimaryButton } from '../ui/components';
 import './clay-r3-word.css';
 import './clay-r2-stroke.css';
@@ -23,11 +24,17 @@ const WRITER_PADDING = 12;
 
 function CharStroke({
   data,
+  guideKey,
+  guideSeen,
+  onGuideSeen,
   onWritingDone,
   alreadyWritten,
   clay,
 }: {
   data: CharData;
+  guideKey: string;
+  guideSeen: boolean;
+  onGuideSeen: (guideKey: string) => void;
   onWritingDone: (mistakes: number) => void;
   alreadyWritten: boolean;
   clay: boolean;
@@ -218,6 +225,22 @@ function CharStroke({
           )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
+          {phase === 'quiz' && !guideSeen && (
+            <GestureGuide
+              guideKey={guideKey}
+              kind="trace"
+              caption="跟著手指，寫第一筆"
+              toSelector='[data-testid="writer-box"]'
+              tracePoints={(data.hanziWriter.medians[0] ?? []).map(([x, y]) => {
+                const edge = surfaceSize || 300;
+                return {
+                  x: (WRITER_PADDING + (x / 1024) * (edge - WRITER_PADDING * 2)) / edge,
+                  y: (WRITER_PADDING + (1 - (y + 124) / 1024) * (edge - WRITER_PADDING * 2)) / edge,
+                };
+              })}
+              onSeen={onGuideSeen}
+            />
+          )}
         </div>
         <button
           type="button"
@@ -293,6 +316,8 @@ export function CharFlow({
   lesson,
   data,
   step,
+  guidesSeen,
+  onGuideSeen,
   onStepChange,
   onBack,
   onBackToMap,
@@ -304,6 +329,8 @@ export function CharFlow({
   lesson: Lesson;
   data: CharData;
   step: FlowStep;
+  guidesSeen: Record<string, boolean>;
+  onGuideSeen: (guideKey: string) => void;
   onStepChange: (step: FlowStep) => void;
   onBack: () => void;
   onBackToMap: () => void;
@@ -456,6 +483,9 @@ export function CharFlow({
       <DictationRecall
         key={recallSeq}
         data={data}
+        guideKey={`dictation:${lesson.id}:${data.char}`}
+        guideSeen={Boolean(guidesSeen[`dictation:${lesson.id}:${data.char}`])}
+        onGuideSeen={onGuideSeen}
         isRepeat={recallIsRepeat}
         canReappear={recallCanReappear}
         onResult={handleDictationResult}
@@ -491,7 +521,7 @@ export function CharFlow({
         </span>}
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} alreadyWritten={strokeDone} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
+      {step === 'stroke' && <CharStroke data={data} guideKey={`stroke:${lesson.id}:${data.char}`} guideSeen={Boolean(guidesSeen[`stroke:${lesson.id}:${data.char}`])} onGuideSeen={onGuideSeen} alreadyWritten={strokeDone} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
 
       {step === 'sentence' && prompt && (
         <div className="flow-prompt-audio">
@@ -529,6 +559,17 @@ export function CharFlow({
             }}
           />
           {burst && <StarBurst onDone={() => setBurst(false)} />}
+          {!guidesSeen[`word:${lesson.id}:${data.char}`] && (
+            <GestureGuide
+              guideKey={`word:${lesson.id}:${data.char}`}
+              kind="drag"
+              caption="把字卡拖進格子"
+              fromSelector=".tray"
+              toSelector='[data-testid="slot"][data-index="0"]'
+              ghostLabel="？"
+              onSeen={onGuideSeen}
+            />
+          )}
         </section>
       )}
 
@@ -549,6 +590,15 @@ export function CharFlow({
                   <Art id={clayPractice ? "ui/stage-skins/quiz-next" : "ui/puzzle"} alt="拼圖" decorative /> 開始拼
                 </PrimaryButton>
               </div>
+              {!guidesSeen[`sentence:${lesson.id}:${data.char}`] && (
+                <GestureGuide
+                  guideKey={`sentence:${lesson.id}:${data.char}`}
+                  kind="tap"
+                  caption="點開始拼"
+                  toSelector='[data-testid="btn-scatter"]'
+                  onSeen={onGuideSeen}
+                />
+              )}
             </div>
           )}
           {sentPhase === 'build' && (
@@ -567,6 +617,17 @@ export function CharFlow({
                   celebrate('correct');
                 }}
               />
+              {!guidesSeen[`sentence-build:${lesson.id}:${data.char}`] && (
+                <GestureGuide
+                  guideKey={`sentence-build:${lesson.id}:${data.char}`}
+                  kind="drag"
+                  caption="把字卡拖回格子裡"
+                  fromSelector=".tray"
+                  toSelector='[data-testid="slot"][data-index="0"]'
+                  ghostLabel="？"
+                  onSeen={onGuideSeen}
+                />
+              )}
             </>
           )}
           {sentPhase === 'done' && (
