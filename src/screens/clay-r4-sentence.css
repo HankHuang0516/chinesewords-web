@@ -213,6 +213,11 @@
   #root .flow-sentence.clay-sentence.flow-screen .build-prompt {
     top: 19.6dvh;
   }
+  /* The five- and seven-slot boards can wrap under the hint on phones.
+     Reserve clearance above the first row without changing the tile layout. */
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board:is([data-count="5"], [data-count="7"])) .build-prompt {
+    transform: translate(-50%, calc(-7dvh - var(--space-16)));
+  }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board {
     --sentence-board-shift-phone: 0.4dvh;
     margin-top: var(--sentence-board-shift-phone);
@@ -654,12 +659,4 @@
   max-width: var(--size-chip-w);
   height: var(--size-chip-h);
   min-height: var(--size-chip-h);
-}
-
-/* Five-character phone boards place the top slot row above the old hint.
-   Keep the hint visible, but outside the answer targets. */
-@media (max-width: 760px) {
-  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="5"]) .build-prompt {
-    transform: translate(-50%, calc(-7dvh - var(--space-12)));
-  }
 }
