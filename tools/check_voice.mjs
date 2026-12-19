@@ -10,13 +10,22 @@ const json = file => JSON.parse(read(file));
 const files = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true })
   .flatMap(d => d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)]) : [];
 const manifest = 'docs/voice/manifest.json';
-const additions = 'docs/voice/manifest-additions-cw243.json';
-const entries = [...json(manifest).entries, ...(fs.existsSync(additions) ? json(additions) : [])];
+// manifest 超過 connector 推送上限，增補條目另檔存放（manifest-additions*.json，依檔名排序合併）。
+// alias 條目（同 id/text/file）只把 uses 併入既有條目，供新課 scope 索引重用既有錄音，不重複計檔。
+const additionFiles = fs.readdirSync('docs/voice').filter(f => /^manifest-additions.*\.json$/.test(f)).sort().map(f => 'docs/voice/' + f);
+const entries = [];
+const byId = new Map();
+for (const e of [...json(manifest).entries, ...additionFiles.flatMap(f => json(f))]) {
+  const prev = byId.get(e.id);
+  if (e.alias && prev && prev.text === e.text && prev.file === e.file) {
+    prev.uses = [...(prev.uses ?? []), ...(e.uses ?? []).filter(u => !(prev.uses ?? []).some(x => x.lesson === u.lesson && x.kind === u.kind))];
+  } else { byId.set(e.id, e); entries.push(e); }
+}
 const fallback = json('docs/voice/allowed-fallback.json');
 const allowed = new Set(fallback.texts);
 const problems = [];
 const warn = message => console.warn('WARN', message);
-const version = createHash('sha256').update(read(manifest) + (fs.existsSync(additions) ? read(additions) : '')).digest('hex').slice(0, 12);
+const version = createHash('sha256').update(read(manifest) + additionFiles.map(read).join('')).digest('hex').slice(0, 12);
 const scopePattern = /^(common|k1b?-\d{2}|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d{2})$/;
 const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt']);
 const first = new Set(), names = new Set(), voiced = new Set();

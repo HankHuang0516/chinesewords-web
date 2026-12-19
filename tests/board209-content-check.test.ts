@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { validateContent } from '../scripts/check-content.mjs';
 import { assertExpectedCovers, emptyTotals, gradeKeyOfLessonId, loadExpected, sumExpected, METRICS } from './expected/load';
 
@@ -22,7 +22,14 @@ function loadRepo() {
     lessons,
     books: readJson('data/expansion/books.json'),
     voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
-      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
+      try { const byId = new Map(m.entries.map((e: any) => [e.id, e]));
+        for (const f of readdirSync('docs/voice').filter(f => /^manifest-additions.*\.json$/.test(f)).sort())
+          for (const e of readJson('docs/voice/' + f)) {
+            const prev = byId.get(e.id);
+            if (e.alias && prev && prev.text === e.text && prev.file === e.file)
+              prev.uses = [...(prev.uses ?? []), ...(e.uses ?? []).filter((u: any) => !(prev.uses ?? []).some((x: any) => x.lesson === u.lesson && x.kind === u.kind))];
+            else { byId.set(e.id, e); m.entries.push(e); }
+          } } catch {}
       return m; })(),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),

@@ -2,7 +2,7 @@
 // 語音／圖片缺漏、重複 ID、孤兒進度、舊存檔不相容、未查證來源上線，一律失敗。
 // 標桿下限來自現行一年級逐筆盤點（docs/expansion/BENCHMARK-209.md）。
 // 用法：node scripts/check-content.mjs [--progress <進度JSON路徑>]
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -263,7 +263,14 @@ function loadRepo(root) {
     books: readJson('data/expansion/books.json'),
     // manifest 4.8MB 超過 connector 推送上限，增補條目另檔存放、檢查時合併（#218 cw#243）
     voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
-      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
+      try { const byId = new Map(m.entries.map(e => [e.id, e]));
+        for (const f of readdirSync('docs/voice').filter(f => /^manifest-additions.*\.json$/.test(f)).sort())
+          for (const e of readJson('docs/voice/' + f)) {
+            const prev = byId.get(e.id);
+            if (e.alias && prev && prev.text === e.text && prev.file === e.file)
+              prev.uses = [...(prev.uses ?? []), ...(e.uses ?? []).filter(u => !(prev.uses ?? []).some(x => x.lesson === u.lesson && x.kind === u.kind))];
+            else { byId.set(e.id, e); m.entries.push(e); }
+          } } catch {}
       return m; })(),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
