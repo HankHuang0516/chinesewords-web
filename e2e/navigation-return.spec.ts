@@ -85,3 +85,50 @@ test('小測驗進行中，畫面和瀏覽器返回都先確認，取消保留�
   await expect.poll(() => prompts).toBe(3);
   await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
 });
+
+test('直接開拼句：退到地圖後，瀏覽器上一頁回入口而非筆順', async ({ page }) => {
+  const entry = 'http://127.0.0.1:4200/entrance';
+  await page.route(entry, route => route.fulfill({ contentType: 'text/html', body: '<title>入口</title><p>入口</p>' }));
+  await page.goto(entry);
+  await page.goto(`./${char}/sentence`);
+  const length = await page.evaluate(() => history.length);
+  for (const route of [`${char}/word`, `${char}/stroke`, map]) {
+    await page.getByTestId('btn-flow-back').click();
+    await expect.poll(() => new URL(page.url()).hash).toBe(route);
+  }
+  await page.goBack();
+  await expect(page).toHaveURL(entry, { timeout: 3_000 });
+  await expect.poll(() => page.evaluate(() => history.length)).toBe(length);
+});
+
+test('已有前進紀錄：返回地圖後不能前進重開學習畫面', async ({ page }) => {
+  await page.goto(`./${char}/stroke`);
+  await page.getByTestId('writer-box').waitFor();
+  // Create a real forward entry from the same app document.
+  await page.evaluate(() => { location.hash = location.hash.replace('/stroke', '/word'); });
+  await page.getByTestId('tile').first().waitFor();
+  await page.goBack();
+  await page.getByTestId('writer-box').waitFor();
+  await page.getByTestId('btn-flow-back').click();
+  await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
+  await page.goForward({ waitUntil: 'commit', timeout: 3_000 });
+  await expect(page).toHaveURL(/#\/lesson\/k1-01$/, { timeout: 3_000 });
+});
+
+test('直接開拼詞再進拼句：逐步退回地圖後不重開已退出的拼詞', async ({ page }) => {
+  const entry = 'http://127.0.0.1:4200/entrance';
+  await page.route(entry, route => route.fulfill({ contentType: 'text/html', body: '<title>入口</title><p>入口</p>' }));
+  await page.goto(entry);
+  await page.goto(`./${char}/word`);
+  await fill(page, '拍手');
+  await page.getByTestId('btn-next').click();
+  await fill(page, '拍一拍');
+  await page.getByTestId('btn-next').click();
+  await expect(page).toHaveURL(/\/sentence$/);
+  for (const route of [`${char}/word`, `${char}/stroke`, map]) {
+    await page.getByTestId('btn-flow-back').click();
+    await expect.poll(() => new URL(page.url()).hash).toBe(route);
+  }
+  await page.goBack();
+  await expect(page).toHaveURL(entry, { timeout: 3_000 });
+});
