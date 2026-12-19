@@ -1,9 +1,9 @@
-"""語音 manifest 分片讀寫（#219）：docs/voice/manifest{,-2,-3}.json 三片，
+"""語音 manifest 分片讀寫（#219）：docs/voice/manifest{,-2,-3,-4}.json 四片，
 每片 {meta, entries}，完整 meta 只在第一片。缺片 raise，不靜默少讀。
-寫回時 entries 均分三片、緊湊 JSON（每片 <2MB 供 GitHub connector push）。"""
+寫回時 entries 均分四片、緊湊 JSON（每片 <2MB 供 GitHub connector push）。"""
 import json, os
 
-SHARDS = ['docs/voice/manifest.json', 'docs/voice/manifest-2.json', 'docs/voice/manifest-3.json']
+SHARDS = ['docs/voice/manifest.json', 'docs/voice/manifest-2.json', 'docs/voice/manifest-3.json', 'docs/voice/manifest-4.json']
 
 def load(root):
     entries, meta = [], None
@@ -41,10 +41,10 @@ def save(root, manifest):
         if i == 0:
             meta = dict(manifest['meta'])
             meta['shards'] = SHARDS
-            meta['shard_note'] = 'entries 分三片存放（manifest.json／manifest-2.json／manifest-3.json），讀取須合併三片，完整 meta 只在本片。'
+            meta['shard_note'] = 'entries 分四片存放（manifest.json／manifest-2.json／manifest-3.json／manifest-4.json），讀取須合併四片，完整 meta 只在本片。'
         else:
             meta = {'shard': i + 1, 'shards': SHARDS,
-                    'shard_note': '語音 manifest 分片，完整 meta 見 manifest.json，讀取須合併三片。'}
+                    'shard_note': '語音 manifest 分片，完整 meta 見 manifest.json，讀取須合併四片。'}
         with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
             json.dump({'meta': meta, 'entries': chunk}, f, ensure_ascii=False, separators=(',', ':'))
             f.write('\n')

@@ -34,10 +34,10 @@ describe('board218 nani g5 content', () => {
       zhuyinChecked: 428,
       examples: 742,
       quizzes: 428,
-      quizGroups: 119,
+      quizGroups: 71,
       quizBank: 790,
-      glyphCovered: 426,
-      glyphMissing: 2,
+      glyphCovered: 428,
+      glyphMissing: 0,
       stories: 24,
       dictation: 742,
       ids: 2298,
@@ -90,14 +90,12 @@ describe('board218 nani g5 content', () => {
     expect(errors.some((e) => e.includes('quizBank'))).toBe(true);
   });
 
-  it('故意把南一課標 ready 會失敗（資產未齊；年級 open 由翰林5帶動）', () => {
+  it('故意把 grade5 標未 open 會失敗（資產已齊）', () => {
     const input = loadAll();
-    const index = input.index as { grades: { grade: number; terms: { lessons: { id: string; ready: boolean }[] }[] }[] };
-    const entry = index.grades.find((g) => g.grade === 5)!.terms
-      .flatMap((term) => term.lessons).find((l) => l.id === 'nani-g5-a-l01')!;
-    entry.ready = true;
+    const index = input.index as { grades: { grade: number; open: boolean }[] };
+    index.grades.find((g) => g.grade === 5)!.open = false;
     const { errors } = validateNaniG5Content(input);
-    expect(errors.some((e) => e.includes('不得 ready'))).toBe(true);
+    expect(errors.some((e) => e.includes('必須 open'))).toBe(true);
   });
 
   it('故意少一課會失敗', () => {

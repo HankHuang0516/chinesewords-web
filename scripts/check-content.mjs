@@ -262,6 +262,7 @@ function loadRepo(root) {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
+    // manifest 分片存放（#219），additions 已併入分片、檢查時合併四片
     voiceManifest: loadVoiceManifest(root),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),

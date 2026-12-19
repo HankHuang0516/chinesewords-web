@@ -5,9 +5,9 @@
 // 不算錯誤、非 null 須非空合理）、語詞落點、例句（#251 字句+詞句）/測驗
 // （#263）/故事+聽寫（#276）覆蓋每課、全部 id 唯一。缺字/錯注音/重複 id
 // 一律失敗，抽樣不算通過。
-// 接線片：quizzes 已轉 app 格式（每4字一組、sentence/blank/options/ruby/art），
-// #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（426/428，
-// 壼/礫 無資料 null+strokeNote）；index/books 只加本年級、資產未齊不 open/live。
+// 接線片：quizzes 已轉 app 格式（均衡分組每組>=5題、sentence/blank/options/ruby/art），
+// #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（428/428，壼/礫部件組合，
+// 壼/礫 無資料 null+strokeNote）；index/books 只加本年級、資產已齊 open/live。
 // 用法：node scripts/check-nani-g5-content.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -65,10 +65,13 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
     if (JSON.stringify(grouped) !== JSON.stringify(L.write)) {
       err(`${L.id} groups 未恰蓋全部書寫字`);
     }
-    const expectGroups = [];
-    for (let i = 0; i < L.write.length; i += 4) expectGroups.push(L.write.slice(i, i + 4));
+    // 標桿 quizItemsPerGroup>=5：18字分6+6+6、14字分7+7
+    const ng = Math.max(1, Math.round(L.write.length / 6));
+    const sizes = Array.from({ length: ng }, (_, i) => Math.floor(L.write.length / ng) + (i < L.write.length % ng ? 1 : 0));
+    const expectGroups = []; let gi0 = 0;
+    for (const sz of sizes) { expectGroups.push(L.write.slice(gi0, gi0 + sz)); gi0 += sz; }
     if (JSON.stringify(lesson.groups ?? []) !== JSON.stringify(expectGroups)) {
-      err(`${L.id} groups 不是書寫字每4字一組`);
+      err(`${L.id} groups 不是書寫字均衡分組（每組>=5）`);
     }
     // 注音/多音字逐筆照來源表；部首/筆畫 null 列統計、非 null 須合理；例句覆蓋每字
     for (const c of lesson.chars ?? []) {
@@ -217,23 +220,23 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
       }
     }
   }
-  // index/books 本年級條目與課檔一致（南一資產未齊：南一課 ready 不得 true、status 不得 live；
-  // 年級 open 可由其他出版社 ready 課帶動，如 #219 翰林5）
+  // index/books 本年級條目與課檔一致（資產已齊：open/ready 必須 true、status 必須 live）
   if (index) {
     const g5 = (index.grades ?? []).find((g) => g.grade === 5);
     if (!g5) err('index 缺 grade5');
     else {
+      if (!g5.open) err('index grade5 資產已齊必須 open');
       const entries = (g5.terms ?? []).flatMap((t) => t.lessons ?? []);
+      // grade5 可與其他出版社共存（#219 翰林5）：總數照全部條目重算，南一條目仍須 24 課
       if (g5.lessonCount !== entries.length) err(`index grade5 lessonCount ${g5.lessonCount} != 課條目 ${entries.length}`);
       const charTotal = entries.reduce((n, e) => n + [...(e.chars ?? '')].length, 0);
       if (g5.charCount !== charTotal) err(`index grade5 charCount ${g5.charCount} != 課條目字數 ${charTotal}`);
       const naniEntries = entries.filter((e) => e.publisher === 'nani');
       if (naniEntries.length !== 24) err(`index grade5 南一課條目 ${naniEntries.length} != 24`);
-      if (g5.open && !entries.some((e) => e.ready)) err('index grade5 open 但無 ready 課');
       for (const L of source.lessons) {
         const e = entries.find((x) => x.id === L.id);
         if (!e) { err(`index 缺 ${L.id}`); continue; }
-        if (e.ready) err(`index ${L.id} 資產未齊不得 ready`);
+        if (!e.ready) err(`index ${L.id} 資產已齊必須 ready`);
         if (e.publisher !== 'nani') err(`index ${L.id} publisher ${e.publisher} != nani`);
         if (e.file !== `content/${L.id}.json`) err(`index ${L.id} file ${e.file}`);
         if (e.chars !== L.write.join('')) err(`index ${L.id} chars 與來源書寫字不符`);
@@ -249,7 +252,7 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
       const b = (books.books ?? []).find((x) => x.bookId === `nani-g5-${sem}`);
       const ls = source.lessons.filter((L) => L.semester === sem);
       if (!b) { err(`books 缺 nani-g5-${sem}`); continue; }
-      if (b.status === 'live') err(`books nani-g5-${sem} 資產未齊不得 live`);
+      if (b.status !== 'live') err(`books nani-g5-${sem} 資產已齊必須 live`);
       if (b.lessonCount !== ls.length) err(`books nani-g5-${sem} lessonCount ${b.lessonCount} != ${ls.length}`);
       const cc = ls.reduce((n, L) => n + L.write.length, 0);
       if (b.charCount !== cc) err(`books nani-g5-${sem} charCount ${b.charCount} != ${cc}`);

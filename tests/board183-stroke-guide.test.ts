@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { readyLessons, type Lesson, type LessonIndex } from '../src/data/types';
+import { assertExpectedCovers, gradeKeyOfLessonId, loadExpected, sumExpected } from './expected/load';
 import {
   assertGuideCoverage,
   checkGuideCoverage,
@@ -22,11 +23,26 @@ const lessons = ready.map(
 const allChars = lessons.flatMap((l) => l.chars);
 
 describe('board183 紅色筆順引導全數覆蓋', () => {
-  it('所有 ready 課、所有字、每一筆都有引導資料（3325 字 / 36536 筆（含南一二年級461字、翰林五年級440字），含翰林一年級 300 字＋翰林二年級 482 字＋南一三年級 357 字＋南一四年級 350 字＋翰林四年級 351 字）', () => {
+  it('所有 ready 課、所有字、每一筆都有引導資料（逐出版社年級預期檔＋全站加總兩層比對，#324）', () => {
     const coverage = assertGuideCoverage(allChars);
     expect(coverage.missing).toEqual([]);
-    expect(coverage.chars).toBe(3325);
-    expect(coverage.strokes).toBe(36536);
+    const expected = loadExpected();
+    const byGrade = new Map<string, { chars: number; strokes: number }>();
+    ready.forEach((entry, i) => {
+      const key = gradeKeyOfLessonId(entry.id);
+      const g = byGrade.get(key) ?? { chars: 0, strokes: 0 };
+      g.chars += lessons[i].chars.length;
+      g.strokes += lessons[i].chars.reduce((s, c) => s + c.hanziWriter.medians.length, 0);
+      byGrade.set(key, g);
+    });
+    assertExpectedCovers(expected, new Set(byGrade.keys()));
+    for (const [key, g] of byGrade) {
+      expect(g.chars, `${key} chars`).toBe(expected.get(key)!.chars);
+      expect(g.strokes, `${key} strokes`).toBe(expected.get(key)!.strokes);
+    }
+    const tot = sumExpected(expected);
+    expect(coverage.chars).toBe(tot.chars);
+    expect(coverage.strokes).toBe(tot.strokes);
   });
 
   it('缺資料反例必須失敗：median 缺失／單點／零長度／筆數不一致', () => {

@@ -1,7 +1,7 @@
 // 語音 manifest 分片（#219）：單檔超過 GitHub connector push 上限，
-// 拆成 docs/voice/manifest.json、manifest-2.json、manifest-3.json 三片，
+// 拆成 docs/voice/manifest.json、manifest-2.json、manifest-3.json、manifest-4.json 四片，
 // 每片 { meta, entries }，完整 meta 只在第一片，其餘片 meta 註明分片。
-// 讀取一律合併三片；缺片直接 throw，不靜默少讀。
+// 讀取一律合併四片；缺片直接 throw，不靜默少讀。
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -9,6 +9,7 @@ export const VOICE_MANIFEST_SHARDS = [
   'docs/voice/manifest.json',
   'docs/voice/manifest-2.json',
   'docs/voice/manifest-3.json',
+  'docs/voice/manifest-4.json',
 ];
 
 export function loadVoiceManifest(root = '.') {

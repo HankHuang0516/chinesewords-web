@@ -10,7 +10,6 @@ const read = file => fs.readFileSync(file, 'utf8');
 const json = file => JSON.parse(read(file));
 const files = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true })
   .flatMap(d => d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)]) : [];
-
 const { entries } = loadVoiceManifest('.');
 const fallback = json('docs/voice/allowed-fallback.json');
 const allowed = new Set(fallback.texts);
@@ -104,12 +103,8 @@ function check(text, source) {
   if (allowed.has(text)) seenFallback.add(text);
   else problems.push(`未收錄且未允許回退：${source}：${text}`);
 }
-// 只查 index ready 課：未整合課檔（南一5/翰林3/4/6 等）不在 UI 上，不擋語音檢查。
-const readyIds = new Set(json('public/content/index.json').grades
-  .flatMap(g => g.terms.flatMap(t => t.lessons)).filter(l => l.ready).map(l => l.id));
 for (const file of files('public/content').filter(f => /\/(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(f))) {
   const lesson = json(file);
-  if (!readyIds.has(lesson.id)) continue;
   for (const c of lesson.chars) {
     for (const text of [c.say, ...c.words.map(w => w.w), ...c.sentences.map(s => s.text)]) check(text, file);
   }
