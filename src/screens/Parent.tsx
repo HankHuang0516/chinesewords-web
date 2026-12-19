@@ -183,7 +183,7 @@ export function Parent({
               >
                 {expanded ? "收合" : "展開"}
               </button>
-              {entry.lesson === 0 ? '首課' : `第 ${entry.lesson} 課`}〈{entry.title}〉
+              <span className="parent-lesson-name">{entry.lesson === 0 ? '首課' : `第 ${entry.lesson} 課`}〈{entry.title}〉</span>
               <span className="parent-lesson-meta">
                 完成 {learned}／{[...entry.chars].length} 個字
                 {(lesson?.quizzes ?? progress.quizStars[entry.id] ?? []).map((_, qi) => {

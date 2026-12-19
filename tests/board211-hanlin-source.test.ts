@@ -69,7 +69,7 @@ describe('board210 hanlin source', () => {
 describe('board211 index 翰林 open 與 icon', () => {
   type Idx = {
     versions: { id: string; open: boolean }[];
-    grades: { terms: { term: string; lessons: { id: string; ready: boolean; icon?: string }[] }[] }[];
+    grades: { terms: { term: string; lessons: { id: string; ready: boolean; icon?: string; publisher?: string }[] }[] }[];
   };
   const check = (index: Idx): string[] => {
     const errors: string[] = [];
@@ -78,8 +78,11 @@ describe('board211 index 翰林 open 與 icon', () => {
       for (const t of g.terms) {
         const ready = t.lessons.filter((l) => l.ready);
         for (const l of ready) if (!l.icon) errors.push(`${l.id} 缺 icon`);
-        const icons = ready.map((l) => l.icon);
-        if (new Set(icons).size !== icons.length) errors.push(`${t.term}學期 icon 重複`);
+        // #220：icon 不重複以同一出版社為範圍
+        for (const pub of new Set(ready.map((l) => l.publisher ?? 'kangxuan'))) {
+          const icons = ready.filter((l) => (l.publisher ?? 'kangxuan') === pub).map((l) => l.icon);
+          if (new Set(icons).size !== icons.length) errors.push(`${t.term}學期 icon 重複`);
+        }
       }
     }
     return errors;

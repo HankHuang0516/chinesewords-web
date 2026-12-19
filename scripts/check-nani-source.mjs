@@ -59,6 +59,11 @@ export function validateNaniSource({ source, lessons, index, books, zhuyinDict }
       for (const c of lesson.chars ?? []) {
         stats.zhuyinChecked++;
         const readings = zhuyinDict.ZYT[c.char];
+        const sourceZhuyin = L.zhuyin?.[c.char];
+        if (sourceZhuyin) {
+          if (c.zhuyin !== sourceZhuyin) err(`${L.id} ${c.char} 注音 ${c.zhuyin} != 來源表 ${sourceZhuyin}`);
+          continue;
+        }
         if (!readings) { err(`${L.id} ${c.char} 不在注音字典`); continue; }
         if (!readings.includes(c.zhuyin)) {
           err(`${L.id} ${c.char} 注音 ${c.zhuyin} 不在字典讀音 ${readings.join('/')}`);
@@ -83,7 +88,7 @@ export function validateNaniSource({ source, lessons, index, books, zhuyinDict }
   }
   stats.uniqueChars = unique.size;
   // books.json 兩冊登錄與來源一致
-  const grade = source.meta?.grade ?? 1;
+  const grade = source.meta?.grade ?? source.grade ?? 1;
   for (const [bookId, semester] of [[`nani-g${grade}-a`, 'a'], [`nani-g${grade}-b`, 'b']]) {
     const book = (books?.books ?? []).find((b) => b.bookId === bookId);
     if (!book) { err(`books.json 缺 ${bookId}`); continue; }
@@ -110,7 +115,7 @@ if (isMain) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
   const allErrors = [];
-  for (const grade of [1, 2]) {
+  for (const grade of [1, 2, 6]) {
     const source = readJson(`data/expansion/nani-g${grade}-source.json`);
     const lessons = {};
     for (const L of source.lessons) {
