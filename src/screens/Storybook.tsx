@@ -86,7 +86,7 @@ export function Storybook({
     </main>
   );
   return (
-    <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story">
+    <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story" data-last-page={isLast || undefined}>
       <header className="topbar">
         <IconButton className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
@@ -97,29 +97,31 @@ export function Storybook({
         </IconButton>
       </header>
 
-      <section className="story-body" data-testid="story-page" data-page={page}>
-        <div className="emoji-pic story-pic">
-          <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
-        </div>
-        <div className="story-words">
-          <RubyLine ruby={pages[page].ruby} size={48} keepPunctuation />
-        </div>
-        <IconButton className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
-          data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
-          <Art id="ui/stage-skins/story-prev" decorative />
-          <span className="r4-story-turn-label">上一頁</span>
-        </IconButton>
-        {!isLast && (
-          <IconButton className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
-            data-testid="btn-next-page" onClick={() => goPage(page + 1)}>
-            <Art id="ui/stage-skins/story-next" decorative />
-            <span className="r4-story-turn-label">下一頁</span>
+      <div className="story-reading-area">
+        <section className="story-body" data-testid="story-page" data-page={page}>
+          <div className="emoji-pic story-pic">
+            <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
+          </div>
+          <div className="story-words">
+            <RubyLine ruby={pages[page].ruby} size={48} keepPunctuation />
+          </div>
+          <IconButton className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
+            data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
+            <Art id="ui/stage-skins/story-prev" decorative />
+            <span className="r4-story-turn-label">上一頁</span>
           </IconButton>
-        )}
-        <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
-          {page + 1}／{pages.length}
-        </span>
-      </section>
+          {!isLast && (
+            <IconButton className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
+              data-testid="btn-next-page" onClick={() => goPage(page + 1)}>
+              <Art id="ui/stage-skins/story-next" decorative />
+              <span className="r4-story-turn-label">下一頁</span>
+            </IconButton>
+          )}
+          <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
+            {page + 1}／{pages.length}
+          </span>
+        </section>
+      </div>
       <Art id="ui/stage-skins/story-sleeping-basket" className="r3-story-sleeping" decorative />
 
       <footer className="story-footer r3-story-finish">

@@ -328,3 +328,24 @@
 @media (max-width: 640px) {
   #root .clay-r3-story .r3-story-turn { top: calc(50% - var(--story-turn) / 2 - 20px); }
 }
+
+#root .clay-r3-story .story-reading-area { display: contents; }
+@media (max-width: 640px) {
+  /* The last page reads in its own region; the footer never covers the text. */
+  #root .clay-r3-story[data-last-page] {
+    height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #root .clay-r3-story[data-last-page] .story-reading-area {
+    display: grid;
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+    overflow: auto;
+    align-items: start;
+    padding-block: var(--space-8) var(--space-24);
+    overscroll-behavior-y: contain;
+  }
+  #root .clay-r3-story[data-last-page] .story-reading-area .story-body { align-self: start; }
+  #root .clay-r3-story[data-last-page] .r3-story-finish { padding-top: var(--space-8); }
+}
