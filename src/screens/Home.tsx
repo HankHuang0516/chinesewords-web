@@ -261,18 +261,24 @@ export function Home({
         })}
       </div>
 
-      {index.grades
-        .filter((g) => g.open)
-        .map((g) =>
-          g.terms.map((t) => (
-            <section key={`${g.grade}-${t.term}`} className="term-section">
-              <h2 className={`term-title${g.grade === 1 && t.term === '上' ? ' home-visually-hidden' : ''}`}>
-                {GRADE_NAMES[g.grade - 1]}年級{t.term}學期
+      {index.grades.filter((g) => g.open).flatMap((g) =>
+        (['上', '下'] as const).flatMap((term) => {
+          // Different publishers may provide separate groups for the same
+          // semester. Render one section only when this edition has cards.
+          const lessons = g.terms
+            .filter((group) => group.term === term)
+            .flatMap((group) => group.lessons.filter(inVersion));
+          if (lessons.length === 0) return [];
+          return [
+            <section key={`${g.grade}-${term}`} className="term-section">
+              <h2 className={`term-title${g.grade === 1 && term === '上' ? ' home-visually-hidden' : ''}`}>
+                {GRADE_NAMES[g.grade - 1]}年級{term}學期
               </h2>
-              <div className="lesson-grid">{t.lessons.filter(inVersion).map(lessonCard)}</div>
-            </section>
-          )),
-        )}
+              <div className="lesson-grid">{lessons.map(lessonCard)}</div>
+            </section>,
+          ];
+        }),
+      )}
 
       <footer className="home-footer">
         <div className="version-row" role="group" aria-label="選版本">
