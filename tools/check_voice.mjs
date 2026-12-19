@@ -111,12 +111,13 @@ for (const file of files('public/content').filter(f => /\/(k1b?-\d\d|(kangxuan|n
   }
   for (const p of lesson.story.pages) check(p.text, file);
   for (const q of lesson.quizzes) {
-    if (!Array.isArray(q.items)) { problems.push(`測驗格式異常：${file} 非 quiz.items 格式`); continue; }
-    for (const item of q.items) {
-    check(item.sentence, file);
-    if (!fallback.quizClue || !Number.isInteger(item.blank) || !item.ruby[item.blank]) {
-      problems.push(`測驗遮字設定不符：${file}`);
-    }
+    // 翰林三年級 quizzes 為扁平題目陣列（無 items 分組），以 stem 為題面檢查
+    const items = Array.isArray(q.items) ? q.items : [q];
+    for (const item of items) {
+      check(item.sentence ?? item.stem, file);
+      if (item.sentence && (!fallback.quizClue || !Number.isInteger(item.blank) || !item.ruby?.[item.blank])) {
+        problems.push(`測驗遮字設定不符：${file}`);
+      }
     }
   }
 }
