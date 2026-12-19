@@ -5,3 +5,5 @@
 - 格式：webp 512x512，逐張 ≤ manifest maxBytes、逐張驗證可解碼。
 - 對照：檔名即 manifest path（public/art/hanlin-g2-*/*.webp）。`.b64` 為傳輸編碼，assets.decode 還原正式 webp。
 - 全批：621 張（課卡 24 / 生字句子 477 / 故事 120）。
+
+- 故事修正（#213）：6 課重切 5 頁，新增 18 張故事圖。

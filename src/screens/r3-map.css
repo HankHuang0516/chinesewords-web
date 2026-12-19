@@ -155,3 +155,10 @@
 @media (min-width: 1200px) {
   #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-wrap { width: 100px; height: 100px; }
 }
+
+/* 看板 #361：360/390 地圖捲動時 map-scroll-row 整列盒子蓋住 fixed 回首頁鈕
+   （elementFromPoint 命中 DIV.map-scroll-row）。列本身不吃點擊、只有 cue 鈕可點，
+   回首頁鈕 z-index 拉高確保在捲動內容之上。 */
+#root .clay-lesson-map .map-scroll-row{pointer-events:none}
+#root .clay-lesson-map .map-scroll-row .map-scroll-cue{pointer-events:auto}
+#root .clay-lesson-map .topbar>.round-btn{z-index:30 !important}
