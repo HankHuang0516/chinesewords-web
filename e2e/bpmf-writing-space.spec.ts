@@ -83,33 +83,38 @@ for (const viewport of sizes) {
   }
 }
 for (const useClay of [false, true]) {
-  test(`ㄅㄆㄇ ${useClay ? 'clay' : 'trace'} first mistake pulses three times and restarts without capturing the pointer`, async ({ page }) => {
+  test(`ㄅㄆㄇ ${useClay ? 'clay' : 'trace'} draws the wrong stroke in red, restarts and clears`, async ({ page }) => {
     await page.setViewportSize(sizes[1]);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await openWriting(page, useClay);
     await makeMistake(page, useClay);
     const hint = page.getByTestId('stroke-mistake-hint');
     await expect(hint).toBeVisible();
-    await expect(hint.locator(useClay ? '.stroke-hint-groove' : '.stroke-hint-trace')).toBeAttached();
+    await expect(hint).toHaveAttribute('data-stroke', '0');
+    await expect(hint).toHaveAttribute('data-revision', '1');
     await expect(hint).toHaveCSS('pointer-events', 'none');
-    await expect(hint.locator('.stroke-hint-frame')).toHaveCSS('border-top-color', 'rgb(184, 41, 53)');
-    const state = await hint.evaluate((el) => {
-      const animation = el.getAnimations()[0];
-      const steps = [400, 800, 1400, 1800, 2400, 2800];
+    const line = hint.locator('.stroke-guide-path');
+    await expect(line).toHaveCSS('stroke', 'rgb(214, 40, 40)');
+    const median = lesson.chars[0].hanziWriter.medians[0] as number[][];
+    const expectedPath = median.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+    await expect(line).toHaveAttribute('d', expectedPath);
+    const draw = await line.evaluate(el => {
+      const animation = el.getAnimations().find(a => (a as CSSAnimation).animationName === 'stroke-guide-draw')!;
       animation.pause();
-      return {
-        duration: animation.effect!.getTiming().duration,
-        pulses: steps.map(t => {
-          animation.currentTime = t;
-          return Number(getComputedStyle(el).opacity);
-        }),
-      };
+      const duration = Number(animation.effect!.getTiming().duration);
+      return { duration, offsets: [0.1, 0.5, 0.9].map(fraction => {
+        animation.currentTime = duration * fraction;
+        return parseFloat(getComputedStyle(el).strokeDashoffset);
+      }) };
     });
-    expect(state.duration).toBe(3000);
-    expect(state.pulses).toEqual([1, 0, 1, 0, 1, 0]);
+    expect(draw.duration).toBe(1800); // This long ㄅ stroke hits the duration cap.
+    expect(draw.offsets.every(Number.isFinite)).toBe(true);
+    expect(draw.offsets[0]).toBeGreaterThan(draw.offsets[1]);
+    expect(draw.offsets[1]).toBeGreaterThan(draw.offsets[2]);
     await makeMistake(page, useClay);
     await expect(hint).toHaveAttribute('data-revision', '2');
     await expect(hint).toHaveCount(0, { timeout: 3800 });
+    await expect(page.getByTestId('writer-box')).toHaveAttribute('data-phase', 'quiz');
   });
   test(`ㄅㄆㄇ ${useClay ? 'clay' : 'trace'} can finish writing while the hint is lit`, async ({ page }) => {
     await page.setViewportSize(sizes[1]);
@@ -128,25 +133,26 @@ for (const useClay of [false, true]) {
     await expect(page.getByTestId('btn-next')).toBeEnabled();
     await expect(page.getByTestId('stroke-mistake-hint')).toHaveCount(0);
   });
-  test(`ㄅㄆㄇ ${useClay ? 'clay' : 'trace'} reduced motion keeps yellow steady without flashing the red frame`, async ({ page }) => {
+  test(`ㄅㄆㄇ ${useClay ? 'clay' : 'trace'} reduced motion holds the red guide before fading once`, async ({ page }) => {
     await page.setViewportSize(sizes[1]);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openWriting(page, useClay);
     await makeMistake(page, useClay);
     const hint = page.getByTestId('stroke-mistake-hint');
-    await expect(hint.locator('.stroke-hint-frame')).toBeHidden();
-    const state = await hint.evaluate((el) => {
-      const animation = el.getAnimations()[0];
-      animation.pause();
-      const opacity = [800, 1600, 2000, 2100].map(t => {
-        animation.currentTime = t;
+    await expect(hint.locator('.stroke-guide-path')).toBeAttached();
+    const state = await hint.evaluate(el => {
+      const hold = el.getAnimations().find(a => (a as CSSAnimation).animationName === 'stroke-guide-hold')!;
+      hold.pause();
+      const duration = Number(hold.effect!.getTiming().duration);
+      const opacity = [0.2, 0.4, 0.6, 0.8, 0.91, 0.98].map(fraction => {
+        hold.currentTime = duration * fraction;
         return Number(getComputedStyle(el).opacity);
       });
-      return { duration: animation.effect!.getTiming().duration, opacity };
+      return { duration, opacity };
     });
-    expect(state.duration).toBe(2200);
-    for (const opacity of state.opacity.slice(0, 3)) expect(opacity).toBeCloseTo(1);
-    expect(state.opacity[3]).toBeCloseTo(0.5);
+    expect(state.duration).toBe(2500); // 1800ms draw + 700ms hold for ㄅ.
+    for (const opacity of state.opacity.slice(0, 4)) expect(opacity).toBeCloseTo(1);
+    expect(state.opacity[4]).toBeCloseTo(0.5);
+    expect(state.opacity[5]).toBeLessThan(state.opacity[4]);
   });
 }
-
