@@ -13,6 +13,7 @@ import { IconButton, PrimaryButton, SecondaryButton } from '../ui/components';
 import './clay-r2-complete.css';
 import './r3-story.css';
 import { GestureGuide } from '../components/GestureGuide';
+import { downloadShareCard } from '../share/share-card';
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
@@ -27,6 +28,7 @@ export function Storybook({
   onShowCompletion,
   onNextLesson,
   onHome,
+  stars = 0,
 }: {
   lesson: Lesson;
   guidesSeen: Record<string, boolean>;
@@ -37,10 +39,12 @@ export function Storybook({
   onShowCompletion: () => void;
   onNextLesson?: () => void;
   onHome: () => void;
+  stars?: number;
 }) {
   const pages = lesson.story.pages;
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
+  const [shareImg, setShareImg] = useState('');
   const isLast = page === pages.length - 1;
   const arrived = completedView && page === 0 && pages.length > 1;
 
@@ -78,6 +82,10 @@ export function Storybook({
         <Art id="ui/stage-skins/complete-kids" className="r2-complete-kids r2-complete-girl" decorative />
         <Art id="ui/stage-skins/course-trophy" className="course-trophy" alt="金色星星獎盃" />
         <MascotReaction reaction="cheer" />
+      </div>
+      <div className="course-share">
+        <PrimaryButton className="big-btn big-btn-primary" data-testid="btn-share-card" onClick={() => setShareImg(downloadShareCard({ lessonId: lesson.id, title: lesson.title, stars }))}>成果分享圖</PrimaryButton>
+        {shareImg && <img style={{ maxWidth: "min(320px, 90vw)", height: "auto", display: "block", margin: "12px auto" }} data-testid="share-card-preview" alt={`「${lesson.title}」成果分享圖`} src={shareImg} />}
       </div>
       <footer className="course-award-actions">
         {onNextLesson && <button type="button" className="round-btn next-btn r2-complete-next" data-ui="next-btn" aria-label="下一課" onClick={onNextLesson}><Art id="ui/stage-skins/stroke-next" decorative /></button>}

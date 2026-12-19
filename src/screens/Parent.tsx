@@ -7,6 +7,7 @@ import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
 import { useDismissOutside } from '../components/dismiss-outside';
+import { ParentFeedback } from '../components/ParentFeedback';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -159,6 +160,8 @@ export function Parent({
           )}
           {backupStatus && <p role="status">{backupStatus}</p>}
         </section>
+
+        <ParentFeedback app="chinesewords" appName="國小認字寫字" />
       </section>
 
       </div>
