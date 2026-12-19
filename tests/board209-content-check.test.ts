@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { validateContent } from '../scripts/check-content.mjs';
+import { assertExpectedCovers, emptyTotals, gradeKeyOfLessonId, loadExpected, sumExpected, METRICS } from './expected/load';
 
 // 看板 #209：全數檢查必須 (a) 現行一年級資料通過；
 // (b) 故意放入舊缺漏資料時每一類都失敗（證明檢查器真的會擋）。
@@ -20,7 +21,9 @@ function loadRepo() {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
-    voiceManifest: readJson('docs/voice/manifest.json'),
+    voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
+      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
+      return m; })(),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
   };
@@ -33,10 +36,33 @@ function codes(input: AnyRecord): string[] {
 }
 
 describe('看板 #209 全數內容檢查', () => {
-  it('現行內容（一年級58課＋翰林二年級24課＋南一二年級24課＋南一三年級24課＋南一四年級24課＋翰林四年級24課＋翰林六年級21課，199 課 3270 字）通過，僅 legacy 來源缺口警告', () => {
-    const { errors, warnings, stats } = validateContent(loadRepo());
+  it('現行內容（逐出版社年級預期檔＋全站加總兩層比對，#324）通過，僅 legacy 來源缺口警告', () => {
+    const repo = loadRepo();
+    const { errors, warnings, stats } = validateContent(repo);
     expect(errors).toEqual([]);
-    expect(stats).toMatchObject({ lessons: 199, chars: 3270, words: 6156, sentences: 3488, quizItems: 4333, storyPages: 995, books: 36 });
+    const expected = loadExpected();
+    const byGrade = new Map<string, ReturnType<typeof emptyTotals>>();
+    for (const [id, raw] of Object.entries(repo.lessons)) {
+      const lesson = raw as AnyRecord;
+      const key = gradeKeyOfLessonId(id);
+      const g = byGrade.get(key) ?? emptyTotals();
+      g.lessons += 1;
+      g.chars += lesson.chars.length;
+      for (const c of lesson.chars) {
+        g.strokes += c.hanziWriter.medians.length;
+        g.words += c.words.length;
+        g.sentences += c.sentences.length;
+      }
+      for (const q of lesson.quizzes ?? []) g.quizItems += q.items?.length ?? 0;
+      g.storyPages += lesson.story?.pages?.length ?? 0;
+      byGrade.set(key, g);
+    }
+    assertExpectedCovers(expected, new Set(byGrade.keys()));
+    for (const [key, g] of byGrade) {
+      for (const m of METRICS) expect(g[m], `${key} ${m}`).toBe(expected.get(key)![m]);
+    }
+    const tot = sumExpected(expected);
+    expect(stats).toMatchObject({ lessons: tot.lessons, chars: tot.chars, words: tot.words, sentences: tot.sentences, quizItems: tot.quizItems, storyPages: tot.storyPages, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 
@@ -68,12 +94,12 @@ describe('看板 #209 全數內容檢查', () => {
       i.books.books = i.books.books.filter((b: AnyRecord) => b.bookId !== 'nani-g6-b');
     }],
     ['重複 bookId', 'duplicate-book-id', (i) => { i.books.books.push({ ...i.books.books[0] }); }],
+    // #324：反向測試自己造假的未查證書，不依賴真年級查證狀態
     ['未查證來源標 live', 'unverified-source-live', (i) => {
-      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g3-a');
-      book.status = 'live'; book.expectedLessonIds = [];
+      const slot = i.books.books[0]; i.books.books[0] = { bookId: slot.bookId, publisher: slot.publisher, grade: slot.grade, semester: slot.semester, status: 'live', legacyId: null, lessonCount: null, charCount: null, expectedLessonIds: [], source: { status: 'unverified', schoolYear: null, edition: null, url: null, bibliography: null, capturedAt: null, gaps: ['學年度未查證'] } };
     }],
     ['未查證填課數', 'unverified-counts', (i) => {
-      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g3-a').lessonCount = 12;
+      const slot = i.books.books[0]; i.books.books[0] = { bookId: slot.bookId, publisher: slot.publisher, grade: slot.grade, semester: slot.semester, status: 'not-started', legacyId: null, lessonCount: 12, charCount: null, expectedLessonIds: null, source: { status: 'unverified', schoolYear: null, edition: null, url: null, bibliography: null, capturedAt: null, gaps: ['學年度未查證'] } };
     }],
   ];
 
