@@ -11,7 +11,7 @@ const lessons = ready.map(
 describe('課程清單 index.json', () => {
   it('版本與年級照 index 畫：康軒、南一、翰林與一年級 open', () => {
     expect(index.versions.filter((v) => v.open).map((v) => v.name)).toEqual(['康軒版', '南一版', '翰林版']);
-    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 6]); // #213 翰林二年級、#214 南一三年級、#216 南一四年級、#221 翰林六年級
+    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 5, 6]); // #213 翰林二年級、#214 南一三年級、#216 南一四年級、#218 南一五年級、#221 翰林六年級
     const g1 = index.grades[0];
     expect(g1.lessonCount).toBe(58);
     expect(g1.charCount).toBe(884);
@@ -73,7 +73,7 @@ describe('教材資料（ready 的課）', () => {
     }
   });
 
-  it('詞語與例句 ruby 對得上文字，例句字卡上限（一年級≤7、二至四年級≤15、六年級≤20）', () => {
+  it('詞語與例句 ruby 對得上文字，例句字卡上限（一年級≤7、二至五年級≤15、六年級≤20）', () => {
     for (const lesson of lessons) {
       for (const c of lesson.chars) {
         expect(c.words.length, `${c.char} words`).toBeGreaterThan(0);
@@ -84,7 +84,7 @@ describe('教材資料（ready 的課）', () => {
         for (const s of c.sentences) {
           expect(s.ruby.map((r) => r.c).join('')).toBe(s.text);
           const cards = s.ruby.filter((r) => r.z !== null);
-          expect(cards.length).toBeLessThanOrEqual((/-g6-/.test(lesson.id)) ? 20 : (/-g[234]-/.test(lesson.id)) ? 15 : 7); // #213/#214/#216/#221 高年級例句較長
+          expect(cards.length).toBeLessThanOrEqual((/-g6-/.test(lesson.id)) ? 20 : (/-g[2345]-/.test(lesson.id)) ? 15 : 7); // #213/#214/#216/#218 二至五年級、#221 六年級例句較長
           expect(s.pic.length).toBeGreaterThan(0);
         }
         expect(c.say).toContain(c.char);
