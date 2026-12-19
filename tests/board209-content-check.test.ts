@@ -69,11 +69,11 @@ describe('看板 #209 全數內容檢查', () => {
     }],
     ['重複 bookId', 'duplicate-book-id', (i) => { i.books.books.push({ ...i.books.books[0] }); }],
     ['未查證來源標 live', 'unverified-source-live', (i) => {
-      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g3-a');
+      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g5-a');
       book.status = 'live'; book.expectedLessonIds = [];
     }],
     ['未查證填課數', 'unverified-counts', (i) => {
-      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g3-a').lessonCount = 12;
+      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g5-a').lessonCount = 12;
     }],
   ];
 
