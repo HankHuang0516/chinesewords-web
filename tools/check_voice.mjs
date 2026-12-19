@@ -10,12 +10,13 @@ const json = file => JSON.parse(read(file));
 const files = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true })
   .flatMap(d => d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)]) : [];
 const manifest = 'docs/voice/manifest.json';
-const { entries } = json(manifest);
+const additions = 'docs/voice/manifest-additions-cw243.json';
+const entries = [...json(manifest).entries, ...(fs.existsSync(additions) ? json(additions) : [])];
 const fallback = json('docs/voice/allowed-fallback.json');
 const allowed = new Set(fallback.texts);
 const problems = [];
 const warn = message => console.warn('WARN', message);
-const version = createHash('sha256').update(read(manifest)).digest('hex').slice(0, 12);
+const version = createHash('sha256').update(read(manifest) + (fs.existsSync(additions) ? read(additions) : '')).digest('hex').slice(0, 12);
 const scopePattern = /^(common|k1b?-\d{2}|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d{2})$/;
 const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt']);
 const first = new Set(), names = new Set(), voiced = new Set();

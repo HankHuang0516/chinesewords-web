@@ -21,7 +21,9 @@ function loadRepo() {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
-    voiceManifest: readJson('docs/voice/manifest.json'),
+    voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
+      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
+      return m; })(),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
   };
