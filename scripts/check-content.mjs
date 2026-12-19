@@ -261,7 +261,10 @@ function loadRepo(root) {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
-    voiceManifest: readJson('docs/voice/manifest.json'),
+    // manifest 4.8MB 超過 connector 推送上限，增補條目另檔存放、檢查時合併（#218 cw#243）
+    voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
+      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
+      return m; })(),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
   };
