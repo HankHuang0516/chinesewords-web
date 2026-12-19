@@ -415,7 +415,10 @@ const add = (name, opts) => S.push({ name, ...opts });
 // home / entry
 add('home-empty', { seed: progress(), setup: p => goto(p, '#/') });
 add('home-full', { seed: progress({ full: true, supporter: true, guidesAll: true }), setup: p => goto(p, '#/') });
-add('home-voice-note', { seed: progress(), voiceNoteSeen: false, setup: async p => { await goto(p, '#/', 1600); } });
+add('home-voice-note', { seed: progress(), voiceNoteSeen: false, setup: async p => {
+  await goto(p, '#/', 1600);
+  await p.getByTestId('voice-first-note').waitFor({ state: 'visible' });
+} });
 add('home-support-locked-cards', { seed: progress({ stars40: true }), setup: p => goto(p, '#/') });
 add('home-support-dialog', { seed: progress({ stars40: true }), setup: async p => { await goto(p, '#/lesson/k1b-12'); await p.waitForTimeout(400); } });
 add('home-support-hinted', { seed: progress({ stars40: true }), setup: async p => { await goto(p, '#/lesson/k1b-12'); await p.getByTestId('support-external').click(); await p.waitForTimeout(300); } });
@@ -631,7 +634,17 @@ async function newSeededPage(st, vp) {
   }, { seed, settings, qa, vns });
   // 語音提示只在「無錄音＋無台灣語音」出現；common 語音齊全後合法不跳，
   // 稽核攔截 common index 模擬無錄音情境，才能量到提示與點外消失（不放寬判定）。
-  if (!vns) await page.route(/voice\/common\/index\.json/, r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 'audit', files: {}, warm: [] }) }).catch(() => {}));
+  if (!vns) {
+    await page.route(/voice\/common\/index\.json/, r => r.fulfill({
+      json: { version: 'audit', files: {}, warm: [] },
+    }));
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        value: Object.assign(new EventTarget(), { getVoices: () => [], cancel() {}, speak() {} }),
+      });
+    });
+  }
   if (st.route) await st.route(page);
   return { ctx, page };
 }
@@ -744,16 +757,7 @@ await check('toast-click-through', [360, 640], { seed: progress() }, async page 
   return 'toast pointer-events:none，確認鈕可按';
 });
 await check('voice-note-outside', [360, 640], { seed: progress(), voiceNoteSeen: false }, async page => {
-  // Exercise the real fallback, independent of the browser's installed voices
-  // and the production recording pack. Keep the original click assertions.
-  await page.route('**/voice/common/index.json', route => route.fulfill({
-    json: { version: 'test', files: {}, warm: [] },
-  }));
   await page.addInitScript(() => {
-    Object.defineProperty(window, 'speechSynthesis', {
-      configurable: true,
-      value: Object.assign(new EventTarget(), { getVoices: () => [], cancel() {}, speak() {} }),
-    });
     document.addEventListener('pointerdown', () => {
       document.documentElement.dataset.qaVoiceNoteAtPointerDown =
         String(Boolean(document.querySelector('[data-testid="voice-first-note"]')));
