@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { validateContent } from '../scripts/check-content.mjs';
+import { assertExpectedCovers, emptyTotals, gradeKeyOfLessonId, loadExpected, sumExpected, METRICS } from './expected/load';
 
 // 看板 #209：全數檢查必須 (a) 現行一年級資料通過；
 // (b) 故意放入舊缺漏資料時每一類都失敗（證明檢查器真的會擋）。
@@ -33,10 +34,33 @@ function codes(input: AnyRecord): string[] {
 }
 
 describe('看板 #209 全數內容檢查', () => {
-  it('現行內容（一年級58課＋翰林二年級24課＋南一二年級24課＋南一三年級24課＋南一四年級24課＋翰林四年級24課，178 課 2885 字）通過，僅 legacy 來源缺口警告', () => {
-    const { errors, warnings, stats } = validateContent(loadRepo());
+  it('現行內容（逐出版社年級預期檔＋全站加總兩層比對，#324）通過，僅 legacy 來源缺口警告', () => {
+    const repo = loadRepo();
+    const { errors, warnings, stats } = validateContent(repo);
     expect(errors).toEqual([]);
-    expect(stats).toMatchObject({ lessons: 178, chars: 2885, words: 5770, sentences: 3103, quizItems: 3918, storyPages: 890, books: 36 });
+    const expected = loadExpected();
+    const byGrade = new Map<string, ReturnType<typeof emptyTotals>>();
+    for (const [id, raw] of Object.entries(repo.lessons)) {
+      const lesson = raw as AnyRecord;
+      const key = gradeKeyOfLessonId(id);
+      const g = byGrade.get(key) ?? emptyTotals();
+      g.lessons += 1;
+      g.chars += lesson.chars.length;
+      for (const c of lesson.chars) {
+        g.strokes += c.hanziWriter.medians.length;
+        g.words += c.words.length;
+        g.sentences += c.sentences.length;
+      }
+      for (const q of lesson.quizzes ?? []) g.quizItems += q.items?.length ?? 0;
+      g.storyPages += lesson.story?.pages?.length ?? 0;
+      byGrade.set(key, g);
+    }
+    assertExpectedCovers(expected, new Set(byGrade.keys()));
+    for (const [key, g] of byGrade) {
+      for (const m of METRICS) expect(g[m], `${key} ${m}`).toBe(expected.get(key)![m]);
+    }
+    const tot = sumExpected(expected);
+    expect(stats).toMatchObject({ lessons: tot.lessons, chars: tot.chars, words: tot.words, sentences: tot.sentences, quizItems: tot.quizItems, storyPages: tot.storyPages, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 
