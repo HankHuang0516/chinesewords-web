@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { validateContent } from '../scripts/check-content.mjs';
+import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 import { assertExpectedCovers, emptyTotals, gradeKeyOfLessonId, loadExpected, sumExpected, METRICS } from './expected/load';
 
 // 看板 #209：全數檢查必須 (a) 現行一年級資料通過；
@@ -21,9 +22,7 @@ function loadRepo() {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
-    voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
-      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
-      return m; })(),
+    voiceManifest: loadVoiceManifest('.'),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
   };
