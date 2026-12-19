@@ -7,6 +7,7 @@ import { PICTURE_QUIZ_FIRST_INDEX, pictureQuizQuestions, repWord } from '../data
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
+import { ParentFeedback } from '../components/ParentFeedback';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -142,6 +143,7 @@ export function Parent({
           </div>
         )}
         {backupStatus && <p role="status">{backupStatus}</p>}
+        <ParentFeedback app="bpmf" appName="幼稚園ㄅㄆㄇ" />
       </section>
 
       {lessons.map((lesson) => {
