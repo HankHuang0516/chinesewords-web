@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 4395,
+ "total": 5136,
  "counts": {
   "介面圖示": 91,
-  "課卡圖示": 106,
-  "生字句子圖": 2148,
+  "課卡圖示": 130,
+  "生字句子圖": 2576,
   "測驗圖": 1204,
-  "故事圖": 650,
-  "背景圖": 196
+  "故事圖": 891,
+  "背景圖": 244
  },
  "entries": [
   {
@@ -49433,6 +49433,8585 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/cover",
+   "path": "public/art/nani-g5-a-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l01",
+   "art": "《幸福筆記本》課卡圖：幸福筆記本",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/cover",
+   "path": "public/art/nani-g5-a-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l02",
+   "art": "《做人做事做長久》課卡圖：做人做事做長久",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/cover",
+   "path": "public/art/nani-g5-a-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l03",
+   "art": "《孔雀錯了》課卡圖：孔雀錯了",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/cover",
+   "path": "public/art/nani-g5-a-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l04",
+   "art": "《特別的海》課卡圖：特別的海",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/cover",
+   "path": "public/art/nani-g5-a-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l05",
+   "art": "《漫遊花東》課卡圖：漫遊花東",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/cover",
+   "path": "public/art/nani-g5-a-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l06",
+   "art": "《護送螃蟹過馬路》課卡圖：護送螃蟹過馬路",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/cover",
+   "path": "public/art/nani-g5-a-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l07",
+   "art": "《高第的魔法建築》課卡圖：高第的魔法建築",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/cover",
+   "path": "public/art/nani-g5-a-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l08",
+   "art": "《嘗嘗我的家鄉味》課卡圖：嘗嘗我的家鄉味",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/cover",
+   "path": "public/art/nani-g5-a-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l09",
+   "art": "《小小力量將世界照亮》課卡圖：小小力量將世界照亮",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/cover",
+   "path": "public/art/nani-g5-a-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l10",
+   "art": "《男生說，女生說》課卡圖：男生說，女生說",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/cover",
+   "path": "public/art/nani-g5-a-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l11",
+   "art": "《耶誕禮物》課卡圖：耶誕禮物",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/cover",
+   "path": "public/art/nani-g5-a-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-a-l12",
+   "art": "《漫遊詩情》課卡圖：漫遊詩情",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/cover",
+   "path": "public/art/nani-g5-b-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l01",
+   "art": "《穿越時空的味道》課卡圖：穿越時空的味道",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/cover",
+   "path": "public/art/nani-g5-b-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l02",
+   "art": "《在黑暗中乘著音樂飛翔》課卡圖：在黑暗中乘著音樂飛翔",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/cover",
+   "path": "public/art/nani-g5-b-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l03",
+   "art": "《色香味的陽光》課卡圖：色香味的陽光",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/cover",
+   "path": "public/art/nani-g5-b-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l04",
+   "art": "《縣官審石頭》課卡圖：縣官審石頭",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/cover",
+   "path": "public/art/nani-g5-b-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l05",
+   "art": "《高明說話術》課卡圖：高明說話術",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/cover",
+   "path": "public/art/nani-g5-b-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l06",
+   "art": "《讀書報告—佐賀的超級阿嬤》課卡圖：讀書報告—佐賀的超級阿嬤",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/cover",
+   "path": "public/art/nani-g5-b-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l07",
+   "art": "《魔術師爸爸》課卡圖：魔術師爸爸",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/cover",
+   "path": "public/art/nani-g5-b-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l08",
+   "art": "《八歲，一個人去旅行》課卡圖：八歲，一個人去旅行",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/cover",
+   "path": "public/art/nani-g5-b-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l09",
+   "art": "《紅鼻子醫生》課卡圖：紅鼻子醫生",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/cover",
+   "path": "public/art/nani-g5-b-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l10",
+   "art": "《沉默的動物園》課卡圖：沉默的動物園",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/cover",
+   "path": "public/art/nani-g5-b-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l11",
+   "art": "《地下護衛軍》課卡圖：地下護衛軍",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/cover",
+   "path": "public/art/nani-g5-b-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g5-b-l12",
+   "art": "《金字塔之謎》課卡圖：金字塔之謎",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1wa9eew",
+   "path": "public/art/nani-g5-a-l01/1wa9eew.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：退潮後的沙灘留下了許多小貝殼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0cbd0xo",
+   "path": "public/art/nani-g5-a-l01/0cbd0xo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：某天放學後，我們在圖書館相遇",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0636273",
+   "path": "public/art/nani-g5-a-l01/0636273.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：爺爺邁著穩健的步伐走上山坡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/02rwdst",
+   "path": "public/art/nani-g5-a-l01/02rwdst.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：弟弟拖著小行李箱跟在媽媽身後",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/124vbvk",
+   "path": "public/art/nani-g5-a-l01/124vbvk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：跑完操場兩圈後，我感到有些疲累",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0q5clhr",
+   "path": "public/art/nani-g5-a-l01/0q5clhr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：下課鐘一響，同學們擁向福利社",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/106atky",
+   "path": "public/art/nani-g5-a-l01/106atky.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：農夫打開水閘，灌溉整片稻田",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1dxaq6g",
+   "path": "public/art/nani-g5-a-l01/1dxaq6g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：連續讀書兩小時，他開始覺得倦了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1spjriv",
+   "path": "public/art/nani-g5-a-l01/1spjriv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：她把老師的恩情牢牢記在心裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1vt5d3u",
+   "path": "public/art/nani-g5-a-l01/1vt5d3u.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：我在轉角遇見了多年不見的朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0mn27az",
+   "path": "public/art/nani-g5-a-l01/0mn27az.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：值日生仔細擦拭每一張課桌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1f7jvps",
+   "path": "public/art/nani-g5-a-l01/1f7jvps.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：牆上留著一道淺淺的水痕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0uafkgs",
+   "path": "public/art/nani-g5-a-l01/0uafkgs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：他弄壞了同學的傘，決定賠一把新的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1e7kqzi",
+   "path": "public/art/nani-g5-a-l01/1e7kqzi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：努力練習，是償還教練期望的方法",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/010kkcf",
+   "path": "public/art/nani-g5-a-l01/010kkcf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：麵包烤得太久，邊緣已經焦黑了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/19ijpfx",
+   "path": "public/art/nani-g5-a-l01/19ijpfx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：做實驗時，謹記老師提醒的安全事項",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1kzg0iu",
+   "path": "public/art/nani-g5-a-l01/1kzg0iu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：過馬路時要慎看左右來車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0sz8hqi",
+   "path": "public/art/nani-g5-a-l01/0sz8hqi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "畫面呈現：這件外套較厚，適合冬天穿",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/19xy8se",
+   "path": "public/art/nani-g5-a-l01/19xy8se.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第1頁：暑假的某個清晨，小芸拖著小水桶走到沙灘，想把退潮後的小螃蟹送回海裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1492857",
+   "path": "public/art/nani-g5-a-l01/1492857.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第2頁：沙灘上躺著一本被海水打濕的筆記本，封面寫著「幸福筆記本」。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0gsfrhp",
+   "path": "public/art/nani-g5-a-l01/0gsfrhp.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第3頁：她小心地擦去封面上的水痕，翻開第一頁，裡面寫著年邁的奶奶每天清晨散步的笑容。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/03aymcj",
+   "path": "public/art/nani-g5-a-l01/03aymcj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第4頁：接著她讀到，有人寫下疲累一天後喝到一碗熱湯的滿足，也有人寫下遇上一位陌生人幫忙撿起掉落的東西。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0ylls2e",
+   "path": "public/art/nani-g5-a-l01/0ylls2e.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第5頁：讀著讀著，孩子們一擁而上，圍著她問筆記本裡還寫了什麼。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/0vths3b",
+   "path": "public/art/nani-g5-a-l01/0vths3b.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第6頁：小芸把自己的心意灌注在空白頁上，寫下今天的幸福：海浪、螃蟹，還有大家的笑聲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/13tgi4h",
+   "path": "public/art/nani-g5-a-l01/13tgi4h.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第7頁：天色漸暗，她的眼皮有些倦了，卻一點也不焦急，慢慢把螃蟹放回水裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1bh6a5o",
+   "path": "public/art/nani-g5-a-l01/1bh6a5o.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第8頁：最後她把筆記本謹慎地收進背包，心裡想，幸福不用比較，只要認真收集就好。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l01/1iaqztw",
+   "path": "public/art/nani-g5-a-l01/1iaqztw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "故事《幸福筆記本的故事》第9頁：她還在最後一頁寫下：謝謝這本筆記本，讓我學會感恩每一個平凡的日子，也謝謝願意賠償弄壞的沙堡的小哥哥，他讓我知道，做錯事勇敢負責也是一種幸福。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0o453d2",
+   "path": "public/art/nani-g5-a-l02/0o453d2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：木工師傅正在量測櫃子的尺寸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0ger6bn",
+   "path": "public/art/nani-g5-a-l02/0ger6bn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：牆上的鐵釘掛著一幅全家福",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0ka1qi7",
+   "path": "public/art/nani-g5-a-l02/0ka1qi7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：因為大雨，運動會延到下週舉行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1216fkg",
+   "path": "public/art/nani-g5-a-l02/1216fkg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：她把剛寫好的卡片遞給老師",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/062yz13",
+   "path": "public/art/nani-g5-a-l02/062yz13.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：這座森林擁有豐富的動植物資源",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/06k7526",
+   "path": "public/art/nani-g5-a-l02/06k7526.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：他穩穩地把水杯放在桌子中央",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1ucq4bm",
+   "path": "public/art/nani-g5-a-l02/1ucq4bm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：進電梯後，請按一下五樓的按鈕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0xxfybq",
+   "path": "public/art/nani-g5-a-l02/0xxfybq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：芒果熟透了，散發出香甜的氣味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1mmbsl2",
+   "path": "public/art/nani-g5-a-l02/1mmbsl2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：出發前先確認門窗都已經關好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1fngqro",
+   "path": "public/art/nani-g5-a-l02/1fngqro.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：他拿起掃把，把落葉掃成一堆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0xwc87q",
+   "path": "public/art/nani-g5-a-l02/0xwc87q.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：完成今天的任務後才能去打球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1ulc3eb",
+   "path": "public/art/nani-g5-a-l02/1ulc3eb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：大家都讚他勇敢承認自己的錯誤",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/023q88d",
+   "path": "public/art/nani-g5-a-l02/023q88d.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：公園入口立著一塊紀念石碑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1i62b8j",
+   "path": "public/art/nani-g5-a-l02/1i62b8j.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：她這學期的成績進步了許多",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/14nfqdb",
+   "path": "public/art/nani-g5-a-l02/14nfqdb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：濃霧成了開車時最大的障礙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0q5smwo",
+   "path": "public/art/nani-g5-a-l02/0q5smwo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：分工合作能提高做事的效率",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/01b4v0i",
+   "path": "public/art/nani-g5-a-l02/01b4v0i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：這首詩的意涵值得慢慢體會",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/166nvvb",
+   "path": "public/art/nani-g5-a-l02/166nvvb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "畫面呈現：我們預先訂好了週末的車票",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/12r2yt8",
+   "path": "public/art/nani-g5-a-l02/12r2yt8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第1頁：巷口的木工師傅傅伯伯答應教阿哲做一張小板凳，條件只有一個：做人做事都要做長久。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0ze5qf0",
+   "path": "public/art/nani-g5-a-l02/0ze5qf0.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第2頁：第一天，傅伯伯先遞給阿哲一支鉛筆，要他準確量好每一塊木板的長度，再用釘子一根一根固定。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1ejk1q6",
+   "path": "public/art/nani-g5-a-l02/1ejk1q6.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第3頁：阿哲的手一直抖，傅伯伯按住他的手說，穩穩來，不要急，木頭會感覺到你的心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0kauvma",
+   "path": "public/art/nani-g5-a-l02/0kauvma.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第4頁：接著幾天，阿哲熟練地刨著木板，木屑落滿一地，他拿起掃把仔細掃乾淨，連角落也不放過。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0rg5fd9",
+   "path": "public/art/nani-g5-a-l02/0rg5fd9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第5頁：板凳完成那天，鄰居們都來試坐，有人讚美凳面磨得平滑，有人說這樣的手藝一定會有好口碑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1gqtirx",
+   "path": "public/art/nani-g5-a-l02/1gqtirx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第6頁：工作室牆上掛著一塊石碑，刻著「手藝傳家」，旁邊貼著獎狀，他連續三年都是店裡業績最好的師傅，架上擺著豐富的木料。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0kihnqx",
+   "path": "public/art/nani-g5-a-l02/0kihnqx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第7頁：傅伯伯笑著說，木工的內涵不在快，而在細節，做這行更是為人服務的心意。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/0viofgx",
+   "path": "public/art/nani-g5-a-l02/0viofgx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第8頁：阿哲摸著板凳，心裡明白，延長線可以接得很長，但真正長久的，是認真把一件事做好的態度。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l02/1jbjytc",
+   "path": "public/art/nani-g5-a-l02/1jbjytc.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "故事《做人做事做長久的故事》第9頁：從此他做功課不再馬虎，因為他預見，今日的馬虎就是明日的障礙，而踏實的效率來自每一天把該做的事做到位。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0b37wjl",
+   "path": "public/art/nani-g5-a-l03/0b37wjl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：老師在作業本上寫下溫暖的評語",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1qybfzs",
+   "path": "public/art/nani-g5-a-l03/1qybfzs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：他的個性開朗，很容易交到朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/140gyk4",
+   "path": "public/art/nani-g5-a-l03/140gyk4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：遠山看似一幅淡淡的水墨畫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/01arqfb",
+   "path": "public/art/nani-g5-a-l03/01arqfb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：考卷發下來後，先檢查姓名欄位",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1viz2qg",
+   "path": "public/art/nani-g5-a-l03/1viz2qg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：他把事情的經過說得清清楚楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1amg38r",
+   "path": "public/art/nani-g5-a-l03/1amg38r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：廟會那天，街道上張燈結綵好熱鬧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1cb9egd",
+   "path": "public/art/nani-g5-a-l03/1cb9egd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：橡皮擦用久了，邊角變得圓圓的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0ozlqye",
+   "path": "public/art/nani-g5-a-l03/0ozlqye.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：她在畫紙上塗滿了鮮豔的色彩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/06drfbx",
+   "path": "public/art/nani-g5-a-l03/06drfbx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：全班一起拼完了千片的大拼圖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0cccbmo",
+   "path": "public/art/nani-g5-a-l03/0cccbmo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：聽到好消息，他眉開眼笑地跳起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0cbmsg9",
+   "path": "public/art/nani-g5-a-l03/0cbmsg9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：妹妹字跡秀麗，常常被老師稱讚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/05qwk2y",
+   "path": "public/art/nani-g5-a-l03/05qwk2y.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：與其妒忌別人，不如努力充實自己",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0ya4ocb",
+   "path": "public/art/nani-g5-a-l03/0ya4ocb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：他忌吃辣，一點辣椒都不敢碰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/19zrh9e",
+   "path": "public/art/nani-g5-a-l03/19zrh9e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：客廳的屏風上畫著山水風景",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0hqcewg",
+   "path": "public/art/nani-g5-a-l03/0hqcewg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：我們要珍惜和家人相處的時光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1cgwj7w",
+   "path": "public/art/nani-g5-a-l03/1cgwj7w.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：慈母手中的針線，縫滿了愛意",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1l6d9rw",
+   "path": "public/art/nani-g5-a-l03/1l6d9rw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：說謊被發現後，他感到十分慚愧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1ao89c9",
+   "path": "public/art/nani-g5-a-l03/1ao89c9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "畫面呈現：辜負大家的信任，讓她心中有愧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1mcygwm",
+   "path": "public/art/nani-g5-a-l03/1mcygwm.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第1頁：孔雀是森林裡最愛漂亮的鳥，每天都要對著水面照很久。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/023f2kb",
+   "path": "public/art/nani-g5-a-l03/023f2kb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第2頁：這天牠展開尾巴，評語寫滿了讚美，連蝴蝶都說牠眉清目秀。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0cwyv3f",
+   "path": "public/art/nani-g5-a-l03/0cwyv3f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第3頁：可是當牠嘲笑烏鴉的叫聲難聽，又嫌小兔子的耳朵太長，朋友們一個個走開了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/10lm3ll",
+   "path": "public/art/nani-g5-a-l03/10lm3ll.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第4頁：孔雀索性獨自站在枝頭，越想越覺得委屈，忍不住掉下眼淚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0es3t4p",
+   "path": "public/art/nani-g5-a-l03/0es3t4p.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第5頁：慈祥的老象走過來告訴牠，懂得愛惜別人才會被愛惜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0ju5epw",
+   "path": "public/art/nani-g5-a-l03/0ju5epw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第6頁：孔雀想起自己糊里糊塗說過的話，羞得滿臉通紅，慚愧地低下頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/17wolo4",
+   "path": "public/art/nani-g5-a-l03/17wolo4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第7頁：牠鼓起勇氣，拿起橡皮擦擦掉寫在樹幹上的刻薄話，寫下道歉的字句。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1j6r2k1",
+   "path": "public/art/nani-g5-a-l03/1j6r2k1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第8頁：隔天一早，孔雀把考卷般整齊的羽毛收好，認真對著鏡子練習說「謝謝」和「對不起」。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/02aed3h",
+   "path": "public/art/nani-g5-a-l03/02aed3h.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第9頁：牠看著鏡子裡的自己，似乎明白了什麼，原來道歉並不可怕，可怕的是假裝沒事。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/07mxsx5",
+   "path": "public/art/nani-g5-a-l03/07mxsx5.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第10頁：森林裡張燈結綵，大家為和解的野餐做準備，小兔子還拿出拼音卡，教孔雀拼出「謝謝」兩個字。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/0eskucg",
+   "path": "public/art/nani-g5-a-l03/0eskucg.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第11頁：從此牠不再妒忌別人，學會了清楚表達心意，也把屏風上的舊畫換成大家一起野餐的畫。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l03/1gjbmm5",
+   "path": "public/art/nani-g5-a-l03/1gjbmm5.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "故事《孔雀錯了的故事》第12頁：森林又恢復了歡笑，孔雀終於明白，真正的美麗是有一顆願意認錯的心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1owivbz",
+   "path": "public/art/nani-g5-a-l04/1owivbz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：清晨的霧氣呈現淡淡的乳白色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/16a4lwy",
+   "path": "public/art/nani-g5-a-l04/16a4lwy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：晚霞渲染了整片西邊的天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0i0cs88",
+   "path": "public/art/nani-g5-a-l04/0i0cs88.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：垃圾放太久，會散發出臭味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/01ymtsu",
+   "path": "public/art/nani-g5-a-l04/01ymtsu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：雨水慢慢滲進乾燥的泥土裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/02ylj36",
+   "path": "public/art/nani-g5-a-l04/02ylj36.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：火山噴發時，岩漿緩緩流下山坡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0tx7doz",
+   "path": "public/art/nani-g5-a-l04/0tx7doz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：山邊的泉水清澈又冰涼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1ppihov",
+   "path": "public/art/nani-g5-a-l04/1ppihov.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：這座農場生產新鮮的蔬菜水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1p229xl",
+   "path": "public/art/nani-g5-a-l04/1p229xl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：老房子的煙囪冒出裊裊白煙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1lzcwfx",
+   "path": "public/art/nani-g5-a-l04/1lzcwfx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：同學們列隊走進禮堂參加典禮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0bn2x8f",
+   "path": "public/art/nani-g5-a-l04/0bn2x8f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：夜空星羅棋布，美得令人屏息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0yyfcvz",
+   "path": "public/art/nani-g5-a-l04/0yyfcvz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：陽光照耀著金黃色的稻田",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1u9dij2",
+   "path": "public/art/nani-g5-a-l04/1u9dij2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：夏夜的草叢裡閃著點點螢光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0ncpg01",
+   "path": "public/art/nani-g5-a-l04/0ncpg01.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：強烈的燈光讓人感到目眩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0tv5i15",
+   "path": "public/art/nani-g5-a-l04/0tv5i15.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：這件事和他沒有任何關係",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0plxeef",
+   "path": "public/art/nani-g5-a-l04/0plxeef.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：漲潮時，海水慢慢淹過沙灘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1t1elh7",
+   "path": "public/art/nani-g5-a-l04/1t1elh7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：這種植物的葉子形狀很特殊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/05k5klg",
+   "path": "public/art/nani-g5-a-l04/05k5klg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：湖面呈現出天空的倒影",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1mlu08p",
+   "path": "public/art/nani-g5-a-l04/1mlu08p.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "畫面呈現：他以全新的面貌迎接新學期",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0swc4ed",
+   "path": "public/art/nani-g5-a-l04/0swc4ed.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第1頁：小海的家住在海邊，媽媽常說，海是會變魔術的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1upetu9",
+   "path": "public/art/nani-g5-a-l04/1upetu9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第2頁：清晨的海是乳白色的，陽光把雲染成淡淡的橘色，彷彿整片天空都被渲染過。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1u3jh0s",
+   "path": "public/art/nani-g5-a-l04/1u3jh0s.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第3頁：到了中午，浪花滲入沙灘的縫隙，又悄悄退回去，只留下一串細細的足跡，海面上星羅棋布地漂著小船。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1xdggxo",
+   "path": "public/art/nani-g5-a-l04/1xdggxo.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第4頁：傍晚時分，海面閃耀著金光，像撒滿了螢光的小星星，看得小海目眩神迷。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/18rjeiu",
+   "path": "public/art/nani-g5-a-l04/18rjeiu.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第5頁：可是有一天，工廠的煙囪冒出黑煙，海水變了面貌，魚兒紛紛游走，連螃蟹也不見了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/1fqxqj2",
+   "path": "public/art/nani-g5-a-l04/1fqxqj2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第6頁：小海聞到一股淡淡的臭味，順著味道找到一處冒著泡泡的泉水，村長說這裡出產的魚蝦最鮮美，特殊的地理讓海水呈現出不同的顏色。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0qvsmll",
+   "path": "public/art/nani-g5-a-l04/0qvsmll.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第7頁：小海和同學們排列成一隊，拿著水桶淨灘，決心讓海恢復原來的樣子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0lp5d4e",
+   "path": "public/art/nani-g5-a-l04/0lp5d4e.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第8頁：他們發現海底火山噴出的岩漿冷卻後會形成新的岩石，彷彿海也有自己的生命。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/00tclu2",
+   "path": "public/art/nani-g5-a-l04/00tclu2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第9頁：潮水漲潮又退潮，小海明白，海和人的關係密不可分，保護海就是保護家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l04/0plvhei",
+   "path": "public/art/nani-g5-a-l04/0plvhei.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "故事《特別的海的故事》第10頁：幾個月後，海水重新變得清澈，魚群回來了，小海站在岸邊，看著海浪一波波湧上來，覺得這片特別的海又活了過來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/005gfo0",
+   "path": "public/art/nani-g5-a-l05/005gfo0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：車子緩緩駛進安靜的山中小村莊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1gyh0vc",
+   "path": "public/art/nani-g5-a-l05/1gyh0vc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：這條陡坡讓大家走得氣喘吁吁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0ioh7yg",
+   "path": "public/art/nani-g5-a-l05/0ioh7yg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：山壁陡峭，攀登時要特別小心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0lczz4t",
+   "path": "public/art/nani-g5-a-l05/0lczz4t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：花蕾在清晨的陽光下慢慢打開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1koihkf",
+   "path": "public/art/nani-g5-a-l05/1koihkf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：我們站在崖邊眺望遠方的海洋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0hozi4r",
+   "path": "public/art/nani-g5-a-l05/0hozi4r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：小魚躍出水面，濺起一朵水花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1ux9wvd",
+   "path": "public/art/nani-g5-a-l05/1ux9wvd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：地面有個凹洞，走路要看清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/16ej0l4",
+   "path": "public/art/nani-g5-a-l05/16ej0l4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：牆上凸出一塊磚，經過時要小心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/16phk5v",
+   "path": "public/art/nani-g5-a-l05/16phk5v.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：路邊的大坑積滿了雨水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1ins5yw",
+   "path": "public/art/nani-g5-a-l05/1ins5yw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：爸爸用斧頭劈開乾燥的木柴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1jz0233",
+   "path": "public/art/nani-g5-a-l05/1jz0233.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：雄偉的山峰在雲霧中若隱若現",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/104liqq",
+   "path": "public/art/nani-g5-a-l05/104liqq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：他有一個偉大的夢想，想環遊世界",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/08aa1ja",
+   "path": "public/art/nani-g5-a-l05/08aa1ja.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：我們登上山頂，臨風欣賞美景",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0z3h9gt",
+   "path": "public/art/nani-g5-a-l05/0z3h9gt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：縱然路途遙遠，我們仍堅持前進",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/023qeyp",
+   "path": "public/art/nani-g5-a-l05/023qeyp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：田裡的稻穗被風吹得輕輕搖晃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1frnrbc",
+   "path": "public/art/nani-g5-a-l05/1frnrbc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：老師請他澄清誤會，大家才放心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1pcuuj3",
+   "path": "public/art/nani-g5-a-l05/1pcuuj3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：燈光在晚風中搖曳，看起來很美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0up1yng",
+   "path": "public/art/nani-g5-a-l05/0up1yng.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "畫面呈現：花香太迷人，讓人陶醉不已",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1yy0lfa",
+   "path": "public/art/nani-g5-a-l05/1yy0lfa.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第1頁：火車行駛在花東的山谷之間，窗外的景色像一幅會動的畫。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0iqoq2n",
+   "path": "public/art/nani-g5-a-l05/0iqoq2n.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第2頁：爸爸指著遠方的斷崖說，這裡的山勢陡峭，石壁上還掛著白色的蕾絲般的雲霧。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0wtcej7",
+   "path": "public/art/nani-g5-a-l05/0wtcej7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第3頁：列車駛過一座橋，橋下的溪水躍動著，陽光在水面跳來跳去。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1atv2uj",
+   "path": "public/art/nani-g5-a-l05/1atv2uj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第4頁：到了車站，一家人沿著坑洞密布的小路往上走，路邊的岩石凹凸不平，卻別有一番風味。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0cqff85",
+   "path": "public/art/nani-g5-a-l05/0cqff85.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第5頁：媽媽說，這些岩石是經過千萬年才形成的，真是鬼斧神工。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1bl567a",
+   "path": "public/art/nani-g5-a-l05/1bl567a.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第6頁：站在山頂往下看，整片縱谷氣勢雄偉，稻田像金色的地毯鋪滿大地，田裡的稻穗黃澄澄的，看起來很豐盛。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/0sk8g0r",
+   "path": "public/art/nani-g5-a-l05/0sk8g0r.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第7頁：小安被眼前的景色深深吸引，忍不住醉心於這片土地。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1fgtrt4",
+   "path": "public/art/nani-g5-a-l05/1fgtrt4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第8頁：風輕輕吹過，樹枝搖曳著，好像在對旅人揮手。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/1qkls5b",
+   "path": "public/art/nani-g5-a-l05/1qkls5b.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第9頁：夜幕來臨時，山谷亮起了點點燈火，遠處傳來蟲鳴，像在唱一首晚安曲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/031moco",
+   "path": "public/art/nani-g5-a-l05/031moco.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第10頁：傍晚時分，大家坐在民宿的院子裡，看著夕陽把山頭染成金色，小安拿起畫筆，把今天看到的雄偉山景畫下來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l05/09tg2h7",
+   "path": "public/art/nani-g5-a-l05/09tg2h7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "故事《漫遊花東的故事》第11頁：他在畫的角落寫著：花東的美，不在遠方，而在願意慢慢走、細細看的心裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0pi398n",
+   "path": "public/art/nani-g5-a-l06/0pi398n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：花朵在春天綻開，散發淡淡香氣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1ppnjks",
+   "path": "public/art/nani-g5-a-l06/1ppnjks.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：忙碌了一整天，他終於有閒暇休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1ff56ix",
+   "path": "public/art/nani-g5-a-l06/1ff56ix.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：螃蟹揮著大螯，慢慢爬向海邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1i3aaw4",
+   "path": "public/art/nani-g5-a-l06/1i3aaw4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：這個問題似乎沒有想像中困難",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/139e52g",
+   "path": "public/art/nani-g5-a-l06/139e52g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：校長召開會議，討論運動會事宜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0mg0b7r",
+   "path": "public/art/nani-g5-a-l06/0mg0b7r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：水溝裡積了落葉，需要清理乾淨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/05hetjz",
+   "path": "public/art/nani-g5-a-l06/05hetjz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：他緩步走進教室，怕吵醒同學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0aefi7k",
+   "path": "public/art/nani-g5-a-l06/0aefi7k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：弟弟蹲在地上，仔細觀察螞蟻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/01clemw",
+   "path": "public/art/nani-g5-a-l06/01clemw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：運動後腹部痠痛，要適度休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/06sznrt",
+   "path": "public/art/nani-g5-a-l06/06sznrt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：衣服浸在水裡，污漬慢慢變淡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0g5l6rk",
+   "path": "public/art/nani-g5-a-l06/0g5l6rk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：小船靠岸後，大家踏上陸地休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0wq2m1s",
+   "path": "public/art/nani-g5-a-l06/0wq2m1s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：細菌在溫暖潮濕處繁殖得很快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1715cwg",
+   "path": "public/art/nani-g5-a-l06/1715cwg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：雨愈下愈大，我們只好躲進涼亭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1bhtqr8",
+   "path": "public/art/nani-g5-a-l06/1bhtqr8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：聽到悲傷的消息，大家都沉默了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0mqaz72",
+   "path": "public/art/nani-g5-a-l06/0mqaz72.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：夕陽下，山影顯得格外清晰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0xe0r5g",
+   "path": "public/art/nani-g5-a-l06/0xe0r5g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：大石頭阻擋道路，車輛無法通行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0ibplvw",
+   "path": "public/art/nani-g5-a-l06/0ibplvw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：母鳥孵著蛋，靜靜守在巢裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0owjr44",
+   "path": "public/art/nani-g5-a-l06/0owjr44.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "畫面呈現：他經歷許多挑戰，變得更加勇敢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1c0mvw7",
+   "path": "public/art/nani-g5-a-l06/1c0mvw7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第1頁：每到夏天，山上的螃蟹媽媽總會帶著小螃蟹，從水溝旁的草叢出發，緩緩爬向對岸的海邊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1kraehg",
+   "path": "public/art/nani-g5-a-l06/1kraehg.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第2頁：可是馬路上的車子來來往往，螃蟹過馬路常常是一場歷盡艱險的旅程。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1rs6bt9",
+   "path": "public/art/nani-g5-a-l06/1rs6bt9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第3頁：有一年，一群小學生自願組成護送隊，站在路邊召喚駕駛放慢速度。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/190t3yb",
+   "path": "public/art/nani-g5-a-l06/190t3yb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第4頁：他們蹲在路邊，看著螃蟹的腹部一鼓一鼓地呼吸，小心地用樹葉把掉隊的小螃蟹送回隊伍。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1rjwxln",
+   "path": "public/art/nani-g5-a-l06/1rjwxln.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第5頁：太陽很大，孩子們的衣服都被汗水浸溼了，卻沒有人喊累。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1d9y20g",
+   "path": "public/art/nani-g5-a-l06/1d9y20g.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第6頁：螃蟹媽媽在陸地上爬得愈來愈慢，孩子們顯得有些著急，卻不敢阻斷牠們的路，只能在一旁看著小螃蟹從沙裡孵化出來，加入繁殖的隊伍。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/03d2zsf",
+   "path": "public/art/nani-g5-a-l06/03d2zsf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第7頁：有人拿著望遠鏡觀察，發現螃蟹媽媽會用大螯輕輕碰一碰小螃蟹，像在說不要怕。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/03v6yog",
+   "path": "public/art/nani-g5-a-l06/03v6yog.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第8頁：看著螃蟹一隻隻平安抵達海邊，孩子們綻放出笑容，覺得目不暇給的景色也不及這一刻美麗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/0p8cuda",
+   "path": "public/art/nani-g5-a-l06/0p8cuda.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第9頁：有人說，這樣的護送似乎沒有盡頭，但只要能讓悲劇不再發生，再辛苦也值得。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l06/1k8hijw",
+   "path": "public/art/nani-g5-a-l06/1k8hijw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "故事《護送螃蟹過馬路的故事》第10頁：傍晚時分，螃蟹們漸漸隱入海浪，孩子們望著海面，心裡明白，保護生命不是口號，而是每一次彎腰、每一次停下腳步的選擇。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0v1cddn",
+   "path": "public/art/nani-g5-a-l07/0v1cddn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：我們一起設計海報，宣傳環保活動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1y3dsk7",
+   "path": "public/art/nani-g5-a-l07/1y3dsk7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：彩虹在天空畫出一道美麗的弧線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1sbubnq",
+   "path": "public/art/nani-g5-a-l07/1sbubnq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：欄杆旁種著一排整齊的小花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/02l6nqs",
+   "path": "public/art/nani-g5-a-l07/02l6nqs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：這棟大樓有二十層，十分高大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1wb925v",
+   "path": "public/art/nani-g5-a-l07/1wb925v.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：磁鐵能吸住迴紋針，很神奇",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0d0cco4",
+   "path": "public/art/nani-g5-a-l07/0d0cco4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：魚鱗在陽光下閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0i429yt",
+   "path": "public/art/nani-g5-a-l07/0i429yt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：媽媽在湯裡加了薑片，味道更香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1mi4pc4",
+   "path": "public/art/nani-g5-a-l07/1mi4pc4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：清晨草地結霜，白茫茫一片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/07tqyvj",
+   "path": "public/art/nani-g5-a-l07/07tqyvj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：貓咪伸出爪子，輕輕抓著毛線球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0x8kxsd",
+   "path": "public/art/nani-g5-a-l07/0x8kxsd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：這座神聖的教堂已有百年歷史",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1cjmrnd",
+   "path": "public/art/nani-g5-a-l07/1cjmrnd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：飛機飛向天際，漸漸消失不見",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/05ppgg8",
+   "path": "public/art/nani-g5-a-l07/05ppgg8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：他瞪大眼睛，驚訝地看著魔術表演",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1w49709",
+   "path": "public/art/nani-g5-a-l07/1w49709.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：妹妹繪了一幅圖畫送給老師",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0bwz52z",
+   "path": "public/art/nani-g5-a-l07/0bwz52z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：玻璃窗擦得明亮，能看清窗外景色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0yzfzgk",
+   "path": "public/art/nani-g5-a-l07/0yzfzgk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：彩色玻璃在陽光下透出繽紛光芒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1b8y8t3",
+   "path": "public/art/nani-g5-a-l07/1b8y8t3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：古人遺留的文物值得好好保存",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0v3w6kx",
+   "path": "public/art/nani-g5-a-l07/0v3w6kx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：他投進關鍵一球，全場歡呼起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0n08wwh",
+   "path": "public/art/nani-g5-a-l07/0n08wwh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "畫面呈現：這座橋非常堅固，能承受大風大雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1h2x9cj",
+   "path": "public/art/nani-g5-a-l07/1h2x9cj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第1頁：暑假時，小宇跟著美術老師去參觀一座很特別的建築，據說是建築師高第設計的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/028k7ta",
+   "path": "public/art/nani-g5-a-l07/028k7ta.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第2頁：遠遠望去，整棟建築沒有一根直直的柱子，屋頂像一片片磁磚拼成的魚鱗，陽光一照就閃閃發亮。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1d3ihhw",
+   "path": "public/art/nani-g5-a-l07/1d3ihhw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第3頁：走近一看，鐵欄杆彎成圓弧的形狀，塔頂覆著糖霜般的白色裝飾，甜得讓人想咬一口。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/03hq6lz",
+   "path": "public/art/nani-g5-a-l07/03hq6lz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第4頁：老師說，這座建築已經是世界遺產，站在頂樓往天際望去，整座城市像一塊巨大的薑餅。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1g4e94c",
+   "path": "public/art/nani-g5-a-l07/1g4e94c.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第5頁：高第喜歡觀察大自然，連窗戶的形狀都像樹幹分岔的樣子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1g36gpv",
+   "path": "public/art/nani-g5-a-l07/1g36gpv.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第6頁：有個小朋友張牙舞爪地模仿屋頂怪獸的樣子，逗得大家哈哈大笑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0afpdnu",
+   "path": "public/art/nani-g5-a-l07/0afpdnu.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第7頁：小宇看得目瞪口呆，心想原來建築也可以這麼自由。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1y87zzj",
+   "path": "public/art/nani-g5-a-l07/1y87zzj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第8頁：他拿出畫筆，認真描繪眼前的景色，畫下彎彎的欄杆和像鱗片一樣的屋頂。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1f864dz",
+   "path": "public/art/nani-g5-a-l07/1f864dz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第9頁：回家的路上，他對媽媽說，長大後也要投入建築設計，堅持做出讓人快樂的房子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/0sl5xbe",
+   "path": "public/art/nani-g5-a-l07/0sl5xbe.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第10頁：媽媽笑著說，夢想要像聖家堂一樣，一磚一瓦慢慢蓋起來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l07/1l3ilew",
+   "path": "public/art/nani-g5-a-l07/1l3ilew.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "故事《高第的魔法建築的故事》第11頁：多年以後，小宇真的成了一名建築師，他設計的第一棟房子，就藏著當年那座魔法建築的影子，連窗邊都留了一片小小的玻璃，讓陽光可以灑進來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/11mhscx",
+   "path": "public/art/nani-g5-a-l08/11mhscx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：我的家鄉在海邊，風景十分優美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0bd8tsw",
+   "path": "public/art/nani-g5-a-l08/0bd8tsw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：小狗撲向主人，開心地搖尾巴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/16bu12q",
+   "path": "public/art/nani-g5-a-l08/16bu12q.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：田螺躲在水草間，不容易被發現",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0o6dfca",
+   "path": "public/art/nani-g5-a-l08/0o6dfca.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：鮭魚逆流而上，回到出生地產卵",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/087qegx",
+   "path": "public/art/nani-g5-a-l08/087qegx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：向日葵朝著太陽，開得燦爛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1ref4ow",
+   "path": "public/art/nani-g5-a-l08/1ref4ow.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：這碗粥煮得很濃稠，香氣四溢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0x4he9r",
+   "path": "public/art/nani-g5-a-l08/0x4he9r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：陀螺在地上旋轉，久久不停",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1x7934c",
+   "path": "public/art/nani-g5-a-l08/1x7934c.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：規律的作息能讓身體更健康",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/01xc4jv",
+   "path": "public/art/nani-g5-a-l08/01xc4jv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：田裡的小麥成熟了，金黃一片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0gb4vti",
+   "path": "public/art/nani-g5-a-l08/0gb4vti.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：他噓了一口氣，緊張的心情放鬆了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/13gm2y7",
+   "path": "public/art/nani-g5-a-l08/13gm2y7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：這塊石頭很堅硬，不容易敲碎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1rj48b5",
+   "path": "public/art/nani-g5-a-l08/1rj48b5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：這顆石頭扁扁的，很適合打水漂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/11286rn",
+   "path": "public/art/nani-g5-a-l08/11286rn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：大家一起抵抗寒流，互相照顧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1s810cn",
+   "path": "public/art/nani-g5-a-l08/1s810cn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：運動前拉筋，可以避免受傷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1hfakrl",
+   "path": "public/art/nani-g5-a-l08/1hfakrl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：胡椒粉撒在湯裡，香氣更濃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1oa54ta",
+   "path": "public/art/nani-g5-a-l08/1oa54ta.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：蒜頭切碎後，炒菜時香氣十足",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1uelwk4",
+   "path": "public/art/nani-g5-a-l08/1uelwk4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：漢字筆畫雖多，寫起來很有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1b745g2",
+   "path": "public/art/nani-g5-a-l08/1b745g2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "畫面呈現：他蓋上鍋蓋，讓湯慢慢燉煮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/16vs3l1",
+   "path": "public/art/nani-g5-a-l08/16vs3l1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第1頁：新學期來了一位轉學生阿哲，老師請他介紹家鄉味。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1rgiw8v",
+   "path": "public/art/nani-g5-a-l08/1rgiw8v.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第2頁：阿哲說，他的家鄉在海邊，媽媽最拿手的菜是鮭魚味噌湯，湯裡加了山葵和大蒜，喝起來又香又嗆。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1slo2a7",
+   "path": "public/art/nani-g5-a-l08/1slo2a7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第3頁：湯頭要熬得濃稠，裡面放了田螺和蘿蔔，配上小麥麵條，就是一碗熱騰騰的家鄉味。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/1p07t4f",
+   "path": "public/art/nani-g5-a-l08/1p07t4f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第4頁：媽媽還會做相撲鍋，全家人圍著吃，熱氣讓每個人的臉都紅通通的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/18x9yny",
+   "path": "public/art/nani-g5-a-l08/18x9yny.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第5頁：阿哲一邊說，一邊忍不住噓了一口氣，好像又聞到媽媽煮菜的香味。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/12lh1dp",
+   "path": "public/art/nani-g5-a-l08/12lh1dp.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第6頁：同學聽得口水直流，有人硬是舉手說，下次一定要去阿哲家嘗一嘗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0t7wa0a",
+   "path": "public/art/nani-g5-a-l08/0t7wa0a.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第7頁：吃飯時，阿哲還哼起家鄉的旋律，說媽媽煮菜時最愛放音樂；飯後大家玩疊羅漢，疊得越高笑得越開心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0vb7a7a",
+   "path": "public/art/nani-g5-a-l08/0vb7a7a.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第8頁：媽媽把麵團壓扁，做成一片片的餅，餅皮很有筋道，咬起來又香又有嚼勁。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0fnbwzu",
+   "path": "public/art/nani-g5-a-l08/0fnbwzu.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第9頁：放學後，阿哲從書包拿出媽媽準備的小菜，分給大家吃，辣椒的香氣飄滿整間教室。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/12q251i",
+   "path": "public/art/nani-g5-a-l08/12q251i.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第10頁：有人吃得直喊辣，有人抗議說太好吃了，根本停不下來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l08/0tuh1jz",
+   "path": "public/art/nani-g5-a-l08/0tuh1jz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "故事《嘗嘗我的家鄉味的故事》第11頁：最後老師笑著說，家鄉味不是一道菜，而是一群人圍在一起吃飯的味道，連鍋蓋打開那一刻的蒸氣，都讓人想家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0puwwry",
+   "path": "public/art/nani-g5-a-l09/0puwwry.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：一股清風吹過操場，帶來花香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0p7kb92",
+   "path": "public/art/nani-g5-a-l09/0p7kb92.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：他藉著讀書打開新的世界",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0rxap9f",
+   "path": "public/art/nani-g5-a-l09/0rxap9f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：週末我們去拜訪住在山上的爺爺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0i0bcfp",
+   "path": "public/art/nani-g5-a-l09/0i0bcfp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：媽媽在市場購買新鮮的蔬菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1tfwa1d",
+   "path": "public/art/nani-g5-a-l09/1tfwa1d.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：我把車票放進書包的小口袋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1io5bta",
+   "path": "public/art/nani-g5-a-l09/1io5bta.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：這家書店出售許多兒童繪本",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1myiquq",
+   "path": "public/art/nani-g5-a-l09/1myiquq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：同學們一起協助老師整理教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1wwk45s",
+   "path": "public/art/nani-g5-a-l09/1wwk45s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：姐姐把英文故事翻譯成中文",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1rbfqeo",
+   "path": "public/art/nani-g5-a-l09/1rbfqeo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：郵局就在學校對面的街道上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1hhxsbk",
+   "path": "public/art/nani-g5-a-l09/1hhxsbk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：森林大火造成許多動物死亡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0flyap4",
+   "path": "public/art/nani-g5-a-l09/0flyap4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：大家捐款幫助受災的家庭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1657dem",
+   "path": "public/art/nani-g5-a-l09/1657dem.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：工人挖開路面修理水管",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/005zhna",
+   "path": "public/art/nani-g5-a-l09/005zhna.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：哥哥打工賺錢買了一輛腳踏車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1o06ip2",
+   "path": "public/art/nani-g5-a-l09/1o06ip2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：鄰居阿姨常送我們自己種的菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/054jm2z",
+   "path": "public/art/nani-g5-a-l09/054jm2z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：他收集各國的硬幣放在盒子裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0wgikoa",
+   "path": "public/art/nani-g5-a-l09/0wgikoa.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：這些水夠我們喝一整天了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0krxcgr",
+   "path": "public/art/nani-g5-a-l09/0krxcgr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：這棟大樓的基礎打得很穩固",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1tqezkw",
+   "path": "public/art/nani-g5-a-l09/1tqezkw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "畫面呈現：計畫要付諸實行才有意義",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1shwida",
+   "path": "public/art/nani-g5-a-l09/1shwida.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第1頁：山上的小學圖書館很舊，書架上的書少得可憐，小朋友們連一本新的故事書都沒有。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1fdctbb",
+   "path": "public/art/nani-g5-a-l09/1fdctbb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第2頁：小安聽說後，決定藉由園遊會幫他們募款，他先探訪了鄰居，把自己的舊書整理出來，準備義賣。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0q04vwz",
+   "path": "public/art/nani-g5-a-l09/0q04vwz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第3頁：園遊會那天，他和同學擺了一個攤位，出售自己做的手工藝品，門票收入也全數捐出，連郵局的阿姨都來幫忙，把零錢幣一個個投進捐款箱。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0l6nqks",
+   "path": "public/art/nani-g5-a-l09/0l6nqks.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第4頁：小安把計畫付諸實行，假日去打工賺錢，一點一滴存下來，他想起校長說過的話：再窮，也不能讓孩子的夢想死亡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/0xgs6c3",
+   "path": "public/art/nani-g5-a-l09/0xgs6c3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第5頁：活動結束後，他們把錢交給基金會，請基金會協助購買新書，再請人翻譯成孩子們看得懂的版本。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1trgdd3",
+   "path": "public/art/nani-g5-a-l09/1trgdd3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第6頁：沒想到錢還是不夠，買書的錢差了一大截，大家的心都涼了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1iftcb1",
+   "path": "public/art/nani-g5-a-l09/1iftcb1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第7頁：這時，班上的一股暖流出現了，爺爺奶奶們把私房錢拿出來，說要協助孩子們完成心願。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/062t47g",
+   "path": "public/art/nani-g5-a-l09/062t47g.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第8頁：最後，新書終於送到山上，小朋友們開挖了一個小小的書箱，把書一本一本擺好，眼睛亮得像星星。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l09/1vcmfu7",
+   "path": "public/art/nani-g5-a-l09/1vcmfu7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "故事《小小力量將世界照亮的故事》第9頁：小安站在圖書館門口，心裡想，小小的力量也能將世界照亮，只要願意開始，就不怕力量不夠。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0hysqn0",
+   "path": "public/art/nani-g5-a-l10/0hysqn0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：放假時我喜歡閒逛書店看書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0ur1zfn",
+   "path": "public/art/nani-g5-a-l10/0ur1zfn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：他做錯事，卻沒有人責罵他",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/07e6rhj",
+   "path": "public/art/nani-g5-a-l10/07e6rhj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：我們要探究問題真正的原因",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0mikuei",
+   "path": "public/art/nani-g5-a-l10/0mikuei.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：夏令營裡我們學會自己搭帳篷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1tykc1k",
+   "path": "public/art/nani-g5-a-l10/1tykc1k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：哥哥擔起照顧妹妹的責任",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0be2al8",
+   "path": "public/art/nani-g5-a-l10/0be2al8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：他鬧彆扭的時候都不說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/16al7vn",
+   "path": "public/art/nani-g5-a-l10/16al7vn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：弟弟扭傷腳踝，暫時不能跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1awl78m",
+   "path": "public/art/nani-g5-a-l10/1awl78m.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：遵守校規是每個學生的責任",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1vicqhr",
+   "path": "public/art/nani-g5-a-l10/1vicqhr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：媽媽勸我早點睡覺不要熬夜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0pmnlmb",
+   "path": "public/art/nani-g5-a-l10/0pmnlmb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：不要記仇，要學會原諒別人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0ed8ji1",
+   "path": "public/art/nani-g5-a-l10/0ed8ji1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：我們討論下週校外教學的行程",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0ftoxd6",
+   "path": "public/art/nani-g5-a-l10/0ftoxd6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：媽媽用大鍋煮了一鍋湯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1vfaeoy",
+   "path": "public/art/nani-g5-a-l10/1vfaeoy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：兩地的人心緊緊繫在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/18djp31",
+   "path": "public/art/nani-g5-a-l10/18djp31.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：同學之間要互相幫助與尊重",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0mu0dgp",
+   "path": "public/art/nani-g5-a-l10/0mu0dgp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：深厚的友誼需要時間培養",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/19ein5r",
+   "path": "public/art/nani-g5-a-l10/19ein5r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：畢業典禮那天大家都很感動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0e4t2ml",
+   "path": "public/art/nani-g5-a-l10/0e4t2ml.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：他傳訊息告訴我明天見面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1qodqgk",
+   "path": "public/art/nani-g5-a-l10/1qodqgk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "畫面呈現：他為人光明磊落，深受信任",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/17nqj2f",
+   "path": "public/art/nani-g5-a-l10/17nqj2f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第1頁：五年三班最近分成兩個陣營，男生一隊，女生一隊，連下課玩遊戲都要分邊站。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0rzozhe",
+   "path": "public/art/nani-g5-a-l10/0rzozhe.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第2頁：起因很小，小傑在走廊上多管閒事，笑小美跑步的姿勢奇怪，小美氣得鬧彆扭，整天不跟他說話。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0nf52rh",
+   "path": "public/art/nani-g5-a-l10/0nf52rh.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第3頁：隔天，小傑忍不住罵了一句難聽的話，氣氛更僵了，全班都不知道該怎麼辦。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/037t2z9",
+   "path": "public/art/nani-g5-a-l10/037t2z9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第4頁：還好小安端來一鍋熱湯，請大家先吃飯再慢慢說，他說，究竟是誰對誰錯，其實沒有那麼重要。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1yk2yar",
+   "path": "public/art/nani-g5-a-l10/1yk2yar.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第5頁：老師把大家找來，規勸他們先聽對方把話說完，不要急著反駁，也不要記仇。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0olzx4m",
+   "path": "public/art/nani-g5-a-l10/0olzx4m.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第6頁：男生說，他們只是開玩笑，沒想到會傷人；女生說，她們只是希望被尊重。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0e9vs6f",
+   "path": "public/art/nani-g5-a-l10/0e9vs6f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第7頁：討論了一節課，大家終於發現，男生和女生想的其實差不多，只是表達的方式不同。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/1rma551",
+   "path": "public/art/nani-g5-a-l10/1rma551.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第8頁：小美其實一直擔心小傑生氣，後來兩人重新聯繫，才發現彼此都想和好。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0dzyxn8",
+   "path": "public/art/nani-g5-a-l10/0dzyxn8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第9頁：從此班上多了互相幫忙的默契，男生幫女生搬書，女生教男生摺紙，情誼反而更好。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0q6a3ts",
+   "path": "public/art/nani-g5-a-l10/0q6a3ts.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第10頁：學期末的畢業典禮上，老師說，這一年大家學會最重要的事，就是光明磊落地說出心裡的話。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l10/0psgs74",
+   "path": "public/art/nani-g5-a-l10/0psgs74.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "故事《男生說，女生說的故事》第11頁：多年以後，班上的同學收到彼此的音訊，都還記得那鍋熱湯。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1c582qf",
+   "path": "public/art/nani-g5-a-l11/1c582qf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：瀑布從高高的山壁沖下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/04lw1o8",
+   "path": "public/art/nani-g5-a-l11/04lw1o8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：柳樹的枝條垂到水面上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0wptaxr",
+   "path": "public/art/nani-g5-a-l11/0wptaxr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：財富不是衡量幸福的標準",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1ulbvrq",
+   "path": "public/art/nani-g5-a-l11/1ulbvrq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：他不炫耀自己的好成績",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0cwsm99",
+   "path": "public/art/nani-g5-a-l11/0cwsm99.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：夜幕降下，天色變得黯淡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1gil0o7",
+   "path": "public/art/nani-g5-a-l11/1gil0o7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：爸爸的手錶每天都走得很準",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/07f072n",
+   "path": "public/art/nani-g5-a-l11/07f072n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：警衛叔叔守護著校門口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/10dk2k5",
+   "path": "public/art/nani-g5-a-l11/10dk2k5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：爺爺的鬍子已經全白了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0toiq0k",
+   "path": "public/art/nani-g5-a-l11/0toiq0k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：她的臉上充盈著開心的笑容",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0ldlf6z",
+   "path": "public/art/nani-g5-a-l11/0ldlf6z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：時間飛逝，轉眼就到期末",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0fwpmnk",
+   "path": "public/art/nani-g5-a-l11/0fwpmnk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：百貨公司裡有許多商店",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0comxzc",
+   "path": "public/art/nani-g5-a-l11/0comxzc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：司機叔叔開車非常小心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/00t3lsi",
+   "path": "public/art/nani-g5-a-l11/00t3lsi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：她閉上眼睛，默默地禱告",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/08duw50",
+   "path": "public/art/nani-g5-a-l11/08duw50.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：古代的皇帝住在皇宮裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1de3nu4",
+   "path": "public/art/nani-g5-a-l11/1de3nu4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：聽到消息，他驚訝得說不出話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/17708qc",
+   "path": "public/art/nani-g5-a-l11/17708qc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：他恍然大悟，終於想通了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/18kpbh9",
+   "path": "public/art/nani-g5-a-l11/18kpbh9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：讀完故事，我領悟了道理",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/013zj5r",
+   "path": "public/art/nani-g5-a-l11/013zj5r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "畫面呈現：這件外套的價格太昂貴了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/18f45pn",
+   "path": "public/art/nani-g5-a-l11/18f45pn.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第1頁：耶誕節快到了，小婷煩惱著要送什麼禮物給大樓的守衛伯伯。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0un00cj",
+   "path": "public/art/nani-g5-a-l11/0un00cj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第2頁：伯伯每天站在門口幫大家開門，不管颳風下雨都守在那裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1nfzz6n",
+   "path": "public/art/nani-g5-a-l11/1nfzz6n.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第3頁：商店街的百貨公司的櫥窗炫耀著昂貴的禮物，水晶球、音樂盒、名牌圍巾，看得小婷眼花撩亂，可是她口袋裡的錢只夠買一張卡片。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1mx97ih",
+   "path": "public/art/nani-g5-a-l11/1mx97ih.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第4頁：走回家的路上，她看到耶誕樹上的彩球垂下來，閃閃發亮，想起伯伯說過，他最喜歡看孩子們放學回家的笑臉。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0cwpxvk",
+   "path": "public/art/nani-g5-a-l11/0cwpxvk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第5頁：於是小婷找來全棟的孩子，一起摺了一千隻紙鶴，串成長長的鍊子，掛在守衛室門口。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0f08dgj",
+   "path": "public/art/nani-g5-a-l11/0f08dgj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第6頁：守衛伯伯看著耶誕燈飾，吹鬍子瞪眼睛地說，這些燈比瀑布還亮；他雙手合十禱告，謝謝上帝讓他遇到這麼好的孩子們，小婷覺得再昂貴的禮物也要黯然失色。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1de7hdp",
+   "path": "public/art/nani-g5-a-l11/1de7hdp.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第7頁：耶誕夜那天，伯伯打開門，看到滿屋子的紙鶴，驚訝得說不出話來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/0h9kxa8",
+   "path": "public/art/nani-g5-a-l11/0h9kxa8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第8頁：他輕輕摸著紙鶴，忽然恍然大悟，原來最好的禮物不是財富，而是有人把你放在心上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1wzfhtp",
+   "path": "public/art/nani-g5-a-l11/1wzfhtp.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第9頁：伯伯笑著掏出一隻舊手錶，說這是他年輕時收到的禮物，現在要送給小婷。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l11/1jx0a7v",
+   "path": "public/art/nani-g5-a-l11/1jx0a7v.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "故事《耶誕禮物的故事》第10頁：時光飛逝，小婷長大後依然記得那個耶誕夜，和守衛伯伯輕盈的笑聲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0o3n0ka",
+   "path": "public/art/nani-g5-a-l12/0o3n0ka.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：清晨，鳥兒在樹上鳴叫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1emh4u2",
+   "path": "public/art/nani-g5-a-l12/1emh4u2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：山澗裡的水清澈又冰涼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1jqckhj",
+   "path": "public/art/nani-g5-a-l12/1jqckhj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：秋天桂花開，香氣四溢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/05l5for",
+   "path": "public/art/nani-g5-a-l12/05l5for.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：幽靜的森林裡只有鳥鳴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0bf8aou",
+   "path": "public/art/nani-g5-a-l12/0bf8aou.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：炊煙繚繞在小山村的上空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0rl5nil",
+   "path": "public/art/nani-g5-a-l12/0rl5nil.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：我喜歡讀描寫自然的詩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/19awfcp",
+   "path": "public/art/nani-g5-a-l12/19awfcp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：他描繪出心中美麗的風景",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0pcpyfd",
+   "path": "public/art/nani-g5-a-l12/0pcpyfd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：遇到煩惱時可以找人聊聊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1ia0pje",
+   "path": "public/art/nani-g5-a-l12/1ia0pje.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：他的反應敏銳，動作很快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1ekw07o",
+   "path": "public/art/nani-g5-a-l12/1ekw07o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：老鷹有銳利的眼睛和爪子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/14x78ba",
+   "path": "public/art/nani-g5-a-l12/14x78ba.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：這座城市有許多高樓大廈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0cv4ndk",
+   "path": "public/art/nani-g5-a-l12/0cv4ndk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：他向老師辭行後離開學校",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0bvfbe3",
+   "path": "public/art/nani-g5-a-l12/0bvfbe3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：猿猴在樹枝間盪來盪去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1ywzhb0",
+   "path": "public/art/nani-g5-a-l12/1ywzhb0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：夜裡傳來鳥兒的啼叫聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1styvb7",
+   "path": "public/art/nani-g5-a-l12/1styvb7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：小舟在平靜的湖面上漂浮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1wercdb",
+   "path": "public/art/nani-g5-a-l12/1wercdb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：國王決定赦免犯錯的人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0skxk3n",
+   "path": "public/art/nani-g5-a-l12/0skxk3n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：放學後我們歸心似箭想回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/13910jw",
+   "path": "public/art/nani-g5-a-l12/13910jw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "畫面呈現：他射出的箭正中了靶心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1p4izr3",
+   "path": "public/art/nani-g5-a-l12/1p4izr3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第1頁：山腳下開滿了桂花，老師說，古時候皇帝曾經下令大赦天下，讓被流放的詩人得以回家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1436w55",
+   "path": "public/art/nani-g5-a-l12/1436w55.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第2頁：國文老師帶全班去爬山，說要帶大家走進詩裡的世界。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/0ntdnq3",
+   "path": "public/art/nani-g5-a-l12/0ntdnq3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第3頁：山澗裡傳來鳥鳴，猿猴在枝頭啼叫，雲霧在山谷間繚繞，像一幅水墨畫慢慢展開。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1pcgilf",
+   "path": "public/art/nani-g5-a-l12/1pcgilf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第4頁：小明拿出課本，念起李白的詩，忽然覺得詩句不再只是課本上的字，而是眼前的風景。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1sk978m",
+   "path": "public/art/nani-g5-a-l12/1sk978m.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第5頁：走到一處幽靜的竹林，老師停下腳步，要大家閉上眼睛聽風聲，再睜開眼睛描寫看到的一切。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1rn2oxx",
+   "path": "public/art/nani-g5-a-l12/1rn2oxx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第6頁：小華說，竹葉的聲音像有人在輕輕說話，小美說，陽光穿過竹葉，灑在地上的光點像星星。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1e0cutr",
+   "path": "public/art/nani-g5-a-l12/1e0cutr.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第7頁：老師笑著說，這就是敏銳的觀察力，詩人就是用這樣的眼睛看世界。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/07rmfi7",
+   "path": "public/art/nani-g5-a-l12/07rmfi7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第8頁：登上山頂，遠處的白帝城在雲霧中若隱若現，大家齊聲念出「朝辭白帝彩雲間，千里江陵一日還」。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1dgluq0",
+   "path": "public/art/nani-g5-a-l12/1dgluq0.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第9頁：回程時，小明心裡的煩惱都隨著江水流走了，他看著輕舟在江面上划過，忽然覺得歸心似箭，想趕快回家把今天的感動寫下來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-a-l12/1ik16dd",
+   "path": "public/art/nani-g5-a-l12/1ik16dd.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "故事《漫遊詩情的故事》第10頁：岸邊的人們揮手辭別，夕陽把山染成金色，小明在筆記本上寫下：詩不在遠方，就在願意停下來看風景的心裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1z0m7n3",
+   "path": "public/art/nani-g5-b-l01/1z0m7n3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：我們在客廳裡一起看晚間新聞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1mla6yk",
+   "path": "public/art/nani-g5-b-l01/1mla6yk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：爺爺書桌上放著一盞舊檯燈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0jkj7mu",
+   "path": "public/art/nani-g5-b-l01/0jkj7mu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：妹妹把果汁灑在新買的桌布上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0vtvtd0",
+   "path": "public/art/nani-g5-b-l01/0vtvtd0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：老師講解「壼政」這個古詞的意思",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0pisq6j",
+   "path": "public/art/nani-g5-b-l01/0pisq6j.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：秋天公園裡開滿了黃色的菊花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1i6hqf7",
+   "path": "public/art/nani-g5-b-l01/1i6hqf7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：弟弟每天睡前都會閱讀故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1ocqjw6",
+   "path": "public/art/nani-g5-b-l01/1ocqjw6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：這封信後面附了一張全家照片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1i184wv",
+   "path": "public/art/nani-g5-b-l01/1i184wv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：她回眸一笑，讓大家都愣住了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1x6onar",
+   "path": "public/art/nani-g5-b-l01/1x6onar.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：他迷戀天文，常常抬頭看星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/17ltenk",
+   "path": "public/art/nani-g5-b-l01/17ltenk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：運動後要飲水，補充流失的水分",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0b60kcy",
+   "path": "public/art/nani-g5-b-l01/0b60kcy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：教室裡洋溢著歡樂的節日氣氛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0qqivxq",
+   "path": "public/art/nani-g5-b-l01/0qqivxq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：睡前他闔上書本，關掉檯燈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/03b2e4g",
+   "path": "public/art/nani-g5-b-l01/03b2e4g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：我用紅色書籤標記讀到的頁數",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/057nl7p",
+   "path": "public/art/nani-g5-b-l01/057nl7p.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：糖塊放進熱茶裡慢慢溶解了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1n4026i",
+   "path": "public/art/nani-g5-b-l01/1n4026i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：媽媽早上習慣喝一杯熱咖啡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0k3nhkq",
+   "path": "public/art/nani-g5-b-l01/0k3nhkq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：這家店的咖啡香氣十分濃郁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/08ci6ke",
+   "path": "public/art/nani-g5-b-l01/08ci6ke.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：我們提前買好電影的入場券",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1u2i8sl",
+   "path": "public/art/nani-g5-b-l01/1u2i8sl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "畫面呈現：這杯果汁味道純粹，沒有加糖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/094dwp3",
+   "path": "public/art/nani-g5-b-l01/094dwp3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第1頁：阿嬤的老房子客廳裡，藏著一本泛黃的食譜，那是曾祖母留下來的寶貝。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0ysswp8",
+   "path": "public/art/nani-g5-b-l01/0ysswp8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第2頁：小華放學後最喜歡待在客廳閱讀食譜，食譜的最後一頁寫著「壼政」兩個字，阿嬤說這是古時候掌管飲食的官職，專門負責皇帝的三餐。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/0cweetg",
+   "path": "public/art/nani-g5-b-l01/0cweetg.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第3頁：有一天，小華照著食譜做了一道菊花茶，菊花的香氣飄滿整間屋子，附近的鄰居聞香而來，都說這味道讓人想起小時候。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1ikmu2y",
+   "path": "public/art/nani-g5-b-l01/1ikmu2y.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第4頁：阿嬤坐在搖椅上，回眸看著忙碌的小華，眼裡滿是笑意，她說自己年輕時也迷戀做菜，常常一做就是一整天。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1gbk6y9",
+   "path": "public/art/nani-g5-b-l01/1gbk6y9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第5頁：廚房裡亮著一盞小燈，阿嬤把糖灑在湯圓上，糖慢慢溶化在熱湯裡，甜味一點一點散開來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1a6cfl2",
+   "path": "public/art/nani-g5-b-l01/1a6cfl2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第6頁：吃湯圓的時候，家裡的氣氛特別溫暖，小華把食譜闔上，在裡面夾了一張書籤，上面寫著今天的日期。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/01niuzd",
+   "path": "public/art/nani-g5-b-l01/01niuzd.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第7頁：她把食譜的味道記在心裡，純粹而美好，像一張通往過去的入場券。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/09juahv",
+   "path": "public/art/nani-g5-b-l01/09juahv.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第8頁：小華給客人倒了一杯咖啡，又遞上一杯飲料，笑著說，阿嬤的食譜裡沒有咖啡，卻有一種比咖啡更香的味道。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l01/1sxfezm",
+   "path": "public/art/nani-g5-b-l01/1sxfezm.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "故事《穿越時空的味道的故事》第9頁：多年以後，小華也成了一名廚師，每當她端出菊花茶，客人都說，這茶裡有一種穿越時空的味道。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/13kx6nk",
+   "path": "public/art/nani-g5-b-l02/13kx6nk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：音樂會的席位幾乎全都坐滿了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/06e7qft",
+   "path": "public/art/nani-g5-b-l02/06e7qft.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：火車徐徐駛進月台，慢慢停下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/01xolpe",
+   "path": "public/art/nani-g5-b-l02/01xolpe.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：全場響起熱烈的掌聲歡迎他",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/19rz7wl",
+   "path": "public/art/nani-g5-b-l02/19rz7wl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：湖面映出山影，景色十分美麗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0i7os0u",
+   "path": "public/art/nani-g5-b-l02/0i7os0u.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：她在演講比賽中拿到了冠軍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/03y80wj",
+   "path": "public/art/nani-g5-b-l02/03y80wj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：哥哥長大後想成為一名軍人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1i5h8n2",
+   "path": "public/art/nani-g5-b-l02/1i5h8n2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：逆風騎車時，我們踩得特別吃力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0yhqttd",
+   "path": "public/art/nani-g5-b-l02/0yhqttd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：盲人需要導盲犬協助過馬路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1138hcu",
+   "path": "public/art/nani-g5-b-l02/1138hcu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：奶奶夏天常用扇子輕輕搧風",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/14sfgr3",
+   "path": "public/art/nani-g5-b-l02/14sfgr3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：地震發生時，周遭的物品都搖晃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1vglmxl",
+   "path": "public/art/nani-g5-b-l02/1vglmxl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：媽媽用大盆子裝剛洗好的青菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/08f5szu",
+   "path": "public/art/nani-g5-b-l02/08f5szu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：鋼琴老師教我們練習音階",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/14tknjn",
+   "path": "public/art/nani-g5-b-l02/14tknjn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：小貓鑽進紙箱裡躲了起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0ay0syo",
+   "path": "public/art/nani-g5-b-l02/0ay0syo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：天邊傳來轟隆隆的雷聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1cigmu8",
+   "path": "public/art/nani-g5-b-l02/1cigmu8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：雷聲隆隆，雨勢越來越大了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/09zujc3",
+   "path": "public/art/nani-g5-b-l02/09zujc3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：我們在回家的途中遇見了老師",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1cyhs4e",
+   "path": "public/art/nani-g5-b-l02/1cyhs4e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：爺爺喜歡鑑賞古代的字畫作品",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/07odtqc",
+   "path": "public/art/nani-g5-b-l02/07odtqc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "畫面呈現：花園裡七彩繽紛，美不勝收",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0zzt5nl",
+   "path": "public/art/nani-g5-b-l02/0zzt5nl.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第1頁：音樂廳裡座無虛席，今晚的演奏者是一位盲人鋼琴家，他看不見世界，卻能用耳朵聽見色彩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1k316oz",
+   "path": "public/art/nani-g5-b-l02/1k316oz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第2頁：聚光燈映在琴鍵上，台下有人輕輕搖著扇子，小提琴手鑽研著樂譜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1pihd5b",
+   "path": "public/art/nani-g5-b-l02/1pihd5b.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第3頁：第一個音符響起，全場安靜下來，琴聲徐緩地流出來，像水一樣溫柔。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1ud1bif",
+   "path": "public/art/nani-g5-b-l02/1ud1bif.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第4頁：鋼琴家彈起一首關於飛翔的曲子，音階一層一層往上爬，帶著大家飛向天空。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/06ecu15",
+   "path": "public/art/nani-g5-b-l02/06ecu15.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第5頁：途中，他的手指忽然停住了，全場的心都揪了起來，只見他微微一笑，重新找回旋律。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/1l5zqop",
+   "path": "public/art/nani-g5-b-l02/1l5zqop.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第6頁：演出結束後，觀眾起立鼓掌，有人喊著他的名字。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0w05spc",
+   "path": "public/art/nani-g5-b-l02/0w05spc.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第7頁：鋼琴家站在台上，雖然看不見台下的面孔，卻能聽見每一份喜愛，他說，只要用心聽，每個人都能飛翔。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0eutgw7",
+   "path": "public/art/nani-g5-b-l02/0eutgw7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第8頁：那一晚，許多觀眾走出音樂廳時，都覺得周遭的燈光變得七彩繽紛，連平常的街道都像在唱歌。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/0oiyi8e",
+   "path": "public/art/nani-g5-b-l02/0oiyi8e.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第9頁：音樂會開始前，觀眾找到自己的席位，台上的燈光逆光打下來；謝幕時，掌聲轟隆隆地響起來，有人說，這位鋼琴家是今年比賽的冠軍，值得細細鑑賞。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l02/03jthvh",
+   "path": "public/art/nani-g5-b-l02/03jthvh.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第10頁：散場後，旁邊的花盆裡開滿了小花，像在為音樂家送行。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1euz47r",
+   "path": "public/art/nani-g5-b-l03/1euz47r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：清晨山上起了大霧，看不清路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0o6dvjr",
+   "path": "public/art/nani-g5-b-l03/0o6dvjr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：媽媽在妹妹額頭上輕輕一吻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/19yr7zb",
+   "path": "public/art/nani-g5-b-l03/19yr7zb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：院子裡種了一株高大的芒果樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0mhton8",
+   "path": "public/art/nani-g5-b-l03/0mhton8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：市場賣的芭樂又脆又甜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1xnkhmc",
+   "path": "public/art/nani-g5-b-l03/1xnkhmc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：妹妹最喜歡紫色的洋裝和髮夾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/15ll31k",
+   "path": "public/art/nani-g5-b-l03/15ll31k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：橘子成熟時，果園一片金黃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0fj3cfb",
+   "path": "public/art/nani-g5-b-l03/0fj3cfb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：小狗趴在門口曬太陽睡覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0fbshmx",
+   "path": "public/art/nani-g5-b-l03/0fbshmx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：士兵駐守在邊境，保護家園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0n32t91",
+   "path": "public/art/nani-g5-b-l03/0n32t91.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：警察每天晚上都會巡邏社區",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1sik5bq",
+   "path": "public/art/nani-g5-b-l03/1sik5bq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：小貓闖進廚房，偷吃了一口魚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0lpq90o",
+   "path": "public/art/nani-g5-b-l03/0lpq90o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：考試時老師的表情十分嚴肅",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0kg8v05",
+   "path": "public/art/nani-g5-b-l03/0kg8v05.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：學校的倉庫裡放著體育器材",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1qucwtl",
+   "path": "public/art/nani-g5-b-l03/1qucwtl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：這顆未熟的柿子吃起來很澀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/07hghyl",
+   "path": "public/art/nani-g5-b-l03/07hghyl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：放學後還有餘下的時間可以玩耍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1gg6770",
+   "path": "public/art/nani-g5-b-l03/1gg6770.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：他瞥了一眼時鐘，發現快遲到了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1ife79l",
+   "path": "public/art/nani-g5-b-l03/1ife79l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：狂風吹倒了路邊的小樹苗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0w1xyy4",
+   "path": "public/art/nani-g5-b-l03/0w1xyy4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：烏雲罩住了天空，看起來快下雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/17q6q12",
+   "path": "public/art/nani-g5-b-l03/17q6q12.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "畫面呈現：做錯事要勇敢向別人道歉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0m0xfkf",
+   "path": "public/art/nani-g5-b-l03/0m0xfkf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第1頁：清晨五點，天才剛亮，阿嬤就帶著小芬到果園巡視，露水還掛在葉子上，閃閃發亮。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0ra64kd",
+   "path": "public/art/nani-g5-b-l03/0ra64kd.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第2頁：果園裡種著一株紫色的花，旁邊的橘子樹結滿果子，小狗趴在倉庫門口打盹，陽光罩在牠身上暖洋洋的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0ernjpw",
+   "path": "public/art/nani-g5-b-l03/0ernjpw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第3頁：阿嬤摘下一顆蓮霧遞給小芬，蓮霧紅得發亮，咬一口又脆又甜，小芬忍不住親吻了一下蓮霧，笑著說這是全世界最好吃的蓮霧。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0heyr9u",
+   "path": "public/art/nani-g5-b-l03/0heyr9u.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第4頁：接著她們走到芭樂樹下，阿嬤說芭樂要等青澀的味道退去才好吃，太早摘會酸得讓人皺眉頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1xvmr9f",
+   "path": "public/art/nani-g5-b-l03/1xvmr9f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第5頁：小芬駐足在一棵老樹前，看見樹幹上刻著阿公年輕時的名字，原來這片果園是阿公一手建立的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0c3qm7x",
+   "path": "public/art/nani-g5-b-l03/0c3qm7x.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第6頁：這時，一隻小貓闖進果園，追著蝴蝶狂奔，小芬用餘光瞥見牠差點撞上水桶，連忙大叫小心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/1j09mgg",
+   "path": "public/art/nani-g5-b-l03/1j09mgg.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第7頁：阿嬤笑著說，果園的規矩很森嚴，貓不能進來，可是小貓這麼可愛，就饒牠一次吧。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l03/0zj1u7s",
+   "path": "public/art/nani-g5-b-l03/0zj1u7s.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "故事《色香味的陽光的故事》第8頁：小芬不好意思地向阿嬤道歉，說自己剛才太大聲了，阿嬤摸摸她的頭，說沒關係，果園裡的陽光本來就是有顏色、有香味、也有笑聲的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/13kekje",
+   "path": "public/art/nani-g5-b-l04/13kekje.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：老闆每天清晨就到店裡準備",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1l00hg3",
+   "path": "public/art/nani-g5-b-l04/1l00hg3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：小販在路邊賣著熱騰騰的包子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/05sqycx",
+   "path": "public/art/nani-g5-b-l04/05sqycx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：夜市的攤位一家接著一家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1jydrtg",
+   "path": "public/art/nani-g5-b-l04/1jydrtg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：警察抓到了偷東西的小賊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1qfspeu",
+   "path": "public/art/nani-g5-b-l04/1qfspeu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：他覺得自己受了冤屈，心裡難過",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1c9qyka",
+   "path": "public/art/nani-g5-b-l04/1c9qyka.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：冤枉好人是不對的，要查清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/0iqto0l",
+   "path": "public/art/nani-g5-b-l04/0iqto0l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：我們要學會分辨真假消息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1pisbwo",
+   "path": "public/art/nani-g5-b-l04/1pisbwo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：惡人做了壞事，終究會被懲罰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1xul37l",
+   "path": "public/art/nani-g5-b-l04/1xul37l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：將軍威武的樣子令人敬畏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/0dyd64h",
+   "path": "public/art/nani-g5-b-l04/0dyd64h.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：他有偷竊的嫌疑，需要調查清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/0iqz3k3",
+   "path": "public/art/nani-g5-b-l04/0iqz3k3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：大家對這件事的真相充滿懷疑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/189u3ap",
+   "path": "public/art/nani-g5-b-l04/189u3ap.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：警察把犯人押送到法院審判",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/16zjht4",
+   "path": "public/art/nani-g5-b-l04/16zjht4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：法官仔細審理這起案件",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/010iico",
+   "path": "public/art/nani-g5-b-l04/010iico.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：遲到的學生被罰站十分鐘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/0rn984n",
+   "path": "public/art/nani-g5-b-l04/0rn984n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：他的衣服沾滿了泥巴和灰塵",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1hm2wa2",
+   "path": "public/art/nani-g5-b-l04/1hm2wa2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：貪心的人往往得不到真正的快樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/0ab8wjh",
+   "path": "public/art/nani-g5-b-l04/0ab8wjh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：犯人求縣官饒他一命",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1bgkfhz",
+   "path": "public/art/nani-g5-b-l04/1bgkfhz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "畫面呈現：他們想出一個計謀來解決問題",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1khjfgf",
+   "path": "public/art/nani-g5-b-l04/1khjfgf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第1頁：從前有個縣官，聽說村裡有人丟了東西，卻怎麼也找不到小偷，村民們急得像熱鍋上的螞蟻。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1azwv26",
+   "path": "public/art/nani-g5-b-l04/1azwv26.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第2頁：縣官想出一個計謀，他把一塊大石頭搬到衙門口，說這塊石頭會說話，誰是小偷，石頭都知道。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/19i1qd8",
+   "path": "public/art/nani-g5-b-l04/19i1qd8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第3頁：老闆和小販們都跑來看熱鬧，攤位上的東西也顧不得賣了，大家擠在衙門口議論紛紛。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1dtr2ik",
+   "path": "public/art/nani-g5-b-l04/1dtr2ik.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第4頁：縣官威武地坐在堂上，要每個人輪流摸一摸石頭，說摸過石頭的人如果說謊，手上會留下黑印。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1u9lftr",
+   "path": "public/art/nani-g5-b-l04/1u9lftr.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第5頁：輪到一個賊頭賊腦的男人時，他心虛得直冒汗，卻還是硬著頭皮摸了石頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/0euydsm",
+   "path": "public/art/nani-g5-b-l04/0euydsm.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第6頁：縣官仔細辨認每個人的表情，發現真正的賊面露凶惡，他下令把人押到堂上受審，按照律法懲罰，賊人的衣角還沾著失主家的米粉。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/04uywwh",
+   "path": "public/art/nani-g5-b-l04/04uywwh.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第7頁：縣官早就懷疑這個人有嫌疑，絕不是冤枉好人，只是沒有證據，這次終於讓他露出馬腳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1lzqwcp",
+   "path": "public/art/nani-g5-b-l04/1lzqwcp.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第8頁：原來縣官早就叫人在石頭上塗了黑墨，只有心虛不敢用力摸的人，手上才沒有黑印。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/1ui8p0h",
+   "path": "public/art/nani-g5-b-l04/1ui8p0h.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第9頁：小偷只好認罪，跪在地上喊饒命，說自己是一時貪念才犯了錯。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l04/12st4r2",
+   "path": "public/art/nani-g5-b-l04/12st4r2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "故事《縣官審石頭的故事》第10頁：村民們這才明白，縣官審的不是石頭，而是人心，從此村裡再也沒有人敢偷東西了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1ba4oul",
+   "path": "public/art/nani-g5-b-l05/1ba4oul.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：爺爺常說俗話，提醒我們待人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/05z5egv",
+   "path": "public/art/nani-g5-b-l05/05z5egv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：良好的習慣要從小慢慢養成",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0goyyfd",
+   "path": "public/art/nani-g5-b-l05/0goyyfd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：寒流來時，媽媽提醒我加外套",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/184hv3s",
+   "path": "public/art/nani-g5-b-l05/184hv3s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：營火的火苗燎到了乾樹枝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1kpuj94",
+   "path": "public/art/nani-g5-b-l05/1kpuj94.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：屋頂上的瓦片被風吹落一片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0x4p5f2",
+   "path": "public/art/nani-g5-b-l05/0x4p5f2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：他心急如焚地在門外等消息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1cw3mho",
+   "path": "public/art/nani-g5-b-l05/1cw3mho.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：考完試後，我終於鬆一口氣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0xmdsyy",
+   "path": "public/art/nani-g5-b-l05/0xmdsyy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：老師的幽默讓全班笑出聲來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/19lcaeh",
+   "path": "public/art/nani-g5-b-l05/19lcaeh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：他虛心接受同學善意的批評",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/08tzuwg",
+   "path": "public/art/nani-g5-b-l05/08tzuwg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：他喉嚨沙啞，幾乎說不出話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0kenkve",
+   "path": "public/art/nani-g5-b-l05/0kenkve.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：每天閱讀能增加許多新知識",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1ofhrxl",
+   "path": "public/art/nani-g5-b-l05/1ofhrxl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：說話不小心，可能惹出大禍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/07cfygb",
+   "path": "public/art/nani-g5-b-l05/07cfygb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：不要為了逞一時口舌之快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1k53oaz",
+   "path": "public/art/nani-g5-b-l05/1k53oaz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：他舌頭燙傷，喝水都覺得痛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0h0qsfa",
+   "path": "public/art/nani-g5-b-l05/0h0qsfa.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：這把剪刀的鋒口非常銳利",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0qgx0ez",
+   "path": "public/art/nani-g5-b-l05/0qgx0ez.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：若是明天下雨，我們就改期",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0qe1hm0",
+   "path": "public/art/nani-g5-b-l05/0qe1hm0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：學校和我家的距離並不遠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1jui1hw",
+   "path": "public/art/nani-g5-b-l05/1jui1hw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "畫面呈現：倘若你有困難，可以告訴我",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/05w8lru",
+   "path": "public/art/nani-g5-b-l05/05w8lru.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第1頁：小哲是班上有名的快嘴，常常話一出口就傷人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1mw10i5",
+   "path": "public/art/nani-g5-b-l05/1mw10i5.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第2頁：俗話說良言一句三冬暖，惡語傷人六月寒，老師把這句話寫在黑板上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1pkfz4u",
+   "path": "public/art/nani-g5-b-l05/1pkfz4u.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第3頁：有一天，小哲笑同學畫畫得醜，同學氣得哭了，老師問他，如果是你被這樣批評，心裡會好受嗎。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0ub9u85",
+   "path": "public/art/nani-g5-b-l05/0ub9u85.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第4頁：小哲低下頭，忽然覺得心急如焚，卻一句話也說不出來，像啞巴吃黃連。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1u4fhv6",
+   "path": "public/art/nani-g5-b-l05/1u4fhv6.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第5頁：老師教他一個方法，開口前先深呼吸，鬆一口氣，想想這句話會不會讓人難過。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/0pktxwe",
+   "path": "public/art/nani-g5-b-l05/0pktxwe.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第6頁：從此小哲學會幽默的說話方式，把批評變成鼓勵，同學們都說他變了一個人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1cvja32",
+   "path": "public/art/nani-g5-b-l05/1cvja32.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第7頁：俗話說星星之火可以燎原，一句難聽的話也能燎起大火；寒冬的夜裡，阿哲逞強不穿外套，冷得直打哆嗦，連屋頂的瓦片都結了霜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1mlrl2j",
+   "path": "public/art/nani-g5-b-l05/1mlrl2j.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第8頁：老師說，說話的本事不是逞口舌之快，而是讓聽的人心裡增加一份溫暖；俗話說禍從口出，一句話說錯了，有時要花十句話才補得回來，所以不要針鋒相對，先聽聽對方想說什麼。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1yt88zs",
+   "path": "public/art/nani-g5-b-l05/1yt88zs.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第9頁：小哲想起老師的話，若是每個人都願意多想一步，距離就會越來越近。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l05/1ycly4a",
+   "path": "public/art/nani-g5-b-l05/1ycly4a.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "故事《高明說話術的故事》第10頁：倘若你願意練習，說話也能成為一種本事，而不是傷害人的武器。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/144w4w4",
+   "path": "public/art/nani-g5-b-l06/144w4w4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：這本書的新版增加了許多插圖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0yeyblc",
+   "path": "public/art/nani-g5-b-l06/0yeyblc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：阿姨帶我去市場買新鮮水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1fa0j5i",
+   "path": "public/art/nani-g5-b-l06/1fa0j5i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：他勤奮用功，每天都複習功課",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1n1gjh6",
+   "path": "public/art/nani-g5-b-l06/1n1gjh6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：奶奶節儉持家，從不浪費食物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0l3h6zv",
+   "path": "public/art/nani-g5-b-l06/0l3h6zv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：他用繩子把紙箱綁得牢牢的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1ydqc63",
+   "path": "public/art/nani-g5-b-l06/1ydqc63.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：回收場裡堆著許多廢鐵和舊紙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/025sz9l",
+   "path": "public/art/nani-g5-b-l06/025sz9l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：警察攔住闖紅燈的機車騎士",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1qzhapg",
+   "path": "public/art/nani-g5-b-l06/1qzhapg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：多吃蔬菜，對身體健康很有幫助",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/07rfmrc",
+   "path": "public/art/nani-g5-b-l06/07rfmrc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：阿嬤稱了稱青菜的重量才付錢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0hwtpwp",
+   "path": "public/art/nani-g5-b-l06/0hwtpwp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：假日時，市場裡擠滿了買菜的人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0u8y07s",
+   "path": "public/art/nani-g5-b-l06/0u8y07s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：我習慣早起，先喝一杯溫開水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/17wk5x5",
+   "path": "public/art/nani-g5-b-l06/17wk5x5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：運動前要穿合腳的鞋子才安全",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1pufj9r",
+   "path": "public/art/nani-g5-b-l06/1pufj9r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：家裡充滿溫馨的笑聲和飯菜香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0lcplxm",
+   "path": "public/art/nani-g5-b-l06/0lcplxm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：這家老店在鎮上可說家喻戶曉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0fnk5cu",
+   "path": "public/art/nani-g5-b-l06/0fnk5cu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：缺水的日子，大家更懂得珍惜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1intk3s",
+   "path": "public/art/nani-g5-b-l06/1intk3s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：只要找對方法，難題便迎刃而解",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0ns5m5i",
+   "path": "public/art/nani-g5-b-l06/0ns5m5i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：即使家境貧窮，他仍努力讀書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/01pd3ub",
+   "path": "public/art/nani-g5-b-l06/01pd3ub.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "畫面呈現：他停頓了一下，才繼續說下去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0hly2td",
+   "path": "public/art/nani-g5-b-l06/0hly2td.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第1頁：小杰的阿姨是一名編輯，她告訴小杰，這本書出版後感動了很多人，連她自己都讀了三遍。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0sz5uz2",
+   "path": "public/art/nani-g5-b-l06/0sz5uz2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第2頁：小杰要寫一篇讀書報告，主題是佐賀的超級阿嬤，他花了整整一個週末讀完這本書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/10kzm0l",
+   "path": "public/art/nani-g5-b-l06/10kzm0l.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第3頁：書裡的阿嬤住在鄉下，家裡很窮，卻總是笑著說，窮不可怕，可怕的是失去希望。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1t57nh2",
+   "path": "public/art/nani-g5-b-l06/1t57nh2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第4頁：阿嬤克勤克儉，連一根繩子都捨不得丟，廢鐵也能變成有用的工具，蔬果都是自己種的，從來不浪費。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0gdwmo8",
+   "path": "public/art/nani-g5-b-l06/0gdwmo8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第5頁：有一天，阿嬤攔住要出門的小杰，問他要不要去超級市場，小杰說家裡什麼都缺，阿嬤卻笑著說，缺的不是東西，是動腦筋的習慣。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1q18trk",
+   "path": "public/art/nani-g5-b-l06/1q18trk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第6頁：小杰穿上釘鞋跟著阿嬤去田裡工作，雖然很累，卻覺得心裡很溫馨，因為阿嬤的故事在家喻戶曉，鄰居都稱讚她是個了不起的人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/14ahb18",
+   "path": "public/art/nani-g5-b-l06/14ahb18.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第7頁：遇到困難時，阿嬤總能迎刃而解，她說困頓只是暫時的，辦法永遠比困難多。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/0m0ctkf",
+   "path": "public/art/nani-g5-b-l06/0m0ctkf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第8頁：寫報告的時候，小杰忽然明白，阿嬤的超能力不是魔法，而是不抱怨、不放棄的態度。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l06/1cog7vk",
+   "path": "public/art/nani-g5-b-l06/1cog7vk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "故事《讀書報告—佐賀的超級阿嬤的故事》第9頁：報告交出去那天，老師在全班面前念了他的文章，還說這是今年最溫馨的一篇報告。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0xkw00h",
+   "path": "public/art/nani-g5-b-l07/0xkw00h.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：小徑兩旁開滿了黃色的小花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0bbnmwz",
+   "path": "public/art/nani-g5-b-l07/0bbnmwz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：運動後他渾身是汗，想快點洗澡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0m4bnff",
+   "path": "public/art/nani-g5-b-l07/0m4bnff.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：天氣太熱，弟弟脖子長了痱子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1lstpwp",
+   "path": "public/art/nani-g5-b-l07/1lstpwp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：叔叔身材魁梧，看起來很有力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/07qswh6",
+   "path": "public/art/nani-g5-b-l07/07qswh6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：校園裡的梧桐樹長得又高又直",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0f1nat0",
+   "path": "public/art/nani-g5-b-l07/0f1nat0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：他昨晚失眠，今天上課沒精神",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1dm0sj2",
+   "path": "public/art/nani-g5-b-l07/1dm0sj2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：桌上放著一枚閃亮的紀念幣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0kdee67",
+   "path": "public/art/nani-g5-b-l07/0kdee67.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：煙火絢麗的色彩照亮了夜空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1s2od61",
+   "path": "public/art/nani-g5-b-l07/1s2od61.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：假日市集很熱鬧，大家來湊熱鬧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/18nbomd",
+   "path": "public/art/nani-g5-b-l07/18nbomd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：被蚊子叮後，手臂癢得受不了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1yhfqi5",
+   "path": "public/art/nani-g5-b-l07/1yhfqi5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：任何困難都不能讓他輕易退縮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/09gbxxo",
+   "path": "public/art/nani-g5-b-l07/09gbxxo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：無論何時，他都保持禮貌微笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0flhsvc",
+   "path": "public/art/nani-g5-b-l07/0flhsvc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：大概再走十分鐘就能到車站",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0377zhs",
+   "path": "public/art/nani-g5-b-l07/0377zhs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "畫面呈現：他偶爾會去河邊散步看夕陽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1do7vuc",
+   "path": "public/art/nani-g5-b-l07/1do7vuc.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第1頁：小明的爸爸是一位魔術師，每到週末，他會在社區的小徑旁搭起小舞台，邀請鄰居來看表演。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/102p2iy",
+   "path": "public/art/nani-g5-b-l07/102p2iy.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第2頁：爸爸穿著黑色的燕尾服，個子魁梧，笑起來眼睛彎彎的，像個大孩子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/032s30a",
+   "path": "public/art/nani-g5-b-l07/032s30a.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第3頁：表演開始了，爸爸從帽子裡變出一隻白鴿，鴿子拍著翅膀飛上天空，孩子們看得目瞪口呆。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1qbuxav",
+   "path": "public/art/nani-g5-b-l07/1qbuxav.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第4頁：接著他拿出一條手帕，輕輕一抖，手帕變成了一束絢麗多姿的花，美得讓人捨不得眨眼。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/03941cx",
+   "path": "public/art/nani-g5-b-l07/03941cx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第5頁：小明坐在第一排，渾身都是汗，又興奮又緊張，生怕爸爸的魔術失敗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1v8fibu",
+   "path": "public/art/nani-g5-b-l07/1v8fibu.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第6頁：小明也想湊熱鬧，學爸爸變魔術，任何人都可以學，連睡覺前都還在練習，偶爾失眠也在想魔術。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1rjbx25",
+   "path": "public/art/nani-g5-b-l07/1rjbx25.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第7頁：有一次，爸爸變魔術時被蚊子叮了，脖子上長了痱子，癢得他直抓頭，觀眾卻以為這也是魔術的一部分。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/1wg5jx1",
+   "path": "public/art/nani-g5-b-l07/1wg5jx1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第8頁：表演結束後，爸爸累得倒頭就睡，一覺到天亮，連一枚硬幣從口袋掉出來都不知道。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/14cbhfe",
+   "path": "public/art/nani-g5-b-l07/14cbhfe.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第9頁：小明躺在床上，想起爸爸說過的話：魔術不是騙人的把戲，而是把快樂變出來送給大家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l07/0anqky6",
+   "path": "public/art/nani-g5-b-l07/0anqky6.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "故事《魔術師爸爸的故事》第10頁：從此小明也學會了幾個小魔術，偶爾在班上表演，大概是全班最受歡迎的人了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0fyp23p",
+   "path": "public/art/nani-g5-b-l08/0fyp23p.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：她把糖果放進小鐵盒裡保存",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/14j61iw",
+   "path": "public/art/nani-g5-b-l08/14j61iw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：上課打瞌睡，會錯過重要內容",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/17f12bf",
+   "path": "public/art/nani-g5-b-l08/17f12bf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：車胎癟了，我們只好牽車回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/19il85i",
+   "path": "public/art/nani-g5-b-l08/19il85i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：吃飯時慢慢咀嚼，對腸胃較好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/00sbdmh",
+   "path": "public/art/nani-g5-b-l08/00sbdmh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：一剎那間，天空劃過一道閃電",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0552uza",
+   "path": "public/art/nani-g5-b-l08/0552uza.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：礦工在礦坑裡辛苦地工作著",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/18pml78",
+   "path": "public/art/nani-g5-b-l08/18pml78.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：妹妹每天澆花，花開得很美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/17htbs5",
+   "path": "public/art/nani-g5-b-l08/17htbs5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：一群螞蟻正忙著搬運食物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0bgkyrc",
+   "path": "public/art/nani-g5-b-l08/0bgkyrc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：她膽怯地躲在媽媽身後不說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/03nweq9",
+   "path": "public/art/nani-g5-b-l08/03nweq9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：孫子陪爺爺下棋，逗得他大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/178gm9j",
+   "path": "public/art/nani-g5-b-l08/178gm9j.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：弟弟喂小貓喝水，動作很輕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/1w7lubn",
+   "path": "public/art/nani-g5-b-l08/1w7lubn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：他遲到了，急忙向老師道歉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0rfmxwy",
+   "path": "public/art/nani-g5-b-l08/0rfmxwy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：洞穴裡黑漆漆的，什麼都看不清",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/1kinl9i",
+   "path": "public/art/nani-g5-b-l08/1kinl9i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：聰明的他很快就解開了謎題",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0xxas85",
+   "path": "public/art/nani-g5-b-l08/0xxas85.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：孝順父母是我們應該做的事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0qs2pvj",
+   "path": "public/art/nani-g5-b-l08/0qs2pvj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：老師耐心解釋題目，直到懂為止",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0eqqhb1",
+   "path": "public/art/nani-g5-b-l08/0eqqhb1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：水管阻塞，廚房的水流不下去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/13yi99h",
+   "path": "public/art/nani-g5-b-l08/13yi99h.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：他把銅板投進存錢筒裡存起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0mjh2qm",
+   "path": "public/art/nani-g5-b-l08/0mjh2qm.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第1頁：小安八歲生日那天，媽媽送給他一個任務：一個人坐火車去鄉下看阿嬤。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0gl2l9l",
+   "path": "public/art/nani-g5-b-l08/0gl2l9l.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第2頁：小安把零錢塞進口袋，又把便當裝進鐵盒，心裡既緊張又期待。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/12ltnzy",
+   "path": "public/art/nani-g5-b-l08/12ltnzy.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第3頁：出發前，阿嬤還在院子裡澆花，小安大聲說：「喂，阿嬤，我出門了！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/1daef6c",
+   "path": "public/art/nani-g5-b-l08/1daef6c.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第4頁：」火車開動後，小安看著窗外的風景，一座座山從眼前跑過去，興奮得捨不得打瞌睡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0xd8qud",
+   "path": "public/art/nani-g5-b-l08/0xd8qud.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第5頁：可是車子搖搖晃晃，沒多久他的眼皮就重了起來，頭一點一點的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/1fxxfvw",
+   "path": "public/art/nani-g5-b-l08/1fxxfvw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第6頁：車上，小安拿出鐵盒慢慢嚼著飯糰，想起阿嬤說礦坑邊的螞蟻最勤勞，孫子要孝順長輩；書包被壓得凹癟了一角，他也不在乎。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/1avvflt",
+   "path": "public/art/nani-g5-b-l08/1avvflt.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第7頁：忽然間，車子停了下來，一剎那的安靜讓小安驚醒，原來是到站了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0sml1q1",
+   "path": "public/art/nani-g5-b-l08/0sml1q1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第8頁：他毫不遲疑地背起背包下車，看到阿嬤站在月台上等他。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0vcryi6",
+   "path": "public/art/nani-g5-b-l08/0vcryi6.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第9頁：阿嬤牽著他的手走回家，問他累不累，小安搖搖頭，說自己一點也不膽怯，反而覺得很聰明。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/08aiper",
+   "path": "public/art/nani-g5-b-l08/08aiper.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第10頁：吃飯時，阿嬤煮了他最愛吃的菜，還給他解釋鄉下的規矩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0a60l3w",
+   "path": "public/art/nani-g5-b-l08/0a60l3w.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第11頁：小安摸摸太陽穴，笑著說，今天真是太充實了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/1y8h496",
+   "path": "public/art/nani-g5-b-l08/1y8h496.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "故事《八歲，一個人去旅行的故事》第12頁：回程的車上，小安把阿嬤給的銅板收好，心裡想，下次還要一個人去旅行。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/06r7ud6",
+   "path": "public/art/nani-g5-b-l09/06r7ud6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：夜裡的圖書館十分靜謐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0a8tx00",
+   "path": "public/art/nani-g5-b-l09/0a8tx00.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：天氣乍暖還寒，要注意保暖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/17taor3",
+   "path": "public/art/nani-g5-b-l09/17taor3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：這個問題讓我感到困惑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1o8pfta",
+   "path": "public/art/nani-g5-b-l09/1o8pfta.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：他在書包裡搜尋鑰匙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1yfyu0j",
+   "path": "public/art/nani-g5-b-l09/1yfyu0j.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：媽媽瀏覽新聞，了解天氣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0ocj03l",
+   "path": "public/art/nani-g5-b-l09/0ocj03l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：他翻閱雜誌，瀏覽圖片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0w7bzv5",
+   "path": "public/art/nani-g5-b-l09/0w7bzv5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：週末我們去拜訪外婆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1irj5kc",
+   "path": "public/art/nani-g5-b-l09/1irj5kc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：困難能磨練我們的意志",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1hmtnt2",
+   "path": "public/art/nani-g5-b-l09/1hmtnt2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：醫生細心治療生病的小孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0n9zsn9",
+   "path": "public/art/nani-g5-b-l09/0n9zsn9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：傷口慢慢痊癒，不再疼痛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/02mkpoe",
+   "path": "public/art/nani-g5-b-l09/02mkpoe.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：爸爸的職業是消防員",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/04g7po6",
+   "path": "public/art/nani-g5-b-l09/04g7po6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：她拿到游泳證書，很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/09sbp0f",
+   "path": "public/art/nani-g5-b-l09/09sbp0f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：老師核對名單，確認人數",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0ycvcht",
+   "path": "public/art/nani-g5-b-l09/0ycvcht.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：我向店員詢問商品價格",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0dh88qu",
+   "path": "public/art/nani-g5-b-l09/0dh88qu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：比賽的情況比想像中激烈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1851cgb",
+   "path": "public/art/nani-g5-b-l09/1851cgb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：感冒的症狀包括咳嗽流鼻水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0hmen54",
+   "path": "public/art/nani-g5-b-l09/0hmen54.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：這件衣服剪裁得很合身",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0cofx56",
+   "path": "public/art/nani-g5-b-l09/0cofx56.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "畫面呈現：老師誇獎他做事很認真",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/01gcaad",
+   "path": "public/art/nani-g5-b-l09/01gcaad.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第1頁：醫院的兒童病房裡，氣氛總是靜謐得讓人喘不過氣，直到紅鼻子醫生出現。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1i7bom8",
+   "path": "public/art/nani-g5-b-l09/1i7bom8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第2頁：小丑醫生戴著紅鼻子，穿著五顏六色的衣服，乍然出現在病房門口。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/13stgfx",
+   "path": "public/art/nani-g5-b-l09/13stgfx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第3頁：他先是搜尋病房裡的笑聲，又拿出平板瀏覽小朋友的畫。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/0n16sh2",
+   "path": "public/art/nani-g5-b-l09/0n16sh2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第4頁：接著他把氣球扭成各種動物的形狀，逗得孩子們哈哈大笑，連護士都忍不住停下腳步。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/01hnq5z",
+   "path": "public/art/nani-g5-b-l09/01hnq5z.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第5頁：有一位小病人因為打針很痛，整天愁眉苦臉，紅鼻子醫生便去拜訪他，陪他玩了一下午的牌。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/13vy9n9",
+   "path": "public/art/nani-g5-b-l09/13vy9n9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第6頁：有個小病人很疑惑，為什麼打針這麼痛，紅鼻子醫生說，笑是最好的藥，對症下藥才能好得快；他還別出心裁地把藥水瓶畫成小丑的臉，孩子們說一點也不誇張。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1d6wpux",
+   "path": "public/art/nani-g5-b-l09/1d6wpux.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第7頁：小病人說，打針的折磨讓他整夜睡不著，可是紅鼻子醫生來了以後，疼痛好像變輕了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/1u1lxjx",
+   "path": "public/art/nani-g5-b-l09/1u1lxjx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第8頁：醫生笑著說，他的職業不是看病，而是把快樂帶進病房，讓笑聲療癒每一個人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/05xixnd",
+   "path": "public/art/nani-g5-b-l09/05xixnd.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第9頁：臨走前，他送給每個孩子一張「勇敢小戰士」證書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/06j7lgk",
+   "path": "public/art/nani-g5-b-l09/06j7lgk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第10頁：護理長考核了工作後，詢問孩子們的狀況，發現大家的食慾都變好了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l09/19sf1ro",
+   "path": "public/art/nani-g5-b-l09/19sf1ro.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "故事《紅鼻子醫生的故事》第11頁：從此以後，紅鼻子醫生每週都會來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0c42sc5",
+   "path": "public/art/nani-g5-b-l10/0c42sc5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：柳絮隨風飄進教室裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1ooni5m",
+   "path": "public/art/nani-g5-b-l10/1ooni5m.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：夕陽斜照在操場的跑道上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0kse3qs",
+   "path": "public/art/nani-g5-b-l10/0kse3qs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：他是班上傑出的小作家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0ekw1cs",
+   "path": "public/art/nani-g5-b-l10/0ekw1cs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：海浪滔滔，拍打著岩石",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/16sxl87",
+   "path": "public/art/nani-g5-b-l10/16sxl87.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：廣場上聚集了許多民眾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0kizdxi",
+   "path": "public/art/nani-g5-b-l10/0kizdxi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：沙漠裡很少下雨，十分乾燥",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0iw8q8l",
+   "path": "public/art/nani-g5-b-l10/0iw8q8l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：天氣乾燥，要多喝水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1d6mbc8",
+   "path": "public/art/nani-g5-b-l10/1d6mbc8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：博物館展出許多古物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1p0dfzr",
+   "path": "public/art/nani-g5-b-l10/1p0dfzr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：奶奶織了一條溫暖的圍巾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0nq47s8",
+   "path": "public/art/nani-g5-b-l10/0nq47s8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：我們在歷史課認識古人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1y5dab8",
+   "path": "public/art/nani-g5-b-l10/1y5dab8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：夜空中的星辰閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1lssrqr",
+   "path": "public/art/nani-g5-b-l10/1lssrqr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：牆上的日曆顯示今天日期",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1otpix8",
+   "path": "public/art/nani-g5-b-l10/1otpix8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：這座遺址保存得很完整",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/00qvu80",
+   "path": "public/art/nani-g5-b-l10/00qvu80.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：飛機的引擎發出轟隆聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0cc1ftn",
+   "path": "public/art/nani-g5-b-l10/0cc1ftn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：小狗搖著尾巴迎接主人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/16n2546",
+   "path": "public/art/nani-g5-b-l10/16n2546.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：從山頂看，人變得很渺小",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/00s836l",
+   "path": "public/art/nani-g5-b-l10/00s836l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：人們膜拜神明，祈求平安",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0n1wbgu",
+   "path": "public/art/nani-g5-b-l10/0n1wbgu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "畫面呈現：這家餐廳的菜色味道極佳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0bygygw",
+   "path": "public/art/nani-g5-b-l10/0bygygw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第1頁：小杰跟著學校去參觀一座很特別的動物園，園裡的動物都不出聲，安靜得像一幅畫。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/02pdi5r",
+   "path": "public/art/nani-g5-b-l10/02pdi5r.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第2頁：解說員說，這裡的動物大多是標本，牠們曾經生活在野外，現在靜靜地站在展櫃裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0zv5naj",
+   "path": "public/art/nani-g5-b-l10/0zv5naj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第3頁：走進展廳，小杰看到一頭白浪滔滔的鯨魚骨架，旁邊寫著牠擱淺的故事，讓人看了心裡酸酸的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0ky12ct",
+   "path": "public/art/nani-g5-b-l10/0ky12ct.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第4頁：再往前走，是一片廣闊的沙漠造景，仙人掌站在燥熱的空氣裡，像一個個沉默的士兵。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0dmlfya",
+   "path": "public/art/nani-g5-b-l10/0dmlfya.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第5頁：展廳的角落有一台老舊的織布機，解說員說，古代的人用獸皮織布，記錄下狩獵的歷史。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/071lihs",
+   "path": "public/art/nani-g5-b-l10/071lihs.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第6頁：小杰抬頭看著天花板上的星辰圖，覺得自己渺小得像一粒沙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/1d02hin",
+   "path": "public/art/nani-g5-b-l10/1d02hin.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第7頁：窗外飄著柳絮，像雪花一樣輕；牆上的日曆停在去年夏天，小狗趴在門口打盹，管理員說，這裡最珍貴的是一件佳作。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/0dnhabe",
+   "path": "public/art/nani-g5-b-l10/0dnhabe.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第8頁：展廳的牆面有些偏斜，解說員說這裡展出許多傑作，還有一座小小的博物館，收藏著古代遺址挖出的陶器，旁邊的引擎模型說明了古代人如何搬運巨石，小杰忍不住雙手合十膜拜起來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l10/08e1tf3",
+   "path": "public/art/nani-g5-b-l10/08e1tf3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "故事《沉默的動物園的故事》第9頁：離開前，小杰在留言本上寫下：動物園不應該只是看動物的地方，更是學習尊重生命的教室。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1d5i0ar",
+   "path": "public/art/nani-g5-b-l11/1d5i0ar.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：秦朝是中國第一個朝代",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0e8j1qs",
+   "path": "public/art/nani-g5-b-l11/0e8j1qs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：兵馬俑的表情各不相同",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1gmbpu9",
+   "path": "public/art/nani-g5-b-l11/1gmbpu9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：皇帝住在宏偉的宮殿裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0d5bh8l",
+   "path": "public/art/nani-g5-b-l11/0d5bh8l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：君王應該愛護自己的百姓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0vg31bb",
+   "path": "public/art/nani-g5-b-l11/0vg31bb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：陵墓周圍種滿了松樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1mgaewd",
+   "path": "public/art/nani-g5-b-l11/1mgaewd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：古墓裡埋藏著許多寶物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1k98l59",
+   "path": "public/art/nani-g5-b-l11/1k98l59.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：工人挖掘地道，尋找水源",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/19ssnpj",
+   "path": "public/art/nani-g5-b-l11/19ssnpj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：古人把寶物埋葬在地下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0rlu4nw",
+   "path": "public/art/nani-g5-b-l11/0rlu4nw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：這本書包含許多有趣故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0mky2w7",
+   "path": "public/art/nani-g5-b-l11/0mky2w7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：栩栩如生的雕像站在門口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1qhe5dg",
+   "path": "public/art/nani-g5-b-l11/1qhe5dg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：單人房裡只住一位客人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1fxovga",
+   "path": "public/art/nani-g5-b-l11/1fxovga.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：他精神煥發地走進教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0gr3q8e",
+   "path": "public/art/nani-g5-b-l11/0gr3q8e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：這座橋堪稱工程奇蹟",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1n6tcrf",
+   "path": "public/art/nani-g5-b-l11/1n6tcrf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：他爬上山巔，俯瞰大地",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1rpagli",
+   "path": "public/art/nani-g5-b-l11/1rpagli.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：盛大的典禮吸引許多人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1xzri0l",
+   "path": "public/art/nani-g5-b-l11/1xzri0l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：地震震撼了整座城市",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0n4xd1d",
+   "path": "public/art/nani-g5-b-l11/0n4xd1d.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：科學家研究海洋生物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/024pj6e",
+   "path": "public/art/nani-g5-b-l11/024pj6e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "畫面呈現：這本書的價格很合理",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1yyu3or",
+   "path": "public/art/nani-g5-b-l11/1yyu3or.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第1頁：秦始皇為了守護陵墓，讓工匠把兵馬俑一個個埋葬在地下，導遊說，這些陶俑沒有一張臉是相同的，每一個都是單獨製作的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/08jk5a5",
+   "path": "public/art/nani-g5-b-l11/08jk5a5.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第2頁：小宇跟著學校去參觀兵馬俑博物館，一走進展廳，就被眼前的場面震撼了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1c4bg5h",
+   "path": "public/art/nani-g5-b-l11/1c4bg5h.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第3頁：上千個兵馬俑整齊地排列著，有的拿著長矛，有的牽著戰馬，個個栩栩如生。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1rl18ih",
+   "path": "public/art/nani-g5-b-l11/1rl18ih.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第4頁：導遊說，秦始皇是歷史上第一位皇帝，他統一了六國，也修建了長城，是個很有野心的君王。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/16z4e3t",
+   "path": "public/art/nani-g5-b-l11/16z4e3t.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第5頁：考古學家發掘這些兵馬俑花了好幾十年，每一次發掘都像打開一本歷史書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/06l56u7",
+   "path": "public/art/nani-g5-b-l11/06l56u7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第6頁：小宇看著兵馬俑身上的盔甲，精神煥發地問導遊，這些陶俑當年是不是真的有顏色。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1hzozd9",
+   "path": "public/art/nani-g5-b-l11/1hzozd9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第7頁：導遊點點頭，說陶俑原本都是彩色的，只是經過兩千多年，顏色都掉了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/12kfj0u",
+   "path": "public/art/nani-g5-b-l11/12kfj0u.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第8頁：參觀結束時，全班舉辦了一場盛大的分享會，每個人都說，這次參觀很有意思。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/1x1nbw4",
+   "path": "public/art/nani-g5-b-l11/1x1nbw4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第9頁：展覽包含了一段影片，介紹考古學家如何研究兵馬俑，導遊說，這裡堪稱世界八大奇蹟之一，站在陶俑群前，就像站在歷史的巔峰。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l11/0whsq6b",
+   "path": "public/art/nani-g5-b-l11/0whsq6b.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "故事《地下護衛軍的故事》第10頁：小宇在報告裡寫道，兵馬俑的價值不在黃金珠寶，而在它讓我們看見一個帝國的夢想與力量。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1mc60d2",
+   "path": "public/art/nani-g5-b-l12/1mc60d2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：從高塔鳥瞰整座城市",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1rwnqqj",
+   "path": "public/art/nani-g5-b-l12/1rwnqqj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：埃及金字塔非常有名",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/034msti",
+   "path": "public/art/nani-g5-b-l12/034msti.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：這首詩蘊含深刻的道理",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1iwzixt",
+   "path": "public/art/nani-g5-b-l12/1iwzixt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：農夫收割成熟的稻穀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/11eq865",
+   "path": "public/art/nani-g5-b-l12/11eq865.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：老師編制了新的課程表",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/03nkvgw",
+   "path": "public/art/nani-g5-b-l12/03nkvgw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：雪橇在雪地上快速滑行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1qh8i4f",
+   "path": "public/art/nani-g5-b-l12/1qh8i4f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：皮膚需要滋潤才不會乾裂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/155ukxl",
+   "path": "public/art/nani-g5-b-l12/155ukxl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：清潔劑可以去除油汙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1uwrg7o",
+   "path": "public/art/nani-g5-b-l12/1uwrg7o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：兩個物體摩擦會產生熱量",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/04e9u1z",
+   "path": "public/art/nani-g5-b-l12/04e9u1z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：號令一下，士兵立刻行動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0og62z9",
+   "path": "public/art/nani-g5-b-l12/0og62z9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：根據天氣預報，明天會下雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1aq7k6s",
+   "path": "public/art/nani-g5-b-l12/1aq7k6s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：氣象人員預測颱風路徑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0ilnjc6",
+   "path": "public/art/nani-g5-b-l12/0ilnjc6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：河邊布滿大小不一的礫石",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/06nxfxn",
+   "path": "public/art/nani-g5-b-l12/06nxfxn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：他把事情安排得很妥當",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0ejdyvb",
+   "path": "public/art/nani-g5-b-l12/0ejdyvb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：樹脂從樹幹上緩緩流下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0ze7n9o",
+   "path": "public/art/nani-g5-b-l12/0ze7n9o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：媽媽把禮物包裹得很漂亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1ca1hbu",
+   "path": "public/art/nani-g5-b-l12/1ca1hbu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：諺語常蘊含生活智慧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/09kb2hc",
+   "path": "public/art/nani-g5-b-l12/09kb2hc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "畫面呈現：高樓矗立在市中心，十分醒目",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0zgx4iu",
+   "path": "public/art/nani-g5-b-l12/0zgx4iu.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第1頁：小美跟著爸爸去參觀金字塔特展，走進展場，就看到一座巨大的金字塔模型矗立在中央。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/076zpup",
+   "path": "public/art/nani-g5-b-l12/076zpup.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第2頁：解說員說，金字塔是埃及法老的陵墓，裡面蘊含了許多至今未解的謎題。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0m40llf",
+   "path": "public/art/nani-g5-b-l12/0m40llf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第3頁：站在高處鳥瞰整座展場，小美覺得自己像一隻小鳥。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/19zj4ff",
+   "path": "public/art/nani-g5-b-l12/19zj4ff.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第4頁：展場裡有一塊巨大的石頭，解說員請小朋友推推看，石頭紋絲不動，他說，古人搬運石塊時，會在石頭下面塗上潤滑劑，減少摩擦力。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0dhbfc4",
+   "path": "public/art/nani-g5-b-l12/0dhbfc4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第5頁：接著，解說員拿出一張古埃及的諺語，上面寫著：人類懼怕時間，時間懼怕金字塔。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0htjkcq",
+   "path": "public/art/nani-g5-b-l12/0htjkcq.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第6頁：小美把這句話抄在筆記本上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/019w5n0",
+   "path": "public/art/nani-g5-b-l12/019w5n0.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第7頁：解說員說，建造金字塔需要精密的編制，工人聽到號令就一起用力，地上鋪滿了礫石，樹脂和石灰被妥善地包裹在陶罐裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/1q31sqy",
+   "path": "public/art/nani-g5-b-l12/1q31sqy.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第8頁：展場的另一邊，考古學家正在示範如何切割石塊，他們用簡單的工具，竟然能把石頭切得平平整整。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0u5n2vx",
+   "path": "public/art/nani-g5-b-l12/0u5n2vx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第9頁：小美想起雪橇在雪地上滑行的樣子，導遊說，古人搬運石塊的方法就像讓石頭坐上雪橇。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l12/0e937jq",
+   "path": "public/art/nani-g5-b-l12/0e937jq.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "故事《金字塔之謎的故事》第10頁：離開前，解說員要大家根據展覽內容推測金字塔的用途，小美舉手說，金字塔不只是墳墓，更是古人留給後世的信。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l01-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "《幸福筆記本》課程地圖全螢幕背景（iPad 橫向 4:3）：幸福筆記本主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l01-phone",
+   "path": "public/art/bg/map-nani-g5-a-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l01",
+   "art": "《幸福筆記本》課程地圖全螢幕背景（手機直向 9:19.5）：幸福筆記本主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l02-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "《做人做事做長久》課程地圖全螢幕背景（iPad 橫向 4:3）：做人做事做長久主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l02-phone",
+   "path": "public/art/bg/map-nani-g5-a-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l02",
+   "art": "《做人做事做長久》課程地圖全螢幕背景（手機直向 9:19.5）：做人做事做長久主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l03-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "《孔雀錯了》課程地圖全螢幕背景（iPad 橫向 4:3）：孔雀錯了主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l03-phone",
+   "path": "public/art/bg/map-nani-g5-a-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l03",
+   "art": "《孔雀錯了》課程地圖全螢幕背景（手機直向 9:19.5）：孔雀錯了主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l04-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "《特別的海》課程地圖全螢幕背景（iPad 橫向 4:3）：特別的海主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l04-phone",
+   "path": "public/art/bg/map-nani-g5-a-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l04",
+   "art": "《特別的海》課程地圖全螢幕背景（手機直向 9:19.5）：特別的海主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l05-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "《漫遊花東》課程地圖全螢幕背景（iPad 橫向 4:3）：漫遊花東主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l05-phone",
+   "path": "public/art/bg/map-nani-g5-a-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l05",
+   "art": "《漫遊花東》課程地圖全螢幕背景（手機直向 9:19.5）：漫遊花東主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l06-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "《護送螃蟹過馬路》課程地圖全螢幕背景（iPad 橫向 4:3）：護送螃蟹過馬路主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l06-phone",
+   "path": "public/art/bg/map-nani-g5-a-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l06",
+   "art": "《護送螃蟹過馬路》課程地圖全螢幕背景（手機直向 9:19.5）：護送螃蟹過馬路主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l07-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "《高第的魔法建築》課程地圖全螢幕背景（iPad 橫向 4:3）：高第的魔法建築主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l07-phone",
+   "path": "public/art/bg/map-nani-g5-a-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l07",
+   "art": "《高第的魔法建築》課程地圖全螢幕背景（手機直向 9:19.5）：高第的魔法建築主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l08-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "《嘗嘗我的家鄉味》課程地圖全螢幕背景（iPad 橫向 4:3）：嘗嘗我的家鄉味主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l08-phone",
+   "path": "public/art/bg/map-nani-g5-a-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l08",
+   "art": "《嘗嘗我的家鄉味》課程地圖全螢幕背景（手機直向 9:19.5）：嘗嘗我的家鄉味主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l09-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "《小小力量將世界照亮》課程地圖全螢幕背景（iPad 橫向 4:3）：小小力量將世界照亮主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l09-phone",
+   "path": "public/art/bg/map-nani-g5-a-l09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l09",
+   "art": "《小小力量將世界照亮》課程地圖全螢幕背景（手機直向 9:19.5）：小小力量將世界照亮主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l10-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "《男生說，女生說》課程地圖全螢幕背景（iPad 橫向 4:3）：男生說，女生說主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l10-phone",
+   "path": "public/art/bg/map-nani-g5-a-l10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l10",
+   "art": "《男生說，女生說》課程地圖全螢幕背景（手機直向 9:19.5）：男生說，女生說主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l11-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "《耶誕禮物》課程地圖全螢幕背景（iPad 橫向 4:3）：耶誕禮物主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l11-phone",
+   "path": "public/art/bg/map-nani-g5-a-l11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l11",
+   "art": "《耶誕禮物》課程地圖全螢幕背景（手機直向 9:19.5）：耶誕禮物主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l12-tablet",
+   "path": "public/art/bg/map-nani-g5-a-l12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "《漫遊詩情》課程地圖全螢幕背景（iPad 橫向 4:3）：漫遊詩情主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-a-l12-phone",
+   "path": "public/art/bg/map-nani-g5-a-l12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-a-l12",
+   "art": "《漫遊詩情》課程地圖全螢幕背景（手機直向 9:19.5）：漫遊詩情主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l01-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "《穿越時空的味道》課程地圖全螢幕背景（iPad 橫向 4:3）：穿越時空的味道主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l01-phone",
+   "path": "public/art/bg/map-nani-g5-b-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l01",
+   "art": "《穿越時空的味道》課程地圖全螢幕背景（手機直向 9:19.5）：穿越時空的味道主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l02-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "《在黑暗中乘著音樂飛翔》課程地圖全螢幕背景（iPad 橫向 4:3）：在黑暗中乘著音樂飛翔主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l02-phone",
+   "path": "public/art/bg/map-nani-g5-b-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l02",
+   "art": "《在黑暗中乘著音樂飛翔》課程地圖全螢幕背景（手機直向 9:19.5）：在黑暗中乘著音樂飛翔主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l03-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "《色香味的陽光》課程地圖全螢幕背景（iPad 橫向 4:3）：色香味的陽光主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l03-phone",
+   "path": "public/art/bg/map-nani-g5-b-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l03",
+   "art": "《色香味的陽光》課程地圖全螢幕背景（手機直向 9:19.5）：色香味的陽光主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l04-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "《縣官審石頭》課程地圖全螢幕背景（iPad 橫向 4:3）：縣官審石頭主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l04-phone",
+   "path": "public/art/bg/map-nani-g5-b-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l04",
+   "art": "《縣官審石頭》課程地圖全螢幕背景（手機直向 9:19.5）：縣官審石頭主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l05-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "《高明說話術》課程地圖全螢幕背景（iPad 橫向 4:3）：高明說話術主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l05-phone",
+   "path": "public/art/bg/map-nani-g5-b-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l05",
+   "art": "《高明說話術》課程地圖全螢幕背景（手機直向 9:19.5）：高明說話術主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l06-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "《讀書報告—佐賀的超級阿嬤》課程地圖全螢幕背景（iPad 橫向 4:3）：讀書報告—佐賀的超級阿嬤主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l06-phone",
+   "path": "public/art/bg/map-nani-g5-b-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l06",
+   "art": "《讀書報告—佐賀的超級阿嬤》課程地圖全螢幕背景（手機直向 9:19.5）：讀書報告—佐賀的超級阿嬤主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l07-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "《魔術師爸爸》課程地圖全螢幕背景（iPad 橫向 4:3）：魔術師爸爸主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l07-phone",
+   "path": "public/art/bg/map-nani-g5-b-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l07",
+   "art": "《魔術師爸爸》課程地圖全螢幕背景（手機直向 9:19.5）：魔術師爸爸主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l08-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "《八歲，一個人去旅行》課程地圖全螢幕背景（iPad 橫向 4:3）：八歲，一個人去旅行主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l08-phone",
+   "path": "public/art/bg/map-nani-g5-b-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "《八歲，一個人去旅行》課程地圖全螢幕背景（手機直向 9:19.5）：八歲，一個人去旅行主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l09-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "《紅鼻子醫生》課程地圖全螢幕背景（iPad 橫向 4:3）：紅鼻子醫生主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l09-phone",
+   "path": "public/art/bg/map-nani-g5-b-l09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l09",
+   "art": "《紅鼻子醫生》課程地圖全螢幕背景（手機直向 9:19.5）：紅鼻子醫生主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l10-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "《沉默的動物園》課程地圖全螢幕背景（iPad 橫向 4:3）：沉默的動物園主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l10-phone",
+   "path": "public/art/bg/map-nani-g5-b-l10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l10",
+   "art": "《沉默的動物園》課程地圖全螢幕背景（手機直向 9:19.5）：沉默的動物園主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l11-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "《地下護衛軍》課程地圖全螢幕背景（iPad 橫向 4:3）：地下護衛軍主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l11-phone",
+   "path": "public/art/bg/map-nani-g5-b-l11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l11",
+   "art": "《地下護衛軍》課程地圖全螢幕背景（手機直向 9:19.5）：地下護衛軍主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l12-tablet",
+   "path": "public/art/bg/map-nani-g5-b-l12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "《金字塔之謎》課程地圖全螢幕背景（iPad 橫向 4:3）：金字塔之謎主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g5-b-l12-phone",
+   "path": "public/art/bg/map-nani-g5-b-l12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g5-b-l12",
+   "art": "《金字塔之謎》課程地圖全螢幕背景（手機直向 9:19.5）：金字塔之謎主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   }
  ]
