@@ -9,8 +9,9 @@
 import json, os, glob
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-mpath = os.path.join(root, 'docs/voice/manifest.json')
-manifest = json.load(open(mpath, encoding='utf-8'))
+sys.path.insert(0, os.path.join(root, 'tools'))
+from voice_manifest import load as load_voice_manifest, save as save_voice_manifest
+manifest = load_voice_manifest(root)
 entries = manifest['entries']
 by_text = {e['text']: e for e in entries}
 fallback_path = os.path.join(root, 'docs/voice/allowed-fallback.json')
@@ -98,6 +99,6 @@ for path in lesson_files:
     if lid not in lessons_meta:
         lessons_meta.append(lid)
 src_meta['nani_note'] = '看板 #210 南一一年級 20 課條目由 tools/gen_voice_nani.py 併入（text 去重、uses 補齊）；音檔待語音管線產生，見 docs/voice/PLAN.md。'
-json.dump(manifest, open(mpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+save_voice_manifest(root, manifest)
 json.dump(fallback, open(fallback_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'voice manifest：新增條目 {added}、補 uses {uses_added}、allowed-fallback 新增 {len(fallback_added)}、總條目 {len(entries)}')

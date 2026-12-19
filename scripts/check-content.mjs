@@ -5,6 +5,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadVoiceManifest } from './voice-manifest.mjs';
 
 export const BENCHMARK = {
   wordsPerChar: 2, // 現行 272 字全數恰 2 詞
@@ -261,10 +262,8 @@ function loadRepo(root) {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
-    // manifest 4.8MB 超過 connector 推送上限，增補條目另檔存放、檢查時合併（#218 cw#243）
-    voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
-      try { m.entries = [...m.entries, ...readJson('docs/voice/manifest-additions-cw243.json')]; } catch {}
-      return m; })(),
+    // manifest 分片存放（#219），additions 已併入分片、檢查時合併四片
+    voiceManifest: loadVoiceManifest(root),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
   };

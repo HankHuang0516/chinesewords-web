@@ -4,8 +4,9 @@
 // 課數/課名/學期、書寫/認讀分類與順序、注音與多音字、部首/筆畫非空、
 // 語詞落點、例句（#252 字句+詞句）/測驗（#264）/故事+聽寫（#277）覆蓋每課、
 // 全部 id 唯一。缺字/錯注音/重複 id 一律失敗，抽樣不算通過。
-// 本片未接共用 index/catalog/UI；筆順軌跡缺 431 字（#268）以
-// hanziWriter null + strokeNote 明列，母卡整合時補 glyph。
+// 本片未接共用 index/catalog/UI（#219 第一批已補齊：筆順 440 字全有
+// hanziWriter、每字 ≥2 詞、例句 pic/art、測驗轉已整合課形狀 95 組 826 題；
+// 筆順筆數與字典不符者 strokeCheck=false + strokeNote 明寫實際筆數）。
 // 用法：node scripts/check-hanlin-g5-content.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -59,13 +60,32 @@ export function validateHanlinG5Content({ source, lessons }) {
         err(`${L.id} ${c.char} 多音字 ${JSON.stringify(c.otherReadings)} != 來源 ${JSON.stringify(expectOther)}`);
       }
       if (!c.radical || !(c.strokeCount > 0)) err(`${L.id} ${c.char} 部首/筆畫缺`);
-      if (c.hanziWriter === null && !c.strokeNote) err(`${L.id} ${c.char} 筆順缺但未註記`);
+      const strokes = c.hanziWriter?.strokes ?? [];
+      const medians = c.hanziWriter?.medians ?? [];
+      if (!strokes.length) err(`${L.id} ${c.char} 筆順缺`);
+      if (strokes.length !== medians.length) err(`${L.id} ${c.char} 筆順/medians 數不符`);
+      if (c.strokeCheck !== (strokes.length === c.strokeCount)) {
+        err(`${L.id} ${c.char} strokeCheck 與筆數不符`);
+      }
+      if (!c.strokeCheck && !c.strokeNote) err(`${L.id} ${c.char} 筆數不符但未註記`);
+      if ((c.words ?? []).length < 2) err(`${L.id} ${c.char} 詞彙 < 2`);
+      for (const w of c.words ?? []) {
+        if (!w.w?.includes(c.char)) err(`${L.id} ${c.char} 詞「${w.w}」未含本字`);
+        if ((w.ruby ?? []).map((r) => r.c).join('') !== w.w) err(`${L.id} ${c.char} 詞「${w.w}」ruby 不符`);
+        if (w.ruby?.[w.w.indexOf(c.char)]?.z !== c.zhuyin) {
+          err(`${L.id} ${c.char} 詞「${w.w}」本字讀音 != 本課注音`);
+        }
+      }
+      if ((c.moreWords ?? []).length !== (c.words ?? []).length - 1) {
+        err(`${L.id} ${c.char} moreWords 未同步`);
+      }
       if (!c.sentences?.length) err(`${L.id} ${c.char} 缺字例句`);
       for (const s of c.sentences ?? []) {
         regId(s.id, `${L.id} 字例句`);
         stats.examples++;
         if (!s.text?.includes(c.char)) err(`${L.id} ${c.char} 例句未含本字`);
         if ((s.ruby ?? []).map((r) => r.c).join('') !== s.text) err(`${L.id} ${c.char} 例句 ruby 與 text 不對齊`);
+        if (!s.pic || !s.art) err(`${L.id} ${c.char} 例句缺 pic/art`);
       }
     }
     // 語詞逐筆落點 + 詞例句覆蓋
@@ -89,18 +109,31 @@ export function validateHanlinG5Content({ source, lessons }) {
       stats.examples++;
       if (!e.text?.includes(e.target)) err(`${L.id} 詞例句「${e.target}」未含目標詞`);
     }
-    // 測驗（#264）：覆蓋每課、答案在選項內（聽寫題 options 空、答案=target）
+    // 測驗（#264 題意、#219 重組）：每 group 一組、afterChars=該組字、
+    // 每組 ≥5 題、每題 sentence/blank/answer/options(4 不重複含答案)/ruby/pic/art
+    if ((lesson.quizzes ?? []).length !== (lesson.groups ?? []).length) {
+      err(`${L.id} 測驗組數 != groups 數`);
+    }
+    (lesson.quizzes ?? []).forEach((q, gi) => {
+      if (JSON.stringify(q.afterChars) !== JSON.stringify(lesson.groups[gi])) {
+        err(`${L.id} 測驗第 ${gi + 1} 組 afterChars != groups`);
+      }
+      if ((q.items ?? []).length < 5) err(`${L.id} 測驗第 ${gi + 1} 組題數 < 5`);
+    });
     const items = (lesson.quizzes ?? []).flatMap((q) => q.items ?? []);
     if (!items.length) err(`${L.id} 缺測驗題`);
     for (const q of items) {
       regId(q.id, `${L.id} 測驗`);
       stats.quizzes++;
-      if (q.options?.length && !q.options.includes(q.answer)) {
-        err(`${L.id} 測驗 ${q.id} 答案不在選項內`);
+      if ((q.options ?? []).length !== 4 || new Set(q.options).size !== 4) {
+        err(`${L.id} 測驗 ${q.id} 選項不是 4 個不重複`);
       }
-      if (!q.options?.length && q.answer !== q.target) {
-        err(`${L.id} 測驗 ${q.id} 聽寫題答案 != target`);
+      if (!q.options?.includes(q.answer)) err(`${L.id} 測驗 ${q.id} 答案不在選項內`);
+      if (q.sentence?.[q.blank] !== q.answer) err(`${L.id} 測驗 ${q.id} blank 字 != answer`);
+      if ((q.ruby ?? []).map((r) => r.c).join('') !== q.sentence) {
+        err(`${L.id} 測驗 ${q.id} ruby 與 sentence 不對齊`);
       }
+      if (!q.pic || !q.art) err(`${L.id} 測驗 ${q.id} 缺 pic/art`);
     }
     // 故事（#277）：每課 1 篇，usedChars/usedWords 實際在 text 內
     if (!lesson.story?.text) err(`${L.id} 缺故事`);
