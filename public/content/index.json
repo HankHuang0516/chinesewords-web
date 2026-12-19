@@ -740,10 +740,309 @@
   },
   {
    "grade": 3,
-   "open": false,
+   "open": true,
    "lessonCount": 24,
-   "charCount": 411,
-   "terms": []
+   "charCount": 357,
+   "terms": [
+    {
+     "term": "上",
+     "lessons": [
+      {
+       "id": "nani-g3-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "你好，新朋友",
+       "chars": "泥化雀輕羽衣脆髮處旅行平男朗足",
+       "ready": true,
+       "theme": "你好，新朋友",
+       "icon": "🌱",
+       "file": "content/nani-g3-a-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "我們的約定",
+       "chars": "廊訂班級約紛持記錄聊言烈些提愁",
+       "ready": true,
+       "theme": "我們的約定",
+       "icon": "🤝",
+       "file": "content/nani-g3-a-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "下課十分鐘",
+       "chars": "短鐘鬼鬧準朝蹈表暢無總響忘盡責",
+       "ready": true,
+       "theme": "下課十分鐘",
+       "icon": "⏰",
+       "file": "content/nani-g3-a-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "一顆黑點",
+       "chars": "悶煩惱吵勉強耐脾解央霧緊尖雖嗓",
+       "ready": true,
+       "theme": "一顆黑點",
+       "icon": "⚫",
+       "file": "content/nani-g3-a-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "火大了",
+       "chars": "龍沖體兄吐轉歪防警鈴注員傷死諒",
+       "ready": true,
+       "theme": "火大了",
+       "icon": "🔥",
+       "file": "content/nani-g3-a-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "我該怎麼辦?",
+       "chars": "幕杯流溼透雙胸負逃辦露題部灰剪",
+       "ready": true,
+       "theme": "我該怎麼辦?",
+       "icon": "🤔",
+       "file": "content/nani-g3-a-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "最年輕的奶奶",
+       "chars": "背斑皺淘懂凡梳夾藏捏摺仔藝術創",
+       "ready": true,
+       "theme": "最年輕的奶奶",
+       "icon": "👵",
+       "file": "content/nani-g3-a-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "魔「髮」哥哥",
+       "chars": "店魔圍巾視框誤愉數桶刀曾機鏡齊",
+       "ready": true,
+       "theme": "魔「髮」哥哥",
+       "icon": "💇",
+       "file": "content/nani-g3-a-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "穿白袍的醫生伯伯",
+       "chars": "醫穿袍戴筒啄備幹敲毒蘋般溫乖藥",
+       "ready": true,
+       "theme": "穿白袍的醫生伯伯",
+       "icon": "🩺",
+       "file": "content/nani-g3-a-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "唉呀!誤會大了",
+       "chars": "極熊雪腦實根反射膚豬呆印象憶滾",
+       "ready": true,
+       "theme": "唉呀!誤會大了",
+       "icon": "😮",
+       "file": "content/nani-g3-a-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "石虎的告白",
+       "chars": "額虎貓臺灣獨萬祖蛙捉類占雞肉威",
+       "ready": true,
+       "theme": "石虎的告白",
+       "icon": "🐆",
+       "file": "content/nani-g3-a-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "昆蟲的保命妙招",
+       "chars": "昆攻擊演保命翅敵周免竹節技退屁",
+       "ready": true,
+       "theme": "昆蟲的保命妙招",
+       "icon": "🦗",
+       "file": "content/nani-g3-a-l12.json",
+       "publisher": "nani"
+      }
+     ]
+    },
+    {
+     "term": "下",
+     "lessons": [
+      {
+       "id": "nani-g3-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "最美的模樣",
+       "chars": "撐首符膀鼻環搗亂恐尖嘴吼",
+       "ready": true,
+       "theme": "最美的模樣",
+       "icon": "✨",
+       "file": "content/nani-g3-b-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "玩玩具",
+       "chars": "鐵碗另彎鉤推羨慕娃捲躺裙擺參容",
+       "ready": true,
+       "theme": "玩玩具",
+       "icon": "🧸",
+       "file": "content/nani-g3-b-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "愛玉的變身術",
+       "chars": "炎玉凍薄暑品籽晒摸刺器袋綁搓糖",
+       "ready": true,
+       "theme": "愛玉的變身術",
+       "icon": "🪄",
+       "file": "content/nani-g3-b-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "楊修猜字",
+       "chars": "名丞曹楊修智應官府差思報闊酪驚",
+       "ready": true,
+       "theme": "楊修猜字",
+       "icon": "🔤",
+       "file": "content/nani-g3-b-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "唱反調",
+       "chars": "鞠躬弄文厲鬥千普睜閉錢偏察偷胡",
+       "ready": true,
+       "theme": "唱反調",
+       "icon": "🎵",
+       "file": "content/nani-g3-b-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "一飛沖天",
+       "chars": "村猴抖造助展簧摔巨引觀咦松鼠混",
+       "ready": true,
+       "theme": "一飛沖天",
+       "icon": "✈️",
+       "file": "content/nani-g3-b-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "井仔腳鹽田",
+       "chars": "盤擠燦爛鹽耙攪抹塔棋幢堂雕霞霄",
+       "ready": true,
+       "theme": "井仔腳鹽田",
+       "icon": "🐠",
+       "file": "content/nani-g3-b-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "和魚一起游泳",
+       "chars": "叔潛島浮珊瑚船航母丑寬岸郵寄底",
+       "ready": true,
+       "theme": "和魚一起游泳",
+       "icon": "🏘️",
+       "file": "content/nani-g3-b-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "三峽老街樂藍染",
+       "chars": "峽隧古窄磚拱騎樓燈籠治示施獎傻",
+       "ready": true,
+       "theme": "三峽老街樂藍染",
+       "icon": "🧂",
+       "file": "content/nani-g3-b-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "地球的眼淚",
+       "chars": "鹹之川蒸降令凝刷岩將或雜質積累",
+       "ready": true,
+       "theme": "地球的眼淚",
+       "icon": "🎨",
+       "file": "content/nani-g3-b-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "枯木是大飯店",
+       "chars": "枯孤零義柴代適洞築巢菇腐沉斷僅",
+       "ready": true,
+       "theme": "枯木是大飯店",
+       "icon": "💧",
+       "file": "content/nani-g3-b-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g3-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "騎樓",
+       "chars": "淋遮易側吞旗砂砌館建華社區擋商",
+       "ready": true,
+       "theme": "騎樓",
+       "icon": "🪵",
+       "file": "content/nani-g3-b-l12.json",
+       "publisher": "nani"
+      }
+     ]
+    }
+   ]
   },
   {
    "grade": 4,
