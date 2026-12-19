@@ -11,8 +11,7 @@ const lessons = ready.map(
 describe('課程清單 index.json', () => {
   it('版本與年級照 index 畫：康軒、南一、翰林與一年級與六年級 open', () => {
     expect(index.versions.filter((v) => v.open).map((v) => v.name)).toEqual(['康軒版', '南一版', '翰林版']);
-    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 6]); // #214 南一三年級、#216 南一四年級、#220 南一六年級
-    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 5]); // #213 翰林二年級、#214 南一三年級、#216 南一四年級、#218 南一五年級
+    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 5, 6]); // #213 翰林二年級、#214 南一三年級、#216 南一四年級、#218 南一五年級、#220 南一六年級
     const g1 = index.grades[0];
     expect(g1.lessonCount).toBe(58);
     expect(g1.charCount).toBe(884);
