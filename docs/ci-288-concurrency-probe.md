@@ -1,3 +1,3 @@
 # CI concurrency probe (board 288)
 
-Round 1. This file exists only to verify that a new push to the same pull request cancels the previous Actions run. Do not merge.
+Round 2. This second push should cancel the round 1 Actions run for the same pull request. Do not merge.
