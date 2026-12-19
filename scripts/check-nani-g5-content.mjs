@@ -5,8 +5,8 @@
 // 不算錯誤、非 null 須非空合理）、語詞落點、例句（#251 字句+詞句）/測驗
 // （#263）/故事+聽寫（#276）覆蓋每課、全部 id 唯一。缺字/錯注音/重複 id
 // 一律失敗，抽樣不算通過。
-// 接線片：quizzes 已轉 app 格式（每4字一組、sentence/blank/options/ruby/art），
-// #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（426/428，
+// 接線片：quizzes 已轉 app 格式（均衡分組每組>=5題、sentence/blank/options/ruby/art），
+// #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（428/428，壼/礫部件組合，
 // 壼/礫 無資料 null+strokeNote）；index/books 只加本年級、資產已齊 open/live。
 // 用法：node scripts/check-nani-g5-content.mjs
 import { readFileSync, existsSync } from 'node:fs';
@@ -65,10 +65,13 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
     if (JSON.stringify(grouped) !== JSON.stringify(L.write)) {
       err(`${L.id} groups 未恰蓋全部書寫字`);
     }
-    const expectGroups = [];
-    for (let i = 0; i < L.write.length; i += 4) expectGroups.push(L.write.slice(i, i + 4));
+    // 標桿 quizItemsPerGroup>=5：18字分6+6+6、14字分7+7
+    const ng = Math.max(1, Math.round(L.write.length / 6));
+    const sizes = Array.from({ length: ng }, (_, i) => Math.floor(L.write.length / ng) + (i < L.write.length % ng ? 1 : 0));
+    const expectGroups = []; let gi0 = 0;
+    for (const sz of sizes) { expectGroups.push(L.write.slice(gi0, gi0 + sz)); gi0 += sz; }
     if (JSON.stringify(lesson.groups ?? []) !== JSON.stringify(expectGroups)) {
-      err(`${L.id} groups 不是書寫字每4字一組`);
+      err(`${L.id} groups 不是書寫字均衡分組（每組>=5）`);
     }
     // 注音/多音字逐筆照來源表；部首/筆畫 null 列統計、非 null 須合理；例句覆蓋每字
     for (const c of lesson.chars ?? []) {
