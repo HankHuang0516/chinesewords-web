@@ -27,19 +27,43 @@ async function fillSlots(page: Page, expected: string[]) {
   }
 }
 
-test('首頁：版本與年級鎖定、準備中課數照 index', async ({ page }, testInfo) => {
-  test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
+test('首頁：逐版核對年級鎖定與課卡準備狀態', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
   await page.goto('./#/');
-  await expect(page.locator('[data-testid="version-chip"][data-open="true"]')).toHaveCount(1);
-  await expect(page.locator('[data-testid="version-chip"][data-open="false"]')).toHaveCount(2);
-  await expect(page.locator('[data-testid="grade-card"][data-open="false"]')).toHaveCount(5);
-  await expect(page.getByText('即將推出').first()).toBeVisible();
-  await expect(page.locator('[data-testid="lesson-card"][data-ready="false"]')).toHaveCount(
-    19 - ready.length,
-  );
-  await expect(page.locator('[data-testid="lesson-card"][data-ready="true"]')).toHaveCount(
-    ready.length,
-  );
+  const chips = page.getByTestId('version-chip');
+  const grades = page.getByTestId('grade-card');
+  const cards = page.getByTestId('lesson-card');
+  const publishers: Record<string, string> = { k: 'kangxuan', n: 'nani', h: 'hanlin' };
+  await expect(chips).toHaveCount(index.versions.length);
+  await expect(grades).toHaveCount(index.grades.length);
+  for (const grade of index.grades) {
+    const button = page.locator(`[data-testid="grade-card"][data-grade="${grade.grade}"]`);
+    await expect(button).toHaveAttribute('data-open', String(grade.open));
+    if (!grade.open) await expect(button).toHaveAccessibleName(/即將推出/);
+  }
+  for (const version of index.versions) {
+    const chip = page.locator(`[data-testid="version-chip"][data-version="${version.id}"]`);
+    await expect(chip).toHaveAttribute('data-open', String(version.open));
+    if (!version.open) {
+      await expect(chip).toBeDisabled();
+      await expect(chip).toHaveAttribute('aria-pressed', 'false');
+      continue;
+    }
+    expect(publishers[version.id], version.id).toBeDefined();
+    await expect(chip).toBeEnabled();
+    await chip.tap();
+    await expect(chip).toHaveAttribute('aria-pressed', 'true');
+    const expected = index.grades
+      .filter((grade) => grade.open)
+      .flatMap((grade) => grade.terms.flatMap((term) => term.lessons))
+      .filter((lesson) => (lesson.publisher ?? 'kangxuan') === publishers[version.id])
+      .map((lesson) => ({ id: lesson.id, ready: String(lesson.ready), disabled: !lesson.ready }));
+    await expect.poll(() => cards.evaluateAll((list) => list.map((node) => ({
+      id: node.getAttribute('data-lesson'),
+      ready: node.getAttribute('data-ready'),
+      disabled: (node as HTMLButtonElement).disabled,
+    }))), version.name).toEqual(expected);
+  }
 });
 
 test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', async ({ page }, testInfo) => {
