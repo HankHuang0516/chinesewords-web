@@ -217,16 +217,19 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
       }
     }
   }
-  // index/books 本年級條目與課檔一致（資產未齊：open/ready 不得 true、status 不得 live）
+  // index/books 本年級條目與課檔一致（南一資產未齊：南一課 ready 不得 true、status 不得 live；
+  // 年級 open 可由其他出版社 ready 課帶動，如 #219 翰林5）
   if (index) {
     const g5 = (index.grades ?? []).find((g) => g.grade === 5);
     if (!g5) err('index 缺 grade5');
     else {
-      if (g5.open) err('index grade5 資產未齊不得 open');
-      if (g5.lessonCount !== 24) err(`index grade5 lessonCount ${g5.lessonCount} != 24`);
-      if (g5.charCount !== stats.write) err(`index grade5 charCount ${g5.charCount} != 書寫字 ${stats.write}`);
       const entries = (g5.terms ?? []).flatMap((t) => t.lessons ?? []);
-      if (entries.length !== 24) err(`index grade5 課條目 ${entries.length} != 24`);
+      if (g5.lessonCount !== entries.length) err(`index grade5 lessonCount ${g5.lessonCount} != 課條目 ${entries.length}`);
+      const charTotal = entries.reduce((n, e) => n + [...(e.chars ?? '')].length, 0);
+      if (g5.charCount !== charTotal) err(`index grade5 charCount ${g5.charCount} != 課條目字數 ${charTotal}`);
+      const naniEntries = entries.filter((e) => e.publisher === 'nani');
+      if (naniEntries.length !== 24) err(`index grade5 南一課條目 ${naniEntries.length} != 24`);
+      if (g5.open && !entries.some((e) => e.ready)) err('index grade5 open 但無 ready 課');
       for (const L of source.lessons) {
         const e = entries.find((x) => x.id === L.id);
         if (!e) { err(`index 缺 ${L.id}`); continue; }

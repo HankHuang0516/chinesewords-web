@@ -199,6 +199,10 @@ for (const l of lessons) {
 const lessonFiles = readdirSync(join(root, 'public/content')).filter((f) => /^(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(f)).sort();
 for (const file of lessonFiles) {
   const lesson = readJson(`public/content/${file}`);
+  // 未成形課檔（例句無 art、quizzes 非分組形狀，如翰林3原始檔）尚未整合，跳過不中斷。
+  const appShape = (lesson.chars ?? []).every((c) => (c.sentences ?? []).every((s) => s.art))
+    && (lesson.quizzes ?? []).every((q) => Array.isArray(q.items) && q.items.every((i) => i.art));
+  if (!appShape) { console.warn(`gen:art 跳過未成形課檔 ${file}`); continue; }
   const seen = new Map(); // art -> entry
   const ensure = (art, kind, screen) => {
     if (seen.has(art)) {

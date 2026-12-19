@@ -90,12 +90,14 @@ describe('board218 nani g5 content', () => {
     expect(errors.some((e) => e.includes('quizBank'))).toBe(true);
   });
 
-  it('故意把 grade5 標 open 會失敗（資產未齊）', () => {
+  it('故意把南一課標 ready 會失敗（資產未齊；年級 open 由翰林5帶動）', () => {
     const input = loadAll();
-    const index = input.index as { grades: { grade: number; open: boolean }[] };
-    index.grades.find((g) => g.grade === 5)!.open = true;
+    const index = input.index as { grades: { grade: number; terms: { lessons: { id: string; ready: boolean }[] }[] }[] };
+    const entry = index.grades.find((g) => g.grade === 5)!.terms
+      .flatMap((term) => term.lessons).find((l) => l.id === 'nani-g5-a-l01')!;
+    entry.ready = true;
     const { errors } = validateNaniG5Content(input);
-    expect(errors.some((e) => e.includes('不得 open'))).toBe(true);
+    expect(errors.some((e) => e.includes('不得 ready'))).toBe(true);
   });
 
   it('故意少一課會失敗', () => {
