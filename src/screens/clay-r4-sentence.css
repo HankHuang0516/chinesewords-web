@@ -749,3 +749,65 @@
     transform-origin: left bottom;
   }
 }
+
+/* Board #218: sentences with 11-18 slots had no shrink/wrap rule (the
+   #122 rules stop at 10), so slots/tiles kept the target size in one
+   nowrap row and overflowed both edges (390px: 11 slots, only ~3
+   visible, impossible to complete). Wrap long boards into two rows
+   (desktop/tablet) or five/six per row (phone), sizing slots/tiles
+   from the row budget so every slot and tile stays visible and
+   tappable. Counts <=10 (incl. the 72px seven-slot rule) untouched. */
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"]) { --sentence-long-cols: 6; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="13"],[data-count="14"]) { --sentence-long-cols: 7; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="15"],[data-count="16"]) { --sentence-long-cols: 8; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="17"],[data-count="18"]) { --sentence-long-cols: 9; }
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) .slots,
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) .tray {
+  flex-wrap: wrap;
+  width: min(94vw, 940px);
+  margin-inline: auto;
+  row-gap: var(--space-8);
+  column-gap: var(--space-8);
+}
+#root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
+  width: calc((min(94vw, 940px) - (var(--sentence-long-cols) - 1) * var(--space-8)) / var(--sentence-long-cols)) !important;
+  height: clamp(64px, 10dvh, 100px) !important;
+  min-width: 0;
+  min-inline-size: 0 !important;
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  /* Phone: five per row (six for 17-18) keeps tiles ~65px at 360px;
+     the board shifts up into the stage-art area and the art shrinks
+     so three slot rows + three tray rows fit above the next button.
+     The disabled next arrow hides (as for seven slots on short
+     phones) so it cannot cover the last tray row; it returns,
+     enabled, once the sentence is complete. */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"]) { --sentence-long-cols: 5; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="17"],[data-count="18"]) { --sentence-long-cols: 6; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) {
+    --sentence-board-shift-phone: -13dvh;
+    margin-top: var(--sentence-board-shift-phone);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
+    height: clamp(52px, 8.5dvh, 68px) !important;
+  }
+}
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"])) .build-prompt {
+    transform: translate(-50%, calc(-13.4dvh - 41px));
+  }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"])) .r1-learning-mascot {
+    width: min(14vw, 72px);
+    height: min(12dvh, 84px);
+    bottom: var(--space-8);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"])) .r4-next-reveal:disabled {
+    visibility: hidden;
+  }
+}
+@media (min-width: 761px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) {
+    --sentence-board-shift: -8dvh;
+  }
+}
