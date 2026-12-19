@@ -125,12 +125,14 @@ export function Home({
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
     const asset=String(i % 6 + 1);
+    // A narrow two-column row cannot fit a long title at the standard type size.
+    const wideTitle = [...l.title].length > 8;
     const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
     return (
       <button
         key={l.id}
         type="button"
-        className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
+        className={`lesson-card${wideTitle ? ' lesson-card-wide-title' : ''}${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
         data-testid="lesson-card" data-ui="lesson-card"
         data-lesson={l.id}
         data-ready={String(l.ready)}
