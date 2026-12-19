@@ -1,9 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import type { LessonIndex } from '../src/data/types';
 
 const edition = (id: string) => `[data-testid="version-chip"][data-version="${id}"]`;
 const card = (id: string) => `[data-testid="lesson-card"][data-lesson="${id}"]`;
 const nani = ['nani-g1-a-l01', 'nani-g1-b-l12'];
+const shippedIndex = JSON.parse(readFileSync(new URL('../public/content/index.json', import.meta.url), 'utf8')) as LessonIndex;
+const publishedNaniIds = shippedIndex.grades
+  .filter(grade => grade.open)
+  .flatMap(grade => grade.terms.flatMap(term => term.lessons))
+  .filter(lesson => lesson.publisher === 'nani')
+  .map(lesson => lesson.id);
+
+async function expectNaniHome(page: Page) {
+  await expect(page.locator(edition('n'))).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.getByTestId('lesson-card').evaluateAll(cards =>
+    cards.map(element => element.getAttribute('data-lesson')),
+  )).toEqual(publishedNaniIds);
+}
+
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
@@ -13,11 +28,10 @@ test('南一上下學期入口切換正確，重整與返回仍保留所選版�
   await page.goto('./#/');
   await expect(page.locator(card('k1-00'))).toBeVisible();
   await page.locator(edition('n')).click();
-  await expect(page.locator(edition('n'))).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByTestId('lesson-card')).toHaveCount(20);
-  await expect(page.locator(card('k1-00'))).toHaveCount(0);
+  expect(publishedNaniIds).toEqual(expect.arrayContaining(nani));
+  await expectNaniHome(page);
   await page.reload();
-  await expect(page.locator(edition('n'))).toHaveAttribute('aria-pressed', 'true');
+  await expectNaniHome(page);
   for (const id of nani) {
     await page.locator(card(id)).click();
     await expect(page).toHaveURL(new RegExp('#/lesson/' + id + '$'));
@@ -26,7 +40,7 @@ test('南一上下學期入口切換正確，重整與返回仍保留所選版�
       await page.screenshot({ path: `${process.env.QA_SHOTS}/nani-map-${info.project.name}.jpg`, type: 'jpeg', quality: 77 });
     }
     await page.goBack();
-    await expect(page.locator(edition('n'))).toHaveAttribute('aria-pressed', 'true');
+    await expectNaniHome(page);
   }
 });
 
