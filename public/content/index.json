@@ -761,10 +761,273 @@
   },
   {
    "grade": 6,
-   "open": false,
+   "open": true,
    "lessonCount": 21,
-   "charCount": 370,
-   "terms": []
+   "charCount": 372,
+   "terms": [
+    {
+     "term": "上",
+     "lessons": [
+      {
+       "id": "nani-g6-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "在天晴了的時候",
+       "chars": "爽塵垢鳳頁曝涉霾暈跡",
+       "ready": true,
+       "theme": "在天晴了的時候",
+       "icon": "🌤️",
+       "file": "content/nani-g6-a-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "珍珠鳥",
+       "chars": "栽茂藤蔓掀悉添免隙尚櫃稿顫暮肩絨咂瀉賴",
+       "ready": true,
+       "theme": "珍珠鳥",
+       "icon": "🐦",
+       "file": "content/nani-g6-a-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "客至",
+       "chars": "舍皆緣蓬飧兼樽酒舊醅籬簡陋鎮濾潺笆寂陳",
+       "ready": true,
+       "theme": "客至",
+       "icon": "🍵",
+       "file": "content/nani-g6-a-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "贏得喝采的輸家",
+       "chars": "衫肌沸騰兀唯勺吶握抵置頒屬榮搞黝襯惹摟",
+       "ready": true,
+       "theme": "贏得喝采的輸家",
+       "icon": "🏆",
+       "file": "content/nani-g6-a-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "哇！原來如此",
+       "chars": "載益副監噪避迅滅援燒液蝕觸承陌攝檔撈註",
+       "ready": true,
+       "theme": "哇！原來如此",
+       "icon": "💡",
+       "file": "content/nani-g6-a-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "登月先鋒",
+       "chars": "艇劃荒垠宇宙朽誌系訓械艙駕凌隕眺奪億征",
+       "ready": true,
+       "theme": "登月先鋒",
+       "icon": "🌕",
+       "file": "content/nani-g6-a-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "明智的抉擇",
+       "chars": "勞抉擇跆抽叢履蹣跚灶搔壤苞芽衡維犧牲",
+       "ready": true,
+       "theme": "明智的抉擇",
+       "icon": "🧭",
+       "file": "content/nani-g6-a-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "飢渴好「火」伴",
+       "chars": "怨艾枕臂膝焰熄惱跌鬚剝竄瞬頹熾炭飢裊緒",
+       "ready": true,
+       "theme": "飢渴好「火」伴",
+       "icon": "🔥",
+       "file": "content/nani-g6-a-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "火燒連環船",
+       "chars": "懸寡勃棍糧顛簸獻艘鎖策否欠江瀰倉鞏固鼎",
+       "ready": true,
+       "theme": "火燒連環船",
+       "icon": "⛵",
+       "file": "content/nani-g6-a-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "戲術",
+       "chars": "亦傾頃猶墊舀複蕩勾篇鉅靡嘖述鑼俐詫莫",
+       "ready": true,
+       "theme": "戲術",
+       "icon": "🎩",
+       "file": "content/nani-g6-a-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "紀念照",
+       "chars": "斥肅遍玄痘腫敷央瞞庭徽袖擤涕鎂泛枇杷",
+       "ready": true,
+       "theme": "紀念照",
+       "icon": "📷",
+       "file": "content/nani-g6-a-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "少年筆耕",
+       "chars": "拮据抄躡仿昨辯憊熬瘦咳徒懊悔啜泣吁撫酣",
+       "ready": true,
+       "theme": "少年筆耕",
+       "icon": "✍️",
+       "file": "content/nani-g6-a-l12.json",
+       "publisher": "nani"
+      }
+     ]
+    },
+    {
+     "term": "下",
+     "lessons": [
+      {
+       "id": "nani-g6-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "風中騎士",
+       "chars": "矛盾娛帥跤厚供諄誨竅嘯叮嚀廟尿煞霎疤臊",
+       "ready": true,
+       "theme": "風中騎士",
+       "icon": "🏍️",
+       "file": "content/nani-g6-b-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "達駭黑熊",
+       "chars": "獵尚括糞寮狩迫脅殺遵骸窩杉翼奄黎喉嚨吟",
+       "ready": true,
+       "theme": "達駭黑熊",
+       "icon": "🐻",
+       "file": "content/nani-g6-b-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "楊氏之子",
+       "chars": "梁氏詣乃梅曰禽姓尊選軼膾炙典寓邏輯例捷",
+       "ready": true,
+       "theme": "楊氏之子",
+       "icon": "👦",
+       "file": "content/nani-g6-b-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "談夢想",
+       "chars": "蜿蜒荊棘嚮逐伐域楷憾岔契遐邇奠屹沮餒豫",
+       "ready": true,
+       "theme": "談夢想",
+       "icon": "💭",
+       "file": "content/nani-g6-b-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "蒂烈娜",
+       "chars": "畔巒鰭韌鞭蒼恰倚胖搶頸勁洶湧湍猛濺",
+       "ready": true,
+       "theme": "蒂烈娜",
+       "icon": "🌸",
+       "file": "content/nani-g6-b-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "不怕",
+       "chars": "賓紐匯遙赴竊查葡萄忐忑按愚蠢犯憤恨涯汰",
+       "ready": true,
+       "theme": "不怕",
+       "icon": "💪",
+       "file": "content/nani-g6-b-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "打開心中的窗",
+       "chars": "扉狹寞疏潑憐循矩稔蝸兢攀繭懇敦咀殷彌",
+       "ready": true,
+       "theme": "打開心中的窗",
+       "icon": "🪟",
+       "file": "content/nani-g6-b-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "努力愛春華",
+       "chars": "權糾德諱凰驪伏邋遢拘遜冊摯厭濤迴盪囑",
+       "ready": true,
+       "theme": "努力愛春華",
+       "icon": "🌱",
+       "file": "content/nani-g6-b-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "每一個孩子都有一條自己的小路",
+       "chars": "蔚忠夥檻蒲曠綺誦",
+       "ready": true,
+       "theme": "每一個孩子都有一條自己的小路",
+       "icon": "🛤️",
+       "file": "content/nani-g6-b-l09.json",
+       "publisher": "nani"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
