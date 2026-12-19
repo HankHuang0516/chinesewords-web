@@ -65,7 +65,9 @@ for (const e of entries) {
         'stream=codec_name,channels,sample_rate:format=duration', '-of', 'json', file,
       ], { encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'] }));
       const duration = Number(format.duration);
-      if (a.codec_name !== 'mp3' || a.channels !== 1 || a.sample_rate !== '24000' || !(duration >= 0.2 && duration <= 15)) {
+      // 故事頁自然語速可較長（高年級一頁約 25s），不加速；其餘 kind 上限 15s。
+      const maxDuration = kind === 'story' ? 30 : 15;
+      if (a.codec_name !== 'mp3' || a.channels !== 1 || a.sample_rate !== '24000' || !(duration >= 0.2 && duration <= maxDuration)) {
         problems.push(`音檔規格不符：${id}`);
       }
     } catch { problems.push(`音檔無法解析：${id}`); }
