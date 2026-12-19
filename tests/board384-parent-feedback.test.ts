@@ -57,6 +57,13 @@ describe('看板 #384 家長頁意見回饋', () => {
     expect(css).toContain('flex: 1 1 0 !important');
   });
 
+  it('回饋表單欄位標籤明確允許換行，不繼承全域單行樣式', () => {
+    const css = readFileSync('src/components/parent-feedback.css', 'utf8');
+    expect(css).toMatch(
+      /#root \.clay-parent \.parent-feedback-sheet \.parent-feedback-field\s*\{[^}]*white-space:\s*normal\s*;/,
+    );
+  });
+
   it('送出失敗保留佇列，恢復後自動送出清空', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));
     await expect(submitFeedback(payload())).resolves.toBe(false);
