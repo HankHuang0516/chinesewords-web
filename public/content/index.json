@@ -733,10 +733,309 @@
   },
   {
    "grade": 2,
-   "open": false,
+   "open": true,
    "lessonCount": 24,
-   "charCount": 473,
-   "terms": []
+   "charCount": 482,
+   "terms": [
+    {
+     "term": "上",
+     "lessons": [
+      {
+       "id": "hanlin-g2-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "我的心情",
+       "chars": "候颳冷躲閃電難烏雲密布盆充滿放晴現虹傾麗",
+       "ready": true,
+       "theme": "我的心情",
+       "icon": "🌈",
+       "file": "content/hanlin-g2-a-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "彩色的天空",
+       "chars": "老師新希望卻始緊因為知道怎消失習最掛轉熟辦舞",
+       "ready": true,
+       "theme": "彩色的天空",
+       "icon": "🎨",
+       "file": "content/hanlin-g2-a-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "國王做新衣",
+       "chars": "國王喜歡穿只件點改領越設計發方法分享臣袖驚讓",
+       "ready": true,
+       "theme": "國王做新衣",
+       "icon": "👑",
+       "file": "content/hanlin-g2-a-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "水草下的呱呱",
+       "chars": "呱聞聲猜蛙別靠近抓如果乖腦袋瓜證明頂影蝦蟆擔",
+       "ready": true,
+       "theme": "水草下的呱呱",
+       "icon": "🐸",
+       "file": "content/hanlin-g2-a-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "沙灘上的畫",
+       "chars": "沙灘海邊退遠螃蟹愛注夕腳丫橫留印挖麗",
+       "ready": true,
+       "theme": "沙灘上的畫",
+       "icon": "🏖️",
+       "file": "content/hanlin-g2-a-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "草叢裡的星星",
+       "chars": "月奶晚飯散屋竹林頭溪旁暗眼睛那聚成顆叢盡",
+       "ready": true,
+       "theme": "草叢裡的星星",
+       "icon": "⭐",
+       "file": "content/hanlin-g2-a-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "不一樣的美食",
+       "chars": "樣食郊活奇筒香味便當盒客清節保平安南祖艾粄捲",
+       "ready": true,
+       "theme": "不一樣的美食",
+       "icon": "🍜",
+       "file": "content/hanlin-g2-a-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "美食分享日",
+       "chars": "介圓形白紙米變軟搶材蝦線各種菜接聽更紹舉",
+       "ready": true,
+       "theme": "美食分享日",
+       "icon": "🍱",
+       "file": "content/hanlin-g2-a-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "好味道",
+       "chars": "黃沖澡蘿蔔哪粒熱浴蒸胖名苔蛋蔬通細淡黏飄",
+       "ready": true,
+       "theme": "好味道",
+       "icon": "🍯",
+       "file": "content/hanlin-g2-a-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "加加減減",
+       "chars": "減表讀認識謎答搖百嘴哥數題趕突異口對嘟",
+       "ready": true,
+       "theme": "加加減減",
+       "icon": "➕",
+       "file": "content/hanlin-g2-a-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "奇怪的門",
+       "chars": "怪門扇立刻閒馬闖耳主播報力竟巴東西底慌仔擠妖",
+       "ready": true,
+       "theme": "奇怪的門",
+       "icon": "🚪",
+       "file": "content/hanlin-g2-a-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "詠鵝",
+       "chars": "念曲項浮掌撥波詩作首指伸脖身體隻倒肚詠鵝歲翻",
+       "ready": true,
+       "theme": "詠鵝",
+       "icon": "🦢",
+       "file": "content/hanlin-g2-a-l12.json",
+       "publisher": "hanlin"
+      }
+     ]
+    },
+    {
+     "term": "下",
+     "lessons": [
+      {
+       "id": "hanlin-g2-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "種子旅行真奇妙",
+       "chars": "旅行妙公園針尖狗士貓探險黑傘由哇世界鬼刺昭飛",
+       "ready": true,
+       "theme": "種子旅行真奇妙",
+       "icon": "🌱",
+       "file": "content/hanlin-g2-b-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "小水滴愛上探險",
+       "chars": "滴躺次落荷珍珠第被轉甩浪救植提漠令及滾",
+       "ready": true,
+       "theme": "小水滴愛上探險",
+       "icon": "💧",
+       "file": "content/hanlin-g2-b-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "紫斑蝶向北飛",
+       "chars": "紫北悄擔翅膀讓溜滑梯碰遇鳥終於木些伴斑蝶盪",
+       "ready": true,
+       "theme": "紫斑蝶向北飛",
+       "icon": "🦋",
+       "file": "content/hanlin-g2-b-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "一場雨",
+       "chars": "場農夫渴稻喝飽洗蚯蚓扭尾泥蝌蚪努爺剛淹",
+       "ready": true,
+       "theme": "一場雨",
+       "icon": "🌧️",
+       "file": "content/hanlin-g2-b-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "笑容回來了",
+       "chars": "容丟負責收漸臉雖換工總親切慢利合式露亂資源謝微",
+       "ready": true,
+       "theme": "笑容回來了",
+       "icon": "😊",
+       "file": "content/hanlin-g2-b-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "好好的說話",
+       "chars": "從臺夠昨球捧腹告訴整廁所踢足比校信祝搬禮貌",
+       "ready": true,
+       "theme": "好好的說話",
+       "icon": "💬",
+       "file": "content/hanlin-g2-b-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "色彩變變變",
+       "chars": "調盤配藍顏魔料幾已經趣呵將混橙棒神",
+       "ready": true,
+       "theme": "色彩變變變",
+       "icon": "🎨",
+       "file": "content/hanlin-g2-b-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "孵蛋的男孩",
+       "chars": "男孩靜晨傳雞吵雜女窩根羽啄母求助凡孵離",
+       "ready": true,
+       "theme": "孵蛋的男孩",
+       "icon": "🥚",
+       "file": "content/hanlin-g2-b-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "點亮世界的人",
+       "chars": "歲燈賣非貴買燒壞功費絲敗實驗呼良持宜",
+       "ready": true,
+       "theme": "點亮世界的人",
+       "icon": "💡",
+       "file": "content/hanlin-g2-b-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "醜小鴨",
+       "chars": "醜鴨其特抱破碗煩雪餓縮孤單掉淚鵝飛迎蘆葦",
+       "ready": true,
+       "theme": "醜小鴨",
+       "icon": "🦆",
+       "file": "content/hanlin-g2-b-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "蜘蛛救蛋",
+       "chars": "蜘蛛鴿裂痕拜託寶貝處補內石算吐顧離",
+       "ready": true,
+       "theme": "蜘蛛救蛋",
+       "icon": "🕷️",
+       "file": "content/hanlin-g2-b-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g2-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "玉兔搗藥",
+       "chars": "玉兔搗藥姑娘養仙重鬧桂砍嚇棍操夜運",
+       "ready": true,
+       "theme": "玉兔搗藥",
+       "icon": "🐰",
+       "file": "content/hanlin-g2-b-l12.json",
+       "publisher": "hanlin"
+      }
+     ]
+    }
+   ]
   },
   {
    "grade": 3,
