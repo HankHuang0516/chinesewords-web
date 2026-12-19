@@ -92,12 +92,12 @@ describe('看板 #209 全數內容檢查', () => {
       i.books.books = i.books.books.filter((b: AnyRecord) => b.bookId !== 'nani-g6-b');
     }],
     ['重複 bookId', 'duplicate-book-id', (i) => { i.books.books.push({ ...i.books.books[0] }); }],
+    // #324：反向測試自己造假的未查證書，不依賴真年級查證狀態
     ['未查證來源標 live', 'unverified-source-live', (i) => {
-      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g5-a');
-      book.status = 'live'; book.expectedLessonIds = [];
+      const slot = i.books.books[0]; i.books.books[0] = { bookId: slot.bookId, publisher: slot.publisher, grade: slot.grade, semester: slot.semester, status: 'live', legacyId: null, lessonCount: null, charCount: null, expectedLessonIds: [], source: { status: 'unverified', schoolYear: null, edition: null, url: null, bibliography: null, capturedAt: null, gaps: ['學年度未查證'] } };
     }],
     ['未查證填課數', 'unverified-counts', (i) => {
-      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g5-a').lessonCount = 12;
+      const slot = i.books.books[0]; i.books.books[0] = { bookId: slot.bookId, publisher: slot.publisher, grade: slot.grade, semester: slot.semester, status: 'not-started', legacyId: null, lessonCount: 12, charCount: null, expectedLessonIds: null, source: { status: 'unverified', schoolYear: null, edition: null, url: null, bibliography: null, capturedAt: null, gaps: ['學年度未查證'] } };
     }],
   ];
 
