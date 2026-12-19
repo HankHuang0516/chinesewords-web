@@ -1,0 +1,916 @@
+{
+ "id": "hanlin-g2-a-l05",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 5,
+ "title": "沙灘上的畫",
+ "theme": "沙灘上的畫",
+ "groups": [
+  [
+   "沙",
+   "灘",
+   "海",
+   "邊",
+   "退",
+   "遠"
+  ],
+  [
+   "螃",
+   "蟹",
+   "愛",
+   "注",
+   "夕",
+   "腳"
+  ],
+  [
+   "丫",
+   "橫",
+   "留",
+   "印",
+   "挖",
+   "麗"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "沙",
+   "kind": "write",
+   "zhuyin": "ㄕㄚ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 7,
+   "textbookWords": [
+    "沙灘"
+   ],
+   "sentences": [
+    "沙子從指縫流下來。"
+   ],
+   "dictation": [
+    {
+     "line": "沙子細細的，摸起來很軟。",
+     "zhuyin": "ㄕㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "灘",
+   "kind": "write",
+   "zhuyin": "ㄊㄢ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 22,
+   "textbookWords": [
+    "沙灘"
+   ],
+   "sentences": [
+    "我們在沙灘上撿貝殼。"
+   ],
+   "dictation": [
+    {
+     "line": "沙灘上有許多貝殼。",
+     "zhuyin": "ㄊㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "海",
+   "kind": "write",
+   "zhuyin": "ㄏㄞˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 10,
+   "textbookWords": [
+    "海邊"
+   ],
+   "sentences": [
+    "大海的浪花一波一波來。"
+   ],
+   "dictation": [
+    {
+     "line": "大海一望無際，真壯觀。",
+     "zhuyin": "ㄏㄞˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "邊",
+   "kind": "write",
+   "zhuyin": "ㄅㄧㄢ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 19,
+   "textbookWords": [
+    "海邊"
+   ],
+   "sentences": [
+    "路邊開著小黃花。"
+   ],
+   "dictation": [
+    {
+     "line": "河邊開滿了小花。",
+     "zhuyin": "ㄅㄧㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "退",
+   "kind": "write",
+   "zhuyin": "ㄊㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "海水退了，露出濕沙。"
+   ],
+   "dictation": [
+    {
+     "line": "潮水慢慢退下去了。",
+     "zhuyin": "ㄊㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "遠",
+   "kind": "write",
+   "zhuyin": "ㄩㄢˇ",
+   "otherReadings": [
+    [
+     "ㄩㄢˋ",
+     []
+    ]
+   ],
+   "radical": "辵",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "遠方的船慢慢變小。"
+   ],
+   "dictation": [
+    {
+     "line": "學校離這裡很遠。",
+     "zhuyin": "ㄩㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "螃",
+   "kind": "write",
+   "zhuyin": "ㄆㄤˊ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 16,
+   "textbookWords": [
+    "螃蟹"
+   ],
+   "sentences": [
+    "螃蟹橫著走路，真有趣。"
+   ],
+   "dictation": [
+    {
+     "line": "螃蟹有兩隻大鉗子。",
+     "zhuyin": "ㄆㄤˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蟹",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄝˋ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 19,
+   "textbookWords": [
+    "螃蟹"
+   ],
+   "sentences": [
+    "小蟹躲進沙洞裡休息。"
+   ],
+   "dictation": [
+    {
+     "line": "螃蟹橫著走路真有趣。",
+     "zhuyin": "ㄒㄧㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "愛",
+   "kind": "write",
+   "zhuyin": "ㄞˋ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 13,
+   "textbookWords": [
+    "可愛"
+   ],
+   "sentences": [
+    "我愛我的家人和朋友。"
+   ],
+   "dictation": [
+    {
+     "line": "弟弟很愛他的小熊娃娃。",
+     "zhuyin": "ㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "注",
+   "kind": "write",
+   "zhuyin": "ㄓㄨˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 8,
+   "textbookWords": [
+    "注意"
+   ],
+   "sentences": [
+    "過馬路要注意來車。"
+   ],
+   "dictation": [
+    {
+     "line": "過馬路要注意車子。",
+     "zhuyin": "ㄓㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "夕",
+   "kind": "write",
+   "zhuyin": "ㄒㄧˋ",
+   "otherReadings": [],
+   "radical": "夕",
+   "strokeCount": 3,
+   "textbookWords": [
+    "夕陽"
+   ],
+   "sentences": [
+    "夕陽把天空染紅了。"
+   ],
+   "dictation": [
+    {
+     "line": "夕陽西下，我們回家吃飯。",
+     "zhuyin": "ㄒㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "腳",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄠˇ",
+   "otherReadings": [],
+   "radical": "肉",
+   "strokeCount": 13,
+   "textbookWords": [
+    "腳印"
+   ],
+   "sentences": [
+    "我的腳踩在軟沙上。"
+   ],
+   "dictation": [
+    {
+     "line": "我的腳踩到水坑了。",
+     "zhuyin": "ㄐㄧㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "丫",
+   "kind": "write",
+   "zhuyin": "ㄧㄚ",
+   "otherReadings": [],
+   "radical": "丨",
+   "strokeCount": 3,
+   "textbookWords": [],
+   "sentences": [
+    "她是個可愛的小丫頭。"
+   ],
+   "dictation": [
+    {
+     "line": "腳丫踩在軟軟的沙上。",
+     "zhuyin": "ㄧㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "橫",
+   "kind": "write",
+   "zhuyin": "ㄏㄥˊ",
+   "otherReadings": [
+    [
+     "ㄏㄥˋ",
+     []
+    ]
+   ],
+   "radical": "木",
+   "strokeCount": 16,
+   "textbookWords": [],
+   "sentences": [
+    "一根木頭橫在路上。"
+   ],
+   "dictation": [
+    {
+     "line": "螃蟹橫著爬過石頭。",
+     "zhuyin": "ㄏㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "留",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄡˊ",
+   "otherReadings": [],
+   "radical": "田",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "我留了一塊蛋糕給你。"
+   ],
+   "dictation": [
+    {
+     "line": "請留下你的名字。",
+     "zhuyin": "ㄌㄧㄡˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "印",
+   "kind": "write",
+   "zhuyin": "ㄧㄣˋ",
+   "otherReadings": [],
+   "radical": "卩",
+   "strokeCount": 6,
+   "textbookWords": [
+    "腳印"
+   ],
+   "sentences": [
+    "沙地上有小鳥的腳印。"
+   ],
+   "dictation": [
+    {
+     "line": "雪地上有小鳥的腳印。",
+     "zhuyin": "ㄧㄣˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "挖",
+   "kind": "write",
+   "zhuyin": "ㄨㄚ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "他挖了一個小沙坑。"
+   ],
+   "dictation": [
+    {
+     "line": "他在土裡挖了一個洞。",
+     "zhuyin": "ㄨㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "麗",
+   "kind": "write",
+   "zhuyin": "ㄌㄧˋ",
+   "otherReadings": [
+    [
+     "ㄌㄧˊ",
+     []
+    ]
+   ],
+   "radical": "鹿",
+   "strokeCount": 19,
+   "textbookWords": [
+    "美麗"
+   ],
+   "sentences": [
+    "美麗的花開滿山坡。"
+   ],
+   "dictation": [
+    {
+     "line": "這朵花開得真美麗。",
+     "zhuyin": "ㄌㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  }
+ ],
+ "words": [
+  {
+   "w": "沙灘",
+   "sentence": "沙灘上有很多貝殼。",
+   "dictation": [
+    {
+     "line": "沙灘上有人堆城堡。",
+     "zhuyin": "ㄕㄚㄊㄢ"
+    }
+   ]
+  },
+  {
+   "w": "海邊",
+   "sentence": "我們在海邊堆沙堡。",
+   "dictation": [
+    {
+     "line": "海邊的風很涼快。",
+     "zhuyin": "ㄏㄞˇㄅㄧㄢ"
+    }
+   ]
+  },
+  {
+   "w": "螃蟹",
+   "sentence": "螃蟹爬過濕濕的沙。",
+   "dictation": [
+    {
+     "line": "螃蟹躲進沙洞裡。",
+     "zhuyin": "ㄆㄤˊㄒㄧㄝˋ"
+    }
+   ]
+  },
+  {
+   "w": "可愛",
+   "sentence": "小兔子真可愛，我好喜歡。",
+   "dictation": [
+    {
+     "line": "小貓的樣子真可愛。",
+     "zhuyin": "ㄎㄜˇㄞˋ"
+    }
+   ]
+  },
+  {
+   "w": "注意",
+   "sentence": "上課要注意聽老師說話。",
+   "dictation": [
+    {
+     "line": "上課要注意聽講。",
+     "zhuyin": "ㄓㄨˋㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "夕陽",
+   "sentence": "夕陽慢慢落到海裡。",
+   "dictation": [
+    {
+     "line": "夕陽慢慢落下山頭。",
+     "zhuyin": "ㄒㄧˋㄧㄤˊ"
+    }
+   ]
+  },
+  {
+   "w": "腳印",
+   "sentence": "雪地上留下一串腳印。",
+   "dictation": [
+    {
+     "line": "泥地上有狗狗的腳印。",
+     "zhuyin": "ㄐㄧㄠˇㄧㄣˋ"
+    }
+   ]
+  },
+  {
+   "w": "美麗",
+   "sentence": "美麗的蝴蝶飛來飛去。",
+   "dictation": [
+    {
+     "line": "美麗的蝴蝶飛來了。",
+     "zhuyin": "ㄇㄟˇㄌㄧˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U05C01",
+   "lesson": "上L05",
+   "type": "認字",
+   "target": "沙",
+   "stem": "選字：＿子從指縫流下來。（讀ㄕㄚ）",
+   "options": [
+    "邊",
+    "沙",
+    "退",
+    "海"
+   ],
+   "answer": "沙"
+  },
+  {
+   "id": "U05C02",
+   "lesson": "上L05",
+   "type": "注音",
+   "target": "灘",
+   "stem": "「灘」在「沙灘」裡怎麼念？",
+   "options": [
+    "ㄊㄢ",
+    "ㄊㄨㄟˋ",
+    "ㄅㄧㄢ",
+    "ㄏㄞˇ"
+   ],
+   "answer": "ㄊㄢ"
+  },
+  {
+   "id": "U05C03",
+   "lesson": "上L05",
+   "type": "聽寫",
+   "target": "海",
+   "stem": "聽寫：海，海邊的海。",
+   "options": [],
+   "answer": "海"
+  },
+  {
+   "id": "U05C04",
+   "lesson": "上L05",
+   "type": "認字",
+   "target": "邊",
+   "stem": "選字：路＿開著小黃花。（讀ㄅㄧㄢ）",
+   "options": [
+    "邊",
+    "蟹",
+    "遠",
+    "螃"
+   ],
+   "answer": "邊"
+  },
+  {
+   "id": "U05C05",
+   "lesson": "上L05",
+   "type": "注音",
+   "target": "退",
+   "stem": "「退」在「海水退了，露出濕沙。」裡怎麼念？",
+   "options": [
+    "ㄊㄨㄟˋ",
+    "ㄩㄢˇ",
+    "ㄆㄤˊ",
+    "ㄒㄧㄝˋ"
+   ],
+   "answer": "ㄊㄨㄟˋ"
+  },
+  {
+   "id": "U05C06",
+   "lesson": "上L05",
+   "type": "聽寫",
+   "target": "遠",
+   "stem": "聽寫：遠，遠方的船慢慢變小。",
+   "options": [],
+   "answer": "遠"
+  },
+  {
+   "id": "U05C07",
+   "lesson": "上L05",
+   "type": "認字",
+   "target": "螃",
+   "stem": "選字：＿蟹橫著走路，真有趣。（讀ㄆㄤˊ）",
+   "options": [
+    "注",
+    "愛",
+    "螃",
+    "夕"
+   ],
+   "answer": "螃"
+  },
+  {
+   "id": "U05C08",
+   "lesson": "上L05",
+   "type": "注音",
+   "target": "蟹",
+   "stem": "「蟹」在「螃蟹」裡怎麼念？",
+   "options": [
+    "ㄒㄧˋ",
+    "ㄞˋ",
+    "ㄓㄨˋ",
+    "ㄒㄧㄝˋ"
+   ],
+   "answer": "ㄒㄧㄝˋ"
+  },
+  {
+   "id": "U05C09",
+   "lesson": "上L05",
+   "type": "聽寫",
+   "target": "愛",
+   "stem": "聽寫：愛，可愛的愛。",
+   "options": [],
+   "answer": "愛"
+  },
+  {
+   "id": "U05C10",
+   "lesson": "上L05",
+   "type": "認字",
+   "target": "注",
+   "stem": "選字：過馬路要＿意來車。（讀ㄓㄨˋ）",
+   "options": [
+    "注",
+    "丫",
+    "腳",
+    "橫"
+   ],
+   "answer": "注"
+  },
+  {
+   "id": "U05C11",
+   "lesson": "上L05",
+   "type": "注音",
+   "target": "夕",
+   "stem": "「夕」在「夕陽」裡怎麼念？",
+   "options": [
+    "ㄧㄚ",
+    "ㄐㄧㄠˇ",
+    "ㄏㄥˊ",
+    "ㄒㄧˋ"
+   ],
+   "answer": "ㄒㄧˋ"
+  },
+  {
+   "id": "U05C12",
+   "lesson": "上L05",
+   "type": "聽寫",
+   "target": "腳",
+   "stem": "聽寫：腳，腳印的腳。",
+   "options": [],
+   "answer": "腳"
+  },
+  {
+   "id": "U05C13",
+   "lesson": "上L05",
+   "type": "認字",
+   "target": "丫",
+   "stem": "選字：她是個可愛的小＿頭。（讀ㄧㄚ）",
+   "options": [
+    "挖",
+    "印",
+    "丫",
+    "留"
+   ],
+   "answer": "丫"
+  },
+  {
+   "id": "U05C14",
+   "lesson": "上L05",
+   "type": "注音",
+   "target": "橫",
+   "stem": "「橫」在「一根木頭橫在路上。」裡怎麼念？",
+   "options": [
+    "ㄌㄧㄡˊ",
+    "ㄏㄥˋ",
+    "ㄏㄥˊ",
+    "ㄧㄣˋ"
+   ],
+   "answer": "ㄏㄥˊ"
+  },
+  {
+   "id": "U05C15",
+   "lesson": "上L05",
+   "type": "聽寫",
+   "target": "留",
+   "stem": "聽寫：留，我留了一塊蛋糕給你。",
+   "options": [],
+   "answer": "留"
+  },
+  {
+   "id": "U05C16",
+   "lesson": "上L05",
+   "type": "認字",
+   "target": "印",
+   "stem": "選字：沙地上有小鳥的腳＿。（讀ㄧㄣˋ）",
+   "options": [
+    "灘",
+    "印",
+    "麗",
+    "沙"
+   ],
+   "answer": "印"
+  },
+  {
+   "id": "U05C17",
+   "lesson": "上L05",
+   "type": "注音",
+   "target": "挖",
+   "stem": "「挖」在「他挖了一個小沙坑。」裡怎麼念？",
+   "options": [
+    "ㄕㄚ",
+    "ㄊㄢ",
+    "ㄌㄧˋ",
+    "ㄨㄚ"
+   ],
+   "answer": "ㄨㄚ"
+  },
+  {
+   "id": "U05C18",
+   "lesson": "上L05",
+   "type": "聽寫",
+   "target": "麗",
+   "stem": "聽寫：麗，美麗的麗。",
+   "options": [],
+   "answer": "麗"
+  },
+  {
+   "id": "U05W01",
+   "lesson": "上L05",
+   "type": "選詞",
+   "target": "沙灘",
+   "stem": "選詞：＿上有很多貝殼。",
+   "options": [
+    "注意",
+    "沙灘",
+    "可愛",
+    "螃蟹"
+   ],
+   "answer": "沙灘"
+  },
+  {
+   "id": "U05W02",
+   "lesson": "上L05",
+   "type": "拼詞",
+   "target": "海邊",
+   "stem": "拼詞：邊、海。我們在＿堆沙堡。",
+   "options": [
+    "海邊",
+    "夕陽",
+    "注意",
+    "可愛"
+   ],
+   "answer": "海邊"
+  },
+  {
+   "id": "U05W03",
+   "lesson": "上L05",
+   "type": "選詞",
+   "target": "螃蟹",
+   "stem": "選詞：＿爬過濕濕的沙。",
+   "options": [
+    "螃蟹",
+    "注意",
+    "夕陽",
+    "腳印"
+   ],
+   "answer": "螃蟹"
+  },
+  {
+   "id": "U05W04",
+   "lesson": "上L05",
+   "type": "拼詞",
+   "target": "可愛",
+   "stem": "拼詞：愛、可。小兔子真＿，我好喜歡。",
+   "options": [
+    "夕陽",
+    "美麗",
+    "腳印",
+    "可愛"
+   ],
+   "answer": "可愛"
+  },
+  {
+   "id": "U05W05",
+   "lesson": "上L05",
+   "type": "選詞",
+   "target": "注意",
+   "stem": "選詞：上課要＿聽老師說話。",
+   "options": [
+    "注意",
+    "美麗",
+    "腳印",
+    "沙灘"
+   ],
+   "answer": "注意"
+  },
+  {
+   "id": "U05W06",
+   "lesson": "上L05",
+   "type": "拼詞",
+   "target": "夕陽",
+   "stem": "拼詞：陽、夕。＿慢慢落到海裡。",
+   "options": [
+    "沙灘",
+    "夕陽",
+    "美麗",
+    "海邊"
+   ],
+   "answer": "夕陽"
+  },
+  {
+   "id": "U05W07",
+   "lesson": "上L05",
+   "type": "選詞",
+   "target": "腳印",
+   "stem": "選詞：雪地上留下一串＿。",
+   "options": [
+    "螃蟹",
+    "海邊",
+    "沙灘",
+    "腳印"
+   ],
+   "answer": "腳印"
+  },
+  {
+   "id": "U05W08",
+   "lesson": "上L05",
+   "type": "拼詞",
+   "target": "美麗",
+   "stem": "拼詞：麗、美。＿的蝴蝶飛來飛去。",
+   "options": [
+    "海邊",
+    "螃蟹",
+    "美麗",
+    "可愛"
+   ],
+   "answer": "美麗"
+  },
+  {
+   "id": "U05S01",
+   "lesson": "上L05",
+   "type": "拼句",
+   "target": "海邊",
+   "stem": "拼句：我們在＿堆沙堡。選出正確的語詞。",
+   "options": [
+    "注意",
+    "夕陽",
+    "海邊",
+    "腳印"
+   ],
+   "answer": "海邊"
+  },
+  {
+   "id": "U05S02",
+   "lesson": "上L05",
+   "type": "拼句",
+   "target": "可愛",
+   "stem": "拼句：把「真可愛，／我好喜歡／小兔子」排成正確的句子。",
+   "options": [
+    "小兔子我好喜歡真可愛，。",
+    "小兔子真可愛，我好喜歡。",
+    "真可愛，我好喜歡小兔子。",
+    "我好喜歡小兔子真可愛，。"
+   ],
+   "answer": "小兔子真可愛，我好喜歡。"
+  }
+ ],
+ "story": {
+  "title": "螃蟹的小腳印",
+  "text": "夕陽下，小美在沙灘上挖小洞，海邊的浪退得遠遠的。一隻可愛的螃蟹橫著走，腳丫在沙上留下腳印。小美注意看，發現腳印像一排小花，真是美麗。她笑著說：「明天還要來看你。」",
+  "usedChars": [
+   "沙",
+   "灘",
+   "海",
+   "邊",
+   "退",
+   "遠",
+   "螃",
+   "蟹",
+   "愛",
+   "注",
+   "夕",
+   "腳",
+   "丫",
+   "橫",
+   "留",
+   "印",
+   "挖",
+   "麗"
+  ],
+  "usedWords": [
+   "沙灘",
+   "海邊",
+   "螃蟹",
+   "可愛",
+   "注意",
+   "夕陽",
+   "腳印",
+   "美麗"
+  ]
+ }
+}

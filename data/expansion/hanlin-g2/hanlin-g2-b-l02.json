@@ -1,0 +1,896 @@
+{
+ "id": "hanlin-g2-b-l02",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 2,
+ "title": "小水滴愛上探險",
+ "theme": "小水滴愛上探險",
+ "groups": [
+  [
+   "滴",
+   "躺",
+   "次",
+   "落",
+   "荷",
+   "珍"
+  ],
+  [
+   "珠",
+   "第",
+   "被",
+   "轉",
+   "甩",
+   "浪"
+  ],
+  [
+   "救",
+   "植",
+   "提",
+   "漠",
+   "令",
+   "及"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "滴",
+   "kind": "write",
+   "zhuyin": "ㄉㄧ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 14,
+   "textbookWords": [
+    "水滴"
+   ],
+   "sentences": [
+    "雨滴落在窗戶上滴答響。"
+   ],
+   "dictation": [
+    {
+     "line": "一滴水落在葉子上。",
+     "zhuyin": "ㄉㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "躺",
+   "kind": "write",
+   "zhuyin": "ㄊㄤˇ",
+   "otherReadings": [],
+   "radical": "身",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "小貓躺在墊子上睡午覺。"
+   ],
+   "dictation": [
+    {
+     "line": "弟弟躺在床上看書。",
+     "zhuyin": "ㄊㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "次",
+   "kind": "write",
+   "zhuyin": "ㄘˋ",
+   "otherReadings": [],
+   "radical": "欠",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "這是我第一次自己搭公車。"
+   ],
+   "dictation": [
+    {
+     "line": "這是我第一次游泳。",
+     "zhuyin": "ㄘˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "落",
+   "kind": "write",
+   "zhuyin": "ㄌㄨㄛˋ",
+   "otherReadings": [
+    [
+     "ㄌㄚˋ",
+     []
+    ]
+   ],
+   "radical": "艸",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "樹葉慢慢落到地面上。"
+   ],
+   "dictation": [
+    {
+     "line": "樹葉慢慢地落下來。",
+     "zhuyin": "ㄌㄨㄛˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "荷",
+   "kind": "write",
+   "zhuyin": "ㄏㄜˋ",
+   "otherReadings": [
+    [
+     "ㄏㄜˊ",
+     []
+    ]
+   ],
+   "radical": "艸",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "池塘裡的荷花開得好美。"
+   ],
+   "dictation": [
+    {
+     "line": "荷花開在池塘裡。",
+     "zhuyin": "ㄏㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "珍",
+   "kind": "write",
+   "zhuyin": "ㄓㄣ",
+   "otherReadings": [],
+   "radical": "玉",
+   "strokeCount": 9,
+   "textbookWords": [
+    "珍珠"
+   ],
+   "sentences": [
+    "奶奶把珍貴的照片收好。"
+   ],
+   "dictation": [
+    {
+     "line": "我們要珍惜水資源。",
+     "zhuyin": "ㄓㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "珠",
+   "kind": "write",
+   "zhuyin": "ㄓㄨ",
+   "otherReadings": [],
+   "radical": "玉",
+   "strokeCount": 10,
+   "textbookWords": [
+    "珍珠"
+   ],
+   "sentences": [
+    "妹妹的項鍊有一顆珠子。"
+   ],
+   "dictation": [
+    {
+     "line": "珍珠在陽光下發亮。",
+     "zhuyin": "ㄓㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "第",
+   "kind": "write",
+   "zhuyin": "ㄉㄧˋ",
+   "otherReadings": [],
+   "radical": "竹",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "我是班上第一個到校的人。"
+   ],
+   "dictation": [
+    {
+     "line": "他得到第一名獎牌。",
+     "zhuyin": "ㄉㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "被",
+   "kind": "write",
+   "zhuyin": "ㄅㄟˋ",
+   "otherReadings": [],
+   "radical": "衣",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "我的書被弟弟拿去看了。"
+   ],
+   "dictation": [
+    {
+     "line": "我被雨淋濕了衣服。",
+     "zhuyin": "ㄅㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "轉",
+   "kind": "write",
+   "zhuyin": "ㄓㄨㄢˇ",
+   "otherReadings": [
+    [
+     "ㄓㄨㄢˋ",
+     []
+    ]
+   ],
+   "radical": "車",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [
+    "風車在風中慢慢轉動。"
+   ],
+   "dictation": [
+    {
+     "line": "風車慢慢地轉動著。",
+     "zhuyin": "ㄓㄨㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "甩",
+   "kind": "write",
+   "zhuyin": "ㄕㄨㄞˇ",
+   "otherReadings": [],
+   "radical": "用",
+   "strokeCount": 5,
+   "textbookWords": [],
+   "sentences": [
+    "小狗甩掉身上的水珠。"
+   ],
+   "dictation": [
+    {
+     "line": "小狗甩掉身上的水。",
+     "zhuyin": "ㄕㄨㄞˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "浪",
+   "kind": "write",
+   "zhuyin": "ㄌㄤˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 10,
+   "textbookWords": [
+    "海浪"
+   ],
+   "sentences": [
+    "海浪一波一波打上沙灘。"
+   ],
+   "dictation": [
+    {
+     "line": "海浪一波波拍打沙灘。",
+     "zhuyin": "ㄌㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "救",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄡˋ",
+   "otherReadings": [],
+   "radical": "攴",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "消防員救出受困的小貓。"
+   ],
+   "dictation": [
+    {
+     "line": "消防員救出小貓咪。",
+     "zhuyin": "ㄐㄧㄡˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "植",
+   "kind": "write",
+   "zhuyin": "ㄓˊ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 12,
+   "textbookWords": [
+    "植物"
+   ],
+   "sentences": [
+    "我們在校園種植小樹苗。"
+   ],
+   "dictation": [
+    {
+     "line": "我們種了許多植物。",
+     "zhuyin": "ㄓˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "提",
+   "kind": "write",
+   "zhuyin": "ㄊㄧˊ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 12,
+   "textbookWords": [
+    "提起"
+   ],
+   "sentences": [
+    "媽媽提醒我要帶水壺。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽提起重重的袋子。",
+     "zhuyin": "ㄊㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "漠",
+   "kind": "write",
+   "zhuyin": "ㄇㄛˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 14,
+   "textbookWords": [
+    "沙漠"
+   ],
+   "sentences": [
+    "沙漠裡很少下雨很乾燥。"
+   ],
+   "dictation": [
+    {
+     "line": "沙漠裡很少會下雨。",
+     "zhuyin": "ㄇㄛˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "令",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄥˋ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 5,
+   "textbookWords": [],
+   "sentences": [
+    "老師的命令大家都聽懂了。"
+   ],
+   "dictation": [
+    {
+     "line": "老師命令大家排好隊。",
+     "zhuyin": "ㄌㄧㄥˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "及",
+   "kind": "write",
+   "zhuyin": "ㄐㄧˊ",
+   "otherReadings": [],
+   "radical": "又",
+   "strokeCount": 4,
+   "textbookWords": [
+    "等不及"
+   ],
+   "sentences": [
+    "我們要及時完成作業。"
+   ],
+   "dictation": [
+    {
+     "line": "我們等不及要出發了。",
+     "zhuyin": "ㄐㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "滾",
+   "kind": "recognize",
+   "zhuyin": "ㄍㄨㄣˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "水滴",
+   "sentence": "葉子上的水滴閃閃發亮。",
+   "dictation": [
+    {
+     "line": "水滴從屋簷落下。",
+     "zhuyin": "ㄕㄨㄟˇㄉㄧ"
+    }
+   ]
+  },
+  {
+   "w": "珍珠",
+   "sentence": "媽媽的耳環鑲著小珍珠。",
+   "dictation": [
+    {
+     "line": "妹妹戴著珍珠項鍊。",
+     "zhuyin": "ㄓㄣㄓㄨ"
+    }
+   ]
+  },
+  {
+   "w": "海浪",
+   "sentence": "遠方的海浪聲傳了過來。",
+   "dictation": [
+    {
+     "line": "海浪衝上岸邊來。",
+     "zhuyin": "ㄏㄞˇㄌㄤˋ"
+    }
+   ]
+  },
+  {
+   "w": "植物",
+   "sentence": "植物需要陽光和水分。",
+   "dictation": [
+    {
+     "line": "植物需要陽光和水。",
+     "zhuyin": "ㄓˊㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "提起",
+   "sentence": "他提起重重的書包走路。",
+   "dictation": [
+    {
+     "line": "他提起書包出門去。",
+     "zhuyin": "ㄊㄧˊㄑㄧˇ"
+    }
+   ]
+  },
+  {
+   "w": "沙漠",
+   "sentence": "駱駝走在炎熱的沙漠裡。",
+   "dictation": [
+    {
+     "line": "駱駝走在沙漠裡。",
+     "zhuyin": "ㄕㄚㄇㄛˋ"
+    }
+   ]
+  },
+  {
+   "w": "等不及",
+   "sentence": "我等不及想吃生日蛋糕了。",
+   "dictation": [
+    {
+     "line": "我等不及想吃蛋糕。",
+     "zhuyin": "ㄉㄥˇㄅㄨˋㄐㄧˊ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D02C01",
+   "lesson": "下L02",
+   "type": "認字",
+   "target": "滴",
+   "stem": "選字：雨＿落在窗戶上＿答響。（讀ㄉㄧ）",
+   "options": [
+    "荷",
+    "次",
+    "落",
+    "滴"
+   ],
+   "answer": "滴"
+  },
+  {
+   "id": "D02C02",
+   "lesson": "下L02",
+   "type": "注音",
+   "target": "躺",
+   "stem": "「躺」在「小貓躺在墊子上睡午覺。」裡怎麼念？",
+   "options": [
+    "ㄘˋ",
+    "ㄌㄨㄛˋ",
+    "ㄊㄤˇ",
+    "ㄏㄜˋ"
+   ],
+   "answer": "ㄊㄤˇ"
+  },
+  {
+   "id": "D02C03",
+   "lesson": "下L02",
+   "type": "聽寫",
+   "target": "次",
+   "stem": "聽寫：次，這是我第一次自己搭公車。",
+   "options": [],
+   "answer": "次"
+  },
+  {
+   "id": "D02C04",
+   "lesson": "下L02",
+   "type": "認字",
+   "target": "落",
+   "stem": "選字：樹葉慢慢＿到地面上。（讀ㄌㄨㄛˋ）",
+   "options": [
+    "第",
+    "落",
+    "珠",
+    "珍"
+   ],
+   "answer": "落"
+  },
+  {
+   "id": "D02C05",
+   "lesson": "下L02",
+   "type": "注音",
+   "target": "荷",
+   "stem": "「荷」在「池塘裡的荷花開得好美。」裡怎麼念？",
+   "options": [
+    "ㄏㄜˊ",
+    "ㄓㄨ",
+    "ㄓㄣ",
+    "ㄏㄜˋ"
+   ],
+   "answer": "ㄏㄜˋ"
+  },
+  {
+   "id": "D02C06",
+   "lesson": "下L02",
+   "type": "聽寫",
+   "target": "珍",
+   "stem": "聽寫：珍，珍珠的珍。",
+   "options": [],
+   "answer": "珍"
+  },
+  {
+   "id": "D02C07",
+   "lesson": "下L02",
+   "type": "認字",
+   "target": "珠",
+   "stem": "選字：妹妹的項鍊有一顆＿子。（讀ㄓㄨ）",
+   "options": [
+    "甩",
+    "珠",
+    "被",
+    "轉"
+   ],
+   "answer": "珠"
+  },
+  {
+   "id": "D02C08",
+   "lesson": "下L02",
+   "type": "注音",
+   "target": "第",
+   "stem": "「第」在「我是班上第一個到校的人。」裡怎麼念？",
+   "options": [
+    "ㄕㄨㄞˇ",
+    "ㄉㄧˋ",
+    "ㄓㄨㄢˇ",
+    "ㄅㄟˋ"
+   ],
+   "answer": "ㄉㄧˋ"
+  },
+  {
+   "id": "D02C09",
+   "lesson": "下L02",
+   "type": "聽寫",
+   "target": "被",
+   "stem": "聽寫：被，我的書被弟弟拿去看了。",
+   "options": [],
+   "answer": "被"
+  },
+  {
+   "id": "D02C10",
+   "lesson": "下L02",
+   "type": "認字",
+   "target": "轉",
+   "stem": "選字：風車在風中慢慢＿動。（讀ㄓㄨㄢˇ）",
+   "options": [
+    "浪",
+    "轉",
+    "植",
+    "救"
+   ],
+   "answer": "轉"
+  },
+  {
+   "id": "D02C11",
+   "lesson": "下L02",
+   "type": "注音",
+   "target": "甩",
+   "stem": "「甩」在「小狗甩掉身上的水珠。」裡怎麼念？",
+   "options": [
+    "ㄓˊ",
+    "ㄕㄨㄞˇ",
+    "ㄐㄧㄡˋ",
+    "ㄌㄤˋ"
+   ],
+   "answer": "ㄕㄨㄞˇ"
+  },
+  {
+   "id": "D02C12",
+   "lesson": "下L02",
+   "type": "聽寫",
+   "target": "浪",
+   "stem": "聽寫：浪，海浪的浪。",
+   "options": [],
+   "answer": "浪"
+  },
+  {
+   "id": "D02C13",
+   "lesson": "下L02",
+   "type": "認字",
+   "target": "救",
+   "stem": "選字：消防員＿出受困的小貓。（讀ㄐㄧㄡˋ）",
+   "options": [
+    "提",
+    "漠",
+    "救",
+    "令"
+   ],
+   "answer": "救"
+  },
+  {
+   "id": "D02C14",
+   "lesson": "下L02",
+   "type": "注音",
+   "target": "植",
+   "stem": "「植」在「植物」裡怎麼念？",
+   "options": [
+    "ㄓˊ",
+    "ㄌㄧㄥˋ",
+    "ㄊㄧˊ",
+    "ㄇㄛˋ"
+   ],
+   "answer": "ㄓˊ"
+  },
+  {
+   "id": "D02C15",
+   "lesson": "下L02",
+   "type": "聽寫",
+   "target": "提",
+   "stem": "聽寫：提，提起的提。",
+   "options": [],
+   "answer": "提"
+  },
+  {
+   "id": "D02C16",
+   "lesson": "下L02",
+   "type": "認字",
+   "target": "漠",
+   "stem": "選字：沙＿裡很少下雨很乾燥。（讀ㄇㄛˋ）",
+   "options": [
+    "滾",
+    "滴",
+    "及",
+    "漠"
+   ],
+   "answer": "漠"
+  },
+  {
+   "id": "D02C17",
+   "lesson": "下L02",
+   "type": "注音",
+   "target": "令",
+   "stem": "「令」在「老師的命令大家都聽懂了。」裡怎麼念？",
+   "options": [
+    "ㄉㄧ",
+    "ㄍㄨㄣˇ",
+    "ㄌㄧㄥˋ",
+    "ㄐㄧˊ"
+   ],
+   "answer": "ㄌㄧㄥˋ"
+  },
+  {
+   "id": "D02C18",
+   "lesson": "下L02",
+   "type": "聽寫",
+   "target": "及",
+   "stem": "聽寫：及，等不及的及。",
+   "options": [],
+   "answer": "及"
+  },
+  {
+   "id": "D02W01",
+   "lesson": "下L02",
+   "type": "選詞",
+   "target": "水滴",
+   "stem": "選詞：葉子上的＿閃閃發亮。",
+   "options": [
+    "提起",
+    "海浪",
+    "植物",
+    "水滴"
+   ],
+   "answer": "水滴"
+  },
+  {
+   "id": "D02W02",
+   "lesson": "下L02",
+   "type": "拼詞",
+   "target": "珍珠",
+   "stem": "拼詞：珠、珍。媽媽的耳環鑲著小＿。",
+   "options": [
+    "提起",
+    "珍珠",
+    "沙漠",
+    "植物"
+   ],
+   "answer": "珍珠"
+  },
+  {
+   "id": "D02W03",
+   "lesson": "下L02",
+   "type": "選詞",
+   "target": "海浪",
+   "stem": "選詞：遠方的＿聲傳了過來。",
+   "options": [
+    "提起",
+    "水滴",
+    "海浪",
+    "沙漠"
+   ],
+   "answer": "海浪"
+  },
+  {
+   "id": "D02W04",
+   "lesson": "下L02",
+   "type": "拼詞",
+   "target": "植物",
+   "stem": "拼詞：物、植。＿需要陽光和水分。",
+   "options": [
+    "沙漠",
+    "珍珠",
+    "植物",
+    "水滴"
+   ],
+   "answer": "植物"
+  },
+  {
+   "id": "D02W05",
+   "lesson": "下L02",
+   "type": "選詞",
+   "target": "提起",
+   "stem": "選詞：他＿重重的書包走路。",
+   "options": [
+    "水滴",
+    "海浪",
+    "珍珠",
+    "提起"
+   ],
+   "answer": "提起"
+  },
+  {
+   "id": "D02W06",
+   "lesson": "下L02",
+   "type": "拼詞",
+   "target": "沙漠",
+   "stem": "拼詞：漠、沙。駱駝走在炎熱的＿裡。",
+   "options": [
+    "海浪",
+    "植物",
+    "珍珠",
+    "沙漠"
+   ],
+   "answer": "沙漠"
+  },
+  {
+   "id": "D02W07",
+   "lesson": "下L02",
+   "type": "選詞",
+   "target": "等不及",
+   "stem": "選詞：我＿想吃生日蛋糕了。",
+   "options": [
+    "水滴",
+    "等不及",
+    "珍珠",
+    "海浪"
+   ],
+   "answer": "等不及"
+  },
+  {
+   "id": "D02S01",
+   "lesson": "下L02",
+   "type": "拼句",
+   "target": "珍珠",
+   "stem": "拼句：媽媽的耳環鑲著小＿。選出正確的語詞。",
+   "options": [
+    "等不及",
+    "沙漠",
+    "提起",
+    "珍珠"
+   ],
+   "answer": "珍珠"
+  },
+  {
+   "id": "D02S02",
+   "lesson": "下L02",
+   "type": "拼句",
+   "target": "等不及",
+   "stem": "拼句：把「及想吃生／日蛋糕了／我等不」排成正確的句子。",
+   "options": [
+    "日蛋糕了我等不及想吃生。",
+    "我等不日蛋糕了及想吃生。",
+    "我等不及想吃生日蛋糕了。",
+    "及想吃生日蛋糕了我等不。"
+   ],
+   "answer": "我等不及想吃生日蛋糕了。"
+  }
+ ],
+ "story": {
+  "title": "小水滴的冒險",
+  "text": "小水滴第一次落下，離開雲朵，躺在荷葉上，像一顆亮亮的珍珠。風一吹，荷葉轉了個圈，把它甩進小溪，海浪推著它向前。它看見植物在岸邊招手，提起勇氣跳過石頭。太陽命令它快一點，它等不及想看看沙漠。最後，青蛙救了它，它被送回池塘，開心地說：「下次我還要去旅行！」",
+  "usedChars": [
+   "滴",
+   "躺",
+   "次",
+   "落",
+   "荷",
+   "珍",
+   "珠",
+   "第",
+   "被",
+   "轉",
+   "甩",
+   "浪",
+   "救",
+   "植",
+   "提",
+   "漠",
+   "令",
+   "及"
+  ],
+  "usedWords": [
+   "水滴",
+   "珍珠",
+   "海浪",
+   "植物",
+   "提起",
+   "沙漠",
+   "等不及"
+  ]
+ }
+}

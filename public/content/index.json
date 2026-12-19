@@ -756,8 +756,283 @@
    "grade": 5,
    "open": false,
    "lessonCount": 24,
-   "charCount": 442,
-   "terms": []
+   "charCount": 428,
+   "terms": [
+    {
+     "term": "上",
+     "lessons": [
+      {
+       "id": "nani-g5-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "幸福筆記本",
+       "chars": "灘某邁拖疲擁灌倦恩遇擦痕賠償焦謹慎較",
+       "ready": false,
+       "theme": "幸福筆記本",
+       "file": "content/nani-g5-a-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "做人做事做長久",
+       "chars": "傅釘延遞富穩按熟確掃務讚碑績障率涵預",
+       "ready": false,
+       "theme": "做人做事做長久",
+       "file": "content/nani-g5-a-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "孔雀錯了",
+       "chars": "評性似卷楚綵橡塗拼眉秀妒忌屏惜慈慚愧",
+       "ready": false,
+       "theme": "孔雀錯了",
+       "file": "content/nani-g5-a-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "特別的海",
+       "chars": "乳渲臭滲漿泉產囪列羅耀螢眩係漲殊呈貌",
+       "ready": false,
+       "theme": "特別的海",
+       "file": "content/nani-g5-a-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "漫遊花東",
+       "chars": "駛陡峭蕾崖躍凹凸坑斧雄偉臨縱稻澄曳醉",
+       "ready": false,
+       "theme": "漫遊花東",
+       "file": "content/nani-g5-a-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "護送螃蟹過馬路",
+       "chars": "綻暇螃乎召溝緩蹲腹浸陸殖愈悲顯阻孵歷",
+       "ready": false,
+       "theme": "護送螃蟹過馬路",
+       "file": "content/nani-g5-a-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "高第的魔法建築",
+       "chars": "設弧杆棟磁鱗薑霜爪聖際瞪繪玻璃遺投堅",
+       "ready": false,
+       "theme": "高第的魔法建築",
+       "file": "content/nani-g5-a-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "嘗嘗我的家鄉味",
+       "chars": "鄉撲螺鮭葵稠旋律麥噓硬扁抗筋椒蒜漢蓋",
+       "ready": false,
+       "theme": "嘗嘗我的家鄉味",
+       "file": "content/nani-g5-a-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "小小力量將世界照亮",
+       "chars": "股藉訪購票售協譯局亡款挖賺鄰幣夠基諸",
+       "ready": false,
+       "theme": "小小力量將世界照亮",
+       "file": "content/nani-g5-a-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "男生說，女生說",
+       "chars": "閒罵究營擔彆扭規勸仇討鍋繫互誼畢訊磊",
+       "ready": false,
+       "theme": "男生說，女生說",
+       "file": "content/nani-g5-a-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "耶誕禮物",
+       "chars": "瀑垂財炫黯錶衛鬍盈逝貨司禱帝訝恍悟昂",
+       "ready": false,
+       "theme": "耶誕禮物",
+       "file": "content/nani-g5-a-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "漫遊詩情",
+       "chars": "鳴澗桂幽繚詩描煩敏銳城辭猿啼舟赦歸箭",
+       "ready": false,
+       "theme": "漫遊詩情",
+       "file": "content/nani-g5-a-l12.json",
+       "publisher": "nani"
+      }
+     ]
+    },
+    {
+     "term": "下",
+     "lessons": [
+      {
+       "id": "nani-g5-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "穿越時空的味道",
+       "chars": "廳盞灑壼菊閱附眸戀飲氛闔籤溶咖啡券粹",
+       "ready": false,
+       "theme": "穿越時空的味道",
+       "file": "content/nani-g5-b-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "在黑暗中乘著音樂飛翔",
+       "chars": "席徐掌映冠軍逆盲扇遭盆階鑽轟隆途鑑繽",
+       "ready": false,
+       "theme": "在黑暗中乘著音樂飛翔",
+       "file": "content/nani-g5-b-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "色香味的陽光",
+       "chars": "霧吻株芭紫橘趴駐巡闖嚴庫澀餘瞥狂罩歉",
+       "ready": false,
+       "theme": "色香味的陽光",
+       "file": "content/nani-g5-b-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "縣官審石頭",
+       "chars": "闆販攤賊冤枉辨惡武嫌疑押審罰沾貪饒謀",
+       "ready": false,
+       "theme": "縣官審石頭",
+       "file": "content/nani-g5-b-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "高明說話術",
+       "chars": "俗良寒燎瓦焚鬆默批啞增禍逞舌鋒若距倘",
+       "ready": false,
+       "theme": "高明說話術",
+       "file": "content/nani-g5-b-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "讀書報告—佐賀的超級阿嬤",
+       "chars": "版姨勤儉繩廢攔蔬稱市慣鞋馨喻缺刃窮頓",
+       "ready": false,
+       "theme": "讀書報告—佐賀的超級阿嬤",
+       "file": "content/nani-g5-b-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "魔術師爸爸",
+       "chars": "徑渾痱魁梧眠枚絢湊癢任何概爾",
+       "ready": false,
+       "theme": "魔術師爸爸",
+       "file": "content/nani-g5-b-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "八歲，一個人去旅行",
+       "chars": "盒瞌癟嚼剎礦澆螞怯孫喂遲穴聰孝釋塞銅",
+       "ready": false,
+       "theme": "八歲，一個人去旅行",
+       "file": "content/nani-g5-b-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "紅鼻子醫生",
+       "chars": "謐乍惑搜瀏覽拜磨療癒職證核詢況症裁誇",
+       "ready": false,
+       "theme": "紅鼻子醫生",
+       "file": "content/nani-g5-b-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "沉默的動物園",
+       "chars": "絮斜傑滔廣漠燥博織史辰曆址擎狗渺膜佳",
+       "ready": false,
+       "theme": "沉默的動物園",
+       "file": "content/nani-g5-b-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "地下護衛軍",
+       "chars": "秦俑皇君陵墓掘葬含栩單煥堪巔盛撼研價",
+       "ready": false,
+       "theme": "地下護衛軍",
+       "file": "content/nani-g5-b-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g5-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "金字塔之謎",
+       "chars": "瞰埃蘊割編橇潤劑摩號據測礫妥脂裹諺矗",
+       "ready": false,
+       "theme": "金字塔之謎",
+       "file": "content/nani-g5-b-l12.json",
+       "publisher": "nani"
+      }
+     ]
+    }
+   ]
   },
   {
    "grade": 6,

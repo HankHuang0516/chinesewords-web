@@ -59,8 +59,12 @@ export function validateContent(input) {
     if (book.status === 'not-started' && (book.lessonCount != null || book.charCount != null)) {
       err('unverified-counts', `${book.bookId} 未查證不得填課數／字數`);
     }
-    for (const expectedId of book.expectedLessonIds ?? []) {
-      if (!lessons[expectedId]) err('missing-lesson', `${book.bookId} 預期課不存在：${expectedId}`);
+    // in-progress 冊課檔尚未 ready（資產未齊不 open），lessons 只載 ready 課；
+    // 其 expectedLessonIds 由該年級專屬檢查器核對檔案存在，此處只查已上線冊。
+    if (book.status === 'live' || book.status === 'live-legacy') {
+      for (const expectedId of book.expectedLessonIds ?? []) {
+        if (!lessons[expectedId]) err('missing-lesson', `${book.bookId} 預期課不存在：${expectedId}`);
+      }
     }
   }
   for (const publisher of PUBLISHERS) {

@@ -1,0 +1,996 @@
+{
+ "id": "hanlin-g2-a-l04",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 4,
+ "title": "水草下的呱呱",
+ "theme": "水草下的呱呱",
+ "groups": [
+  [
+   "呱",
+   "聞",
+   "聲",
+   "猜",
+   "蛙",
+   "別"
+  ],
+  [
+   "靠",
+   "近",
+   "抓",
+   "如",
+   "果",
+   "乖"
+  ],
+  [
+   "腦",
+   "袋",
+   "瓜",
+   "證",
+   "明",
+   "頂"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "呱",
+   "kind": "write",
+   "zhuyin": "ㄍㄨ",
+   "otherReadings": [
+    [
+     "ㄍㄨㄚ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 8,
+   "textbookWords": [
+    "呱呱",
+    "頂呱呱"
+   ],
+   "sentences": [
+    "小寶寶呱呱墜地，哭得大聲。"
+   ],
+   "dictation": [
+    {
+     "line": "小寶寶呱呱墜地了。",
+     "zhuyin": "ㄍㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "聞",
+   "kind": "write",
+   "zhuyin": "ㄨㄣˊ",
+   "otherReadings": [],
+   "radical": "耳",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "我聞到麵包的香味。"
+   ],
+   "dictation": [
+    {
+     "line": "我聞到桂花的香味了。",
+     "zhuyin": "ㄨㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "聲",
+   "kind": "write",
+   "zhuyin": "ㄕㄥ",
+   "otherReadings": [],
+   "radical": "耳",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [
+    "門外傳來敲門的聲音。"
+   ],
+   "dictation": [
+    {
+     "line": "門外傳來敲門聲。",
+     "zhuyin": "ㄕㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "猜",
+   "kind": "write",
+   "zhuyin": "ㄘㄞ",
+   "otherReadings": [],
+   "radical": "犬",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "你猜猜看，盒子裡有什麼？"
+   ],
+   "dictation": [
+    {
+     "line": "你猜我手裡有什麼？",
+     "zhuyin": "ㄘㄞ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "蛙",
+   "kind": "write",
+   "zhuyin": "ㄨㄚ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 12,
+   "textbookWords": [
+    "青蛙"
+   ],
+   "sentences": [
+    "青蛙一跳，跳進池塘裡。"
+   ],
+   "dictation": [
+    {
+     "line": "青蛙在池塘邊跳。",
+     "zhuyin": "ㄨㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "別",
+   "kind": "write",
+   "zhuyin": "ㄅㄧㄝˊ",
+   "otherReadings": [],
+   "radical": "刀",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "別跑太快，小心跌倒。"
+   ],
+   "dictation": [
+    {
+     "line": "出門別忘了帶雨傘。",
+     "zhuyin": "ㄅㄧㄝˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "靠",
+   "kind": "write",
+   "zhuyin": "ㄎㄠˋ",
+   "otherReadings": [],
+   "radical": "非",
+   "strokeCount": 15,
+   "textbookWords": [
+    "靠近"
+   ],
+   "sentences": [
+    "小船靠在岸邊停好。"
+   ],
+   "dictation": [
+    {
+     "line": "小貓靠在媽媽身邊。",
+     "zhuyin": "ㄎㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "近",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄣˋ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 8,
+   "textbookWords": [
+    "靠近"
+   ],
+   "sentences": [
+    "學校離我家很近，走路就到。"
+   ],
+   "dictation": [
+    {
+     "line": "學校離我家很近。",
+     "zhuyin": "ㄐㄧㄣˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "抓",
+   "kind": "write",
+   "zhuyin": "ㄓㄨㄚ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "我抓緊欄杆，慢慢下樓。"
+   ],
+   "dictation": [
+    {
+     "line": "他抓住了飛走的氣球。",
+     "zhuyin": "ㄓㄨㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "如",
+   "kind": "write",
+   "zhuyin": "ㄖㄨˊ",
+   "otherReadings": [],
+   "radical": "女",
+   "strokeCount": 6,
+   "textbookWords": [
+    "如果"
+   ],
+   "sentences": [
+    "他的笑容如陽光一樣暖。"
+   ],
+   "dictation": [
+    {
+     "line": "如果明天下雨，就不出門。",
+     "zhuyin": "ㄖㄨˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "果",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄛˇ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 8,
+   "textbookWords": [
+    "如果"
+   ],
+   "sentences": [
+    "阿公的果園裡，芒果一顆顆變黃了。"
+   ],
+   "dictation": [
+    {
+     "line": "樹上結了許多果子。",
+     "zhuyin": "ㄍㄨㄛˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "乖",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄞ",
+   "otherReadings": [],
+   "radical": "丿",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "小狗很乖，安靜地坐著。"
+   ],
+   "dictation": [
+    {
+     "line": "小狗乖乖坐在門口。",
+     "zhuyin": "ㄍㄨㄞ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "腦",
+   "kind": "write",
+   "zhuyin": "ㄋㄠˇ",
+   "otherReadings": [],
+   "radical": "肉",
+   "strokeCount": 13,
+   "textbookWords": [
+    "腦袋瓜"
+   ],
+   "sentences": [
+    "我動腦想出一個好主意。"
+   ],
+   "dictation": [
+    {
+     "line": "動動腦，答案就出來了。",
+     "zhuyin": "ㄋㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "袋",
+   "kind": "write",
+   "zhuyin": "ㄉㄞˋ",
+   "otherReadings": [],
+   "radical": "衣",
+   "strokeCount": 11,
+   "textbookWords": [
+    "腦袋瓜"
+   ],
+   "sentences": [
+    "口袋裡有一顆糖果。"
+   ],
+   "dictation": [
+    {
+     "line": "袋子裡裝著蘋果。",
+     "zhuyin": "ㄉㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "瓜",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄚ",
+   "otherReadings": [],
+   "radical": "瓜",
+   "strokeCount": 5,
+   "textbookWords": [
+    "腦袋瓜"
+   ],
+   "sentences": [
+    "夏天的西瓜又甜又多汁。"
+   ],
+   "dictation": [
+    {
+     "line": "西瓜又甜又多汁。",
+     "zhuyin": "ㄍㄨㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "證",
+   "kind": "write",
+   "zhuyin": "ㄓㄥˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 19,
+   "textbookWords": [
+    "證明"
+   ],
+   "sentences": [
+    "這張票是入場的證明。"
+   ],
+   "dictation": [
+    {
+     "line": "這張票是入場證明。",
+     "zhuyin": "ㄓㄥˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "明",
+   "kind": "write",
+   "zhuyin": "ㄇㄧㄥˊ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 8,
+   "textbookWords": [
+    "證明"
+   ],
+   "sentences": [
+    "明天我們要去動物園。"
+   ],
+   "dictation": [
+    {
+     "line": "明天我們去動物園。",
+     "zhuyin": "ㄇㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "頂",
+   "kind": "write",
+   "zhuyin": "ㄉㄧㄥˇ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 11,
+   "textbookWords": [
+    "頂呱呱"
+   ],
+   "sentences": [
+    "山頂上有一座小亭子。"
+   ],
+   "dictation": [
+    {
+     "line": "山頂的風景真美。",
+     "zhuyin": "ㄉㄧㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "影",
+   "kind": "recognize",
+   "zhuyin": "ㄧㄥˇ",
+   "otherReadings": [],
+   "radical": "彡",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "蝦",
+   "kind": "recognize",
+   "zhuyin": "ㄒㄧㄚ",
+   "otherReadings": [
+    [
+     "ㄏㄚˊ",
+     []
+    ]
+   ],
+   "radical": "虫",
+   "strokeCount": 15,
+   "textbookWords": [
+    "蝦蟆"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蟆",
+   "kind": "recognize",
+   "zhuyin": "ㄇㄚˊ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 17,
+   "textbookWords": [
+    "蝦蟆"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "擔",
+   "kind": "recognize",
+   "zhuyin": "ㄉㄢ",
+   "otherReadings": [
+    [
+     "ㄉㄢˋ",
+     []
+    ]
+   ],
+   "radical": "手",
+   "strokeCount": 16,
+   "textbookWords": [
+    "擔心"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  }
+ ],
+ "words": [
+  {
+   "w": "呱呱",
+   "sentence": "池塘邊傳來呱呱叫聲。",
+   "dictation": [
+    {
+     "line": "嬰兒呱呱墜地，哭聲響亮。",
+     "zhuyin": "ㄍㄨㄍㄨ"
+    }
+   ]
+  },
+  {
+   "w": "蝦蟆",
+   "sentence": "蝦蟆躲在水草下面。",
+   "dictation": [
+    {
+     "line": "蝦蟆躲在石頭後面。",
+     "zhuyin": "ㄏㄚˊ˙ㄇㄚ"
+    }
+   ]
+  },
+  {
+   "w": "青蛙",
+   "sentence": "青蛙在荷葉上唱歌。",
+   "dictation": [
+    {
+     "line": "青蛙跳進池塘裡。",
+     "zhuyin": "ㄑㄧㄥㄨㄚ"
+    }
+   ]
+  },
+  {
+   "w": "靠近",
+   "sentence": "不要靠近熱鍋，小心燙。",
+   "dictation": [
+    {
+     "line": "不要靠近熱水壺。",
+     "zhuyin": "ㄎㄠˋㄐㄧㄣˋ"
+    }
+   ]
+  },
+  {
+   "w": "擔心",
+   "sentence": "媽媽擔心我淋到雨。",
+   "dictation": [
+    {
+     "line": "媽媽擔心我遲到。",
+     "zhuyin": "ㄉㄢㄒㄧㄣ"
+    }
+   ]
+  },
+  {
+   "w": "如果",
+   "sentence": "如果你累了，就休息一下。",
+   "dictation": [
+    {
+     "line": "如果明天下雨，我們就待在家。",
+     "zhuyin": "ㄖㄨˊㄍㄨㄛˇ"
+    }
+   ]
+  },
+  {
+   "w": "腦袋瓜",
+   "sentence": "他的腦袋瓜轉得真快。",
+   "dictation": [
+    {
+     "line": "他的腦袋瓜很靈光。",
+     "zhuyin": "ㄋㄠˇㄉㄞˋㄍㄨㄚ"
+    }
+   ]
+  },
+  {
+   "w": "證明",
+   "sentence": "實驗證明冰會融化。",
+   "dictation": [
+    {
+     "line": "請證明這是你的書。",
+     "zhuyin": "ㄓㄥˋㄇㄧㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "頂呱呱",
+   "sentence": "她的畫畫得頂呱呱。",
+   "dictation": [
+    {
+     "line": "他的畫畫得頂呱呱。",
+     "zhuyin": "ㄉㄧㄥˇㄍㄨㄍㄨ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U04C01",
+   "lesson": "上L04",
+   "type": "認字",
+   "target": "呱",
+   "stem": "選字：小寶寶＿＿墜地，哭得大聲。（讀ㄍㄨ）",
+   "options": [
+    "呱",
+    "猜",
+    "聲",
+    "蛙"
+   ],
+   "answer": "呱"
+  },
+  {
+   "id": "U04C02",
+   "lesson": "上L04",
+   "type": "注音",
+   "target": "聞",
+   "stem": "「聞」在「我聞到麵包的香味。」裡怎麼念？",
+   "options": [
+    "ㄘㄞ",
+    "ㄨㄚ",
+    "ㄕㄥ",
+    "ㄨㄣˊ"
+   ],
+   "answer": "ㄨㄣˊ"
+  },
+  {
+   "id": "U04C03",
+   "lesson": "上L04",
+   "type": "聽寫",
+   "target": "聲",
+   "stem": "聽寫：聲，門外傳來敲門的聲音。",
+   "options": [],
+   "answer": "聲"
+  },
+  {
+   "id": "U04C04",
+   "lesson": "上L04",
+   "type": "認字",
+   "target": "猜",
+   "stem": "選字：你＿＿看，盒子裡有什麼？（讀ㄘㄞ）",
+   "options": [
+    "近",
+    "別",
+    "靠",
+    "猜"
+   ],
+   "answer": "猜"
+  },
+  {
+   "id": "U04C05",
+   "lesson": "上L04",
+   "type": "注音",
+   "target": "蛙",
+   "stem": "「蛙」在「青蛙」裡怎麼念？",
+   "options": [
+    "ㄨㄚ",
+    "ㄅㄧㄝˊ",
+    "ㄐㄧㄣˋ",
+    "ㄎㄠˋ"
+   ],
+   "answer": "ㄨㄚ"
+  },
+  {
+   "id": "U04C06",
+   "lesson": "上L04",
+   "type": "聽寫",
+   "target": "別",
+   "stem": "聽寫：別，別跑太快，小心跌倒。",
+   "options": [],
+   "answer": "別"
+  },
+  {
+   "id": "U04C07",
+   "lesson": "上L04",
+   "type": "認字",
+   "target": "靠",
+   "stem": "選字：小船＿在岸邊停好。（讀ㄎㄠˋ）",
+   "options": [
+    "果",
+    "靠",
+    "抓",
+    "如"
+   ],
+   "answer": "靠"
+  },
+  {
+   "id": "U04C08",
+   "lesson": "上L04",
+   "type": "注音",
+   "target": "近",
+   "stem": "「近」在「靠近」裡怎麼念？",
+   "options": [
+    "ㄐㄧㄣˋ",
+    "ㄓㄨㄚ",
+    "ㄖㄨˊ",
+    "ㄍㄨㄛˇ"
+   ],
+   "answer": "ㄐㄧㄣˋ"
+  },
+  {
+   "id": "U04C09",
+   "lesson": "上L04",
+   "type": "聽寫",
+   "target": "抓",
+   "stem": "聽寫：抓，我抓緊欄杆，慢慢下樓。",
+   "options": [],
+   "answer": "抓"
+  },
+  {
+   "id": "U04C10",
+   "lesson": "上L04",
+   "type": "認字",
+   "target": "如",
+   "stem": "選字：他的笑容＿陽光一樣暖。（讀ㄖㄨˊ）",
+   "options": [
+    "如",
+    "袋",
+    "乖",
+    "腦"
+   ],
+   "answer": "如"
+  },
+  {
+   "id": "U04C11",
+   "lesson": "上L04",
+   "type": "注音",
+   "target": "果",
+   "stem": "「果」在「如果」裡怎麼念？",
+   "options": [
+    "ㄍㄨㄛˇ",
+    "ㄉㄞˋ",
+    "ㄍㄨㄞ",
+    "ㄋㄠˇ"
+   ],
+   "answer": "ㄍㄨㄛˇ"
+  },
+  {
+   "id": "U04C12",
+   "lesson": "上L04",
+   "type": "聽寫",
+   "target": "乖",
+   "stem": "聽寫：乖，小狗很乖，安靜地坐著。",
+   "options": [],
+   "answer": "乖"
+  },
+  {
+   "id": "U04C13",
+   "lesson": "上L04",
+   "type": "認字",
+   "target": "腦",
+   "stem": "選字：我動＿想出一個好主意。（讀ㄋㄠˇ）",
+   "options": [
+    "腦",
+    "明",
+    "證",
+    "瓜"
+   ],
+   "answer": "腦"
+  },
+  {
+   "id": "U04C14",
+   "lesson": "上L04",
+   "type": "注音",
+   "target": "袋",
+   "stem": "「袋」在「腦袋瓜」裡怎麼念？",
+   "options": [
+    "ㄉㄞˋ",
+    "ㄓㄥˋ",
+    "ㄇㄧㄥˊ",
+    "ㄍㄨㄚ"
+   ],
+   "answer": "ㄉㄞˋ"
+  },
+  {
+   "id": "U04C15",
+   "lesson": "上L04",
+   "type": "聽寫",
+   "target": "瓜",
+   "stem": "聽寫：瓜，腦袋瓜的瓜。",
+   "options": [],
+   "answer": "瓜"
+  },
+  {
+   "id": "U04C16",
+   "lesson": "上L04",
+   "type": "認字",
+   "target": "證",
+   "stem": "選字：這張票是入場的＿明。（讀ㄓㄥˋ）",
+   "options": [
+    "蝦",
+    "影",
+    "證",
+    "頂"
+   ],
+   "answer": "證"
+  },
+  {
+   "id": "U04C17",
+   "lesson": "上L04",
+   "type": "注音",
+   "target": "明",
+   "stem": "「明」在「證明」裡怎麼念？",
+   "options": [
+    "ㄧㄥˇ",
+    "ㄉㄧㄥˇ",
+    "ㄇㄧㄥˊ",
+    "ㄒㄧㄚ"
+   ],
+   "answer": "ㄇㄧㄥˊ"
+  },
+  {
+   "id": "U04C18",
+   "lesson": "上L04",
+   "type": "聽寫",
+   "target": "頂",
+   "stem": "聽寫：頂，頂呱呱的頂。",
+   "options": [],
+   "answer": "頂"
+  },
+  {
+   "id": "U04W01",
+   "lesson": "上L04",
+   "type": "選詞",
+   "target": "呱呱",
+   "stem": "選詞：池塘邊傳來＿叫聲。",
+   "options": [
+    "呱呱",
+    "青蛙",
+    "靠近",
+    "擔心"
+   ],
+   "answer": "呱呱"
+  },
+  {
+   "id": "U04W02",
+   "lesson": "上L04",
+   "type": "拼詞",
+   "target": "蝦蟆",
+   "stem": "拼詞：蟆、蝦。＿躲在水草下面。",
+   "options": [
+    "靠近",
+    "蝦蟆",
+    "擔心",
+    "如果"
+   ],
+   "answer": "蝦蟆"
+  },
+  {
+   "id": "U04W03",
+   "lesson": "上L04",
+   "type": "選詞",
+   "target": "青蛙",
+   "stem": "選詞：＿在荷葉上唱歌。",
+   "options": [
+    "擔心",
+    "青蛙",
+    "如果",
+    "證明"
+   ],
+   "answer": "青蛙"
+  },
+  {
+   "id": "U04W04",
+   "lesson": "上L04",
+   "type": "拼詞",
+   "target": "靠近",
+   "stem": "拼詞：近、靠。不要＿熱鍋，小心燙。",
+   "options": [
+    "呱呱",
+    "如果",
+    "靠近",
+    "證明"
+   ],
+   "answer": "靠近"
+  },
+  {
+   "id": "U04W05",
+   "lesson": "上L04",
+   "type": "選詞",
+   "target": "擔心",
+   "stem": "選詞：媽媽＿我淋到雨。",
+   "options": [
+    "呱呱",
+    "擔心",
+    "證明",
+    "蝦蟆"
+   ],
+   "answer": "擔心"
+  },
+  {
+   "id": "U04W06",
+   "lesson": "上L04",
+   "type": "拼詞",
+   "target": "如果",
+   "stem": "拼詞：果、如。＿你累了，就休息一下。",
+   "options": [
+    "青蛙",
+    "蝦蟆",
+    "如果",
+    "呱呱"
+   ],
+   "answer": "如果"
+  },
+  {
+   "id": "U04W07",
+   "lesson": "上L04",
+   "type": "選詞",
+   "target": "腦袋瓜",
+   "stem": "選詞：他的＿轉得真快。",
+   "options": [
+    "頂呱呱",
+    "證明",
+    "腦袋瓜",
+    "呱呱"
+   ],
+   "answer": "腦袋瓜"
+  },
+  {
+   "id": "U04W08",
+   "lesson": "上L04",
+   "type": "拼詞",
+   "target": "證明",
+   "stem": "拼詞：明、證。實驗＿冰會融化。",
+   "options": [
+    "證明",
+    "青蛙",
+    "靠近",
+    "擔心"
+   ],
+   "answer": "證明"
+  },
+  {
+   "id": "U04W09",
+   "lesson": "上L04",
+   "type": "選詞",
+   "target": "頂呱呱",
+   "stem": "選詞：她的畫畫得＿。",
+   "options": [
+    "呱呱",
+    "蝦蟆",
+    "青蛙",
+    "頂呱呱"
+   ],
+   "answer": "頂呱呱"
+  },
+  {
+   "id": "U04S01",
+   "lesson": "上L04",
+   "type": "拼句",
+   "target": "蝦蟆",
+   "stem": "拼句：＿躲在水草下面。選出正確的語詞。",
+   "options": [
+    "擔心",
+    "腦袋瓜",
+    "如果",
+    "蝦蟆"
+   ],
+   "answer": "蝦蟆"
+  },
+  {
+   "id": "U04S02",
+   "lesson": "上L04",
+   "type": "拼句",
+   "target": "如果",
+   "stem": "拼句：把「累了，就／休息一下／如果你」排成正確的句子。",
+   "options": [
+    "休息一下如果你累了，就。",
+    "如果你累了，就休息一下。",
+    "累了，就休息一下如果你。",
+    "如果你休息一下累了，就。"
+   ],
+   "answer": "如果你累了，就休息一下。"
+  }
+ ],
+ "story": {
+  "title": "池塘邊的歌聲",
+  "text": "池塘邊傳來聲音，小青蛙靠近水草，猜是誰在唱歌。原來是蝦蟆爺爺，牠說：「別擔心，如果用腦袋瓜想一想，就能證明是誰。」小青蛙抓抓頭，乖乖聽聞，終於聽出是風吹水草的聲音，開心地跳進水裡。",
+  "usedChars": [
+   "聞",
+   "聲",
+   "猜",
+   "蛙",
+   "別",
+   "靠",
+   "近",
+   "抓",
+   "如",
+   "果",
+   "乖",
+   "腦",
+   "袋",
+   "瓜",
+   "證",
+   "明"
+  ],
+  "usedWords": [
+   "蝦蟆",
+   "青蛙",
+   "靠近",
+   "擔心",
+   "如果",
+   "腦袋瓜",
+   "證明"
+  ]
+ }
+}

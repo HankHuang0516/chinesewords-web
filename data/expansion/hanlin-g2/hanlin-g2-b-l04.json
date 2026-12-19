@@ -1,0 +1,1034 @@
+{
+ "id": "hanlin-g2-b-l04",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 4,
+ "title": "一場雨",
+ "theme": "一場雨",
+ "groups": [
+  [
+   "場",
+   "農",
+   "夫",
+   "渴",
+   "稻",
+   "喝"
+  ],
+  [
+   "飽",
+   "洗",
+   "蚯",
+   "蚓",
+   "扭",
+   "尾"
+  ],
+  [
+   "泥",
+   "蝌",
+   "蚪",
+   "努",
+   "爺",
+   "剛"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "場",
+   "kind": "write",
+   "zhuyin": "ㄔㄤˇ",
+   "otherReadings": [],
+   "radical": "土",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "操場上同學們正在跑步。"
+   ],
+   "dictation": [
+    {
+     "line": "操場上有人在跑步。",
+     "zhuyin": "ㄔㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "農",
+   "kind": "write",
+   "zhuyin": "ㄋㄨㄥˊ",
+   "otherReadings": [],
+   "radical": "辰",
+   "strokeCount": 13,
+   "textbookWords": [
+    "農夫"
+   ],
+   "sentences": [
+    "農田裡種滿綠油油的稻子。"
+   ],
+   "dictation": [
+    {
+     "line": "農夫在田裡辛苦工作。",
+     "zhuyin": "ㄋㄨㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "夫",
+   "kind": "write",
+   "zhuyin": "ㄈㄨ",
+   "otherReadings": [
+    [
+     "ㄈㄨˊ",
+     []
+    ]
+   ],
+   "radical": "大",
+   "strokeCount": 4,
+   "textbookWords": [
+    "農夫"
+   ],
+   "sentences": [
+    "農夫一大早就去田裡工作。"
+   ],
+   "dictation": [
+    {
+     "line": "農夫種了許多稻子。",
+     "zhuyin": "ㄈㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "渴",
+   "kind": "write",
+   "zhuyin": "ㄎㄜˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 12,
+   "textbookWords": [
+    "口渴"
+   ],
+   "sentences": [
+    "跑完步我覺得非常口渴。"
+   ],
+   "dictation": [
+    {
+     "line": "跑完步我口渴想喝水。",
+     "zhuyin": "ㄎㄜˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "稻",
+   "kind": "write",
+   "zhuyin": "ㄉㄠˋ",
+   "otherReadings": [],
+   "radical": "禾",
+   "strokeCount": 15,
+   "textbookWords": [
+    "稻子"
+   ],
+   "sentences": [
+    "稻穗在風中輕輕搖晃。"
+   ],
+   "dictation": [
+    {
+     "line": "田裡的稻子變金黃。",
+     "zhuyin": "ㄉㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "喝",
+   "kind": "write",
+   "zhuyin": "ㄏㄜ",
+   "otherReadings": [
+    [
+     "ㄏㄜˋ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "我喝了一大杯溫開水。"
+   ],
+   "dictation": [
+    {
+     "line": "每天要多喝白開水。",
+     "zhuyin": "ㄏㄜ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "飽",
+   "kind": "write",
+   "zhuyin": "ㄅㄠˇ",
+   "otherReadings": [],
+   "radical": "食",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "吃飽飯後我們去散步。"
+   ],
+   "dictation": [
+    {
+     "line": "我吃得很飽很滿足。",
+     "zhuyin": "ㄅㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "洗",
+   "kind": "write",
+   "zhuyin": "ㄒㄧˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 9,
+   "textbookWords": [
+    "洗澡"
+   ],
+   "sentences": [
+    "飯前要洗手才衛生。"
+   ],
+   "dictation": [
+    {
+     "line": "我洗好手才吃點心。",
+     "zhuyin": "ㄒㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "蚯",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄡ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 11,
+   "textbookWords": [
+    "蚯蚓"
+   ],
+   "sentences": [
+    "蚯蚓在泥土裡慢慢爬。"
+   ],
+   "dictation": [
+    {
+     "line": "蚯蚓住在潮濕泥土裡。",
+     "zhuyin": "ㄑㄧㄡ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蚓",
+   "kind": "write",
+   "zhuyin": "ㄧㄣˇ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 10,
+   "textbookWords": [
+    "蚯蚓"
+   ],
+   "sentences": [
+    "雨後蚯蚓爬出地面來。"
+   ],
+   "dictation": [
+    {
+     "line": "蚯蚓能讓泥土鬆軟。",
+     "zhuyin": "ㄧㄣˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "扭",
+   "kind": "write",
+   "zhuyin": "ㄋㄧㄡˇ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "小蛇扭動身體向前爬。"
+   ],
+   "dictation": [
+    {
+     "line": "他扭動身體做體操。",
+     "zhuyin": "ㄋㄧㄡˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "尾",
+   "kind": "write",
+   "zhuyin": "ㄨㄟˇ",
+   "otherReadings": [],
+   "radical": "尸",
+   "strokeCount": 7,
+   "textbookWords": [
+    "尾巴"
+   ],
+   "sentences": [
+    "小狗的尾巴搖個不停。"
+   ],
+   "dictation": [
+    {
+     "line": "貓咪的尾巴輕輕搖晃。",
+     "zhuyin": "ㄨㄟˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "泥",
+   "kind": "write",
+   "zhuyin": "ㄋㄧˊ",
+   "otherReadings": [
+    [
+     "ㄋㄧˋ",
+     []
+    ]
+   ],
+   "radical": "水",
+   "strokeCount": 8,
+   "textbookWords": [
+    "泥巴"
+   ],
+   "sentences": [
+    "鞋子沾滿了泥巴好髒。"
+   ],
+   "dictation": [
+    {
+     "line": "鞋子上沾滿了泥巴。",
+     "zhuyin": "ㄋㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蝌",
+   "kind": "write",
+   "zhuyin": "ㄎㄜ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 15,
+   "textbookWords": [
+    "蝌蚪"
+   ],
+   "sentences": [
+    "蝌蚪在池塘裡游來游去。"
+   ],
+   "dictation": [
+    {
+     "line": "小蝌蚪在水裡游泳。",
+     "zhuyin": "ㄎㄜ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蚪",
+   "kind": "write",
+   "zhuyin": "ㄉㄡˇ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 10,
+   "textbookWords": [
+    "蝌蚪"
+   ],
+   "sentences": [
+    "小蝌蚪慢慢長出後腿。"
+   ],
+   "dictation": [
+    {
+     "line": "蝌蚪慢慢長大變青蛙。",
+     "zhuyin": "ㄉㄡˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "努",
+   "kind": "write",
+   "zhuyin": "ㄋㄨˇ",
+   "otherReadings": [],
+   "radical": "力",
+   "strokeCount": 7,
+   "textbookWords": [
+    "努力"
+   ],
+   "sentences": [
+    "只要努力練習就會進步。"
+   ],
+   "dictation": [
+    {
+     "line": "我們努力練習寫字。",
+     "zhuyin": "ㄋㄨˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "爺",
+   "kind": "write",
+   "zhuyin": "ㄧㄝˊ",
+   "otherReadings": [],
+   "radical": "父",
+   "strokeCount": 13,
+   "textbookWords": [
+    "老天爺"
+   ],
+   "sentences": [
+    "爺爺坐在樹下乘涼。"
+   ],
+   "dictation": [
+    {
+     "line": "爺爺在院子裡喝茶。",
+     "zhuyin": "ㄧㄝˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "剛",
+   "kind": "write",
+   "zhuyin": "ㄍㄤ",
+   "otherReadings": [],
+   "radical": "刀",
+   "strokeCount": 10,
+   "textbookWords": [
+    "剛好"
+   ],
+   "sentences": [
+    "我剛寫完功課就去玩。"
+   ],
+   "dictation": [
+    {
+     "line": "我剛寫完功課而已。",
+     "zhuyin": "ㄍㄤ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "淹",
+   "kind": "recognize",
+   "zhuyin": "ㄧㄢ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 11,
+   "textbookWords": [
+    "淹水"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "農夫",
+   "sentence": "農夫辛苦種出香甜的米。",
+   "dictation": [
+    {
+     "line": "農夫每天早起耕田。",
+     "zhuyin": "ㄋㄨㄥˊㄈㄨ"
+    }
+   ]
+  },
+  {
+   "w": "口渴",
+   "sentence": "口渴時要慢慢喝水。",
+   "dictation": [
+    {
+     "line": "口渴時要喝水休息。",
+     "zhuyin": "ㄎㄡˇㄎㄜˇ"
+    }
+   ]
+  },
+  {
+   "w": "稻子",
+   "sentence": "秋天的稻子變成金黃色。",
+   "dictation": [
+    {
+     "line": "稻子隨風輕輕搖晃。",
+     "zhuyin": "ㄉㄠˋ˙ㄗ"
+    }
+   ]
+  },
+  {
+   "w": "洗澡",
+   "sentence": "睡覺前我要先洗澡。",
+   "dictation": [
+    {
+     "line": "睡前洗澡身體很舒服。",
+     "zhuyin": "ㄒㄧˇㄗㄠˇ"
+    }
+   ]
+  },
+  {
+   "w": "蚯蚓",
+   "sentence": "蚯蚓能讓泥土變鬆軟。",
+   "dictation": [
+    {
+     "line": "蚯蚓在雨後爬出來。",
+     "zhuyin": "ㄑㄧㄡㄧㄣˇ"
+    }
+   ]
+  },
+  {
+   "w": "尾巴",
+   "sentence": "松鼠的尾巴蓬蓬的。",
+   "dictation": [
+    {
+     "line": "小貓的尾巴長長的。",
+     "zhuyin": "ㄨㄟˇ˙ㄅㄚ"
+    }
+   ]
+  },
+  {
+   "w": "淹水",
+   "sentence": "大雨後低窪處淹水了。",
+   "dictation": [
+    {
+     "line": "大雨讓馬路淹水了。",
+     "zhuyin": "ㄧㄢㄕㄨㄟˇ"
+    }
+   ]
+  },
+  {
+   "w": "泥巴",
+   "sentence": "弟弟玩泥巴弄髒了衣服。",
+   "dictation": [
+    {
+     "line": "弟弟玩泥巴把手弄髒。",
+     "zhuyin": "ㄋㄧˊ˙ㄅㄚ"
+    }
+   ]
+  },
+  {
+   "w": "蝌蚪",
+   "sentence": "蝌蚪長大會變成青蛙。",
+   "dictation": [
+    {
+     "line": "蝌蚪有長長的尾巴。",
+     "zhuyin": "ㄎㄜㄉㄡˇ"
+    }
+   ]
+  },
+  {
+   "w": "努力",
+   "sentence": "他努力練習跳繩不放棄。",
+   "dictation": [
+    {
+     "line": "努力學習會有進步。",
+     "zhuyin": "ㄋㄨˇㄌㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "老天爺",
+   "sentence": "老天爺下了一場及時雨。",
+   "dictation": [
+    {
+     "line": "老天爺下了一場雨。",
+     "zhuyin": "ㄌㄠˇㄊㄧㄢㄧㄝˊ"
+    }
+   ]
+  },
+  {
+   "w": "剛好",
+   "sentence": "這雙鞋的大小剛好合腳。",
+   "dictation": [
+    {
+     "line": "這件衣服剛好合身。",
+     "zhuyin": "ㄍㄤㄏㄠˇ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D04C01",
+   "lesson": "下L04",
+   "type": "認字",
+   "target": "場",
+   "stem": "選字：操＿上同學們正在跑步。（讀ㄔㄤˇ）",
+   "options": [
+    "場",
+    "渴",
+    "夫",
+    "稻"
+   ],
+   "answer": "場"
+  },
+  {
+   "id": "D04C02",
+   "lesson": "下L04",
+   "type": "注音",
+   "target": "農",
+   "stem": "「農」在「農夫」裡怎麼念？",
+   "options": [
+    "ㄉㄠˋ",
+    "ㄈㄨ",
+    "ㄋㄨㄥˊ",
+    "ㄎㄜˇ"
+   ],
+   "answer": "ㄋㄨㄥˊ"
+  },
+  {
+   "id": "D04C03",
+   "lesson": "下L04",
+   "type": "聽寫",
+   "target": "夫",
+   "stem": "聽寫：夫，農夫的夫。",
+   "options": [],
+   "answer": "夫"
+  },
+  {
+   "id": "D04C04",
+   "lesson": "下L04",
+   "type": "認字",
+   "target": "渴",
+   "stem": "選字：跑完步我覺得非常口＿。（讀ㄎㄜˇ）",
+   "options": [
+    "洗",
+    "飽",
+    "喝",
+    "渴"
+   ],
+   "answer": "渴"
+  },
+  {
+   "id": "D04C05",
+   "lesson": "下L04",
+   "type": "注音",
+   "target": "稻",
+   "stem": "「稻」在「稻子」裡怎麼念？",
+   "options": [
+    "ㄏㄜ",
+    "ㄉㄠˋ",
+    "ㄒㄧˇ",
+    "ㄅㄠˇ"
+   ],
+   "answer": "ㄉㄠˋ"
+  },
+  {
+   "id": "D04C06",
+   "lesson": "下L04",
+   "type": "聽寫",
+   "target": "喝",
+   "stem": "聽寫：喝，我喝了一大杯溫開水。",
+   "options": [],
+   "answer": "喝"
+  },
+  {
+   "id": "D04C07",
+   "lesson": "下L04",
+   "type": "認字",
+   "target": "飽",
+   "stem": "選字：吃＿飯後我們去散步。（讀ㄅㄠˇ）",
+   "options": [
+    "飽",
+    "蚯",
+    "扭",
+    "蚓"
+   ],
+   "answer": "飽"
+  },
+  {
+   "id": "D04C08",
+   "lesson": "下L04",
+   "type": "注音",
+   "target": "洗",
+   "stem": "「洗」在「洗澡」裡怎麼念？",
+   "options": [
+    "ㄒㄧˇ",
+    "ㄋㄧㄡˇ",
+    "ㄑㄧㄡ",
+    "ㄧㄣˇ"
+   ],
+   "answer": "ㄒㄧˇ"
+  },
+  {
+   "id": "D04C09",
+   "lesson": "下L04",
+   "type": "聽寫",
+   "target": "蚯",
+   "stem": "聽寫：蚯，蚯蚓的蚯。",
+   "options": [],
+   "answer": "蚯"
+  },
+  {
+   "id": "D04C10",
+   "lesson": "下L04",
+   "type": "認字",
+   "target": "蚓",
+   "stem": "選字：雨後蚯＿爬出地面來。（讀ㄧㄣˇ）",
+   "options": [
+    "蚓",
+    "泥",
+    "尾",
+    "蝌"
+   ],
+   "answer": "蚓"
+  },
+  {
+   "id": "D04C11",
+   "lesson": "下L04",
+   "type": "注音",
+   "target": "扭",
+   "stem": "「扭」在「小蛇扭動身體向前爬。」裡怎麼念？",
+   "options": [
+    "ㄎㄜ",
+    "ㄋㄧˊ",
+    "ㄋㄧㄡˇ",
+    "ㄨㄟˇ"
+   ],
+   "answer": "ㄋㄧㄡˇ"
+  },
+  {
+   "id": "D04C12",
+   "lesson": "下L04",
+   "type": "聽寫",
+   "target": "尾",
+   "stem": "聽寫：尾，尾巴的尾。",
+   "options": [],
+   "answer": "尾"
+  },
+  {
+   "id": "D04C13",
+   "lesson": "下L04",
+   "type": "認字",
+   "target": "泥",
+   "stem": "選字：鞋子沾滿了＿巴好髒。（讀ㄋㄧˊ）",
+   "options": [
+    "努",
+    "泥",
+    "蚪",
+    "爺"
+   ],
+   "answer": "泥"
+  },
+  {
+   "id": "D04C14",
+   "lesson": "下L04",
+   "type": "注音",
+   "target": "蝌",
+   "stem": "「蝌」在「蝌蚪」裡怎麼念？",
+   "options": [
+    "ㄋㄨˇ",
+    "ㄧㄝˊ",
+    "ㄎㄜ",
+    "ㄉㄡˇ"
+   ],
+   "answer": "ㄎㄜ"
+  },
+  {
+   "id": "D04C15",
+   "lesson": "下L04",
+   "type": "聽寫",
+   "target": "蚪",
+   "stem": "聽寫：蚪，蝌蚪的蚪。",
+   "options": [],
+   "answer": "蚪"
+  },
+  {
+   "id": "D04C16",
+   "lesson": "下L04",
+   "type": "認字",
+   "target": "努",
+   "stem": "選字：只要＿力練習就會進步。（讀ㄋㄨˇ）",
+   "options": [
+    "剛",
+    "淹",
+    "場",
+    "努"
+   ],
+   "answer": "努"
+  },
+  {
+   "id": "D04C17",
+   "lesson": "下L04",
+   "type": "注音",
+   "target": "爺",
+   "stem": "「爺」在「老天爺」裡怎麼念？",
+   "options": [
+    "ㄧㄢ",
+    "ㄍㄤ",
+    "ㄧㄝˊ",
+    "ㄔㄤˇ"
+   ],
+   "answer": "ㄧㄝˊ"
+  },
+  {
+   "id": "D04C18",
+   "lesson": "下L04",
+   "type": "聽寫",
+   "target": "剛",
+   "stem": "聽寫：剛，剛好的剛。",
+   "options": [],
+   "answer": "剛"
+  },
+  {
+   "id": "D04W01",
+   "lesson": "下L04",
+   "type": "選詞",
+   "target": "農夫",
+   "stem": "選詞：＿辛苦種出香甜的米。",
+   "options": [
+    "蚯蚓",
+    "稻子",
+    "洗澡",
+    "農夫"
+   ],
+   "answer": "農夫"
+  },
+  {
+   "id": "D04W02",
+   "lesson": "下L04",
+   "type": "拼詞",
+   "target": "口渴",
+   "stem": "拼詞：渴、口。＿時要慢慢喝水。",
+   "options": [
+    "洗澡",
+    "口渴",
+    "尾巴",
+    "蚯蚓"
+   ],
+   "answer": "口渴"
+  },
+  {
+   "id": "D04W03",
+   "lesson": "下L04",
+   "type": "選詞",
+   "target": "稻子",
+   "stem": "選詞：秋天的＿變成金黃色。",
+   "options": [
+    "尾巴",
+    "稻子",
+    "蚯蚓",
+    "淹水"
+   ],
+   "answer": "稻子"
+  },
+  {
+   "id": "D04W04",
+   "lesson": "下L04",
+   "type": "拼詞",
+   "target": "洗澡",
+   "stem": "拼詞：澡、洗。睡覺前我要先＿。",
+   "options": [
+    "泥巴",
+    "洗澡",
+    "尾巴",
+    "淹水"
+   ],
+   "answer": "洗澡"
+  },
+  {
+   "id": "D04W05",
+   "lesson": "下L04",
+   "type": "選詞",
+   "target": "蚯蚓",
+   "stem": "選詞：＿能讓泥土變鬆軟。",
+   "options": [
+    "蚯蚓",
+    "淹水",
+    "泥巴",
+    "蝌蚪"
+   ],
+   "answer": "蚯蚓"
+  },
+  {
+   "id": "D04W06",
+   "lesson": "下L04",
+   "type": "拼詞",
+   "target": "尾巴",
+   "stem": "拼詞：巴、尾。松鼠的＿蓬蓬的。",
+   "options": [
+    "泥巴",
+    "努力",
+    "蝌蚪",
+    "尾巴"
+   ],
+   "answer": "尾巴"
+  },
+  {
+   "id": "D04W07",
+   "lesson": "下L04",
+   "type": "選詞",
+   "target": "淹水",
+   "stem": "選詞：大雨後低窪處＿了。",
+   "options": [
+    "蝌蚪",
+    "淹水",
+    "剛好",
+    "努力"
+   ],
+   "answer": "淹水"
+  },
+  {
+   "id": "D04W08",
+   "lesson": "下L04",
+   "type": "拼詞",
+   "target": "泥巴",
+   "stem": "拼詞：巴、泥。弟弟玩＿弄髒了衣服。",
+   "options": [
+    "剛好",
+    "農夫",
+    "泥巴",
+    "努力"
+   ],
+   "answer": "泥巴"
+  },
+  {
+   "id": "D04W09",
+   "lesson": "下L04",
+   "type": "選詞",
+   "target": "蝌蚪",
+   "stem": "選詞：＿長大會變成青蛙。",
+   "options": [
+    "口渴",
+    "農夫",
+    "蝌蚪",
+    "剛好"
+   ],
+   "answer": "蝌蚪"
+  },
+  {
+   "id": "D04W10",
+   "lesson": "下L04",
+   "type": "拼詞",
+   "target": "努力",
+   "stem": "拼詞：力、努。他＿練習跳繩不放棄。",
+   "options": [
+    "口渴",
+    "稻子",
+    "努力",
+    "農夫"
+   ],
+   "answer": "努力"
+  },
+  {
+   "id": "D04W11",
+   "lesson": "下L04",
+   "type": "選詞",
+   "target": "老天爺",
+   "stem": "選詞：＿下了一場及時雨。",
+   "options": [
+    "口渴",
+    "剛好",
+    "老天爺",
+    "農夫"
+   ],
+   "answer": "老天爺"
+  },
+  {
+   "id": "D04W12",
+   "lesson": "下L04",
+   "type": "拼詞",
+   "target": "剛好",
+   "stem": "拼詞：好、剛。這雙鞋的大小＿合腳。",
+   "options": [
+    "剛好",
+    "洗澡",
+    "稻子",
+    "蚯蚓"
+   ],
+   "answer": "剛好"
+  },
+  {
+   "id": "D04S01",
+   "lesson": "下L04",
+   "type": "拼句",
+   "target": "口渴",
+   "stem": "拼句：＿時要慢慢喝水。選出正確的語詞。",
+   "options": [
+    "淹水",
+    "蚯蚓",
+    "口渴",
+    "尾巴"
+   ],
+   "answer": "口渴"
+  },
+  {
+   "id": "D04S02",
+   "lesson": "下L04",
+   "type": "拼句",
+   "target": "農夫",
+   "stem": "拼句：把「苦種出／香甜的米／農夫辛」排成正確的句子。",
+   "options": [
+    "苦種出香甜的米農夫辛。",
+    "農夫辛苦種出香甜的米。",
+    "農夫辛香甜的米苦種出。",
+    "香甜的米農夫辛苦種出。"
+   ],
+   "answer": "農夫辛苦種出香甜的米。"
+  }
+ ],
+ "story": {
+  "title": "剛剛好的一場雨",
+  "text": "好久沒下雨，農夫看著稻子，口渴得直搖頭，說：「老天爺，請下點雨吧！」忽然，一場雨剛好落下來，稻子喝得飽飽的。蚯蚓扭著尾巴鑽出泥巴，蝌蚪在水窪裡游泳。農夫努力把水溝挖通，不讓田裡淹水。雨停了，他洗了澡，笑著說：「這場雨來得剛剛好！」",
+  "usedChars": [
+   "場",
+   "農",
+   "夫",
+   "渴",
+   "稻",
+   "喝",
+   "飽",
+   "洗",
+   "蚯",
+   "蚓",
+   "扭",
+   "尾",
+   "泥",
+   "蝌",
+   "蚪",
+   "努",
+   "爺",
+   "剛"
+  ],
+  "usedWords": [
+   "農夫",
+   "口渴",
+   "稻子",
+   "蚯蚓",
+   "尾巴",
+   "淹水",
+   "泥巴",
+   "蝌蚪",
+   "努力",
+   "老天爺",
+   "剛好"
+  ]
+ }
+}

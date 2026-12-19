@@ -1,0 +1,1024 @@
+{
+ "id": "hanlin-g2-a-l03",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 3,
+ "title": "國王做新衣",
+ "theme": "國王做新衣",
+ "groups": [
+  [
+   "國",
+   "王",
+   "喜",
+   "歡",
+   "穿",
+   "只"
+  ],
+  [
+   "件",
+   "點",
+   "改",
+   "領",
+   "越",
+   "設"
+  ],
+  [
+   "計",
+   "發",
+   "方",
+   "法",
+   "分",
+   "享"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "國",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄛˊ",
+   "otherReadings": [],
+   "radical": "囗",
+   "strokeCount": 11,
+   "textbookWords": [
+    "國王"
+   ],
+   "sentences": [
+    "我愛我的國家和家鄉。"
+   ],
+   "dictation": [
+    {
+     "line": "我們的國家有許多高山。",
+     "zhuyin": "ㄍㄨㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "王",
+   "kind": "write",
+   "zhuyin": "ㄨㄤˊ",
+   "otherReadings": [
+    [
+     "ㄨㄤˋ",
+     []
+    ]
+   ],
+   "radical": "玉",
+   "strokeCount": 4,
+   "textbookWords": [
+    "國王"
+   ],
+   "sentences": [
+    "國王住在高高的城堡裡。"
+   ],
+   "dictation": [
+    {
+     "line": "國王住在城堡裡。",
+     "zhuyin": "ㄨㄤˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "喜",
+   "kind": "write",
+   "zhuyin": "ㄒㄧˇ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 12,
+   "textbookWords": [
+    "喜歡",
+    "驚喜"
+   ],
+   "sentences": [
+    "我喜歡和朋友踢球。"
+   ],
+   "dictation": [
+    {
+     "line": "我喜歡吃草莓蛋糕。",
+     "zhuyin": "ㄒㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "歡",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄢ",
+   "otherReadings": [],
+   "radical": "欠",
+   "strokeCount": 22,
+   "textbookWords": [
+    "喜歡"
+   ],
+   "sentences": [
+    "大家歡樂地唱著歌。"
+   ],
+   "dictation": [
+    {
+     "line": "大家歡歡喜喜過新年。",
+     "zhuyin": "ㄏㄨㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "穿",
+   "kind": "write",
+   "zhuyin": "ㄔㄨㄢ",
+   "otherReadings": [],
+   "radical": "穴",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "今天我穿紅色的鞋子。"
+   ],
+   "dictation": [
+    {
+     "line": "天冷要穿厚外套。",
+     "zhuyin": "ㄔㄨㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "只",
+   "kind": "write",
+   "zhuyin": "ㄓˇ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 5,
+   "textbookWords": [],
+   "sentences": [
+    "桌上只有一顆蘋果。"
+   ],
+   "dictation": [
+    {
+     "line": "我只有一枝鉛筆。",
+     "zhuyin": "ㄓˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "件",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "這件外套是媽媽買的。"
+   ],
+   "dictation": [
+    {
+     "line": "這件衣服是藍色的。",
+     "zhuyin": "ㄐㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "點",
+   "kind": "write",
+   "zhuyin": "ㄉㄧㄢˇ",
+   "otherReadings": [],
+   "radical": "黑",
+   "strokeCount": 17,
+   "textbookWords": [
+    "一點"
+   ],
+   "sentences": [
+    "請你點一點頭，表示同意。"
+   ],
+   "dictation": [
+    {
+     "line": "請給我一點溫開水。",
+     "zhuyin": "ㄉㄧㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "改",
+   "kind": "write",
+   "zhuyin": "ㄍㄞˇ",
+   "otherReadings": [],
+   "radical": "攴",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "我改了錯字，重新寫好。"
+   ],
+   "dictation": [
+    {
+     "line": "他改掉了壞習慣。",
+     "zhuyin": "ㄍㄞˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "領",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄥˇ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "衣領歪了，我幫你拉好。"
+   ],
+   "dictation": [
+    {
+     "line": "領隊帶我們去參觀。",
+     "zhuyin": "ㄌㄧㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "越",
+   "kind": "write",
+   "zhuyin": "ㄩㄝˋ",
+   "otherReadings": [],
+   "radical": "走",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "雨越下越大，我們先躲雨。"
+   ],
+   "dictation": [
+    {
+     "line": "天氣越來越熱了。",
+     "zhuyin": "ㄩㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "設",
+   "kind": "write",
+   "zhuyin": "ㄕㄜˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 11,
+   "textbookWords": [
+    "設計"
+   ],
+   "sentences": [
+    "我們設計了一張海報。"
+   ],
+   "dictation": [
+    {
+     "line": "我們設計了一張卡片。",
+     "zhuyin": "ㄕㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "計",
+   "kind": "write",
+   "zhuyin": "ㄐㄧˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 9,
+   "textbookWords": [
+    "設計"
+   ],
+   "sentences": [
+    "我們計畫週末去野餐。"
+   ],
+   "dictation": [
+    {
+     "line": "他計畫週末去爬山。",
+     "zhuyin": "ㄐㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "發",
+   "kind": "write",
+   "zhuyin": "ㄈㄚ",
+   "otherReadings": [],
+   "radical": "癶",
+   "strokeCount": 12,
+   "textbookWords": [
+    "發現"
+   ],
+   "sentences": [
+    "小種子發芽了，長出綠葉。"
+   ],
+   "dictation": [
+    {
+     "line": "春天到了，花兒都發芽了。",
+     "zhuyin": "ㄈㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "方",
+   "kind": "write",
+   "zhuyin": "ㄈㄤ",
+   "otherReadings": [],
+   "radical": "方",
+   "strokeCount": 4,
+   "textbookWords": [
+    "方法"
+   ],
+   "sentences": [
+    "這個盒子是方形的。"
+   ],
+   "dictation": [
+    {
+     "line": "這個方法很簡單。",
+     "zhuyin": "ㄈㄤ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "法",
+   "kind": "write",
+   "zhuyin": "ㄈㄚˇ",
+   "otherReadings": [
+    [
+     "ㄈㄚˊ",
+     []
+    ]
+   ],
+   "radical": "水",
+   "strokeCount": 8,
+   "textbookWords": [
+    "方法"
+   ],
+   "sentences": [
+    "用這個方法，題目變簡單了。"
+   ],
+   "dictation": [
+    {
+     "line": "遵守法律是應該的。",
+     "zhuyin": "ㄈㄚˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "分",
+   "kind": "write",
+   "zhuyin": "ㄈㄣ",
+   "otherReadings": [
+    [
+     "ㄈㄣˋ",
+     []
+    ]
+   ],
+   "radical": "刀",
+   "strokeCount": 4,
+   "textbookWords": [
+    "分享"
+   ],
+   "sentences": [
+    "我把餅乾分給弟弟。"
+   ],
+   "dictation": [
+    {
+     "line": "我們分工合作打掃。",
+     "zhuyin": "ㄈㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "享",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄤˇ",
+   "otherReadings": [],
+   "radical": "亠",
+   "strokeCount": 8,
+   "textbookWords": [
+    "分享"
+   ],
+   "sentences": [
+    "分享玩具，大家都開心。"
+   ],
+   "dictation": [
+    {
+     "line": "分享玩具更快樂。",
+     "zhuyin": "ㄒㄧㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "臣",
+   "kind": "recognize",
+   "zhuyin": "ㄔㄣˊ",
+   "otherReadings": [],
+   "radical": "臣",
+   "strokeCount": 6,
+   "textbookWords": [
+    "大臣"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "袖",
+   "kind": "recognize",
+   "zhuyin": "ㄒㄧㄡˋ",
+   "otherReadings": [],
+   "radical": "衣",
+   "strokeCount": 11,
+   "textbookWords": [
+    "袖子"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "驚",
+   "kind": "recognize",
+   "zhuyin": "ㄐㄧㄥ",
+   "otherReadings": [],
+   "radical": "馬",
+   "strokeCount": 23,
+   "textbookWords": [
+    "驚喜"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "讓",
+   "kind": "recognize",
+   "zhuyin": "ㄖㄤˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 24,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "國王",
+   "sentence": "國王戴著金色的王冠。",
+   "dictation": [
+    {
+     "line": "國王戴著金色皇冠。",
+     "zhuyin": "ㄍㄨㄛˊㄨㄤˊ"
+    }
+   ]
+  },
+  {
+   "w": "喜歡",
+   "sentence": "小貓喜歡在窗邊曬太陽。",
+   "dictation": [
+    {
+     "line": "我喜歡聽奶奶說故事。",
+     "zhuyin": "ㄒㄧˇㄏㄨㄢ"
+    }
+   ]
+  },
+  {
+   "w": "大臣",
+   "sentence": "大臣向國王報告事情。",
+   "dictation": [
+    {
+     "line": "大臣向國王報告。",
+     "zhuyin": "ㄉㄚˋㄔㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "一點",
+   "sentence": "請給我一點水，我口渴了。",
+   "dictation": [
+    {
+     "line": "再等一點時間就好。",
+     "zhuyin": "ㄧㄉㄧㄢˇ"
+    }
+   ]
+  },
+  {
+   "w": "袖子",
+   "sentence": "我的袖子沾到了顏料。",
+   "dictation": [
+    {
+     "line": "袖子太長了，要捲起來。",
+     "zhuyin": "ㄒㄧㄡˋ˙ㄗ"
+    }
+   ]
+  },
+  {
+   "w": "驚喜",
+   "sentence": "生日那天，我收到驚喜。",
+   "dictation": [
+    {
+     "line": "生日派對給我驚喜。",
+     "zhuyin": "ㄐㄧㄥㄒㄧˇ"
+    }
+   ]
+  },
+  {
+   "w": "設計",
+   "sentence": "她設計了漂亮的卡片。",
+   "dictation": [
+    {
+     "line": "姐姐設計了新圖案。",
+     "zhuyin": "ㄕㄜˋㄐㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "發現",
+   "sentence": "我發現牆角有一隻螞蟻。",
+   "dictation": [
+    {
+     "line": "我發現地上有硬幣。",
+     "zhuyin": "ㄈㄚㄒㄧㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "方法",
+   "sentence": "這個方法很好用，你試試看。",
+   "dictation": [
+    {
+     "line": "用對方法，事情更簡單。",
+     "zhuyin": "ㄈㄤㄈㄚˇ"
+    }
+   ]
+  },
+  {
+   "w": "分享",
+   "sentence": "我們分享午餐的水果。",
+   "dictation": [
+    {
+     "line": "分享點心給朋友吃。",
+     "zhuyin": "ㄈㄣㄒㄧㄤˇ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U03C01",
+   "lesson": "上L03",
+   "type": "認字",
+   "target": "國",
+   "stem": "選字：我愛我的＿家和家鄉。（讀ㄍㄨㄛˊ）",
+   "options": [
+    "歡",
+    "喜",
+    "穿",
+    "國"
+   ],
+   "answer": "國"
+  },
+  {
+   "id": "U03C02",
+   "lesson": "上L03",
+   "type": "注音",
+   "target": "王",
+   "stem": "「王」在「國王」裡怎麼念？",
+   "options": [
+    "ㄨㄤˋ",
+    "ㄒㄧˇ",
+    "ㄨㄤˊ",
+    "ㄏㄨㄢ"
+   ],
+   "answer": "ㄨㄤˊ"
+  },
+  {
+   "id": "U03C03",
+   "lesson": "上L03",
+   "type": "聽寫",
+   "target": "喜",
+   "stem": "聽寫：喜，喜歡的喜。",
+   "options": [],
+   "answer": "喜"
+  },
+  {
+   "id": "U03C04",
+   "lesson": "上L03",
+   "type": "認字",
+   "target": "歡",
+   "stem": "選字：大家＿樂地唱著歌。（讀ㄏㄨㄢ）",
+   "options": [
+    "件",
+    "點",
+    "歡",
+    "只"
+   ],
+   "answer": "歡"
+  },
+  {
+   "id": "U03C05",
+   "lesson": "上L03",
+   "type": "注音",
+   "target": "穿",
+   "stem": "「穿」在「今天我穿紅色的鞋子。」裡怎麼念？",
+   "options": [
+    "ㄐㄧㄢˋ",
+    "ㄓˇ",
+    "ㄔㄨㄢ",
+    "ㄉㄧㄢˇ"
+   ],
+   "answer": "ㄔㄨㄢ"
+  },
+  {
+   "id": "U03C06",
+   "lesson": "上L03",
+   "type": "聽寫",
+   "target": "只",
+   "stem": "聽寫：只，桌上只有一顆蘋果。",
+   "options": [],
+   "answer": "只"
+  },
+  {
+   "id": "U03C07",
+   "lesson": "上L03",
+   "type": "認字",
+   "target": "件",
+   "stem": "選字：這＿外套是媽媽買的。（讀ㄐㄧㄢˋ）",
+   "options": [
+    "越",
+    "改",
+    "件",
+    "領"
+   ],
+   "answer": "件"
+  },
+  {
+   "id": "U03C08",
+   "lesson": "上L03",
+   "type": "注音",
+   "target": "點",
+   "stem": "「點」在「一點」裡怎麼念？",
+   "options": [
+    "ㄌㄧㄥˇ",
+    "ㄉㄧㄢˇ",
+    "ㄩㄝˋ",
+    "ㄍㄞˇ"
+   ],
+   "answer": "ㄉㄧㄢˇ"
+  },
+  {
+   "id": "U03C09",
+   "lesson": "上L03",
+   "type": "聽寫",
+   "target": "改",
+   "stem": "聽寫：改，我改了錯字，重新寫好。",
+   "options": [],
+   "answer": "改"
+  },
+  {
+   "id": "U03C10",
+   "lesson": "上L03",
+   "type": "認字",
+   "target": "領",
+   "stem": "選字：衣＿歪了，我幫你拉好。（讀ㄌㄧㄥˇ）",
+   "options": [
+    "發",
+    "領",
+    "計",
+    "設"
+   ],
+   "answer": "領"
+  },
+  {
+   "id": "U03C11",
+   "lesson": "上L03",
+   "type": "注音",
+   "target": "越",
+   "stem": "「越」在「雨越下越大，我們先躲雨。」裡怎麼念？",
+   "options": [
+    "ㄐㄧˋ",
+    "ㄈㄚ",
+    "ㄩㄝˋ",
+    "ㄕㄜˋ"
+   ],
+   "answer": "ㄩㄝˋ"
+  },
+  {
+   "id": "U03C12",
+   "lesson": "上L03",
+   "type": "聽寫",
+   "target": "設",
+   "stem": "聽寫：設，設計的設。",
+   "options": [],
+   "answer": "設"
+  },
+  {
+   "id": "U03C13",
+   "lesson": "上L03",
+   "type": "認字",
+   "target": "計",
+   "stem": "選字：我們＿畫週末去野餐。（讀ㄐㄧˋ）",
+   "options": [
+    "計",
+    "方",
+    "分",
+    "法"
+   ],
+   "answer": "計"
+  },
+  {
+   "id": "U03C14",
+   "lesson": "上L03",
+   "type": "注音",
+   "target": "發",
+   "stem": "「發」在「發現」裡怎麼念？",
+   "options": [
+    "ㄈㄚˇ",
+    "ㄈㄣ",
+    "ㄈㄤ",
+    "ㄈㄚ"
+   ],
+   "answer": "ㄈㄚ"
+  },
+  {
+   "id": "U03C15",
+   "lesson": "上L03",
+   "type": "聽寫",
+   "target": "方",
+   "stem": "聽寫：方，方法的方。",
+   "options": [],
+   "answer": "方"
+  },
+  {
+   "id": "U03C16",
+   "lesson": "上L03",
+   "type": "認字",
+   "target": "法",
+   "stem": "選字：用這個方＿，題目變簡單了。（讀ㄈㄚˇ）",
+   "options": [
+    "享",
+    "法",
+    "袖",
+    "臣"
+   ],
+   "answer": "法"
+  },
+  {
+   "id": "U03C17",
+   "lesson": "上L03",
+   "type": "注音",
+   "target": "分",
+   "stem": "「分」在「分享」裡怎麼念？",
+   "options": [
+    "ㄈㄣ",
+    "ㄈㄣˋ",
+    "ㄔㄣˊ",
+    "ㄒㄧㄤˇ"
+   ],
+   "answer": "ㄈㄣ"
+  },
+  {
+   "id": "U03C18",
+   "lesson": "上L03",
+   "type": "聽寫",
+   "target": "享",
+   "stem": "聽寫：享，分享的享。",
+   "options": [],
+   "answer": "享"
+  },
+  {
+   "id": "U03W01",
+   "lesson": "上L03",
+   "type": "選詞",
+   "target": "國王",
+   "stem": "選詞：＿戴著金色的王冠。",
+   "options": [
+    "袖子",
+    "國王",
+    "大臣",
+    "一點"
+   ],
+   "answer": "國王"
+  },
+  {
+   "id": "U03W02",
+   "lesson": "上L03",
+   "type": "拼詞",
+   "target": "喜歡",
+   "stem": "拼詞：歡、喜。小貓＿在窗邊曬太陽。",
+   "options": [
+    "喜歡",
+    "驚喜",
+    "一點",
+    "袖子"
+   ],
+   "answer": "喜歡"
+  },
+  {
+   "id": "U03W03",
+   "lesson": "上L03",
+   "type": "選詞",
+   "target": "大臣",
+   "stem": "選詞：＿向國王報告事情。",
+   "options": [
+    "袖子",
+    "大臣",
+    "驚喜",
+    "設計"
+   ],
+   "answer": "大臣"
+  },
+  {
+   "id": "U03W04",
+   "lesson": "上L03",
+   "type": "拼詞",
+   "target": "一點",
+   "stem": "拼詞：點、一。請給我＿水，我口渴了。",
+   "options": [
+    "一點",
+    "驚喜",
+    "設計",
+    "發現"
+   ],
+   "answer": "一點"
+  },
+  {
+   "id": "U03W05",
+   "lesson": "上L03",
+   "type": "選詞",
+   "target": "袖子",
+   "stem": "選詞：我的＿沾到了顏料。",
+   "options": [
+    "發現",
+    "設計",
+    "袖子",
+    "方法"
+   ],
+   "answer": "袖子"
+  },
+  {
+   "id": "U03W06",
+   "lesson": "上L03",
+   "type": "拼詞",
+   "target": "驚喜",
+   "stem": "拼詞：喜、驚。生日那天，我收到＿。",
+   "options": [
+    "分享",
+    "驚喜",
+    "發現",
+    "方法"
+   ],
+   "answer": "驚喜"
+  },
+  {
+   "id": "U03W07",
+   "lesson": "上L03",
+   "type": "選詞",
+   "target": "設計",
+   "stem": "選詞：她＿了漂亮的卡片。",
+   "options": [
+    "國王",
+    "方法",
+    "設計",
+    "分享"
+   ],
+   "answer": "設計"
+  },
+  {
+   "id": "U03W08",
+   "lesson": "上L03",
+   "type": "拼詞",
+   "target": "發現",
+   "stem": "拼詞：現、發。我＿牆角有一隻螞蟻。",
+   "options": [
+    "發現",
+    "喜歡",
+    "分享",
+    "國王"
+   ],
+   "answer": "發現"
+  },
+  {
+   "id": "U03W09",
+   "lesson": "上L03",
+   "type": "選詞",
+   "target": "方法",
+   "stem": "選詞：這個＿很好用，你試試看。",
+   "options": [
+    "國王",
+    "喜歡",
+    "大臣",
+    "方法"
+   ],
+   "answer": "方法"
+  },
+  {
+   "id": "U03W10",
+   "lesson": "上L03",
+   "type": "拼詞",
+   "target": "分享",
+   "stem": "拼詞：享、分。我們＿午餐的水果。",
+   "options": [
+    "喜歡",
+    "大臣",
+    "一點",
+    "分享"
+   ],
+   "answer": "分享"
+  },
+  {
+   "id": "U03S01",
+   "lesson": "上L03",
+   "type": "拼句",
+   "target": "喜歡",
+   "stem": "拼句：小貓＿在窗邊曬太陽。選出正確的語詞。",
+   "options": [
+    "設計",
+    "袖子",
+    "喜歡",
+    "驚喜"
+   ],
+   "answer": "喜歡"
+  },
+  {
+   "id": "U03S02",
+   "lesson": "上L03",
+   "type": "拼句",
+   "target": "方法",
+   "stem": "拼句：把「很好用，／你試試看／這個方法」排成正確的句子。",
+   "options": [
+    "這個方法你試試看很好用，。",
+    "這個方法很好用，你試試看。",
+    "你試試看這個方法很好用，。",
+    "很好用，你試試看這個方法。"
+   ],
+   "answer": "這個方法很好用，你試試看。"
+  }
+ ],
+ "story": {
+  "title": "小國王的新外套",
+  "text": "小小國王喜歡穿紅色外套，只有一件袖子太長。大臣想了一個方法，請裁縫重新設計。裁縫越改越好看，還在領口縫上小星星。國王發現新衣很合身，開心地分享點心給大家，給了大家一個驚喜。",
+  "usedChars": [
+   "國",
+   "王",
+   "喜",
+   "歡",
+   "穿",
+   "只",
+   "件",
+   "點",
+   "改",
+   "領",
+   "越",
+   "設",
+   "計",
+   "發",
+   "方",
+   "法",
+   "分",
+   "享"
+  ],
+  "usedWords": [
+   "國王",
+   "喜歡",
+   "大臣",
+   "袖子",
+   "驚喜",
+   "設計",
+   "發現",
+   "方法",
+   "分享"
+  ]
+ }
+}
