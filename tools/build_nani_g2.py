@@ -274,6 +274,7 @@ for v in index['versions']:
     if v['id'] == 'n': v['open'] = True
 for grade in index['grades']:
     if grade['grade'] != 2: continue
+    grade['open'] = True
     if not grade.get('terms'):
         grade['terms'] = [{'term': '上', 'lessons': []}, {'term': '下', 'lessons': []}]
     total_lessons = total_chars = 0
