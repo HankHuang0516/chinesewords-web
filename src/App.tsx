@@ -175,14 +175,20 @@ export default function App() {
   // 且那一下不誤觸底下操作（capture 攔下），消失後底下照常可操作。
   useEffect(() => {
     if (!restLine) return;
-    const dismissOutside = (event: PointerEvent) => {
+    const blockOutside = (event: Event) => {
       if ((event.target as Element).closest?.('[data-testid="rest-banner"]')) return;
       event.preventDefault();
       event.stopPropagation();
-      setRestLine(null);
+      // Keep the capture listener until the gesture's click; pointerdown
+      // alone does not cancel the click synthesized on mouse/touch release.
+      if (event.type === 'click') setRestLine(null);
     };
-    document.addEventListener('pointerdown', dismissOutside, true);
-    return () => document.removeEventListener('pointerdown', dismissOutside, true);
+    document.addEventListener('pointerdown', blockOutside, true);
+    document.addEventListener('click', blockOutside, true);
+    return () => {
+      document.removeEventListener('pointerdown', blockOutside, true);
+      document.removeEventListener('click', blockOutside, true);
+    };
   }, [restLine]);
   const restPendingRef = useRef(false);
   useEffect(() => {

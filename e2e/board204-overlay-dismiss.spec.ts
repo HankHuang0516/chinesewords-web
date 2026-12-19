@@ -25,18 +25,49 @@ test('家長清除確認框點框外取消，不誤觸底下', async ({ page }) 
   await expect(page.getByTestId('btn-clear-confirm')).toBeVisible();
 });
 
-test('休息提醒點非按鈕區消失；點外消失且不誤觸底下', async ({ page }) => {
+async function showRestReminder(page: import('@playwright/test').Page) {
   await page.clock.install();
   await page.goto('./#/');
-  // 模擬實際遊玩 12 分鐘：每分鐘互動一次（閒置門檻 60 秒）。
-  for (let i = 0; i < 13; i++) {
-    await page.evaluate(() => document.querySelector('main')?.dispatchEvent(
-      new PointerEvent('pointerdown', { bubbles: true })));
-    await page.clock.fastForward(60_000);
-  }
+  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
   const banner = page.getByTestId('rest-banner');
+  // 模擬前景遊玩；55 秒互動一次，不跨過 60 秒閒置門檻。
+  for (let i = 0; i < 13; i++) {
+    await page.evaluate(() => document.querySelector('main')!.dispatchEvent(
+      new PointerEvent('pointerdown', { bubbles: true })));
+    await page.clock.runFor(55_000);
+  }
+  await expect(banner).toHaveCount(0);
+  await page.evaluate(() => document.querySelector('main')!.dispatchEvent(
+    new PointerEvent('pointerdown', { bubbles: true })));
+  await page.clock.runFor(10_000);
   await expect(banner).toBeVisible();
-  // 點非按鈕區（文字）消失。
+  return banner;
+}
+
+test('休息提醒點文字消失，保留原畫面', async ({ page }) => {
+  const banner = await showRestReminder(page);
   await banner.locator('p').first().click();
   await expect(banner).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/$/);
 });
+
+test('休息提醒的按鈕可用鍵盤關閉', async ({ page }) => {
+  const banner = await showRestReminder(page);
+  await banner.getByTestId('rest-dismiss').press('Enter');
+  await expect(banner).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/$/);
+});
+
+for (const mode of ['mouse', 'touch'] as const) {
+  test(`休息提醒：${mode} 第一下只關閉，第二下才進課程`, async ({ page }, info) => {
+    test.skip(mode === 'touch' && !info.project.use.hasTouch, '需觸控設定');
+    const banner = await showRestReminder(page);
+    const lesson = page.getByTestId('lesson-card').first();
+    const press = () => mode === 'touch' ? lesson.tap() : lesson.click();
+    await press();
+    await expect(banner).toHaveCount(0);
+    await expect(page).toHaveURL(/#\/$/, { timeout: 1000 });
+    await press();
+    await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
+  });
+}
