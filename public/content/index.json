@@ -3096,8 +3096,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 21,
-   "charCount": 372,
+   "lessonCount": 42,
+   "charCount": 757,
    "terms": [
     {
      "term": "上",
@@ -3245,6 +3245,150 @@
        "icon": "✍️",
        "file": "content/nani-g6-a-l12.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g6-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "遇見自己",
+       "chars": "漣漪皺晃弄摯蛹翼註噴儲勉邁詢惘赴恆",
+       "ready": true,
+       "theme": "遇見自己",
+       "icon": "🌊",
+       "file": "content/hanlin-g6-a-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "為什麼大家不理我？",
+       "chars": "眶固執辯胞胎郵暈稚溜慘憤慨狠憂涕寬慰寞",
+       "ready": true,
+       "theme": "為什麼大家不理我？",
+       "icon": "🤔",
+       "file": "content/hanlin-g6-a-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "孔子說的話",
+       "chars": "杏婆娑鏗鏘撫壇徒鍊曰矣舊焉亦辨警惕慧",
+       "ready": true,
+       "theme": "孔子說的話",
+       "icon": "📜",
+       "file": "content/hanlin-g6-a-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "向大自然學習",
+       "chars": "鰭奧仿迫蚊叮膚組鋸擴液蓮奈構藉鵰霸翹垂",
+       "ready": true,
+       "theme": "向大自然學習",
+       "icon": "🌿",
+       "file": "content/hanlin-g6-a-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "樹的聯想",
+       "chars": "濘躁霎呈淘蔭賀遮踏穩稀襟初仁酥栽駐庇",
+       "ready": true,
+       "theme": "樹的聯想",
+       "icon": "🌳",
+       "file": "content/hanlin-g6-a-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "善用自嘲，展現幽默",
+       "chars": "嘲揶揄僵侃競醜哄判倘諷丐屑貶捏吻坦窘魅",
+       "ready": true,
+       "theme": "善用自嘲，展現幽默",
+       "icon": "😄",
+       "file": "content/hanlin-g6-a-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "跟著公共藝術去旅行",
+       "chars": "姨雕拓蒐蕨梅鹿佇冽澤錦眨鏽鋼涵銅籍迭",
+       "ready": true,
+       "theme": "跟著公共藝術去旅行",
+       "icon": "🎨",
+       "file": "content/hanlin-g6-a-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "街頭藝術家",
+       "chars": "墩撇咧攏副羈伙鈔幣喇脹筋吉儼按廂弦矩羨",
+       "ready": true,
+       "theme": "街頭藝術家",
+       "icon": "🖌️",
+       "file": "content/hanlin-g6-a-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "戲臺上的她與他",
+       "chars": "份鬟涯辛劈腿獅丑甘井騰素絢典吊蘭尤",
+       "ready": true,
+       "theme": "戲臺上的她與他",
+       "icon": "🎭",
+       "file": "content/hanlin-g6-a-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "過故人莊",
+       "chars": "莊村暢黍郭斜軒桑菊穀曆綿殷勤樸訂恬",
+       "ready": true,
+       "theme": "過故人莊",
+       "icon": "🏡",
+       "file": "content/hanlin-g6-a-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "來一碗溫暖的羹湯",
+       "chars": "羹芡稠鍋喉巷袪販醬攪拌狹蹲縱餃裹菇塞嬌",
+       "ready": true,
+       "theme": "來一碗溫暖的羹湯",
+       "icon": "🍲",
+       "file": "content/hanlin-g6-a-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "存根",
+       "chars": "擬銜豪碩割嫁竊賊攤憑鑿傢駁誣監蒂粗毫虧",
+       "ready": true,
+       "theme": "存根",
+       "icon": "🧾",
+       "file": "content/hanlin-g6-a-l12.json",
+       "publisher": "hanlin"
       }
      ]
     },
@@ -3358,6 +3502,114 @@
        "icon": "🛤️",
        "file": "content/nani-g6-b-l09.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g6-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "遊走在世界的市場裡",
+       "chars": "遛逛繫陌俐醬咖啡倚貨築恨贈剌豔辣襯托彰購",
+       "ready": true,
+       "theme": "遊走在世界的市場裡",
+       "icon": "🛒",
+       "file": "content/hanlin-g6-b-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "到不來梅當個樂師吧",
+       "chars": "疆港摒諺罐驢馱衰盜頤怖嘶啞嗓嚥爪梁喻惦初",
+       "ready": true,
+       "theme": "到不來梅當個樂師吧",
+       "icon": "🎻",
+       "file": "content/hanlin-g6-b-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "大小剛好的鞋子",
+       "chars": "踝絨號濺屈嫌埃縱攝氏逢倨嗤欠陋寡嗯",
+       "ready": true,
+       "theme": "大小剛好的鞋子",
+       "icon": "👟",
+       "file": "content/hanlin-g6-b-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "王戎辨苦李",
+       "chars": "戎李劉彙晉軼撰遣辭栩唯濬致纍澀賅敘述",
+       "ready": true,
+       "theme": "王戎辨苦李",
+       "icon": "🍐",
+       "file": "content/hanlin-g6-b-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "童年‧夏日‧棉花糖",
+       "chars": "巷凰葵巔盎梭緯勺晶瑩攪拌剪裁鋁防鈴逝恆恬",
+       "ready": true,
+       "theme": "童年‧夏日‧棉花糖",
+       "icon": "🍉",
+       "file": "content/hanlin-g6-b-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "兒童的保護傘",
+       "chars": "輔仆傾窘貧兼職畢飢刊斤貸捍含歧抑濟績凌妨",
+       "ready": true,
+       "theme": "兒童的保護傘",
+       "icon": "☂️",
+       "file": "content/hanlin-g6-b-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "你為何而學",
+       "chars": "驅衷迭滯崗謂秉俱誕旺鑰匙挫蔽域侷掘釐燃",
+       "ready": true,
+       "theme": "你為何而學",
+       "icon": "💡",
+       "file": "content/hanlin-g6-b-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "我的武俠大夢",
+       "chars": "駕拈豬蜘蛛詫啼抉苛塌稿湛鍛旨柢茁懵驟",
+       "ready": true,
+       "theme": "我的武俠大夢",
+       "icon": "⚔️",
+       "file": "content/hanlin-g6-b-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g6-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "雛鳥試飛",
+       "chars": "雛膛芒啾拙懼凶漲鷗嘹滔襲陷阱",
+       "ready": true,
+       "theme": "雛鳥試飛",
+       "icon": "🐦",
+       "file": "content/hanlin-g6-b-l09.json",
+       "publisher": "hanlin"
       }
      ]
     }

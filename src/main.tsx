@@ -8,9 +8,13 @@ import './kids-accessibility.css';
 import './screens/clay-round-one.css';
 import './screens/clay-nowrap.css';
 import { applyQaDocumentMarks } from './support/qa-mode';
+import { initEvents } from './support/events';
 
 // QA 版（?qa=1）：注入 noindex,nofollow、title 加「（QA）」；正式模式不做事。
 applyQaDocumentMarks();
+
+// 匿名使用事件（看板 #383）：?qa=1 時一個都不送。
+initEvents();
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
