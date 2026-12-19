@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SUPPORT_COPY, SUPPORT_URL } from '../support/lesson-access';
+import { payClick, paywallView } from '../support/events';
 import { Art } from '../art/Art';
 import { say, stopSaying } from '../speech/say';
 import { ClayPanel } from './ClayPanel';
@@ -13,6 +14,15 @@ export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onCo
   const foregroundFallback = useRef<ReturnType<typeof setTimeout> | null>(null);
   const confirmButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  // 看板 #383：面板每掛載一次送一次 paywall_view（ref guard，
+  // StrictMode 開發模式 double-effect 也不重送）。
+  const viewSent = useRef(false);
+  useEffect(() => {
+    if (!viewSent.current) {
+      viewSent.current = true;
+      paywallView();
+    }
+  }, []);
   const start = useRef<{ id: number | 'keyboard'; at: number } | null>(null);
   useEffect(() => {
     const el = dialog.current;
@@ -47,6 +57,8 @@ export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onCo
       return;
     }
     requested.current = true;
+    // 看板 #383：長按成功、前往 Facebook 訂閱頁。
+    payClick();
     window.open(SUPPORT_URL, '_blank', 'noopener,noreferrer');
     // Some browsers leave a newly opened tab in the background. Don't wait
     // forever for a focus event in that case.
