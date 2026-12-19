@@ -1,0 +1,958 @@
+{
+ "id": "hanlin-g2-b-l03",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 3,
+ "title": "紫斑蝶向北飛",
+ "theme": "紫斑蝶向北飛",
+ "groups": [
+  [
+   "紫",
+   "北",
+   "悄",
+   "擔",
+   "翅",
+   "膀"
+  ],
+  [
+   "讓",
+   "溜",
+   "滑",
+   "梯",
+   "碰",
+   "遇"
+  ],
+  [
+   "鳥",
+   "終",
+   "於",
+   "木",
+   "些",
+   "伴"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "紫",
+   "kind": "write",
+   "zhuyin": "ㄗˇ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "院子裡開滿紫色的花。"
+   ],
+   "dictation": [
+    {
+     "line": "紫色的花開滿山坡。",
+     "zhuyin": "ㄗˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "北",
+   "kind": "write",
+   "zhuyin": "ㄅㄟˇ",
+   "otherReadings": [],
+   "radical": "匕",
+   "strokeCount": 5,
+   "textbookWords": [],
+   "sentences": [
+    "我們往北方走就能到車站。"
+   ],
+   "dictation": [
+    {
+     "line": "我們向北方出發吧。",
+     "zhuyin": "ㄅㄟˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "悄",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄠˇ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 10,
+   "textbookWords": [
+    "悄悄"
+   ],
+   "sentences": [
+    "小妹妹悄悄躲在門後面。"
+   ],
+   "dictation": [
+    {
+     "line": "他悄悄地走進房間。",
+     "zhuyin": "ㄑㄧㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "擔",
+   "kind": "write",
+   "zhuyin": "ㄉㄢ",
+   "otherReadings": [
+    [
+     "ㄉㄢˋ",
+     []
+    ]
+   ],
+   "radical": "手",
+   "strokeCount": 16,
+   "textbookWords": [
+    "擔心"
+   ],
+   "sentences": [
+    "媽媽擔心我會淋到雨。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽擔心我會跌倒。",
+     "zhuyin": "ㄉㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "翅",
+   "kind": "write",
+   "zhuyin": "ㄔˋ",
+   "otherReadings": [],
+   "radical": "羽",
+   "strokeCount": 10,
+   "textbookWords": [
+    "翅膀"
+   ],
+   "sentences": [
+    "蝴蝶的翅膀有美麗花紋。"
+   ],
+   "dictation": [
+    {
+     "line": "小鳥張開翅膀飛翔。",
+     "zhuyin": "ㄔˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "膀",
+   "kind": "write",
+   "zhuyin": "ㄅㄤˇ",
+   "otherReadings": [
+    [
+     "ㄆㄤˊ",
+     []
+    ]
+   ],
+   "radical": "肉",
+   "strokeCount": 14,
+   "textbookWords": [
+    "翅膀"
+   ],
+   "sentences": [
+    "鳥兒拍動翅膀飛上天空。"
+   ],
+   "dictation": [
+    {
+     "line": "蝴蝶的翅膀很美麗。",
+     "zhuyin": "ㄅㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "讓",
+   "kind": "write",
+   "zhuyin": "ㄖㄤˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 24,
+   "textbookWords": [],
+   "sentences": [
+    "請讓座給需要的人坐。"
+   ],
+   "dictation": [
+    {
+     "line": "請讓座給老奶奶吧。",
+     "zhuyin": "ㄖㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "溜",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄡ",
+   "otherReadings": [
+    [
+     "ㄌㄧㄡˋ",
+     []
+    ]
+   ],
+   "radical": "水",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "弟弟溜下溜滑梯開心大笑。"
+   ],
+   "dictation": [
+    {
+     "line": "小貓溜進了廚房裡。",
+     "zhuyin": "ㄌㄧㄡ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "滑",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄚˊ",
+   "otherReadings": [
+    [
+     "ㄍㄨˇ",
+     []
+    ]
+   ],
+   "radical": "水",
+   "strokeCount": 13,
+   "textbookWords": [
+    "滑梯"
+   ],
+   "sentences": [
+    "地板很滑走路要小心。"
+   ],
+   "dictation": [
+    {
+     "line": "地板很滑要小心走。",
+     "zhuyin": "ㄏㄨㄚˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "梯",
+   "kind": "write",
+   "zhuyin": "ㄊㄧ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 11,
+   "textbookWords": [
+    "滑梯"
+   ],
+   "sentences": [
+    "我們爬樓梯到二樓教室。"
+   ],
+   "dictation": [
+    {
+     "line": "我們爬樓梯上二樓。",
+     "zhuyin": "ㄊㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "碰",
+   "kind": "write",
+   "zhuyin": "ㄆㄥˋ",
+   "otherReadings": [],
+   "radical": "石",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "我的手碰到冰冰的水。"
+   ],
+   "dictation": [
+    {
+     "line": "弟弟不小心碰倒水杯。",
+     "zhuyin": "ㄆㄥˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "遇",
+   "kind": "write",
+   "zhuyin": "ㄩˋ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "我在路上遇見老朋友。"
+   ],
+   "dictation": [
+    {
+     "line": "我在路上遇見老師。",
+     "zhuyin": "ㄩˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "鳥",
+   "kind": "write",
+   "zhuyin": "ㄋㄧㄠˇ",
+   "otherReadings": [],
+   "radical": "鳥",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "樹上的鳥唱著好聽的歌。"
+   ],
+   "dictation": [
+    {
+     "line": "小鳥在樹上唱著歌。",
+     "zhuyin": "ㄋㄧㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "終",
+   "kind": "write",
+   "zhuyin": "ㄓㄨㄥ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 11,
+   "textbookWords": [
+    "終於"
+   ],
+   "sentences": [
+    "比賽終於結束了大家歡呼。"
+   ],
+   "dictation": [
+    {
+     "line": "我們終於到達山頂。",
+     "zhuyin": "ㄓㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "於",
+   "kind": "write",
+   "zhuyin": "ㄩˊ",
+   "otherReadings": [],
+   "radical": "方",
+   "strokeCount": 8,
+   "textbookWords": [
+    "終於"
+   ],
+   "sentences": [
+    "這本書屬於圖書館的。"
+   ],
+   "dictation": [
+    {
+     "line": "他對於畫畫有興趣。",
+     "zhuyin": "ㄩˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "木",
+   "kind": "write",
+   "zhuyin": "ㄇㄨˋ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 4,
+   "textbookWords": [
+    "樹木"
+   ],
+   "sentences": [
+    "木頭做的椅子很堅固。"
+   ],
+   "dictation": [
+    {
+     "line": "樹木可以淨化空氣。",
+     "zhuyin": "ㄇㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "些",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄝ",
+   "otherReadings": [],
+   "radical": "二",
+   "strokeCount": 8,
+   "textbookWords": [
+    "這些"
+   ],
+   "sentences": [
+    "桌上有一些新鮮的水果。"
+   ],
+   "dictation": [
+    {
+     "line": "這些書全都是我的。",
+     "zhuyin": "ㄒㄧㄝ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "伴",
+   "kind": "write",
+   "zhuyin": "ㄅㄢˋ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 7,
+   "textbookWords": [
+    "同伴"
+   ],
+   "sentences": [
+    "陪伴奶奶散步我很開心。"
+   ],
+   "dictation": [
+    {
+     "line": "我和同伴一起上學。",
+     "zhuyin": "ㄅㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "斑",
+   "kind": "recognize",
+   "zhuyin": "ㄅㄢ",
+   "otherReadings": [],
+   "radical": "文",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "蝶",
+   "kind": "recognize",
+   "zhuyin": "ㄉㄧㄝˊ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "盪",
+   "kind": "recognize",
+   "zhuyin": "ㄉㄤˋ",
+   "otherReadings": [],
+   "radical": "皿",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "悄悄",
+   "sentence": "貓咪悄悄走近小鳥身邊。",
+   "dictation": [
+    {
+     "line": "雪花悄悄地落下。",
+     "zhuyin": "ㄑㄧㄠˇㄑㄧㄠˇ"
+    }
+   ]
+  },
+  {
+   "w": "擔心",
+   "sentence": "爸爸擔心天氣會變冷。",
+   "dictation": [
+    {
+     "line": "媽媽不要擔心我了。",
+     "zhuyin": "ㄉㄢㄒㄧㄣ"
+    }
+   ]
+  },
+  {
+   "w": "翅膀",
+   "sentence": "蜻蜓的翅膀薄薄亮亮的。",
+   "dictation": [
+    {
+     "line": "蝴蝶的翅膀有花紋。",
+     "zhuyin": "ㄔˋㄅㄤˇ"
+    }
+   ]
+  },
+  {
+   "w": "滑梯",
+   "sentence": "公園的滑梯旁排了許多人。",
+   "dictation": [
+    {
+     "line": "妹妹最愛玩溜滑梯。",
+     "zhuyin": "ㄏㄨㄚˊㄊㄧ"
+    }
+   ]
+  },
+  {
+   "w": "終於",
+   "sentence": "我終於學會騎腳踏車了。",
+   "dictation": [
+    {
+     "line": "雨終於停下來了。",
+     "zhuyin": "ㄓㄨㄥㄩˊ"
+    }
+   ]
+  },
+  {
+   "w": "樹木",
+   "sentence": "樹木為我們遮住大太陽。",
+   "dictation": [
+    {
+     "line": "公園裡樹木很多。",
+     "zhuyin": "ㄕㄨˋㄇㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "這些",
+   "sentence": "這些書都是我喜歡的。",
+   "dictation": [
+    {
+     "line": "這些蘋果又大又甜。",
+     "zhuyin": "ㄓㄜˋㄒㄧㄝ"
+    }
+   ]
+  },
+  {
+   "w": "同伴",
+   "sentence": "和同伴一起玩最快樂。",
+   "dictation": [
+    {
+     "line": "同伴互相幫助學習。",
+     "zhuyin": "ㄊㄨㄥˊㄅㄢˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D03C01",
+   "lesson": "下L03",
+   "type": "認字",
+   "target": "紫",
+   "stem": "選字：院子裡開滿＿色的花。（讀ㄗˇ）",
+   "options": [
+    "翅",
+    "紫",
+    "擔",
+    "悄"
+   ],
+   "answer": "紫"
+  },
+  {
+   "id": "D03C02",
+   "lesson": "下L03",
+   "type": "注音",
+   "target": "北",
+   "stem": "「北」在「我們往北方走就能到車站。」裡怎麼念？",
+   "options": [
+    "ㄔˋ",
+    "ㄅㄟˇ",
+    "ㄑㄧㄠˇ",
+    "ㄉㄢ"
+   ],
+   "answer": "ㄅㄟˇ"
+  },
+  {
+   "id": "D03C03",
+   "lesson": "下L03",
+   "type": "聽寫",
+   "target": "悄",
+   "stem": "聽寫：悄，悄悄的悄。",
+   "options": [],
+   "answer": "悄"
+  },
+  {
+   "id": "D03C04",
+   "lesson": "下L03",
+   "type": "認字",
+   "target": "擔",
+   "stem": "選字：媽媽＿心我會淋到雨。（讀ㄉㄢ）",
+   "options": [
+    "讓",
+    "溜",
+    "膀",
+    "擔"
+   ],
+   "answer": "擔"
+  },
+  {
+   "id": "D03C05",
+   "lesson": "下L03",
+   "type": "注音",
+   "target": "翅",
+   "stem": "「翅」在「翅膀」裡怎麼念？",
+   "options": [
+    "ㄌㄧㄡ",
+    "ㄅㄤˇ",
+    "ㄖㄤˋ",
+    "ㄔˋ"
+   ],
+   "answer": "ㄔˋ"
+  },
+  {
+   "id": "D03C06",
+   "lesson": "下L03",
+   "type": "聽寫",
+   "target": "膀",
+   "stem": "聽寫：膀，翅膀的膀。",
+   "options": [],
+   "answer": "膀"
+  },
+  {
+   "id": "D03C07",
+   "lesson": "下L03",
+   "type": "認字",
+   "target": "讓",
+   "stem": "選字：請＿座給需要的人坐。（讀ㄖㄤˋ）",
+   "options": [
+    "梯",
+    "滑",
+    "讓",
+    "碰"
+   ],
+   "answer": "讓"
+  },
+  {
+   "id": "D03C08",
+   "lesson": "下L03",
+   "type": "注音",
+   "target": "溜",
+   "stem": "「溜」在「弟弟溜下溜滑梯開心大笑。」裡怎麼念？",
+   "options": [
+    "ㄌㄧㄡˋ",
+    "ㄌㄧㄡ",
+    "ㄊㄧ",
+    "ㄏㄨㄚˊ"
+   ],
+   "answer": "ㄌㄧㄡ"
+  },
+  {
+   "id": "D03C09",
+   "lesson": "下L03",
+   "type": "聽寫",
+   "target": "滑",
+   "stem": "聽寫：滑，滑梯的滑。",
+   "options": [],
+   "answer": "滑"
+  },
+  {
+   "id": "D03C10",
+   "lesson": "下L03",
+   "type": "認字",
+   "target": "梯",
+   "stem": "選字：我們爬樓＿到二樓教室。（讀ㄊㄧ）",
+   "options": [
+    "梯",
+    "終",
+    "鳥",
+    "遇"
+   ],
+   "answer": "梯"
+  },
+  {
+   "id": "D03C11",
+   "lesson": "下L03",
+   "type": "注音",
+   "target": "碰",
+   "stem": "「碰」在「我的手碰到冰冰的水。」裡怎麼念？",
+   "options": [
+    "ㄓㄨㄥ",
+    "ㄩˋ",
+    "ㄆㄥˋ",
+    "ㄋㄧㄠˇ"
+   ],
+   "answer": "ㄆㄥˋ"
+  },
+  {
+   "id": "D03C12",
+   "lesson": "下L03",
+   "type": "聽寫",
+   "target": "遇",
+   "stem": "聽寫：遇，我在路上遇見老朋友。",
+   "options": [],
+   "answer": "遇"
+  },
+  {
+   "id": "D03C13",
+   "lesson": "下L03",
+   "type": "認字",
+   "target": "鳥",
+   "stem": "選字：樹上的＿唱著好聽的歌。（讀ㄋㄧㄠˇ）",
+   "options": [
+    "木",
+    "些",
+    "於",
+    "鳥"
+   ],
+   "answer": "鳥"
+  },
+  {
+   "id": "D03C14",
+   "lesson": "下L03",
+   "type": "注音",
+   "target": "終",
+   "stem": "「終」在「終於」裡怎麼念？",
+   "options": [
+    "ㄒㄧㄝ",
+    "ㄓㄨㄥ",
+    "ㄇㄨˋ",
+    "ㄩˊ"
+   ],
+   "answer": "ㄓㄨㄥ"
+  },
+  {
+   "id": "D03C15",
+   "lesson": "下L03",
+   "type": "聽寫",
+   "target": "於",
+   "stem": "聽寫：於，終於的於。",
+   "options": [],
+   "answer": "於"
+  },
+  {
+   "id": "D03C16",
+   "lesson": "下L03",
+   "type": "認字",
+   "target": "木",
+   "stem": "選字：＿頭做的椅子很堅固。（讀ㄇㄨˋ）",
+   "options": [
+    "蝶",
+    "木",
+    "斑",
+    "伴"
+   ],
+   "answer": "木"
+  },
+  {
+   "id": "D03C17",
+   "lesson": "下L03",
+   "type": "注音",
+   "target": "些",
+   "stem": "「些」在「這些」裡怎麼念？",
+   "options": [
+    "ㄉㄧㄝˊ",
+    "ㄒㄧㄝ",
+    "ㄅㄢ",
+    "ㄅㄢˋ"
+   ],
+   "answer": "ㄒㄧㄝ"
+  },
+  {
+   "id": "D03C18",
+   "lesson": "下L03",
+   "type": "聽寫",
+   "target": "伴",
+   "stem": "聽寫：伴，同伴的伴。",
+   "options": [],
+   "answer": "伴"
+  },
+  {
+   "id": "D03W01",
+   "lesson": "下L03",
+   "type": "選詞",
+   "target": "悄悄",
+   "stem": "選詞：貓咪＿走近小鳥身邊。",
+   "options": [
+    "滑梯",
+    "翅膀",
+    "終於",
+    "悄悄"
+   ],
+   "answer": "悄悄"
+  },
+  {
+   "id": "D03W02",
+   "lesson": "下L03",
+   "type": "拼詞",
+   "target": "擔心",
+   "stem": "拼詞：心、擔。爸爸＿天氣會變冷。",
+   "options": [
+    "終於",
+    "滑梯",
+    "樹木",
+    "擔心"
+   ],
+   "answer": "擔心"
+  },
+  {
+   "id": "D03W03",
+   "lesson": "下L03",
+   "type": "選詞",
+   "target": "翅膀",
+   "stem": "選詞：蜻蜓的＿薄薄亮亮的。",
+   "options": [
+    "翅膀",
+    "這些",
+    "終於",
+    "樹木"
+   ],
+   "answer": "翅膀"
+  },
+  {
+   "id": "D03W04",
+   "lesson": "下L03",
+   "type": "拼詞",
+   "target": "滑梯",
+   "stem": "拼詞：梯、滑。公園的＿旁排了許多人。",
+   "options": [
+    "這些",
+    "滑梯",
+    "樹木",
+    "同伴"
+   ],
+   "answer": "滑梯"
+  },
+  {
+   "id": "D03W05",
+   "lesson": "下L03",
+   "type": "選詞",
+   "target": "終於",
+   "stem": "選詞：我＿學會騎腳踏車了。",
+   "options": [
+    "終於",
+    "同伴",
+    "悄悄",
+    "這些"
+   ],
+   "answer": "終於"
+  },
+  {
+   "id": "D03W06",
+   "lesson": "下L03",
+   "type": "拼詞",
+   "target": "樹木",
+   "stem": "拼詞：木、樹。＿為我們遮住大太陽。",
+   "options": [
+    "悄悄",
+    "擔心",
+    "同伴",
+    "樹木"
+   ],
+   "answer": "樹木"
+  },
+  {
+   "id": "D03W07",
+   "lesson": "下L03",
+   "type": "選詞",
+   "target": "這些",
+   "stem": "選詞：＿書都是我喜歡的。",
+   "options": [
+    "擔心",
+    "悄悄",
+    "這些",
+    "翅膀"
+   ],
+   "answer": "這些"
+  },
+  {
+   "id": "D03W08",
+   "lesson": "下L03",
+   "type": "拼詞",
+   "target": "同伴",
+   "stem": "拼詞：伴、同。和＿一起玩最快樂。",
+   "options": [
+    "擔心",
+    "同伴",
+    "滑梯",
+    "翅膀"
+   ],
+   "answer": "同伴"
+  },
+  {
+   "id": "D03S01",
+   "lesson": "下L03",
+   "type": "拼句",
+   "target": "擔心",
+   "stem": "拼句：爸爸＿天氣會變冷。選出正確的語詞。",
+   "options": [
+    "終於",
+    "這些",
+    "樹木",
+    "擔心"
+   ],
+   "answer": "擔心"
+  },
+  {
+   "id": "D03S02",
+   "lesson": "下L03",
+   "type": "拼句",
+   "target": "滑梯",
+   "stem": "拼句：把「滑梯旁排／了許多人／公園的」排成正確的句子。",
+   "options": [
+    "公園的了許多人滑梯旁排。",
+    "公園的滑梯旁排了許多人。",
+    "了許多人公園的滑梯旁排。",
+    "滑梯旁排了許多人公園的。"
+   ],
+   "answer": "公園的滑梯旁排了許多人。"
+  }
+ ],
+ "story": {
+  "title": "紫斑蝶向北飛",
+  "text": "紫斑蝶悄悄張開翅膀，要向北飛去找同伴。媽媽擔心地說：「路上小心。」它溜過滑梯，碰到樹木的葉子，又遇見一隻小鳥。這些朋友陪它飛過小河，讓它不再害怕。飛了好久，它終於看見北邊的花園，同伴們都在那裡等它。紫斑蝶開心地轉圈，謝謝大家陪它完成旅行。",
+  "usedChars": [
+   "紫",
+   "北",
+   "悄",
+   "擔",
+   "翅",
+   "膀",
+   "讓",
+   "溜",
+   "滑",
+   "梯",
+   "碰",
+   "遇",
+   "鳥",
+   "終",
+   "於",
+   "木",
+   "些",
+   "伴"
+  ],
+  "usedWords": [
+   "悄悄",
+   "擔心",
+   "翅膀",
+   "滑梯",
+   "終於",
+   "樹木",
+   "這些",
+   "同伴"
+  ]
+ }
+}

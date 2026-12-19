@@ -39,7 +39,7 @@ export function Ruby({
       style={{ fontSize: size, color }}
       aria-label={z ? `${item.c} ${z}` : item.c}
     >
-      <span className="ruby-char">{item.c}</span>
+      <span className="ruby-char" data-ui="char">{item.c}</span>
       {parts && (
         <span className="ruby-zhuyin" style={{ fontSize: Math.max(11, size * 0.26) }} aria-hidden>
           {parts.light && <span className="ruby-light">˙</span>}
@@ -60,22 +60,30 @@ export function RubyLine({
   size = 56,
   highlight,
   showZhuyin = true,
+  keepPunctuation = false,
 }: {
   ruby: RubyChar[];
   size?: number;
   highlight?: string;
   showZhuyin?: boolean;
+  keepPunctuation?: boolean;
 }) {
+  const groups: RubyChar[][] = [];
+  const trailing = /^[，。！？、；：）」』》…]+$/;
+  const opening = /^[（「『《]+$/;
+  for (const item of ruby) {
+    const last = groups[groups.length - 1];
+    if (keepPunctuation && last && (trailing.test(item.c) || last.every(it => opening.test(it.c)))) last.push(item);
+    else groups.push([item]);
+  }
+  const draw = (item: RubyChar, key: number) => (
+    <Ruby key={key} item={item} size={size} color={highlight && item.c === highlight ? '#b62331' : undefined}
+      showZhuyin={showZhuyin} />
+  );
   return (
     <span className="ruby-line">
-      {ruby.map((r, i) => (
-        <Ruby
-          key={i}
-          item={r}
-          size={size}
-          color={highlight && r.c === highlight ? '#e63946' : undefined}
-          showZhuyin={showZhuyin}
-        />
+      {groups.map((group, i) => group.length === 1 ? draw(group[0], i) : (
+        <span key={i} className="ruby-group">{group.map(draw)}</span>
       ))}
     </span>
   );

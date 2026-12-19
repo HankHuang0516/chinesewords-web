@@ -1,0 +1,80 @@
+/* 國小 UI 尺寸表（docs/UI-SPEC.md 第 1 節）。頁面與元件 CSS 只能寫 var(--…)，硬寫值只准在這裡。 */
+:root {
+  /* 字級：手機（寬 < 768） */
+  --fs-xs: 16px;
+  --fs-sm: 18px;
+  --fs-md: 20px;
+  --fs-lg: 24px;
+  --fs-xl: 28px;
+  /* 要學的字大字表（四選一） */
+  --fs-char-48: 48px;
+  --fs-char-64: 64px;
+  --fs-char-72: 72px;
+  --fs-char-96: 96px;
+
+  /* 間距：只能 4/8/12/16/24/32 */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* 圓角：只能 12/20/999/50% */
+  --radius-tag: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* 陰影：只能兩級 */
+  --shadow-1: 0 4px 0 rgba(44, 23, 12, 0.18);
+  --shadow-2: 0 8px 0 rgba(44, 23, 12, 0.22);
+
+  /* 顏色：最多 14 名（沿用現站 ink/star/card 與黏土色） */
+  --ink: #22223b;
+  --ink-soft: #5a5470;
+  --primary: #ff8b18;
+  --primary-ink: #2c170c;
+  --secondary: #5843a3;
+  --ok: #1f6d3d;
+  --warn: #fab005;
+  --bad: #c92a2a;
+  --locked: #868e96;
+  --star: #ffd43b;
+  --card: #ffffff;
+  --panel: #fff5da;
+  --bg: #e7f7ff;
+  --line: #d8ac62;
+
+  /* 字體：只能兩種 */
+  --font-ui: "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --kai: "TW-Kai", "BiauKai", "Kaiti TC", "STKaiti", serif;
+
+  /* 元件尺寸（第 2 節；手機） */
+  --size-icon-btn: 56px;
+  --size-icon: 28px;
+  --size-btn-h: 56px;
+  /* 看板 #196 退回修：primary-btn/chip 跨畫面同寬（audit C 寬高差 ≤2px） */
+  --size-btn-w: 280px;
+  --size-chip-w: 168px;
+  /* 規格第 2 節 chip 手機 44 與第 6 節 F 可點 ≥48 衝突，依 F 取 48 */
+  --size-chip-h: 56px;
+  --size-btn-max: 360px;
+  --size-content-max: 720px;
+  --border-w: 2px;
+}
+
+/* 平板／電腦（寬 ≥ 768） */
+@media (min-width: 768px) {
+  :root {
+    --fs-xs: 18px;
+    --fs-sm: 20px;
+    --fs-md: 24px;
+    --fs-lg: 28px;
+    --fs-xl: 34px;
+    --size-icon-btn: 64px;
+    --size-icon: 32px;
+    --size-btn-h: 64px;
+    --size-chip-h: 56px;
+  }
+}

@@ -1,0 +1,1115 @@
+{
+ "version": 1,
+ "note": "看板 #209 冊登錄表。未查證的冊不填課數、字數與課次；來源查證規範見 docs/expansion/SOURCE-POLICY.md。",
+ "books": [
+  {
+   "bookId": "kangxuan-g1-a",
+   "publisher": "kangxuan",
+   "grade": 1,
+   "semester": "a",
+   "status": "live-legacy",
+   "legacyId": "k1",
+   "lessonCount": 7,
+   "charCount": 84,
+   "expectedLessonIds": [
+    "k1-00",
+    "k1-01",
+    "k1-02",
+    "k1-03",
+    "k1-04",
+    "k1-05",
+    "k1-06"
+   ],
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": "NOTICE.md：生字表整理自 leyleyaiink/kids-chinese（commit d77fe5c39，2026-12-09），該 repo 無授權條款",
+    "capturedAt": null,
+    "gaps": [
+     "學年度未記錄",
+     "版次未記錄",
+     "官方來源 URL 未記錄",
+     "kids-chinese 無授權條款，公開或上架前須取得同意或改從教育部原始資料重產"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g1-b",
+   "publisher": "kangxuan",
+   "grade": 1,
+   "semester": "b",
+   "status": "live-legacy",
+   "legacyId": "k1b",
+   "lessonCount": 12,
+   "charCount": 188,
+   "expectedLessonIds": [
+    "k1b-01",
+    "k1b-02",
+    "k1b-03",
+    "k1b-04",
+    "k1b-05",
+    "k1b-06",
+    "k1b-07",
+    "k1b-08",
+    "k1b-09",
+    "k1b-10",
+    "k1b-11",
+    "k1b-12"
+   ],
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": "NOTICE.md：生字表整理自 leyleyaiink/kids-chinese（commit d77fe5c39，2026-12-09），該 repo 無授權條款",
+    "capturedAt": null,
+    "gaps": [
+     "學年度未記錄",
+     "版次未記錄",
+     "官方來源 URL 未記錄",
+     "kids-chinese 無授權條款，公開或上架前須取得同意或改從教育部原始資料重產"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g2-a",
+   "publisher": "kangxuan",
+   "grade": 2,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g2-b",
+   "publisher": "kangxuan",
+   "grade": 2,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g3-a",
+   "publisher": "kangxuan",
+   "grade": 3,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g3-b",
+   "publisher": "kangxuan",
+   "grade": 3,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g4-a",
+   "publisher": "kangxuan",
+   "grade": 4,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g4-b",
+   "publisher": "kangxuan",
+   "grade": 4,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g5-a",
+   "publisher": "kangxuan",
+   "grade": 5,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g5-b",
+   "publisher": "kangxuan",
+   "grade": 5,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g6-a",
+   "publisher": "kangxuan",
+   "grade": 6,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "kangxuan-g6-b",
+   "publisher": "kangxuan",
+   "grade": 6,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g1-a",
+   "publisher": "nani",
+   "grade": 1,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 8,
+   "charCount": 105,
+   "expectedLessonIds": [
+    "nani-g1-a-l00",
+    "nani-g1-a-l01",
+    "nani-g1-a-l02",
+    "nani-g1-a-l03",
+    "nani-g1-a-l04",
+    "nani-g1-a-l05",
+    "nani-g1-a-l06",
+    "nani-g1-a-l07"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（南一國小國語一年級上學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011150100",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g1-source.json）；國家教育研究院審定本清冊輔助確認審定狀態；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：8 課課名/字序/書寫認讀分類逐字一致，無差異",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g1-b",
+   "publisher": "nani",
+   "grade": 1,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 207,
+   "expectedLessonIds": [
+    "nani-g1-b-l01",
+    "nani-g1-b-l02",
+    "nani-g1-b-l03",
+    "nani-g1-b-l04",
+    "nani-g1-b-l05",
+    "nani-g1-b-l06",
+    "nani-g1-b-l07",
+    "nani-g1-b-l08",
+    "nani-g1-b-l09",
+    "nani-g1-b-l10",
+    "nani-g1-b-l11",
+    "nani-g1-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（南一國小國語一年級下學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102011140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g1-source.json）；國家教育研究院審定本清冊輔助確認審定狀態；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：該站一年級僅上學期清單，下學期無對應課次，以教育百科為準",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "115 學年度下學期官方清單查證時尚未上架，取最新可查證之 114 學年度，不混版（Hank #167 裁示）",
+     "kids-chinese 無一下清單可交叉核對（僅字形資料沿用）"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g2-a",
+   "publisher": "nani",
+   "grade": 2,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 231,
+   "expectedLessonIds": [
+    "nani-g2-a-l01",
+    "nani-g2-a-l02",
+    "nani-g2-a-l03",
+    "nani-g2-a-l04",
+    "nani-g2-a-l05",
+    "nani-g2-a-l06",
+    "nani-g2-a-l07",
+    "nani-g2-a-l08",
+    "nani-g2-a-l09",
+    "nani-g2-a-l10",
+    "nani-g2-a-l11",
+    "nani-g2-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（南一國小國語二年級上學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102021150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g2-source.json，看板 #232 查證結案）；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：課名/字序/書寫認讀分類逐字一致，無差異",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g2-b",
+   "publisher": "nani",
+   "grade": 2,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 230,
+   "expectedLessonIds": [
+    "nani-g2-b-l01",
+    "nani-g2-b-l02",
+    "nani-g2-b-l03",
+    "nani-g2-b-l04",
+    "nani-g2-b-l05",
+    "nani-g2-b-l06",
+    "nani-g2-b-l07",
+    "nani-g2-b-l08",
+    "nani-g2-b-l09",
+    "nani-g2-b-l10",
+    "nani-g2-b-l11",
+    "nani-g2-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（南一國小國語二年級下學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102021140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g2-source.json，看板 #232 查證結案）；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：課名/字序/書寫認讀分類逐字一致，無差異",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "115 學年度下學期官方清單查證時尚未上架，取最新可查證之 114 學年度，不混版"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g3-a",
+   "publisher": "nani",
+   "grade": 3,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 180,
+   "expectedLessonIds": [
+    "nani-g3-a-l01",
+    "nani-g3-a-l02",
+    "nani-g3-a-l03",
+    "nani-g3-a-l04",
+    "nani-g3-a-l05",
+    "nani-g3-a-l06",
+    "nani-g3-a-l07",
+    "nani-g3-a-l08",
+    "nani-g3-a-l09",
+    "nani-g3-a-l10",
+    "nani-g3-a-l11",
+    "nani-g3-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（南一國小國語三年級上學期）；三版；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g3-source.json）；國家教育研究院審定本清冊輔助確認審定狀態（國審字第110002號，看板 #234 核對）；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（差異 0，看板 #234）",
+    "capturedAt": "2026-12-19",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g3-b",
+   "publisher": "nani",
+   "grade": 3,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 177,
+   "expectedLessonIds": [
+    "nani-g3-b-l01",
+    "nani-g3-b-l02",
+    "nani-g3-b-l03",
+    "nani-g3-b-l04",
+    "nani-g3-b-l05",
+    "nani-g3-b-l06",
+    "nani-g3-b-l07",
+    "nani-g3-b-l08",
+    "nani-g3-b-l09",
+    "nani-g3-b-l10",
+    "nani-g3-b-l11",
+    "nani-g3-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（南一國小國語三年級下學期）；三版；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102031140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g3-source.json）；國家教育研究院審定本清冊輔助確認審定狀態（國審字第110006號，看板 #234 核對）；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（差異 0，看板 #234）",
+    "capturedAt": "2026-12-19",
+    "gaps": [
+     "刷次未查證",
+     "115 學年度下學期官方清單查證時尚未上架，取最新可查證之 114 學年度，不混版"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g4-a",
+   "publisher": "nani",
+   "grade": 4,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 177,
+   "expectedLessonIds": [
+    "nani-g4-a-l01",
+    "nani-g4-a-l02",
+    "nani-g4-a-l03",
+    "nani-g4-a-l04",
+    "nani-g4-a-l05",
+    "nani-g4-a-l06",
+    "nani-g4-a-l07",
+    "nani-g4-a-l08",
+    "nani-g4-a-l09",
+    "nani-g4-a-l10",
+    "nani-g4-a-l11",
+    "nani-g4-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（南一國小國語四年級上學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102041150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g4-source.json）；國家教育研究院審定本清冊輔助確認審定狀態（執照國審字第111006號、修訂文號1131400492）；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（注音來源，教育百科無注音欄；看板 #236 逐課解析課名/字序/書寫分類/官方語詞）",
+    "capturedAt": "2026-12-19",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g4-b",
+   "publisher": "nani",
+   "grade": 4,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 173,
+   "expectedLessonIds": [
+    "nani-g4-b-l01",
+    "nani-g4-b-l02",
+    "nani-g4-b-l03",
+    "nani-g4-b-l04",
+    "nani-g4-b-l05",
+    "nani-g4-b-l06",
+    "nani-g4-b-l07",
+    "nani-g4-b-l08",
+    "nani-g4-b-l09",
+    "nani-g4-b-l10",
+    "nani-g4-b-l11",
+    "nani-g4-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（南一國小國語四年級下學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102041140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/nani-g4-source.json）；國家教育研究院審定本清冊輔助確認審定狀態（執照國審字第111019號、修訂文號1131401841）；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（注音來源，教育百科無注音欄；看板 #236 逐課解析課名/字序/書寫分類/官方語詞）",
+    "capturedAt": "2026-12-19",
+    "gaps": [
+     "刷次未查證",
+     "115 學年度下學期官方清單查證時尚未上架，取最新可查證之 114 學年度，不混版"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g5-a",
+   "publisher": "nani",
+   "grade": 5,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 216,
+   "expectedLessonIds": [
+    "nani-g5-a-l01",
+    "nani-g5-a-l02",
+    "nani-g5-a-l03",
+    "nani-g5-a-l04",
+    "nani-g5-a-l05",
+    "nani-g5-a-l06",
+    "nani-g5-a-l07",
+    "nani-g5-a-l08",
+    "nani-g5-a-l09",
+    "nani-g5-a-l10",
+    "nani-g5-a-l11",
+    "nani-g5-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（南一國小國語五年級第九冊，國審字第112007號再版（修訂文號1141400392））；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102051150101",
+    "bibliography": "教育部教育百科「生字詞彙表」115學年度逐課清單（每課 URL 見 data/expansion/nani-g5-source.json）；國家教育研究院審定本清冊輔助確認審定狀態（國審字第112007號再版（修訂文號1141400392））；看板 #238 來源對照表已結案",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "語音/圖片資產未齊（生成中），未 decode 合併前不得標 live/open",
+     "index ready:false，資產齊後才開放"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g5-b",
+   "publisher": "nani",
+   "grade": 5,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 212,
+   "expectedLessonIds": [
+    "nani-g5-b-l01",
+    "nani-g5-b-l02",
+    "nani-g5-b-l03",
+    "nani-g5-b-l04",
+    "nani-g5-b-l05",
+    "nani-g5-b-l06",
+    "nani-g5-b-l07",
+    "nani-g5-b-l08",
+    "nani-g5-b-l09",
+    "nani-g5-b-l10",
+    "nani-g5-b-l11",
+    "nani-g5-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（南一國小國語五年級第十冊，國審字第112037號再版（修訂文號1141401470））；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102051140201",
+    "bibliography": "教育部教育百科「生字詞彙表」114學年度逐課清單（每課 URL 見 data/expansion/nani-g5-source.json）；國家教育研究院審定本清冊輔助確認審定狀態（國審字第112037號再版（修訂文號1141401470））；看板 #238 來源對照表已結案",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "語音/圖片資產未齊（生成中），未 decode 合併前不得標 live/open",
+     "index ready:false，資產齊後才開放",
+     "115_2 教育百科查證時未上架，取 114 學年度第十冊，115_2 上架後須重核"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g6-a",
+   "publisher": "nani",
+   "grade": 6,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "nani-g6-b",
+   "publisher": "nani",
+   "grade": 6,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g1-a",
+   "publisher": "hanlin",
+   "grade": 1,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 7,
+   "charCount": 87,
+   "expectedLessonIds": [
+    "hanlin-g1-a-l01",
+    "hanlin-g1-a-l02",
+    "hanlin-g1-a-l03",
+    "hanlin-g1-a-l04",
+    "hanlin-g1-a-l05",
+    "hanlin-g1-a-l06",
+    "hanlin-g1-a-l07"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（翰林國小國語一年級上學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g1-source.json）；國家教育研究院審定本清冊輔助確認審定狀態；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：課名/字序/書寫認讀分類逐字一致，差異 0；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g1-b",
+   "publisher": "hanlin",
+   "grade": 1,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 213,
+   "expectedLessonIds": [
+    "hanlin-g1-b-l01",
+    "hanlin-g1-b-l02",
+    "hanlin-g1-b-l03",
+    "hanlin-g1-b-l04",
+    "hanlin-g1-b-l05",
+    "hanlin-g1-b-l06",
+    "hanlin-g1-b-l07",
+    "hanlin-g1-b-l08",
+    "hanlin-g1-b-l09",
+    "hanlin-g1-b-l10",
+    "hanlin-g1-b-l11",
+    "hanlin-g1-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（翰林國小國語一年級下學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101011140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g1-source.json）；國家教育研究院審定本清冊輔助確認審定狀態；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：課名/字序/書寫認讀分類逐字一致，差異 0；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "115 學年度下學期官方清單查證時尚未上架，取最新可查證之 114 學年度，不混版（Hank #167 裁示）"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g2-a",
+   "publisher": "hanlin",
+   "grade": 2,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 249,
+   "expectedLessonIds": [
+    "hanlin-g2-a-l01",
+    "hanlin-g2-a-l02",
+    "hanlin-g2-a-l03",
+    "hanlin-g2-a-l04",
+    "hanlin-g2-a-l05",
+    "hanlin-g2-a-l06",
+    "hanlin-g2-a-l07",
+    "hanlin-g2-a-l08",
+    "hanlin-g2-a-l09",
+    "hanlin-g2-a-l10",
+    "hanlin-g2-a-l11",
+    "hanlin-g2-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（翰林國小國語二年級上學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101021150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g2-source.json）；國家教育研究院審定本清冊輔助確認審定狀態；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：課名/字序/書寫認讀分類逐字一致，差異 0；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g2-b",
+   "publisher": "hanlin",
+   "grade": 2,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 233,
+   "expectedLessonIds": [
+    "hanlin-g2-b-l01",
+    "hanlin-g2-b-l02",
+    "hanlin-g2-b-l03",
+    "hanlin-g2-b-l04",
+    "hanlin-g2-b-l05",
+    "hanlin-g2-b-l06",
+    "hanlin-g2-b-l07",
+    "hanlin-g2-b-l08",
+    "hanlin-g2-b-l09",
+    "hanlin-g2-b-l10",
+    "hanlin-g2-b-l11",
+    "hanlin-g2-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（翰林國小國語二年級下學期）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101021140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g2-source.json）；國家教育研究院審定本清冊輔助確認審定狀態；交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）：課名/字序/書寫認讀分類逐字一致，差異 0；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "115 學年度下學期官方清單查證時尚未上架，取最新可查證之 114 學年度，不混版（Hank #167 裁示）"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g3-a",
+   "publisher": "hanlin",
+   "grade": 3,
+   "semester": "a",
+   "status": "in-progress",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 187,
+   "expectedLessonIds": [
+    "hanlin-g3-a-l01",
+    "hanlin-g3-a-l02",
+    "hanlin-g3-a-l03",
+    "hanlin-g3-a-l04",
+    "hanlin-g3-a-l05",
+    "hanlin-g3-a-l06",
+    "hanlin-g3-a-l07",
+    "hanlin-g3-a-l08",
+    "hanlin-g3-a-l09",
+    "hanlin-g3-a-l10",
+    "hanlin-g3-a-l11",
+    "hanlin-g3-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（翰林國小國語三年級上學期第五冊）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101031150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g3-source.json）；看板 #235 來源對照表已結案、#284 內容資料匯入；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "語音/圖片資產未齊，未齊前不得標 live/open",
+     "index ready:false，資產齊後才開放"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g3-b",
+   "publisher": "hanlin",
+   "grade": 3,
+   "semester": "b",
+   "status": "in-progress",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 227,
+   "expectedLessonIds": [
+    "hanlin-g3-b-l01",
+    "hanlin-g3-b-l02",
+    "hanlin-g3-b-l03",
+    "hanlin-g3-b-l04",
+    "hanlin-g3-b-l05",
+    "hanlin-g3-b-l06",
+    "hanlin-g3-b-l07",
+    "hanlin-g3-b-l08",
+    "hanlin-g3-b-l09",
+    "hanlin-g3-b-l10",
+    "hanlin-g3-b-l11",
+    "hanlin-g3-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（翰林國小國語三年級下學期第六冊）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101031140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g3-source.json）；看板 #235 來源對照表已結案、#284 內容資料匯入；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
+    "capturedAt": "2026-12-18",
+    "gaps": [
+     "刷次未查證",
+     "語音/圖片資產未齊，未齊前不得標 live/open",
+     "index ready:false，資產齊後才開放",
+     "115_2 教育百科查證時未上架，取 114 學年度第六冊，115_2 上架後須重核"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g4-a",
+   "publisher": "hanlin",
+   "grade": 4,
+   "semester": "a",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 176,
+   "expectedLessonIds": [
+    "hanlin-g4-a-l01",
+    "hanlin-g4-a-l02",
+    "hanlin-g4-a-l03",
+    "hanlin-g4-a-l04",
+    "hanlin-g4-a-l05",
+    "hanlin-g4-a-l06",
+    "hanlin-g4-a-l07",
+    "hanlin-g4-a-l08",
+    "hanlin-g4-a-l09",
+    "hanlin-g4-a-l10",
+    "hanlin-g4-a-l11",
+    "hanlin-g4-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（翰林國小國語四年級上學期第七冊）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101041150101",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g4-source.json）；看板 #237 逐課查證課名/字序/書寫分類/官方語詞，交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（注音與字形來源，教育百科無注音欄）",
+    "capturedAt": "2026-12-19",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g4-b",
+   "publisher": "hanlin",
+   "grade": 4,
+   "semester": "b",
+   "status": "live",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 175,
+   "expectedLessonIds": [
+    "hanlin-g4-b-l01",
+    "hanlin-g4-b-l02",
+    "hanlin-g4-b-l03",
+    "hanlin-g4-b-l04",
+    "hanlin-g4-b-l05",
+    "hanlin-g4-b-l06",
+    "hanlin-g4-b-l07",
+    "hanlin-g4-b-l08",
+    "hanlin-g4-b-l09",
+    "hanlin-g4-b-l10",
+    "hanlin-g4-b-l11",
+    "hanlin-g4-b-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "教育部審定本（翰林國小國語四年級下學期第八冊）；刷次未查",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0101041140201",
+    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g4-source.json）；看板 #237 逐課查證課名/字序/書寫分類/官方語詞，交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（注音與字形來源，教育百科無注音欄）",
+    "capturedAt": "2026-12-19",
+    "gaps": [
+     "刷次未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g5-a",
+   "publisher": "hanlin",
+   "grade": 5,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g5-b",
+   "publisher": "hanlin",
+   "grade": 5,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g6-a",
+   "publisher": "hanlin",
+   "grade": 6,
+   "semester": "a",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  },
+  {
+   "bookId": "hanlin-g6-b",
+   "publisher": "hanlin",
+   "grade": 6,
+   "semester": "b",
+   "status": "not-started",
+   "legacyId": null,
+   "lessonCount": null,
+   "charCount": null,
+   "expectedLessonIds": null,
+   "source": {
+    "status": "unverified",
+    "schoolYear": null,
+    "edition": null,
+    "url": null,
+    "bibliography": null,
+    "capturedAt": null,
+    "gaps": [
+     "學年度未查證",
+     "版次未查證",
+     "官方或可查來源未記錄",
+     "課次與生字分類未查證"
+    ]
+   }
+  }
+ ]
+}

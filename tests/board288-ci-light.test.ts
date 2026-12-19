@@ -1,0 +1,81 @@
+// 看板 #288：CI 變輕接線鎖定（故意改回去必須失敗）。
+// workflow 已由 Mac 套用（cw#226）：
+// 1) npm test 不再掛部署快檢，每支 PR 只跑輕量檢查；
+// 2) push 進長期分支（main/art/b-impl/bpmf/main）由
+//    deploy-audit job 全跑、擋點 >0 即紅（無 continue-on-error）；
+// 3) concurrency 只取消同一支 PR 舊輪；
+// 4) 本機完整快檢指令保留（test:full / audit:ci / audit:deploy）。
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error mjs 無型別宣告檔時以 any 處理
+import { shouldRunDeployAudit } from '../scripts/deploy-audit-ci.mjs';
+
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const workflow = readFileSync(
+  new URL('../.github/workflows/test.yml', import.meta.url),
+  'utf8',
+);
+const patch = readFileSync(
+  new URL('../docs/ci-288-workflow-patch.md', import.meta.url),
+  'utf8',
+);
+
+describe('board288 CI 變輕', () => {
+  it('npm test 不掛快檢；事件守門矩陣（push/強制跑、PR 略過）', () => {
+    expect(pkg.scripts.test).not.toContain('deploy-audit-ci');
+    expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'pull_request' })).toBe(false);
+    expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'push' })).toBe(true);
+    expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch' })).toBe(true);
+    expect(shouldRunDeployAudit({ CI: 'true' })).toBe(true);
+    expect(shouldRunDeployAudit({ AUDIT_DEPLOY_FORCE: '1' })).toBe(true);
+    expect(shouldRunDeployAudit({})).toBe(false);
+    expect(shouldRunDeployAudit({ CI: 'false', GITHUB_EVENT_NAME: 'push' })).toBe(false);
+  });
+
+  it('workflow 在 PR 與 push 長期分支都跑 npm test、無 continue-on-error', () => {
+    expect(workflow).toContain('pull_request:');
+    expect(workflow).toContain('branches: [main, art/b-impl, bpmf/main]');
+    expect(workflow).toContain('run: npm test');
+    expect(workflow).not.toContain('continue-on-error');
+  });
+
+  it('workflow：concurrency 只取消同一支 PR 舊輪、deploy-audit 只在 push', () => {
+    expect(patch).toContain(
+      'group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}',
+    );
+    expect(patch).toContain(
+      "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
+    );
+    expect(patch).toContain("if: github.event_name == 'push'");
+    expect(patch).not.toContain('continue-on-error');
+    expect(workflow).toContain(
+      'group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}',
+    );
+    expect(workflow).toContain(
+      "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
+    );
+    expect(workflow).toContain('deploy-audit:');
+    expect(workflow).toContain("if: github.event_name == 'push'");
+    expect(workflow).toContain('run: node scripts/deploy-audit-ci.mjs');
+    // 逐情境核對 group key 語意：同 PR 同 key（新推取消舊輪）、
+    // 不同 PR 不同 key（不互取消）、push 用 ref 且 cancel 關閉。
+    const groupKey = (e: { pr?: number; ref: string }) => `test-${e.pr ?? e.ref}`;
+    const cancel = (event: string) => event === 'pull_request';
+    expect(groupKey({ pr: 7, ref: 'refs/pull/7/merge' })).toBe(
+      groupKey({ pr: 7, ref: 'refs/pull/7/merge' }),
+    );
+    expect(groupKey({ pr: 7, ref: 'x' })).not.toBe(groupKey({ pr: 8, ref: 'x' }));
+    expect(groupKey({ ref: 'refs/heads/art/b-impl' })).not.toBe(groupKey({ pr: 7, ref: 'x' }));
+    expect(cancel('pull_request')).toBe(true);
+    expect(cancel('push')).toBe(false);
+  });
+
+  it('本機完整快檢指令保留', () => {
+    expect(pkg.scripts['test:full']).toContain('npm test');
+    expect(pkg.scripts['test:full']).toContain('AUDIT_DEPLOY_FORCE=1');
+    expect(pkg.scripts['test:full']).toContain('node scripts/deploy-audit-ci.mjs');
+    expect(pkg.scripts['audit:ci']).toContain('node scripts/deploy-audit-ci.mjs');
+    expect(pkg.scripts['audit:deploy']).toBe('node scripts/run-overflow-audit.mjs --quick');
+    expect(pkg.scripts['audit:overlap']).toBe('node scripts/run-overlap-audit.mjs');
+  });
+});

@@ -22,9 +22,15 @@ python3 -I tools/build_lessons.py .
 npm ci
 npm run dev      # 本機開發
 npm run build    # 型別檢查 + 打包
-npm run test     # Vitest 單元測試
+npm run test     # 輕量檢查（單元測試等，PR 的 CI 跑這個）
 npm run e2e      # Playwright e2e（iPad 1024×768 + 手機 390×844，先 npx playwright install chromium）
 ```
+
+## CI 與部署快檢（看板 #288）
+
+- 每支 PR 的 CI 只跑輕量檢查：`npm test`＋`npm run build`。同一支 PR 有新推送會自動取消舊輪，不同 PR 不互相取消。
+- 部署快檢（裝 Playwright、建置、瀏覽器看全部畫面：`scripts/deploy-audit-ci.mjs`）在 PR 事件立即略過，合併進長期分支（`main`／`art/b-impl`／`bpmf/main`）的 push 輪才全跑；擋點 >0 即紅、擋後續部署上線，不是警告。同一支 PR 取消舊輪的 concurrency 需改 workflow，patch 見 `docs/ci-288-workflow-patch.md`。
+- 本機要先全跑快檢（修擋點時）：`npm run test:full`（輕量全套＋部署快檢）；只跑快檢：`npm run audit:ci`；單支：`npm run audit:deploy`（溢出 --quick）、`npm run audit:overlap`（互擋全數）。
 
 - 首頁完全照 `public/content/index.json` 畫：版本/年級鎖定、一下 `ready:false` 顯示「準備中」，教材推上來不用改程式。
 - 畫面用 hash 路由（`#/lesson/k1-01/char/拍/stroke`），之後 M3 上線不用改伺服器設定。

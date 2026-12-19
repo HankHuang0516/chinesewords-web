@@ -1,0 +1,540 @@
+/* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
+:root {
+  --stroke-layout-1: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  --stroke-layout-2: 5.75%;
+  --stroke-layout-3: 5.5%;
+  --stroke-layout-4: 3.4dvh;
+  --stroke-layout-5: 1.2dvh;
+  --stroke-layout-6: 4vw;
+  --stroke-layout-7: 2vw;
+  --stroke-layout-8: -5.5dvh;
+  --stroke-layout-9: 88px;
+}
+/* Keep the two approved clay frames separate from the interactive SVG surfaces. */
+.flow-stroke.flow-screen.clay-stroke {
+  position: relative;
+  min-height: 100dvh;
+  padding: var(--stroke-layout-1);
+  gap: 0;
+}
+.flow-stroke.flow-screen.clay-stroke > .topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44%) minmax(0, 1fr);
+  min-height: 0;
+  align-items: center;
+  position: static;
+  padding: 0 var(--space-4);
+}
+.flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+  min-height: clamp(60px, 12dvh, 110px);
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  text-align: center;
+  width: 100%;
+  position: static;
+}
+.flow-stroke.flow-screen.clay-stroke > .topbar .round-btn {
+  width: clamp(64px, 12vw, 122px);
+  height: clamp(64px, 12vw, 122px);
+  place-self: center start;
+}
+.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  justify-items: center;
+  align-items: start;
+  align-content: center;
+  gap: var(--space-4) var(--space-8);
+  width: min(60%, 620px);
+  padding: 0;
+  box-sizing: border-box;
+  min-height: 0;
+  margin-inline: 25% auto;
+}
+.clay-stroke .r2-stroke-demo,
+.clay-stroke .r2-writing-easel {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke .writer-box {
+  width: min(100%, 43dvh) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  background-color: transparent;
+}
+.clay-stroke .r2-dual-stroke :is(.writer-host, .r2-demo-host) {
+  position: absolute;
+  inset: 5.75%;
+  width: 88.5%;
+  height: 88.5%;
+}
+.clay-stroke .r2-demo-host svg { display: block; }
+.clay-stroke .r2-demo-box { touch-action: auto; pointer-events: none; }
+.clay-stroke .r2-demo-host { opacity: .92; }
+.clay-stroke .r2-dual-stroke .stroke-mistake-hint svg {
+  width: 88.5%;
+  height: 88.5%;
+  margin: var(--stroke-layout-2);
+}
+.clay-stroke .r2-stroke-action {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.clay-stroke .r2-stroke-action .art-slot {
+  display: block;
+  width: clamp(56px, 10vw, 120px);
+  height: clamp(56px, 10vw, 120px);
+  object-fit: contain;
+}
+.clay-stroke .r2-stroke-action > span:not(.art-slot) {
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-tag);
+  color: var(--primary-ink);
+  background: var(--panel);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.clay-stroke .r2-stroke-controls {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 4%;
+}
+.clay-stroke .r2-stroke-message,
+.clay-stroke .r2-dual-stroke .stroke-side { grid-column: 1 / -1; width: 100%; }
+.clay-stroke .r2-dual-stroke .stroke-hint {
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-4) var(--space-8);
+  margin: 0 auto;
+  width: fit-content;
+  gap: var(--space-4);
+  font-size: var(--fs-xs);
+}
+.clay-stroke .r2-dual-stroke .stroke-meta {
+  justify-content: center;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-4);
+  font-size: var(--fs-xs);
+}
+.clay-stroke .r2-dual-stroke .other-readings {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+}
+.clay-stroke .r2-dual-stroke .other-readings .chip-btn { min-height: 56px; }
+.clay-stroke .r2-dual-stroke .other-reading-line {
+  padding: var(--space-4);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  margin: 0;
+}
+.clay-stroke .r2-dual-stroke .r2-stroke-mascot {
+  position: absolute;
+  width: min(24vw, 246px);
+  height: auto;
+  left: 0;
+  bottom: 11%;
+  pointer-events: none;
+}
+.flow-stroke.flow-screen.clay-stroke .flow-footer { justify-content: center; }
+.flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn .art-slot {
+  width: clamp(130px, 22vw, 228px);
+  height: auto;
+}
+.flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn { min-width: 56px; min-height: 56px; }
+.flow-stroke.flow-screen.clay-stroke .r2-writing-focus {
+  width: min(100%, 640px);
+  grid-template-columns: minmax(56px, .22fr) minmax(0, 1fr);
+  margin-inline: auto;
+}
+.clay-stroke .r2-writing-focus .r2-stroke-demo { align-self: center; }
+.clay-stroke .r2-writing-focus .r2-demo-box { display: none; }
+.flow-stroke.flow-screen.clay-stroke .r2-writing-focus .writer-box {
+  width: min(100%, 464px, 63dvh) !important;
+}
+.clay-stroke .r2-writing-focus .r2-stroke-action .art-slot { width: 56px; height: 56px; }
+.clay-stroke .r2-writing-focus .r2-stroke-mascot { display: none; }
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke > .topbar {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 68px auto;
+    gap: var(--space-4);
+  }
+  .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+    grid-column: 1 / -1;
+    width: min(76%, 290px);
+    justify-self: center;
+    min-height: clamp(63px, 9dvh, 79px);
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke {
+    width: min(100%, 416px);
+    margin-inline: auto;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke .writer-box {
+    width: min(100%, 192px) !important;
+  }
+  .clay-stroke .r2-dual-stroke .r2-stroke-mascot {
+    width: min(39vw, 168px);
+    bottom: 1.8%;
+  }
+  .flow-stroke.flow-screen.clay-stroke .flow-footer { justify-content: flex-end; padding-right: var(--stroke-layout-3); }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-4);
+  }
+  .clay-stroke .r2-writing-focus .r2-stroke-demo {
+    grid-area: 2 / 1;
+    align-self: end;
+    justify-self: start;
+    width: auto;
+    margin-left: var(--space-8);
+  }
+  .clay-stroke .r2-writing-focus .r2-writing-easel {
+    display: contents;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(100%, 58dvh, 404px) !important;
+  }
+  .clay-stroke .r2-writing-focus .r2-writing-easel .r2-stroke-action {
+    grid-area: 2 / 1;
+    justify-self: end;
+    margin-right: var(--space-8);
+  }
+  .clay-stroke .r2-writing-focus .r2-stroke-message {
+    grid-area: 2 / 1;
+    align-self: end;
+    justify-self: center;
+    width: min(51%, 188px);
+  }
+  .clay-stroke .r2-writing-focus .r2-stroke-mascot { display: none; }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .flow-stroke.flow-screen.clay-stroke > .topbar { grid-template-rows: 58px auto; }
+  .flow-stroke.flow-screen.clay-stroke > .topbar .map-title { min-height: 53px; }
+  .flow-stroke.flow-screen.clay-stroke > .topbar .round-btn { width: 58px; height: 58px; }
+  .clay-stroke .r2-stroke-controls { top: max(8px, env(safe-area-inset-top)); }
+  .clay-stroke .r2-stroke-controls .r2-stroke-action .art-slot { width: 56px; height: 56px; }
+  .clay-stroke .r2-writing-focus .r2-stroke-action .art-slot { width: 48px; height: 48px; }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(100%, 53.5dvh) !important;
+  }
+  .flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn .art-slot { width: 116px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clay-stroke .r2-stroke-action { transition: none; }
+}
+
+.clay-stroke .r2-stroke-controls .r2-stroke-action > span:not(.art-slot) { display: none; }
+#root .flow-stroke.flow-screen .flow-footer .r1-orange-next {
+  --r1-next-size: clamp(126px, 22vw, 228px);
+  height: calc(var(--r1-next-size) * .55);
+}
+#root .flow-stroke.flow-screen .flow-footer .r1-orange-next > .r1-next-label {
+  font-size: var(--fs-xs);
+  bottom: 0;
+  padding: var(--space-4) var(--space-8);
+}
+@media (max-width: 760px) {
+  #root .flow-stroke.flow-screen .flow-footer .r1-orange-next {
+    --r1-next-size: clamp(112px, 34vw, 145px);
+  }
+}
+
+/* Keep controls next to the larger easel in active writing mode. */
+@media (min-width: 761px) {
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-message {
+    grid-column: 1;
+    align-self: center;
+  }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .stroke-side {
+    grid-column: 2;
+    align-self: center;
+  }
+  .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus) > .topbar .round-btn {
+    width: 96px;
+    height: 96px;
+  }
+  .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus) > .topbar .map-title {
+    min-height: 88px;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus {
+    width: min(100%, 650px);
+    grid-template-columns: minmax(56px, 1fr) minmax(0, 480px) minmax(56px, 1fr);
+  }
+  .clay-stroke .r2-writing-focus .r2-writing-easel { display: contents; }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    grid-area: 1 / 2;
+    width: min(100%, 480px, 63dvh) !important;
+  }
+  .clay-stroke .r2-writing-focus .r2-writing-easel .r2-stroke-action {
+    grid-area: 1 / 3;
+    align-self: center;
+  }
+}
+#root .flow-stroke.flow-screen:has(.r2-writing-focus) .flow-footer .r1-orange-next {
+  --r1-next-size: 116px;
+}
+@media (max-width: 760px) {
+  .clay-stroke .r2-dual-stroke .r2-stroke-mascot {
+    width: min(39vw, 168px, max(92px, calc(100dvh - 610px)));
+    bottom: 1%;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(100%, 53dvh, 404px) !important;
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(100%, 50dvh, 404px) !important;
+  }
+}
+
+
+/* Heteronyms need one more full-sized control, not a clipped Next button. */
+@media (min-width: 761px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus):has(.other-readings) .writer-box {
+    width: min(100%, 35dvh) !important;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus:has(.other-readings) .r2-writing-easel .writer-box {
+    width: min(100%, 55dvh) !important;
+  }
+}
+.clay-stroke .r2-dual-stroke .r2-stroke-mascot {
+  max-height: min(29dvh, 260px);
+  object-fit: contain;
+  object-position: left bottom;
+}
+@media (max-width: 760px) {
+  .clay-stroke .r2-dual-stroke .r2-stroke-mascot {
+    max-height: min(39vw, 168px, max(92px, calc(100dvh - 610px)));
+  }
+}
+.clay-stroke .r2-stroke-controls {
+  display: flex;
+  gap: var(--space-4);
+  right: 2.5%;
+}
+@media (max-width: 760px) and (min-height: 691px) {
+  .clay-stroke .r2-stroke-controls .r2-stroke-action .art-slot {
+    width: min(18vw, 72px);
+    height: min(18vw, 72px);
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus:has(.other-readings) .r2-writing-easel .writer-box {
+    width: min(100%, calc(50dvh - 25px)) !important;
+  }
+}
+
+/* Target-coordinate pass (docs/target/stroke, art/v1): boards and mascot
+   land on the target boxes at 1024x768 and 390x844. */
+@media (min-width: 761px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) {
+    margin-top: var(--stroke-layout-4);
+  }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
+    width: min(25vw, 256px);
+    max-height: min(42.5dvh, 340px);
+    bottom: 10.8%;
+  }
+}
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke > .topbar {
+    grid-template-rows: 11.5dvh auto;
+  }
+  .flow-stroke.flow-screen.clay-stroke > .topbar .round-btn {
+    width: 23vw;
+    height: 10.2dvh;
+    min-width: 56px;
+    min-height: 56px;
+  }
+  .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+    width: min(62vw, 290px);
+    min-height: 10dvh;
+  }
+  .clay-stroke .r2-stroke-controls .r2-stroke-action .art-slot {
+    width: 22vw;
+    height: 10.4dvh;
+    min-width: 56px;
+    min-height: 56px;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) {
+    width: 84%;
+    margin-top: var(--stroke-layout-5);
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .writer-box {
+    width: min(100%, 41vw) !important;
+  }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-demo .r2-stroke-action {
+    width: 21.5vw;
+    justify-self: center;
+  }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-writing-easel .r2-stroke-action {
+    width: 23vw;
+    justify-self: start;
+    margin-left: var(--stroke-layout-6);
+  }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-action .art-slot {
+    width: 100%;
+    height: 10.4dvh;
+    min-width: 56px;
+    min-height: 56px;
+  }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
+    width: min(38.5vw, 168px);
+    max-height: min(23.7dvh, 210px);
+    bottom: 12.6%;
+    left: 3.6vw;
+  }
+  .flow-stroke.flow-screen.clay-stroke .flow-footer {
+    position: absolute;
+    right: 1.5vw;
+    bottom: 4.5dvh;
+    padding: 0;
+  }
+  #root .flow-stroke.flow-screen .flow-footer .r1-orange-next {
+    --r1-next-size: 45vw;
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .flow-stroke.flow-screen.clay-stroke > .topbar { grid-template-rows: 58px auto; }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot { bottom: 16%; }
+  .flow-stroke.flow-screen.clay-stroke .flow-footer { bottom: 2dvh; }
+}
+
+@media (max-width: 760px) {
+  .clay-stroke .r2-stroke-controls { right: 0; gap: var(--stroke-layout-7); }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: var(--stroke-layout-8); }
+}
+
+/* Round 2: iPad next button label was cut at the bottom edge. */
+@media (min-width: 761px) {
+  #root .flow-stroke.flow-screen.clay-stroke .flow-footer .next-btn {
+    transform: translateY(-3dvh);
+  }
+}
+
+/* Short phones (e.g. 412x730): same mascot covered the 筆順 button label
+   and the 注音 row; shrink it into the bottom-left corner too.
+   390x844 and iPad keep the target-coordinate mascot. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
+    width: 24vw;
+    max-height: 15dvh;
+    bottom: 1%;
+    left: 1vw;
+  }
+}
+
+#root .flow-stroke.flow-screen.clay-stroke .r4-next-reveal:disabled {
+  visibility: visible;
+  opacity: .85;
+  filter: saturate(.82) brightness(.9);
+}
+
+/* 360px phones: mascot covered the zhuyin pill; shrink it into the
+   bottom-left corner below the pills. Other widths unchanged. */
+@media (max-width: 370px) {
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot {
+    width: 24vw;
+    max-height: 15dvh;
+    bottom: 1%;
+    left: 1vw;
+  }
+}
+
+/* #128: heteronym writing-focus keeps its own reading row; Next gets its
+   own space below it instead of overlapping the 另一個讀音 button. */
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus .other-readings) .stroke-side {
+    margin-bottom: var(--stroke-layout-9);
+  }
+  .flow-stroke.flow-screen.clay-stroke:has(.r2-writing-focus .other-readings) .flow-footer {
+    bottom: 1.5dvh;
+  }
+}
+
+/* 看板 #156 tokens：筆順/寫字畫面共用元件尺寸/字級/圓角只用 tokens */
+#root .flow-stroke .round-btn { width: var(--size-icon-btn); height: var(--size-icon-btn); min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); border-radius: var(--radius-pill); font-size: var(--fs-md); box-shadow: var(--shadow-2); padding: var(--space-4); margin: 0; }
+#root .flow-stroke .map-title { font-size: var(--fs-xl); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-8) var(--space-16); }
+#root .flow-stroke .stroke-hint { font-size: var(--fs-md); border-radius: var(--radius-card); background: var(--panel); color: var(--ink); padding: var(--space-8) var(--space-16); }
+#root .flow-stroke .r1-next-label { font-size: var(--fs-xs); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+#root .flow-stroke .chip-btn { height: var(--size-chip-h); min-height: var(--size-chip-h); font-size: var(--fs-sm); line-height: 1.5; border-radius: var(--radius-pill); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); margin: 0; }
+#root .flow-stroke .art-placeholder-id { font-size: var(--fs-xs); }
+#root .flow-stroke .stroke-meta { font-size: var(--fs-xs) !important; border-radius: var(--radius-tag); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+
+/* 看板 #170 快檢：手機標題框避開右側絕對定位的點我聽控制列，不蓋字 */
+@media (max-width:760px){#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title{width:calc(100% - 104px);justify-self:start}}
+
+/* 看板 #170 第四輪：刪雙重 translateY(-84px)（meta 與 count 疊加 -168px 蓋到筆順/寫字鈕），
+   meta 回原位；stroke-side padding-bottom 預留下一步鈕空間，meta max-width 避開下一步鈕 */
+@media (max-width:760px){
+#root .flow-stroke.flow-screen.clay-stroke .stroke-side{--stroke-side-pad:calc(var(--size-btn-h)*2 - var(--space-4));padding-bottom:var(--stroke-side-pad)}
+#root .flow-stroke .stroke-meta{max-width:min(100%,260px);margin-inline:auto}
+}
+
+/* 看板 #170 快檢第三輪：計數文字不擋筆順鈕（純文字不攔點擊，鈕層級提高） */
+@media (max-width:760px){
+#root .flow-stroke .stroke-meta,#root .flow-stroke .stroke-count{pointer-events:none}
+#root .flow-stroke .r2-stroke-action{position:relative;z-index:5}
+}
+
+/* 看板 #156 退回修（C/D）：頁首鈕距邊 16；next-btn 三畫面同尺寸。 */
+#root .flow-stroke.flow-screen.clay-stroke > .topbar .round-btn[data-ui="icon-btn"] {
+  position: fixed; top: var(--space-16); left: var(--space-16); z-index: 60;
+  width: var(--size-icon-btn); height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); margin: 0;
+}
+#root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title { grid-column: 1 / -1; justify-self: center; width: min(calc(100% - 104px), 560px); }
+#root .flow-stroke .flow-footer .next-btn[data-ui="next-btn"] {
+  --r1-next-size: calc(var(--size-btn-h) * 1.25);
+  width: calc(var(--size-btn-h) * 1.25); height: calc(var(--size-btn-h) * 1.25);
+  min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);
+  flex: none; margin: 0;
+}
+@media (max-width: 760px) {
+  /* 快檢退回：標題置於返回鈕與右上控制鈕之間，文字不被「點我聽」蓋住。 */
+  #root .flow-stroke.flow-screen.clay-stroke > .topbar .map-title {
+    margin-top: var(--size-icon-btn);
+    margin-left: var(--size-icon-btn);
+    width: calc(100% - var(--size-icon-btn) * 3 - var(--space-16));
+    justify-self: start;
+    font-size: var(--fs-lg);
+  }
+  #root .flow-stroke .r2-stroke-controls { gap: var(--space-8); }
+  #root .flow-stroke .r2-stroke-controls .r2-stroke-action .art-slot {
+    width: var(--size-icon-btn); height: var(--size-icon-btn);
+    min-width: var(--size-icon-btn); min-height: var(--size-icon-btn);
+  }
+}
+
+/* 看板 #156 E2E退回：390 meta 不被吉祥物蓋（層級高於裝飾圖，仍不攔點擊） */
+@media (max-width:760px){
+#root .flow-stroke .stroke-meta{position:relative;z-index:6}
+}
+
+/* 看板 #203：手機筆順版面曾以負 margin 上拉，透明容器/demo svg
+   幾何蓋住標題文字。改回不重疊的間距；寫字 focus 短手機
+   縮小寫字板並下移，標題與寫字板不重疊。 */
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: var(--space-8); }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus { margin-top: var(--space-32); }
+  .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(100%, 46dvh, 404px) !important;
+  }
+}

@@ -1,0 +1,351 @@
+/* Storybook: a book spread with dedicated, accessible clay page-turn controls. */
+#root .clay-r3-story {
+  --story-turn: clamp(56px, 8vw, 84px);
+  --story-side: calc(var(--story-turn) * .55);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  --story-safe-top: max(var(--space-12), env(safe-area-inset-top));
+  --story-safe-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+  padding: var(--story-safe-top) var(--space-12) var(--story-safe-bottom);
+}
+#root .clay-r3-story .topbar {
+  display: flex;
+  justify-content: space-between;
+  min-height: var(--story-turn);
+  align-items: center;
+}
+#root .clay-r3-story .r3-story-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  --story-hidden-offset: -1px;
+  margin: var(--story-hidden-offset);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+#root .clay-r3-story .topbar .round-btn {
+  width: clamp(56px, 10vw, 102px);
+  height: clamp(56px, 10vw, 102px);
+}
+#root .clay-r3-story .story-body {
+  width: min(calc(100% - var(--story-turn)), 744px);
+  height: clamp(252px, 53dvh, 420px);
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  --story-body-pad-x: calc(var(--story-side) + var(--space-8));
+  padding: var(--space-12) var(--story-body-pad-x);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  isolation: auto;
+}
+#root .clay-r3-story .story-body::before,
+#root .clay-r3-story .story-body::after {
+  z-index: 0;
+  pointer-events: none;
+}
+#root .clay-r3-story :is(.story-pic, .story-words) {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+#root .clay-r3-story .story-pic > img {
+  width: 100%;
+  max-height: min(37dvh, 340px);
+}
+#root .clay-r3-story .story-words { padding: var(--space-8); }
+#root .clay-r3-story .story-words .ruby-line { justify-content: center; }
+#root .clay-r3-story .r3-story-turn {
+  position: absolute;
+  z-index: 2;
+  width: var(--story-turn);
+  height: var(--story-turn);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  top: calc(50% - var(--story-turn) / 2);
+}
+#root .clay-r3-story .r3-story-prev { left: calc(var(--story-turn) * -.44); }
+#root .clay-r3-story .r3-story-next { right: calc(var(--story-turn) * -.44); }
+#root .clay-r3-story .r3-story-turn > .art-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#root .clay-r3-story .r3-story-turn:disabled { opacity: .72; cursor: default; }
+#root .clay-r3-story .story-page-no {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+#root .clay-r3-story .r3-story-sleeping {
+  position: absolute;
+  right: 0;
+  bottom: 11%;
+  width: clamp(88px, 23vw, 248px);
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+#root .clay-r3-story .r3-story-finish {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+  min-height: 108px;
+  justify-self: center;
+  justify-content: center;
+  justify-items: stretch;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--space-8);
+}
+#root .clay-r3-story .r3-story-finish .story-done {
+  font-size: var(--fs-sm);
+  text-align: center;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-card);
+  color: var(--primary-ink);
+  background: var(--panel);
+  box-shadow: var(--shadow-1);
+}
+#root .clay-r3-story .r3-story-finish .story-done .art-slot { width: 22px; height: 22px; }
+#root .clay-r3-story .r3-story-finish button { min-width: 56px; min-height: 56px; padding: var(--space-8) var(--space-12); }
+@media (max-width: 640px) {
+  #root .clay-r3-story { padding-inline: 8px; }
+  #root .clay-r3-story .topbar { --story-topbar-offset: min(7dvh, 56px);
+  margin-top: var(--story-topbar-offset); }
+  #root .clay-r3-story .story-body {
+    width: calc(100% - 44px);
+    height: clamp(241px, 35dvh, 306px);
+    padding: var(--space-8) var(--space-12) var(--space-16);
+  }
+  #root .clay-r3-story .story-pic { padding-inline-start: 22px; }
+  #root .clay-r3-story .story-words { padding-inline-end: 26px; }
+  #root .clay-r3-story .r3-story-prev { left: -22px; }
+  #root .clay-r3-story .r3-story-next { right: -22px; }
+  #root .clay-r3-story .r3-story-sleeping { bottom: 24%; }
+}
+
+/* Use more of the real pages; the turn buttons still have their own edge lanes. */
+@media (min-width: 761px) {
+  #root .clay-r3-story .story-body { width: min(calc(100% - var(--story-turn)), 778px); height: clamp(260px, 55dvh, 432px); }
+  #root .clay-r3-story .story-pic > img { max-height: min(42dvh, 350px); }
+}
+@media (max-width: 640px) and (min-height: 780px) {
+  #root .clay-r3-story .story-body { width: calc(100% - 42px); height: clamp(260px, 33dvh, 306px); padding-inline: 9px; }
+  #root .clay-r3-story .story-pic { padding-inline-start: 18px; }
+  #root .clay-r3-story .story-pic > img { max-height: 26dvh; }
+  #root .clay-r3-story .r3-story-sleeping { bottom: 26%; width: min(27vw, 100px); }
+}
+
+#root .clay-r3-story .r3-story-turn .r4-story-turn-label {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: var(--space-4);
+  white-space: nowrap;
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-xs);
+  line-height: 1.1;
+}
+@media (max-width: 640px) and (min-height: 780px) {
+  #root .clay-r3-story .story-pic { transform: translateY(-12px); }
+}
+
+/* Phone: keep the page-turn labels clear of the screen edge (>= 6px);
+   nudge each label toward the book instead of centring it on the button.
+   Labels sit ABOVE the turn buttons on phones: below the button they
+   covered the first line of story text at 390px (board #203 real-art
+   audit: label over first/last ruby char). Above is the picture margin. */
+@media (max-width: 640px) {
+  #root .clay-r3-story .r3-story-turn .r4-story-turn-label { top: auto; bottom: calc(100% - 3px); }
+  #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + 10px)); }
+  #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - 10px)); }
+}
+
+/* story */
+#root .clay-r3-story .story-page-no{left:44.5%}
+@media (max-width:640px){
+ #root .clay-r3-story .topbar{padding-right:var(--space-24)}
+ #root .clay-r3-story .story-page-no{bottom:22px}
+ #root .clay-r3-story .story-page-no{left:44.5%}
+ #root .clay-r3-story .r3-story-sleeping{bottom:24%}
+}
+
+/* #69 next 5: page number centred on target; phone illustration lower */
+#root .clay-r3-story .story-page-no{left:48.5%}
+@media (max-width:640px){
+ #root .clay-r3-story .story-page-no{left:51%}
+}
+@media (max-width:640px) and (min-height:780px){
+ #root .clay-r3-story .story-pic{transform:translateY(10px)}
+}
+
+/* #69 next 5 (r4): phone speaker anchor to target centre. */
+@media (max-width:640px){
+ #root .clay-r3-story .clay-story-say{transform:translate(13px,17px)!important}
+}
+
+/* 看板 #157：故事書改 tokens（docs/UI-SPEC.md 第 1、3、4 節）。 */
+#root .clay-r3-story .story-body {
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+#root .clay-r3-story :is(.story-pic, .story-pic .art-placeholder) {
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+#root .clay-r3-story .art-placeholder-id {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  padding: var(--space-4) var(--space-8);
+}
+#root .clay-r3-story .story-page-no {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-tag);
+  box-shadow: var(--shadow-1);
+}
+#root .clay-r3-story .story-words .ruby { color: var(--ink); }
+/* 視覺隱藏標題：不用 1px 裁切（字不出框），改透明且不擋點擊 */
+#root .clay-r3-story .r3-story-visually-hidden {
+  width: auto;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xl);
+  color: var(--ink);
+}
+#root .clay-r3-story :is(.ui-icon-btn, .ui-primary-btn, .ui-secondary-btn) { margin: 0; }
+#root .clay-r3-story .r3-story-finish { grid-template-columns: 1fr 1fr; }
+#root .clay-r3-story .r3-story-finish :is(.ui-primary-btn, .ui-secondary-btn) {
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-2);
+  padding: var(--space-12) var(--space-16);
+}
+#root .clay-r3-story .ui-icon-btn { border-radius: var(--radius-circle); }
+#root .clay-r3-story :is(.ui-primary-btn, .ui-secondary-btn) { line-height: 3; }
+#root .clay-r3-story .ui-icon-btn { border-radius: var(--radius-pill); }
+#root .clay-r3-story img.art-slot { border-radius: var(--radius-card); }
+
+/* 看板 #196：icon-btn 跨畫面同大（56/64 token）、頁首鈕跨頁同位（16,16）。 */
+#root .clay-r3-story { --story-turn: var(--size-icon-btn); }
+#root .clay-r3-story .topbar {
+  min-height: var(--size-icon-btn);
+  margin-top: 0;
+  justify-content: flex-end;
+}
+#root .clay-r3-story .topbar .round-btn {
+  width: var(--size-icon-btn);
+  height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn);
+  min-height: var(--size-icon-btn);
+}
+#root .clay-r3-story .topbar .round-btn:first-child {
+  position: fixed;
+  top: var(--space-16);
+  left: var(--space-16);
+  z-index: 3;
+}
+@media (max-width: 640px) {
+  #root .clay-r3-story .clay-story-say { transform: none !important; }
+}
+
+/* 看板 #190：story ruby/icon-btn 對齊 docs/UI-SPEC.md 第 1、2、6 節。
+   ruby-char 用大字表 48（--fs-char-48，手機 clamp 已在 kids-accessibility.css 改 tokens），
+   注音用 --fs-xs（16/18，不低於 16 下限；inline 0.26 倍會掉到 12.48px 故 !important），
+   icon-btn 全畫面同尺寸 --size-icon-btn（56/64），翻頁鈕不再 clamp 不同大。 */
+#root .clay-r3-story { --story-turn: var(--size-icon-btn); }
+#root .clay-r3-story .topbar .round-btn,
+#root .clay-r3-story .r3-story-turn { width: var(--size-icon-btn); height: var(--size-icon-btn); }
+#root .clay-r3-story .story-words .ruby-zhuyin { font-size: var(--fs-xs) !important; }
+/* 手機：48px 大字＋16px 注音在半寬欄會一字一行溢出書頁，改上下排（圖上、文下），
+   圖縮至 200px 寬、頁尾不保留空高，讓 360x640 不捲動（捲動會出現 scrollbar grip）。 */
+@media (max-width: 640px) {
+  #root .clay-r3-story .story-body {
+    width: calc(100% - var(--space-16));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+    padding-inline: var(--space-8);
+  }
+  #root .clay-r3-story .story-pic { padding-inline-start: 0; }
+  #root .clay-r3-story .story-pic > img {
+    width: min(100%, 200px);
+    max-height: none;
+    object-fit: contain;
+    display: block;
+    margin-inline: auto;
+  }
+  /* 看板 #218 base 修復：390 寬故事首末字被翻頁鈕蓋住，文字左右內距
+     加大避開翻頁鈕車道（鈕寬約 56、探入書頁約 40）。 */
+  #root .clay-r3-story .story-words { padding-block: var(--space-4); padding-inline: var(--space-32); }
+  #root .clay-r3-story .story-words .ruby-line { padding: 0 !important; }
+  #root .clay-r3-story .r3-story-prev { left: calc(var(--space-16) * -1); }
+  #root .clay-r3-story .r3-story-next { right: calc(var(--space-16) * -1); }
+  #root .clay-r3-story .story-page-no { bottom: calc(var(--space-12) * -1); }
+  #root .clay-r3-story .r3-story-finish { min-height: 0; }
+}
+
+/* Board #203 real-art audit: phone turn buttons overlapped the first line
+   of story text (first/last ruby char) at 390px. Raise the buttons so
+   their bottom clears the words; labels above them stay in picture margin. */
+@media (max-width: 640px) {
+  #root .clay-r3-story .r3-story-turn { top: calc(50% - var(--story-turn) / 2 - 20px); }
+}
+
+#root .clay-r3-story .story-reading-area { display: contents; }
+@media (max-width: 640px) {
+  /* The last page reads in its own region; the footer never covers the text. */
+  #root .clay-r3-story[data-last-page] {
+    height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #root .clay-r3-story[data-last-page] .story-reading-area {
+    display: grid;
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+    overflow: auto;
+    align-items: start;
+    padding-block: var(--space-8) var(--space-24);
+    overscroll-behavior-y: contain;
+  }
+  #root .clay-r3-story[data-last-page] .story-reading-area .story-body { align-self: start; }
+  #root .clay-r3-story[data-last-page] .r3-story-finish { padding-top: var(--space-8); }
+}

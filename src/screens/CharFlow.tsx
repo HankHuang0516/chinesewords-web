@@ -1,92 +1,129 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
-import { Ruby, RubyLine } from '../components/Ruby';
+import { RubyLine } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
-import { say, stopSaying } from '../speech/say';
+import { say, sayFeedback, stopSaying } from '../speech/say';
+import { usePromptSpeech } from '../speech/usePromptSpeech';
+import { Art, lessonArtId } from '../art/Art';
+import { STROKE_SPEED, currentSettings } from '../settings/settings';
+import { celebrate, centerOf } from '../fx/celebrate';
+import { WordCountingArt } from '../components/WordCountingArt';
+import { DictationRecall } from './DictationRecall';
+import { GestureGuide } from '../components/GestureGuide';
+import { Chip, IconButton, PrimaryButton } from '../ui/components';
+import './clay-r3-word.css';
+import './clay-r2-stroke.css';
+import './clay-r4-sentence.css';
+import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
-function writerSize(): number {
-  const v = Math.min(window.innerWidth, window.innerHeight);
-  return Math.max(240, Math.min(360, v - 190));
-}
+const WRITER_PADDING = 12;
 
 function CharStroke({
   data,
+  guideKey,
+  guideSeen,
+  onGuideSeen,
   onWritingDone,
+  alreadyWritten,
+  clay,
 }: {
   data: CharData;
+  guideKey: string;
+  guideSeen: boolean;
+  onGuideSeen: (guideKey: string) => void;
   onWritingDone: (mistakes: number) => void;
+  alreadyWritten: boolean;
+  clay: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
+  const demoHostRef = useRef<HTMLDivElement>(null);
+  const demoWriterRef = useRef<HanziWriter | null>(null);
+  const demoRun = useRef(0);
+  const [focusWriting, setFocusWriting] = useState(false);
   const mistakesRef = useRef(0);
-  const perStrokeRef = useRef<Record<number, number>>({});
   const lastSayRef = useRef(0);
-  const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>('animating');
-  const [flash, setFlash] = useState(false);
+  const autoStart = useRef<ReturnType<typeof setTimeout> | undefined>();
+  const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>(alreadyWritten ? 'done' : 'animating');
+  const [mistake, setMistake] = useState<{ stroke: number; revision: number } | null>(null);
+  const mistakeRevision = useRef(0);
+  const [surfaceSize, setSurfaceSize] = useState(0);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
-  const size = useMemo(writerSize, []);
 
   const startQuiz = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    clearTimeout(autoStart.current);
     mistakesRef.current = 0;
-    perStrokeRef.current = {};
+    setMistake(null);
     setPhase('quiz');
     w.quiz({
-      showHintAfterMisses: 1,
+      // 看板 #183：每次寫錯都播該筆紅色筆順引導（overlay 不擋筆，播放中提早下筆照常判定，不改計分）。
+      showHintAfterMisses: false,
       leniency: 1.2,
       onMistake: (strokeData) => {
         mistakesRef.current += 1;
-        const n = strokeData.strokeNum;
-        perStrokeRef.current[n] = (perStrokeRef.current[n] ?? 0) + 1;
-        setFlash(true);
-        setTimeout(() => setFlash(false), 350);
+        setMistake({ stroke: strokeData.strokeNum, revision: ++mistakeRevision.current });
         const now = Date.now();
         if (now - lastSayRef.current > 1600) {
           lastSayRef.current = now;
-          say('再試一次');
-        }
-        if (perStrokeRef.current[n] >= 3) {
-          // 同一筆錯 3 次：示範那一筆
-          writerRef.current?.highlightStroke(n);
+          sayFeedback('wrong');
         }
       },
+      onCorrectStroke: () => setMistake(null),
       onComplete: () => {
+        setMistake(null);
         setPhase('done');
         setBurst(true);
-        say('寫得好！');
+        celebrate('done', centerOf(boxRef.current));
+        sayFeedback('correct');
         onWritingDone(mistakesRef.current);
       },
     });
   }, [onWritingDone]);
 
   const playAnimation = useCallback(() => {
+    const demo = demoWriterRef.current;
     const w = writerRef.current;
-    if (!w) return;
+    if (!w || !demo) return;
+    clearTimeout(autoStart.current);
+    const run = ++demoRun.current;
+    setFocusWriting(false);
     w.cancelQuiz();
+    if (!alreadyWritten) void w.hideCharacter({ duration: 0 });
+    setMistake(null);
+    // The demonstration is a separate, read-only board; it never awards progress.
     setPhase('animating');
-    say(data.say);
-    w.animateCharacter({
-      onComplete: () => startQuiz(),
+    demo.animateCharacter({
+      onComplete: () => {
+        if (demoWriterRef.current !== demo || run !== demoRun.current) return;
+        if (alreadyWritten) setPhase('done');
+        else startQuiz();
+      },
     });
-  }, [data.say, startQuiz]);
+  }, [startQuiz, alreadyWritten]);
 
   useEffect(() => {
-    if (!boxRef.current) return;
-    boxRef.current.innerHTML = '';
-    const writer = HanziWriter.create(boxRef.current, data.char, {
+    const host = boxRef.current;
+    const demoHost = demoHostRef.current;
+    if (!host || !demoHost) return;
+    host.replaceChildren();
+    demoHost.replaceChildren();
+    const edge = host.clientWidth;
+    setSurfaceSize(edge);
+    const createWriter = (target: HTMLDivElement, size: number, showCharacter: boolean) => HanziWriter.create(target, data.char, {
       width: size,
       height: size,
-      padding: 12,
+      padding: WRITER_PADDING,
       showOutline: true,
-      showCharacter: false,
-      strokeAnimationSpeed: 1.6,
-      delayBetweenStrokes: 260,
+      showCharacter,
+      strokeAnimationSpeed: STROKE_SPEED[currentSettings().strokeSpeed].speed,
+      delayBetweenStrokes: STROKE_SPEED[currentSettings().strokeSpeed].gap,
       strokeColor: '#22223b',
       outlineColor: '#c9d6df',
       highlightColor: '#ffb703',
@@ -94,24 +131,64 @@ function CharStroke({
       drawingWidth: 26,
       charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
     });
+    const writer = createWriter(host, edge, alreadyWritten);
+    const demo = createWriter(demoHost, demoHost.clientWidth, true);
     writerRef.current = writer;
-    const t = setTimeout(() => playAnimation(), 250);
+    demoWriterRef.current = demo;
+    let measured = edge;
+    let demoMeasured = demoHost.clientWidth;
+    const observer = new ResizeObserver(() => {
+      const next = host.clientWidth;
+      if (writerRef.current !== writer) return;
+      if (next > 0 && next !== measured) {
+        measured = next;
+        writer.updateDimensions({ width: next, height: next, padding: WRITER_PADDING });
+        setSurfaceSize(next);
+      }
+      const demoEdge = demoHost.clientWidth;
+      if (demoEdge > 0 && demoEdge !== demoMeasured) {
+        demoMeasured = demoEdge;
+        demo.updateDimensions({ width: demoEdge, height: demoEdge, padding: WRITER_PADDING });
+      }
+    });
+    observer.observe(host);
+    observer.observe(demoHost);
+    autoStart.current = alreadyWritten ? undefined : setTimeout(() => playAnimation(), 250);
     return () => {
-      clearTimeout(t);
+      observer.disconnect();
+      clearTimeout(autoStart.current);
+      writerRef.current = null;
+      demoWriterRef.current = null;
+      ++demoRun.current;
       writer.cancelQuiz();
-      stopSaying();
+      demo.cancelQuiz();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.char]);
 
   return (
-    <div className="stroke-layout">
-      <div className="stroke-main">
+    <div className={`stroke-layout r2-dual-stroke${focusWriting ? ' r2-writing-focus' : ''}`}>
+      <div className="r2-stroke-controls">
+        <button type="button" className="r2-stroke-action" data-testid="btn-say" aria-label="點我聽" onClick={() => say(data.say)}>
+          <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> <span>點我聽</span>
+        </button>
+        <button type="button" className="r2-stroke-action" aria-label="重新播放筆順" onClick={playAnimation}>
+          <Art id="ui/stage-skins/stroke-repeat-r2" decorative />
+        </button>
+      </div>
+      <div className="r2-stroke-demo">
+        <div className="writer-box r2-demo-box" data-testid="stroke-demo-board" aria-hidden="true">
+          <div ref={demoHostRef} className="r2-demo-host" />
+        </div>
+        <button type="button" className="r2-stroke-action" data-testid="btn-replay" onClick={() => { say(data.say); playAnimation(); }}>
+          <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} decorative /> <span>筆順</span>
+        </button>
+      </div>
+      <div className="stroke-main r2-writing-easel">
         <div
-          className={`writer-box${flash ? ' writer-flash' : ''}`}
+          className="writer-box"
           data-testid="writer-box"
           data-phase={phase}
-          style={{ width: size, height: size }}
         >
           <div className="mizige" aria-hidden>
             <span className="mizige-h" />
@@ -120,59 +197,103 @@ function CharStroke({
             <span className="mizige-d2" />
           </div>
           <div ref={boxRef} className="writer-host" />
+          {phase === 'quiz' && mistake && surfaceSize > 0 && (
+            <div
+              key={mistake.revision}
+              className="stroke-mistake-hint"
+              data-testid="stroke-mistake-hint"
+              data-revision={mistake.revision}
+              data-stroke={mistake.stroke}
+              data-guide="red-median"
+              aria-hidden="true"
+              style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[mistake.stroke]) + GUIDE_HOLD_MS}ms` }}
+              onAnimationEnd={(e) => {
+                if (e.animationName !== 'stroke-guide-hold') return;
+                setMistake(current => current?.revision === mistake.revision ? null : current);
+              }}
+            >
+              <svg viewBox={`0 0 ${surfaceSize} ${surfaceSize}`} focusable="false">
+                <path
+                  className="stroke-guide-path"
+                  d={medianGuidePath(data.hanziWriter.medians[mistake.stroke])}
+                  pathLength={1}
+                  style={{ animationDuration: `${guideDurationMs(data.hanziWriter.medians[mistake.stroke])}ms` }}
+                  transform={HanziWriter.getScalingTransform(surfaceSize, surfaceSize, WRITER_PADDING).transform}
+                />
+              </svg>
+            </div>
+          )}
           {phase === 'quiz' && <span data-testid="quiz-ready" hidden />}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
+          {phase === 'quiz' && !guideSeen && (
+            <GestureGuide
+              guideKey={guideKey}
+              kind="trace"
+              caption="跟著手指，寫第一筆"
+              toSelector='[data-testid="writer-box"]'
+              tracePoints={(data.hanziWriter.medians[0] ?? []).map(([x, y]) => {
+                const edge = surfaceSize || 300;
+                return {
+                  x: (WRITER_PADDING + (x / 1024) * (edge - WRITER_PADDING * 2)) / edge,
+                  y: (WRITER_PADDING + (1 - (y + 124) / 1024) * (edge - WRITER_PADDING * 2)) / edge,
+                };
+              })}
+              onSeen={onGuideSeen}
+            />
+          )}
         </div>
-        <p className="stroke-hint" role="status">
-          {phase === 'animating' && '看筆順 👀'}
-          {phase === 'quiz' && '換你寫寫看 ✏️'}
-          {phase === 'done' && '寫完了，好棒！⭐'}
+        <button
+          type="button"
+          className="r2-stroke-action"
+          data-testid="btn-rewrite"
+          onClick={() => {
+            ++demoRun.current;
+            setFocusWriting(true);
+            // First tap enlarges the board without discarding a partially written character.
+            if (!focusWriting && phase === 'quiz') return;
+            writerRef.current?.cancelQuiz();
+            void writerRef.current?.hideCharacter({ duration: 0 });
+            startQuiz();
+          }}
+        >
+          <Art id={clay ? "ui/stage-skins/stroke-write" : "ui/pencil"} decorative /> <span>寫字</span>
+        </button>
+      </div>
+      <div className="r2-stroke-message">
+        <p className="stroke-hint flow-mascot-inline" role="status">
+          {phase === 'animating' && <>看筆順 <Art id="ui/eye" className="stroke-step-eye" decorative /></>}
+          {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
+          {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
       <aside className="stroke-side">
-        <Ruby item={{ c: data.char, z: data.zhuyin }} size={92} />
-        <p className="stroke-meta">
-          部首：{data.radical}　{data.strokeCount} 畫
-        </p>
-        {data.otherReadings.length > 0 && (
-          <div className="other-readings">
-            <button
-              type="button"
-              className="chip-btn"
-              onClick={() => setShowOther((s) => !s)}
-              aria-expanded={showOther}
-            >
-              另一個讀音
-            </button>
-            {showOther &&
-              data.otherReadings.map(([z, words]) => (
-                <p key={z} className="other-reading-line">
-                  {z}：{words.join('、')}
-                </p>
-              ))}
-          </div>
-        )}
-        <div className="stroke-buttons">
-          <button type="button" className="big-btn" data-testid="btn-replay" onClick={playAnimation}>
-            ▶️ 筆順
-          </button>
-          <button
-            type="button"
-            className="big-btn"
-            data-testid="btn-rewrite"
-            onClick={() => {
-              writerRef.current?.cancelQuiz();
-              writerRef.current?.hideCharacter();
-              startQuiz();
-            }}
-          >
-            ✏️ 寫字
-          </button>
-          <button type="button" className="big-btn" data-testid="btn-say" onClick={() => say(data.say)}>
-            🔊 念
-          </button>
+        <div className="stroke-reference">
+          <p className="stroke-meta stroke-meta-inline" data-testid="stroke-meta-inline">
+            <span>注音：{data.zhuyin}</span>
+            <span>部首：{data.radical}</span>
+            <span className="stroke-count">{data.strokeCount} 畫</span>
+          </p>
+          {data.otherReadings.length > 0 && (
+            <div className="other-readings">
+              <button
+                type="button"
+                className="chip-btn" data-ui="chip"
+                onClick={() => setShowOther((s) => !s)}
+                aria-expanded={showOther}
+              >
+                另一個讀音
+              </button>
+              {showOther &&
+                data.otherReadings.map(([z, words]) => (
+                  <p key={z} className="other-reading-line">
+                    {z}：{words.join('、')}
+                  </p>
+                ))}
+            </div>
+          )}
         </div>
       </aside>
+      <Art id="ui/stage-skins/stroke-mascot-r2" className="r2-stroke-mascot" decorative />
     </div>
   );
 }
@@ -181,7 +302,8 @@ function makeTiles(items: RubyChar[], seed: string, rotate: boolean): Tile[] {
   const tiles = items.map((item, i) => ({
     id: `${seed}-${i}-${item.c}`,
     item,
-    rotate: rotate ? ((i * 37) % 17) - 8 : 0,
+    // 看板 #203：旋轉 ±8 度時 bounding box 與鄰卡/格子重疊互擋，降為 ±3 度。
+    rotate: rotate ? ((i * 37) % 7) - 3 : 0,
   }));
   const shuffled = seededShuffle(tiles, seed);
   // 洗完跟答案順序一樣就轉一格，免得不用拼
@@ -195,36 +317,73 @@ export function CharFlow({
   lesson,
   data,
   step,
+  guidesSeen,
+  onGuideSeen,
   onStepChange,
   onBack,
+  onBackToMap,
   onFinish,
   onWritingDone,
+  dictationPending,
+  onDictationResult,
 }: {
   lesson: Lesson;
   data: CharData;
   step: FlowStep;
+  guidesSeen: Record<string, boolean>;
+  onGuideSeen: (guideKey: string) => void;
   onStepChange: (step: FlowStep) => void;
   onBack: () => void;
+  onBackToMap: () => void;
   onFinish: () => void;
   onWritingDone: (mistakes: number) => void;
+  /** 存檔裡這個字還欠一次默寫重現（中斷續玩） */
+  dictationPending: boolean;
+  onDictationResult: (score: number, pending: boolean) => void;
 }) {
+  const [strokeDone, setStrokeDone] = useState(false);
+  const [wordDone, setWordDone] = useState(false);
   const [wordIdx, setWordIdx] = useState(0);
   const [sentIdx, setSentIdx] = useState(0);
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
   const [burst, setBurst] = useState(false);
+  // 白紙默寫（#100）：寫字關下一步先默寫；<60 分隔一關重現，
+  // 每重現一次消耗一關，最後一關後的默寫低分就結束，不無限循環。
+  const [recallActive, setRecallActive] = useState(false);
+  const [recallSeq, setRecallSeq] = useState(0);
+  const [recallIsRepeat, setRecallIsRepeat] = useState(false);
+  const [recallCanReappear, setRecallCanReappear] = useState(false);
+  const [initialRecallDone, setInitialRecallDone] = useState(false);
+  const [reappearDue, setReappearDue] = useState(false);
+  const [pendingFinish, setPendingFinish] = useState(false);
 
   const word = data.words[wordIdx];
   const sentence = data.sentences[sentIdx];
+  const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
+  const prompt = step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
+  // 默寫中不念答案：提示語音整段停掉，默寫結束進下一關才念那一關的題目
+  usePromptSpeech(
+    recallActive
+      ? `${lesson.id}/${data.char}/dictation/${recallSeq}`
+      : `${lesson.id}/${data.char}/${step}/${wordIdx}/${sentIdx}`,
+    recallActive ? '' : prompt ?? '',
+  );
 
   const wordTiles = useMemo(() => {
     if (!word) return [];
     const distractorPool = lesson.chars
       .map((c) => c.char)
       .filter((c) => !word.w.includes(c));
-    const distractor = distractorPool[(data.char.charCodeAt(0) + wordIdx) % distractorPool.length];
-    const dData = lesson.chars.find((c) => c.char === distractor);
     const items = [...word.ruby];
-    if (dData) items.push({ c: dData.char, z: dData.zhuyin });
+    // Target tray holds four cards; fill short words with extra distractors.
+    const needed = Math.max(1, 4 - word.ruby.length);
+    for (let i = 0; i < needed && distractorPool.length > 0; i += 1) {
+      const distractor = distractorPool[(data.char.charCodeAt(0) + wordIdx + i) % distractorPool.length];
+      const dData = lesson.chars.find((c) => c.char === distractor);
+      if (dData && !items.some((item) => item.c === dData.char)) {
+        items.push({ c: dData.char, z: dData.zhuyin });
+      }
+    }
     return makeTiles(items, `word-${lesson.id}-${data.char}-${word.w}`, false);
   }, [word, lesson, data.char, wordIdx]);
 
@@ -241,132 +400,276 @@ export function CharFlow({
     [sentence],
   );
 
-  const next = () => {
-    stopSaying();
+  type ResumeKind = 'word' | 'sentence' | 'finish';
+  const nextKind = (): ResumeKind => {
     if (step === 'stroke') {
-      if (data.words.length > 0) onStepChange('word');
-      else if (data.sentences.length > 0) onStepChange('sentence');
-      else onFinish();
-    } else if (step === 'word') {
-      if (wordIdx + 1 < data.words.length) setWordIdx(wordIdx + 1);
-      else if (data.sentences.length > 0) {
-        onStepChange('sentence');
-        setSentPhase('show');
-      } else onFinish();
-    } else {
-      if (sentIdx + 1 < data.sentences.length) {
-        setSentIdx(sentIdx + 1);
-        setSentPhase('show');
-      } else onFinish();
+      if (data.words.length > 0) return 'word';
+      if (data.sentences.length > 0) return 'sentence';
+      return 'finish';
+    }
+    if (step === 'word') {
+      if (wordIdx + 1 < data.words.length) return 'word';
+      if (data.sentences.length > 0) return 'sentence';
+      return 'finish';
+    }
+    return sentIdx + 1 < data.sentences.length ? 'sentence' : 'finish';
+  };
+
+  /** 把底層關卡推進到下一關（默寫畫面蓋在上面，默寫完直接露出那一關）。 */
+  const advanceRegular = (): ResumeKind => {
+    const kind = nextKind();
+    if (kind === 'word') {
+      if (step === 'stroke') onStepChange('word');
+      else {
+        setWordDone(false);
+        setWordIdx(wordIdx + 1);
+      }
+    } else if (kind === 'sentence') {
+      if (step !== 'sentence') onStepChange('sentence');
+      else setSentIdx(sentIdx + 1);
+      setSentPhase('show');
+    }
+    return kind;
+  };
+
+  const showRecall = (isRepeat: boolean) => {
+    const kind = advanceRegular();
+    // 後面還有 regular 關才排得下重現；默寫後直接結束的低分不重現
+    setRecallCanReappear(kind !== 'finish');
+    setPendingFinish(kind === 'finish');
+    setRecallIsRepeat(isRepeat);
+    setRecallSeq((s) => s + 1);
+    setRecallActive(true);
+  };
+
+  const next = () => {
+    if (!canAdvance) return;
+    stopSaying();
+    window.scrollTo(0, 0);
+    if (step === 'stroke' && !initialRecallDone) {
+      showRecall(dictationPending);
+      return;
+    }
+    if (reappearDue) {
+      setReappearDue(false);
+      showRecall(true);
+      return;
+    }
+    if (advanceRegular() === 'finish') onFinish();
+  };
+
+  const handleDictationResult = (score: number) => {
+    const reappear = score < 60 && recallCanReappear;
+    setInitialRecallDone(true);
+    setReappearDue(reappear);
+    onDictationResult(score, reappear);
+  };
+
+  const handleDictationNext = () => {
+    stopSaying();
+    window.scrollTo(0, 0);
+    setRecallActive(false);
+    if (pendingFinish) {
+      setPendingFinish(false);
+      onFinish();
     }
   };
 
-  useEffect(() => {
-    if (step === 'sentence' && sentPhase === 'show' && sentence) {
-      say(sentence.text);
-    }
-  }, [step, sentPhase, sentence]);
-
+  const clay = step === 'stroke';
+  const clayPractice = step !== 'stroke';
   const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
+  if (recallActive) {
+    return (
+      <DictationRecall
+        key={recallSeq}
+        data={data}
+        guideKey={`dictation:${lesson.id}:${data.char}`}
+        guideSeen={Boolean(guidesSeen[`dictation:${lesson.id}:${data.char}`])}
+        onGuideSeen={onGuideSeen}
+        isRepeat={recallIsRepeat}
+        canReappear={recallCanReappear}
+        onResult={handleDictationResult}
+        onNext={handleDictationNext}
+        onBackToMap={onBackToMap}
+      />
+    );
+  }
+
   return (
-    <main className="screen flow-screen">
+    <main className={`screen flow-screen flow-${step}${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
-          ⬅️
-        </button>
-        <h1 className="map-title">
-          「{data.char}」{stepLabel}
+        {/* 看板 #157：拼句頁首返回改共用 IconButton；筆順/拼詞（#156）維持原鈕 */}
+        {step === 'sentence' ? (
+          <IconButton className="round-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
+            <Art id="ui/stage-skins/sentence-back" alt="左箭頭" decorative />
+          </IconButton>
+        ) : (
+          <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回上一步" data-testid="btn-flow-back" onClick={onBack}>
+            <Art id={clay || clayPractice ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
+          </button>
+        )}
+        <h1 className={step === 'word' ? 'r4-word-heading' : 'map-title'}>
+          {step === 'word' ? <>拼詞 <span className="r4-word-hint">把字卡拖進空格</span></> : <>「{data.char}」{stepLabel}</>}
         </h1>
-        <span className="flow-dots" aria-hidden>
-          <span className={step === 'stroke' ? 'dot dot-on' : 'dot'} />
-          <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
-          <span className={step === 'sentence' ? 'dot dot-on' : 'dot'} />
-        </span>
+        {step === 'word' && prompt && (
+          <button type="button" className="round-btn r3-word-replay" data-ui="icon-btn" data-testid="btn-prompt-replay" aria-label="點我聽" onClick={() => say(prompt)}>
+            <Art id="ui/stage-skins/stroke-say" decorative />
+          </button>
+        )}
+        {step === 'sentence' && <span className="flow-dots" aria-hidden>
+          <span className="dot" /><span className="dot" /><span className="dot dot-on" />
+        </span>}
       </header>
 
-      {step === 'stroke' && <CharStroke data={data} onWritingDone={onWritingDone} />}
+      {step === 'stroke' && <CharStroke data={data} guideKey={`stroke:${lesson.id}:${data.char}`} guideSeen={Boolean(guidesSeen[`stroke:${lesson.id}:${data.char}`])} onGuideSeen={onGuideSeen} alreadyWritten={strokeDone} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} />}
+
+      {step === 'sentence' && prompt && (
+        <div className="flow-prompt-audio">
+          <Chip className="chip-btn" data-testid="btn-prompt-replay" onClick={() => say(prompt)}>
+            <Art id={clayPractice ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> 點我聽
+          </Chip>
+        </div>
+      )}
 
       {step === 'word' && word && (
-        <section className="build-section">
-          <p className="build-prompt">
-            把字卡拖進格子，拼出一個詞
-            <button type="button" className="chip-btn" onClick={() => say(word.w)}>
-              🔊 聽聽看
-            </button>
-          </p>
+        <section className="build-section r3-word-stage" data-word-length={word.ruby.length} data-long={wordTiles.length > 4} aria-label="把字卡拖進格子，拼出一個詞">
+          <WordCountingArt word={word.w} lesson={lesson} />
           <TileBoard
             key={`w-${wordIdx}`}
             slots={word.ruby}
+            slotSize={72}
+            middle={
+              <div className="r3-word-actions">
+                <Art id="ui/stage-skins/word-mascot-r3" decorative className="r3-word-mascot" />
+                <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next r3-word-next" data-ui="next-btn"
+                  aria-label="下一步" data-testid="btn-next" disabled={!canAdvance} onClick={next}>
+                  <Art id="ui/stage-skins/practice-next" decorative />
+                  <span className="r1-next-label">下一步</span>
+                </button>
+              </div>
+            }
+            completed={wordDone}
+            hintAfter={2}
             tiles={wordTiles}
             onComplete={() => {
-              say(word.w);
+              setWordDone(true);
+              sayFeedback('complete', word.w);
               setBurst(true);
+              celebrate('correct');
             }}
           />
           {burst && <StarBurst onDone={() => setBurst(false)} />}
+          {!guidesSeen[`word:${lesson.id}:${data.char}`] && (
+            <GestureGuide
+              guideKey={`word:${lesson.id}:${data.char}`}
+              kind="drag"
+              caption="把字卡拖進格子"
+              fromSelector=".tray"
+              toSelector='[data-testid="slot"][data-index="0"]'
+              ghostLabel="？"
+              onSeen={onGuideSeen}
+            />
+          )}
         </section>
       )}
 
       {step === 'sentence' && sentence && (
         <section className="build-section">
+          {/* Target sentence stage shows the boy/girl stage skin while building;
+              the lesson illustration still appears on the done screen below. */}
+          {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
               <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
               <div className="sentence-actions">
-                <button type="button" className="big-btn" onClick={() => say(sentence.text)}>
-                  🔊 念一次
-                </button>
-                <button
-                  type="button"
+                <PrimaryButton
                   className="big-btn big-btn-primary"
                   data-testid="btn-scatter"
                   onClick={() => setSentPhase('build')}
                 >
-                  🧩 開始拼
-                </button>
+                  <Art id={clayPractice ? "ui/stage-skins/quiz-next" : "ui/puzzle"} alt="拼圖" decorative /> 開始拼
+                </PrimaryButton>
               </div>
+              {!guidesSeen[`sentence:${lesson.id}:${data.char}`] && (
+                <GestureGuide
+                  guideKey={`sentence:${lesson.id}:${data.char}`}
+                  kind="tap"
+                  caption="點開始拼"
+                  toSelector='[data-testid="btn-scatter"]'
+                  onSeen={onGuideSeen}
+                />
+              )}
             </div>
           )}
           {sentPhase === 'build' && (
             <>
-              <p className="build-prompt">把字卡拖回格子裡</p>
+              <div className="sentence-build-hint">
+                <p className="build-prompt flow-mascot-inline">把字卡拖回格子裡</p>
+              </div>
               <TileBoard
                 key={`s-${sentIdx}`}
                 slots={sentSlots}
                 tiles={sentTiles}
-                ghost
+                hintAfter={2}
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');
-                  say(sentence.text);
+                  sayFeedback('complete', sentence.text);
                   setBurst(true);
+                  celebrate('correct');
                 }}
               />
+              {!guidesSeen[`sentence-build:${lesson.id}:${data.char}`] && (
+                <GestureGuide
+                  guideKey={`sentence-build:${lesson.id}:${data.char}`}
+                  kind="drag"
+                  caption="把字卡拖回格子裡"
+                  fromSelector=".tray"
+                  toSelector='[data-testid="slot"][data-index="0"]'
+                  ghostLabel="？"
+                  onSeen={onGuideSeen}
+                />
+              )}
             </>
           )}
           {sentPhase === 'done' && (
             <div className="sentence-done">
-              <div className="emoji-pic" data-testid="emoji-pic" aria-hidden>
-                {sentence.pic}
+              <div className="emoji-pic" data-testid="emoji-pic">
+                <Art missingText={clayPractice ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
               </div>
-              <RubyLine ruby={sentence.ruby} size={56} highlight={data.char} />
+              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
             </div>
           )}
           {burst && <StarBurst onDone={() => setBurst(false)} />}
         </section>
       )}
 
-      <footer className="flow-footer">
-        <button
-          type="button"
-          className="big-btn big-btn-primary next-btn"
-          data-testid="btn-next"
-          onClick={next}
-        >
-          下一步 ➡️
-        </button>
-      </footer>
+      {(step !== 'word' || !word) && <footer className="flow-footer r1-learning-footer">
+        {step !== 'stroke' && <Art id="ui/stage-skins/map-mascot" decorative className="r1-learning-mascot" />}
+        {step === 'sentence' ? (
+          <button
+            type="button"
+            className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" data-ui="next-btn" aria-label="下一步"
+            data-testid="btn-next"
+            disabled={!canAdvance}
+            onClick={next}
+          >
+            <Art id="ui/stage-skins/practice-next" decorative /><span className="r1-next-label">下一步</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="big-btn big-btn-primary next-btn r1-orange-next r4-next-reveal" data-ui="next-btn" aria-label="下一步"
+            data-testid="btn-next"
+            disabled={!canAdvance}
+            onClick={next}
+          >
+            <Art id={clay ? "ui/stage-skins/stroke-next" : "ui/stage-skins/practice-next"} decorative /><span className="r1-next-label">下一步</span>
+          </button>
+        )}
+      </footer>}
     </main>
   );
 }
+

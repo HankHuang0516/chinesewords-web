@@ -1,0 +1,256 @@
+/* 共用元件（docs/UI-SPEC.md 第 2 節）：同類同大，頁面只能管位置。
+   本檔 font-size/border-radius/color/background/box-shadow/gap/padding/margin 只寫 var(--…)。 */
+.ui-icon-btn {
+  width: var(--size-icon-btn);
+  height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn);
+  min-height: var(--size-icon-btn);
+  border-radius: var(--radius-circle);
+  border: var(--border-w) solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  padding: var(--space-4);
+  margin: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+}
+.ui-icon-btn > img,
+.ui-icon-btn > svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  flex: none;
+}
+.ui-primary-btn,
+.ui-secondary-btn {
+  width: var(--size-btn-w);
+  min-width: var(--size-btn-w);
+  height: var(--size-btn-h);
+  min-height: var(--size-btn-h);
+  max-width: var(--size-btn-w);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: var(--space-12) var(--space-24);
+  margin: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  cursor: pointer;
+}
+.ui-primary-btn {
+  border: var(--border-w) solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: var(--shadow-2);
+}
+.ui-secondary-btn {
+  border: var(--border-w) solid var(--secondary);
+  background: var(--card);
+  color: var(--secondary);
+  box-shadow: var(--shadow-1);
+}
+.ui-primary-btn:disabled,
+.ui-secondary-btn:disabled,
+.ui-chip:disabled,
+.ui-choice:disabled,
+.ui-icon-btn:disabled {
+  background: var(--locked);
+  color: var(--card);
+  border-color: var(--locked);
+  cursor: not-allowed;
+}
+.ui-btn-row {
+  display: flex;
+  gap: var(--space-12);
+}
+.ui-btn-row > .ui-primary-btn,
+.ui-btn-row > .ui-secondary-btn {
+  flex: none;
+}
+.ui-chip {
+  width: var(--size-chip-w);
+  max-width: var(--size-chip-w);
+  height: var(--size-chip-h);
+  min-height: var(--size-chip-h);
+  min-width: var(--size-chip-w);
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: var(--space-8) var(--space-16);
+  margin: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  cursor: pointer;
+}
+.ui-card {
+  border-radius: var(--radius-card);
+  border: var(--border-w) solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  padding: var(--space-16);
+  margin: var(--space-4);
+}
+.ui-panel {
+  border-radius: var(--radius-card);
+  border: var(--border-w) solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  padding: var(--space-16);
+  margin: var(--space-4);
+}
+@media (min-width: 768px) {
+  .ui-panel {
+    padding: var(--space-24);
+  }
+}
+.ui-choice {
+  width: 100%;
+  height: 100%;
+  min-height: var(--size-btn-h);
+  border-radius: var(--radius-card);
+  border: var(--border-w) solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.3;
+  padding: var(--space-12) var(--space-16);
+  margin: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  cursor: pointer;
+}
+.ui-choice[data-state="selected"] {
+  border-color: var(--primary);
+  background: var(--panel);
+  color: var(--ink);
+}
+.ui-choice[data-state="ok"] {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: var(--card);
+}
+.ui-choice[data-state="warn"] {
+  border-color: var(--warn);
+  background: var(--warn);
+  color: var(--primary-ink);
+}
+.ui-choice[data-state="bad"] {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--card);
+}
+.ui-choice[data-state="locked"] {
+  border-color: var(--locked);
+  background: var(--locked);
+  color: var(--card);
+}
+/* 展示頁（#/ui-showcase）：只用 tokens 量 A/B/C/E/F */
+.ui-showcase {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  min-height: 100dvh;
+  padding: var(--space-16);
+  margin: var(--space-4);
+}
+.ui-showcase-inner {
+  max-width: var(--size-content-max);
+  margin: var(--space-4);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.ui-showcase h1 {
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+  margin: var(--space-4);
+  text-align: center;
+}
+.ui-showcase h2 {
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  margin: var(--space-4);
+}
+.ui-showcase p {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: var(--space-4);
+}
+.ui-showcase .ui-xs {
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+.ui-showcase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+.ui-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+.ui-char {
+  border-radius: var(--radius-card);
+  font-family: var(--kai);
+  font-size: var(--fs-char-64);
+  line-height: 1.2;
+  color: var(--ink);
+  text-align: center;
+}
+.ui-star {
+  color: var(--star);
+  font-size: var(--fs-lg);
+}
+
+/* 看板196 二退修：.clay-panel button 的 min-width/max-width 覆寫共用 token 寬，
+   locked-quiz/story 面板內寬不足，單鈕 primary 被 flex 縮至 268（其餘畫面 280，audit C1）。
+   面板動作列只有一顆 primary/secondary 時回 token 寬且不縮；雙鈕面板（如 quiz 結果）不受影響。 */
+.clay-panel .clay-panel-actions > .ui-primary-btn:only-child,
+.clay-panel .clay-panel-actions > .ui-secondary-btn:only-child {
+  flex: none;
+  width: var(--size-btn-w);
+  min-width: var(--size-btn-w);
+  max-width: var(--size-btn-w);
+}
+
+/* 看板 203：ui-showcase 手機寬兩顆 280px 按鈕並排溢出畫面（scrollW 604），
+   按鈕列改換行；choice 寬 100% 加 margin 也不得超出格子。 */
+.ui-btn-row { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+.ui-choice { box-sizing: border-box; max-width: calc(100% - var(--space-8)); }
+.ui-showcase, .ui-showcase-inner { box-sizing: border-box; max-width: 100%; }

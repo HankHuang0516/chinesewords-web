@@ -1,19 +1,21 @@
+import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test } from '@playwright/test';
 
 // M3 可上線要求（WEB-PLAN 第 10 節）：base 路徑、無第三方請求、載入重試、
 // 關於頁外部連結長按、無台灣語音首次提示一次。
 
-test('base 路徑下首頁與課程 JSON 載入，且不連第三方', async ({ page }, testInfo) => {
+test('base 路徑下首頁與課程 JSON 載入，且不連第三方', async ({ page, baseURL }, testInfo) => {
   test.skip(
     !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
     '只在 iPad（Chromium/WebKit）跑',
   );
+  const origin = new URL(baseURL!).origin;
   const external: string[] = [];
   const requested: string[] = [];
   page.on('request', (r) => {
     const u = new URL(r.url());
     requested.push(u.pathname);
-    if (u.origin !== 'http://localhost:4173') external.push(r.url());
+    if (u.origin !== origin) external.push(r.url());
   });
   await page.goto('./#/');
   await expect(page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]')).toBeVisible();
@@ -90,6 +92,7 @@ test('沒有台灣語音時首次提示一次，關掉後不再跳', async ({ pa
   test.skip(hasTw, '這台測試機有台灣語音，提示本來就不該跳');
   const note = page.locator('[data-testid="voice-first-note"]');
   await expect(note).toBeVisible({ timeout: 10_000 });
+  await note.locator("summary").click();
   await page.locator('[data-testid="voice-note-dismiss"]').click();
   await expect(note).toHaveCount(0);
   await page.reload();
@@ -98,6 +101,7 @@ test('沒有台灣語音時首次提示一次，關掉後不再跳', async ({ pa
 });
 
 test('手機測驗四張字卡一排整齊', async ({ page }, testInfo) => {
+  await unlockQuizzesForTest(page, 'k1-01');
   test.skip(testInfo.project.name !== 'mobile', '只在手機跑');
   await page.goto('./#/lesson/k1-01/quiz/0');
   const tiles = page.locator('[data-testid="tile"]');
@@ -187,17 +191,17 @@ test('斷網進課：載入畫面有回首頁，恢復網路後自動進得去',
   await expect(page.locator('[data-testid="station"]').first()).toBeVisible({ timeout: 30_000 });
 });
 
-test('首頁課卡圖示照 index.json icon 欄位，一下不重複', async ({ page }, testInfo) => {
+test('首頁課卡圖示是 Art 插槽（<課號>/cover），19 課不重複', async ({ page }, testInfo) => {
   test.skip(
     !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
     '只在 iPad（Chromium/WebKit）跑',
   );
   await page.goto('./#/');
-  const card = (id: string) => page.locator(`[data-testid="lesson-card"][data-lesson="${id}"]`);
-  await expect(card('k1b-01')).toContainText('👀');
-  await expect(card('k1b-02')).toContainText('🌷');
-  await expect(card('k1b-03')).toContainText('🎵');
-  await expect(card('k1b-05')).toContainText('🌱');
-  await expect(card('k1b-08')).toContainText('☔');
-  await expect(card('k1-01')).toContainText('👏');
+  const ids = await page
+    .locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute('data-art-id')));
+  expect(ids).toHaveLength(19);
+  expect(new Set(ids).size).toBe(19);
+  expect(ids).toContain('k1b-01/cover');
+  expect(ids).toContain('k1-01/cover');
 });

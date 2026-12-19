@@ -1,4 +1,5 @@
-/** 5 顆心：答錯碎一顆（變灰），心用完也要讓他做完。 */
+import { Art } from '../art/Art';
+/** 5 顆心：答錯碎一顆（變灰），心用完由測驗顯示再挑戰選項。 */
 export function Hearts({ left, total = 5 }: { left: number; total?: number }) {
   return (
     <div
@@ -16,7 +17,7 @@ export function Hearts({ left, total = 5 }: { left: number; total?: number }) {
           data-state={i < left ? 'full' : 'lost'}
           aria-hidden
         >
-          {i < left ? '❤️' : '💔'}
+          {i < left ? <Art id="ui/heart" alt="紅心" decorative /> : <Art id="ui/heart-broken" alt="碎掉的心" decorative />}
         </span>
       ))}
     </div>

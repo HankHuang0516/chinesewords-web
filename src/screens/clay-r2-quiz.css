@@ -1,0 +1,303 @@
+/* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
+:root {
+  --quiz-layout-1: max(10px, 2dvh) 16px;
+  --quiz-layout-2: clamp(8px, 5vw, 55px);
+  --quiz-layout-3: clamp(15px, 4dvh, 34px);
+  --quiz-layout-4: 7dvh;
+}
+/* Use the approved quiz art, not system icon glyphs. Preserve the order of
+   live controls and reserve the large decoration its own area. */
+#root .clay-r2-quiz {
+  --r2-tile: clamp(72px, 21vw, 91px);
+  --r2-picture: clamp(74px, calc(100dvh - 485px), 225px);
+  --r2-next: clamp(56px, 12dvh, 92px);
+}
+#root .clay-r2-quiz .quiz-body { max-width: none; }
+#root .clay-r2-quiz .quiz-progress { margin-block: 0; }
+#root .clay-r2-quiz .quiz-sentence { width: 100%; }
+#root .clay-r2-quiz .tile-board { position: relative; isolation: isolate; }
+#root .clay-r2-quiz .tile-board::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 max(12%, 5px) calc(var(--r2-tile) + 14px);
+  background-image: url('/art/ui/stage-skins/quiz-panel.webp');
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+#root .clay-r2-quiz .r2-quiz-scene { order: -1; padding-top: var(--space-12); }
+#root .clay-r2-quiz .quiz-pic {
+  width: min(72%, var(--r2-picture));
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#root .clay-r2-quiz .quiz-pic > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+#root .clay-r2-quiz .quiz-sentence .slots {
+  box-sizing: border-box;
+  max-width: 82%;
+  padding: var(--space-4) var(--space-12);
+  gap: var(--space-4);
+}
+#root .clay-r2-quiz .quiz-sentence .slots > .ruby { flex-shrink: 0; }
+#root .clay-r2-quiz .tile-board .tray { padding-inline: 0; gap: var(--space-4); }
+#root .clay-r2-quiz .tile-board .tile {
+  width: var(--r2-tile);
+  height: var(--r2-tile);
+  min-width: 72px;
+  min-height: 72px;
+}
+#root .clay-r2-quiz > .topbar .hearts {
+  font-size: var(--fs-char-48);
+  gap: var(--space-4);
+}
+#root .clay-r2-quiz .hearts .heart { opacity: 1; }
+#root .clay-r2-quiz .quiz-correct { position: relative; }
+#root .clay-r2-quiz .quiz-actions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 100%;
+}
+#root .clay-r2-quiz .quiz-actions .chip-btn { width: max-content; margin: 0; justify-self: start; }
+#root .clay-r2-quiz .quiz-actions .r1-orange-next {
+  --r1-next-size: var(--r2-next);
+  min-width: 56px;
+  width: var(--r1-next-size);
+  height: var(--r1-next-size);
+  padding: 0;
+  order: 2;
+}
+#root .clay-r2-quiz .quiz-actions .r1-orange-next .art-slot { width: 100%; height: 100%; object-fit: contain; }
+#root .clay-r2-quiz .quiz-actions .r1-next-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden;
+}
+#root .clay-r2-quiz .r2-quiz-mascot {
+  align-self: end;
+  justify-self: end;
+  order: 3;
+  pointer-events: none;
+}
+#root .clay-r2-quiz .r2-quiz-mascot img {
+  display: block;
+  width: clamp(56px, 23vw, 105px);
+  height: clamp(54px, 11dvh, 96px);
+  object-fit: contain;
+}
+#root .clay-r2-quiz-finished .quiz-finished {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: calc(100dvh - 76px);
+  width: 100%;
+}
+#root .clay-r2-quiz-finished .big-message {
+  background-image: url('/art/ui/stage-skins/quiz-result-title-r2.webp'), url('/art/ui/stage-skins/quiz-panel.webp');
+  background-position: center, center;
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat;
+  box-shadow: none;
+  width: min(89vw, 520px);
+  padding: var(--quiz-layout-1);
+  text-align: center;
+  font-size: var(--fs-xl);
+  color: var(--primary-ink);
+}
+#root .clay-r2-quiz-finished .quiz-result-platform { width: min(85vw, 600px); }
+#root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars {
+  font-size: var(--fs-char-96);
+  gap: var(--space-4);
+}
+#root .clay-r2-quiz-finished .quiz-finished-hearts { padding: var(--space-4); }
+#root .clay-r2-quiz-finished .quiz-finished-hearts .hearts { font-size: var(--fs-char-64); }
+#root .clay-r2-quiz-finished .quiz-result-mascot { margin: 0; pointer-events: none; }
+#root .clay-r2-quiz-finished .quiz-result-mascot img {
+  display: block;
+  width: min(49vw, 23dvh, 230px);
+  height: min(49vw, 23dvh, 230px);
+  object-fit: contain;
+}
+#root .clay-r2-quiz-finished .quiz-result-controls { gap: var(--quiz-layout-2); }
+#root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot { width: clamp(64px, 15dvh, 148px); }
+#root .clay-r2-quiz-finished .quiz-result-controls .next-btn span { padding: var(--space-4) var(--space-8); }
+
+#root .clay-r2-quiz-finished .quiz-result-mascot { position: relative; }
+#root .clay-r2-quiz-finished .quiz-result-mascot > .r1-result-kids {
+  position: absolute; left: calc(100% + 4px); right: auto; top: auto; bottom: 3px;
+  width: min(19vw, 90px); height: auto; max-height: 65%;
+}
+@media (max-width: 380px) {
+  #root .clay-r2-quiz-finished .quiz-result-mascot > .r1-result-kids { display: none; }
+}
+
+@media (min-width: 900px) and (min-height: 700px) {
+  #root .clay-r2-quiz {
+    --r2-tile: clamp(112px, 13.5vw, 145px);
+    --r2-picture: clamp(145px, 27dvh, 218px);
+    --r2-next: clamp(106px, 15vw, 155px);
+  }
+  #root .clay-r2-quiz .quiz-body:not(.quiz-finished) { width: min(94%, 960px); }
+  #root .clay-r2-quiz .tile-board::before { inset-inline: 20%; }
+  #root .clay-r2-quiz .quiz-sentence .slots { width: min(53%, 490px); }
+  #root .clay-r2-quiz .tile-board .tray { gap: var(--space-4); }
+  #root .clay-r2-quiz > .topbar .hearts { font-size: var(--fs-char-64); }
+  #root .clay-r2-quiz .quiz-actions { grid-template-columns: auto 1fr var(--r2-next); }
+  #root .clay-r2-quiz .quiz-actions .r1-orange-next { grid-column: 3; position: absolute; right: 0; bottom: 51px; }
+  #root .clay-r2-quiz .quiz-actions .chip-btn { grid-column: 1; }
+  #root .clay-r2-quiz .r2-quiz-mascot { position: absolute; left: 0; bottom: 124px; }
+  #root .clay-r2-quiz .r2-quiz-mascot img { width: min(16vw, 165px); height: min(21dvh, 160px); }
+  #root .clay-r2-quiz-finished .quiz-finished {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+  #root .clay-r2-quiz-finished .big-message { grid-area: 1 / 2; }
+  #root .clay-r2-quiz-finished .quiz-result-platform { grid-area: 2 / 2; width: 100%; }
+  #root .clay-r2-quiz-finished .quiz-result-mascot { grid-area: 2 / 1; }
+  #root .clay-r2-quiz-finished .quiz-result-mascot img { width: min(21vw, 220px); height: min(21vw, 220px); }
+  #root .clay-r2-quiz-finished .quiz-result-mascot > .r1-result-kids { bottom: auto; top: 101%; left: 20%; width: 50%; }
+  #root .clay-r2-quiz-finished .quiz-result-controls { grid-area: 3 / 2; }
+  #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars { font-size: var(--fs-char-96); }
+}
+@media (max-width: 640px) {
+  #root .clay-r2-quiz .quiz-sentence .slots { max-width: 89%; }
+  #root .clay-r2-quiz .tile-board::before { inset-block-end: calc(var(--r2-tile) + 10px); }
+  #root .clay-r2-quiz .r2-quiz-scene { padding-top: var(--quiz-layout-3); }
+}
+@media (max-width: 640px) and (max-height: 705px) {
+  #root .clay-r2-quiz .quiz-sentence .slots .ruby { font-size: var(--fs-char-48) !important; }
+  #root .clay-r2-quiz { --r2-picture: clamp(67px, 13dvh, 88px); --r2-tile: 72px; }
+  #root .clay-r2-quiz .r2-quiz-scene { padding-top: var(--space-12); }
+  #root .clay-r2-quiz .r2-quiz-mascot img { width: 58px; height: 58px; }
+  #root .clay-r2-quiz-finished .quiz-result-mascot img { width: 118px; height: 118px; }
+  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot { width: 83px; }
+}
+
+@media (min-width: 641px) {
+  #root .clay-r2-quiz-finished::before, #root .clay-r2-quiz-finished::after {
+    content: ""; position: absolute; pointer-events: none; top: 0; z-index: 0;
+    width: 22vw; height: 14dvh;
+    background-image: url('/art/ui/stage-skins/quiz-result-flags-left-r2.webp');
+    background-position: left top;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  #root .clay-r2-quiz-finished::before { left: 0; }
+  #root .clay-r2-quiz-finished::after { right: 0; background-image: url('/art/ui/stage-skins/quiz-result-flags-right-r2.webp'); background-position: right top; }
+}
+@media (max-width: 640px) and (min-height: 795px) {
+  #root .clay-r2-quiz .quiz-sentence { margin-top: var(--quiz-layout-4); }
+}
+
+#root .clay-r2-quiz .r2-quiz-scene { width:100%; display:grid; justify-items:center; }
+
+@media (max-width:640px) and (min-height:706px) and (max-height:755px) {
+  #root .clay-r2-quiz { --r2-picture:clamp(110px,25dvh,185px); }
+  #root .clay-r2-quiz .r2-quiz-scene { padding-top: var(--space-12); }
+}
+
+/* Reserve the control row on shorter landscape tablets. Put the question
+   progress alongside, rather than underneath, the decorative top frame. */
+@media (min-width: 900px) and (min-height: 700px) {
+  #root .clay-r2-quiz:not(.clay-r2-quiz-finished) .quiz-progress {
+    position: absolute;
+    z-index: 1;
+    /* Board #203 CI sim (no CJK font): -74px put progress dots 4px above
+       the viewport on iPad; -66px keeps them on screen in both fonts. */
+    top: -66px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #root .clay-r2-quiz:not(.clay-r2-quiz-finished) .quiz-body {
+    padding-top: var(--space-24);
+  }
+  #root .clay-r2-quiz .quiz-actions .r1-orange-next {
+    grid-column: 3;
+    right: 0;
+    bottom: 6px;
+    --r1-next-size: clamp(100px, 12vw, 136px);
+  }
+  #root .clay-r2-quiz .r2-quiz-mascot { bottom: 103px; }
+}
+
+@media (min-width: 900px) and (min-height: 700px) {
+  #root .clay-r2-quiz:not(.clay-r2-quiz-finished) .quiz-body { padding-top: var(--space-12); }
+  #root .clay-r2-quiz .quiz-actions { position: relative; height: 0; min-height: 0; }
+  #root .clay-r2-quiz .quiz-actions .chip-btn { position: absolute; left: 0; bottom: 0; }
+  #root .clay-r2-quiz .r2-quiz-mascot { bottom: 62px; }
+}
+
+/* The full-height phone target has a separate, centered heart row. The
+   short-height layout keeps the same hearts next to the heading. */
+@media (max-width: 640px) and (min-height: 795px) {
+  #root .clay-r2-quiz:not(.clay-r2-quiz-finished):has(.quiz-progress) > .topbar .hearts {
+    position: absolute;
+    z-index: 1;
+    top: max(133px, 16dvh);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--fs-char-48);
+    gap: var(--space-4);
+  }
+  #root .clay-r2-quiz-finished .quiz-result-platform {
+    transform: translateY(clamp(18px, 4dvh, 39px));
+  }
+}
+
+/* 看板 #156 tokens：小測驗畫面共用元件尺寸/字級/圓角只用 tokens */
+#root .clay-r2-quiz .round-btn { width: var(--size-icon-btn); height: var(--size-icon-btn); min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); border-radius: var(--radius-pill); font-size: var(--fs-md); box-shadow: var(--shadow-2); padding: var(--space-4); margin: 0; }
+#root .clay-r2-quiz .map-title { font-size: var(--fs-xl); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-8) var(--space-16); }
+#root .clay-r2-quiz .quiz-question-count { font-size: var(--fs-xs); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-12); }
+#root .clay-r2-quiz .build-prompt { font-size: var(--fs-lg); }
+#root .clay-r2-quiz .chip-btn { height: var(--size-chip-h); min-height: var(--size-chip-h); font-size: var(--fs-sm); line-height: 1.5; border-radius: var(--radius-pill); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); margin: 0; }
+#root .clay-r2-quiz .chip-btn .art-slot { width: var(--size-icon); height: var(--size-icon); }
+#root .clay-r2-quiz .r1-next-label { font-size: var(--fs-xs); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-4) var(--space-8); }
+#root .clay-r2-quiz .ruby { font-size: var(--fs-char-48) !important; }
+#root .clay-r2-quiz .ruby-zhuyin { font-size: var(--fs-xs) !important; }
+#root .clay-r2-quiz .tray, #root .clay-r2-quiz .emoji-pic, #root .clay-r2-quiz .quiz-pic, #root .clay-r2-quiz .quiz-lesson-picture { border-radius: var(--radius-card); }
+#root .clay-r2-quiz .quiz-demo-card { font-size: var(--fs-char-48); border-radius: var(--radius-card); }
+#root .clay-r2-quiz .art-placeholder-id { font-size: var(--fs-xs); }
+#root .clay-r2-quiz .clay-panel-actions { display: flex; gap: var(--space-12); }
+#root .clay-r2-quiz .clay-panel-actions .big-btn { flex: 1 1 0; height: var(--size-btn-h); min-height: var(--size-btn-h); font-size: var(--fs-md); line-height: 1.5; border-radius: var(--radius-pill); padding: var(--space-12) var(--space-24); margin: 0; }
+#root .clay-r2-quiz > .topbar .hearts { font-size: var(--fs-lg); gap: var(--space-4); }
+#root .clay-r2-quiz .hearts .heart .art-slot { width: var(--size-icon); height: var(--size-icon); }
+#root .clay-r2-quiz .chip-btn { height: var(--size-chip-h) !important; min-height: var(--size-chip-h) !important; }
+#root .clay-r2-quiz .quiz-demo-card { font-size: var(--fs-xl); }
+#root .clay-r2-quiz .hearts { max-width: 100%; }
+#root .clay-r2-quiz .hearts .heart { width: var(--size-icon); height: var(--size-icon); flex: none; }
+/* 看板 #156 快檢：360 寬 topbar（返回56＋標題＋5心）最小寬超過可用寬，
+   標題改可縮（min-width:0）、心距收攏，總寬回到畫面內，不藏 overflow。 */
+#root .clay-r2-quiz > .topbar { width: 100%; box-sizing: border-box; }
+#root .clay-r2-quiz > .topbar .map-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+#root .clay-r2-quiz > .topbar .map-title .art-slot { width: var(--size-icon); height: var(--size-icon); vertical-align: middle; }
+#root .clay-r2-quiz > .topbar .hearts { flex: none; gap: 0; }
+@media (max-width: 480px) {
+  #root .clay-r2-quiz > .topbar .map-title { padding-inline: var(--space-8); }
+}
+
+/* 看板 #156 退回修（C/D）：頁首鈕距邊 16；next-btn 三畫面同尺寸。 */
+#root .clay-r2-quiz > .topbar { padding-inline-start: calc(var(--size-icon-btn) + var(--space-4)); }
+#root .clay-r2-quiz > .topbar .round-btn[data-ui="icon-btn"] {
+  position: fixed; top: var(--space-16); left: var(--space-16); z-index: 60;
+  width: var(--size-icon-btn); height: var(--size-icon-btn);
+  min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); margin: 0;
+}
+/* 看板 #177：固定尺寸只套作答區下一步；做完頁回地圖/再玩一次是圖＋字直排鈕，
+   套固定寬會把字擠成直排換行。 */
+#root .clay-r2-quiz .quiz-actions .next-btn[data-ui="next-btn"] {
+  --r1-next-size: calc(var(--size-btn-h) * 1.25);
+  width: calc(var(--size-btn-h) * 1.25); height: calc(var(--size-btn-h) * 1.25);
+  min-width: calc(var(--size-btn-h) * 1.25); min-height: calc(var(--size-btn-h) * 1.25);
+  flex: none; margin: 0;
+}
+
+/* 看板 #196 退回修：chip 跨畫面同寬。 */
+#root .clay-r2-quiz .chip-btn { width: var(--size-chip-w); min-width: var(--size-chip-w); max-width: var(--size-chip-w); }

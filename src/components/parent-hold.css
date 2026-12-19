@@ -1,0 +1,39 @@
+.parent-hold-family {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  max-height: 155px;
+  margin: 0 auto 6px;
+}
+.parent-hold-family .art-slot { width: min(35%,128px); height: 140px; object-fit: contain; }
+.parent-hold-gate .parent-hold-big {
+  position: relative;
+  border:0;
+  padding:0;
+  background:none;
+  width:108px;
+  height:108px;
+  touch-action:none;
+  -webkit-touch-callout:none;
+  user-select:none;
+}
+.parent-hold-big > .art-slot { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.parent-hold-big > .parent-hold-icon { inset: 25%; width:50%; height:50%; }
+.parent-hold-progress {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  stroke:#185d28;
+  stroke-width:6;
+  stroke-linecap:round;
+  fill:none;
+  transform:rotate(-90deg);
+}
+.parent-hold-progress circle {
+  stroke-dasharray:100;
+  stroke-dashoffset:0;
+  animation: parent-hold-fill 2s linear both;
+}
+@keyframes parent-hold-fill {from {stroke-dashoffset:100;} to {stroke-dashoffset:0;}}
+@media (prefers-reduced-motion: reduce) { .parent-hold-progress circle { animation: none; } }

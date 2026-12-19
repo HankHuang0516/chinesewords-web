@@ -1,0 +1,251 @@
+/* Shared home values (#162): reuse instead of repeating hardcoded
+   gap/font-size/color declarations (audit-ui H, baseline unchanged). */
+.home.screen {
+  --home-gap:var(--space-4);
+  --home-gap-sm: 2px;
+  --home-text: 16px;
+  --home-ink: #302218;
+}
+
+/* Keep approved course artwork whole; the text plaque is a separate row. */
+.home.screen .lesson-card {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding:var(--space-8);
+}
+.home.screen .lesson-emoji {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.96;
+  flex: none;
+  background:var(--card);
+}
+.home.screen .lesson-emoji .art-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.home.screen .lesson-info {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding:var(--space-4) var(--space-8);
+}
+.home.screen .lesson-text { padding: 0; }
+@media (max-width: 640px) {
+  .home.screen .lesson-card { min-height: 0; }
+  .home.screen .lesson-text { min-height: 0; }
+  .home.screen .lesson-title { font-size:var(--fs-sm); }
+}
+
+@media (min-width: 761px) {
+  .home.screen { position: relative; }
+  .home.screen .home-quiz-stars {
+    position: absolute;
+    inset: 82px 15px auto auto;
+    margin: 0;
+  }
+  .hand-left .home.screen .home-quiz-stars { inset-inline: 15px auto; }
+  .home.screen .grade-card { min-height: 64px; }
+}
+
+/* Match the phone target's narrow gutters without shrinking the tap area. */
+@media (max-width: 640px) {
+  #root .home.screen { position: relative; padding-inline:var(--space-8); }
+  #root .home.screen .topbar { min-height: 154px; }
+  #root .home.screen .app-title { top: 76px; }
+  #root .home.screen .home-quiz-stars {
+    position: absolute; top: 18px; left: 9px; right: auto;
+    max-width: 29%; margin: 0; z-index: 2;
+    white-space: normal; text-align: center;
+  }
+  #root .hand-left .home.screen .home-quiz-stars { inset-inline: auto 9px; }
+  #root .home.screen .grade-row { margin:0 var(--space-4) var(--space-8); column-gap:var(--space-4); row-gap:var(--space-4); }
+  #root .home.screen .grade-card { min-height: 56px; height: 56px; }
+  #root .home.screen .grade-card .grade-meta { display: none; }
+  #root .home.screen .lesson-grid { gap: var(--home-gap); }
+  #root .home.screen .lesson-card { padding:var(--space-4); gap: var(--home-gap-sm); }
+  #root .home.screen .lesson-emoji { aspect-ratio: 1.83; }
+  #root .home.screen .lesson-info { padding:var(--space-4); }
+  #root .home.screen .lesson-card-bottom { min-height: 27px; }
+  #root .home.screen .lesson-no { display: inline; font-size:var(--fs-xs); }
+  #root .home.screen .lesson-chars {
+    display: block; font-size:var(--fs-md); line-height: 1.35; padding-block-start:var(--space-4);
+    overflow-wrap: anywhere;
+  }
+  #root .home.screen .lesson-play { width: 29px; }
+}
+
+/* #69 D pages: align element anchors to target (home/story/about/complete) */
+@media (min-width:761px){
+ .home.screen .lesson-emoji{aspect-ratio:2.35}
+ .home.screen .lesson-card{padding:var(--space-4)}
+}
+@media (max-width:640px){
+ #root .home.screen .lesson-emoji{aspect-ratio:2.9}
+ #root .home.screen .lesson-info{padding:var(--space-4) var(--space-4)}
+ #root .home.screen .lesson-title{font-size:var(--fs-md);line-height:1.15}
+ #root .home.screen .lesson-chars{font-size:var(--fs-xs);line-height:1.2;padding-block-start:var(--space-4)}
+ #root .home.screen .lesson-card-bottom{min-height:22px}
+ #root .home.screen .lesson-play{width:24px}
+ #root .home.screen .lesson-stars{font-size:var(--fs-xs)}
+}
+
+/* #69 next 5 (r4): phone title/tabs/cards down to target anchors. */
+@media (max-width:640px){
+ #root .home.screen .topbar{min-height:163px!important}
+ #root .home.screen .app-title{top:91px!important}
+}
+
+/* #69 r7: town sign row must not push grade tabs/cards off target.
+   Keep the feature, take it out of flow like .home-quiz-stars and
+   shrink it to a small pill straddling the title/grade seam.
+   #root + !important beats the inline margin/padding in Home.tsx and
+   clay-round-one.css, which loads after this file. */
+#root .home.screen { position: relative; }
+#root .home.screen .home-town {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  z-index: 3;
+  margin: 0 auto !important;
+  padding:var(--space-4) var(--space-12) !important;
+  max-width: 94% !important;
+  font-size:var(--fs-xs);
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  #root .home.screen .home-town { top: 119px; }
+}
+@media (max-width: 760px) {
+  #root .home.screen .home-town {
+    top: 152px;
+    padding:var(--space-4) var(--space-8) !important;
+    font-size:var(--fs-xs);
+  }
+}
+
+/* #69 r7: kids-accessibility padding (lesson-info/lesson-no/grade-card
+   12px/10px !important) also grew home cards +26px iPad / +12px phone
+   and shifted stars right; restore the f167b719f insets on home only. */
+#root .home.screen .lesson-info { padding:var(--space-4) var(--space-8) !important; }
+#root .home.screen .lesson-no { padding: 0 !important; }
+@media (min-width: 761px) {
+  #root .home.screen .grade-card { padding:var(--space-4) var(--space-8) !important; }
+}
+@media (max-width: 640px) {
+  #root .home.screen .lesson-info { padding:var(--space-4) var(--space-4) !important; }
+}
+
+/* #69 r9: companion greeting row pushed grade tabs/cards 144-178px
+   off target (prod 63628a1fd home 6.92/6.92). Keep the feature:
+   move it after the lesson grid (before footer) via flex order and compact it,
+   so grade tabs/cards return to target and nothing is covered. */
+#root .home.screen { display: flex; flex-direction: column; }
+#root .home.screen > * { flex: none; }
+#root .home.screen .topbar { order: 0; }
+#root .home.screen .home-voice-note { order: 1; }
+#root .home.screen .grade-row { order: 2; }
+#root .home.screen .term-section { order: 3; }
+#root .home.screen .home-footer { order: 5; }
+#root .home.screen .companion-stage {
+  order: 4;
+  flex-wrap: nowrap;
+  margin-top:var(--space-8);margin-bottom:var(--space-16);margin-inline:auto;
+  padding:var(--space-4) var(--space-12);
+  gap: var(--home-gap);
+  max-width: min(640px, 94vw);
+  border-radius:var(--radius-card);
+}
+#root .home.screen .companion-btn { min-width: 56px; min-height: 56px; padding:var(--space-4); }
+#root .home.screen .companion-btn svg { width: 48px; }
+#root .home.screen .companion-name { font-size:var(--fs-xs); }
+#root .home.screen .companion-bubble {
+  padding:var(--space-8) var(--space-12);
+  font-size:var(--fs-md);
+  min-height: 52px;
+  max-width: min(320px, 80vw);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  #root .home.screen .companion-stage { padding:var(--space-4) var(--space-8); gap:var(--space-4); }
+  #root .home.screen .companion-btn svg { width: 40px; }
+  #root .home.screen .companion-bubble { font-size:var(--fs-xs); padding:var(--space-8) var(--space-8); }
+}
+
+/* The card's quiz score and learned-character count are separate readings. */
+.home .lesson-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--home-gap);
+  row-gap: var(--home-gap-sm);
+  min-width: 0;
+  text-align: start;
+}
+#root .home.screen .lesson-card-stats .lesson-stars {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size:var(--fs-md);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--home-ink);
+}
+.home .lesson-card-stats .lesson-count {
+  white-space: nowrap;
+  margin-left: 0;
+}
+
+/* 看板 #155：五頁只用 tokens（規格第1-4節） */
+#root .home, #root .home * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
+#root .home button,#root .home section,#root .home div,#root .home span,#root .home p,#root .home li,#root .home label,#root .home h1,#root .home h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
+#root .home h1, #root .home h1 * { font-size:var(--fs-xl) !important; }
+#root .home h2, #root .home h2 * { font-size:var(--fs-lg) !important; }
+#root .home .lesson-no,#root .home .lesson-chars,#root .home .lesson-count,#root .home .lesson-stars,#root .home .grade-meta,#root .home .companion-name,#root .home .companion-speaker,#root .home .parent-lesson-meta,#root .home .parent-quiz-stars,#root .home .about-link-note,#root .home .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
+#root .home .home-town,#root .home .home-quiz-stars,#root .home .lesson-title,#root .home .grade-name,#root .home .setting-label,#root .home .clay-switch-label,#root .home .station-label,#root .home p,#root .home li,#root .home dt,#root .home dd { font-size:var(--fs-sm) !important; }
+#root .home .station-char { font-size:var(--fs-lg) !important; }
+#root .home button { line-height:2 !important; }
+#root .home .round-btn,#root .home .topbar .round-btn,#root .home .r1-about-tools .round-btn,#root .home .topbar-actions .round-btn { width:var(--size-icon-btn) !important; height:var(--size-icon-btn) !important; min-width:var(--size-icon-btn) !important; min-height:var(--size-icon-btn) !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-2) !important; padding:var(--space-4) !important; flex:none !important; }
+#root .home .big-btn,#root .home .r1-about-confirm { width:280px !important; height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--primary) !important; color:var(--primary-ink) !important; box-shadow:var(--shadow-2) !important; font-size:var(--fs-md) !important; padding:var(--space-8) var(--space-24) !important; }
+#root .home .chip-btn,#root .home .version-chip { width:168px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-16) !important; }
+#root .home .lesson-grid { grid-auto-rows:1fr !important; }
+#root .home .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
+#root .home .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .home .station,#root .home .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .home .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+#root .home .option-btn { height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .home .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
+#root .home .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .home .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
+#root .home .about-list,#root .home .parent-lesson,#root .home .settings-list,#root .home .voice-note,#root .home .home-quiz-stars,#root .home .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
+#root .home .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
+#root .home footer{border-radius:var(--radius-card) !important}
+#root .home .round-btn{margin:0 !important}
+#root .home .home-town{position:relative !important;z-index:2 !important;margin-top:var(--space-8) !important;margin-bottom:var(--space-8) !important;margin-inline:auto !important;background-color:var(--panel) !important}
+#root .home .grade-row{margin-top:var(--space-16) !important}
+#root .home .lesson-info{background-color:transparent !important}
+#root .home .topbar-actions{background-color:transparent !important;box-shadow:none !important}
+
+/* 看板 #155 快檢：home-town 回到文件流，不再以 top 偏移蓋住年級列 */
+#root .home.screen .home-town{top:auto !important;left:auto !important;right:auto !important;order:1;z-index:5 !important}
+#root .home.screen .lesson-card{height:auto !important;min-height:192px !important}
+#root .home.screen .lesson-info{position:relative;z-index:2}
+@media (min-width:768px){#root .home.screen .lesson-card{height:288px !important}}
+/* 看板 #194：手機兩學期各一組 grid，grid-auto-rows:1fr 只等高同組，
+   360 寬下學期字多換行使卡高 193 vs 212（audit-ui C）。
+   手機固定高 216（最高內容 212＋緩衝），lesson-info flex 撐滿、
+   播放鈕列貼底；641–767 維持 auto、≥768 維持 288。 */
+@media (max-width:640px){#root .home.screen .lesson-card{height:216px !important}}
+
+/* 看板 #210：選中版本要看得出來（康軒/南一可切換） */
+#root .home .version-chip[aria-pressed="true"] { background-color:var(--grass) !important; box-shadow:var(--shadow-1), inset 0 0 0 3px var(--ink) !important; }

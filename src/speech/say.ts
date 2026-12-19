@@ -1,5 +1,9 @@
 // Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
-import { SPEED_RATE, currentSettings } from '../settings/settings';
+import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
+import type { FeedbackKind } from './feedback-manifest';
+import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
+import { findRecording } from './voice-library';
+import { dictationPromptVariants } from '../dictation/prompt';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -13,7 +17,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
     voices.find((v) => v.lang === 'zh-TW' && /美佳|Mei-Jia/i.test(v.name)) ??
     voices.find((v) => v.lang === 'zh-TW') ??
     byName(/Taiwan|臺灣|台灣|HsiaoChen/i) ??
-    voices.find((v) => v.lang.startsWith('zh')) ??
+    voices.find((v) => v.lang.startsWith('zh') && !/HK|Cantonese|粵/i.test(v.lang+v.name)) ??
     null;
   return voice;
 }
@@ -32,21 +36,237 @@ export function hasTaiwanVoice(): boolean {
   );
 }
 
-export function say(text: string): void {
-  if (!('speechSynthesis' in window)) return;
-  const settings = currentSettings();
-  if (!settings.voice) return;
+export const SPOKEN_PAUSE = '\u0000';
+let speechGap: ReturnType<typeof setTimeout> | undefined;
+
+const CLIP = /\[\[([^\]]+)\]\]/;
+
+let audioElement: HTMLAudioElement | null = null;
+let volumeContext: AudioContext | undefined;
+let recordingGain: GainNode | undefined;
+
+// iOS can ignore an HTML media element's volume. Use a local gain node
+// when an AudioContext has been unlocked by the same trusted gesture.
+function prepareRecordingGain(audio: HTMLAudioElement): void {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || typeof AudioContext === 'undefined') return;
+  try {
+    const context = volumeContext ??= new AudioContext();
+    if (recordingGain && context.state === 'running') return;
+    void context.resume().then(() => {
+      if (recordingGain || context.state !== 'running') return;
+      const gain = context.createGain();
+      gain.gain.value = VOICE_VOLUME[currentSettings().volume];
+      gain.connect(context.destination);
+      context.createMediaElementSource(audio).connect(gain);
+      recordingGain = gain;
+      audio.volume = 1;
+    }).catch(() => { /* Keep normal media playback if the graph cannot unlock. */ });
+  } catch { /* Keep normal media playback if Web Audio is unavailable. */ }
+}
+let playbackId = 0;
+const failedRecordings = new Set<string>();
+const nextCompanionFeedback = createCompanionFeedbackRotation();
+
+type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string };
+const textPart = (value: string): Part => ({ kind: 'text', value });
+
+/** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
+export function say(text: string, onDone?: () => void): void {
+  const parts: Part[] = text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()).map(part => {
+    const clip = CLIP.exec(part)?.[1];
+    return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :
+      clip ? { kind: 'clip', value: clip } : textPart(part);
+  });
+  playParts(parts, onDone);
+}
+
+function utter(text: string, onEnd: () => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
-  if (!clean) return;
-  window.speechSynthesis.cancel();
+  if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
-  u.rate = SPEED_RATE[settings.speed];
+  u.rate = SPEED_RATE[currentSettings().speed];
+  u.volume = VOICE_VOLUME[currentSettings().volume];
   const v = pickVoice();
-  if (v) u.voice = v;
+  if (!v) { onEnd(); return; } u.voice = v;
+  let finished = false;
+  const done = () => { if (!finished) { finished = true; onEnd(); } };
+  u.onend = done;
+  u.onerror = done;
   window.speechSynthesis.speak(u);
 }
 
+function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined) {
+  if (!currentSettings().voice) return;
+  stopSaying();
+  const id = playbackId;
+  const active = () => playbackId === id && currentSettings().voice;
+  let i = 0;
+  const next = () => {
+    if (!active()) return;
+    const part = parts[i++];
+    if (!part) { onDone?.(); return; }
+    if (part.kind === 'pause') { speechGap = setTimeout(next, 300); return; }
+    if (part.kind === 'clip') {
+      // clip 與錄音段同吃語速設定（#176：白紙提示原固定全速，與後接字音不一致）；
+      // 載入失敗退回念提示文字（zh-TW TTS，無國語聲音不播），不靜默跳過。
+      const clipFallback = part.fallbackText
+        ? () => { if (active()) utter(part.fallbackText as string, next); }
+        : next;
+      playFile(`${import.meta.env.BASE_URL}${part.value}`,
+        SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, clipFallback);
+      return;
+    }
+    const fallback = () => { if (active()) utter(part.value, next); };
+    const override = i === 1 ? voiceOverride?.(part.value) : undefined;
+    const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
+      if (!active()) return;
+      if (!recording || failedRecordings.has(recording.key)) { onFail(); return; }
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
+        failedRecordings.add(recording.key);
+        onFail();
+      });
+    };
+    if (override) {
+      // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
+      playRecording({ url: override, key: override }, () => {
+        void findRecording(part.value).then(recording => playRecording(recording, fallback), fallback);
+      });
+    } else {
+      void findRecording(part.value).then(recording => playRecording(recording, fallback), fallback);
+    }
+  };
+  next();
+}
+
+const decodedRecordings = new Map<string, Promise<string>>();
+
+/** .mp3.b64 是單行 base64 文字檔（connector 推不了二進位）；解碼成 blob URL 播放並快取。 */
+export function isEncodedRecording(url: string): boolean {
+  // 語音索引的網址會帶 ?v=版本，只看路徑結尾會漏判，整段 base64 文字被當成音檔播放而失敗。
+  return /\.mp3\.b64(?:[?#]|$)/.test(url);
+}
+
+function resolveRecordingUrl(url: string): Promise<string> {
+  if (!isEncodedRecording(url)) return Promise.resolve(url);
+  let promise = decodedRecordings.get(url);
+  if (!promise) {
+    promise = fetch(url)
+      .then(async res => {
+        if (!res.ok) throw new Error(`recording ${res.status}`);
+        const binary = atob((await res.text()).trim());
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+      })
+      .catch(error => {
+        decodedRecordings.delete(url);
+        throw error;
+      });
+    decodedRecordings.set(url, promise);
+  }
+  return promise;
+}
+
+function playFile(url: string, rate: number, active: () => boolean, next: () => void, fallback: () => void) {
+  if (typeof Audio === 'undefined') { fallback(); return; }
+  const audio = audioElement ??= new Audio();
+  let finished = false;
+  const settle = (action?: () => void) => {
+    if (!active() || finished) return;
+    finished = true;
+    audio.onended = null;
+    audio.onerror = null;
+    action?.();
+  };
+  void resolveRecordingUrl(url).then(resolved => {
+    if (!active() || finished) return;
+    audio.onended = () => settle(next);
+    audio.onerror = () => settle(fallback);
+    const volume = VOICE_VOLUME[currentSettings().volume];
+    if (recordingGain) recordingGain.gain.value = volume;
+    audio.volume = recordingGain ? 1 : volume;
+    audio.src = resolved;
+    audio.playbackRate = rate;
+    audio.preservesPitch = true;
+    void audio.play().catch((error: unknown) => {
+      // A gesture restriction is not a missing file. Replay remains available.
+      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
+    });
+  }, () => settle(fallback));
+}
+
 export function stopSaying(): void {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  playbackId++;
+  clearTimeout(speechGap);
+  speechGap = undefined;
+  if (audioElement) {
+    audioElement.onerror = null;
+    audioElement.onended = null;
+    audioElement.pause();
+    audioElement.currentTime = 0;
+  }
+  window.speechSynthesis?.cancel();
+}
+
+// 回饋由陪伴角色用自己的固定聲音念（國小 4 位輪替）；
+// detail 句維持 Vivian，作為分開、可取消的第二段播放。
+// 看板 #118：點角色播該角色固定聲音（#54 音檔 .mp3.b64，?v=118 解碼播放）。
+export function sayCompanion(role: CompanionRole, category: number): void {
+  if (!currentSettings().voice) return;
+  const line = companionLine(role, category);
+  const url = `${import.meta.env.BASE_URL}voice/${line.file}?v=118`;
+  playParts([textPart(line.text)], undefined, () => url);
+}
+
+export function sayFeedback(kind: FeedbackKind, detail?: string): void {
+  if (!currentSettings().voice) return;
+  const line = nextCompanionFeedback(kind);
+  const url = `${import.meta.env.BASE_URL}voice/${line.file}`;
+  playParts(detail ? [textPart(line.text), textPart(detail)] : [textPart(line.text)],
+    undefined, () => url);
+}
+
+// 白紙默寫語音提示（看板 #113）：同人隨機版前綴音檔 + 該字既有讀音。
+// 尊重靜音/音量設定（playParts 內檢查）；自動播放被擋時靜默停下，
+// 畫面重聽按鈕可再點，不卡流程。
+export function sayDictationPrompt(variantFile: string, charSay: string): void {
+  if (!currentSettings().voice) return;
+  const variantText = dictationPromptVariants.find(v => v.file === variantFile)?.text;
+  playParts([
+    { kind: 'clip', value: variantFile, fallbackText: variantText },
+    { kind: 'pause', value: '' },
+    textPart(charSay),
+  ]);
+}
+
+let warmed = false;
+const SILENT_AUDIO = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+
+/** Call inside a trusted gesture. An engine that still blocks audio keeps the replay button. */
+export function unlockSpeech(): void {
+  if (!currentSettings().voice) return;
+  if (typeof Audio !== 'undefined') prepareRecordingGain(audioElement ??= new Audio());
+  if (warmed) return;
+  warmed = true;
+  const synth = window.speechSynthesis;
+  if (synth && typeof SpeechSynthesisUtterance !== 'undefined') {
+    synth.resume();
+    const warmUp = new SpeechSynthesisUtterance('。');
+    warmUp.lang = 'zh-TW';
+    warmUp.volume = 0;
+    synth.speak(warmUp);
+  }
+  if (typeof Audio !== 'undefined') {
+    const audio = audioElement ??= new Audio();
+    if (!audio.paused) return;
+    const id = playbackId;
+    audio.volume = 0;
+    audio.src = SILENT_AUDIO;
+    void audio.play().catch((error: unknown) => {
+      if (playbackId === id && error instanceof DOMException && error.name === 'NotAllowedError') warmed = false;
+    });
+  }
 }

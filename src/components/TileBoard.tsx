@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { RubyChar } from '../data/types';
 import { Ruby } from './Ruby';
-import { say } from '../speech/say';
+import { sayFeedback } from '../speech/say';
+import './tile-feedback.css';
 
 export interface Tile {
   id: string;
@@ -51,10 +52,10 @@ interface DragState {
 export function TileBoard({
   slots,
   tiles,
-  ghost = false,
+  completed = false,
   onComplete,
   onWrong,
-  hintAfter = 2,
+  hintAfter = 3,
   slotSize = 84,
   beforeSlots,
   afterSlots,
@@ -62,11 +63,11 @@ export function TileBoard({
 }: {
   slots: RubyChar[];
   tiles: Tile[];
-  ghost?: boolean;
+  completed?: boolean;
   onComplete: () => void;
   /** 放錯時通知外面（測驗碎心、記錯題用）；回傳 true 表示外面已處理念話 */
   onWrong?: (tileChar: string, slotIndex: number) => boolean | void;
-  /** 同一格錯幾次後正確字卡發光；測驗傳 Infinity 不給提示 */
+  /** 同一空格錯幾次後，該空格的正確字卡發光。 */
   hintAfter?: number;
   slotSize?: number;
   /** 格子列前後要一起排的內容（測驗的句子前後段） */
@@ -75,21 +76,35 @@ export function TileBoard({
   /** 格子列與字卡區之間（測驗的圖） */
   middle?: ReactNode;
 }) {
-  const [placed, setPlaced] = useState<(string | null)[]>(() => slots.map(() => null));
+  const [placed, setPlaced] = useState<(string | null)[]>(() => {
+    if (!completed) return slots.map(() => null);
+    const available = [...tiles];
+    return slots.map(slot => {
+      const index = available.findIndex(tile => tile.item.c === slot.c);
+      return index < 0 ? null : available.splice(index, 1)[0].id;
+    });
+  });
   const [drag, setDrag] = useState<DragState | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [shakeId, setShakeId] = useState<string | null>(null);
+  const [shake, setShake] = useState<{ tileId: string; alternate: boolean } | null>(null);
+  const shakeSequence = useRef(false);
+  const [hintIndex, setHintIndex] = useState(-1);
   const [mistakes, setMistakes] = useState<number[]>(() => slots.map(() => 0));
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(completed);
+  const completionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (completionTimer.current) clearTimeout(completionTimer.current);
+    if (shakeTimer.current) clearTimeout(shakeTimer.current);
+  }, []);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dragRef = useRef<DragState | null>(null);
   dragRef.current = drag;
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
   const usedIds = new Set(placed.filter(Boolean) as string[]);
-  const hintChars = new Set(
-    slots.filter((_s, i) => mistakes[i] >= hintAfter && !placed[i]).map((s) => s.c),
-  );
+  const hintLetter = hintIndex >= 0 && !placed[hintIndex] ? slots[hintIndex]?.c : undefined;
+  const suggestedTile = tiles.find(tile => tile.item.c === hintLetter && !usedIds.has(tile.id))?.id;
 
   const tryPlace = useCallback(
     (tileId: string, slotIndex: number) => {
@@ -101,18 +116,23 @@ export function TileBoard({
         next[slotIndex] = tileId;
         setPlaced(next);
         setSelected(null);
+        setHintIndex((target) => target === slotIndex ? -1 : target);
         if (next.every(Boolean)) {
           setDone(true);
-          setTimeout(onComplete, 400);
+          completionTimer.current = setTimeout(onComplete, 400);
         }
       } else {
-        setShakeId(tileId);
-        setTimeout(() => setShakeId(null), 450);
+        shakeSequence.current = !shakeSequence.current;
+        setShake({ tileId, alternate: shakeSequence.current });
+        setSelected(null);
+        if (shakeTimer.current) clearTimeout(shakeTimer.current);
+        shakeTimer.current = setTimeout(() => setShake(null), 450);
         setMistakes((m) => m.map((v, i) => (i === slotIndex ? v + 1 : v)));
-        if (!onWrong?.(tile.item.c, slotIndex)) say('再試一次');
+        if ((mistakes[slotIndex] ?? 0) + 1 >= hintAfter) setHintIndex(slotIndex);
+        if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong');
       }
     },
-    [done, placed, slots, tileById, onComplete, onWrong],
+    [done, placed, slots, tileById, onComplete, onWrong, mistakes, hintAfter],
   );
 
   useEffect(() => {
@@ -144,7 +164,7 @@ export function TileBoard({
   const dragTile = drag ? tileById.get(drag.tileId) : null;
 
   return (
-    <div className="tile-board">
+    <div className="tile-board" data-count={slots.length}>
       <div className="slots" role="group" aria-label="格子">
         {beforeSlots}
         {slots.map((s, i) => {
@@ -167,10 +187,6 @@ export function TileBoard({
             >
               {placedTile ? (
                 <Ruby item={placedTile.item} size={slotSize * 0.62} />
-              ) : ghost ? (
-                <span className="slot-ghost">
-                  <Ruby item={s} size={slotSize * 0.62} showZhuyin={false} />
-                </span>
               ) : null}
             </div>
           );
@@ -187,13 +203,14 @@ export function TileBoard({
             <button
               key={t.id}
               type="button"
-              className={`tile${shakeId === t.id ? ' tile-shake' : ''}${
-                hintChars.has(t.item.c) ? ' tile-hint' : ''
+              className={`tile${shake?.tileId === t.id ? ` tile-shake${shake.alternate ? ' tile-shake-alternate' : ''}` : ''}${
+                suggestedTile === t.id ? ' tile-hint' : ''
               }${selected === t.id ? ' tile-selected' : ''}${
                 drag?.tileId === t.id ? ' tile-dragging-source' : ''
               }`}
               data-testid="tile"
               data-char={t.item.c}
+              data-hint={suggestedTile === t.id ? 'true' : undefined}
               style={{ transform: `rotate(${t.rotate}deg)` }}
               aria-label={`字卡 ${t.item.c}`}
               onPointerDown={(e) => {

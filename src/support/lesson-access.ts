@@ -1,0 +1,22 @@
+import { learnedCount, lessonQuizStarTotal, type Progress } from '../progress/progress';
+
+export const SUPPORT_STAR_THRESHOLD = 40;
+export const SUPPORT_URL = 'https://www.facebook.com/twopiggyhavefun/subscribe/';
+export const SUPPORT_COPY = '感謝使用國小認字寫字！我們致力提供許多優質教育服務的功能，但精力有限，需要您的支持。加入我們的「兩隻小豬福利社」，每個月 30 元的教育基金，讓我們繼續為您服務，並且開放更多功能。';
+
+/** Local self-confirmation only. A future entitlement integration belongs here. */
+export function isSupporter(progress: Progress): boolean { return progress.supporterConfirmed === true; }
+
+export function confirmSupporter(progress: Progress, confirmed: boolean): Progress {
+  return { ...progress, supporterConfirmed: confirmed };
+}
+
+export function totalQuizStars(progress: Progress): number {
+  return Object.keys(progress.quizStars).reduce((sum, id) => sum + lessonQuizStarTotal(progress, id), 0);
+}
+
+export function isLessonSupportLocked(progress: Progress, lessonId: string, total = totalQuizStars(progress)): boolean {
+  return !isSupporter(progress) && total >= SUPPORT_STAR_THRESHOLD
+    && learnedCount(progress, lessonId) === 0
+    && !(progress.quizStars[lessonId]?.some(n => n > 0));
+}

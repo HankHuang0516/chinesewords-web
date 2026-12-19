@@ -1,0 +1,162 @@
+/* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
+:root {
+  --r3quiz-layout-1: 1.4dvh;
+  --r3quiz-layout-2: 2dvh;
+  --r3quiz-layout-3: 56px;
+  --r3quiz-layout-4: 70px;
+}
+/* Readable quiz labels stay inside the button's own box. */
+#root .clay-r2-quiz .quiz-actions .r1-orange-next {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 76px;
+  min-height: 76px;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+#root .clay-r2-quiz .quiz-actions .r1-orange-next .art-slot {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+}
+#root .clay-r2-quiz .quiz-actions .r1-next-label {
+  position: static;
+  inset: auto;
+  transform: none;
+  margin: 0;
+  clip-path: none;
+  overflow: visible;
+  width: auto;
+  height: auto;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary-ink);
+  background: var(--panel);
+  white-space: nowrap;
+}
+#root .clay-r2-quiz .r3-quiz-mascot-mobile { display: none; }
+@media (max-width:640px) {
+  #root .clay-r2-quiz {
+    --r3-mascot-height: clamp(48px, 9.5dvh, 84px);
+  }
+  #root .clay-r2-quiz .quiz-actions .r2-quiz-mascot { display: none; }
+  #root .clay-r2-quiz .quiz-actions { gap: var(--space-4); }
+  #root .clay-r2-quiz .r3-quiz-mascot-mobile {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--r3-mascot-height);
+    order: 1;
+    pointer-events: none;
+  }
+  #root .clay-r2-quiz .r3-quiz-mascot-mobile .art-slot {
+    width: min(34vw, 132px); height: 100%; min-height: 0; object-fit: contain;
+  }
+  #root .clay-r2-quiz .tile-board .tray { order: 2; }
+  #root .clay-r2-quiz .tile-board:has(.r3-quiz-mascot-mobile)::before {
+    inset-block-end: calc(var(--r2-tile) + var(--r3-mascot-height) + 16px);
+  }
+}
+@media (max-width:640px) and (max-height:800px) {
+  #root .clay-r2-quiz {
+    --r3-mascot-height: clamp(48px, 7.8dvh, 62px);
+    --r2-picture: clamp(72px, calc(100dvh - 584px), 151px);
+  }
+  #root .clay-r2-quiz .quiz-body { row-gap: var(--space-4); }
+  #root .clay-r2-quiz .tile-board { row-gap: var(--space-4); }
+}
+@media (max-width:640px) and (min-height:801px) {
+  #root .clay-r2-quiz .quiz-sentence { margin-top: var(--r3quiz-layout-1); }
+  #root .clay-r2-quiz { --r2-picture: clamp(151px, 24dvh, 210px); }
+  #root .clay-r2-quiz .r2-quiz-scene { padding-top: var(--space-16); }
+}
+
+/* On the approved proportions, the canopy widens and the learning picture
+   supplies more of the visual weight. Compact layouts keep the r3 budgets. */
+@media (min-width: 900px) and (min-height: 730px) {
+  #root .clay-r2-quiz:not(.clay-r2-quiz-finished) {
+    --r2-picture: clamp(204px, 29dvh, 244px);
+  }
+  #root .clay-r2-quiz .tile-board::before { inset-inline: 18%; }
+  #root .clay-r2-quiz .quiz-actions .chip-btn { left: 2%; }
+  #root .clay-r2-quiz .quiz-actions .r1-orange-next { right: 0; bottom: 30px; }
+}
+@media (max-width: 640px) and (min-height: 801px) {
+  #root .clay-r2-quiz { --r2-picture: clamp(180px, 26.3dvh, 223px); }
+  #root .clay-r2-quiz .tile-board::before { inset-inline: 8%; }
+  #root .clay-r2-quiz .quiz-sentence { margin-top: var(--r3quiz-layout-2); }
+  #root .clay-r2-quiz .quiz-actions .chip-btn { justify-self: center; align-self: center; height: 56px; }
+}
+
+@media (max-width: 640px) and (min-height: 801px) {
+  /* Give wrapped sentences back the height needed for the second text row. */
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='true'] {
+    --r2-picture: clamp(154px, 22.5dvh, 192px);
+  }
+}
+@media (max-width: 640px) and (min-height: 820px) {
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] { --r2-picture: clamp(187px, 22.5dvh, 202px); }
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='false'] .r2-quiz-scene { padding-top: var(--r3quiz-layout-3); }
+}
+@media (min-width:641px){
+ #root .clay-r2-quiz-finished .quiz-finished{transform:translateY(-25px)}
+ #root .clay-r2-quiz-finished .quiz-result-platform{width:min(58vw,600px)}
+ #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size:var(--fs-char-96)}
+ #root .clay-r2-quiz-finished .quiz-finished-hearts .hearts{font-size:var(--fs-char-72)}
+ #root .clay-r2-quiz-finished .quiz-result-mascot img{width:262px;height:262px}
+ #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translateY(48px)}
+ #root .clay-r2-quiz-finished .quiz-result-controls{gap:var(--r3quiz-layout-4)}
+ #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:178px;height:178px}
+}
+@media (max-width:640px){
+ #root .clay-r2-quiz-finished .quiz-result-platform{transform:translate(12px,20px)}
+ #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size: var(--fs-char-72);justify-content:center}
+ #root .clay-r2-quiz-finished .quiz-finished-hearts{transform:translateY(12px)}
+ #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translate(-16px,-14px)}
+ #root .clay-r2-quiz-finished .quiz-result-mascot img{width:182px;height:182px}
+ #root .clay-r2-quiz-finished .quiz-result-controls{transform:translateY(-10px)}
+ #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:112px;height:112px}
+}
+@media (max-width:640px) and (max-height:760px){
+ #root .clay-r2-quiz-finished .quiz-result-mascot img{width:118px;height:118px}
+ #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:83px;height:83px}
+}
+/* Result page: the finished section must not swallow clicks meant for the
+   back (round-btn) button it overlaps; only its own controls stay clickable. */
+#root .clay-r2-quiz-finished .quiz-body.quiz-finished { pointer-events: none; }
+#root .clay-r2-quiz-finished .quiz-result-controls,
+#root .clay-r2-quiz-finished .quiz-result-controls button { pointer-events: auto; }
+#root .clay-r2-quiz-finished .round-btn { z-index: 5; }
+/* 看板 #152 退回修：單次答錯小芽 encourage 動畫與回饋文字並排，
+   高度不超過原回饋 pill，避免推擠下方按鈕。 */
+#root .clay-r2-quiz .quiz-answer-encouragement{display:flex;align-items:center;justify-content:center;gap:var(--space-8)}
+#root .clay-r2-quiz .quiz-answer-encouragement .mascot-reaction{width:48px;height:48px;flex:none}
+
+/* Keep both result actions in one row on short landscape tablets. */
+@media (min-width: 900px) and (max-height: 820px) and (orientation: landscape) {
+  #root .clay-r2-quiz-finished .quiz-result-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn {
+    width: 100%;
+    margin: 0;
+    min-height: var(--size-btn-h);
+  }
+  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot {
+    width: min(100%, 136px, 18dvh);
+    height: auto;
+  }
+}

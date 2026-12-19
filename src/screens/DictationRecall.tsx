@@ -1,0 +1,257 @@
+import { useEffect, useRef, useState } from 'react';
+import HanziWriter from 'hanzi-writer';
+import type { CharData } from '../data/types';
+import { Art } from '../art/Art';
+import { celebrate, centerOf } from '../fx/celebrate';
+import { sayDictationPrompt, sayFeedback } from '../speech/say';
+import { dictationPromptVariants, pickDictationPromptVariant } from '../dictation/prompt';
+import {
+  dictationBand,
+  scoreDictation,
+  type DictationScore,
+  type Pt,
+} from '../dictation/similarity';
+import './clay-dictation.css';
+import { GestureGuide } from '../components/GestureGuide';
+
+// 白紙默寫（#100）：框內無提示字、無注音、無筆畫數，不念答案。
+// 可白卷交卷、可自由默寫、交卷前可清除重寫。
+// 交卷後原字慢慢浮現重疊，缺/錯的筆劃閃紅（有限次，減少動態時只靜態標紅）。
+export function DictationRecall({
+  data,
+  guideKey,
+  guideSeen,
+  onGuideSeen,
+  isRepeat,
+  canReappear,
+  onResult,
+  onNext,
+  onBackToMap,
+}: {
+  data: CharData;
+  guideKey: string;
+  guideSeen: boolean;
+  onGuideSeen: (guideKey: string) => void;
+  /** 這次是不是低分重現（或上次中斷續玩） */
+  isRepeat: boolean;
+  /** 後面還有其他關，<60 分可以隔一關重現 */
+  canReappear: boolean;
+  onResult: (score: number) => void;
+  onNext: () => void;
+  onBackToMap: () => void;
+}) {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const drawingRef = useRef<Pt[] | null>(null);
+  const [strokes, setStrokes] = useState<Pt[][]>([]);
+  const [current, setCurrent] = useState<Pt[]>([]);
+  const [result, setResult] = useState<DictationScore | null>(null);
+  // 語音提示（#113）：進默寫隨機挑一版自動播（含當下字讀音，畫面不顯示答案）；
+  // 重現默寫重新掛載也會再隨機、盡量不與上次同一版。
+  const [promptVariant] = useState(() => pickDictationPromptVariant());
+  const playPrompt = () =>
+    sayDictationPrompt(dictationPromptVariants[promptVariant].file, data.say);
+  useEffect(() => {
+    playPrompt();
+    // 只在進場播一次；重聽走按鈕
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const toBoard = (e: React.PointerEvent): Pt => {
+    const rect = boardRef.current!.getBoundingClientRect();
+    return {
+      x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+      y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)),
+    };
+  };
+
+  const startStroke = (e: React.PointerEvent) => {
+    if (result) return;
+    e.preventDefault();
+    boardRef.current?.setPointerCapture(e.pointerId);
+    const p = toBoard(e);
+    drawingRef.current = [p];
+    setCurrent([p]);
+  };
+  const moveStroke = (e: React.PointerEvent) => {
+    if (result || !drawingRef.current) return;
+    const p = toBoard(e);
+    const last = drawingRef.current[drawingRef.current.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) < 0.004) return;
+    drawingRef.current = [...drawingRef.current, p];
+    setCurrent(drawingRef.current);
+  };
+  const endStroke = () => {
+    if (!drawingRef.current) return;
+    const done = drawingRef.current;
+    drawingRef.current = null;
+    setCurrent([]);
+    // 幾乎沒動的誤觸不算一筆
+    if (done.length > 1) setStrokes((s) => [...s, done]);
+  };
+
+  const submit = () => {
+    if (result) return;
+    const scored = scoreDictation(data.hanziWriter.medians, strokes);
+    setResult(scored);
+    onResult(scored.score);
+    const band = dictationBand(scored.score);
+    if (band === 'great') {
+      celebrate('finish', centerOf(boardRef.current));
+      sayFeedback('correct');
+    } else if (band === 'ok') {
+      sayFeedback('correct');
+    }
+    // <60 不放錯誤音、不扣星，只給鼓勵與重現提示
+  };
+
+  const band = result ? dictationBand(result.score) : null;
+  const transform = HanziWriter.getScalingTransform(100, 100, 0).transform;
+  const weak = new Set(result?.weakStrokes ?? []);
+
+  return (
+    <main className="screen flow-screen dictation-screen" data-prompt-variant={promptVariant}>
+      <header className="topbar">
+        <button
+          type="button"
+          className="round-btn" data-ui="icon-btn"
+          aria-label="回地圖"
+          data-testid="btn-dictation-back"
+          onClick={onBackToMap}
+        >
+          <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
+        </button>
+        <h1 className="map-title">白紙默寫</h1>
+        <span className="flow-dots" aria-hidden>
+          <span className="dot dot-on" /><span className="dot" /><span className="dot" />
+        </span>
+      </header>
+
+      <p className="dictation-prompt" role="status">
+        {result
+          ? band === 'great'
+            ? '太棒了！你記得這個字！'
+            : band === 'ok'
+              ? '很接近了，繼續加油！'
+              : canReappear
+                ? '沒關係，隔下一關我們再寫一次。'
+                : '沒關係，這個字我們下次再練習。'
+          : isRepeat
+            ? '再想一想剛剛學的字，寫在白紙上。'
+            : '想一想剛剛學的字，寫在白紙上。'}
+      </p>
+
+      <div
+        ref={boardRef}
+        className="dictation-board"
+        data-testid="dictation-board"
+        data-phase={result ? 'result' : 'writing'}
+        role="img"
+        aria-label={result ? '默寫結果，原字浮現重疊' : '白紙默寫區，用手指或滑鼠寫字'}
+        onPointerDown={startStroke}
+        onPointerMove={moveStroke}
+        onPointerUp={endStroke}
+        onPointerCancel={endStroke}
+      >
+        <div className="dictation-cross" aria-hidden>
+          <span className="dictation-cross-h" />
+          <span className="dictation-cross-v" />
+        </div>
+        <svg className="dictation-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          {result && (
+            <g className="dictation-ref" transform={transform}>
+              {data.hanziWriter.strokes.map((d, i) =>
+                weak.has(i) ? null : <path key={i} d={d} className="dictation-ref-stroke" />,
+              )}
+            </g>
+          )}
+          {result && (
+            <g transform={transform}>
+              {data.hanziWriter.strokes.map((d, i) =>
+                weak.has(i) ? (
+                  <path
+                    key={i}
+                    d={d}
+                    className="dictation-weak-stroke"
+                    data-testid="dictation-weak-stroke"
+                  />
+                ) : null,
+              )}
+            </g>
+          )}
+          {[...strokes, ...(current.length > 1 ? [current] : [])].map((s, i) => (
+            <polyline
+              key={i}
+              className="dictation-ink"
+              points={s.map((p) => `${p.x * 100},${p.y * 100}`).join(' ')}
+            />
+          ))}
+        </svg>
+      </div>
+
+      {!result && !guideSeen && (
+        <GestureGuide
+          guideKey={guideKey}
+          kind="trace"
+          caption="聽一聽，在白紙上寫寫看"
+          toSelector='[data-testid="dictation-board"]'
+          tracePoints={[
+            { x: 0.3, y: 0.32 }, { x: 0.45, y: 0.26 }, { x: 0.62, y: 0.3 },
+            { x: 0.7, y: 0.42 }, { x: 0.58, y: 0.52 }, { x: 0.42, y: 0.6 },
+          ]}
+          onSeen={onGuideSeen}
+        />
+      )}
+      <div className="dictation-actions">
+        {!result ? (
+          <>
+            <button
+              type="button"
+              className="big-btn" data-ui="secondary-btn"
+              data-testid="btn-dictation-replay"
+              aria-label="再聽一次提示"
+              onClick={playPrompt}
+            >
+              再聽一次
+            </button>
+            <button
+              type="button"
+              className="big-btn" data-ui="secondary-btn"
+              data-testid="btn-dictation-clear"
+              disabled={strokes.length === 0}
+              onClick={() => setStrokes([])}
+            >
+              清除重寫
+            </button>
+            <button
+              type="button"
+              className="big-btn big-btn-primary" data-ui="primary-btn"
+              data-testid="btn-dictation-submit"
+              onClick={submit}
+            >
+              交卷
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="dictation-score" data-testid="dictation-score" role="status">
+              相似度 {result.score}%
+              {band === 'again' && canReappear && (
+                <span className="dictation-again" data-testid="dictation-again">
+                  隔下一關再來一次
+                </span>
+              )}
+            </p>
+            <button
+              type="button"
+              className="big-btn big-btn-primary" data-ui="primary-btn"
+              data-testid="btn-dictation-next"
+              onClick={onNext}
+            >
+              下一關
+            </button>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

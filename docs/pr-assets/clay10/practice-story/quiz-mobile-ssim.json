@@ -1,0 +1,14 @@
+{
+  "target": "mobile.jpg",
+  "actual": "clay-practice-quiz-mobile.png",
+  "original": {
+    "width": 390,
+    "height": 844
+  },
+  "analysis": {
+    "width": 512,
+    "height": 1108
+  },
+  "ssim": 0.34376761049470994,
+  "method": "luminance SSIM, 8×8 non-overlapping windows, pixel-weighted; separate from element acceptance"
+}

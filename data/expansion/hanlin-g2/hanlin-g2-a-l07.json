@@ -1,0 +1,1092 @@
+{
+ "id": "hanlin-g2-a-l07",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 7,
+ "title": "不一樣的美食",
+ "theme": "不一樣的美食",
+ "groups": [
+  [
+   "樣",
+   "食",
+   "郊",
+   "活",
+   "奇",
+   "筒"
+  ],
+  [
+   "香",
+   "味",
+   "便",
+   "當",
+   "盒",
+   "客"
+  ],
+  [
+   "清",
+   "節",
+   "保",
+   "平",
+   "安",
+   "南"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "樣",
+   "kind": "write",
+   "zhuyin": "ㄧㄤˋ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 15,
+   "textbookWords": [
+    "不一樣"
+   ],
+   "sentences": [
+    "這件衣服的樣子很可愛。"
+   ],
+   "dictation": [
+    {
+     "line": "這朵花的樣子真好看。",
+     "zhuyin": "ㄧㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "食",
+   "kind": "write",
+   "zhuyin": "ㄕˊ",
+   "otherReadings": [],
+   "radical": "食",
+   "strokeCount": 9,
+   "textbookWords": [
+    "美食"
+   ],
+   "sentences": [
+    "午餐時我要慢慢吃食物。"
+   ],
+   "dictation": [
+    {
+     "line": "我們要珍惜食物。",
+     "zhuyin": "ㄕˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "郊",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄠ",
+   "otherReadings": [],
+   "radical": "邑",
+   "strokeCount": 9,
+   "textbookWords": [
+    "郊外"
+   ],
+   "sentences": [
+    "假日我們去郊外野餐。"
+   ],
+   "dictation": [
+    {
+     "line": "假日去郊外騎車。",
+     "zhuyin": "ㄐㄧㄠ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "活",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄛˊ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 9,
+   "textbookWords": [
+    "活動"
+   ],
+   "sentences": [
+    "小狗活潑地在草地跑。"
+   ],
+   "dictation": [
+    {
+     "line": "小魚在水裡活潑地游。",
+     "zhuyin": "ㄏㄨㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "奇",
+   "kind": "write",
+   "zhuyin": "ㄑㄧˊ",
+   "otherReadings": [
+    [
+     "ㄐㄧ",
+     []
+    ]
+   ],
+   "radical": "大",
+   "strokeCount": 8,
+   "textbookWords": [
+    "好奇"
+   ],
+   "sentences": [
+    "這顆石頭的形狀真奇怪。"
+   ],
+   "dictation": [
+    {
+     "line": "這件事真的很奇怪。",
+     "zhuyin": "ㄑㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "筒",
+   "kind": "write",
+   "zhuyin": "ㄊㄨㄥˇ",
+   "otherReadings": [],
+   "radical": "竹",
+   "strokeCount": 12,
+   "textbookWords": [
+    "竹筒"
+   ],
+   "sentences": [
+    "奶奶用竹筒裝香噴噴的飯。"
+   ],
+   "dictation": [
+    {
+     "line": "竹筒可以裝清涼的水。",
+     "zhuyin": "ㄊㄨㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "香",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄤ",
+   "otherReadings": [],
+   "radical": "香",
+   "strokeCount": 9,
+   "textbookWords": [
+    "香味"
+   ],
+   "sentences": [
+    "廚房飄出香香的味道。"
+   ],
+   "dictation": [
+    {
+     "line": "花園裡有淡淡花香。",
+     "zhuyin": "ㄒㄧㄤ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "味",
+   "kind": "write",
+   "zhuyin": "ㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 8,
+   "textbookWords": [
+    "香味"
+   ],
+   "sentences": [
+    "這碗湯的味道有點鹹。"
+   ],
+   "dictation": [
+    {
+     "line": "這碗湯味道很好。",
+     "zhuyin": "ㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "便",
+   "kind": "write",
+   "zhuyin": "ㄅㄧㄢˋ",
+   "otherReadings": [
+    [
+     "ㄆㄧㄢˊ",
+     []
+    ]
+   ],
+   "radical": "人",
+   "strokeCount": 9,
+   "textbookWords": [
+    "便當盒"
+   ],
+   "sentences": [
+    "媽媽幫我準備了便當。"
+   ],
+   "dictation": [
+    {
+     "line": "便當裡有我愛的菜。",
+     "zhuyin": "ㄅㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "當",
+   "kind": "write",
+   "zhuyin": "ㄉㄤ",
+   "otherReadings": [
+    [
+     "ㄉㄤˋ",
+     []
+    ],
+    [
+     "ㄉㄤˇ",
+     []
+    ]
+   ],
+   "radical": "田",
+   "strokeCount": 13,
+   "textbookWords": [
+    "便當盒"
+   ],
+   "sentences": [
+    "我當然想吃阿嬤的艾粄。"
+   ],
+   "dictation": [
+    {
+     "line": "我當然會幫忙做事。",
+     "zhuyin": "ㄉㄤ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "盒",
+   "kind": "write",
+   "zhuyin": "ㄏㄜˊ",
+   "otherReadings": [],
+   "radical": "皿",
+   "strokeCount": 11,
+   "textbookWords": [
+    "便當盒"
+   ],
+   "sentences": [
+    "弟弟把餅乾放進盒子裡。"
+   ],
+   "dictation": [
+    {
+     "line": "鉛筆盒放在桌上。",
+     "zhuyin": "ㄏㄜˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "客",
+   "kind": "write",
+   "zhuyin": "ㄎㄜˋ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 9,
+   "textbookWords": [
+    "客家人"
+   ],
+   "sentences": [
+    "家裡來了客人，媽媽泡茶招待。"
+   ],
+   "dictation": [
+    {
+     "line": "客人來了要打招呼。",
+     "zhuyin": "ㄎㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "清",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄥ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 11,
+   "textbookWords": [
+    "清明節"
+   ],
+   "sentences": [
+    "清晨的空氣讓人很舒服。"
+   ],
+   "dictation": [
+    {
+     "line": "清晨的空氣很新鮮。",
+     "zhuyin": "ㄑㄧㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "節",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄝˊ",
+   "otherReadings": [],
+   "radical": "竹",
+   "strokeCount": 13,
+   "textbookWords": [
+    "清明節"
+   ],
+   "sentences": [
+    "過節時全家人一起吃飯。"
+   ],
+   "dictation": [
+    {
+     "line": "過節時大家很開心。",
+     "zhuyin": "ㄐㄧㄝˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "保",
+   "kind": "write",
+   "zhuyin": "ㄅㄠˇ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "我們要保護公園裡的樹。"
+   ],
+   "dictation": [
+    {
+     "line": "我們要保護小動物。",
+     "zhuyin": "ㄅㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "平",
+   "kind": "write",
+   "zhuyin": "ㄆㄧㄥˊ",
+   "otherReadings": [],
+   "radical": "干",
+   "strokeCount": 5,
+   "textbookWords": [],
+   "sentences": [
+    "妹妹平安回到家了。"
+   ],
+   "dictation": [
+    {
+     "line": "馬路平平的很好走。",
+     "zhuyin": "ㄆㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "安",
+   "kind": "write",
+   "zhuyin": "ㄢ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "晚上睡覺前要關好門窗才安心。"
+   ],
+   "dictation": [
+    {
+     "line": "過馬路要注意安全。",
+     "zhuyin": "ㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "南",
+   "kind": "write",
+   "zhuyin": "ㄋㄢˊ",
+   "otherReadings": [
+    [
+     "ㄋㄚˊ",
+     []
+    ]
+   ],
+   "radical": "十",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "南方的天氣常常很溫暖。"
+   ],
+   "dictation": [
+    {
+     "line": "南邊有一座小山。",
+     "zhuyin": "ㄋㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "祖",
+   "kind": "recognize",
+   "zhuyin": "ㄗㄨˇ",
+   "otherReadings": [],
+   "radical": "示",
+   "strokeCount": 10,
+   "textbookWords": [
+    "祖先"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "艾",
+   "kind": "recognize",
+   "zhuyin": "ㄞˋ",
+   "otherReadings": [
+    [
+     "ㄧˋ",
+     []
+    ]
+   ],
+   "radical": "艸",
+   "strokeCount": 6,
+   "textbookWords": [
+    "艾粄"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "粄",
+   "kind": "recognize",
+   "zhuyin": "ㄅㄢˇ",
+   "otherReadings": [],
+   "radical": "米",
+   "strokeCount": 10,
+   "textbookWords": [
+    "艾粄"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "捲",
+   "kind": "recognize",
+   "zhuyin": "ㄐㄩㄢˇ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "不一樣",
+   "sentence": "兩隻貓的花紋不一樣。",
+   "dictation": [
+    {
+     "line": "兩支筆的顏色不一樣。",
+     "zhuyin": "ㄅㄨˋㄧㄧㄤˋ"
+    }
+   ]
+  },
+  {
+   "w": "美食",
+   "sentence": "夜市裡有好多美食。",
+   "dictation": [
+    {
+     "line": "夜市有許多美食。",
+     "zhuyin": "ㄇㄟˇㄕˊ"
+    }
+   ]
+  },
+  {
+   "w": "郊外",
+   "sentence": "郊外的田野開滿小花。",
+   "dictation": [
+    {
+     "line": "郊外的草地很寬。",
+     "zhuyin": "ㄐㄧㄠㄨㄞˋ"
+    }
+   ]
+  },
+  {
+   "w": "活動",
+   "sentence": "學校的活動從早上開始。",
+   "dictation": [
+    {
+     "line": "學校活動真有趣。",
+     "zhuyin": "ㄏㄨㄛˊㄉㄨㄥˋ"
+    }
+   ]
+  },
+  {
+   "w": "好奇",
+   "sentence": "我對竹筒飯感到好奇。",
+   "dictation": [
+    {
+     "line": "我對星星很好奇。",
+     "zhuyin": "ㄏㄠˋㄑㄧˊ"
+    }
+   ]
+  },
+  {
+   "w": "竹筒",
+   "sentence": "爺爺把水裝進竹筒裡。",
+   "dictation": [
+    {
+     "line": "爺爺用竹筒裝飯。",
+     "zhuyin": "ㄓㄨˊㄊㄨㄥˇ"
+    }
+   ]
+  },
+  {
+   "w": "香味",
+   "sentence": "麵包的香味飄滿教室。",
+   "dictation": [
+    {
+     "line": "麵包的香味飄出來。",
+     "zhuyin": "ㄒㄧㄤㄨㄟˋ"
+    }
+   ]
+  },
+  {
+   "w": "祖先",
+   "sentence": "清明節我們會想念祖先。",
+   "dictation": [
+    {
+     "line": "我們要記得祖先。",
+     "zhuyin": "ㄗㄨˇㄒㄧㄢ"
+    }
+   ]
+  },
+  {
+   "w": "便當盒",
+   "sentence": "我的便當盒是藍色的。",
+   "dictation": [
+    {
+     "line": "便當盒洗乾淨了。",
+     "zhuyin": "ㄅㄧㄢˋㄉㄤㄏㄜˊ"
+    }
+   ]
+  },
+  {
+   "w": "艾粄",
+   "sentence": "阿嬤做的艾粄有草香味。",
+   "dictation": [
+    {
+     "line": "艾粄吃起來香香的。",
+     "zhuyin": "ㄞˋㄅㄢˇ"
+    }
+   ]
+  },
+  {
+   "w": "客家人",
+   "sentence": "客家人會做香香的粄條。",
+   "dictation": [
+    {
+     "line": "客家人會做粄條。",
+     "zhuyin": "ㄎㄜˋㄐㄧㄚㄖㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "清明節",
+   "sentence": "清明節那天我們去掃墓。",
+   "dictation": [
+    {
+     "line": "清明節我們去掃墓。",
+     "zhuyin": "ㄑㄧㄥㄇㄧㄥˊㄐㄧㄝˊ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U07C01",
+   "lesson": "上L07",
+   "type": "認字",
+   "target": "樣",
+   "stem": "選字：這件衣服的＿子很可愛。（讀ㄧㄤˋ）",
+   "options": [
+    "樣",
+    "活",
+    "奇",
+    "郊"
+   ],
+   "answer": "樣"
+  },
+  {
+   "id": "U07C02",
+   "lesson": "上L07",
+   "type": "注音",
+   "target": "食",
+   "stem": "「食」在「美食」裡怎麼念？",
+   "options": [
+    "ㄑㄧˊ",
+    "ㄐㄧㄠ",
+    "ㄏㄨㄛˊ",
+    "ㄕˊ"
+   ],
+   "answer": "ㄕˊ"
+  },
+  {
+   "id": "U07C03",
+   "lesson": "上L07",
+   "type": "聽寫",
+   "target": "郊",
+   "stem": "聽寫：郊，郊外的郊。",
+   "options": [],
+   "answer": "郊"
+  },
+  {
+   "id": "U07C04",
+   "lesson": "上L07",
+   "type": "認字",
+   "target": "活",
+   "stem": "選字：小狗＿潑地在草地跑。（讀ㄏㄨㄛˊ）",
+   "options": [
+    "活",
+    "香",
+    "筒",
+    "味"
+   ],
+   "answer": "活"
+  },
+  {
+   "id": "U07C05",
+   "lesson": "上L07",
+   "type": "注音",
+   "target": "奇",
+   "stem": "「奇」在「好奇」裡怎麼念？",
+   "options": [
+    "ㄐㄧ",
+    "ㄒㄧㄤ",
+    "ㄊㄨㄥˇ",
+    "ㄑㄧˊ"
+   ],
+   "answer": "ㄑㄧˊ"
+  },
+  {
+   "id": "U07C06",
+   "lesson": "上L07",
+   "type": "聽寫",
+   "target": "筒",
+   "stem": "聽寫：筒，竹筒的筒。",
+   "options": [],
+   "answer": "筒"
+  },
+  {
+   "id": "U07C07",
+   "lesson": "上L07",
+   "type": "認字",
+   "target": "香",
+   "stem": "選字：廚房飄出＿＿的味道。（讀ㄒㄧㄤ）",
+   "options": [
+    "當",
+    "便",
+    "盒",
+    "香"
+   ],
+   "answer": "香"
+  },
+  {
+   "id": "U07C08",
+   "lesson": "上L07",
+   "type": "注音",
+   "target": "味",
+   "stem": "「味」在「香味」裡怎麼念？",
+   "options": [
+    "ㄅㄧㄢˋ",
+    "ㄉㄤ",
+    "ㄏㄜˊ",
+    "ㄨㄟˋ"
+   ],
+   "answer": "ㄨㄟˋ"
+  },
+  {
+   "id": "U07C09",
+   "lesson": "上L07",
+   "type": "聽寫",
+   "target": "便",
+   "stem": "聽寫：便，便當盒的便。",
+   "options": [],
+   "answer": "便"
+  },
+  {
+   "id": "U07C10",
+   "lesson": "上L07",
+   "type": "認字",
+   "target": "當",
+   "stem": "選字：我＿然想吃阿嬤的艾粄。（讀ㄉㄤ）",
+   "options": [
+    "客",
+    "當",
+    "節",
+    "清"
+   ],
+   "answer": "當"
+  },
+  {
+   "id": "U07C11",
+   "lesson": "上L07",
+   "type": "注音",
+   "target": "盒",
+   "stem": "「盒」在「便當盒」裡怎麼念？",
+   "options": [
+    "ㄑㄧㄥ",
+    "ㄏㄜˊ",
+    "ㄐㄧㄝˊ",
+    "ㄎㄜˋ"
+   ],
+   "answer": "ㄏㄜˊ"
+  },
+  {
+   "id": "U07C12",
+   "lesson": "上L07",
+   "type": "聽寫",
+   "target": "客",
+   "stem": "聽寫：客，客家人的客。",
+   "options": [],
+   "answer": "客"
+  },
+  {
+   "id": "U07C13",
+   "lesson": "上L07",
+   "type": "認字",
+   "target": "清",
+   "stem": "選字：＿晨的空氣讓人很舒服。（讀ㄑㄧㄥ）",
+   "options": [
+    "安",
+    "平",
+    "保",
+    "清"
+   ],
+   "answer": "清"
+  },
+  {
+   "id": "U07C14",
+   "lesson": "上L07",
+   "type": "注音",
+   "target": "節",
+   "stem": "「節」在「清明節」裡怎麼念？",
+   "options": [
+    "ㄅㄠˇ",
+    "ㄢ",
+    "ㄆㄧㄥˊ",
+    "ㄐㄧㄝˊ"
+   ],
+   "answer": "ㄐㄧㄝˊ"
+  },
+  {
+   "id": "U07C15",
+   "lesson": "上L07",
+   "type": "聽寫",
+   "target": "保",
+   "stem": "聽寫：保，我們要保護公園裡的樹。",
+   "options": [],
+   "answer": "保"
+  },
+  {
+   "id": "U07C16",
+   "lesson": "上L07",
+   "type": "認字",
+   "target": "平",
+   "stem": "選字：妹妹＿安回到家了。（讀ㄆㄧㄥˊ）",
+   "options": [
+    "艾",
+    "祖",
+    "南",
+    "平"
+   ],
+   "answer": "平"
+  },
+  {
+   "id": "U07C17",
+   "lesson": "上L07",
+   "type": "注音",
+   "target": "安",
+   "stem": "「安」在「晚上睡覺前要關好門窗才安心。」裡怎麼念？",
+   "options": [
+    "ㄢ",
+    "ㄋㄢˊ",
+    "ㄗㄨˇ",
+    "ㄞˋ"
+   ],
+   "answer": "ㄢ"
+  },
+  {
+   "id": "U07C18",
+   "lesson": "上L07",
+   "type": "聽寫",
+   "target": "南",
+   "stem": "聽寫：南，南方的天氣常常很溫暖。",
+   "options": [],
+   "answer": "南"
+  },
+  {
+   "id": "U07W01",
+   "lesson": "上L07",
+   "type": "選詞",
+   "target": "不一樣",
+   "stem": "選詞：兩隻貓的花紋＿。",
+   "options": [
+    "便當盒",
+    "客家人",
+    "清明節",
+    "不一樣"
+   ],
+   "answer": "不一樣"
+  },
+  {
+   "id": "U07W02",
+   "lesson": "上L07",
+   "type": "拼詞",
+   "target": "美食",
+   "stem": "拼詞：食、美。夜市裡有好多＿。",
+   "options": [
+    "美食",
+    "香味",
+    "好奇",
+    "竹筒"
+   ],
+   "answer": "美食"
+  },
+  {
+   "id": "U07W03",
+   "lesson": "上L07",
+   "type": "選詞",
+   "target": "郊外",
+   "stem": "選詞：＿的田野開滿小花。",
+   "options": [
+    "香味",
+    "郊外",
+    "祖先",
+    "竹筒"
+   ],
+   "answer": "郊外"
+  },
+  {
+   "id": "U07W04",
+   "lesson": "上L07",
+   "type": "拼詞",
+   "target": "活動",
+   "stem": "拼詞：動、活。學校的＿從早上開始。",
+   "options": [
+    "祖先",
+    "活動",
+    "香味",
+    "艾粄"
+   ],
+   "answer": "活動"
+  },
+  {
+   "id": "U07W05",
+   "lesson": "上L07",
+   "type": "選詞",
+   "target": "好奇",
+   "stem": "選詞：我對竹筒飯感到＿。",
+   "options": [
+    "祖先",
+    "艾粄",
+    "美食",
+    "好奇"
+   ],
+   "answer": "好奇"
+  },
+  {
+   "id": "U07W06",
+   "lesson": "上L07",
+   "type": "拼詞",
+   "target": "竹筒",
+   "stem": "拼詞：筒、竹。爺爺把水裝進＿裡。",
+   "options": [
+    "艾粄",
+    "郊外",
+    "竹筒",
+    "美食"
+   ],
+   "answer": "竹筒"
+  },
+  {
+   "id": "U07W07",
+   "lesson": "上L07",
+   "type": "選詞",
+   "target": "香味",
+   "stem": "選詞：麵包的＿飄滿教室。",
+   "options": [
+    "活動",
+    "美食",
+    "香味",
+    "郊外"
+   ],
+   "answer": "香味"
+  },
+  {
+   "id": "U07W08",
+   "lesson": "上L07",
+   "type": "拼詞",
+   "target": "祖先",
+   "stem": "拼詞：先、祖。清明節我們會想念＿。",
+   "options": [
+    "郊外",
+    "好奇",
+    "活動",
+    "祖先"
+   ],
+   "answer": "祖先"
+  },
+  {
+   "id": "U07W09",
+   "lesson": "上L07",
+   "type": "選詞",
+   "target": "便當盒",
+   "stem": "選詞：我的＿是藍色的。",
+   "options": [
+    "清明節",
+    "不一樣",
+    "便當盒",
+    "客家人"
+   ],
+   "answer": "便當盒"
+  },
+  {
+   "id": "U07W10",
+   "lesson": "上L07",
+   "type": "拼詞",
+   "target": "艾粄",
+   "stem": "拼詞：粄、艾。阿嬤做的＿有草香味。",
+   "options": [
+    "艾粄",
+    "竹筒",
+    "好奇",
+    "香味"
+   ],
+   "answer": "艾粄"
+  },
+  {
+   "id": "U07W11",
+   "lesson": "上L07",
+   "type": "選詞",
+   "target": "客家人",
+   "stem": "選詞：＿會做香香的粄條。",
+   "options": [
+    "不一樣",
+    "清明節",
+    "便當盒",
+    "客家人"
+   ],
+   "answer": "客家人"
+  },
+  {
+   "id": "U07W12",
+   "lesson": "上L07",
+   "type": "拼詞",
+   "target": "清明節",
+   "stem": "拼詞：節、明、清。＿那天我們去掃墓。",
+   "options": [
+    "不一樣",
+    "清明節",
+    "便當盒",
+    "客家人"
+   ],
+   "answer": "清明節"
+  },
+  {
+   "id": "U07S01",
+   "lesson": "上L07",
+   "type": "拼句",
+   "target": "美食",
+   "stem": "拼句：夜市裡有好多＿。選出正確的語詞。",
+   "options": [
+    "竹筒",
+    "美食",
+    "香味",
+    "好奇"
+   ],
+   "answer": "美食"
+  },
+  {
+   "id": "U07S02",
+   "lesson": "上L07",
+   "type": "拼句",
+   "target": "活動",
+   "stem": "拼句：把「活動從／早上開始／學校的」排成正確的句子。",
+   "options": [
+    "活動從早上開始學校的。",
+    "早上開始學校的活動從。",
+    "學校的活動從早上開始。",
+    "學校的早上開始活動從。"
+   ],
+   "answer": "學校的活動從早上開始。"
+  }
+ ],
+ "story": {
+  "title": "阿嬤的竹筒飯",
+  "text": "清明節到了，我們全家到郊外活動。阿嬤是客家人，她打開便當盒，裡面有艾粄和竹筒飯。香味飄出來，我好奇地問：「這是什麼樣的美食？」阿嬤說：「這是祖先傳下來的味道。」我吃一口，味道真的不一樣。當我們分享食物時，爸爸提醒要保護草地。回家路上很平安，心裡像南邊太陽一樣暖。",
+  "usedChars": [
+   "樣",
+   "食",
+   "郊",
+   "活",
+   "奇",
+   "筒",
+   "香",
+   "味",
+   "便",
+   "當",
+   "盒",
+   "客",
+   "清",
+   "節",
+   "保",
+   "平",
+   "安",
+   "南"
+  ],
+  "usedWords": [
+   "不一樣",
+   "美食",
+   "郊外",
+   "活動",
+   "好奇",
+   "竹筒",
+   "香味",
+   "祖先",
+   "便當盒",
+   "艾粄",
+   "客家人",
+   "清明節"
+  ]
+ }
+}

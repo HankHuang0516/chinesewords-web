@@ -1,0 +1,106 @@
+:root{--neg-4:calc(var(--space-4)*-1);--neg-8:calc(var(--space-8)*-1);--neg-12:calc(var(--space-12)*-1);--neg-16:calc(var(--space-16)*-1);--neg-24:calc(var(--space-24)*-1);--neg-32:calc(var(--space-32)*-1)}
+/* Reserve a left lane for the clay girl so she never covers settings. */
+@media (max-width: 640px) {
+  .clay-settings {
+    --r3-settings-girl-width: clamp(108px, calc(14.7dvh + 18px), 143px);
+    --settings-panel-width: min(calc(100% - 26px), 420px);
+  }
+  .clay-settings .clay-settings-girl {
+    top: calc(clamp(65px, calc((100dvh - 640px) * .61 + 65px), 190px) + 244px);
+    left: 0;
+    width: var(--r3-settings-girl-width);
+    max-width: none;
+  }
+  .clay-settings .settings-list {
+    margin-inline:auto var(--space-12);
+    padding-inline:var(--space-16);
+  }
+  .clay-settings :is(.r3-settings-zhuyin, .r3-settings-stroke, .r3-settings-hand) {
+    margin-inline-start:var(--space-16);
+  }
+  .clay-settings .r3-settings-stroke {
+    display: grid;
+    justify-content: stretch;
+    justify-items: end;
+    gap: 0;
+  }
+  .clay-settings .r3-settings-stroke .setting-label { justify-self: start; }
+  .clay-settings .r3-settings-stroke .setting-options { gap:var(--space-4); }
+  .clay-settings .r2-settings-listen-btn { width: min(60%, 220px); }
+  .clay-settings .r2-speed-row .setting-label img { width: 22px; }
+}
+
+/* Leave the girl's pose in the left landscape lane and group the rows more
+   tightly inside the green panel. Labels and active controls keep their size. */
+@media (min-width: 761px) {
+  .clay-settings .clay-settings-girl {
+    top: clamp(215px, 27dvh, 234px);
+    left: 1%;
+    width: clamp(174px, 24vw, 252px);
+  }
+  .clay-settings .settings-list {
+    margin-right:var(--space-16);
+    padding-block:var(--space-32) var(--space-32);
+    gap:var(--space-4);
+  }
+  .clay-settings .setting-row { min-height: 62px; padding-block:var(--space-4); }
+  .clay-settings .r2-settings-listen { margin-block:var(--space-4) var(--neg-16); }
+  .clay-settings .r2-settings-listen-btn { height: 68px; }
+}
+@media (max-width: 640px) {
+  .clay-settings .settings-list { --r4-settings-text-inset: max(0px, calc(var(--r3-settings-girl-width) - 44px)); gap:var(--space-4); }
+  .clay-settings :is(.r3-settings-zhuyin, .r3-settings-stroke, .r3-settings-hand) {
+    margin-inline-start: var(--r4-settings-text-inset);
+  }
+  .clay-settings .r3-settings-stroke .setting-label { padding-inline-start:var(--space-4); }
+  .clay-settings .r3-settings-stroke .option-btn { padding-inline:var(--space-4); }
+}
+
+.clay-settings .r4-settings-sound { display: grid; gap:var(--space-4); }
+.clay-settings .r4-settings-volume .setting-options { gap:var(--space-4); }
+@media (min-width: 900px) {
+  .clay-settings .r4-settings-sound { grid-template-columns: minmax(0, 1fr) minmax(0, 1.19fr); }
+  .clay-settings .r4-settings-voice .setting-label img { width: 36px; }
+  .clay-settings .r4-settings-sound .setting-row { padding-inline:var(--space-8); gap:var(--space-4); }
+}
+@media (max-width: 640px) {
+  .clay-settings .r4-settings-volume { margin-inline-start: var(--r4-settings-text-inset); }
+  .clay-settings .r4-settings-sound { gap:var(--space-4); }
+  /* The extra volume row also uses the left lane when needed. */
+  .clay-settings .clay-settings-girl { width: min(var(--r3-settings-girl-width), 110px); }
+  .clay-settings .settings-list { --r4-settings-text-inset: 62px; }
+}
+@media (max-width: 640px) {
+  .clay-settings .settings-list { padding-block-start:var(--space-32); }
+}
+
+/* 看板 #155：五頁只用 tokens（規格第1-4節） */
+#root .clay-settings, #root .clay-settings * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
+#root .clay-settings button,#root .clay-settings section,#root .clay-settings div,#root .clay-settings span,#root .clay-settings p,#root .clay-settings li,#root .clay-settings label,#root .clay-settings h1,#root .clay-settings h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
+#root .clay-settings h1, #root .clay-settings h1 * { font-size:var(--fs-xl) !important; }
+#root .clay-settings h2, #root .clay-settings h2 * { font-size:var(--fs-lg) !important; }
+#root .clay-settings .lesson-no,#root .clay-settings .lesson-chars,#root .clay-settings .lesson-count,#root .clay-settings .lesson-stars,#root .clay-settings .grade-meta,#root .clay-settings .companion-name,#root .clay-settings .companion-speaker,#root .clay-settings .parent-lesson-meta,#root .clay-settings .parent-quiz-stars,#root .clay-settings .about-link-note,#root .clay-settings .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
+#root .clay-settings .home-town,#root .clay-settings .home-quiz-stars,#root .clay-settings .lesson-title,#root .clay-settings .grade-name,#root .clay-settings .setting-label,#root .clay-settings .clay-switch-label,#root .clay-settings .station-label,#root .clay-settings p,#root .clay-settings li,#root .clay-settings dt,#root .clay-settings dd { font-size:var(--fs-sm) !important; }
+#root .clay-settings .station-char { font-size:var(--fs-lg) !important; }
+#root .clay-settings button { line-height:2 !important; }
+#root .clay-settings .round-btn,#root .clay-settings .topbar .round-btn,#root .clay-settings .r1-about-tools .round-btn,#root .clay-settings .topbar-actions .round-btn { width:var(--size-icon-btn) !important; height:var(--size-icon-btn) !important; min-width:var(--size-icon-btn) !important; min-height:var(--size-icon-btn) !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-2) !important; padding:var(--space-4) !important; flex:none !important; }
+#root .clay-settings .big-btn,#root .clay-settings .r1-about-confirm { width:280px !important; height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--primary) !important; color:var(--primary-ink) !important; box-shadow:var(--shadow-2) !important; font-size:var(--fs-md) !important; padding:var(--space-8) var(--space-24) !important; }
+#root .clay-settings .chip-btn,#root .clay-settings .version-chip { width:168px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-16) !important; }
+#root .clay-settings .lesson-grid { grid-auto-rows:1fr !important; }
+#root .clay-settings .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-settings .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-settings .station,#root .clay-settings .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-settings .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+/* 看板 #200：分段鈕高度拉回按鈕規格 ≥56px（--size-btn-h），寬 64 不縮 */
+#root .clay-settings .option-btn { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-settings .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
+#root .clay-settings .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-settings .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
+#root .clay-settings .about-list,#root .clay-settings .parent-lesson,#root .clay-settings .settings-list,#root .clay-settings .voice-note,#root .clay-settings .home-quiz-stars,#root .clay-settings .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-settings .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
+
+/* 看板 #155 快檢：選項鈕同寬縮到放得下標籤，列可換行不重疊 */
+#root .clay-settings .setting-row{flex-wrap:wrap !important}
+#root .clay-settings .setting-label{flex:none !important}
+#root .clay-settings .setting-options{margin-left:auto !important}
+#root .clay-settings .option-btn{width:64px !important;min-width:64px !important;padding-left:var(--space-4) !important;padding-right:var(--space-4) !important}

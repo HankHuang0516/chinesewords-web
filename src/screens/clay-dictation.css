@@ -1,0 +1,151 @@
+:root {
+  --dict-layout-1: 4px 0 0;
+}
+/* 白紙默寫（#100） */
+.dictation-screen {
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.dictation-screen .map-title,
+.dictation-prompt,
+.dictation-score {
+  background: var(--panel);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4) var(--space-16);
+}
+
+.dictation-prompt {
+  margin: var(--dict-layout-1);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  text-align: center;
+}
+
+.dictation-board {
+  position: relative;
+  flex: none;
+  width: min(92vw, 54dvh, 540px);
+  height: min(92vw, 54dvh, 540px);
+  background: var(--panel);
+  border: 5px solid #f08c00;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.dictation-cross-h,
+.dictation-cross-v {
+  position: absolute;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(240, 140, 0, 0.22) 0 8px,
+    transparent 8px 16px
+  );
+}
+.dictation-cross-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+}
+.dictation-cross-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(240, 140, 0, 0.22) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.dictation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dictation-ink {
+  fill: none;
+  stroke: #4361ee;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 交卷後原字慢慢浮現與筆跡重疊 */
+.dictation-ref {
+  opacity: 0;
+  animation: dictation-fade-in 1.2s ease-out forwards;
+}
+.dictation-ref-stroke {
+  fill: #22223b;
+  fill-opacity: 0.5;
+}
+@keyframes dictation-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 缺/錯筆畫閃紅 3 次後停在半透明紅，不刺眼、不無限閃 */
+.dictation-weak-stroke {
+  fill: #e03131;
+  opacity: 0;
+  animation: dictation-weak-flash 0.55s ease-in-out 1.25s 3 forwards;
+}
+@keyframes dictation-weak-flash {
+  0% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}
+
+.dictation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+  min-height: 72px;
+}
+
+.dictation-score {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+}
+.dictation-again {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--primary);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dictation-ref {
+    animation: none;
+    opacity: 1;
+  }
+  .dictation-weak-stroke {
+    animation: none;
+    opacity: 0.75;
+  }
+}
+
+/* 看板 #156 tokens：聽寫畫面共用元件尺寸/字級/圓角只用 tokens */
+#root .dictation-screen .round-btn { width: var(--size-icon-btn); height: var(--size-icon-btn); min-width: var(--size-icon-btn); min-height: var(--size-icon-btn); border-radius: var(--radius-pill); font-size: var(--fs-md); box-shadow: var(--shadow-2); padding: var(--space-4); margin: 0; }
+#root .dictation-screen .map-title { font-size: var(--fs-xl); border-radius: var(--radius-pill); background: var(--panel); color: var(--primary-ink); padding: var(--space-8) var(--space-16); }
+#root .dictation-screen .dictation-actions { display: flex; gap: var(--space-12); }
+#root .dictation-screen .dictation-actions .big-btn { flex: 1 1 0; height: var(--size-btn-h); min-height: var(--size-btn-h); font-size: var(--fs-md); line-height: 1.5; border-radius: var(--radius-pill); background: var(--card); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-12) var(--space-24); margin: 0; }
+#root .dictation-screen .dictation-actions .big-btn-primary { background: var(--primary); color: var(--primary-ink); box-shadow: var(--shadow-2); }

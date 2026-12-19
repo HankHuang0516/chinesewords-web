@@ -1,23 +1,37 @@
 import { createContext, useContext } from 'react';
+import { storageKey } from '../support/qa-mode';
 
 // 設定存 localStorage 一個 JSON（跟進度分開，清進度不會清設定）。
 export type VoiceSpeed = 'slow' | 'mid' | 'fast';
+export type VoiceVolume = 'quiet' | 'normal' | 'loud';
+export const VOICE_VOLUME: Record<VoiceVolume, number> = { quiet: 0.35, normal: 0.65, loud: 1 };
 export type Hand = 'left' | 'right';
+export type StrokeSpeed = 'slow' | 'mid' | 'fast';
 
 export interface Settings {
   version: 1;
   zhuyin: boolean;
   voice: boolean;
   speed: VoiceSpeed;
+  volume: VoiceVolume;
   hand: Hand;
+  /** 筆順示範動畫的速度 */
+  strokeSpeed: StrokeSpeed;
 }
 
 export const SPEED_RATE: Record<VoiceSpeed, number> = { slow: 0.65, mid: 0.8, fast: 1.0 };
+/** 筆順示範：speed 是 Hanzi Writer 的筆畫速度倍率，gap 是兩筆之間停多久（毫秒）。 */
+export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> = {
+  slow: { speed: 0.3, gap: 900 },
+  mid: { speed: 0.6, gap: 550 },
+  fast: { speed: 1.3, gap: 300 },
+};
 
-const KEY = 'chinesewords-settings';
+// QA 版（?qa=1）用 -qa 後綴 key 與正式設定隔離；正式模式 key 與舊版逐字相同。
+const KEY = storageKey('chinesewords-settings');
 
 export function defaultSettings(): Settings {
-  return { version: 1, zhuyin: true, voice: true, speed: 'mid', hand: 'right' };
+  return { version: 1, zhuyin: true, voice: true, speed: 'mid', volume: 'loud', hand: 'right', strokeSpeed: 'mid' };
 }
 
 export function migrateSettings(raw: unknown): Settings {
@@ -29,7 +43,9 @@ export function migrateSettings(raw: unknown): Settings {
     zhuyin: typeof r.zhuyin === 'boolean' ? r.zhuyin : d.zhuyin,
     voice: typeof r.voice === 'boolean' ? r.voice : d.voice,
     speed: r.speed === 'slow' || r.speed === 'fast' ? r.speed : 'mid',
+    volume: r.volume === 'quiet' || r.volume === 'normal' ? r.volume : d.volume,
     hand: r.hand === 'left' ? 'left' : 'right',
+    strokeSpeed: r.strokeSpeed === 'slow' || r.strokeSpeed === 'fast' ? r.strokeSpeed : 'mid',
   };
 }
 

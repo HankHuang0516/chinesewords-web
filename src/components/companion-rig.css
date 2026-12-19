@@ -1,0 +1,36 @@
+/* 看板 #152 Hank #131：AI 生圖姿勢幀 sprite 動畫。
+   姿勢幀序列由 CompanionStage 切換（待機眨眼閃幀/說話嘴型幀/慶祝/鼓勵/
+   揮手/休息），這裡負責分層微動：呼吸、跳躍、擺動、星星與 Zzz。 */
+.rig.ai-sprite { position: relative; display: inline-block; overflow: visible; flex: none; width: 84px; height: 84px; }
+/* 尺寸照舊 SVG rig：容器決定大小，sprite 填滿容器，不用固定 84px 蓋字/超出。
+   companion-btn 內同 .companion-btn svg 的 clamp；地圖 52px；mascot-reaction 填滿。 */
+.companion-btn .rig.ai-sprite { width: clamp(56px, 14vw, 84px); height: auto; aspect-ratio: 1; }
+.map-companions .companion-btn .rig.ai-sprite { width: 52px; }
+.mascot-reaction > .rig.ai-sprite { width: 100%; height: 100%; }
+.ai-sprite-img { width: 100%; height: 100%; object-fit: contain; display: block;
+  transform-origin: 50% 92%; pointer-events: none; user-select: none; }
+.rig[data-action="idle"] .ai-sprite-img { animation: ai-breathe 2.6s ease-in-out infinite; }
+.rig[data-action="talking"] .ai-sprite-img, .rig[data-action="point"] .ai-sprite-img {
+  animation: ai-nod 0.68s ease-in-out infinite; }
+.rig[data-action="correct"] .ai-sprite-img, .rig[data-action="celebrate"] .ai-sprite-img,
+.rig[data-action="laugh"] .ai-sprite-img { animation: ai-jump 0.62s ease-in-out infinite; }
+.rig[data-action="encourage"] .ai-sprite-img, .rig[data-action="think"] .ai-sprite-img,
+.rig[data-action="hug"] .ai-sprite-img { animation: ai-lean 1.4s ease-in-out infinite; }
+.rig[data-action="wave"] .ai-sprite-img { animation: ai-wave 1.04s ease-in-out infinite; }
+.rig[data-action="rest"] .ai-sprite-img { animation: ai-breathe 4.2s ease-in-out infinite; }
+.rig[data-action="fist"] .ai-sprite-img { animation: ai-lean 0.9s ease-in-out infinite; }
+.ai-decor { position: absolute; width: 26%; pointer-events: none; user-select: none;
+  animation: ai-sparkle 0.9s ease-in-out infinite; }
+.ai-decor-left { left: -2%; top: 4%; }
+.ai-decor-right { right: -2%; top: 12%; animation-delay: 0.45s; }
+.ai-decor-zzz { right: 0; top: -2%; width: 32%; animation: ai-zzz 2.6s ease-in-out infinite; }
+@keyframes ai-breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
+@keyframes ai-nod { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2deg) translateY(1.5%); } }
+@keyframes ai-jump { 0%,100% { transform: translateY(0) scaleY(0.97); } 45% { transform: translateY(-9%) scaleY(1.02); } }
+@keyframes ai-lean { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg) translateY(1%); } }
+@keyframes ai-wave { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes ai-sparkle { 0%,100% { transform: scale(0.7); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes ai-zzz { 0% { transform: translateY(3px); opacity: 0.35; } 50% { opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .rig.ai-sprite *, .rig[data-action] .ai-sprite-img { animation: none !important; }
+}

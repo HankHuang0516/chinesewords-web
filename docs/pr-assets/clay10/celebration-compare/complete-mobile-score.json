@@ -1,0 +1,14 @@
+{
+  "target": "mobile.jpg",
+  "actual": "complete-mobile.jpg",
+  "original": {
+    "width": 390,
+    "height": 844
+  },
+  "analysis": {
+    "width": 512,
+    "height": 1108
+  },
+  "ssim": 0.5918685401660297,
+  "method": "luminance SSIM, 8×8 non-overlapping windows, pixel-weighted; separate from element acceptance"
+}

@@ -1,0 +1,166 @@
+.clay-parent .topbar {
+  align-items: flex-start;
+}
+.clay-parent .topbar .round-btn {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  width: clamp(60px, 9vw, 92px);
+  height: clamp(60px, 9vw, 92px);
+}
+.clay-parent .topbar .round-btn .art-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.clay-parent .map-title {
+  position: relative;
+  flex: none;
+  width: min(44vw, 439px);
+  aspect-ratio: 439 / 164;
+  display: grid;
+  place-items: center;
+  margin-top:var(--space-4);margin-bottom:0;margin-inline:auto;
+  color:var(--ink);
+  font-size:var(--fs-char-48);
+}
+.clay-parent .map-title .art-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.clay-parent .map-title > span {
+  position: relative;
+}
+.clay-parent .topbar-spacer { width: clamp(60px, 9vw, 92px); }
+.clay-parent .parent-total,
+.clay-parent .parent-lesson,
+.clay-parent .parent-confirm {
+  color:var(--ink);
+  background:var(--card);
+  border-radius:var(--radius-card);
+}
+.clay-parent .parent-total,
+.clay-parent .parent-confirm { padding:var(--space-12); }
+.clay-parent .parent-lesson-toggle {
+  vertical-align: middle;
+  margin-right:var(--space-8);
+  min-width: 56px;
+  min-height: 56px;
+  display: inline-grid;
+  place-items: center;
+}
+.clay-parent .parent-lesson-toggle .art-slot { width: 25px; height: 25px; }
+.clay-parent .parent-lesson-toggle .clay-parent-expanded { transform: rotate(90deg); }
+@media (max-width: 640px) {
+  .clay-parent .topbar { position: relative; min-height: 214px; }
+  .clay-parent .map-title {
+    position: absolute;
+    top: 111px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(75vw, 370px);
+  }
+  .clay-parent .parent-lesson { padding-inline:var(--space-12); }
+  .clay-parent .parent-table th,
+  .clay-parent .parent-table td { padding-inline:var(--space-4); }
+}
+
+.clay-parent .parent-support-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap:var(--space-8) var(--space-12);
+  overflow-wrap: anywhere;
+}
+.clay-parent .parent-support-status .big-btn { min-width: 56px; min-height: 56px; }
+.clay-parent .parent-backup-label { position: relative; }
+.clay-parent .parent-backup-label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.clay-parent .parent-backup-label:focus-within { outline: 3px solid #0b597b; outline-offset: 2px; }
+
+.clay-parent .parent-app-name { text-align:center; font-size:var(--fs-sm); margin-block:var(--space-4); color:var(--ink); }
+
+.clay-parent .parent-progress-board {
+  width: min(100%, 680px);
+  margin-top:0;margin-bottom:var(--space-16);margin-inline:auto;
+  padding:var(--space-12) var(--space-24);
+  color:var(--ink);
+  background:var(--card);
+  border: 9px solid transparent;
+  border-image: url('/art/ui/stage-skins/quiz-panel.webp') 18 fill stretch;
+  border-radius:var(--radius-card);
+}
+.clay-parent .parent-progress-board .parent-total { background: none; margin-block:var(--space-4); }
+.clay-parent .parent-progress-board .parent-support-status { padding-block:var(--space-4); }
+
+.clay-parent .parent-lesson-toggle {
+  font: 750 16px/1.2 system-ui, sans-serif;
+  padding:var(--space-4) var(--space-8);
+  color:var(--ink);
+  background:var(--card);
+  border: 2px solid #aa734c;
+}
+.clay-parent .parent-lesson[data-expanded="true"] { padding-block-end:var(--space-16); }
+.clay-parent .parent-table { table-layout: fixed; overflow-wrap: anywhere; }
+.clay-parent .parent-table th, .clay-parent .parent-table td { padding:var(--space-8) var(--space-4); }
+.clay-parent .parent-table th:last-child { width: 34%; }
+.clay-parent .parent-quiz-stars > span { margin-inline-start:var(--space-4); }
+
+/* 看板 #155：五頁只用 tokens（規格第1-4節） */
+#root .clay-parent, #root .clay-parent * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
+#root .clay-parent button,#root .clay-parent section,#root .clay-parent div,#root .clay-parent span,#root .clay-parent p,#root .clay-parent li,#root .clay-parent label,#root .clay-parent h1,#root .clay-parent h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
+#root .clay-parent h1, #root .clay-parent h1 * { font-size:var(--fs-xl) !important; }
+#root .clay-parent h2, #root .clay-parent h2 * { font-size:var(--fs-lg) !important; }
+#root .clay-parent .lesson-no,#root .clay-parent .lesson-chars,#root .clay-parent .lesson-count,#root .clay-parent .lesson-stars,#root .clay-parent .grade-meta,#root .clay-parent .companion-name,#root .clay-parent .companion-speaker,#root .clay-parent .parent-lesson-meta,#root .clay-parent .parent-quiz-stars,#root .clay-parent .about-link-note,#root .clay-parent .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
+#root .clay-parent .home-town,#root .clay-parent .home-quiz-stars,#root .clay-parent .lesson-title,#root .clay-parent .grade-name,#root .clay-parent .setting-label,#root .clay-parent .clay-switch-label,#root .clay-parent .station-label,#root .clay-parent p,#root .clay-parent li,#root .clay-parent dt,#root .clay-parent dd { font-size:var(--fs-sm) !important; }
+#root .clay-parent .station-char { font-size:var(--fs-lg) !important; }
+#root .clay-parent button { line-height:2 !important; }
+#root .clay-parent .round-btn,#root .clay-parent .topbar .round-btn,#root .clay-parent .r1-about-tools .round-btn,#root .clay-parent .topbar-actions .round-btn { width:var(--size-icon-btn) !important; height:var(--size-icon-btn) !important; min-width:var(--size-icon-btn) !important; min-height:var(--size-icon-btn) !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-2) !important; padding:var(--space-4) !important; flex:none !important; }
+#root .clay-parent .big-btn,#root .clay-parent .r1-about-confirm { width:280px !important; height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--primary) !important; color:var(--primary-ink) !important; box-shadow:var(--shadow-2) !important; font-size:var(--fs-md) !important; padding:var(--space-8) var(--space-24) !important; }
+#root .clay-parent .chip-btn,#root .clay-parent .version-chip { width:168px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-16) !important; }
+#root .clay-parent .lesson-grid { grid-auto-rows:1fr !important; }
+#root .clay-parent .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-parent .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-parent .station,#root .clay-parent .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-parent .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+#root .clay-parent .option-btn { height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-parent .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
+#root .clay-parent .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
+#root .clay-parent .about-link-btn { min-height:var(--size-btn-h) !important; border-radius:var(--radius-card) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; padding:var(--space-12) var(--space-16) !important; }
+#root .clay-parent .about-list,#root .clay-parent .parent-lesson,#root .clay-parent .settings-list,#root .clay-parent .voice-note,#root .clay-parent .home-quiz-stars,#root .clay-parent .companion-bubble { background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; }
+#root .clay-parent .home-visually-hidden { font-size:var(--fs-xs) !important; overflow:visible !important; }
+#root .clay-parent .topbar>.round-btn{position:absolute !important;top:var(--space-16) !important;left:var(--space-16) !important;transform:none !important}
+#root .clay-parent label.big-btn{width:280px !important;flex:none !important;display:inline-flex !important;align-items:center !important;justify-content:center !important}
+#root .clay-parent .topbar>.round-btn{margin:0 !important;z-index:20 !important}
+#root .clay-parent .big-btn{min-width:280px !important;flex:none !important}
+#root .clay-parent .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
+
+/* 看板 #155 快檢：裝飾人物退到課程卡後 */
+#root .clay-parent .r1-parent-dad,#root .clay-parent .r1-parent-mom,#root .clay-parent .r1-parent-sprout{z-index:0 !important}
+#root .clay-parent .parent-lesson,#root .clay-parent .parent-progress-board{position:relative;z-index:2}
+
+/* 看板 #210 部署快檢：回首頁圓鈕 fixed 在左上，家長頁課卡文字左緣留 gutter，
+   捲動時字與展開鈕不被圓鈕蓋住（圓鈕右緣 = space-16 + size-icon-btn）。 */
+#root .clay-parent .parent-lesson {
+  padding-inline-start: clamp(20px, calc(96px - max(0px, (100vw - 1100px) / 2)), calc(var(--size-icon-btn) + var(--space-16)));
+}
+
+/* 星星圖示固定 1em，佔位框 min-width 不得把 meta 列撐出卡片右緣。 */
+#root .clay-parent .parent-quiz-stars .art-slot { width: 1em; height: 1em; min-width: 0; padding: 0; }
+
+/* Keep long lesson names and backup controls inside 320px phones. */
+@media (max-width: 359px) {
+  #root .clay-parent .parent-lesson {
+    padding-inline: var(--space-12);
+  }
+
+  #root .clay-parent .parent-support-status > .big-btn {
+    width: min(280px, 100%) !important;
+    min-width: min(280px, 100%) !important;
+  }
+}

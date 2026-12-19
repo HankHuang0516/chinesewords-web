@@ -7,3 +7,32 @@
 | 注音詞典（自動標注音用） | kids-chinese 網頁裡的讀音表 | 同第一列 |
 | 例句、小測驗、故事書 | 本專案自己寫（`tools/content_src.py`） | 不抄課本課文（課文有著作權） |
 | Hanzi Writer | npm `hanzi-writer`，MIT | 可商用 |
+
+## 3D 黏土風美術（看板 #10）
+
+背景、〈拍拍手〉封面及本批介面圖示源自本專案以 OpenAI ImageGen 生成並選定的 B 版圖稿，見 [目標圖](https://github.com/HankHuang0516/chinesewords-web/tree/f778d889abd34c284544ca981682842f6f05678d/docs/target) 與 [B 版圖示](https://github.com/HankHuang0516/chinesewords-web/blob/f778d889abd34c284544ca981682842f6f05678d/docs/concept/styles-v2/B-icons.jpg)。背景原圖僅轉 WebP，圖示從原圖裁切去背。未使用外部圖庫、字型或執行期服務；生成輸出依 [OpenAI 使用條款](https://openai.com/policies/terms-of-use/) 使用，此處不另授權為 CC0 或 MIT。
+
+## 南一一年級（看板 #210，2026-12-18）
+
+| 資料 | 來源 | 狀態 |
+|---|---|---|
+| 南一 1 年級上（115 學年度）/下（114 學年度，115 下官方清單查證時未上架）逐課課名、書寫字/認讀字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/nani-g1-source.json`）；國家教育研究院審定本清冊輔助確認審定狀態 | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
+| 南一字形（注音、部首、筆畫、筆順） | kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）字庫與 strokes 分片；交叉核對結果見 `data/expansion/nani-g1-source.json` crossCheck | 該 repo 無 LICENSE：不直接複製其程式/圖/音/例句文字，僅沿用字形事實資料，授權狀態同第一列（私人原型；公開或上架前取得作者同意或改從教育部原始資料重產） |
+| 南一例句、小測驗、故事書 | 本專案自己寫（`tools/content_src_nani.py`） | 不抄課本課文 |
+
+## 翰林一年級（看板 #211，2026-12-18）
+
+| 資料 | 來源 | 狀態 |
+|---|---|---|
+| 翰林 1 年級上（115 學年度）/下（114 學年度，115 下官方清單查證時未上架）逐課課名、書寫字/認讀字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/hanlin-g1-source.json`）；國家教育研究院審定本清冊輔助確認審定狀態 | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
+| 翰林字形（注音、部首、筆畫、筆順）與範圍參考 | kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2（2026-12-18 參考）整包參考做變化，交叉核對差異 0，見 `data/expansion/hanlin-g1-source.json` crossCheck | 該 repo 無 LICENSE：不直接複製其程式/圖/音/例句文字，僅沿用字形事實資料；公開或上架前取得作者同意或改從教育部原始資料重產 |
+| 翰林例句、小測驗、故事書 | 本專案自己寫（`tools/content_src_hanlin.py`） | 不抄課本課文、不照搬 kids-chinese |
+| 翰林圖片/語音 | 圖片一律 AI 生成（清單 `docs/art/manifest.json`）、語音固定聲音生成（清單 `docs/voice/manifest.json`） | 二進位資產待生成管線補齊，生成來源登錄後逐張/逐段驗 |
+
+## 南一五年級（看板 #218，2026-12-19）
+
+| 資料 | 來源 | 狀態 |
+|---|---|---|
+| 南一 5 年級上（115 學年度第九冊）/下（114 學年度第十冊，115 下官方清單查證時未上架）逐課課名、書寫字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/nani-g5-source.json`）；國家教育研究院審定本清冊輔助確認（第九冊國審字第112007號再版、第十冊國審字第112037號再版） | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
+| 南一五年級筆順（strokes/medians，426/428 字） | npm `hanzi-writer-data@2.0.1`（Make Me a Hanzi 衍生資料，jsDelivr CDN 逐字取得） | Arphic Public License（套件內 ARPHICPL.TXT）；壼、礫 該資料源無此字（404），課檔 hanziWriter null＋strokeNote 待補；字典筆畫與筆順筆數不同 52 字皆有 strokeNote |
+| 南一五年級例句、測驗、故事、聽寫 | 本專案原創（看板 #251/#263/#276 清單） | 不抄課本課文 |

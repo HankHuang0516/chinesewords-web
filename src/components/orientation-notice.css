@@ -1,0 +1,17 @@
+.orientation-notice {
+  width: min(94vw, 400px);
+  max-width: none;
+  max-height: 100dvh;
+  padding: 0 0 8px;
+  border: 0;
+  background: transparent;
+}
+.orientation-notice::backdrop { background: #382b21ba; }
+.orientation-notice .clay-panel { max-width: 100%; margin: 0; }
+.orientation-mascot {
+  display: block;
+  width: min(112px, 24dvh);
+  height: min(112px, 24dvh);
+  object-fit: contain;
+  margin-inline: auto;
+}
