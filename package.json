@@ -22,7 +22,7 @@
     "dev": "vite",
     "e2e": "playwright test",
     "preview": "vite preview --port 4173",
-    "test": "node scripts/audit-ui.mjs --h-only && node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && node scripts/check-content.mjs && node scripts/check-nani-source.mjs && node scripts/check-hanlin-source.mjs && vitest run && node scripts/deploy-audit-ci.mjs",
+    "test": "node scripts/audit-ui.mjs --h-only && node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && node scripts/check-content.mjs && node scripts/check-nani-source.mjs && node scripts/check-hanlin-source.mjs && vitest run",
     "test:full": "npm test && AUDIT_DEPLOY_FORCE=1 node scripts/deploy-audit-ci.mjs",
     "audit:ci": "AUDIT_DEPLOY_FORCE=1 node scripts/deploy-audit-ci.mjs",
     "check:art": "node scripts/check-art.mjs",
