@@ -1,0 +1,7 @@
+# 南一二年級語音來源登錄（看板 #212）
+
+- 生成工具：gTTS（Google Text-to-Speech）lang=zh-TW，固定同一聲音，2026-12-19。全批同工具同聲音，未複製任何既有音檔。
+- 輸入：docs/voice/manifest.json 的 text；無破音字同音替換（全批直接以 manifest text 生成）。
+- 後處理照 docs/voice/PLAN.md：ffmpeg 頭尾靜音修至約 80ms、loudnorm I=-16 LUFS TP=-1 dBTP、尾 30ms fade-out、mp3 單聲道 24kHz 64kbps；逐檔 ffprobe 驗 codec/取樣率/聲道/時長 0.2–15s/單檔 ≤200KB，每課總量 ≤2.5MB。
+- 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），id 一一對應。資產以 .b64 提交，值班 assets.decode 解碼。
+- 全批：2388 筆（nani-g2-a-l01..l12、nani-g2-b-l01..l12；char 380 / word 663 / sentence 446 / char_done 310 / quiz 469 / story 120）。
