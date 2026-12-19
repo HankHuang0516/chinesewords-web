@@ -27,24 +27,57 @@ test('地圖不顯示心、星星保留、續玩標籤完整、站點不會搶�
     // 還沒開始玩之前地圖不顯示心（iPad 比照手機，不暗示已扣心）
     await expect(rewards.locator('.r3-map-hearts')).toBeHidden();
     await expect(rewards.getByTestId('map-star-slots')).toBeVisible();
+    const resume = page.getByRole('button', { name: '繼續這一課' });
+    const label = resume.getByText('繼續學習', { exact: true });
+    const icon = resume.locator('img');
+    await expect(icon).toBeVisible();
+    await icon.evaluate(async (element: HTMLImageElement) => element.decode());
+    await page.evaluate(() => document.fonts.ready);
     const result = await page.locator('.clay-lesson-map').evaluate(main => {
       const get = (selector: string) => main.querySelector(selector)!.getBoundingClientRect();
       const all = (selector: string) => Array.from(main.querySelectorAll(selector), node => node.getBoundingClientRect());
       const intersect = (a: DOMRect, b: DOMRect) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > .5
         && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > .5;
       const arrow = get('.clay-map-next img');
-      const text = get('.clay-map-next > span:last-child');
+      const label = main.querySelector('.clay-map-next > span:last-child')!;
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const runs = Array.from(range.getClientRects());
       const button = get('.clay-map-next');
+      const labelBox = label.getBoundingClientRect();
       const stations = all('.station');
-      const labels = all('.station-char, .station-label');
+      // The label box includes decorative padding, which can extend past
+      // the marker without any text or target covering its neighbor.
+      const labels = Array.from(main.querySelectorAll('.station-char, .station-label'), element => {
+        const ink = document.createRange();
+        ink.selectNodeContents(element);
+        return ink.getBoundingClientRect();
+      });
       return {
         rewardsSeparate: !intersect(get('.r3-map-hearts'), get('.clay-map-stars')),
-        labelBelowIcon: text.top >= arrow.bottom && text.bottom <= button.bottom + 1 && text.right <= button.right + 1,
+        // The decorative pill can be wider than the arrow. Test its text,
+        // not the pill's padding, against the actual controls and viewport.
+        labelBelowIcon: runs.length > 0 && runs.every(text =>
+          text.top >= arrow.bottom && text.bottom <= button.bottom + 1
+          && text.left >= Math.max(0, labelBox.left) - 1
+          && text.right <= Math.min(innerWidth, labelBox.right) + 1),
         stationOverlaps: stations.flatMap((a, i) => stations.slice(i + 1).flatMap((b, j) =>
           [a, labels[i]].some(x => [b, labels[i + j + 1]].some(y => intersect(x, y))) ? [[i, i + j + 1]] : [])),
         blocksContinue: [...stations, ...labels].some(a => intersect(a, button)),
       };
     });
     expect(result, `${width}×${height}`).toEqual({ rewardsSeparate: true, labelBelowIcon: true, stationOverlaps: [], blocksContinue: false });
+    await label.scrollIntoViewIfNeeded();
+    await expect(label).toBeInViewport({ ratio: 1 });
+    const covered = await label.evaluate(element => {
+      const {left,top,width,height} = element.getBoundingClientRect();
+      const button = element.closest('button')!;
+      return [0.1, 0.5, 0.9].flatMap(x => [0.2, 0.5, 0.8].map(y =>
+        button.contains(document.elementFromPoint(left + x * width, top + y * height)),
+      )).includes(false);
+    });
+    expect(covered, '整個繼續學習標籤都應可點').toBe(false);
+    await label.click();
+    await expect(page).toHaveURL(/#\/lesson\/k1-01\/char\//);
   }
 });
