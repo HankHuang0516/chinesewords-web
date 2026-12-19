@@ -23,6 +23,8 @@
     "e2e": "playwright test",
     "preview": "vite preview --port 4173",
     "test": "node scripts/audit-ui.mjs --h-only && node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && node scripts/check-content.mjs && node scripts/check-nani-source.mjs && node scripts/check-hanlin-source.mjs && vitest run && node scripts/deploy-audit-ci.mjs",
+    "test:full": "npm test && AUDIT_DEPLOY_FORCE=1 node scripts/deploy-audit-ci.mjs",
+    "audit:ci": "AUDIT_DEPLOY_FORCE=1 node scripts/deploy-audit-ci.mjs",
     "check:art": "node scripts/check-art.mjs",
     "check:content": "node scripts/check-content.mjs",
     "gen:art": "node scripts/gen-art-manifest.mjs",
@@ -32,7 +34,8 @@
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:deploy": "node scripts/run-overflow-audit.mjs --quick",
     "check:nani-source": "node scripts/check-nani-source.mjs",
-    "check:hanlin-source": "node scripts/check-hanlin-source.mjs"
+    "check:hanlin-source": "node scripts/check-hanlin-source.mjs",
+    "check:nani-g4-source": "node scripts/check-nani-g4-source.mjs"
   },
   "type": "module",
   "version": "0.1.0"
