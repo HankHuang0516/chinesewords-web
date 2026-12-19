@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   FEEDBACK_MESSAGE_MAX,
@@ -46,6 +47,14 @@ describe('看板 #384 家長頁意見回饋', () => {
     await expect(submitFeedback(payload())).resolves.toBe(true);
     expect(queuedFeedbackCount()).toBe(0);
     expect(alreadySent(payload({ clientId: 'fb-test-2' }))).toBe(true);
+  });
+
+  it('送出/取消兩鈕平分 sheet 寬，不被家長頁 280px 全域規則撐溢出', () => {
+    const css = readFileSync('src/components/parent-feedback.css', 'utf8');
+    expect(css).toContain('#root .clay-parent .parent-feedback-actions .parent-feedback-btn');
+    expect(css).toContain('width: auto !important');
+    expect(css).toContain('min-width: 0 !important');
+    expect(css).toContain('flex: 1 1 0 !important');
   });
 
   it('送出失敗保留佇列，恢復後自動送出清空', async () => {
