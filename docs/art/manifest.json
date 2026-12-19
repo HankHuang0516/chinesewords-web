@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 6454,
+ "total": 7204,
  "counts": {
   "介面圖示": 91,
-  "課卡圖示": 175,
-  "生字句子圖": 3438,
-  "測驗圖": 1348,
-  "故事圖": 1116,
-  "背景圖": 286
+  "課卡圖示": 199,
+  "生字句子圖": 3899,
+  "測驗圖": 1445,
+  "故事圖": 1236,
+  "背景圖": 334
  },
  "entries": [
   {
@@ -65320,6 +65320,8643 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/cover",
+   "path": "public/art/nani-g2-a-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l01",
+   "art": "《打招呼》課卡圖：和新朋友打招呼：白雲下一起玩水",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/cover",
+   "path": "public/art/nani-g2-a-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l02",
+   "art": "《爬梯子》課卡圖：爬梯子看風景：一步一步往上爬",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/cover",
+   "path": "public/art/nani-g2-a-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l03",
+   "art": "《勇氣樹》課卡圖：勇氣樹下：害怕也沒關係，慢慢來",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/cover",
+   "path": "public/art/nani-g2-a-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l04",
+   "art": "《一天的時間》課卡圖：一天的時間：吃飯、做功課、玩遊戲",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/cover",
+   "path": "public/art/nani-g2-a-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l05",
+   "art": "《小書蟲》課卡圖：小書蟲去圖書館：森林裡的動物故事",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/cover",
+   "path": "public/art/nani-g2-a-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l06",
+   "art": "《從自己開始》課卡圖：從自己開始：一起保護沙灘",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/cover",
+   "path": "public/art/nani-g2-a-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l07",
+   "art": "《等兔子來撞樹》課卡圖：等兔子來撞樹：農夫守著大樹等好運",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/cover",
+   "path": "public/art/nani-g2-a-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l08",
+   "art": "《角和腳》課卡圖：角和腳：小鹿的角救了牠",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/cover",
+   "path": "public/art/nani-g2-a-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l09",
+   "art": "《赤腳國王》課卡圖：赤腳國王：國王想出好主意",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/cover",
+   "path": "public/art/nani-g2-a-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l10",
+   "art": "《去農場玩》課卡圖：去農場玩：看棉花和風景",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/cover",
+   "path": "public/art/nani-g2-a-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l11",
+   "art": "《幸福湯圓》課卡圖：幸福湯圓：冬至吃湯圓",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/cover",
+   "path": "public/art/nani-g2-a-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-a-l12",
+   "art": "《到野外上課》課卡圖：到野外上課：看蜜蜂和蝴蝶",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/cover",
+   "path": "public/art/nani-g2-b-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l01",
+   "art": "《彩色心情》課卡圖：彩色心情：開心像太陽，難過像下雨",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/cover",
+   "path": "public/art/nani-g2-b-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l02",
+   "art": "《勇敢超人》課卡圖：勇敢超人：幫助別人就是超人",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/cover",
+   "path": "public/art/nani-g2-b-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l03",
+   "art": "《小波氣球飛上天》課卡圖：氣球飛上天：抓住繩子不要放",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/cover",
+   "path": "public/art/nani-g2-b-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l04",
+   "art": "《小水珠，去哪裡?》課卡圖：小水珠去哪裡：亮晶晶的水珠旅行",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/cover",
+   "path": "public/art/nani-g2-b-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l05",
+   "art": "《生日快樂》課卡圖：生日快樂：神祕禮物是什麼",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/cover",
+   "path": "public/art/nani-g2-b-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l06",
+   "art": "《給地球的一封信》課卡圖：給地球的一封信：愛護海洋和大地",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/cover",
+   "path": "public/art/nani-g2-b-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l07",
+   "art": "《傘》課卡圖：下雨天撐傘：烏雲來了，雨滴滴答答",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/cover",
+   "path": "public/art/nani-g2-b-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l08",
+   "art": "《老園丁的話》課卡圖：公園裡的老園丁：花草真奇妙",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/cover",
+   "path": "public/art/nani-g2-b-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l09",
+   "art": "《小小說書人》課卡圖：小小說書人：說故事給大家聽",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/cover",
+   "path": "public/art/nani-g2-b-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l10",
+   "art": "《點金術》課卡圖：點金術：手指點到的東西變金子",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/cover",
+   "path": "public/art/nani-g2-b-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l11",
+   "art": "《我喜歡你》課卡圖：我喜歡你：唱歌彈琴給朋友聽",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/cover",
+   "path": "public/art/nani-g2-b-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "nani-g2-b-l12",
+   "art": "《如果，我的房間...》課卡圖：我的房間：窗外有新鮮的早晨",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0qhnacr",
+   "path": "public/art/nani-g2-a-l01/0qhnacr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友揮手打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/14x4spx",
+   "path": "public/art/nani-g2-a-l01/14x4spx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "天上有一朵白雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1wy7osx",
+   "path": "public/art/nani-g2-a-l01/1wy7osx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "白雲飄在天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/178d9r1",
+   "path": "public/art/nani-g2-a-l01/178d9r1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小手摸著柔軟的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1m769je",
+   "path": "public/art/nani-g2-a-l01/1m769je.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友向前走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0kt3pbd",
+   "path": "public/art/nani-g2-a-l01/0kt3pbd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小魚在水裡游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1dea1fa",
+   "path": "public/art/nani-g2-a-l01/1dea1fa.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "水柱噴出來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0k3tep4",
+   "path": "public/art/nani-g2-a-l01/0k3tep4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "花園裡的花很美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/07i0rj4",
+   "path": "public/art/nani-g2-a-l01/07i0rj4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "美麗的花開了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1btjou6",
+   "path": "public/art/nani-g2-a-l01/1btjou6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "噴泉水柱沖得高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1vvnemc",
+   "path": "public/art/nani-g2-a-l01/1vvnemc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友舉手試一試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/13laqnr",
+   "path": "public/art/nani-g2-a-l01/13laqnr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友深深吸氣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/18xv7vu",
+   "path": "public/art/nani-g2-a-l01/18xv7vu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友用力吹風車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0ud9wr4",
+   "path": "public/art/nani-g2-a-l01/0ud9wr4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友秀出力氣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1xmjkzu",
+   "path": "public/art/nani-g2-a-l01/1xmjkzu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友看著彩虹驚呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/17cq4mz",
+   "path": "public/art/nani-g2-a-l01/17cq4mz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "朋友又來找我玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/05n0elj",
+   "path": "public/art/nani-g2-a-l01/05n0elj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友第一次到公園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1kdrgs2",
+   "path": "public/art/nani-g2-a-l01/1kdrgs2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友完成作品歡呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0j195o2",
+   "path": "public/art/nani-g2-a-l01/0j195o2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "小朋友擠在一起看書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0hqoobc",
+   "path": "public/art/nani-g2-a-l01/0hqoobc.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "白雲又白又大",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/02nfvbb",
+   "path": "public/art/nani-g2-a-l01/02nfvbb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "故事《噴泉邊的新朋友》第1頁：白雲在天上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/1n8xj6q",
+   "path": "public/art/nani-g2-a-l01/1n8xj6q.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "故事《噴泉邊的新朋友》第2頁：小安向前走。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0gsm5wn",
+   "path": "public/art/nani-g2-a-l01/0gsm5wn.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "故事《噴泉邊的新朋友》第3頁：噴泉噴出水柱。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0droyk4",
+   "path": "public/art/nani-g2-a-l01/0droyk4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "故事《噴泉邊的新朋友》第4頁：他和新朋友打招呼。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01/0b46s55",
+   "path": "public/art/nani-g2-a-l01/0b46s55.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "故事《噴泉邊的新朋友》第5頁：大家一起玩，哇，好開心！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0hbxycp",
+   "path": "public/art/nani-g2-a-l02/0hbxycp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友爬上梯子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0clz711",
+   "path": "public/art/nani-g2-a-l02/0clz711.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "高高的梯子靠著牆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/09d4m16",
+   "path": "public/art/nani-g2-a-l02/09d4m16.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友在白紙上畫畫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1oo5ao8",
+   "path": "public/art/nani-g2-a-l02/1oo5ao8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "紙上有一條直線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1feq8nm",
+   "path": "public/art/nani-g2-a-l02/1feq8nm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "直直的線條",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1y4br90",
+   "path": "public/art/nani-g2-a-l02/1y4br90.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "白雲像一隻羊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1djapey",
+   "path": "public/art/nani-g2-a-l02/1djapey.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友量身高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/09yyosl",
+   "path": "public/art/nani-g2-a-l02/09yyosl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友慶祝生日",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1shljcu",
+   "path": "public/art/nani-g2-a-l02/1shljcu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友急著出門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1knsqhp",
+   "path": "public/art/nani-g2-a-l02/1knsqhp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友及時趕到",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0grpkuh",
+   "path": "public/art/nani-g2-a-l02/0grpkuh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友等朋友來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0j0bauk",
+   "path": "public/art/nani-g2-a-l02/0j0bauk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友站得直直的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0olglow",
+   "path": "public/art/nani-g2-a-l02/0olglow.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友沿著線走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0ybyzzj",
+   "path": "public/art/nani-g2-a-l02/0ybyzzj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小鳥飛過頭頂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1uf3yeb",
+   "path": "public/art/nani-g2-a-l02/1uf3yeb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "白紙上有方格",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1xbhkg4",
+   "path": "public/art/nani-g2-a-l02/1xbhkg4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友找朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/18g3lf1",
+   "path": "public/art/nani-g2-a-l02/18g3lf1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "朋友剛才到",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0c6tgpj",
+   "path": "public/art/nani-g2-a-l02/0c6tgpj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友爬到最高處",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/17w6134",
+   "path": "public/art/nani-g2-a-l02/17w6134.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友站在梯子上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1ci0r3l",
+   "path": "public/art/nani-g2-a-l02/1ci0r3l.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "小朋友找梯子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0c41g5w",
+   "path": "public/art/nani-g2-a-l02/0c41g5w.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "故事《梯子上的風景》第1頁：小美爬上梯子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/0ao1858",
+   "path": "public/art/nani-g2-a-l02/0ao1858.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "故事《梯子上的風景》第2頁：她沿著格子往上爬。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1qirt6u",
+   "path": "public/art/nani-g2-a-l02/1qirt6u.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "故事《梯子上的風景》第3頁：站在最高的地方。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/1qdv8cj",
+   "path": "public/art/nani-g2-a-l02/1qdv8cj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "故事《梯子上的風景》第4頁：白雲好像一隻羊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02/17jj5sh",
+   "path": "public/art/nani-g2-a-l02/17jj5sh.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "故事《梯子上的風景》第5頁：她迫不及待和朋友分享。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0l6iho8",
+   "path": "public/art/nani-g2-a-l03/0l6iho8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友鼓起勇氣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0eb8f6x",
+   "path": "public/art/nani-g2-a-l03/0eb8f6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友在教室上課",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0ivtzpc",
+   "path": "public/art/nani-g2-a-l03/0ivtzpc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "大大的教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0ibqvh5",
+   "path": "public/art/nani-g2-a-l03/0ibqvh5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "一棵大樹在校園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1twy1tc",
+   "path": "public/art/nani-g2-a-l03/1twy1tc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "綠色的葉子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0wukd1o",
+   "path": "public/art/nani-g2-a-l03/0wukd1o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友克服害怕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/111z8ao",
+   "path": "public/art/nani-g2-a-l03/111z8ao.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友穿好衣服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0e380os",
+   "path": "public/art/nani-g2-a-l03/0e380os.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友勇敢微笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/15ab8o6",
+   "path": "public/art/nani-g2-a-l03/15ab8o6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友怕黑夜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1ng1bm3",
+   "path": "public/art/nani-g2-a-l03/1ng1bm3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友努力讀書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0i3zg2w",
+   "path": "public/art/nani-g2-a-l03/0i3zg2w.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友寫完作業",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/048ju0n",
+   "path": "public/art/nani-g2-a-l03/048ju0n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友聽老師說故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1wopqqk",
+   "path": "public/art/nani-g2-a-l03/1wopqqk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友跌倒在地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0p90e8n",
+   "path": "public/art/nani-g2-a-l03/0p90e8n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "時鐘指著整點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1ly8xv3",
+   "path": "public/art/nani-g2-a-l03/1ly8xv3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "黑黑的夜晚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0bk324i",
+   "path": "public/art/nani-g2-a-l03/0bk324i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友低頭看書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0x7650o",
+   "path": "public/art/nani-g2-a-l03/0x7650o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友大聲說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/0jauwe3",
+   "path": "public/art/nani-g2-a-l03/0jauwe3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友聽故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1qerphr",
+   "path": "public/art/nani-g2-a-l03/1qerphr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友小心走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1bz9vmm",
+   "path": "public/art/nani-g2-a-l03/1bz9vmm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "小朋友騎腳踏車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1asnmkm",
+   "path": "public/art/nani-g2-a-l03/1asnmkm.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "故事《勇氣樹》第1頁：教室外有一棵大樹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/198shed",
+   "path": "public/art/nani-g2-a-l03/198shed.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "故事《勇氣樹》第2頁：小安害怕爬樹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1amknf1",
+   "path": "public/art/nani-g2-a-l03/1amknf1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "故事《勇氣樹》第3頁：老師低聲說故事。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/03x1b17",
+   "path": "public/art/nani-g2-a-l03/03x1b17.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "故事《勇氣樹》第4頁：他努力試一試。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03/1xqpw55",
+   "path": "public/art/nani-g2-a-l03/1xqpw55.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "故事《勇氣樹》第5頁：他克服害怕，成功了！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/12na2br",
+   "path": "public/art/nani-g2-a-l04/12na2br.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "一塊圓餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1ykqqrf",
+   "path": "public/art/nani-g2-a-l04/1ykqqrf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "圓圓的月亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0fzlqwb",
+   "path": "public/art/nani-g2-a-l04/0fzlqwb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "一個圓形圖案",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1u46n1d",
+   "path": "public/art/nani-g2-a-l04/1u46n1d.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小小的芝麻粒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1sxowqz",
+   "path": "public/art/nani-g2-a-l04/1sxowqz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "餅乾上有芝麻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1l1nf1e",
+   "path": "public/art/nani-g2-a-l04/1l1nf1e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友吃餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1onjztg",
+   "path": "public/art/nani-g2-a-l04/1onjztg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友咬一口餅",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1hh1cly",
+   "path": "public/art/nani-g2-a-l04/1hh1cly.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友吃飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1sshdck",
+   "path": "public/art/nani-g2-a-l04/1sshdck.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友寫功課",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0eb8f6x",
+   "path": "public/art/nani-g2-a-l04/0eb8f6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友在教室上課",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/00z2t0e",
+   "path": "public/art/nani-g2-a-l04/00z2t0e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友洗手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0732wow",
+   "path": "public/art/nani-g2-a-l04/0732wow.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友洗澡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1g9vf3b",
+   "path": "public/art/nani-g2-a-l04/1g9vf3b.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友收拾書包",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1fgu8p2",
+   "path": "public/art/nani-g2-a-l04/1fgu8p2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友整理桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1oip8zb",
+   "path": "public/art/nani-g2-a-l04/1oip8zb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友背書包",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1ii3tjb",
+   "path": "public/art/nani-g2-a-l04/1ii3tjb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友玩遊戲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0eo4121",
+   "path": "public/art/nani-g2-a-l04/0eo4121.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友玩桌遊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/1rtzthl",
+   "path": "public/art/nani-g2-a-l04/1rtzthl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "只剩一塊餅乾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0rg1upu",
+   "path": "public/art/nani-g2-a-l04/0rg1upu.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友洗完澡",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/01sb6ty",
+   "path": "public/art/nani-g2-a-l04/01sb6ty.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "小朋友背著書包",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/17g2028",
+   "path": "public/art/nani-g2-a-l04/17g2028.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "故事《小安的一天》第1頁：早上，小安吃芝麻餅。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0cgh09x",
+   "path": "public/art/nani-g2-a-l04/0cgh09x.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "故事《小安的一天》第2頁：他到學校上課。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/0eglt6e",
+   "path": "public/art/nani-g2-a-l04/0eglt6e.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "故事《小安的一天》第3頁：放學後，他做功課。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/08syhrt",
+   "path": "public/art/nani-g2-a-l04/08syhrt.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "故事《小安的一天》第4頁：洗完澡，他收拾書包。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04/19lo0r3",
+   "path": "public/art/nani-g2-a-l04/19lo0r3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "故事《小安的一天》第5頁：剩下的時間玩遊戲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1fiiquv",
+   "path": "public/art/nani-g2-a-l05/1fiiquv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小蟲子看書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/152o1oi",
+   "path": "public/art/nani-g2-a-l05/152o1oi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "大大的森林",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1sunffu",
+   "path": "public/art/nani-g2-a-l05/1sunffu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "動物們來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/09x8q33",
+   "path": "public/art/nani-g2-a-l05/09x8q33.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友收到禮物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/14qquh9",
+   "path": "public/art/nani-g2-a-l05/14qquh9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "國王走來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0er1e0b",
+   "path": "public/art/nani-g2-a-l05/0er1e0b.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友坐好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0ngjd4g",
+   "path": "public/art/nani-g2-a-l05/0ngjd4g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "下午去公園玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1bl7ouw",
+   "path": "public/art/nani-g2-a-l05/1bl7ouw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "車子停下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1exsycz",
+   "path": "public/art/nani-g2-a-l05/1exsycz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "一座高山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/03nt6jr",
+   "path": "public/art/nani-g2-a-l05/03nt6jr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友著急跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0ndfncc",
+   "path": "public/art/nani-g2-a-l05/0ndfncc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "一百元鈔票",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0hro3tt",
+   "path": "public/art/nani-g2-a-l05/0hro3tt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友做實驗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1sp7zks",
+   "path": "public/art/nani-g2-a-l05/1sp7zks.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "大家全部來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1li91s8",
+   "path": "public/art/nani-g2-a-l05/1li91s8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友發現朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/15w0e4f",
+   "path": "public/art/nani-g2-a-l05/15w0e4f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "故事開始",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1nrse2y",
+   "path": "public/art/nani-g2-a-l05/1nrse2y.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "從此變得不一樣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1m7p1c5",
+   "path": "public/art/nani-g2-a-l05/1m7p1c5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "不管多遠都去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/16p6jn9",
+   "path": "public/art/nani-g2-a-l05/16p6jn9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友種花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1bctzww",
+   "path": "public/art/nani-g2-a-l05/1bctzww.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "車子過橋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1pmroqy",
+   "path": "public/art/nani-g2-a-l05/1pmroqy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友看圖片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0jqv3k1",
+   "path": "public/art/nani-g2-a-l05/0jqv3k1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友去圖書館",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0xqcgbd",
+   "path": "public/art/nani-g2-a-l05/0xqcgbd.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友坐在椅子上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1sf2cpe",
+   "path": "public/art/nani-g2-a-l05/1sf2cpe.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "厚厚的百科全書",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0d8tevy",
+   "path": "public/art/nani-g2-a-l05/0d8tevy.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "原來在這裡",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0b2kjde",
+   "path": "public/art/nani-g2-a-l05/0b2kjde.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "種子發芽了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/17mmn6w",
+   "path": "public/art/nani-g2-a-l05/17mmn6w.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "故事《小書蟲的下午》第1頁：小書蟲住在森林裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/0y37q5a",
+   "path": "public/art/nani-g2-a-l05/0y37q5a.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "故事《小書蟲的下午》第2頁：下午，他過小橋。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1q02n54",
+   "path": "public/art/nani-g2-a-l05/1q02n54.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "故事《小書蟲的下午》第3頁：他去圖書館看書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1plao4o",
+   "path": "public/art/nani-g2-a-l05/1plao4o.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "故事《小書蟲的下午》第4頁：百科全書裡有動物故事。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05/1w5t3ni",
+   "path": "public/art/nani-g2-a-l05/1w5t3ni.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "故事《小書蟲的下午》第5頁：從此，他更愛看書了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/19kk44t",
+   "path": "public/art/nani-g2-a-l06/19kk44t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友自己完成",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1pchszx",
+   "path": "public/art/nani-g2-a-l06/1pchszx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友自己試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1inqfyq",
+   "path": "public/art/nani-g2-a-l06/1inqfyq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "細細的沙子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1amy6sg",
+   "path": "public/art/nani-g2-a-l06/1amy6sg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友撿垃圾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/039npe9",
+   "path": "public/art/nani-g2-a-l06/039npe9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "垃圾桶裡有垃圾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/10to1db",
+   "path": "public/art/nani-g2-a-l06/10to1db.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "垃圾車開來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/14wm3ip",
+   "path": "public/art/nani-g2-a-l06/14wm3ip.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "眼前一片大海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/0hlmp2y",
+   "path": "public/art/nani-g2-a-l06/0hlmp2y.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "一個塑膠袋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1ivxe0r",
+   "path": "public/art/nani-g2-a-l06/1ivxe0r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友答對了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1anh285",
+   "path": "public/art/nani-g2-a-l06/1anh285.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "海龜們來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/0niwe8k",
+   "path": "public/art/nani-g2-a-l06/0niwe8k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友戴安全帽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1wtxdvf",
+   "path": "public/art/nani-g2-a-l06/1wtxdvf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友一起走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1b23a0g",
+   "path": "public/art/nani-g2-a-l06/1b23a0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "如果下雨撐傘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/042w7k1",
+   "path": "public/art/nani-g2-a-l06/042w7k1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友努力學習",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/0hxasx6",
+   "path": "public/art/nani-g2-a-l06/0hxasx6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "沙灘上有腳印",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1p0b3mx",
+   "path": "public/art/nani-g2-a-l06/1p0b3mx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "小朋友寫便條",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1ify3hh",
+   "path": "public/art/nani-g2-a-l06/1ify3hh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "垃圾變少了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1vquftj",
+   "path": "public/art/nani-g2-a-l06/1vquftj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "公園裡人很少",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/0tj2e6z",
+   "path": "public/art/nani-g2-a-l06/0tj2e6z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "美麗的沙灘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/01mab2x",
+   "path": "public/art/nani-g2-a-l06/01mab2x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "一個塑膠瓶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1spqm21",
+   "path": "public/art/nani-g2-a-l06/1spqm21.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "故事《保護沙灘》第1頁：沙灘上有塑膠垃圾。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/0zjahiv",
+   "path": "public/art/nani-g2-a-l06/0zjahiv.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "故事《保護沙灘》第2頁：小安自己撿垃圾。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1x7h5mn",
+   "path": "public/art/nani-g2-a-l06/1x7h5mn.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "故事《保護沙灘》第3頁：朋友也一起幫忙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/0f7ykzb",
+   "path": "public/art/nani-g2-a-l06/0f7ykzb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "故事《保護沙灘》第4頁：垃圾減少了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06/1ta5bom",
+   "path": "public/art/nani-g2-a-l06/1ta5bom.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "故事《保護沙灘》第5頁：海龜安心回家了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1ha0f5y",
+   "path": "public/art/nani-g2-a-l07/1ha0f5y.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "小朋友坐在樹下等待",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1e7wryx",
+   "path": "public/art/nani-g2-a-l07/1e7wryx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "白兔在草地上快跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0hsa4yc",
+   "path": "public/art/nani-g2-a-l07/0hsa4yc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "兔子撞上大樹幹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1ftpn8o",
+   "path": "public/art/nani-g2-a-l07/1ftpn8o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "農夫在田裡工作",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1m13sao",
+   "path": "public/art/nani-g2-a-l07/1m13sao.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "農夫站在大樹旁邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/04dxvsr",
+   "path": "public/art/nani-g2-a-l07/04dxvsr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "夏天的太陽很大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0ce58a0",
+   "path": "public/art/nani-g2-a-l07/0ce58a0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "兔子剛從旁邊跑過",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1ug1np6",
+   "path": "public/art/nani-g2-a-l07/1ug1np6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "農夫快步走回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/19t9x2g",
+   "path": "public/art/nani-g2-a-l07/19t9x2g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "一條小路通到農場",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1sv1swd",
+   "path": "public/art/nani-g2-a-l07/1sv1swd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "小朋友撿到幸運草",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/05sf8tk",
+   "path": "public/art/nani-g2-a-l07/05sf8tk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "好運跟著小朋友來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0ojw9f0",
+   "path": "public/art/nani-g2-a-l07/0ojw9f0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "小朋友決定以後更努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/02vtz8u",
+   "path": "public/art/nani-g2-a-l07/02vtz8u.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "農夫在田裡耕種",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0pvm2s1",
+   "path": "public/art/nani-g2-a-l07/0pvm2s1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "農夫守在大樹旁邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0l59x07",
+   "path": "public/art/nani-g2-a-l07/0l59x07.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "夜晚的天空有星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/19l0cym",
+   "path": "public/art/nani-g2-a-l07/19l0cym.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "天黑了小朋友回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0yibcz4",
+   "path": "public/art/nani-g2-a-l07/0yibcz4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "北風把樹葉吹落",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0oxcrlr",
+   "path": "public/art/nani-g2-a-l07/0oxcrlr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "大樹被風吹得搖動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0t7nqod",
+   "path": "public/art/nani-g2-a-l07/0t7nqod.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "農夫拿工具去耕田",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1vlnvw2",
+   "path": "public/art/nani-g2-a-l07/1vlnvw2.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "北風吹落樹葉",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0s5no8v",
+   "path": "public/art/nani-g2-a-l07/0s5no8v.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "故事《守樹的農夫》第1頁：夏天，農夫在田裡耕種。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/0st1ume",
+   "path": "public/art/nani-g2-a-l07/0st1ume.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "故事《守樹的農夫》第2頁：一隻兔子撞到大樹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/04deok6",
+   "path": "public/art/nani-g2-a-l07/04deok6.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "故事《守樹的農夫》第3頁：農夫撿到兔子，真幸運。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/1ds7euq",
+   "path": "public/art/nani-g2-a-l07/1ds7euq.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "故事《守樹的農夫》第4頁：以後他天天守著大樹等。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07/192m9uy",
+   "path": "public/art/nani-g2-a-l07/192m9uy.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "故事《守樹的農夫》第5頁：夜晚北風吹，大樹搖啊搖。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0pmpol5",
+   "path": "public/art/nani-g2-a-l08/0pmpol5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿頭上有漂亮的角",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0wpurar",
+   "path": "public/art/nani-g2-a-l08/0wpurar.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿的腳又細又長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/06twnyh",
+   "path": "public/art/nani-g2-a-l08/06twnyh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿想喝水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/15m00ym",
+   "path": "public/art/nani-g2-a-l08/15m00ym.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿低頭喝河水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0hhu091",
+   "path": "public/art/nani-g2-a-l08/0hhu091.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "喝水就不口渴了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/053vmiv",
+   "path": "public/art/nani-g2-a-l08/053vmiv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "河水裡有小鹿的倒影",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1ipg5tm",
+   "path": "public/art/nani-g2-a-l08/1ipg5tm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿看著倒影很滿意",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1en4gqk",
+   "path": "public/art/nani-g2-a-l08/1en4gqk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿覺得腳不好看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/10jqnge",
+   "path": "public/art/nani-g2-a-l08/10jqnge.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "獅子朝小鹿跑來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0plojab",
+   "path": "public/art/nani-g2-a-l08/0plojab.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "獅子在後面追小鹿",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0optpk7",
+   "path": "public/art/nani-g2-a-l08/0optpk7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "鹿角被樹枝卡住了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1nb12vz",
+   "path": "public/art/nani-g2-a-l08/1nb12vz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "樹枝勾住了鹿角",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0rjz4hv",
+   "path": "public/art/nani-g2-a-l08/0rjz4hv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿用力想掙脫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1q1xp7f",
+   "path": "public/art/nani-g2-a-l08/1q1xp7f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿終於掙脫樹枝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1abbwdu",
+   "path": "public/art/nani-g2-a-l08/1abbwdu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿跑得非常快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1dvc8n1",
+   "path": "public/art/nani-g2-a-l08/1dvc8n1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿跑得像風一樣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/06euoaz",
+   "path": "public/art/nani-g2-a-l08/06euoaz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿一直往前跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1425f0l",
+   "path": "public/art/nani-g2-a-l08/1425f0l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "細細的腳救了小鹿",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/15guxfg",
+   "path": "public/art/nani-g2-a-l08/15guxfg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿身體瘦瘦的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1qtx7dh",
+   "path": "public/art/nani-g2-a-l08/1qtx7dh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "小鹿嚇得趕快跑開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0oojw52",
+   "path": "public/art/nani-g2-a-l08/0oojw52.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "故事《小鹿的角和腳》第1頁：小鹿口渴，到河邊喝水。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/12ga1a4",
+   "path": "public/art/nani-g2-a-l08/12ga1a4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "故事《小鹿的角和腳》第2頁：牠看見倒影，很滿意自己的角。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/0auvid4",
+   "path": "public/art/nani-g2-a-l08/0auvid4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "故事《小鹿的角和腳》第3頁：獅子來了，小鹿嚇得快跑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/1tjbay8",
+   "path": "public/art/nani-g2-a-l08/1tjbay8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "故事《小鹿的角和腳》第4頁：角被樹枝卡住，牠用力掙脫。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08/02g2sfs",
+   "path": "public/art/nani-g2-a-l08/02g2sfs.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "故事《小鹿的角和腳》第5頁：細細的腳跑得快，救了小鹿。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0s35dit",
+   "path": "public/art/nani-g2-a-l09/0s35dit.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "國王光著腳走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0e64uqh",
+   "path": "public/art/nani-g2-a-l09/0e64uqh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "國王坐在王宮裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1nxbi90",
+   "path": "public/art/nani-g2-a-l09/1nxbi90.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "太陽很大天氣熱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1q539tb",
+   "path": "public/art/nani-g2-a-l09/1q539tb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "王宮又大又漂亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0m4ccs7",
+   "path": "public/art/nani-g2-a-l09/0m4ccs7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "涼風吹來很涼快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/19acjdd",
+   "path": "public/art/nani-g2-a-l09/19acjdd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "腳踩在軟地毯上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1to9bip",
+   "path": "public/art/nani-g2-a-l09/1to9bip.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "地毯摸起來軟軟的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1afkmtd",
+   "path": "public/art/nani-g2-a-l09/1afkmtd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "陽光照著很暖和",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0gdpt2h",
+   "path": "public/art/nani-g2-a-l09/0gdpt2h.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "馬車從路上跑來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/04l5c1x",
+   "path": "public/art/nani-g2-a-l09/04l5c1x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "鞋子破了一個洞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/025srht",
+   "path": "public/art/nani-g2-a-l09/025srht.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "石頭路很難走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/01dvr6g",
+   "path": "public/art/nani-g2-a-l09/01dvr6g.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "一定想得出辦法",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1xsg0gf",
+   "path": "public/art/nani-g2-a-l09/1xsg0gf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "新辦法比舊的更好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0ukbd1x",
+   "path": "public/art/nani-g2-a-l09/0ukbd1x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "東西隨身帶著走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/01v53pe",
+   "path": "public/art/nani-g2-a-l09/01v53pe.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "小朋友想出好主意",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1ptosrg",
+   "path": "public/art/nani-g2-a-l09/1ptosrg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "這個辦法真好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1lx617i",
+   "path": "public/art/nani-g2-a-l09/1lx617i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "於是大家一起出發",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1pxyxn2",
+   "path": "public/art/nani-g2-a-l09/1pxyxn2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "坐在樹下很舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/11kcw0n",
+   "path": "public/art/nani-g2-a-l09/11kcw0n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "地面被太陽曬得燙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0su93mg",
+   "path": "public/art/nani-g2-a-l09/0su93mg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "小朋友踩高蹺走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/06vuqni",
+   "path": "public/art/nani-g2-a-l09/06vuqni.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "故事《國王的新鞋子》第1頁：國王赤腳走路，腳好燙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/1e98yd4",
+   "path": "public/art/nani-g2-a-l09/1e98yd4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "故事《國王的新鞋子》第2頁：他想在王宮鋪滿地毯。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/0b7q5qz",
+   "path": "public/art/nani-g2-a-l09/0b7q5qz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "故事《國王的新鞋子》第3頁：地毯太貴，路還是難走。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/06mf7ep",
+   "path": "public/art/nani-g2-a-l09/06mf7ep.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "故事《國王的新鞋子》第4頁：大臣想出好主意：做鞋子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09/10i9ldx",
+   "path": "public/art/nani-g2-a-l09/10i9ldx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "故事《國王的新鞋子》第5頁：國王穿上鞋，舒服又涼快。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/010gako",
+   "path": "public/art/nani-g2-a-l10/010gako.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "一群羊在草地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/09o8mxb",
+   "path": "public/art/nani-g2-a-l10/09o8mxb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "農場裡很安靜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1owmdg2",
+   "path": "public/art/nani-g2-a-l10/1owmdg2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友抬頭看雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0cp2yzx",
+   "path": "public/art/nani-g2-a-l10/0cp2yzx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "農場非常有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0zhdnoh",
+   "path": "public/art/nani-g2-a-l10/0zhdnoh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "今天過得很有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1nxf7ha",
+   "path": "public/art/nani-g2-a-l10/1nxf7ha.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友靠近小羊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0qcjhkh",
+   "path": "public/art/nani-g2-a-l10/0qcjhkh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "一堆棉花白白的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1wpt9ap",
+   "path": "public/art/nani-g2-a-l10/1wpt9ap.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "棉花白白軟軟的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0g9nq1d",
+   "path": "public/art/nani-g2-a-l10/0g9nq1d.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "遠處看得見大山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/017cq5t",
+   "path": "public/art/nani-g2-a-l10/017cq5t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "農場的風景真美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1tumm35",
+   "path": "public/art/nani-g2-a-l10/1tumm35.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "天空忽然下起雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/08ons3o",
+   "path": "public/art/nani-g2-a-l10/08ons3o.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友聽見鳥叫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1nx7gqz",
+   "path": "public/art/nani-g2-a-l10/1nx7gqz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友揮手道別",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1ywizkc",
+   "path": "public/art/nani-g2-a-l10/1ywizkc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友慢慢走回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1rs8dw6",
+   "path": "public/art/nani-g2-a-l10/1rs8dw6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "捨不得離開農場",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/18gyq9f",
+   "path": "public/art/nani-g2-a-l10/18gyq9f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友捨不得離開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0ay68jn",
+   "path": "public/art/nani-g2-a-l10/0ay68jn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "放假到農場玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/03yvsca",
+   "path": "public/art/nani-g2-a-l10/03yvsca.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "假日大家很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1k374qv",
+   "path": "public/art/nani-g2-a-l10/1k374qv.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "小朋友聽見羊叫",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/10prcp3",
+   "path": "public/art/nani-g2-a-l10/10prcp3.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "放假出去玩耍",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0t1kn1s",
+   "path": "public/art/nani-g2-a-l10/0t1kn1s.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "故事《農場的一天》第1頁：放假了，我們去農場玩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0y8sifu",
+   "path": "public/art/nani-g2-a-l10/0y8sifu.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "故事《農場的一天》第2頁：羊群成群在吃草。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/1ib9bk5",
+   "path": "public/art/nani-g2-a-l10/1ib9bk5.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "故事《農場的一天》第3頁：棉花白又軟，風景真美。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0fuct4b",
+   "path": "public/art/nani-g2-a-l10/0fuct4b.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "故事《農場的一天》第4頁：忽然聽見鳥叫聲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10/0b6amkg",
+   "path": "public/art/nani-g2-a-l10/0b6amkg.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "故事《農場的一天》第5頁：要回家了，大家依依不捨。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0m3uygv",
+   "path": "public/art/nani-g2-a-l11/0m3uygv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "湯圓圓圓的很甜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0qg2ki9",
+   "path": "public/art/nani-g2-a-l11/0qg2ki9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "今天全家吃湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1y7aw4x",
+   "path": "public/art/nani-g2-a-l11/1y7aw4x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "冬至這天吃湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/09ymtka",
+   "path": "public/art/nani-g2-a-l11/09ymtka.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "妹妹開心地笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0iemokf",
+   "path": "public/art/nani-g2-a-l11/0iemokf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "太陽從山邊升起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/09cfprs",
+   "path": "public/art/nani-g2-a-l11/09cfprs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "太陽照著很暖和",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1j7ylz5",
+   "path": "public/art/nani-g2-a-l11/1j7ylz5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "因為冬至吃湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1kr17kn",
+   "path": "public/art/nani-g2-a-l11/1kr17kn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "小朋友期待吃湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1vyxyvg",
+   "path": "public/art/nani-g2-a-l11/1vyxyvg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "妹妹盯著湯圓看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1urgrq1",
+   "path": "public/art/nani-g2-a-l11/1urgrq1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "用米粉做湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0yfjrt1",
+   "path": "public/art/nani-g2-a-l11/0yfjrt1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "全家聚在一起團圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1rcapd5",
+   "path": "public/art/nani-g2-a-l11/1rcapd5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "粉紅色的湯圓很美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/00pghxj",
+   "path": "public/art/nani-g2-a-l11/00pghxj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "南瓜顏色黃黃的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0wnyrnl",
+   "path": "public/art/nani-g2-a-l11/0wnyrnl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "黃色的湯圓很香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0ajctt5",
+   "path": "public/art/nani-g2-a-l11/0ajctt5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "湯圓真是太好吃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1jclhmd",
+   "path": "public/art/nani-g2-a-l11/1jclhmd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "大家笑呵呵很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/05mbiws",
+   "path": "public/art/nani-g2-a-l11/05mbiws.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "接著再吃一碗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/16foebp",
+   "path": "public/art/nani-g2-a-l11/16foebp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "牛奶白白的很香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/18kq4wq",
+   "path": "public/art/nani-g2-a-l11/18kq4wq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "糯米粉做成湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0dytobq",
+   "path": "public/art/nani-g2-a-l11/0dytobq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "米粉變成小湯圓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/0pyoc0x",
+   "path": "public/art/nani-g2-a-l11/0pyoc0x.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "故事《冬至湯圓》第1頁：今天是冬至，太陽升起來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/10ocx6f",
+   "path": "public/art/nani-g2-a-l11/10ocx6f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "故事《冬至湯圓》第2頁：妹妹期待吃湯圓。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/12s52ev",
+   "path": "public/art/nani-g2-a-l11/12s52ev.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "故事《冬至湯圓》第3頁：糯米粉變成小湯圓。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1rohvuw",
+   "path": "public/art/nani-g2-a-l11/1rohvuw.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "故事《冬至湯圓》第4頁：粉紅和黃色的湯圓真美。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l11/1vj84jd",
+   "path": "public/art/nani-g2-a-l11/1vj84jd.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "故事《冬至湯圓》第5頁：全家團圓，笑呵呵。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1yjrik1",
+   "path": "public/art/nani-g2-a-l12/1yjrik1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "野外有花有草很好玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/00q6luz",
+   "path": "public/art/nani-g2-a-l12/00q6luz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "課本放進書包裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/02t7fq0",
+   "path": "public/art/nani-g2-a-l12/02t7fq0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "桌上有飛機模型",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1dgnszx",
+   "path": "public/art/nani-g2-a-l12/1dgnszx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "模型做得很精緻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1k1bt6j",
+   "path": "public/art/nani-g2-a-l12/1k1bt6j.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "蜜蜂在花上採蜜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1hc5386",
+   "path": "public/art/nani-g2-a-l12/1hc5386.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "蜜蜂飛到花園裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0cmvcdg",
+   "path": "public/art/nani-g2-a-l12/0cmvcdg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "蝴蝶在花間飛舞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/041xtql",
+   "path": "public/art/nani-g2-a-l12/041xtql.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "蝴蝶翅膀很美麗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/180iatz",
+   "path": "public/art/nani-g2-a-l12/180iatz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "蝴蝶飛得高高的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1oj0kho",
+   "path": "public/art/nani-g2-a-l12/1oj0kho.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "湖裡有活生生的魚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0ybzeyw",
+   "path": "public/art/nani-g2-a-l12/0ybzeyw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "牆上的圖片很好看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1cc7iw7",
+   "path": "public/art/nani-g2-a-l12/1cc7iw7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "小朋友用畫筆畫畫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0z6mc07",
+   "path": "public/art/nani-g2-a-l12/0z6mc07.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "顏料有很多顏色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/10envll",
+   "path": "public/art/nani-g2-a-l12/10envll.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "湖邊游著小魚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1255w8f",
+   "path": "public/art/nani-g2-a-l12/1255w8f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "調色盤上有許多顏色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/19aur4s",
+   "path": "public/art/nani-g2-a-l12/19aur4s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "迷宮裡走來走去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/132ygtf",
+   "path": "public/art/nani-g2-a-l12/132ygtf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "到野外逛逛看看",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/1j4c9af",
+   "path": "public/art/nani-g2-a-l12/1j4c9af.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "小魚兒在水裡游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/131mwig",
+   "path": "public/art/nani-g2-a-l12/131mwig.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "盤子裡裝著水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0si5tuz",
+   "path": "public/art/nani-g2-a-l12/0si5tuz.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "小朋友走出迷宮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0fkw981",
+   "path": "public/art/nani-g2-a-l12/0fkw981.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "故事《野外上課》第1頁：今天到野外上課。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0uwov2m",
+   "path": "public/art/nani-g2-a-l12/0uwov2m.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "故事《野外上課》第2頁：蜜蜂採花蜜，蝴蝶飛舞。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0o8wmhs",
+   "path": "public/art/nani-g2-a-l12/0o8wmhs.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "故事《野外上課》第3頁：湖邊有活生生的魚兒。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0wrafo9",
+   "path": "public/art/nani-g2-a-l12/0wrafo9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "故事《野外上課》第4頁：我們用顏料畫圖片。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12/0hmbmu6",
+   "path": "public/art/nani-g2-a-l12/0hmbmu6.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "故事《野外上課》第5頁：大自然真有趣。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1wsrh9x",
+   "path": "public/art/nani-g2-b-l01/1wsrh9x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友開心地笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1bj1jo7",
+   "path": "public/art/nani-g2-b-l01/1bj1jo7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友走出教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0k5gurh",
+   "path": "public/art/nani-g2-b-l01/0k5gurh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "綠綠的山在遠方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1xv7oel",
+   "path": "public/art/nani-g2-b-l01/1xv7oel.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友溜下滑梯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/05klrgf",
+   "path": "public/art/nani-g2-b-l01/05klrgf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "高高的滑梯在公園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1slw8vo",
+   "path": "public/art/nani-g2-b-l01/1slw8vo.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友把球傳過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0ud7t9t",
+   "path": "public/art/nani-g2-b-l01/0ud7t9t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "深深的海水看不到底",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0kt3pbd",
+   "path": "public/art/nani-g2-b-l01/0kt3pbd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小魚在水裡游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0c9sx6x",
+   "path": "public/art/nani-g2-b-l01/0c9sx6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小女孩哭了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1gf4jmy",
+   "path": "public/art/nani-g2-b-l01/1gf4jmy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "紅紅的太陽升起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/022ayx8",
+   "path": "public/art/nani-g2-b-l01/022ayx8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "馬在草原上跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0qe94e7",
+   "path": "public/art/nani-g2-b-l01/0qe94e7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小男孩氣呼呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/13hc7nk",
+   "path": "public/art/nani-g2-b-l01/13hc7nk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友把球拋高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/17glcik",
+   "path": "public/art/nani-g2-b-l01/17glcik.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "白白的雲在天上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1l5uihm",
+   "path": "public/art/nani-g2-b-l01/1l5uihm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小女孩轉圈跳舞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1jzxqnx",
+   "path": "public/art/nani-g2-b-l01/1jzxqnx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "許多花一起開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0o5mvzy",
+   "path": "public/art/nani-g2-b-l01/0o5mvzy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "同學一起走來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/19j9na8",
+   "path": "public/art/nani-g2-b-l01/19j9na8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友張開手吹風",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0hh2xfs",
+   "path": "public/art/nani-g2-b-l01/0hh2xfs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小貓躲在箱子後",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0hwwser",
+   "path": "public/art/nani-g2-b-l01/0hwwser.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "高高的滑梯",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1nomosq",
+   "path": "public/art/nani-g2-b-l01/1nomosq.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友傳球",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1p6ep56",
+   "path": "public/art/nani-g2-b-l01/1p6ep56.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "深深的海水",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1g3ni5g",
+   "path": "public/art/nani-g2-b-l01/1g3ni5g.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "紅紅的太陽",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/04a18m1",
+   "path": "public/art/nani-g2-b-l01/04a18m1.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "白白的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0t6njqn",
+   "path": "public/art/nani-g2-b-l01/0t6njqn.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小女孩跳舞",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1rpetd1",
+   "path": "public/art/nani-g2-b-l01/1rpetd1.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小朋友吹風",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1xgbyii",
+   "path": "public/art/nani-g2-b-l01/1xgbyii.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "小貓躲起來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0rme3gt",
+   "path": "public/art/nani-g2-b-l01/0rme3gt.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "開心的心情",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/184iea1",
+   "path": "public/art/nani-g2-b-l01/184iea1.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "故事《彩色的心情》第1頁：今天心情好。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0m4cpde",
+   "path": "public/art/nani-g2-b-l01/0m4cpde.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "故事《彩色的心情》第2頁：我溜滑梯，笑哈哈。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/0ukc4ug",
+   "path": "public/art/nani-g2-b-l01/0ukc4ug.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "故事《彩色的心情》第3頁：妹妹流眼淚了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1wu0e03",
+   "path": "public/art/nani-g2-b-l01/1wu0e03.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "故事《彩色的心情》第4頁：我陪她跳舞。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01/1o85fyk",
+   "path": "public/art/nani-g2-b-l01/1o85fyk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "故事《彩色的心情》第5頁：心情變彩色了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/08gfq9q",
+   "path": "public/art/nani-g2-b-l02/08gfq9q.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小男孩站得直直的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0caitxr",
+   "path": "public/art/nani-g2-b-l02/0caitxr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "超人飛過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0eu3avq",
+   "path": "public/art/nani-g2-b-l02/0eu3avq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "弟弟開心地笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0av5k7b",
+   "path": "public/art/nani-g2-b-l02/0av5k7b.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "院子裡開著花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1j9yqgd",
+   "path": "public/art/nani-g2-b-l02/1j9yqgd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小朋友正在跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1dy1awp",
+   "path": "public/art/nani-g2-b-l02/1dy1awp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "杯子掉在地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0si7903",
+   "path": "public/art/nani-g2-b-l02/0si7903.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小朋友笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0vziowi",
+   "path": "public/art/nani-g2-b-l02/0vziowi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小朋友伸手拿書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1hh1cly",
+   "path": "public/art/nani-g2-b-l02/1hh1cly.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小朋友吃飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1svpmed",
+   "path": "public/art/nani-g2-b-l02/1svpmed.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "大石頭很重",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/112d5y5",
+   "path": "public/art/nani-g2-b-l02/112d5y5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "圓圓的石頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/02lsigd",
+   "path": "public/art/nani-g2-b-l02/02lsigd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "雲慢慢不見了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/156bvjm",
+   "path": "public/art/nani-g2-b-l02/156bvjm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "球滾不見了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1klj70b",
+   "path": "public/art/nani-g2-b-l02/1klj70b.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小朋友一起推車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/16zubb2",
+   "path": "public/art/nani-g2-b-l02/16zubb2.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "葉子掉下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1b2j27p",
+   "path": "public/art/nani-g2-b-l02/1b2j27p.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "洗乾淨的手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/07ky4wq",
+   "path": "public/art/nani-g2-b-l02/07ky4wq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "亮亮的地板",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/14g1bvh",
+   "path": "public/art/nani-g2-b-l02/14g1bvh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "哥哥走過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/14iuskr",
+   "path": "public/art/nani-g2-b-l02/14iuskr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "花盆裡的花開了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0xecyku",
+   "path": "public/art/nani-g2-b-l02/0xecyku.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小男孩站得直",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1q6v3ww",
+   "path": "public/art/nani-g2-b-l02/1q6v3ww.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "弟弟笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0dyb4wo",
+   "path": "public/art/nani-g2-b-l02/0dyb4wo.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "院子裡有花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/14qetvq",
+   "path": "public/art/nani-g2-b-l02/14qetvq.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "小朋友跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0vn89f7",
+   "path": "public/art/nani-g2-b-l02/0vn89f7.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "杯子掉地上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1wtwtx7",
+   "path": "public/art/nani-g2-b-l02/1wtwtx7.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "伸手拿書",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0k19ii5",
+   "path": "public/art/nani-g2-b-l02/0k19ii5.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "雲不見了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0poy74e",
+   "path": "public/art/nani-g2-b-l02/0poy74e.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "一起推車",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1jfwh0e",
+   "path": "public/art/nani-g2-b-l02/1jfwh0e.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "花盆裡的花",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0raeiw7",
+   "path": "public/art/nani-g2-b-l02/0raeiw7.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "勇敢的超人",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1rt7cb7",
+   "path": "public/art/nani-g2-b-l02/1rt7cb7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "故事《小小超人》第1頁：弟弟的球掉進院子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1xu8h2s",
+   "path": "public/art/nani-g2-b-l02/1xu8h2s.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "故事《小小超人》第2頁：石頭重重的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0v6210h",
+   "path": "public/art/nani-g2-b-l02/0v6210h.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "故事《小小超人》第3頁：哥哥合力搬開石頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/1p3e507",
+   "path": "public/art/nani-g2-b-l02/1p3e507.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "故事《小小超人》第4頁：弟弟笑了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l02/0dv9evs",
+   "path": "public/art/nani-g2-b-l02/0dv9evs.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "故事《小小超人》第5頁：哥哥是勇敢超人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/09gtnz4",
+   "path": "public/art/nani-g2-b-l03/09gtnz4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "白白的綿羊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1vwne67",
+   "path": "public/art/nani-g2-b-l03/1vwne67.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友到學校",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0tcdx9r",
+   "path": "public/art/nani-g2-b-l03/0tcdx9r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "車子開過去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0vtjz91",
+   "path": "public/art/nani-g2-b-l03/0vtjz91.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小男孩哭了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0irzbc8",
+   "path": "public/art/nani-g2-b-l03/0irzbc8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友拍手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1c1novn",
+   "path": "public/art/nani-g2-b-l03/1c1novn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友好好說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1bhxej8",
+   "path": "public/art/nani-g2-b-l03/1bhxej8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "天慢慢亮了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1gas7kd",
+   "path": "public/art/nani-g2-b-l03/1gas7kd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友很驚訝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0g1m5ii",
+   "path": "public/art/nani-g2-b-l03/0g1m5ii.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "氣球飛走了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/13ttemx",
+   "path": "public/art/nani-g2-b-l03/13ttemx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "手抓住氣球繩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0dasahj",
+   "path": "public/art/nani-g2-b-l03/0dasahj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友跑過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/168d35n",
+   "path": "public/art/nani-g2-b-l03/168d35n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小男孩大聲喊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1gfpoq3",
+   "path": "public/art/nani-g2-b-l03/1gfpoq3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友踢球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0si7903",
+   "path": "public/art/nani-g2-b-l03/0si7903.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/02ciluz",
+   "path": "public/art/nani-g2-b-l03/02ciluz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "雲像一隻羊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0uxgr26",
+   "path": "public/art/nani-g2-b-l03/0uxgr26.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友讓座",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0cidei9",
+   "path": "public/art/nani-g2-b-l03/0cidei9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友跑到終點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0218g3x",
+   "path": "public/art/nani-g2-b-l03/0218g3x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "冰冰的水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/09a0x9i",
+   "path": "public/art/nani-g2-b-l03/09a0x9i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "小朋友冷靜下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/14snrny",
+   "path": "public/art/nani-g2-b-l03/14snrny.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "到學校了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1x5oky2",
+   "path": "public/art/nani-g2-b-l03/1x5oky2.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "好好說話",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0qt7cjs",
+   "path": "public/art/nani-g2-b-l03/0qt7cjs.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "天亮了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/18oxge6",
+   "path": "public/art/nani-g2-b-l03/18oxge6.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "很驚訝",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/15lqxew",
+   "path": "public/art/nani-g2-b-l03/15lqxew.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "氣球飛走",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1czjbqk",
+   "path": "public/art/nani-g2-b-l03/1czjbqk.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "抓住氣球繩",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/17vjamo",
+   "path": "public/art/nani-g2-b-l03/17vjamo.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "跑過來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/08ynk6a",
+   "path": "public/art/nani-g2-b-l03/08ynk6a.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "大聲喊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1jmliz6",
+   "path": "public/art/nani-g2-b-l03/1jmliz6.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "踢球",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0yyw8r2",
+   "path": "public/art/nani-g2-b-l03/0yyw8r2.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0lkdtpo",
+   "path": "public/art/nani-g2-b-l03/0lkdtpo.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "雲像羊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1bj93xb",
+   "path": "public/art/nani-g2-b-l03/1bj93xb.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "讓座",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1nj906c",
+   "path": "public/art/nani-g2-b-l03/1nj906c.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "跑到終點",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/11llbcb",
+   "path": "public/art/nani-g2-b-l03/11llbcb.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "冷靜下來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1fn0ggt",
+   "path": "public/art/nani-g2-b-l03/1fn0ggt.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "氣球飛上天",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0iwu9br",
+   "path": "public/art/nani-g2-b-l03/0iwu9br.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "故事《氣球不要走》第1頁：小波有一個氣球。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/1qm002k",
+   "path": "public/art/nani-g2-b-l03/1qm002k.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "故事《氣球不要走》第2頁：氣球飄上天了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0v1q6ui",
+   "path": "public/art/nani-g2-b-l03/0v1q6ui.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "故事《氣球不要走》第3頁：他大喊：等我！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/008mfvs",
+   "path": "public/art/nani-g2-b-l03/008mfvs.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "故事《氣球不要走》第4頁：哥哥抓住繩子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03/0zlei7e",
+   "path": "public/art/nani-g2-b-l03/0zlei7e.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "故事《氣球不要走》第5頁：氣球回來啦。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1lc9ufr",
+   "path": "public/art/nani-g2-b-l04/1lc9ufr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "亮亮的水珠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1i71i8n",
+   "path": "public/art/nani-g2-b-l04/1i71i8n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小女孩微笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1dz0ggh",
+   "path": "public/art/nani-g2-b-l04/1dz0ggh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小朋友起床",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/165aa8k",
+   "path": "public/art/nani-g2-b-l04/165aa8k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "甲蟲在葉上爬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1trr6i9",
+   "path": "public/art/nani-g2-b-l04/1trr6i9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "紅紅的瓢蟲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0ypy8ay",
+   "path": "public/art/nani-g2-b-l04/0ypy8ay.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小朋友伸懶腰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1tlkyv3",
+   "path": "public/art/nani-g2-b-l04/1tlkyv3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "花很香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/10noqul",
+   "path": "public/art/nani-g2-b-l04/10noqul.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "畫掛在牆上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/16hu2h7",
+   "path": "public/art/nani-g2-b-l04/16hu2h7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "星星一閃一閃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1ofvx4z",
+   "path": "public/art/nani-g2-b-l04/1ofvx4z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "水閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0espvzw",
+   "path": "public/art/nani-g2-b-l04/0espvzw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "一串圓珠子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0burw9s",
+   "path": "public/art/nani-g2-b-l04/0burw9s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "美美的項鍊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1ow75qx",
+   "path": "public/art/nani-g2-b-l04/1ow75qx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "亮亮的鍊子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1kqbi1x",
+   "path": "public/art/nani-g2-b-l04/1kqbi1x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "仙子飛過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1moobcu",
+   "path": "public/art/nani-g2-b-l04/1moobcu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "大大的禮物盒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0kvonba",
+   "path": "public/art/nani-g2-b-l04/0kvonba.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小貓探出頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/105gris",
+   "path": "public/art/nani-g2-b-l04/105gris.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小朋友幫忙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0g7hwtk",
+   "path": "public/art/nani-g2-b-l04/0g7hwtk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "姐姐開心地笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0xlvzwf",
+   "path": "public/art/nani-g2-b-l04/0xlvzwf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小蟲睡覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0bar9c8",
+   "path": "public/art/nani-g2-b-l04/0bar9c8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "球滾過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0woncs6",
+   "path": "public/art/nani-g2-b-l04/0woncs6.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "起床了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1x72m0b",
+   "path": "public/art/nani-g2-b-l04/1x72m0b.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "甲蟲爬",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/03yqhbd",
+   "path": "public/art/nani-g2-b-l04/03yqhbd.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "伸懶腰",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0neqt3y",
+   "path": "public/art/nani-g2-b-l04/0neqt3y.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "畫在牆上",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/17081xm",
+   "path": "public/art/nani-g2-b-l04/17081xm.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "星星閃亮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1ioi8yh",
+   "path": "public/art/nani-g2-b-l04/1ioi8yh.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "水發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0leh1cv",
+   "path": "public/art/nani-g2-b-l04/0leh1cv.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "一串珠子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0lokqrt",
+   "path": "public/art/nani-g2-b-l04/0lokqrt.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "仙子飛來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0dz9pmr",
+   "path": "public/art/nani-g2-b-l04/0dz9pmr.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "大禮物盒",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0cmzwfa",
+   "path": "public/art/nani-g2-b-l04/0cmzwfa.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "小貓探頭",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0lvsc3t",
+   "path": "public/art/nani-g2-b-l04/0lvsc3t.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "幫忙",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1m5p3pw",
+   "path": "public/art/nani-g2-b-l04/1m5p3pw.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "姐姐笑",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0sbmruu",
+   "path": "public/art/nani-g2-b-l04/0sbmruu.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "球滾來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1edyj32",
+   "path": "public/art/nani-g2-b-l04/1edyj32.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "故事《水珠的項鍊》第1頁：小水珠醒來了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1utk7km",
+   "path": "public/art/nani-g2-b-l04/1utk7km.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "故事《水珠的項鍊》第2頁：它滾到花上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/1qfun5u",
+   "path": "public/art/nani-g2-b-l04/1qfun5u.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "故事《水珠的項鍊》第3頁：花香香的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/140w9h2",
+   "path": "public/art/nani-g2-b-l04/140w9h2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "故事《水珠的項鍊》第4頁：水珠亮晶晶。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04/0lgjoev",
+   "path": "public/art/nani-g2-b-l04/0lgjoev.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "故事《水珠的項鍊》第5頁：像一串項鍊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0545drp",
+   "path": "public/art/nani-g2-b-l05/0545drp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "小男孩躺著休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/139bnvu",
+   "path": "public/art/nani-g2-b-l05/139bnvu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "亮亮的眼睛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1sdik8z",
+   "path": "public/art/nani-g2-b-l05/1sdik8z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "一份禮物盒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1xuyl1a",
+   "path": "public/art/nani-g2-b-l05/1xuyl1a.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "手牽手走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0fdd7oh",
+   "path": "public/art/nani-g2-b-l05/0fdd7oh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "小朋友走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0fv8kfi",
+   "path": "public/art/nani-g2-b-l05/0fv8kfi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "長長的路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0uvg855",
+   "path": "public/art/nani-g2-b-l05/0uvg855.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "細細的雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1kifye3",
+   "path": "public/art/nani-g2-b-l05/1kifye3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "船搖來搖去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1blj8iu",
+   "path": "public/art/nani-g2-b-l05/1blj8iu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "籃子裡的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1sgxxi0",
+   "path": "public/art/nani-g2-b-l05/1sgxxi0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "小小的亭子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1fnhrsw",
+   "path": "public/art/nani-g2-b-l05/1fnhrsw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "小朋友大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1nnrzwh",
+   "path": "public/art/nani-g2-b-l05/1nnrzwh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "不知道的禮物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/17d6dgp",
+   "path": "public/art/nani-g2-b-l05/17d6dgp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "耳朵聽音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1oeejgf",
+   "path": "public/art/nani-g2-b-l05/1oeejgf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "聞花的香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0a5yeuq",
+   "path": "public/art/nani-g2-b-l05/0a5yeuq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "蛋糕很香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0asg66c",
+   "path": "public/art/nani-g2-b-l05/0asg66c.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "大大的海浪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/03zg8ig",
+   "path": "public/art/nani-g2-b-l05/03zg8ig.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "可愛的寶貝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0s9sb6t",
+   "path": "public/art/nani-g2-b-l05/0s9sb6t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "涼涼的水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1pjqjwm",
+   "path": "public/art/nani-g2-b-l05/1pjqjwm.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "躺著休息",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/04czn5a",
+   "path": "public/art/nani-g2-b-l05/04czn5a.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "禮物盒",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1tybg6y",
+   "path": "public/art/nani-g2-b-l05/1tybg6y.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "手牽手",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0s6v280",
+   "path": "public/art/nani-g2-b-l05/0s6v280.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "走路",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/19dgquz",
+   "path": "public/art/nani-g2-b-l05/19dgquz.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "小亭子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1lxz62d",
+   "path": "public/art/nani-g2-b-l05/1lxz62d.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1vkrt0t",
+   "path": "public/art/nani-g2-b-l05/1vkrt0t.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "神祕禮物",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0lwevll",
+   "path": "public/art/nani-g2-b-l05/0lwevll.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "聽音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1medl7v",
+   "path": "public/art/nani-g2-b-l05/1medl7v.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "聞花香",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/13k74ty",
+   "path": "public/art/nani-g2-b-l05/13k74ty.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "看書",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/129wne3",
+   "path": "public/art/nani-g2-b-l05/129wne3.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "大海浪",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0rju9pe",
+   "path": "public/art/nani-g2-b-l05/0rju9pe.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "可愛寶貝",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1sek4er",
+   "path": "public/art/nani-g2-b-l05/1sek4er.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "病好了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1l0vwvk",
+   "path": "public/art/nani-g2-b-l05/1l0vwvk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "故事《神祕的禮物》第1頁：今天是妹妹生日。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0d1ohs9",
+   "path": "public/art/nani-g2-b-l05/0d1ohs9.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "故事《神祕的禮物》第2頁：媽媽牽著她的手。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1x44yol",
+   "path": "public/art/nani-g2-b-l05/1x44yol.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "故事《神祕的禮物》第3頁：桌上有神祕禮物。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/1c8203g",
+   "path": "public/art/nani-g2-b-l05/1c8203g.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "故事《神祕的禮物》第4頁：打開是小搖籃。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05/0wztvv2",
+   "path": "public/art/nani-g2-b-l05/0wztvv2.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "故事《神祕的禮物》第5頁：妹妹忍不住笑了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/064mknv",
+   "path": "public/art/nani-g2-b-l06/064mknv.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "一封信寄來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/165glt8",
+   "path": "public/art/nani-g2-b-l06/165glt8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "小朋友寫信",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0wbpgop",
+   "path": "public/art/nani-g2-b-l06/0wbpgop.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "寫給媽媽的信",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0gfp2u4",
+   "path": "public/art/nani-g2-b-l06/0gfp2u4.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "珍貴的水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0jy322f",
+   "path": "public/art/nani-g2-b-l06/0jy322f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "大大的海洋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1jk1vhr",
+   "path": "public/art/nani-g2-b-l06/1jk1vhr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "紅紅的蝦子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0u7slsn",
+   "path": "public/art/nani-g2-b-l06/0u7slsn.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "小植物長高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/06jft82",
+   "path": "public/art/nani-g2-b-l06/06jft82.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "許多魚游來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0vli8oc",
+   "path": "public/art/nani-g2-b-l06/0vli8oc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "黑黑的汙水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1279trp",
+   "path": "public/art/nani-g2-b-l06/1279trp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "布變顏色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1s1o4e9",
+   "path": "public/art/nani-g2-b-l06/1s1o4e9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "用杯子喝水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1vc6x1m",
+   "path": "public/art/nani-g2-b-l06/1vc6x1m.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "小朋友下決心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1r1q53t",
+   "path": "public/art/nani-g2-b-l06/1r1q53t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "好玩的玩具",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/03fuat0",
+   "path": "public/art/nani-g2-b-l06/03fuat0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "回收箱子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/10knawd",
+   "path": "public/art/nani-g2-b-l06/10knawd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "清清的水源",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/18zqejk",
+   "path": "public/art/nani-g2-b-l06/18zqejk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "關好水龍頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/16lakma",
+   "path": "public/art/nani-g2-b-l06/16lakma.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "健康的小朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1o6zcxx",
+   "path": "public/art/nani-g2-b-l06/1o6zcxx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "小男孩好了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/10b9fes",
+   "path": "public/art/nani-g2-b-l06/10b9fes.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "小朋友吃早餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/12lkmv5",
+   "path": "public/art/nani-g2-b-l06/12lkmv5.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "一封信",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0c9butt",
+   "path": "public/art/nani-g2-b-l06/0c9butt.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "寫信",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1lpe8q4",
+   "path": "public/art/nani-g2-b-l06/1lpe8q4.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "給媽媽的信",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0t49ri0",
+   "path": "public/art/nani-g2-b-l06/0t49ri0.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "大海洋",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1xv41ie",
+   "path": "public/art/nani-g2-b-l06/1xv41ie.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "紅蝦子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/11miess",
+   "path": "public/art/nani-g2-b-l06/11miess.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "植物長高",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/041c7aw",
+   "path": "public/art/nani-g2-b-l06/041c7aw.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "許多魚",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/13d92s1",
+   "path": "public/art/nani-g2-b-l06/13d92s1.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "黑汙水",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0emkjou",
+   "path": "public/art/nani-g2-b-l06/0emkjou.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "布變色",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0eiibhk",
+   "path": "public/art/nani-g2-b-l06/0eiibhk.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "用杯子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/01fhkmh",
+   "path": "public/art/nani-g2-b-l06/01fhkmh.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "下決心",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1c48kvv",
+   "path": "public/art/nani-g2-b-l06/1c48kvv.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "好玩玩具",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1rdhsto",
+   "path": "public/art/nani-g2-b-l06/1rdhsto.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "回收箱",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/19wzfjn",
+   "path": "public/art/nani-g2-b-l06/19wzfjn.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "清清水源",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0x8np1j",
+   "path": "public/art/nani-g2-b-l06/0x8np1j.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "關水龍頭",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0zwn6k5",
+   "path": "public/art/nani-g2-b-l06/0zwn6k5.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "健康",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/02v1756",
+   "path": "public/art/nani-g2-b-l06/02v1756.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "好了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1cyanb7",
+   "path": "public/art/nani-g2-b-l06/1cyanb7.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "吃早餐",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1p5n3p0",
+   "path": "public/art/nani-g2-b-l06/1p5n3p0.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "寫信給地球",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/16nzhl4",
+   "path": "public/art/nani-g2-b-l06/16nzhl4.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "故事《信給地球》第1頁：我寫一封信。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0eo2shq",
+   "path": "public/art/nani-g2-b-l06/0eo2shq.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "故事《信給地球》第2頁：親愛的地球你好。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/1m4iej3",
+   "path": "public/art/nani-g2-b-l06/1m4iej3.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "故事《信給地球》第3頁：海洋有魚蝦。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0bdldw8",
+   "path": "public/art/nani-g2-b-l06/0bdldw8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "故事《信給地球》第4頁：我不浪費水。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06/0s63j3o",
+   "path": "public/art/nani-g2-b-l06/0s63j3o.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "故事《信給地球》第5頁：地球健康又快樂。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1ae0ypw",
+   "path": "public/art/nani-g2-b-l07/1ae0ypw.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "小朋友撐著雨傘走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/12i2a3y",
+   "path": "public/art/nani-g2-b-l07/12i2a3y.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "灰灰的烏雲遮住天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1pdgyag",
+   "path": "public/art/nani-g2-b-l07/1pdgyag.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "房間裡暗暗的沒有光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/03v9j8h",
+   "path": "public/art/nani-g2-b-l07/03v9j8h.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "爺爺坐在屋子裡休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0mfu476",
+   "path": "public/art/nani-g2-b-l07/0mfu476.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "小朋友在紙上寫大字",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/158w54r",
+   "path": "public/art/nani-g2-b-l07/158w54r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "小朋友猜著有趣的謎語",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/02gny0z",
+   "path": "public/art/nani-g2-b-l07/02gny0z.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "大家一起猜謎語",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/134x8k9",
+   "path": "public/art/nani-g2-b-l07/134x8k9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "雨點打在屋頂上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0a0qcr7",
+   "path": "public/art/nani-g2-b-l07/0a0qcr7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "爺爺拄著枴杖走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0jyeo0l",
+   "path": "public/art/nani-g2-b-l07/0jyeo0l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "枴杖靠在門邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0x75wol",
+   "path": "public/art/nani-g2-b-l07/0x75wol.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "雨滴一滴一滴落下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/03q356e",
+   "path": "public/art/nani-g2-b-l07/03q356e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "小朋友舉手回答",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0y4dwoj",
+   "path": "public/art/nani-g2-b-l07/0y4dwoj.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "門外有人輕輕叩門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/149kqlt",
+   "path": "public/art/nani-g2-b-l07/149kqlt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "小朋友們開心嘻笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1v53huu",
+   "path": "public/art/nani-g2-b-l07/1v53huu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "小朋友笑得好大聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/04parju",
+   "path": "public/art/nani-g2-b-l07/04parju.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "雨落在街道上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1in1czl",
+   "path": "public/art/nani-g2-b-l07/1in1czl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "街道上落著雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0t9hmds",
+   "path": "public/art/nani-g2-b-l07/0t9hmds.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "紙上寫著答案",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/10gfdtf",
+   "path": "public/art/nani-g2-b-l07/10gfdtf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "把大雨傘撐開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0i4sb15",
+   "path": "public/art/nani-g2-b-l07/0i4sb15.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "雨滴落下來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0sb4w8g",
+   "path": "public/art/nani-g2-b-l07/0sb4w8g.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "故事《爺爺的雨傘》第1頁：天上烏雲來了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/0lzh247",
+   "path": "public/art/nani-g2-b-l07/0lzh247.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "故事《爺爺的雨傘》第2頁：雨滴滴答答落下。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1wwnzkm",
+   "path": "public/art/nani-g2-b-l07/1wwnzkm.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "故事《爺爺的雨傘》第3頁：爺爺撐開大雨傘。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1cw07gb",
+   "path": "public/art/nani-g2-b-l07/1cw07gb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "故事《爺爺的雨傘》第4頁：我們在大街上走。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07/1y9o7fz",
+   "path": "public/art/nani-g2-b-l07/1y9o7fz.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "故事《爺爺的雨傘》第5頁：大家嘻嘻哈哈。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1wbao12",
+   "path": "public/art/nani-g2-b-l08/1wbao12.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "園丁在公園裡照顧花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0x9v1hf",
+   "path": "public/art/nani-g2-b-l08/0x9v1hf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "公園裡開滿花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0se9xp7",
+   "path": "public/art/nani-g2-b-l08/0se9xp7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "小朋友每天去上學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/10x9732",
+   "path": "public/art/nani-g2-b-l08/10x9732.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "小朋友認真寫字",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/06796zm",
+   "path": "public/art/nani-g2-b-l08/06796zm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "兩個小朋友比高矮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/04p1zlx",
+   "path": "public/art/nani-g2-b-l08/04p1zlx.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "遊客到公園看花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0f3yea3",
+   "path": "public/art/nani-g2-b-l08/0f3yea3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "花開得相當美麗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1wsrh9x",
+   "path": "public/art/nani-g2-b-l08/1wsrh9x.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "小朋友開心地笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/01tl8nh",
+   "path": "public/art/nani-g2-b-l08/01tl8nh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "媽媽拿相機拍照",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1qkabpa",
+   "path": "public/art/nani-g2-b-l08/1qkabpa.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "公園草皮綠油油",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1fxsl14",
+   "path": "public/art/nani-g2-b-l08/1fxsl14.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "不要摘公園的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0j0bauk",
+   "path": "public/art/nani-g2-b-l08/0j0bauk.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "小朋友站得直直的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/07dhma0",
+   "path": "public/art/nani-g2-b-l08/07dhma0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "向各位小朋友打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1nz8q5a",
+   "path": "public/art/nani-g2-b-l08/1nz8q5a.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "新的花朵開了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1c33tcl",
+   "path": "public/art/nani-g2-b-l08/1c33tcl.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "它們都是美麗的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0tzl047",
+   "path": "public/art/nani-g2-b-l08/0tzl047.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "小朋友欣賞花朵",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0i6xz9s",
+   "path": "public/art/nani-g2-b-l08/0i6xz9s.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "大家一起賞花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1am6w5l",
+   "path": "public/art/nani-g2-b-l08/1am6w5l.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "花朵真是奇妙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0lhsr9e",
+   "path": "public/art/nani-g2-b-l08/0lhsr9e.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "布告牌立在門口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0k9zakh",
+   "path": "public/art/nani-g2-b-l08/0k9zakh.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "欣賞美麗花朵",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/119f4ze",
+   "path": "public/art/nani-g2-b-l08/119f4ze.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "故事《公園的花》第1頁：園丁每天來公園。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/0kwpqtt",
+   "path": "public/art/nani-g2-b-l08/0kwpqtt.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "故事《公園的花》第2頁：草皮綠綠的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1j4js2q",
+   "path": "public/art/nani-g2-b-l08/1j4js2q.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "故事《公園的花》第3頁：新花開了，真奇妙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1xdegb8",
+   "path": "public/art/nani-g2-b-l08/1xdegb8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "故事《公園的花》第4頁：遊客高興拍照。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08/1dz8s03",
+   "path": "public/art/nani-g2-b-l08/1dz8s03.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "故事《公園的花》第5頁：大家欣賞花朵。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/14tv9vh",
+   "path": "public/art/nani-g2-b-l09/14tv9vh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "小朋友排隊走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1c2saup",
+   "path": "public/art/nani-g2-b-l09/1c2saup.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "小朋友介紹自己",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1lrw2n5",
+   "path": "public/art/nani-g2-b-l09/1lrw2n5.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "介紹我的好朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/07ovr84",
+   "path": "public/art/nani-g2-b-l09/07ovr84.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "其中一本故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0mg9plf",
+   "path": "public/art/nani-g2-b-l09/0mg9plf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "阿姨在賣蛋糕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1ew2b7k",
+   "path": "public/art/nani-g2-b-l09/1ew2b7k.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "小朋友戴著帽子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1h7coz9",
+   "path": "public/art/nani-g2-b-l09/1h7coz9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "蛋糕吃起來甜甜的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1p2a985",
+   "path": "public/art/nani-g2-b-l09/1p2a985.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "小朋友吃蛋糕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0x6y0sm",
+   "path": "public/art/nani-g2-b-l09/0x6y0sm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "扶著爺爺慢慢走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0ja8lcr",
+   "path": "public/art/nani-g2-b-l09/0ja8lcr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "媽媽買了一個蛋糕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/02xrwxp",
+   "path": "public/art/nani-g2-b-l09/02xrwxp.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "大家坐下休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1edh85c",
+   "path": "public/art/nani-g2-b-l09/1edh85c.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "休息一下真舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/12p1tby",
+   "path": "public/art/nani-g2-b-l09/12p1tby.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "小朋友拿著故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0xfihm9",
+   "path": "public/art/nani-g2-b-l09/0xfihm9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "故事內容真精采",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1i0qwuu",
+   "path": "public/art/nani-g2-b-l09/1i0qwuu.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "精采的故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0l0idd0",
+   "path": "public/art/nani-g2-b-l09/0l0idd0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "希望快快長大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0slfn80",
+   "path": "public/art/nani-g2-b-l09/0slfn80.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "望著藍藍的天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/0uaai4w",
+   "path": "public/art/nani-g2-b-l09/0uaai4w.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "小朋友讀故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1cxvhu1",
+   "path": "public/art/nani-g2-b-l09/1cxvhu1.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "戴上小帽子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/104wvrh",
+   "path": "public/art/nani-g2-b-l09/104wvrh.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "猴子吃著香蕉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/136bduf",
+   "path": "public/art/nani-g2-b-l09/136bduf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "故事《說故事的人》第1頁：我拿著故事書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1kw85dj",
+   "path": "public/art/nani-g2-b-l09/1kw85dj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "故事《說故事的人》第2頁：大家排隊坐好。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/03sn7fb",
+   "path": "public/art/nani-g2-b-l09/03sn7fb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "故事《說故事的人》第3頁：我介紹猴子的故事。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1k9hanf",
+   "path": "public/art/nani-g2-b-l09/1k9hanf.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "故事《說故事的人》第4頁：故事真精采。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09/1pxsbf5",
+   "path": "public/art/nani-g2-b-l09/1pxsbf5.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "故事《說故事的人》第5頁：大家希望再聽一次。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1e8cdah",
+   "path": "public/art/nani-g2-b-l10/1e8cdah.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "銀色星星亮晶晶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/10pe79m",
+   "path": "public/art/nani-g2-b-l10/10pe79m.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "女神出現在光裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1dg5yio",
+   "path": "public/art/nani-g2-b-l10/1dg5yio.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "小朋友閉眼許願",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0kxm0rs",
+   "path": "public/art/nani-g2-b-l10/0kxm0rs.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "用手摸摸桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/059rypz",
+   "path": "public/art/nani-g2-b-l10/059rypz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "物品放在桌上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1dcon4c",
+   "path": "public/art/nani-g2-b-l10/1dcon4c.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "手指輕輕點一下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0h5l4ws",
+   "path": "public/art/nani-g2-b-l10/0h5l4ws.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "桌子變成金色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1offkik",
+   "path": "public/art/nani-g2-b-l10/1offkik.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "椅子放在桌邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0h2srdy",
+   "path": "public/art/nani-g2-b-l10/0h2srdy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "食物變成金子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/17874n9",
+   "path": "public/art/nani-g2-b-l10/17874n9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "今年又長大一歲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1nn76cd",
+   "path": "public/art/nani-g2-b-l10/1nn76cd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "年幼的小孩子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1q6ajrm",
+   "path": "public/art/nani-g2-b-l10/1q6ajrm.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "純金閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1r9rez9",
+   "path": "public/art/nani-g2-b-l10/1r9rez9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "他慌張地看著金子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1kdewpd",
+   "path": "public/art/nani-g2-b-l10/1kdewpd.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "桌椅並排放在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1xjrveq",
+   "path": "public/art/nani-g2-b-l10/1xjrveq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "一切都變成金色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1xt91ys",
+   "path": "public/art/nani-g2-b-l10/1xt91ys.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "東西恢復原來的樣子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0ewa9mf",
+   "path": "public/art/nani-g2-b-l10/0ewa9mf.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "我終於明白了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1h0pnlr",
+   "path": "public/art/nani-g2-b-l10/1h0pnlr.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "金子亮而且閃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0g3qx9f",
+   "path": "public/art/nani-g2-b-l10/0g3qx9f.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "點金術好神奇",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1ypx7om",
+   "path": "public/art/nani-g2-b-l10/1ypx7om.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "原狀的桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0kbcgpe",
+   "path": "public/art/nani-g2-b-l10/0kbcgpe.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "故事《手指點金子》第1頁：他許願要金子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/09k9k62",
+   "path": "public/art/nani-g2-b-l10/09k9k62.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "故事《手指點金子》第2頁：手指摸到桌子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/0m3f1fj",
+   "path": "public/art/nani-g2-b-l10/0m3f1fj.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "故事《手指點金子》第3頁：桌椅變成純金。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/1ut3jcl",
+   "path": "public/art/nani-g2-b-l10/1ut3jcl.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "故事《手指點金子》第4頁：食物也變金子，他慌張了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l10/15v0upq",
+   "path": "public/art/nani-g2-b-l10/15v0upq.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "故事《手指點金子》第5頁：一切恢復原狀。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/007eg38",
+   "path": "public/art/nani-g2-b-l11/007eg38.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "失敗了也不怕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1otgxfq",
+   "path": "public/art/nani-g2-b-l11/1otgxfq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "在操場上跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0fsf183",
+   "path": "public/art/nani-g2-b-l11/0fsf183.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "坐在我的旁邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/07hwlwy",
+   "path": "public/art/nani-g2-b-l11/07hwlwy.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "長頸鹿脖子長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0kw6q4p",
+   "path": "public/art/nani-g2-b-l11/0kw6q4p.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "瞇著眼睛笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1bki65t",
+   "path": "public/art/nani-g2-b-l11/1bki65t.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "祕密藏在心裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0bzad4j",
+   "path": "public/art/nani-g2-b-l11/0bzad4j.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "一件小小的事情",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0ezeeb9",
+   "path": "public/art/nani-g2-b-l11/0ezeeb9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "特別的禮物送給你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/15tvpbe",
+   "path": "public/art/nani-g2-b-l11/15tvpbe.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "別哭，我陪你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0ly9mxb",
+   "path": "public/art/nani-g2-b-l11/0ly9mxb.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "小朋友開心唱歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0au109m",
+   "path": "public/art/nani-g2-b-l11/0au109m.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "歌曲聽起來真好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/018d2nt",
+   "path": "public/art/nani-g2-b-l11/018d2nt.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "練習彈鋼琴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0byvavq",
+   "path": "public/art/nani-g2-b-l11/0byvavq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "學習唱新歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0vvs16a",
+   "path": "public/art/nani-g2-b-l11/0vvs16a.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "彈琴給朋友聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1jn3yz7",
+   "path": "public/art/nani-g2-b-l11/1jn3yz7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "鋼琴聲音真美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1v8v6az",
+   "path": "public/art/nani-g2-b-l11/1v8v6az.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "講故事給你聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0aa8sv8",
+   "path": "public/art/nani-g2-b-l11/0aa8sv8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "不論多遠都去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1blb6b0",
+   "path": "public/art/nani-g2-b-l11/1blb6b0.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "外面颳起大風",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1qkphi8",
+   "path": "public/art/nani-g2-b-l11/1qkphi8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "鼓勵朋友加油",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0trzcfu",
+   "path": "public/art/nani-g2-b-l11/0trzcfu.webp",
+   "kind": "測驗圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "講話給朋友聽",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/109meeb",
+   "path": "public/art/nani-g2-b-l11/109meeb.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "故事《唱給朋友聽》第1頁：我在操場練習唱歌。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/15muq82",
+   "path": "public/art/nani-g2-b-l11/15muq82.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "故事《唱給朋友聽》第2頁：朋友坐在旁邊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1gdulkk",
+   "path": "public/art/nani-g2-b-l11/1gdulkk.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "故事《唱給朋友聽》第3頁：我彈琴，他唱歌。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/1yo4jig",
+   "path": "public/art/nani-g2-b-l11/1yo4jig.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "故事《唱給朋友聽》第4頁：失敗了也不怕。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11/0yl5bj7",
+   "path": "public/art/nani-g2-b-l11/0yl5bj7.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "故事《唱給朋友聽》第5頁：我喜歡和朋友在一起。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0tj6opq",
+   "path": "public/art/nani-g2-b-l12/0tj6opq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "牆壁是白色的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0fmvsvi",
+   "path": "public/art/nani-g2-b-l12/0fmvsvi.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "壁畫掛在牆上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1jwiw0w",
+   "path": "public/art/nani-g2-b-l12/1jwiw0w.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "窗戶打開了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0oopo2i",
+   "path": "public/art/nani-g2-b-l12/0oopo2i.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "床上躺著真舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1wgis3m",
+   "path": "public/art/nani-g2-b-l12/1wgis3m.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "床鋪整理得很整齊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1p5ogks",
+   "path": "public/art/nani-g2-b-l12/1p5ogks.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "今天天氣不錯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0l4h0u7",
+   "path": "public/art/nani-g2-b-l12/0l4h0u7.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "輪子是圓的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1y47k6d",
+   "path": "public/art/nani-g2-b-l12/1y47k6d.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "搬東西進房間",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1usw6es",
+   "path": "public/art/nani-g2-b-l12/1usw6es.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "冰屋閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1gj7arg",
+   "path": "public/art/nani-g2-b-l12/1gj7arg.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "房間大而且明亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0x1irox",
+   "path": "public/art/nani-g2-b-l12/0x1irox.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "交到新朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1et8spc",
+   "path": "public/art/nani-g2-b-l12/1et8spc.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "往窗外看出去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0jd9ste",
+   "path": "public/art/nani-g2-b-l12/0jd9ste.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "立刻從床上起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/08snpw3",
+   "path": "public/art/nani-g2-b-l12/08snpw3.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "一顆亮亮的星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/08ycxs8",
+   "path": "public/art/nani-g2-b-l12/08ycxs8.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "新鮮空氣真舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0gz0mxq",
+   "path": "public/art/nani-g2-b-l12/0gz0mxq.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "喝一杯果汁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/089bq6n",
+   "path": "public/art/nani-g2-b-l12/089bq6n.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "早晨太陽升起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/08e5ai9",
+   "path": "public/art/nani-g2-b-l12/08e5ai9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "自由自在地玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0a2eah9",
+   "path": "public/art/nani-g2-b-l12/0a2eah9.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "北極有冰做的屋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1ixh91r",
+   "path": "public/art/nani-g2-b-l12/1ixh91r.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "冰磚閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1dn2jnh",
+   "path": "public/art/nani-g2-b-l12/1dn2jnh.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "故事《我的小房間》第1頁：早晨，我立刻起床。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0vh6m2f",
+   "path": "public/art/nani-g2-b-l12/0vh6m2f.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "故事《我的小房間》第2頁：打開窗戶，空氣新鮮。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/18bbblx",
+   "path": "public/art/nani-g2-b-l12/18bbblx.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "故事《我的小房間》第3頁：床鋪整齊，牆壁白白的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/0ap4cb8",
+   "path": "public/art/nani-g2-b-l12/0ap4cb8.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "故事《我的小房間》第4頁：我喝果汁，看窗外。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12/1398s4o",
+   "path": "public/art/nani-g2-b-l12/1398s4o.webp",
+   "kind": "故事圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "故事《我的小房間》第5頁：自由自在真開心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l01-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "《打招呼》課程地圖全螢幕背景（iPad 橫向 4:3）：和新朋友打招呼：白雲下一起玩水主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l01-phone",
+   "path": "public/art/bg/map-nani-g2-a-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l01",
+   "art": "《打招呼》課程地圖全螢幕背景（手機直向 9:19.5）：和新朋友打招呼：白雲下一起玩水主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l02-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "《爬梯子》課程地圖全螢幕背景（iPad 橫向 4:3）：爬梯子看風景：一步一步往上爬主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l02-phone",
+   "path": "public/art/bg/map-nani-g2-a-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l02",
+   "art": "《爬梯子》課程地圖全螢幕背景（手機直向 9:19.5）：爬梯子看風景：一步一步往上爬主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l03-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "《勇氣樹》課程地圖全螢幕背景（iPad 橫向 4:3）：勇氣樹下：害怕也沒關係，慢慢來主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l03-phone",
+   "path": "public/art/bg/map-nani-g2-a-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l03",
+   "art": "《勇氣樹》課程地圖全螢幕背景（手機直向 9:19.5）：勇氣樹下：害怕也沒關係，慢慢來主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l04-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "《一天的時間》課程地圖全螢幕背景（iPad 橫向 4:3）：一天的時間：吃飯、做功課、玩遊戲主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l04-phone",
+   "path": "public/art/bg/map-nani-g2-a-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l04",
+   "art": "《一天的時間》課程地圖全螢幕背景（手機直向 9:19.5）：一天的時間：吃飯、做功課、玩遊戲主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l05-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "《小書蟲》課程地圖全螢幕背景（iPad 橫向 4:3）：小書蟲去圖書館：森林裡的動物故事主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l05-phone",
+   "path": "public/art/bg/map-nani-g2-a-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "《小書蟲》課程地圖全螢幕背景（手機直向 9:19.5）：小書蟲去圖書館：森林裡的動物故事主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l06-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "《從自己開始》課程地圖全螢幕背景（iPad 橫向 4:3）：從自己開始：一起保護沙灘主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l06-phone",
+   "path": "public/art/bg/map-nani-g2-a-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l06",
+   "art": "《從自己開始》課程地圖全螢幕背景（手機直向 9:19.5）：從自己開始：一起保護沙灘主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l07-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "《等兔子來撞樹》課程地圖全螢幕背景（iPad 橫向 4:3）：等兔子來撞樹：農夫守著大樹等好運主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l07-phone",
+   "path": "public/art/bg/map-nani-g2-a-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l07",
+   "art": "《等兔子來撞樹》課程地圖全螢幕背景（手機直向 9:19.5）：等兔子來撞樹：農夫守著大樹等好運主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l08-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "《角和腳》課程地圖全螢幕背景（iPad 橫向 4:3）：角和腳：小鹿的角救了牠主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l08-phone",
+   "path": "public/art/bg/map-nani-g2-a-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l08",
+   "art": "《角和腳》課程地圖全螢幕背景（手機直向 9:19.5）：角和腳：小鹿的角救了牠主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l09-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "《赤腳國王》課程地圖全螢幕背景（iPad 橫向 4:3）：赤腳國王：國王想出好主意主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l09-phone",
+   "path": "public/art/bg/map-nani-g2-a-l09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l09",
+   "art": "《赤腳國王》課程地圖全螢幕背景（手機直向 9:19.5）：赤腳國王：國王想出好主意主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l10-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "《去農場玩》課程地圖全螢幕背景（iPad 橫向 4:3）：去農場玩：看棉花和風景主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l10-phone",
+   "path": "public/art/bg/map-nani-g2-a-l10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l10",
+   "art": "《去農場玩》課程地圖全螢幕背景（手機直向 9:19.5）：去農場玩：看棉花和風景主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l11-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "《幸福湯圓》課程地圖全螢幕背景（iPad 橫向 4:3）：幸福湯圓：冬至吃湯圓主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l11-phone",
+   "path": "public/art/bg/map-nani-g2-a-l11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l11",
+   "art": "《幸福湯圓》課程地圖全螢幕背景（手機直向 9:19.5）：幸福湯圓：冬至吃湯圓主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l12-tablet",
+   "path": "public/art/bg/map-nani-g2-a-l12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "《到野外上課》課程地圖全螢幕背景（iPad 橫向 4:3）：到野外上課：看蜜蜂和蝴蝶主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-a-l12-phone",
+   "path": "public/art/bg/map-nani-g2-a-l12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-a-l12",
+   "art": "《到野外上課》課程地圖全螢幕背景（手機直向 9:19.5）：到野外上課：看蜜蜂和蝴蝶主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l01-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "《彩色心情》課程地圖全螢幕背景（iPad 橫向 4:3）：彩色心情：開心像太陽，難過像下雨主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l01-phone",
+   "path": "public/art/bg/map-nani-g2-b-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l01",
+   "art": "《彩色心情》課程地圖全螢幕背景（手機直向 9:19.5）：彩色心情：開心像太陽，難過像下雨主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l02-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "《勇敢超人》課程地圖全螢幕背景（iPad 橫向 4:3）：勇敢超人：幫助別人就是超人主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l02-phone",
+   "path": "public/art/bg/map-nani-g2-b-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l02",
+   "art": "《勇敢超人》課程地圖全螢幕背景（手機直向 9:19.5）：勇敢超人：幫助別人就是超人主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l03-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "《小波氣球飛上天》課程地圖全螢幕背景（iPad 橫向 4:3）：氣球飛上天：抓住繩子不要放主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l03-phone",
+   "path": "public/art/bg/map-nani-g2-b-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l03",
+   "art": "《小波氣球飛上天》課程地圖全螢幕背景（手機直向 9:19.5）：氣球飛上天：抓住繩子不要放主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l04-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "《小水珠，去哪裡?》課程地圖全螢幕背景（iPad 橫向 4:3）：小水珠去哪裡：亮晶晶的水珠旅行主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l04-phone",
+   "path": "public/art/bg/map-nani-g2-b-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l04",
+   "art": "《小水珠，去哪裡?》課程地圖全螢幕背景（手機直向 9:19.5）：小水珠去哪裡：亮晶晶的水珠旅行主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l05-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "《生日快樂》課程地圖全螢幕背景（iPad 橫向 4:3）：生日快樂：神祕禮物是什麼主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l05-phone",
+   "path": "public/art/bg/map-nani-g2-b-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l05",
+   "art": "《生日快樂》課程地圖全螢幕背景（手機直向 9:19.5）：生日快樂：神祕禮物是什麼主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l06-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "《給地球的一封信》課程地圖全螢幕背景（iPad 橫向 4:3）：給地球的一封信：愛護海洋和大地主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l06-phone",
+   "path": "public/art/bg/map-nani-g2-b-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l06",
+   "art": "《給地球的一封信》課程地圖全螢幕背景（手機直向 9:19.5）：給地球的一封信：愛護海洋和大地主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l07-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "《傘》課程地圖全螢幕背景（iPad 橫向 4:3）：下雨天撐傘：烏雲來了，雨滴滴答答主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l07-phone",
+   "path": "public/art/bg/map-nani-g2-b-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l07",
+   "art": "《傘》課程地圖全螢幕背景（手機直向 9:19.5）：下雨天撐傘：烏雲來了，雨滴滴答答主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l08-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "《老園丁的話》課程地圖全螢幕背景（iPad 橫向 4:3）：公園裡的老園丁：花草真奇妙主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l08-phone",
+   "path": "public/art/bg/map-nani-g2-b-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l08",
+   "art": "《老園丁的話》課程地圖全螢幕背景（手機直向 9:19.5）：公園裡的老園丁：花草真奇妙主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l09-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "《小小說書人》課程地圖全螢幕背景（iPad 橫向 4:3）：小小說書人：說故事給大家聽主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l09-phone",
+   "path": "public/art/bg/map-nani-g2-b-l09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l09",
+   "art": "《小小說書人》課程地圖全螢幕背景（手機直向 9:19.5）：小小說書人：說故事給大家聽主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l10-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "《點金術》課程地圖全螢幕背景（iPad 橫向 4:3）：點金術：手指點到的東西變金子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l10-phone",
+   "path": "public/art/bg/map-nani-g2-b-l10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l10",
+   "art": "《點金術》課程地圖全螢幕背景（手機直向 9:19.5）：點金術：手指點到的東西變金子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l11-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "《我喜歡你》課程地圖全螢幕背景（iPad 橫向 4:3）：我喜歡你：唱歌彈琴給朋友聽主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l11-phone",
+   "path": "public/art/bg/map-nani-g2-b-l11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l11",
+   "art": "《我喜歡你》課程地圖全螢幕背景（手機直向 9:19.5）：我喜歡你：唱歌彈琴給朋友聽主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l12-tablet",
+   "path": "public/art/bg/map-nani-g2-b-l12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "《如果，我的房間...》課程地圖全螢幕背景（iPad 橫向 4:3）：我的房間：窗外有新鮮的早晨主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-nani-g2-b-l12-phone",
+   "path": "public/art/bg/map-nani-g2-b-l12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "nani-g2-b-l12",
+   "art": "《如果，我的房間...》課程地圖全螢幕背景（手機直向 9:19.5）：我的房間：窗外有新鮮的早晨主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   },
   {
