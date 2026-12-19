@@ -152,3 +152,15 @@
 
 /* 星星圖示固定 1em，佔位框 min-width 不得把 meta 列撐出卡片右緣。 */
 #root .clay-parent .parent-quiz-stars .art-slot { width: 1em; height: 1em; min-width: 0; padding: 0; }
+
+/* Keep long lesson names and backup controls inside 320px phones. */
+@media (max-width: 359px) {
+  #root .clay-parent .parent-lesson {
+    padding-inline: var(--space-12);
+  }
+
+  #root .clay-parent .parent-support-status > .big-btn {
+    width: min(280px, 100%) !important;
+    min-width: min(280px, 100%) !important;
+  }
+}

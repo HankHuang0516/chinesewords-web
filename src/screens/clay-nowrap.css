@@ -141,15 +141,16 @@
   }
   #root .clay-parent .parent-lesson-toggle {
     width: auto !important;
-    min-width: 0;
+    min-width: 56px;
     padding-inline: var(--space-8) !important;
     font-size: var(--fs-xs) !important;
   }
   #root .clay-parent h2.parent-lesson-title .parent-lesson-name {
     flex-basis: 100%;
     white-space: nowrap;
-    margin-inline-start: calc(var(--space-12) - var(--size-icon-btn) - var(--space-16));
-    font-size: var(--fs-xs) !important;
+    /* #220: 不往左拉（捲動時會滑到 fixed 回首頁鈕底下），改縮字級單行放下 */
+    font-size: 11px !important;
+    letter-spacing: -0.02em;
   }
 }
 
