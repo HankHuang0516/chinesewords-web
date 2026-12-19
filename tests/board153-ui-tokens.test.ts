@@ -44,10 +44,10 @@ describe('board153 ui tokens', () => {
     expect(componentsCss).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
 
-  it('F：可點元件尺寸 token ≥48（chip 依 F 取 48）', () => {
+  it('F：可點元件尺寸 token ≥48（chip 依看板 #295 取 56）', () => {
     expect(tokens).toContain('--size-icon-btn: 56px');
     expect(tokens).toContain('--size-btn-h: 56px');
-    expect(tokens).toContain('--size-chip-h: 48px');
+    expect(tokens).toContain('--size-chip-h: 56px');
   });
 
   it('UI-SPEC 在 repo、AGENTS.md 已加句、展示入口存在', () => {
