@@ -27,8 +27,8 @@ describe('board183 紅色筆順引導全數覆蓋', () => {
     expect(coverage.missing).toEqual([]);
     expect(coverage.chars).toBe(2906);
     expect(coverage.strokes).toBe(31516);
-    expect(coverage.chars).toBe(2534);
-    expect(coverage.strokes).toBe(26811);
+    expect(coverage.chars).toBe(2906);
+    expect(coverage.strokes).toBe(31516);
   });
 
   it('缺資料反例必須失敗：median 缺失／單點／零長度／筆數不一致', () => {

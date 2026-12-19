@@ -37,7 +37,7 @@ describe('看板 #209 全數內容檢查', () => {
     const { errors, warnings, stats } = validateContent(loadRepo());
     expect(errors).toEqual([]);
     expect(stats).toMatchObject({ lessons: 175, chars: 2906, words: 5812, sentences: 3124, quizItems: 3808, storyPages: 875, books: 36 });
-    expect(stats).toMatchObject({ lessons: 154, chars: 2534, words: 5068, sentences: 2752, quizItems: 3438, storyPages: 770, books: 36 });
+    expect(stats).toMatchObject({ lessons: 175, chars: 2906, words: 5812, sentences: 3124, quizItems: 3808, storyPages: 875, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 
