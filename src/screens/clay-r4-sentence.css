@@ -794,6 +794,11 @@
   }
 }
 @media (max-width: 760px) {
+  /* Move only the decorative layer; keep the tightly packed board in place. */
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"])) .practice-lesson-art {
+    transform: translateY(-5dvh) scale(.7);
+    transform-origin: left top;
+  }
   #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"])) .build-prompt {
     transform: translate(-50%, calc(-13.4dvh - 41px));
   }

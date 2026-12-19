@@ -9,9 +9,10 @@ const lessons = ready.map(
 );
 
 describe('課程清單 index.json', () => {
-  it('版本與年級照 index 畫：康軒、南一、翰林與一年級 open', () => {
+  it('版本與年級照 index 畫：康軒、南一、翰林與一年級與六年級 open', () => {
     expect(index.versions.filter((v) => v.open).map((v) => v.name)).toEqual(['康軒版', '南一版', '翰林版']);
     expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 5, 6]); // #213 翰林二年級、#214 南一三年級、#216 南一四年級、#218 南一五年級、#221 翰林六年級
+    expect(index.grades.filter((g) => g.open).map((g) => g.grade)).toEqual([1, 2, 3, 4, 5, 6]); // #213 翰林二年級、#214 南一三年級、#216 南一四年級、#218 南一五年級、#220 南一六年級
     const g1 = index.grades[0];
     expect(g1.lessonCount).toBe(58);
     expect(g1.charCount).toBe(884);
@@ -32,11 +33,17 @@ describe('課程清單 index.json', () => {
   it('ready 的課都有 icon 圖示，同一學期不重複', () => {
     for (const g of index.grades.filter((g) => g.open)) {
       for (const t of g.terms) {
-        const icons = t.lessons.filter((l) => l.ready).map((l) => l.icon);
-        for (const [i, icon] of icons.entries()) {
-          expect(icon, t.lessons.filter((l) => l.ready)[i].id).toBeTruthy();
+        // icon 不重複以同一出版社同一學期為範圍（#220 六年級加入後跨版本可重複）
+        const byPublisher = new Map<string, typeof t.lessons>();
+        for (const l of t.lessons.filter((x) => x.ready)) {
+          const pub = (l as { publisher?: string }).publisher ?? 'kangxuan';
+          byPublisher.set(pub, [...(byPublisher.get(pub) ?? []), l]);
+          expect(l.icon, l.id).toBeTruthy();
         }
-        expect(new Set(icons).size, `${t.term}學期 icon 不重複`).toBe(icons.length);
+        for (const [pub, ls] of byPublisher) {
+          const icons = ls.map((l) => l.icon);
+          expect(new Set(icons).size, `${pub} ${t.term}學期 icon 不重複`).toBe(icons.length);
+        }
       }
     }
   });
