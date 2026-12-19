@@ -4,18 +4,19 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import ts from 'typescript';
+import { VOICE_MANIFEST_SHARDS, loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
 const json = file => JSON.parse(read(file));
 const files = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true })
   .flatMap(d => d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)]) : [];
-const manifest = 'docs/voice/manifest.json';
-const { entries } = json(manifest);
+
+const { entries } = loadVoiceManifest('.');
 const fallback = json('docs/voice/allowed-fallback.json');
 const allowed = new Set(fallback.texts);
 const problems = [];
 const warn = message => console.warn('WARN', message);
-const version = createHash('sha256').update(read(manifest)).digest('hex').slice(0, 12);
+const version = createHash('sha256').update(VOICE_MANIFEST_SHARDS.map(read).join('')).digest('hex').slice(0, 12);
 const scopePattern = /^(common|k1b?-\d{2}|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d{2})$/;
 const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt']);
 const first = new Set(), names = new Set(), voiced = new Set();

@@ -5,6 +5,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadVoiceManifest } from './voice-manifest.mjs';
 
 export const BENCHMARK = {
   wordsPerChar: 2, // 現行 272 字全數恰 2 詞
@@ -261,7 +262,7 @@ function loadRepo(root) {
     index,
     lessons,
     books: readJson('data/expansion/books.json'),
-    voiceManifest: readJson('docs/voice/manifest.json'),
+    voiceManifest: loadVoiceManifest(root),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
     artManifest: readJson('docs/art/manifest.json'),
   };
