@@ -124,10 +124,17 @@ for L in source['lessons']:
         if not e['mainWord']:
             e['mainWord'] = [words[0], '.'.join(r['z'] or '' for r in e['words'][0]['ruby'])]
         sent = sents.get('chars', {}).get(ch)
-        e['sentences'] = [{'text': sent, 'ruby': annotate(sent, f'{lid} {ch} 例句', L['zhuyin'])}] if sent else []
+        e['sentences'] = [{'text': sent, 'ruby': annotate(sent, f'{lid} {ch} 例句', L['zhuyin']),
+                           'art': '生活情境：' + sent.rstrip('。')}] if sent else []
         e['say'] = f"{ch}，{words[0]}的{ch}"
         chars_out.append(e)
     quizzes = quiz_by.get(key, [])
+    art_by_target = {c['char']: c['sentences'][0]['art'] for c in chars_out if c['sentences']}
+    for w in L['words']:
+        ws = sents.get('words', {}).get(w, '')
+        if ws: art_by_target[w] = '生活情境：' + ws.rstrip('。')
+    for q in quizzes:
+        q['art'] = art_by_target.get(q.get('target'), '')
     stories = story_by.get(key, []); dictation = dict_by.get(key, [])
     if not quizzes: errors.append(f'{lid} 測驗缺課')
     if len(stories) != 1: errors.append(f'{lid} 故事 {len(stories)} 篇')
