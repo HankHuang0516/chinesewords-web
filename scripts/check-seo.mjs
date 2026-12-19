@@ -45,3 +45,33 @@ else {
 for (const w of warn) console.log('WARN', w);
 if (fail.length) { for (const f of fail) console.error('FAIL', f); process.exit(1); }
 console.log(`SEO check OK: title="${title}" canonical=${canonical} desc=${desc.length}字 warn=${warn.length}`);
+// 看板 #385：一年級逐課 SEO 頁與 sitemap 全數對帳（附加檢查，失敗 exit 1）。
+{
+  const seoFail = [];
+  try {
+    const index = JSON.parse(readFileSync(join(root, 'public/content/index.json'), 'utf8'));
+    const grade = index.grades.find((g) => g.grade === 1);
+    const lessons = grade ? grade.terms.flatMap((t) => t.lessons.filter((l) => l.ready)) : [];
+    const sm = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+    const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const expected = [canonical, ...lessons.map((l) => `${canonical}seo/${l.id}.html`)];
+    if (locs.length !== expected.length) seoFail.push(`sitemap 筆數 ${locs.length} != 預期 ${expected.length}`);
+    for (const u of expected) if (!locs.includes(u)) seoFail.push(`sitemap 缺 ${u}`);
+    for (const u of locs) if (!expected.includes(u)) seoFail.push(`sitemap 多出未對帳 ${u}`);
+    for (const lesson of lessons) {
+      const p = join(root, 'public/seo', `${lesson.id}.html`);
+      if (!existsSync(p)) { seoFail.push(`缺 SEO 頁 ${lesson.id}.html`); continue; }
+      const page = readFileSync(p, 'utf8');
+      const url = `${canonical}seo/${lesson.id}.html`;
+      if (!page.includes(`<link rel="canonical" href="${url}" />`)) seoFail.push(`${lesson.id} canonical 不符`);
+      if (!page.includes(`href="${canonical}#/lesson/${lesson.id}"`)) seoFail.push(`${lesson.id} 進課連結不符`);
+      if (!/<title>[^<]+<\/title>/.test(page)) seoFail.push(`${lesson.id} 缺 title`);
+      if (!/name="description"/.test(page)) seoFail.push(`${lesson.id} 缺 description`);
+    }
+    const robotsPath = join(root, 'public/robots.txt');
+    if (!existsSync(robotsPath)) seoFail.push('缺 public/robots.txt');
+    else if (!readFileSync(robotsPath, 'utf8').includes(`Sitemap: ${canonical}sitemap.xml`)) seoFail.push('robots.txt 缺 sitemap 行');
+    if (seoFail.length === 0) console.log(`SEO lesson pages OK: ${lessons.length} pages, sitemap ${locs.length} urls, unexplained=0`);
+  } catch (e) { seoFail.push(`SEO 逐課檢查例外：${e.message}`); }
+  if (seoFail.length) { for (const f of seoFail) console.error('FAIL', f); process.exit(1); }
+}

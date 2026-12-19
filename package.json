@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "hanzi-writer": "^3.7.0",
+    "qrcode-generator": "^1.4.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -31,6 +32,7 @@
     "audit:overflow": "node scripts/run-overflow-audit.mjs",
     "check:voice": "node tools/check_voice.mjs",
     "check:seo": "node scripts/check-seo.mjs",
+    "gen:seo": "node scripts/gen-seo-pages.mjs",
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:deploy": "node scripts/run-overflow-audit.mjs --quick",
     "check:nani-source": "node scripts/check-nani-source.mjs",
