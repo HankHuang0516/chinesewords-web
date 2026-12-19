@@ -44,6 +44,7 @@ for (const row of [
     if (process.env.QA_SHOTS) await page.screenshot({ path: `${process.env.QA_SHOTS}/${row.answer.length}-${info.project.name}.jpg`, type: 'jpeg', quality: 78 });
     expect(space, '提示與第一排空格至少相隔 6px').toBeGreaterThanOrEqual(6);
     expect(slotsRect.every(slot => slot.hit), '所有空格中心可直接點擊').toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), '頁面不橫向溢出').toBeLessThanOrEqual(0);
     await completeSentence(page, row.answer);
     await expect(page.getByTestId('station').first()).toBeVisible();
   });

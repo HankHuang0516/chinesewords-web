@@ -1,0 +1,984 @@
+{
+ "id": "hanlin-g2-a-l10",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 10,
+ "title": "加加減減",
+ "theme": "加加減減",
+ "groups": [
+  [
+   "減",
+   "表",
+   "讀",
+   "認",
+   "識",
+   "謎"
+  ],
+  [
+   "答",
+   "搖",
+   "百",
+   "嘴",
+   "哥",
+   "數"
+  ],
+  [
+   "題",
+   "趕",
+   "突",
+   "異",
+   "口",
+   "對"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "減",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄢˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "十減三等於七，我算對了。"
+   ],
+   "dictation": [
+    {
+     "line": "十減三等於七，真簡單。",
+     "zhuyin": "ㄐㄧㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "表",
+   "kind": "write",
+   "zhuyin": "ㄅㄧㄠˇ",
+   "otherReadings": [],
+   "radical": "衣",
+   "strokeCount": 8,
+   "textbookWords": [
+    "表弟",
+    "表哥"
+   ],
+   "sentences": [
+    "牆上的表顯示三點整。"
+   ],
+   "dictation": [
+    {
+     "line": "手表戴在我的手上。",
+     "zhuyin": "ㄅㄧㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "讀",
+   "kind": "write",
+   "zhuyin": "ㄉㄨˊ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 22,
+   "textbookWords": [
+    "讀書"
+   ],
+   "sentences": [
+    "我喜歡讀有趣的故事書。"
+   ],
+   "dictation": [
+    {
+     "line": "我喜歡讀故事書。",
+     "zhuyin": "ㄉㄨˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "認",
+   "kind": "write",
+   "zhuyin": "ㄖㄣˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 14,
+   "textbookWords": [
+    "認識"
+   ],
+   "sentences": [
+    "我認得這條回家的路。"
+   ],
+   "dictation": [
+    {
+     "line": "我認得黑板上的字。",
+     "zhuyin": "ㄖㄣˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "識",
+   "kind": "write",
+   "zhuyin": "ㄕˋ",
+   "otherReadings": [
+    [
+     "ㄓˋ",
+     []
+    ]
+   ],
+   "radical": "言",
+   "strokeCount": 19,
+   "textbookWords": [
+    "認識"
+   ],
+   "sentences": [
+    "我認識新來的同學了。"
+   ],
+   "dictation": [
+    {
+     "line": "認識新朋友真好。",
+     "zhuyin": "ㄕˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "謎",
+   "kind": "write",
+   "zhuyin": "ㄇㄧˊ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 17,
+   "textbookWords": [
+    "字謎"
+   ],
+   "sentences": [
+    "這個謎語我想了好久。"
+   ],
+   "dictation": [
+    {
+     "line": "猜字謎真的很有趣。",
+     "zhuyin": "ㄇㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "答",
+   "kind": "write",
+   "zhuyin": "ㄉㄚˊ",
+   "otherReadings": [
+    [
+     "ㄉㄚ",
+     []
+    ]
+   ],
+   "radical": "竹",
+   "strokeCount": 12,
+   "textbookWords": [
+    "回答"
+   ],
+   "sentences": [
+    "請你回答老師的問題。"
+   ],
+   "dictation": [
+    {
+     "line": "請回答老師的問題。",
+     "zhuyin": "ㄉㄚˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "搖",
+   "kind": "write",
+   "zhuyin": "ㄧㄠˊ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "風一吹，樹葉搖來搖去。"
+   ],
+   "dictation": [
+    {
+     "line": "小狗搖著尾巴跑來。",
+     "zhuyin": "ㄧㄠˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "百",
+   "kind": "write",
+   "zhuyin": "ㄅㄞˇ",
+   "otherReadings": [],
+   "radical": "白",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "一百元可以買兩本筆記本。"
+   ],
+   "dictation": [
+    {
+     "line": "一百元可以買文具。",
+     "zhuyin": "ㄅㄞˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "嘴",
+   "kind": "write",
+   "zhuyin": "ㄗㄨㄟˇ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 16,
+   "textbookWords": [],
+   "sentences": [
+    "小狗張開嘴巴打哈欠。"
+   ],
+   "dictation": [
+    {
+     "line": "嘴巴裡的牙要刷乾淨。",
+     "zhuyin": "ㄗㄨㄟˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "哥",
+   "kind": "write",
+   "zhuyin": "ㄍㄜ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 10,
+   "textbookWords": [
+    "表哥"
+   ],
+   "sentences": [
+    "哥哥教我騎腳踏車。"
+   ],
+   "dictation": [
+    {
+     "line": "大哥哥帶我們去打球。",
+     "zhuyin": "ㄍㄜ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "數",
+   "kind": "write",
+   "zhuyin": "ㄕㄨˋ",
+   "otherReadings": [
+    [
+     "ㄕㄨˇ",
+     []
+    ],
+    [
+     "ㄕㄨㄛˋ",
+     []
+    ]
+   ],
+   "radical": "攴",
+   "strokeCount": 15,
+   "textbookWords": [
+    "數學"
+   ],
+   "sentences": [
+    "數學課我們學加法和減法。"
+   ],
+   "dictation": [
+    {
+     "line": "數學課真的很有趣。",
+     "zhuyin": "ㄕㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "題",
+   "kind": "write",
+   "zhuyin": "ㄊㄧˊ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [
+    "這道題目我算對了。"
+   ],
+   "dictation": [
+    {
+     "line": "這道題目一點也不難。",
+     "zhuyin": "ㄊㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "趕",
+   "kind": "write",
+   "zhuyin": "ㄍㄢˇ",
+   "otherReadings": [],
+   "radical": "走",
+   "strokeCount": 14,
+   "textbookWords": [
+    "趕緊"
+   ],
+   "sentences": [
+    "公車來了，我們趕快上車。"
+   ],
+   "dictation": [
+    {
+     "line": "趕快把書包收好吧。",
+     "zhuyin": "ㄍㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "突",
+   "kind": "write",
+   "zhuyin": "ㄊㄨˊ",
+   "otherReadings": [],
+   "radical": "穴",
+   "strokeCount": 9,
+   "textbookWords": [
+    "突然"
+   ],
+   "sentences": [
+    "突然停電，教室變暗了。"
+   ],
+   "dictation": [
+    {
+     "line": "天空突然下起大雨。",
+     "zhuyin": "ㄊㄨˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "異",
+   "kind": "write",
+   "zhuyin": "ㄧˋ",
+   "otherReadings": [],
+   "radical": "田",
+   "strokeCount": 11,
+   "textbookWords": [
+    "異口同聲"
+   ],
+   "sentences": [
+    "這兩張圖有一點差異。"
+   ],
+   "dictation": [
+    {
+     "line": "這件事真的很奇異。",
+     "zhuyin": "ㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "口",
+   "kind": "write",
+   "zhuyin": "ㄎㄡˇ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 3,
+   "textbookWords": [
+    "異口同聲"
+   ],
+   "sentences": [
+    "我張開口吃了一口蘋果。"
+   ],
+   "dictation": [
+    {
+     "line": "學校門口有一棵大樹。",
+     "zhuyin": "ㄎㄡˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "對",
+   "kind": "write",
+   "zhuyin": "ㄉㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "寸",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "這樣做是對的，請繼續努力。"
+   ],
+   "dictation": [
+    {
+     "line": "你的答案完全對了。",
+     "zhuyin": "ㄉㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "嘟",
+   "kind": "recognize",
+   "zhuyin": "ㄉㄨ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "表弟",
+   "sentence": "表弟今年讀一年級。",
+   "dictation": [
+    {
+     "line": "表弟今年已經七歲了。",
+     "zhuyin": "ㄅㄧㄠˇㄉㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "讀書",
+   "sentence": "睡前讀書讓我很放鬆。",
+   "dictation": [
+    {
+     "line": "讀書讓我學到知識。",
+     "zhuyin": "ㄉㄨˊㄕㄨ"
+    }
+   ]
+  },
+  {
+   "w": "認識",
+   "sentence": "我認識公園裡的阿伯。",
+   "dictation": [
+    {
+     "line": "我認識許多新的字。",
+     "zhuyin": "ㄖㄣˋㄕˋ"
+    }
+   ]
+  },
+  {
+   "w": "字謎",
+   "sentence": "字謎遊戲需要動腦筋。",
+   "dictation": [
+    {
+     "line": "字謎的答案是日。",
+     "zhuyin": "ㄗˋㄇㄧˊ"
+    }
+   ]
+  },
+  {
+   "w": "回答",
+   "sentence": "他回答問題時聲音很清楚。",
+   "dictation": [
+    {
+     "line": "回答要大聲一點。",
+     "zhuyin": "ㄏㄨㄟˊㄉㄚˊ"
+    }
+   ]
+  },
+  {
+   "w": "表哥",
+   "sentence": "表哥帶我去圖書館。",
+   "dictation": [
+    {
+     "line": "表哥教我騎腳踏車。",
+     "zhuyin": "ㄅㄧㄠˇㄍㄜ"
+    }
+   ]
+  },
+  {
+   "w": "數學",
+   "sentence": "數學作業我寫完了。",
+   "dictation": [
+    {
+     "line": "數學要多多練習才行。",
+     "zhuyin": "ㄕㄨˋㄒㄩㄝˊ"
+    }
+   ]
+  },
+  {
+   "w": "趕緊",
+   "sentence": "天黑了，我們趕緊回家吧。",
+   "dictation": [
+    {
+     "line": "下雨了趕緊回家。",
+     "zhuyin": "ㄍㄢˇㄐㄧㄣˇ"
+    }
+   ]
+  },
+  {
+   "w": "突然",
+   "sentence": "突然下雨，大家跑進屋簷下。",
+   "dictation": [
+    {
+     "line": "教室的燈突然熄了。",
+     "zhuyin": "ㄊㄨˊㄖㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "異口同聲",
+   "sentence": "同學們異口同聲說謝謝。",
+   "dictation": [
+    {
+     "line": "大家異口同聲說好。",
+     "zhuyin": "ㄧˋㄎㄡˇㄊㄨㄥˊㄕㄥ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U10C01",
+   "lesson": "上L10",
+   "type": "認字",
+   "target": "減",
+   "stem": "選字：十＿三等於七，我算對了。（讀ㄐㄧㄢˇ）",
+   "options": [
+    "減",
+    "識",
+    "認",
+    "讀"
+   ],
+   "answer": "減"
+  },
+  {
+   "id": "U10C02",
+   "lesson": "上L10",
+   "type": "注音",
+   "target": "表",
+   "stem": "「表」在「表弟」裡怎麼念？",
+   "options": [
+    "ㄖㄣˋ",
+    "ㄉㄨˊ",
+    "ㄅㄧㄠˇ",
+    "ㄕˋ"
+   ],
+   "answer": "ㄅㄧㄠˇ"
+  },
+  {
+   "id": "U10C03",
+   "lesson": "上L10",
+   "type": "聽寫",
+   "target": "讀",
+   "stem": "聽寫：讀，讀書的讀。",
+   "options": [],
+   "answer": "讀"
+  },
+  {
+   "id": "U10C04",
+   "lesson": "上L10",
+   "type": "認字",
+   "target": "認",
+   "stem": "選字：我＿得這條回家的路。（讀ㄖㄣˋ）",
+   "options": [
+    "謎",
+    "認",
+    "搖",
+    "答"
+   ],
+   "answer": "認"
+  },
+  {
+   "id": "U10C05",
+   "lesson": "上L10",
+   "type": "注音",
+   "target": "識",
+   "stem": "「識」在「認識」裡怎麼念？",
+   "options": [
+    "ㄇㄧˊ",
+    "ㄕˋ",
+    "ㄓˋ",
+    "ㄉㄚˊ"
+   ],
+   "answer": "ㄕˋ"
+  },
+  {
+   "id": "U10C06",
+   "lesson": "上L10",
+   "type": "聽寫",
+   "target": "謎",
+   "stem": "聽寫：謎，字謎的謎。",
+   "options": [],
+   "answer": "謎"
+  },
+  {
+   "id": "U10C07",
+   "lesson": "上L10",
+   "type": "認字",
+   "target": "答",
+   "stem": "選字：請你回＿老師的問題。（讀ㄉㄚˊ）",
+   "options": [
+    "嘴",
+    "哥",
+    "百",
+    "答"
+   ],
+   "answer": "答"
+  },
+  {
+   "id": "U10C08",
+   "lesson": "上L10",
+   "type": "注音",
+   "target": "搖",
+   "stem": "「搖」在「風一吹，樹葉搖來搖去。」裡怎麼念？",
+   "options": [
+    "ㄅㄞˇ",
+    "ㄗㄨㄟˇ",
+    "ㄧㄠˊ",
+    "ㄍㄜ"
+   ],
+   "answer": "ㄧㄠˊ"
+  },
+  {
+   "id": "U10C09",
+   "lesson": "上L10",
+   "type": "聽寫",
+   "target": "百",
+   "stem": "聽寫：百，一百元可以買兩本筆記本。",
+   "options": [],
+   "answer": "百"
+  },
+  {
+   "id": "U10C10",
+   "lesson": "上L10",
+   "type": "認字",
+   "target": "嘴",
+   "stem": "選字：小狗張開＿巴打哈欠。（讀ㄗㄨㄟˇ）",
+   "options": [
+    "題",
+    "嘴",
+    "數",
+    "趕"
+   ],
+   "answer": "嘴"
+  },
+  {
+   "id": "U10C11",
+   "lesson": "上L10",
+   "type": "注音",
+   "target": "哥",
+   "stem": "「哥」在「表哥」裡怎麼念？",
+   "options": [
+    "ㄍㄜ",
+    "ㄊㄧˊ",
+    "ㄕㄨˋ",
+    "ㄍㄢˇ"
+   ],
+   "answer": "ㄍㄜ"
+  },
+  {
+   "id": "U10C12",
+   "lesson": "上L10",
+   "type": "聽寫",
+   "target": "數",
+   "stem": "聽寫：數，數學的數。",
+   "options": [],
+   "answer": "數"
+  },
+  {
+   "id": "U10C13",
+   "lesson": "上L10",
+   "type": "認字",
+   "target": "題",
+   "stem": "選字：這道＿目我算對了。（讀ㄊㄧˊ）",
+   "options": [
+    "突",
+    "口",
+    "異",
+    "題"
+   ],
+   "answer": "題"
+  },
+  {
+   "id": "U10C14",
+   "lesson": "上L10",
+   "type": "注音",
+   "target": "趕",
+   "stem": "「趕」在「趕緊」裡怎麼念？",
+   "options": [
+    "ㄎㄡˇ",
+    "ㄧˋ",
+    "ㄊㄨˊ",
+    "ㄍㄢˇ"
+   ],
+   "answer": "ㄍㄢˇ"
+  },
+  {
+   "id": "U10C15",
+   "lesson": "上L10",
+   "type": "聽寫",
+   "target": "突",
+   "stem": "聽寫：突，突然的突。",
+   "options": [],
+   "answer": "突"
+  },
+  {
+   "id": "U10C16",
+   "lesson": "上L10",
+   "type": "認字",
+   "target": "異",
+   "stem": "選字：這兩張圖有一點差＿。（讀ㄧˋ）",
+   "options": [
+    "異",
+    "嘟",
+    "對",
+    "減"
+   ],
+   "answer": "異"
+  },
+  {
+   "id": "U10C17",
+   "lesson": "上L10",
+   "type": "注音",
+   "target": "口",
+   "stem": "「口」在「異口同聲」裡怎麼念？",
+   "options": [
+    "ㄐㄧㄢˇ",
+    "ㄉㄨ",
+    "ㄉㄨㄟˋ",
+    "ㄎㄡˇ"
+   ],
+   "answer": "ㄎㄡˇ"
+  },
+  {
+   "id": "U10C18",
+   "lesson": "上L10",
+   "type": "聽寫",
+   "target": "對",
+   "stem": "聽寫：對，這樣做是對的，請繼續努力。",
+   "options": [],
+   "answer": "對"
+  },
+  {
+   "id": "U10W01",
+   "lesson": "上L10",
+   "type": "選詞",
+   "target": "表弟",
+   "stem": "選詞：＿今年讀一年級。",
+   "options": [
+    "表弟",
+    "認識",
+    "回答",
+    "字謎"
+   ],
+   "answer": "表弟"
+  },
+  {
+   "id": "U10W02",
+   "lesson": "上L10",
+   "type": "拼詞",
+   "target": "讀書",
+   "stem": "拼詞：書、讀。睡前＿讓我很放鬆。",
+   "options": [
+    "字謎",
+    "回答",
+    "表哥",
+    "讀書"
+   ],
+   "answer": "讀書"
+  },
+  {
+   "id": "U10W03",
+   "lesson": "上L10",
+   "type": "選詞",
+   "target": "認識",
+   "stem": "選詞：我＿公園裡的阿伯。",
+   "options": [
+    "表哥",
+    "數學",
+    "回答",
+    "認識"
+   ],
+   "answer": "認識"
+  },
+  {
+   "id": "U10W04",
+   "lesson": "上L10",
+   "type": "拼詞",
+   "target": "字謎",
+   "stem": "拼詞：謎、字。＿遊戲需要動腦筋。",
+   "options": [
+    "表哥",
+    "字謎",
+    "趕緊",
+    "數學"
+   ],
+   "answer": "字謎"
+  },
+  {
+   "id": "U10W05",
+   "lesson": "上L10",
+   "type": "選詞",
+   "target": "回答",
+   "stem": "選詞：他＿問題時聲音很清楚。",
+   "options": [
+    "趕緊",
+    "數學",
+    "回答",
+    "突然"
+   ],
+   "answer": "回答"
+  },
+  {
+   "id": "U10W06",
+   "lesson": "上L10",
+   "type": "拼詞",
+   "target": "表哥",
+   "stem": "拼詞：哥、表。＿帶我去圖書館。",
+   "options": [
+    "突然",
+    "趕緊",
+    "表哥",
+    "表弟"
+   ],
+   "answer": "表哥"
+  },
+  {
+   "id": "U10W07",
+   "lesson": "上L10",
+   "type": "選詞",
+   "target": "數學",
+   "stem": "選詞：＿作業我寫完了。",
+   "options": [
+    "突然",
+    "表弟",
+    "讀書",
+    "數學"
+   ],
+   "answer": "數學"
+  },
+  {
+   "id": "U10W08",
+   "lesson": "上L10",
+   "type": "拼詞",
+   "target": "趕緊",
+   "stem": "拼詞：緊、趕。天黑了，我們＿回家吧。",
+   "options": [
+    "讀書",
+    "表弟",
+    "認識",
+    "趕緊"
+   ],
+   "answer": "趕緊"
+  },
+  {
+   "id": "U10W09",
+   "lesson": "上L10",
+   "type": "選詞",
+   "target": "突然",
+   "stem": "選詞：＿下雨，大家跑進屋簷下。",
+   "options": [
+    "字謎",
+    "認識",
+    "讀書",
+    "突然"
+   ],
+   "answer": "突然"
+  },
+  {
+   "id": "U10W10",
+   "lesson": "上L10",
+   "type": "拼詞",
+   "target": "異口同聲",
+   "stem": "拼詞：聲、同、口、異。同學們＿說謝謝。",
+   "options": [
+    "異口同聲",
+    "表弟",
+    "認識",
+    "讀書"
+   ],
+   "answer": "異口同聲"
+  },
+  {
+   "id": "U10S01",
+   "lesson": "上L10",
+   "type": "拼句",
+   "target": "讀書",
+   "stem": "拼句：睡前＿讓我很放鬆。選出正確的語詞。",
+   "options": [
+    "表哥",
+    "數學",
+    "讀書",
+    "回答"
+   ],
+   "answer": "讀書"
+  },
+  {
+   "id": "U10S02",
+   "lesson": "上L10",
+   "type": "拼句",
+   "target": "突然",
+   "stem": "拼句：把「，大家跑／進屋簷下／突然下雨」排成正確的句子。",
+   "options": [
+    "突然下雨，大家跑進屋簷下。",
+    "進屋簷下突然下雨，大家跑。",
+    "突然下雨進屋簷下，大家跑。",
+    "，大家跑進屋簷下突然下雨。"
+   ],
+   "answer": "突然下雨，大家跑進屋簷下。"
+  }
+ ],
+ "story": {
+  "title": "表哥的字謎",
+  "text": "表哥和表弟來我家玩，我們一起讀書，玩猜字謎。表哥搖搖頭說：「這題數學的加加減減好難。」我認真看題目，突然想到答案，趕緊舉手回答。表弟張大嘴巴，異口同聲說出同一個數字。媽媽笑著說：「答案對了！」我們認識了好多新字，還讀了一百個故事的一小段。表哥寫下答案，我們開心拍手。",
+  "usedChars": [
+   "減",
+   "表",
+   "讀",
+   "認",
+   "識",
+   "謎",
+   "答",
+   "搖",
+   "百",
+   "嘴",
+   "哥",
+   "數",
+   "題",
+   "趕",
+   "突",
+   "異",
+   "口",
+   "對"
+  ],
+  "usedWords": [
+   "表弟",
+   "讀書",
+   "認識",
+   "字謎",
+   "回答",
+   "表哥",
+   "數學",
+   "趕緊",
+   "突然",
+   "異口同聲"
+  ]
+ }
+}

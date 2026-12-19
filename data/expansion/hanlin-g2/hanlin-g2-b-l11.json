@@ -1,0 +1,966 @@
+{
+ "id": "hanlin-g2-b-l11",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 11,
+ "title": "蜘蛛救蛋",
+ "theme": "蜘蛛救蛋",
+ "groups": [
+  [
+   "蜘",
+   "蛛",
+   "鴿",
+   "裂",
+   "痕",
+   "拜"
+  ],
+  [
+   "託",
+   "寶",
+   "貝",
+   "處",
+   "補",
+   "內"
+  ],
+  [
+   "石",
+   "算",
+   "吐",
+   "顧",
+   "離"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "蜘",
+   "kind": "write",
+   "zhuyin": "ㄓ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 14,
+   "textbookWords": [
+    "蜘蛛"
+   ],
+   "sentences": [
+    "蜘蛛有八隻長長的腳。"
+   ],
+   "dictation": [
+    {
+     "line": "蜘蛛在牆角結網。",
+     "zhuyin": "ㄓ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蛛",
+   "kind": "write",
+   "zhuyin": "ㄓㄨ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 12,
+   "textbookWords": [
+    "蜘蛛"
+   ],
+   "sentences": [
+    "小蜘蛛在牆角慢慢結網。"
+   ],
+   "dictation": [
+    {
+     "line": "小蛛慢慢爬上樹枝。",
+     "zhuyin": "ㄓㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "鴿",
+   "kind": "write",
+   "zhuyin": "ㄍㄜ",
+   "otherReadings": [],
+   "radical": "鳥",
+   "strokeCount": 17,
+   "textbookWords": [
+    "鴿子"
+   ],
+   "sentences": [
+    "鴿子飛回屋頂休息。"
+   ],
+   "dictation": [
+    {
+     "line": "鴿子飛回高高的屋頂。",
+     "zhuyin": "ㄍㄜ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "裂",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄝˋ",
+   "otherReadings": [],
+   "radical": "衣",
+   "strokeCount": 12,
+   "textbookWords": [
+    "裂痕"
+   ],
+   "sentences": [
+    "牆上有一條長長的裂痕。"
+   ],
+   "dictation": [
+    {
+     "line": "牆上有一條裂縫。",
+     "zhuyin": "ㄌㄧㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "痕",
+   "kind": "write",
+   "zhuyin": "ㄏㄣˊ",
+   "otherReadings": [],
+   "radical": "疒",
+   "strokeCount": 11,
+   "textbookWords": [
+    "裂痕"
+   ],
+   "sentences": [
+    "地上留下車輪的痕跡。"
+   ],
+   "dictation": [
+    {
+     "line": "桌子上有淡淡的水痕。",
+     "zhuyin": "ㄏㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "拜",
+   "kind": "write",
+   "zhuyin": "ㄅㄞˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 9,
+   "textbookWords": [
+    "拜託"
+   ],
+   "sentences": [
+    "我拜託哥哥幫我拿書。"
+   ],
+   "dictation": [
+    {
+     "line": "過年要拜年說好話。",
+     "zhuyin": "ㄅㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "託",
+   "kind": "write",
+   "zhuyin": "ㄊㄨㄛ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 10,
+   "textbookWords": [
+    "拜託"
+   ],
+   "sentences": [
+    "這件事就託付給你了。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽託我買醬油。",
+     "zhuyin": "ㄊㄨㄛ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "寶",
+   "kind": "write",
+   "zhuyin": "ㄅㄠˇ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 20,
+   "textbookWords": [
+    "寶貝"
+   ],
+   "sentences": [
+    "心愛的寶貝玩具要收好。"
+   ],
+   "dictation": [
+    {
+     "line": "這是我的寶貝玩具。",
+     "zhuyin": "ㄅㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "貝",
+   "kind": "write",
+   "zhuyin": "ㄅㄟˋ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 7,
+   "textbookWords": [
+    "寶貝"
+   ],
+   "sentences": [
+    "海邊沙灘有許多貝殼。"
+   ],
+   "dictation": [
+    {
+     "line": "海邊有許多貝殼。",
+     "zhuyin": "ㄅㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "處",
+   "kind": "write",
+   "zhuyin": "ㄔㄨˋ",
+   "otherReadings": [
+    [
+     "ㄔㄨˇ",
+     []
+    ]
+   ],
+   "radical": "虍",
+   "strokeCount": 11,
+   "textbookWords": [
+    "到處"
+   ],
+   "sentences": [
+    "春天到處開滿美麗的花。"
+   ],
+   "dictation": [
+    {
+     "line": "公園到處都是花香。",
+     "zhuyin": "ㄔㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "補",
+   "kind": "write",
+   "zhuyin": "ㄅㄨˇ",
+   "otherReadings": [],
+   "radical": "衣",
+   "strokeCount": 13,
+   "textbookWords": [
+    "女媧補天"
+   ],
+   "sentences": [
+    "媽媽幫我補好破洞的襪子。"
+   ],
+   "dictation": [
+    {
+     "line": "奶奶補好我的褲子。",
+     "zhuyin": "ㄅㄨˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "內",
+   "kind": "write",
+   "zhuyin": "ㄋㄟˋ",
+   "otherReadings": [],
+   "radical": "入",
+   "strokeCount": 4,
+   "textbookWords": [
+    "內容"
+   ],
+   "sentences": [
+    "教室內不可以奔跑。"
+   ],
+   "dictation": [
+    {
+     "line": "盒子內有小卡片。",
+     "zhuyin": "ㄋㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "石",
+   "kind": "write",
+   "zhuyin": "ㄕˊ",
+   "otherReadings": [
+    [
+     "ㄉㄢˋ",
+     []
+    ]
+   ],
+   "radical": "石",
+   "strokeCount": 5,
+   "textbookWords": [
+    "石頭"
+   ],
+   "sentences": [
+    "河邊的石頭又硬又重。"
+   ],
+   "dictation": [
+    {
+     "line": "這塊石頭又硬又重。",
+     "zhuyin": "ㄕˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "算",
+   "kind": "write",
+   "zhuyin": "ㄙㄨㄢˋ",
+   "otherReadings": [],
+   "radical": "竹",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "我會算十以內的加法。"
+   ],
+   "dictation": [
+    {
+     "line": "我終於算出了答案。",
+     "zhuyin": "ㄙㄨㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "吐",
+   "kind": "write",
+   "zhuyin": "ㄊㄨˇ",
+   "otherReadings": [
+    [
+     "ㄊㄨˋ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "蜘蛛吐絲做成一張網。"
+   ],
+   "dictation": [
+    {
+     "line": "蠶寶寶吐出細絲。",
+     "zhuyin": "ㄊㄨˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "顧",
+   "kind": "write",
+   "zhuyin": "ㄍㄨˋ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 21,
+   "textbookWords": [
+    "照顧"
+   ],
+   "sentences": [
+    "姐姐照顧生病的弟弟。"
+   ],
+   "dictation": [
+    {
+     "line": "姐姐細心照顧弟弟。",
+     "zhuyin": "ㄍㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "離",
+   "kind": "write",
+   "zhuyin": "ㄌㄧˊ",
+   "otherReadings": [],
+   "radical": "隹",
+   "strokeCount": 19,
+   "textbookWords": [
+    "離開"
+   ],
+   "sentences": [
+    "小鳥離開巢飛向天空。"
+   ],
+   "dictation": [
+    {
+     "line": "我們離學校不遠。",
+     "zhuyin": "ㄌㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  }
+ ],
+ "words": [
+  {
+   "w": "蜘蛛",
+   "sentence": "蜘蛛網上沾著露水。",
+   "dictation": [
+    {
+     "line": "蜘蛛在牆角結了一張網。",
+     "zhuyin": "ㄓㄓㄨ"
+    }
+   ]
+  },
+  {
+   "w": "鴿子",
+   "sentence": "鴿子咕咕叫著走來。",
+   "dictation": [
+    {
+     "line": "鴿子在屋頂咕咕地叫。",
+     "zhuyin": "ㄍㄜ˙ㄗ"
+    }
+   ]
+  },
+  {
+   "w": "裂痕",
+   "sentence": "蛋殼出現細細的裂痕。",
+   "dictation": [
+    {
+     "line": "蛋殼上有一道裂痕。",
+     "zhuyin": "ㄌㄧㄝˋㄏㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "拜託",
+   "sentence": "拜託你幫我把門關上。",
+   "dictation": [
+    {
+     "line": "拜託你幫我拿書。",
+     "zhuyin": "ㄅㄞˋㄊㄨㄛ"
+    }
+   ]
+  },
+  {
+   "w": "寶貝",
+   "sentence": "這張照片是奶奶的寶貝。",
+   "dictation": [
+    {
+     "line": "這是媽媽的寶貝。",
+     "zhuyin": "ㄅㄠˇㄅㄟˋ"
+    }
+   ]
+  },
+  {
+   "w": "到處",
+   "sentence": "春天公園到處是綠樹。",
+   "dictation": [
+    {
+     "line": "公園到處是綠樹。",
+     "zhuyin": "ㄉㄠˋㄔㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "女媧補天",
+   "sentence": "女媧補天的故事很神奇。",
+   "dictation": [
+    {
+     "line": "女媧補天的故事很古老。",
+     "zhuyin": "ㄋㄩˇㄨㄚㄅㄨˇㄊㄧㄢ"
+    }
+   ]
+  },
+  {
+   "w": "內容",
+   "sentence": "這本書的內容很有趣。",
+   "dictation": [
+    {
+     "line": "故事的內容我都記住了。",
+     "zhuyin": "ㄋㄟˋㄖㄨㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "石頭",
+   "sentence": "河邊的石頭滑滑的。",
+   "dictation": [
+    {
+     "line": "石頭旁開著小花。",
+     "zhuyin": "ㄕˊ˙ㄊㄡ"
+    }
+   ]
+  },
+  {
+   "w": "照顧",
+   "sentence": "我照顧陽台上的花。",
+   "dictation": [
+    {
+     "line": "護士細心照顧病人。",
+     "zhuyin": "ㄓㄠˋㄍㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "離開",
+   "sentence": "火車離開車站往南走。",
+   "dictation": [
+    {
+     "line": "他慢慢離開了教室。",
+     "zhuyin": "ㄌㄧˊㄎㄞ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D11C01",
+   "lesson": "下L11",
+   "type": "認字",
+   "target": "蜘",
+   "stem": "選字：＿蛛有八隻長長的腳。（讀ㄓ）",
+   "options": [
+    "鴿",
+    "蜘",
+    "裂",
+    "痕"
+   ],
+   "answer": "蜘"
+  },
+  {
+   "id": "D11C02",
+   "lesson": "下L11",
+   "type": "注音",
+   "target": "蛛",
+   "stem": "「蛛」在「蜘蛛」裡怎麼念？",
+   "options": [
+    "ㄌㄧㄝˋ",
+    "ㄓㄨ",
+    "ㄍㄜ",
+    "ㄏㄣˊ"
+   ],
+   "answer": "ㄓㄨ"
+  },
+  {
+   "id": "D11C03",
+   "lesson": "下L11",
+   "type": "聽寫",
+   "target": "鴿",
+   "stem": "聽寫：鴿，鴿子的鴿。",
+   "options": [],
+   "answer": "鴿"
+  },
+  {
+   "id": "D11C04",
+   "lesson": "下L11",
+   "type": "認字",
+   "target": "裂",
+   "stem": "選字：牆上有一條長長的＿痕。（讀ㄌㄧㄝˋ）",
+   "options": [
+    "裂",
+    "拜",
+    "寶",
+    "託"
+   ],
+   "answer": "裂"
+  },
+  {
+   "id": "D11C05",
+   "lesson": "下L11",
+   "type": "注音",
+   "target": "痕",
+   "stem": "「痕」在「裂痕」裡怎麼念？",
+   "options": [
+    "ㄏㄣˊ",
+    "ㄅㄠˇ",
+    "ㄊㄨㄛ",
+    "ㄅㄞˋ"
+   ],
+   "answer": "ㄏㄣˊ"
+  },
+  {
+   "id": "D11C06",
+   "lesson": "下L11",
+   "type": "聽寫",
+   "target": "拜",
+   "stem": "聽寫：拜，拜託的拜。",
+   "options": [],
+   "answer": "拜"
+  },
+  {
+   "id": "D11C07",
+   "lesson": "下L11",
+   "type": "認字",
+   "target": "託",
+   "stem": "選字：這件事就＿付給你了。（讀ㄊㄨㄛ）",
+   "options": [
+    "貝",
+    "處",
+    "託",
+    "補"
+   ],
+   "answer": "託"
+  },
+  {
+   "id": "D11C08",
+   "lesson": "下L11",
+   "type": "注音",
+   "target": "寶",
+   "stem": "「寶」在「寶貝」裡怎麼念？",
+   "options": [
+    "ㄅㄟˋ",
+    "ㄔㄨˋ",
+    "ㄅㄠˇ",
+    "ㄅㄨˇ"
+   ],
+   "answer": "ㄅㄠˇ"
+  },
+  {
+   "id": "D11C09",
+   "lesson": "下L11",
+   "type": "聽寫",
+   "target": "貝",
+   "stem": "聽寫：貝，寶貝的貝。",
+   "options": [],
+   "answer": "貝"
+  },
+  {
+   "id": "D11C10",
+   "lesson": "下L11",
+   "type": "認字",
+   "target": "處",
+   "stem": "選字：春天到＿開滿美麗的花。（讀ㄔㄨˋ）",
+   "options": [
+    "算",
+    "石",
+    "內",
+    "處"
+   ],
+   "answer": "處"
+  },
+  {
+   "id": "D11C11",
+   "lesson": "下L11",
+   "type": "注音",
+   "target": "補",
+   "stem": "「補」在「女媧補天」裡怎麼念？",
+   "options": [
+    "ㄙㄨㄢˋ",
+    "ㄕˊ",
+    "ㄋㄟˋ",
+    "ㄅㄨˇ"
+   ],
+   "answer": "ㄅㄨˇ"
+  },
+  {
+   "id": "D11C12",
+   "lesson": "下L11",
+   "type": "聽寫",
+   "target": "內",
+   "stem": "聽寫：內，內容的內。",
+   "options": [],
+   "answer": "內"
+  },
+  {
+   "id": "D11C13",
+   "lesson": "下L11",
+   "type": "認字",
+   "target": "石",
+   "stem": "選字：河邊的＿頭又硬又重。（讀ㄕˊ）",
+   "options": [
+    "石",
+    "吐",
+    "離",
+    "顧"
+   ],
+   "answer": "石"
+  },
+  {
+   "id": "D11C14",
+   "lesson": "下L11",
+   "type": "注音",
+   "target": "算",
+   "stem": "「算」在「我會算十以內的加法。」裡怎麼念？",
+   "options": [
+    "ㄌㄧˊ",
+    "ㄍㄨˋ",
+    "ㄊㄨˇ",
+    "ㄙㄨㄢˋ"
+   ],
+   "answer": "ㄙㄨㄢˋ"
+  },
+  {
+   "id": "D11C15",
+   "lesson": "下L11",
+   "type": "聽寫",
+   "target": "吐",
+   "stem": "聽寫：吐，蜘蛛吐絲做成一張網。",
+   "options": [],
+   "answer": "吐"
+  },
+  {
+   "id": "D11C16",
+   "lesson": "下L11",
+   "type": "認字",
+   "target": "顧",
+   "stem": "選字：姐姐照＿生病的弟弟。（讀ㄍㄨˋ）",
+   "options": [
+    "顧",
+    "蜘",
+    "鴿",
+    "蛛"
+   ],
+   "answer": "顧"
+  },
+  {
+   "id": "D11C17",
+   "lesson": "下L11",
+   "type": "注音",
+   "target": "離",
+   "stem": "「離」在「離開」裡怎麼念？",
+   "options": [
+    "ㄌㄧˊ",
+    "ㄍㄜ",
+    "ㄓ",
+    "ㄓㄨ"
+   ],
+   "answer": "ㄌㄧˊ"
+  },
+  {
+   "id": "D11W01",
+   "lesson": "下L11",
+   "type": "選詞",
+   "target": "蜘蛛",
+   "stem": "選詞：＿網上沾著露水。",
+   "options": [
+    "拜託",
+    "蜘蛛",
+    "寶貝",
+    "裂痕"
+   ],
+   "answer": "蜘蛛"
+  },
+  {
+   "id": "D11W02",
+   "lesson": "下L11",
+   "type": "拼詞",
+   "target": "鴿子",
+   "stem": "拼詞：子、鴿。＿咕咕叫著走來。",
+   "options": [
+    "拜託",
+    "寶貝",
+    "鴿子",
+    "到處"
+   ],
+   "answer": "鴿子"
+  },
+  {
+   "id": "D11W03",
+   "lesson": "下L11",
+   "type": "選詞",
+   "target": "裂痕",
+   "stem": "選詞：蛋殼出現細細的＿。",
+   "options": [
+    "裂痕",
+    "內容",
+    "寶貝",
+    "到處"
+   ],
+   "answer": "裂痕"
+  },
+  {
+   "id": "D11W04",
+   "lesson": "下L11",
+   "type": "拼詞",
+   "target": "拜託",
+   "stem": "拼詞：託、拜。＿你幫我把門關上。",
+   "options": [
+    "石頭",
+    "到處",
+    "內容",
+    "拜託"
+   ],
+   "answer": "拜託"
+  },
+  {
+   "id": "D11W05",
+   "lesson": "下L11",
+   "type": "選詞",
+   "target": "寶貝",
+   "stem": "選詞：這張照片是奶奶的＿。",
+   "options": [
+    "石頭",
+    "照顧",
+    "內容",
+    "寶貝"
+   ],
+   "answer": "寶貝"
+  },
+  {
+   "id": "D11W06",
+   "lesson": "下L11",
+   "type": "拼詞",
+   "target": "到處",
+   "stem": "拼詞：處、到。春天公園＿是綠樹。",
+   "options": [
+    "照顧",
+    "到處",
+    "石頭",
+    "離開"
+   ],
+   "answer": "到處"
+  },
+  {
+   "id": "D11W07",
+   "lesson": "下L11",
+   "type": "選詞",
+   "target": "女媧補天",
+   "stem": "選詞：＿的故事很神奇。",
+   "options": [
+    "照顧",
+    "石頭",
+    "女媧補天",
+    "內容"
+   ],
+   "answer": "女媧補天"
+  },
+  {
+   "id": "D11W08",
+   "lesson": "下L11",
+   "type": "拼詞",
+   "target": "內容",
+   "stem": "拼詞：容、內。這本書的＿很有趣。",
+   "options": [
+    "離開",
+    "鴿子",
+    "蜘蛛",
+    "內容"
+   ],
+   "answer": "內容"
+  },
+  {
+   "id": "D11W09",
+   "lesson": "下L11",
+   "type": "選詞",
+   "target": "石頭",
+   "stem": "選詞：河邊的＿滑滑的。",
+   "options": [
+    "石頭",
+    "蜘蛛",
+    "裂痕",
+    "鴿子"
+   ],
+   "answer": "石頭"
+  },
+  {
+   "id": "D11W10",
+   "lesson": "下L11",
+   "type": "拼詞",
+   "target": "照顧",
+   "stem": "拼詞：顧、照。我＿陽台上的花。",
+   "options": [
+    "拜託",
+    "裂痕",
+    "鴿子",
+    "照顧"
+   ],
+   "answer": "照顧"
+  },
+  {
+   "id": "D11W11",
+   "lesson": "下L11",
+   "type": "選詞",
+   "target": "離開",
+   "stem": "選詞：火車＿車站往南走。",
+   "options": [
+    "裂痕",
+    "離開",
+    "拜託",
+    "寶貝"
+   ],
+   "answer": "離開"
+  },
+  {
+   "id": "D11S01",
+   "lesson": "下L11",
+   "type": "拼句",
+   "target": "鴿子",
+   "stem": "拼句：＿咕咕叫著走來。選出正確的語詞。",
+   "options": [
+    "鴿子",
+    "寶貝",
+    "到處",
+    "女媧補天"
+   ],
+   "answer": "鴿子"
+  },
+  {
+   "id": "D11S02",
+   "lesson": "下L11",
+   "type": "拼句",
+   "target": "寶貝",
+   "stem": "拼句：把「片是奶／奶的寶貝／這張照」排成正確的句子。",
+   "options": [
+    "這張照奶的寶貝片是奶。",
+    "奶的寶貝這張照片是奶。",
+    "這張照片是奶奶的寶貝。",
+    "片是奶奶的寶貝這張照。"
+   ],
+   "answer": "這張照片是奶奶的寶貝。"
+  }
+ ],
+ "story": {
+  "title": "小蛛的細絲",
+  "text": "蜘蛛小蛛住在石頭旁，鴿子拜託牠照顧寶貝蛋。蛋上有一道裂痕，小蛛到處找葉子，算好位置，吐出細絲把蛋包起來，補好破洞。蛋的內容安全了，鴿子媽媽回來，謝謝小蛛，才帶著蛋離開。女媧補天的故事，小蛛也聽過呢！",
+  "usedChars": [
+   "蜘",
+   "蛛",
+   "鴿",
+   "裂",
+   "痕",
+   "拜",
+   "託",
+   "寶",
+   "貝",
+   "處",
+   "補",
+   "內",
+   "石",
+   "算",
+   "吐",
+   "顧",
+   "離"
+  ],
+  "usedWords": [
+   "蜘蛛",
+   "鴿子",
+   "裂痕",
+   "拜託",
+   "寶貝",
+   "到處",
+   "女媧補天",
+   "內容",
+   "石頭",
+   "照顧",
+   "離開"
+  ]
+ }
+}

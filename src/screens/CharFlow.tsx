@@ -604,7 +604,9 @@ export function CharFlow({
           )}
           {sentPhase === 'build' && (
             <>
-              <p className="build-prompt flow-mascot-inline">把字卡拖回格子裡</p>
+              <div className="sentence-build-hint">
+                <p className="build-prompt flow-mascot-inline">把字卡拖回格子裡</p>
+              </div>
               <TileBoard
                 key={`s-${sentIdx}`}
                 slots={sentSlots}
