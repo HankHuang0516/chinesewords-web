@@ -1,0 +1,910 @@
+{
+ "id": "hanlin-g2-a-l06",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 6,
+ "title": "草叢裡的星星",
+ "theme": "草叢裡的星星",
+ "groups": [
+  [
+   "月",
+   "奶",
+   "晚",
+   "飯",
+   "散",
+   "屋"
+  ],
+  [
+   "竹",
+   "林",
+   "頭",
+   "溪",
+   "旁",
+   "暗"
+  ],
+  [
+   "眼",
+   "睛",
+   "那",
+   "聚",
+   "成",
+   "顆"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "月",
+   "kind": "write",
+   "zhuyin": "ㄩㄝˋ",
+   "otherReadings": [],
+   "radical": "月",
+   "strokeCount": 4,
+   "textbookWords": [],
+   "sentences": [
+    "彎彎的月亮掛在夜空中。"
+   ],
+   "dictation": [
+    {
+     "line": "今晚的月亮又圓又亮。",
+     "zhuyin": "ㄩㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "奶",
+   "kind": "write",
+   "zhuyin": "ㄋㄞˇ",
+   "otherReadings": [],
+   "radical": "女",
+   "strokeCount": 5,
+   "textbookWords": [
+    "奶奶"
+   ],
+   "sentences": [
+    "奶奶煮了熱湯給我喝。"
+   ],
+   "dictation": [
+    {
+     "line": "奶奶煮了好吃的湯。",
+     "zhuyin": "ㄋㄞˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "晚",
+   "kind": "write",
+   "zhuyin": "ㄨㄢˇ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 11,
+   "textbookWords": [
+    "晚飯"
+   ],
+   "sentences": [
+    "晚上我們一起看星星。"
+   ],
+   "dictation": [
+    {
+     "line": "晚上要早點睡覺。",
+     "zhuyin": "ㄨㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "飯",
+   "kind": "write",
+   "zhuyin": "ㄈㄢˋ",
+   "otherReadings": [],
+   "radical": "食",
+   "strokeCount": 12,
+   "textbookWords": [
+    "晚飯"
+   ],
+   "sentences": [
+    "晚餐我吃了一碗飯。"
+   ],
+   "dictation": [
+    {
+     "line": "我吃了一碗熱熱的飯。",
+     "zhuyin": "ㄈㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "散",
+   "kind": "write",
+   "zhuyin": "ㄙㄢˋ",
+   "otherReadings": [
+    [
+     "ㄙㄢˇ",
+     []
+    ]
+   ],
+   "radical": "攴",
+   "strokeCount": 12,
+   "textbookWords": [
+    "散步"
+   ],
+   "sentences": [
+    "晚飯後，我們去散步。"
+   ],
+   "dictation": [
+    {
+     "line": "下課後大家散步去。",
+     "zhuyin": "ㄙㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "屋",
+   "kind": "write",
+   "zhuyin": "ㄨ",
+   "otherReadings": [],
+   "radical": "尸",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "小屋旁邊有一棵樹。"
+   ],
+   "dictation": [
+    {
+     "line": "樹屋裡有一張小桌子。",
+     "zhuyin": "ㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "竹",
+   "kind": "write",
+   "zhuyin": "ㄓㄨˊ",
+   "otherReadings": [],
+   "radical": "竹",
+   "strokeCount": 6,
+   "textbookWords": [
+    "竹林"
+   ],
+   "sentences": [
+    "竹子長得又高又直。"
+   ],
+   "dictation": [
+    {
+     "line": "竹筍從土裡冒出來了。",
+     "zhuyin": "ㄓㄨˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "林",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄣˊ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 8,
+   "textbookWords": [
+    "竹林"
+   ],
+   "sentences": [
+    "樹林裡有許多小鳥。"
+   ],
+   "dictation": [
+    {
+     "line": "林子裡傳來鳥叫聲。",
+     "zhuyin": "ㄌㄧㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "頭",
+   "kind": "write",
+   "zhuyin": "ㄊㄡˊ",
+   "otherReadings": [
+    [
+     "˙ㄊㄡ",
+     []
+    ]
+   ],
+   "radical": "頁",
+   "strokeCount": 16,
+   "textbookWords": [
+    "盡頭"
+   ],
+   "sentences": [
+    "他抬頭看著天空。"
+   ],
+   "dictation": [
+    {
+     "line": "他抬起頭看天空。",
+     "zhuyin": "ㄊㄡˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "溪",
+   "kind": "write",
+   "zhuyin": "ㄒㄧ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "小溪的水清清涼涼。"
+   ],
+   "dictation": [
+    {
+     "line": "小溪邊有許多圓石頭。",
+     "zhuyin": "ㄒㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "旁",
+   "kind": "write",
+   "zhuyin": "ㄆㄤˊ",
+   "otherReadings": [],
+   "radical": "方",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "我坐在媽媽旁邊。"
+   ],
+   "dictation": [
+    {
+     "line": "路旁開著黃色小花。",
+     "zhuyin": "ㄆㄤˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "暗",
+   "kind": "write",
+   "zhuyin": "ㄢˋ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "天暗了，我們回家吧。"
+   ],
+   "dictation": [
+    {
+     "line": "天暗了，要開燈。",
+     "zhuyin": "ㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "眼",
+   "kind": "write",
+   "zhuyin": "ㄧㄢˇ",
+   "otherReadings": [],
+   "radical": "目",
+   "strokeCount": 11,
+   "textbookWords": [
+    "眼睛"
+   ],
+   "sentences": [
+    "他的眼睛亮亮的，很有精神。"
+   ],
+   "dictation": [
+    {
+     "line": "眼睛要好好保護。",
+     "zhuyin": "ㄧㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "睛",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄥ",
+   "otherReadings": [],
+   "radical": "目",
+   "strokeCount": 13,
+   "textbookWords": [
+    "眼睛"
+   ],
+   "sentences": [
+    "看書時，眼睛要好好保護。"
+   ],
+   "dictation": [
+    {
+     "line": "她的眼睛亮亮的。",
+     "zhuyin": "ㄐㄧㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "那",
+   "kind": "write",
+   "zhuyin": "ㄋㄚˋ",
+   "otherReadings": [],
+   "radical": "邑",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "那朵紅花開得真美。"
+   ],
+   "dictation": [
+    {
+     "line": "那本故事書是我的。",
+     "zhuyin": "ㄋㄚˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "聚",
+   "kind": "write",
+   "zhuyin": "ㄐㄩˋ",
+   "otherReadings": [],
+   "radical": "耳",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "大家聚在一起吃晚餐。"
+   ],
+   "dictation": [
+    {
+     "line": "同學們聚在一起討論。",
+     "zhuyin": "ㄐㄩˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "成",
+   "kind": "write",
+   "zhuyin": "ㄔㄥˊ",
+   "otherReadings": [],
+   "radical": "戈",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "小種子長成大樹了。"
+   ],
+   "dictation": [
+    {
+     "line": "我們完成了這幅畫。",
+     "zhuyin": "ㄔㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "顆",
+   "kind": "write",
+   "zhuyin": "ㄎㄜ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [
+    "我吃了一顆甜甜的葡萄。"
+   ],
+   "dictation": [
+    {
+     "line": "天上有一顆星星。",
+     "zhuyin": "ㄎㄜ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "叢",
+   "kind": "recognize",
+   "zhuyin": "ㄘㄨㄥˊ",
+   "otherReadings": [],
+   "radical": "又",
+   "strokeCount": 18,
+   "textbookWords": [
+    "草叢"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "盡",
+   "kind": "recognize",
+   "zhuyin": "ㄐㄧㄣˋ",
+   "otherReadings": [],
+   "radical": "皿",
+   "strokeCount": 14,
+   "textbookWords": [
+    "盡頭"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "草叢",
+   "sentence": "草叢裡有小蟲在叫。",
+   "dictation": [
+    {
+     "line": "草叢裡藏著小蟲。",
+     "zhuyin": "ㄘㄠˇㄘㄨㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "奶奶",
+   "sentence": "奶奶講故事給我聽。",
+   "dictation": [
+    {
+     "line": "奶奶煮的湯最好喝。",
+     "zhuyin": "ㄋㄞˇ˙ㄋㄞ"
+    }
+   ]
+  },
+  {
+   "w": "晚飯",
+   "sentence": "晚飯有魚也有青菜。",
+   "dictation": [
+    {
+     "line": "晚飯有魚和青菜。",
+     "zhuyin": "ㄨㄢˇㄈㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "散步",
+   "sentence": "爺爺每天早上散步。",
+   "dictation": [
+    {
+     "line": "飯後散步很舒服。",
+     "zhuyin": "ㄙㄢˋㄅㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "竹林",
+   "sentence": "竹林裡風吹沙沙響。",
+   "dictation": [
+    {
+     "line": "竹林裡涼涼的很舒服。",
+     "zhuyin": "ㄓㄨˊㄌㄧㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "盡頭",
+   "sentence": "小路的盡頭是小溪。",
+   "dictation": [
+    {
+     "line": "路的盡頭有一座橋。",
+     "zhuyin": "ㄐㄧㄣˋㄊㄡˊ"
+    }
+   ]
+  },
+  {
+   "w": "眼睛",
+   "sentence": "她的眼睛像星星一樣亮。",
+   "dictation": [
+    {
+     "line": "他的眼睛看著遠方。",
+     "zhuyin": "ㄧㄢˇㄐㄧㄥ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U06C01",
+   "lesson": "上L06",
+   "type": "認字",
+   "target": "月",
+   "stem": "選字：彎彎的＿亮掛在夜空中。（讀ㄩㄝˋ）",
+   "options": [
+    "晚",
+    "飯",
+    "散",
+    "月"
+   ],
+   "answer": "月"
+  },
+  {
+   "id": "U06C02",
+   "lesson": "上L06",
+   "type": "注音",
+   "target": "奶",
+   "stem": "「奶」在「奶奶」裡怎麼念？",
+   "options": [
+    "ㄈㄢˋ",
+    "ㄨㄢˇ",
+    "ㄙㄢˋ",
+    "ㄋㄞˇ"
+   ],
+   "answer": "ㄋㄞˇ"
+  },
+  {
+   "id": "U06C03",
+   "lesson": "上L06",
+   "type": "聽寫",
+   "target": "晚",
+   "stem": "聽寫：晚，晚飯的晚。",
+   "options": [],
+   "answer": "晚"
+  },
+  {
+   "id": "U06C04",
+   "lesson": "上L06",
+   "type": "認字",
+   "target": "飯",
+   "stem": "選字：晚餐我吃了一碗＿。（讀ㄈㄢˋ）",
+   "options": [
+    "屋",
+    "林",
+    "竹",
+    "飯"
+   ],
+   "answer": "飯"
+  },
+  {
+   "id": "U06C05",
+   "lesson": "上L06",
+   "type": "注音",
+   "target": "散",
+   "stem": "「散」在「散步」裡怎麼念？",
+   "options": [
+    "ㄙㄢˋ",
+    "ㄙㄢˇ",
+    "ㄓㄨˊ",
+    "ㄨ"
+   ],
+   "answer": "ㄙㄢˋ"
+  },
+  {
+   "id": "U06C06",
+   "lesson": "上L06",
+   "type": "聽寫",
+   "target": "屋",
+   "stem": "聽寫：屋，小屋旁邊有一棵樹。",
+   "options": [],
+   "answer": "屋"
+  },
+  {
+   "id": "U06C07",
+   "lesson": "上L06",
+   "type": "認字",
+   "target": "竹",
+   "stem": "選字：＿子長得又高又直。（讀ㄓㄨˊ）",
+   "options": [
+    "頭",
+    "溪",
+    "旁",
+    "竹"
+   ],
+   "answer": "竹"
+  },
+  {
+   "id": "U06C08",
+   "lesson": "上L06",
+   "type": "注音",
+   "target": "林",
+   "stem": "「林」在「竹林」裡怎麼念？",
+   "options": [
+    "ㄒㄧ",
+    "ㄌㄧㄣˊ",
+    "ㄆㄤˊ",
+    "ㄊㄡˊ"
+   ],
+   "answer": "ㄌㄧㄣˊ"
+  },
+  {
+   "id": "U06C09",
+   "lesson": "上L06",
+   "type": "聽寫",
+   "target": "頭",
+   "stem": "聽寫：頭，盡頭的頭。",
+   "options": [],
+   "answer": "頭"
+  },
+  {
+   "id": "U06C10",
+   "lesson": "上L06",
+   "type": "認字",
+   "target": "溪",
+   "stem": "選字：小＿的水清清涼涼。（讀ㄒㄧ）",
+   "options": [
+    "暗",
+    "溪",
+    "睛",
+    "眼"
+   ],
+   "answer": "溪"
+  },
+  {
+   "id": "U06C11",
+   "lesson": "上L06",
+   "type": "注音",
+   "target": "旁",
+   "stem": "「旁」在「我坐在媽媽旁邊。」裡怎麼念？",
+   "options": [
+    "ㄐㄧㄥ",
+    "ㄢˋ",
+    "ㄧㄢˇ",
+    "ㄆㄤˊ"
+   ],
+   "answer": "ㄆㄤˊ"
+  },
+  {
+   "id": "U06C12",
+   "lesson": "上L06",
+   "type": "聽寫",
+   "target": "暗",
+   "stem": "聽寫：暗，天暗了，我們回家吧。",
+   "options": [],
+   "answer": "暗"
+  },
+  {
+   "id": "U06C13",
+   "lesson": "上L06",
+   "type": "認字",
+   "target": "眼",
+   "stem": "選字：他的＿睛亮亮的，很有精神。（讀ㄧㄢˇ）",
+   "options": [
+    "那",
+    "成",
+    "聚",
+    "眼"
+   ],
+   "answer": "眼"
+  },
+  {
+   "id": "U06C14",
+   "lesson": "上L06",
+   "type": "注音",
+   "target": "睛",
+   "stem": "「睛」在「眼睛」裡怎麼念？",
+   "options": [
+    "ㄐㄩˋ",
+    "ㄐㄧㄥ",
+    "ㄔㄥˊ",
+    "ㄋㄚˋ"
+   ],
+   "answer": "ㄐㄧㄥ"
+  },
+  {
+   "id": "U06C15",
+   "lesson": "上L06",
+   "type": "聽寫",
+   "target": "那",
+   "stem": "聽寫：那，那朵紅花開得真美。",
+   "options": [],
+   "answer": "那"
+  },
+  {
+   "id": "U06C16",
+   "lesson": "上L06",
+   "type": "認字",
+   "target": "聚",
+   "stem": "選字：大家＿在一起吃晚餐。（讀ㄐㄩˋ）",
+   "options": [
+    "叢",
+    "顆",
+    "聚",
+    "盡"
+   ],
+   "answer": "聚"
+  },
+  {
+   "id": "U06C17",
+   "lesson": "上L06",
+   "type": "注音",
+   "target": "成",
+   "stem": "「成」在「小種子長成大樹了。」裡怎麼念？",
+   "options": [
+    "ㄘㄨㄥˊ",
+    "ㄐㄧㄣˋ",
+    "ㄎㄜ",
+    "ㄔㄥˊ"
+   ],
+   "answer": "ㄔㄥˊ"
+  },
+  {
+   "id": "U06C18",
+   "lesson": "上L06",
+   "type": "聽寫",
+   "target": "顆",
+   "stem": "聽寫：顆，我吃了一顆甜甜的葡萄。",
+   "options": [],
+   "answer": "顆"
+  },
+  {
+   "id": "U06W01",
+   "lesson": "上L06",
+   "type": "選詞",
+   "target": "草叢",
+   "stem": "選詞：＿裡有小蟲在叫。",
+   "options": [
+    "散步",
+    "草叢",
+    "晚飯",
+    "竹林"
+   ],
+   "answer": "草叢"
+  },
+  {
+   "id": "U06W02",
+   "lesson": "上L06",
+   "type": "拼詞",
+   "target": "奶奶",
+   "stem": "拼詞：奶、奶。＿講故事給我聽。",
+   "options": [
+    "奶奶",
+    "盡頭",
+    "竹林",
+    "散步"
+   ],
+   "answer": "奶奶"
+  },
+  {
+   "id": "U06W03",
+   "lesson": "上L06",
+   "type": "選詞",
+   "target": "晚飯",
+   "stem": "選詞：＿有魚也有青菜。",
+   "options": [
+    "眼睛",
+    "竹林",
+    "盡頭",
+    "晚飯"
+   ],
+   "answer": "晚飯"
+  },
+  {
+   "id": "U06W04",
+   "lesson": "上L06",
+   "type": "拼詞",
+   "target": "散步",
+   "stem": "拼詞：步、散。爺爺每天早上＿。",
+   "options": [
+    "散步",
+    "盡頭",
+    "草叢",
+    "眼睛"
+   ],
+   "answer": "散步"
+  },
+  {
+   "id": "U06W05",
+   "lesson": "上L06",
+   "type": "選詞",
+   "target": "竹林",
+   "stem": "選詞：＿裡風吹沙沙響。",
+   "options": [
+    "眼睛",
+    "草叢",
+    "竹林",
+    "奶奶"
+   ],
+   "answer": "竹林"
+  },
+  {
+   "id": "U06W06",
+   "lesson": "上L06",
+   "type": "拼詞",
+   "target": "盡頭",
+   "stem": "拼詞：頭、盡。小路的＿是小溪。",
+   "options": [
+    "晚飯",
+    "奶奶",
+    "盡頭",
+    "草叢"
+   ],
+   "answer": "盡頭"
+  },
+  {
+   "id": "U06W07",
+   "lesson": "上L06",
+   "type": "選詞",
+   "target": "眼睛",
+   "stem": "選詞：她的＿像星星一樣亮。",
+   "options": [
+    "眼睛",
+    "奶奶",
+    "散步",
+    "晚飯"
+   ],
+   "answer": "眼睛"
+  },
+  {
+   "id": "U06S01",
+   "lesson": "上L06",
+   "type": "拼句",
+   "target": "奶奶",
+   "stem": "拼句：＿講故事給我聽。選出正確的語詞。",
+   "options": [
+    "眼睛",
+    "奶奶",
+    "盡頭",
+    "竹林"
+   ],
+   "answer": "奶奶"
+  },
+  {
+   "id": "U06S02",
+   "lesson": "上L06",
+   "type": "拼句",
+   "target": "眼睛",
+   "stem": "拼句：把「睛像星／星一樣亮／她的眼」排成正確的句子。",
+   "options": [
+    "她的眼睛像星星一樣亮。",
+    "星一樣亮她的眼睛像星。",
+    "睛像星星一樣亮她的眼。",
+    "她的眼星一樣亮睛像星。"
+   ],
+   "answer": "她的眼睛像星星一樣亮。"
+  }
+ ],
+ "story": {
+  "title": "草叢裡的小光點",
+  "text": "晚飯後，奶奶帶小哲去散步。月亮掛在屋頂上，他們走過竹林，來到小溪旁。那裡暗暗的，草叢裡聚著一顆顆小光點，像眼睛一眨一眨，變成地上的星星。奶奶說：「走到盡頭就能看清楚。」小哲開心地笑了。",
+  "usedChars": [
+   "月",
+   "奶",
+   "晚",
+   "飯",
+   "散",
+   "屋",
+   "竹",
+   "林",
+   "頭",
+   "溪",
+   "旁",
+   "暗",
+   "眼",
+   "睛",
+   "那",
+   "聚",
+   "成",
+   "顆"
+  ],
+  "usedWords": [
+   "草叢",
+   "奶奶",
+   "晚飯",
+   "散步",
+   "竹林",
+   "盡頭",
+   "眼睛"
+  ]
+ }
+}

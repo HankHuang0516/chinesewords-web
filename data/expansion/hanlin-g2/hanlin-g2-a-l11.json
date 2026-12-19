@@ -1,0 +1,1097 @@
+{
+ "id": "hanlin-g2-a-l11",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 11,
+ "title": "奇怪的門",
+ "theme": "奇怪的門",
+ "groups": [
+  [
+   "怪",
+   "門",
+   "扇",
+   "立",
+   "刻",
+   "閒"
+  ],
+  [
+   "馬",
+   "闖",
+   "耳",
+   "主",
+   "播",
+   "報"
+  ],
+  [
+   "力",
+   "竟",
+   "巴",
+   "東",
+   "西",
+   "底"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "怪",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄞˋ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 8,
+   "textbookWords": [
+    "奇怪",
+    "妖怪"
+   ],
+   "sentences": [
+    "這隻怪獸的眼睛好大。"
+   ],
+   "dictation": [
+    {
+     "line": "門外有奇怪的聲音。",
+     "zhuyin": "ㄍㄨㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "門",
+   "kind": "write",
+   "zhuyin": "ㄇㄣˊ",
+   "otherReadings": [],
+   "radical": "門",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "請輕輕把門關上。"
+   ],
+   "dictation": [
+    {
+     "line": "請把教室的門關好。",
+     "zhuyin": "ㄇㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "扇",
+   "kind": "write",
+   "zhuyin": "ㄕㄢˋ",
+   "otherReadings": [
+    [
+     "ㄕㄢ",
+     []
+    ]
+   ],
+   "radical": "戶",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "這扇門後面是圖書室。"
+   ],
+   "dictation": [
+    {
+     "line": "一扇窗戶開著透氣。",
+     "zhuyin": "ㄕㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "立",
+   "kind": "write",
+   "zhuyin": "ㄌㄧˋ",
+   "otherReadings": [],
+   "radical": "立",
+   "strokeCount": 5,
+   "textbookWords": [
+    "立刻"
+   ],
+   "sentences": [
+    "我們立正站好聽老師說話。"
+   ],
+   "dictation": [
+    {
+     "line": "我站立時背挺得很直。",
+     "zhuyin": "ㄌㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "刻",
+   "kind": "write",
+   "zhuyin": "ㄎㄜˋ",
+   "otherReadings": [],
+   "radical": "刀",
+   "strokeCount": 8,
+   "textbookWords": [
+    "立刻"
+   ],
+   "sentences": [
+    "現在立刻出發還來得及。"
+   ],
+   "dictation": [
+    {
+     "line": "立刻把桌上的書收好。",
+     "zhuyin": "ㄎㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "閒",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄢˊ",
+   "otherReadings": [],
+   "radical": "門",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "星期天我有空閒去公園。"
+   ],
+   "dictation": [
+    {
+     "line": "假日時我過得很清閒。",
+     "zhuyin": "ㄒㄧㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "馬",
+   "kind": "write",
+   "zhuyin": "ㄇㄚˇ",
+   "otherReadings": [],
+   "radical": "馬",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "馬在草原上自由奔跑。"
+   ],
+   "dictation": [
+    {
+     "line": "白馬在草地上快跑。",
+     "zhuyin": "ㄇㄚˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "闖",
+   "kind": "write",
+   "zhuyin": "ㄔㄨㄤˇ",
+   "otherReadings": [],
+   "radical": "門",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [
+    "小狗闖進花園裡玩。"
+   ],
+   "dictation": [
+    {
+     "line": "不要亂闖危險的馬路。",
+     "zhuyin": "ㄔㄨㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "耳",
+   "kind": "write",
+   "zhuyin": "ㄦˇ",
+   "otherReadings": [],
+   "radical": "耳",
+   "strokeCount": 6,
+   "textbookWords": [
+    "耳朵"
+   ],
+   "sentences": [
+    "兔子的耳朵長長的。"
+   ],
+   "dictation": [
+    {
+     "line": "耳朵聽到小鳥在叫。",
+     "zhuyin": "ㄦˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "主",
+   "kind": "write",
+   "zhuyin": "ㄓㄨˇ",
+   "otherReadings": [],
+   "radical": "丶",
+   "strokeCount": 5,
+   "textbookWords": [
+    "主播"
+   ],
+   "sentences": [
+    "今天由我主持班會。"
+   ],
+   "dictation": [
+    {
+     "line": "小狗的主人回家了。",
+     "zhuyin": "ㄓㄨˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "播",
+   "kind": "write",
+   "zhuyin": "ㄅㄛˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 15,
+   "textbookWords": [
+    "主播",
+    "播報"
+   ],
+   "sentences": [
+    "廣播裡傳來好聽的音樂。"
+   ],
+   "dictation": [
+    {
+     "line": "主播在播報新聞。",
+     "zhuyin": "ㄅㄛˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "報",
+   "kind": "write",
+   "zhuyin": "ㄅㄠˋ",
+   "otherReadings": [],
+   "radical": "土",
+   "strokeCount": 12,
+   "textbookWords": [
+    "播報"
+   ],
+   "sentences": [
+    "爸爸每天早上看報紙。"
+   ],
+   "dictation": [
+    {
+     "line": "爸爸坐在椅子上看報紙。",
+     "zhuyin": "ㄅㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "力",
+   "kind": "write",
+   "zhuyin": "ㄌㄧˋ",
+   "otherReadings": [],
+   "radical": "力",
+   "strokeCount": 2,
+   "textbookWords": [
+    "用力"
+   ],
+   "sentences": [
+    "搬桌子需要大家出力。"
+   ],
+   "dictation": [
+    {
+     "line": "用力推開沉重的門。",
+     "zhuyin": "ㄌㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "竟",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄥˋ",
+   "otherReadings": [],
+   "radical": "音",
+   "strokeCount": 11,
+   "textbookWords": [
+    "竟然"
+   ],
+   "sentences": [
+    "他竟然把整本書看完了。"
+   ],
+   "dictation": [
+    {
+     "line": "他竟然跑第一名。",
+     "zhuyin": "ㄐㄧㄥˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "巴",
+   "kind": "write",
+   "zhuyin": "ㄅㄚ",
+   "otherReadings": [],
+   "radical": "己",
+   "strokeCount": 4,
+   "textbookWords": [
+    "嘴巴"
+   ],
+   "sentences": [
+    "下巴碰到桌子有點痛。"
+   ],
+   "dictation": [
+    {
+     "line": "嘴巴張得大大的。",
+     "zhuyin": "ㄅㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "東",
+   "kind": "write",
+   "zhuyin": "ㄉㄨㄥ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 8,
+   "textbookWords": [
+    "問東問西"
+   ],
+   "sentences": [
+    "太陽從東邊升起來。"
+   ],
+   "dictation": [
+    {
+     "line": "東邊的太陽升起。",
+     "zhuyin": "ㄉㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "西",
+   "kind": "write",
+   "zhuyin": "ㄒㄧ",
+   "otherReadings": [],
+   "radical": "襾",
+   "strokeCount": 6,
+   "textbookWords": [
+    "問東問西"
+   ],
+   "sentences": [
+    "西邊的天空有晚霞。"
+   ],
+   "dictation": [
+    {
+     "line": "太陽從西邊慢慢落下。",
+     "zhuyin": "ㄒㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "底",
+   "kind": "write",
+   "zhuyin": "ㄉㄧˇ",
+   "otherReadings": [],
+   "radical": "广",
+   "strokeCount": 8,
+   "textbookWords": [
+    "到底"
+   ],
+   "sentences": [
+    "盒子的底部有一張貼紙。"
+   ],
+   "dictation": [
+    {
+     "line": "到底發生什麼事？",
+     "zhuyin": "ㄉㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "慌",
+   "kind": "recognize",
+   "zhuyin": "ㄏㄨㄤ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 13,
+   "textbookWords": [
+    "發慌"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "仔",
+   "kind": "recognize",
+   "zhuyin": "ㄗㄞˇ",
+   "otherReadings": [
+    [
+     "ㄗˇ",
+     []
+    ]
+   ],
+   "radical": "人",
+   "strokeCount": 5,
+   "textbookWords": [
+    "仔細"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "擠",
+   "kind": "recognize",
+   "zhuyin": "ㄐㄧˇ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "妖",
+   "kind": "recognize",
+   "zhuyin": "ㄧㄠ",
+   "otherReadings": [],
+   "radical": "女",
+   "strokeCount": 7,
+   "textbookWords": [
+    "妖怪"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "奇怪",
+   "sentence": "奇怪的聲音從門後傳來。",
+   "dictation": [
+    {
+     "line": "門後的聲音真奇怪。",
+     "zhuyin": "ㄑㄧˊㄍㄨㄞˋ"
+    }
+   ]
+  },
+  {
+   "w": "立刻",
+   "sentence": "聽到鈴聲，我們立刻排隊。",
+   "dictation": [
+    {
+     "line": "聽到鈴聲立刻站好。",
+     "zhuyin": "ㄌㄧˋㄎㄜˋ"
+    }
+   ]
+  },
+  {
+   "w": "發慌",
+   "sentence": "找不到書包時，我有點發慌。",
+   "dictation": [
+    {
+     "line": "不要發慌慢慢來。",
+     "zhuyin": "ㄈㄚㄏㄨㄤ"
+    }
+   ]
+  },
+  {
+   "w": "仔細",
+   "sentence": "仔細看，門上有小圖案。",
+   "dictation": [
+    {
+     "line": "仔細看黑板上的字。",
+     "zhuyin": "ㄗˇㄒㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "耳朵",
+   "sentence": "我的耳朵聽見敲門聲。",
+   "dictation": [
+    {
+     "line": "耳朵也要洗得乾淨。",
+     "zhuyin": "ㄦˇ˙ㄉㄨㄛ"
+    }
+   ]
+  },
+  {
+   "w": "主播",
+   "sentence": "主播在電視裡說新聞。",
+   "dictation": [
+    {
+     "line": "主播說話很清楚。",
+     "zhuyin": "ㄓㄨˇㄅㄛˋ"
+    }
+   ]
+  },
+  {
+   "w": "播報",
+   "sentence": "播報天氣的人說會下雨。",
+   "dictation": [
+    {
+     "line": "新聞播報開始了。",
+     "zhuyin": "ㄅㄛˋㄅㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "用力",
+   "sentence": "大家用力推開沉重的門。",
+   "dictation": [
+    {
+     "line": "用力把球丟得遠遠的。",
+     "zhuyin": "ㄩㄥˋㄌㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "竟然",
+   "sentence": "門後竟然是一座小花園。",
+   "dictation": [
+    {
+     "line": "他竟然學會游泳了。",
+     "zhuyin": "ㄐㄧㄥˋㄖㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "嘴巴",
+   "sentence": "他張開嘴巴驚訝地看著。",
+   "dictation": [
+    {
+     "line": "嘴巴裡有白白的牙齒。",
+     "zhuyin": "ㄗㄨㄟˇ˙ㄅㄚ"
+    }
+   ]
+  },
+  {
+   "w": "問東問西",
+   "sentence": "弟弟好奇地問東問西。",
+   "dictation": [
+    {
+     "line": "弟弟愛問東問西。",
+     "zhuyin": "ㄨㄣˋㄉㄨㄥㄨㄣˋㄒㄧ"
+    }
+   ]
+  },
+  {
+   "w": "到底",
+   "sentence": "這扇門後面到底有什麼？",
+   "dictation": [
+    {
+     "line": "到底是誰拿了我的筆？",
+     "zhuyin": "ㄉㄠˋㄉㄧˇ"
+    }
+   ]
+  },
+  {
+   "w": "妖怪",
+   "sentence": "故事裡的妖怪其實很善良。",
+   "dictation": [
+    {
+     "line": "故事書裡住著妖怪。",
+     "zhuyin": "ㄧㄠㄍㄨㄞˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U11C01",
+   "lesson": "上L11",
+   "type": "認字",
+   "target": "怪",
+   "stem": "選字：這隻＿獸的眼睛好大。（讀ㄍㄨㄞˋ）",
+   "options": [
+    "刻",
+    "怪",
+    "扇",
+    "立"
+   ],
+   "answer": "怪"
+  },
+  {
+   "id": "U11C02",
+   "lesson": "上L11",
+   "type": "注音",
+   "target": "門",
+   "stem": "「門」在「請輕輕把門關上。」裡怎麼念？",
+   "options": [
+    "ㄌㄧˋ",
+    "ㄇㄣˊ",
+    "ㄎㄜˋ",
+    "ㄕㄢˋ"
+   ],
+   "answer": "ㄇㄣˊ"
+  },
+  {
+   "id": "U11C03",
+   "lesson": "上L11",
+   "type": "聽寫",
+   "target": "扇",
+   "stem": "聽寫：扇，這扇門後面是圖書室。",
+   "options": [],
+   "answer": "扇"
+  },
+  {
+   "id": "U11C04",
+   "lesson": "上L11",
+   "type": "認字",
+   "target": "立",
+   "stem": "選字：我們＿正站好聽老師說話。（讀ㄌㄧˋ）",
+   "options": [
+    "馬",
+    "閒",
+    "闖",
+    "立"
+   ],
+   "answer": "立"
+  },
+  {
+   "id": "U11C05",
+   "lesson": "上L11",
+   "type": "注音",
+   "target": "刻",
+   "stem": "「刻」在「立刻」裡怎麼念？",
+   "options": [
+    "ㄎㄜˋ",
+    "ㄒㄧㄢˊ",
+    "ㄔㄨㄤˇ",
+    "ㄇㄚˇ"
+   ],
+   "answer": "ㄎㄜˋ"
+  },
+  {
+   "id": "U11C06",
+   "lesson": "上L11",
+   "type": "聽寫",
+   "target": "閒",
+   "stem": "聽寫：閒，星期天我有空閒去公園。",
+   "options": [],
+   "answer": "閒"
+  },
+  {
+   "id": "U11C07",
+   "lesson": "上L11",
+   "type": "認字",
+   "target": "馬",
+   "stem": "選字：＿在草原上自由奔跑。（讀ㄇㄚˇ）",
+   "options": [
+    "耳",
+    "主",
+    "播",
+    "馬"
+   ],
+   "answer": "馬"
+  },
+  {
+   "id": "U11C08",
+   "lesson": "上L11",
+   "type": "注音",
+   "target": "闖",
+   "stem": "「闖」在「小狗闖進花園裡玩。」裡怎麼念？",
+   "options": [
+    "ㄦˇ",
+    "ㄅㄛˋ",
+    "ㄓㄨˇ",
+    "ㄔㄨㄤˇ"
+   ],
+   "answer": "ㄔㄨㄤˇ"
+  },
+  {
+   "id": "U11C09",
+   "lesson": "上L11",
+   "type": "聽寫",
+   "target": "耳",
+   "stem": "聽寫：耳，耳朵的耳。",
+   "options": [],
+   "answer": "耳"
+  },
+  {
+   "id": "U11C10",
+   "lesson": "上L11",
+   "type": "認字",
+   "target": "主",
+   "stem": "選字：今天由我＿持班會。（讀ㄓㄨˇ）",
+   "options": [
+    "報",
+    "主",
+    "力",
+    "竟"
+   ],
+   "answer": "主"
+  },
+  {
+   "id": "U11C11",
+   "lesson": "上L11",
+   "type": "注音",
+   "target": "播",
+   "stem": "「播」在「主播」裡怎麼念？",
+   "options": [
+    "ㄅㄚ",
+    "ㄅㄠˋ",
+    "ㄅㄛˋ",
+    "ㄐㄧㄥˋ"
+   ],
+   "answer": "ㄅㄛˋ"
+  },
+  {
+   "id": "U11C12",
+   "lesson": "上L11",
+   "type": "聽寫",
+   "target": "報",
+   "stem": "聽寫：報，播報的報。",
+   "options": [],
+   "answer": "報"
+  },
+  {
+   "id": "U11C13",
+   "lesson": "上L11",
+   "type": "認字",
+   "target": "力",
+   "stem": "選字：搬桌子需要大家出＿。（讀ㄌㄧˋ）",
+   "options": [
+    "巴",
+    "東",
+    "西",
+    "力"
+   ],
+   "answer": "力"
+  },
+  {
+   "id": "U11C14",
+   "lesson": "上L11",
+   "type": "注音",
+   "target": "竟",
+   "stem": "「竟」在「竟然」裡怎麼念？",
+   "options": [
+    "ㄉㄧˇ",
+    "ㄐㄧㄥˋ",
+    "ㄒㄧ",
+    "ㄉㄨㄥ"
+   ],
+   "answer": "ㄐㄧㄥˋ"
+  },
+  {
+   "id": "U11C15",
+   "lesson": "上L11",
+   "type": "聽寫",
+   "target": "巴",
+   "stem": "聽寫：巴，嘴巴的巴。",
+   "options": [],
+   "answer": "巴"
+  },
+  {
+   "id": "U11C16",
+   "lesson": "上L11",
+   "type": "認字",
+   "target": "東",
+   "stem": "選字：太陽從＿邊升起來。（讀ㄉㄨㄥ）",
+   "options": [
+    "東",
+    "底",
+    "慌",
+    "仔"
+   ],
+   "answer": "東"
+  },
+  {
+   "id": "U11C17",
+   "lesson": "上L11",
+   "type": "注音",
+   "target": "西",
+   "stem": "「西」在「問東問西」裡怎麼念？",
+   "options": [
+    "ㄒㄧ",
+    "ㄐㄧˇ",
+    "ㄗㄞˇ",
+    "ㄏㄨㄤ"
+   ],
+   "answer": "ㄒㄧ"
+  },
+  {
+   "id": "U11C18",
+   "lesson": "上L11",
+   "type": "聽寫",
+   "target": "底",
+   "stem": "聽寫：底，到底的底。",
+   "options": [],
+   "answer": "底"
+  },
+  {
+   "id": "U11W01",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "奇怪",
+   "stem": "選詞：＿的聲音從門後傳來。",
+   "options": [
+    "仔細",
+    "奇怪",
+    "耳朵",
+    "發慌"
+   ],
+   "answer": "奇怪"
+  },
+  {
+   "id": "U11W02",
+   "lesson": "上L11",
+   "type": "拼詞",
+   "target": "立刻",
+   "stem": "拼詞：刻、立。聽到鈴聲，我們＿排隊。",
+   "options": [
+    "耳朵",
+    "立刻",
+    "仔細",
+    "主播"
+   ],
+   "answer": "立刻"
+  },
+  {
+   "id": "U11W03",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "發慌",
+   "stem": "選詞：找不到書包時，我有點＿。",
+   "options": [
+    "發慌",
+    "主播",
+    "播報",
+    "耳朵"
+   ],
+   "answer": "發慌"
+  },
+  {
+   "id": "U11W04",
+   "lesson": "上L11",
+   "type": "拼詞",
+   "target": "仔細",
+   "stem": "拼詞：細、仔。＿看，門上有小圖案。",
+   "options": [
+    "主播",
+    "播報",
+    "用力",
+    "仔細"
+   ],
+   "answer": "仔細"
+  },
+  {
+   "id": "U11W05",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "耳朵",
+   "stem": "選詞：我的＿聽見敲門聲。",
+   "options": [
+    "耳朵",
+    "用力",
+    "竟然",
+    "播報"
+   ],
+   "answer": "耳朵"
+  },
+  {
+   "id": "U11W06",
+   "lesson": "上L11",
+   "type": "拼詞",
+   "target": "主播",
+   "stem": "拼詞：播、主。＿在電視裡說新聞。",
+   "options": [
+    "嘴巴",
+    "主播",
+    "竟然",
+    "用力"
+   ],
+   "answer": "主播"
+  },
+  {
+   "id": "U11W07",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "播報",
+   "stem": "選詞：＿天氣的人說會下雨。",
+   "options": [
+    "播報",
+    "到底",
+    "嘴巴",
+    "竟然"
+   ],
+   "answer": "播報"
+  },
+  {
+   "id": "U11W08",
+   "lesson": "上L11",
+   "type": "拼詞",
+   "target": "用力",
+   "stem": "拼詞：力、用。大家＿推開沉重的門。",
+   "options": [
+    "用力",
+    "妖怪",
+    "嘴巴",
+    "到底"
+   ],
+   "answer": "用力"
+  },
+  {
+   "id": "U11W09",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "竟然",
+   "stem": "選詞：門後＿是一座小花園。",
+   "options": [
+    "到底",
+    "妖怪",
+    "奇怪",
+    "竟然"
+   ],
+   "answer": "竟然"
+  },
+  {
+   "id": "U11W10",
+   "lesson": "上L11",
+   "type": "拼詞",
+   "target": "嘴巴",
+   "stem": "拼詞：巴、嘴。他張開＿驚訝地看著。",
+   "options": [
+    "妖怪",
+    "奇怪",
+    "嘴巴",
+    "立刻"
+   ],
+   "answer": "嘴巴"
+  },
+  {
+   "id": "U11W11",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "問東問西",
+   "stem": "選詞：弟弟好奇地＿。",
+   "options": [
+    "問東問西",
+    "妖怪",
+    "奇怪",
+    "到底"
+   ],
+   "answer": "問東問西"
+  },
+  {
+   "id": "U11W12",
+   "lesson": "上L11",
+   "type": "拼詞",
+   "target": "到底",
+   "stem": "拼詞：底、到。這扇門後面＿有什麼？",
+   "options": [
+    "到底",
+    "發慌",
+    "仔細",
+    "立刻"
+   ],
+   "answer": "到底"
+  },
+  {
+   "id": "U11W13",
+   "lesson": "上L11",
+   "type": "選詞",
+   "target": "妖怪",
+   "stem": "選詞：故事裡的＿其實很善良。",
+   "options": [
+    "發慌",
+    "仔細",
+    "耳朵",
+    "妖怪"
+   ],
+   "answer": "妖怪"
+  },
+  {
+   "id": "U11S01",
+   "lesson": "上L11",
+   "type": "拼句",
+   "target": "立刻",
+   "stem": "拼句：聽到鈴聲，我們＿排隊。選出正確的語詞。",
+   "options": [
+    "主播",
+    "立刻",
+    "播報",
+    "耳朵"
+   ],
+   "answer": "立刻"
+  },
+  {
+   "id": "U11S02",
+   "lesson": "上L11",
+   "type": "拼句",
+   "target": "發慌",
+   "stem": "拼句：把「包時，我／有點發慌／找不到書」排成正確的句子。",
+   "options": [
+    "找不到書包時，我有點發慌。",
+    "找不到書有點發慌包時，我。",
+    "有點發慌找不到書包時，我。",
+    "包時，我有點發慌找不到書。"
+   ],
+   "answer": "找不到書包時，我有點發慌。"
+  }
+ ],
+ "story": {
+  "title": "門後的小貓",
+  "text": "晚上，家裡的門發出奇怪的聲音。我立刻站起來，仔細聽，耳朵貼在門邊。媽媽說：「不要發慌，到底是誰在外面？」我用力拉開一扇門，竟然是一隻小貓闖進來！牠張大嘴巴叫，好像在問東問西。爸爸本來閒著看電視，主播正在播報天氣。爸爸笑著說牠不是妖怪，只是肚子餓了。我們給小貓牛奶，讓牠先住一晚。",
+  "usedChars": [
+   "怪",
+   "門",
+   "扇",
+   "立",
+   "刻",
+   "閒",
+   "闖",
+   "耳",
+   "主",
+   "播",
+   "報",
+   "力",
+   "竟",
+   "巴",
+   "東",
+   "西",
+   "底"
+  ],
+  "usedWords": [
+   "奇怪",
+   "立刻",
+   "發慌",
+   "仔細",
+   "耳朵",
+   "主播",
+   "播報",
+   "用力",
+   "竟然",
+   "嘴巴",
+   "問東問西",
+   "到底",
+   "妖怪"
+  ]
+ }
+}

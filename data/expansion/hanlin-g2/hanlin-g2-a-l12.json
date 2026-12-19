@@ -1,0 +1,940 @@
+{
+ "id": "hanlin-g2-a-l12",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 12,
+ "title": "詠鵝",
+ "theme": "詠鵝",
+ "groups": [
+  [
+   "念",
+   "曲",
+   "項",
+   "浮",
+   "掌",
+   "撥"
+  ],
+  [
+   "波",
+   "詩",
+   "作",
+   "首",
+   "指",
+   "伸"
+  ],
+  [
+   "脖",
+   "身",
+   "體",
+   "隻",
+   "倒",
+   "肚"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "念",
+   "kind": "write",
+   "zhuyin": "ㄋㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "奶奶念故事給我聽。"
+   ],
+   "dictation": [
+    {
+     "line": "我念故事給妹妹聽。",
+     "zhuyin": "ㄋㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "曲",
+   "kind": "write",
+   "zhuyin": "ㄑㄩ",
+   "otherReadings": [
+    [
+     "ㄑㄩˇ",
+     []
+    ]
+   ],
+   "radical": "曰",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "這首歌曲的旋律很好聽。"
+   ],
+   "dictation": [
+    {
+     "line": "這首歌曲真好聽。",
+     "zhuyin": "ㄑㄩ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "項",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄤˋ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "這項活動需要大家合作。"
+   ],
+   "dictation": [
+    {
+     "line": "這一項我做完了。",
+     "zhuyin": "ㄒㄧㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "浮",
+   "kind": "write",
+   "zhuyin": "ㄈㄨˊ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "小船浮在平靜的湖面上。"
+   ],
+   "dictation": [
+    {
+     "line": "小葉子浮在水面上。",
+     "zhuyin": "ㄈㄨˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "掌",
+   "kind": "write",
+   "zhuyin": "ㄓㄤˇ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "我的手掌上有五根手指。"
+   ],
+   "dictation": [
+    {
+     "line": "手掌輕輕拍一拍。",
+     "zhuyin": "ㄓㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "撥",
+   "kind": "write",
+   "zhuyin": "ㄅㄛ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "我撥動琴弦，聲音真好聽。"
+   ],
+   "dictation": [
+    {
+     "line": "撥開草叢找小皮球。",
+     "zhuyin": "ㄅㄛ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "波",
+   "kind": "write",
+   "zhuyin": "ㄅㄛ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "湖面上的波浪一圈一圈。"
+   ],
+   "dictation": [
+    {
+     "line": "水波一圈圈散開。",
+     "zhuyin": "ㄅㄛ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "詩",
+   "kind": "write",
+   "zhuyin": "ㄕ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 13,
+   "textbookWords": [
+    "詩人"
+   ],
+   "sentences": [
+    "我寫了一首短短的詩。"
+   ],
+   "dictation": [
+    {
+     "line": "我喜歡讀好聽的詩。",
+     "zhuyin": "ㄕ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "作",
+   "kind": "write",
+   "zhuyin": "ㄗㄨㄛˋ",
+   "otherReadings": [
+    [
+     "ㄗㄨㄛˊ",
+     []
+    ]
+   ],
+   "radical": "人",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "我的作業已經寫完了。"
+   ],
+   "dictation": [
+    {
+     "line": "我作了一首小詩。",
+     "zhuyin": "ㄗㄨㄛˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "首",
+   "kind": "write",
+   "zhuyin": "ㄕㄡˇ",
+   "otherReadings": [],
+   "radical": "首",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "這首歌大家都會唱。"
+   ],
+   "dictation": [
+    {
+     "line": "第一首歌很好聽。",
+     "zhuyin": "ㄕㄡˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "指",
+   "kind": "write",
+   "zhuyin": "ㄓˇ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "我用手指指著天空的雲。"
+   ],
+   "dictation": [
+    {
+     "line": "手指指著天上的月亮。",
+     "zhuyin": "ㄓˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "伸",
+   "kind": "write",
+   "zhuyin": "ㄕㄣ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 7,
+   "textbookWords": [
+    "伸長"
+   ],
+   "sentences": [
+    "伸出雙手接住落葉。"
+   ],
+   "dictation": [
+    {
+     "line": "伸出手拿桌上的書。",
+     "zhuyin": "ㄕㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "脖",
+   "kind": "write",
+   "zhuyin": "ㄅㄛˊ",
+   "otherReadings": [],
+   "radical": "肉",
+   "strokeCount": 11,
+   "textbookWords": [
+    "脖子"
+   ],
+   "sentences": [
+    "長頸鹿的脖子很長。"
+   ],
+   "dictation": [
+    {
+     "line": "天冷時脖子要圍圍巾。",
+     "zhuyin": "ㄅㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "身",
+   "kind": "write",
+   "zhuyin": "ㄕㄣ",
+   "otherReadings": [],
+   "radical": "身",
+   "strokeCount": 7,
+   "textbookWords": [
+    "身體"
+   ],
+   "sentences": [
+    "運動前要先暖身。"
+   ],
+   "dictation": [
+    {
+     "line": "身體要多運動才健康。",
+     "zhuyin": "ㄕㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "體",
+   "kind": "write",
+   "zhuyin": "ㄊㄧˇ",
+   "otherReadings": [],
+   "radical": "骨",
+   "strokeCount": 23,
+   "textbookWords": [
+    "身體"
+   ],
+   "sentences": [
+    "每天運動讓身體更健康。"
+   ],
+   "dictation": [
+    {
+     "line": "體育課真的很好玩。",
+     "zhuyin": "ㄊㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "隻",
+   "kind": "write",
+   "zhuyin": "ㄓ",
+   "otherReadings": [],
+   "radical": "隹",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "一隻小鳥停在樹枝上。"
+   ],
+   "dictation": [
+    {
+     "line": "一隻小鳥飛走了。",
+     "zhuyin": "ㄓ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "倒",
+   "kind": "write",
+   "zhuyin": "ㄉㄠˋ",
+   "otherReadings": [
+    [
+     "ㄉㄠˇ",
+     []
+    ]
+   ],
+   "radical": "人",
+   "strokeCount": 10,
+   "textbookWords": [
+    "倒立"
+   ],
+   "sentences": [
+    "他倒立時雙腳靠著牆。"
+   ],
+   "dictation": [
+    {
+     "line": "倒立的時候要小心。",
+     "zhuyin": "ㄉㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "肚",
+   "kind": "write",
+   "zhuyin": "ㄉㄨˋ",
+   "otherReadings": [
+    [
+     "ㄉㄨˇ",
+     []
+    ]
+   ],
+   "radical": "肉",
+   "strokeCount": 7,
+   "textbookWords": [
+    "肚皮"
+   ],
+   "sentences": [
+    "吃太飽時肚子會不舒服。"
+   ],
+   "dictation": [
+    {
+     "line": "肚子餓了想吃飯。",
+     "zhuyin": "ㄉㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "詠",
+   "kind": "recognize",
+   "zhuyin": "ㄩㄥˇ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "鵝",
+   "kind": "recognize",
+   "zhuyin": "ㄜˊ",
+   "otherReadings": [],
+   "radical": "鳥",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "歲",
+   "kind": "recognize",
+   "zhuyin": "ㄙㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "止",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "翻",
+   "kind": "recognize",
+   "zhuyin": "ㄈㄢ",
+   "otherReadings": [],
+   "radical": "羽",
+   "strokeCount": 18,
+   "textbookWords": [
+    "翻跟頭"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "詩人",
+   "sentence": "詩人寫下美麗的句子。",
+   "dictation": [
+    {
+     "line": "詩人寫了許多詩。",
+     "zhuyin": "ㄕㄖㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "伸長",
+   "sentence": "小貓伸長身體打哈欠。",
+   "dictation": [
+    {
+     "line": "伸長手拿高處的蘋果。",
+     "zhuyin": "ㄕㄣㄓㄤˇ"
+    }
+   ]
+  },
+  {
+   "w": "脖子",
+   "sentence": "鵝的脖子彎彎的很好看。",
+   "dictation": [
+    {
+     "line": "脖子長長的真好看。",
+     "zhuyin": "ㄅㄛˊ˙ㄗ"
+    }
+   ]
+  },
+  {
+   "w": "身體",
+   "sentence": "身體健康才能快樂學習。",
+   "dictation": [
+    {
+     "line": "身體健康最重要。",
+     "zhuyin": "ㄕㄣㄊㄧˇ"
+    }
+   ]
+  },
+  {
+   "w": "翻跟頭",
+   "sentence": "弟弟在墊子上翻跟頭。",
+   "dictation": [
+    {
+     "line": "他在草地上翻跟頭。",
+     "zhuyin": "ㄈㄢㄍㄣ˙ㄊㄡ"
+    }
+   ]
+  },
+  {
+   "w": "倒立",
+   "sentence": "倒立前要先做暖身運動。",
+   "dictation": [
+    {
+     "line": "倒立時要有人扶。",
+     "zhuyin": "ㄉㄠˋㄌㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "肚皮",
+   "sentence": "小狗的肚皮軟軟的。",
+   "dictation": [
+    {
+     "line": "小狗的肚皮白白的。",
+     "zhuyin": "ㄉㄨˋㄆㄧˊ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U12C01",
+   "lesson": "上L12",
+   "type": "認字",
+   "target": "念",
+   "stem": "選字：奶奶＿故事給我聽。（讀ㄋㄧㄢˋ）",
+   "options": [
+    "念",
+    "浮",
+    "掌",
+    "項"
+   ],
+   "answer": "念"
+  },
+  {
+   "id": "U12C02",
+   "lesson": "上L12",
+   "type": "注音",
+   "target": "曲",
+   "stem": "「曲」在「這首歌曲的旋律很好聽。」裡怎麼念？",
+   "options": [
+    "ㄑㄩ",
+    "ㄒㄧㄤˋ",
+    "ㄈㄨˊ",
+    "ㄑㄩˇ"
+   ],
+   "answer": "ㄑㄩ"
+  },
+  {
+   "id": "U12C03",
+   "lesson": "上L12",
+   "type": "聽寫",
+   "target": "項",
+   "stem": "聽寫：項，這項活動需要大家合作。",
+   "options": [],
+   "answer": "項"
+  },
+  {
+   "id": "U12C04",
+   "lesson": "上L12",
+   "type": "認字",
+   "target": "浮",
+   "stem": "選字：小船＿在平靜的湖面上。（讀ㄈㄨˊ）",
+   "options": [
+    "浮",
+    "詩",
+    "波",
+    "撥"
+   ],
+   "answer": "浮"
+  },
+  {
+   "id": "U12C05",
+   "lesson": "上L12",
+   "type": "注音",
+   "target": "掌",
+   "stem": "「掌」在「我的手掌上有五根手指。」裡怎麼念？",
+   "options": [
+    "ㄕ",
+    "ㄓㄤˇ",
+    "ㄅㄛ",
+    "ㄗㄨㄛˋ"
+   ],
+   "answer": "ㄓㄤˇ"
+  },
+  {
+   "id": "U12C06",
+   "lesson": "上L12",
+   "type": "聽寫",
+   "target": "撥",
+   "stem": "聽寫：撥，我撥動琴弦，聲音真好聽。",
+   "options": [],
+   "answer": "撥"
+  },
+  {
+   "id": "U12C07",
+   "lesson": "上L12",
+   "type": "認字",
+   "target": "波",
+   "stem": "選字：湖面上的＿浪一圈一圈。（讀ㄅㄛ）",
+   "options": [
+    "波",
+    "作",
+    "指",
+    "首"
+   ],
+   "answer": "波"
+  },
+  {
+   "id": "U12C08",
+   "lesson": "上L12",
+   "type": "注音",
+   "target": "詩",
+   "stem": "「詩」在「詩人」裡怎麼念？",
+   "options": [
+    "ㄕㄡˇ",
+    "ㄕㄣ",
+    "ㄓˇ",
+    "ㄕ"
+   ],
+   "answer": "ㄕ"
+  },
+  {
+   "id": "U12C09",
+   "lesson": "上L12",
+   "type": "聽寫",
+   "target": "作",
+   "stem": "聽寫：作，我的作業已經寫完了。",
+   "options": [],
+   "answer": "作"
+  },
+  {
+   "id": "U12C10",
+   "lesson": "上L12",
+   "type": "認字",
+   "target": "首",
+   "stem": "選字：這＿歌大家都會唱。（讀ㄕㄡˇ）",
+   "options": [
+    "首",
+    "伸",
+    "脖",
+    "身"
+   ],
+   "answer": "首"
+  },
+  {
+   "id": "U12C11",
+   "lesson": "上L12",
+   "type": "注音",
+   "target": "指",
+   "stem": "「指」在「我用手指指著天空的雲。」裡怎麼念？",
+   "options": [
+    "ㄓˇ",
+    "ㄊㄧˇ",
+    "ㄓ",
+    "ㄅㄛˊ"
+   ],
+   "answer": "ㄓˇ"
+  },
+  {
+   "id": "U12C12",
+   "lesson": "上L12",
+   "type": "聽寫",
+   "target": "伸",
+   "stem": "聽寫：伸，伸長的伸。",
+   "options": [],
+   "answer": "伸"
+  },
+  {
+   "id": "U12C13",
+   "lesson": "上L12",
+   "type": "認字",
+   "target": "脖",
+   "stem": "選字：長頸鹿的＿子很長。（讀ㄅㄛˊ）",
+   "options": [
+    "體",
+    "隻",
+    "脖",
+    "倒"
+   ],
+   "answer": "脖"
+  },
+  {
+   "id": "U12C14",
+   "lesson": "上L12",
+   "type": "注音",
+   "target": "身",
+   "stem": "「身」在「身體」裡怎麼念？",
+   "options": [
+    "ㄕㄣ",
+    "ㄉㄠˋ",
+    "ㄉㄨˋ",
+    "ㄩㄥˇ"
+   ],
+   "answer": "ㄕㄣ"
+  },
+  {
+   "id": "U12C15",
+   "lesson": "上L12",
+   "type": "聽寫",
+   "target": "體",
+   "stem": "聽寫：體，身體的體。",
+   "options": [],
+   "answer": "體"
+  },
+  {
+   "id": "U12C16",
+   "lesson": "上L12",
+   "type": "認字",
+   "target": "隻",
+   "stem": "選字：一＿小鳥停在樹枝上。（讀ㄓ）",
+   "options": [
+    "隻",
+    "鵝",
+    "詠",
+    "肚"
+   ],
+   "answer": "隻"
+  },
+  {
+   "id": "U12C17",
+   "lesson": "上L12",
+   "type": "注音",
+   "target": "倒",
+   "stem": "「倒」在「倒立」裡怎麼念？",
+   "options": [
+    "ㄉㄠˋ",
+    "ㄉㄠˇ",
+    "ㄜˊ",
+    "ㄙㄨㄟˋ"
+   ],
+   "answer": "ㄉㄠˋ"
+  },
+  {
+   "id": "U12C18",
+   "lesson": "上L12",
+   "type": "聽寫",
+   "target": "肚",
+   "stem": "聽寫：肚，肚皮的肚。",
+   "options": [],
+   "answer": "肚"
+  },
+  {
+   "id": "U12W01",
+   "lesson": "上L12",
+   "type": "選詞",
+   "target": "詩人",
+   "stem": "選詞：＿寫下美麗的句子。",
+   "options": [
+    "詩人",
+    "倒立",
+    "身體",
+    "脖子"
+   ],
+   "answer": "詩人"
+  },
+  {
+   "id": "U12W02",
+   "lesson": "上L12",
+   "type": "拼詞",
+   "target": "伸長",
+   "stem": "拼詞：長、伸。小貓＿身體打哈欠。",
+   "options": [
+    "倒立",
+    "身體",
+    "肚皮",
+    "伸長"
+   ],
+   "answer": "伸長"
+  },
+  {
+   "id": "U12W03",
+   "lesson": "上L12",
+   "type": "選詞",
+   "target": "脖子",
+   "stem": "選詞：鵝的＿彎彎的很好看。",
+   "options": [
+    "脖子",
+    "倒立",
+    "肚皮",
+    "詩人"
+   ],
+   "answer": "脖子"
+  },
+  {
+   "id": "U12W04",
+   "lesson": "上L12",
+   "type": "拼詞",
+   "target": "身體",
+   "stem": "拼詞：體、身。＿健康才能快樂學習。",
+   "options": [
+    "肚皮",
+    "伸長",
+    "詩人",
+    "身體"
+   ],
+   "answer": "身體"
+  },
+  {
+   "id": "U12W05",
+   "lesson": "上L12",
+   "type": "選詞",
+   "target": "翻跟頭",
+   "stem": "選詞：弟弟在墊子上＿。",
+   "options": [
+    "肚皮",
+    "翻跟頭",
+    "詩人",
+    "倒立"
+   ],
+   "answer": "翻跟頭"
+  },
+  {
+   "id": "U12W06",
+   "lesson": "上L12",
+   "type": "拼詞",
+   "target": "倒立",
+   "stem": "拼詞：立、倒。＿前要先做暖身運動。",
+   "options": [
+    "身體",
+    "伸長",
+    "倒立",
+    "脖子"
+   ],
+   "answer": "倒立"
+  },
+  {
+   "id": "U12W07",
+   "lesson": "上L12",
+   "type": "選詞",
+   "target": "肚皮",
+   "stem": "選詞：小狗的＿軟軟的。",
+   "options": [
+    "身體",
+    "脖子",
+    "倒立",
+    "肚皮"
+   ],
+   "answer": "肚皮"
+  },
+  {
+   "id": "U12S01",
+   "lesson": "上L12",
+   "type": "拼句",
+   "target": "伸長",
+   "stem": "拼句：小貓＿身體打哈欠。選出正確的語詞。",
+   "options": [
+    "翻跟頭",
+    "伸長",
+    "倒立",
+    "肚皮"
+   ],
+   "answer": "伸長"
+  },
+  {
+   "id": "U12S02",
+   "lesson": "上L12",
+   "type": "拼句",
+   "target": "脖子",
+   "stem": "拼句：把「子彎彎／的很好看／鵝的脖」排成正確的句子。",
+   "options": [
+    "鵝的脖的很好看子彎彎。",
+    "的很好看鵝的脖子彎彎。",
+    "子彎彎的很好看鵝的脖。",
+    "鵝的脖子彎彎的很好看。"
+   ],
+   "answer": "鵝的脖子彎彎的很好看。"
+  }
+ ],
+ "story": {
+  "title": "池邊的白鵝",
+  "text": "池塘邊有一隻白鵝，牠伸長脖子，身體浮在水面上。牠用腳掌撥水，波紋一圈圈散開。我指著牠說：「牠的肚皮白白的，好可愛！」妹妹學牠倒立，差點翻跟頭，逗得大家哈哈笑。老師說，古代的詩人喜歡寫詩，也喜歡唱曲。我們坐在樹下，念著自己作的第一首小詩，把看到的每一項都畫下來。",
+  "usedChars": [
+   "念",
+   "曲",
+   "項",
+   "浮",
+   "掌",
+   "撥",
+   "波",
+   "詩",
+   "作",
+   "首",
+   "指",
+   "伸",
+   "脖",
+   "身",
+   "體",
+   "隻",
+   "倒",
+   "肚"
+  ],
+  "usedWords": [
+   "詩人",
+   "伸長",
+   "脖子",
+   "身體",
+   "翻跟頭",
+   "倒立",
+   "肚皮"
+  ]
+ }
+}

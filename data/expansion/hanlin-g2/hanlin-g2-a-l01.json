@@ -1,0 +1,1024 @@
+{
+ "id": "hanlin-g2-a-l01",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 1,
+ "title": "我的心情",
+ "theme": "我的心情",
+ "groups": [
+  [
+   "候",
+   "颳",
+   "冷",
+   "躲",
+   "閃",
+   "電"
+  ],
+  [
+   "難",
+   "烏",
+   "雲",
+   "密",
+   "布",
+   "盆"
+  ],
+  [
+   "充",
+   "滿",
+   "放",
+   "晴",
+   "現",
+   "虹"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "候",
+   "kind": "write",
+   "zhuyin": "ㄏㄡˋ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 10,
+   "textbookWords": [
+    "時候"
+   ],
+   "sentences": [
+    "放學的時候，我在校門口等媽媽。"
+   ],
+   "dictation": [
+    {
+     "line": "放學時候，我在門口等爸爸。",
+     "zhuyin": "ㄏㄡˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "颳",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄚ",
+   "otherReadings": [],
+   "radical": "風",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "昨晚颳起大風，樹葉飛滿地。"
+   ],
+   "dictation": [
+    {
+     "line": "夜裡颳大風，窗戶一直響。",
+     "zhuyin": "ㄍㄨㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "冷",
+   "kind": "write",
+   "zhuyin": "ㄌㄥˇ",
+   "otherReadings": [],
+   "radical": "冫",
+   "strokeCount": 7,
+   "textbookWords": [
+    "冷冷"
+   ],
+   "sentences": [
+    "清晨的風很冷，我拉緊外套。"
+   ],
+   "dictation": [
+    {
+     "line": "冬天的水好冷，我不敢碰。",
+     "zhuyin": "ㄌㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "躲",
+   "kind": "write",
+   "zhuyin": "ㄉㄨㄛˇ",
+   "otherReadings": [],
+   "radical": "身",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "小貓躲在紙箱裡睡覺。"
+   ],
+   "dictation": [
+    {
+     "line": "小兔子躲在草叢後面。",
+     "zhuyin": "ㄉㄨㄛˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "閃",
+   "kind": "write",
+   "zhuyin": "ㄕㄢˇ",
+   "otherReadings": [],
+   "radical": "門",
+   "strokeCount": 10,
+   "textbookWords": [
+    "閃電"
+   ],
+   "sentences": [
+    "天空閃了一下，接著打雷了。"
+   ],
+   "dictation": [
+    {
+     "line": "星星在夜空一閃一閃。",
+     "zhuyin": "ㄕㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "電",
+   "kind": "write",
+   "zhuyin": "ㄉㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "雨",
+   "strokeCount": 13,
+   "textbookWords": [
+    "閃電"
+   ],
+   "sentences": [
+    "停電時，我們點起小蠟燭。"
+   ],
+   "dictation": [
+    {
+     "line": "停電時，我們點起蠟燭。",
+     "zhuyin": "ㄉㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "難",
+   "kind": "write",
+   "zhuyin": "ㄋㄢˊ",
+   "otherReadings": [
+    [
+     "ㄋㄢˋ",
+     []
+    ]
+   ],
+   "radical": "隹",
+   "strokeCount": 19,
+   "textbookWords": [
+    "難過"
+   ],
+   "sentences": [
+    "這道題目很難，我想了好久。"
+   ],
+   "dictation": [
+    {
+     "line": "這道題目很難，我想了很久。",
+     "zhuyin": "ㄋㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "烏",
+   "kind": "write",
+   "zhuyin": "ㄨ",
+   "otherReadings": [],
+   "radical": "火",
+   "strokeCount": 10,
+   "textbookWords": [
+    "烏雲密布"
+   ],
+   "sentences": [
+    "烏鴉停在電線桿上叫。"
+   ],
+   "dictation": [
+    {
+     "line": "烏鴉停在樹枝上休息。",
+     "zhuyin": "ㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "雲",
+   "kind": "write",
+   "zhuyin": "ㄩㄣˊ",
+   "otherReadings": [],
+   "radical": "雨",
+   "strokeCount": 12,
+   "textbookWords": [
+    "烏雲密布"
+   ],
+   "sentences": [
+    "白雲慢慢飄過山頭。"
+   ],
+   "dictation": [
+    {
+     "line": "白雲像棉花糖一樣軟。",
+     "zhuyin": "ㄩㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "密",
+   "kind": "write",
+   "zhuyin": "ㄇㄧˋ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 11,
+   "textbookWords": [
+    "烏雲密布"
+   ],
+   "sentences": [
+    "樹葉長得很密，遮住了陽光。"
+   ],
+   "dictation": [
+    {
+     "line": "樹葉長得很密，遮住陽光。",
+     "zhuyin": "ㄇㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "布",
+   "kind": "write",
+   "zhuyin": "ㄅㄨˋ",
+   "otherReadings": [],
+   "radical": "巾",
+   "strokeCount": 5,
+   "textbookWords": [
+    "烏雲密布"
+   ],
+   "sentences": [
+    "奶奶用花布做了一個小袋子。"
+   ],
+   "dictation": [
+    {
+     "line": "奶奶用花布縫了一個袋子。",
+     "zhuyin": "ㄅㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "盆",
+   "kind": "write",
+   "zhuyin": "ㄆㄣˊ",
+   "otherReadings": [],
+   "radical": "皿",
+   "strokeCount": 9,
+   "textbookWords": [
+    "傾盆大雨"
+   ],
+   "sentences": [
+    "媽媽端來一盆熱湯。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽端來一盆熱熱的湯。",
+     "zhuyin": "ㄆㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "充",
+   "kind": "write",
+   "zhuyin": "ㄔㄨㄥ",
+   "otherReadings": [],
+   "radical": "儿",
+   "strokeCount": 5,
+   "textbookWords": [
+    "充滿"
+   ],
+   "sentences": [
+    "手機充好電，就可以出門了。"
+   ],
+   "dictation": [
+    {
+     "line": "手機充好電才能出門。",
+     "zhuyin": "ㄔㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "滿",
+   "kind": "write",
+   "zhuyin": "ㄇㄢˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 14,
+   "textbookWords": [
+    "充滿"
+   ],
+   "sentences": [
+    "籃子裡裝滿了橘子。"
+   ],
+   "dictation": [
+    {
+     "line": "籃子裡裝滿了紅蘋果。",
+     "zhuyin": "ㄇㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "放",
+   "kind": "write",
+   "zhuyin": "ㄈㄤˋ",
+   "otherReadings": [],
+   "radical": "攴",
+   "strokeCount": 8,
+   "textbookWords": [
+    "放晴"
+   ],
+   "sentences": [
+    "我把書包放在椅子旁邊。"
+   ],
+   "dictation": [
+    {
+     "line": "我把書包放在椅子上。",
+     "zhuyin": "ㄈㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "晴",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄥˊ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 12,
+   "textbookWords": [
+    "放晴"
+   ],
+   "sentences": [
+    "雨停了，天空慢慢放晴。"
+   ],
+   "dictation": [
+    {
+     "line": "下過雨後，天氣終於晴朗了。",
+     "zhuyin": "ㄑㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "現",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "玉",
+   "strokeCount": 11,
+   "textbookWords": [
+    "出現"
+   ],
+   "sentences": [
+    "太陽從雲後面出現了。"
+   ],
+   "dictation": [
+    {
+     "line": "太陽從山後面出現了。",
+     "zhuyin": "ㄒㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "虹",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄥˊ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 9,
+   "textbookWords": [
+    "彩虹"
+   ],
+   "sentences": [
+    "雨後的彩虹掛在天邊。"
+   ],
+   "dictation": [
+    {
+     "line": "雨後的天空有彩虹。",
+     "zhuyin": "ㄏㄨㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "傾",
+   "kind": "recognize",
+   "zhuyin": "ㄑㄧㄥ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 13,
+   "textbookWords": [
+    "傾盆大雨"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "麗",
+   "kind": "recognize",
+   "zhuyin": "ㄌㄧˋ",
+   "otherReadings": [
+    [
+     "ㄌㄧˊ",
+     []
+    ]
+   ],
+   "radical": "鹿",
+   "strokeCount": 19,
+   "textbookWords": [
+    "美麗"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  }
+ ],
+ "words": [
+  {
+   "w": "時候",
+   "sentence": "吃飯的時候，我們不看電視。",
+   "dictation": [
+    {
+     "line": "吃飯的時候要慢慢吃。",
+     "zhuyin": "ㄕˊㄏㄡˋ"
+    }
+   ]
+  },
+  {
+   "w": "冷冷",
+   "sentence": "冷冷的風吹得我直發抖。",
+   "dictation": [
+    {
+     "line": "清晨的風冷冷的。",
+     "zhuyin": "ㄌㄥˇㄌㄥˇ"
+    }
+   ]
+  },
+  {
+   "w": "閃電",
+   "sentence": "閃電劃過夜空，亮了一秒。",
+   "dictation": [
+    {
+     "line": "閃電過後，雷聲才響起。",
+     "zhuyin": "ㄕㄢˇㄉㄧㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "難過",
+   "sentence": "玩具壞了，弟弟很難過。",
+   "dictation": [
+    {
+     "line": "玩具壞了，我很難過。",
+     "zhuyin": "ㄋㄢˊㄍㄨㄛˋ"
+    }
+   ]
+  },
+  {
+   "w": "烏雲密布",
+   "sentence": "烏雲密布，看來快要下雨了。",
+   "dictation": [
+    {
+     "line": "烏雲密布，看來要下雨了。",
+     "zhuyin": "ㄨㄩㄣˊㄇㄧˋㄅㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "傾盆大雨",
+   "sentence": "傾盆大雨打在屋頂上。",
+   "dictation": [
+    {
+     "line": "傾盆大雨把街道淋濕了。",
+     "zhuyin": "ㄑㄧㄥㄆㄣˊㄉㄚˋㄩˇ"
+    }
+   ]
+  },
+  {
+   "w": "充滿",
+   "sentence": "教室裡充滿了笑聲。",
+   "dictation": [
+    {
+     "line": "教室裡充滿笑聲。",
+     "zhuyin": "ㄔㄨㄥㄇㄢˇ"
+    }
+   ]
+  },
+  {
+   "w": "放晴",
+   "sentence": "下午放晴，我們去公園玩。",
+   "dictation": [
+    {
+     "line": "明天放晴，我們去公園。",
+     "zhuyin": "ㄈㄤˋㄑㄧㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "出現",
+   "sentence": "月亮悄悄出現在樹梢。",
+   "dictation": [
+    {
+     "line": "月亮慢慢出現在天空。",
+     "zhuyin": "ㄔㄨㄒㄧㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "美麗",
+   "sentence": "花園裡開滿美麗的花。",
+   "dictation": [
+    {
+     "line": "花園裡的花真美麗。",
+     "zhuyin": "ㄇㄟˇㄌㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "彩虹",
+   "sentence": "彩虹有七種顏色，真好看。",
+   "dictation": [
+    {
+     "line": "彩虹有七種顏色。",
+     "zhuyin": "ㄘㄞˇㄏㄨㄥˊ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U01C01",
+   "lesson": "上L01",
+   "type": "認字",
+   "target": "候",
+   "stem": "選字：放學的時＿，我在校門口等媽媽。（讀ㄏㄡˋ）",
+   "options": [
+    "躲",
+    "冷",
+    "閃",
+    "候"
+   ],
+   "answer": "候"
+  },
+  {
+   "id": "U01C02",
+   "lesson": "上L01",
+   "type": "注音",
+   "target": "颳",
+   "stem": "「颳」在「昨晚颳起大風，樹葉飛滿地。」裡怎麼念？",
+   "options": [
+    "ㄕㄢˇ",
+    "ㄌㄥˇ",
+    "ㄉㄨㄛˇ",
+    "ㄍㄨㄚ"
+   ],
+   "answer": "ㄍㄨㄚ"
+  },
+  {
+   "id": "U01C03",
+   "lesson": "上L01",
+   "type": "聽寫",
+   "target": "冷",
+   "stem": "聽寫：冷，冷冷的冷。",
+   "options": [],
+   "answer": "冷"
+  },
+  {
+   "id": "U01C04",
+   "lesson": "上L01",
+   "type": "認字",
+   "target": "躲",
+   "stem": "選字：小貓＿在紙箱裡睡覺。（讀ㄉㄨㄛˇ）",
+   "options": [
+    "躲",
+    "電",
+    "烏",
+    "難"
+   ],
+   "answer": "躲"
+  },
+  {
+   "id": "U01C05",
+   "lesson": "上L01",
+   "type": "注音",
+   "target": "閃",
+   "stem": "「閃」在「閃電」裡怎麼念？",
+   "options": [
+    "ㄋㄢˊ",
+    "ㄉㄧㄢˋ",
+    "ㄕㄢˇ",
+    "ㄨ"
+   ],
+   "answer": "ㄕㄢˇ"
+  },
+  {
+   "id": "U01C06",
+   "lesson": "上L01",
+   "type": "聽寫",
+   "target": "電",
+   "stem": "聽寫：電，閃電的電。",
+   "options": [],
+   "answer": "電"
+  },
+  {
+   "id": "U01C07",
+   "lesson": "上L01",
+   "type": "認字",
+   "target": "難",
+   "stem": "選字：這道題目很＿，我想了好久。（讀ㄋㄢˊ）",
+   "options": [
+    "雲",
+    "密",
+    "難",
+    "布"
+   ],
+   "answer": "難"
+  },
+  {
+   "id": "U01C08",
+   "lesson": "上L01",
+   "type": "注音",
+   "target": "烏",
+   "stem": "「烏」在「烏雲密布」裡怎麼念？",
+   "options": [
+    "ㄇㄧˋ",
+    "ㄨ",
+    "ㄩㄣˊ",
+    "ㄅㄨˋ"
+   ],
+   "answer": "ㄨ"
+  },
+  {
+   "id": "U01C09",
+   "lesson": "上L01",
+   "type": "聽寫",
+   "target": "雲",
+   "stem": "聽寫：雲，烏雲密布的雲。",
+   "options": [],
+   "answer": "雲"
+  },
+  {
+   "id": "U01C10",
+   "lesson": "上L01",
+   "type": "認字",
+   "target": "密",
+   "stem": "選字：樹葉長得很＿，遮住了陽光。（讀ㄇㄧˋ）",
+   "options": [
+    "密",
+    "充",
+    "盆",
+    "滿"
+   ],
+   "answer": "密"
+  },
+  {
+   "id": "U01C11",
+   "lesson": "上L01",
+   "type": "注音",
+   "target": "布",
+   "stem": "「布」在「烏雲密布」裡怎麼念？",
+   "options": [
+    "ㄔㄨㄥ",
+    "ㄇㄢˇ",
+    "ㄆㄣˊ",
+    "ㄅㄨˋ"
+   ],
+   "answer": "ㄅㄨˋ"
+  },
+  {
+   "id": "U01C12",
+   "lesson": "上L01",
+   "type": "聽寫",
+   "target": "盆",
+   "stem": "聽寫：盆，傾盆大雨的盆。",
+   "options": [],
+   "answer": "盆"
+  },
+  {
+   "id": "U01C13",
+   "lesson": "上L01",
+   "type": "認字",
+   "target": "充",
+   "stem": "選字：手機＿好電，就可以出門了。（讀ㄔㄨㄥ）",
+   "options": [
+    "放",
+    "現",
+    "充",
+    "晴"
+   ],
+   "answer": "充"
+  },
+  {
+   "id": "U01C14",
+   "lesson": "上L01",
+   "type": "注音",
+   "target": "滿",
+   "stem": "「滿」在「充滿」裡怎麼念？",
+   "options": [
+    "ㄑㄧㄥˊ",
+    "ㄇㄢˇ",
+    "ㄒㄧㄢˋ",
+    "ㄈㄤˋ"
+   ],
+   "answer": "ㄇㄢˇ"
+  },
+  {
+   "id": "U01C15",
+   "lesson": "上L01",
+   "type": "聽寫",
+   "target": "放",
+   "stem": "聽寫：放，放晴的放。",
+   "options": [],
+   "answer": "放"
+  },
+  {
+   "id": "U01C16",
+   "lesson": "上L01",
+   "type": "認字",
+   "target": "晴",
+   "stem": "選字：雨停了，天空慢慢放＿。（讀ㄑㄧㄥˊ）",
+   "options": [
+    "晴",
+    "麗",
+    "虹",
+    "傾"
+   ],
+   "answer": "晴"
+  },
+  {
+   "id": "U01C17",
+   "lesson": "上L01",
+   "type": "注音",
+   "target": "現",
+   "stem": "「現」在「出現」裡怎麼念？",
+   "options": [
+    "ㄌㄧˋ",
+    "ㄑㄧㄥ",
+    "ㄒㄧㄢˋ",
+    "ㄏㄨㄥˊ"
+   ],
+   "answer": "ㄒㄧㄢˋ"
+  },
+  {
+   "id": "U01C18",
+   "lesson": "上L01",
+   "type": "聽寫",
+   "target": "虹",
+   "stem": "聽寫：虹，彩虹的虹。",
+   "options": [],
+   "answer": "虹"
+  },
+  {
+   "id": "U01W01",
+   "lesson": "上L01",
+   "type": "選詞",
+   "target": "時候",
+   "stem": "選詞：吃飯的＿，我們不看電視。",
+   "options": [
+    "難過",
+    "閃電",
+    "充滿",
+    "時候"
+   ],
+   "answer": "時候"
+  },
+  {
+   "id": "U01W02",
+   "lesson": "上L01",
+   "type": "拼詞",
+   "target": "冷冷",
+   "stem": "拼詞：冷、冷。＿的風吹得我直發抖。",
+   "options": [
+    "放晴",
+    "充滿",
+    "冷冷",
+    "難過"
+   ],
+   "answer": "冷冷"
+  },
+  {
+   "id": "U01W03",
+   "lesson": "上L01",
+   "type": "選詞",
+   "target": "閃電",
+   "stem": "選詞：＿劃過夜空，亮了一秒。",
+   "options": [
+    "閃電",
+    "出現",
+    "充滿",
+    "放晴"
+   ],
+   "answer": "閃電"
+  },
+  {
+   "id": "U01W04",
+   "lesson": "上L01",
+   "type": "拼詞",
+   "target": "難過",
+   "stem": "拼詞：過、難。玩具壞了，弟弟很＿。",
+   "options": [
+    "美麗",
+    "出現",
+    "放晴",
+    "難過"
+   ],
+   "answer": "難過"
+  },
+  {
+   "id": "U01W05",
+   "lesson": "上L01",
+   "type": "選詞",
+   "target": "烏雲密布",
+   "stem": "選詞：＿，看來快要下雨了。",
+   "options": [
+    "烏雲密布",
+    "充滿",
+    "放晴",
+    "傾盆大雨"
+   ],
+   "answer": "烏雲密布"
+  },
+  {
+   "id": "U01W06",
+   "lesson": "上L01",
+   "type": "拼詞",
+   "target": "傾盆大雨",
+   "stem": "拼詞：雨、大、盆、傾。＿打在屋頂上。",
+   "options": [
+    "放晴",
+    "出現",
+    "傾盆大雨",
+    "充滿"
+   ],
+   "answer": "傾盆大雨"
+  },
+  {
+   "id": "U01W07",
+   "lesson": "上L01",
+   "type": "選詞",
+   "target": "充滿",
+   "stem": "選詞：教室裡＿了笑聲。",
+   "options": [
+    "時候",
+    "彩虹",
+    "充滿",
+    "冷冷"
+   ],
+   "answer": "充滿"
+  },
+  {
+   "id": "U01W08",
+   "lesson": "上L01",
+   "type": "拼詞",
+   "target": "放晴",
+   "stem": "拼詞：晴、放。下午＿，我們去公園玩。",
+   "options": [
+    "時候",
+    "放晴",
+    "閃電",
+    "冷冷"
+   ],
+   "answer": "放晴"
+  },
+  {
+   "id": "U01W09",
+   "lesson": "上L01",
+   "type": "選詞",
+   "target": "出現",
+   "stem": "選詞：月亮悄悄＿在樹梢。",
+   "options": [
+    "難過",
+    "出現",
+    "冷冷",
+    "閃電"
+   ],
+   "answer": "出現"
+  },
+  {
+   "id": "U01W10",
+   "lesson": "上L01",
+   "type": "拼詞",
+   "target": "美麗",
+   "stem": "拼詞：麗、美。花園裡開滿＿的花。",
+   "options": [
+    "充滿",
+    "美麗",
+    "閃電",
+    "難過"
+   ],
+   "answer": "美麗"
+  },
+  {
+   "id": "U01W11",
+   "lesson": "上L01",
+   "type": "選詞",
+   "target": "彩虹",
+   "stem": "選詞：＿有七種顏色，真好看。",
+   "options": [
+    "放晴",
+    "充滿",
+    "彩虹",
+    "難過"
+   ],
+   "answer": "彩虹"
+  },
+  {
+   "id": "U01S01",
+   "lesson": "上L01",
+   "type": "拼句",
+   "target": "冷冷",
+   "stem": "拼句：＿的風吹得我直發抖。選出正確的語詞。",
+   "options": [
+    "充滿",
+    "傾盆大雨",
+    "烏雲密布",
+    "冷冷"
+   ],
+   "answer": "冷冷"
+  },
+  {
+   "id": "U01S02",
+   "lesson": "上L01",
+   "type": "拼句",
+   "target": "時候",
+   "stem": "拼句：把「候，我們／不看電視／吃飯的時」排成正確的句子。",
+   "options": [
+    "吃飯的時不看電視候，我們。",
+    "不看電視吃飯的時候，我們。",
+    "吃飯的時候，我們不看電視。",
+    "候，我們不看電視吃飯的時。"
+   ],
+   "answer": "吃飯的時候，我們不看電視。"
+  }
+ ],
+ "story": {
+  "title": "雨後的彩虹傘",
+  "text": "放學時候，風颳得冷冷的，小宇躲在屋簷下，看閃電劃過天空。他有點難過，因為烏雲密布，好像要下傾盆大雨。媽媽拿著花布傘出現，笑著說：「別怕。」雨很快停了，天空放晴，充滿陽光，一道美麗的彩虹掛在雲邊。",
+  "usedChars": [
+   "候",
+   "颳",
+   "冷",
+   "躲",
+   "閃",
+   "電",
+   "難",
+   "烏",
+   "雲",
+   "密",
+   "布",
+   "盆",
+   "充",
+   "滿",
+   "放",
+   "晴",
+   "現",
+   "虹"
+  ],
+  "usedWords": [
+   "時候",
+   "冷冷",
+   "閃電",
+   "難過",
+   "烏雲密布",
+   "傾盆大雨",
+   "充滿",
+   "放晴",
+   "出現",
+   "美麗",
+   "彩虹"
+  ]
+ }
+}

@@ -1,0 +1,1042 @@
+{
+ "id": "hanlin-g2-b-l10",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 10,
+ "title": "醜小鴨",
+ "theme": "醜小鴨",
+ "groups": [
+  [
+   "醜",
+   "鴨",
+   "其",
+   "特",
+   "抱",
+   "破"
+  ],
+  [
+   "碗",
+   "煩",
+   "雪",
+   "餓",
+   "縮",
+   "孤"
+  ],
+  [
+   "單",
+   "掉",
+   "淚",
+   "鵝",
+   "飛",
+   "迎"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "醜",
+   "kind": "write",
+   "zhuyin": "ㄔㄡˇ",
+   "otherReadings": [],
+   "radical": "酉",
+   "strokeCount": 17,
+   "textbookWords": [
+    "醜小鴨"
+   ],
+   "sentences": [
+    "不要笑別人長得醜。"
+   ],
+   "dictation": [
+    {
+     "line": "醜小鴨慢慢長大了。",
+     "zhuyin": "ㄔㄡˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "鴨",
+   "kind": "write",
+   "zhuyin": "ㄧㄚ",
+   "otherReadings": [],
+   "radical": "鳥",
+   "strokeCount": 16,
+   "textbookWords": [
+    "醜小鴨"
+   ],
+   "sentences": [
+    "小鴨跟著媽媽去游泳。"
+   ],
+   "dictation": [
+    {
+     "line": "小鴨子跟著媽媽游泳。",
+     "zhuyin": "ㄧㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "其",
+   "kind": "write",
+   "zhuyin": "ㄑㄧˊ",
+   "otherReadings": [],
+   "radical": "八",
+   "strokeCount": 8,
+   "textbookWords": [
+    "其中"
+   ],
+   "sentences": [
+    "其中一顆蘋果是紅色的。"
+   ],
+   "dictation": [
+    {
+     "line": "其中一顆糖是草莓味。",
+     "zhuyin": "ㄑㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "特",
+   "kind": "write",
+   "zhuyin": "ㄊㄜˋ",
+   "otherReadings": [],
+   "radical": "牛",
+   "strokeCount": 10,
+   "textbookWords": [
+    "特別"
+   ],
+   "sentences": [
+    "今天有特別的表演。"
+   ],
+   "dictation": [
+    {
+     "line": "這朵小花特別香。",
+     "zhuyin": "ㄊㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "抱",
+   "kind": "write",
+   "zhuyin": "ㄅㄠˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "妹妹抱著心愛的布偶。"
+   ],
+   "dictation": [
+    {
+     "line": "姐姐抱著小貓散步。",
+     "zhuyin": "ㄅㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "破",
+   "kind": "write",
+   "zhuyin": "ㄆㄛˋ",
+   "otherReadings": [],
+   "radical": "石",
+   "strokeCount": 10,
+   "textbookWords": [
+    "打破"
+   ],
+   "sentences": [
+    "杯子破了要小心碎片。"
+   ],
+   "dictation": [
+    {
+     "line": "杯子破了要小心。",
+     "zhuyin": "ㄆㄛˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "碗",
+   "kind": "write",
+   "zhuyin": "ㄨㄢˇ",
+   "otherReadings": [],
+   "radical": "石",
+   "strokeCount": 13,
+   "textbookWords": [
+    "碗盤"
+   ],
+   "sentences": [
+    "我用碗盛熱熱的湯。"
+   ],
+   "dictation": [
+    {
+     "line": "碗裡裝滿了熱熱的飯。",
+     "zhuyin": "ㄨㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "煩",
+   "kind": "write",
+   "zhuyin": "ㄈㄢˊ",
+   "otherReadings": [],
+   "radical": "火",
+   "strokeCount": 13,
+   "textbookWords": [
+    "麻煩"
+   ],
+   "sentences": [
+    "功課很多時不要煩惱。"
+   ],
+   "dictation": [
+    {
+     "line": "功課太多真煩人。",
+     "zhuyin": "ㄈㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "雪",
+   "kind": "write",
+   "zhuyin": "ㄒㄩㄝˇ",
+   "otherReadings": [],
+   "radical": "雨",
+   "strokeCount": 11,
+   "textbookWords": [
+    "雪花"
+   ],
+   "sentences": [
+    "冬天高山上會下大雪。"
+   ],
+   "dictation": [
+    {
+     "line": "高山上已經下雪了。",
+     "zhuyin": "ㄒㄩㄝˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "餓",
+   "kind": "write",
+   "zhuyin": "ㄜˋ",
+   "otherReadings": [],
+   "radical": "食",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "肚子餓了就吃點心。"
+   ],
+   "dictation": [
+    {
+     "line": "我餓得肚子咕咕叫。",
+     "zhuyin": "ㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "縮",
+   "kind": "write",
+   "zhuyin": "ㄙㄨㄛ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [
+    "小貓縮在紙箱裡睡覺。"
+   ],
+   "dictation": [
+    {
+     "line": "烏龜縮進自己的殼裡。",
+     "zhuyin": "ㄙㄨㄛ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "孤",
+   "kind": "write",
+   "zhuyin": "ㄍㄨ",
+   "otherReadings": [],
+   "radical": "子",
+   "strokeCount": 8,
+   "textbookWords": [
+    "孤單"
+   ],
+   "sentences": [
+    "他一個人感到孤單。"
+   ],
+   "dictation": [
+    {
+     "line": "孤兒院的孩子很勇敢。",
+     "zhuyin": "ㄍㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "單",
+   "kind": "write",
+   "zhuyin": "ㄉㄢ",
+   "otherReadings": [
+    [
+     "ㄔㄢˊ",
+     []
+    ],
+    [
+     "ㄕㄢˋ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 12,
+   "textbookWords": [
+    "孤單"
+   ],
+   "sentences": [
+    "孤單時可以找朋友玩。"
+   ],
+   "dictation": [
+    {
+     "line": "他一個人很孤單。",
+     "zhuyin": "ㄉㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "掉",
+   "kind": "write",
+   "zhuyin": "ㄉㄧㄠˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "黃葉子慢慢掉到地上。"
+   ],
+   "dictation": [
+    {
+     "line": "黃樹葉掉在地上。",
+     "zhuyin": "ㄉㄧㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "淚",
+   "kind": "write",
+   "zhuyin": "ㄌㄟˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 11,
+   "textbookWords": [
+    "眼淚"
+   ],
+   "sentences": [
+    "她感動得流下眼淚。"
+   ],
+   "dictation": [
+    {
+     "line": "她感動得流下淚。",
+     "zhuyin": "ㄌㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "鵝",
+   "kind": "write",
+   "zhuyin": "ㄜˊ",
+   "otherReadings": [],
+   "radical": "鳥",
+   "strokeCount": 18,
+   "textbookWords": [
+    "天鵝"
+   ],
+   "sentences": [
+    "天鵝在湖上慢慢游。"
+   ],
+   "dictation": [
+    {
+     "line": "白鵝在湖裡游泳。",
+     "zhuyin": "ㄜˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "飛",
+   "kind": "write",
+   "zhuyin": "ㄈㄟ",
+   "otherReadings": [],
+   "radical": "飛",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "小鳥飛過高高的大樹。"
+   ],
+   "dictation": [
+    {
+     "line": "蝴蝶飛過美麗的花園。",
+     "zhuyin": "ㄈㄟ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "迎",
+   "kind": "write",
+   "zhuyin": "ㄧㄥˊ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 8,
+   "textbookWords": [
+    "迎接"
+   ],
+   "sentences": [
+    "我們到門口迎接新同學。"
+   ],
+   "dictation": [
+    {
+     "line": "我們迎接新同學。",
+     "zhuyin": "ㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蘆",
+   "kind": "recognize",
+   "zhuyin": "ㄌㄨˊ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 20,
+   "textbookWords": [
+    "蘆葦"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "葦",
+   "kind": "recognize",
+   "zhuyin": "ㄨㄟˇ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 13,
+   "textbookWords": [
+    "蘆葦"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "醜小鴨",
+   "sentence": "醜小鴨最後變成天鵝。",
+   "dictation": [
+    {
+     "line": "醜小鴨變成了天鵝。",
+     "zhuyin": "ㄔㄡˇㄒㄧㄠˇㄧㄚ"
+    }
+   ]
+  },
+  {
+   "w": "其中",
+   "sentence": "其中最甜的是芒果。",
+   "dictation": [
+    {
+     "line": "其中一個是我的。",
+     "zhuyin": "ㄑㄧˊㄓㄨㄥ"
+    }
+   ]
+  },
+  {
+   "w": "特別",
+   "sentence": "媽媽做了特別的蛋糕。",
+   "dictation": [
+    {
+     "line": "今天是特別的日子。",
+     "zhuyin": "ㄊㄜˋㄅㄧㄝˊ"
+    }
+   ]
+  },
+  {
+   "w": "打破",
+   "sentence": "小心不要打破玻璃杯。",
+   "dictation": [
+    {
+     "line": "他不小心打破了花瓶。",
+     "zhuyin": "ㄉㄚˇㄆㄛˋ"
+    }
+   ]
+  },
+  {
+   "w": "碗盤",
+   "sentence": "飯後我幫忙洗碗盤。",
+   "dictation": [
+    {
+     "line": "碗盤洗得很乾淨。",
+     "zhuyin": "ㄨㄢˇㄆㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "麻煩",
+   "sentence": "遇到麻煩就想辦法解決。",
+   "dictation": [
+    {
+     "line": "這件事有點麻煩。",
+     "zhuyin": "ㄇㄚˊㄈㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "雪花",
+   "sentence": "雪花一片片落在帽子上。",
+   "dictation": [
+    {
+     "line": "雪花一片片落下。",
+     "zhuyin": "ㄒㄩㄝˇㄏㄨㄚ"
+    }
+   ]
+  },
+  {
+   "w": "蘆葦",
+   "sentence": "湖邊長滿高高的蘆葦。",
+   "dictation": [
+    {
+     "line": "蘆葦長在安靜的河邊。",
+     "zhuyin": "ㄌㄨˊㄨㄟˇ"
+    }
+   ]
+  },
+  {
+   "w": "孤單",
+   "sentence": "有朋友陪伴就不孤單。",
+   "dictation": [
+    {
+     "line": "一個人在家很孤單。",
+     "zhuyin": "ㄍㄨㄉㄢ"
+    }
+   ]
+  },
+  {
+   "w": "眼淚",
+   "sentence": "沙子進眼睛，眼淚流出來。",
+   "dictation": [
+    {
+     "line": "她的眼淚流了下來。",
+     "zhuyin": "ㄧㄢˇㄌㄟˋ"
+    }
+   ]
+  },
+  {
+   "w": "天鵝",
+   "sentence": "天鵝伸長脖子看湖面。",
+   "dictation": [
+    {
+     "line": "天鵝在湖面滑行。",
+     "zhuyin": "ㄊㄧㄢㄜˊ"
+    }
+   ]
+  },
+  {
+   "w": "迎接",
+   "sentence": "大家到校門迎接客人。",
+   "dictation": [
+    {
+     "line": "大家迎接客人到來。",
+     "zhuyin": "ㄧㄥˊㄐㄧㄝ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D10C01",
+   "lesson": "下L10",
+   "type": "認字",
+   "target": "醜",
+   "stem": "選字：不要笑別人長得＿。（讀ㄔㄡˇ）",
+   "options": [
+    "抱",
+    "特",
+    "醜",
+    "其"
+   ],
+   "answer": "醜"
+  },
+  {
+   "id": "D10C02",
+   "lesson": "下L10",
+   "type": "注音",
+   "target": "鴨",
+   "stem": "「鴨」在「醜小鴨」裡怎麼念？",
+   "options": [
+    "ㄅㄠˋ",
+    "ㄊㄜˋ",
+    "ㄧㄚ",
+    "ㄑㄧˊ"
+   ],
+   "answer": "ㄧㄚ"
+  },
+  {
+   "id": "D10C03",
+   "lesson": "下L10",
+   "type": "聽寫",
+   "target": "其",
+   "stem": "聽寫：其，其中的其。",
+   "options": [],
+   "answer": "其"
+  },
+  {
+   "id": "D10C04",
+   "lesson": "下L10",
+   "type": "認字",
+   "target": "特",
+   "stem": "選字：今天有＿別的表演。（讀ㄊㄜˋ）",
+   "options": [
+    "碗",
+    "煩",
+    "特",
+    "破"
+   ],
+   "answer": "特"
+  },
+  {
+   "id": "D10C05",
+   "lesson": "下L10",
+   "type": "注音",
+   "target": "抱",
+   "stem": "「抱」在「妹妹抱著心愛的布偶。」裡怎麼念？",
+   "options": [
+    "ㄆㄛˋ",
+    "ㄈㄢˊ",
+    "ㄅㄠˋ",
+    "ㄨㄢˇ"
+   ],
+   "answer": "ㄅㄠˋ"
+  },
+  {
+   "id": "D10C06",
+   "lesson": "下L10",
+   "type": "聽寫",
+   "target": "破",
+   "stem": "聽寫：破，打破的破。",
+   "options": [],
+   "answer": "破"
+  },
+  {
+   "id": "D10C07",
+   "lesson": "下L10",
+   "type": "認字",
+   "target": "碗",
+   "stem": "選字：我用＿盛熱熱的湯。（讀ㄨㄢˇ）",
+   "options": [
+    "縮",
+    "雪",
+    "碗",
+    "餓"
+   ],
+   "answer": "碗"
+  },
+  {
+   "id": "D10C08",
+   "lesson": "下L10",
+   "type": "注音",
+   "target": "煩",
+   "stem": "「煩」在「麻煩」裡怎麼念？",
+   "options": [
+    "ㄜˋ",
+    "ㄙㄨㄛ",
+    "ㄈㄢˊ",
+    "ㄒㄩㄝˇ"
+   ],
+   "answer": "ㄈㄢˊ"
+  },
+  {
+   "id": "D10C09",
+   "lesson": "下L10",
+   "type": "聽寫",
+   "target": "雪",
+   "stem": "聽寫：雪，雪花的雪。",
+   "options": [],
+   "answer": "雪"
+  },
+  {
+   "id": "D10C10",
+   "lesson": "下L10",
+   "type": "認字",
+   "target": "餓",
+   "stem": "選字：肚子＿了就吃點心。（讀ㄜˋ）",
+   "options": [
+    "單",
+    "餓",
+    "孤",
+    "掉"
+   ],
+   "answer": "餓"
+  },
+  {
+   "id": "D10C11",
+   "lesson": "下L10",
+   "type": "注音",
+   "target": "縮",
+   "stem": "「縮」在「小貓縮在紙箱裡睡覺。」裡怎麼念？",
+   "options": [
+    "ㄙㄨㄛ",
+    "ㄉㄢ",
+    "ㄉㄧㄠˋ",
+    "ㄍㄨ"
+   ],
+   "answer": "ㄙㄨㄛ"
+  },
+  {
+   "id": "D10C12",
+   "lesson": "下L10",
+   "type": "聽寫",
+   "target": "孤",
+   "stem": "聽寫：孤，孤單的孤。",
+   "options": [],
+   "answer": "孤"
+  },
+  {
+   "id": "D10C13",
+   "lesson": "下L10",
+   "type": "認字",
+   "target": "單",
+   "stem": "選字：孤＿時可以找朋友玩。（讀ㄉㄢ）",
+   "options": [
+    "淚",
+    "鵝",
+    "飛",
+    "單"
+   ],
+   "answer": "單"
+  },
+  {
+   "id": "D10C14",
+   "lesson": "下L10",
+   "type": "注音",
+   "target": "掉",
+   "stem": "「掉」在「黃葉子慢慢掉到地上。」裡怎麼念？",
+   "options": [
+    "ㄈㄟ",
+    "ㄉㄧㄠˋ",
+    "ㄜˊ",
+    "ㄌㄟˋ"
+   ],
+   "answer": "ㄉㄧㄠˋ"
+  },
+  {
+   "id": "D10C15",
+   "lesson": "下L10",
+   "type": "聽寫",
+   "target": "淚",
+   "stem": "聽寫：淚，眼淚的淚。",
+   "options": [],
+   "answer": "淚"
+  },
+  {
+   "id": "D10C16",
+   "lesson": "下L10",
+   "type": "認字",
+   "target": "鵝",
+   "stem": "選字：天＿在湖上慢慢游。（讀ㄜˊ）",
+   "options": [
+    "葦",
+    "蘆",
+    "鵝",
+    "迎"
+   ],
+   "answer": "鵝"
+  },
+  {
+   "id": "D10C17",
+   "lesson": "下L10",
+   "type": "注音",
+   "target": "飛",
+   "stem": "「飛」在「小鳥飛過高高的大樹。」裡怎麼念？",
+   "options": [
+    "ㄧㄥˊ",
+    "ㄨㄟˇ",
+    "ㄌㄨˊ",
+    "ㄈㄟ"
+   ],
+   "answer": "ㄈㄟ"
+  },
+  {
+   "id": "D10C18",
+   "lesson": "下L10",
+   "type": "聽寫",
+   "target": "迎",
+   "stem": "聽寫：迎，迎接的迎。",
+   "options": [],
+   "answer": "迎"
+  },
+  {
+   "id": "D10W01",
+   "lesson": "下L10",
+   "type": "選詞",
+   "target": "醜小鴨",
+   "stem": "選詞：＿最後變成天鵝。",
+   "options": [
+    "其中",
+    "打破",
+    "醜小鴨",
+    "特別"
+   ],
+   "answer": "醜小鴨"
+  },
+  {
+   "id": "D10W02",
+   "lesson": "下L10",
+   "type": "拼詞",
+   "target": "其中",
+   "stem": "拼詞：中、其。＿最甜的是芒果。",
+   "options": [
+    "其中",
+    "麻煩",
+    "雪花",
+    "碗盤"
+   ],
+   "answer": "其中"
+  },
+  {
+   "id": "D10W03",
+   "lesson": "下L10",
+   "type": "選詞",
+   "target": "特別",
+   "stem": "選詞：媽媽做了＿的蛋糕。",
+   "options": [
+    "蘆葦",
+    "麻煩",
+    "特別",
+    "雪花"
+   ],
+   "answer": "特別"
+  },
+  {
+   "id": "D10W04",
+   "lesson": "下L10",
+   "type": "拼詞",
+   "target": "打破",
+   "stem": "拼詞：破、打。小心不要＿玻璃杯。",
+   "options": [
+    "蘆葦",
+    "孤單",
+    "雪花",
+    "打破"
+   ],
+   "answer": "打破"
+  },
+  {
+   "id": "D10W05",
+   "lesson": "下L10",
+   "type": "選詞",
+   "target": "碗盤",
+   "stem": "選詞：飯後我幫忙洗＿。",
+   "options": [
+    "孤單",
+    "碗盤",
+    "蘆葦",
+    "眼淚"
+   ],
+   "answer": "碗盤"
+  },
+  {
+   "id": "D10W06",
+   "lesson": "下L10",
+   "type": "拼詞",
+   "target": "麻煩",
+   "stem": "拼詞：煩、麻。遇到＿就想辦法解決。",
+   "options": [
+    "麻煩",
+    "眼淚",
+    "孤單",
+    "天鵝"
+   ],
+   "answer": "麻煩"
+  },
+  {
+   "id": "D10W07",
+   "lesson": "下L10",
+   "type": "選詞",
+   "target": "雪花",
+   "stem": "選詞：＿一片片落在帽子上。",
+   "options": [
+    "雪花",
+    "眼淚",
+    "迎接",
+    "天鵝"
+   ],
+   "answer": "雪花"
+  },
+  {
+   "id": "D10W08",
+   "lesson": "下L10",
+   "type": "拼詞",
+   "target": "蘆葦",
+   "stem": "拼詞：葦、蘆。湖邊長滿高高的＿。",
+   "options": [
+    "其中",
+    "天鵝",
+    "蘆葦",
+    "迎接"
+   ],
+   "answer": "蘆葦"
+  },
+  {
+   "id": "D10W09",
+   "lesson": "下L10",
+   "type": "選詞",
+   "target": "孤單",
+   "stem": "選詞：有朋友陪伴就不＿。",
+   "options": [
+    "孤單",
+    "迎接",
+    "其中",
+    "特別"
+   ],
+   "answer": "孤單"
+  },
+  {
+   "id": "D10W10",
+   "lesson": "下L10",
+   "type": "拼詞",
+   "target": "眼淚",
+   "stem": "拼詞：淚、眼。沙子進眼睛，＿流出來。",
+   "options": [
+    "特別",
+    "其中",
+    "打破",
+    "眼淚"
+   ],
+   "answer": "眼淚"
+  },
+  {
+   "id": "D10W11",
+   "lesson": "下L10",
+   "type": "選詞",
+   "target": "天鵝",
+   "stem": "選詞：＿伸長脖子看湖面。",
+   "options": [
+    "打破",
+    "特別",
+    "碗盤",
+    "天鵝"
+   ],
+   "answer": "天鵝"
+  },
+  {
+   "id": "D10W12",
+   "lesson": "下L10",
+   "type": "拼詞",
+   "target": "迎接",
+   "stem": "拼詞：接、迎。大家到校門＿客人。",
+   "options": [
+    "碗盤",
+    "麻煩",
+    "迎接",
+    "打破"
+   ],
+   "answer": "迎接"
+  },
+  {
+   "id": "D10S01",
+   "lesson": "下L10",
+   "type": "拼句",
+   "target": "其中",
+   "stem": "拼句：＿最甜的是芒果。選出正確的語詞。",
+   "options": [
+    "麻煩",
+    "碗盤",
+    "雪花",
+    "其中"
+   ],
+   "answer": "其中"
+  },
+  {
+   "id": "D10S02",
+   "lesson": "下L10",
+   "type": "拼句",
+   "target": "眼淚",
+   "stem": "拼句：把「眼睛，眼／淚流出來／沙子進」排成正確的句子。",
+   "options": [
+    "沙子進淚流出來眼睛，眼。",
+    "淚流出來沙子進眼睛，眼。",
+    "沙子進眼睛，眼淚流出來。",
+    "眼睛，眼淚流出來沙子進。"
+   ],
+   "answer": "沙子進眼睛，眼淚流出來。"
+  }
+ ],
+ "story": {
+  "title": "春天裡的天鵝",
+  "text": "一隻醜小鴨出生了，其中牠的羽毛特別灰。鴨媽媽抱著牠，牠卻打破碗盤，惹來麻煩。冬天雪花落下，牠又餓又冷，縮在蘆葦旁，孤單得掉下眼淚。春天來了，牠張開翅膀飛起來，迎接陽光，原來牠是美麗的天鵝！",
+  "usedChars": [
+   "醜",
+   "鴨",
+   "其",
+   "特",
+   "抱",
+   "破",
+   "碗",
+   "煩",
+   "雪",
+   "餓",
+   "縮",
+   "孤",
+   "單",
+   "掉",
+   "淚",
+   "鵝",
+   "飛",
+   "迎"
+  ],
+  "usedWords": [
+   "醜小鴨",
+   "其中",
+   "特別",
+   "打破",
+   "碗盤",
+   "麻煩",
+   "雪花",
+   "蘆葦",
+   "孤單",
+   "眼淚",
+   "天鵝",
+   "迎接"
+  ]
+ }
+}

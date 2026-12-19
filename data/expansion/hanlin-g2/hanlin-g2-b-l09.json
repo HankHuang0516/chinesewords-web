@@ -1,0 +1,977 @@
+{
+ "id": "hanlin-g2-b-l09",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 9,
+ "title": "點亮世界的人",
+ "theme": "點亮世界的人",
+ "groups": [
+  [
+   "歲",
+   "燈",
+   "賣",
+   "非",
+   "貴",
+   "買"
+  ],
+  [
+   "燒",
+   "壞",
+   "功",
+   "費",
+   "絲",
+   "敗"
+  ],
+  [
+   "實",
+   "驗",
+   "呼",
+   "良",
+   "持",
+   "宜"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "歲",
+   "kind": "write",
+   "zhuyin": "ㄙㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "止",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "我今年八歲，讀二年級。"
+   ],
+   "dictation": [
+    {
+     "line": "妹妹今年已經七歲了。",
+     "zhuyin": "ㄙㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "燈",
+   "kind": "write",
+   "zhuyin": "ㄉㄥ",
+   "otherReadings": [],
+   "radical": "火",
+   "strokeCount": 16,
+   "textbookWords": [
+    "油燈",
+    "燈絲"
+   ],
+   "sentences": [
+    "晚上開燈看書比較清楚。"
+   ],
+   "dictation": [
+    {
+     "line": "路燈照亮了街道。",
+     "zhuyin": "ㄉㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "賣",
+   "kind": "write",
+   "zhuyin": "ㄇㄞˋ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "市場裡有人賣新鮮水果。"
+   ],
+   "dictation": [
+    {
+     "line": "阿伯在賣新鮮水果。",
+     "zhuyin": "ㄇㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "非",
+   "kind": "write",
+   "zhuyin": "ㄈㄟ",
+   "otherReadings": [],
+   "radical": "非",
+   "strokeCount": 8,
+   "textbookWords": [
+    "非常"
+   ],
+   "sentences": [
+    "這件事非常有趣又好玩。"
+   ],
+   "dictation": [
+    {
+     "line": "這件事非常特別。",
+     "zhuyin": "ㄈㄟ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "貴",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "這枝筆不貴，只要十元。"
+   ],
+   "dictation": [
+    {
+     "line": "這支筆的價錢有點貴。",
+     "zhuyin": "ㄍㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "買",
+   "kind": "write",
+   "zhuyin": "ㄇㄞˇ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "媽媽買了牛奶和麵包。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽買了新鮮的魚。",
+     "zhuyin": "ㄇㄞˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "燒",
+   "kind": "write",
+   "zhuyin": "ㄕㄠ",
+   "otherReadings": [],
+   "radical": "火",
+   "strokeCount": 16,
+   "textbookWords": [],
+   "sentences": [
+    "奶奶燒了一鍋熱湯。"
+   ],
+   "dictation": [
+    {
+     "line": "火燒得越來越旺。",
+     "zhuyin": "ㄕㄠ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "壞",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄞˋ",
+   "otherReadings": [],
+   "radical": "土",
+   "strokeCount": 19,
+   "textbookWords": [],
+   "sentences": [
+    "我的玩具車壞掉了。"
+   ],
+   "dictation": [
+    {
+     "line": "我的鉛筆盒壞了。",
+     "zhuyin": "ㄏㄨㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "功",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄥ",
+   "otherReadings": [],
+   "radical": "力",
+   "strokeCount": 5,
+   "textbookWords": [
+    "成功"
+   ],
+   "sentences": [
+    "努力練習就會成功。"
+   ],
+   "dictation": [
+    {
+     "line": "用功讀書會有進步。",
+     "zhuyin": "ㄍㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "費",
+   "kind": "write",
+   "zhuyin": "ㄈㄟˋ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 12,
+   "textbookWords": [
+    "白費"
+   ],
+   "sentences": [
+    "不要浪費食物和水。"
+   ],
+   "dictation": [
+    {
+     "line": "吃飯不要浪費食物喔。",
+     "zhuyin": "ㄈㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "絲",
+   "kind": "write",
+   "zhuyin": "ㄙ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 12,
+   "textbookWords": [
+    "燈絲"
+   ],
+   "sentences": [
+    "蜘蛛吐絲結網抓蟲子。"
+   ],
+   "dictation": [
+    {
+     "line": "蜘蛛絲亮晶晶的。",
+     "zhuyin": "ㄙ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "敗",
+   "kind": "write",
+   "zhuyin": "ㄅㄞˋ",
+   "otherReadings": [],
+   "radical": "攴",
+   "strokeCount": 11,
+   "textbookWords": [
+    "失敗"
+   ],
+   "sentences": [
+    "失敗了也不要放棄。"
+   ],
+   "dictation": [
+    {
+     "line": "失敗了不要灰心。",
+     "zhuyin": "ㄅㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "實",
+   "kind": "write",
+   "zhuyin": "ㄕˊ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 14,
+   "textbookWords": [
+    "實驗"
+   ],
+   "sentences": [
+    "他說話很誠實，不騙人。"
+   ],
+   "dictation": [
+    {
+     "line": "他是個誠實的孩子。",
+     "zhuyin": "ㄕˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "驗",
+   "kind": "write",
+   "zhuyin": "ㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "馬",
+   "strokeCount": 23,
+   "textbookWords": [
+    "實驗"
+   ],
+   "sentences": [
+    "我們做實驗觀察種子。"
+   ],
+   "dictation": [
+    {
+     "line": "我們做了一個小實驗。",
+     "zhuyin": "ㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "呼",
+   "kind": "write",
+   "zhuyin": "ㄏㄨ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 8,
+   "textbookWords": [
+    "歡呼"
+   ],
+   "sentences": [
+    "大家歡呼著迎接冠軍。"
+   ],
+   "dictation": [
+    {
+     "line": "大家一起大聲歡呼。",
+     "zhuyin": "ㄏㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "良",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄤˊ",
+   "otherReadings": [],
+   "radical": "艮",
+   "strokeCount": 7,
+   "textbookWords": [
+    "改良"
+   ],
+   "sentences": [
+    "良好的習慣要從小養成。"
+   ],
+   "dictation": [
+    {
+     "line": "良好的習慣很重要。",
+     "zhuyin": "ㄌㄧㄤˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "持",
+   "kind": "write",
+   "zhuyin": "ㄔˊ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 9,
+   "textbookWords": [
+    "持久"
+   ],
+   "sentences": [
+    "堅持運動身體會更健康。"
+   ],
+   "dictation": [
+    {
+     "line": "堅持運動身體好。",
+     "zhuyin": "ㄔˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "宜",
+   "kind": "write",
+   "zhuyin": "ㄧˊ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 8,
+   "textbookWords": [
+    "便宜"
+   ],
+   "sentences": [
+    "便宜的文具也可以很好用。"
+   ],
+   "dictation": [
+    {
+     "line": "便宜的東西不一定好。",
+     "zhuyin": "ㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  }
+ ],
+ "words": [
+  {
+   "w": "油燈",
+   "sentence": "以前的人用油燈照明。",
+   "dictation": [
+    {
+     "line": "油燈的火光很溫暖。",
+     "zhuyin": "ㄧㄡˊㄉㄥ"
+    }
+   ]
+  },
+  {
+   "w": "非常",
+   "sentence": "今天的天氣非常晴朗。",
+   "dictation": [
+    {
+     "line": "今天的天氣非常好。",
+     "zhuyin": "ㄈㄟㄔㄤˊ"
+    }
+   ]
+  },
+  {
+   "w": "成功",
+   "sentence": "他成功爬上小山頂。",
+   "dictation": [
+    {
+     "line": "他成功爬上山頂。",
+     "zhuyin": "ㄔㄥˊㄍㄨㄥ"
+    }
+   ]
+  },
+  {
+   "w": "白費",
+   "sentence": "不專心練習容易白費力氣。",
+   "dictation": [
+    {
+     "line": "你的努力不會白費的。",
+     "zhuyin": "ㄅㄞˊㄈㄟˋ"
+    }
+   ]
+  },
+  {
+   "w": "燈絲",
+   "sentence": "燈絲亮起來，房間變明亮。",
+   "dictation": [
+    {
+     "line": "燈絲慢慢亮了起來。",
+     "zhuyin": "ㄉㄥㄙ"
+    }
+   ]
+  },
+  {
+   "w": "失敗",
+   "sentence": "失敗是學習的好機會。",
+   "dictation": [
+    {
+     "line": "失敗是成功的開始。",
+     "zhuyin": "ㄕㄅㄞˋ"
+    }
+   ]
+  },
+  {
+   "w": "實驗",
+   "sentence": "實驗前要先聽老師說明。",
+   "dictation": [
+    {
+     "line": "今天的實驗課真好玩。",
+     "zhuyin": "ㄕˊㄧㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "歡呼",
+   "sentence": "球進了，全班歡呼起來。",
+   "dictation": [
+    {
+     "line": "全班歡呼了起來。",
+     "zhuyin": "ㄏㄨㄢㄏㄨ"
+    }
+   ]
+  },
+  {
+   "w": "改良",
+   "sentence": "爺爺改良了澆水的方法。",
+   "dictation": [
+    {
+     "line": "他改良了紙飛機。",
+     "zhuyin": "ㄍㄞˇㄌㄧㄤˊ"
+    }
+   ]
+  },
+  {
+   "w": "持久",
+   "sentence": "他的耐力持久，跑完全程。",
+   "dictation": [
+    {
+     "line": "這支筆很持久耐用。",
+     "zhuyin": "ㄔˊㄐㄧㄡˇ"
+    }
+   ]
+  },
+  {
+   "w": "便宜",
+   "sentence": "這家店的蘋果很便宜。",
+   "dictation": [
+    {
+     "line": "這件衣服很便宜。",
+     "zhuyin": "ㄆㄧㄢˊㄧˊ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D09C01",
+   "lesson": "下L09",
+   "type": "認字",
+   "target": "歲",
+   "stem": "選字：我今年八＿，讀二年級。（讀ㄙㄨㄟˋ）",
+   "options": [
+    "非",
+    "賣",
+    "歲",
+    "貴"
+   ],
+   "answer": "歲"
+  },
+  {
+   "id": "D09C02",
+   "lesson": "下L09",
+   "type": "注音",
+   "target": "燈",
+   "stem": "「燈」在「油燈」裡怎麼念？",
+   "options": [
+    "ㄈㄟ",
+    "ㄇㄞˋ",
+    "ㄍㄨㄟˋ",
+    "ㄉㄥ"
+   ],
+   "answer": "ㄉㄥ"
+  },
+  {
+   "id": "D09C03",
+   "lesson": "下L09",
+   "type": "聽寫",
+   "target": "賣",
+   "stem": "聽寫：賣，市場裡有人賣新鮮水果。",
+   "options": [],
+   "answer": "賣"
+  },
+  {
+   "id": "D09C04",
+   "lesson": "下L09",
+   "type": "認字",
+   "target": "非",
+   "stem": "選字：這件事＿常有趣又好玩。（讀ㄈㄟ）",
+   "options": [
+    "非",
+    "買",
+    "壞",
+    "燒"
+   ],
+   "answer": "非"
+  },
+  {
+   "id": "D09C05",
+   "lesson": "下L09",
+   "type": "注音",
+   "target": "貴",
+   "stem": "「貴」在「這枝筆不貴，只要十元。」裡怎麼念？",
+   "options": [
+    "ㄍㄨㄟˋ",
+    "ㄕㄠ",
+    "ㄏㄨㄞˋ",
+    "ㄇㄞˇ"
+   ],
+   "answer": "ㄍㄨㄟˋ"
+  },
+  {
+   "id": "D09C06",
+   "lesson": "下L09",
+   "type": "聽寫",
+   "target": "買",
+   "stem": "聽寫：買，媽媽買了牛奶和麵包。",
+   "options": [],
+   "answer": "買"
+  },
+  {
+   "id": "D09C07",
+   "lesson": "下L09",
+   "type": "認字",
+   "target": "燒",
+   "stem": "選字：奶奶＿了一鍋熱湯。（讀ㄕㄠ）",
+   "options": [
+    "燒",
+    "費",
+    "絲",
+    "功"
+   ],
+   "answer": "燒"
+  },
+  {
+   "id": "D09C08",
+   "lesson": "下L09",
+   "type": "注音",
+   "target": "壞",
+   "stem": "「壞」在「我的玩具車壞掉了。」裡怎麼念？",
+   "options": [
+    "ㄏㄨㄞˋ",
+    "ㄈㄟˋ",
+    "ㄙ",
+    "ㄍㄨㄥ"
+   ],
+   "answer": "ㄏㄨㄞˋ"
+  },
+  {
+   "id": "D09C09",
+   "lesson": "下L09",
+   "type": "聽寫",
+   "target": "功",
+   "stem": "聽寫：功，成功的功。",
+   "options": [],
+   "answer": "功"
+  },
+  {
+   "id": "D09C10",
+   "lesson": "下L09",
+   "type": "認字",
+   "target": "費",
+   "stem": "選字：不要浪＿食物和水。（讀ㄈㄟˋ）",
+   "options": [
+    "敗",
+    "費",
+    "驗",
+    "實"
+   ],
+   "answer": "費"
+  },
+  {
+   "id": "D09C11",
+   "lesson": "下L09",
+   "type": "注音",
+   "target": "絲",
+   "stem": "「絲」在「燈絲」裡怎麼念？",
+   "options": [
+    "ㄅㄞˋ",
+    "ㄙ",
+    "ㄧㄢˋ",
+    "ㄕˊ"
+   ],
+   "answer": "ㄙ"
+  },
+  {
+   "id": "D09C12",
+   "lesson": "下L09",
+   "type": "聽寫",
+   "target": "敗",
+   "stem": "聽寫：敗，失敗的敗。",
+   "options": [],
+   "answer": "敗"
+  },
+  {
+   "id": "D09C13",
+   "lesson": "下L09",
+   "type": "認字",
+   "target": "實",
+   "stem": "選字：他說話很誠＿，不騙人。（讀ㄕˊ）",
+   "options": [
+    "呼",
+    "良",
+    "持",
+    "實"
+   ],
+   "answer": "實"
+  },
+  {
+   "id": "D09C14",
+   "lesson": "下L09",
+   "type": "注音",
+   "target": "驗",
+   "stem": "「驗」在「實驗」裡怎麼念？",
+   "options": [
+    "ㄧㄢˋ",
+    "ㄏㄨ",
+    "ㄔˊ",
+    "ㄌㄧㄤˊ"
+   ],
+   "answer": "ㄧㄢˋ"
+  },
+  {
+   "id": "D09C15",
+   "lesson": "下L09",
+   "type": "聽寫",
+   "target": "呼",
+   "stem": "聽寫：呼，歡呼的呼。",
+   "options": [],
+   "answer": "呼"
+  },
+  {
+   "id": "D09C16",
+   "lesson": "下L09",
+   "type": "認字",
+   "target": "良",
+   "stem": "選字：＿好的習慣要從小養成。（讀ㄌㄧㄤˊ）",
+   "options": [
+    "良",
+    "歲",
+    "宜",
+    "燈"
+   ],
+   "answer": "良"
+  },
+  {
+   "id": "D09C17",
+   "lesson": "下L09",
+   "type": "注音",
+   "target": "持",
+   "stem": "「持」在「持久」裡怎麼念？",
+   "options": [
+    "ㄧˊ",
+    "ㄉㄥ",
+    "ㄔˊ",
+    "ㄙㄨㄟˋ"
+   ],
+   "answer": "ㄔˊ"
+  },
+  {
+   "id": "D09C18",
+   "lesson": "下L09",
+   "type": "聽寫",
+   "target": "宜",
+   "stem": "聽寫：宜，便宜的宜。",
+   "options": [],
+   "answer": "宜"
+  },
+  {
+   "id": "D09W01",
+   "lesson": "下L09",
+   "type": "選詞",
+   "target": "油燈",
+   "stem": "選詞：以前的人用＿照明。",
+   "options": [
+    "白費",
+    "燈絲",
+    "油燈",
+    "成功"
+   ],
+   "answer": "油燈"
+  },
+  {
+   "id": "D09W02",
+   "lesson": "下L09",
+   "type": "拼詞",
+   "target": "非常",
+   "stem": "拼詞：常、非。今天的天氣＿晴朗。",
+   "options": [
+    "失敗",
+    "燈絲",
+    "非常",
+    "白費"
+   ],
+   "answer": "非常"
+  },
+  {
+   "id": "D09W03",
+   "lesson": "下L09",
+   "type": "選詞",
+   "target": "成功",
+   "stem": "選詞：他＿爬上小山頂。",
+   "options": [
+    "失敗",
+    "成功",
+    "燈絲",
+    "實驗"
+   ],
+   "answer": "成功"
+  },
+  {
+   "id": "D09W04",
+   "lesson": "下L09",
+   "type": "拼詞",
+   "target": "白費",
+   "stem": "拼詞：費、白。不專心練習容易＿力氣。",
+   "options": [
+    "失敗",
+    "白費",
+    "歡呼",
+    "實驗"
+   ],
+   "answer": "白費"
+  },
+  {
+   "id": "D09W05",
+   "lesson": "下L09",
+   "type": "選詞",
+   "target": "燈絲",
+   "stem": "選詞：＿亮起來，房間變明亮。",
+   "options": [
+    "燈絲",
+    "改良",
+    "實驗",
+    "歡呼"
+   ],
+   "answer": "燈絲"
+  },
+  {
+   "id": "D09W06",
+   "lesson": "下L09",
+   "type": "拼詞",
+   "target": "失敗",
+   "stem": "拼詞：敗、失。＿是學習的好機會。",
+   "options": [
+    "歡呼",
+    "失敗",
+    "持久",
+    "改良"
+   ],
+   "answer": "失敗"
+  },
+  {
+   "id": "D09W07",
+   "lesson": "下L09",
+   "type": "選詞",
+   "target": "實驗",
+   "stem": "選詞：＿前要先聽老師說明。",
+   "options": [
+    "改良",
+    "持久",
+    "實驗",
+    "便宜"
+   ],
+   "answer": "實驗"
+  },
+  {
+   "id": "D09W08",
+   "lesson": "下L09",
+   "type": "拼詞",
+   "target": "歡呼",
+   "stem": "拼詞：呼、歡。球進了，全班＿起來。",
+   "options": [
+    "歡呼",
+    "持久",
+    "油燈",
+    "便宜"
+   ],
+   "answer": "歡呼"
+  },
+  {
+   "id": "D09W09",
+   "lesson": "下L09",
+   "type": "選詞",
+   "target": "改良",
+   "stem": "選詞：爺爺＿了澆水的方法。",
+   "options": [
+    "便宜",
+    "改良",
+    "非常",
+    "油燈"
+   ],
+   "answer": "改良"
+  },
+  {
+   "id": "D09W10",
+   "lesson": "下L09",
+   "type": "拼詞",
+   "target": "持久",
+   "stem": "拼詞：久、持。他的耐力＿，跑完全程。",
+   "options": [
+    "油燈",
+    "持久",
+    "非常",
+    "成功"
+   ],
+   "answer": "持久"
+  },
+  {
+   "id": "D09W11",
+   "lesson": "下L09",
+   "type": "選詞",
+   "target": "便宜",
+   "stem": "選詞：這家店的蘋果很＿。",
+   "options": [
+    "便宜",
+    "成功",
+    "非常",
+    "白費"
+   ],
+   "answer": "便宜"
+  },
+  {
+   "id": "D09S01",
+   "lesson": "下L09",
+   "type": "拼句",
+   "target": "非常",
+   "stem": "拼句：今天的天氣＿晴朗。選出正確的語詞。",
+   "options": [
+    "燈絲",
+    "實驗",
+    "失敗",
+    "非常"
+   ],
+   "answer": "非常"
+  },
+  {
+   "id": "D09S02",
+   "lesson": "下L09",
+   "type": "拼句",
+   "target": "白費",
+   "stem": "拼句：把「練習容易／白費力氣／不專心」排成正確的句子。",
+   "options": [
+    "不專心練習容易白費力氣。",
+    "不專心白費力氣練習容易。",
+    "練習容易白費力氣不專心。",
+    "白費力氣不專心練習容易。"
+   ],
+   "answer": "不專心練習容易白費力氣。"
+  }
+ ],
+ "story": {
+  "title": "小芬的燈",
+  "text": "小芬十歲時，家裡的油燈常常燒壞。她非常想做一盞便宜又持久的燈，便買來燈絲做實驗。第一次失敗，她沒有歡呼；第二次又壞，她也不覺得白費。她改良方法，堅持再試，終於成功了！媽媽說：「這盞燈真實用，賣多少錢都貴不過你的用心。」",
+  "usedChars": [
+   "歲",
+   "燈",
+   "賣",
+   "非",
+   "貴",
+   "買",
+   "燒",
+   "壞",
+   "功",
+   "費",
+   "絲",
+   "敗",
+   "實",
+   "驗",
+   "呼",
+   "良",
+   "持",
+   "宜"
+  ],
+  "usedWords": [
+   "油燈",
+   "非常",
+   "成功",
+   "白費",
+   "燈絲",
+   "失敗",
+   "實驗",
+   "歡呼",
+   "改良",
+   "持久",
+   "便宜"
+  ]
+ }
+}

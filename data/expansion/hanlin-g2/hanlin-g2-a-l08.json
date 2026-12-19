@@ -1,0 +1,981 @@
+{
+ "id": "hanlin-g2-a-l08",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 8,
+ "title": "美食分享日",
+ "theme": "美食分享日",
+ "groups": [
+  [
+   "介",
+   "圓",
+   "形",
+   "白",
+   "紙",
+   "米"
+  ],
+  [
+   "變",
+   "軟",
+   "搶",
+   "材",
+   "蝦",
+   "線"
+  ],
+  [
+   "各",
+   "種",
+   "菜",
+   "接",
+   "聽",
+   "更"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "介",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄝˋ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 4,
+   "textbookWords": [
+    "介紹"
+   ],
+   "sentences": [
+    "老師請我介紹自己的畫。"
+   ],
+   "dictation": [
+    {
+     "line": "請你介紹你的朋友。",
+     "zhuyin": "ㄐㄧㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "圓",
+   "kind": "write",
+   "zhuyin": "ㄩㄢˊ",
+   "otherReadings": [],
+   "radical": "囗",
+   "strokeCount": 13,
+   "textbookWords": [
+    "圓形"
+   ],
+   "sentences": [
+    "月亮今晚看起來又圓又亮。"
+   ],
+   "dictation": [
+    {
+     "line": "月亮圓圓的真美。",
+     "zhuyin": "ㄩㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "形",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄥˊ",
+   "otherReadings": [],
+   "radical": "彡",
+   "strokeCount": 7,
+   "textbookWords": [
+    "圓形"
+   ],
+   "sentences": [
+    "這塊餅乾的形狀像星星。"
+   ],
+   "dictation": [
+    {
+     "line": "這張紙是圓形的圖卡。",
+     "zhuyin": "ㄒㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "白",
+   "kind": "write",
+   "zhuyin": "ㄅㄞˊ",
+   "otherReadings": [],
+   "radical": "白",
+   "strokeCount": 5,
+   "textbookWords": [
+    "白紙"
+   ],
+   "sentences": [
+    "小白兔在草地上跳來跳去。"
+   ],
+   "dictation": [
+    {
+     "line": "白雲在藍天上慢慢飄。",
+     "zhuyin": "ㄅㄞˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "紙",
+   "kind": "write",
+   "zhuyin": "ㄓˇ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 10,
+   "textbookWords": [
+    "白紙"
+   ],
+   "sentences": [
+    "我用彩色紙摺了一隻船。"
+   ],
+   "dictation": [
+    {
+     "line": "我用白紙畫一幅圖。",
+     "zhuyin": "ㄓˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "米",
+   "kind": "write",
+   "zhuyin": "ㄇㄧˇ",
+   "otherReadings": [],
+   "radical": "米",
+   "strokeCount": 6,
+   "textbookWords": [
+    "米線"
+   ],
+   "sentences": [
+    "媽媽買了一包米回家。"
+   ],
+   "dictation": [
+    {
+     "line": "米飯香香的真好吃。",
+     "zhuyin": "ㄇㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "變",
+   "kind": "write",
+   "zhuyin": "ㄅㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 23,
+   "textbookWords": [],
+   "sentences": [
+    "天氣變冷了，要穿外套。"
+   ],
+   "dictation": [
+    {
+     "line": "天氣慢慢變冷了。",
+     "zhuyin": "ㄅㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "軟",
+   "kind": "write",
+   "zhuyin": "ㄖㄨㄢˇ",
+   "otherReadings": [],
+   "radical": "車",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "這張沙發坐起來好軟。"
+   ],
+   "dictation": [
+    {
+     "line": "枕頭軟軟的很舒服。",
+     "zhuyin": "ㄖㄨㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "搶",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄤˇ",
+   "otherReadings": [
+    [
+     "ㄑㄧㄤ",
+     []
+    ]
+   ],
+   "radical": "手",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "大家搶著回答老師的問題。"
+   ],
+   "dictation": [
+    {
+     "line": "不要搶同學的玩具。",
+     "zhuyin": "ㄑㄧㄤˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "材",
+   "kind": "write",
+   "zhuyin": "ㄘㄞˊ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 7,
+   "textbookWords": [
+    "食材"
+   ],
+   "sentences": [
+    "這些食材可以煮一鍋湯。"
+   ],
+   "dictation": [
+    {
+     "line": "這些食材很新鮮。",
+     "zhuyin": "ㄘㄞˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蝦",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄚ",
+   "otherReadings": [
+    [
+     "ㄏㄚˊ",
+     []
+    ]
+   ],
+   "radical": "虫",
+   "strokeCount": 15,
+   "textbookWords": [
+    "蝦子"
+   ],
+   "sentences": [
+    "盤子裡的蝦子紅通通的。"
+   ],
+   "dictation": [
+    {
+     "line": "小蝦子在水裡跳來跳去。",
+     "zhuyin": "ㄒㄧㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "線",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 15,
+   "textbookWords": [
+    "米線"
+   ],
+   "sentences": [
+    "奶奶用紅線縫好我的鈕扣。"
+   ],
+   "dictation": [
+    {
+     "line": "風箏的線又細又長。",
+     "zhuyin": "ㄒㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "各",
+   "kind": "write",
+   "zhuyin": "ㄍㄜˋ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 6,
+   "textbookWords": [
+    "各種"
+   ],
+   "sentences": [
+    "各位同學請排好隊。"
+   ],
+   "dictation": [
+    {
+     "line": "各人有各人的想法。",
+     "zhuyin": "ㄍㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "種",
+   "kind": "write",
+   "zhuyin": "ㄓㄨㄥˇ",
+   "otherReadings": [
+    [
+     "ㄓㄨㄥˋ",
+     []
+    ]
+   ],
+   "radical": "禾",
+   "strokeCount": 14,
+   "textbookWords": [
+    "各種"
+   ],
+   "sentences": [
+    "花盆裡有一顆小種子。"
+   ],
+   "dictation": [
+    {
+     "line": "種子慢慢發芽了。",
+     "zhuyin": "ㄓㄨㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "菜",
+   "kind": "write",
+   "zhuyin": "ㄘㄞˋ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 12,
+   "textbookWords": [
+    "青菜"
+   ],
+   "sentences": [
+    "菜園裡的菜長得很高。"
+   ],
+   "dictation": [
+    {
+     "line": "青菜綠綠的真好看。",
+     "zhuyin": "ㄘㄞˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "接",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄝ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "我接到同學傳來的球。"
+   ],
+   "dictation": [
+    {
+     "line": "我接住飛來的球。",
+     "zhuyin": "ㄐㄧㄝ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "聽",
+   "kind": "write",
+   "zhuyin": "ㄊㄧㄥ",
+   "otherReadings": [
+    [
+     "ㄊㄧㄥˋ",
+     []
+    ]
+   ],
+   "radical": "耳",
+   "strokeCount": 22,
+   "textbookWords": [],
+   "sentences": [
+    "我聽見窗外有鳥叫聲。"
+   ],
+   "dictation": [
+    {
+     "line": "上課時要仔細聽講。",
+     "zhuyin": "ㄊㄧㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "更",
+   "kind": "write",
+   "zhuyin": "ㄍㄥˋ",
+   "otherReadings": [
+    [
+     "ㄍㄥ",
+     []
+    ]
+   ],
+   "radical": "曰",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "今天的風比昨天更涼。"
+   ],
+   "dictation": [
+    {
+     "line": "今天比昨天更熱。",
+     "zhuyin": "ㄍㄥˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "紹",
+   "kind": "recognize",
+   "zhuyin": "ㄕㄠˋ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 11,
+   "textbookWords": [
+    "介紹"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "舉",
+   "kind": "recognize",
+   "zhuyin": "ㄐㄩˇ",
+   "otherReadings": [],
+   "radical": "臼",
+   "strokeCount": 17,
+   "textbookWords": [
+    "舉手"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "介紹",
+   "sentence": "姐姐介紹她的新朋友給我認識。",
+   "dictation": [
+    {
+     "line": "我介紹我的家人。",
+     "zhuyin": "ㄐㄧㄝˋㄕㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "圓形",
+   "sentence": "圓形的盤子放在桌上。",
+   "dictation": [
+    {
+     "line": "這個盤子是圓形的。",
+     "zhuyin": "ㄩㄢˊㄒㄧㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "白紙",
+   "sentence": "我在白紙上畫了一朵花。",
+   "dictation": [
+    {
+     "line": "白紙上畫了一朵花。",
+     "zhuyin": "ㄅㄞˊㄓˇ"
+    }
+   ]
+  },
+  {
+   "w": "舉手",
+   "sentence": "想說話時要先舉手。",
+   "dictation": [
+    {
+     "line": "回答問題先舉手。",
+     "zhuyin": "ㄐㄩˇㄕㄡˇ"
+    }
+   ]
+  },
+  {
+   "w": "食材",
+   "sentence": "媽媽把食材洗得很乾淨。",
+   "dictation": [
+    {
+     "line": "媽媽買了新食材。",
+     "zhuyin": "ㄕˊㄘㄞˊ"
+    }
+   ]
+  },
+  {
+   "w": "蝦子",
+   "sentence": "蝦子在水裡游來游去。",
+   "dictation": [
+    {
+     "line": "蝦子煮熟變紅了。",
+     "zhuyin": "ㄒㄧㄚ˙ㄗ"
+    }
+   ]
+  },
+  {
+   "w": "米線",
+   "sentence": "這碗米線加了青菜很好吃。",
+   "dictation": [
+    {
+     "line": "米線滑滑的很好吃。",
+     "zhuyin": "ㄇㄧˇㄒㄧㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "各種",
+   "sentence": "市場裡有各種水果。",
+   "dictation": [
+    {
+     "line": "花園裡有各種花兒。",
+     "zhuyin": "ㄍㄜˋㄓㄨㄥˇ"
+    }
+   ]
+  },
+  {
+   "w": "青菜",
+   "sentence": "多吃青菜身體會更健康。",
+   "dictation": [
+    {
+     "line": "多吃青菜身體好。",
+     "zhuyin": "ㄑㄧㄥㄘㄞˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U08C01",
+   "lesson": "上L08",
+   "type": "認字",
+   "target": "介",
+   "stem": "選字：老師請我＿紹自己的畫。（讀ㄐㄧㄝˋ）",
+   "options": [
+    "形",
+    "介",
+    "紙",
+    "白"
+   ],
+   "answer": "介"
+  },
+  {
+   "id": "U08C02",
+   "lesson": "上L08",
+   "type": "注音",
+   "target": "圓",
+   "stem": "「圓」在「圓形」裡怎麼念？",
+   "options": [
+    "ㄓˇ",
+    "ㄒㄧㄥˊ",
+    "ㄅㄞˊ",
+    "ㄩㄢˊ"
+   ],
+   "answer": "ㄩㄢˊ"
+  },
+  {
+   "id": "U08C03",
+   "lesson": "上L08",
+   "type": "聽寫",
+   "target": "形",
+   "stem": "聽寫：形，圓形的形。",
+   "options": [],
+   "answer": "形"
+  },
+  {
+   "id": "U08C04",
+   "lesson": "上L08",
+   "type": "認字",
+   "target": "白",
+   "stem": "選字：小＿兔在草地上跳來跳去。（讀ㄅㄞˊ）",
+   "options": [
+    "米",
+    "白",
+    "軟",
+    "變"
+   ],
+   "answer": "白"
+  },
+  {
+   "id": "U08C05",
+   "lesson": "上L08",
+   "type": "注音",
+   "target": "紙",
+   "stem": "「紙」在「白紙」裡怎麼念？",
+   "options": [
+    "ㄓˇ",
+    "ㄇㄧˇ",
+    "ㄖㄨㄢˇ",
+    "ㄅㄧㄢˋ"
+   ],
+   "answer": "ㄓˇ"
+  },
+  {
+   "id": "U08C06",
+   "lesson": "上L08",
+   "type": "聽寫",
+   "target": "米",
+   "stem": "聽寫：米，米線的米。",
+   "options": [],
+   "answer": "米"
+  },
+  {
+   "id": "U08C07",
+   "lesson": "上L08",
+   "type": "認字",
+   "target": "變",
+   "stem": "選字：天氣＿冷了，要穿外套。（讀ㄅㄧㄢˋ）",
+   "options": [
+    "蝦",
+    "變",
+    "材",
+    "搶"
+   ],
+   "answer": "變"
+  },
+  {
+   "id": "U08C08",
+   "lesson": "上L08",
+   "type": "注音",
+   "target": "軟",
+   "stem": "「軟」在「這張沙發坐起來好軟。」裡怎麼念？",
+   "options": [
+    "ㄑㄧㄤˇ",
+    "ㄖㄨㄢˇ",
+    "ㄒㄧㄚ",
+    "ㄘㄞˊ"
+   ],
+   "answer": "ㄖㄨㄢˇ"
+  },
+  {
+   "id": "U08C09",
+   "lesson": "上L08",
+   "type": "聽寫",
+   "target": "搶",
+   "stem": "聽寫：搶，大家搶著回答老師的問題。",
+   "options": [],
+   "answer": "搶"
+  },
+  {
+   "id": "U08C10",
+   "lesson": "上L08",
+   "type": "認字",
+   "target": "材",
+   "stem": "選字：這些食＿可以煮一鍋湯。（讀ㄘㄞˊ）",
+   "options": [
+    "線",
+    "種",
+    "各",
+    "材"
+   ],
+   "answer": "材"
+  },
+  {
+   "id": "U08C11",
+   "lesson": "上L08",
+   "type": "注音",
+   "target": "蝦",
+   "stem": "「蝦」在「蝦子」裡怎麼念？",
+   "options": [
+    "ㄍㄜˋ",
+    "ㄒㄧㄚ",
+    "ㄒㄧㄢˋ",
+    "ㄏㄚˊ"
+   ],
+   "answer": "ㄒㄧㄚ"
+  },
+  {
+   "id": "U08C12",
+   "lesson": "上L08",
+   "type": "聽寫",
+   "target": "線",
+   "stem": "聽寫：線，米線的線。",
+   "options": [],
+   "answer": "線"
+  },
+  {
+   "id": "U08C13",
+   "lesson": "上L08",
+   "type": "認字",
+   "target": "各",
+   "stem": "選字：＿位同學請排好隊。（讀ㄍㄜˋ）",
+   "options": [
+    "菜",
+    "接",
+    "聽",
+    "各"
+   ],
+   "answer": "各"
+  },
+  {
+   "id": "U08C14",
+   "lesson": "上L08",
+   "type": "注音",
+   "target": "種",
+   "stem": "「種」在「各種」裡怎麼念？",
+   "options": [
+    "ㄓㄨㄥˇ",
+    "ㄓㄨㄥˋ",
+    "ㄘㄞˋ",
+    "ㄐㄧㄝ"
+   ],
+   "answer": "ㄓㄨㄥˇ"
+  },
+  {
+   "id": "U08C15",
+   "lesson": "上L08",
+   "type": "聽寫",
+   "target": "菜",
+   "stem": "聽寫：菜，青菜的菜。",
+   "options": [],
+   "answer": "菜"
+  },
+  {
+   "id": "U08C16",
+   "lesson": "上L08",
+   "type": "認字",
+   "target": "接",
+   "stem": "選字：我＿到同學傳來的球。（讀ㄐㄧㄝ）",
+   "options": [
+    "更",
+    "舉",
+    "紹",
+    "接"
+   ],
+   "answer": "接"
+  },
+  {
+   "id": "U08C17",
+   "lesson": "上L08",
+   "type": "注音",
+   "target": "聽",
+   "stem": "「聽」在「我聽見窗外有鳥叫聲。」裡怎麼念？",
+   "options": [
+    "ㄕㄠˋ",
+    "ㄍㄥˋ",
+    "ㄊㄧㄥ",
+    "ㄊㄧㄥˋ"
+   ],
+   "answer": "ㄊㄧㄥ"
+  },
+  {
+   "id": "U08C18",
+   "lesson": "上L08",
+   "type": "聽寫",
+   "target": "更",
+   "stem": "聽寫：更，今天的風比昨天更涼。",
+   "options": [],
+   "answer": "更"
+  },
+  {
+   "id": "U08W01",
+   "lesson": "上L08",
+   "type": "選詞",
+   "target": "介紹",
+   "stem": "選詞：姐姐＿她的新朋友給我認識。",
+   "options": [
+    "食材",
+    "白紙",
+    "舉手",
+    "介紹"
+   ],
+   "answer": "介紹"
+  },
+  {
+   "id": "U08W02",
+   "lesson": "上L08",
+   "type": "拼詞",
+   "target": "圓形",
+   "stem": "拼詞：形、圓。＿的盤子放在桌上。",
+   "options": [
+    "蝦子",
+    "舉手",
+    "圓形",
+    "食材"
+   ],
+   "answer": "圓形"
+  },
+  {
+   "id": "U08W03",
+   "lesson": "上L08",
+   "type": "選詞",
+   "target": "白紙",
+   "stem": "選詞：我在＿上畫了一朵花。",
+   "options": [
+    "蝦子",
+    "白紙",
+    "食材",
+    "米線"
+   ],
+   "answer": "白紙"
+  },
+  {
+   "id": "U08W04",
+   "lesson": "上L08",
+   "type": "拼詞",
+   "target": "舉手",
+   "stem": "拼詞：手、舉。想說話時要先＿。",
+   "options": [
+    "各種",
+    "舉手",
+    "蝦子",
+    "米線"
+   ],
+   "answer": "舉手"
+  },
+  {
+   "id": "U08W05",
+   "lesson": "上L08",
+   "type": "選詞",
+   "target": "食材",
+   "stem": "選詞：媽媽把＿洗得很乾淨。",
+   "options": [
+    "青菜",
+    "各種",
+    "米線",
+    "食材"
+   ],
+   "answer": "食材"
+  },
+  {
+   "id": "U08W06",
+   "lesson": "上L08",
+   "type": "拼詞",
+   "target": "蝦子",
+   "stem": "拼詞：子、蝦。＿在水裡游來游去。",
+   "options": [
+    "介紹",
+    "各種",
+    "蝦子",
+    "青菜"
+   ],
+   "answer": "蝦子"
+  },
+  {
+   "id": "U08W07",
+   "lesson": "上L08",
+   "type": "選詞",
+   "target": "米線",
+   "stem": "選詞：這碗＿加了青菜很好吃。",
+   "options": [
+    "米線",
+    "介紹",
+    "圓形",
+    "青菜"
+   ],
+   "answer": "米線"
+  },
+  {
+   "id": "U08W08",
+   "lesson": "上L08",
+   "type": "拼詞",
+   "target": "各種",
+   "stem": "拼詞：種、各。市場裡有＿水果。",
+   "options": [
+    "各種",
+    "圓形",
+    "白紙",
+    "介紹"
+   ],
+   "answer": "各種"
+  },
+  {
+   "id": "U08W09",
+   "lesson": "上L08",
+   "type": "選詞",
+   "target": "青菜",
+   "stem": "選詞：多吃＿身體會更健康。",
+   "options": [
+    "圓形",
+    "白紙",
+    "青菜",
+    "舉手"
+   ],
+   "answer": "青菜"
+  },
+  {
+   "id": "U08S01",
+   "lesson": "上L08",
+   "type": "拼句",
+   "target": "圓形",
+   "stem": "拼句：＿的盤子放在桌上。選出正確的語詞。",
+   "options": [
+    "米線",
+    "蝦子",
+    "圓形",
+    "食材"
+   ],
+   "answer": "圓形"
+  },
+  {
+   "id": "U08S02",
+   "lesson": "上L08",
+   "type": "拼句",
+   "target": "介紹",
+   "stem": "拼句：把「她的新朋／友給我認識／姐姐介紹」排成正確的句子。",
+   "options": [
+    "她的新朋友給我認識姐姐介紹。",
+    "姐姐介紹她的新朋友給我認識。",
+    "姐姐介紹友給我認識她的新朋。",
+    "友給我認識姐姐介紹她的新朋。"
+   ],
+   "answer": "姐姐介紹她的新朋友給我認識。"
+  }
+ ],
+ "story": {
+  "title": "圓圓的米線湯",
+  "text": "今天是美食分享日，老師請大家介紹帶來的食材。小美舉手說，她帶來蝦子和青菜；阿哲帶來米線和白紙。我把米線放進鍋裡，圓形的麵條慢慢變軟。各種青菜下鍋後，湯變得更香了。大家聽老師說要小心熱湯，排隊接過小碗。有人搶著說：「我還要一碗！」老師提醒先分享給同學。我們吃著米線，心裡暖暖的。",
+  "usedChars": [
+   "介",
+   "圓",
+   "形",
+   "白",
+   "紙",
+   "米",
+   "變",
+   "軟",
+   "搶",
+   "材",
+   "蝦",
+   "線",
+   "各",
+   "種",
+   "菜",
+   "接",
+   "聽",
+   "更"
+  ],
+  "usedWords": [
+   "介紹",
+   "圓形",
+   "白紙",
+   "舉手",
+   "食材",
+   "蝦子",
+   "米線",
+   "各種",
+   "青菜"
+  ]
+ }
+}
