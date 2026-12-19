@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 4395,
+ "total": 4467,
  "counts": {
   "介面圖示": 91,
-  "課卡圖示": 106,
+  "課卡圖示": 130,
   "生字句子圖": 2148,
   "測驗圖": 1204,
   "故事圖": 650,
-  "背景圖": 196
+  "背景圖": 244
  },
  "entries": [
   {
@@ -49433,6 +49433,798 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l01/cover",
+   "path": "public/art/hanlin-g4-a-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l01",
+   "art": "《美麗島》課卡圖：美麗島：椰子樹與海灣環抱的小島",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l01-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l01",
+   "art": "《美麗島》課程地圖全螢幕背景（iPad 橫向 4:3）：美麗島：椰子樹與海灣環抱的小島主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l01-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l01",
+   "art": "《美麗島》課程地圖全螢幕背景（手機直向 9:19.5）：美麗島：椰子樹與海灣環抱的小島主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l02/cover",
+   "path": "public/art/hanlin-g4-a-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l02",
+   "art": "《請到我的家鄉來》課卡圖：請到我的家鄉來：山間溫泉與家鄉風景",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l02-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l02",
+   "art": "《請到我的家鄉來》課程地圖全螢幕背景（iPad 橫向 4:3）：請到我的家鄉來：山間溫泉與家鄉風景主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l02-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l02",
+   "art": "《請到我的家鄉來》課程地圖全螢幕背景（手機直向 9:19.5）：請到我的家鄉來：山間溫泉與家鄉風景主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l03/cover",
+   "path": "public/art/hanlin-g4-a-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l03",
+   "art": "《鏡頭下的家鄉》課卡圖：鏡頭下的家鄉：相機記錄田野與老街",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l03-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l03",
+   "art": "《鏡頭下的家鄉》課程地圖全螢幕背景（iPad 橫向 4:3）：鏡頭下的家鄉：相機記錄田野與老街主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l03-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l03",
+   "art": "《鏡頭下的家鄉》課程地圖全螢幕背景（手機直向 9:19.5）：鏡頭下的家鄉：相機記錄田野與老街主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l04/cover",
+   "path": "public/art/hanlin-g4-a-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l04",
+   "art": "《飛行夢》課卡圖：飛行夢：小鳥展翅飛向藍天",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l04-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l04",
+   "art": "《飛行夢》課程地圖全螢幕背景（iPad 橫向 4:3）：飛行夢：小鳥展翅飛向藍天主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l04-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l04",
+   "art": "《飛行夢》課程地圖全螢幕背景（手機直向 9:19.5）：飛行夢：小鳥展翅飛向藍天主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l05/cover",
+   "path": "public/art/hanlin-g4-a-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l05",
+   "art": "《月光下》課卡圖：月光下：月亮照著安靜的夜晚",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l05-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l05",
+   "art": "《月光下》課程地圖全螢幕背景（iPad 橫向 4:3）：月光下：月亮照著安靜的夜晚主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l05-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l05",
+   "art": "《月光下》課程地圖全螢幕背景（手機直向 9:19.5）：月光下：月亮照著安靜的夜晚主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l06/cover",
+   "path": "public/art/hanlin-g4-a-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l06",
+   "art": "《又遠又近的月亮》課卡圖：又遠又近的月亮：望遠鏡看月亮",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l06-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l06",
+   "art": "《又遠又近的月亮》課程地圖全螢幕背景（iPad 橫向 4:3）：又遠又近的月亮：望遠鏡看月亮主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l06-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l06",
+   "art": "《又遠又近的月亮》課程地圖全螢幕背景（手機直向 9:19.5）：又遠又近的月亮：望遠鏡看月亮主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l07/cover",
+   "path": "public/art/hanlin-g4-a-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l07",
+   "art": "《松鼠先生的麵包》課卡圖：松鼠先生的麵包：松鼠的麵包店",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l07-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l07",
+   "art": "《松鼠先生的麵包》課程地圖全螢幕背景（iPad 橫向 4:3）：松鼠先生的麵包：松鼠的麵包店主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l07-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l07",
+   "art": "《松鼠先生的麵包》課程地圖全螢幕背景（手機直向 9:19.5）：松鼠先生的麵包：松鼠的麵包店主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l08/cover",
+   "path": "public/art/hanlin-g4-a-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l08",
+   "art": "《平凡的大俠》課卡圖：平凡的大俠：幫助別人的日常英雄",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l08-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l08",
+   "art": "《平凡的大俠》課程地圖全螢幕背景（iPad 橫向 4:3）：平凡的大俠：幫助別人的日常英雄主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l08-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l08",
+   "art": "《平凡的大俠》課程地圖全螢幕背景（手機直向 9:19.5）：平凡的大俠：幫助別人的日常英雄主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l09/cover",
+   "path": "public/art/hanlin-g4-a-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l09",
+   "art": "《王子折箭》課卡圖：王子折箭：王子與一束箭",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l09-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l09",
+   "art": "《王子折箭》課程地圖全螢幕背景（iPad 橫向 4:3）：王子折箭：王子與一束箭主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l09-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l09",
+   "art": "《王子折箭》課程地圖全螢幕背景（手機直向 9:19.5）：王子折箭：王子與一束箭主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l10/cover",
+   "path": "public/art/hanlin-g4-a-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l10",
+   "art": "《海中的熱帶雨林》課卡圖：海中的熱帶雨林：珊瑚與熱帶魚",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l10-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l10",
+   "art": "《海中的熱帶雨林》課程地圖全螢幕背景（iPad 橫向 4:3）：海中的熱帶雨林：珊瑚與熱帶魚主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l10-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l10",
+   "art": "《海中的熱帶雨林》課程地圖全螢幕背景（手機直向 9:19.5）：海中的熱帶雨林：珊瑚與熱帶魚主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l11/cover",
+   "path": "public/art/hanlin-g4-a-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l11",
+   "art": "《美食島》課卡圖：美食島：臺灣小吃滿桌",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l11-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l11",
+   "art": "《美食島》課程地圖全螢幕背景（iPad 橫向 4:3）：美食島：臺灣小吃滿桌主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l11-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l11",
+   "art": "《美食島》課程地圖全螢幕背景（手機直向 9:19.5）：美食島：臺灣小吃滿桌主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-a-l12/cover",
+   "path": "public/art/hanlin-g4-a-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-a-l12",
+   "art": "《寧靜的意樂會》課卡圖：寧靜的音樂會：小提琴與夜晚音樂會",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l12-tablet",
+   "path": "public/art/bg/map-hanlin-g4-a-l12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l12",
+   "art": "《寧靜的意樂會》課程地圖全螢幕背景（iPad 橫向 4:3）：寧靜的音樂會：小提琴與夜晚音樂會主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-a-l12-phone",
+   "path": "public/art/bg/map-hanlin-g4-a-l12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-a-l12",
+   "art": "《寧靜的意樂會》課程地圖全螢幕背景（手機直向 9:19.5）：寧靜的音樂會：小提琴與夜晚音樂會主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l01/cover",
+   "path": "public/art/hanlin-g4-b-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l01",
+   "art": "《稻間鴨》課卡圖：稻間鴨：稻田裡的小鴨子",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l01-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l01",
+   "art": "《稻間鴨》課程地圖全螢幕背景（iPad 橫向 4:3）：稻間鴨：稻田裡的小鴨子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l01-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l01",
+   "art": "《稻間鴨》課程地圖全螢幕背景（手機直向 9:19.5）：稻間鴨：稻田裡的小鴨子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l02/cover",
+   "path": "public/art/hanlin-g4-b-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l02",
+   "art": "《綠色魔法學校》課卡圖：綠色魔法學校：綠意盎然的校園",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l02-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l02",
+   "art": "《綠色魔法學校》課程地圖全螢幕背景（iPad 橫向 4:3）：綠色魔法學校：綠意盎然的校園主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l02-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l02",
+   "art": "《綠色魔法學校》課程地圖全螢幕背景（手機直向 9:19.5）：綠色魔法學校：綠意盎然的校園主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l03/cover",
+   "path": "public/art/hanlin-g4-b-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l03",
+   "art": "《石虎兄妹》課卡圖：石虎兄妹：山林裡的石虎兄妹",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l03-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l03",
+   "art": "《石虎兄妹》課程地圖全螢幕背景（iPad 橫向 4:3）：石虎兄妹：山林裡的石虎兄妹主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l03-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l03",
+   "art": "《石虎兄妹》課程地圖全螢幕背景（手機直向 9:19.5）：石虎兄妹：山林裡的石虎兄妹主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l04/cover",
+   "path": "public/art/hanlin-g4-b-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l04",
+   "art": "《阿里棒棒》課卡圖：阿里棒棒：山林裡的傳說",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l04-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l04",
+   "art": "《阿里棒棒》課程地圖全螢幕背景（iPad 橫向 4:3）：阿里棒棒：山林裡的傳說主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l04-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l04",
+   "art": "《阿里棒棒》課程地圖全螢幕背景（手機直向 9:19.5）：阿里棒棒：山林裡的傳說主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l05/cover",
+   "path": "public/art/hanlin-g4-b-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l05",
+   "art": "《快樂兒童日》課卡圖：快樂兒童日：小朋友歡樂慶祝",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l05-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l05",
+   "art": "《快樂兒童日》課程地圖全螢幕背景（iPad 橫向 4:3）：快樂兒童日：小朋友歡樂慶祝主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l05-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l05",
+   "art": "《快樂兒童日》課程地圖全螢幕背景（手機直向 9:19.5）：快樂兒童日：小朋友歡樂慶祝主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l06/cover",
+   "path": "public/art/hanlin-g4-b-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l06",
+   "art": "《阿公的秘密》課卡圖：阿公的秘密：阿公的花園",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l06-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l06",
+   "art": "《阿公的秘密》課程地圖全螢幕背景（iPad 橫向 4:3）：阿公的秘密：阿公的花園主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l06-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l06",
+   "art": "《阿公的秘密》課程地圖全螢幕背景（手機直向 9:19.5）：阿公的秘密：阿公的花園主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l07/cover",
+   "path": "public/art/hanlin-g4-b-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l07",
+   "art": "《棒球英雄夢》課卡圖：棒球英雄夢：小球員的棒球夢",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l07-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l07",
+   "art": "《棒球英雄夢》課程地圖全螢幕背景（iPad 橫向 4:3）：棒球英雄夢：小球員的棒球夢主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l07-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l07",
+   "art": "《棒球英雄夢》課程地圖全螢幕背景（手機直向 9:19.5）：棒球英雄夢：小球員的棒球夢主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l08/cover",
+   "path": "public/art/hanlin-g4-b-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l08",
+   "art": "《夢幻全壘打》課卡圖：夢幻全壘打：球場上的全壘打",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l08-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l08",
+   "art": "《夢幻全壘打》課程地圖全螢幕背景（iPad 橫向 4:3）：夢幻全壘打：球場上的全壘打主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l08-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l08",
+   "art": "《夢幻全壘打》課程地圖全螢幕背景（手機直向 9:19.5）：夢幻全壘打：球場上的全壘打主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l09/cover",
+   "path": "public/art/hanlin-g4-b-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l09",
+   "art": "《單車遊日月潭》課卡圖：單車遊日月潭：騎單車環湖",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l09-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l09-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l09",
+   "art": "《單車遊日月潭》課程地圖全螢幕背景（iPad 橫向 4:3）：單車遊日月潭：騎單車環湖主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l09-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l09-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l09",
+   "art": "《單車遊日月潭》課程地圖全螢幕背景（手機直向 9:19.5）：單車遊日月潭：騎單車環湖主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l10/cover",
+   "path": "public/art/hanlin-g4-b-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l10",
+   "art": "《孫悟空三借芭蕉扇》課卡圖：孫悟空三借芭蕉扇：猴王與芭蕉扇",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l10-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l10-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l10",
+   "art": "《孫悟空三借芭蕉扇》課程地圖全螢幕背景（iPad 橫向 4:3）：孫悟空三借芭蕉扇：猴王與芭蕉扇主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l10-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l10-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l10",
+   "art": "《孫悟空三借芭蕉扇》課程地圖全螢幕背景（手機直向 9:19.5）：孫悟空三借芭蕉扇：猴王與芭蕉扇主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l11/cover",
+   "path": "public/art/hanlin-g4-b-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l11",
+   "art": "《最後一片葉子》課卡圖：最後一片葉子：牆上最後一片葉子",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l11-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l11-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l11",
+   "art": "《最後一片葉子》課程地圖全螢幕背景（iPad 橫向 4:3）：最後一片葉子：牆上最後一片葉子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l11-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l11-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l11",
+   "art": "《最後一片葉子》課程地圖全螢幕背景（手機直向 9:19.5）：最後一片葉子：牆上最後一片葉子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g4-b-l12/cover",
+   "path": "public/art/hanlin-g4-b-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g4-b-l12",
+   "art": "《閱讀課》課卡圖：閱讀課：小朋友開心閱讀",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l12-tablet",
+   "path": "public/art/bg/map-hanlin-g4-b-l12-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l12",
+   "art": "《閱讀課》課程地圖全螢幕背景（iPad 橫向 4:3）：閱讀課：小朋友開心閱讀主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g4-b-l12-phone",
+   "path": "public/art/bg/map-hanlin-g4-b-l12-phone.webp",
+   "kind": "背景圖",
+   "lesson": "hanlin-g4-b-l12",
+   "art": "《閱讀課》課程地圖全螢幕背景（手機直向 9:19.5）：閱讀課：小朋友開心閱讀主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   }
  ]
