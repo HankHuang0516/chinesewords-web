@@ -341,6 +341,7 @@ export default function App() {
           key={lesson.id}
           lesson={lesson}
           completedView={Boolean(completedView)}
+          stars={(progress.quizStars[lesson.id] ?? []).reduce((a, b) => a + b, 0)}
           onShowCompletion={() => go({ name: 'story', lessonId: lesson.id, complete: true })}
           onNextLesson={nextLesson ? () => go({ name: 'map', lessonId: nextLesson.id }) : undefined}
           onHome={() => go({ name: 'home' }, { back: true, resetScroll: true })}
