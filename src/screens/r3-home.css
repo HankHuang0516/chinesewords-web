@@ -55,6 +55,11 @@
   .home.screen .grade-card { min-height: 64px; }
 }
 
+/* Give long titles two columns before the tablet grid has room for them. */
+@media (min-width: 641px) and (max-width: 960px) {
+  #root .home.screen .lesson-card-wide-title { grid-column: span 2; }
+}
+
 /* Match the phone target's narrow gutters without shrinking the tap area. */
 @media (max-width: 640px) {
   #root .home.screen { position: relative; padding-inline:var(--space-8); }
@@ -70,6 +75,7 @@
   #root .home.screen .grade-card { min-height: 56px; height: 56px; }
   #root .home.screen .grade-card .grade-meta { display: none; }
   #root .home.screen .lesson-grid { gap: var(--home-gap); }
+  #root .home.screen .lesson-card-wide-title { grid-column: 1 / -1; }
   #root .home.screen .lesson-card { padding:var(--space-4); gap: var(--home-gap-sm); }
   #root .home.screen .lesson-emoji { aspect-ratio: 1.83; }
   #root .home.screen .lesson-info { padding:var(--space-4); }
