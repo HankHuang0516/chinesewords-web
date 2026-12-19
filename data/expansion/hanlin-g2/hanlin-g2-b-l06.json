@@ -1,0 +1,1015 @@
+{
+ "id": "hanlin-g2-b-l06",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 6,
+ "title": "好好的說話",
+ "theme": "好好的說話",
+ "groups": [
+  [
+   "從",
+   "臺",
+   "夠",
+   "昨",
+   "球",
+   "捧"
+  ],
+  [
+   "腹",
+   "告",
+   "訴",
+   "整",
+   "廁",
+   "所"
+  ],
+  [
+   "踢",
+   "足",
+   "比",
+   "校",
+   "信",
+   "祝"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "從",
+   "kind": "write",
+   "zhuyin": "ㄘㄨㄥˊ",
+   "otherReadings": [
+    [
+     "ㄘㄨㄥ",
+     []
+    ],
+    [
+     "ㄗㄨㄥˋ",
+     []
+    ]
+   ],
+   "radical": "彳",
+   "strokeCount": 11,
+   "textbookWords": [
+    "自從"
+   ],
+   "sentences": [
+    "自從搬家後我認識新朋友。"
+   ],
+   "dictation": [
+    {
+     "line": "我從學校慢慢走回家。",
+     "zhuyin": "ㄘㄨㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "臺",
+   "kind": "write",
+   "zhuyin": "ㄊㄞˊ",
+   "otherReadings": [],
+   "radical": "至",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "我們站在舞臺上表演。"
+   ],
+   "dictation": [
+    {
+     "line": "他站在講臺上說話。",
+     "zhuyin": "ㄊㄞˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "夠",
+   "kind": "write",
+   "zhuyin": "ㄍㄡˋ",
+   "otherReadings": [],
+   "radical": "夕",
+   "strokeCount": 11,
+   "textbookWords": [
+    "能夠"
+   ],
+   "sentences": [
+    "水壺裡的水夠我喝一天。"
+   ],
+   "dictation": [
+    {
+     "line": "這些食物已經夠吃了。",
+     "zhuyin": "ㄍㄡˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "昨",
+   "kind": "write",
+   "zhuyin": "ㄗㄨㄛˊ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 9,
+   "textbookWords": [
+    "昨天"
+   ],
+   "sentences": [
+    "昨天我們去動物園玩。"
+   ],
+   "dictation": [
+    {
+     "line": "昨天我們去動物園。",
+     "zhuyin": "ㄗㄨㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "球",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄡˊ",
+   "otherReadings": [],
+   "radical": "玉",
+   "strokeCount": 11,
+   "textbookWords": [
+    "足球"
+   ],
+   "sentences": [
+    "弟弟把球踢得好遠。"
+   ],
+   "dictation": [
+    {
+     "line": "弟弟踢球踢得很好。",
+     "zhuyin": "ㄑㄧㄡˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "捧",
+   "kind": "write",
+   "zhuyin": "ㄆㄥˇ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 11,
+   "textbookWords": [
+    "捧腹大笑"
+   ],
+   "sentences": [
+    "他雙手捧著一碗熱湯。"
+   ],
+   "dictation": [
+    {
+     "line": "他雙手捧著一束花。",
+     "zhuyin": "ㄆㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "腹",
+   "kind": "write",
+   "zhuyin": "ㄈㄨˋ",
+   "otherReadings": [],
+   "radical": "肉",
+   "strokeCount": 13,
+   "textbookWords": [
+    "捧腹大笑"
+   ],
+   "sentences": [
+    "哥哥捧腹大笑停不下來。"
+   ],
+   "dictation": [
+    {
+     "line": "腹部是肚子的位置。",
+     "zhuyin": "ㄈㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "告",
+   "kind": "write",
+   "zhuyin": "ㄍㄠˋ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 7,
+   "textbookWords": [
+    "告訴"
+   ],
+   "sentences": [
+    "媽媽告訴我明天要早起。"
+   ],
+   "dictation": [
+    {
+     "line": "老師告訴我們故事。",
+     "zhuyin": "ㄍㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "訴",
+   "kind": "write",
+   "zhuyin": "ㄙㄨˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 12,
+   "textbookWords": [
+    "告訴"
+   ],
+   "sentences": [
+    "我把秘密訴說給姐姐聽。"
+   ],
+   "dictation": [
+    {
+     "line": "他訴說自己的夢想。",
+     "zhuyin": "ㄙㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "整",
+   "kind": "write",
+   "zhuyin": "ㄓㄥˇ",
+   "otherReadings": [],
+   "radical": "攴",
+   "strokeCount": 16,
+   "textbookWords": [
+    "完整"
+   ],
+   "sentences": [
+    "我把書桌整理得很整齊。"
+   ],
+   "dictation": [
+    {
+     "line": "房間整理得很乾淨。",
+     "zhuyin": "ㄓㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "廁",
+   "kind": "write",
+   "zhuyin": "ㄘㄜˋ",
+   "otherReadings": [],
+   "radical": "广",
+   "strokeCount": 12,
+   "textbookWords": [
+    "廁所"
+   ],
+   "sentences": [
+    "廁所的門要輕輕關上。"
+   ],
+   "dictation": [
+    {
+     "line": "廁所在走廊的盡頭。",
+     "zhuyin": "ㄘㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "所",
+   "kind": "write",
+   "zhuyin": "ㄙㄨㄛˇ",
+   "otherReadings": [],
+   "radical": "戶",
+   "strokeCount": 8,
+   "textbookWords": [
+    "廁所"
+   ],
+   "sentences": [
+    "圖書館是讀書的場所。"
+   ],
+   "dictation": [
+    {
+     "line": "公園是大家休閒場所。",
+     "zhuyin": "ㄙㄨㄛˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "踢",
+   "kind": "write",
+   "zhuyin": "ㄊㄧ",
+   "otherReadings": [],
+   "radical": "足",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "我們在草地上踢足球。"
+   ],
+   "dictation": [
+    {
+     "line": "踢足球要用腳來踢。",
+     "zhuyin": "ㄊㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "足",
+   "kind": "write",
+   "zhuyin": "ㄗㄨˊ",
+   "otherReadings": [],
+   "radical": "足",
+   "strokeCount": 7,
+   "textbookWords": [
+    "足球"
+   ],
+   "sentences": [
+    "足球比賽大家都很努力。"
+   ],
+   "dictation": [
+    {
+     "line": "足球比賽非常精彩。",
+     "zhuyin": "ㄗㄨˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "比",
+   "kind": "write",
+   "zhuyin": "ㄅㄧˇ",
+   "otherReadings": [
+    [
+     "ㄅㄧˋ",
+     []
+    ]
+   ],
+   "radical": "比",
+   "strokeCount": 4,
+   "textbookWords": [],
+   "sentences": [
+    "哥哥比我高一個頭。"
+   ],
+   "dictation": [
+    {
+     "line": "哥哥比我高了一點。",
+     "zhuyin": "ㄅㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "校",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄠˋ",
+   "otherReadings": [
+    [
+     "ㄐㄧㄠˋ",
+     []
+    ]
+   ],
+   "radical": "木",
+   "strokeCount": 10,
+   "textbookWords": [
+    "學校"
+   ],
+   "sentences": [
+    "學校裡有許多好朋友。"
+   ],
+   "dictation": [
+    {
+     "line": "學校裡有許多朋友。",
+     "zhuyin": "ㄒㄧㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "信",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄣˋ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "我寫了一封信給奶奶。"
+   ],
+   "dictation": [
+    {
+     "line": "我相信自己做得到。",
+     "zhuyin": "ㄒㄧㄣˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "祝",
+   "kind": "write",
+   "zhuyin": "ㄓㄨˋ",
+   "otherReadings": [],
+   "radical": "示",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "祝你生日快樂身體健康。"
+   ],
+   "dictation": [
+    {
+     "line": "祝你生日快樂健康。",
+     "zhuyin": "ㄓㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "搬",
+   "kind": "recognize",
+   "zhuyin": "ㄅㄢ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "禮",
+   "kind": "recognize",
+   "zhuyin": "ㄌㄧˇ",
+   "otherReadings": [],
+   "radical": "示",
+   "strokeCount": 18,
+   "textbookWords": [
+    "禮貌"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "貌",
+   "kind": "recognize",
+   "zhuyin": "ㄇㄠˋ",
+   "otherReadings": [],
+   "radical": "豸",
+   "strokeCount": 14,
+   "textbookWords": [
+    "禮貌"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "自從",
+   "sentence": "自從學會游泳我常去泳池。",
+   "dictation": [
+    {
+     "line": "自從搬家以後更方便。",
+     "zhuyin": "ㄗˋㄘㄨㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "能夠",
+   "sentence": "我能夠自己整理書包了。",
+   "dictation": [
+    {
+     "line": "我能夠自己完成它。",
+     "zhuyin": "ㄋㄥˊㄍㄡˋ"
+    }
+   ]
+  },
+  {
+   "w": "昨天",
+   "sentence": "昨天的晚餐有我愛的魚。",
+   "dictation": [
+    {
+     "line": "昨天晚上下大雨了。",
+     "zhuyin": "ㄗㄨㄛˊㄊㄧㄢ"
+    }
+   ]
+  },
+  {
+   "w": "捧腹大笑",
+   "sentence": "笑話讓全班捧腹大笑。",
+   "dictation": [
+    {
+     "line": "笑話讓人捧腹大笑。",
+     "zhuyin": "ㄆㄥˇㄈㄨˋㄉㄚˋㄒㄧㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "告訴",
+   "sentence": "請告訴我你的名字好嗎。",
+   "dictation": [
+    {
+     "line": "請告訴我你的名字。",
+     "zhuyin": "ㄍㄠˋㄙㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "完整",
+   "sentence": "這幅拼圖終於完整了。",
+   "dictation": [
+    {
+     "line": "這個故事說得很完整。",
+     "zhuyin": "ㄨㄢˊㄓㄥˇ"
+    }
+   ]
+  },
+  {
+   "w": "廁所",
+   "sentence": "廁所裡要保持乾淨。",
+   "dictation": [
+    {
+     "line": "使用廁所要保持乾淨。",
+     "zhuyin": "ㄘㄜˋㄙㄨㄛˇ"
+    }
+   ]
+  },
+  {
+   "w": "足球",
+   "sentence": "足球是他最喜歡的運動。",
+   "dictation": [
+    {
+     "line": "我們一起踢足球吧。",
+     "zhuyin": "ㄗㄨˊㄑㄧㄡˊ"
+    }
+   ]
+  },
+  {
+   "w": "禮貌",
+   "sentence": "說話有禮貌大家都喜歡。",
+   "dictation": [
+    {
+     "line": "有禮貌的孩子受歡迎。",
+     "zhuyin": "ㄌㄧˇㄇㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "學校",
+   "sentence": "學校的花園開滿了花。",
+   "dictation": [
+    {
+     "line": "學校是學習的地方。",
+     "zhuyin": "ㄒㄩㄝˊㄒㄧㄠˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D06C01",
+   "lesson": "下L06",
+   "type": "認字",
+   "target": "從",
+   "stem": "選字：自＿搬家後我認識新朋友。（讀ㄘㄨㄥˊ）",
+   "options": [
+    "昨",
+    "球",
+    "夠",
+    "從"
+   ],
+   "answer": "從"
+  },
+  {
+   "id": "D06C02",
+   "lesson": "下L06",
+   "type": "注音",
+   "target": "臺",
+   "stem": "「臺」在「我們站在舞臺上表演。」裡怎麼念？",
+   "options": [
+    "ㄗㄨㄛˊ",
+    "ㄍㄡˋ",
+    "ㄑㄧㄡˊ",
+    "ㄊㄞˊ"
+   ],
+   "answer": "ㄊㄞˊ"
+  },
+  {
+   "id": "D06C03",
+   "lesson": "下L06",
+   "type": "聽寫",
+   "target": "夠",
+   "stem": "聽寫：夠，能夠的夠。",
+   "options": [],
+   "answer": "夠"
+  },
+  {
+   "id": "D06C04",
+   "lesson": "下L06",
+   "type": "認字",
+   "target": "昨",
+   "stem": "選字：＿天我們去動物園玩。（讀ㄗㄨㄛˊ）",
+   "options": [
+    "捧",
+    "腹",
+    "昨",
+    "告"
+   ],
+   "answer": "昨"
+  },
+  {
+   "id": "D06C05",
+   "lesson": "下L06",
+   "type": "注音",
+   "target": "球",
+   "stem": "「球」在「足球」裡怎麼念？",
+   "options": [
+    "ㄑㄧㄡˊ",
+    "ㄆㄥˇ",
+    "ㄍㄠˋ",
+    "ㄈㄨˋ"
+   ],
+   "answer": "ㄑㄧㄡˊ"
+  },
+  {
+   "id": "D06C06",
+   "lesson": "下L06",
+   "type": "聽寫",
+   "target": "捧",
+   "stem": "聽寫：捧，捧腹大笑的捧。",
+   "options": [],
+   "answer": "捧"
+  },
+  {
+   "id": "D06C07",
+   "lesson": "下L06",
+   "type": "認字",
+   "target": "腹",
+   "stem": "選字：哥哥捧＿大笑停不下來。（讀ㄈㄨˋ）",
+   "options": [
+    "廁",
+    "訴",
+    "腹",
+    "整"
+   ],
+   "answer": "腹"
+  },
+  {
+   "id": "D06C08",
+   "lesson": "下L06",
+   "type": "注音",
+   "target": "告",
+   "stem": "「告」在「告訴」裡怎麼念？",
+   "options": [
+    "ㄘㄜˋ",
+    "ㄙㄨˋ",
+    "ㄍㄠˋ",
+    "ㄓㄥˇ"
+   ],
+   "answer": "ㄍㄠˋ"
+  },
+  {
+   "id": "D06C09",
+   "lesson": "下L06",
+   "type": "聽寫",
+   "target": "訴",
+   "stem": "聽寫：訴，告訴的訴。",
+   "options": [],
+   "answer": "訴"
+  },
+  {
+   "id": "D06C10",
+   "lesson": "下L06",
+   "type": "認字",
+   "target": "整",
+   "stem": "選字：我把書桌＿理得很＿齊。（讀ㄓㄥˇ）",
+   "options": [
+    "整",
+    "踢",
+    "所",
+    "足"
+   ],
+   "answer": "整"
+  },
+  {
+   "id": "D06C11",
+   "lesson": "下L06",
+   "type": "注音",
+   "target": "廁",
+   "stem": "「廁」在「廁所」裡怎麼念？",
+   "options": [
+    "ㄗㄨˊ",
+    "ㄙㄨㄛˇ",
+    "ㄘㄜˋ",
+    "ㄊㄧ"
+   ],
+   "answer": "ㄘㄜˋ"
+  },
+  {
+   "id": "D06C12",
+   "lesson": "下L06",
+   "type": "聽寫",
+   "target": "所",
+   "stem": "聽寫：所，廁所的所。",
+   "options": [],
+   "answer": "所"
+  },
+  {
+   "id": "D06C13",
+   "lesson": "下L06",
+   "type": "認字",
+   "target": "踢",
+   "stem": "選字：我們在草地上＿足球。（讀ㄊㄧ）",
+   "options": [
+    "信",
+    "校",
+    "踢",
+    "比"
+   ],
+   "answer": "踢"
+  },
+  {
+   "id": "D06C14",
+   "lesson": "下L06",
+   "type": "注音",
+   "target": "足",
+   "stem": "「足」在「足球」裡怎麼念？",
+   "options": [
+    "ㄒㄧㄣˋ",
+    "ㄅㄧˇ",
+    "ㄒㄧㄠˋ",
+    "ㄗㄨˊ"
+   ],
+   "answer": "ㄗㄨˊ"
+  },
+  {
+   "id": "D06C15",
+   "lesson": "下L06",
+   "type": "聽寫",
+   "target": "比",
+   "stem": "聽寫：比，哥哥比我高一個頭。",
+   "options": [],
+   "answer": "比"
+  },
+  {
+   "id": "D06C16",
+   "lesson": "下L06",
+   "type": "認字",
+   "target": "校",
+   "stem": "選字：學＿裡有許多好朋友。（讀ㄒㄧㄠˋ）",
+   "options": [
+    "搬",
+    "祝",
+    "校",
+    "禮"
+   ],
+   "answer": "校"
+  },
+  {
+   "id": "D06C17",
+   "lesson": "下L06",
+   "type": "注音",
+   "target": "信",
+   "stem": "「信」在「我寫了一封信給奶奶。」裡怎麼念？",
+   "options": [
+    "ㄒㄧㄣˋ",
+    "ㄅㄢ",
+    "ㄌㄧˇ",
+    "ㄓㄨˋ"
+   ],
+   "answer": "ㄒㄧㄣˋ"
+  },
+  {
+   "id": "D06C18",
+   "lesson": "下L06",
+   "type": "聽寫",
+   "target": "祝",
+   "stem": "聽寫：祝，祝你生日快樂身體健康。",
+   "options": [],
+   "answer": "祝"
+  },
+  {
+   "id": "D06W01",
+   "lesson": "下L06",
+   "type": "選詞",
+   "target": "自從",
+   "stem": "選詞：＿學會游泳我常去泳池。",
+   "options": [
+    "完整",
+    "自從",
+    "告訴",
+    "昨天"
+   ],
+   "answer": "自從"
+  },
+  {
+   "id": "D06W02",
+   "lesson": "下L06",
+   "type": "拼詞",
+   "target": "能夠",
+   "stem": "拼詞：夠、能。我＿自己整理書包了。",
+   "options": [
+    "完整",
+    "告訴",
+    "能夠",
+    "廁所"
+   ],
+   "answer": "能夠"
+  },
+  {
+   "id": "D06W03",
+   "lesson": "下L06",
+   "type": "選詞",
+   "target": "昨天",
+   "stem": "選詞：＿的晚餐有我愛的魚。",
+   "options": [
+    "廁所",
+    "足球",
+    "完整",
+    "昨天"
+   ],
+   "answer": "昨天"
+  },
+  {
+   "id": "D06W04",
+   "lesson": "下L06",
+   "type": "拼詞",
+   "target": "捧腹大笑",
+   "stem": "拼詞：笑、大、腹、捧。笑話讓全班＿。",
+   "options": [
+    "廁所",
+    "完整",
+    "捧腹大笑",
+    "告訴"
+   ],
+   "answer": "捧腹大笑"
+  },
+  {
+   "id": "D06W05",
+   "lesson": "下L06",
+   "type": "選詞",
+   "target": "告訴",
+   "stem": "選詞：請＿我你的名字好嗎。",
+   "options": [
+    "告訴",
+    "學校",
+    "禮貌",
+    "足球"
+   ],
+   "answer": "告訴"
+  },
+  {
+   "id": "D06W06",
+   "lesson": "下L06",
+   "type": "拼詞",
+   "target": "完整",
+   "stem": "拼詞：整、完。這幅拼圖終於＿了。",
+   "options": [
+    "自從",
+    "完整",
+    "學校",
+    "禮貌"
+   ],
+   "answer": "完整"
+  },
+  {
+   "id": "D06W07",
+   "lesson": "下L06",
+   "type": "選詞",
+   "target": "廁所",
+   "stem": "選詞：＿裡要保持乾淨。",
+   "options": [
+    "廁所",
+    "自從",
+    "學校",
+    "能夠"
+   ],
+   "answer": "廁所"
+  },
+  {
+   "id": "D06W08",
+   "lesson": "下L06",
+   "type": "拼詞",
+   "target": "足球",
+   "stem": "拼詞：球、足。＿是他最喜歡的運動。",
+   "options": [
+    "能夠",
+    "自從",
+    "昨天",
+    "足球"
+   ],
+   "answer": "足球"
+  },
+  {
+   "id": "D06W09",
+   "lesson": "下L06",
+   "type": "選詞",
+   "target": "禮貌",
+   "stem": "選詞：說話有＿大家都喜歡。",
+   "options": [
+    "禮貌",
+    "能夠",
+    "昨天",
+    "告訴"
+   ],
+   "answer": "禮貌"
+  },
+  {
+   "id": "D06W10",
+   "lesson": "下L06",
+   "type": "拼詞",
+   "target": "學校",
+   "stem": "拼詞：校、學。＿的花園開滿了花。",
+   "options": [
+    "昨天",
+    "告訴",
+    "完整",
+    "學校"
+   ],
+   "answer": "學校"
+  },
+  {
+   "id": "D06S01",
+   "lesson": "下L06",
+   "type": "拼句",
+   "target": "能夠",
+   "stem": "拼句：我＿自己整理書包了。選出正確的語詞。",
+   "options": [
+    "能夠",
+    "告訴",
+    "完整",
+    "廁所"
+   ],
+   "answer": "能夠"
+  },
+  {
+   "id": "D06S02",
+   "lesson": "下L06",
+   "type": "拼句",
+   "target": "自從",
+   "stem": "拼句：把「會游泳我／常去泳池／自從學」排成正確的句子。",
+   "options": [
+    "自從學常去泳池會游泳我。",
+    "會游泳我常去泳池自從學。",
+    "自從學會游泳我常去泳池。",
+    "常去泳池自從學會游泳我。"
+   ],
+   "answer": "自從學會游泳我常去泳池。"
+  }
+ ],
+ "story": {
+  "title": "好好說話的小宇",
+  "text": "自從昨天在學校踢足球後，小宇就學會好好說話。以前他總是比大聲，現在能夠先聽完再回答。老師告訴他，有禮貌的話讓人開心。他把完整的故事說給同學聽，大家捧腹大笑。去廁所前，他會先說請問；上臺報告時，他相信自己做得到。老師祝福他：「你說得真好！」",
+  "usedChars": [
+   "從",
+   "臺",
+   "夠",
+   "昨",
+   "球",
+   "捧",
+   "腹",
+   "告",
+   "訴",
+   "整",
+   "廁",
+   "所",
+   "踢",
+   "足",
+   "比",
+   "校",
+   "信",
+   "祝"
+  ],
+  "usedWords": [
+   "自從",
+   "能夠",
+   "昨天",
+   "捧腹大笑",
+   "告訴",
+   "完整",
+   "廁所",
+   "足球",
+   "禮貌",
+   "學校"
+  ]
+ }
+}

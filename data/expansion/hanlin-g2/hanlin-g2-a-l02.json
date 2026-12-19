@@ -1,0 +1,1075 @@
+{
+ "id": "hanlin-g2-a-l02",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 2,
+ "title": "彩色的天空",
+ "theme": "彩色的天空",
+ "groups": [
+  [
+   "老",
+   "師",
+   "新",
+   "希",
+   "望",
+   "卻"
+  ],
+  [
+   "始",
+   "緊",
+   "因",
+   "為",
+   "知",
+   "道"
+  ],
+  [
+   "怎",
+   "消",
+   "失",
+   "習",
+   "最",
+   "掛"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "老",
+   "kind": "write",
+   "zhuyin": "ㄌㄠˇ",
+   "otherReadings": [],
+   "radical": "老",
+   "strokeCount": 6,
+   "textbookWords": [
+    "老師"
+   ],
+   "sentences": [
+    "爺爺老了，走路比較慢。"
+   ],
+   "dictation": [
+    {
+     "line": "老爺爺坐在樹下喝茶。",
+     "zhuyin": "ㄌㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "師",
+   "kind": "write",
+   "zhuyin": "ㄕ",
+   "otherReadings": [],
+   "radical": "巾",
+   "strokeCount": 10,
+   "textbookWords": [
+    "老師"
+   ],
+   "sentences": [
+    "師傅正在修理腳踏車。"
+   ],
+   "dictation": [
+    {
+     "line": "老師教我們唱新歌。",
+     "zhuyin": "ㄕ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "新",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄣ",
+   "otherReadings": [],
+   "radical": "斤",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "我有一本新的故事書。"
+   ],
+   "dictation": [
+    {
+     "line": "我有一雙新的運動鞋。",
+     "zhuyin": "ㄒㄧㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "希",
+   "kind": "write",
+   "zhuyin": "ㄒㄧ",
+   "otherReadings": [],
+   "radical": "巾",
+   "strokeCount": 7,
+   "textbookWords": [
+    "希望"
+   ],
+   "sentences": [
+    "他滿懷希望地看著天空。"
+   ],
+   "dictation": [
+    {
+     "line": "妹妹希望收到一盒彩色筆。",
+     "zhuyin": "ㄒㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "望",
+   "kind": "write",
+   "zhuyin": "ㄨㄤˋ",
+   "otherReadings": [],
+   "radical": "月",
+   "strokeCount": 11,
+   "textbookWords": [
+    "希望"
+   ],
+   "sentences": [
+    "我站在窗邊望著遠山。"
+   ],
+   "dictation": [
+    {
+     "line": "妹妹望著窗外的鳥。",
+     "zhuyin": "ㄨㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "卻",
+   "kind": "write",
+   "zhuyin": "ㄑㄩㄝˋ",
+   "otherReadings": [],
+   "radical": "卩",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "我想去玩，卻要先寫功課。"
+   ],
+   "dictation": [
+    {
+     "line": "他很累，卻還在跑步。",
+     "zhuyin": "ㄑㄩㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "始",
+   "kind": "write",
+   "zhuyin": "ㄕˇ",
+   "otherReadings": [],
+   "radical": "女",
+   "strokeCount": 8,
+   "textbookWords": [
+    "開始"
+   ],
+   "sentences": [
+    "比賽開始了，大家往前跑。"
+   ],
+   "dictation": [
+    {
+     "line": "比賽開始了，大家快跑。",
+     "zhuyin": "ㄕˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "緊",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄣˇ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 14,
+   "textbookWords": [
+    "緊張"
+   ],
+   "sentences": [
+    "我緊緊握住媽媽的手。"
+   ],
+   "dictation": [
+    {
+     "line": "過馬路時，我緊拉著爸爸的手。",
+     "zhuyin": "ㄐㄧㄣˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "因",
+   "kind": "write",
+   "zhuyin": "ㄧㄣ",
+   "otherReadings": [],
+   "radical": "囗",
+   "strokeCount": 6,
+   "textbookWords": [
+    "因為"
+   ],
+   "sentences": [
+    "因為下雨，操場變濕了。"
+   ],
+   "dictation": [
+    {
+     "line": "因為下雨，我們留在家裡。",
+     "zhuyin": "ㄧㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "為",
+   "kind": "write",
+   "zhuyin": "ㄨㄟˋ",
+   "otherReadings": [
+    [
+     "ㄨㄟˊ",
+     []
+    ]
+   ],
+   "radical": "火",
+   "strokeCount": 9,
+   "textbookWords": [
+    "因為"
+   ],
+   "sentences": [
+    "他因為生病，今天請假了。"
+   ],
+   "dictation": [
+    {
+     "line": "因為努力，他進步很多。",
+     "zhuyin": "ㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "知",
+   "kind": "write",
+   "zhuyin": "ㄓ",
+   "otherReadings": [],
+   "radical": "矢",
+   "strokeCount": 8,
+   "textbookWords": [
+    "知道"
+   ],
+   "sentences": [
+    "我知道回家的路，不會迷路。"
+   ],
+   "dictation": [
+    {
+     "line": "我知道這道題的答案了。",
+     "zhuyin": "ㄓ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "道",
+   "kind": "write",
+   "zhuyin": "ㄉㄠˋ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 13,
+   "textbookWords": [
+    "知道"
+   ],
+   "sentences": [
+    "這條小道通往圖書館。"
+   ],
+   "dictation": [
+    {
+     "line": "這條道路通往學校。",
+     "zhuyin": "ㄉㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "怎",
+   "kind": "write",
+   "zhuyin": "ㄗㄣˇ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 9,
+   "textbookWords": [
+    "怎麼辦"
+   ],
+   "sentences": [
+    "你怎麼還沒吃早餐？"
+   ],
+   "dictation": [
+    {
+     "line": "這件事要怎麼處理呢？",
+     "zhuyin": "ㄗㄣˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "消",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄠ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 10,
+   "textbookWords": [
+    "消失"
+   ],
+   "sentences": [
+    "冰塊慢慢消失在水裡。"
+   ],
+   "dictation": [
+    {
+     "line": "太陽出來，霧慢慢消失了。",
+     "zhuyin": "ㄒㄧㄠ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "失",
+   "kind": "write",
+   "zhuyin": "ㄕ",
+   "otherReadings": [],
+   "radical": "大",
+   "strokeCount": 5,
+   "textbookWords": [
+    "消失"
+   ],
+   "sentences": [
+    "小狗走失了，主人很著急。"
+   ],
+   "dictation": [
+    {
+     "line": "不要失去面對困難的勇氣。",
+     "zhuyin": "ㄕ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "習",
+   "kind": "write",
+   "zhuyin": "ㄒㄧˊ",
+   "otherReadings": [],
+   "radical": "羽",
+   "strokeCount": 11,
+   "textbookWords": [
+    "學習"
+   ],
+   "sentences": [
+    "放學後，我練習跳繩。"
+   ],
+   "dictation": [
+    {
+     "line": "我每天練習寫字。",
+     "zhuyin": "ㄒㄧˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "最",
+   "kind": "write",
+   "zhuyin": "ㄗㄨㄟˋ",
+   "otherReadings": [],
+   "radical": "冂",
+   "strokeCount": 12,
+   "textbookWords": [
+    "最後"
+   ],
+   "sentences": [
+    "妹妹最喜歡吃草莓。"
+   ],
+   "dictation": [
+    {
+     "line": "他是我最好的朋友。",
+     "zhuyin": "ㄗㄨㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "掛",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄚˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "我把外套掛在門後。"
+   ],
+   "dictation": [
+    {
+     "line": "牆上掛著一幅畫。",
+     "zhuyin": "ㄍㄨㄚˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "轉",
+   "kind": "recognize",
+   "zhuyin": "ㄓㄨㄢˇ",
+   "otherReadings": [
+    [
+     "ㄓㄨㄢˋ",
+     []
+    ]
+   ],
+   "radical": "車",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "熟",
+   "kind": "recognize",
+   "zhuyin": "ㄕㄡˊ",
+   "otherReadings": [],
+   "radical": "火",
+   "strokeCount": 15,
+   "textbookWords": [
+    "不熟"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "辦",
+   "kind": "recognize",
+   "zhuyin": "ㄅㄢˋ",
+   "otherReadings": [],
+   "radical": "辛",
+   "strokeCount": 16,
+   "textbookWords": [
+    "怎麼辦"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "舞",
+   "kind": "recognize",
+   "zhuyin": "ㄨˇ",
+   "otherReadings": [],
+   "radical": "舛",
+   "strokeCount": 14,
+   "textbookWords": [
+    "跳舞"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "老師",
+   "sentence": "老師在黑板上寫字。",
+   "dictation": [
+    {
+     "line": "老師站在教室門口。",
+     "zhuyin": "ㄌㄠˇㄕ"
+    }
+   ]
+  },
+  {
+   "w": "希望",
+   "sentence": "我希望明天是晴天。",
+   "dictation": [
+    {
+     "line": "我希望能去海邊玩。",
+     "zhuyin": "ㄒㄧㄨㄤˋ"
+    }
+   ]
+  },
+  {
+   "w": "開始",
+   "sentence": "故事開始了，請安靜聽。",
+   "dictation": [
+    {
+     "line": "故事開始了，請安靜。",
+     "zhuyin": "ㄎㄞㄕˇ"
+    }
+   ]
+  },
+  {
+   "w": "緊張",
+   "sentence": "上台前，我有一點緊張。",
+   "dictation": [
+    {
+     "line": "上台前我有點緊張。",
+     "zhuyin": "ㄐㄧㄣˇㄓㄤ"
+    }
+   ]
+  },
+  {
+   "w": "因為",
+   "sentence": "因為肚子餓，我吃了麵包。",
+   "dictation": [
+    {
+     "line": "因為生病，他請假了。",
+     "zhuyin": "ㄧㄣㄨㄟˋ"
+    }
+   ]
+  },
+  {
+   "w": "不熟",
+   "sentence": "這條路我不熟，請你帶路。",
+   "dictation": [
+    {
+     "line": "我和新同學還不熟。",
+     "zhuyin": "ㄅㄨˋㄕㄡˊ"
+    }
+   ]
+  },
+  {
+   "w": "知道",
+   "sentence": "你知道今天星期幾嗎？",
+   "dictation": [
+    {
+     "line": "你知道他住哪裡嗎？",
+     "zhuyin": "ㄓㄉㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "怎麼辦",
+   "sentence": "鑰匙不見了，怎麼辦？",
+   "dictation": [
+    {
+     "line": "作業忘了帶，該怎麼辦呢？",
+     "zhuyin": "ㄗㄣˇ˙ㄇㄜㄅㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "消失",
+   "sentence": "霧氣在太陽下消失了。",
+   "dictation": [
+    {
+     "line": "山上的霧慢慢消失了。",
+     "zhuyin": "ㄒㄧㄠㄕ"
+    }
+   ]
+  },
+  {
+   "w": "學習",
+   "sentence": "我們一起學習新歌。",
+   "dictation": [
+    {
+     "line": "學習新東西很有趣。",
+     "zhuyin": "ㄒㄩㄝˊㄒㄧˊ"
+    }
+   ]
+  },
+  {
+   "w": "最後",
+   "sentence": "最後一名也跑到終點了。",
+   "dictation": [
+    {
+     "line": "最後，我們一起回家。",
+     "zhuyin": "ㄗㄨㄟˋㄏㄡˋ"
+    }
+   ]
+  },
+  {
+   "w": "跳舞",
+   "sentence": "姐姐在台上開心地跳舞。",
+   "dictation": [
+    {
+     "line": "妹妹喜歡跟著音樂跳舞。",
+     "zhuyin": "ㄊㄧㄠˋㄨˇ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U02C01",
+   "lesson": "上L02",
+   "type": "認字",
+   "target": "老",
+   "stem": "選字：爺爺＿了，走路比較慢。（讀ㄌㄠˇ）",
+   "options": [
+    "新",
+    "望",
+    "老",
+    "希"
+   ],
+   "answer": "老"
+  },
+  {
+   "id": "U02C02",
+   "lesson": "上L02",
+   "type": "注音",
+   "target": "師",
+   "stem": "「師」在「老師」裡怎麼念？",
+   "options": [
+    "ㄕ",
+    "ㄒㄧㄣ",
+    "ㄨㄤˋ",
+    "ㄒㄧ"
+   ],
+   "answer": "ㄕ"
+  },
+  {
+   "id": "U02C03",
+   "lesson": "上L02",
+   "type": "聽寫",
+   "target": "新",
+   "stem": "聽寫：新，我有一本新的故事書。",
+   "options": [],
+   "answer": "新"
+  },
+  {
+   "id": "U02C04",
+   "lesson": "上L02",
+   "type": "認字",
+   "target": "希",
+   "stem": "選字：他滿懷＿望地看著天空。（讀ㄒㄧ）",
+   "options": [
+    "緊",
+    "希",
+    "卻",
+    "始"
+   ],
+   "answer": "希"
+  },
+  {
+   "id": "U02C05",
+   "lesson": "上L02",
+   "type": "注音",
+   "target": "望",
+   "stem": "「望」在「希望」裡怎麼念？",
+   "options": [
+    "ㄨㄤˋ",
+    "ㄕˇ",
+    "ㄑㄩㄝˋ",
+    "ㄐㄧㄣˇ"
+   ],
+   "answer": "ㄨㄤˋ"
+  },
+  {
+   "id": "U02C06",
+   "lesson": "上L02",
+   "type": "聽寫",
+   "target": "卻",
+   "stem": "聽寫：卻，我想去玩，卻要先寫功課。",
+   "options": [],
+   "answer": "卻"
+  },
+  {
+   "id": "U02C07",
+   "lesson": "上L02",
+   "type": "認字",
+   "target": "始",
+   "stem": "選字：比賽開＿了，大家往前跑。（讀ㄕˇ）",
+   "options": [
+    "知",
+    "為",
+    "始",
+    "因"
+   ],
+   "answer": "始"
+  },
+  {
+   "id": "U02C08",
+   "lesson": "上L02",
+   "type": "注音",
+   "target": "緊",
+   "stem": "「緊」在「緊張」裡怎麼念？",
+   "options": [
+    "ㄧㄣ",
+    "ㄨㄟˋ",
+    "ㄓ",
+    "ㄐㄧㄣˇ"
+   ],
+   "answer": "ㄐㄧㄣˇ"
+  },
+  {
+   "id": "U02C09",
+   "lesson": "上L02",
+   "type": "聽寫",
+   "target": "因",
+   "stem": "聽寫：因，因為的因。",
+   "options": [],
+   "answer": "因"
+  },
+  {
+   "id": "U02C10",
+   "lesson": "上L02",
+   "type": "認字",
+   "target": "為",
+   "stem": "選字：他因＿生病，今天請假了。（讀ㄨㄟˋ）",
+   "options": [
+    "為",
+    "道",
+    "怎",
+    "消"
+   ],
+   "answer": "為"
+  },
+  {
+   "id": "U02C11",
+   "lesson": "上L02",
+   "type": "注音",
+   "target": "知",
+   "stem": "「知」在「知道」裡怎麼念？",
+   "options": [
+    "ㄗㄣˇ",
+    "ㄒㄧㄠ",
+    "ㄉㄠˋ",
+    "ㄓ"
+   ],
+   "answer": "ㄓ"
+  },
+  {
+   "id": "U02C12",
+   "lesson": "上L02",
+   "type": "聽寫",
+   "target": "道",
+   "stem": "聽寫：道，知道的道。",
+   "options": [],
+   "answer": "道"
+  },
+  {
+   "id": "U02C13",
+   "lesson": "上L02",
+   "type": "認字",
+   "target": "怎",
+   "stem": "選字：你＿麼還沒吃早餐？（讀ㄗㄣˇ）",
+   "options": [
+    "習",
+    "怎",
+    "最",
+    "失"
+   ],
+   "answer": "怎"
+  },
+  {
+   "id": "U02C14",
+   "lesson": "上L02",
+   "type": "注音",
+   "target": "消",
+   "stem": "「消」在「消失」裡怎麼念？",
+   "options": [
+    "ㄗㄨㄟˋ",
+    "ㄍㄨㄚˋ",
+    "ㄒㄧˊ",
+    "ㄒㄧㄠ"
+   ],
+   "answer": "ㄒㄧㄠ"
+  },
+  {
+   "id": "U02C15",
+   "lesson": "上L02",
+   "type": "聽寫",
+   "target": "失",
+   "stem": "聽寫：失，消失的失。",
+   "options": [],
+   "answer": "失"
+  },
+  {
+   "id": "U02C16",
+   "lesson": "上L02",
+   "type": "認字",
+   "target": "習",
+   "stem": "選字：放學後，我練＿跳繩。（讀ㄒㄧˊ）",
+   "options": [
+    "轉",
+    "掛",
+    "習",
+    "熟"
+   ],
+   "answer": "習"
+  },
+  {
+   "id": "U02C17",
+   "lesson": "上L02",
+   "type": "注音",
+   "target": "最",
+   "stem": "「最」在「最後」裡怎麼念？",
+   "options": [
+    "ㄅㄢˋ",
+    "ㄓㄨㄢˇ",
+    "ㄗㄨㄟˋ",
+    "ㄕㄡˊ"
+   ],
+   "answer": "ㄗㄨㄟˋ"
+  },
+  {
+   "id": "U02C18",
+   "lesson": "上L02",
+   "type": "聽寫",
+   "target": "掛",
+   "stem": "聽寫：掛，我把外套掛在門後。",
+   "options": [],
+   "answer": "掛"
+  },
+  {
+   "id": "U02W01",
+   "lesson": "上L02",
+   "type": "選詞",
+   "target": "老師",
+   "stem": "選詞：＿在黑板上寫字。",
+   "options": [
+    "因為",
+    "老師",
+    "開始",
+    "緊張"
+   ],
+   "answer": "老師"
+  },
+  {
+   "id": "U02W02",
+   "lesson": "上L02",
+   "type": "拼詞",
+   "target": "希望",
+   "stem": "拼詞：望、希。我＿明天是晴天。",
+   "options": [
+    "不熟",
+    "因為",
+    "希望",
+    "緊張"
+   ],
+   "answer": "希望"
+  },
+  {
+   "id": "U02W03",
+   "lesson": "上L02",
+   "type": "選詞",
+   "target": "開始",
+   "stem": "選詞：故事＿了，請安靜聽。",
+   "options": [
+    "不熟",
+    "知道",
+    "開始",
+    "因為"
+   ],
+   "answer": "開始"
+  },
+  {
+   "id": "U02W04",
+   "lesson": "上L02",
+   "type": "拼詞",
+   "target": "緊張",
+   "stem": "拼詞：張、緊。上台前，我有一點＿。",
+   "options": [
+    "知道",
+    "緊張",
+    "消失",
+    "不熟"
+   ],
+   "answer": "緊張"
+  },
+  {
+   "id": "U02W05",
+   "lesson": "上L02",
+   "type": "選詞",
+   "target": "因為",
+   "stem": "選詞：＿肚子餓，我吃了麵包。",
+   "options": [
+    "消失",
+    "因為",
+    "學習",
+    "知道"
+   ],
+   "answer": "因為"
+  },
+  {
+   "id": "U02W06",
+   "lesson": "上L02",
+   "type": "拼詞",
+   "target": "不熟",
+   "stem": "拼詞：熟、不。這條路我＿，請你帶路。",
+   "options": [
+    "不熟",
+    "學習",
+    "最後",
+    "消失"
+   ],
+   "answer": "不熟"
+  },
+  {
+   "id": "U02W07",
+   "lesson": "上L02",
+   "type": "選詞",
+   "target": "知道",
+   "stem": "選詞：你＿今天星期幾嗎？",
+   "options": [
+    "知道",
+    "跳舞",
+    "學習",
+    "最後"
+   ],
+   "answer": "知道"
+  },
+  {
+   "id": "U02W08",
+   "lesson": "上L02",
+   "type": "拼詞",
+   "target": "怎麼辦",
+   "stem": "拼詞：辦、麼、怎。鑰匙不見了，＿？",
+   "options": [
+    "消失",
+    "學習",
+    "怎麼辦",
+    "最後"
+   ],
+   "answer": "怎麼辦"
+  },
+  {
+   "id": "U02W09",
+   "lesson": "上L02",
+   "type": "選詞",
+   "target": "消失",
+   "stem": "選詞：霧氣在太陽下＿了。",
+   "options": [
+    "跳舞",
+    "老師",
+    "消失",
+    "希望"
+   ],
+   "answer": "消失"
+  },
+  {
+   "id": "U02W10",
+   "lesson": "上L02",
+   "type": "拼詞",
+   "target": "學習",
+   "stem": "拼詞：習、學。我們一起＿新歌。",
+   "options": [
+    "開始",
+    "老師",
+    "希望",
+    "學習"
+   ],
+   "answer": "學習"
+  },
+  {
+   "id": "U02W11",
+   "lesson": "上L02",
+   "type": "選詞",
+   "target": "最後",
+   "stem": "選詞：＿一名也跑到終點了。",
+   "options": [
+    "最後",
+    "希望",
+    "開始",
+    "緊張"
+   ],
+   "answer": "最後"
+  },
+  {
+   "id": "U02W12",
+   "lesson": "上L02",
+   "type": "拼詞",
+   "target": "跳舞",
+   "stem": "拼詞：舞、跳。姐姐在台上開心地＿。",
+   "options": [
+    "緊張",
+    "開始",
+    "跳舞",
+    "因為"
+   ],
+   "answer": "跳舞"
+  },
+  {
+   "id": "U02S01",
+   "lesson": "上L02",
+   "type": "拼句",
+   "target": "希望",
+   "stem": "拼句：我＿明天是晴天。選出正確的語詞。",
+   "options": [
+    "因為",
+    "希望",
+    "知道",
+    "不熟"
+   ],
+   "answer": "希望"
+  },
+  {
+   "id": "U02S02",
+   "lesson": "上L02",
+   "type": "拼句",
+   "target": "因為",
+   "stem": "拼句：把「子餓，我／吃了麵包／因為肚」排成正確的句子。",
+   "options": [
+    "吃了麵包因為肚子餓，我。",
+    "因為肚子餓，我吃了麵包。",
+    "因為肚吃了麵包子餓，我。",
+    "子餓，我吃了麵包因為肚。"
+   ],
+   "answer": "因為肚子餓，我吃了麵包。"
+  }
+ ],
+ "story": {
+  "title": "新朋友的舞步",
+  "text": "新學期開始，小安看著老師，心裡很緊張，因為他和同學還不熟，不知道怎麼辦。老師卻笑著說：「慢慢學習，你會交到朋友。」小安希望自己勇敢一點。最後，他和大家一起跳舞，緊張慢慢消失，臉上掛著笑容。",
+  "usedChars": [
+   "老",
+   "師",
+   "新",
+   "希",
+   "望",
+   "卻",
+   "始",
+   "緊",
+   "因",
+   "為",
+   "知",
+   "道",
+   "怎",
+   "消",
+   "失",
+   "習",
+   "最",
+   "掛"
+  ],
+  "usedWords": [
+   "老師",
+   "希望",
+   "開始",
+   "緊張",
+   "因為",
+   "不熟",
+   "知道",
+   "怎麼辦",
+   "消失",
+   "學習",
+   "最後",
+   "跳舞"
+  ]
+ }
+}

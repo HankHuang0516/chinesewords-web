@@ -1,0 +1,914 @@
+{
+ "id": "hanlin-g2-b-l07",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 7,
+ "title": "色彩變變變",
+ "theme": "色彩變變變",
+ "groups": [
+  [
+   "調",
+   "盤",
+   "配",
+   "藍",
+   "顏",
+   "魔"
+  ],
+  [
+   "料",
+   "幾",
+   "已",
+   "經",
+   "趣",
+   "呵"
+  ],
+  [
+   "將",
+   "混",
+   "橙",
+   "棒",
+   "神"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "調",
+   "kind": "write",
+   "zhuyin": "ㄊㄧㄠˊ",
+   "otherReadings": [
+    [
+     "ㄉㄧㄠˋ",
+     []
+    ]
+   ],
+   "radical": "言",
+   "strokeCount": 15,
+   "textbookWords": [
+    "調色盤"
+   ],
+   "sentences": [
+    "我把紅色和黃色調成橙色。"
+   ],
+   "dictation": [
+    {
+     "line": "我用紅色調出粉紅色。",
+     "zhuyin": "ㄊㄧㄠˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "盤",
+   "kind": "write",
+   "zhuyin": "ㄆㄢˊ",
+   "otherReadings": [],
+   "radical": "皿",
+   "strokeCount": 15,
+   "textbookWords": [
+    "調色盤"
+   ],
+   "sentences": [
+    "桌上的盤子裝著蘋果。"
+   ],
+   "dictation": [
+    {
+     "line": "盤子裡放著兩顆橘子。",
+     "zhuyin": "ㄆㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "配",
+   "kind": "write",
+   "zhuyin": "ㄆㄟˋ",
+   "otherReadings": [],
+   "radical": "酉",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "藍色配白色看起來很清爽。"
+   ],
+   "dictation": [
+    {
+     "line": "妹妹配了一杯果汁。",
+     "zhuyin": "ㄆㄟˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "藍",
+   "kind": "write",
+   "zhuyin": "ㄌㄢˊ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [
+    "天空藍藍的，像大海一樣。"
+   ],
+   "dictation": [
+    {
+     "line": "藍藍的天空沒有雲。",
+     "zhuyin": "ㄌㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "顏",
+   "kind": "write",
+   "zhuyin": "ㄧㄢˊ",
+   "otherReadings": [],
+   "radical": "頁",
+   "strokeCount": 18,
+   "textbookWords": [
+    "顏色",
+    "顏料"
+   ],
+   "sentences": [
+    "她的顏料盒有好多顏色。"
+   ],
+   "dictation": [
+    {
+     "line": "她的臉色紅潤，顏色很好看。",
+     "zhuyin": "ㄧㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "魔",
+   "kind": "write",
+   "zhuyin": "ㄇㄛˊ",
+   "otherReadings": [],
+   "radical": "鬼",
+   "strokeCount": 21,
+   "textbookWords": [
+    "魔法"
+   ],
+   "sentences": [
+    "魔術師變出一隻白兔。"
+   ],
+   "dictation": [
+    {
+     "line": "魔術師變出一隻鴿子。",
+     "zhuyin": "ㄇㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "料",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄠˋ",
+   "otherReadings": [],
+   "radical": "斗",
+   "strokeCount": 10,
+   "textbookWords": [
+    "顏料"
+   ],
+   "sentences": [
+    "畫畫前先準備好材料。"
+   ],
+   "dictation": [
+    {
+     "line": "做蛋糕要準備材料。",
+     "zhuyin": "ㄌㄧㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "幾",
+   "kind": "write",
+   "zhuyin": "ㄐㄧˇ",
+   "otherReadings": [
+    [
+     "ㄐㄧ",
+     []
+    ]
+   ],
+   "radical": "幺",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "你有幾枝彩色筆呢？"
+   ],
+   "dictation": [
+    {
+     "line": "桌上有幾本故事書？",
+     "zhuyin": "ㄐㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "已",
+   "kind": "write",
+   "zhuyin": "ㄧˇ",
+   "otherReadings": [],
+   "radical": "己",
+   "strokeCount": 3,
+   "textbookWords": [
+    "已經"
+   ],
+   "sentences": [
+    "我已經寫完今天的功課。"
+   ],
+   "dictation": [
+    {
+     "line": "弟弟已經寫完功課。",
+     "zhuyin": "ㄧˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "經",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄥ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 13,
+   "textbookWords": [
+    "已經"
+   ],
+   "sentences": [
+    "我們經過公園去學校。"
+   ],
+   "dictation": [
+    {
+     "line": "我們經過一座小橋。",
+     "zhuyin": "ㄐㄧㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "趣",
+   "kind": "write",
+   "zhuyin": "ㄑㄩˋ",
+   "otherReadings": [],
+   "radical": "走",
+   "strokeCount": 15,
+   "textbookWords": [
+    "有趣"
+   ],
+   "sentences": [
+    "這本故事書真有趣。"
+   ],
+   "dictation": [
+    {
+     "line": "這本漫畫真有趣。",
+     "zhuyin": "ㄑㄩˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "呵",
+   "kind": "write",
+   "zhuyin": "ㄏㄜ",
+   "otherReadings": [
+    [
+     "ㄛ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "弟弟呵呵笑個不停。"
+   ],
+   "dictation": [
+    {
+     "line": "他呵呵笑個不停。",
+     "zhuyin": "ㄏㄜ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "將",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄤ",
+   "otherReadings": [
+    [
+     "ㄐㄧㄤˋ",
+     []
+    ]
+   ],
+   "radical": "寸",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "火車將要慢慢進站了。"
+   ],
+   "dictation": [
+    {
+     "line": "火車將要進站了。",
+     "zhuyin": "ㄐㄧㄤ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "混",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄣˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 11,
+   "textbookWords": [
+    "混合"
+   ],
+   "sentences": [
+    "把兩種顏色混在一起。"
+   ],
+   "dictation": [
+    {
+     "line": "不要把兩種豆子混在一起。",
+     "zhuyin": "ㄏㄨㄣˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "橙",
+   "kind": "write",
+   "zhuyin": "ㄔㄥˊ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 16,
+   "textbookWords": [
+    "橙色"
+   ],
+   "sentences": [
+    "橙色的夕陽照著山邊。"
+   ],
+   "dictation": [
+    {
+     "line": "橙色的夕陽真美麗。",
+     "zhuyin": "ㄔㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "棒",
+   "kind": "write",
+   "zhuyin": "ㄅㄤˋ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "你畫得真棒，繼續加油。"
+   ],
+   "dictation": [
+    {
+     "line": "你跳繩跳得真棒。",
+     "zhuyin": "ㄅㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "神",
+   "kind": "write",
+   "zhuyin": "ㄕㄣˊ",
+   "otherReadings": [],
+   "radical": "示",
+   "strokeCount": 10,
+   "textbookWords": [
+    "神奇"
+   ],
+   "sentences": [
+    "神仙住在高高的山上。"
+   ],
+   "dictation": [
+    {
+     "line": "神奇的種子發芽了。",
+     "zhuyin": "ㄕㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "調色盤",
+   "sentence": "調色盤上擠了三種顏色。",
+   "dictation": [
+    {
+     "line": "我的調色盤有六個格子。",
+     "zhuyin": "ㄊㄧㄠˊㄙㄜˋㄆㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "顏色",
+   "sentence": "彩虹有七種漂亮的顏色。",
+   "dictation": [
+    {
+     "line": "這盒蠟筆有很多顏色。",
+     "zhuyin": "ㄧㄢˊㄙㄜˋ"
+    }
+   ]
+  },
+  {
+   "w": "魔法",
+   "sentence": "故事裡的魔法棒會發光。",
+   "dictation": [
+    {
+     "line": "故事裡的魔法很神奇。",
+     "zhuyin": "ㄇㄛˊㄈㄚˇ"
+    }
+   ]
+  },
+  {
+   "w": "顏料",
+   "sentence": "顏料沾到手要洗乾淨。",
+   "dictation": [
+    {
+     "line": "顏料沾到我的手指了。",
+     "zhuyin": "ㄧㄢˊㄌㄧㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "已經",
+   "sentence": "妹妹已經學會綁鞋帶。",
+   "dictation": [
+    {
+     "line": "天已經亮起來了。",
+     "zhuyin": "ㄧˇㄐㄧㄥ"
+    }
+   ]
+  },
+  {
+   "w": "有趣",
+   "sentence": "科學實驗既有趣又好玩。",
+   "dictation": [
+    {
+     "line": "今天的遊戲很有趣。",
+     "zhuyin": "ㄧㄡˇㄑㄩˋ"
+    }
+   ]
+  },
+  {
+   "w": "混合",
+   "sentence": "紅和藍混合變成紫色。",
+   "dictation": [
+    {
+     "line": "把牛奶和可可混合。",
+     "zhuyin": "ㄏㄨㄣˋㄏㄜˊ"
+    }
+   ]
+  },
+  {
+   "w": "橙色",
+   "sentence": "我穿橙色的外套去上學。",
+   "dictation": [
+    {
+     "line": "我喜歡橙色的書包。",
+     "zhuyin": "ㄔㄥˊㄙㄜˋ"
+    }
+   ]
+  },
+  {
+   "w": "神奇",
+   "sentence": "種子發芽真是神奇。",
+   "dictation": [
+    {
+     "line": "這真是一件神奇的事。",
+     "zhuyin": "ㄕㄣˊㄑㄧˊ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D07C01",
+   "lesson": "下L07",
+   "type": "認字",
+   "target": "調",
+   "stem": "選字：我把紅色和黃色＿成橙色。（讀ㄊㄧㄠˊ）",
+   "options": [
+    "藍",
+    "調",
+    "顏",
+    "配"
+   ],
+   "answer": "調"
+  },
+  {
+   "id": "D07C02",
+   "lesson": "下L07",
+   "type": "注音",
+   "target": "盤",
+   "stem": "「盤」在「調色盤」裡怎麼念？",
+   "options": [
+    "ㄆㄢˊ",
+    "ㄌㄢˊ",
+    "ㄆㄟˋ",
+    "ㄧㄢˊ"
+   ],
+   "answer": "ㄆㄢˊ"
+  },
+  {
+   "id": "D07C03",
+   "lesson": "下L07",
+   "type": "聽寫",
+   "target": "配",
+   "stem": "聽寫：配，藍色配白色看起來很清爽。",
+   "options": [],
+   "answer": "配"
+  },
+  {
+   "id": "D07C04",
+   "lesson": "下L07",
+   "type": "認字",
+   "target": "藍",
+   "stem": "選字：天空＿＿的，像大海一樣。（讀ㄌㄢˊ）",
+   "options": [
+    "藍",
+    "幾",
+    "料",
+    "魔"
+   ],
+   "answer": "藍"
+  },
+  {
+   "id": "D07C05",
+   "lesson": "下L07",
+   "type": "注音",
+   "target": "顏",
+   "stem": "「顏」在「顏色」裡怎麼念？",
+   "options": [
+    "ㄧㄢˊ",
+    "ㄌㄧㄠˋ",
+    "ㄇㄛˊ",
+    "ㄐㄧˇ"
+   ],
+   "answer": "ㄧㄢˊ"
+  },
+  {
+   "id": "D07C06",
+   "lesson": "下L07",
+   "type": "聽寫",
+   "target": "魔",
+   "stem": "聽寫：魔，魔法的魔。",
+   "options": [],
+   "answer": "魔"
+  },
+  {
+   "id": "D07C07",
+   "lesson": "下L07",
+   "type": "認字",
+   "target": "料",
+   "stem": "選字：畫畫前先準備好材＿。（讀ㄌㄧㄠˋ）",
+   "options": [
+    "料",
+    "經",
+    "趣",
+    "已"
+   ],
+   "answer": "料"
+  },
+  {
+   "id": "D07C08",
+   "lesson": "下L07",
+   "type": "注音",
+   "target": "幾",
+   "stem": "「幾」在「你有幾枝彩色筆呢？」裡怎麼念？",
+   "options": [
+    "ㄐㄧㄥ",
+    "ㄐㄧ",
+    "ㄐㄧˇ",
+    "ㄧˇ"
+   ],
+   "answer": "ㄐㄧˇ"
+  },
+  {
+   "id": "D07C09",
+   "lesson": "下L07",
+   "type": "聽寫",
+   "target": "已",
+   "stem": "聽寫：已，已經的已。",
+   "options": [],
+   "answer": "已"
+  },
+  {
+   "id": "D07C10",
+   "lesson": "下L07",
+   "type": "認字",
+   "target": "經",
+   "stem": "選字：我們＿過公園去學校。（讀ㄐㄧㄥ）",
+   "options": [
+    "混",
+    "呵",
+    "經",
+    "將"
+   ],
+   "answer": "經"
+  },
+  {
+   "id": "D07C11",
+   "lesson": "下L07",
+   "type": "注音",
+   "target": "趣",
+   "stem": "「趣」在「有趣」裡怎麼念？",
+   "options": [
+    "ㄐㄧㄤ",
+    "ㄏㄜ",
+    "ㄏㄨㄣˋ",
+    "ㄑㄩˋ"
+   ],
+   "answer": "ㄑㄩˋ"
+  },
+  {
+   "id": "D07C12",
+   "lesson": "下L07",
+   "type": "聽寫",
+   "target": "呵",
+   "stem": "聽寫：呵，弟弟呵呵笑個不停。",
+   "options": [],
+   "answer": "呵"
+  },
+  {
+   "id": "D07C13",
+   "lesson": "下L07",
+   "type": "認字",
+   "target": "將",
+   "stem": "選字：火車＿要慢慢進站了。（讀ㄐㄧㄤ）",
+   "options": [
+    "橙",
+    "神",
+    "棒",
+    "將"
+   ],
+   "answer": "將"
+  },
+  {
+   "id": "D07C14",
+   "lesson": "下L07",
+   "type": "注音",
+   "target": "混",
+   "stem": "「混」在「混合」裡怎麼念？",
+   "options": [
+    "ㄕㄣˊ",
+    "ㄏㄨㄣˋ",
+    "ㄔㄥˊ",
+    "ㄅㄤˋ"
+   ],
+   "answer": "ㄏㄨㄣˋ"
+  },
+  {
+   "id": "D07C15",
+   "lesson": "下L07",
+   "type": "聽寫",
+   "target": "橙",
+   "stem": "聽寫：橙，橙色的橙。",
+   "options": [],
+   "answer": "橙"
+  },
+  {
+   "id": "D07C16",
+   "lesson": "下L07",
+   "type": "認字",
+   "target": "棒",
+   "stem": "選字：你畫得真＿，繼續加油。（讀ㄅㄤˋ）",
+   "options": [
+    "棒",
+    "調",
+    "配",
+    "盤"
+   ],
+   "answer": "棒"
+  },
+  {
+   "id": "D07C17",
+   "lesson": "下L07",
+   "type": "注音",
+   "target": "神",
+   "stem": "「神」在「神奇」裡怎麼念？",
+   "options": [
+    "ㄆㄟˋ",
+    "ㄆㄢˊ",
+    "ㄊㄧㄠˊ",
+    "ㄕㄣˊ"
+   ],
+   "answer": "ㄕㄣˊ"
+  },
+  {
+   "id": "D07W01",
+   "lesson": "下L07",
+   "type": "選詞",
+   "target": "調色盤",
+   "stem": "選詞：＿上擠了三種顏色。",
+   "options": [
+    "顏料",
+    "顏色",
+    "魔法",
+    "調色盤"
+   ],
+   "answer": "調色盤"
+  },
+  {
+   "id": "D07W02",
+   "lesson": "下L07",
+   "type": "拼詞",
+   "target": "顏色",
+   "stem": "拼詞：色、顏。彩虹有七種漂亮的＿。",
+   "options": [
+    "混合",
+    "有趣",
+    "顏色",
+    "已經"
+   ],
+   "answer": "顏色"
+  },
+  {
+   "id": "D07W03",
+   "lesson": "下L07",
+   "type": "選詞",
+   "target": "魔法",
+   "stem": "選詞：故事裡的＿棒會發光。",
+   "options": [
+    "有趣",
+    "魔法",
+    "混合",
+    "橙色"
+   ],
+   "answer": "魔法"
+  },
+  {
+   "id": "D07W04",
+   "lesson": "下L07",
+   "type": "拼詞",
+   "target": "顏料",
+   "stem": "拼詞：料、顏。＿沾到手要洗乾淨。",
+   "options": [
+    "顏料",
+    "橙色",
+    "混合",
+    "神奇"
+   ],
+   "answer": "顏料"
+  },
+  {
+   "id": "D07W05",
+   "lesson": "下L07",
+   "type": "選詞",
+   "target": "已經",
+   "stem": "選詞：妹妹＿學會綁鞋帶。",
+   "options": [
+    "神奇",
+    "橙色",
+    "已經",
+    "顏色"
+   ],
+   "answer": "已經"
+  },
+  {
+   "id": "D07W06",
+   "lesson": "下L07",
+   "type": "拼詞",
+   "target": "有趣",
+   "stem": "拼詞：趣、有。科學實驗既＿又好玩。",
+   "options": [
+    "有趣",
+    "顏色",
+    "魔法",
+    "神奇"
+   ],
+   "answer": "有趣"
+  },
+  {
+   "id": "D07W07",
+   "lesson": "下L07",
+   "type": "選詞",
+   "target": "混合",
+   "stem": "選詞：紅和藍＿變成紫色。",
+   "options": [
+    "顏色",
+    "魔法",
+    "混合",
+    "顏料"
+   ],
+   "answer": "混合"
+  },
+  {
+   "id": "D07W08",
+   "lesson": "下L07",
+   "type": "拼詞",
+   "target": "橙色",
+   "stem": "拼詞：色、橙。我穿＿的外套去上學。",
+   "options": [
+    "魔法",
+    "已經",
+    "顏料",
+    "橙色"
+   ],
+   "answer": "橙色"
+  },
+  {
+   "id": "D07W09",
+   "lesson": "下L07",
+   "type": "選詞",
+   "target": "神奇",
+   "stem": "選詞：種子發芽真是＿。",
+   "options": [
+    "已經",
+    "顏料",
+    "有趣",
+    "神奇"
+   ],
+   "answer": "神奇"
+  },
+  {
+   "id": "D07S01",
+   "lesson": "下L07",
+   "type": "拼句",
+   "target": "顏色",
+   "stem": "拼句：彩虹有七種漂亮的＿。選出正確的語詞。",
+   "options": [
+    "有趣",
+    "已經",
+    "混合",
+    "顏色"
+   ],
+   "answer": "顏色"
+  },
+  {
+   "id": "D07S02",
+   "lesson": "下L07",
+   "type": "拼句",
+   "target": "調色盤",
+   "stem": "拼句：把「上擠了／三種顏色／調色盤」排成正確的句子。",
+   "options": [
+    "調色盤上擠了三種顏色。",
+    "上擠了三種顏色調色盤。",
+    "調色盤三種顏色上擠了。",
+    "三種顏色調色盤上擠了。"
+   ],
+   "answer": "調色盤上擠了三種顏色。"
+  }
+ ],
+ "story": {
+  "title": "調色盤的魔法",
+  "text": "小莉把調色盤放在桌上，配了藍色和黃色顏料。她呵呵笑著說：「這像魔法一樣神奇！」幾種顏色混合以後，變出橙色。她已經畫好太陽，將要再畫彩虹。經老師一看，笑說：「真有趣，妳畫得真棒！」小莉開心地舉起畫。",
+  "usedChars": [
+   "調",
+   "盤",
+   "配",
+   "藍",
+   "顏",
+   "魔",
+   "料",
+   "幾",
+   "已",
+   "經",
+   "趣",
+   "呵",
+   "將",
+   "混",
+   "橙",
+   "棒",
+   "神"
+  ],
+  "usedWords": [
+   "調色盤",
+   "顏色",
+   "魔法",
+   "顏料",
+   "已經",
+   "有趣",
+   "混合",
+   "橙色",
+   "神奇"
+  ]
+ }
+}

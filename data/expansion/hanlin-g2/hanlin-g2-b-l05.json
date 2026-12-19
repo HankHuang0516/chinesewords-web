@@ -1,0 +1,1170 @@
+{
+ "id": "hanlin-g2-b-l05",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 5,
+ "title": "笑容回來了",
+ "theme": "笑容回來了",
+ "groups": [
+  [
+   "容",
+   "丟",
+   "負",
+   "責",
+   "收",
+   "漸"
+  ],
+  [
+   "臉",
+   "雖",
+   "換",
+   "工",
+   "總",
+   "親"
+  ],
+  [
+   "切",
+   "慢",
+   "利",
+   "合",
+   "式",
+   "露"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "容",
+   "kind": "write",
+   "zhuyin": "ㄖㄨㄥˊ",
+   "otherReadings": [],
+   "radical": "宀",
+   "strokeCount": 10,
+   "textbookWords": [
+    "笑容"
+   ],
+   "sentences": [
+    "她的笑容像陽光一樣溫暖。"
+   ],
+   "dictation": [
+    {
+     "line": "她的笑容非常溫暖。",
+     "zhuyin": "ㄖㄨㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "丟",
+   "kind": "write",
+   "zhuyin": "ㄉㄧㄡ",
+   "otherReadings": [],
+   "radical": "一",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "不要把垃圾丟在地上。"
+   ],
+   "dictation": [
+    {
+     "line": "我們不要亂丟垃圾。",
+     "zhuyin": "ㄉㄧㄡ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "負",
+   "kind": "write",
+   "zhuyin": "ㄈㄨˋ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 9,
+   "textbookWords": [
+    "負責"
+   ],
+   "sentences": [
+    "每個人都要負責自己的事。"
+   ],
+   "dictation": [
+    {
+     "line": "他負責打掃我們的教室。",
+     "zhuyin": "ㄈㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "責",
+   "kind": "write",
+   "zhuyin": "ㄗㄜˊ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 11,
+   "textbookWords": [
+    "負責"
+   ],
+   "sentences": [
+    "老師說做事要有責任感。"
+   ],
+   "dictation": [
+    {
+     "line": "做事要有責任感才好。",
+     "zhuyin": "ㄗㄜˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "收",
+   "kind": "write",
+   "zhuyin": "ㄕㄡ",
+   "otherReadings": [],
+   "radical": "攴",
+   "strokeCount": 6,
+   "textbookWords": [
+    "資源回收"
+   ],
+   "sentences": [
+    "我把玩具收進箱子裡。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽把衣服收進來。",
+     "zhuyin": "ㄕㄡ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "漸",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄢˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 14,
+   "textbookWords": [
+    "漸漸"
+   ],
+   "sentences": [
+    "天色漸漸暗下來了。"
+   ],
+   "dictation": [
+    {
+     "line": "天氣漸漸地變涼了。",
+     "zhuyin": "ㄐㄧㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "臉",
+   "kind": "write",
+   "zhuyin": "ㄌㄧㄢˇ",
+   "otherReadings": [],
+   "radical": "肉",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [
+    "妹妹的臉紅通通的。"
+   ],
+   "dictation": [
+    {
+     "line": "哥哥的臉被太陽曬紅了。",
+     "zhuyin": "ㄌㄧㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "雖",
+   "kind": "write",
+   "zhuyin": "ㄙㄨㄟ",
+   "otherReadings": [],
+   "radical": "隹",
+   "strokeCount": 17,
+   "textbookWords": [
+    "雖然"
+   ],
+   "sentences": [
+    "雖然下雨我們還是去上學。"
+   ],
+   "dictation": [
+    {
+     "line": "雖然下雨我們還是出門。",
+     "zhuyin": "ㄙㄨㄟ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "換",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄢˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "我換上乾淨的衣服出門。"
+   ],
+   "dictation": [
+    {
+     "line": "我換上了一雙新鞋子。",
+     "zhuyin": "ㄏㄨㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "工",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄥ",
+   "otherReadings": [],
+   "radical": "工",
+   "strokeCount": 3,
+   "textbookWords": [
+    "工作"
+   ],
+   "sentences": [
+    "工人在工地蓋房子。"
+   ],
+   "dictation": [
+    {
+     "line": "爸爸每天工作很辛苦。",
+     "zhuyin": "ㄍㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "總",
+   "kind": "write",
+   "zhuyin": "ㄗㄨㄥˇ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 17,
+   "textbookWords": [
+    "總是"
+   ],
+   "sentences": [
+    "他總是第一個幫助別人。"
+   ],
+   "dictation": [
+    {
+     "line": "他總是笑咪咪地說話。",
+     "zhuyin": "ㄗㄨㄥˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "親",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄣ",
+   "otherReadings": [
+    [
+     "ㄑㄧㄥˋ",
+     []
+    ]
+   ],
+   "radical": "見",
+   "strokeCount": 16,
+   "textbookWords": [
+    "親切"
+   ],
+   "sentences": [
+    "阿姨親切地和我打招呼。"
+   ],
+   "dictation": [
+    {
+     "line": "老師很親切地教我們。",
+     "zhuyin": "ㄑㄧㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "切",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄝˋ",
+   "otherReadings": [
+    [
+     "ㄑㄧㄝ",
+     []
+    ]
+   ],
+   "radical": "刀",
+   "strokeCount": 4,
+   "textbookWords": [
+    "親切"
+   ],
+   "sentences": [
+    "店員親切的態度讓人開心。"
+   ],
+   "dictation": [
+    {
+     "line": "店員親切地招呼客人。",
+     "zhuyin": "ㄑㄧㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "慢",
+   "kind": "write",
+   "zhuyin": "ㄇㄢˋ",
+   "otherReadings": [],
+   "radical": "心",
+   "strokeCount": 14,
+   "textbookWords": [
+    "慢慢"
+   ],
+   "sentences": [
+    "烏龜慢慢爬向池塘邊。"
+   ],
+   "dictation": [
+    {
+     "line": "小烏龜慢慢地爬行。",
+     "zhuyin": "ㄇㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "利",
+   "kind": "write",
+   "zhuyin": "ㄌㄧˋ",
+   "otherReadings": [],
+   "radical": "刀",
+   "strokeCount": 7,
+   "textbookWords": [
+    "利用"
+   ],
+   "sentences": [
+    "我們要利用時間讀書。"
+   ],
+   "dictation": [
+    {
+     "line": "我們利用廢紙畫畫。",
+     "zhuyin": "ㄌㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "合",
+   "kind": "write",
+   "zhuyin": "ㄏㄜˊ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 6,
+   "textbookWords": [
+    "合作"
+   ],
+   "sentences": [
+    "大家合作完成一幅畫。"
+   ],
+   "dictation": [
+    {
+     "line": "大家合作完成作品。",
+     "zhuyin": "ㄏㄜˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "式",
+   "kind": "write",
+   "zhuyin": "ㄕˋ",
+   "otherReadings": [],
+   "radical": "弋",
+   "strokeCount": 6,
+   "textbookWords": [
+    "方式"
+   ],
+   "sentences": [
+    "這種方式做題目很清楚。"
+   ],
+   "dictation": [
+    {
+     "line": "用這種方式很方便。",
+     "zhuyin": "ㄕˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "露",
+   "kind": "write",
+   "zhuyin": "ㄌㄡˋ",
+   "otherReadings": [
+    [
+     "ㄌㄨˋ",
+     []
+    ]
+   ],
+   "radical": "雨",
+   "strokeCount": 21,
+   "textbookWords": [
+    "露出"
+   ],
+   "sentences": [
+    "雲散開後太陽露出來了。"
+   ],
+   "dictation": [
+    {
+     "line": "太陽從雲後露出臉。",
+     "zhuyin": "ㄌㄡˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "亂",
+   "kind": "recognize",
+   "zhuyin": "ㄌㄨㄢˋ",
+   "otherReadings": [],
+   "radical": "乙",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "資",
+   "kind": "recognize",
+   "zhuyin": "ㄗ",
+   "otherReadings": [],
+   "radical": "貝",
+   "strokeCount": 13,
+   "textbookWords": [
+    "資源回收"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "源",
+   "kind": "recognize",
+   "zhuyin": "ㄩㄢˊ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 13,
+   "textbookWords": [
+    "資源回收"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "謝",
+   "kind": "recognize",
+   "zhuyin": "ㄒㄧㄝˋ",
+   "otherReadings": [],
+   "radical": "言",
+   "strokeCount": 17,
+   "textbookWords": [
+    "謝謝"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "微",
+   "kind": "recognize",
+   "zhuyin": "ㄨㄟˊ",
+   "otherReadings": [],
+   "radical": "彳",
+   "strokeCount": 13,
+   "textbookWords": [
+    "微笑"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "笑容",
+   "sentence": "媽媽的笑容讓我很安心。",
+   "dictation": [
+    {
+     "line": "笑容讓人感到溫暖。",
+     "zhuyin": "ㄒㄧㄠˋㄖㄨㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "負責",
+   "sentence": "班長負責收齊大家的作業。",
+   "dictation": [
+    {
+     "line": "班長負責收齊作業本。",
+     "zhuyin": "ㄈㄨˋㄗㄜˊ"
+    }
+   ]
+  },
+  {
+   "w": "資源回收",
+   "sentence": "我們把紙類拿去資源回收。",
+   "dictation": [
+    {
+     "line": "資源回收愛護地球。",
+     "zhuyin": "ㄗㄩㄢˊㄏㄨㄟˊㄕㄡ"
+    }
+   ]
+  },
+  {
+   "w": "漸漸",
+   "sentence": "雨漸漸停了天空變亮。",
+   "dictation": [
+    {
+     "line": "霧漸漸地散開來了。",
+     "zhuyin": "ㄐㄧㄢˋㄐㄧㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "雖然",
+   "sentence": "雖然很累他還是堅持走完。",
+   "dictation": [
+    {
+     "line": "雖然很累但是很開心。",
+     "zhuyin": "ㄙㄨㄟㄖㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "工作",
+   "sentence": "爸爸的工作是開公車。",
+   "dictation": [
+    {
+     "line": "工作時要專心認真。",
+     "zhuyin": "ㄍㄨㄥㄗㄨㄛˋ"
+    }
+   ]
+  },
+  {
+   "w": "總是",
+   "sentence": "奶奶總是笑咪咪的。",
+   "dictation": [
+    {
+     "line": "奶奶總是早起運動。",
+     "zhuyin": "ㄗㄨㄥˇㄕˋ"
+    }
+   ]
+  },
+  {
+   "w": "親切",
+   "sentence": "護士親切地問我哪裡不舒服。",
+   "dictation": [
+    {
+     "line": "護士親切地問候我。",
+     "zhuyin": "ㄑㄧㄣㄑㄧㄝˋ"
+    }
+   ]
+  },
+  {
+   "w": "慢慢",
+   "sentence": "慢慢走不要跑才安全。",
+   "dictation": [
+    {
+     "line": "慢慢走路不要用跑的。",
+     "zhuyin": "ㄇㄢˋㄇㄢˋ"
+    }
+   ]
+  },
+  {
+   "w": "利用",
+   "sentence": "利用廢紙做成小卡片。",
+   "dictation": [
+    {
+     "line": "好好利用時間多讀書。",
+     "zhuyin": "ㄌㄧˋㄩㄥˋ"
+    }
+   ]
+  },
+  {
+   "w": "合作",
+   "sentence": "合作能讓事情更快完成。",
+   "dictation": [
+    {
+     "line": "合作的力量非常大。",
+     "zhuyin": "ㄏㄜˊㄗㄨㄛˋ"
+    }
+   ]
+  },
+  {
+   "w": "謝謝",
+   "sentence": "謝謝你幫我撿起鉛筆。",
+   "dictation": [
+    {
+     "line": "謝謝你常常幫助我。",
+     "zhuyin": "ㄒㄧㄝˋ˙ㄒㄧㄝ"
+    }
+   ]
+  },
+  {
+   "w": "微笑",
+   "sentence": "她微笑著向大家揮手。",
+   "dictation": [
+    {
+     "line": "她微笑著向我點頭。",
+     "zhuyin": "ㄨㄟˊㄒㄧㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "方式",
+   "sentence": "換個方式想問題就懂了。",
+   "dictation": [
+    {
+     "line": "換一個方式想一想。",
+     "zhuyin": "ㄈㄤㄕˋ"
+    }
+   ]
+  },
+  {
+   "w": "露出",
+   "sentence": "小花從土裡露出小芽。",
+   "dictation": [
+    {
+     "line": "小花露出可愛的臉。",
+     "zhuyin": "ㄌㄡˋㄔㄨ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D05C01",
+   "lesson": "下L05",
+   "type": "認字",
+   "target": "容",
+   "stem": "選字：她的笑＿像陽光一樣溫暖。（讀ㄖㄨㄥˊ）",
+   "options": [
+    "負",
+    "收",
+    "容",
+    "責"
+   ],
+   "answer": "容"
+  },
+  {
+   "id": "D05C02",
+   "lesson": "下L05",
+   "type": "注音",
+   "target": "丟",
+   "stem": "「丟」在「不要把垃圾丟在地上。」裡怎麼念？",
+   "options": [
+    "ㄈㄨˋ",
+    "ㄉㄧㄡ",
+    "ㄗㄜˊ",
+    "ㄕㄡ"
+   ],
+   "answer": "ㄉㄧㄡ"
+  },
+  {
+   "id": "D05C03",
+   "lesson": "下L05",
+   "type": "聽寫",
+   "target": "負",
+   "stem": "聽寫：負，負責的負。",
+   "options": [],
+   "answer": "負"
+  },
+  {
+   "id": "D05C04",
+   "lesson": "下L05",
+   "type": "認字",
+   "target": "責",
+   "stem": "選字：老師說做事要有＿任感。（讀ㄗㄜˊ）",
+   "options": [
+    "漸",
+    "責",
+    "臉",
+    "雖"
+   ],
+   "answer": "責"
+  },
+  {
+   "id": "D05C05",
+   "lesson": "下L05",
+   "type": "注音",
+   "target": "收",
+   "stem": "「收」在「資源回收」裡怎麼念？",
+   "options": [
+    "ㄌㄧㄢˇ",
+    "ㄕㄡ",
+    "ㄐㄧㄢˋ",
+    "ㄙㄨㄟ"
+   ],
+   "answer": "ㄕㄡ"
+  },
+  {
+   "id": "D05C06",
+   "lesson": "下L05",
+   "type": "聽寫",
+   "target": "漸",
+   "stem": "聽寫：漸，漸漸的漸。",
+   "options": [],
+   "answer": "漸"
+  },
+  {
+   "id": "D05C07",
+   "lesson": "下L05",
+   "type": "認字",
+   "target": "臉",
+   "stem": "選字：妹妹的＿紅通通的。（讀ㄌㄧㄢˇ）",
+   "options": [
+    "換",
+    "臉",
+    "工",
+    "總"
+   ],
+   "answer": "臉"
+  },
+  {
+   "id": "D05C08",
+   "lesson": "下L05",
+   "type": "注音",
+   "target": "雖",
+   "stem": "「雖」在「雖然」裡怎麼念？",
+   "options": [
+    "ㄙㄨㄟ",
+    "ㄍㄨㄥ",
+    "ㄏㄨㄢˋ",
+    "ㄗㄨㄥˇ"
+   ],
+   "answer": "ㄙㄨㄟ"
+  },
+  {
+   "id": "D05C09",
+   "lesson": "下L05",
+   "type": "聽寫",
+   "target": "換",
+   "stem": "聽寫：換，我換上乾淨的衣服出門。",
+   "options": [],
+   "answer": "換"
+  },
+  {
+   "id": "D05C10",
+   "lesson": "下L05",
+   "type": "認字",
+   "target": "工",
+   "stem": "選字：＿人在＿地蓋房子。（讀ㄍㄨㄥ）",
+   "options": [
+    "親",
+    "切",
+    "工",
+    "慢"
+   ],
+   "answer": "工"
+  },
+  {
+   "id": "D05C11",
+   "lesson": "下L05",
+   "type": "注音",
+   "target": "總",
+   "stem": "「總」在「總是」裡怎麼念？",
+   "options": [
+    "ㄑㄧㄝˋ",
+    "ㄑㄧㄣ",
+    "ㄗㄨㄥˇ",
+    "ㄇㄢˋ"
+   ],
+   "answer": "ㄗㄨㄥˇ"
+  },
+  {
+   "id": "D05C12",
+   "lesson": "下L05",
+   "type": "聽寫",
+   "target": "親",
+   "stem": "聽寫：親，親切的親。",
+   "options": [],
+   "answer": "親"
+  },
+  {
+   "id": "D05C13",
+   "lesson": "下L05",
+   "type": "認字",
+   "target": "切",
+   "stem": "選字：店員親＿的態度讓人開心。（讀ㄑㄧㄝˋ）",
+   "options": [
+    "利",
+    "合",
+    "式",
+    "切"
+   ],
+   "answer": "切"
+  },
+  {
+   "id": "D05C14",
+   "lesson": "下L05",
+   "type": "注音",
+   "target": "慢",
+   "stem": "「慢」在「慢慢」裡怎麼念？",
+   "options": [
+    "ㄇㄢˋ",
+    "ㄌㄧˋ",
+    "ㄕˋ",
+    "ㄏㄜˊ"
+   ],
+   "answer": "ㄇㄢˋ"
+  },
+  {
+   "id": "D05C15",
+   "lesson": "下L05",
+   "type": "聽寫",
+   "target": "利",
+   "stem": "聽寫：利，利用的利。",
+   "options": [],
+   "answer": "利"
+  },
+  {
+   "id": "D05C16",
+   "lesson": "下L05",
+   "type": "認字",
+   "target": "合",
+   "stem": "選字：大家＿作完成一幅畫。（讀ㄏㄜˊ）",
+   "options": [
+    "資",
+    "合",
+    "亂",
+    "露"
+   ],
+   "answer": "合"
+  },
+  {
+   "id": "D05C17",
+   "lesson": "下L05",
+   "type": "注音",
+   "target": "式",
+   "stem": "「式」在「方式」裡怎麼念？",
+   "options": [
+    "ㄌㄡˋ",
+    "ㄕˋ",
+    "ㄌㄨㄢˋ",
+    "ㄗ"
+   ],
+   "answer": "ㄕˋ"
+  },
+  {
+   "id": "D05C18",
+   "lesson": "下L05",
+   "type": "聽寫",
+   "target": "露",
+   "stem": "聽寫：露，露出的露。",
+   "options": [],
+   "answer": "露"
+  },
+  {
+   "id": "D05W01",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "笑容",
+   "stem": "選詞：媽媽的＿讓我很安心。",
+   "options": [
+    "漸漸",
+    "工作",
+    "雖然",
+    "笑容"
+   ],
+   "answer": "笑容"
+  },
+  {
+   "id": "D05W02",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "負責",
+   "stem": "拼詞：責、負。班長＿收齊大家的作業。",
+   "options": [
+    "負責",
+    "工作",
+    "總是",
+    "雖然"
+   ],
+   "answer": "負責"
+  },
+  {
+   "id": "D05W03",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "資源回收",
+   "stem": "選詞：我們把紙類拿去＿。",
+   "options": [
+    "資源回收",
+    "工作",
+    "漸漸",
+    "雖然"
+   ],
+   "answer": "資源回收"
+  },
+  {
+   "id": "D05W04",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "漸漸",
+   "stem": "拼詞：漸、漸。雨＿停了天空變亮。",
+   "options": [
+    "漸漸",
+    "總是",
+    "親切",
+    "慢慢"
+   ],
+   "answer": "漸漸"
+  },
+  {
+   "id": "D05W05",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "雖然",
+   "stem": "選詞：＿很累他還是堅持走完。",
+   "options": [
+    "慢慢",
+    "親切",
+    "雖然",
+    "利用"
+   ],
+   "answer": "雖然"
+  },
+  {
+   "id": "D05W06",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "工作",
+   "stem": "拼詞：作、工。爸爸的＿是開公車。",
+   "options": [
+    "工作",
+    "慢慢",
+    "合作",
+    "利用"
+   ],
+   "answer": "工作"
+  },
+  {
+   "id": "D05W07",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "總是",
+   "stem": "選詞：奶奶＿笑咪咪的。",
+   "options": [
+    "利用",
+    "合作",
+    "謝謝",
+    "總是"
+   ],
+   "answer": "總是"
+  },
+  {
+   "id": "D05W08",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "親切",
+   "stem": "拼詞：切、親。護士＿地問我哪裡不舒服。",
+   "options": [
+    "微笑",
+    "合作",
+    "親切",
+    "謝謝"
+   ],
+   "answer": "親切"
+  },
+  {
+   "id": "D05W09",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "慢慢",
+   "stem": "選詞：＿走不要跑才安全。",
+   "options": [
+    "謝謝",
+    "微笑",
+    "方式",
+    "慢慢"
+   ],
+   "answer": "慢慢"
+  },
+  {
+   "id": "D05W10",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "利用",
+   "stem": "拼詞：用、利。＿廢紙做成小卡片。",
+   "options": [
+    "露出",
+    "利用",
+    "微笑",
+    "方式"
+   ],
+   "answer": "利用"
+  },
+  {
+   "id": "D05W11",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "合作",
+   "stem": "選詞：＿能讓事情更快完成。",
+   "options": [
+    "露出",
+    "方式",
+    "笑容",
+    "合作"
+   ],
+   "answer": "合作"
+  },
+  {
+   "id": "D05W12",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "謝謝",
+   "stem": "拼詞：謝、謝。＿你幫我撿起鉛筆。",
+   "options": [
+    "謝謝",
+    "笑容",
+    "負責",
+    "露出"
+   ],
+   "answer": "謝謝"
+  },
+  {
+   "id": "D05W13",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "微笑",
+   "stem": "選詞：她＿著向大家揮手。",
+   "options": [
+    "微笑",
+    "漸漸",
+    "笑容",
+    "負責"
+   ],
+   "answer": "微笑"
+  },
+  {
+   "id": "D05W14",
+   "lesson": "下L05",
+   "type": "拼詞",
+   "target": "方式",
+   "stem": "拼詞：式、方。換個＿想問題就懂了。",
+   "options": [
+    "雖然",
+    "負責",
+    "方式",
+    "漸漸"
+   ],
+   "answer": "方式"
+  },
+  {
+   "id": "D05W15",
+   "lesson": "下L05",
+   "type": "選詞",
+   "target": "露出",
+   "stem": "選詞：小花從土裡＿小芽。",
+   "options": [
+    "工作",
+    "漸漸",
+    "雖然",
+    "露出"
+   ],
+   "answer": "露出"
+  },
+  {
+   "id": "D05S01",
+   "lesson": "下L05",
+   "type": "拼句",
+   "target": "負責",
+   "stem": "拼句：班長＿收齊大家的作業。選出正確的語詞。",
+   "options": [
+    "負責",
+    "雖然",
+    "總是",
+    "工作"
+   ],
+   "answer": "負責"
+  },
+  {
+   "id": "D05S02",
+   "lesson": "下L05",
+   "type": "拼句",
+   "target": "親切",
+   "stem": "拼句：把「地問我哪／裡不舒服／護士親切」排成正確的句子。",
+   "options": [
+    "護士親切地問我哪裡不舒服。",
+    "護士親切裡不舒服地問我哪。",
+    "裡不舒服護士親切地問我哪。",
+    "地問我哪裡不舒服護士親切。"
+   ],
+   "answer": "護士親切地問我哪裡不舒服。"
+  }
+ ],
+ "story": {
+  "title": "笑容回來了",
+  "text": "小安負責資源回收，卻把一袋紙丟錯地方，臉上沒了笑容。老師親切地說：「慢慢來，我們一起想辦法。」雖然工作很多，大家合作利用舊紙箱重新分類，漸漸把教室收拾乾淨。總是愛笑的妹妹換了一種方式提醒大家，還露出微笑說謝謝。小安也笑了，笑容又回來了。",
+  "usedChars": [
+   "容",
+   "丟",
+   "負",
+   "責",
+   "收",
+   "漸",
+   "臉",
+   "雖",
+   "換",
+   "工",
+   "總",
+   "親",
+   "切",
+   "慢",
+   "利",
+   "合",
+   "式",
+   "露"
+  ],
+  "usedWords": [
+   "笑容",
+   "負責",
+   "資源回收",
+   "漸漸",
+   "雖然",
+   "工作",
+   "總是",
+   "親切",
+   "慢慢",
+   "利用",
+   "合作",
+   "謝謝",
+   "微笑",
+   "方式",
+   "露出"
+  ]
+ }
+}
