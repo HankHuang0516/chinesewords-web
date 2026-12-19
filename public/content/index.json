@@ -2808,8 +2808,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 21,
-   "charCount": 372,
+   "lessonCount": 42,
+   "charCount": 757,
    "terms": [
     {
      "term": "上",
@@ -2957,133 +2957,7 @@
        "icon": "✍️",
        "file": "content/nani-g6-a-l12.json",
        "publisher": "nani"
-      }
-     ]
-    },
-    {
-     "term": "下",
-     "lessons": [
-      {
-       "id": "nani-g6-b-l01",
-       "term": "下",
-       "lesson": 1,
-       "title": "風中騎士",
-       "chars": "矛盾娛帥跤厚供諄誨竅嘯叮嚀廟尿煞霎疤臊",
-       "ready": true,
-       "theme": "風中騎士",
-       "icon": "🏍️",
-       "file": "content/nani-g6-b-l01.json",
-       "publisher": "nani"
       },
-      {
-       "id": "nani-g6-b-l02",
-       "term": "下",
-       "lesson": 2,
-       "title": "達駭黑熊",
-       "chars": "獵尚括糞寮狩迫脅殺遵骸窩杉翼奄黎喉嚨吟",
-       "ready": true,
-       "theme": "達駭黑熊",
-       "icon": "🐻",
-       "file": "content/nani-g6-b-l02.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l03",
-       "term": "下",
-       "lesson": 3,
-       "title": "楊氏之子",
-       "chars": "梁氏詣乃梅曰禽姓尊選軼膾炙典寓邏輯例捷",
-       "ready": true,
-       "theme": "楊氏之子",
-       "icon": "👦",
-       "file": "content/nani-g6-b-l03.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l04",
-       "term": "下",
-       "lesson": 4,
-       "title": "談夢想",
-       "chars": "蜿蜒荊棘嚮逐伐域楷憾岔契遐邇奠屹沮餒豫",
-       "ready": true,
-       "theme": "談夢想",
-       "icon": "💭",
-       "file": "content/nani-g6-b-l04.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l05",
-       "term": "下",
-       "lesson": 5,
-       "title": "蒂烈娜",
-       "chars": "畔巒鰭韌鞭蒼恰倚胖搶頸勁洶湧湍猛濺",
-       "ready": true,
-       "theme": "蒂烈娜",
-       "icon": "🌸",
-       "file": "content/nani-g6-b-l05.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l06",
-       "term": "下",
-       "lesson": 6,
-       "title": "不怕",
-       "chars": "賓紐匯遙赴竊查葡萄忐忑按愚蠢犯憤恨涯汰",
-       "ready": true,
-       "theme": "不怕",
-       "icon": "💪",
-       "file": "content/nani-g6-b-l06.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l07",
-       "term": "下",
-       "lesson": 7,
-       "title": "打開心中的窗",
-       "chars": "扉狹寞疏潑憐循矩稔蝸兢攀繭懇敦咀殷彌",
-       "ready": true,
-       "theme": "打開心中的窗",
-       "icon": "🪟",
-       "file": "content/nani-g6-b-l07.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l08",
-       "term": "下",
-       "lesson": 8,
-       "title": "努力愛春華",
-       "chars": "權糾德諱凰驪伏邋遢拘遜冊摯厭濤迴盪囑",
-       "ready": true,
-       "theme": "努力愛春華",
-       "icon": "🌱",
-       "file": "content/nani-g6-b-l08.json",
-       "publisher": "nani"
-      },
-      {
-       "id": "nani-g6-b-l09",
-       "term": "下",
-       "lesson": 9,
-       "title": "每一個孩子都有一條自己的小路",
-       "chars": "蔚忠夥檻蒲曠綺誦",
-       "ready": true,
-       "theme": "每一個孩子都有一條自己的小路",
-       "icon": "🛤️",
-       "file": "content/nani-g6-b-l09.json",
-       "publisher": "nani"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "grade": 6,
-   "open": true,
-   "lessonCount": 21,
-   "charCount": 385,
-   "terms": [
-    {
-     "term": "上",
-     "lessons": [
       {
        "id": "hanlin-g6-a-l01",
        "term": "上",
@@ -3233,6 +3107,114 @@
     {
      "term": "下",
      "lessons": [
+      {
+       "id": "nani-g6-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "風中騎士",
+       "chars": "矛盾娛帥跤厚供諄誨竅嘯叮嚀廟尿煞霎疤臊",
+       "ready": true,
+       "theme": "風中騎士",
+       "icon": "🏍️",
+       "file": "content/nani-g6-b-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "達駭黑熊",
+       "chars": "獵尚括糞寮狩迫脅殺遵骸窩杉翼奄黎喉嚨吟",
+       "ready": true,
+       "theme": "達駭黑熊",
+       "icon": "🐻",
+       "file": "content/nani-g6-b-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "楊氏之子",
+       "chars": "梁氏詣乃梅曰禽姓尊選軼膾炙典寓邏輯例捷",
+       "ready": true,
+       "theme": "楊氏之子",
+       "icon": "👦",
+       "file": "content/nani-g6-b-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "談夢想",
+       "chars": "蜿蜒荊棘嚮逐伐域楷憾岔契遐邇奠屹沮餒豫",
+       "ready": true,
+       "theme": "談夢想",
+       "icon": "💭",
+       "file": "content/nani-g6-b-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "蒂烈娜",
+       "chars": "畔巒鰭韌鞭蒼恰倚胖搶頸勁洶湧湍猛濺",
+       "ready": true,
+       "theme": "蒂烈娜",
+       "icon": "🌸",
+       "file": "content/nani-g6-b-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "不怕",
+       "chars": "賓紐匯遙赴竊查葡萄忐忑按愚蠢犯憤恨涯汰",
+       "ready": true,
+       "theme": "不怕",
+       "icon": "💪",
+       "file": "content/nani-g6-b-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "打開心中的窗",
+       "chars": "扉狹寞疏潑憐循矩稔蝸兢攀繭懇敦咀殷彌",
+       "ready": true,
+       "theme": "打開心中的窗",
+       "icon": "🪟",
+       "file": "content/nani-g6-b-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "努力愛春華",
+       "chars": "權糾德諱凰驪伏邋遢拘遜冊摯厭濤迴盪囑",
+       "ready": true,
+       "theme": "努力愛春華",
+       "icon": "🌱",
+       "file": "content/nani-g6-b-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g6-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "每一個孩子都有一條自己的小路",
+       "chars": "蔚忠夥檻蒲曠綺誦",
+       "ready": true,
+       "theme": "每一個孩子都有一條自己的小路",
+       "icon": "🛤️",
+       "file": "content/nani-g6-b-l09.json",
+       "publisher": "nani"
+      },
       {
        "id": "hanlin-g6-b-l01",
        "term": "下",
