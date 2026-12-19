@@ -1,12 +1,12 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 5136,
+ "total": 5757,
  "counts": {
   "介面圖示": 91,
-  "課卡圖示": 130,
-  "生字句子圖": 2576,
+  "課卡圖示": 154,
+  "生字句子圖": 3053,
   "測驗圖": 1204,
-  "故事圖": 891,
+  "故事圖": 1011,
   "背景圖": 244
  },
  "entries": [
@@ -58012,6 +58012,7314 @@
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/cover",
+   "path": "public/art/hanlin-g2-a-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "《我的心情》課卡圖：我的心情",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/cover",
+   "path": "public/art/hanlin-g2-a-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "《彩色的天空》課卡圖：彩色的天空",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/cover",
+   "path": "public/art/hanlin-g2-a-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "《國王做新衣》課卡圖：國王做新衣",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/cover",
+   "path": "public/art/hanlin-g2-a-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "《水草下的呱呱》課卡圖：水草下的呱呱",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/cover",
+   "path": "public/art/hanlin-g2-a-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "《沙灘上的畫》課卡圖：沙灘上的畫",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/cover",
+   "path": "public/art/hanlin-g2-a-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "《草叢裡的星星》課卡圖：草叢裡的星星",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/cover",
+   "path": "public/art/hanlin-g2-a-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "《不一樣的美食》課卡圖：不一樣的美食",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/cover",
+   "path": "public/art/hanlin-g2-a-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "《美食分享日》課卡圖：美食分享日",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/cover",
+   "path": "public/art/hanlin-g2-a-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "《好味道》課卡圖：好味道",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/cover",
+   "path": "public/art/hanlin-g2-a-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "《加加減減》課卡圖：加加減減",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/cover",
+   "path": "public/art/hanlin-g2-a-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "《奇怪的門》課卡圖：奇怪的門",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/cover",
+   "path": "public/art/hanlin-g2-a-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "《詠鵝》課卡圖：詠鵝",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/cover",
+   "path": "public/art/hanlin-g2-b-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "《種子旅行真奇妙》課卡圖：種子旅行真奇妙",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/cover",
+   "path": "public/art/hanlin-g2-b-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "《小水滴愛上探險》課卡圖：小水滴愛上探險",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/cover",
+   "path": "public/art/hanlin-g2-b-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "《紫斑蝶向北飛》課卡圖：紫斑蝶向北飛",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/cover",
+   "path": "public/art/hanlin-g2-b-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "《一場雨》課卡圖：一場雨",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/cover",
+   "path": "public/art/hanlin-g2-b-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "《笑容回來了》課卡圖：笑容回來了",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/cover",
+   "path": "public/art/hanlin-g2-b-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "《好好的說話》課卡圖：好好的說話",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/cover",
+   "path": "public/art/hanlin-g2-b-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "《色彩變變變》課卡圖：色彩變變變",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/cover",
+   "path": "public/art/hanlin-g2-b-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "《孵蛋的男孩》課卡圖：孵蛋的男孩",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/cover",
+   "path": "public/art/hanlin-g2-b-l09/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "《點亮世界的人》課卡圖：點亮世界的人",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/cover",
+   "path": "public/art/hanlin-g2-b-l10/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "《醜小鴨》課卡圖：醜小鴨",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/cover",
+   "path": "public/art/hanlin-g2-b-l11/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "《蜘蛛救蛋》課卡圖：蜘蛛救蛋",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/cover",
+   "path": "public/art/hanlin-g2-b-l12/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "《玉兔搗藥》課卡圖：玉兔搗藥",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0v6k2es",
+   "path": "public/art/hanlin-g2-a-l01/0v6k2es.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：放學的時候，我在校門口等媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1oyu0sc",
+   "path": "public/art/hanlin-g2-a-l01/1oyu0sc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：昨晚颳起大風，樹葉飛滿地",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1pj2djs",
+   "path": "public/art/hanlin-g2-a-l01/1pj2djs.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：清晨的風很冷，我拉緊外套",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/088f8wv",
+   "path": "public/art/hanlin-g2-a-l01/088f8wv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：小貓躲在紙箱裡睡覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0tsr02s",
+   "path": "public/art/hanlin-g2-a-l01/0tsr02s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：天空閃了一下，接著打雷了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/10nvayi",
+   "path": "public/art/hanlin-g2-a-l01/10nvayi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：停電時，我們點起小蠟燭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1njfn0k",
+   "path": "public/art/hanlin-g2-a-l01/1njfn0k.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：這道題目很難，我想了好久",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1h5uzh0",
+   "path": "public/art/hanlin-g2-a-l01/1h5uzh0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：烏鴉停在電線桿上叫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/15u7ovc",
+   "path": "public/art/hanlin-g2-a-l01/15u7ovc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：白雲慢慢飄過山頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/018ede8",
+   "path": "public/art/hanlin-g2-a-l01/018ede8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：樹葉長得很密，遮住了陽光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1a1l0pi",
+   "path": "public/art/hanlin-g2-a-l01/1a1l0pi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：奶奶用花布做了一個小袋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1d1e08u",
+   "path": "public/art/hanlin-g2-a-l01/1d1e08u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：媽媽端來一盆熱湯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1espuc9",
+   "path": "public/art/hanlin-g2-a-l01/1espuc9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：手機充好電，就可以出門了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0n4lgev",
+   "path": "public/art/hanlin-g2-a-l01/0n4lgev.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：籃子裡裝滿了橘子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1ibl96n",
+   "path": "public/art/hanlin-g2-a-l01/1ibl96n.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：我把書包放在椅子旁邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0326ups",
+   "path": "public/art/hanlin-g2-a-l01/0326ups.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：雨停了，天空慢慢放晴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/024kny6",
+   "path": "public/art/hanlin-g2-a-l01/024kny6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：太陽從雲後面出現了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0c553pz",
+   "path": "public/art/hanlin-g2-a-l01/0c553pz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：雨後的彩虹掛在天邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0f0ziwk",
+   "path": "public/art/hanlin-g2-a-l01/0f0ziwk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：傾盆大雨打在屋頂上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0hrnuix",
+   "path": "public/art/hanlin-g2-a-l01/0hrnuix.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "生活情境：花園裡開滿美麗的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/15jwpmv",
+   "path": "public/art/hanlin-g2-a-l01/15jwpmv.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "故事《雨後的彩虹傘》第1頁：放學時候，風颳得冷冷的，小宇躲在屋簷下，看閃電劃過天空。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1y4txzu",
+   "path": "public/art/hanlin-g2-a-l01/1y4txzu.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "故事《雨後的彩虹傘》第2頁：他有點難過，因為烏雲密布，好像要下傾盆大雨。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1o9wyzm",
+   "path": "public/art/hanlin-g2-a-l01/1o9wyzm.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "故事《雨後的彩虹傘》第3頁：媽媽拿著花布傘出現，笑著說：「別怕。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/1o4phbb",
+   "path": "public/art/hanlin-g2-a-l01/1o4phbb.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "故事《雨後的彩虹傘》第4頁：」雨很快停了，天空放晴，充滿陽光，一道美麗的彩虹掛在雲邊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01/0xvys6e",
+   "path": "public/art/hanlin-g2-a-l01/0xvys6e.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l01",
+   "art": "故事《雨後的彩虹傘》第5頁：」雨很快停了，天空放晴，充滿陽光，一道美麗的彩虹掛在雲邊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/15t08tq",
+   "path": "public/art/hanlin-g2-a-l02/15t08tq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：爺爺老了，走路比較慢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0nr9044",
+   "path": "public/art/hanlin-g2-a-l02/0nr9044.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：師傅正在修理腳踏車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0oj2rxb",
+   "path": "public/art/hanlin-g2-a-l02/0oj2rxb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：我有一本新的故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/12kufgd",
+   "path": "public/art/hanlin-g2-a-l02/12kufgd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：他滿懷希望地看著天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0ryhebz",
+   "path": "public/art/hanlin-g2-a-l02/0ryhebz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：我站在窗邊望著遠山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1l53ewl",
+   "path": "public/art/hanlin-g2-a-l02/1l53ewl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：我想去玩，卻要先寫功課",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/18n2kqp",
+   "path": "public/art/hanlin-g2-a-l02/18n2kqp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：比賽開始了，大家往前跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1al3pcp",
+   "path": "public/art/hanlin-g2-a-l02/1al3pcp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：我緊緊握住媽媽的手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0sb7t88",
+   "path": "public/art/hanlin-g2-a-l02/0sb7t88.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：因為下雨，操場變濕了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1q6x7dm",
+   "path": "public/art/hanlin-g2-a-l02/1q6x7dm.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：他因為生病，今天請假了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0ln3bjr",
+   "path": "public/art/hanlin-g2-a-l02/0ln3bjr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：我知道回家的路，不會迷路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0e5jd7l",
+   "path": "public/art/hanlin-g2-a-l02/0e5jd7l.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：這條小道通往圖書館",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0i8kic7",
+   "path": "public/art/hanlin-g2-a-l02/0i8kic7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：你怎麼還沒吃早餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1sbr3at",
+   "path": "public/art/hanlin-g2-a-l02/1sbr3at.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：冰塊慢慢消失在水裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1wh3m43",
+   "path": "public/art/hanlin-g2-a-l02/1wh3m43.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：小狗走失了，主人很著急",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0hw2wzi",
+   "path": "public/art/hanlin-g2-a-l02/0hw2wzi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：放學後，我練習跳繩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1026wl9",
+   "path": "public/art/hanlin-g2-a-l02/1026wl9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：妹妹最喜歡吃草莓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/06b7mkw",
+   "path": "public/art/hanlin-g2-a-l02/06b7mkw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：我把外套掛在門後",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1vsd1p6",
+   "path": "public/art/hanlin-g2-a-l02/1vsd1p6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：弟弟轉身揮揮手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0m4r0xb",
+   "path": "public/art/hanlin-g2-a-l02/0m4r0xb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：這條路我不熟，請你帶路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/076938y",
+   "path": "public/art/hanlin-g2-a-l02/076938y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：鑰匙不見了，怎麼辦",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1e1q9w6",
+   "path": "public/art/hanlin-g2-a-l02/1e1q9w6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "生活情境：姐姐在台上開心地跳舞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/1fmi8as",
+   "path": "public/art/hanlin-g2-a-l02/1fmi8as.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "故事《新朋友的舞步》第1頁：新學期開始，小安看著老師，心裡很緊張，因為他和同學還不熟，不知道怎麼辦。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0griv6s",
+   "path": "public/art/hanlin-g2-a-l02/0griv6s.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "故事《新朋友的舞步》第2頁：老師卻笑著說：「慢慢學習，你會交到朋友。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0tgr9dr",
+   "path": "public/art/hanlin-g2-a-l02/0tgr9dr.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "故事《新朋友的舞步》第3頁：」小安希望自己勇敢一點。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0zzp1y4",
+   "path": "public/art/hanlin-g2-a-l02/0zzp1y4.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "故事《新朋友的舞步》第4頁：最後，他和大家一起跳舞，緊張慢慢消失，臉上掛著笑容。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l02/0qs84x7",
+   "path": "public/art/hanlin-g2-a-l02/0qs84x7.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l02",
+   "art": "故事《新朋友的舞步》第5頁：最後，他和大家一起跳舞，緊張慢慢消失，臉上掛著笑容。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0qapfsw",
+   "path": "public/art/hanlin-g2-a-l03/0qapfsw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我愛我的國家和家鄉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1pej8uq",
+   "path": "public/art/hanlin-g2-a-l03/1pej8uq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：國王住在高高的城堡裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1r51ce2",
+   "path": "public/art/hanlin-g2-a-l03/1r51ce2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我喜歡和朋友踢球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0intn65",
+   "path": "public/art/hanlin-g2-a-l03/0intn65.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：大家歡樂地唱著歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0l96jc0",
+   "path": "public/art/hanlin-g2-a-l03/0l96jc0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：今天我穿紅色的鞋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/037g48d",
+   "path": "public/art/hanlin-g2-a-l03/037g48d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：桌上只有一顆蘋果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0wnul01",
+   "path": "public/art/hanlin-g2-a-l03/0wnul01.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：這件外套是媽媽買的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1tiidkq",
+   "path": "public/art/hanlin-g2-a-l03/1tiidkq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：請你點一點頭，表示同意",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0mbrgho",
+   "path": "public/art/hanlin-g2-a-l03/0mbrgho.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我改了錯字，重新寫好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1n44pmy",
+   "path": "public/art/hanlin-g2-a-l03/1n44pmy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：衣領歪了，我幫你拉好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1t61i4d",
+   "path": "public/art/hanlin-g2-a-l03/1t61i4d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：雨越下越大，我們先躲雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0ej2en1",
+   "path": "public/art/hanlin-g2-a-l03/0ej2en1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我們設計了一張海報",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1cyqtd3",
+   "path": "public/art/hanlin-g2-a-l03/1cyqtd3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我們計畫週末去野餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0utcbml",
+   "path": "public/art/hanlin-g2-a-l03/0utcbml.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：小種子發芽了，長出綠葉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0cdgtmf",
+   "path": "public/art/hanlin-g2-a-l03/0cdgtmf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：這個盒子是方形的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1da7vza",
+   "path": "public/art/hanlin-g2-a-l03/1da7vza.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：用這個方法，題目變簡單了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/183cu8x",
+   "path": "public/art/hanlin-g2-a-l03/183cu8x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我把餅乾分給弟弟",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/04t8bc2",
+   "path": "public/art/hanlin-g2-a-l03/04t8bc2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：分享玩具，大家都開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0p501xx",
+   "path": "public/art/hanlin-g2-a-l03/0p501xx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：大臣向國王報告事情",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1j8wry0",
+   "path": "public/art/hanlin-g2-a-l03/1j8wry0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：我的袖子沾到了顏料",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1fca34w",
+   "path": "public/art/hanlin-g2-a-l03/1fca34w.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：生日那天，我收到驚喜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1o2t05m",
+   "path": "public/art/hanlin-g2-a-l03/1o2t05m.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "生活情境：請讓開一點點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1x4ra6g",
+   "path": "public/art/hanlin-g2-a-l03/1x4ra6g.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "故事《小國王的新外套》第1頁：小小國王喜歡穿紅色外套，只有一件袖子太長。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0b5v5ry",
+   "path": "public/art/hanlin-g2-a-l03/0b5v5ry.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "故事《小國王的新外套》第2頁：大臣想了一個方法，請裁縫重新設計。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0vkp9aq",
+   "path": "public/art/hanlin-g2-a-l03/0vkp9aq.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "故事《小國王的新外套》第3頁：裁縫越改越好看，還在領口縫上小星星。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/1aa7td8",
+   "path": "public/art/hanlin-g2-a-l03/1aa7td8.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "故事《小國王的新外套》第4頁：國王發現新衣很合身，開心地分享點心給大家，給了大家一個驚喜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03/0hgqza3",
+   "path": "public/art/hanlin-g2-a-l03/0hgqza3.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l03",
+   "art": "故事《小國王的新外套》第5頁：國王發現新衣很合身，開心地分享點心給大家，給了大家一個驚喜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1ezi3jz",
+   "path": "public/art/hanlin-g2-a-l04/1ezi3jz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：小寶寶呱呱墜地，哭得大聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1kxjxa6",
+   "path": "public/art/hanlin-g2-a-l04/1kxjxa6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：我聞到麵包的香味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1fx6xu9",
+   "path": "public/art/hanlin-g2-a-l04/1fx6xu9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：門外傳來敲門的聲音",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1lx884y",
+   "path": "public/art/hanlin-g2-a-l04/1lx884y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：你猜猜看，盒子裡有什麼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0n9tgvb",
+   "path": "public/art/hanlin-g2-a-l04/0n9tgvb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：青蛙一跳，跳進池塘裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/06iq1pa",
+   "path": "public/art/hanlin-g2-a-l04/06iq1pa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：別跑太快，小心跌倒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1a2f0xa",
+   "path": "public/art/hanlin-g2-a-l04/1a2f0xa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：小船靠在岸邊停好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0zu7jl6",
+   "path": "public/art/hanlin-g2-a-l04/0zu7jl6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：學校離我家很近，走路就到",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1yk0cf9",
+   "path": "public/art/hanlin-g2-a-l04/1yk0cf9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：我抓緊欄杆，慢慢下樓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0vbjcg6",
+   "path": "public/art/hanlin-g2-a-l04/0vbjcg6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：他的笑容如陽光一樣暖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1vg37t6",
+   "path": "public/art/hanlin-g2-a-l04/1vg37t6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：阿公的果園裡，芒果一顆顆變黃了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1k4i859",
+   "path": "public/art/hanlin-g2-a-l04/1k4i859.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：小狗很乖，安靜地坐著",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1iy8bga",
+   "path": "public/art/hanlin-g2-a-l04/1iy8bga.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：我動腦想出一個好主意",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0xyw70b",
+   "path": "public/art/hanlin-g2-a-l04/0xyw70b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：口袋裡有一顆糖果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/18kw4pz",
+   "path": "public/art/hanlin-g2-a-l04/18kw4pz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：夏天的西瓜又甜又多汁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/017paok",
+   "path": "public/art/hanlin-g2-a-l04/017paok.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：這張票是入場的證明",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1oytfms",
+   "path": "public/art/hanlin-g2-a-l04/1oytfms.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：明天我們要去動物園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1ki31l4",
+   "path": "public/art/hanlin-g2-a-l04/1ki31l4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：山頂上有一座小亭子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/11pq1tu",
+   "path": "public/art/hanlin-g2-a-l04/11pq1tu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：牆上有我的影子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1bzp9an",
+   "path": "public/art/hanlin-g2-a-l04/1bzp9an.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：蝦蟆躲在水草下面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0fh1464",
+   "path": "public/art/hanlin-g2-a-l04/0fh1464.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：媽媽擔心我淋到雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0sd4gd0",
+   "path": "public/art/hanlin-g2-a-l04/0sd4gd0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "故事《池塘邊的歌聲》第1頁：池塘邊傳來聲音，小青蛙靠近水草，猜是誰在唱歌。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0jkqcko",
+   "path": "public/art/hanlin-g2-a-l04/0jkqcko.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "故事《池塘邊的歌聲》第2頁：原來是蝦蟆爺爺，牠說：「別擔心，如果用腦袋瓜想一想，就能證明是誰。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/05ni36k",
+   "path": "public/art/hanlin-g2-a-l04/05ni36k.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "故事《池塘邊的歌聲》第3頁：」小青蛙抓抓頭，乖乖聽聞，終於聽出是風吹水草的聲音，開心地跳進水裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1qfl1l9",
+   "path": "public/art/hanlin-g2-a-l04/1qfl1l9.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "故事《池塘邊的歌聲》第4頁：」小青蛙抓抓頭，乖乖聽聞，終於聽出是風吹水草的聲音，開心地跳進水裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/0nz59oe",
+   "path": "public/art/hanlin-g2-a-l04/0nz59oe.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "故事《池塘邊的歌聲》第5頁：」小青蛙抓抓頭，乖乖聽聞，終於聽出是風吹水草的聲音，開心地跳進水裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/04a5k8o",
+   "path": "public/art/hanlin-g2-a-l05/04a5k8o.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：沙子從指縫流下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/09ic3qk",
+   "path": "public/art/hanlin-g2-a-l05/09ic3qk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：我們在沙灘上撿貝殼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1gonr54",
+   "path": "public/art/hanlin-g2-a-l05/1gonr54.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：大海的浪花一波一波來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1f3l0f5",
+   "path": "public/art/hanlin-g2-a-l05/1f3l0f5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：路邊開著小黃花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0wamz70",
+   "path": "public/art/hanlin-g2-a-l05/0wamz70.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：海水退了，露出濕沙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/06dpsgk",
+   "path": "public/art/hanlin-g2-a-l05/06dpsgk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：遠方的船慢慢變小",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0ejvlhh",
+   "path": "public/art/hanlin-g2-a-l05/0ejvlhh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：螃蟹橫著走路，真有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1k73gmj",
+   "path": "public/art/hanlin-g2-a-l05/1k73gmj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：小蟹躲進沙洞裡休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1g5rom4",
+   "path": "public/art/hanlin-g2-a-l05/1g5rom4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：我愛我的家人和朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0d0lb2w",
+   "path": "public/art/hanlin-g2-a-l05/0d0lb2w.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：過馬路要注意來車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0bj3wnc",
+   "path": "public/art/hanlin-g2-a-l05/0bj3wnc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：夕陽把天空染紅了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1atkaxs",
+   "path": "public/art/hanlin-g2-a-l05/1atkaxs.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：我的腳踩在軟沙上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/16k82qf",
+   "path": "public/art/hanlin-g2-a-l05/16k82qf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：她是個可愛的小丫頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/04lm23h",
+   "path": "public/art/hanlin-g2-a-l05/04lm23h.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：一根木頭橫在路上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1gaxg11",
+   "path": "public/art/hanlin-g2-a-l05/1gaxg11.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：我留了一塊蛋糕給你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1c6e8s2",
+   "path": "public/art/hanlin-g2-a-l05/1c6e8s2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：沙地上有小鳥的腳印",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1am7gwt",
+   "path": "public/art/hanlin-g2-a-l05/1am7gwt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：他挖了一個小沙坑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1tf2myf",
+   "path": "public/art/hanlin-g2-a-l05/1tf2myf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "生活情境：美麗的花開滿山坡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0050r0s",
+   "path": "public/art/hanlin-g2-a-l05/0050r0s.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "故事《螃蟹的小腳印》第1頁：夕陽下，小美在沙灘上挖小洞，海邊的浪退得遠遠的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0vwq59c",
+   "path": "public/art/hanlin-g2-a-l05/0vwq59c.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "故事《螃蟹的小腳印》第2頁：一隻可愛的螃蟹橫著走，腳丫在沙上留下腳印。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/0fm2mom",
+   "path": "public/art/hanlin-g2-a-l05/0fm2mom.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "故事《螃蟹的小腳印》第3頁：小美注意看，發現腳印像一排小花，真是美麗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1mx9wz1",
+   "path": "public/art/hanlin-g2-a-l05/1mx9wz1.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "故事《螃蟹的小腳印》第4頁：她笑著說：「明天還要來看你。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l05/1yjlydb",
+   "path": "public/art/hanlin-g2-a-l05/1yjlydb.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l05",
+   "art": "故事《螃蟹的小腳印》第5頁：」",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1lafedl",
+   "path": "public/art/hanlin-g2-a-l06/1lafedl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：彎彎的月亮掛在夜空中",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1reck4p",
+   "path": "public/art/hanlin-g2-a-l06/1reck4p.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：奶奶煮了熱湯給我喝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1hp26mz",
+   "path": "public/art/hanlin-g2-a-l06/1hp26mz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：晚上我們一起看星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1agwr09",
+   "path": "public/art/hanlin-g2-a-l06/1agwr09.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：晚餐我吃了一碗飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/05lfbfv",
+   "path": "public/art/hanlin-g2-a-l06/05lfbfv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：晚飯後，我們去散步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1da8t1p",
+   "path": "public/art/hanlin-g2-a-l06/1da8t1p.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：小屋旁邊有一棵樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1pu9jww",
+   "path": "public/art/hanlin-g2-a-l06/1pu9jww.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：竹子長得又高又直",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1hpfo3m",
+   "path": "public/art/hanlin-g2-a-l06/1hpfo3m.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：樹林裡有許多小鳥",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1yx8ak1",
+   "path": "public/art/hanlin-g2-a-l06/1yx8ak1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：他抬頭看著天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/0dgpi0c",
+   "path": "public/art/hanlin-g2-a-l06/0dgpi0c.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：小溪的水清清涼涼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1qspw8j",
+   "path": "public/art/hanlin-g2-a-l06/1qspw8j.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：我坐在媽媽旁邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1fp9bmw",
+   "path": "public/art/hanlin-g2-a-l06/1fp9bmw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：天暗了，我們回家吧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/06gh7uv",
+   "path": "public/art/hanlin-g2-a-l06/06gh7uv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：他的眼睛亮亮的，很有精神",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/0zjtfyk",
+   "path": "public/art/hanlin-g2-a-l06/0zjtfyk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：看書時，眼睛要好好保護",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1k7lnxi",
+   "path": "public/art/hanlin-g2-a-l06/1k7lnxi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：那朵紅花開得真美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/0mrxc5k",
+   "path": "public/art/hanlin-g2-a-l06/0mrxc5k.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：大家聚在一起吃晚餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1lnjs19",
+   "path": "public/art/hanlin-g2-a-l06/1lnjs19.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：小種子長成大樹了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1gczme2",
+   "path": "public/art/hanlin-g2-a-l06/1gczme2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：我吃了一顆甜甜的葡萄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/144tpqu",
+   "path": "public/art/hanlin-g2-a-l06/144tpqu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：草叢裡有小蟲在叫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/0goylxb",
+   "path": "public/art/hanlin-g2-a-l06/0goylxb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "生活情境：小路的盡頭是小溪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/16wfirv",
+   "path": "public/art/hanlin-g2-a-l06/16wfirv.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "故事《草叢裡的小光點》第1頁：晚飯後，奶奶帶小哲去散步。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/0svrsl0",
+   "path": "public/art/hanlin-g2-a-l06/0svrsl0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "故事《草叢裡的小光點》第2頁：月亮掛在屋頂上，他們走過竹林，來到小溪旁。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/0gj65cx",
+   "path": "public/art/hanlin-g2-a-l06/0gj65cx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "故事《草叢裡的小光點》第3頁：那裡暗暗的，草叢裡聚著一顆顆小光點，像眼睛一眨一眨，變成地上的星星。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1yo9qe9",
+   "path": "public/art/hanlin-g2-a-l06/1yo9qe9.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "故事《草叢裡的小光點》第4頁：奶奶說：「走到盡頭就能看清楚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06/1rzql33",
+   "path": "public/art/hanlin-g2-a-l06/1rzql33.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l06",
+   "art": "故事《草叢裡的小光點》第5頁：」小哲開心地笑了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0imx6hb",
+   "path": "public/art/hanlin-g2-a-l07/0imx6hb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：這件衣服的樣子很可愛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0akdhw6",
+   "path": "public/art/hanlin-g2-a-l07/0akdhw6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：午餐時我要慢慢吃食物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1dlz2hc",
+   "path": "public/art/hanlin-g2-a-l07/1dlz2hc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：假日我們去郊外野餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/19acd6r",
+   "path": "public/art/hanlin-g2-a-l07/19acd6r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：小狗活潑地在草地跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1x5ddbu",
+   "path": "public/art/hanlin-g2-a-l07/1x5ddbu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：這顆石頭的形狀真奇怪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0jq587h",
+   "path": "public/art/hanlin-g2-a-l07/0jq587h.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：奶奶用竹筒裝香噴噴的飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1dk32ii",
+   "path": "public/art/hanlin-g2-a-l07/1dk32ii.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：廚房飄出香香的味道",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0ja0n4s",
+   "path": "public/art/hanlin-g2-a-l07/0ja0n4s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：這碗湯的味道有點鹹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1kg93zn",
+   "path": "public/art/hanlin-g2-a-l07/1kg93zn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：媽媽幫我準備了便當",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0avv8qb",
+   "path": "public/art/hanlin-g2-a-l07/0avv8qb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：我當然想吃阿嬤的艾粄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0t5g34j",
+   "path": "public/art/hanlin-g2-a-l07/0t5g34j.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：弟弟把餅乾放進盒子裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0jl6kr3",
+   "path": "public/art/hanlin-g2-a-l07/0jl6kr3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：家裡來了客人，媽媽泡茶招待",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/17o4nz9",
+   "path": "public/art/hanlin-g2-a-l07/17o4nz9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：清晨的空氣讓人很舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1tymfew",
+   "path": "public/art/hanlin-g2-a-l07/1tymfew.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：過節時全家人一起吃飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1ntj00y",
+   "path": "public/art/hanlin-g2-a-l07/1ntj00y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：我們要保護公園裡的樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0pv9zkr",
+   "path": "public/art/hanlin-g2-a-l07/0pv9zkr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：妹妹平安回到家了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0292l0r",
+   "path": "public/art/hanlin-g2-a-l07/0292l0r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：晚上睡覺前要關好門窗才安心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0vx2bli",
+   "path": "public/art/hanlin-g2-a-l07/0vx2bli.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：南方的天氣常常很溫暖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1fjwqf1",
+   "path": "public/art/hanlin-g2-a-l07/1fjwqf1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：清明節我們會想念祖先",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1x6akqq",
+   "path": "public/art/hanlin-g2-a-l07/1x6akqq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：阿嬤做的艾粄有草香味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1pdho67",
+   "path": "public/art/hanlin-g2-a-l07/1pdho67.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "生活情境：妹妹把紙捲起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0ts6j9w",
+   "path": "public/art/hanlin-g2-a-l07/0ts6j9w.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "故事《阿嬤的竹筒飯》第1頁：清明節到了，我們全家到郊外活動。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1qf0zsc",
+   "path": "public/art/hanlin-g2-a-l07/1qf0zsc.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "故事《阿嬤的竹筒飯》第2頁：阿嬤是客家人，她打開便當盒，裡面有艾粄和竹筒飯。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/0cvpbrw",
+   "path": "public/art/hanlin-g2-a-l07/0cvpbrw.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "故事《阿嬤的竹筒飯》第3頁：香味飄出來，我好奇地問：「這是什麼樣的美食？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/00l7b1a",
+   "path": "public/art/hanlin-g2-a-l07/00l7b1a.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "故事《阿嬤的竹筒飯》第4頁：」阿嬤說：「這是祖先傳下來的味道。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07/1qbe6ze",
+   "path": "public/art/hanlin-g2-a-l07/1qbe6ze.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l07",
+   "art": "故事《阿嬤的竹筒飯》第5頁：」我吃一口，味道真的不一樣。當我們分享食物時，爸爸提醒要保護草地。回家路上很平安，心裡像南邊太陽一樣暖。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1o1xmsv",
+   "path": "public/art/hanlin-g2-a-l08/1o1xmsv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：老師請我介紹自己的畫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0byhdlc",
+   "path": "public/art/hanlin-g2-a-l08/0byhdlc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：月亮今晚看起來又圓又亮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/19lxujq",
+   "path": "public/art/hanlin-g2-a-l08/19lxujq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：這塊餅乾的形狀像星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1fuua7v",
+   "path": "public/art/hanlin-g2-a-l08/1fuua7v.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：小白兔在草地上跳來跳去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0200hic",
+   "path": "public/art/hanlin-g2-a-l08/0200hic.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：我用彩色紙摺了一隻船",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/129cfn0",
+   "path": "public/art/hanlin-g2-a-l08/129cfn0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：媽媽買了一包米回家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1l9jcu5",
+   "path": "public/art/hanlin-g2-a-l08/1l9jcu5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：天氣變冷了，要穿外套",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/11zibp5",
+   "path": "public/art/hanlin-g2-a-l08/11zibp5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：這張沙發坐起來好軟",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0qnmfdu",
+   "path": "public/art/hanlin-g2-a-l08/0qnmfdu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：大家搶著回答老師的問題",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/00vqnl0",
+   "path": "public/art/hanlin-g2-a-l08/00vqnl0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：這些食材可以煮一鍋湯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/187fa6x",
+   "path": "public/art/hanlin-g2-a-l08/187fa6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：盤子裡的蝦子紅通通的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/148f81f",
+   "path": "public/art/hanlin-g2-a-l08/148f81f.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：奶奶用紅線縫好我的鈕扣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0yn390a",
+   "path": "public/art/hanlin-g2-a-l08/0yn390a.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：各位同學請排好隊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/138xwmb",
+   "path": "public/art/hanlin-g2-a-l08/138xwmb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：花盆裡有一顆小種子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0vo3vam",
+   "path": "public/art/hanlin-g2-a-l08/0vo3vam.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：菜園裡的菜長得很高",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1e4lgoj",
+   "path": "public/art/hanlin-g2-a-l08/1e4lgoj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：我接到同學傳來的球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0h8mu18",
+   "path": "public/art/hanlin-g2-a-l08/0h8mu18.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：我聽見窗外有鳥叫聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1ejvqwh",
+   "path": "public/art/hanlin-g2-a-l08/1ejvqwh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：今天的風比昨天更涼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0ri1us0",
+   "path": "public/art/hanlin-g2-a-l08/0ri1us0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：姐姐介紹她的新朋友給我認識",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1rm5jpk",
+   "path": "public/art/hanlin-g2-a-l08/1rm5jpk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "生活情境：想說話時要先舉手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0p79ukw",
+   "path": "public/art/hanlin-g2-a-l08/0p79ukw.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "故事《圓圓的米線湯》第1頁：今天是美食分享日，老師請大家介紹帶來的食材。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1k03p7m",
+   "path": "public/art/hanlin-g2-a-l08/1k03p7m.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "故事《圓圓的米線湯》第2頁：小美舉手說，她帶來蝦子和青菜；阿哲帶來米線和白紙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/03ydr8u",
+   "path": "public/art/hanlin-g2-a-l08/03ydr8u.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "故事《圓圓的米線湯》第3頁：我把米線放進鍋裡，圓形的麵條慢慢變軟。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/0yysns4",
+   "path": "public/art/hanlin-g2-a-l08/0yysns4.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "故事《圓圓的米線湯》第4頁：各種青菜下鍋後，湯變得更香了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08/1yqha71",
+   "path": "public/art/hanlin-g2-a-l08/1yqha71.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l08",
+   "art": "故事《圓圓的米線湯》第5頁：大家聽老師說要小心熱湯，排隊接過小碗。有人搶著說：「我還要一碗！」老師提醒先分享給同學。我們吃著米線，心裡暖暖的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1kz3exn",
+   "path": "public/art/hanlin-g2-a-l09/1kz3exn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：香蕉成熟後變成黃色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1qy0ovu",
+   "path": "public/art/hanlin-g2-a-l09/1qy0ovu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：我沖了一杯溫溫的牛奶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1lq2rm8",
+   "path": "public/art/hanlin-g2-a-l09/1lq2rm8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：運動後洗澡最舒服了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1116xvv",
+   "path": "public/art/hanlin-g2-a-l09/1116xvv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：蘿蔔湯喝起來甜甜的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/04qz0zk",
+   "path": "public/art/hanlin-g2-a-l09/04qz0zk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：兔子最喜歡吃蘿蔔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/0u67lzm",
+   "path": "public/art/hanlin-g2-a-l09/0u67lzm.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：我的鉛筆盒在哪裡呢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/17jy356",
+   "path": "public/art/hanlin-g2-a-l09/17jy356.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：一粒米掉在桌子下面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/0e6jltz",
+   "path": "public/art/hanlin-g2-a-l09/0e6jltz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：太陽很大，天氣好熱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/0ktfova",
+   "path": "public/art/hanlin-g2-a-l09/0ktfova.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：浴室的地板有點滑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1d103sg",
+   "path": "public/art/hanlin-g2-a-l09/1d103sg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：媽媽蒸了一盤香香的蛋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/0u2jwkb",
+   "path": "public/art/hanlin-g2-a-l09/0u2jwkb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：小貓吃飽後肚子胖胖的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/08j1glv",
+   "path": "public/art/hanlin-g2-a-l09/08j1glv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：我的名字寫在課本上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1do2fwg",
+   "path": "public/art/hanlin-g2-a-l09/1do2fwg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：海苔包飯吃起來脆脆的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/049hw8f",
+   "path": "public/art/hanlin-g2-a-l09/049hw8f.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：早餐我吃了一顆蛋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/04u98nl",
+   "path": "public/art/hanlin-g2-a-l09/04u98nl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：多吃蔬菜對眼睛很好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1kmb1ub",
+   "path": "public/art/hanlin-g2-a-l09/1kmb1ub.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：這條路可以通到學校",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1yktxgj",
+   "path": "public/art/hanlin-g2-a-l09/1yktxgj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：細細的雨絲落在窗邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1qy71y9",
+   "path": "public/art/hanlin-g2-a-l09/1qy71y9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：淡淡的花香飄進房間",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1mpxxou",
+   "path": "public/art/hanlin-g2-a-l09/1mpxxou.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：膠水把紙黏住了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/13332vy",
+   "path": "public/art/hanlin-g2-a-l09/13332vy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "生活情境：氣球在天上飄浮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1yin2is",
+   "path": "public/art/hanlin-g2-a-l09/1yin2is.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "故事《阿公的蘿蔔湯》第1頁：晚餐前，我先去浴室沖澡，熱水讓身體暖暖的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1ugsr3g",
+   "path": "public/art/hanlin-g2-a-l09/1ugsr3g.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "故事《阿公的蘿蔔湯》第2頁：洗完澡，媽媽點名叫大家吃飯，她在廚房蒸蛋，還煮了蘿蔔湯。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/09ltd83",
+   "path": "public/art/hanlin-g2-a-l09/09ltd83.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "故事《阿公的蘿蔔湯》第3頁：湯裡有黃黃的玉米粒、綠綠的蔬菜和淡淡的海苔香。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/0ds9d27",
+   "path": "public/art/hanlin-g2-a-l09/0ds9d27.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "故事《阿公的蘿蔔湯》第4頁：我細心地端碗上桌，問：「哪一碗是阿公的？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09/1u46us1",
+   "path": "public/art/hanlin-g2-a-l09/1u46us1.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l09",
+   "art": "故事《阿公的蘿蔔湯》第5頁：」媽媽說最大碗那碗。阿公喝了一口，笑著說：「通通都好喝！」我喝了一大口，肚子變得胖胖的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0faj0kr",
+   "path": "public/art/hanlin-g2-a-l10/0faj0kr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：十減三等於七，我算對了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0e50e3j",
+   "path": "public/art/hanlin-g2-a-l10/0e50e3j.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：牆上的表顯示三點整",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0b2erof",
+   "path": "public/art/hanlin-g2-a-l10/0b2erof.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：我喜歡讀有趣的故事書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/13jf3ad",
+   "path": "public/art/hanlin-g2-a-l10/13jf3ad.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：我認得這條回家的路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0mvy9kv",
+   "path": "public/art/hanlin-g2-a-l10/0mvy9kv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：我認識新來的同學了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/02unxy5",
+   "path": "public/art/hanlin-g2-a-l10/02unxy5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：這個謎語我想了好久",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/11f7irt",
+   "path": "public/art/hanlin-g2-a-l10/11f7irt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：請你回答老師的問題",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1g99axj",
+   "path": "public/art/hanlin-g2-a-l10/1g99axj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：風一吹，樹葉搖來搖去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/08qad0g",
+   "path": "public/art/hanlin-g2-a-l10/08qad0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：一百元可以買兩本筆記本",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0c10r2u",
+   "path": "public/art/hanlin-g2-a-l10/0c10r2u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：小狗張開嘴巴打哈欠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1y7lu21",
+   "path": "public/art/hanlin-g2-a-l10/1y7lu21.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：哥哥教我騎腳踏車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0lfhy04",
+   "path": "public/art/hanlin-g2-a-l10/0lfhy04.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：數學課我們學加法和減法",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1qrj9m2",
+   "path": "public/art/hanlin-g2-a-l10/1qrj9m2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：這道題目我算對了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1b69cnp",
+   "path": "public/art/hanlin-g2-a-l10/1b69cnp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：公車來了，我們趕快上車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1w4tm9l",
+   "path": "public/art/hanlin-g2-a-l10/1w4tm9l.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：突然停電，教室變暗了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0z19m25",
+   "path": "public/art/hanlin-g2-a-l10/0z19m25.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：這兩張圖有一點差異",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/0fd977s",
+   "path": "public/art/hanlin-g2-a-l10/0fd977s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：我張開口吃了一口蘋果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1711qsv",
+   "path": "public/art/hanlin-g2-a-l10/1711qsv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：這樣做是對的，請繼續努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/18782qt",
+   "path": "public/art/hanlin-g2-a-l10/18782qt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "生活情境：他嘟著嘴生氣了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1scigrd",
+   "path": "public/art/hanlin-g2-a-l10/1scigrd.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "故事《表哥的字謎》第1頁：表哥和表弟來我家玩，我們一起讀書，玩猜字謎。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1gr84pe",
+   "path": "public/art/hanlin-g2-a-l10/1gr84pe.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "故事《表哥的字謎》第2頁：表哥搖搖頭說：「這題數學的加加減減好難。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/1jwfhy0",
+   "path": "public/art/hanlin-g2-a-l10/1jwfhy0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "故事《表哥的字謎》第3頁：」我認真看題目，突然想到答案，趕緊舉手回答。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/12xit87",
+   "path": "public/art/hanlin-g2-a-l10/12xit87.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "故事《表哥的字謎》第4頁：表弟張大嘴巴，異口同聲說出同一個數字。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l10/19asezy",
+   "path": "public/art/hanlin-g2-a-l10/19asezy.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l10",
+   "art": "故事《表哥的字謎》第5頁：媽媽笑著說：「答案對了！」我們認識了好多新字，還讀了一百個故事的一小段。表哥寫下答案，我們開心拍手。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0b2q5u2",
+   "path": "public/art/hanlin-g2-a-l11/0b2q5u2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：這隻怪獸的眼睛好大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1m6ymw2",
+   "path": "public/art/hanlin-g2-a-l11/1m6ymw2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：請輕輕把門關上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1aag5aq",
+   "path": "public/art/hanlin-g2-a-l11/1aag5aq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：這扇門後面是圖書室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0rer8vp",
+   "path": "public/art/hanlin-g2-a-l11/0rer8vp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：我們立正站好聽老師說話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/15f2hbe",
+   "path": "public/art/hanlin-g2-a-l11/15f2hbe.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：現在立刻出發還來得及",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0fkk6gh",
+   "path": "public/art/hanlin-g2-a-l11/0fkk6gh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：星期天我有空閒去公園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1x52n8d",
+   "path": "public/art/hanlin-g2-a-l11/1x52n8d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：馬在草原上自由奔跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/17mcgks",
+   "path": "public/art/hanlin-g2-a-l11/17mcgks.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：小狗闖進花園裡玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/10o7av1",
+   "path": "public/art/hanlin-g2-a-l11/10o7av1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：兔子的耳朵長長的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/10tvcsc",
+   "path": "public/art/hanlin-g2-a-l11/10tvcsc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：今天由我主持班會",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1kvmoy6",
+   "path": "public/art/hanlin-g2-a-l11/1kvmoy6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：廣播裡傳來好聽的音樂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0q8zkmf",
+   "path": "public/art/hanlin-g2-a-l11/0q8zkmf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：爸爸每天早上看報紙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/03omrbk",
+   "path": "public/art/hanlin-g2-a-l11/03omrbk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：搬桌子需要大家出力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0n1x4cf",
+   "path": "public/art/hanlin-g2-a-l11/0n1x4cf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：他竟然把整本書看完了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0fyk1vc",
+   "path": "public/art/hanlin-g2-a-l11/0fyk1vc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：下巴碰到桌子有點痛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/15ns8wt",
+   "path": "public/art/hanlin-g2-a-l11/15ns8wt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：太陽從東邊升起來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0igscuk",
+   "path": "public/art/hanlin-g2-a-l11/0igscuk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：西邊的天空有晚霞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1x3xiol",
+   "path": "public/art/hanlin-g2-a-l11/1x3xiol.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：盒子的底部有一張貼紙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0gv9s15",
+   "path": "public/art/hanlin-g2-a-l11/0gv9s15.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：找不到書包時，我有點發慌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0kvhvl0",
+   "path": "public/art/hanlin-g2-a-l11/0kvhvl0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：仔細看，門上有小圖案",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0mt9ahw",
+   "path": "public/art/hanlin-g2-a-l11/0mt9ahw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：小貓擠進紙箱裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1i3m5bb",
+   "path": "public/art/hanlin-g2-a-l11/1i3m5bb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "生活情境：故事裡的妖怪其實很善良",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/0oqnznr",
+   "path": "public/art/hanlin-g2-a-l11/0oqnznr.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "故事《門後的小貓》第1頁：晚上，家裡的門發出奇怪的聲音。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1307n85",
+   "path": "public/art/hanlin-g2-a-l11/1307n85.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "故事《門後的小貓》第2頁：我立刻站起來，仔細聽，耳朵貼在門邊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1otawdd",
+   "path": "public/art/hanlin-g2-a-l11/1otawdd.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "故事《門後的小貓》第3頁：媽媽說：「不要發慌，到底是誰在外面？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/1cls1yx",
+   "path": "public/art/hanlin-g2-a-l11/1cls1yx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "故事《門後的小貓》第4頁：」我用力拉開一扇門，竟然是一隻小貓闖進來！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11/031rubq",
+   "path": "public/art/hanlin-g2-a-l11/031rubq.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l11",
+   "art": "故事《門後的小貓》第5頁：牠張大嘴巴叫，好像在問東問西。爸爸本來閒著看電視，主播正在播報天氣。爸爸笑著說牠不是妖怪，只是肚子餓了。我們給小貓牛奶，讓牠先住一晚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0lkvzb6",
+   "path": "public/art/hanlin-g2-a-l12/0lkvzb6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：奶奶念故事給我聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0gp4fka",
+   "path": "public/art/hanlin-g2-a-l12/0gp4fka.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：這首歌曲的旋律很好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1lm38tj",
+   "path": "public/art/hanlin-g2-a-l12/1lm38tj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：這項活動需要大家合作",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1sq5dwg",
+   "path": "public/art/hanlin-g2-a-l12/1sq5dwg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：小船浮在平靜的湖面上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/127ap7x",
+   "path": "public/art/hanlin-g2-a-l12/127ap7x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：我的手掌上有五根手指",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1n3xtz8",
+   "path": "public/art/hanlin-g2-a-l12/1n3xtz8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：我撥動琴弦，聲音真好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1qabnyt",
+   "path": "public/art/hanlin-g2-a-l12/1qabnyt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：湖面上的波浪一圈一圈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0g6e8jo",
+   "path": "public/art/hanlin-g2-a-l12/0g6e8jo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：我寫了一首短短的詩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1ymuh6x",
+   "path": "public/art/hanlin-g2-a-l12/1ymuh6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：我的作業已經寫完了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1omyy30",
+   "path": "public/art/hanlin-g2-a-l12/1omyy30.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：這首歌大家都會唱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/169av0b",
+   "path": "public/art/hanlin-g2-a-l12/169av0b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：我用手指指著天空的雲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/08ae8kz",
+   "path": "public/art/hanlin-g2-a-l12/08ae8kz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：伸出雙手接住落葉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/11a7qiw",
+   "path": "public/art/hanlin-g2-a-l12/11a7qiw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：長頸鹿的脖子很長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1xtdes4",
+   "path": "public/art/hanlin-g2-a-l12/1xtdes4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：運動前要先暖身",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1e0v6p1",
+   "path": "public/art/hanlin-g2-a-l12/1e0v6p1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：每天運動讓身體更健康",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0c7kgma",
+   "path": "public/art/hanlin-g2-a-l12/0c7kgma.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：一隻小鳥停在樹枝上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1bkpwsv",
+   "path": "public/art/hanlin-g2-a-l12/1bkpwsv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：他倒立時雙腳靠著牆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1g91n02",
+   "path": "public/art/hanlin-g2-a-l12/1g91n02.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：吃太飽時肚子會不舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0x00idl",
+   "path": "public/art/hanlin-g2-a-l12/0x00idl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：我們一起詠唱兒歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/19vj8l6",
+   "path": "public/art/hanlin-g2-a-l12/19vj8l6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：白鵝在池塘裡游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/05it8w5",
+   "path": "public/art/hanlin-g2-a-l12/05it8w5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：奶奶今年七十歲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0wca1hq",
+   "path": "public/art/hanlin-g2-a-l12/0wca1hq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：弟弟在墊子上翻跟頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0p00ics",
+   "path": "public/art/hanlin-g2-a-l12/0p00ics.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "故事《池邊的白鵝》第1頁：池塘邊有一隻白鵝，牠伸長脖子，身體浮在水面上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0cc125e",
+   "path": "public/art/hanlin-g2-a-l12/0cc125e.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "故事《池邊的白鵝》第2頁：牠用腳掌撥水，波紋一圈圈散開。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/0v3kb45",
+   "path": "public/art/hanlin-g2-a-l12/0v3kb45.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "故事《池邊的白鵝》第3頁：我指著牠說：「牠的肚皮白白的，好可愛！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/02pr41e",
+   "path": "public/art/hanlin-g2-a-l12/02pr41e.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "故事《池邊的白鵝》第4頁：」妹妹學牠倒立，差點翻跟頭，逗得大家哈哈笑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12/1s42rwv",
+   "path": "public/art/hanlin-g2-a-l12/1s42rwv.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "故事《池邊的白鵝》第5頁：老師說，古代的詩人喜歡寫詩，也喜歡唱曲。我們坐在樹下，念著自己作的第一首小詩，把看到的每一項都畫下來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/17g9vv4",
+   "path": "public/art/hanlin-g2-b-l01/17g9vv4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：暑假時我們去花蓮旅行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0j9cdcb",
+   "path": "public/art/hanlin-g2-b-l01/0j9cdcb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：爺爺每天在公園行走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/02htshz",
+   "path": "public/art/hanlin-g2-b-l01/02htshz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：這個魔術真是奇妙極了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1a8m1y2",
+   "path": "public/art/hanlin-g2-b-l01/1a8m1y2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：公園裡有許多高大的樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/01du0ep",
+   "path": "public/art/hanlin-g2-b-l01/01du0ep.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：奶奶的菜園種了青菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1inlsjf",
+   "path": "public/art/hanlin-g2-b-l01/1inlsjf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：媽媽用針線縫好我的褲子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1sqdp63",
+   "path": "public/art/hanlin-g2-b-l01/1sqdp63.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：鉛筆的尖端非常銳利",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/056ch9v",
+   "path": "public/art/hanlin-g2-b-l01/056ch9v.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：小狗搖著尾巴跑過來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0yu3j5b",
+   "path": "public/art/hanlin-g2-b-l01/0yu3j5b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：士兵站在門口守護大家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/17c17gx",
+   "path": "public/art/hanlin-g2-b-l01/17c17gx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：鄰居家的貓喜歡曬太陽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/03yinfi",
+   "path": "public/art/hanlin-g2-b-l01/03yinfi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：我們拿著手電筒探路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0h3x6kp",
+   "path": "public/art/hanlin-g2-b-l01/0h3x6kp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：這條山路很危險要小心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0tsccjk",
+   "path": "public/art/hanlin-g2-b-l01/0tsccjk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：夜晚的天空一片漆黑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1vxqd69",
+   "path": "public/art/hanlin-g2-b-l01/1vxqd69.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：下雨時我撐著黃色的傘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0b3e4r7",
+   "path": "public/art/hanlin-g2-b-l01/0b3e4r7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：這件事由我來負責完成",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0idmhrc",
+   "path": "public/art/hanlin-g2-b-l01/0idmhrc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：哇，好大的彩虹出現了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0cyl748",
+   "path": "public/art/hanlin-g2-b-l01/0cyl748.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：世界上有許多不同的動物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/009v8lu",
+   "path": "public/art/hanlin-g2-b-l01/009v8lu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：我們要愛護自然界的生物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1h5nmox",
+   "path": "public/art/hanlin-g2-b-l01/1h5nmox.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：鬼針草的種子會黏在褲子上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0bok744",
+   "path": "public/art/hanlin-g2-b-l01/0bok744.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：玫瑰的刺很尖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1nnjdjo",
+   "path": "public/art/hanlin-g2-b-l01/1nnjdjo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：路邊開著粉紅色的昭和草",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/036mfst",
+   "path": "public/art/hanlin-g2-b-l01/036mfst.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "生活情境：小鳥在天上飛翔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0lh53sn",
+   "path": "public/art/hanlin-g2-b-l01/0lh53sn.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "故事《小種子去旅行》第1頁：一顆小種子住在公園裡，夢想去旅行，看一看外面的世界。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/1hroveb",
+   "path": "public/art/hanlin-g2-b-l01/1hroveb.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "故事《小種子去旅行》第2頁：有一天，鬼針草把尖尖的針勾在小狗身上，昭和草也跟著出發探險。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0w4s2dv",
+   "path": "public/art/hanlin-g2-b-l01/0w4s2dv.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "故事《小種子去旅行》第3頁：牠們搭上巴士，經過黑黑的山洞，又看見大傘一樣的樹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/0o231pf",
+   "path": "public/art/hanlin-g2-b-l01/0o231pf.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "故事《小種子去旅行》第4頁：種子哇地叫出聲：「原來世界這麼奇妙！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l01/08w9rf6",
+   "path": "public/art/hanlin-g2-b-l01/08w9rf6.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l01",
+   "art": "故事《小種子去旅行》第5頁：」旁邊的貓和一位巴士司機都笑了。從此，種子自由地在風裡飛，開始新的生活。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0leeye0",
+   "path": "public/art/hanlin-g2-b-l02/0leeye0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：雨滴落在窗戶上滴答響",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/1075c5q",
+   "path": "public/art/hanlin-g2-b-l02/1075c5q.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：小貓躺在墊子上睡午覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0tc0qzh",
+   "path": "public/art/hanlin-g2-b-l02/0tc0qzh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：這是我第一次自己搭公車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/102hats",
+   "path": "public/art/hanlin-g2-b-l02/102hats.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：樹葉慢慢落到地面上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/1v78zk7",
+   "path": "public/art/hanlin-g2-b-l02/1v78zk7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：池塘裡的荷花開得好美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0tzx5qx",
+   "path": "public/art/hanlin-g2-b-l02/0tzx5qx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：奶奶把珍貴的照片收好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0cgpjkx",
+   "path": "public/art/hanlin-g2-b-l02/0cgpjkx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：妹妹的項鍊有一顆珠子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0ggj5pg",
+   "path": "public/art/hanlin-g2-b-l02/0ggj5pg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：我是班上第一個到校的人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/06avcpy",
+   "path": "public/art/hanlin-g2-b-l02/06avcpy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：我的書被弟弟拿去看了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/126t9vy",
+   "path": "public/art/hanlin-g2-b-l02/126t9vy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：風車在風中慢慢轉動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0tx75fq",
+   "path": "public/art/hanlin-g2-b-l02/0tx75fq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：小狗甩掉身上的水珠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0afl6fa",
+   "path": "public/art/hanlin-g2-b-l02/0afl6fa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：海浪一波一波打上沙灘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0j5ya7q",
+   "path": "public/art/hanlin-g2-b-l02/0j5ya7q.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：消防員救出受困的小貓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/1nl0v9m",
+   "path": "public/art/hanlin-g2-b-l02/1nl0v9m.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：我們在校園種植小樹苗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0vwu867",
+   "path": "public/art/hanlin-g2-b-l02/0vwu867.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：媽媽提醒我要帶水壺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0b9uzpq",
+   "path": "public/art/hanlin-g2-b-l02/0b9uzpq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：沙漠裡很少下雨很乾燥",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0nt2xyr",
+   "path": "public/art/hanlin-g2-b-l02/0nt2xyr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：老師的命令大家都聽懂了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/180lnmj",
+   "path": "public/art/hanlin-g2-b-l02/180lnmj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：我們要及時完成作業",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0qgldl6",
+   "path": "public/art/hanlin-g2-b-l02/0qgldl6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "生活情境：皮球滾到門邊了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/061ch85",
+   "path": "public/art/hanlin-g2-b-l02/061ch85.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "故事《小水滴的冒險》第1頁：小水滴第一次落下，離開雲朵，躺在荷葉上，像一顆亮亮的珍珠。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0tyf6r3",
+   "path": "public/art/hanlin-g2-b-l02/0tyf6r3.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "故事《小水滴的冒險》第2頁：風一吹，荷葉轉了個圈，把它甩進小溪，海浪推著它向前。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/1eonwyy",
+   "path": "public/art/hanlin-g2-b-l02/1eonwyy.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "故事《小水滴的冒險》第3頁：它看見植物在岸邊招手，提起勇氣跳過石頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0ji2ebf",
+   "path": "public/art/hanlin-g2-b-l02/0ji2ebf.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "故事《小水滴的冒險》第4頁：太陽命令它快一點，它等不及想看看沙漠。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02/0xxshdn",
+   "path": "public/art/hanlin-g2-b-l02/0xxshdn.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l02",
+   "art": "故事《小水滴的冒險》第5頁：最後，青蛙救了它，它被送回池塘，開心地說：「下次我還要去旅行！」",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1d68xhc",
+   "path": "public/art/hanlin-g2-b-l03/1d68xhc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：院子裡開滿紫色的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1qcmyz4",
+   "path": "public/art/hanlin-g2-b-l03/1qcmyz4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：我們往北方走就能到車站",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1m11j5y",
+   "path": "public/art/hanlin-g2-b-l03/1m11j5y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：小妹妹悄悄躲在門後面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1hbbgdh",
+   "path": "public/art/hanlin-g2-b-l03/1hbbgdh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：媽媽擔心我會淋到雨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1r0h206",
+   "path": "public/art/hanlin-g2-b-l03/1r0h206.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：蝴蝶的翅膀有美麗花紋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/17nk3i9",
+   "path": "public/art/hanlin-g2-b-l03/17nk3i9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：鳥兒拍動翅膀飛上天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1tc9a1z",
+   "path": "public/art/hanlin-g2-b-l03/1tc9a1z.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：請讓座給需要的人坐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/11gbps6",
+   "path": "public/art/hanlin-g2-b-l03/11gbps6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：弟弟溜下溜滑梯開心大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0cckp9d",
+   "path": "public/art/hanlin-g2-b-l03/0cckp9d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：地板很滑走路要小心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/02fvqsn",
+   "path": "public/art/hanlin-g2-b-l03/02fvqsn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：我們爬樓梯到二樓教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0qxqo17",
+   "path": "public/art/hanlin-g2-b-l03/0qxqo17.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：我的手碰到冰冰的水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1x2vbpu",
+   "path": "public/art/hanlin-g2-b-l03/1x2vbpu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：我在路上遇見老朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1ien3mt",
+   "path": "public/art/hanlin-g2-b-l03/1ien3mt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：樹上的鳥唱著好聽的歌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1cinc5b",
+   "path": "public/art/hanlin-g2-b-l03/1cinc5b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：比賽終於結束了大家歡呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/03gmz5w",
+   "path": "public/art/hanlin-g2-b-l03/03gmz5w.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：這本書屬於圖書館的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/11v8y82",
+   "path": "public/art/hanlin-g2-b-l03/11v8y82.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：木頭做的椅子很堅固",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1c7b09l",
+   "path": "public/art/hanlin-g2-b-l03/1c7b09l.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：桌上有一些新鮮的水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/09azzh2",
+   "path": "public/art/hanlin-g2-b-l03/09azzh2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：陪伴奶奶散步我很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0qclc6w",
+   "path": "public/art/hanlin-g2-b-l03/0qclc6w.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：小狗身上有斑點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1s8tpxa",
+   "path": "public/art/hanlin-g2-b-l03/1s8tpxa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：蝴蝶停在花上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0jubuvh",
+   "path": "public/art/hanlin-g2-b-l03/0jubuvh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "生活情境：我們在公園盪鞦韆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0xlnhkr",
+   "path": "public/art/hanlin-g2-b-l03/0xlnhkr.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "故事《紫斑蝶向北飛》第1頁：紫斑蝶悄悄張開翅膀，要向北飛去找同伴。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0bwuqtc",
+   "path": "public/art/hanlin-g2-b-l03/0bwuqtc.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "故事《紫斑蝶向北飛》第2頁：媽媽擔心地說：「路上小心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1lut7zk",
+   "path": "public/art/hanlin-g2-b-l03/1lut7zk.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "故事《紫斑蝶向北飛》第3頁：」它溜過滑梯，碰到樹木的葉子，又遇見一隻小鳥。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/0450lxg",
+   "path": "public/art/hanlin-g2-b-l03/0450lxg.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "故事《紫斑蝶向北飛》第4頁：這些朋友陪它飛過小河，讓它不再害怕。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03/1y50rmx",
+   "path": "public/art/hanlin-g2-b-l03/1y50rmx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l03",
+   "art": "故事《紫斑蝶向北飛》第5頁：飛了好久，它終於看見北邊的花園，同伴們都在那裡等它。紫斑蝶開心地轉圈，謝謝大家陪它完成旅行。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0a6jrj6",
+   "path": "public/art/hanlin-g2-b-l04/0a6jrj6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：操場上同學們正在跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0td6uzq",
+   "path": "public/art/hanlin-g2-b-l04/0td6uzq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：農田裡種滿綠油油的稻子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0y60b76",
+   "path": "public/art/hanlin-g2-b-l04/0y60b76.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：農夫一大早就去田裡工作",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0jmbcny",
+   "path": "public/art/hanlin-g2-b-l04/0jmbcny.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：跑完步我覺得非常口渴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1t89we5",
+   "path": "public/art/hanlin-g2-b-l04/1t89we5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：稻穗在風中輕輕搖晃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/02z17ft",
+   "path": "public/art/hanlin-g2-b-l04/02z17ft.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：我喝了一大杯溫開水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1e8kplf",
+   "path": "public/art/hanlin-g2-b-l04/1e8kplf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：吃飽飯後我們去散步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0jno199",
+   "path": "public/art/hanlin-g2-b-l04/0jno199.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：飯前要洗手才衛生",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0uwl9bq",
+   "path": "public/art/hanlin-g2-b-l04/0uwl9bq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：蚯蚓在泥土裡慢慢爬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1cnkj2d",
+   "path": "public/art/hanlin-g2-b-l04/1cnkj2d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：雨後蚯蚓爬出地面來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1kxva5m",
+   "path": "public/art/hanlin-g2-b-l04/1kxva5m.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：小蛇扭動身體向前爬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/01fbtq3",
+   "path": "public/art/hanlin-g2-b-l04/01fbtq3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：小狗的尾巴搖個不停",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1dsqee1",
+   "path": "public/art/hanlin-g2-b-l04/1dsqee1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：鞋子沾滿了泥巴好髒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0rudjx1",
+   "path": "public/art/hanlin-g2-b-l04/0rudjx1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：蝌蚪在池塘裡游來游去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/11qgs7y",
+   "path": "public/art/hanlin-g2-b-l04/11qgs7y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：小蝌蚪慢慢長出後腿",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1v32coq",
+   "path": "public/art/hanlin-g2-b-l04/1v32coq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：只要努力練習就會進步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1hzw5qf",
+   "path": "public/art/hanlin-g2-b-l04/1hzw5qf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：爺爺坐在樹下乘涼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1192wxc",
+   "path": "public/art/hanlin-g2-b-l04/1192wxc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：我剛寫完功課就去玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0710rag",
+   "path": "public/art/hanlin-g2-b-l04/0710rag.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "生活情境：大雨後低窪處淹水了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/08nxr7x",
+   "path": "public/art/hanlin-g2-b-l04/08nxr7x.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "故事《剛剛好的一場雨》第1頁：好久沒下雨，農夫看著稻子，口渴得直搖頭，說：「老天爺，請下點雨吧！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1rb86wz",
+   "path": "public/art/hanlin-g2-b-l04/1rb86wz.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "故事《剛剛好的一場雨》第2頁：」忽然，一場雨剛好落下來，稻子喝得飽飽的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1sn1vo7",
+   "path": "public/art/hanlin-g2-b-l04/1sn1vo7.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "故事《剛剛好的一場雨》第3頁：蚯蚓扭著尾巴鑽出泥巴，蝌蚪在水窪裡游泳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/0mrscy1",
+   "path": "public/art/hanlin-g2-b-l04/0mrscy1.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "故事《剛剛好的一場雨》第4頁：農夫努力把水溝挖通，不讓田裡淹水。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04/1luizng",
+   "path": "public/art/hanlin-g2-b-l04/1luizng.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l04",
+   "art": "故事《剛剛好的一場雨》第5頁：雨停了，他洗了澡，笑著說：「這場雨來得剛剛好！」",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1nmdjkb",
+   "path": "public/art/hanlin-g2-b-l05/1nmdjkb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：她的笑容像陽光一樣溫暖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1nlf0y9",
+   "path": "public/art/hanlin-g2-b-l05/1nlf0y9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：不要把垃圾丟在地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1vmd46v",
+   "path": "public/art/hanlin-g2-b-l05/1vmd46v.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：每個人都要負責自己的事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0qikblk",
+   "path": "public/art/hanlin-g2-b-l05/0qikblk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：老師說做事要有責任感",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0ejjhc4",
+   "path": "public/art/hanlin-g2-b-l05/0ejjhc4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：我把玩具收進箱子裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/06kyf8e",
+   "path": "public/art/hanlin-g2-b-l05/06kyf8e.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：天色漸漸暗下來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1fla2uj",
+   "path": "public/art/hanlin-g2-b-l05/1fla2uj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：妹妹的臉紅通通的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/02vptmu",
+   "path": "public/art/hanlin-g2-b-l05/02vptmu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：雖然下雨我們還是去上學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1u9rael",
+   "path": "public/art/hanlin-g2-b-l05/1u9rael.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：我換上乾淨的衣服出門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/03auemp",
+   "path": "public/art/hanlin-g2-b-l05/03auemp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：工人在工地蓋房子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1rxe2g7",
+   "path": "public/art/hanlin-g2-b-l05/1rxe2g7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：他總是第一個幫助別人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0ec6jj0",
+   "path": "public/art/hanlin-g2-b-l05/0ec6jj0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：阿姨親切地和我打招呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0vm5zmm",
+   "path": "public/art/hanlin-g2-b-l05/0vm5zmm.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：店員親切的態度讓人開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1oa3knb",
+   "path": "public/art/hanlin-g2-b-l05/1oa3knb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：烏龜慢慢爬向池塘邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/12bl21i",
+   "path": "public/art/hanlin-g2-b-l05/12bl21i.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：我們要利用時間讀書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1ho4q5a",
+   "path": "public/art/hanlin-g2-b-l05/1ho4q5a.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：大家合作完成一幅畫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/08c95cv",
+   "path": "public/art/hanlin-g2-b-l05/08c95cv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：這種方式做題目很清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1sxh1qi",
+   "path": "public/art/hanlin-g2-b-l05/1sxh1qi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：雲散開後太陽露出來了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/05rb3xo",
+   "path": "public/art/hanlin-g2-b-l05/05rb3xo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：房間亂七八糟的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/09gktkj",
+   "path": "public/art/hanlin-g2-b-l05/09gktkj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：我們把紙類拿去資源回收",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0cqf85c",
+   "path": "public/art/hanlin-g2-b-l05/0cqf85c.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：謝謝你幫我撿起鉛筆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0s1m7pt",
+   "path": "public/art/hanlin-g2-b-l05/0s1m7pt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "生活情境：她微笑著向大家揮手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0lwiyb0",
+   "path": "public/art/hanlin-g2-b-l05/0lwiyb0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "故事《笑容回來了》第1頁：小安負責資源回收，卻把一袋紙丟錯地方，臉上沒了笑容。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1yptbnt",
+   "path": "public/art/hanlin-g2-b-l05/1yptbnt.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "故事《笑容回來了》第2頁：老師親切地說：「慢慢來，我們一起想辦法。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/1nms03c",
+   "path": "public/art/hanlin-g2-b-l05/1nms03c.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "故事《笑容回來了》第3頁：」雖然工作很多，大家合作利用舊紙箱重新分類，漸漸把教室收拾乾淨。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/06gf808",
+   "path": "public/art/hanlin-g2-b-l05/06gf808.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "故事《笑容回來了》第4頁：總是愛笑的妹妹換了一種方式提醒大家，還露出微笑說謝謝。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l05/0pyu7d8",
+   "path": "public/art/hanlin-g2-b-l05/0pyu7d8.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l05",
+   "art": "故事《笑容回來了》第5頁：小安也笑了，笑容又回來了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0nmxisj",
+   "path": "public/art/hanlin-g2-b-l06/0nmxisj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：自從搬家後我認識新朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/082znh6",
+   "path": "public/art/hanlin-g2-b-l06/082znh6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：我們站在舞臺上表演",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0c2cqcl",
+   "path": "public/art/hanlin-g2-b-l06/0c2cqcl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：水壺裡的水夠我喝一天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0fe5spk",
+   "path": "public/art/hanlin-g2-b-l06/0fe5spk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：昨天我們去動物園玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0e4byow",
+   "path": "public/art/hanlin-g2-b-l06/0e4byow.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：弟弟把球踢得好遠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0jc0stg",
+   "path": "public/art/hanlin-g2-b-l06/0jc0stg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：他雙手捧著一碗熱湯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0t4yzp7",
+   "path": "public/art/hanlin-g2-b-l06/0t4yzp7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：哥哥捧腹大笑停不下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/024y15u",
+   "path": "public/art/hanlin-g2-b-l06/024y15u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：媽媽告訴我明天要早起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/1x38w05",
+   "path": "public/art/hanlin-g2-b-l06/1x38w05.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：我把秘密訴說給姐姐聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0fhrxij",
+   "path": "public/art/hanlin-g2-b-l06/0fhrxij.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：我把書桌整理得很整齊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/1igsin9",
+   "path": "public/art/hanlin-g2-b-l06/1igsin9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：廁所的門要輕輕關上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0q6hbd0",
+   "path": "public/art/hanlin-g2-b-l06/0q6hbd0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：圖書館是讀書的場所",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0hgc3mc",
+   "path": "public/art/hanlin-g2-b-l06/0hgc3mc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：我們在草地上踢足球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/1gil15h",
+   "path": "public/art/hanlin-g2-b-l06/1gil15h.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：足球比賽大家都很努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0kzprnu",
+   "path": "public/art/hanlin-g2-b-l06/0kzprnu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：哥哥比我高一個頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0zvq9bu",
+   "path": "public/art/hanlin-g2-b-l06/0zvq9bu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：學校裡有許多好朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/1klq5gr",
+   "path": "public/art/hanlin-g2-b-l06/1klq5gr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：我寫了一封信給奶奶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/1wfwbx4",
+   "path": "public/art/hanlin-g2-b-l06/1wfwbx4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：祝你生日快樂身體健康",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0eqsutb",
+   "path": "public/art/hanlin-g2-b-l06/0eqsutb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：我們下個月搬家",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0b5yx8q",
+   "path": "public/art/hanlin-g2-b-l06/0b5yx8q.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "生活情境：說話有禮貌大家都喜歡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/1xz2fp0",
+   "path": "public/art/hanlin-g2-b-l06/1xz2fp0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "故事《好好說話的小宇》第1頁：自從昨天在學校踢足球後，小宇就學會好好說話。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/09v6v2k",
+   "path": "public/art/hanlin-g2-b-l06/09v6v2k.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "故事《好好說話的小宇》第2頁：以前他總是比大聲，現在能夠先聽完再回答。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/02ce7xm",
+   "path": "public/art/hanlin-g2-b-l06/02ce7xm.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "故事《好好說話的小宇》第3頁：老師告訴他，有禮貌的話讓人開心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0tth3k0",
+   "path": "public/art/hanlin-g2-b-l06/0tth3k0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "故事《好好說話的小宇》第4頁：他把完整的故事說給同學聽，大家捧腹大笑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06/0wm47mp",
+   "path": "public/art/hanlin-g2-b-l06/0wm47mp.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l06",
+   "art": "故事《好好說話的小宇》第5頁：去廁所前，他會先說請問；上臺報告時，他相信自己做得到。老師祝福他：「你說得真好！」",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1b5nctg",
+   "path": "public/art/hanlin-g2-b-l07/1b5nctg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：我把紅色和黃色調成橙色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/19k5cd4",
+   "path": "public/art/hanlin-g2-b-l07/19k5cd4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：桌上的盤子裝著蘋果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/162k4oy",
+   "path": "public/art/hanlin-g2-b-l07/162k4oy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：藍色配白色看起來很清爽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1op5kmw",
+   "path": "public/art/hanlin-g2-b-l07/1op5kmw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：天空藍藍的，像大海一樣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0mqz7ph",
+   "path": "public/art/hanlin-g2-b-l07/0mqz7ph.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：她的顏料盒有好多顏色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0mnngrv",
+   "path": "public/art/hanlin-g2-b-l07/0mnngrv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：魔術師變出一隻白兔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1c1x8af",
+   "path": "public/art/hanlin-g2-b-l07/1c1x8af.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：畫畫前先準備好材料",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0wova3a",
+   "path": "public/art/hanlin-g2-b-l07/0wova3a.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：你有幾枝彩色筆呢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0qpnvx4",
+   "path": "public/art/hanlin-g2-b-l07/0qpnvx4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：我已經寫完今天的功課",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0q00nxk",
+   "path": "public/art/hanlin-g2-b-l07/0q00nxk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：我們經過公園去學校",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1w5x6lb",
+   "path": "public/art/hanlin-g2-b-l07/1w5x6lb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：這本故事書真有趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1lfg3cy",
+   "path": "public/art/hanlin-g2-b-l07/1lfg3cy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：弟弟呵呵笑個不停",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0jq5y57",
+   "path": "public/art/hanlin-g2-b-l07/0jq5y57.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：火車將要慢慢進站了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1trrg3b",
+   "path": "public/art/hanlin-g2-b-l07/1trrg3b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：把兩種顏色混在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0c71sqz",
+   "path": "public/art/hanlin-g2-b-l07/0c71sqz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：橙色的夕陽照著山邊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1xcibip",
+   "path": "public/art/hanlin-g2-b-l07/1xcibip.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：你畫得真棒，繼續加油",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0srzowg",
+   "path": "public/art/hanlin-g2-b-l07/0srzowg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "生活情境：神仙住在高高的山上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/06mh3ku",
+   "path": "public/art/hanlin-g2-b-l07/06mh3ku.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "故事《調色盤的魔法》第1頁：小莉把調色盤放在桌上，配了藍色和黃色顏料。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1jd5e8u",
+   "path": "public/art/hanlin-g2-b-l07/1jd5e8u.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "故事《調色盤的魔法》第2頁：她呵呵笑著說：「這像魔法一樣神奇！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/1f05m71",
+   "path": "public/art/hanlin-g2-b-l07/1f05m71.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "故事《調色盤的魔法》第3頁：」幾種顏色混合以後，變出橙色。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0yey24o",
+   "path": "public/art/hanlin-g2-b-l07/0yey24o.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "故事《調色盤的魔法》第4頁：她已經畫好太陽，將要再畫彩虹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l07/0eo6ha9",
+   "path": "public/art/hanlin-g2-b-l07/0eo6ha9.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l07",
+   "art": "故事《調色盤的魔法》第5頁：經老師一看，笑說：「真有趣，妳畫得真棒！」小莉開心地舉起畫。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1og18oz",
+   "path": "public/art/hanlin-g2-b-l08/1og18oz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：男生和女生一起玩遊戲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1rachoe",
+   "path": "public/art/hanlin-g2-b-l08/1rachoe.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：孩子們在操場上跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/10xde0n",
+   "path": "public/art/hanlin-g2-b-l08/10xde0n.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：圖書館裡大家都很安靜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1qzovsp",
+   "path": "public/art/hanlin-g2-b-l08/1qzovsp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：清晨的空氣特別新鮮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/0tqdw3d",
+   "path": "public/art/hanlin-g2-b-l08/0tqdw3d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：遠處傳來小鳥的歌聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1dm6kjf",
+   "path": "public/art/hanlin-g2-b-l08/1dm6kjf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：母雞帶小雞找食物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1m8mo0b",
+   "path": "public/art/hanlin-g2-b-l08/1m8mo0b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：弟弟吵著要聽故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/0kpxnv7",
+   "path": "public/art/hanlin-g2-b-l08/0kpxnv7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：桌上堆滿雜誌和鉛筆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/0v9u4ut",
+   "path": "public/art/hanlin-g2-b-l08/0v9u4ut.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：女老師溫柔地說故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/11jm20y",
+   "path": "public/art/hanlin-g2-b-l08/11jm20y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：小鳥在樹上做了一個窩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/07bb93x",
+   "path": "public/art/hanlin-g2-b-l08/07bb93x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：大樹的根抓緊泥土",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/0m459hu",
+   "path": "public/art/hanlin-g2-b-l08/0m459hu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：羽毛輕輕落在地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/17d88fq",
+   "path": "public/art/hanlin-g2-b-l08/17d88fq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：小雞啄著地上的米粒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/0u6rsz9",
+   "path": "public/art/hanlin-g2-b-l08/0u6rsz9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：母親節我做卡片給媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/01s91ks",
+   "path": "public/art/hanlin-g2-b-l08/01s91ks.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：遇到困難可以求助老師",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/0qcaegj",
+   "path": "public/art/hanlin-g2-b-l08/0qcaegj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：幫助別人是一件快樂事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/14cvzob",
+   "path": "public/art/hanlin-g2-b-l08/14cvzob.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：凡是努力練習都會進步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1phycy3",
+   "path": "public/art/hanlin-g2-b-l08/1phycy3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：母雞正在孵蛋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1kimfd7",
+   "path": "public/art/hanlin-g2-b-l08/1kimfd7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "生活情境：放學後我們離開教室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1u8x9p9",
+   "path": "public/art/hanlin-g2-b-l08/1u8x9p9.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "故事《蛋殼裡的聲音》第1頁：早晨，男孩阿哲輕輕走進雞窩，怕吵到母雞。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1m1u4sd",
+   "path": "public/art/hanlin-g2-b-l08/1m1u4sd.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "故事《蛋殼裡的聲音》第2頁：女主人阿姨說，凡事要耐心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1slf1dp",
+   "path": "public/art/hanlin-g2-b-l08/1slf1dp.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "故事《蛋殼裡的聲音》第3頁：阿哲蹲在樹根旁，心情平靜地看蛋，羽毛落在地上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/105mvao",
+   "path": "public/art/hanlin-g2-b-l08/105mvao.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "故事《蛋殼裡的聲音》第4頁：忽然，蛋殼傳來啄啄聲，小雞要出來了！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08/1mcf2hp",
+   "path": "public/art/hanlin-g2-b-l08/1mcf2hp.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l08",
+   "art": "故事《蛋殼裡的聲音》第5頁：他向阿姨求助，請她快來看，院子一下子吵雜起來，誰也不想離開。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0id3m9t",
+   "path": "public/art/hanlin-g2-b-l09/0id3m9t.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：我今年八歲，讀二年級",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/14zppmh",
+   "path": "public/art/hanlin-g2-b-l09/14zppmh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：晚上開燈看書比較清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0smx576",
+   "path": "public/art/hanlin-g2-b-l09/0smx576.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：市場裡有人賣新鮮水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0pmgbiz",
+   "path": "public/art/hanlin-g2-b-l09/0pmgbiz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：這件事非常有趣又好玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0wnrvld",
+   "path": "public/art/hanlin-g2-b-l09/0wnrvld.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：這枝筆不貴，只要十元",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/07t6izt",
+   "path": "public/art/hanlin-g2-b-l09/07t6izt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：媽媽買了牛奶和麵包",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0xprmha",
+   "path": "public/art/hanlin-g2-b-l09/0xprmha.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：奶奶燒了一鍋熱湯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/03bq339",
+   "path": "public/art/hanlin-g2-b-l09/03bq339.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：我的玩具車壞掉了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0gzw017",
+   "path": "public/art/hanlin-g2-b-l09/0gzw017.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：努力練習就會成功",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1vrg7lm",
+   "path": "public/art/hanlin-g2-b-l09/1vrg7lm.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：不要浪費食物和水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0fa0721",
+   "path": "public/art/hanlin-g2-b-l09/0fa0721.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：蜘蛛吐絲結網抓蟲子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/10bm7us",
+   "path": "public/art/hanlin-g2-b-l09/10bm7us.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：失敗了也不要放棄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0gb773o",
+   "path": "public/art/hanlin-g2-b-l09/0gb773o.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：他說話很誠實，不騙人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1p5gtyh",
+   "path": "public/art/hanlin-g2-b-l09/1p5gtyh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：我們做實驗觀察種子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1mrsl92",
+   "path": "public/art/hanlin-g2-b-l09/1mrsl92.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：大家歡呼著迎接冠軍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1mmppu0",
+   "path": "public/art/hanlin-g2-b-l09/1mmppu0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：良好的習慣要從小養成",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1g8fnet",
+   "path": "public/art/hanlin-g2-b-l09/1g8fnet.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：堅持運動身體會更健康",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1t8btt0",
+   "path": "public/art/hanlin-g2-b-l09/1t8btt0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "生活情境：便宜的文具也可以很好用",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/09hbjhl",
+   "path": "public/art/hanlin-g2-b-l09/09hbjhl.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "故事《小芬的燈》第1頁：小芬十歲時，家裡的油燈常常燒壞。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0elmjyc",
+   "path": "public/art/hanlin-g2-b-l09/0elmjyc.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "故事《小芬的燈》第2頁：她非常想做一盞便宜又持久的燈，便買來燈絲做實驗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/0bt7jzt",
+   "path": "public/art/hanlin-g2-b-l09/0bt7jzt.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "故事《小芬的燈》第3頁：第一次失敗，她沒有歡呼；第二次又壞，她也不覺得白費。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/1xdkwes",
+   "path": "public/art/hanlin-g2-b-l09/1xdkwes.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "故事《小芬的燈》第4頁：她改良方法，堅持再試，終於成功了！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09/05n0d0h",
+   "path": "public/art/hanlin-g2-b-l09/05n0d0h.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l09",
+   "art": "故事《小芬的燈》第5頁：媽媽說：「這盞燈真實用，賣多少錢都貴不過你的用心。」",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0hvnc6n",
+   "path": "public/art/hanlin-g2-b-l10/0hvnc6n.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：不要笑別人長得醜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0lnm6q4",
+   "path": "public/art/hanlin-g2-b-l10/0lnm6q4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：小鴨跟著媽媽去游泳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/03nngyh",
+   "path": "public/art/hanlin-g2-b-l10/03nngyh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：其中一顆蘋果是紅色的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0nl58al",
+   "path": "public/art/hanlin-g2-b-l10/0nl58al.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：今天有特別的表演",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0mwnfwc",
+   "path": "public/art/hanlin-g2-b-l10/0mwnfwc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：妹妹抱著心愛的布偶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/102mntw",
+   "path": "public/art/hanlin-g2-b-l10/102mntw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：杯子破了要小心碎片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/10a96yz",
+   "path": "public/art/hanlin-g2-b-l10/10a96yz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：我用碗盛熱熱的湯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0xy3vxi",
+   "path": "public/art/hanlin-g2-b-l10/0xy3vxi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：功課很多時不要煩惱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/16cxg5s",
+   "path": "public/art/hanlin-g2-b-l10/16cxg5s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：冬天高山上會下大雪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/1jttvi7",
+   "path": "public/art/hanlin-g2-b-l10/1jttvi7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：肚子餓了就吃點心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/178snyb",
+   "path": "public/art/hanlin-g2-b-l10/178snyb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：小貓縮在紙箱裡睡覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0s98pyp",
+   "path": "public/art/hanlin-g2-b-l10/0s98pyp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：他一個人感到孤單",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/1gupy4m",
+   "path": "public/art/hanlin-g2-b-l10/1gupy4m.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：孤單時可以找朋友玩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/1asthgi",
+   "path": "public/art/hanlin-g2-b-l10/1asthgi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：黃葉子慢慢掉到地上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/11x4e09",
+   "path": "public/art/hanlin-g2-b-l10/11x4e09.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：她感動得流下眼淚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0lxi8i1",
+   "path": "public/art/hanlin-g2-b-l10/0lxi8i1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：天鵝在湖上慢慢游",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0ry0iiu",
+   "path": "public/art/hanlin-g2-b-l10/0ry0iiu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：小鳥飛過高高的大樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/17tf0m1",
+   "path": "public/art/hanlin-g2-b-l10/17tf0m1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：我們到門口迎接新同學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/1ikk68v",
+   "path": "public/art/hanlin-g2-b-l10/1ikk68v.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "生活情境：湖邊長滿高高的蘆葦",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0brhrkv",
+   "path": "public/art/hanlin-g2-b-l10/0brhrkv.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "故事《春天裡的天鵝》第1頁：一隻醜小鴨出生了，其中牠的羽毛特別灰。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0nshdh8",
+   "path": "public/art/hanlin-g2-b-l10/0nshdh8.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "故事《春天裡的天鵝》第2頁：鴨媽媽抱著牠，牠卻打破碗盤，惹來麻煩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0byyend",
+   "path": "public/art/hanlin-g2-b-l10/0byyend.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "故事《春天裡的天鵝》第3頁：冬天雪花落下，牠又餓又冷，縮在蘆葦旁，孤單得掉下眼淚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/12nz3s0",
+   "path": "public/art/hanlin-g2-b-l10/12nz3s0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "故事《春天裡的天鵝》第4頁：春天來了，牠張開翅膀飛起來，迎接陽光，原來牠是美麗的天鵝！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10/0y5moul",
+   "path": "public/art/hanlin-g2-b-l10/0y5moul.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l10",
+   "art": "故事《春天裡的天鵝》第5頁：春天來了，牠張開翅膀飛起來，迎接陽光，原來牠是美麗的天鵝！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/0uiprxk",
+   "path": "public/art/hanlin-g2-b-l11/0uiprxk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：蜘蛛有八隻長長的腳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/02hh6fx",
+   "path": "public/art/hanlin-g2-b-l11/02hh6fx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：小蜘蛛在牆角慢慢結網",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/15jrsfw",
+   "path": "public/art/hanlin-g2-b-l11/15jrsfw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：鴿子飛回屋頂休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1715gqg",
+   "path": "public/art/hanlin-g2-b-l11/1715gqg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：牆上有一條長長的裂痕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/0sejqnd",
+   "path": "public/art/hanlin-g2-b-l11/0sejqnd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：地上留下車輪的痕跡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1q00hea",
+   "path": "public/art/hanlin-g2-b-l11/1q00hea.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：我拜託哥哥幫我拿書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/14rarg1",
+   "path": "public/art/hanlin-g2-b-l11/14rarg1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：這件事就託付給你了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1ygd4bo",
+   "path": "public/art/hanlin-g2-b-l11/1ygd4bo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：心愛的寶貝玩具要收好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1ori6a0",
+   "path": "public/art/hanlin-g2-b-l11/1ori6a0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：海邊沙灘有許多貝殼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1kp3eao",
+   "path": "public/art/hanlin-g2-b-l11/1kp3eao.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：春天到處開滿美麗的花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/0xe9p6i",
+   "path": "public/art/hanlin-g2-b-l11/0xe9p6i.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：媽媽幫我補好破洞的襪子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/085vdw9",
+   "path": "public/art/hanlin-g2-b-l11/085vdw9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：教室內不可以奔跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1lkdcz1",
+   "path": "public/art/hanlin-g2-b-l11/1lkdcz1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：河邊的石頭又硬又重",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/0fmtyda",
+   "path": "public/art/hanlin-g2-b-l11/0fmtyda.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：我會算十以內的加法",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1etm5c5",
+   "path": "public/art/hanlin-g2-b-l11/1etm5c5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：蜘蛛吐絲做成一張網",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1j4x8lx",
+   "path": "public/art/hanlin-g2-b-l11/1j4x8lx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：姐姐照顧生病的弟弟",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1einqrp",
+   "path": "public/art/hanlin-g2-b-l11/1einqrp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "生活情境：小鳥離開巢飛向天空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/06lb563",
+   "path": "public/art/hanlin-g2-b-l11/06lb563.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "故事《小蛛的細絲》第1頁：蜘蛛小蛛住在石頭旁，鴿子拜託牠照顧寶貝蛋。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/0e79nm0",
+   "path": "public/art/hanlin-g2-b-l11/0e79nm0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "故事《小蛛的細絲》第2頁：蛋上有一道裂痕，小蛛到處找葉子，算好位置，吐出細絲把蛋包起來，補好破洞。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/1embl0t",
+   "path": "public/art/hanlin-g2-b-l11/1embl0t.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "故事《小蛛的細絲》第3頁：蛋的內容安全了，鴿子媽媽回來，謝謝小蛛，才帶著蛋離開。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/00w911b",
+   "path": "public/art/hanlin-g2-b-l11/00w911b.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "故事《小蛛的細絲》第4頁：女媧補天的故事，小蛛也聽過呢！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l11/0enf9rm",
+   "path": "public/art/hanlin-g2-b-l11/0enf9rm.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l11",
+   "art": "故事《小蛛的細絲》第5頁：女媧補天的故事，小蛛也聽過呢！",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1wyxu4r",
+   "path": "public/art/hanlin-g2-b-l12/1wyxu4r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：玉做的手鐲亮亮的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0xmj8hy",
+   "path": "public/art/hanlin-g2-b-l12/0xmj8hy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：小兔子最愛吃紅蘿蔔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0ftttqy",
+   "path": "public/art/hanlin-g2-b-l12/0ftttqy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：奶奶搗蒜頭做成醬料",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/02zv5nf",
+   "path": "public/art/hanlin-g2-b-l12/02zv5nf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：生病要照醫生說的吃藥",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1012i54",
+   "path": "public/art/hanlin-g2-b-l12/1012i54.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：姑姑帶我去逛夜市",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/01hefop",
+   "path": "public/art/hanlin-g2-b-l12/01hefop.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：姑娘穿著漂亮的裙子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1disfnf",
+   "path": "public/art/hanlin-g2-b-l12/1disfnf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：我養了一隻小金魚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1ay64am",
+   "path": "public/art/hanlin-g2-b-l12/1ay64am.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：神仙故事大家都愛聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1eba35y",
+   "path": "public/art/hanlin-g2-b-l12/1eba35y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：健康比什麼都重要",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/034qnmr",
+   "path": "public/art/hanlin-g2-b-l12/034qnmr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：夜市裡人多熱鬧極了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0r5e90a",
+   "path": "public/art/hanlin-g2-b-l12/0r5e90a.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：桂花開的時候香香的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0h51mfk",
+   "path": "public/art/hanlin-g2-b-l12/0h51mfk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：不要隨便砍樹，要愛護森林",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/13a2t7y",
+   "path": "public/art/hanlin-g2-b-l12/13a2t7y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：突然的聲音嚇我一跳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/16t8vo9",
+   "path": "public/art/hanlin-g2-b-l12/16t8vo9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：他拿木棍輕敲鼓面",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1k8cebl",
+   "path": "public/art/hanlin-g2-b-l12/1k8cebl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：早上做體操身體好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0x8pvgn",
+   "path": "public/art/hanlin-g2-b-l12/0x8pvgn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：夜晚星星一閃一閃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0u9zszn",
+   "path": "public/art/hanlin-g2-b-l12/0u9zszn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "生活情境：運動前要先做暖身操",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1a1072e",
+   "path": "public/art/hanlin-g2-b-l12/1a1072e.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "故事《桂樹下的玉兔》第1頁：夜夜，玉兔在桂樹下搗藥，姑娘來看牠，還帶了胡蘿蔔。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0bschj7",
+   "path": "public/art/hanlin-g2-b-l12/0bschj7.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "故事《桂樹下的玉兔》第2頁：玉兔養好精神，說仙藥很重要，不能鬧著玩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/1xz61kz",
+   "path": "public/art/hanlin-g2-b-l12/1xz61kz.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "故事《桂樹下的玉兔》第3頁：忽然一根棍子掉下來，讓牠嚇一跳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/14cb8sb",
+   "path": "public/art/hanlin-g2-b-l12/14cb8sb.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "故事《桂樹下的玉兔》第4頁：姑娘笑著陪牠做體操，運動後再繼續搗藥。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12/0rgm6b1",
+   "path": "public/art/hanlin-g2-b-l12/0rgm6b1.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g2-b-l12",
+   "art": "故事《桂樹下的玉兔》第5頁：有人想砍桂樹，玉兔搖頭，守護著月亮的家。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
    ]
   }
  ]
