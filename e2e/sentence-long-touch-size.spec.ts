@@ -40,6 +40,18 @@ for (const { lesson, char, answer } of cases) {
       expect(box.bottom).toBeLessThanOrEqual(height);
     }
     expect(overflow).toBeLessThanOrEqual(0);
+    if (width <= 760) {
+      const art = page.locator('.flow-sentence img.practice-lesson-art');
+      await expect(art).toBeVisible();
+      const titleClearance = await art.evaluate(async (image: HTMLImageElement) => {
+        await image.decode();
+        const title = image.closest('.flow-sentence')!.querySelector('.map-title')!;
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return image.getBoundingClientRect().top - range.getBoundingClientRect().bottom;
+      });
+      expect(titleClearance, '插畫與標題字之間至少留 6px').toBeGreaterThanOrEqual(6);
+    }
     const hint = await page.locator('.flow-sentence .build-prompt').boundingBox();
     expect(hint).not.toBeNull();
     expect(Math.min(...slotSizes.map(slot => slot.top)) - (hint!.y + hint!.height)).toBeGreaterThanOrEqual(6);
