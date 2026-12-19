@@ -94,8 +94,18 @@
 .parent-feedback-actions {
   display: flex;
   gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .parent-feedback-btn {
   flex: 1;
   min-height: 56px;
+}
+/* 看板 #384 退回修復：家長頁全域 .big-btn 固定寬 280px !important 且 flex:none，
+   兩顆並排（送出/取消）會把 sheet 撐到 600px 橫向溢出。送出/取消列改平分
+   sheet 寬，以更高優先級覆寫全域規則。 */
+#root .clay-parent .parent-feedback-actions .parent-feedback-btn {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
 }
