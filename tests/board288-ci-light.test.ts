@@ -1,9 +1,12 @@
 // 看板 #288：CI 變輕接線鎖定（故意改回去必須失敗）。
-// 1) 每支 PR 的 npm test / test job 不再跑 deploy-audit-ci；
-// 2) 部署快檢仍在合併進長期分支（push）時全跑、失敗真紅
-//    （無 continue-on-error、deploy-audit job 只在 push）；
-// 3) concurrency 只取消同一支 PR 的舊輪，不同 PR 不互取消、
-//    push 到長期分支不被取消；
+// GitHub App 無 workflows 權限（推 .github/workflows 回 403），
+// 因此部署快檢以事件守門掛在 npm test 尾端：
+// 1) PR 事件立即略過（不裝 Playwright、不建置、不看畫面），
+//    每支 PR 只跑輕量檢查；
+// 2) push 進長期分支（main/art/b-impl/bpmf/main）全跑、
+//    擋點 >0 即紅（無 continue-on-error）；
+// 3) concurrency 取消同 PR 舊輪需改 workflow，patch 在
+//    docs/ci-288-workflow-patch.md 待 Mac 套用，本測試鎖住 patch 內容；
 // 4) 本機完整快檢指令保留（test:full / audit:ci / audit:deploy）。
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -15,40 +18,39 @@ const workflow = readFileSync(
   new URL('../.github/workflows/test.yml', import.meta.url),
   'utf8',
 );
-
-// workflow 依 job 切段，逐段檢查接線（不只全域搜尋）。
-function jobSection(name: string): string {
-  const start = workflow.indexOf(`\n  ${name}:`);
-  expect(start, `workflow 有 ${name} job`).toBeGreaterThanOrEqual(0);
-  const rest = workflow.slice(start + 1);
-  const next = rest.slice(1).search(/\n  [a-z][a-z0-9-]*:\n/);
-  return next === -1 ? rest : rest.slice(0, next + 1);
-}
+const patch = readFileSync(
+  new URL('../docs/ci-288-workflow-patch.md', import.meta.url),
+  'utf8',
+);
 
 describe('board288 CI 變輕', () => {
-  it('PR 路徑不跑部署快檢：npm test 與 test job 都沒有 deploy-audit-ci', () => {
-    expect(pkg.scripts.test).not.toContain('deploy-audit');
-    expect(jobSection('test')).not.toContain('deploy-audit');
+  it('PR 事件部署快檢立即略過、push 全跑（事件守門矩陣）', () => {
+    expect(pkg.scripts.test).toContain('node scripts/deploy-audit-ci.mjs');
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'pull_request' })).toBe(false);
-  });
-
-  it('部署快檢只在 push 進長期分支跑、失敗真紅（無 continue-on-error）', () => {
-    const audit = jobSection('deploy-audit');
-    expect(audit).toContain("if: github.event_name == 'push'");
-    expect(audit).toContain('node scripts/deploy-audit-ci.mjs');
-    expect(workflow).not.toContain('continue-on-error');
-    expect(workflow).toContain('branches: [main, art/b-impl, bpmf/main]');
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'push' })).toBe(true);
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch' })).toBe(true);
+    expect(shouldRunDeployAudit({ CI: 'true' })).toBe(true);
+    expect(shouldRunDeployAudit({ AUDIT_DEPLOY_FORCE: '1' })).toBe(true);
+    expect(shouldRunDeployAudit({})).toBe(false);
+    expect(shouldRunDeployAudit({ CI: 'false', GITHUB_EVENT_NAME: 'push' })).toBe(false);
   });
 
-  it('concurrency 只取消同一支 PR 舊輪', () => {
-    expect(workflow).toContain(
+  it('workflow 在 PR 與 push 長期分支都跑 npm test、無 continue-on-error', () => {
+    expect(workflow).toContain('pull_request:');
+    expect(workflow).toContain('branches: [main, art/b-impl, bpmf/main]');
+    expect(workflow).toContain('run: npm test');
+    expect(workflow).not.toContain('continue-on-error');
+  });
+
+  it('workflow patch：concurrency 只取消同一支 PR 舊輪、deploy-audit 只在 push', () => {
+    expect(patch).toContain(
       'group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}',
     );
-    expect(workflow).toContain(
+    expect(patch).toContain(
       "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
     );
+    expect(patch).toContain("if: github.event_name == 'push'");
+    expect(patch).not.toContain('continue-on-error');
     // 逐情境核對 group key 語意：同 PR 同 key（新推取消舊輪）、
     // 不同 PR 不同 key（不互取消）、push 用 ref 且 cancel 關閉。
     const groupKey = (e: { pr?: number; ref: string }) => `test-${e.pr ?? e.ref}`;
@@ -69,7 +71,5 @@ describe('board288 CI 變輕', () => {
     expect(pkg.scripts['audit:ci']).toContain('node scripts/deploy-audit-ci.mjs');
     expect(pkg.scripts['audit:deploy']).toBe('node scripts/run-overflow-audit.mjs --quick');
     expect(pkg.scripts['audit:overlap']).toBe('node scripts/run-overlap-audit.mjs');
-    expect(shouldRunDeployAudit({ AUDIT_DEPLOY_FORCE: '1' })).toBe(true);
-    expect(shouldRunDeployAudit({})).toBe(false);
   });
 });

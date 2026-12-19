@@ -1,8 +1,8 @@
 // 看板 #168：部署快檢（綠燈＝能部署）。看板 #288 起改為只在合併進
-// 長期分支（push）或本機強制時跑，不再掛在每支 PR 的 npm test 尾端：
-// PR 的 npm test 只跑輕量檢查，workflow 的 deploy-audit job 只在 push
-// 事件跑本檔；本檔再以 GITHUB_EVENT_NAME 守門，pull_request 事件即使
-// 被誤接進 PR 路徑也直接略過（雙重防線，tests/board288 鎖住）。
+// 長期分支（push）或本機強制時跑。GitHub App 無 workflows 權限改不了
+// workflow，因此仍掛在 npm test 尾端、由本檔以 GITHUB_EVENT_NAME 守門：
+// pull_request 事件立即略過（不裝瀏覽器/不建置），push 才全跑。
+// workflow patch（concurrency＋deploy-audit job）見 docs/ci-288-workflow-patch.md。
 // 執行內容不變：裝 Playwright Chromium 後跑
 // scripts/run-overflow-audit.mjs --quick（build＋preview＋audit-overflow.cjs --quick）
 // 與全畫面互擋稽核。擋點 >0 時 audit 以結束碼 1 失敗並在 log 列明細
@@ -36,7 +36,7 @@ export function main(env = process.env) {
   if (!shouldRunDeployAudit(env)) {
     console.log(
       env.GITHUB_EVENT_NAME === 'pull_request'
-        ? '部署快檢：PR 輪略過（合併進長期分支後由 deploy-audit job 跑；本機跑 npm run test:full）'
+        ? '部署快檢：PR 輪略過（合併進長期分支後 push 輪全跑；本機跑 npm run test:full）'
         : '部署快檢：本機略過（合併進長期分支後 CI 會跑；本機跑 npm run test:full）',
     );
     return 0;
