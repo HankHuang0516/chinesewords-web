@@ -120,6 +120,10 @@
   row-gap: var(--space-4);
   white-space: nowrap;
 }
+#root .parent-lesson-title .parent-lesson-toggle {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 #root .parent-lesson-title .parent-lesson-meta {
   flex-basis: 100%;
   display: flex;
@@ -133,11 +137,17 @@
 }
 @media (max-width: 640px) {
   #root .clay-parent h2.parent-lesson-title {
-    font-size: var(--fs-sm) !important;
+    font-size: var(--fs-xs) !important;
   }
   #root .clay-parent .parent-lesson-toggle {
     width: auto !important;
     min-width: 0;
+  }
+  #root .clay-parent h2.parent-lesson-title .parent-lesson-name {
+    flex-basis: 100%;
+    white-space: nowrap;
+    margin-inline-start: calc(var(--space-12) - var(--size-icon-btn) - var(--space-16));
+    font-size: var(--fs-xs) !important;
   }
 }
 
