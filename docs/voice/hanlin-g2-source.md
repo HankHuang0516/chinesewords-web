@@ -1,0 +1,7 @@
+# 翰林二年級語音來源登錄（看板 #213）
+
+- 生成工具：gTTS（Google Text-to-Speech）lang=zh-TW，固定同一聲音，2026-12-19。全批同工具同聲音，未複製任何既有音檔。
+- 輸入：docs/voice/manifest.json 中 lesson 為 hanlin-g2-* 的 text；無破音字同音替換。
+- 後處理照 docs/voice/PLAN.md：ffmpeg 頭尾靜音修至約 80ms、loudnorm I=-16 LUFS TP=-1 dBTP、mp3 單聲道 24kHz 64kbps。
+- 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），24 課各附 index.json（text→file）。`.b64` 為傳輸編碼，assets.decode 還原正式 mp3。
+- 全批：2242 筆（hanlin-g2-a-l01..l12、hanlin-g2-b-l01..l12）。
