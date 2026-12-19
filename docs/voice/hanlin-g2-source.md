@@ -5,3 +5,5 @@
 - 後處理照 docs/voice/PLAN.md：ffmpeg 頭尾靜音修至約 80ms、loudnorm I=-16 LUFS TP=-1 dBTP、mp3 單聲道 24kHz 64kbps。
 - 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），24 課各附 index.json（text→file）。`.b64` 為傳輸編碼，assets.decode 還原正式 mp3。
 - 全批：2242 筆（hanlin-g2-a-l01..l12、hanlin-g2-b-l01..l12）。
+
+- 故事修正（#213）：新增 7 段故事語音，30 段重生成。
