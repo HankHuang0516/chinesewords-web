@@ -1,12 +1,9 @@
 // 看板 #288：CI 變輕接線鎖定（故意改回去必須失敗）。
-// GitHub App 無 workflows 權限（推 .github/workflows 回 403），
-// 因此部署快檢以事件守門掛在 npm test 尾端：
-// 1) PR 事件立即略過（不裝 Playwright、不建置、不看畫面），
-//    每支 PR 只跑輕量檢查；
-// 2) push 進長期分支（main/art/b-impl/bpmf/main）全跑、
-//    擋點 >0 即紅（無 continue-on-error）；
-// 3) concurrency 取消同 PR 舊輪需改 workflow，patch 在
-//    docs/ci-288-workflow-patch.md 待 Mac 套用，本測試鎖住 patch 內容；
+// workflow 已由 Mac 套用（cw#226）：
+// 1) npm test 不再掛部署快檢，每支 PR 只跑輕量檢查；
+// 2) push 進長期分支（main/art/b-impl/bpmf/main）由
+//    deploy-audit job 全跑、擋點 >0 即紅（無 continue-on-error）；
+// 3) concurrency 只取消同一支 PR 舊輪；
 // 4) 本機完整快檢指令保留（test:full / audit:ci / audit:deploy）。
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -24,8 +21,8 @@ const patch = readFileSync(
 );
 
 describe('board288 CI 變輕', () => {
-  it('PR 事件部署快檢立即略過、push 全跑（事件守門矩陣）', () => {
-    expect(pkg.scripts.test).toContain('node scripts/deploy-audit-ci.mjs');
+  it('npm test 不掛快檢；事件守門矩陣（push/強制跑、PR 略過）', () => {
+    expect(pkg.scripts.test).not.toContain('deploy-audit-ci');
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'pull_request' })).toBe(false);
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'push' })).toBe(true);
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch' })).toBe(true);
@@ -42,7 +39,7 @@ describe('board288 CI 變輕', () => {
     expect(workflow).not.toContain('continue-on-error');
   });
 
-  it('workflow patch：concurrency 只取消同一支 PR 舊輪、deploy-audit 只在 push', () => {
+  it('workflow：concurrency 只取消同一支 PR 舊輪、deploy-audit 只在 push', () => {
     expect(patch).toContain(
       'group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}',
     );
@@ -51,6 +48,15 @@ describe('board288 CI 變輕', () => {
     );
     expect(patch).toContain("if: github.event_name == 'push'");
     expect(patch).not.toContain('continue-on-error');
+    expect(workflow).toContain(
+      'group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}',
+    );
+    expect(workflow).toContain(
+      "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
+    );
+    expect(workflow).toContain('deploy-audit:');
+    expect(workflow).toContain("if: github.event_name == 'push'");
+    expect(workflow).toContain('run: node scripts/deploy-audit-ci.mjs');
     // 逐情境核對 group key 語意：同 PR 同 key（新推取消舊輪）、
     // 不同 PR 不同 key（不互取消）、push 用 ref 且 cancel 關閉。
     const groupKey = (e: { pr?: number; ref: string }) => `test-${e.pr ?? e.ref}`;

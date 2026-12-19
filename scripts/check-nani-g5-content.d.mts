@@ -2,6 +2,8 @@
 export function validateNaniG5Content(input: {
   source: unknown;
   lessons: Record<string, unknown>;
+  index?: unknown;
+  books?: unknown;
 }): {
   errors: string[];
   stats: {
@@ -13,6 +15,11 @@ export function validateNaniG5Content(input: {
     zhuyinChecked: number;
     examples: number;
     quizzes: number;
+    quizGroups: number;
+    quizBank: number;
+    glyphCovered: number;
+    glyphMissing: number;
+    strokeMismatch: number;
     stories: number;
     dictation: number;
     ids: number;

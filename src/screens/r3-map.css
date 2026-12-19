@@ -104,6 +104,11 @@
 #root .clay-lesson-map, #root .clay-lesson-map * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
 #root .clay-lesson-map button,#root .clay-lesson-map section,#root .clay-lesson-map div,#root .clay-lesson-map span,#root .clay-lesson-map p,#root .clay-lesson-map li,#root .clay-lesson-map label,#root .clay-lesson-map h1,#root .clay-lesson-map h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
 #root .clay-lesson-map h1, #root .clay-lesson-map h1 * { font-size:var(--fs-xl) !important; }
+/* 看板 #218：手機長課名標題降 fs-xs 單行放下（標題牌近全寬見 clay-stages.css），
+   不溢出 scrollW、不裁切、不低於規格下限。 */
+@media (max-width:640px) {
+  #root .clay-lesson-map h1.map-title { font-size:var(--fs-xs) !important; }
+}
 #root .clay-lesson-map h2, #root .clay-lesson-map h2 * { font-size:var(--fs-lg) !important; }
 #root .clay-lesson-map .lesson-no,#root .clay-lesson-map .lesson-chars,#root .clay-lesson-map .lesson-count,#root .clay-lesson-map .lesson-stars,#root .clay-lesson-map .grade-meta,#root .clay-lesson-map .companion-name,#root .clay-lesson-map .companion-speaker,#root .clay-lesson-map .parent-lesson-meta,#root .clay-lesson-map .parent-quiz-stars,#root .clay-lesson-map .about-link-note,#root .clay-lesson-map .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
 #root .clay-lesson-map .home-town,#root .clay-lesson-map .home-quiz-stars,#root .clay-lesson-map .lesson-title,#root .clay-lesson-map .grade-name,#root .clay-lesson-map .setting-label,#root .clay-lesson-map .clay-switch-label,#root .clay-lesson-map .station-label,#root .clay-lesson-map p,#root .clay-lesson-map li,#root .clay-lesson-map dt,#root .clay-lesson-map dd { font-size:var(--fs-sm) !important; }
