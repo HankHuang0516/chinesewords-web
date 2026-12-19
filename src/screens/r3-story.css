@@ -312,7 +312,9 @@
     display: block;
     margin-inline: auto;
   }
-  #root .clay-r3-story .story-words { padding: var(--space-4); }
+  /* 看板 #218 base 修復：390 寬故事首末字被翻頁鈕蓋住，文字左右內距
+     加大避開翻頁鈕車道（鈕寬約 56、探入書頁約 40）。 */
+  #root .clay-r3-story .story-words { padding-block: var(--space-4); padding-inline: var(--space-32); }
   #root .clay-r3-story .story-words .ruby-line { padding: 0 !important; }
   #root .clay-r3-story .r3-story-prev { left: calc(var(--space-16) * -1); }
   #root .clay-r3-story .r3-story-next { right: calc(var(--space-16) * -1); }
