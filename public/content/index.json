@@ -1338,8 +1338,8 @@
   {
    "grade": 3,
    "open": true,
-   "lessonCount": 24,
-   "charCount": 357,
+   "lessonCount": 48,
+   "charCount": 771,
    "terms": [
     {
      "term": "上",
@@ -1487,6 +1487,138 @@
        "icon": "🦗",
        "file": "content/nani-g3-a-l12.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g3-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "時間是什麼",
+       "chars": "待蝸牛牠吞寸碌奔彈簧它短悲流永",
+       "ready": false,
+       "theme": "時間是什麼",
+       "file": "content/hanlin-g3-a-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "妙用便利貼",
+       "chars": "貼使醒準睡鐘效序而且排冰箱原條顯隔",
+       "ready": false,
+       "theme": "妙用便利貼",
+       "file": "content/hanlin-g3-a-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "提早五分鐘",
+       "chars": "統票角板業本況該喊文具理此備易匆餘",
+       "ready": false,
+       "theme": "提早五分鐘",
+       "file": "content/hanlin-g3-a-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "水滾了",
+       "chars": "堂鈴徒傅撿柴鍋冒騰揚湯止抽解薪舀沸釜",
+       "ready": false,
+       "theme": "水滾了",
+       "file": "content/hanlin-g3-a-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "為梨花撐傘用",
+       "chars": "梨撐甜汁綿腐爛結筷膠綁夾遮固景",
+       "ready": false,
+       "theme": "為梨花撐傘用",
+       "file": "content/hanlin-g3-a-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "小鉛筆大學問",
+       "chars": "墨製部芯斷機器凹槽入另治桿削",
+       "ready": false,
+       "theme": "小鉛筆大學問",
+       "file": "content/hanlin-g3-a-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "風的味道",
+       "chars": "鹹蔚航乘橇坡野閉深吸欣賞瞞",
+       "ready": false,
+       "theme": "風的味道",
+       "file": "content/hanlin-g3-a-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "寄居蟹找新家",
+       "chars": "寄居幕杯殼類瓶蓋淨志垃圾位護應",
+       "ready": false,
+       "theme": "寄居蟹找新家",
+       "file": "content/hanlin-g3-a-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "阿塱壹古道",
+       "chars": "挑戰交隨導鳳投繼續岸淺沿踩疊般棧",
+       "ready": false,
+       "theme": "阿塱壹古道",
+       "file": "content/hanlin-g3-a-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "秋千上的婚禮",
+       "chars": "婚飾郎參響代福連酒敬藏俗惜互精",
+       "ready": false,
+       "theme": "秋千上的婚禮",
+       "file": "content/hanlin-g3-a-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "一路平安",
+       "chars": "除嬸煙陣附店休息修廠檢查托幸零關擺擾",
+       "ready": false,
+       "theme": "一路平安",
+       "file": "content/hanlin-g3-a-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "不一樣的團圓",
+       "chars": "團剩默樓視訊叔鏡逗娃壓錢透握",
+       "ready": false,
+       "theme": "不一樣的團圓",
+       "file": "content/hanlin-g3-a-l12.json",
+       "publisher": "hanlin"
       }
      ]
     },
@@ -1636,6 +1768,138 @@
        "icon": "🪵",
        "file": "content/nani-g3-b-l12.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g3-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "拔不起來的筆",
+       "chars": "拔牆壁往究父練肯願即專仍牢嚇勁潔膽罰棄村",
+       "ready": false,
+       "theme": "拔不起來的筆",
+       "file": "content/hanlin-g3-b-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "還差一點",
+       "chars": "差擋祕藏管橫埋模感奮示範苦讚微訣缸豎",
+       "ready": false,
+       "theme": "還差一點",
+       "file": "content/hanlin-g3-b-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "用膝蓋跳舞的女孩",
+       "chars": "演姿病引克肢夾琴雙骨敲疼痛戰環膝截臂跪腕",
+       "ready": false,
+       "theme": "用膝蓋跳舞的女孩",
+       "file": "content/hanlin-g3-b-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "靜靜的淡水河",
+       "chars": "廣松妳染媚市映躍茫暮祥耀金泰銀蘚緣勉霞凝",
+       "ready": false,
+       "theme": "靜靜的淡水河",
+       "file": "content/hanlin-g3-b-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "茶鄉鹿谷",
+       "chars": "茶鄉城參烏龍程傅摘晒酵乾燥嘆驗霧揉烘焙講",
+       "ready": false,
+       "theme": "茶鄉鹿谷",
+       "file": "content/hanlin-g3-b-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "月世界之旅",
+       "chars": "之境懷訪目丘象灰許紋濃密漿驚集嗝噴蹦",
+       "ready": false,
+       "theme": "月世界之旅",
+       "file": "content/hanlin-g3-b-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "做泡菜",
+       "chars": "漬疑惑產適益腸健康裝封厲騙承貪罐醃菌",
+       "ready": false,
+       "theme": "做泡菜",
+       "file": "content/hanlin-g3-b-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "行人的守護者",
+       "chars": "護者展潑談秩倍疾徐抬胸或某扮型芒邁伐挺",
+       "ready": false,
+       "theme": "行人的守護者",
+       "file": "content/hanlin-g3-b-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "就愛兩兩在一起",
+       "chars": "湯筷慣較圍餐套煮端免取垃圾化舉扁廚",
+       "ready": false,
+       "theme": "就愛兩兩在一起",
+       "file": "content/hanlin-g3-b-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "飛行員和小王子",
+       "chars": "員幕無際幅帽圖蛇瞪呆揮既胃瞧豎鯨寵拇",
+       "ready": false,
+       "theme": "飛行員和小王子",
+       "file": "content/hanlin-g3-b-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "畫龍點睛",
+       "chars": "維肖寺尚困擾邀逼孫追旦相朗布蹤佛梁糞鷹",
+       "ready": false,
+       "theme": "畫龍點睛",
+       "file": "content/hanlin-g3-b-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g3-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "掉進一個兔子洞",
+       "chars": "夏聊幻糕跌央鼠咦刺牌后脾令夢兵錶槌賽鶴蝟",
+       "ready": false,
+       "theme": "掉進一個兔子洞",
+       "file": "content/hanlin-g3-b-l12.json",
+       "publisher": "hanlin"
       }
      ]
     }
@@ -1930,7 +2194,7 @@
        "id": "hanlin-g4-a-l12",
        "term": "上",
        "lesson": 12,
-       "title": "寧靜的意樂會",
+       "title": "寧靜的音樂會",
        "chars": "寧譯脣達愉悅章齊載嘉賓辦優籟",
        "ready": true,
        "theme": "寧靜的音樂會：小提琴與夜晚音樂會",

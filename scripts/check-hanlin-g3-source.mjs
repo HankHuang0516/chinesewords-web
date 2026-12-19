@@ -24,12 +24,13 @@ export function validateHanlinG3({ source, content, lessons }) {
       if (c.kind === 'write' && !(c.sentences ?? []).length) err(`${L.id} ${c.char} 缺 #248 例句`);
     }
     if (JSON.stringify((lesson.words ?? []).map((w) => w.w)) !== JSON.stringify(L.words)) err(`${L.id} 語詞與 #235 不符`);
-    stats.quiz += (lesson.quizzes ?? []).length;
+    const quizItems = (lesson.quizzes ?? []).flatMap((q) => q.items ?? [q]);
+    stats.quiz += quizItems.length;
     stats.dictation += (lesson.dictation ?? []).length;
     if ((lesson.dictation ?? []).length !== L.write.length + L.words.length) err(`${L.id} 聽寫條數不符`);
     if (!lesson.story?.text) err(`${L.id} 缺故事`); else stats.stories++;
-    const qids = new Set((lesson.quizzes ?? []).map((q) => q.id));
-    if (qids.size !== (lesson.quizzes ?? []).length) err(`${L.id} 測驗 id 重複`);
+    const qids = new Set(quizItems.map((q) => q.id));
+    if (qids.size !== quizItems.length) err(`${L.id} 測驗 id 重複`);
   }
   if (stats.write !== 356 || stats.recognize !== 58 || stats.words !== 270) err(`總數不符 ${JSON.stringify(stats)}`);
   if (stats.quiz !== 674 || stats.dictation !== 626 || stats.stories !== 24) err(`匯入總數不符 ${JSON.stringify(stats)}`);
