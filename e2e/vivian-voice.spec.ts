@@ -39,14 +39,28 @@ test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放',
   await page.addInitScript(() => {
     const root = document.documentElement;
     const record = (key: string, value: string) => (document.documentElement ?? root).setAttribute(key, value);
+    const taiwanVoice = { lang: 'zh-TW', name: 'QA Taiwan' };
+    let spoken = 0;
+    // Pair the fake voice with a fake utterance; native setters only accept a real voice.
+    class TestUtterance {
+      lang = '';
+      volume = 1;
+      voice: typeof taiwanVoice | null = null;
+      onend?: () => void;
+      constructor(public text: string) {}
+    }
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, value: TestUtterance });
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
-      cancel() {}, resume() {}, getVoices() { return []; },
-      speak(u: SpeechSynthesisUtterance) { record('data-spoken', u.text); },
+      cancel() {}, resume() {}, getVoices() { return [taiwanVoice]; },
+      speak(u: TestUtterance) {
+        if (u.volume === 0) return; // The gesture's muted warm-up is not narration.
+        record('data-spoken', u.text);
+        record('data-spoken-lang', u.voice?.lang ?? '');
+        record('data-spoken-count', String(++spoken));
+        queueMicrotask(() => u.onend?.());
+      },
       addEventListener() {}, removeEventListener() {},
     }});
-    if (!window.SpeechSynthesisUtterance) {
-      Object.defineProperty(window, 'SpeechSynthesisUtterance', {value: class { constructor(public text: string) {} }});
-    }
     let attempts = 0;
     HTMLMediaElement.prototype.play = function () {
       if (!this.src.includes('k1-l01-char-01.mp3')) return Promise.resolve();
@@ -56,12 +70,18 @@ test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放',
     };
   });
   await page.goto(lesson);
-  await expect(page.locator('html')).toHaveAttribute('data-attempts', '1');
-  await expect(page.locator('html')).not.toHaveAttribute('data-spoken', '拍 拍手的拍');
-  await page.getByTestId('btn-say').click();
-  await expect(page.locator('html')).toHaveAttribute('data-spoken', '拍 拍手的拍');
-  await page.getByTestId('btn-say').click();
-  await expect(page.locator('html')).toHaveAttribute('data-attempts', '2');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-attempts', '1');
+  await expect(html).not.toHaveAttribute('data-spoken-count', /.+/);
+  const play = page.getByTestId('btn-say');
+  await play.click();
+  await expect(html).toHaveAttribute('data-attempts', '2');
+  await expect(html).toHaveAttribute('data-spoken-count', '1');
+  await expect(html).toHaveAttribute('data-spoken', '拍 拍手的拍');
+  await expect(html).toHaveAttribute('data-spoken-lang', 'zh-TW');
+  await play.click();
+  await expect(html).toHaveAttribute('data-spoken-count', '2');
+  await expect(html).toHaveAttribute('data-attempts', '2');
 });
 
 test('秋字的 Vivian 實際音檔照慢速與小音量設定播放',async({page})=>{

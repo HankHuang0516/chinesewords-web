@@ -47,7 +47,9 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   const external = panel.getByTestId('support-external');
   await expect(external).toHaveAttribute('href', SUPPORT_URL);
   await expect(external).toHaveAttribute('rel', 'noopener noreferrer');
-  await external.click();
+  // A mouse click in a touch-emulated WebKit project does not exercise the short tap.
+  if (info.project.use.hasTouch) await external.tap();
+  else await external.click();
   await expect(panel.getByRole('status')).toHaveText('請爸爸媽媽長按兩秒');
   await expect(external).toHaveCSS('text-decoration-line', 'none');
   await expect(page.locator('html')).not.toHaveAttribute('data-opened-count', /.+/);
