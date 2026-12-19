@@ -744,12 +744,29 @@ await check('toast-click-through', [360, 640], { seed: progress() }, async page 
   return 'toast pointer-events:none，確認鈕可按';
 });
 await check('voice-note-outside', [360, 640], { seed: progress(), voiceNoteSeen: false }, async page => {
+  // Exercise the real fallback, independent of the browser's installed voices
+  // and the production recording pack. Keep the original click assertions.
+  await page.route('**/voice/common/index.json', route => route.fulfill({
+    json: { version: 'test', files: {}, warm: [] },
+  }));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: Object.assign(new EventTarget(), { getVoices: () => [], cancel() {}, speak() {} }),
+    });
+    document.addEventListener('pointerdown', () => {
+      document.documentElement.dataset.qaVoiceNoteAtPointerDown =
+        String(Boolean(document.querySelector('[data-testid="voice-first-note"]')));
+    }, true);
+  });
   await goto(page, '#/', 1700);
   await eventually(page, async () => await page.getByTestId('voice-first-note').count() === 1, '語音提示未出現');
   const card = page.getByTestId('lesson-card').first();
   await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
   const box = await card.boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  assert(await page.locator('html').getAttribute('data-qa-voice-note-at-pointer-down') === 'true',
+    '第一次點擊時語音提示必須仍在畫面');
   await eventually(page, async () => await page.getByTestId('voice-first-note').count() === 0, '點外後語音提示未消失');
   assert(!page.url().includes('#/lesson/'), '點外誤觸底下課卡');
   await card.click();
