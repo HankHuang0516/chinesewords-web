@@ -1,25 +1,30 @@
-// 看板 #168：部署快檢進 CI（綠燈＝能部署）。
-// GitHub App 無 workflows 權限（push .github/workflows 回 403，#154 前例），
-// 因此掛在既有 CI 必跑的 npm test 尾端：CI 環境裝 Playwright Chromium 後跑
-// scripts/run-overflow-audit.mjs --quick（build＋preview＋audit-overflow.cjs --quick，
-// 即執行器 cw-audit --quick 的 repo 內等效入口）。擋點 >0 時 audit 以結束碼 1
-// 失敗並在 log 列明細（頁面/尺寸/元素），npm test 隨之紅；0 筆才綠。
-// 不得放寬快檢、不得用基準掩蓋新擋點：本檔只負責在 CI 執行與傳遞結束碼。
-// 本機 npm test 預設跳過（避免每位作者本機都要裝瀏覽器跑全套畫面稽核）；
-// 本機要跑用 npm run audit:deploy / npm run audit:overlap，或 AUDIT_DEPLOY_FORCE=1 npm test。
-// CI 時間：與既有 test 同 job 串行（無 workflows 權限做不了平行 job/快取），
-// 每次 CI 多裝 Chromium＋build＋快檢；job timeout 15 分鐘內。Mac 之後若把
-// workflow 改成平行 job＋Playwright 快取，可移除本檔的安裝步驟改由 workflow 做。
+// 看板 #168：部署快檢（綠燈＝能部署）。看板 #288 起改為只在合併進
+// 長期分支（push）或本機強制時跑，不再掛在每支 PR 的 npm test 尾端：
+// PR 的 npm test 只跑輕量檢查，workflow 的 deploy-audit job 只在 push
+// 事件跑本檔；本檔再以 GITHUB_EVENT_NAME 守門，pull_request 事件即使
+// 被誤接進 PR 路徑也直接略過（雙重防線，tests/board288 鎖住）。
+// 執行內容不變：裝 Playwright Chromium 後跑
+// scripts/run-overflow-audit.mjs --quick（build＋preview＋audit-overflow.cjs --quick）
+// 與全畫面互擋稽核。擋點 >0 時 audit 以結束碼 1 失敗並在 log 列明細
+// （頁面/尺寸/元素），job 隨之紅、擋後續部署上線；0 筆才綠。
+// 不得放寬快檢、不得用基準掩蓋新擋點：本檔只負責執行與傳遞結束碼。
+// 本機完整快檢：npm run test:full（輕量全套＋本快檢），或
+// npm run audit:deploy / npm run audit:overlap 單跑一支。
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export function shouldRunDeployAudit(env = process.env) {
-  return env.CI === 'true' || env.AUDIT_DEPLOY_FORCE === '1';
+  if (env.AUDIT_DEPLOY_FORCE === '1') return true;
+  if (env.CI !== 'true') return false;
+  // PR 輪不跑部署快檢（#288）；push 進長期分支、workflow_dispatch、
+  // schedule 等非 PR 的 CI 事件照跑。事件名缺席（舊呼叫端）維持跑，
+  // 不因讀不到事件就默默放行。
+  return env.GITHUB_EVENT_NAME !== 'pull_request';
 }
 
 export const DEPLOY_AUDIT_ARGS = ['scripts/run-overflow-audit.mjs', '--quick'];
 // 看板 #203：全畫面互擋稽核（全部畫面/狀態 × overlay × 360/390/1280，
-// 非 --quick）同樣進 CI；真擋點 >0 或 overlay 點外消失檢查失敗即紅。
+// 非 --quick）同樣在部署快檢內；真擋點 >0 或 overlay 點外消失檢查失敗即紅。
 export const OVERLAP_AUDIT_ARGS = ['scripts/run-overlap-audit.mjs'];
 
 function run(command, args, env) {
@@ -29,7 +34,11 @@ function run(command, args, env) {
 
 export function main(env = process.env) {
   if (!shouldRunDeployAudit(env)) {
-    console.log('部署快檢：本機略過（CI 會跑；本機跑 npm run audit:deploy）');
+    console.log(
+      env.GITHUB_EVENT_NAME === 'pull_request'
+        ? '部署快檢：PR 輪略過（合併進長期分支後由 deploy-audit job 跑；本機跑 npm run test:full）'
+        : '部署快檢：本機略過（合併進長期分支後 CI 會跑；本機跑 npm run test:full）',
+    );
     return 0;
   }
   console.log('部署快檢：安裝 Playwright Chromium…');

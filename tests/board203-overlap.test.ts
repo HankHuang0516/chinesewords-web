@@ -108,10 +108,12 @@ describe('board203 互擋稽核分類', () => {
     expect(classifyFinding(pillNoEvidence, { overlayVerified: true }).real).toBe(true);
   });
 
-  it('全數互擋稽核接進 CI（deploy-audit-ci）與 npm script', () => {
+  it('全數互擋稽核接進部署快檢（#288：合併進長期分支才跑，PR 不跑）', () => {
     expect(pkg.scripts['audit:overlap']).toBe('node scripts/run-overlap-audit.mjs');
     expect(OVERLAP_AUDIT_ARGS).toEqual(['scripts/run-overlap-audit.mjs']);
-    expect(pkg.scripts.test).toContain('node scripts/deploy-audit-ci.mjs');
-    expect(shouldRunDeployAudit({ CI: 'true' })).toBe(true);
+    expect(pkg.scripts.test).not.toContain('deploy-audit-ci');
+    expect(pkg.scripts['test:full']).toContain('node scripts/deploy-audit-ci.mjs');
+    expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'push' })).toBe(true);
+    expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'pull_request' })).toBe(false);
   });
 });
