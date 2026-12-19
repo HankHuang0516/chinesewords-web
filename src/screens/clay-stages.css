@@ -259,9 +259,11 @@
 @media (max-width: 640px) {
   .clay-lesson-map.clay-lesson-map-dense { padding: clamp(275px, 40dvh, 370px) 10px calc(min(49vw, 208px) + 16px); }
   .clay-lesson-map-dense > .topbar > .round-btn { top: 11px; width: 56px; height: 56px; }
-  /* 看板 #216 退回 B：dense 地圖長課名文字寬超出標題框，360px 左右各溢 2px、
-     390px 首字被返回鈕壓住。加寬標題框並縮字，文字完整落在框內。 */
-  .clay-lesson-map-dense .map-title { top: 70px; left: 6%; width: 88%; height: 63px; }
+  /* 看板 #218：高年級長課名（如〈讀書報告—佐賀的超級阿嬤〉）在 62% 寬標題牌
+     單行溢出造成 scrollW>innerW；手機標題牌改近全寬、字級 fs-xs，
+     不縮到規格下限以下、不裁切。 */
+  #root .clay-lesson-map .map-title { left: 4%; width: 92%; font-size: var(--fs-xs); }
+  .clay-lesson-map-dense .map-title { top: 70px; height: 63px; }
   .clay-lesson-map-dense .clay-map-stars { top: 138px; }
   .clay-lesson-map-dense .clay-map-kids { display: inline-block; top: 195px; left: 12%; width: clamp(84px, 27vw, 126px); }
   .clay-lesson-map-dense .map-path { height: calc(var(--dense-rows-phone) * 106px); }

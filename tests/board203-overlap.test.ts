@@ -111,7 +111,7 @@ describe('board203 互擋稽核分類', () => {
   it('全數互擋稽核接進部署快檢（#288：合併進長期分支才跑，PR 不跑）', () => {
     expect(pkg.scripts['audit:overlap']).toBe('node scripts/run-overlap-audit.mjs');
     expect(OVERLAP_AUDIT_ARGS).toEqual(['scripts/run-overlap-audit.mjs']);
-    expect(pkg.scripts.test).toContain('node scripts/deploy-audit-ci.mjs'); // 事件守門，PR 略過
+    expect(pkg.scripts.test).not.toContain('deploy-audit-ci'); // #288：快檢只在 push job 跑
     expect(pkg.scripts['test:full']).toContain('node scripts/deploy-audit-ci.mjs');
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'push' })).toBe(true);
     expect(shouldRunDeployAudit({ CI: 'true', GITHUB_EVENT_NAME: 'pull_request' })).toBe(false);
