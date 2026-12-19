@@ -175,15 +175,19 @@
   #root .clay-r3-story .story-pic { transform: translateY(-12px); }
 }
 
-/* Phone: keep the page-turn labels clear of the screen edge (>= 6px);
-   nudge each label toward the book instead of centring it on the button.
+/* Phone: keep the page-turn labels inside the book card (>= 6px from the
+   card edge; board #218: at 360px the labels stuck out 6px past the card
+   and looked clipped). Nudge each label toward the book instead of
+   centring it on the button: button centre is 28px from the screen edge,
+   card edge at 16px, label half-width 28px, so a 22px nudge lands the
+   label 22px from the screen edge = 6px inside the card.
    Labels sit ABOVE the turn buttons on phones: below the button they
    covered the first line of story text at 390px (board #203 real-art
    audit: label over first/last ruby char). Above is the picture margin. */
 @media (max-width: 640px) {
   #root .clay-r3-story .r3-story-turn .r4-story-turn-label { top: auto; bottom: calc(100% - 3px); }
-  #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + 10px)); }
-  #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - 10px)); }
+  #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + 22px)); }
+  #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - 22px)); }
 }
 
 /* story */
