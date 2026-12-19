@@ -1,5 +1,7 @@
 # 12/16 總指揮：chinesewords-web 原本沒有 CI，#53 審過合併後 npm test 失敗才在部署時被擋。
 # 每個 PR、每次推到長期分支都跑 npm test（check-art＋vitest）和 build；審查者看這個檢查綠才合併。
+# 12/19 看板 #288：同一支 PR 新推送就取消舊輪（只對 pull_request；長期分支的 push 不取消）；
+#   部署快檢另開 deploy-audit job，只在 push 跑、失敗即紅。npm test 尾端的 deploy-audit-ci.mjs 之後另開 PR 移除。
 name: test
 on:
   pull_request:
@@ -7,6 +9,9 @@ on:
     branches: [main, art/b-impl, bpmf/main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,3 +25,15 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
+  deploy-audit:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/deploy-audit-ci.mjs

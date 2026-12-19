@@ -38,6 +38,10 @@ describe('看板 #209 全數內容檢查', () => {
     const { errors, warnings, stats } = validateContent(loadRepo());
     expect(errors).toEqual([]);
     expect(stats).toMatchObject({ lessons: 130, chars: 2031, words: 4063, sentences: 2249, quizItems: 3154, storyPages: 738, books: 36 });
+  it('現行內容（一年級58課＋翰林二年級24課＋南一三年級24課＋南一四年級24課，130 課 2073 字）通過，僅 legacy 來源缺口警告', () => {
+    const { errors, warnings, stats } = validateContent(loadRepo());
+    expect(errors).toEqual([]);
+    expect(stats).toMatchObject({ lessons: 130, chars: 2073, words: 4146, sentences: 2291, quizItems: 2953, storyPages: 650, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 
@@ -70,11 +74,11 @@ describe('看板 #209 全數內容檢查', () => {
     }],
     ['重複 bookId', 'duplicate-book-id', (i) => { i.books.books.push({ ...i.books.books[0] }); }],
     ['未查證來源標 live', 'unverified-source-live', (i) => {
-      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g2-a');
+      const book = i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g3-a');
       book.status = 'live'; book.expectedLessonIds = [];
     }],
     ['未查證填課數', 'unverified-counts', (i) => {
-      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g2-a').lessonCount = 12;
+      i.books.books.find((b: AnyRecord) => b.bookId === 'hanlin-g3-a').lessonCount = 12;
     }],
   ];
 
