@@ -67,15 +67,40 @@ test('鎖定測驗面板點外回地圖', async ({ page }) => {
 
 test('語音提示點外消失不誤觸課卡，之後課卡可點', async ({ page }) => {
   await seed(page, false);
+  // 兩條語音來源都要固定，避免 WebKit 的 voiceschanged 在生效前改變提示狀態。
+  await page.route('**/voice/common/index.json', route => route.fulfill({
+    json: { version: 'test', files: {}, warm: [] },
+  }));
+  await page.addInitScript(() => {
+    const emptySpeech = Object.assign(new EventTarget(), {
+      getVoices: () => [],
+      cancel() {},
+      speak() {},
+    });
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: emptySpeech });
+    document.addEventListener('pointerdown', () => {
+      document.documentElement.dataset.voiceNoteAtPointerDown =
+        String(Boolean(document.querySelector('[data-testid="voice-first-note"]')));
+    }, true);
+  });
   await page.goto('./#/');
   const note = page.getByTestId('voice-first-note');
-  await expect(note).toBeVisible({ timeout: 10_000 });
   const card = page.getByTestId('lesson-card').first();
+  await expect(note).toBeVisible({ timeout: 10_000 });
   await card.scrollIntoViewIfNeeded();
-  const box = (await card.boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  const tapCardPosition = async () => {
+    const box = await card.boundingBox();
+    if (!box) throw new Error('課卡沒有可觸控位置');
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  await page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  ));
+  await tapCardPosition();
+  await expect(page.locator('html')).toHaveAttribute('data-voice-note-at-pointer-down', 'true');
   await expect(note).toHaveCount(0);
-  await expect(page).not.toHaveURL(/#\/lesson\//);
-  await card.click();
+  await expect(page).toHaveURL(/#\/$/);
+
+  await tapCardPosition();
   await expect(page).toHaveURL(/#\/lesson\//);
 });
