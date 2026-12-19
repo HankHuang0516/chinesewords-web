@@ -7,4 +7,4 @@
 - 格式：webp 512x512，逐張 ≤ manifest maxBytes、逐張驗證可解碼。
 - 對照：檔名即 manifest path（public/art/hanlin-g3-*/*.webp）。`.b64` 為傳輸編碼，
   合併後由值班 assets.decode（prefix public/art/，all:true）還原正式 webp。
-- 進度：第一批課卡 24 張（本 PR）；其餘 794 張逐批續做，未齊前不 open 課程。
+- 進度：課卡 24 張（hanlin-g3-b-l01 課卡已重做，桌面空白無塗鴉/數字）；第二波生字句子/語詞句 368 張，累計 392/818，剩 426 張逐批續做，未齊前不 open 課程。
