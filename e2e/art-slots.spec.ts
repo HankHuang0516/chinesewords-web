@@ -39,10 +39,11 @@ test('首頁、〈拍拍手〉地圖和測驗載入對應裝置背景', async ({
   );
   await expect.poll(() => page.locator('[data-testid="screen-bg"] img').evaluate((node) => node instanceof HTMLImageElement && node.naturalWidth > 0)).toBe(true);
   await page.goto('./#/lesson/k1-01');
-  await expect(page.locator('[data-testid="screen-bg"]')).toHaveAttribute(
-    'data-bg-id',
-    `bg/map-k1-01-${variant}`,
-  );
+  const mapBg = page.getByTestId('screen-bg');
+  await expect(mapBg).toHaveAttribute('data-requested-bg-id', `bg/map-k1-01-${variant}`);
+  // Hank #120：站點依 SVG 路線排，底圖不能再畫一條道路。
+  await expect(mapBg).toHaveAttribute('data-bg-id', `bg/home-${variant}`);
+  await expect(page.locator(`.dense-map-trail-${variant} .dense-map-trail-clay`)).toBeVisible();
   await expect.poll(() => page.locator('[data-testid="screen-bg"] img').evaluate((node) => node instanceof HTMLImageElement && node.naturalWidth > 0)).toBe(true);
   await page.goto('./#/lesson/k1-01/quiz/0');
   await expect(page.locator('[data-testid="screen-bg"]')).toHaveAttribute(
