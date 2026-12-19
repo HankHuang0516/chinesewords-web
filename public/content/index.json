@@ -734,8 +734,8 @@
   {
    "grade": 2,
    "open": true,
-   "lessonCount": 24,
-   "charCount": 482,
+   "lessonCount": 48,
+   "charCount": 943,
    "terms": [
     {
      "term": "上",
@@ -1032,6 +1032,304 @@
        "icon": "🐰",
        "file": "content/hanlin-g2-b-l12.json",
        "publisher": "hanlin"
+      }
+     ]
+    },
+    {
+     "term": "上",
+     "lessons": [
+      {
+       "id": "nani-g2-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "打招呼",
+       "chars": "呼白雲柔前游噴美麗柱試吸用力哇又第功擠",
+       "ready": true,
+       "theme": "和新朋友打招呼：白雲下一起玩水",
+       "icon": "👋",
+       "file": "content/nani-g2-a-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "爬梯子",
+       "chars": "爬梯紙條線像身生迫及待站沿頂格哪才最",
+       "ready": true,
+       "theme": "爬梯子看風景：一步一步往上爬",
+       "icon": "🪜",
+       "file": "content/nani-g2-a-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "勇氣樹",
+       "chars": "勇教室棵葉克服害怕努完事倒時黑低聲故跌騎",
+       "ready": true,
+       "theme": "勇氣樹下：害怕也沒關係，慢慢來",
+       "icon": "🌳",
+       "file": "content/nani-g2-a-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "一天的時間",
+       "chars": "塊圓形芝麻餅咬飯做課洗澡拾整包遊戲剩",
+       "ready": true,
+       "theme": "一天的時間：吃飯、做功課、玩遊戲",
+       "icon": "⏰",
+       "file": "content/nani-g2-a-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "小書蟲",
+       "chars": "蟲森動物王坐午停座急百科全原從此管種橋圖館",
+       "ready": true,
+       "theme": "小書蟲去圖書館：森林裡的動物故事",
+       "icon": "📚",
+       "file": "content/nani-g2-a-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "從自己開始",
+       "chars": "自己沙撿垃圾眼膠對牠安吧如該留便減少灘塑",
+       "ready": true,
+       "theme": "從自己開始：一起保護沙灘",
+       "icon": "🏖️",
+       "file": "content/nani-g2-a-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "等兔子來撞樹",
+       "chars": "等兔撞農夫夏剛趕路幸運以耕守夜晚北搖",
+       "ready": true,
+       "theme": "等兔子來撞樹：農夫守著大樹等好運",
+       "icon": "🐰",
+       "file": "content/nani-g2-a-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "角和腳",
+       "chars": "角腳渴鹿喝影意卻獅追被枝掙脫速度直救瘦嚇",
+       "ready": true,
+       "theme": "角和腳：小鹿的角救了牠",
+       "icon": "🦌",
+       "file": "content/nani-g2-a-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "赤腳國王",
+       "chars": "赤國熱宮涼踩毯暖馬壞難定更隨主法於舒燙蹺",
+       "ready": true,
+       "theme": "赤腳國王：國王想出好主意",
+       "icon": "👑",
+       "file": "content/nani-g2-a-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "去農場玩",
+       "chars": "群靜抬非趣近堆棉遠景忽聽揮慢依捨放假",
+       "ready": true,
+       "theme": "去農場玩：看棉花和風景",
+       "icon": "🌾",
+       "file": "content/nani-g2-a-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "幸福湯圓",
+       "chars": "湯今至妹升陽因期盯米團粉南黃真呵接牛糯變",
+       "ready": true,
+       "theme": "幸福湯圓：冬至吃湯圓",
+       "icon": "🍡",
+       "file": "content/nani-g2-a-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "到野外上課",
+       "chars": "野本模型蜜蜂蝴蝶飛活圖筆料湖調迷逛兒盤",
+       "ready": true,
+       "theme": "到野外上課：看蜜蜂和蝴蝶",
+       "icon": "🦋",
+       "file": "content/nani-g2-a-l12.json",
+       "publisher": "nani"
+      }
+     ]
+    },
+    {
+     "term": "下",
+     "lessons": [
+      {
+       "id": "nani-g2-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "彩色心情",
+       "chars": "情候翠溜滑傳深泳淚火奔怒拋潔舞各同受藏",
+       "ready": true,
+       "theme": "彩色心情：開心像太陽，難過像下雨",
+       "icon": "🌈",
+       "file": "content/nani-g2-b-l01.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "勇敢超人",
+       "chars": "敢超弟院正破所伸點重石消失合掉乾淨哥盆",
+       "ready": true,
+       "theme": "勇敢超人：幫助別人就是超人",
+       "icon": "🦸",
+       "file": "content/nani-g2-b-l02.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "小波氣球飛上天",
+       "chars": "綿已經輸鼓取越竟飄抓啦喊踢結變讓終冷脾",
+       "ready": true,
+       "theme": "氣球飛上天：抓住繩子不要放",
+       "icon": "🎈",
+       "file": "content/nani-g2-b-l03.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "小水珠，去哪裡?",
+       "chars": "珠微醒甲瓢腰香掛閃晶串項鍊仙禮探幫姐懶滾",
+       "ready": true,
+       "theme": "小水珠去哪裡：亮晶晶的水珠旅行",
+       "icon": "💧",
+       "file": "content/nani-g2-b-l04.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "生日快樂",
+       "chars": "病睛份牽步段毛晃籃亭忍祕耳聞味浪寶清",
+       "ready": true,
+       "theme": "生日快樂：神祕禮物是什麼",
+       "icon": "🎂",
+       "file": "content/nani-g2-b-l05.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "給地球的一封信",
+       "chars": "封信親貴洋蝦植量汙染使決具資源費康復餐",
+       "ready": true,
+       "theme": "給地球的一封信：愛護海洋和大地",
+       "icon": "🌏",
+       "file": "content/nani-g2-b-l06.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "傘",
+       "chars": "傘烏暗爺字謎語屋枴杖滴答叩嘻哈落街案撐",
+       "ready": true,
+       "theme": "下雨天撐傘：烏雲來了，雨滴滴答答",
+       "icon": "☂️",
+       "file": "content/nani-g2-b-l07.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "老園丁的話",
+       "chars": "丁公每認比客相興照皮摘立位新它欣賞妙牌",
+       "ready": true,
+       "theme": "公園裡的老園丁：花草真奇妙",
+       "icon": "🌷",
+       "file": "content/nani-g2-b-l08.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "小小說書人",
+       "chars": "排介紹其賣帽蛋糕扶買休息拿精采希望讀戴猴",
+       "ready": true,
+       "theme": "小小說書人：說故事給大家聽",
+       "icon": "📖",
+       "file": "content/nani-g2-b-l09.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "點金術",
+       "chars": "銀女願摸品指桌椅食年幼純慌並切狀明而術",
+       "ready": true,
+       "theme": "點金術：手指點到的東西變金子",
+       "icon": "✨",
+       "file": "content/nani-g2-b-l10.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "我喜歡你",
+       "chars": "敗操旁脖瞇密件特別唱歌練習彈琴講論颳勵",
+       "ready": true,
+       "theme": "我喜歡你：唱歌彈琴給朋友聽",
+       "icon": "🎵",
+       "file": "content/nani-g2-b-l11.json",
+       "publisher": "nani"
+      },
+      {
+       "id": "nani-g2-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "如果，我的房間...",
+       "chars": "牆壁窗床鋪錯輪搬冰且交往刻顆鮮汁晨由極磚",
+       "ready": true,
+       "theme": "我的房間：窗外有新鮮的早晨",
+       "icon": "🪟",
+       "file": "content/nani-g2-b-l12.json",
+       "publisher": "nani"
       }
      ]
     }
@@ -1346,8 +1644,8 @@
   {
    "grade": 4,
    "open": true,
-   "lessonCount": 24,
-   "charCount": 350,
+   "lessonCount": 48,
+   "charCount": 701,
    "terms": [
     {
      "term": "上",
@@ -1495,6 +1793,150 @@
        "icon": "🙏",
        "file": "content/nani-g4-a-l12.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g4-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "美麗島",
+       "chars": "島唾沫忠衛寒椰隊蕉街灣甜糖童",
+       "ready": true,
+       "theme": "美麗島：椰子樹與海灣環抱的小島",
+       "icon": "🏝️",
+       "file": "content/hanlin-g4-a-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "請到我的家鄉來",
+       "chars": "泉抹訝牙齒架速彷彿汽區恐陀螺聚",
+       "ready": true,
+       "theme": "請到我的家鄉來：山間溫泉與家鄉風景",
+       "icon": "♨️",
+       "file": "content/hanlin-g4-a-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "鏡頭下的家鄉",
+       "chars": "鏡軌樓與耕耘蔬鼓腮烤柳丁粉網錄",
+       "ready": true,
+       "theme": "鏡頭下的家鄉：相機記錄田野與老街",
+       "icon": "📷",
+       "file": "content/hanlin-g4-a-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "飛行夢",
+       "chars": "兄翔鷹論控制命義標良研靈升紀碑",
+       "ready": true,
+       "theme": "飛行夢：小鳥展翅飛向藍天",
+       "icon": "🕊️",
+       "file": "content/hanlin-g4-a-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "月光下",
+       "chars": "掛皎凝曾考輪徘徊瑤妝科登循尋案",
+       "ready": true,
+       "theme": "月光下：月亮照著安靜的夜晚",
+       "icon": "🌕",
+       "file": "content/hanlin-g4-a-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "又遠又近的月亮",
+       "chars": "館億隕撞擊坑射狀距萬里均騎餅揭",
+       "ready": true,
+       "theme": "又遠又近的月亮：望遠鏡看月亮",
+       "icon": "🔭",
+       "file": "content/hanlin-g4-a-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "松鼠先生的麵包",
+       "chars": "麵焦揉批爐徵啟禁沾依度滋必",
+       "ready": true,
+       "theme": "松鼠先生的麵包：松鼠的麵包店",
+       "icon": "🍞",
+       "file": "content/hanlin-g4-a-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "平凡的大俠",
+       "chars": "俠頓江鞋溼柱止措撐概折根脫愣帥",
+       "ready": true,
+       "theme": "平凡的大俠：幫助別人的日常英雄",
+       "icon": "🦸",
+       "file": "content/hanlin-g4-a-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "王子折箭",
+       "chars": "箭善民爭復祈惱鬥博弓欺惡懶晉盡",
+       "ready": true,
+       "theme": "王子折箭：王子與一束箭",
+       "icon": "🏹",
+       "file": "content/hanlin-g4-a-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "海中的熱帶雨林",
+       "chars": "珊瑚礁積存稱株縫隙繽紛捕撈汙藻",
+       "ready": true,
+       "theme": "海中的熱帶雨林：珊瑚與熱帶魚",
+       "icon": "🪸",
+       "file": "content/hanlin-g4-a-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "美食島",
+       "chars": "闊鯊拼虎鯨叼餵嘗鮮籠沉豚鑽纏潮",
+       "ready": true,
+       "theme": "美食島：臺灣小吃滿桌",
+       "icon": "🍜",
+       "file": "content/hanlin-g4-a-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "寧靜的意樂會",
+       "chars": "寧譯脣達愉悅章齊載嘉賓辦優籟",
+       "ready": true,
+       "theme": "寧靜的音樂會：小提琴與夜晚音樂會",
+       "icon": "🎻",
+       "file": "content/hanlin-g4-a-l12.json",
+       "publisher": "hanlin"
       }
      ]
     },
@@ -1644,6 +2086,150 @@
        "icon": "🐸",
        "file": "content/nani-g4-b-l12.json",
        "publisher": "nani"
+      },
+      {
+       "id": "hanlin-g4-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "稻間鴨",
+       "chars": "苗雄赳昂巡呷甲喚禾豐季穗燦",
+       "ready": true,
+       "theme": "稻間鴨：稻田裡的小鴨子",
+       "icon": "🦆",
+       "file": "content/hanlin-g4-b-l01.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "綠色魔法學校",
+       "chars": "建築致棟囪強覽塔設悶施簾瓢僅碳",
+       "ready": true,
+       "theme": "綠色魔法學校：綠意盎然的校園",
+       "icon": "🏫",
+       "file": "content/hanlin-g4-b-l02.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "石虎兄妹",
+       "chars": "傍橘敏捷朝舍伏蒼翠巨周臨黯溪迴",
+       "ready": true,
+       "theme": "石虎兄妹：山林裡的石虎兄妹",
+       "icon": "🐆",
+       "file": "content/hanlin-g4-b-l03.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "阿里棒棒",
+       "chars": "艘舟列戴盔召賜饒佑順串激共餘予",
+       "ready": true,
+       "theme": "阿里棒棒：山林裡的傳說",
+       "icon": "🗿",
+       "file": "content/hanlin-g4-b-l04.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "快樂兒童日",
+       "chars": "慶褲華披紗袍巾袖鯉庭旗偶未翁",
+       "ready": true,
+       "theme": "快樂兒童日：小朋友歡樂慶祝",
+       "icon": "🎈",
+       "file": "content/hanlin-g4-b-l05.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "阿公的秘密",
+       "chars": "簇碎彎層鋪漫遍潔桐瞬踮亭芝磨擂",
+       "ready": true,
+       "theme": "阿公的秘密：阿公的花園",
+       "icon": "🌻",
+       "file": "content/hanlin-g4-b-l06.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "棒球英雄夢",
+       "chars": "曉賽弱哀准觸振局反輸討支壘菠勝",
+       "ready": true,
+       "theme": "棒球英雄夢：小球員的棒球夢",
+       "icon": "⚾",
+       "file": "content/hanlin-g4-b-l07.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "夢幻全壘打",
+       "chars": "領喘愈噪拚衝猶豫膽插腰贏硬挨罵",
+       "ready": true,
+       "theme": "夢幻全壘打：球場上的全壘打",
+       "icon": "🏟️",
+       "file": "content/hanlin-g4-b-l08.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "單車遊日月潭",
+       "chars": "盛劃選途霧舒緩巧透棧捉似眺秀趟",
+       "ready": true,
+       "theme": "單車遊日月潭：騎單車環湖",
+       "icon": "🚲",
+       "file": "content/hanlin-g4-b-l09.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "孫悟空三借芭蕉扇",
+       "chars": "芭焰擔搧熄獨嫂菩薩丹關椅訣乃聖",
+       "ready": true,
+       "theme": "孫悟空三借芭蕉扇：猴王與芭蕉扇",
+       "icon": "🪭",
+       "file": "content/hanlin-g4-b-l10.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "最後一片葉子",
+       "chars": "租蒙瘦肺炎咳醫危嚴藤磚薄賺搬梯",
+       "ready": true,
+       "theme": "最後一片葉子：牆上最後一片葉子",
+       "icon": "🍃",
+       "file": "content/hanlin-g4-b-l11.json",
+       "publisher": "hanlin"
+      },
+      {
+       "id": "hanlin-g4-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "閱讀課",
+       "chars": "閱扶捐烈犧牲踴穫任務鐘響欄",
+       "ready": true,
+       "theme": "閱讀課：小朋友開心閱讀",
+       "icon": "📚",
+       "file": "content/hanlin-g4-b-l12.json",
+       "publisher": "hanlin"
       }
      ]
     }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { validateContent } from '../scripts/check-content.mjs';
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
+import { validateContent } from '../scripts/check-content.mjs';
 
 // 看板 #209：全數檢查必須 (a) 現行一年級資料通過；
 // (b) 故意放入舊缺漏資料時每一類都失敗（證明檢查器真的會擋）。
@@ -34,10 +34,10 @@ function codes(input: AnyRecord): string[] {
 }
 
 describe('看板 #209 全數內容檢查', () => {
-  it('現行內容（一年級58課＋翰林二年級24課＋南一三年級24課＋南一四年級24課＋翰林五年級24課，154 課 2513 字）通過，僅 legacy 來源缺口警告', () => {
+  it('現行內容（一年級58課＋翰林二年級24課＋南一二年級24課＋南一三年級24課＋南一四年級24課＋翰林四年級24課＋翰林五年級24課，202 課 3325 字）通過，僅 legacy 來源缺口警告', () => {
     const { errors, warnings, stats } = validateContent(loadRepo());
     expect(errors).toEqual([]);
-    expect(stats).toMatchObject({ lessons: 154, chars: 2513, words: 5027, sentences: 2731, quizItems: 3779, storyPages: 858, books: 36 });
+    expect(stats).toMatchObject({ lessons: 202, chars: 3325, words: 6651, sentences: 3543, quizItems: 4744, storyPages: 1098, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 
