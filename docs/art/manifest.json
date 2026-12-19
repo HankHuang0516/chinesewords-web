@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 4395,
+ "total": 5092,
  "counts": {
   "介面圖示": 91,
-  "課卡圖示": 106,
-  "生字句子圖": 2148,
-  "測驗圖": 1204,
-  "故事圖": 650,
-  "背景圖": 196
+  "課卡圖示": 127,
+  "生字句子圖": 2533,
+  "測驗圖": 1348,
+  "故事圖": 755,
+  "背景圖": 238
  },
  "entries": [
   {
@@ -49433,6 +49433,7742 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "《遇見自己》課卡圖：遇見自己",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1s8qhkp",
+   "path": "public/art/hanlin-g6-a-l01/1s8qhkp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "雨點落在池塘裡激起一圈圈漣波",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/04itse1",
+   "path": "public/art/hanlin-g6-a-l01/04itse1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "水面漪紋未平倒影便輕輕晃動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1przhfh",
+   "path": "public/art/hanlin-g6-a-l01/1przhfh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "襯衫皺得厲害奶奶拿熨斗慢慢燙平",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0f0vlkl",
+   "path": "public/art/hanlin-g6-a-l01/0f0vlkl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "公車轉彎時吊環晃得彼此碰撞作響",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/15iyc1t",
+   "path": "public/art/hanlin-g6-a-l01/15iyc1t.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "他把舊收音機弄壞了只好誠實向爸爸道歉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0v578we",
+   "path": "public/art/hanlin-g6-a-l01/0v578we.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "這封信寫得真摯讀完讓人眼眶發熱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/19mxxg4",
+   "path": "public/art/hanlin-g6-a-l01/19mxxg4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "毛毛蟲結成蛹後靜靜等待蛻變的時刻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0tyvfx5",
+   "path": "public/art/hanlin-g6-a-l01/0tyvfx5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "小鳥展開羽翼第一次離開枝頭飛翔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1jgz1ip",
+   "path": "public/art/hanlin-g6-a-l01/1jgz1ip.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "老師在簿子邊註上提醒要我檢查標點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0tpnyvf",
+   "path": "public/art/hanlin-g6-a-l01/0tpnyvf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "水管破裂時水花噴得滿地都是",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/04bccwv",
+   "path": "public/art/hanlin-g6-a-l01/04bccwv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "松鼠把橡實儲在樹洞裡準備過冬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1h8a4cu",
+   "path": "public/art/hanlin-g6-a-l01/1h8a4cu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "教練勉勵選手輸贏之外更要超越自己",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0dwx1bn",
+   "path": "public/art/hanlin-g6-a-l01/0dwx1bn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "他深吸一口氣邁開步伐走上舞台",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0qdpxjn",
+   "path": "public/art/hanlin-g6-a-l01/0qdpxjn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "迷路時先詢問附近店家比亂走更安全",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0o9z6uw",
+   "path": "public/art/hanlin-g6-a-l01/0o9z6uw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "站在岔路口他一時惘然不知往哪走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1r28msg",
+   "path": "public/art/hanlin-g6-a-l01/1r28msg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "消防員接到通知立刻赴火場救人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1r3c4aw",
+   "path": "public/art/hanlin-g6-a-l01/1r3c4aw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "每天練習十分鐘恆心比天分更重要",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1xcnonc",
+   "path": "public/art/hanlin-g6-a-l01/1xcnonc.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "微風吹過湖面漣漪一圈圈擴散到岸邊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/195i2fo",
+   "path": "public/art/hanlin-g6-a-l01/195i2fo.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "船身隨著波浪搖晃乘客緊緊扶住欄杆",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1lcqdln",
+   "path": "public/art/hanlin-g6-a-l01/1lcqdln.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "她用真摯的語氣道歉朋友終於原諒她",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1wmjgns",
+   "path": "public/art/hanlin-g6-a-l01/1wmjgns.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "廣場中央的噴泉隨著音樂高低起伏",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1t7rkbv",
+   "path": "public/art/hanlin-g6-a-l01/1t7rkbv.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "老師的勉勵像一盞燈陪我走過低潮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0htwkwi",
+   "path": "public/art/hanlin-g6-a-l01/0htwkwi.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "有不懂的地方禮貌地詢問比猜測更好",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/12gc9q3",
+   "path": "public/art/hanlin-g6-a-l01/12gc9q3.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "救護車鳴著笛奔赴車禍現場搶救傷者",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1hidikr",
+   "path": "public/art/hanlin-g6-a-l01/1hidikr.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "故事《倒影裡的自己》第1頁：阿哲邁入新學校的第一天，心裡滿是迷惘。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1gpk4oe",
+   "path": "public/art/hanlin-g6-a-l01/1gpk4oe.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "故事《倒影裡的自己》第2頁：他把皺巴巴的通知單摺好，儲存進書包最裡層，站在噴泉邊看水面泛起一圈圈漣漪，自己的倒影跟著搖晃，像個陌生人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/1erfcvc",
+   "path": "public/art/hanlin-g6-a-l01/1erfcvc.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "故事《倒影裡的自己》第3頁：他小聲詢問警衛教室的方向，卻被高年級學長捉弄，指了相反的路。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/07s0ffm",
+   "path": "public/art/hanlin-g6-a-l01/07s0ffm.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "故事《倒影裡的自己》第4頁：阿哲奔赴操場另一頭，跑得滿頭汗，差點遲到。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l01/0zhhrhr",
+   "path": "public/art/hanlin-g6-a-l01/0zhhrhr.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "故事《倒影裡的自己》第5頁：午休時，導師真摯地勉勵他：「毛毛蟲結成蛹、長出翼之前，也要經過一段看不見未來的日子。」阿哲想起奶奶說過，註定要遇見的人和事，躲也躲不掉，重要的是自己怎麼面對。放學後，他在筆記本寫下：今天的迷惘不會是永恆，明天的我會比今天更勇敢一點。他抬頭看夕陽，覺得那個倒影，好像慢慢變得清楚了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l01-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "《遇見自己》課程地圖全螢幕背景（iPad 橫向 4:3）：遇見自己主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l01-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l01",
+   "art": "《遇見自己》課程地圖全螢幕背景（手機直向 9:19.5）：遇見自己主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "《為什麼大家不理我？》課卡圖：為什麼大家不理我？",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/04tcjaz",
+   "path": "public/art/hanlin-g6-a-l02/04tcjaz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "聽到好消息她眼眶一熱差點哭出來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1x4psrz",
+   "path": "public/art/hanlin-g6-a-l02/1x4psrz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "牆基十分穩固地震時也沒有裂痕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/08bqd4r",
+   "path": "public/art/hanlin-g6-a-l02/08bqd4r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "他執意走小路結果比大家晚到十分鐘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0f0qmu1",
+   "path": "public/art/hanlin-g6-a-l02/0f0qmu1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "辯論前先查資料論點才站得住腳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0iqh4hq",
+   "path": "public/art/hanlin-g6-a-l02/0iqh4hq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "同胞之間互相扶持是最溫暖的力量",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/06qktyj",
+   "path": "public/art/hanlin-g6-a-l02/06qktyj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "小貓出生時眼睛還沒睜開像個胎兒般脆弱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0wdu14f",
+   "path": "public/art/hanlin-g6-a-l02/0wdu14f.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "他把明信片投入郵筒寄給遠方的表姐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1sha50p",
+   "path": "public/art/hanlin-g6-a-l02/1sha50p.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "太陽太烈她頭一暈趕緊扶住牆壁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1s5y80o",
+   "path": "public/art/hanlin-g6-a-l02/1s5y80o.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "弟弟的想法還很稚嫩需要大人耐心引導",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1l0eezl",
+   "path": "public/art/hanlin-g6-a-l02/1l0eezl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "小狗趁門沒關好溜到院子裡追蝴蝶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/07786z4",
+   "path": "public/art/hanlin-g6-a-l02/07786z4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "比賽輸了他臉色慘白一句話也說不出來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1kczqlb",
+   "path": "public/art/hanlin-g6-a-l02/1kczqlb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "看到有人插隊大家都憤怒地出聲制止",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1dpbowh",
+   "path": "public/art/hanlin-g6-a-l02/1dpbowh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "他感慨時光飛逝轉眼就要畢業了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0c792km",
+   "path": "public/art/hanlin-g6-a-l02/0c792km.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "為了趕上公車他狠下心丟下沒喝完的飲料",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1ajmlrt",
+   "path": "public/art/hanlin-g6-a-l02/1ajmlrt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "媽媽憂心颱風來襲提前把窗戶貼上膠帶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1g8vy9u",
+   "path": "public/art/hanlin-g6-a-l02/1g8vy9u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "感冒時鼻涕流個不停他隨身帶著衛生紙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1te9941",
+   "path": "public/art/hanlin-g6-a-l02/1te9941.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "教室寬敞明亮適合分組討論活動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0h2e82e",
+   "path": "public/art/hanlin-g6-a-l02/0h2e82e.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "朋友難過時一句安慰勝過許多大道理",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0q3tksy",
+   "path": "public/art/hanlin-g6-a-l02/0q3tksy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "獨自在家時他感到寂寞便打電話給奶奶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/10o7td3",
+   "path": "public/art/hanlin-g6-a-l02/10o7td3.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "她強忍淚水眼眶卻還是紅了",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1bot0ia",
+   "path": "public/art/hanlin-g6-a-l02/1bot0ia.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "辯論比賽考驗的不只是口才更是邏輯",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0mtpmn8",
+   "path": "public/art/hanlin-g6-a-l02/0mtpmn8.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "他收藏各國郵票貼滿了整本集郵冊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1whsjj8",
+   "path": "public/art/hanlin-g6-a-l02/1whsjj8.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "聽到噩耗他的臉瞬間變得慘白",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0ox5ald",
+   "path": "public/art/hanlin-g6-a-l02/0ox5ald.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "教練狠狠的訓了大家一頓要我們專心練習",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1qmf2qp",
+   "path": "public/art/hanlin-g6-a-l02/1qmf2qp.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "他擤了擤鼻涕繼續完成未寫完的作業",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1xs0e54",
+   "path": "public/art/hanlin-g6-a-l02/1xs0e54.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "轉學後她常感到寂寞直到交到新朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1po5jye",
+   "path": "public/art/hanlin-g6-a-l02/1po5jye.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "故事《郵票一人一半》第1頁：小芬和雙胞胎妹妹小芳吵架了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/1soolvr",
+   "path": "public/art/hanlin-g6-a-l02/1soolvr.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "故事《郵票一人一半》第2頁：起因是一張郵票——小芬固執地認為那是自己的收藏，小芳卻說是奶奶送給兩人的。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/16vfa64",
+   "path": "public/art/hanlin-g6-a-l02/16vfa64.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "故事《郵票一人一半》第3頁：辯論到最後，兩人誰也不讓誰，小芬氣得眼眶泛紅，鼻涕都流出來了，狠狠的把門甩上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/11qe73u",
+   "path": "public/art/hanlin-g6-a-l02/11qe73u.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "故事《郵票一人一半》第4頁：接下來幾天，小芳不理她，班上同學也覺得氣氛怪怪的，小芬心裡滿是擔憂與寂寞，臉色慘白，差點在朝會時暈倒。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l02/0g07c5y",
+   "path": "public/art/hanlin-g6-a-l02/0g07c5y.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "故事《郵票一人一半》第5頁：老師私下慰問她，問她是不是太在意輸贏，忘了妹妹也是家人。小芬想起小時候兩人幼稚地為一顆糖吵架，奶奶總說要寬容一點。她溜進妹妹房間，把郵票放在桌上，小聲說對不起。小芳愣了一下，憤慨的表情慢慢軟化，抱住她說：「郵票一人一半，姊妹不能分一半。」",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l02-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "《為什麼大家不理我？》課程地圖全螢幕背景（iPad 橫向 4:3）：為什麼大家不理我？主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l02-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l02",
+   "art": "《為什麼大家不理我？》課程地圖全螢幕背景（手機直向 9:19.5）：為什麼大家不理我？主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "《孔子說的話》課卡圖：孔子說的話",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1kq6ikf",
+   "path": "public/art/hanlin-g6-a-l03/1kq6ikf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "校園裡的杏花開了粉白花瓣隨風飄落",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/10q7tx6",
+   "path": "public/art/hanlin-g6-a-l03/10q7tx6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "老婆婆拄著拐杖慢慢走過斑馬線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0bcx5fe",
+   "path": "public/art/hanlin-g6-a-l03/0bcx5fe.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "樹影婆娑月光在牆上輕輕搖曳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1rioh3r",
+   "path": "public/art/hanlin-g6-a-l03/1rioh3r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "金屬碰撞發出鏗的一聲在走廊迴盪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0liwlnp",
+   "path": "public/art/hanlin-g6-a-l03/0liwlnp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "鑼鼓鏘鏘作響廟會隊伍熱鬧登場",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/17krs5g",
+   "path": "public/art/hanlin-g6-a-l03/17krs5g.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "媽媽輕撫我的背讓我慢慢平靜下來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0tohail",
+   "path": "public/art/hanlin-g6-a-l03/0tohail.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "祭壇上擺著鮮花表達對先人的敬意",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1n7jqwa",
+   "path": "public/art/hanlin-g6-a-l03/1n7jqwa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "師徒兩人合作多年默契十足",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/01qu9co",
+   "path": "public/art/hanlin-g6-a-l03/01qu9co.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "這篇短文經過鍊字讀起來格外精練",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0dbhfq3",
+   "path": "public/art/hanlin-g6-a-l03/0dbhfq3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "子曰學而時習之是大家耳熟能詳的話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1arzjkr",
+   "path": "public/art/hanlin-g6-a-l03/1arzjkr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "歲月匆匆矣珍惜當下才不留遺憾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1n3cd9u",
+   "path": "public/art/hanlin-g6-a-l03/1n3cd9u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "舊書雖然泛黃內容依然值得一讀再讀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0qpvb9r",
+   "path": "public/art/hanlin-g6-a-l03/0qpvb9r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "心焉向學的人走到哪裡都能學習",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1de801s",
+   "path": "public/art/hanlin-g6-a-l03/1de801s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "他亦步亦趨地跟著老師深怕跟丟",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/06whvty",
+   "path": "public/art/hanlin-g6-a-l03/06whvty.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "辨別真假訊息要先查證來源",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0ku86t7",
+   "path": "public/art/hanlin-g6-a-l03/0ku86t7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "過馬路時要警覺來車不能低頭滑手機",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1mnlwf2",
+   "path": "public/art/hanlin-g6-a-l03/1mnlwf2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "這次失敗提醒我們隨時保持警惕",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0p3bwv5",
+   "path": "public/art/hanlin-g6-a-l03/0p3bwv5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "真正的智慧是知道自己還有許多不懂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1kui9yf",
+   "path": "public/art/hanlin-g6-a-l03/1kui9yf.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "竹影婆娑映在窗紙上像一幅水墨畫",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/14ww0j3",
+   "path": "public/art/hanlin-g6-a-l03/14ww0j3.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "一句溫柔的撫慰讓哭泣的孩子止住眼淚",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1un0tmw",
+   "path": "public/art/hanlin-g6-a-l03/1un0tmw.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "古代老師授徒不只教知識也教品格",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/14yoxxg",
+   "path": "public/art/hanlin-g6-a-l03/14yoxxg.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "學會分辨事實與意見是閱讀的重要能力",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1xt5hmx",
+   "path": "public/art/hanlin-g6-a-l03/1xt5hmx.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "智慧不是背得多而是能把知識用在生活裡",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/173l7g8",
+   "path": "public/art/hanlin-g6-a-l03/173l7g8.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "故事《杏樹下的課》第1頁：村口的老杏樹下，是阿公講故事的杏壇。每到傍晚，樹影婆娑，孩子們圍坐一圈，像一群小小的徒弟。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1a5a2qj",
+   "path": "public/art/hanlin-g6-a-l03/1a5a2qj.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "故事《杏樹下的課》第2頁：阿公年輕時是國文老師，說話鏗鏘有力，講起孔子授徒的故事，眼睛都亮了。他翻開舊書，唸道：「子曰：勤學者，智日增矣；怠惰者，悔隨之焉。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/1gbzm8t",
+   "path": "public/art/hanlin-g6-a-l03/1gbzm8t.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "故事《杏樹下的課》第3頁：」又解釋：分辨是非、時時警惕自己，也是智慧的一部分。小孫女阿慧問：「那我考試粗心怎麼辦？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0qdtkh5",
+   "path": "public/art/hanlin-g6-a-l03/0qdtkh5.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "故事《杏樹下的課》第4頁：」阿公笑著撫慰她：「知道錯在哪裡，就是進步的開始。」他說，語言要精鍊，做人要誠實，這些道理看似簡單，卻要花一輩子練習。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0w3dcmx",
+   "path": "public/art/hanlin-g6-a-l03/0w3dcmx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "故事《杏樹下的課》第5頁：阿公說，讀書亦是如此，急不得。夕陽下，杏花落在書頁上，阿慧覺得那些古老的字，好像也活了起來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l03-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "《孔子說的話》課程地圖全螢幕背景（iPad 橫向 4:3）：孔子說的話主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l03-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "《孔子說的話》課程地圖全螢幕背景（手機直向 9:19.5）：孔子說的話主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "《向大自然學習》課卡圖：向大自然學習",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0ope9vh",
+   "path": "public/art/hanlin-g6-a-l04/0ope9vh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "鯊魚擺動尾鰭在海中迅速轉向",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1my6wip",
+   "path": "public/art/hanlin-g6-a-l04/1my6wip.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "深海的奧祕至今仍有許多未解之謎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1j15vw9",
+   "path": "public/art/hanlin-g6-a-l04/1j15vw9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "設計師仿照蜂巢做出堅固又輕巧的結構",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1c000it",
+   "path": "public/art/hanlin-g6-a-l04/1c000it.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "時間迫近我們加快腳步趕往車站",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0qy1iqw",
+   "path": "public/art/hanlin-g6-a-l04/0qy1iqw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "夏夜蚊子嗡嗡作響擾人清夢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0s03eeb",
+   "path": "public/art/hanlin-g6-a-l04/0s03eeb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "被蚊子叮了好幾包他癢得直抓手臂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1gefegw",
+   "path": "public/art/hanlin-g6-a-l04/1gefegw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "防曬乳能保護肌膚減少紫外線傷害",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0af4bnz",
+   "path": "public/art/hanlin-g6-a-l04/0af4bnz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "班級分組討論每組都要提出一個方案",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1cppfop",
+   "path": "public/art/hanlin-g6-a-l04/1cppfop.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "木匠用鋸子把木板裁成需要的長度",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0tpcnlg",
+   "path": "public/art/hanlin-g6-a-l04/0tpcnlg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "城市擴大後郊區的農田逐漸減少",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1yf4dy9",
+   "path": "public/art/hanlin-g6-a-l04/1yf4dy9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "實驗時要小心液體濺出務必戴護目鏡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/04x5npo",
+   "path": "public/art/hanlin-g6-a-l04/04x5npo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "蓮花出淤泥而不染象徵高潔品格",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1vqyfwe",
+   "path": "public/art/hanlin-g6-a-l04/1vqyfwe.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "雨下得太大我們無奈取消戶外教學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1mxnyjr",
+   "path": "public/art/hanlin-g6-a-l04/1mxnyjr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "這座橋的構造簡單卻能承受重型車輛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1i6y5xt",
+   "path": "public/art/hanlin-g6-a-l04/1i6y5xt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "藉著望遠鏡我們看清遠方山頭的涼亭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0zvbs2w",
+   "path": "public/art/hanlin-g6-a-l04/0zvbs2w.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "老鷹屬於猛禽鵰的視力尤其敏銳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0aa5y08",
+   "path": "public/art/hanlin-g6-a-l04/0aa5y08.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "他在球場上稱霸多年紀錄至今無人打破",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0o80kv7",
+   "path": "public/art/hanlin-g6-a-l04/0o80kv7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "屋簷翹起的弧度是傳統建築的特色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/02zf9z1",
+   "path": "public/art/hanlin-g6-a-l04/02zf9z1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "柳枝垂向水面隨風輕輕擺動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/070bewf",
+   "path": "public/art/hanlin-g6-a-l04/070bewf.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "大自然的奧妙值得我們用一生去探索",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0igf3rl",
+   "path": "public/art/hanlin-g6-a-l04/0igf3rl.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "面對突發狀況他從容不迫地指揮大家疏散",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/10g8kn4",
+   "path": "public/art/hanlin-g6-a-l04/10g8kn4.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "葉緣呈鋸齒狀是辨認這種植物的特徵",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0rrn9tz",
+   "path": "public/art/hanlin-g6-a-l04/0rrn9tz.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "橋梁結構必須經過精密計算才能確保安全",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/12p6f6w",
+   "path": "public/art/hanlin-g6-a-l04/12p6f6w.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "電梯沿著垂直方向升降節省了許多空間",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/0rlr3xm",
+   "path": "public/art/hanlin-g6-a-l04/0rlr3xm.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "故事《向蚊子拜師》第1頁：自然課上，老師帶大家認識仿生學的奧妙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/14bq1hx",
+   "path": "public/art/hanlin-g6-a-l04/14bq1hx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "故事《向蚊子拜師》第2頁：鯊魚的鰭和皮膚表面有細小的鋸齒結構，能減少水流阻力，飛機機翼藉此改良，飛得更省油。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/04en1q2",
+   "path": "public/art/hanlin-g6-a-l04/04en1q2.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "故事《向蚊子拜師》第3頁：蚊子叮人時會分泌唾液，幾乎不痛，是因為牠的口器由好幾根細針組成，科學家仿照它設計出更細的針頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/1cm7wxq",
+   "path": "public/art/hanlin-g6-a-l04/1cm7wxq.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "故事《向蚊子拜師》第4頁：蓮葉表面有特殊構造，水珠一滾就把灰塵帶走，雨衣和玻璃也學它保持乾淨。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l04/03da4k9",
+   "path": "public/art/hanlin-g6-a-l04/03da4k9.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "故事《向蚊子拜師》第5頁：阿翔聽得入迷，連原本奈不住性子的他都坐得直挺挺。老師說，大自然從容不迫地演化了億萬年，人類只是剛開始學習。放學路上，阿翔看見一隻鵰在天空翹起翅膀滑翔，影子垂直落在操場上，像個巨無霸。他想，下次被蚊子叮的時候，或許該先佩服它一下。至於不斷擴張的城市和消失的濕地，人類更該學會謙卑。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l04-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "《向大自然學習》課程地圖全螢幕背景（iPad 橫向 4:3）：向大自然學習主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l04-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "《向大自然學習》課程地圖全螢幕背景（手機直向 9:19.5）：向大自然學習主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "《樹的聯想》課卡圖：樹的聯想",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1elqci8",
+   "path": "public/art/hanlin-g6-a-l05/1elqci8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "雨後的山路泥濘難行鞋子沾滿了泥巴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1k573r3",
+   "path": "public/art/hanlin-g6-a-l05/1k573r3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "心情急躁時先深呼吸別急著做決定",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1ncuao2",
+   "path": "public/art/hanlin-g6-a-l05/1ncuao2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "霎時烏雲密布一場大雨即將落下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0n9fd66",
+   "path": "public/art/hanlin-g6-a-l05/0n9fd66.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "畫作呈現出秋天的蕭瑟令人動容",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0i9n5rz",
+   "path": "public/art/hanlin-g6-a-l05/0i9n5rz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "淘氣的弟弟把玩具藏起來讓大家到處找",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0guof1u",
+   "path": "public/art/hanlin-g6-a-l05/0guof1u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "樹蔭下涼風習習是午休的好地方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1qkapvp",
+   "path": "public/art/hanlin-g6-a-l05/1qkapvp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "得知獲獎消息朋友紛紛來道賀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/03cxucn",
+   "path": "public/art/hanlin-g6-a-l05/03cxucn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "他撐傘遮陽避免被烈日曬傷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1hl3myf",
+   "path": "public/art/hanlin-g6-a-l05/1hl3myf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "做人踏實可靠比耍小聰明更重要",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1d7av03",
+   "path": "public/art/hanlin-g6-a-l05/1d7av03.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "他個性穩重遇到大事也不慌張",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0sk2c0e",
+   "path": "public/art/hanlin-g6-a-l05/0sk2c0e.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "多年前的往事如今只剩依稀的印象",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/08gi3l6",
+   "path": "public/art/hanlin-g6-a-l05/08gi3l6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "他整了整衣襟鄭重地走上講台",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0viuvdp",
+   "path": "public/art/hanlin-g6-a-l05/0viuvdp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "當初的承諾他一直記在心裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0oel2nh",
+   "path": "public/art/hanlin-g6-a-l05/0oel2nh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "仁慈的醫生耐心安撫受傷的小狗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1x3tvot",
+   "path": "public/art/hanlin-g6-a-l05/1x3tvot.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "剛出爐的酥餅香氣四溢令人垂涎",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/19z54s0",
+   "path": "public/art/hanlin-g6-a-l05/19z54s0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "爺爺在院子裡栽種蔬菜自給自足",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0u5lp8l",
+   "path": "public/art/hanlin-g6-a-l05/0u5lp8l.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "遊客在古蹟前駐足細細欣賞雕刻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/17u5iq5",
+   "path": "public/art/hanlin-g6-a-l05/17u5iq5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "大樹庇護著小鳥讓牠們安心築巢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0j3mzx5",
+   "path": "public/art/hanlin-g6-a-l05/0j3mzx5.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "車子陷在泥濘裡動彈不得",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0lypa57",
+   "path": "public/art/hanlin-g6-a-l05/0lypa57.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "霎時雷聲大作嚇得小狗躲進沙發下",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1t9yd1f",
+   "path": "public/art/hanlin-g6-a-l05/1t9yd1f.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "淘氣的貓把毛線球推得到處都是",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1jjzdyp",
+   "path": "public/art/hanlin-g6-a-l05/1jjzdyp.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "鄰居紛紛道賀祝賀他考上理想學校",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0ytnx6b",
+   "path": "public/art/hanlin-g6-a-l05/0ytnx6b.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "他一步一腳印踏實地累積實力",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0oqgfgz",
+   "path": "public/art/hanlin-g6-a-l05/0oqgfgz.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "霧中依稀可見遠方的燈塔",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0onf6i2",
+   "path": "public/art/hanlin-g6-a-l05/0onf6i2.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "當初種下的小樹如今已高過屋頂",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1y64qni",
+   "path": "public/art/hanlin-g6-a-l05/1y64qni.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "他在老照片前駐足回憶童年時光",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/01yy3cy",
+   "path": "public/art/hanlin-g6-a-l05/01yy3cy.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "故事《榕樹下的約定》第1頁：當初，阿公在院子角落栽種一棵小榕樹，說它長大後能庇護全家人。多年過去，樹幹變粗，樹蔭遮陽，夏日午後總有涼風。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/1f3s9q6",
+   "path": "public/art/hanlin-g6-a-l05/1f3s9q6.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "故事《榕樹下的約定》第2頁：雨後小路泥濘，淘氣的弟弟急躁地跑來，鞋子陷進泥裡，衣襟也沾了泥點。阿公不生氣，只叫他踏實站穩，慢慢把腳拔出來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0nijj43",
+   "path": "public/art/hanlin-g6-a-l05/0nijj43.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "故事《榕樹下的約定》第3頁：霎時，陽光穿過葉縫，地面呈現一片跳動的光斑。奶奶端來剛烤好的酥餅，鄰居也來道賀，說這棵樹成了巷口的地標。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/0626t44",
+   "path": "public/art/hanlin-g6-a-l05/0626t44.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "故事《榕樹下的約定》第4頁：我駐足樹下，依稀想起初次爬樹時的心跳。阿公摸著樹皮，穩重地說：「做人要有仁心，像樹一樣給別人依靠。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l05/14g1lnu",
+   "path": "public/art/hanlin-g6-a-l05/14g1lnu.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "故事《榕樹下的約定》第5頁：」那一刻，我明白成長不是長高而已，而是學會遮風擋雨。每當風吹過，葉子沙沙作響，像在提醒我們珍惜身邊的人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l05-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "《樹的聯想》課程地圖全螢幕背景（iPad 橫向 4:3）：樹的聯想主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l05-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l05",
+   "art": "《樹的聯想》課程地圖全螢幕背景（手機直向 9:19.5）：樹的聯想主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "《善用自嘲，展現幽默》課卡圖：善用自嘲，展現幽默",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1ngmvp2",
+   "path": "public/art/hanlin-g6-a-l06/1ngmvp2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "嘲笑別人的缺點只會顯得自己沒教養",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1m9kyiu",
+   "path": "public/art/hanlin-g6-a-l06/1m9kyiu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他揶揄朋友的新髮型氣氛頓時尷尬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0dpn3eu",
+   "path": "public/art/hanlin-g6-a-l06/0dpn3eu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "別再揄弄同學了玩笑要適可而止",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0qevpnc",
+   "path": "public/art/hanlin-g6-a-l06/0qevpnc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "談判陷入僵局雙方都不肯讓步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/06l1qu5",
+   "path": "public/art/hanlin-g6-a-l06/06l1qu5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他侃侃而談分享旅行的見聞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1ory1b2",
+   "path": "public/art/hanlin-g6-a-l06/1ory1b2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "競賽前夕選手們加緊練習",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1h6nw2f",
+   "path": "public/art/hanlin-g6-a-l06/1h6nw2f.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "出醜不可怕勇敢面對反而贏得掌聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0djyjhu",
+   "path": "public/art/hanlin-g6-a-l06/0djyjhu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他說了個笑話哄得全班哈哈大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/01ys4ur",
+   "path": "public/art/hanlin-g6-a-l06/01ys4ur.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "裁判判他犯規他只好接受結果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/18tbvig",
+   "path": "public/art/hanlin-g6-a-l06/18tbvig.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "倘若明天放晴我們就去爬山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1bvh4tv",
+   "path": "public/art/hanlin-g6-a-l06/1bvh4tv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "諷刺的話聽多了再堅強的人也會受傷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1d7pug6",
+   "path": "public/art/hanlin-g6-a-l06/1d7pug6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "乞丐坐在街角路人紛紛伸出援手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0quggpf",
+   "path": "public/art/hanlin-g6-a-l06/0quggpf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他不屑作弊寧可靠自己努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1cwrvsp",
+   "path": "public/art/hanlin-g6-a-l06/1cwrvsp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "貶低別人不會讓自己變得更高尚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/05sikm1",
+   "path": "public/art/hanlin-g6-a-l06/05sikm1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他捏著黏土慢慢塑出小動物的形狀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1yomos2",
+   "path": "public/art/hanlin-g6-a-l06/1yomos2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "演講的口吻親切拉近了與聽眾的距離",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/121wy4i",
+   "path": "public/art/hanlin-g6-a-l06/121wy4i.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他坦承錯誤並提出補救的方法",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0wxsyy2",
+   "path": "public/art/hanlin-g6-a-l06/0wxsyy2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "忘記帶作業讓他陷入窘境只好向老師說明",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/14k71z7",
+   "path": "public/art/hanlin-g6-a-l06/14k71z7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "幽默的魅力在於讓人放鬆又不傷人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0an45pb",
+   "path": "public/art/hanlin-g6-a-l06/0an45pb.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "自嘲能化解尷尬也展現大方氣度",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0k2x094",
+   "path": "public/art/hanlin-g6-a-l06/0k2x094.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "雙方僵持不下會議只好暫停",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/10yad7k",
+   "path": "public/art/hanlin-g6-a-l06/10yad7k.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他決定競選班長提出許多政見",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1hb42fv",
+   "path": "public/art/hanlin-g6-a-l06/1hb42fv.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "批判思考能幫助我們分辨真偽",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0se6mpi",
+   "path": "public/art/hanlin-g6-a-l06/0se6mpi.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "嘲諷的言語像刀子會留下傷痕",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0xchm0p",
+   "path": "public/art/hanlin-g6-a-l06/0xchm0p.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他對抄襲的行為十分不屑",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0e4fd5b",
+   "path": "public/art/hanlin-g6-a-l06/0e4fd5b.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "分寸的拿捏是說話的藝術",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0j2t6vx",
+   "path": "public/art/hanlin-g6-a-l06/0j2t6vx.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "他坦然面對失敗重新站起來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/032brkd",
+   "path": "public/art/hanlin-g6-a-l06/032brkd.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "自信的笑容最有魅力",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/0n7mkby",
+   "path": "public/art/hanlin-g6-a-l06/0n7mkby.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "故事《忘詞的班長候選人》第1頁：班上競選班長那天，小宇上台時忘了講稿，站在台上僵持了十秒，臉紅得像番茄。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1nlhrdw",
+   "path": "public/art/hanlin-g6-a-l06/1nlhrdw.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "故事《忘詞的班長候選人》第2頁：台下有人小聲揶揄，也有人等著看他出醜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1mvlsm7",
+   "path": "public/art/hanlin-g6-a-l06/1mvlsm7.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "故事《忘詞的班長候選人》第3頁：倘若換作以前，他一定會批判自己太沒用，再躲回座位。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/04vm3p2",
+   "path": "public/art/hanlin-g6-a-l06/04vm3p2.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "故事《忘詞的班長候選人》第4頁：這次他深吸一口氣，用坦然的口吻自嘲：「我的記性跟金魚差不多，剛才那段演講已經游走了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l06/1nmedia",
+   "path": "public/art/hanlin-g6-a-l06/1nmedia.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "故事《忘詞的班長候選人》第5頁：」全班哄堂大笑，窘境霎時變成掌聲。他接著調侃自己的身高，說站上講台才勉強看得見最後一排，又笑說乞丐都比他有口袋，因為他的口袋只有橡皮擦屑。笑聲中，他拿捏分寸，不貶低別人，也不嘲諷對手，只把自己的糗事變成橋梁。老師說，這就是魅力：不屑用尖酸傷人，敢先笑自己的人，反而最有力量。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l06-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "《善用自嘲，展現幽默》課程地圖全螢幕背景（iPad 橫向 4:3）：善用自嘲，展現幽默主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l06-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l06",
+   "art": "《善用自嘲，展現幽默》課程地圖全螢幕背景（手機直向 9:19.5）：善用自嘲，展現幽默主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "《跟著公共藝術去旅行》課卡圖：跟著公共藝術去旅行",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1v8xn62",
+   "path": "public/art/hanlin-g6-a-l07/1v8xn62.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "阿姨的手藝很好做的菜總是一掃而空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/11vtxr5",
+   "path": "public/art/hanlin-g6-a-l07/11vtxr5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "石雕栩栩如生連衣紋都刻得細緻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1ia7k95",
+   "path": "public/art/hanlin-g6-a-l07/1ia7k95.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "他拓下碑文帶回家慢慢研究",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1bs45ti",
+   "path": "public/art/hanlin-g6-a-l07/1bs45ti.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "蒐集郵票是爺爺多年的興趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1nnsx0g",
+   "path": "public/art/hanlin-g6-a-l07/1nnsx0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "蕨類植物喜歡潮濕陰涼的環境",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/05mxlxl",
+   "path": "public/art/hanlin-g6-a-l07/05mxlxl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "梅花開時整座山頭染上淡淡粉色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/121kryq",
+   "path": "public/art/hanlin-g6-a-l07/121kryq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "小鹿在林間跳躍身影輕盈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1jqq9l8",
+   "path": "public/art/hanlin-g6-a-l07/1jqq9l8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "他佇立在月台目送火車遠去",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1iynqxg",
+   "path": "public/art/hanlin-g6-a-l07/1iynqxg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "寒風冽冽吹得臉頰發疼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1sr2c1x",
+   "path": "public/art/hanlin-g6-a-l07/1sr2c1x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "雨後大地得到滋潤草木更有光澤",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/044gjwi",
+   "path": "public/art/hanlin-g6-a-l07/044gjwi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "錦旗掛在牆上是全隊努力的證明",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0wirmds",
+   "path": "public/art/hanlin-g6-a-l07/0wirmds.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "他眨了眨眼適應突然亮起的燈光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0yh2gog",
+   "path": "public/art/hanlin-g6-a-l07/0yh2gog.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "鐵門生鏽了推起來吱吱作響",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/12yhntd",
+   "path": "public/art/hanlin-g6-a-l07/12yhntd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "鋼筋水泥的建築矗立在城市中央",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/14h9u3c",
+   "path": "public/art/hanlin-g6-a-l07/14h9u3c.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "這首詩涵義深遠值得反覆品味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1auifzk",
+   "path": "public/art/hanlin-g6-a-l07/1auifzk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "青銅器上的紋飾訴說古代的故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0rlczf8",
+   "path": "public/art/hanlin-g6-a-l07/0rlczf8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "圖書館的書籍分類清楚方便查找",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0517f5k",
+   "path": "public/art/hanlin-g6-a-l07/0517f5k.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "四季更迭校園的景色也隨之變化",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1kn7m2c",
+   "path": "public/art/hanlin-g6-a-l07/1kn7m2c.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "阿姨帶我們參觀美術館介紹每件作品",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0t6t6cn",
+   "path": "public/art/hanlin-g6-a-l07/0t6t6cn.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "拓印能保存碑刻文字是重要的研究方法",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0ve7vkq",
+   "path": "public/art/hanlin-g6-a-l07/0ve7vkq.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "蕨類沒有花靠孢子繁殖下一代",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1qq07rn",
+   "path": "public/art/hanlin-g6-a-l07/1qq07rn.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "士兵佇立在紀念碑前向先烈致敬",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1ahqywq",
+   "path": "public/art/hanlin-g6-a-l07/1ahqywq.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "珍珠散發柔和的光澤十分迷人",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/09ehpi4",
+   "path": "public/art/hanlin-g6-a-l07/09ehpi4.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "不鏽鋼餐具耐用又容易清洗",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0pbtgle",
+   "path": "public/art/hanlin-g6-a-l07/0pbtgle.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "青銅時代的工具改變了人類生活",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/11gzl32",
+   "path": "public/art/hanlin-g6-a-l07/11gzl32.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "朝代更迭歷史的車輪不停向前",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/0gly0fw",
+   "path": "public/art/hanlin-g6-a-l07/0gly0fw.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "故事《阿姨的拓印地圖》第1頁：暑假第一天，阿姨帶我跟著公共藝術去旅行。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1795v7c",
+   "path": "public/art/hanlin-g6-a-l07/1795v7c.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "故事《阿姨的拓印地圖》第2頁：車站前有一座青銅雕塑，是一隻低頭喝水的梅花鹿，晨光落在牠背上，泛著柔和光澤。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1qkxvbg",
+   "path": "public/art/hanlin-g6-a-l07/1qkxvbg.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "故事《阿姨的拓印地圖》第3頁：阿姨拿出紙，教我拓印旁邊石碑上的花紋，還說她年輕時蒐集了整本拓片，夾在書籍之間。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1qa70ea",
+   "path": "public/art/hanlin-g6-a-l07/1qa70ea.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "故事《阿姨的拓印地圖》第4頁：我們走過種滿蕨類的小徑，冷冽的山風吹來，衣角輕輕揚起。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l07/1gqjjzq",
+   "path": "public/art/hanlin-g6-a-l07/1gqjjzq.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "故事《阿姨的拓印地圖》第5頁：廣場中央，不鏽鋼圓環佇立在水池邊，倒映著花團錦簇的花圃，遊客紛紛駐足拍照。阿姨說，作品的意涵不在貴重，而在讓人停下來，看見城市更迭的痕跡。回程時，我把拓印小心捲好，心想下次要帶同學來，親手摸一摸這座會說故事的城市。我眨了眨眼，把這一天的畫面牢牢記在心裡，也約好下個月再出發。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l07-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "《跟著公共藝術去旅行》課程地圖全螢幕背景（iPad 橫向 4:3）：跟著公共藝術去旅行主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l07-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l07",
+   "art": "《跟著公共藝術去旅行》課程地圖全螢幕背景（手機直向 9:19.5）：跟著公共藝術去旅行主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "《街頭藝術家》課卡圖：街頭藝術家",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/10noust",
+   "path": "public/art/hanlin-g6-a-l08/10noust.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "橋墩穩固地支撐著整座大橋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/02th7l0",
+   "path": "public/art/hanlin-g6-a-l08/02th7l0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他撇開煩惱專心準備考試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1x1ixty",
+   "path": "public/art/hanlin-g6-a-l08/1x1ixty.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "小丑咧嘴一笑逗得孩子哈哈大笑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0pbgumj",
+   "path": "public/art/hanlin-g6-a-l08/0pbgumj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "大家攏聚在營火旁分享故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/072t88s",
+   "path": "public/art/hanlin-g6-a-l08/072t88s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他戴著一副眼鏡看起來很斯文",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1d901z6",
+   "path": "public/art/hanlin-g6-a-l08/1d901z6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "放蕩不羈的性格讓他勇於冒險",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1ictea9",
+   "path": "public/art/hanlin-g6-a-l08/1ictea9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "伙計們齊心協力搬完所有貨物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/031m3l2",
+   "path": "public/art/hanlin-g6-a-l08/031m3l2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他掏出鈔票買了一束花送給媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/11lkm1k",
+   "path": "public/art/hanlin-g6-a-l08/11lkm1k.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "古錢幣上的字跡已經模糊不清",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1hv7y3r",
+   "path": "public/art/hanlin-g6-a-l08/1hv7y3r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "喇叭聲此起彼落街道十分吵雜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0yc743b",
+   "path": "public/art/hanlin-g6-a-l08/0yc743b.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "吃太飽肚子脹脹的很不舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1bw2fji",
+   "path": "public/art/hanlin-g6-a-l08/1bw2fji.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "運動前拉筋可以避免受傷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/035abm7",
+   "path": "public/art/hanlin-g6-a-l08/035abm7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "吉祥話說得好長輩聽了很開心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1ximytk",
+   "path": "public/art/hanlin-g6-a-l08/1ximytk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他儼然是團隊領袖發號施令",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1wtjynl",
+   "path": "public/art/hanlin-g6-a-l08/1wtjynl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "按下開關教室的燈全亮了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0pmenwb",
+   "path": "public/art/hanlin-g6-a-l08/0pmenwb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "車廂裡擠滿乘客幾乎沒有空位",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1rlsx1r",
+   "path": "public/art/hanlin-g6-a-l08/1rlsx1r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "弦樂四重奏的演出贏得滿堂喝采",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1scv7j1",
+   "path": "public/art/hanlin-g6-a-l08/1scv7j1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "做事要有規矩不能隨心所欲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/00g3yl4",
+   "path": "public/art/hanlin-g6-a-l08/00g3yl4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他羨慕同學的好成績決定更加努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0ni1d88",
+   "path": "public/art/hanlin-g6-a-l08/0ni1d88.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "石墩上刻著年代見證小鎮的歷史",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0odbr3r",
+   "path": "public/art/hanlin-g6-a-l08/0odbr3r.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他是名副其實的學霸每科都名列前茅",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1ljpox3",
+   "path": "public/art/hanlin-g6-a-l08/1ljpox3.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "小伙子力氣大一個人搬起整箱書",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1hoyafm",
+   "path": "public/art/hanlin-g6-a-l08/1hoyafm.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "錢幣收藏家對古幣如數家珍",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1xggeqx",
+   "path": "public/art/hanlin-g6-a-l08/1xggeqx.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他儼然忘了約定遲到了一個小時",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/18oka1a",
+   "path": "public/art/hanlin-g6-a-l08/18oka1a.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "火車車廂內旅客安靜地看書休息",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1p5opgh",
+   "path": "public/art/hanlin-g6-a-l08/1p5opgh.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他規規矩矩地排隊不插隊不推擠",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/05w0p16",
+   "path": "public/art/hanlin-g6-a-l08/05w0p16.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "故事《廣場上的小提琴》第1頁：傍晚的車廂裡人潮擁擠，我跟著媽媽在站前廣場下車。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0ebbr4e",
+   "path": "public/art/hanlin-g6-a-l08/0ebbr4e.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "故事《廣場上的小提琴》第2頁：石墩旁圍了一圈人，原來是位街頭藝術家在拉小提琴，弦樂像溪水流過每個人的耳朵。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0ptcoom",
+   "path": "public/art/hanlin-g6-a-l08/0ptcoom.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "故事《廣場上的小提琴》第3頁：他頭戴舊帽，撇著嘴笑，咧開一口白牙，神情不羈，卻把每個音都拉得儼然像在音樂廳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0vbi0lo",
+   "path": "public/art/hanlin-g6-a-l08/0vbi0lo.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "故事《廣場上的小提琴》第4頁：小伙子們靠攏過來，有人放下紙鈔，有人投進錢幣，還有孩子拿著玩具喇叭學他吹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/0jvm9od",
+   "path": "public/art/hanlin-g6-a-l08/0jvm9od.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "故事《廣場上的小提琴》第5頁：旁邊賣烤香腸的攤子香氣脹滿空氣，我的肚子咕嚕作響，媽媽笑我腦筋全被香味勾走了。藝術家拉完一曲，規規矩矩地鞠躬，說謝謝大家按兵不動地聽完。眾人鼓掌稱羨，我也把零用錢放進帽子，心想：名副其實的表演，不需要大舞台，吉祥的好心情就是最好的門票。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l08-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "《街頭藝術家》課程地圖全螢幕背景（iPad 橫向 4:3）：街頭藝術家主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l08-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "《街頭藝術家》課程地圖全螢幕背景（手機直向 9:19.5）：街頭藝術家主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "《戲臺上的她與他》課卡圖：戲臺上的她與他",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/16oznb1",
+   "path": "public/art/hanlin-g6-a-l09/16oznb1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "他分得一份獎品開心地笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/13xxn3j",
+   "path": "public/art/hanlin-g6-a-l09/13xxn3j.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "丫鬟端著茶盤輕手輕腳走進房間",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1uf50gj",
+   "path": "public/art/hanlin-g6-a-l09/1uf50gj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "天涯海角只要有心都能到達",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0bostli",
+   "path": "public/art/hanlin-g6-a-l09/0bostli.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "農夫辛勤耕作換來豐收的喜悅",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0futwlg",
+   "path": "public/art/hanlin-g6-a-l09/0futwlg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "他劈開木柴準備生火煮飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1s73gqz",
+   "path": "public/art/hanlin-g6-a-l09/1s73gqz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "跑步後腿部肌肉痠痛需要休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/04m5dhw",
+   "path": "public/art/hanlin-g6-a-l09/04m5dhw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "舞獅表演熱鬧非凡鑼鼓喧天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/10psu9m",
+   "path": "public/art/hanlin-g6-a-l09/10psu9m.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "丑角一出場觀眾就笑聲不斷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1n8iw0h",
+   "path": "public/art/hanlin-g6-a-l09/1n8iw0h.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "甘蔗汁清甜解渴是夏日良伴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1k44wos",
+   "path": "public/art/hanlin-g6-a-l09/1k44wos.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "井水清涼村民都來這裡取水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0oqw6sj",
+   "path": "public/art/hanlin-g6-a-l09/0oqw6sj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "馬兒騰空躍起跨過障礙物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1b8glpc",
+   "path": "public/art/hanlin-g6-a-l09/1b8glpc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "素食餐廳的菜色豐富營養均衡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1u79n8l",
+   "path": "public/art/hanlin-g6-a-l09/1u79n8l.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "煙火絢爛奪目照亮夜空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/12zi4nb",
+   "path": "public/art/hanlin-g6-a-l09/12zi4nb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "這本小說是文學經典值得一讀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1gtntyv",
+   "path": "public/art/hanlin-g6-a-l09/1gtntyv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "他吊著嗓子練習京劇唱腔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1poiaky",
+   "path": "public/art/hanlin-g6-a-l09/1poiaky.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "蘭花高雅清香深受文人喜愛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1hnzslu",
+   "path": "public/art/hanlin-g6-a-l09/1hnzslu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "他尤其喜歡歷史故事百聽不厭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0nk2dc1",
+   "path": "public/art/hanlin-g6-a-l09/0nk2dc1.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "丫鬟的角色雖小演員卻演得活靈活現",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0onuatd",
+   "path": "public/art/hanlin-g6-a-l09/0onuatd.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "辛苦練習多年她終於站上大舞台",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/01pbgxq",
+   "path": "public/art/hanlin-g6-a-l09/01pbgxq.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "丑角負責逗笑觀眾功力不容小覷",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/098qwe6",
+   "path": "public/art/hanlin-g6-a-l09/098qwe6.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "市井小民的生活是戲曲常見題材",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/00wlxph",
+   "path": "public/art/hanlin-g6-a-l09/00wlxph.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "這齣戲融合傳統與現代元素",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/13r16n2",
+   "path": "public/art/hanlin-g6-a-l09/13r16n2.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "經典戲碼百看不厭代代相傳",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0b5553i",
+   "path": "public/art/hanlin-g6-a-l09/0b5553i.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "她尤其擅長旦角唱腔婉轉動人",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/16ch3ld",
+   "path": "public/art/hanlin-g6-a-l09/16ch3ld.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "故事《戲臺邊的兩盞燈》第1頁：廟口戲班來了兩個新學徒，阿蘭扮丫鬟，小虎演丑角。師父說，戲臺上的生涯沒有捷徑，每天天未亮就要吊嗓子、練劈腿，辛苦得讓人想哭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/1ti8kkv",
+   "path": "public/art/hanlin-g6-a-l09/1ti8kkv.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "故事《戲臺邊的兩盞燈》第2頁：阿蘭把每份功課都記在小本子上，尤其重視蘭花指，手指總要翹得像一朵蘭。\n小虎天生愛逗人笑，常演甘草人物，市井小民看了都拍手。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/0bgp5xz",
+   "path": "public/art/hanlin-g6-a-l09/0bgp5xz.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "故事《戲臺邊的兩盞燈》第3頁：可是他怕舞獅，總覺得獅頭裡又熱又暗。師父在獅頭內側畫了一個小圖騰，說那是勇氣的元素，要他記得觀眾的笑聲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/16255sj",
+   "path": "public/art/hanlin-g6-a-l09/16255sj.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "故事《戲臺邊的兩盞燈》第4頁：\n公演那晚，燈光絢麗，鑼鼓敲得井然有序。阿蘭的唱腔清亮，小虎翻騰跳躍，還臨時加了一段逗趣的對白。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l09/176vqwl",
+   "path": "public/art/hanlin-g6-a-l09/176vqwl.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "故事《戲臺邊的兩盞燈》第5頁：散場後，師父說他們演出了經典的味道。兩人坐在戲臺邊吃甘蔗，望著天涯般遠的夜空，約好不管多累，都要把這條路走下去。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l09-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "《戲臺上的她與他》課程地圖全螢幕背景（iPad 橫向 4:3）：戲臺上的她與他主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l09-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l09",
+   "art": "《戲臺上的她與他》課程地圖全螢幕背景（手機直向 9:19.5）：戲臺上的她與他主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "《過故人莊》課卡圖：過故人莊",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/18g7ho4",
+   "path": "public/art/hanlin-g6-a-l10/18g7ho4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "農莊裡養著雞鴨生活自給自足",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1woxh3r",
+   "path": "public/art/hanlin-g6-a-l10/1woxh3r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "鄉村的夜晚寧靜只有蟲鳴聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0d6wivg",
+   "path": "public/art/hanlin-g6-a-l10/0d6wivg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "他暢談理想眼神充滿光芒",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0s9hht2",
+   "path": "public/art/hanlin-g6-a-l10/0s9hht2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "黍子成熟時田野一片金黃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0x48pu5",
+   "path": "public/art/hanlin-g6-a-l10/0x48pu5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "城郭之外是連綿的青山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1l4k8b7",
+   "path": "public/art/hanlin-g6-a-l10/1l4k8b7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "夕陽斜照影子拉得老長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1v375ry",
+   "path": "public/art/hanlin-g6-a-l10/1v375ry.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "軒窗半開微風送來花香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1oryrcl",
+   "path": "public/art/hanlin-g6-a-l10/1oryrcl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "桑葉是蠶寶寶最愛的食物",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0gakyjf",
+   "path": "public/art/hanlin-g6-a-l10/0gakyjf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "菊花在秋天盛開傲霜挺立",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1s1cncb",
+   "path": "public/art/hanlin-g6-a-l10/1s1cncb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "穀物收成後農民忙著晒穀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/15d2jva",
+   "path": "public/art/hanlin-g6-a-l10/15d2jva.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "農曆新年是全家團圓的日子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/191kxf9",
+   "path": "public/art/hanlin-g6-a-l10/191kxf9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "綿綿細雨下了一整天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0b4ac2s",
+   "path": "public/art/hanlin-g6-a-l10/0b4ac2s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "主人殷勤招待讓客人賓至如歸",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1lw3k0r",
+   "path": "public/art/hanlin-g6-a-l10/1lw3k0r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "勤勞的農夫天未亮就下田",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/01ingui",
+   "path": "public/art/hanlin-g6-a-l10/01ingui.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "樸實的農村生活令人嚮往",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/10482m9",
+   "path": "public/art/hanlin-g6-a-l10/10482m9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "我們訂下約定明年再來拜訪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/19jgqyr",
+   "path": "public/art/hanlin-g6-a-l10/19jgqyr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "恬靜的午後適合讀一本好書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/192ffsr",
+   "path": "public/art/hanlin-g6-a-l10/192ffsr.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "鄉村空氣清新是放鬆身心的好去處",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1ii9pf5",
+   "path": "public/art/hanlin-g6-a-l10/1ii9pf5.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "雞黍之約象徵真摯的友情",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1frgzo5",
+   "path": "public/art/hanlin-g6-a-l10/1frgzo5.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "晒穀場上鋪滿金黃的稻穀",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/19432b9",
+   "path": "public/art/hanlin-g6-a-l10/19432b9.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "連綿的山巒像巨龍盤踞大地",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1mh0pwo",
+   "path": "public/art/hanlin-g6-a-l10/1mh0pwo.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "樸實的穿著掩不住他的才華",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/087v7jn",
+   "path": "public/art/hanlin-g6-a-l10/087v7jn.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "故事《山村裡的一頓飯》第1頁：暑假時，我到鄉村探望老朋友阿樸。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0wq2etp",
+   "path": "public/art/hanlin-g6-a-l10/0wq2etp.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "故事《山村裡的一頓飯》第2頁：他住在村莊邊緣，屋旁有一棵桑樹，窗軒外斜斜地照進夕陽。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/1ddht4a",
+   "path": "public/art/hanlin-g6-a-l10/1ddht4a.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "故事《山村裡的一頓飯》第3頁：阿樸殷勤地招呼我，先帶我去晒穀場看金黃的穀子，又指著遠處連綿的山說，那是他每天醒來最喜歡的景色。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/0zfygpu",
+   "path": "public/art/hanlin-g6-a-l10/0zfygpu.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "故事《山村裡的一頓飯》第4頁：\n晚餐很簡單，有雞黍和剛摘的蔬菜，還有一壺菊花茶。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l10/00s1epx",
+   "path": "public/art/hanlin-g6-a-l10/00s1epx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "故事《山村裡的一頓飯》第5頁：我們坐在郭牆邊的老樹下暢談，聊學校、聊農曆新年，也聊他訂下的新計畫：明年要把菜園擴大，種更多菊花。\n夜裡村子恬靜極了，只聽見蟲鳴。阿樸的奶奶說，樸實的日子最耐人尋味。我望著月曆上的日期，心想下次還要再來，陪他一起收穀、喝茶，把沒說完的話慢慢說完，也把這份恬靜的鄉村時光好好收藏在心裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l10-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "《過故人莊》課程地圖全螢幕背景（iPad 橫向 4:3）：過故人莊主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l10-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l10",
+   "art": "《過故人莊》課程地圖全螢幕背景（手機直向 9:19.5）：過故人莊主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "《來一碗溫暖的羹湯》課卡圖：來一碗溫暖的羹湯",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0c8b1b8",
+   "path": "public/art/hanlin-g6-a-l11/0c8b1b8.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "這碗羹湯濃稠香醇暖胃又暖心",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0eszamn",
+   "path": "public/art/hanlin-g6-a-l11/0eszamn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "勾芡能讓湯汁變得濃稠滑順",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/11lgnzw",
+   "path": "public/art/hanlin-g6-a-l11/11lgnzw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "粥煮得太稠需要加點水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/1twnrid",
+   "path": "public/art/hanlin-g6-a-l11/1twnrid.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "鍋裡的湯滾了香氣四溢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0p1n4ql",
+   "path": "public/art/hanlin-g6-a-l11/0p1n4ql.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "喉嚨痛時喝溫水能舒緩不適",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0twytpd",
+   "path": "public/art/hanlin-g6-a-l11/0twytpd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "巷子口的小吃攤生意興隆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/1f5pcqi",
+   "path": "public/art/hanlin-g6-a-l11/1f5pcqi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "薑湯能袪除寒意冬天喝最適合",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/09bsyxu",
+   "path": "public/art/hanlin-g6-a-l11/09bsyxu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "小販推著車沿街叫賣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/1yc2wkx",
+   "path": "public/art/hanlin-g6-a-l11/1yc2wkx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "醬油是中式料理不可或缺的調味料",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0dztmu3",
+   "path": "public/art/hanlin-g6-a-l11/0dztmu3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "攪拌麵糊時要避免結塊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/19i6usd",
+   "path": "public/art/hanlin-g6-a-l11/19i6usd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "沙拉拌勻後味道更融合",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/07ledqs",
+   "path": "public/art/hanlin-g6-a-l11/07ledqs.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "巷道狹窄車子無法通行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0gis1gw",
+   "path": "public/art/hanlin-g6-a-l11/0gis1gw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "他蹲下來繫緊鞋帶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0gafyrf",
+   "path": "public/art/hanlin-g6-a-l11/0gafyrf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "縱使下雨我們也要完成比賽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/1m8l6m0",
+   "path": "public/art/hanlin-g6-a-l11/1m8l6m0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "水餃皮薄餡多一口咬下湯汁四溢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0r02teg",
+   "path": "public/art/hanlin-g6-a-l11/0r02teg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "他裹著棉被還是覺得冷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/03mwtps",
+   "path": "public/art/hanlin-g6-a-l11/03mwtps.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "香菇的香氣讓湯頭更鮮美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/1gisy9u",
+   "path": "public/art/hanlin-g6-a-l11/1gisy9u.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "水管被泥沙堵塞水流不通",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/08ig7h2",
+   "path": "public/art/hanlin-g6-a-l11/08ig7h2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "妹妹嬌滴滴的聲音惹人疼愛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/05p8m96",
+   "path": "public/art/hanlin-g6-a-l11/05p8m96.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "勾芡的火候要拿捏好湯才不會結塊",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0jf19sg",
+   "path": "public/art/hanlin-g6-a-l11/0jf19sg.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "喝碗熱湯祛寒身體立刻暖起來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/11lzusq",
+   "path": "public/art/hanlin-g6-a-l11/11lzusq.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "狹小的房間裡擠滿了書籍",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0x3xl8q",
+   "path": "public/art/hanlin-g6-a-l11/0x3xl8q.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "妹妹向媽媽撒嬌想要一顆糖果",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0np98dn",
+   "path": "public/art/hanlin-g6-a-l11/0np98dn.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "故事《巷口那鍋羹湯》第1頁：冬夜裡，大街小巷都冷得發抖，只有巷口阿嬤的攤子冒著白煙。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/11zq9lx",
+   "path": "public/art/hanlin-g6-a-l11/11zq9lx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "故事《巷口那鍋羹湯》第2頁：她賣羹湯多年，鍋裡的湯勾芡後稠得剛好，舀起來還牽著細絲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/183z5ed",
+   "path": "public/art/hanlin-g6-a-l11/183z5ed.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "故事《巷口那鍋羹湯》第3頁：路過的小販蹲在狹小的板凳上，雙手捧碗，喉嚨一暖，整個人都活了過來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/16p18a7",
+   "path": "public/art/hanlin-g6-a-l11/16p18a7.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "故事《巷口那鍋羹湯》第4頁：\n我最愛她的餃子，皮裡裹著香菇和肉末，再淋一匙醬，攪拌後香氣直衝鼻子。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l11/0nacffl",
+   "path": "public/art/hanlin-g6-a-l11/0nacffl.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "故事《巷口那鍋羹湯》第5頁：阿嬤說，羹湯能祛寒、袪除疲憊，但更重要的是有人等你回家。有一次我撒嬌要多加一顆餃子，她笑著縱容我，卻提醒我不能浪費。\n那天雨水塞住了排水孔，巷子積了水。阿嬤把湯分給鄰居，大家站在屋簷下喝湯聊天。嬌小的身影忙進忙出，我忽然明白，溫暖有時就是一碗熱湯，和一句「慢慢吃」。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l11-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "《來一碗溫暖的羹湯》課程地圖全螢幕背景（iPad 橫向 4:3）：來一碗溫暖的羹湯主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l11-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l11",
+   "art": "《來一碗溫暖的羹湯》課程地圖全螢幕背景（手機直向 9:19.5）：來一碗溫暖的羹湯主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "《存根》課卡圖：存根",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1ai3eg0",
+   "path": "public/art/hanlin-g6-a-l12/1ai3eg0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "他擬定計畫逐步達成目標",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/08mi4p3",
+   "path": "public/art/hanlin-g6-a-l12/08mi4p3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "頭銜再高也比不上真才實學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0gcospw",
+   "path": "public/art/hanlin-g6-a-l12/0gcospw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "他為自己的成就感到自豪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1gu9xht",
+   "path": "public/art/hanlin-g6-a-l12/1gu9xht.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "碩大的果實掛滿枝頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0xhenka",
+   "path": "public/art/hanlin-g6-a-l12/0xhenka.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "割捨舊物需要勇氣也是一種成長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1k7lank",
+   "path": "public/art/hanlin-g6-a-l12/1k7lank.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "嫁娶是人生大事親友紛紛道賀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/18310uu",
+   "path": "public/art/hanlin-g6-a-l12/18310uu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "竊賊趁夜潛入偷走貴重物品",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/04gdwg5",
+   "path": "public/art/hanlin-g6-a-l12/04gdwg5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "賊喊捉賊是心虛的表現",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1g9493s",
+   "path": "public/art/hanlin-g6-a-l12/1g9493s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "攤販在市場擺攤叫賣聲此起彼落",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/18vq2ot",
+   "path": "public/art/hanlin-g6-a-l12/18vq2ot.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "憑著努力他考上理想學校",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0yj99gt",
+   "path": "public/art/hanlin-g6-a-l12/0yj99gt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "鑿壁偷光的故事勉勵人勤學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0mclftp",
+   "path": "public/art/hanlin-g6-a-l12/0mclftp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "傢俱店裡陳列著各式桌椅",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0iu14q3",
+   "path": "public/art/hanlin-g6-a-l12/0iu14q3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "他反駁對方的論點有理有據",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1cgn6fz",
+   "path": "public/art/hanlin-g6-a-l12/1cgn6fz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "誣告他人是違法的行為",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1oc5uyu",
+   "path": "public/art/hanlin-g6-a-l12/1oc5uyu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "監牢裡的犯人盼望早日改過自新",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0zvyvqi",
+   "path": "public/art/hanlin-g6-a-l12/0zvyvqi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "瓜蒂連著藤蔓吸收養分",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0xz1rsv",
+   "path": "public/art/hanlin-g6-a-l12/0xz1rsv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "粗心大意常造成不必要的錯誤",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1rvvtn1",
+   "path": "public/art/hanlin-g6-a-l12/1rvvtn1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "毫無疑問他是最佳人選",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/132pxb2",
+   "path": "public/art/hanlin-g6-a-l12/132pxb2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "幸虧及時發現才避免更大的損失",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0c110ll",
+   "path": "public/art/hanlin-g6-a-l12/0c110ll.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "比擬的手法讓文章更生動",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0j1df6l",
+   "path": "public/art/hanlin-g6-a-l12/0j1df6l.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "能代表學校比賽他感到無比自豪",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0b1l7sn",
+   "path": "public/art/hanlin-g6-a-l12/0b1l7sn.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "割捨過去才能迎向未來",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/03b94h7",
+   "path": "public/art/hanlin-g6-a-l12/03b94h7.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "證據確鑿他無從抵賴",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0ghubng",
+   "path": "public/art/hanlin-g6-a-l12/0ghubng.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "他冷靜反駁贏得全場掌聲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0720dsl",
+   "path": "public/art/hanlin-g6-a-l12/0720dsl.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "監牢的生活讓他深刻反省",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0rp3pcs",
+   "path": "public/art/hanlin-g6-a-l12/0rp3pcs.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "幸虧帶了傘才沒被雨淋濕",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0p8fru0",
+   "path": "public/art/hanlin-g6-a-l12/0p8fru0.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "故事《一張存根救了他》第1頁：阿粗在市場擺攤賣各種小工具，鄰居都叫他一聲好傢伙。他沒什麼頭銜，卻自豪地說自己做生意絲毫不差，每筆帳都留存根。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1bxfgbe",
+   "path": "public/art/hanlin-g6-a-l12/1bxfgbe.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "故事《一張存根救了他》第2頁：有一天，隔壁攤的碩大西瓜不見了，有人誣告阿粗是竊賊，還說要把他送進監牢。\n阿粗沒有慌，他反駁說，那個時間他正在送貨，並拿出存根憑證。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/02k7960",
+   "path": "public/art/hanlin-g6-a-l12/02k7960.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "故事《一張存根救了他》第3頁：存根上寫著時間、地點和買家的簽名，與監視器畫面確鑿地對得上。幸虧他平日粗中有細，連瓜蒂掉在哪裡都記得清清楚楚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/0qohrsq",
+   "path": "public/art/hanlin-g6-a-l12/0qohrsq.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "故事《一張存根救了他》第4頁：\n真相大白後，誣告的人向他道歉。阿粗笑說，比擬人生就像一本帳，割捨小便宜，才能守住信用。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l12/1auwavx",
+   "path": "public/art/hanlin-g6-a-l12/1auwavx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "故事《一張存根救了他》第5頁：後來他把存根釘在攤位上，提醒自己：做人要清白，做事要留痕，毫無虧欠最安心。至於那顆西瓜，原來是被嫁到外地的女兒抱回家了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l12-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "《存根》課程地圖全螢幕背景（iPad 橫向 4:3）：存根主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-a-l12-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-a-l12",
+   "art": "《存根》課程地圖全螢幕背景（手機直向 9:19.5）：存根主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "《遊走在世界的市場裡》課卡圖：遊走在世界的市場裡",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0jg130p",
+   "path": "public/art/hanlin-g6-b-l01/0jg130p.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "晚飯後他牽著狗去公園遛一圈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/12k5wgy",
+   "path": "public/art/hanlin-g6-b-l01/12k5wgy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "假日逛夜市是全家最愛的活動",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1hcci7t",
+   "path": "public/art/hanlin-g6-b-l01/1hcci7t.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "維繫友誼需要真誠與包容",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0zl8cb7",
+   "path": "public/art/hanlin-g6-b-l01/0zl8cb7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "陌生的城市裡地圖是最好的嚮導",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0mlj1ge",
+   "path": "public/art/hanlin-g6-b-l01/0mlj1ge.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "她手腳俐落一下子就整理好房間",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/09lr9fo",
+   "path": "public/art/hanlin-g6-b-l01/09lr9fo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "醬菜配稀飯是阿嬤的拿手早餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1keamkm",
+   "path": "public/art/hanlin-g6-b-l01/1keamkm.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "咖啡香氣瀰漫整個辦公室",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1wze5nf",
+   "path": "public/art/hanlin-g6-b-l01/1wze5nf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "啡色的外套襯得他格外沉穩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0moi905",
+   "path": "public/art/hanlin-g6-b-l01/0moi905.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "他倚著窗邊望著遠方的山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0tj0erf",
+   "path": "public/art/hanlin-g6-b-l01/0tj0erf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "貨架上擺滿各式商品琳瑯滿目",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/02jr3qa",
+   "path": "public/art/hanlin-g6-b-l01/02jr3qa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "建築工地傳來敲打聲工人忙碌著",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0yjf8lp",
+   "path": "public/art/hanlin-g6-b-l01/0yjf8lp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "他恨不得立刻飛回家鄉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/00jnasn",
+   "path": "public/art/hanlin-g6-b-l01/00jnasn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "贈人玫瑰手留餘香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0vl3hpw",
+   "path": "public/art/hanlin-g6-b-l01/0vl3hpw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "大剌剌的性格讓他交友廣闊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1tkj4ze",
+   "path": "public/art/hanlin-g6-b-l01/1tkj4ze.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "豔陽高照出門記得防曬",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/187r3t3",
+   "path": "public/art/hanlin-g6-b-l01/187r3t3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "辣椒炒肉絲香辣下飯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/16nz1vt",
+   "path": "public/art/hanlin-g6-b-l01/16nz1vt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "白襯衫配黑褲子簡單大方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0ga7jsf",
+   "path": "public/art/hanlin-g6-b-l01/0ga7jsf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "托盤上放著熱茶小心燙手",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1tztb91",
+   "path": "public/art/hanlin-g6-b-l01/1tztb91.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "表彰大會上他領到模範生獎狀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1k80neb",
+   "path": "public/art/hanlin-g6-b-l01/1k80neb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "購買前先比價才不會吃虧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1bowe8s",
+   "path": "public/art/hanlin-g6-b-l01/1bowe8s.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "晚餐後去河邊遛達吹吹晚風真舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0557wnm",
+   "path": "public/art/hanlin-g6-b-l01/0557wnm.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "她做事俐落從不拖泥帶水",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0pmxgqd",
+   "path": "public/art/hanlin-g6-b-l01/0pmxgqd.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "一杯咖啡陪他度過忙碌的早晨",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1onhf5m",
+   "path": "public/art/hanlin-g6-b-l01/1onhf5m.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "古老的建築訴說城市的歷史",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1ikjlxc",
+   "path": "public/art/hanlin-g6-b-l01/1ikjlxc.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "他大剌剌地坐在地上毫不在意形象",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0heed2n",
+   "path": "public/art/hanlin-g6-b-l01/0heed2n.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "綠葉襯托紅花畫面格外美麗",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/175ljda",
+   "path": "public/art/hanlin-g6-b-l01/175ljda.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "購買必需品時要列清單避免浪費",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0tygp68",
+   "path": "public/art/hanlin-g6-b-l01/0tygp68.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "故事《阿嬤的市場旅行》第1頁：阿嬤退休後，最愛在清晨遛達去市場。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/1vitohh",
+   "path": "public/art/hanlin-g6-b-l01/1vitohh.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "故事《阿嬤的市場旅行》第2頁：她繫好鞋帶，動作俐落，沿著熟悉的巷子慢慢逛，連路邊的小貓都認得她。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0ged6b6",
+   "path": "public/art/hanlin-g6-b-l01/0ged6b6.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "故事《阿嬤的市場旅行》第3頁：市場裡有來自各地的攤位，陌生又熱鬧：有人賣醬菜，有人沖咖啡，香氣一陣陣飄來，讓人肚子咕嚕作響。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0ufmn68",
+   "path": "public/art/hanlin-g6-b-l01/0ufmn68.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "故事《阿嬤的市場旅行》第4頁：她倚在攤邊挑貨色，老闆笑著介紹新到的辣椒，紅得豔麗，大剌剌地堆成一座小山。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l01/0f9wm4f",
+   "path": "public/art/hanlin-g6-b-l01/0f9wm4f.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "故事《阿嬤的市場旅行》第5頁：隔壁攤擺著異國香料和建築模型，木頭房子小巧精緻，和醬菜的鹹香相得益彰。阿嬤恨不得把整條街都買回家，卻只挑了幾樣，準備贈送給隔壁的鄰居。她說，購買不只是買東西，更是把世界帶回餐桌；綠葉襯托著紅椒，就像平凡日子裡的一場小旅行。回家路上，她提著袋子哼著歌，心想明天還要再來逛逛，看看又有什麼新鮮貨色等著她。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l01-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "《遊走在世界的市場裡》課程地圖全螢幕背景（iPad 橫向 4:3）：遊走在世界的市場裡主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l01-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l01",
+   "art": "《遊走在世界的市場裡》課程地圖全螢幕背景（手機直向 9:19.5）：遊走在世界的市場裡主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "《到不來梅當個樂師吧》課卡圖：到不來梅當個樂師吧",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/14uwd41",
+   "path": "public/art/hanlin-g6-b-l02/14uwd41.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "邊疆的風沙吹不熄守軍的意志",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/18g5cjx",
+   "path": "public/art/hanlin-g6-b-l02/18g5cjx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "港口停滿漁船等待出海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0umexmz",
+   "path": "public/art/hanlin-g6-b-l02/0umexmz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "摒除雜念才能專心讀書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1gn4alk",
+   "path": "public/art/hanlin-g6-b-l02/1gn4alk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "俗諺說得好熟能生巧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0s2rkdw",
+   "path": "public/art/hanlin-g6-b-l02/0s2rkdw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "罐子裡裝滿糖果孩子們垂涎欲滴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0yaowr6",
+   "path": "public/art/hanlin-g6-b-l02/0yaowr6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "驢子馱著貨物慢慢走過山路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/16fy5jq",
+   "path": "public/art/hanlin-g6-b-l02/16fy5jq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "馱運貨物是古代重要的交通方式",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1pejst0",
+   "path": "public/art/hanlin-g6-b-l02/1pejst0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "衰老的身體需要更多休息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0i2thzd",
+   "path": "public/art/hanlin-g6-b-l02/0i2thzd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "強盜被警方逮捕居民安心了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1arg0fz",
+   "path": "public/art/hanlin-g6-b-l02/1arg0fz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "大快朵頤之後他滿足地摸摸肚子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1suijrl",
+   "path": "public/art/hanlin-g6-b-l02/1suijrl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "恐怖電影嚇得他不敢關燈睡覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1al1ugi",
+   "path": "public/art/hanlin-g6-b-l02/1al1ugi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "嘶啞的聲音是喊叫過度的結果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/05s14dh",
+   "path": "public/art/hanlin-g6-b-l02/05s14dh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "啞口無言的他只能低頭認錯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0ypabeq",
+   "path": "public/art/hanlin-g6-b-l02/0ypabeq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "嗓子痛時少說話多喝水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/050kusy",
+   "path": "public/art/hanlin-g6-b-l02/050kusy.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "他嚥下最後一口飯準備出門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1m9ywft",
+   "path": "public/art/hanlin-g6-b-l02/1m9ywft.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "爪子鋒利的老鷹獵食能力強",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0q99916",
+   "path": "public/art/hanlin-g6-b-l02/0q99916.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "梁柱支撐著老屋屹立不搖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0l4mone",
+   "path": "public/art/hanlin-g6-b-l02/0l4mone.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "家喻戶曉的故事代代相傳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/18461wp",
+   "path": "public/art/hanlin-g6-b-l02/18461wp.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "他惦記著遠方的父母常常打電話",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/11af644",
+   "path": "public/art/hanlin-g6-b-l02/11af644.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "最初的夢想他一直沒有忘記",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0ghtofd",
+   "path": "public/art/hanlin-g6-b-l02/0ghtofd.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "邊疆地區氣候嚴寒生活不易",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1jrpxhg",
+   "path": "public/art/hanlin-g6-b-l02/1jrpxhg.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "摒除偏見才能看清真相",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0x6ucoz",
+   "path": "public/art/hanlin-g6-b-l02/0x6ucoz.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "罐子密封好食物才不會受潮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0hk272m",
+   "path": "public/art/hanlin-g6-b-l02/0hk272m.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "衰老是自然過程要坦然面對",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/04ttd21",
+   "path": "public/art/hanlin-g6-b-l02/04ttd21.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "美食當前大家大快朵頤",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/02wq7wh",
+   "path": "public/art/hanlin-g6-b-l02/02wq7wh.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "他喊到聲音嘶啞仍為選手加油",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/00qqsb5",
+   "path": "public/art/hanlin-g6-b-l02/00qqsb5.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "他狼吞虎嚥地吃完午餐趕去上課",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1q69vtq",
+   "path": "public/art/hanlin-g6-b-l02/1q69vtq.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "家喻戶曉的童話陪伴許多人長大",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/0n3jhlh",
+   "path": "public/art/hanlin-g6-b-l02/0n3jhlh.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "最初的相遇至今仍記憶猶新",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1jnq4ej",
+   "path": "public/art/hanlin-g6-b-l02/1jnq4ej.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "故事《港口邊的老驢子》第1頁：在遙遠的邊疆小鎮，住著一頭衰老的驢子，牠年輕時常馱著貨物往來港口。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/10zqrhh",
+   "path": "public/art/hanlin-g6-b-l02/10zqrhh.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "故事《港口邊的老驢子》第2頁：主人摒除雜念，決定帶牠去旅行，還把祖傳的罐子綁在鞍上。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/06jx8bs",
+   "path": "public/art/hanlin-g6-b-l02/06jx8bs.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "故事《港口邊的老驢子》第3頁：路上他們聽見俗諺說，勇敢的人不怕黑夜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1y7fvk2",
+   "path": "public/art/hanlin-g6-b-l02/1y7fvk2.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "故事《港口邊的老驢子》第4頁：沒想到強盜躲在屋梁下，嚇得驢子嘶啞地叫，嗓音又尖又抖。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l02/1xqztyi",
+   "path": "public/art/hanlin-g6-b-l02/1xqztyi.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "故事《港口邊的老驢子》第5頁：主人惦記著最初的夢想，拿出食物大快朵頤，還分給強盜吃。強盜狼吞虎嚥，吃完露出爪子般粗糙的手，羞愧地道歉。原來恐怖的傳聞只是誤會，家喻戶曉的故事提醒大家：分享比爭奪更快樂。那晚月亮升起，驢子望著港口的燈火，覺得自己又年輕了。主人笑著說，明天我們繼續出發，把音樂和故事帶到更遠的地方，讓每個村子都聽見歡笑聲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l02-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "《到不來梅當個樂師吧》課程地圖全螢幕背景（iPad 橫向 4:3）：到不來梅當個樂師吧主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l02-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l02",
+   "art": "《到不來梅當個樂師吧》課程地圖全螢幕背景（手機直向 9:19.5）：到不來梅當個樂師吧主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "《大小剛好的鞋子》課卡圖：大小剛好的鞋子",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0gpgcrz",
+   "path": "public/art/hanlin-g6-b-l03/0gpgcrz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "腳踝扭傷後他休息了好幾天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1jzu0tq",
+   "path": "public/art/hanlin-g6-b-l03/1jzu0tq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "呢絨大衣保暖又時尚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0pp26qf",
+   "path": "public/art/hanlin-g6-b-l03/0pp26qf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "號碼牌發完了請明天再來",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1gh7k8o",
+   "path": "public/art/hanlin-g6-b-l03/1gh7k8o.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "水花濺到衣服上濕了一片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1y87qhc",
+   "path": "public/art/hanlin-g6-b-l03/1y87qhc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "委屈的眼淚在眼眶裡打轉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1to7dry",
+   "path": "public/art/hanlin-g6-b-l03/1to7dry.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "他嫌鞋子太緊穿起來不舒服",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0f4gtsb",
+   "path": "public/art/hanlin-g6-b-l03/0f4gtsb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "塵埃落定後真相終於大白",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0f84ga7",
+   "path": "public/art/hanlin-g6-b-l03/0f84ga7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "縱然失敗他也不輕言放棄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/16j7xud",
+   "path": "public/art/hanlin-g6-b-l03/16j7xud.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "攝影師捕捉到最美的瞬間",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/01qylz9",
+   "path": "public/art/hanlin-g6-b-l03/01qylz9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "氏族的歷史記載在族譜裡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0afjujd",
+   "path": "public/art/hanlin-g6-b-l03/0afjujd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "每逢佳節家人都會團聚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1oyfnhk",
+   "path": "public/art/hanlin-g6-b-l03/1oyfnhk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "倨傲的態度讓人敬而遠之",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1f2ku15",
+   "path": "public/art/hanlin-g6-b-l03/1f2ku15.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "嗤之以鼻的態度顯得沒禮貌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1e1yy1f",
+   "path": "public/art/hanlin-g6-b-l03/1e1yy1f.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "欠缺經驗的他需要前輩指導",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0f3gzsl",
+   "path": "public/art/hanlin-g6-b-l03/0f3gzsl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "陋習要改才能進步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0m1325c",
+   "path": "public/art/hanlin-g6-b-l03/0m1325c.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "孤陋寡聞的人容易被謠言誤導",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/17m8gcg",
+   "path": "public/art/hanlin-g6-b-l03/17m8gcg.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "嗯我想想再回答你",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0kycgqw",
+   "path": "public/art/hanlin-g6-b-l03/0kycgqw.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "腳踝是運動員最容易受傷的部位",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0pjj3ef",
+   "path": "public/art/hanlin-g6-b-l03/0pjj3ef.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "受了委屈要說出來不要悶在心裡",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/19ss6d1",
+   "path": "public/art/hanlin-g6-b-l03/19ss6d1.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "縱然路途遙遠他也堅持走完",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0ulz0xx",
+   "path": "public/art/hanlin-g6-b-l03/0ulz0xx.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "每逢週末市場總是人潮洶湧",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0404m1h",
+   "path": "public/art/hanlin-g6-b-l03/0404m1h.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "他對作弊行為嗤之以鼻",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/11mw1jx",
+   "path": "public/art/hanlin-g6-b-l03/11mw1jx.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "孤陋寡聞會限制一個人的眼界",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0fto5yx",
+   "path": "public/art/hanlin-g6-b-l03/0fto5yx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "故事《鞋店裡的委屈》第1頁：小安的腳踝受傷後，媽媽帶他去買鞋。店員拿出呢絨鞋面的一雙，號碼卻太小，雨水濺濕了他的襪子，他委屈地低下頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/10llt4g",
+   "path": "public/art/hanlin-g6-b-l03/10llt4g.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "故事《鞋店裡的委屈》第2頁：店裡另一位客人倨傲地嗤之以鼻，說窮孩子不配挑鞋。老闆走過來，講起埃及工匠的故事：縱然天氣攝氏四十度，他們仍用心做鞋，因為每雙腳都值得被尊重。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/145w4yy",
+   "path": "public/art/hanlin-g6-b-l03/145w4yy.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "故事《鞋店裡的委屈》第3頁：每逢假日，老闆都免費幫鄰居修鞋，從不欠缺耐心。他說，孤陋寡聞的人只看外表，真正重要的是合腳與舒服。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/1b6hl0y",
+   "path": "public/art/hanlin-g6-b-l03/1b6hl0y.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "故事《鞋店裡的委屈》第4頁：小安嗯了一聲，試穿大小剛好的鞋子，開心地走了幾步。媽媽笑著付錢，那位客人紅著臉離開。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l03/0pkpp50",
+   "path": "public/art/hanlin-g6-b-l03/0pkpp50.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "故事《鞋店裡的委屈》第5頁：小安明白，鞋子不分貴賤，合適才是最好的禮物。回家後他把舊鞋洗乾淨，嫌它破舊的念頭也消失了，因為每雙鞋都陪他走過一段路。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l03-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "《大小剛好的鞋子》課程地圖全螢幕背景（iPad 橫向 4:3）：大小剛好的鞋子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l03-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l03",
+   "art": "《大小剛好的鞋子》課程地圖全螢幕背景（手機直向 9:19.5）：大小剛好的鞋子主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "《王戎辨苦李》課卡圖：王戎辨苦李",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0xg52tn",
+   "path": "public/art/hanlin-g6-b-l04/0xg52tn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "王戎小時候就展現過人的智慧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0ykejwu",
+   "path": "public/art/hanlin-g6-b-l04/0ykejwu.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "李子成熟時酸甜可口",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0nwxpdv",
+   "path": "public/art/hanlin-g6-b-l04/0nwxpdv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "劉老師教學認真深受學生愛戴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0k2man0",
+   "path": "public/art/hanlin-g6-b-l04/0k2man0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "彙整資料後報告更容易撰寫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0oft7bo",
+   "path": "public/art/hanlin-g6-b-l04/0oft7bo.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "晉朝的書法藝術成就非凡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1xdqxyx",
+   "path": "public/art/hanlin-g6-b-l04/1xdqxyx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "軼聞趣事常成為茶餘飯後的話題",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1vi6pxi",
+   "path": "public/art/hanlin-g6-b-l04/1vi6pxi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "他撰寫小說描寫家鄉的故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1q0lxi2",
+   "path": "public/art/hanlin-g6-b-l04/1q0lxi2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "遣詞造句要恰當文章才通順",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1p4guvi",
+   "path": "public/art/hanlin-g6-b-l04/1p4guvi.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "辭別故鄉時他依依不捨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0ul1wqv",
+   "path": "public/art/hanlin-g6-b-l04/0ul1wqv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "栩栩如生的畫作彷彿真的一樣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0far8kz",
+   "path": "public/art/hanlin-g6-b-l04/0far8kz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "唯有努力才能實現夢想",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0ii64zq",
+   "path": "public/art/hanlin-g6-b-l04/0ii64zq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "疏濬河道能防止淹水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1j6kjih",
+   "path": "public/art/hanlin-g6-b-l04/1j6kjih.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "致使他遲到的原因是公車拋錨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1c96x2q",
+   "path": "public/art/hanlin-g6-b-l04/1c96x2q.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "果實纍纍的果園豐收在望",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0dkxb8t",
+   "path": "public/art/hanlin-g6-b-l04/0dkxb8t.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "苦澀的藥水喝起來真難受",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0enmu43",
+   "path": "public/art/hanlin-g6-b-l04/0enmu43.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "言簡意賅的說明讓人一聽就懂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/13awi3r",
+   "path": "public/art/hanlin-g6-b-l04/13awi3r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "敘述事情要條理分明",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1ruz84j",
+   "path": "public/art/hanlin-g6-b-l04/1ruz84j.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "描述景色時多用具體的詞彙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/00uz64o",
+   "path": "public/art/hanlin-g6-b-l04/00uz64o.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "彙整各方意見後再做決定",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0c3101s",
+   "path": "public/art/hanlin-g6-b-l04/0c3101s.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "名人軼聞讀來趣味十足",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1umfvra",
+   "path": "public/art/hanlin-g6-b-l04/1umfvra.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "遣辭用字展現作者的功力",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0i3kf07",
+   "path": "public/art/hanlin-g6-b-l04/0i3kf07.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "疏忽致使錯誤發生必須檢討",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1dp8jp8",
+   "path": "public/art/hanlin-g6-b-l04/1dp8jp8.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "言簡意賅是寫作的好習慣",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/08r1oay",
+   "path": "public/art/hanlin-g6-b-l04/08r1oay.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "故事《圖書館裡的苦李》第1頁：學校圖書館辦展覽，小文負責彙整東晉軼聞。她讀到王戎辨苦李的故事，覺得編撰者遣辭精妙，人物栩栩如生。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0hj95cd",
+   "path": "public/art/hanlin-g6-b-l04/0hj95cd.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "故事《圖書館裡的苦李》第2頁：老師說，這些敘述雖然簡短，卻言簡意賅，致使讀者一看就懂。小文想起自己曾摘路邊的李子，苦澀得皺起眉頭，才明白觀察的重要。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0vezxrp",
+   "path": "public/art/hanlin-g6-b-l04/0vezxrp.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "故事《圖書館裡的苦李》第3頁：她把故事重新描述，畫下纍纍果實掛滿枝頭的模樣，還查了劉姓作者與濬縣地名的由來。唯有細心思考，才能分辨真假。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/1i6jpkd",
+   "path": "public/art/hanlin-g6-b-l04/1i6jpkd.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "故事《圖書館裡的苦李》第4頁：展覽當天，同學圍著她的海報，讚嘆古人的智慧。小文笑著說，讀書不只是背誦，更要學會判斷；就像王戎一樣，先想一想，再下結論。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l04/0oq4ix6",
+   "path": "public/art/hanlin-g6-b-l04/0oq4ix6.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "故事《圖書館裡的苦李》第5頁：放學後，小文把海報帶回家，講給家人聽，弟弟聽得入迷，還追問李子到底有多苦。她笑著說，答案就藏在故事裡，要自己動腦找。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l04-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "《王戎辨苦李》課程地圖全螢幕背景（iPad 橫向 4:3）：王戎辨苦李主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l04-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l04",
+   "art": "《王戎辨苦李》課程地圖全螢幕背景（手機直向 9:19.5）：王戎辨苦李主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "《童年‧夏日‧棉花糖》課卡圖：童年‧夏日‧棉花糖",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0tjmjcb",
+   "path": "public/art/hanlin-g6-b-l05/0tjmjcb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "巷子裡傳來棉花糖的甜香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1cfhjoc",
+   "path": "public/art/hanlin-g6-b-l05/1cfhjoc.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "鳳凰木開花時滿樹火紅",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1t9ptxx",
+   "path": "public/art/hanlin-g6-b-l05/1t9ptxx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "向日葵朝著太陽充滿活力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1rywryd",
+   "path": "public/art/hanlin-g6-b-l05/1rywryd.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "山巔的風景令人心曠神怡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0zrcqih",
+   "path": "public/art/hanlin-g6-b-l05/0zrcqih.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "春意盎然萬物復甦",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0g3s8cz",
+   "path": "public/art/hanlin-g6-b-l05/0g3s8cz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "飛梭在織布機上來回穿梭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0a2jgog",
+   "path": "public/art/hanlin-g6-b-l05/0a2jgog.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "經緯分明是做事的態度",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0bb9pqs",
+   "path": "public/art/hanlin-g6-b-l05/0bb9pqs.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "勺子裡的糖晶瑩剔透",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0xrd7jx",
+   "path": "public/art/hanlin-g6-b-l05/0xrd7jx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "晶瑩的露珠在葉尖閃爍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0yic0kl",
+   "path": "public/art/hanlin-g6-b-l05/0yic0kl.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "瑩潤的玉石溫潤光滑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0zi3xtv",
+   "path": "public/art/hanlin-g6-b-l05/0zi3xtv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "攪拌糖漿時香氣四溢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0h0kt59",
+   "path": "public/art/hanlin-g6-b-l05/0h0kt59.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "拌勻沙拉味道更融合",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/09ns87s",
+   "path": "public/art/hanlin-g6-b-l05/09ns87s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "剪紙藝術展現民間智慧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0zyhxjn",
+   "path": "public/art/hanlin-g6-b-l05/0zyhxjn.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "裁縫師傅手藝精湛衣服合身",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0h8lyyz",
+   "path": "public/art/hanlin-g6-b-l05/0h8lyyz.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "鋁罐回收能節省資源",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1yuej3n",
+   "path": "public/art/hanlin-g6-b-l05/1yuej3n.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "防風林保護農田減少風害",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1giodlh",
+   "path": "public/art/hanlin-g6-b-l05/1giodlh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "鈴聲響起下課時間到了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0jrcplt",
+   "path": "public/art/hanlin-g6-b-l05/0jrcplt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "時光飛逝童年一去不返",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0gonbie",
+   "path": "public/art/hanlin-g6-b-l05/0gonbie.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "恆心是成功的不二法門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/18jb332",
+   "path": "public/art/hanlin-g6-b-l05/18jb332.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "恬靜的夏夜星星閃爍",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1rgt8k7",
+   "path": "public/art/hanlin-g6-b-l05/1rgt8k7.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "鳳凰木是畢業季的象徵",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/00u0ccq",
+   "path": "public/art/hanlin-g6-b-l05/00u0ccq.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "站在山巔雲海盡收眼底",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1ge9r9l",
+   "path": "public/art/hanlin-g6-b-l05/1ge9r9l.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "時光如飛梭轉眼又一年",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/16rzdjh",
+   "path": "public/art/hanlin-g6-b-l05/16rzdjh.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "晶瑩的冰塊在陽光下閃閃發亮",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1xcrrk2",
+   "path": "public/art/hanlin-g6-b-l05/1xcrrk2.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "剪裁合身的衣服穿起來更舒適",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1byrz80",
+   "path": "public/art/hanlin-g6-b-l05/1byrz80.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "歲月飛逝要珍惜當下",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1ony6da",
+   "path": "public/art/hanlin-g6-b-l05/1ony6da.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "故事《巷口的棉花糖爺爺》第1頁：暑假的午後，我總愛鑽進老家旁的小巷，巷口有一棵高大的鳳凰木，紅花開得像火，樹下的向日葵也仰著臉，整條巷子生機盎然。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1acfsch",
+   "path": "public/art/hanlin-g6-b-l05/1acfsch.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "故事《巷口的棉花糖爺爺》第2頁：賣棉花糖的阿公推著小車來了，車鈴叮噹作響。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/0yqw4fe",
+   "path": "public/art/hanlin-g6-b-l05/0yqw4fe.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "故事《巷口的棉花糖爺爺》第3頁：他說年輕時爬過山巔看日出，如今守著這台小機器，時光飛梭，一晃就是四十年。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1uvxvmj",
+   "path": "public/art/hanlin-g6-b-l05/1uvxvmj.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "故事《巷口的棉花糖爺爺》第4頁：阿公用小勺舀起糖粉，糖絲在機器裡飛旋，經緯交錯，慢慢纏成一朵晶瑩蓬鬆的雲。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l05/1setaut",
+   "path": "public/art/hanlin-g6-b-l05/1setaut.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "故事《巷口的棉花糖爺爺》第5頁：他教我輕輕攪拌糖粉，再把紙棒慢慢轉動；我學著他的樣子，還用剪刀剪裁彩紙，包住鋁箔做的把手，免得被風吹散，這是他自創的防風小妙招。夕陽下，我們分吃同一朵棉花糖，甜味在嘴裡化開。阿公說，童年會飛逝，但這份甜會留在心裡，變成永恆的記憶。那天巷子裡的風很輕，我的心也變得恬靜安穩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l05-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "《童年‧夏日‧棉花糖》課程地圖全螢幕背景（iPad 橫向 4:3）：童年‧夏日‧棉花糖主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l05-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l05",
+   "art": "《童年‧夏日‧棉花糖》課程地圖全螢幕背景（手機直向 9:19.5）：童年‧夏日‧棉花糖主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "《兒童的保護傘》課卡圖：兒童的保護傘",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1mt0d98",
+   "path": "public/art/hanlin-g6-b-l06/1mt0d98.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "輔導老師耐心傾聽學生的煩惱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/02m2fj1",
+   "path": "public/art/hanlin-g6-b-l06/02m2fj1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "前仆後繼的勇士令人敬佩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/15b028h",
+   "path": "public/art/hanlin-g6-b-l06/15b028h.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "傾注心血的作品終於完成",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/01djnap",
+   "path": "public/art/hanlin-g6-b-l06/01djnap.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "窘迫的處境讓他不知所措",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1use5bq",
+   "path": "public/art/hanlin-g6-b-l06/1use5bq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "貧苦的生活磨練出堅強意志",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1cmgc63",
+   "path": "public/art/hanlin-g6-b-l06/1cmgc63.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "兼任班長的他責任重大",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/02sr4cx",
+   "path": "public/art/hanlin-g6-b-l06/02sr4cx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "職務在身他不敢懈怠",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1r9sw5y",
+   "path": "public/art/hanlin-g6-b-l06/1r9sw5y.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "畢業典禮上大家依依不捨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1dfgcf7",
+   "path": "public/art/hanlin-g6-b-l06/1dfgcf7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "飢餓的孩子盼望一頓溫飽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0fc5cqq",
+   "path": "public/art/hanlin-g6-b-l06/0fc5cqq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "刊登廣告能提高知名度",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0cg79oa",
+   "path": "public/art/hanlin-g6-b-l06/0cg79oa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "一公斤的蘋果大約有五顆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0skxks7",
+   "path": "public/art/hanlin-g6-b-l06/0skxks7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "貸款買房要評估還款能力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1px6dcf",
+   "path": "public/art/hanlin-g6-b-l06/1px6dcf.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "捍衛權利是公民的責任",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0edji4d",
+   "path": "public/art/hanlin-g6-b-l06/0edji4d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "包含營養的早餐開啟美好一天",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1od5x5c",
+   "path": "public/art/hanlin-g6-b-l06/1od5x5c.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "歧視任何人都是不對的",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1vzkjql",
+   "path": "public/art/hanlin-g6-b-l06/1vzkjql.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "抑或你想換個方式試試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0tlp7kk",
+   "path": "public/art/hanlin-g6-b-l06/0tlp7kk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "經濟發展需要大家共同努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1ieys3d",
+   "path": "public/art/hanlin-g6-b-l06/1ieys3d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "績效良好獲得主管肯定",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/05cg6dt",
+   "path": "public/art/hanlin-g6-b-l06/05cg6dt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "霸凌行為必須嚴格禁止",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1k5f4na",
+   "path": "public/art/hanlin-g6-b-l06/1k5f4na.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "不妨試試看或許會有新發現",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1j2qssx",
+   "path": "public/art/hanlin-g6-b-l06/1j2qssx.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "輔導資源能幫助學生適應校園生活",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0p861ny",
+   "path": "public/art/hanlin-g6-b-l06/0p861ny.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "他傾注所有熱情投入公益活動",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0183uqp",
+   "path": "public/art/hanlin-g6-b-l06/0183uqp.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "貧苦人家更懂得珍惜資源",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0sljtqi",
+   "path": "public/art/hanlin-g6-b-l06/0sljtqi.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "他畢生致力於教育事業",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1kho7kl",
+   "path": "public/art/hanlin-g6-b-l06/1kho7kl.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "刊登啟事尋找遺失的錢包",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/16yr08u",
+   "path": "public/art/hanlin-g6-b-l06/16yr08u.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "保護兒童責無旁貸",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1ffxj69",
+   "path": "public/art/hanlin-g6-b-l06/1ffxj69.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "這本書包含豐富的知識",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/05ew4w5",
+   "path": "public/art/hanlin-g6-b-l06/05ew4w5.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "抑或我們改天再討論",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0bgfup0",
+   "path": "public/art/hanlin-g6-b-l06/0bgfup0.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "成績進步是努力的成果",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1xyrahb",
+   "path": "public/art/hanlin-g6-b-l06/1xyrahb.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "不妨多聽聽別人的意見",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/07ly8wl",
+   "path": "public/art/hanlin-g6-b-l06/07ly8wl.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "故事《社區教室的守護者》第1頁：社區活動中心有一間免費的輔導教室，創辦人林老師退休後兼職當志工，畢生心願就是陪孩子讀書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1i38pge",
+   "path": "public/art/hanlin-g6-b-l06/1i38pge.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "故事《社區教室的守護者》第2頁：起初經濟不景氣，經費窘迫，連點心都買不起，她自掏腰包，還在地方刊物刊登招募啟事，號召大家捐書。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1koqcov",
+   "path": "public/art/hanlin-g6-b-l06/1koqcov.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "故事《社區教室的守護者》第3頁：鄰居們前仆後繼送來文具，有人搬來十公斤的米，有人傾注心力陪讀。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/1k9hi6d",
+   "path": "public/art/hanlin-g6-b-l06/1k9hi6d.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "故事《社區教室的守護者》第4頁：她說，保護孩子是大人責無旁貸的職務，不管家境貧苦或富裕，都不該受到歧視。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l06/0lqjuhm",
+   "path": "public/art/hanlin-g6-b-l06/0lqjuhm.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "故事《社區教室的守護者》第5頁：教室裡的規則包含互相尊重，遇到霸凌要立刻告訴老師；成績不好不妨多練習，飢餓時先吃點心再寫功課。有人問她累不累，她笑說，看到孩子進步，什麼辛苦都值得。抑或這就是她堅持的理由：每個孩子都值得被捍衛、被好好對待。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l06-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "《兒童的保護傘》課程地圖全螢幕背景（iPad 橫向 4:3）：兒童的保護傘主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l06-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l06",
+   "art": "《兒童的保護傘》課程地圖全螢幕背景（手機直向 9:19.5）：兒童的保護傘主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "《你為何而學》課卡圖：你為何而學",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/15ytrlb",
+   "path": "public/art/hanlin-g6-b-l07/15ytrlb.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "好奇心驅使他探索未知世界",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0mn86fq",
+   "path": "public/art/hanlin-g6-b-l07/0mn86fq.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "由衷的感謝寫在卡片上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/03cp9gm",
+   "path": "public/art/hanlin-g6-b-l07/03cp9gm.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "迭代更新讓產品越來越好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1b01de5",
+   "path": "public/art/hanlin-g6-b-l07/1b01de5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "停滯不前只會被時代淘汰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0dwgq0d",
+   "path": "public/art/hanlin-g6-b-l07/0dwgq0d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "崗位上的士兵堅守職責",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1bl0cx6",
+   "path": "public/art/hanlin-g6-b-l07/1bl0cx6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "所謂成功是堅持到底",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0koz7tr",
+   "path": "public/art/hanlin-g6-b-l07/0koz7tr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "秉持信念他走過低潮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1935e4c",
+   "path": "public/art/hanlin-g6-b-l07/1935e4c.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "與生俱來的天賦需要後天努力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1ldt29h",
+   "path": "public/art/hanlin-g6-b-l07/1ldt29h.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "誕生在這片土地他深感驕傲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1unok7i",
+   "path": "public/art/hanlin-g6-b-l07/1unok7i.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "旺盛的生命力感染身邊的人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0kpgtju",
+   "path": "public/art/hanlin-g6-b-l07/0kpgtju.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "鑰匙遺失了只好請鎖匠開門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1hpyy0r",
+   "path": "public/art/hanlin-g6-b-l07/1hpyy0r.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "湯匙舀起熱湯香氣撲鼻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0sbrpwa",
+   "path": "public/art/hanlin-g6-b-l07/0sbrpwa.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "挫折是成長的養分",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1579ivh",
+   "path": "public/art/hanlin-g6-b-l07/1579ivh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "掩蔽物後士兵小心觀察",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1dv331o",
+   "path": "public/art/hanlin-g6-b-l07/1dv331o.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "領域不同專業各有專長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/17j2vf6",
+   "path": "public/art/hanlin-g6-b-l07/17j2vf6.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "侷限在小圈子視野難以開闊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/039s70p",
+   "path": "public/art/hanlin-g6-b-l07/039s70p.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "發掘潛能需要勇氣嘗試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0oxidu5",
+   "path": "public/art/hanlin-g6-b-l07/0oxidu5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "釐清問題才能找到解方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0k2yf00",
+   "path": "public/art/hanlin-g6-b-l07/0k2yf00.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "點燃希望之火照亮前路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1lguoow",
+   "path": "public/art/hanlin-g6-b-l07/1lguoow.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "驅使他前進的是對知識的渴望",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0vne2td",
+   "path": "public/art/hanlin-g6-b-l07/0vne2td.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "迭代的過程讓作品更臻完美",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1aswg0e",
+   "path": "public/art/hanlin-g6-b-l07/1aswg0e.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "每個崗位都重要缺一不可",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/09pg0k8",
+   "path": "public/art/hanlin-g6-b-l07/09pg0k8.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "秉持誠信生意才能長久",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0dzwtou",
+   "path": "public/art/hanlin-g6-b-l07/0dzwtou.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "新生命的誕生帶來喜悅",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1onu54o",
+   "path": "public/art/hanlin-g6-b-l07/1onu54o.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "鑰匙象徵開啟知識之門",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1v1gmy6",
+   "path": "public/art/hanlin-g6-b-l07/1v1gmy6.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "樹木掩蔽了小屋十分隱密",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0ejhp0j",
+   "path": "public/art/hanlin-g6-b-l07/0ejhp0j.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "侷限的資源更要善加利用",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0faxqvn",
+   "path": "public/art/hanlin-g6-b-l07/0faxqvn.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "釐清誤會友誼才能修復",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1pka5i6",
+   "path": "public/art/hanlin-g6-b-l07/1pka5i6.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "故事《鑰匙與問題》第1頁：小宇一直問自己：我為何而學？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/07nqltn",
+   "path": "public/art/hanlin-g6-b-l07/07nqltn.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "故事《鑰匙與問題》第2頁：是被分數驅使，還是由衷喜歡？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/1q62atk",
+   "path": "public/art/hanlin-g6-b-l07/1q62atk.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "故事《鑰匙與問題》第3頁：國中學姐說，知識會迭代更新，停滯不前就會被淘汰，但學習不是為了站在某個崗位上炫耀。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/0rv2mqi",
+   "path": "public/art/hanlin-g6-b-l07/0rv2mqi.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "故事《鑰匙與問題》第4頁：所謂好奇心，是與生俱來的禮物；人類誕生以來，就靠它發掘未知、點燃文明。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l07/09yi07s",
+   "path": "public/art/hanlin-g6-b-l07/09yi07s.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "故事《鑰匙與問題》第5頁：學姐秉持這個信念，興趣旺盛，涉獵許多領域，從天文到昆蟲都不放過。她也遇過挫折，實驗失敗、比賽落選，還曾被嘲笑夢想太天真，彷彿烏雲掩蔽了天空。但她說，侷限只存在於不敢嘗試的心裡。只要願意釐清問題、一步步找答案，學習就像一把鑰匙，能打開任何一扇門。小宇聽完，心裡燃起一股熱情，決定從今天起，為自己的好奇心而學。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l07-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "《你為何而學》課程地圖全螢幕背景（iPad 橫向 4:3）：你為何而學主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l07-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l07",
+   "art": "《你為何而學》課程地圖全螢幕背景（手機直向 9:19.5）：你為何而學主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "《我的武俠大夢》課卡圖：我的武俠大夢",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0ilqt4g",
+   "path": "public/art/hanlin-g6-b-l08/0ilqt4g.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "駕輕就熟的他很快完成任務",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0hdvoo4",
+   "path": "public/art/hanlin-g6-b-l08/0hdvoo4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "信手拈來的成語運用自如",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1y1u0q3",
+   "path": "public/art/hanlin-g6-b-l08/1y1u0q3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "豬八戒是西遊記裡的角色",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/18lfino",
+   "path": "public/art/hanlin-g6-b-l08/18lfino.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "蜘蛛結網等待獵物上門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1u2ecr4",
+   "path": "public/art/hanlin-g6-b-l08/1u2ecr4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "蛛絲馬跡透露案件線索",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0nhryhh",
+   "path": "public/art/hanlin-g6-b-l08/0nhryhh.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "詫異的表情寫在臉上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1dhcfk5",
+   "path": "public/art/hanlin-g6-b-l08/1dhcfk5.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "啼笑皆非的結果讓人哭笑不得",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1i4c6ht",
+   "path": "public/art/hanlin-g6-b-l08/1i4c6ht.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "抉擇面前他深思熟慮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0ot538d",
+   "path": "public/art/hanlin-g6-b-l08/0ot538d.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "苛求完美反而造成壓力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1iwz5va",
+   "path": "public/art/hanlin-g6-b-l08/1iwz5va.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "死心塌地跟隨師父學藝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1s9nquv",
+   "path": "public/art/hanlin-g6-b-l08/1s9nquv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "稿子修改多次終於定稿",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0jt8bt2",
+   "path": "public/art/hanlin-g6-b-l08/0jt8bt2.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "精湛的技藝贏得滿堂喝采",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/102qjr1",
+   "path": "public/art/hanlin-g6-b-l08/102qjr1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "鍛鍊身體增強抵抗力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0dz34ry",
+   "path": "public/art/hanlin-g6-b-l08/0dz34ry.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "要旨明確文章才有重點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1iq1qa0",
+   "path": "public/art/hanlin-g6-b-l08/1iq1qa0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "追根究柢才能找到真相",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0b6lzf7",
+   "path": "public/art/hanlin-g6-b-l08/0b6lzf7.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "茁壯成長的小樹迎向陽光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0mhn1r4",
+   "path": "public/art/hanlin-g6-b-l08/0mhn1r4.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "懵懂的少年初入江湖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0dttdt3",
+   "path": "public/art/hanlin-g6-b-l08/0dttdt3.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "步驟清楚做事更有效率",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0woax3g",
+   "path": "public/art/hanlin-g6-b-l08/0woax3g.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "駕輕就熟的技術來自長期練習",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1rtjdp3",
+   "path": "public/art/hanlin-g6-b-l08/1rtjdp3.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "蜘蛛是益蟲能捕捉害蟲",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0yohk5m",
+   "path": "public/art/hanlin-g6-b-l08/0yohk5m.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "啼笑皆非的誤會終於澄清",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0n7j81e",
+   "path": "public/art/hanlin-g6-b-l08/0n7j81e.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "苛求別人不如先要求自己",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1m6otgb",
+   "path": "public/art/hanlin-g6-b-l08/1m6otgb.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "稿子投出後靜待回音",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/05inkgu",
+   "path": "public/art/hanlin-g6-b-l08/05inkgu.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "追根究柢的精神是科學家的特質",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0wcazw1",
+   "path": "public/art/hanlin-g6-b-l08/0wcazw1.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "懵懂無知時更要虛心學習",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0n7a353",
+   "path": "public/art/hanlin-g6-b-l08/0n7a353.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "故事《我的武俠小說夢》第1頁：阿哲從小愛看武俠小說，夢想成為大俠。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/0a43hhp",
+   "path": "public/art/hanlin-g6-b-l08/0a43hhp.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "故事《我的武俠小說夢》第2頁：他以為練武只要信手拈來，誰知光是基本步驟就練得滿頭大汗，連小豬存錢筒都被他撞倒，真是啼笑皆非。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1nkgky4",
+   "path": "public/art/hanlin-g6-b-l08/1nkgky4.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "故事《我的武俠小說夢》第3頁：教練說，真正的功夫要鍛鍊身心，追根究柢，把每個動作練到精湛，不能對自己苛求速成，也不能半途而廢。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/1s5ycs4",
+   "path": "public/art/hanlin-g6-b-l08/1s5ycs4.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "故事《我的武俠小說夢》第4頁：阿哲面臨抉擇：放棄，還是死心塌地練下去？",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l08/04waxlt",
+   "path": "public/art/hanlin-g6-b-l08/04waxlt.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "故事《我的武俠小說夢》第5頁：他想起牆角的蜘蛛，結網失敗就重來，茁壯的毅力令人詫異。於是他每天清晨練拳，晚上寫稿子，把武俠故事的要旨記在筆記本裡。起初他懵懂無知，動作生硬，幾個月後卻漸漸駕輕就熟，出拳如風。教練笑說，大俠不是天生的，而是一步一步練出來的。阿哲握緊拳頭，覺得夢想離自己更近了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l08-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "《我的武俠大夢》課程地圖全螢幕背景（iPad 橫向 4:3）：我的武俠大夢主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l08-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l08",
+   "art": "《我的武俠大夢》課程地圖全螢幕背景（手機直向 9:19.5）：我的武俠大夢主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/cover",
+   "kind": "課卡圖示",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "《雛鳥試飛》課卡圖：雛鳥試飛",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1ma9rty",
+   "path": "public/art/hanlin-g6-b-l09/1ma9rty.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "雛鳥張開翅膀準備試飛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1j09nhw",
+   "path": "public/art/hanlin-g6-b-l09/1j09nhw.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "胸膛挺起他自信地走上台",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/086n2bv",
+   "path": "public/art/hanlin-g6-b-l09/086n2bv.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "光芒四射的舞台吸引目光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1loj5zx",
+   "path": "public/art/hanlin-g6-b-l09/1loj5zx.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "啾啾鳥鳴喚醒清晨",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0j80j2t",
+   "path": "public/art/hanlin-g6-b-l09/0j80j2t.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "稚拙的筆跡充滿童趣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/008v0wj",
+   "path": "public/art/hanlin-g6-b-l09/008v0wj.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "懼怕失敗就不敢嘗試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1arop8p",
+   "path": "public/art/hanlin-g6-b-l09/1arop8p.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "凶猛的老鷹盤旋天際",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1nsx7vk",
+   "path": "public/art/hanlin-g6-b-l09/1nsx7vk.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "漲潮時海水淹沒沙灘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0fyfwvs",
+   "path": "public/art/hanlin-g6-b-l09/0fyfwvs.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "海鷗在海面飛翔自由自在",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/167arb0",
+   "path": "public/art/hanlin-g6-b-l09/167arb0.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "嘹亮的歌聲傳遍山谷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/05vrjh9",
+   "path": "public/art/hanlin-g6-b-l09/05vrjh9.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "滔滔江水奔流不息",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/059iu8s",
+   "path": "public/art/hanlin-g6-b-l09/059iu8s.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "襲擊來得突然大家措手不及",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1kzu6vr",
+   "path": "public/art/hanlin-g6-b-l09/1kzu6vr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "陷阱隱藏在草叢中小心避開",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0l419d1",
+   "path": "public/art/hanlin-g6-b-l09/0l419d1.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "阱口覆蓋樹葉難以察覺",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0fza3s1",
+   "path": "public/art/hanlin-g6-b-l09/0fza3s1.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "雛鳥學飛需要勇氣",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/18egyhc",
+   "path": "public/art/hanlin-g6-b-l09/18egyhc.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "光芒萬丈照亮大地",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1dz98ej",
+   "path": "public/art/hanlin-g6-b-l09/1dz98ej.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "稚拙的動作惹人憐愛",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0plpxaf",
+   "path": "public/art/hanlin-g6-b-l09/0plpxaf.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "海鷗是海邊常見的鳥類",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0inepx8",
+   "path": "public/art/hanlin-g6-b-l09/0inepx8.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "滔滔不絕的演講吸引聽眾",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/1by2kzm",
+   "path": "public/art/hanlin-g6-b-l09/1by2kzm.webp",
+   "kind": "測驗圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "陷阱再巧妙也騙不過智者",
+   "maxBytes": 61440,
+   "screens": [
+    "小測驗"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0kjq038",
+   "path": "public/art/hanlin-g6-b-l09/0kjq038.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "故事《小啾的第一次飛行》第1頁：清晨的海邊，陽光露出光芒，照亮了礁石上的鳥巢。巢裡住著一隻雛鳥，名字叫小啾。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/17zdwji",
+   "path": "public/art/hanlin-g6-b-l09/17zdwji.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "故事《小啾的第一次飛行》第2頁：牠每天聽海浪滔滔的聲音，看海鷗在天上自由飛翔，心裡既羨慕又害怕。今天，媽媽決定讓小啾試飛。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0rpqcxe",
+   "path": "public/art/hanlin-g6-b-l09/0rpqcxe.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "故事《小啾的第一次飛行》第3頁：「別怕，張開翅膀，挺起胸膛。」媽媽溫柔地說。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/05h0vvn",
+   "path": "public/art/hanlin-g6-b-l09/05h0vvn.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "故事《小啾的第一次飛行》第4頁：小啾站在巢邊，雙腳發抖，稚拙地拍了兩下翅膀，啾啾叫個不停。牠很恐懼，怕自己掉進海裡，也怕凶猛的老鷹突然襲擊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-b-l09/0z00376",
+   "path": "public/art/hanlin-g6-b-l09/0z00376.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "故事《小啾的第一次飛行》第5頁：就在這時，海水開始漲潮，浪花一波波拍打礁石，好像在催促牠。小啾深吸一口氣，閉上眼睛，縱身一跳——牠竟然飛起來了！風從耳邊呼嘯而過，牠發出嘹亮的叫聲，開心地繞著海灣飛了一圈。雖然飛得歪歪斜斜，還差點掉進漁夫設下的陷阱裡，但牠靠自己的力量回到了巢中。媽媽驕傲地說：「你做到了！」小啾望著大海，心想：原來勇敢不是不害怕，而是害怕的時候，仍然願意試一試。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l09-tablet",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "《雛鳥試飛》課程地圖全螢幕背景（iPad 橫向 4:3）：雛鳥試飛主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-hanlin-g6-b-l09-phone",
+   "kind": "背景圖",
+   "lesson": "hanlin-g6-b-l09",
+   "art": "《雛鳥試飛》課程地圖全螢幕背景（手機直向 9:19.5）：雛鳥試飛主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   }
  ]
