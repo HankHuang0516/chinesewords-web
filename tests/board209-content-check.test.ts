@@ -33,10 +33,10 @@ function codes(input: AnyRecord): string[] {
 }
 
 describe('看板 #209 全數內容檢查', () => {
-  it('現行一年級（康軒19課＋南一20課＋翰林19課，58 課 884 字）通過，僅 legacy 來源缺口警告', () => {
+  it('現行內容（一年級58課＋南一六年級21課，79 課 1256 字，#220）通過，僅 legacy 來源缺口警告', () => {
     const { errors, warnings, stats } = validateContent(loadRepo());
     expect(errors).toEqual([]);
-    expect(stats).toMatchObject({ lessons: 58, chars: 884, words: 1768, sentences: 1102, quizItems: 1075, storyPages: 290, books: 36 });
+    expect(stats).toMatchObject({ lessons: 79, chars: 1256, words: 2512, sentences: 1474, quizItems: 1445, storyPages: 395, books: 36 });
     expect(warnings.map((w) => w.code)).toEqual(['legacy-source-gap', 'legacy-source-gap']);
   });
 

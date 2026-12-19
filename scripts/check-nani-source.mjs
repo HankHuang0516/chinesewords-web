@@ -59,6 +59,13 @@ export function validateNaniSource({ source, lessons, index, books, zhuyinDict }
       for (const c of lesson.chars ?? []) {
         stats.zhuyinChecked++;
         const readings = zhuyinDict.ZYT[c.char];
+        // 看板 #220：來源表逐字注音（#240）為準；字典缺字（臊/蜒/忐/忑）或
+        // 讀音與來源不同（邋ㄌㄚ）時，以來源表核對，不以字典擋。
+        const sourceZhuyin = L.zhuyin?.[c.char];
+        if (sourceZhuyin) {
+          if (c.zhuyin !== sourceZhuyin) err(`${L.id} ${c.char} 注音 ${c.zhuyin} != 來源表 ${sourceZhuyin}`);
+          continue;
+        }
         if (!readings) { err(`${L.id} ${c.char} 不在注音字典`); continue; }
         if (!readings.includes(c.zhuyin)) {
           err(`${L.id} ${c.char} 注音 ${c.zhuyin} 不在字典讀音 ${readings.join('/')}`);
@@ -83,7 +90,8 @@ export function validateNaniSource({ source, lessons, index, books, zhuyinDict }
   }
   stats.uniqueChars = unique.size;
   // books.json 兩冊登錄與來源一致
-  for (const [bookId, semester] of [['nani-g1-a', 'a'], ['nani-g1-b', 'b']]) {
+  const grade = source.meta?.grade ?? source.grade ?? 1;
+  for (const [bookId, semester] of [[`nani-g${grade}-a`, 'a'], [`nani-g${grade}-b`, 'b']]) {
     const book = (books?.books ?? []).find((b) => b.bookId === bookId);
     if (!book) { err(`books.json 缺 ${bookId}`); continue; }
     const bookLessons = source.lessons.filter((l) => l.semester === semester);
@@ -108,18 +116,22 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
-  const source = readJson('data/expansion/nani-g1-source.json');
+  // 看板 #220：南一一年級（#210）＋六年級（#220）來源逐筆檢查
+  const sources = [readJson('data/expansion/nani-g1-source.json'), readJson('data/expansion/nani-g6-source.json')];
+  const source = { lessons: sources.flatMap((s) => s.lessons) };
   const lessons = {};
   for (const L of source.lessons) {
     const path = join(root, 'public/content', `${L.id}.json`);
     if (existsSync(path)) lessons[L.id] = JSON.parse(readFileSync(path, 'utf8'));
   }
-  const { errors, stats } = validateNaniSource({
-    source, lessons,
+  const results = sources.map((src) => validateNaniSource({
+    source: src, lessons,
     index: readJson('public/content/index.json'),
     books: readJson('data/expansion/books.json'),
     zhuyinDict: readJson('data/zhuyin-dict.json'),
-  });
+  }));
+  const errors = results.flatMap((r) => r.errors);
+  const stats = results.map((r) => r.stats);
   console.log(`check:nani-source 統計 ${JSON.stringify(stats)}`);
   for (const L of source.lessons) {
     console.log(`  ${L.id} ${L.lesson} 書寫${L.write.length} 認讀${L.recognize.length} 語詞${(L.words ?? []).length}`);
