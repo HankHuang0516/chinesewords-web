@@ -7,7 +7,7 @@
 // 一律失敗，抽樣不算通過。
 // 接線片：quizzes 已轉 app 格式（每4字一組、sentence/blank/options/ruby/art），
 // #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（426/428，
-// 壼/礫 無資料 null+strokeNote）；index/books 只加本年級、資產未齊不 open/live。
+// 壼/礫 無資料 null+strokeNote）；index/books 只加本年級、資產已齊 open/live。
 // 用法：node scripts/check-nani-g5-content.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -217,12 +217,12 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
       }
     }
   }
-  // index/books 本年級條目與課檔一致（資產未齊：open/ready 不得 true、status 不得 live）
+  // index/books 本年級條目與課檔一致（資產已齊：open/ready 必須 true、status 必須 live）
   if (index) {
     const g5 = (index.grades ?? []).find((g) => g.grade === 5);
     if (!g5) err('index 缺 grade5');
     else {
-      if (g5.open) err('index grade5 資產未齊不得 open');
+      if (!g5.open) err('index grade5 資產已齊必須 open');
       if (g5.lessonCount !== 24) err(`index grade5 lessonCount ${g5.lessonCount} != 24`);
       if (g5.charCount !== stats.write) err(`index grade5 charCount ${g5.charCount} != 書寫字 ${stats.write}`);
       const entries = (g5.terms ?? []).flatMap((t) => t.lessons ?? []);
@@ -230,7 +230,7 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
       for (const L of source.lessons) {
         const e = entries.find((x) => x.id === L.id);
         if (!e) { err(`index 缺 ${L.id}`); continue; }
-        if (e.ready) err(`index ${L.id} 資產未齊不得 ready`);
+        if (!e.ready) err(`index ${L.id} 資產已齊必須 ready`);
         if (e.publisher !== 'nani') err(`index ${L.id} publisher ${e.publisher} != nani`);
         if (e.file !== `content/${L.id}.json`) err(`index ${L.id} file ${e.file}`);
         if (e.chars !== L.write.join('')) err(`index ${L.id} chars 與來源書寫字不符`);
@@ -246,7 +246,7 @@ export function validateNaniG5Content({ source, lessons, index, books }) {
       const b = (books.books ?? []).find((x) => x.bookId === `nani-g5-${sem}`);
       const ls = source.lessons.filter((L) => L.semester === sem);
       if (!b) { err(`books 缺 nani-g5-${sem}`); continue; }
-      if (b.status === 'live') err(`books nani-g5-${sem} 資產未齊不得 live`);
+      if (b.status !== 'live') err(`books nani-g5-${sem} 資產已齊必須 live`);
       if (b.lessonCount !== ls.length) err(`books nani-g5-${sem} lessonCount ${b.lessonCount} != ${ls.length}`);
       const cc = ls.reduce((n, L) => n + L.write.length, 0);
       if (b.charCount !== cc) err(`books nani-g5-${sem} charCount ${b.charCount} != ${cc}`);

@@ -90,12 +90,12 @@ describe('board218 nani g5 content', () => {
     expect(errors.some((e) => e.includes('quizBank'))).toBe(true);
   });
 
-  it('故意把 grade5 標 open 會失敗（資產未齊）', () => {
+  it('故意把 grade5 標未 open 會失敗（資產已齊）', () => {
     const input = loadAll();
     const index = input.index as { grades: { grade: number; open: boolean }[] };
-    index.grades.find((g) => g.grade === 5)!.open = true;
+    index.grades.find((g) => g.grade === 5)!.open = false;
     const { errors } = validateNaniG5Content(input);
-    expect(errors.some((e) => e.includes('不得 open'))).toBe(true);
+    expect(errors.some((e) => e.includes('必須 open'))).toBe(true);
   });
 
   it('故意少一課會失敗', () => {
