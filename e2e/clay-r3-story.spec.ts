@@ -32,8 +32,11 @@ for (const [width, height] of [[360, 640], [360, 780], [412, 730], [390, 844], [
     });
     expect(labelEdges.prevLeft).toBeGreaterThanOrEqual(6);
     expect(labelEdges.nextRightGap).toBeGreaterThanOrEqual(6);
-    const headingSize = await page.getByRole('heading', { name: /《/ }).boundingBox();
-    expect(headingSize?.width).toBeLessThan(2);
+    // The title is still exposed as a heading, but transparent and click-through.
+    const heading = page.getByRole('heading', { name: '《拍拍手》' });
+    await expect(heading).toHaveCount(1);
+    await expect(heading).toHaveCSS('opacity', '0');
+    await expect(heading).toHaveCSS('pointer-events', 'none');
     await next.click();
     await expect(story).toHaveAttribute('data-page', '1');
     await prev.click();
