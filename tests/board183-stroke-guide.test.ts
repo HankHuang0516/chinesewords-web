@@ -27,6 +27,11 @@ describe('board183 紅色筆順引導全數覆蓋', () => {
     expect(coverage.missing).toEqual([]);
     expect(coverage.chars).toBe(1963);
     expect(coverage.strokes).toBe(21199);
+  it('所有 ready 課、所有字、每一筆都有引導資料（2073 字 / 21857 筆，含翰林一年級 300 字＋翰林二年級 482 字＋南一三年級 357 字＋南一四年級 350 字）', () => {
+    const coverage = assertGuideCoverage(allChars);
+    expect(coverage.missing).toEqual([]);
+    expect(coverage.chars).toBe(2073);
+    expect(coverage.strokes).toBe(21857);
   });
 
   it('缺資料反例必須失敗：median 缺失／單點／零長度／筆數不一致', () => {
