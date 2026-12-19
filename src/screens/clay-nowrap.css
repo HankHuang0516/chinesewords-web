@@ -110,8 +110,8 @@
 }
 
 /* 家長頁課名標題：展開鈕＋課名同一列單行，統計 meta 自成一列（flex 換列不是文字換行），
-   meta 內每個統計項單行。手機課名字級降至 fs-sm、展開鈕寬度 auto，
-   最長課名「第 10 課〈和你在一起〉」360 寬放得下不裁切。 */
+   meta 內每個統計項單行。手機課名字級降至 fs-xs（規格下限）、展開鈕寬度 auto，
+   最長課名「第 6 課〈讀書報告—佐賀的超級阿嬤〉」（南一 5 年級）360 寬放得下不裁切。 */
 #root .parent-lesson-title {
   display: flex;
   flex-wrap: wrap;
@@ -133,11 +133,13 @@
 }
 @media (max-width: 640px) {
   #root .clay-parent h2.parent-lesson-title {
-    font-size: var(--fs-sm) !important;
+    font-size: var(--fs-xs) !important;
   }
   #root .clay-parent .parent-lesson-toggle {
     width: auto !important;
-    min-width: 0;
+    min-width: 56px;
+    padding-inline: var(--space-8) !important;
+    font-size: var(--fs-xs) !important;
   }
 }
 

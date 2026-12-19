@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
+import type { LessonIndex } from '../src/data/types';
 
 test('未開放的年級進入黏土鎖定畫面，返回仍是首頁', async ({ page }) => {
+  await page.route('**/content/index.json', async route => {
+    const response = await route.fetch();
+    const index = await response.json() as LessonIndex;
+    const grades = index.grades.map(grade =>
+      grade.grade === 2 || grade.grade === 3 ? { ...grade, open: false } : grade);
+    await route.fulfill({ response, json: { ...index, grades } });
+  });
   await page.goto('./#/');
   await page.getByTestId('grade-card').filter({ hasText: '二年級' }).click();
   await expect(page).toHaveURL(/#\/grade\/2$/);

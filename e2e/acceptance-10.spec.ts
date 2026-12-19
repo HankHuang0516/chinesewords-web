@@ -51,8 +51,13 @@ test('家長頁單課資料不被其他課載入阻塞；顯示紀錄及清除�
   const row = page.locator('[data-testid="parent-lesson"][data-lesson="k1-01"]');
   await expect(row).toContainText('完成 1／9 個字', {timeout: 3500});
   await expect(row).toContainText('測驗1：2 顆星');
-  const written = row.getByRole('row').filter({ has: page.getByRole('cell', {name:'拍', exact:true}) });
-  await expect(written.getByRole('cell')).toHaveText(['拍', '2', '3', '2026/12/14']);
+  const records = row.getByRole('list', { name: '逐字練習紀錄' });
+  const written = records.getByRole('listitem').filter({
+    has: page.getByText('拍', { exact: true }),
+  });
+  await expect(written).toHaveCount(1);
+  await expect(written.locator('dt')).toHaveText(['描寫次數', '錯幾筆', '最後練習']);
+  await expect(written.locator('dd')).toHaveText(['2', '3', '2026/12/14']);
   const blank = sample.sentence.slice(0, sample.blank) + '＿' + sample.sentence.slice(sample.blank + 1);
   await expect(row.getByTestId('parent-mistake')).toContainText(blank);
   await expect(row.getByTestId('parent-mistake')).toContainText('選了「花」');

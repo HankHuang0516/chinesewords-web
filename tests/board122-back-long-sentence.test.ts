@@ -27,7 +27,8 @@ describe('看板 #122 返回封存與長拼句', () => {
     expect(nav).toContain('pendingSeal');
     expect(nav).toContain('seal?: boolean');
     // Duplicate landed entry pushes over the forward stack.
-    expect(nav).toContain('index: entry!.index + 1');
+    expect(nav).toContain('index: entry.index + 1');
+    expect(nav).toContain('write(duplicate, false)');
     const app = read('../src/App.tsx');
     expect(app).toContain('goBackSealed');
     // Char-flow exits (step back, back to map, finish) are sealed;
