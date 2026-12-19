@@ -34,7 +34,8 @@
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:deploy": "node scripts/run-overflow-audit.mjs --quick",
     "check:nani-source": "node scripts/check-nani-source.mjs",
-    "check:hanlin-source": "node scripts/check-hanlin-source.mjs"
+    "check:hanlin-source": "node scripts/check-hanlin-source.mjs",
+    "check:nani-g4-source": "node scripts/check-nani-g4-source.mjs"
   },
   "type": "module",
   "version": "0.1.0"
