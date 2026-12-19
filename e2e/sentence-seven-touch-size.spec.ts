@@ -57,3 +57,30 @@ test('《秋千》七字拼句：手機空格與字卡至少 72px，能拼完回
   await page.getByTestId('btn-next').click();
   await expect(page.getByTestId('station').first()).toBeVisible();
 });
+
+test('《小路》矮手機拼句不讓停用的箭頭蓋字卡，完成才出現', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 1024) > 760, '矮手機長句');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    localStorage.setItem('chinesewords-voice-note-seen', '1');
+    localStorage.setItem('chinesewords-settings', JSON.stringify({ version: 1, voice: false }));
+  });
+  await page.goto('./#/lesson/k1-06/char/' + encodeURIComponent('紅') + '/sentence');
+  await page.getByTestId('btn-scatter').click();
+  const next = page.getByTestId('btn-next');
+  const tiles = page.getByTestId('tile');
+  const slots = page.getByTestId('slot');
+  const answer = '紅花白花好多花';
+  await expect(tiles).toHaveCount(answer.length);
+  await expect(tiles.filter({ hasText: '白' })).toBeVisible();
+  await expect(next).toBeHidden();
+  for (const [index, char] of Array.from(answer).entries()) {
+    await page.locator(`[data-testid="tile"][data-char="${char}"]`).first().click();
+    await slots.nth(index).click();
+  }
+  await expect(next).toBeVisible();
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect(page.getByTestId('station').first()).toBeVisible();
+});

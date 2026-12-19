@@ -667,6 +667,11 @@
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] {
     --sentence-board-shift-phone: var(--space-12);
   }
+  /* The second tray row shares the fixed arrow's corner on short phones.
+     Keep that space clear until the sentence is complete. */
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="7"]) .r4-next-reveal:disabled {
+    visibility: hidden;
+  }
   #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board[data-count="7"]) .build-prompt {
     transform: translate(-50%, calc(-7dvh - var(--space-16) - 24px));
   }
