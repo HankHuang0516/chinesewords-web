@@ -1,0 +1,938 @@
+{
+ "id": "hanlin-g2-a-l09",
+ "version": "翰林",
+ "grade": 2,
+ "term": "上",
+ "lesson": 9,
+ "title": "好味道",
+ "theme": "好味道",
+ "groups": [
+  [
+   "黃",
+   "沖",
+   "澡",
+   "蘿",
+   "蔔",
+   "哪"
+  ],
+  [
+   "粒",
+   "熱",
+   "浴",
+   "蒸",
+   "胖",
+   "名"
+  ],
+  [
+   "苔",
+   "蛋",
+   "蔬",
+   "通",
+   "細",
+   "淡"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "黃",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄤˊ",
+   "otherReadings": [],
+   "radical": "黃",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "香蕉成熟後變成黃色。"
+   ],
+   "dictation": [
+    {
+     "line": "香蕉黃黃的真好吃。",
+     "zhuyin": "ㄏㄨㄤˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "沖",
+   "kind": "write",
+   "zhuyin": "ㄔㄨㄥ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "我沖了一杯溫溫的牛奶。"
+   ],
+   "dictation": [
+    {
+     "line": "回家先沖掉腳上的沙。",
+     "zhuyin": "ㄔㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "澡",
+   "kind": "write",
+   "zhuyin": "ㄗㄠˇ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 16,
+   "textbookWords": [],
+   "sentences": [
+    "運動後洗澡最舒服了。"
+   ],
+   "dictation": [
+    {
+     "line": "洗澡後身體很舒服。",
+     "zhuyin": "ㄗㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蘿",
+   "kind": "write",
+   "zhuyin": "ㄌㄨㄛˊ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 23,
+   "textbookWords": [],
+   "sentences": [
+    "蘿蔔湯喝起來甜甜的。"
+   ],
+   "dictation": [
+    {
+     "line": "白蘿蔔長在泥土裡。",
+     "zhuyin": "ㄌㄨㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蔔",
+   "kind": "write",
+   "zhuyin": "ㄅㄛˊ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "兔子最喜歡吃蘿蔔。"
+   ],
+   "dictation": [
+    {
+     "line": "蘿蔔湯熱熱的真好喝。",
+     "zhuyin": "ㄅㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "哪",
+   "kind": "write",
+   "zhuyin": "ㄋㄚˇ",
+   "otherReadings": [
+    [
+     "˙ㄋㄚ",
+     []
+    ],
+    [
+     "ㄋㄨㄛˊ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "我的鉛筆盒在哪裡呢？"
+   ],
+   "dictation": [
+    {
+     "line": "你的故事書在哪裡？",
+     "zhuyin": "ㄋㄚˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "粒",
+   "kind": "write",
+   "zhuyin": "ㄌㄧˋ",
+   "otherReadings": [],
+   "radical": "米",
+   "strokeCount": 11,
+   "textbookWords": [
+    "米粒"
+   ],
+   "sentences": [
+    "一粒米掉在桌子下面。"
+   ],
+   "dictation": [
+    {
+     "line": "一粒米也要珍惜。",
+     "zhuyin": "ㄌㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "熱",
+   "kind": "write",
+   "zhuyin": "ㄖㄜˋ",
+   "otherReadings": [],
+   "radical": "火",
+   "strokeCount": 15,
+   "textbookWords": [],
+   "sentences": [
+    "太陽很大，天氣好熱。"
+   ],
+   "dictation": [
+    {
+     "line": "今天的天氣很熱。",
+     "zhuyin": "ㄖㄜˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "浴",
+   "kind": "write",
+   "zhuyin": "ㄩˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 10,
+   "textbookWords": [
+    "浴室"
+   ],
+   "sentences": [
+    "浴室的地板有點滑。"
+   ],
+   "dictation": [
+    {
+     "line": "浴室裡有溫暖的熱水。",
+     "zhuyin": "ㄩˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蒸",
+   "kind": "write",
+   "zhuyin": "ㄓㄥ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "媽媽蒸了一盤香香的蛋。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽蒸了一盤蛋。",
+     "zhuyin": "ㄓㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "胖",
+   "kind": "write",
+   "zhuyin": "ㄆㄤˋ",
+   "otherReadings": [
+    [
+     "ㄆㄢˊ",
+     []
+    ]
+   ],
+   "radical": "肉",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "小貓吃飽後肚子胖胖的。"
+   ],
+   "dictation": [
+    {
+     "line": "小貓胖胖的真可愛。",
+     "zhuyin": "ㄆㄤˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "名",
+   "kind": "write",
+   "zhuyin": "ㄇㄧㄥˊ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 6,
+   "textbookWords": [
+    "點名"
+   ],
+   "sentences": [
+    "我的名字寫在課本上。"
+   ],
+   "dictation": [
+    {
+     "line": "我的名字寫在書上。",
+     "zhuyin": "ㄇㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "苔",
+   "kind": "write",
+   "zhuyin": "ㄊㄞˊ",
+   "otherReadings": [
+    [
+     "ㄊㄞ",
+     []
+    ]
+   ],
+   "radical": "艸",
+   "strokeCount": 9,
+   "textbookWords": [
+    "海苔"
+   ],
+   "sentences": [
+    "海苔包飯吃起來脆脆的。"
+   ],
+   "dictation": [
+    {
+     "line": "海苔脆脆的很好吃。",
+     "zhuyin": "ㄊㄞˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "蛋",
+   "kind": "write",
+   "zhuyin": "ㄉㄢˋ",
+   "otherReadings": [],
+   "radical": "虫",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "早餐我吃了一顆蛋。"
+   ],
+   "dictation": [
+    {
+     "line": "雞蛋圓圓的真可愛。",
+     "zhuyin": "ㄉㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "蔬",
+   "kind": "write",
+   "zhuyin": "ㄕㄨ",
+   "otherReadings": [],
+   "radical": "艸",
+   "strokeCount": 15,
+   "textbookWords": [
+    "蔬菜"
+   ],
+   "sentences": [
+    "多吃蔬菜對眼睛很好。"
+   ],
+   "dictation": [
+    {
+     "line": "蔬菜要先洗乾淨再煮。",
+     "zhuyin": "ㄕㄨ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "通",
+   "kind": "write",
+   "zhuyin": "ㄊㄨㄥ",
+   "otherReadings": [],
+   "radical": "辵",
+   "strokeCount": 11,
+   "textbookWords": [
+    "通通"
+   ],
+   "sentences": [
+    "這條路可以通到學校。"
+   ],
+   "dictation": [
+    {
+     "line": "這條路通到學校。",
+     "zhuyin": "ㄊㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "細",
+   "kind": "write",
+   "zhuyin": "ㄒㄧˋ",
+   "otherReadings": [],
+   "radical": "糸",
+   "strokeCount": 11,
+   "textbookWords": [
+    "細心"
+   ],
+   "sentences": [
+    "細細的雨絲落在窗邊。"
+   ],
+   "dictation": [
+    {
+     "line": "細細的雨下下來。",
+     "zhuyin": "ㄒㄧˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "淡",
+   "kind": "write",
+   "zhuyin": "ㄉㄢˋ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 11,
+   "textbookWords": [
+    "淡淡"
+   ],
+   "sentences": [
+    "淡淡的花香飄進房間。"
+   ],
+   "dictation": [
+    {
+     "line": "這杯茶味道淡淡的。",
+     "zhuyin": "ㄉㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "黏",
+   "kind": "recognize",
+   "zhuyin": "ㄋㄧㄢˊ",
+   "otherReadings": [],
+   "radical": "黍",
+   "strokeCount": 17,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "飄",
+   "kind": "recognize",
+   "zhuyin": "ㄆㄧㄠ",
+   "otherReadings": [],
+   "radical": "風",
+   "strokeCount": 20,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "米粒",
+   "sentence": "碗裡的米粒一顆顆很飽滿。",
+   "dictation": [
+    {
+     "line": "米粒白白的小小的。",
+     "zhuyin": "ㄇㄧˇㄌㄧˋ"
+    }
+   ]
+  },
+  {
+   "w": "浴室",
+   "sentence": "浴室裡有肥皂的香味。",
+   "dictation": [
+    {
+     "line": "浴室的地板濕濕的。",
+     "zhuyin": "ㄩˋㄕˋ"
+    }
+   ]
+  },
+  {
+   "w": "點名",
+   "sentence": "老師點名時，我大聲回答。",
+   "dictation": [
+    {
+     "line": "老師點名時要回答。",
+     "zhuyin": "ㄉㄧㄢˇㄇㄧㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "海苔",
+   "sentence": "我把海苔放在白飯上面。",
+   "dictation": [
+    {
+     "line": "海苔包著香香的飯糰。",
+     "zhuyin": "ㄏㄞˇㄊㄞˊ"
+    }
+   ]
+  },
+  {
+   "w": "蔬菜",
+   "sentence": "蔬菜湯裡有蘿蔔和青菜。",
+   "dictation": [
+    {
+     "line": "蔬菜湯清清的很好喝。",
+     "zhuyin": "ㄕㄨㄘㄞˋ"
+    }
+   ]
+  },
+  {
+   "w": "通通",
+   "sentence": "弟弟把餅乾通通吃完了。",
+   "dictation": [
+    {
+     "line": "玩具通通收好了。",
+     "zhuyin": "ㄊㄨㄥㄊㄨㄥ"
+    }
+   ]
+  },
+  {
+   "w": "細心",
+   "sentence": "細心的姐姐檢查了書包。",
+   "dictation": [
+    {
+     "line": "寫字時要細心一點。",
+     "zhuyin": "ㄒㄧˋㄒㄧㄣ"
+    }
+   ]
+  },
+  {
+   "w": "淡淡",
+   "sentence": "淡淡的香味從廚房飄來。",
+   "dictation": [
+    {
+     "line": "花有淡淡的香味。",
+     "zhuyin": "ㄉㄢˋㄉㄢˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "U09C01",
+   "lesson": "上L09",
+   "type": "認字",
+   "target": "黃",
+   "stem": "選字：香蕉成熟後變成＿色。（讀ㄏㄨㄤˊ）",
+   "options": [
+    "黃",
+    "蔔",
+    "蘿",
+    "澡"
+   ],
+   "answer": "黃"
+  },
+  {
+   "id": "U09C02",
+   "lesson": "上L09",
+   "type": "注音",
+   "target": "沖",
+   "stem": "「沖」在「我沖了一杯溫溫的牛奶。」裡怎麼念？",
+   "options": [
+    "ㄗㄠˇ",
+    "ㄅㄛˊ",
+    "ㄌㄨㄛˊ",
+    "ㄔㄨㄥ"
+   ],
+   "answer": "ㄔㄨㄥ"
+  },
+  {
+   "id": "U09C03",
+   "lesson": "上L09",
+   "type": "聽寫",
+   "target": "澡",
+   "stem": "聽寫：澡，運動後洗澡最舒服了。",
+   "options": [],
+   "answer": "澡"
+  },
+  {
+   "id": "U09C04",
+   "lesson": "上L09",
+   "type": "認字",
+   "target": "蘿",
+   "stem": "選字：＿蔔湯喝起來甜甜的。（讀ㄌㄨㄛˊ）",
+   "options": [
+    "粒",
+    "蘿",
+    "哪",
+    "熱"
+   ],
+   "answer": "蘿"
+  },
+  {
+   "id": "U09C05",
+   "lesson": "上L09",
+   "type": "注音",
+   "target": "蔔",
+   "stem": "「蔔」在「兔子最喜歡吃蘿蔔。」裡怎麼念？",
+   "options": [
+    "ㄋㄚˇ",
+    "ㄌㄧˋ",
+    "ㄅㄛˊ",
+    "ㄖㄜˋ"
+   ],
+   "answer": "ㄅㄛˊ"
+  },
+  {
+   "id": "U09C06",
+   "lesson": "上L09",
+   "type": "聽寫",
+   "target": "哪",
+   "stem": "聽寫：哪，我的鉛筆盒在哪裡呢？",
+   "options": [],
+   "answer": "哪"
+  },
+  {
+   "id": "U09C07",
+   "lesson": "上L09",
+   "type": "認字",
+   "target": "粒",
+   "stem": "選字：一＿米掉在桌子下面。（讀ㄌㄧˋ）",
+   "options": [
+    "胖",
+    "蒸",
+    "浴",
+    "粒"
+   ],
+   "answer": "粒"
+  },
+  {
+   "id": "U09C08",
+   "lesson": "上L09",
+   "type": "注音",
+   "target": "熱",
+   "stem": "「熱」在「太陽很大，天氣好熱。」裡怎麼念？",
+   "options": [
+    "ㄖㄜˋ",
+    "ㄩˋ",
+    "ㄓㄥ",
+    "ㄆㄤˋ"
+   ],
+   "answer": "ㄖㄜˋ"
+  },
+  {
+   "id": "U09C09",
+   "lesson": "上L09",
+   "type": "聽寫",
+   "target": "浴",
+   "stem": "聽寫：浴，浴室的浴。",
+   "options": [],
+   "answer": "浴"
+  },
+  {
+   "id": "U09C10",
+   "lesson": "上L09",
+   "type": "認字",
+   "target": "蒸",
+   "stem": "選字：媽媽＿了一盤香香的蛋。（讀ㄓㄥ）",
+   "options": [
+    "苔",
+    "蒸",
+    "名",
+    "蛋"
+   ],
+   "answer": "蒸"
+  },
+  {
+   "id": "U09C11",
+   "lesson": "上L09",
+   "type": "注音",
+   "target": "胖",
+   "stem": "「胖」在「小貓吃飽後肚子胖胖的。」裡怎麼念？",
+   "options": [
+    "ㄆㄤˋ",
+    "ㄊㄞˊ",
+    "ㄇㄧㄥˊ",
+    "ㄆㄢˊ"
+   ],
+   "answer": "ㄆㄤˋ"
+  },
+  {
+   "id": "U09C12",
+   "lesson": "上L09",
+   "type": "聽寫",
+   "target": "名",
+   "stem": "聽寫：名，點名的名。",
+   "options": [],
+   "answer": "名"
+  },
+  {
+   "id": "U09C13",
+   "lesson": "上L09",
+   "type": "認字",
+   "target": "苔",
+   "stem": "選字：海＿包飯吃起來脆脆的。（讀ㄊㄞˊ）",
+   "options": [
+    "苔",
+    "蔬",
+    "通",
+    "細"
+   ],
+   "answer": "苔"
+  },
+  {
+   "id": "U09C14",
+   "lesson": "上L09",
+   "type": "注音",
+   "target": "蛋",
+   "stem": "「蛋」在「早餐我吃了一顆蛋。」裡怎麼念？",
+   "options": [
+    "ㄕㄨ",
+    "ㄉㄢˋ",
+    "ㄊㄨㄥ",
+    "ㄒㄧˋ"
+   ],
+   "answer": "ㄉㄢˋ"
+  },
+  {
+   "id": "U09C15",
+   "lesson": "上L09",
+   "type": "聽寫",
+   "target": "蔬",
+   "stem": "聽寫：蔬，蔬菜的蔬。",
+   "options": [],
+   "answer": "蔬"
+  },
+  {
+   "id": "U09C16",
+   "lesson": "上L09",
+   "type": "認字",
+   "target": "通",
+   "stem": "選字：這條路可以＿到學校。（讀ㄊㄨㄥ）",
+   "options": [
+    "飄",
+    "黏",
+    "淡",
+    "通"
+   ],
+   "answer": "通"
+  },
+  {
+   "id": "U09C17",
+   "lesson": "上L09",
+   "type": "注音",
+   "target": "細",
+   "stem": "「細」在「細心」裡怎麼念？",
+   "options": [
+    "ㄏㄨㄤˊ",
+    "ㄆㄧㄠ",
+    "ㄒㄧˋ",
+    "ㄋㄧㄢˊ"
+   ],
+   "answer": "ㄒㄧˋ"
+  },
+  {
+   "id": "U09C18",
+   "lesson": "上L09",
+   "type": "聽寫",
+   "target": "淡",
+   "stem": "聽寫：淡，淡淡的淡。",
+   "options": [],
+   "answer": "淡"
+  },
+  {
+   "id": "U09W01",
+   "lesson": "上L09",
+   "type": "選詞",
+   "target": "米粒",
+   "stem": "選詞：碗裡的＿一顆顆很飽滿。",
+   "options": [
+    "點名",
+    "米粒",
+    "蔬菜",
+    "海苔"
+   ],
+   "answer": "米粒"
+  },
+  {
+   "id": "U09W02",
+   "lesson": "上L09",
+   "type": "拼詞",
+   "target": "浴室",
+   "stem": "拼詞：室、浴。＿裡有肥皂的香味。",
+   "options": [
+    "蔬菜",
+    "通通",
+    "海苔",
+    "浴室"
+   ],
+   "answer": "浴室"
+  },
+  {
+   "id": "U09W03",
+   "lesson": "上L09",
+   "type": "選詞",
+   "target": "點名",
+   "stem": "選詞：老師＿時，我大聲回答。",
+   "options": [
+    "細心",
+    "蔬菜",
+    "點名",
+    "通通"
+   ],
+   "answer": "點名"
+  },
+  {
+   "id": "U09W04",
+   "lesson": "上L09",
+   "type": "拼詞",
+   "target": "海苔",
+   "stem": "拼詞：苔、海。我把＿放在白飯上面。",
+   "options": [
+    "細心",
+    "通通",
+    "淡淡",
+    "海苔"
+   ],
+   "answer": "海苔"
+  },
+  {
+   "id": "U09W05",
+   "lesson": "上L09",
+   "type": "選詞",
+   "target": "蔬菜",
+   "stem": "選詞：＿湯裡有蘿蔔和青菜。",
+   "options": [
+    "細心",
+    "米粒",
+    "蔬菜",
+    "淡淡"
+   ],
+   "answer": "蔬菜"
+  },
+  {
+   "id": "U09W06",
+   "lesson": "上L09",
+   "type": "拼詞",
+   "target": "通通",
+   "stem": "拼詞：通、通。弟弟把餅乾＿吃完了。",
+   "options": [
+    "浴室",
+    "米粒",
+    "淡淡",
+    "通通"
+   ],
+   "answer": "通通"
+  },
+  {
+   "id": "U09W07",
+   "lesson": "上L09",
+   "type": "選詞",
+   "target": "細心",
+   "stem": "選詞：＿的姐姐檢查了書包。",
+   "options": [
+    "浴室",
+    "米粒",
+    "細心",
+    "點名"
+   ],
+   "answer": "細心"
+  },
+  {
+   "id": "U09W08",
+   "lesson": "上L09",
+   "type": "拼詞",
+   "target": "淡淡",
+   "stem": "拼詞：淡、淡。＿的香味從廚房飄來。",
+   "options": [
+    "淡淡",
+    "海苔",
+    "點名",
+    "浴室"
+   ],
+   "answer": "淡淡"
+  },
+  {
+   "id": "U09S01",
+   "lesson": "上L09",
+   "type": "拼句",
+   "target": "浴室",
+   "stem": "拼句：＿裡有肥皂的香味。選出正確的語詞。",
+   "options": [
+    "通通",
+    "蔬菜",
+    "細心",
+    "浴室"
+   ],
+   "answer": "浴室"
+  },
+  {
+   "id": "U09S02",
+   "lesson": "上L09",
+   "type": "拼句",
+   "target": "米粒",
+   "stem": "拼句：把「米粒一顆／顆很飽滿／碗裡的」排成正確的句子。",
+   "options": [
+    "碗裡的顆很飽滿米粒一顆。",
+    "米粒一顆顆很飽滿碗裡的。",
+    "顆很飽滿碗裡的米粒一顆。",
+    "碗裡的米粒一顆顆很飽滿。"
+   ],
+   "answer": "碗裡的米粒一顆顆很飽滿。"
+  }
+ ],
+ "story": {
+  "title": "阿公的蘿蔔湯",
+  "text": "晚餐前，我先去浴室沖澡，熱水讓身體暖暖的。洗完澡，媽媽點名叫大家吃飯，她在廚房蒸蛋，還煮了蘿蔔湯。湯裡有黃黃的玉米粒、綠綠的蔬菜和淡淡的海苔香。我細心地端碗上桌，問：「哪一碗是阿公的？」媽媽說最大碗那碗。阿公喝了一口，笑著說：「通通都好喝！」我喝了一大口，肚子變得胖胖的。",
+  "usedChars": [
+   "黃",
+   "沖",
+   "澡",
+   "蘿",
+   "蔔",
+   "哪",
+   "粒",
+   "熱",
+   "浴",
+   "蒸",
+   "胖",
+   "名",
+   "苔",
+   "蛋",
+   "蔬",
+   "通",
+   "細",
+   "淡"
+  ],
+  "usedWords": [
+   "米粒",
+   "浴室",
+   "點名",
+   "海苔",
+   "蔬菜",
+   "通通",
+   "細心",
+   "淡淡"
+  ]
+ }
+}

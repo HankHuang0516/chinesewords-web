@@ -1,0 +1,897 @@
+{
+ "id": "hanlin-g2-b-l08",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 8,
+ "title": "孵蛋的男孩",
+ "theme": "孵蛋的男孩",
+ "groups": [
+  [
+   "男",
+   "孩",
+   "靜",
+   "晨",
+   "傳",
+   "雞"
+  ],
+  [
+   "吵",
+   "雜",
+   "女",
+   "窩",
+   "根",
+   "羽"
+  ],
+  [
+   "啄",
+   "母",
+   "求",
+   "助",
+   "凡"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "男",
+   "kind": "write",
+   "zhuyin": "ㄋㄢˊ",
+   "otherReadings": [],
+   "radical": "田",
+   "strokeCount": 7,
+   "textbookWords": [],
+   "sentences": [
+    "男生和女生一起玩遊戲。"
+   ],
+   "dictation": [
+    {
+     "line": "男生們在操場踢球。",
+     "zhuyin": "ㄋㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "孩",
+   "kind": "write",
+   "zhuyin": "ㄏㄞˊ",
+   "otherReadings": [],
+   "radical": "子",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "孩子們在操場上跑步。"
+   ],
+   "dictation": [
+    {
+     "line": "孩子們一起唱歌。",
+     "zhuyin": "ㄏㄞˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "靜",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄥˋ",
+   "otherReadings": [],
+   "radical": "青",
+   "strokeCount": 16,
+   "textbookWords": [
+    "平靜"
+   ],
+   "sentences": [
+    "圖書館裡大家都很安靜。"
+   ],
+   "dictation": [
+    {
+     "line": "圖書館裡很安靜。",
+     "zhuyin": "ㄐㄧㄥˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "晨",
+   "kind": "write",
+   "zhuyin": "ㄔㄣˊ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 11,
+   "textbookWords": [
+    "早晨"
+   ],
+   "sentences": [
+    "清晨的空氣特別新鮮。"
+   ],
+   "dictation": [
+    {
+     "line": "早晨的露珠亮晶晶。",
+     "zhuyin": "ㄔㄣˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "傳",
+   "kind": "write",
+   "zhuyin": "ㄔㄨㄢˊ",
+   "otherReadings": [
+    [
+     "ㄓㄨㄢˋ",
+     []
+    ]
+   ],
+   "radical": "人",
+   "strokeCount": 13,
+   "textbookWords": [],
+   "sentences": [
+    "遠處傳來小鳥的歌聲。"
+   ],
+   "dictation": [
+    {
+     "line": "好消息傳遍了全班。",
+     "zhuyin": "ㄔㄨㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "雞",
+   "kind": "write",
+   "zhuyin": "ㄐㄧ",
+   "otherReadings": [],
+   "radical": "隹",
+   "strokeCount": 18,
+   "textbookWords": [],
+   "sentences": [
+    "母雞帶小雞找食物。"
+   ],
+   "dictation": [
+    {
+     "line": "公雞一大早就叫大家起床。",
+     "zhuyin": "ㄐㄧ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "吵",
+   "kind": "write",
+   "zhuyin": "ㄔㄠˇ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 7,
+   "textbookWords": [
+    "吵雜"
+   ],
+   "sentences": [
+    "弟弟吵著要聽故事。"
+   ],
+   "dictation": [
+    {
+     "line": "弟弟吵著要吃冰。",
+     "zhuyin": "ㄔㄠˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "雜",
+   "kind": "write",
+   "zhuyin": "ㄗㄚˊ",
+   "otherReadings": [],
+   "radical": "隹",
+   "strokeCount": 18,
+   "textbookWords": [
+    "吵雜"
+   ],
+   "sentences": [
+    "桌上堆滿雜誌和鉛筆。"
+   ],
+   "dictation": [
+    {
+     "line": "桌子上的東西很雜亂。",
+     "zhuyin": "ㄗㄚˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "女",
+   "kind": "write",
+   "zhuyin": "ㄋㄩˇ",
+   "otherReadings": [],
+   "radical": "女",
+   "strokeCount": 3,
+   "textbookWords": [
+    "女主人"
+   ],
+   "sentences": [
+    "女老師溫柔地說故事。"
+   ],
+   "dictation": [
+    {
+     "line": "女生排隊進教室。",
+     "zhuyin": "ㄋㄩˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "窩",
+   "kind": "write",
+   "zhuyin": "ㄨㄛ",
+   "otherReadings": [],
+   "radical": "穴",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [
+    "小鳥在樹上做了一個窩。"
+   ],
+   "dictation": [
+    {
+     "line": "小鳥的窩在樹上。",
+     "zhuyin": "ㄨㄛ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "根",
+   "kind": "write",
+   "zhuyin": "ㄍㄣ",
+   "otherReadings": [],
+   "radical": "木",
+   "strokeCount": 10,
+   "textbookWords": [],
+   "sentences": [
+    "大樹的根抓緊泥土。"
+   ],
+   "dictation": [
+    {
+     "line": "大樹的根伸進土裡。",
+     "zhuyin": "ㄍㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "羽",
+   "kind": "write",
+   "zhuyin": "ㄩˇ",
+   "otherReadings": [],
+   "radical": "羽",
+   "strokeCount": 6,
+   "textbookWords": [
+    "羽毛"
+   ],
+   "sentences": [
+    "羽毛輕輕落在地上。"
+   ],
+   "dictation": [
+    {
+     "line": "羽毛輕輕飄下來。",
+     "zhuyin": "ㄩˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "啄",
+   "kind": "write",
+   "zhuyin": "ㄓㄨㄛˊ",
+   "otherReadings": [],
+   "radical": "口",
+   "strokeCount": 11,
+   "textbookWords": [],
+   "sentences": [
+    "小雞啄著地上的米粒。"
+   ],
+   "dictation": [
+    {
+     "line": "小雞啄破了蛋殼。",
+     "zhuyin": "ㄓㄨㄛˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "母",
+   "kind": "write",
+   "zhuyin": "ㄇㄨˇ",
+   "otherReadings": [],
+   "radical": "毋",
+   "strokeCount": 5,
+   "textbookWords": [],
+   "sentences": [
+    "母親節我做卡片給媽媽。"
+   ],
+   "dictation": [
+    {
+     "line": "母親節要送卡片。",
+     "zhuyin": "ㄇㄨˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "求",
+   "kind": "write",
+   "zhuyin": "ㄑㄧㄡˊ",
+   "otherReadings": [],
+   "radical": "水",
+   "strokeCount": 7,
+   "textbookWords": [
+    "求助"
+   ],
+   "sentences": [
+    "遇到困難可以求助老師。"
+   ],
+   "dictation": [
+    {
+     "line": "他求媽媽買新鞋。",
+     "zhuyin": "ㄑㄧㄡˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "助",
+   "kind": "write",
+   "zhuyin": "ㄓㄨˋ",
+   "otherReadings": [],
+   "radical": "力",
+   "strokeCount": 7,
+   "textbookWords": [
+    "求助"
+   ],
+   "sentences": [
+    "幫助別人是一件快樂事。"
+   ],
+   "dictation": [
+    {
+     "line": "同學們互相幫助學習。",
+     "zhuyin": "ㄓㄨˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "凡",
+   "kind": "write",
+   "zhuyin": "ㄈㄢˊ",
+   "otherReadings": [],
+   "radical": "丶",
+   "strokeCount": 3,
+   "textbookWords": [
+    "凡事"
+   ],
+   "sentences": [
+    "凡是努力練習都會進步。"
+   ],
+   "dictation": [
+    {
+     "line": "凡是努力都有收穫。",
+     "zhuyin": "ㄈㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "孵",
+   "kind": "recognize",
+   "zhuyin": "ㄈㄨ",
+   "otherReadings": [],
+   "radical": "子",
+   "strokeCount": 14,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "離",
+   "kind": "recognize",
+   "zhuyin": "ㄌㄧˊ",
+   "otherReadings": [],
+   "radical": "隹",
+   "strokeCount": 19,
+   "textbookWords": [
+    "離開"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  }
+ ],
+ "words": [
+  {
+   "w": "平靜",
+   "sentence": "湖面平靜得像一面鏡子。",
+   "dictation": [
+    {
+     "line": "湖面平靜得像鏡子。",
+     "zhuyin": "ㄆㄧㄥˊㄐㄧㄥˋ"
+    }
+   ]
+  },
+  {
+   "w": "早晨",
+   "sentence": "早晨我自己穿好制服。",
+   "dictation": [
+    {
+     "line": "早晨我們一起做操。",
+     "zhuyin": "ㄗㄠˇㄔㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "吵雜",
+   "sentence": "市場裡人多，聲音吵雜。",
+   "dictation": [
+    {
+     "line": "市場裡人聲吵雜。",
+     "zhuyin": "ㄔㄠˇㄗㄚˊ"
+    }
+   ]
+  },
+  {
+   "w": "女主人",
+   "sentence": "女主人請客人喝茶。",
+   "dictation": [
+    {
+     "line": "女主人端來熱茶。",
+     "zhuyin": "ㄋㄩˇㄓㄨˇㄖㄣˊ"
+    }
+   ]
+  },
+  {
+   "w": "羽毛",
+   "sentence": "白羽毛飄到我的手心。",
+   "dictation": [
+    {
+     "line": "白羽毛落在草地上。",
+     "zhuyin": "ㄩˇㄇㄠˊ"
+    }
+   ]
+  },
+  {
+   "w": "求助",
+   "sentence": "迷路時向警察求助。",
+   "dictation": [
+    {
+     "line": "遇到困難可以求助。",
+     "zhuyin": "ㄑㄧㄡˊㄓㄨˋ"
+    }
+   ]
+  },
+  {
+   "w": "離開",
+   "sentence": "放學後我們離開教室。",
+   "dictation": [
+    {
+     "line": "火車慢慢離開車站。",
+     "zhuyin": "ㄌㄧˊㄎㄞ"
+    }
+   ]
+  },
+  {
+   "w": "凡事",
+   "sentence": "凡事慢慢來，不要著急。",
+   "dictation": [
+    {
+     "line": "凡事都要慢慢來。",
+     "zhuyin": "ㄈㄢˊㄕˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D08C01",
+   "lesson": "下L08",
+   "type": "認字",
+   "target": "男",
+   "stem": "選字：＿生和女生一起玩遊戲。（讀ㄋㄢˊ）",
+   "options": [
+    "靜",
+    "男",
+    "晨",
+    "傳"
+   ],
+   "answer": "男"
+  },
+  {
+   "id": "D08C02",
+   "lesson": "下L08",
+   "type": "注音",
+   "target": "孩",
+   "stem": "「孩」在「孩子們在操場上跑步。」裡怎麼念？",
+   "options": [
+    "ㄔㄨㄢˊ",
+    "ㄔㄣˊ",
+    "ㄐㄧㄥˋ",
+    "ㄏㄞˊ"
+   ],
+   "answer": "ㄏㄞˊ"
+  },
+  {
+   "id": "D08C03",
+   "lesson": "下L08",
+   "type": "聽寫",
+   "target": "靜",
+   "stem": "聽寫：靜，平靜的靜。",
+   "options": [],
+   "answer": "靜"
+  },
+  {
+   "id": "D08C04",
+   "lesson": "下L08",
+   "type": "認字",
+   "target": "晨",
+   "stem": "選字：清＿的空氣特別新鮮。（讀ㄔㄣˊ）",
+   "options": [
+    "雞",
+    "吵",
+    "晨",
+    "雜"
+   ],
+   "answer": "晨"
+  },
+  {
+   "id": "D08C05",
+   "lesson": "下L08",
+   "type": "注音",
+   "target": "傳",
+   "stem": "「傳」在「遠處傳來小鳥的歌聲。」裡怎麼念？",
+   "options": [
+    "ㄓㄨㄢˋ",
+    "ㄔㄨㄢˊ",
+    "ㄔㄠˇ",
+    "ㄐㄧ"
+   ],
+   "answer": "ㄔㄨㄢˊ"
+  },
+  {
+   "id": "D08C06",
+   "lesson": "下L08",
+   "type": "聽寫",
+   "target": "雞",
+   "stem": "聽寫：雞，母雞帶小雞找食物。",
+   "options": [],
+   "answer": "雞"
+  },
+  {
+   "id": "D08C07",
+   "lesson": "下L08",
+   "type": "認字",
+   "target": "吵",
+   "stem": "選字：弟弟＿著要聽故事。（讀ㄔㄠˇ）",
+   "options": [
+    "窩",
+    "根",
+    "吵",
+    "女"
+   ],
+   "answer": "吵"
+  },
+  {
+   "id": "D08C08",
+   "lesson": "下L08",
+   "type": "注音",
+   "target": "雜",
+   "stem": "「雜」在「吵雜」裡怎麼念？",
+   "options": [
+    "ㄨㄛ",
+    "ㄍㄣ",
+    "ㄋㄩˇ",
+    "ㄗㄚˊ"
+   ],
+   "answer": "ㄗㄚˊ"
+  },
+  {
+   "id": "D08C09",
+   "lesson": "下L08",
+   "type": "聽寫",
+   "target": "女",
+   "stem": "聽寫：女，女主人的女。",
+   "options": [],
+   "answer": "女"
+  },
+  {
+   "id": "D08C10",
+   "lesson": "下L08",
+   "type": "認字",
+   "target": "窩",
+   "stem": "選字：小鳥在樹上做了一個＿。（讀ㄨㄛ）",
+   "options": [
+    "羽",
+    "母",
+    "啄",
+    "窩"
+   ],
+   "answer": "窩"
+  },
+  {
+   "id": "D08C11",
+   "lesson": "下L08",
+   "type": "注音",
+   "target": "根",
+   "stem": "「根」在「大樹的根抓緊泥土。」裡怎麼念？",
+   "options": [
+    "ㄇㄨˇ",
+    "ㄩˇ",
+    "ㄓㄨㄛˊ",
+    "ㄍㄣ"
+   ],
+   "answer": "ㄍㄣ"
+  },
+  {
+   "id": "D08C12",
+   "lesson": "下L08",
+   "type": "聽寫",
+   "target": "羽",
+   "stem": "聽寫：羽，羽毛的羽。",
+   "options": [],
+   "answer": "羽"
+  },
+  {
+   "id": "D08C13",
+   "lesson": "下L08",
+   "type": "認字",
+   "target": "啄",
+   "stem": "選字：小雞＿著地上的米粒。（讀ㄓㄨㄛˊ）",
+   "options": [
+    "凡",
+    "啄",
+    "助",
+    "求"
+   ],
+   "answer": "啄"
+  },
+  {
+   "id": "D08C14",
+   "lesson": "下L08",
+   "type": "注音",
+   "target": "母",
+   "stem": "「母」在「母親節我做卡片給媽媽。」裡怎麼念？",
+   "options": [
+    "ㄇㄨˇ",
+    "ㄈㄢˊ",
+    "ㄑㄧㄡˊ",
+    "ㄓㄨˋ"
+   ],
+   "answer": "ㄇㄨˇ"
+  },
+  {
+   "id": "D08C15",
+   "lesson": "下L08",
+   "type": "聽寫",
+   "target": "求",
+   "stem": "聽寫：求，求助的求。",
+   "options": [],
+   "answer": "求"
+  },
+  {
+   "id": "D08C16",
+   "lesson": "下L08",
+   "type": "認字",
+   "target": "助",
+   "stem": "選字：幫＿別人是一件快樂事。（讀ㄓㄨˋ）",
+   "options": [
+    "孵",
+    "男",
+    "離",
+    "助"
+   ],
+   "answer": "助"
+  },
+  {
+   "id": "D08C17",
+   "lesson": "下L08",
+   "type": "注音",
+   "target": "凡",
+   "stem": "「凡」在「凡事」裡怎麼念？",
+   "options": [
+    "ㄋㄢˊ",
+    "ㄌㄧˊ",
+    "ㄈㄨ",
+    "ㄈㄢˊ"
+   ],
+   "answer": "ㄈㄢˊ"
+  },
+  {
+   "id": "D08W01",
+   "lesson": "下L08",
+   "type": "選詞",
+   "target": "平靜",
+   "stem": "選詞：湖面＿得像一面鏡子。",
+   "options": [
+    "羽毛",
+    "求助",
+    "平靜",
+    "吵雜"
+   ],
+   "answer": "平靜"
+  },
+  {
+   "id": "D08W02",
+   "lesson": "下L08",
+   "type": "拼詞",
+   "target": "早晨",
+   "stem": "拼詞：晨、早。＿我自己穿好制服。",
+   "options": [
+    "離開",
+    "早晨",
+    "羽毛",
+    "求助"
+   ],
+   "answer": "早晨"
+  },
+  {
+   "id": "D08W03",
+   "lesson": "下L08",
+   "type": "選詞",
+   "target": "吵雜",
+   "stem": "選詞：市場裡人多，聲音＿。",
+   "options": [
+    "吵雜",
+    "離開",
+    "凡事",
+    "求助"
+   ],
+   "answer": "吵雜"
+  },
+  {
+   "id": "D08W04",
+   "lesson": "下L08",
+   "type": "拼詞",
+   "target": "女主人",
+   "stem": "拼詞：人、主、女。＿請客人喝茶。",
+   "options": [
+    "求助",
+    "女主人",
+    "離開",
+    "羽毛"
+   ],
+   "answer": "女主人"
+  },
+  {
+   "id": "D08W05",
+   "lesson": "下L08",
+   "type": "選詞",
+   "target": "羽毛",
+   "stem": "選詞：白＿飄到我的手心。",
+   "options": [
+    "早晨",
+    "平靜",
+    "羽毛",
+    "凡事"
+   ],
+   "answer": "羽毛"
+  },
+  {
+   "id": "D08W06",
+   "lesson": "下L08",
+   "type": "拼詞",
+   "target": "求助",
+   "stem": "拼詞：助、求。迷路時向警察＿。",
+   "options": [
+    "平靜",
+    "早晨",
+    "求助",
+    "吵雜"
+   ],
+   "answer": "求助"
+  },
+  {
+   "id": "D08W07",
+   "lesson": "下L08",
+   "type": "選詞",
+   "target": "離開",
+   "stem": "選詞：放學後我們＿教室。",
+   "options": [
+    "早晨",
+    "吵雜",
+    "羽毛",
+    "離開"
+   ],
+   "answer": "離開"
+  },
+  {
+   "id": "D08W08",
+   "lesson": "下L08",
+   "type": "拼詞",
+   "target": "凡事",
+   "stem": "拼詞：事、凡。＿慢慢來，不要著急。",
+   "options": [
+    "吵雜",
+    "羽毛",
+    "求助",
+    "凡事"
+   ],
+   "answer": "凡事"
+  },
+  {
+   "id": "D08S01",
+   "lesson": "下L08",
+   "type": "拼句",
+   "target": "早晨",
+   "stem": "拼句：＿我自己穿好制服。選出正確的語詞。",
+   "options": [
+    "羽毛",
+    "求助",
+    "早晨",
+    "離開"
+   ],
+   "answer": "早晨"
+  },
+  {
+   "id": "D08S02",
+   "lesson": "下L08",
+   "type": "拼句",
+   "target": "平靜",
+   "stem": "拼句：把「靜得像／一面鏡子／湖面平」排成正確的句子。",
+   "options": [
+    "靜得像一面鏡子湖面平。",
+    "一面鏡子湖面平靜得像。",
+    "湖面平一面鏡子靜得像。",
+    "湖面平靜得像一面鏡子。"
+   ],
+   "answer": "湖面平靜得像一面鏡子。"
+  }
+ ],
+ "story": {
+  "title": "蛋殼裡的聲音",
+  "text": "早晨，男孩阿哲輕輕走進雞窩，怕吵到母雞。女主人阿姨說，凡事要耐心。阿哲蹲在樹根旁，心情平靜地看蛋，羽毛落在地上。忽然，蛋殼傳來啄啄聲，小雞要出來了！他向阿姨求助，請她快來看，院子一下子吵雜起來，誰也不想離開。",
+  "usedChars": [
+   "男",
+   "孩",
+   "靜",
+   "晨",
+   "傳",
+   "雞",
+   "吵",
+   "雜",
+   "女",
+   "窩",
+   "根",
+   "羽",
+   "啄",
+   "母",
+   "求",
+   "助",
+   "凡"
+  ],
+  "usedWords": [
+   "平靜",
+   "早晨",
+   "吵雜",
+   "女主人",
+   "羽毛",
+   "求助",
+   "離開",
+   "凡事"
+  ]
+ }
+}

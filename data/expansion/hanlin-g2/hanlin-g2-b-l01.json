@@ -1,0 +1,996 @@
+{
+ "id": "hanlin-g2-b-l01",
+ "version": "翰林",
+ "grade": 2,
+ "term": "下",
+ "lesson": 1,
+ "title": "種子旅行真奇妙",
+ "theme": "種子旅行真奇妙",
+ "groups": [
+  [
+   "旅",
+   "行",
+   "妙",
+   "公",
+   "園",
+   "針"
+  ],
+  [
+   "尖",
+   "狗",
+   "士",
+   "貓",
+   "探",
+   "險"
+  ],
+  [
+   "黑",
+   "傘",
+   "由",
+   "哇",
+   "世",
+   "界"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "旅",
+   "kind": "write",
+   "zhuyin": "ㄌㄩˇ",
+   "otherReadings": [],
+   "radical": "方",
+   "strokeCount": 10,
+   "textbookWords": [
+    "旅行"
+   ],
+   "sentences": [
+    "暑假時我們去花蓮旅行。"
+   ],
+   "dictation": [
+    {
+     "line": "我們計畫去花蓮旅行。",
+     "zhuyin": "ㄌㄩˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "行",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄥˊ",
+   "otherReadings": [
+    [
+     "ㄒㄧㄥˋ",
+     []
+    ],
+    [
+     "ㄏㄤˊ",
+     []
+    ]
+   ],
+   "radical": "行",
+   "strokeCount": 6,
+   "textbookWords": [
+    "旅行"
+   ],
+   "sentences": [
+    "爺爺每天在公園行走。"
+   ],
+   "dictation": [
+    {
+     "line": "哥哥每天步行去學校。",
+     "zhuyin": "ㄒㄧㄥˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "妙",
+   "kind": "write",
+   "zhuyin": "ㄇㄧㄠˋ",
+   "otherReadings": [],
+   "radical": "女",
+   "strokeCount": 7,
+   "textbookWords": [
+    "奇妙"
+   ],
+   "sentences": [
+    "這個魔術真是奇妙極了。"
+   ],
+   "dictation": [
+    {
+     "line": "這個魔術真是奇妙。",
+     "zhuyin": "ㄇㄧㄠˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "公",
+   "kind": "write",
+   "zhuyin": "ㄍㄨㄥ",
+   "otherReadings": [],
+   "radical": "八",
+   "strokeCount": 4,
+   "textbookWords": [
+    "公園"
+   ],
+   "sentences": [
+    "公園裡有許多高大的樹。"
+   ],
+   "dictation": [
+    {
+     "line": "公園裡有許多大樹。",
+     "zhuyin": "ㄍㄨㄥ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "園",
+   "kind": "write",
+   "zhuyin": "ㄩㄢˊ",
+   "otherReadings": [],
+   "radical": "囗",
+   "strokeCount": 13,
+   "textbookWords": [
+    "公園"
+   ],
+   "sentences": [
+    "奶奶的菜園種了青菜。"
+   ],
+   "dictation": [
+    {
+     "line": "奶奶在菜園種青菜。",
+     "zhuyin": "ㄩㄢˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "針",
+   "kind": "write",
+   "zhuyin": "ㄓㄣ",
+   "otherReadings": [],
+   "radical": "金",
+   "strokeCount": 10,
+   "textbookWords": [
+    "鬼針草"
+   ],
+   "sentences": [
+    "媽媽用針線縫好我的褲子。"
+   ],
+   "dictation": [
+    {
+     "line": "媽媽用針線縫衣服。",
+     "zhuyin": "ㄓㄣ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "尖",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄢ",
+   "otherReadings": [],
+   "radical": "小",
+   "strokeCount": 6,
+   "textbookWords": [],
+   "sentences": [
+    "鉛筆的尖端非常銳利。"
+   ],
+   "dictation": [
+    {
+     "line": "鉛筆的尖端斷掉了。",
+     "zhuyin": "ㄐㄧㄢ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "狗",
+   "kind": "write",
+   "zhuyin": "ㄍㄡˇ",
+   "otherReadings": [],
+   "radical": "犬",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [
+    "小狗搖著尾巴跑過來。"
+   ],
+   "dictation": [
+    {
+     "line": "小狗在門口等主人。",
+     "zhuyin": "ㄍㄡˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "士",
+   "kind": "write",
+   "zhuyin": "ㄕˋ",
+   "otherReadings": [],
+   "radical": "士",
+   "strokeCount": 3,
+   "textbookWords": [
+    "巴士"
+   ],
+   "sentences": [
+    "士兵站在門口守護大家。"
+   ],
+   "dictation": [
+    {
+     "line": "巴士慢慢停在站牌前。",
+     "zhuyin": "ㄕˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "貓",
+   "kind": "write",
+   "zhuyin": "ㄇㄠ",
+   "otherReadings": [],
+   "radical": "豸",
+   "strokeCount": 16,
+   "textbookWords": [],
+   "sentences": [
+    "鄰居家的貓喜歡曬太陽。"
+   ],
+   "dictation": [
+    {
+     "line": "貓咪躺在窗邊曬太陽。",
+     "zhuyin": "ㄇㄠ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "探",
+   "kind": "write",
+   "zhuyin": "ㄊㄢˋ",
+   "otherReadings": [],
+   "radical": "手",
+   "strokeCount": 11,
+   "textbookWords": [
+    "探險"
+   ],
+   "sentences": [
+    "我們拿著手電筒探路。"
+   ],
+   "dictation": [
+    {
+     "line": "我們去山洞探險吧。",
+     "zhuyin": "ㄊㄢˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "險",
+   "kind": "write",
+   "zhuyin": "ㄒㄧㄢˇ",
+   "otherReadings": [],
+   "radical": "阜",
+   "strokeCount": 16,
+   "textbookWords": [
+    "探險"
+   ],
+   "sentences": [
+    "這條山路很危險要小心。"
+   ],
+   "dictation": [
+    {
+     "line": "爬高高的地方很危險。",
+     "zhuyin": "ㄒㄧㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "黑",
+   "kind": "write",
+   "zhuyin": "ㄏㄟ",
+   "otherReadings": [],
+   "radical": "黑",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "夜晚的天空一片漆黑。"
+   ],
+   "dictation": [
+    {
+     "line": "黑貓躲在牆角睡覺。",
+     "zhuyin": "ㄏㄟ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "傘",
+   "kind": "write",
+   "zhuyin": "ㄙㄢˇ",
+   "otherReadings": [],
+   "radical": "人",
+   "strokeCount": 12,
+   "textbookWords": [],
+   "sentences": [
+    "下雨時我撐著黃色的傘。"
+   ],
+   "dictation": [
+    {
+     "line": "下雨時記得帶雨傘。",
+     "zhuyin": "ㄙㄢˇ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "由",
+   "kind": "write",
+   "zhuyin": "ㄧㄡˊ",
+   "otherReadings": [],
+   "radical": "田",
+   "strokeCount": 5,
+   "textbookWords": [
+    "自由"
+   ],
+   "sentences": [
+    "這件事由我來負責完成。"
+   ],
+   "dictation": [
+    {
+     "line": "我們自由自在地奔跑。",
+     "zhuyin": "ㄧㄡˊ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "哇",
+   "kind": "write",
+   "zhuyin": "ㄨㄚ",
+   "otherReadings": [
+    [
+     "˙ㄨㄚ",
+     []
+    ]
+   ],
+   "radical": "口",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [
+    "哇，好大的彩虹出現了！"
+   ],
+   "dictation": [
+    {
+     "line": "哇，好大的彩虹啊！",
+     "zhuyin": "ㄨㄚ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡待補（看板 #268 缺漏清單，母卡整合時補齊）"
+  },
+  {
+   "char": "世",
+   "kind": "write",
+   "zhuyin": "ㄕˋ",
+   "otherReadings": [],
+   "radical": "一",
+   "strokeCount": 5,
+   "textbookWords": [
+    "世界"
+   ],
+   "sentences": [
+    "世界上有許多不同的動物。"
+   ],
+   "dictation": [
+    {
+     "line": "世界上有許多國家。",
+     "zhuyin": "ㄕˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "界",
+   "kind": "write",
+   "zhuyin": "ㄐㄧㄝˋ",
+   "otherReadings": [],
+   "radical": "田",
+   "strokeCount": 9,
+   "textbookWords": [
+    "世界"
+   ],
+   "sentences": [
+    "我們要愛護自然界的生物。"
+   ],
+   "dictation": [
+    {
+     "line": "地圖上有國界的線條。",
+     "zhuyin": "ㄐㄧㄝˋ"
+    }
+   ],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "鬼",
+   "kind": "recognize",
+   "zhuyin": "ㄍㄨㄟˇ",
+   "otherReadings": [],
+   "radical": "鬼",
+   "strokeCount": 10,
+   "textbookWords": [
+    "鬼針草"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "刺",
+   "kind": "recognize",
+   "zhuyin": "ㄘˋ",
+   "otherReadings": [],
+   "radical": "刀",
+   "strokeCount": 8,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "昭",
+   "kind": "recognize",
+   "zhuyin": "ㄓㄠ",
+   "otherReadings": [],
+   "radical": "日",
+   "strokeCount": 9,
+   "textbookWords": [
+    "昭和草"
+   ],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  },
+  {
+   "char": "飛",
+   "kind": "recognize",
+   "zhuyin": "ㄈㄟ",
+   "otherReadings": [],
+   "radical": "飛",
+   "strokeCount": 9,
+   "textbookWords": [],
+   "sentences": [],
+   "dictation": [],
+   "hanziWriter": null,
+   "strokeNote": "筆順軌跡母卡整合時匯入（現行 glyph 已有者沿用，缺者照 #268 補）"
+  }
+ ],
+ "words": [
+  {
+   "w": "旅行",
+   "sentence": "爸爸帶我們去台南旅行兩天。",
+   "dictation": [
+    {
+     "line": "暑假我們全家去旅行。",
+     "zhuyin": "ㄌㄩˇㄒㄧㄥˊ"
+    }
+   ]
+  },
+  {
+   "w": "奇妙",
+   "sentence": "種子飛起來的樣子真奇妙。",
+   "dictation": [
+    {
+     "line": "種子的旅行真奇妙。",
+     "zhuyin": "ㄑㄧˊㄇㄧㄠˋ"
+    }
+   ]
+  },
+  {
+   "w": "公園",
+   "sentence": "假日我們去公園踢足球。",
+   "dictation": [
+    {
+     "line": "假日我們去公園玩。",
+     "zhuyin": "ㄍㄨㄥㄩㄢˊ"
+    }
+   ]
+  },
+  {
+   "w": "鬼針草",
+   "sentence": "鬼針草的種子會黏在褲子上。",
+   "dictation": [
+    {
+     "line": "鬼針草勾在褲子上。",
+     "zhuyin": "ㄍㄨㄟˇㄓㄣㄘㄠˇ"
+    }
+   ]
+  },
+  {
+   "w": "巴士",
+   "sentence": "巴士慢慢停在車站前面。",
+   "dictation": [
+    {
+     "line": "巴士載我們去車站。",
+     "zhuyin": "ㄅㄚㄕˋ"
+    }
+   ]
+  },
+  {
+   "w": "探險",
+   "sentence": "哥哥想去森林裡探險。",
+   "dictation": [
+    {
+     "line": "勇敢的小隊去探險。",
+     "zhuyin": "ㄊㄢˋㄒㄧㄢˇ"
+    }
+   ]
+  },
+  {
+   "w": "昭和草",
+   "sentence": "路邊開著粉紅色的昭和草。",
+   "dictation": [
+    {
+     "line": "昭和草開著粉紅小花。",
+     "zhuyin": "ㄓㄠㄏㄜˊㄘㄠˇ"
+    }
+   ]
+  },
+  {
+   "w": "自由",
+   "sentence": "小鳥在天空自由地飛翔。",
+   "dictation": [
+    {
+     "line": "小鳥在天空自由飛翔。",
+     "zhuyin": "ㄗˋㄧㄡˊ"
+    }
+   ]
+  },
+  {
+   "w": "世界",
+   "sentence": "我想看看世界各地的風景。",
+   "dictation": [
+    {
+     "line": "世界真大又真美麗。",
+     "zhuyin": "ㄕˋㄐㄧㄝˋ"
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "D01C01",
+   "lesson": "下L01",
+   "type": "認字",
+   "target": "旅",
+   "stem": "選字：暑假時我們去花蓮＿行。（讀ㄌㄩˇ）",
+   "options": [
+    "公",
+    "妙",
+    "旅",
+    "園"
+   ],
+   "answer": "旅"
+  },
+  {
+   "id": "D01C02",
+   "lesson": "下L01",
+   "type": "注音",
+   "target": "行",
+   "stem": "「行」在「旅行」裡怎麼念？",
+   "options": [
+    "ㄒㄧㄥˋ",
+    "ㄇㄧㄠˋ",
+    "ㄏㄤˊ",
+    "ㄒㄧㄥˊ"
+   ],
+   "answer": "ㄒㄧㄥˊ"
+  },
+  {
+   "id": "D01C03",
+   "lesson": "下L01",
+   "type": "聽寫",
+   "target": "妙",
+   "stem": "聽寫：妙，奇妙的妙。",
+   "options": [],
+   "answer": "妙"
+  },
+  {
+   "id": "D01C04",
+   "lesson": "下L01",
+   "type": "認字",
+   "target": "公",
+   "stem": "選字：＿園裡有許多高大的樹。（讀ㄍㄨㄥ）",
+   "options": [
+    "尖",
+    "公",
+    "針",
+    "狗"
+   ],
+   "answer": "公"
+  },
+  {
+   "id": "D01C05",
+   "lesson": "下L01",
+   "type": "注音",
+   "target": "園",
+   "stem": "「園」在「公園」裡怎麼念？",
+   "options": [
+    "ㄩㄢˊ",
+    "ㄓㄣ",
+    "ㄍㄡˇ",
+    "ㄐㄧㄢ"
+   ],
+   "answer": "ㄩㄢˊ"
+  },
+  {
+   "id": "D01C06",
+   "lesson": "下L01",
+   "type": "聽寫",
+   "target": "針",
+   "stem": "聽寫：針，鬼針草的針。",
+   "options": [],
+   "answer": "針"
+  },
+  {
+   "id": "D01C07",
+   "lesson": "下L01",
+   "type": "認字",
+   "target": "尖",
+   "stem": "選字：鉛筆的＿端非常銳利。（讀ㄐㄧㄢ）",
+   "options": [
+    "士",
+    "貓",
+    "探",
+    "尖"
+   ],
+   "answer": "尖"
+  },
+  {
+   "id": "D01C08",
+   "lesson": "下L01",
+   "type": "注音",
+   "target": "狗",
+   "stem": "「狗」在「小狗搖著尾巴跑過來。」裡怎麼念？",
+   "options": [
+    "ㄇㄠ",
+    "ㄊㄢˋ",
+    "ㄍㄡˇ",
+    "ㄕˋ"
+   ],
+   "answer": "ㄍㄡˇ"
+  },
+  {
+   "id": "D01C09",
+   "lesson": "下L01",
+   "type": "聽寫",
+   "target": "士",
+   "stem": "聽寫：士，巴士的士。",
+   "options": [],
+   "answer": "士"
+  },
+  {
+   "id": "D01C10",
+   "lesson": "下L01",
+   "type": "認字",
+   "target": "貓",
+   "stem": "選字：鄰居家的＿喜歡曬太陽。（讀ㄇㄠ）",
+   "options": [
+    "貓",
+    "傘",
+    "黑",
+    "險"
+   ],
+   "answer": "貓"
+  },
+  {
+   "id": "D01C11",
+   "lesson": "下L01",
+   "type": "注音",
+   "target": "探",
+   "stem": "「探」在「探險」裡怎麼念？",
+   "options": [
+    "ㄏㄟ",
+    "ㄒㄧㄢˇ",
+    "ㄊㄢˋ",
+    "ㄙㄢˇ"
+   ],
+   "answer": "ㄊㄢˋ"
+  },
+  {
+   "id": "D01C12",
+   "lesson": "下L01",
+   "type": "聽寫",
+   "target": "險",
+   "stem": "聽寫：險，探險的險。",
+   "options": [],
+   "answer": "險"
+  },
+  {
+   "id": "D01C13",
+   "lesson": "下L01",
+   "type": "認字",
+   "target": "黑",
+   "stem": "選字：夜晚的天空一片漆＿。（讀ㄏㄟ）",
+   "options": [
+    "世",
+    "黑",
+    "哇",
+    "由"
+   ],
+   "answer": "黑"
+  },
+  {
+   "id": "D01C14",
+   "lesson": "下L01",
+   "type": "注音",
+   "target": "傘",
+   "stem": "「傘」在「下雨時我撐著黃色的傘。」裡怎麼念？",
+   "options": [
+    "ㄧㄡˊ",
+    "ㄐㄧㄝˋ",
+    "ㄙㄢˇ",
+    "ㄨㄚ"
+   ],
+   "answer": "ㄙㄢˇ"
+  },
+  {
+   "id": "D01C15",
+   "lesson": "下L01",
+   "type": "聽寫",
+   "target": "由",
+   "stem": "聽寫：由，自由的由。",
+   "options": [],
+   "answer": "由"
+  },
+  {
+   "id": "D01C16",
+   "lesson": "下L01",
+   "type": "認字",
+   "target": "哇",
+   "stem": "選字：＿，好大的彩虹出現了！（讀ㄨㄚ）",
+   "options": [
+    "哇",
+    "鬼",
+    "刺",
+    "界"
+   ],
+   "answer": "哇"
+  },
+  {
+   "id": "D01C17",
+   "lesson": "下L01",
+   "type": "注音",
+   "target": "世",
+   "stem": "「世」在「世界」裡怎麼念？",
+   "options": [
+    "ㄘˋ",
+    "ㄍㄨㄟˇ",
+    "ㄓㄠ",
+    "ㄕˋ"
+   ],
+   "answer": "ㄕˋ"
+  },
+  {
+   "id": "D01C18",
+   "lesson": "下L01",
+   "type": "聽寫",
+   "target": "界",
+   "stem": "聽寫：界，世界的界。",
+   "options": [],
+   "answer": "界"
+  },
+  {
+   "id": "D01W01",
+   "lesson": "下L01",
+   "type": "選詞",
+   "target": "旅行",
+   "stem": "選詞：爸爸帶我們去台南＿兩天。",
+   "options": [
+    "旅行",
+    "公園",
+    "探險",
+    "巴士"
+   ],
+   "answer": "旅行"
+  },
+  {
+   "id": "D01W02",
+   "lesson": "下L01",
+   "type": "拼詞",
+   "target": "奇妙",
+   "stem": "拼詞：妙、奇。種子飛起來的樣子真＿。",
+   "options": [
+    "巴士",
+    "自由",
+    "奇妙",
+    "探險"
+   ],
+   "answer": "奇妙"
+  },
+  {
+   "id": "D01W03",
+   "lesson": "下L01",
+   "type": "選詞",
+   "target": "公園",
+   "stem": "選詞：假日我們去＿踢足球。",
+   "options": [
+    "公園",
+    "世界",
+    "探險",
+    "自由"
+   ],
+   "answer": "公園"
+  },
+  {
+   "id": "D01W04",
+   "lesson": "下L01",
+   "type": "拼詞",
+   "target": "鬼針草",
+   "stem": "拼詞：草、針、鬼。＿的種子會黏在褲子上。",
+   "options": [
+    "昭和草",
+    "鬼針草",
+    "巴士",
+    "探險"
+   ],
+   "answer": "鬼針草"
+  },
+  {
+   "id": "D01W05",
+   "lesson": "下L01",
+   "type": "選詞",
+   "target": "巴士",
+   "stem": "選詞：＿慢慢停在車站前面。",
+   "options": [
+    "巴士",
+    "奇妙",
+    "世界",
+    "旅行"
+   ],
+   "answer": "巴士"
+  },
+  {
+   "id": "D01W06",
+   "lesson": "下L01",
+   "type": "拼詞",
+   "target": "探險",
+   "stem": "拼詞：險、探。哥哥想去森林裡＿。",
+   "options": [
+    "旅行",
+    "公園",
+    "奇妙",
+    "探險"
+   ],
+   "answer": "探險"
+  },
+  {
+   "id": "D01W07",
+   "lesson": "下L01",
+   "type": "選詞",
+   "target": "昭和草",
+   "stem": "選詞：路邊開著粉紅色的＿。",
+   "options": [
+    "自由",
+    "昭和草",
+    "旅行",
+    "世界"
+   ],
+   "answer": "昭和草"
+  },
+  {
+   "id": "D01W08",
+   "lesson": "下L01",
+   "type": "拼詞",
+   "target": "自由",
+   "stem": "拼詞：由、自。小鳥在天空＿地飛翔。",
+   "options": [
+    "公園",
+    "探險",
+    "自由",
+    "巴士"
+   ],
+   "answer": "自由"
+  },
+  {
+   "id": "D01W09",
+   "lesson": "下L01",
+   "type": "選詞",
+   "target": "世界",
+   "stem": "選詞：我想看看＿各地的風景。",
+   "options": [
+    "世界",
+    "探險",
+    "自由",
+    "巴士"
+   ],
+   "answer": "世界"
+  },
+  {
+   "id": "D01S01",
+   "lesson": "下L01",
+   "type": "拼句",
+   "target": "奇妙",
+   "stem": "拼句：種子飛起來的樣子真＿。選出正確的語詞。",
+   "options": [
+    "巴士",
+    "奇妙",
+    "探險",
+    "昭和草"
+   ],
+   "answer": "奇妙"
+  },
+  {
+   "id": "D01S02",
+   "lesson": "下L01",
+   "type": "拼句",
+   "target": "旅行",
+   "stem": "拼句：把「們去台南／旅行兩天／爸爸帶我」排成正確的句子。",
+   "options": [
+    "爸爸帶我旅行兩天們去台南。",
+    "爸爸帶我們去台南旅行兩天。",
+    "旅行兩天爸爸帶我們去台南。",
+    "們去台南旅行兩天爸爸帶我。"
+   ],
+   "answer": "爸爸帶我們去台南旅行兩天。"
+  }
+ ],
+ "story": {
+  "title": "小種子去旅行",
+  "text": "一顆小種子住在公園裡，夢想去旅行，看一看外面的世界。有一天，鬼針草把尖尖的針勾在小狗身上，昭和草也跟著出發探險。牠們搭上巴士，經過黑黑的山洞，又看見大傘一樣的樹。種子哇地叫出聲：「原來世界這麼奇妙！」旁邊的貓和一位巴士司機都笑了。從此，種子自由地在風裡飛，開始新的生活。",
+  "usedChars": [
+   "旅",
+   "行",
+   "妙",
+   "公",
+   "園",
+   "針",
+   "尖",
+   "狗",
+   "士",
+   "貓",
+   "探",
+   "險",
+   "黑",
+   "傘",
+   "由",
+   "哇",
+   "世",
+   "界"
+  ],
+  "usedWords": [
+   "旅行",
+   "奇妙",
+   "公園",
+   "鬼針草",
+   "巴士",
+   "探險",
+   "昭和草",
+   "自由",
+   "世界"
+  ]
+ }
+}
