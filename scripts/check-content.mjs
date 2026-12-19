@@ -264,8 +264,10 @@ function loadRepo(root) {
     // manifest 4.8MB 超過 connector 推送上限，增補條目另檔存放、檢查時合併（#218 cw#243）
     voiceManifest: (() => { const m = readJson('docs/voice/manifest.json');
       try { const byId = new Map(m.entries.map(e => [e.id, e]));
-        for (const f of readdirSync('docs/voice').filter(f => /^manifest-additions.*\.json$/.test(f)).sort())
-          for (const e of readJson('docs/voice/' + f)) {
+        // alias 可能排在真條目所在檔案之前（檔名排序），先收真條目再併 alias，避免重複 ID
+        const additions = readdirSync('docs/voice').filter(f => /^manifest-additions.*\.json$/.test(f)).sort()
+          .flatMap(f => readJson('docs/voice/' + f)).sort((a, b) => (a.alias ? 1 : 0) - (b.alias ? 1 : 0));
+          for (const e of additions) {
             const prev = byId.get(e.id);
             if (e.alias && prev && prev.text === e.text && prev.file === e.file)
               prev.uses = [...(prev.uses ?? []), ...(e.uses ?? []).filter(u => !(prev.uses ?? []).some(x => x.lesson === u.lesson && x.kind === u.kind))];

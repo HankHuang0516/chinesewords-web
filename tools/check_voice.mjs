@@ -15,7 +15,8 @@ const manifest = 'docs/voice/manifest.json';
 const additionFiles = fs.readdirSync('docs/voice').filter(f => /^manifest-additions.*\.json$/.test(f)).sort().map(f => 'docs/voice/' + f);
 const entries = [];
 const byId = new Map();
-for (const e of [...json(manifest).entries, ...additionFiles.flatMap(f => json(f))]) {
+// alias 可能排在真條目所在檔案之前（檔名排序），先收真條目再併 alias，避免重複 ID
+for (const e of [...json(manifest).entries, ...additionFiles.flatMap(f => json(f)).sort((a, b) => (a.alias ? 1 : 0) - (b.alias ? 1 : 0))]) {
   const prev = byId.get(e.id);
   if (e.alias && prev && prev.text === e.text && prev.file === e.file) {
     prev.uses = [...(prev.uses ?? []), ...(e.uses ?? []).filter(u => !(prev.uses ?? []).some(x => x.lesson === u.lesson && x.kind === u.kind))];
