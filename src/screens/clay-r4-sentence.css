@@ -639,6 +639,50 @@
   }
 }
 
+/* Seven-character phone boards wrap instead of undersizing touch targets (QA #63). */
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] {
+    --sentence-board-shift-phone: var(--space-32);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] :is(.slot, .tile) {
+    min-inline-size: 72px !important;
+    height: clamp(72px, 10dvh, 84px) !important;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="7"]) .r1-learning-mascot {
+    width: min(14vw, 72px);
+    height: min(14dvh, 84px);
+    bottom: var(--space-8);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slots {
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 760px) and (max-height: 690px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] {
+    --sentence-board-shift-phone: var(--space-12);
+  }
+  /* The second tray row shares the fixed arrow's corner on short phones.
+     Keep that space clear until the sentence is complete. */
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="7"]) .r4-next-reveal:disabled {
+    visibility: hidden;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board[data-count="7"]) .build-prompt {
+    transform: translate(-50%, calc(-7dvh - var(--space-16) - 24px));
+  }
+}
+
+@media (max-width: 340px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slots {
+    width: 100%;
+  }
+}
+@media (max-width: 340px) and (max-height: 690px) {
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board[data-count="7"]) .build-prompt {
+    transform: translate(-50%, calc(-7dvh - var(--space-16) - 40px));
+  }
+}
+
 /* 看板 #196 退回修：primary-btn/chip 跨畫面同寬同高（280×56/64、168×48 token）。 */
 #root .flow-sentence.clay-sentence.flow-screen .flow-footer .next-btn[data-ui="primary-btn"] {
   width: var(--size-btn-w) !important;
