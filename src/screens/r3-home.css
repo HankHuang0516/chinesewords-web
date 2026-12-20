@@ -255,3 +255,14 @@
 
 /* 看板 #210：選中版本要看得出來（康軒/南一可切換） */
 #root .home .version-chip[aria-pressed="true"] { background-color:var(--grass) !important; box-shadow:var(--shadow-1), inset 0 0 0 3px var(--ink) !important; }
+
+/* 看板 #222：首頁搜尋＋年級選中態（只用 tokens） */
+#root .home.screen .home-search { order: 3; margin: var(--space-8) var(--space-16); }
+#root .home.screen .home-search-label { display: block; font-size: var(--fs-sm); color: var(--ink); margin-bottom: var(--space-4); }
+#root .home.screen .home-search-input { width: 100%; min-height: var(--size-btn-h); box-sizing: border-box; font-size: var(--fs-md); color: var(--ink); background: var(--card); border: var(--space-4) solid var(--line); border-radius: var(--radius-tag); padding: var(--space-8) var(--space-16); }
+#root .home.screen .home-search-results { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
+#root .home.screen .home-search-result { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); min-height: var(--size-btn-h); text-align: left; font-size: var(--fs-md); color: var(--ink); background: var(--card); border: var(--space-4) solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); cursor: pointer; }
+#root .home.screen .home-search-result-meta { font-size: var(--fs-xs); color: var(--ink-soft); white-space: nowrap; }
+#root .home.screen .home-search-empty { font-size: var(--fs-sm); color: var(--ink-soft); margin: var(--space-4); }
+#root .home.screen .grade-card.grade-selected { box-shadow: var(--shadow-1), inset 0 0 0 var(--space-4) var(--primary) !important; }
+#root .home.screen .term-section { scroll-margin-top: var(--space-16); }

@@ -13,6 +13,7 @@ import { townState } from '../story/town';
 import { CompanionStage } from '../components/CompanionStage';
 import { storageKey } from '../support/qa-mode';
 import { useDismissOutside } from '../components/dismiss-outside';
+import { searchLessons } from '../data/catalog';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
 
@@ -41,7 +42,9 @@ export function Home({
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const voiceNoteRef = useRef<HTMLDetailsElement>(null); // 看板 #203 語音提示點外消失
-  const totalStars = totalQuizStars(progress);
+  // 看板 #222：總星只計 index 已知課，orphan 課不計。
+  const knownLessonIds = index.grades.flatMap((g) => g.terms.flatMap((tm) => tm.lessons.map((l) => l.id)));
+  const totalStars = totalQuizStars(progress, knownLessonIds);
   const [parentGate, setParentGate] = useState(false);
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -63,6 +66,49 @@ export function Home({
     setVersionId(id);
     try { localStorage.setItem(storageKey('chinesewords-version'), id); } catch { /* 略 */ }
   };
+
+  // 看板 #222：搜尋（字／詞／課名→跳課）。語詞索引第一次搜尋才懶載入。
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchWords, setSearchWords] = useState<Record<string, string>>({});
+  const searchWordsRequested = useRef(false);
+  const loadSearchWords = () => {
+    if (searchWordsRequested.current) return;
+    searchWordsRequested.current = true;
+    fetch(`${import.meta.env.BASE_URL}content/search-words.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((j) => setSearchWords(j as Record<string, string>))
+      .catch(() => { /* 載不到就只搜字與課名 */ });
+  };
+  const searchEntries = index.grades.filter((g) => g.open).flatMap((g) =>
+    g.terms.flatMap((tm) => tm.lessons.filter((l) => l.ready).map((l) => ({
+      lessonId: l.id, title: l.title, chars: l.chars, words: searchWords[l.id] ?? '',
+      grade: g.grade, term: tm.term, entry: l,
+    }))));
+  const searchResults = searchQuery.trim() ? searchLessons(searchEntries, searchQuery).slice(0, 12) : [];
+  // 看板 #222：年級卡選中態＋捲到該年級段。
+  const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
+  const termSectionRefs = useRef(new Map<number, HTMLElement>());
+  const pendingGradeScroll = useRef<number | null>(null);
+  const selectGrade = (grade: number) => {
+    setSelectedGrade(grade);
+    const section = termSectionRefs.current.get(grade);
+    if (section) { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    // 目前版本沒有這個年級（如康軒只有一年級）：切到有該年級的版本再捲。
+    const gradeEntry = index.grades.find((g) => g.grade === grade);
+    const publishers = gradeEntry?.terms.flatMap((tm) => tm.lessons.map((l) => publisherOf(l))) ?? [];
+    const target = index.versions.find((v) => v.open && publishers.includes(versionPublisher[v.id]));
+    if (target && target.id !== versionId) {
+      pendingGradeScroll.current = grade;
+      selectVersion(target.id);
+    }
+  };
+  useEffect(() => {
+    if (pendingGradeScroll.current === null) return;
+    const grade = pendingGradeScroll.current;
+    pendingGradeScroll.current = null;
+    requestAnimationFrame(() =>
+      termSectionRefs.current.get(grade)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }, [versionId]);
 
   // 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳（WEB-PLAN 第 10 節）
   useEffect(() => {
@@ -239,12 +285,13 @@ export function Home({
           <button
             key={g.grade}
             type="button"
-            className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}`}
+            className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}${selectedGrade === g.grade ? ' grade-selected' : ''}`}
             style={{ backgroundImage: `url(${HOME_SKINS}grade-${g.grade}.webp)` }}
             data-testid="grade-card" data-ui="grade-btn"
             data-grade={g.grade}
             data-open={String(g.open)}
-            onClick={g.open ? undefined : () => onOpenLockedGrade(g.grade)}
+            aria-pressed={selectedGrade === g.grade}
+            onClick={g.open ? () => selectGrade(g.grade) : () => onOpenLockedGrade(g.grade)}
             aria-label={
               g.open
                 ? `${GRADE_NAMES[g.grade - 1]}年級，${vLessonCount} 課，${vCharCount} 字`
@@ -264,6 +311,44 @@ export function Home({
         })}
       </div>
 
+      <div className="home-search">
+        <label className="home-search-label" htmlFor="home-search-input">找課程</label>
+        <input
+          id="home-search-input"
+          type="search"
+          className="home-search-input"
+          data-testid="home-search"
+          value={searchQuery}
+          placeholder="輸入生字、語詞或課名"
+          onFocus={loadSearchWords}
+          onChange={(e) => { loadSearchWords(); setSearchQuery(e.target.value); }}
+        />
+        {searchQuery.trim() && (
+          <div className="home-search-results" data-testid="home-search-results">
+            {searchResults.length === 0
+              ? <p className="home-search-empty" role="status">找不到「{searchQuery.trim()}」的課程</p>
+              : searchResults.map((r) => {
+                  const locked = isLessonSupportLocked(progress, r.lessonId, totalStars);
+                  return (
+                    <button
+                      key={r.lessonId}
+                      type="button"
+                      className="home-search-result"
+                      data-testid="home-search-result"
+                      data-lesson={r.lessonId}
+                      onClick={() => locked ? setSupportOpen(true) : onOpenLesson(r.lessonId)}
+                    >
+                      <span className="home-search-result-title">{r.title}</span>
+                      <span className="home-search-result-meta">
+                        {GRADE_NAMES[r.grade - 1]}年級{r.term}學期・{r.entry.lesson === 0 ? '首課' : `第 ${r.entry.lesson} 課`}
+                      </span>
+                    </button>
+                  );
+                })}
+          </div>
+        )}
+      </div>
+
       {index.grades.filter((g) => g.open).flatMap((g) =>
         (['上', '下'] as const).flatMap((term) => {
           // Different publishers may provide separate groups for the same
@@ -273,7 +358,8 @@ export function Home({
             .flatMap((group) => group.lessons.filter(inVersion));
           if (lessons.length === 0) return [];
           return [
-            <section key={`${g.grade}-${term}`} className="term-section">
+            <section key={`${g.grade}-${term}`} className="term-section" data-grade={g.grade}
+              ref={(el) => { if (el && term === '上') termSectionRefs.current.set(g.grade, el); }}>
               <h2 className={`term-title${g.grade === 1 && term === '上' ? ' home-visually-hidden' : ''}`}>
                 {GRADE_NAMES[g.grade - 1]}年級{term}學期
               </h2>

@@ -11,8 +11,10 @@ export function confirmSupporter(progress: Progress, confirmed: boolean): Progre
   return { ...progress, supporterConfirmed: confirmed };
 }
 
-export function totalQuizStars(progress: Progress): number {
-  return Object.keys(progress.quizStars).reduce((sum, id) => sum + lessonQuizStarTotal(progress, id), 0);
+// 看板 #222：傳入已知課清單時，orphan 課（已不存在）的星數不計入總星。
+export function totalQuizStars(progress: Progress, knownLessonIds?: Iterable<string>): number {
+  const ids = knownLessonIds ? [...knownLessonIds] : Object.keys(progress.quizStars);
+  return ids.reduce((sum, id) => sum + lessonQuizStarTotal(progress, id), 0);
 }
 
 export function isLessonSupportLocked(progress: Progress, lessonId: string, total = totalQuizStars(progress)): boolean {
