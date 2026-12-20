@@ -4921,5 +4921,450 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l12:example-word:不止",
+   "target": "不止",
+   "text": "這裡不止一個人。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "止",
+     "z": "ㄓˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:一半",
+   "target": "一半",
+   "text": "蘋果我吃了一半。",
+   "ruby": [
+    {
+     "c": "蘋",
+     "z": "ㄆㄧㄥˊ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "半",
+     "z": "ㄅㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:種田",
+   "target": "種田",
+   "text": "爺爺在種田。",
+   "ruby": [
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "爺",
+     "z": "˙ㄧㄝ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "種",
+     "z": "ㄓㄨㄥˋ"
+    },
+    {
+     "c": "田",
+     "z": "ㄊㄧㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:辛苦",
+   "target": "辛苦",
+   "text": "工作很辛苦。",
+   "ruby": [
+    {
+     "c": "工",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "作",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "辛",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "苦",
+     "z": "ㄎㄨˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:加油",
+   "target": "加油",
+   "text": "我們一起加油！",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "加",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "油",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "！",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:不能",
+   "target": "不能",
+   "text": "這裡不能跑步。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "能",
+     "z": "ㄋㄥˊ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:收成",
+   "target": "收成",
+   "text": "今年收成很好。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "年",
+     "z": "ㄋㄧㄢˊ"
+    },
+    {
+     "c": "收",
+     "z": "ㄕㄡ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l12:example-word:分享",
+   "target": "分享",
+   "text": "我們分享蛋糕。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "分",
+     "z": "ㄈㄣ"
+    },
+    {
+     "c": "享",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "蛋",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "糕",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l12:dictation-char:止",
+   "type": "dictation",
+   "target": "止",
+   "line": "不止一半。（止ㄓˇ）",
+   "zhuyin": "ㄓˇ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:半",
+   "type": "dictation",
+   "target": "半",
+   "line": "瓜分一半。（半ㄅㄢˋ）",
+   "zhuyin": "ㄅㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:羊",
+   "type": "dictation",
+   "target": "羊",
+   "line": "小羊吃草。（羊ㄧㄤˊ）",
+   "zhuyin": "ㄧㄤˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:田",
+   "type": "dictation",
+   "target": "田",
+   "line": "田裡有瓜苗。（田ㄊㄧㄢˊ）",
+   "zhuyin": "ㄊㄧㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:再",
+   "type": "dictation",
+   "target": "再",
+   "line": "再來一次。（再ㄗㄞˋ）",
+   "zhuyin": "ㄗㄞˋ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:瓜",
+   "type": "dictation",
+   "target": "瓜",
+   "line": "西瓜好大。（瓜ㄍㄨㄚ）",
+   "zhuyin": "ㄍㄨㄚ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:苗",
+   "type": "dictation",
+   "target": "苗",
+   "line": "瓜苗長高了。（苗ㄇㄧㄠˊ）",
+   "zhuyin": "ㄇㄧㄠˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:辛",
+   "type": "dictation",
+   "target": "辛",
+   "line": "種田很辛苦。（辛ㄒㄧㄣ）",
+   "zhuyin": "ㄒㄧㄣ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:苦",
+   "type": "dictation",
+   "target": "苦",
+   "line": "苦瓜不甜。（苦ㄎㄨˇ）",
+   "zhuyin": "ㄎㄨˇ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:油",
+   "type": "dictation",
+   "target": "油",
+   "line": "葉子油油的。（油ㄧㄡˊ）",
+   "zhuyin": "ㄧㄡˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:能",
+   "type": "dictation",
+   "target": "能",
+   "line": "小羊能跑。（能ㄋㄥˊ）",
+   "zhuyin": "ㄋㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:收",
+   "type": "dictation",
+   "target": "收",
+   "line": "收成好多。（收ㄕㄡ）",
+   "zhuyin": "ㄕㄡ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:甜",
+   "type": "dictation",
+   "target": "甜",
+   "line": "瓜甜甜的。（甜ㄊㄧㄢˊ）",
+   "zhuyin": "ㄊㄧㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:分",
+   "type": "dictation",
+   "target": "分",
+   "line": "我分享西瓜。（分ㄈㄣ）",
+   "zhuyin": "ㄈㄣ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-char:享",
+   "type": "dictation",
+   "target": "享",
+   "line": "分享很快樂。（享ㄒㄧㄤˇ）",
+   "zhuyin": "ㄒㄧㄤˇ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:不止",
+   "type": "dictation",
+   "target": "不止",
+   "line": "這裡不止一個人。（語詞：不止）",
+   "zhuyin": "ㄅㄨˋ ㄓˇ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:一半",
+   "type": "dictation",
+   "target": "一半",
+   "line": "蘋果我吃了一半。（語詞：一半）",
+   "zhuyin": "ㄧˊ ㄅㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:種田",
+   "type": "dictation",
+   "target": "種田",
+   "line": "爺爺在種田。（語詞：種田）",
+   "zhuyin": "ㄓㄨㄥˋ ㄊㄧㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:辛苦",
+   "type": "dictation",
+   "target": "辛苦",
+   "line": "工作很辛苦。（語詞：辛苦）",
+   "zhuyin": "ㄒㄧㄣ ㄎㄨˇ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:加油",
+   "type": "dictation",
+   "target": "加油",
+   "line": "我們一起加油！（語詞：加油）",
+   "zhuyin": "ㄐㄧㄚ ㄧㄡˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:不能",
+   "type": "dictation",
+   "target": "不能",
+   "line": "這裡不能跑步。（語詞：不能）",
+   "zhuyin": "ㄅㄨˋ ㄋㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:收成",
+   "type": "dictation",
+   "target": "收成",
+   "line": "今年收成很好。（語詞：收成）",
+   "zhuyin": "ㄕㄡ ㄔㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l12:dictation-word:分享",
+   "type": "dictation",
+   "target": "分享",
+   "line": "我們分享蛋糕。（語詞：分享）",
+   "zhuyin": "ㄈㄣ ㄒㄧㄤˇ"
+  }
+ ]
 }

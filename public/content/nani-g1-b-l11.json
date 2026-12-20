@@ -4763,5 +4763,522 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l11:example-word:星星",
+   "target": "星星",
+   "text": "星星一閃一閃。",
+   "ruby": [
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "閃",
+     "z": "ㄕㄢˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "閃",
+     "z": "ㄕㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:鴨子",
+   "target": "鴨子",
+   "text": "鴨子在水裡游。",
+   "ruby": [
+    {
+     "c": "鴨",
+     "z": "ㄧㄚ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:外面",
+   "target": "外面",
+   "text": "外面下雨了。",
+   "ruby": [
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:許多",
+   "target": "許多",
+   "text": "這裡有許多花。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "許",
+     "z": "ㄒㄩˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:池塘",
+   "target": "池塘",
+   "text": "池塘裡有魚。",
+   "ruby": [
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "塘",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:波紋",
+   "target": "波紋",
+   "text": "水面有波紋。",
+   "ruby": [
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "波",
+     "z": "ㄅㄛ"
+    },
+    {
+     "c": "紋",
+     "z": "ㄨㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:不見",
+   "target": "不見",
+   "text": "我的筆不見了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "筆",
+     "z": "ㄅㄧˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˊ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:快樂",
+   "target": "快樂",
+   "text": "祝你生日快樂！",
+   "ruby": [
+    {
+     "c": "祝",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "日",
+     "z": "ㄖˋ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "樂",
+     "z": "ㄌㄜˋ"
+    },
+    {
+     "c": "！",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:告訴",
+   "target": "告訴",
+   "text": "請告訴我答案。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "告",
+     "z": "ㄍㄠˋ"
+    },
+    {
+     "c": "訴",
+     "z": "ㄙㄨˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚˊ"
+    },
+    {
+     "c": "案",
+     "z": "ㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l11:example-word:奇怪",
+   "target": "奇怪",
+   "text": "這件事很奇怪。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "件",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "奇",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "怪",
+     "z": "ㄍㄨㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l11:dictation-char:星",
+   "type": "dictation",
+   "target": "星",
+   "line": "星星亮亮的。（星ㄒㄧㄥ）",
+   "zhuyin": "ㄒㄧㄥ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:面",
+   "type": "dictation",
+   "target": "面",
+   "line": "水面有星星。（面ㄇㄧㄢˋ）",
+   "zhuyin": "ㄇㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:許",
+   "type": "dictation",
+   "target": "許",
+   "line": "許多星星。（許ㄒㄩˇ）",
+   "zhuyin": "ㄒㄩˇ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:池",
+   "type": "dictation",
+   "target": "池",
+   "line": "池塘裡有鴨。（池ㄔˊ）",
+   "zhuyin": "ㄔˊ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:圈",
+   "type": "dictation",
+   "target": "圈",
+   "line": "水裡一圈。（圈ㄑㄩㄢ）",
+   "zhuyin": "ㄑㄩㄢ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:波",
+   "type": "dictation",
+   "target": "波",
+   "line": "水波一圈圈。（波ㄅㄛ）",
+   "zhuyin": "ㄅㄛ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:紋",
+   "type": "dictation",
+   "target": "紋",
+   "line": "波紋好漂亮。（紋ㄨㄣˊ）",
+   "zhuyin": "ㄨㄣˊ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:見",
+   "type": "dictation",
+   "target": "見",
+   "line": "我看見星星。（見ㄐㄧㄢˋ）",
+   "zhuyin": "ㄐㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:快",
+   "type": "dictation",
+   "target": "快",
+   "line": "鴨子快跑。（快ㄎㄨㄞˋ）",
+   "zhuyin": "ㄎㄨㄞˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:告",
+   "type": "dictation",
+   "target": "告",
+   "line": "我告訴你。（告ㄍㄠˋ）",
+   "zhuyin": "ㄍㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:訴",
+   "type": "dictation",
+   "target": "訴",
+   "line": "他告訴我。（訴ㄙㄨˋ）",
+   "zhuyin": "ㄙㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:光",
+   "type": "dictation",
+   "target": "光",
+   "line": "星光亮亮的。（光ㄍㄨㄤ）",
+   "zhuyin": "ㄍㄨㄤ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:拉",
+   "type": "dictation",
+   "target": "拉",
+   "line": "我拉你的手。（拉ㄌㄚ）",
+   "zhuyin": "ㄌㄚ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:怪",
+   "type": "dictation",
+   "target": "怪",
+   "line": "好奇怪啊。（怪ㄍㄨㄞˋ）",
+   "zhuyin": "ㄍㄨㄞˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-char:呀",
+   "type": "dictation",
+   "target": "呀",
+   "line": "來呀，看星星。（呀˙ㄧㄚ）",
+   "zhuyin": "˙ㄧㄚ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:星星",
+   "type": "dictation",
+   "target": "星星",
+   "line": "星星一閃一閃。（語詞：星星）",
+   "zhuyin": "ㄒㄧㄥ ˙ㄒㄧㄥ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:鴨子",
+   "type": "dictation",
+   "target": "鴨子",
+   "line": "鴨子在水裡游。（語詞：鴨子）",
+   "zhuyin": "ㄧㄚ ˙ㄗ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:外面",
+   "type": "dictation",
+   "target": "外面",
+   "line": "外面下雨了。（語詞：外面）",
+   "zhuyin": "ㄨㄞˋ ㄇㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:許多",
+   "type": "dictation",
+   "target": "許多",
+   "line": "這裡有許多花。（語詞：許多）",
+   "zhuyin": "ㄒㄩˇ ㄉㄨㄛ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:池塘",
+   "type": "dictation",
+   "target": "池塘",
+   "line": "池塘裡有魚。（語詞：池塘）",
+   "zhuyin": "ㄔˊ ㄊㄤˊ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:波紋",
+   "type": "dictation",
+   "target": "波紋",
+   "line": "水面有波紋。（語詞：波紋）",
+   "zhuyin": "ㄅㄛ ㄨㄣˊ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:不見",
+   "type": "dictation",
+   "target": "不見",
+   "line": "我的筆不見了。（語詞：不見）",
+   "zhuyin": "ㄅㄨˊ ㄐㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:快樂",
+   "type": "dictation",
+   "target": "快樂",
+   "line": "祝你生日快樂！（語詞：快樂）",
+   "zhuyin": "ㄎㄨㄞˋ ㄌㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:告訴",
+   "type": "dictation",
+   "target": "告訴",
+   "line": "請告訴我答案。（語詞：告訴）",
+   "zhuyin": "ㄍㄠˋ ㄙㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l11:dictation-word:奇怪",
+   "type": "dictation",
+   "target": "奇怪",
+   "line": "這件事很奇怪。（語詞：奇怪）",
+   "zhuyin": "ㄑㄧˊ ㄍㄨㄞˋ"
+  }
+ ]
 }

@@ -6198,5 +6198,400 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l07:example-word:畫畫",
+   "target": "畫畫",
+   "text": "妹妹在畫畫。",
+   "ruby": [
+    {
+     "c": "妹",
+     "z": "ㄇㄟˋ"
+    },
+    {
+     "c": "妹",
+     "z": "˙ㄇㄟ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07:example-word:祝福",
+   "target": "祝福",
+   "text": "我祝福你健康。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "祝",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "福",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "健",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "康",
+     "z": "ㄎㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07:example-word:笑臉",
+   "target": "笑臉",
+   "text": "她的笑臉很美。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "臉",
+     "z": "ㄌㄧㄢˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07:example-word:感謝",
+   "target": "感謝",
+   "text": "感謝老師教我。",
+   "ruby": [
+    {
+     "c": "感",
+     "z": "ㄍㄢˇ"
+    },
+    {
+     "c": "謝",
+     "z": "ㄒㄧㄝˋ"
+    },
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07:example-word:老師",
+   "target": "老師",
+   "text": "老師在教室裡。",
+   "ruby": [
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07:example-word:漂亮",
+   "target": "漂亮",
+   "text": "她穿得很漂亮。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "穿",
+     "z": "ㄔㄨㄢ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "漂",
+     "z": "ㄆㄧㄠˋ"
+    },
+    {
+     "c": "亮",
+     "z": "˙ㄌㄧㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l07:example-word:蛋糕",
+   "target": "蛋糕",
+   "text": "蛋糕很好吃。",
+   "ruby": [
+    {
+     "c": "蛋",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "糕",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l07:dictation-char:畫",
+   "type": "dictation",
+   "target": "畫",
+   "line": "我愛畫畫。（畫ㄏㄨㄚˋ）",
+   "zhuyin": "ㄏㄨㄚˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:愛",
+   "type": "dictation",
+   "target": "愛",
+   "line": "我愛畫圖。（愛ㄞˋ）",
+   "zhuyin": "ㄞˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:送",
+   "type": "dictation",
+   "target": "送",
+   "line": "我送畫給老師。（送ㄙㄨㄥˋ）",
+   "zhuyin": "ㄙㄨㄥˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:寫",
+   "type": "dictation",
+   "target": "寫",
+   "line": "我寫好了。（寫ㄒㄧㄝˇ）",
+   "zhuyin": "ㄒㄧㄝˇ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:祝",
+   "type": "dictation",
+   "target": "祝",
+   "line": "祝你快樂。（祝ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:張",
+   "type": "dictation",
+   "target": "張",
+   "line": "這是一張畫。（張ㄓㄤ）",
+   "zhuyin": "ㄓㄤ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:臉",
+   "type": "dictation",
+   "target": "臉",
+   "line": "老師的笑臉。（臉ㄌㄧㄢˇ）",
+   "zhuyin": "ㄌㄧㄢˇ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:感",
+   "type": "dictation",
+   "target": "感",
+   "line": "我感謝老師。（感ㄍㄢˇ）",
+   "zhuyin": "ㄍㄢˇ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:謝",
+   "type": "dictation",
+   "target": "謝",
+   "line": "謝謝老師。（謝ㄒㄧㄝˋ）",
+   "zhuyin": "ㄒㄧㄝˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:老",
+   "type": "dictation",
+   "target": "老",
+   "line": "老師來了。（老ㄌㄠˇ）",
+   "zhuyin": "ㄌㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:師",
+   "type": "dictation",
+   "target": "師",
+   "line": "我愛老師。（師ㄕ）",
+   "zhuyin": "ㄕ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:啊",
+   "type": "dictation",
+   "target": "啊",
+   "line": "好啊！（啊˙ㄚ）",
+   "zhuyin": "˙ㄚ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:還",
+   "type": "dictation",
+   "target": "還",
+   "line": "我還想畫。（還ㄏㄞˊ）",
+   "zhuyin": "ㄏㄞˊ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:漂",
+   "type": "dictation",
+   "target": "漂",
+   "line": "畫好漂亮。（漂ㄆㄧㄠˋ）",
+   "zhuyin": "ㄆㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-char:亮",
+   "type": "dictation",
+   "target": "亮",
+   "line": "天亮了。（亮ㄌㄧㄤˋ）",
+   "zhuyin": "ㄌㄧㄤˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:畫畫",
+   "type": "dictation",
+   "target": "畫畫",
+   "line": "妹妹在畫畫。（語詞：畫畫）",
+   "zhuyin": "ㄏㄨㄚˋ ㄏㄨㄚˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:祝福",
+   "type": "dictation",
+   "target": "祝福",
+   "line": "我祝福你健康。（語詞：祝福）",
+   "zhuyin": "ㄓㄨˋ ㄈㄨˊ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:笑臉",
+   "type": "dictation",
+   "target": "笑臉",
+   "line": "她的笑臉很美。（語詞：笑臉）",
+   "zhuyin": "ㄒㄧㄠˋ ㄌㄧㄢˇ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:感謝",
+   "type": "dictation",
+   "target": "感謝",
+   "line": "感謝老師教我。（語詞：感謝）",
+   "zhuyin": "ㄍㄢˇ ㄒㄧㄝˋ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:老師",
+   "type": "dictation",
+   "target": "老師",
+   "line": "老師在教室裡。（語詞：老師）",
+   "zhuyin": "ㄌㄠˇ ㄕ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:漂亮",
+   "type": "dictation",
+   "target": "漂亮",
+   "line": "她穿得很漂亮。（語詞：漂亮）",
+   "zhuyin": "ㄆㄧㄠˋ ˙ㄌㄧㄤ"
+  },
+  {
+   "id": "nani-g1-b-l07:dictation-word:蛋糕",
+   "type": "dictation",
+   "target": "蛋糕",
+   "line": "蛋糕很好吃。（語詞：蛋糕）",
+   "zhuyin": "ㄉㄢˋ ㄍㄠ"
+  }
+ ]
 }

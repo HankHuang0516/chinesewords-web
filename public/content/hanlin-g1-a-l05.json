@@ -4148,5 +4148,249 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-a-l05:example-word:滑梯",
+   "target": "滑梯",
+   "text": "我喜歡玩滑梯。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "滑",
+     "z": "ㄏㄨㄚˊ"
+    },
+    {
+     "c": "梯",
+     "z": "ㄊㄧ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l05:example-word:天上",
+   "target": "天上",
+   "text": "天上有白雲。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "白",
+     "z": "ㄅㄞˊ"
+    },
+    {
+     "c": "雲",
+     "z": "ㄩㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l05:example-word:棉花糖",
+   "target": "棉花糖",
+   "text": "我吃棉花糖。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "棉",
+     "z": "ㄇㄧㄢˊ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "糖",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l05:example-word:下去",
+   "target": "下去",
+   "text": "小貓跳下去。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:彩",
+   "type": "dictation",
+   "target": "彩",
+   "line": "彩虹很美。（彩ㄘㄞˇ）",
+   "zhuyin": "ㄘㄞˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:上",
+   "type": "dictation",
+   "target": "上",
+   "line": "天上有雲。（上ㄕㄤˋ）",
+   "zhuyin": "ㄕㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:好",
+   "type": "dictation",
+   "target": "好",
+   "line": "滑梯好玩。（好ㄏㄠˇ）",
+   "zhuyin": "ㄏㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:想",
+   "type": "dictation",
+   "target": "想",
+   "line": "我想玩球。（想ㄒㄧㄤˇ）",
+   "zhuyin": "ㄒㄧㄤˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:爬",
+   "type": "dictation",
+   "target": "爬",
+   "line": "我爬上滑梯。（爬ㄆㄚˊ）",
+   "zhuyin": "ㄆㄚˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:看",
+   "type": "dictation",
+   "target": "看",
+   "line": "我看見花。（看ㄎㄢˋ）",
+   "zhuyin": "ㄎㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:沒",
+   "type": "dictation",
+   "target": "沒",
+   "line": "我沒看見。（沒ㄇㄟˊ）",
+   "zhuyin": "ㄇㄟˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:棉",
+   "type": "dictation",
+   "target": "棉",
+   "line": "棉花軟軟的。（棉ㄇㄧㄢˊ）",
+   "zhuyin": "ㄇㄧㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:花",
+   "type": "dictation",
+   "target": "花",
+   "line": "小花很美。（花ㄏㄨㄚ）",
+   "zhuyin": "ㄏㄨㄚ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:下",
+   "type": "dictation",
+   "target": "下",
+   "line": "我滑下去。（下ㄒㄧㄚˋ）",
+   "zhuyin": "ㄒㄧㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:泡",
+   "type": "dictation",
+   "target": "泡",
+   "line": "泡泡飛走了。（泡ㄆㄠˋ）",
+   "zhuyin": "ㄆㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-char:池",
+   "type": "dictation",
+   "target": "池",
+   "line": "水池裡有魚。（池ㄔˊ）",
+   "zhuyin": "ㄔˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-word:滑梯",
+   "type": "dictation",
+   "target": "滑梯",
+   "line": "我喜歡玩滑梯。（語詞：滑梯）",
+   "zhuyin": "ㄏㄨㄚˊ ㄊㄧ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-word:天上",
+   "type": "dictation",
+   "target": "天上",
+   "line": "天上有白雲。（語詞：天上）",
+   "zhuyin": "ㄊㄧㄢ ㄕㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-word:棉花糖",
+   "type": "dictation",
+   "target": "棉花糖",
+   "line": "我吃棉花糖。（語詞：棉花糖）",
+   "zhuyin": "ㄇㄧㄢˊ ㄏㄨㄚ ㄊㄤˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l05:dictation-word:下去",
+   "type": "dictation",
+   "target": "下去",
+   "line": "小貓跳下去。（語詞：下去）",
+   "zhuyin": "ㄒㄧㄚˋ ㄑㄩˋ"
+  }
+ ]
 }

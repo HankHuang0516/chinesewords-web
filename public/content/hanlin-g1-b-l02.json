@@ -5390,5 +5390,438 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l02:example-word:唱歌",
+   "target": "唱歌",
+   "text": "小鳥在唱歌。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "唱",
+     "z": "ㄔㄤˋ"
+    },
+    {
+     "c": "歌",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:輕輕",
+   "target": "輕輕",
+   "text": "請輕輕關門。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "輕",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "輕",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "關",
+     "z": "ㄍㄨㄢ"
+    },
+    {
+     "c": "門",
+     "z": "ㄇㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:快樂",
+   "target": "快樂",
+   "text": "我今天很快樂。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "樂",
+     "z": "ㄌㄜˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:大街",
+   "target": "大街",
+   "text": "大街上人很多。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "街",
+     "z": "ㄐㄧㄝ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:高興",
+   "target": "高興",
+   "text": "我很高興見到你。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "興",
+     "z": "ㄒㄧㄥˋ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:稻苗",
+   "target": "稻苗",
+   "text": "田裡有稻苗。",
+   "ruby": [
+    {
+     "c": "田",
+     "z": "ㄊㄧㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "稻",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "苗",
+     "z": "ㄇㄧㄠˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:小朋友",
+   "target": "小朋友",
+   "text": "小朋友在玩球。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l02:example-word:招手",
+   "target": "招手",
+   "text": "他向我招手。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "向",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "招",
+     "z": "ㄓㄠ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:雨",
+   "type": "dictation",
+   "target": "雨",
+   "line": "小雨來了。（雨ㄩˇ）",
+   "zhuyin": "ㄩˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:唱",
+   "type": "dictation",
+   "target": "唱",
+   "line": "小雨唱歌了。（唱ㄔㄤˋ）",
+   "zhuyin": "ㄔㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:歌",
+   "type": "dictation",
+   "target": "歌",
+   "line": "我愛唱歌。（歌ㄍㄜ）",
+   "zhuyin": "ㄍㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:過",
+   "type": "dictation",
+   "target": "過",
+   "line": "我過小河。（過ㄍㄨㄛˋ）",
+   "zhuyin": "ㄍㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:河",
+   "type": "dictation",
+   "target": "河",
+   "line": "河裡有魚。（河ㄏㄜˊ）",
+   "zhuyin": "ㄏㄜˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:輕",
+   "type": "dictation",
+   "target": "輕",
+   "line": "風輕輕吹。（輕ㄑㄧㄥ）",
+   "zhuyin": "ㄑㄧㄥ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:快",
+   "type": "dictation",
+   "target": "快",
+   "line": "小魚快游。（快ㄎㄨㄞˋ）",
+   "zhuyin": "ㄎㄨㄞˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:樂",
+   "type": "dictation",
+   "target": "樂",
+   "line": "我好快樂。（樂ㄩㄝˋ）",
+   "zhuyin": "ㄩㄝˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:街",
+   "type": "dictation",
+   "target": "街",
+   "line": "我走在大街。（街ㄐㄧㄝ）",
+   "zhuyin": "ㄐㄧㄝ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:興",
+   "type": "dictation",
+   "target": "興",
+   "line": "我好高興。（興ㄒㄧㄥˋ）",
+   "zhuyin": "ㄒㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:魚",
+   "type": "dictation",
+   "target": "魚",
+   "line": "河裡有小魚。（魚ㄩˊ）",
+   "zhuyin": "ㄩˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:朋",
+   "type": "dictation",
+   "target": "朋",
+   "line": "我朋友來了。（朋ㄆㄥˊ）",
+   "zhuyin": "ㄆㄥˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:友",
+   "type": "dictation",
+   "target": "友",
+   "line": "朋友招手了。（友ㄧㄡˇ）",
+   "zhuyin": "ㄧㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:招",
+   "type": "dictation",
+   "target": "招",
+   "line": "他向我招手。（招ㄓㄠ）",
+   "zhuyin": "ㄓㄠ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-char:手",
+   "type": "dictation",
+   "target": "手",
+   "line": "我舉起小手。（手ㄕㄡˇ）",
+   "zhuyin": "ㄕㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:唱歌",
+   "type": "dictation",
+   "target": "唱歌",
+   "line": "小鳥在唱歌。（語詞：唱歌）",
+   "zhuyin": "ㄔㄤˋ ㄍㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:輕輕",
+   "type": "dictation",
+   "target": "輕輕",
+   "line": "請輕輕關門。（語詞：輕輕）",
+   "zhuyin": "ㄑㄧㄥ ㄑㄧㄥ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:快樂",
+   "type": "dictation",
+   "target": "快樂",
+   "line": "我今天很快樂。（語詞：快樂）",
+   "zhuyin": "ㄎㄨㄞˋ ㄌㄜˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:大街",
+   "type": "dictation",
+   "target": "大街",
+   "line": "大街上人很多。（語詞：大街）",
+   "zhuyin": "ㄉㄚˋ ㄐㄧㄝ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:高興",
+   "type": "dictation",
+   "target": "高興",
+   "line": "我很高興見到你。（語詞：高興）",
+   "zhuyin": "ㄍㄠ ㄒㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:稻苗",
+   "type": "dictation",
+   "target": "稻苗",
+   "line": "田裡有稻苗。（語詞：稻苗）",
+   "zhuyin": "ㄉㄠˋ ㄇㄧㄠˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:小朋友",
+   "type": "dictation",
+   "target": "小朋友",
+   "line": "小朋友在玩球。（語詞：小朋友）",
+   "zhuyin": "ㄒㄧㄠˇ ㄆㄥˊ ˙ㄧㄡ"
+  },
+  {
+   "id": "hanlin-g1-b-l02:dictation-word:招手",
+   "type": "dictation",
+   "target": "招手",
+   "line": "他向我招手。（語詞：招手）",
+   "zhuyin": "ㄓㄠ ㄕㄡˇ"
+  }
+ ]
 }

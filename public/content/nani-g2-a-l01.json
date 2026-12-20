@@ -5375,5 +5375,577 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l01:example-word:打招呼",
+   "target": "打招呼",
+   "text": "我向老師打招呼。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "向",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "招",
+     "z": "ㄓㄠ"
+    },
+    {
+     "c": "呼",
+     "z": "ㄏㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:白雲",
+   "target": "白雲",
+   "text": "天空飄著朵朵白雲。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "飄",
+     "z": "ㄆㄧㄠ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "白",
+     "z": "ㄅㄞˊ"
+    },
+    {
+     "c": "雲",
+     "z": "ㄩㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:向前",
+   "target": "向前",
+   "text": "小火車向前開去。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "火",
+     "z": "ㄏㄨㄛˇ"
+    },
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "向",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:美麗",
+   "target": "美麗",
+   "text": "公園裡的花真美麗。",
+   "ruby": [
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "麗",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:水柱",
+   "target": "水柱",
+   "text": "水柱從噴泉噴出來。",
+   "ruby": [
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "柱",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "噴",
+     "z": "ㄆㄣ"
+    },
+    {
+     "c": "泉",
+     "z": "ㄑㄩㄢˊ"
+    },
+    {
+     "c": "噴",
+     "z": "ㄆㄣ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:試一試",
+   "target": "試一試",
+   "text": "不會的事可以試一試。",
+   "ruby": [
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "可",
+     "z": "ㄎㄜˇ"
+    },
+    {
+     "c": "以",
+     "z": "ㄧˇ"
+    },
+    {
+     "c": "試",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "試",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:用力",
+   "target": "用力",
+   "text": "他用力把門推開。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "把",
+     "z": "ㄅㄚˇ"
+    },
+    {
+     "c": "門",
+     "z": "ㄇㄣˊ"
+    },
+    {
+     "c": "推",
+     "z": "ㄊㄨㄟ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:第一次",
+   "target": "第一次",
+   "text": "這是我第一次游泳。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "第",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "次",
+     "z": "ㄘˋ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l01:example-word:成功",
+   "target": "成功",
+   "text": "我們成功完成任務。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "功",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "完",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "任",
+     "z": "ㄖㄣˋ"
+    },
+    {
+     "c": "務",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l01:dictation-char:呼",
+   "type": "dictation",
+   "target": "呼",
+   "line": "我打招呼。（呼ㄏㄨ）",
+   "zhuyin": "ㄏㄨ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:白",
+   "type": "dictation",
+   "target": "白",
+   "line": "白雲好白。（白ㄅㄞˊ）",
+   "zhuyin": "ㄅㄞˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:雲",
+   "type": "dictation",
+   "target": "雲",
+   "line": "雲在天上。（雲ㄩㄣˊ）",
+   "zhuyin": "ㄩㄣˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:柔",
+   "type": "dictation",
+   "target": "柔",
+   "line": "雲好柔軟。（柔ㄖㄡˊ）",
+   "zhuyin": "ㄖㄡˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:前",
+   "type": "dictation",
+   "target": "前",
+   "line": "我向前走。（前ㄑㄧㄢˊ）",
+   "zhuyin": "ㄑㄧㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:游",
+   "type": "dictation",
+   "target": "游",
+   "line": "魚在游水。（游ㄧㄡˊ）",
+   "zhuyin": "ㄧㄡˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:噴",
+   "type": "dictation",
+   "target": "噴",
+   "line": "水噴出來。（噴ㄆㄣ）",
+   "zhuyin": "ㄆㄣ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:美",
+   "type": "dictation",
+   "target": "美",
+   "line": "花好美。（美ㄇㄟˇ）",
+   "zhuyin": "ㄇㄟˇ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:麗",
+   "type": "dictation",
+   "target": "麗",
+   "line": "花真美麗。（麗ㄌㄧˋ）",
+   "zhuyin": "ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:柱",
+   "type": "dictation",
+   "target": "柱",
+   "line": "水柱好高。（柱ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:試",
+   "type": "dictation",
+   "target": "試",
+   "line": "我試一試。（試ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:吸",
+   "type": "dictation",
+   "target": "吸",
+   "line": "我吸一口氣。（吸ㄒㄧ）",
+   "zhuyin": "ㄒㄧ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:用",
+   "type": "dictation",
+   "target": "用",
+   "line": "我用力吹。（用ㄩㄥˋ）",
+   "zhuyin": "ㄩㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:力",
+   "type": "dictation",
+   "target": "力",
+   "line": "他力氣大。（力ㄌㄧˋ）",
+   "zhuyin": "ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:哇",
+   "type": "dictation",
+   "target": "哇",
+   "line": "哇，好美。（哇ㄨㄚ）",
+   "zhuyin": "ㄨㄚ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:又",
+   "type": "dictation",
+   "target": "又",
+   "line": "他又來了。（又ㄧㄡˋ）",
+   "zhuyin": "ㄧㄡˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:第",
+   "type": "dictation",
+   "target": "第",
+   "line": "我第一次來。（第ㄉㄧˋ）",
+   "zhuyin": "ㄉㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-char:功",
+   "type": "dictation",
+   "target": "功",
+   "line": "我成功了。（功ㄍㄨㄥ）",
+   "zhuyin": "ㄍㄨㄥ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:打招呼",
+   "type": "dictation",
+   "target": "打招呼",
+   "line": "我向老師打招呼。（語詞：打招呼）",
+   "zhuyin": "ㄉㄚˇ ㄓㄠ ㄏㄨ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:白雲",
+   "type": "dictation",
+   "target": "白雲",
+   "line": "天空飄著朵朵白雲。（語詞：白雲）",
+   "zhuyin": "ㄅㄞˊ ㄩㄣˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:向前",
+   "type": "dictation",
+   "target": "向前",
+   "line": "小火車向前開去。（語詞：向前）",
+   "zhuyin": "ㄒㄧㄤˋ ㄑㄧㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:美麗",
+   "type": "dictation",
+   "target": "美麗",
+   "line": "公園裡的花真美麗。（語詞：美麗）",
+   "zhuyin": "ㄇㄟˇ ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:水柱",
+   "type": "dictation",
+   "target": "水柱",
+   "line": "水柱從噴泉噴出來。（語詞：水柱）",
+   "zhuyin": "ㄕㄨㄟˇ ㄓㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:試一試",
+   "type": "dictation",
+   "target": "試一試",
+   "line": "不會的事可以試一試。（語詞：試一試）",
+   "zhuyin": "ㄕˋ ㄧ ㄕˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:用力",
+   "type": "dictation",
+   "target": "用力",
+   "line": "他用力把門推開。（語詞：用力）",
+   "zhuyin": "ㄩㄥˋ ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:第一次",
+   "type": "dictation",
+   "target": "第一次",
+   "line": "這是我第一次游泳。（語詞：第一次）",
+   "zhuyin": "ㄉㄧˋ ㄧ ㄘˋ"
+  },
+  {
+   "id": "nani-g2-a-l01:dictation-word:成功",
+   "type": "dictation",
+   "target": "成功",
+   "line": "我們成功完成任務。（語詞：成功）",
+   "zhuyin": "ㄔㄥˊ ㄍㄨㄥ"
+  }
+ ]
 }

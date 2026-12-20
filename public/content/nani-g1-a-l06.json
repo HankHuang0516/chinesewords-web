@@ -4272,5 +4272,288 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-a-l06:example-word:金魚",
+   "target": "金魚",
+   "text": "金魚在水裡游。",
+   "ruby": [
+    {
+     "c": "金",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l06:example-word:魚缸",
+   "target": "魚缸",
+   "text": "魚缸裡有金魚。",
+   "ruby": [
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "缸",
+     "z": "ㄍㄤ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "金",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l06:example-word:悄悄話",
+   "target": "悄悄話",
+   "text": "她說悄悄話。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "悄",
+     "z": "ㄑㄧㄠˇ"
+    },
+    {
+     "c": "悄",
+     "z": "ㄑㄧㄠˇ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l06:example-word:尾巴",
+   "target": "尾巴",
+   "text": "小狗搖尾巴。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "狗",
+     "z": "ㄍㄡˇ"
+    },
+    {
+     "c": "搖",
+     "z": "ㄧㄠˊ"
+    },
+    {
+     "c": "尾",
+     "z": "ㄨㄟˇ"
+    },
+    {
+     "c": "巴",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l06:example-word:紅花",
+   "target": "紅花",
+   "text": "紅花開得很美。",
+   "ruby": [
+    {
+     "c": "紅",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-a-l06:dictation-char:金",
+   "type": "dictation",
+   "target": "金",
+   "line": "金魚在水裡。（金ㄐㄧㄣ）",
+   "zhuyin": "ㄐㄧㄣ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:說",
+   "type": "dictation",
+   "target": "說",
+   "line": "我說你好。（說ㄕㄨㄛ）",
+   "zhuyin": "ㄕㄨㄛ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:句",
+   "type": "dictation",
+   "target": "句",
+   "line": "說一句話。（句ㄐㄩˋ）",
+   "zhuyin": "ㄐㄩˋ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:話",
+   "type": "dictation",
+   "target": "話",
+   "line": "他說話了。（話ㄏㄨㄚˋ）",
+   "zhuyin": "ㄏㄨㄚˋ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:兩",
+   "type": "dictation",
+   "target": "兩",
+   "line": "兩隻魚來了。（兩ㄌㄧㄤˇ）",
+   "zhuyin": "ㄌㄧㄤˇ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:都",
+   "type": "dictation",
+   "target": "都",
+   "line": "兩隻魚都來了。（都ㄉㄡ）",
+   "zhuyin": "ㄉㄡ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:悄",
+   "type": "dictation",
+   "target": "悄",
+   "line": "悄悄說話。（悄ㄑㄧㄠˇ）",
+   "zhuyin": "ㄑㄧㄠˇ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:尾",
+   "type": "dictation",
+   "target": "尾",
+   "line": "魚尾搖一搖。（尾ㄨㄟˇ）",
+   "zhuyin": "ㄨㄟˇ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:巴",
+   "type": "dictation",
+   "target": "巴",
+   "line": "金魚尾巴紅紅的。（巴ㄅㄚ）",
+   "zhuyin": "ㄅㄚ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:滿",
+   "type": "dictation",
+   "target": "滿",
+   "line": "水滿了。（滿ㄇㄢˇ）",
+   "zhuyin": "ㄇㄢˇ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-char:紅",
+   "type": "dictation",
+   "target": "紅",
+   "line": "金魚紅紅的。（紅ㄏㄨㄥˊ）",
+   "zhuyin": "ㄏㄨㄥˊ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-word:金魚",
+   "type": "dictation",
+   "target": "金魚",
+   "line": "金魚在水裡游。（語詞：金魚）",
+   "zhuyin": "ㄐㄧㄣ ㄩˊ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-word:魚缸",
+   "type": "dictation",
+   "target": "魚缸",
+   "line": "魚缸裡有金魚。（語詞：魚缸）",
+   "zhuyin": "ㄩˊ ㄍㄤ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-word:悄悄話",
+   "type": "dictation",
+   "target": "悄悄話",
+   "line": "她說悄悄話。（語詞：悄悄話）",
+   "zhuyin": "ㄑㄧㄠˇ ㄑㄧㄠˇ ㄏㄨㄚˋ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-word:尾巴",
+   "type": "dictation",
+   "target": "尾巴",
+   "line": "小狗搖尾巴。（語詞：尾巴）",
+   "zhuyin": "ㄨㄟˇ ˙ㄅㄚ"
+  },
+  {
+   "id": "nani-g1-a-l06:dictation-word:紅花",
+   "type": "dictation",
+   "target": "紅花",
+   "line": "紅花開得很美。（語詞：紅花）",
+   "zhuyin": "ㄏㄨㄥˊ ㄏㄨㄚ"
+  }
+ ]
 }

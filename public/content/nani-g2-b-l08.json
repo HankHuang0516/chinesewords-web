@@ -5357,5 +5357,853 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l08:example-word:園丁",
+   "target": "園丁",
+   "text": "園丁每天照顧花園。",
+   "ruby": [
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "丁",
+     "z": "ㄉㄧㄥ"
+    },
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "照",
+     "z": "ㄓㄠˋ"
+    },
+    {
+     "c": "顧",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:公園",
+   "target": "公園",
+   "text": "我們去公園玩球。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:每天",
+   "target": "每天",
+   "text": "我每天早起運動。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "運",
+     "z": "ㄩㄣˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:認真",
+   "target": "認真",
+   "text": "她很認真寫作業。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "認",
+     "z": "ㄖㄣˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "作",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "業",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:遊客",
+   "target": "遊客",
+   "text": "遊客在湖邊拍照。",
+   "ruby": [
+    {
+     "c": "遊",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "客",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "湖",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "拍",
+     "z": "ㄆㄞ"
+    },
+    {
+     "c": "照",
+     "z": "ㄓㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:相當",
+   "target": "相當",
+   "text": "今天天氣相當涼快。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "相",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "當",
+     "z": "ㄉㄤ"
+    },
+    {
+     "c": "涼",
+     "z": "ㄌㄧㄤˊ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:高興",
+   "target": "高興",
+   "text": "我高興得跳起來。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "興",
+     "z": "ㄒㄧㄥˋ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:拍照",
+   "target": "拍照",
+   "text": "爸爸幫我們拍照。",
+   "ruby": [
+    {
+     "c": "爸",
+     "z": "ㄅㄚˋ"
+    },
+    {
+     "c": "爸",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "幫",
+     "z": "ㄅㄤ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "拍",
+     "z": "ㄆㄞ"
+    },
+    {
+     "c": "照",
+     "z": "ㄓㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:草皮",
+   "target": "草皮",
+   "text": "草皮綠綠的真軟。",
+   "ruby": [
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "皮",
+     "z": "ㄆㄧˊ"
+    },
+    {
+     "c": "綠",
+     "z": "ㄌㄩˋ"
+    },
+    {
+     "c": "綠",
+     "z": "ㄌㄩˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "軟",
+     "z": "ㄖㄨㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:摘花",
+   "target": "摘花",
+   "text": "我們不要隨便摘花。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "隨",
+     "z": "ㄙㄨㄟˊ"
+    },
+    {
+     "c": "便",
+     "z": "ㄅㄧㄢˋ"
+    },
+    {
+     "c": "摘",
+     "z": "ㄓㄞ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:布告牌",
+   "target": "布告牌",
+   "text": "布告牌上寫著通知。",
+   "ruby": [
+    {
+     "c": "布",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "告",
+     "z": "ㄍㄠˋ"
+    },
+    {
+     "c": "牌",
+     "z": "ㄆㄞˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "通",
+     "z": "ㄊㄨㄥ"
+    },
+    {
+     "c": "知",
+     "z": "ㄓ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:各位",
+   "target": "各位",
+   "text": "各位同學大家早安。",
+   "ruby": [
+    {
+     "c": "各",
+     "z": "ㄍㄜˋ"
+    },
+    {
+     "c": "位",
+     "z": "ㄨㄟˋ"
+    },
+    {
+     "c": "同",
+     "z": "ㄊㄨㄥˊ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "安",
+     "z": "ㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:重新",
+   "target": "重新",
+   "text": "他重新寫了一遍。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "重",
+     "z": "ㄔㄨㄥˊ"
+    },
+    {
+     "c": "新",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "遍",
+     "z": "ㄅㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:欣賞",
+   "target": "欣賞",
+   "text": "我們欣賞美麗風景。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "欣",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "賞",
+     "z": "ㄕㄤˇ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "麗",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "景",
+     "z": "ㄐㄧㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l08:example-word:奇妙",
+   "target": "奇妙",
+   "text": "彩虹的顏色真奇妙。",
+   "ruby": [
+    {
+     "c": "彩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "虹",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "顏",
+     "z": "ㄧㄢˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "奇",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "妙",
+     "z": "ㄇㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l08:dictation-char:丁",
+   "type": "dictation",
+   "target": "丁",
+   "line": "園丁在公園。（丁ㄉㄧㄥ）",
+   "zhuyin": "ㄉㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:公",
+   "type": "dictation",
+   "target": "公",
+   "line": "公園裡有花。（公ㄍㄨㄥ）",
+   "zhuyin": "ㄍㄨㄥ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:每",
+   "type": "dictation",
+   "target": "每",
+   "line": "我每天上學。（每ㄇㄟˇ）",
+   "zhuyin": "ㄇㄟˇ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:認",
+   "type": "dictation",
+   "target": "認",
+   "line": "我認真寫字。（認ㄖㄣˋ）",
+   "zhuyin": "ㄖㄣˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:比",
+   "type": "dictation",
+   "target": "比",
+   "line": "我們比高矮。（比ㄅㄧˇ）",
+   "zhuyin": "ㄅㄧˇ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:客",
+   "type": "dictation",
+   "target": "客",
+   "line": "遊客來公園。（客ㄎㄜˋ）",
+   "zhuyin": "ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:相",
+   "type": "dictation",
+   "target": "相",
+   "line": "花相當美。（相ㄒㄧㄤ）",
+   "zhuyin": "ㄒㄧㄤ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:興",
+   "type": "dictation",
+   "target": "興",
+   "line": "我很高興。（興ㄒㄧㄥ）",
+   "zhuyin": "ㄒㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:照",
+   "type": "dictation",
+   "target": "照",
+   "line": "媽媽拍照。（照ㄓㄠˋ）",
+   "zhuyin": "ㄓㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:皮",
+   "type": "dictation",
+   "target": "皮",
+   "line": "草皮綠綠的。（皮ㄆㄧˊ）",
+   "zhuyin": "ㄆㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:摘",
+   "type": "dictation",
+   "target": "摘",
+   "line": "不要摘花。（摘ㄓㄞ）",
+   "zhuyin": "ㄓㄞ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:立",
+   "type": "dictation",
+   "target": "立",
+   "line": "我站立好。（立ㄌㄧˋ）",
+   "zhuyin": "ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:位",
+   "type": "dictation",
+   "target": "位",
+   "line": "各位小朋友。（位ㄨㄟˋ）",
+   "zhuyin": "ㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:新",
+   "type": "dictation",
+   "target": "新",
+   "line": "新花開了。（新ㄒㄧㄣ）",
+   "zhuyin": "ㄒㄧㄣ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:它",
+   "type": "dictation",
+   "target": "它",
+   "line": "它們是花。（它ㄊㄚ）",
+   "zhuyin": "ㄊㄚ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:欣",
+   "type": "dictation",
+   "target": "欣",
+   "line": "我欣賞花。（欣ㄒㄧㄣ）",
+   "zhuyin": "ㄒㄧㄣ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:賞",
+   "type": "dictation",
+   "target": "賞",
+   "line": "大家賞花。（賞ㄕㄤˇ）",
+   "zhuyin": "ㄕㄤˇ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-char:妙",
+   "type": "dictation",
+   "target": "妙",
+   "line": "花真奇妙。（妙ㄇㄧㄠˋ）",
+   "zhuyin": "ㄇㄧㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:園丁",
+   "type": "dictation",
+   "target": "園丁",
+   "line": "園丁每天照顧花園。（語詞：園丁）",
+   "zhuyin": "ㄩㄢˊ ㄉㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:公園",
+   "type": "dictation",
+   "target": "公園",
+   "line": "我們去公園玩球。（語詞：公園）",
+   "zhuyin": "ㄍㄨㄥ ㄩㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:每天",
+   "type": "dictation",
+   "target": "每天",
+   "line": "我每天早起運動。（語詞：每天）",
+   "zhuyin": "ㄇㄟˇ ㄊㄧㄢ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:認真",
+   "type": "dictation",
+   "target": "認真",
+   "line": "她很認真寫作業。（語詞：認真）",
+   "zhuyin": "ㄖㄣˋ ㄓㄣ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:遊客",
+   "type": "dictation",
+   "target": "遊客",
+   "line": "遊客在湖邊拍照。（語詞：遊客）",
+   "zhuyin": "ㄧㄡˊ ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:相當",
+   "type": "dictation",
+   "target": "相當",
+   "line": "今天天氣相當涼快。（語詞：相當）",
+   "zhuyin": "ㄒㄧㄤ ㄉㄤ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:高興",
+   "type": "dictation",
+   "target": "高興",
+   "line": "我高興得跳起來。（語詞：高興）",
+   "zhuyin": "ㄍㄠ ㄒㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:拍照",
+   "type": "dictation",
+   "target": "拍照",
+   "line": "爸爸幫我們拍照。（語詞：拍照）",
+   "zhuyin": "ㄆㄞ ㄓㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:草皮",
+   "type": "dictation",
+   "target": "草皮",
+   "line": "草皮綠綠的真軟。（語詞：草皮）",
+   "zhuyin": "ㄘㄠˇ ㄆㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:摘花",
+   "type": "dictation",
+   "target": "摘花",
+   "line": "我們不要隨便摘花。（語詞：摘花）",
+   "zhuyin": "ㄓㄞ ㄏㄨㄚ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:布告牌",
+   "type": "dictation",
+   "target": "布告牌",
+   "line": "布告牌上寫著通知。（語詞：布告牌）",
+   "zhuyin": "ㄅㄨˋ ㄍㄠˋ ㄆㄞˊ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:各位",
+   "type": "dictation",
+   "target": "各位",
+   "line": "各位同學大家早安。（語詞：各位）",
+   "zhuyin": "ㄍㄜˋ ㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:重新",
+   "type": "dictation",
+   "target": "重新",
+   "line": "他重新寫了一遍。（語詞：重新）",
+   "zhuyin": "ㄔㄨㄥˊ ㄒㄧㄣ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:欣賞",
+   "type": "dictation",
+   "target": "欣賞",
+   "line": "我們欣賞美麗風景。（語詞：欣賞）",
+   "zhuyin": "ㄒㄧㄣ ㄕㄤˇ"
+  },
+  {
+   "id": "nani-g2-b-l08:dictation-word:奇妙",
+   "type": "dictation",
+   "target": "奇妙",
+   "line": "彩虹的顏色真奇妙。（語詞：奇妙）",
+   "zhuyin": "ㄑㄧˊ ㄇㄧㄠˋ"
+  }
+ ]
 }

@@ -9196,5 +9196,481 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l02:example-word:水滴",
+   "target": "水滴",
+   "text": "葉子上有晶亮的水滴。",
+   "ruby": [
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "晶",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "滴",
+     "z": "ㄉㄧ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02:example-word:珍珠",
+   "target": "珍珠",
+   "text": "媽媽有一串珍珠項鍊。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "串",
+     "z": "ㄔㄨㄢˋ"
+    },
+    {
+     "c": "珍",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "珠",
+     "z": "ㄓㄨ"
+    },
+    {
+     "c": "項",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "鍊",
+     "z": "ㄌㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02:example-word:海浪",
+   "target": "海浪",
+   "text": "海浪拍打著岩石。",
+   "ruby": [
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "浪",
+     "z": "ㄌㄤˋ"
+    },
+    {
+     "c": "拍",
+     "z": "ㄆㄞ"
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "岩",
+     "z": "ㄧㄢˊ"
+    },
+    {
+     "c": "石",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02:example-word:植物",
+   "target": "植物",
+   "text": "我們要愛護植物。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "愛",
+     "z": "ㄞˋ"
+    },
+    {
+     "c": "護",
+     "z": "ㄏㄨˋ"
+    },
+    {
+     "c": "植",
+     "z": "ㄓˊ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02:example-word:提起",
+   "target": "提起",
+   "text": "他提起水桶去澆花。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "提",
+     "z": "ㄊㄧˊ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "桶",
+     "z": "ㄊㄨㄥˇ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "澆",
+     "z": "ㄐㄧㄠ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02:example-word:沙漠",
+   "target": "沙漠",
+   "text": "沙漠裡很少下雨。",
+   "ruby": [
+    {
+     "c": "沙",
+     "z": "ㄕㄚ"
+    },
+    {
+     "c": "漠",
+     "z": "ㄇㄛˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "少",
+     "z": "ㄕㄠˇ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l02:example-word:等不及",
+   "target": "等不及",
+   "text": "我等不及想吃蛋糕。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "等",
+     "z": "ㄉㄥˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "及",
+     "z": "ㄐㄧˊ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "蛋",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "糕",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:滴",
+   "type": "dictation",
+   "target": "滴",
+   "line": "雨滴落在窗戶上滴答響。（滴ㄉㄧ）",
+   "zhuyin": "ㄉㄧ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:躺",
+   "type": "dictation",
+   "target": "躺",
+   "line": "小貓躺在墊子上睡午覺。（躺ㄊㄤˇ）",
+   "zhuyin": "ㄊㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:次",
+   "type": "dictation",
+   "target": "次",
+   "line": "這是我第一次自己搭公車。（次ㄘˋ）",
+   "zhuyin": "ㄘˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:落",
+   "type": "dictation",
+   "target": "落",
+   "line": "樹葉慢慢落到地面上。（落ㄌㄨㄛˋ）",
+   "zhuyin": "ㄌㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:荷",
+   "type": "dictation",
+   "target": "荷",
+   "line": "池塘裡的荷花開得好美。（荷ㄏㄜˋ）",
+   "zhuyin": "ㄏㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:珍",
+   "type": "dictation",
+   "target": "珍",
+   "line": "奶奶把珍貴的照片收好。（珍ㄓㄣ）",
+   "zhuyin": "ㄓㄣ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:珠",
+   "type": "dictation",
+   "target": "珠",
+   "line": "妹妹的項鍊有一顆珠子。（珠ㄓㄨ）",
+   "zhuyin": "ㄓㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:第",
+   "type": "dictation",
+   "target": "第",
+   "line": "我是班上第一個到校的人。（第ㄉㄧˋ）",
+   "zhuyin": "ㄉㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:被",
+   "type": "dictation",
+   "target": "被",
+   "line": "我的書被弟弟拿去看了。（被ㄅㄟˋ）",
+   "zhuyin": "ㄅㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:轉",
+   "type": "dictation",
+   "target": "轉",
+   "line": "風車在風中慢慢轉動。（轉ㄓㄨㄢˇ）",
+   "zhuyin": "ㄓㄨㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:甩",
+   "type": "dictation",
+   "target": "甩",
+   "line": "小狗甩掉身上的水珠。（甩ㄕㄨㄞˇ）",
+   "zhuyin": "ㄕㄨㄞˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:浪",
+   "type": "dictation",
+   "target": "浪",
+   "line": "海浪一波一波打上沙灘。（浪ㄌㄤˋ）",
+   "zhuyin": "ㄌㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:救",
+   "type": "dictation",
+   "target": "救",
+   "line": "消防員救出受困的小貓。（救ㄐㄧㄡˋ）",
+   "zhuyin": "ㄐㄧㄡˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:植",
+   "type": "dictation",
+   "target": "植",
+   "line": "我們在校園種植小樹苗。（植ㄓˊ）",
+   "zhuyin": "ㄓˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:提",
+   "type": "dictation",
+   "target": "提",
+   "line": "媽媽提醒我要帶水壺。（提ㄊㄧˊ）",
+   "zhuyin": "ㄊㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:漠",
+   "type": "dictation",
+   "target": "漠",
+   "line": "沙漠裡很少下雨很乾燥。（漠ㄇㄛˋ）",
+   "zhuyin": "ㄇㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:令",
+   "type": "dictation",
+   "target": "令",
+   "line": "老師的命令大家都聽懂了。（令ㄌㄧㄥˋ）",
+   "zhuyin": "ㄌㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-char:及",
+   "type": "dictation",
+   "target": "及",
+   "line": "我們要及時完成作業。（及ㄐㄧˊ）",
+   "zhuyin": "ㄐㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:水滴",
+   "type": "dictation",
+   "target": "水滴",
+   "line": "葉子上有晶亮的水滴。（語詞：水滴）",
+   "zhuyin": "ㄕㄨㄟˇ ㄉㄧ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:珍珠",
+   "type": "dictation",
+   "target": "珍珠",
+   "line": "媽媽有一串珍珠項鍊。（語詞：珍珠）",
+   "zhuyin": "ㄓㄣ ㄓㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:海浪",
+   "type": "dictation",
+   "target": "海浪",
+   "line": "海浪拍打著岩石。（語詞：海浪）",
+   "zhuyin": "ㄏㄞˇ ㄌㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:植物",
+   "type": "dictation",
+   "target": "植物",
+   "line": "我們要愛護植物。（語詞：植物）",
+   "zhuyin": "ㄓˊ ㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:提起",
+   "type": "dictation",
+   "target": "提起",
+   "line": "他提起水桶去澆花。（語詞：提起）",
+   "zhuyin": "ㄊㄧˊ ㄑㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:沙漠",
+   "type": "dictation",
+   "target": "沙漠",
+   "line": "沙漠裡很少下雨。（語詞：沙漠）",
+   "zhuyin": "ㄕㄚ ㄇㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l02:dictation-word:等不及",
+   "type": "dictation",
+   "target": "等不及",
+   "line": "我等不及想吃蛋糕。（語詞：等不及）",
+   "zhuyin": "ㄉㄥˇ ㄅㄨˋ ㄐㄧˊ"
+  }
+ ]
 }

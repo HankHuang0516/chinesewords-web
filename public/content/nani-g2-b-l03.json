@@ -6287,5 +6287,607 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l03:example-word:綿羊",
+   "target": "綿羊",
+   "text": "綿羊在山坡吃草。",
+   "ruby": [
+    {
+     "c": "綿",
+     "z": "ㄇㄧㄢˊ"
+    },
+    {
+     "c": "羊",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "坡",
+     "z": "ㄆㄛ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:已經",
+   "target": "已經",
+   "text": "天已經慢慢亮了。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "已",
+     "z": "ㄧˇ"
+    },
+    {
+     "c": "經",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:取笑",
+   "target": "取笑",
+   "text": "我們不要取笑別人。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "取",
+     "z": "ㄑㄩˇ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "別",
+     "z": "ㄅㄧㄝˊ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:竟然",
+   "target": "竟然",
+   "text": "他竟然忘記帶書包。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "竟",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "然",
+     "z": "ㄖㄢˊ"
+    },
+    {
+     "c": "忘",
+     "z": "ㄨㄤˋ"
+    },
+    {
+     "c": "記",
+     "z": "ㄐㄧˋ"
+    },
+    {
+     "c": "帶",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "包",
+     "z": "ㄅㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:抓住",
+   "target": "抓住",
+   "text": "他抓住欄杆站好。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "抓",
+     "z": "ㄓㄨㄚ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "欄",
+     "z": "ㄌㄢˊ"
+    },
+    {
+     "c": "杆",
+     "z": "ㄍㄢ"
+    },
+    {
+     "c": "站",
+     "z": "ㄓㄢˋ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:大喊",
+   "target": "大喊",
+   "text": "他大喊我的名字。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "喊",
+     "z": "ㄏㄢˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "名",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "字",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:結果",
+   "target": "結果",
+   "text": "結果我們贏了比賽。",
+   "ruby": [
+    {
+     "c": "結",
+     "z": "ㄐㄧㄝˊ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "贏",
+     "z": "ㄧㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "比",
+     "z": "ㄅㄧˇ"
+    },
+    {
+     "c": "賽",
+     "z": "ㄙㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:終於",
+   "target": "終於",
+   "text": "我們終於到家了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "終",
+     "z": "ㄓㄨㄥ"
+    },
+    {
+     "c": "於",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:冷靜",
+   "target": "冷靜",
+   "text": "遇到事情要冷靜。",
+   "ruby": [
+    {
+     "c": "遇",
+     "z": "ㄩˋ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "情",
+     "z": "ㄑㄧㄥˊ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "冷",
+     "z": "ㄌㄥˇ"
+    },
+    {
+     "c": "靜",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l03:example-word:發脾氣",
+   "target": "發脾氣",
+   "text": "他生氣得發脾氣。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "脾",
+     "z": "ㄆㄧˊ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l03:dictation-char:綿",
+   "type": "dictation",
+   "target": "綿",
+   "line": "綿羊白白。（綿ㄇㄧㄢˊ）",
+   "zhuyin": "ㄇㄧㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:已",
+   "type": "dictation",
+   "target": "已",
+   "line": "我已經到。（已ㄧˇ）",
+   "zhuyin": "ㄧˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:經",
+   "type": "dictation",
+   "target": "經",
+   "line": "車經過了。（經ㄐㄧㄥ）",
+   "zhuyin": "ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:輸",
+   "type": "dictation",
+   "target": "輸",
+   "line": "他輸了哭。（輸ㄕㄨ）",
+   "zhuyin": "ㄕㄨ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:鼓",
+   "type": "dictation",
+   "target": "鼓",
+   "line": "大家鼓掌。（鼓ㄍㄨˇ）",
+   "zhuyin": "ㄍㄨˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:取",
+   "type": "dictation",
+   "target": "取",
+   "line": "不取笑人。（取ㄑㄩˇ）",
+   "zhuyin": "ㄑㄩˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:越",
+   "type": "dictation",
+   "target": "越",
+   "line": "天越來越亮。（越ㄩㄝˋ）",
+   "zhuyin": "ㄩㄝˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:竟",
+   "type": "dictation",
+   "target": "竟",
+   "line": "他竟然來。（竟ㄐㄧㄥˋ）",
+   "zhuyin": "ㄐㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:飄",
+   "type": "dictation",
+   "target": "飄",
+   "line": "氣球飄走。（飄ㄆㄧㄠ）",
+   "zhuyin": "ㄆㄧㄠ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:抓",
+   "type": "dictation",
+   "target": "抓",
+   "line": "抓住繩子。（抓ㄓㄨㄚ）",
+   "zhuyin": "ㄓㄨㄚ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:啦",
+   "type": "dictation",
+   "target": "啦",
+   "line": "我來啦。（啦˙ㄌㄚ）",
+   "zhuyin": "˙ㄌㄚ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:喊",
+   "type": "dictation",
+   "target": "喊",
+   "line": "他大喊叫。（喊ㄏㄢˇ）",
+   "zhuyin": "ㄏㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:踢",
+   "type": "dictation",
+   "target": "踢",
+   "line": "我踢球高。（踢ㄊㄧ）",
+   "zhuyin": "ㄊㄧ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:結",
+   "type": "dictation",
+   "target": "結",
+   "line": "結果很好。（結ㄐㄧㄝˊ）",
+   "zhuyin": "ㄐㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:變",
+   "type": "dictation",
+   "target": "變",
+   "line": "雲變成羊。（變ㄅㄧㄢˋ）",
+   "zhuyin": "ㄅㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:讓",
+   "type": "dictation",
+   "target": "讓",
+   "line": "讓座給人。（讓ㄖㄤˋ）",
+   "zhuyin": "ㄖㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:終",
+   "type": "dictation",
+   "target": "終",
+   "line": "終於到了。（終ㄓㄨㄥ）",
+   "zhuyin": "ㄓㄨㄥ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-char:冷",
+   "type": "dictation",
+   "target": "冷",
+   "line": "水好冷。（冷ㄌㄥˇ）",
+   "zhuyin": "ㄌㄥˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:綿羊",
+   "type": "dictation",
+   "target": "綿羊",
+   "line": "綿羊在山坡吃草。（語詞：綿羊）",
+   "zhuyin": "ㄇㄧㄢˊ ㄧㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:已經",
+   "type": "dictation",
+   "target": "已經",
+   "line": "天已經慢慢亮了。（語詞：已經）",
+   "zhuyin": "ㄧˇ ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:取笑",
+   "type": "dictation",
+   "target": "取笑",
+   "line": "我們不要取笑別人。（語詞：取笑）",
+   "zhuyin": "ㄑㄩˇ ㄒㄧㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:竟然",
+   "type": "dictation",
+   "target": "竟然",
+   "line": "他竟然忘記帶書包。（語詞：竟然）",
+   "zhuyin": "ㄐㄧㄥˋ ㄖㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:抓住",
+   "type": "dictation",
+   "target": "抓住",
+   "line": "他抓住欄杆站好。（語詞：抓住）",
+   "zhuyin": "ㄓㄨㄚ ㄓㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:大喊",
+   "type": "dictation",
+   "target": "大喊",
+   "line": "他大喊我的名字。（語詞：大喊）",
+   "zhuyin": "ㄉㄚˋ ㄏㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:結果",
+   "type": "dictation",
+   "target": "結果",
+   "line": "結果我們贏了比賽。（語詞：結果）",
+   "zhuyin": "ㄐㄧㄝˊ ㄍㄨㄛˇ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:終於",
+   "type": "dictation",
+   "target": "終於",
+   "line": "我們終於到家了。（語詞：終於）",
+   "zhuyin": "ㄓㄨㄥ ㄩˊ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:冷靜",
+   "type": "dictation",
+   "target": "冷靜",
+   "line": "遇到事情要冷靜。（語詞：冷靜）",
+   "zhuyin": "ㄌㄥˇ ㄐㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-b-l03:dictation-word:發脾氣",
+   "type": "dictation",
+   "target": "發脾氣",
+   "line": "他生氣得發脾氣。（語詞：發脾氣）",
+   "zhuyin": "ㄈㄚ ㄆㄧˊ ㄑㄧˋ"
+  }
+ ]
 }

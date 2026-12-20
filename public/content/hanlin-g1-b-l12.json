@@ -5149,5 +5149,561 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l12:example-word:上臺",
+   "target": "上臺",
+   "text": "他上臺唱歌。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "臺",
+     "z": "ㄊㄞˊ"
+    },
+    {
+     "c": "唱",
+     "z": "ㄔㄤˋ"
+    },
+    {
+     "c": "歌",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:故事",
+   "target": "故事",
+   "text": "媽媽說故事給我聽。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "給",
+     "z": "ㄍㄟˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "聽",
+     "z": "ㄊㄧㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:星期",
+   "target": "星期",
+   "text": "今天星期幾？",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "期",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "幾",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:忘記",
+   "target": "忘記",
+   "text": "我忘記帶書了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "忘",
+     "z": "ㄨㄤˋ"
+    },
+    {
+     "c": "記",
+     "z": "ㄐㄧˋ"
+    },
+    {
+     "c": "帶",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:什麼",
+   "target": "什麼",
+   "text": "這是什麼東西？",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "什",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "東",
+     "z": "ㄉㄨㄥ"
+    },
+    {
+     "c": "西",
+     "z": "˙ㄒㄧ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:決定",
+   "target": "決定",
+   "text": "我決定去公園。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "決",
+     "z": "ㄐㄩㄝˊ"
+    },
+    {
+     "c": "定",
+     "z": "ㄉㄧㄥˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:時間",
+   "target": "時間",
+   "text": "時間到了，快走。",
+   "ruby": [
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:一段",
+   "target": "一段",
+   "text": "我讀了一段故事。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "讀",
+     "z": "ㄉㄨˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "段",
+     "z": "ㄉㄨㄢˋ"
+    },
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:動物",
+   "target": "動物",
+   "text": "動物園有很多動物。",
+   "ruby": [
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l12:example-word:同學",
+   "target": "同學",
+   "text": "同學和我一起玩。",
+   "ruby": [
+    {
+     "c": "同",
+     "z": "ㄊㄨㄥˊ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "和",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:故",
+   "type": "dictation",
+   "target": "故",
+   "line": "故事真好聽。（故ㄍㄨˋ）",
+   "zhuyin": "ㄍㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:事",
+   "type": "dictation",
+   "target": "事",
+   "line": "事情做完了。（事ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:期",
+   "type": "dictation",
+   "target": "期",
+   "line": "星期一上學。（期ㄑㄧˊ）",
+   "zhuyin": "ㄑㄧˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:全",
+   "type": "dictation",
+   "target": "全",
+   "line": "全班聽故事。（全ㄑㄩㄢˊ）",
+   "zhuyin": "ㄑㄩㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:班",
+   "type": "dictation",
+   "target": "班",
+   "line": "班上真安靜。（班ㄅㄢ）",
+   "zhuyin": "ㄅㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:記",
+   "type": "dictation",
+   "target": "記",
+   "line": "我記住了。（記ㄐㄧˋ）",
+   "zhuyin": "ㄐㄧˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:麼",
+   "type": "dictation",
+   "target": "麼",
+   "line": "這是什麼。（麼˙ㄇㄜ）",
+   "zhuyin": "˙ㄇㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:能",
+   "type": "dictation",
+   "target": "能",
+   "line": "我能說故事。（能ㄋㄥˊ）",
+   "zhuyin": "ㄋㄥˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:決",
+   "type": "dictation",
+   "target": "決",
+   "line": "我決定上臺。（決ㄐㄩㄝˊ）",
+   "zhuyin": "ㄐㄩㄝˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:定",
+   "type": "dictation",
+   "target": "定",
+   "line": "一定要加油。（定ㄉㄧㄥˋ）",
+   "zhuyin": "ㄉㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:狼",
+   "type": "dictation",
+   "target": "狼",
+   "line": "野狼來了。（狼ㄌㄤˊ）",
+   "zhuyin": "ㄌㄤˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:間",
+   "type": "dictation",
+   "target": "間",
+   "line": "時間到了。（間ㄐㄧㄢ）",
+   "zhuyin": "ㄐㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:完",
+   "type": "dictation",
+   "target": "完",
+   "line": "故事說完了。（完ㄨㄢˊ）",
+   "zhuyin": "ㄨㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:段",
+   "type": "dictation",
+   "target": "段",
+   "line": "一段故事。（段ㄉㄨㄢˋ）",
+   "zhuyin": "ㄉㄨㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:物",
+   "type": "dictation",
+   "target": "物",
+   "line": "動物真可愛。（物ㄨˋ）",
+   "zhuyin": "ㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-char:同",
+   "type": "dictation",
+   "target": "同",
+   "line": "同學聽故事。（同ㄊㄨㄥˊ）",
+   "zhuyin": "ㄊㄨㄥˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:上臺",
+   "type": "dictation",
+   "target": "上臺",
+   "line": "他上臺唱歌。（語詞：上臺）",
+   "zhuyin": "ㄕㄤˋ ㄊㄞˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:故事",
+   "type": "dictation",
+   "target": "故事",
+   "line": "媽媽說故事給我聽。（語詞：故事）",
+   "zhuyin": "ㄍㄨˋ ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:星期",
+   "type": "dictation",
+   "target": "星期",
+   "line": "今天星期幾？（語詞：星期）",
+   "zhuyin": "ㄒㄧㄥ ㄑㄧˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:忘記",
+   "type": "dictation",
+   "target": "忘記",
+   "line": "我忘記帶書了。（語詞：忘記）",
+   "zhuyin": "ㄨㄤˋ ㄐㄧˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:什麼",
+   "type": "dictation",
+   "target": "什麼",
+   "line": "這是什麼東西？（語詞：什麼）",
+   "zhuyin": "ㄕㄣˊ ˙ㄇㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:決定",
+   "type": "dictation",
+   "target": "決定",
+   "line": "我決定去公園。（語詞：決定）",
+   "zhuyin": "ㄐㄩㄝˊ ㄉㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:時間",
+   "type": "dictation",
+   "target": "時間",
+   "line": "時間到了，快走。（語詞：時間）",
+   "zhuyin": "ㄕˊ ㄐㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:一段",
+   "type": "dictation",
+   "target": "一段",
+   "line": "我讀了一段故事。（語詞：一段）",
+   "zhuyin": "ㄧ ㄉㄨㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:動物",
+   "type": "dictation",
+   "target": "動物",
+   "line": "動物園有很多動物。（語詞：動物）",
+   "zhuyin": "ㄉㄨㄥˋ ㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l12:dictation-word:同學",
+   "type": "dictation",
+   "target": "同學",
+   "line": "同學和我一起玩。（語詞：同學）",
+   "zhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ"
+  }
+ ]
 }

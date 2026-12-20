@@ -2542,5 +2542,197 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-a-l07:example-word:回音",
+   "target": "回音",
+   "text": "山裡有回音。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "音",
+     "z": "ㄧㄣ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l07:example-word:山谷",
+   "target": "山谷",
+   "text": "山谷裡有小河。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "谷",
+     "z": "ㄍㄨˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "河",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l07:example-word:哈哈大笑",
+   "target": "哈哈大笑",
+   "text": "他哈哈大笑。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "哈",
+     "z": "ㄏㄚ"
+    },
+    {
+     "c": "哈",
+     "z": "ㄏㄚ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:回",
+   "type": "dictation",
+   "target": "回",
+   "line": "小鳥回來。（回ㄏㄨㄟˊ）",
+   "zhuyin": "ㄏㄨㄟˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:音",
+   "type": "dictation",
+   "target": "音",
+   "line": "我聽回音。（音ㄧㄣ）",
+   "zhuyin": "ㄧㄣ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:到",
+   "type": "dictation",
+   "target": "到",
+   "line": "我到山谷。（到ㄉㄠˋ）",
+   "zhuyin": "ㄉㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:谷",
+   "type": "dictation",
+   "target": "谷",
+   "line": "山谷好深。（谷ㄍㄨˇ）",
+   "zhuyin": "ㄍㄨˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:叫",
+   "type": "dictation",
+   "target": "叫",
+   "line": "我叫媽媽。（叫ㄐㄧㄠˋ）",
+   "zhuyin": "ㄐㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:人",
+   "type": "dictation",
+   "target": "人",
+   "line": "山谷有人。（人ㄖㄣˊ）",
+   "zhuyin": "ㄖㄣˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:嗎",
+   "type": "dictation",
+   "target": "嗎",
+   "line": "你來玩嗎。（嗎ㄇㄚˇ）",
+   "zhuyin": "ㄇㄚˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:也",
+   "type": "dictation",
+   "target": "也",
+   "line": "我也叫他。（也ㄧㄝˇ）",
+   "zhuyin": "ㄧㄝˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:笑",
+   "type": "dictation",
+   "target": "笑",
+   "line": "我哈哈大笑。（笑ㄒㄧㄠˋ）",
+   "zhuyin": "ㄒㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-char:哈",
+   "type": "dictation",
+   "target": "哈",
+   "line": "哈哈，我笑了。（哈ㄏㄚ）",
+   "zhuyin": "ㄏㄚ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-word:回音",
+   "type": "dictation",
+   "target": "回音",
+   "line": "山裡有回音。（語詞：回音）",
+   "zhuyin": "ㄏㄨㄟˊ ㄧㄣ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-word:山谷",
+   "type": "dictation",
+   "target": "山谷",
+   "line": "山谷裡有小河。（語詞：山谷）",
+   "zhuyin": "ㄕㄢ ㄍㄨˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l07:dictation-word:哈哈大笑",
+   "type": "dictation",
+   "target": "哈哈大笑",
+   "line": "他哈哈大笑。（語詞：哈哈大笑）",
+   "zhuyin": "ㄏㄚ ㄏㄚ ㄉㄚˋ ㄒㄧㄠˋ"
+  }
+ ]
 }

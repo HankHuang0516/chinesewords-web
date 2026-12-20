@@ -10216,5 +10216,639 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l06:example-word:自從",
+   "target": "自從",
+   "text": "自從搬家後我常走路。",
+   "ruby": [
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "搬",
+     "z": "ㄅㄢ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:能夠",
+   "target": "能夠",
+   "text": "我能夠自己穿鞋子。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "能",
+     "z": "ㄋㄥˊ"
+    },
+    {
+     "c": "夠",
+     "z": "ㄍㄡˋ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "穿",
+     "z": "ㄔㄨㄢ"
+    },
+    {
+     "c": "鞋",
+     "z": "ㄒㄧㄝˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:昨天",
+   "target": "昨天",
+   "text": "昨天我們去了動物園。",
+   "ruby": [
+    {
+     "c": "昨",
+     "z": "ㄗㄨㄛˊ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:捧腹大笑",
+   "target": "捧腹大笑",
+   "text": "笑話讓大家捧腹大笑。",
+   "ruby": [
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "讓",
+     "z": "ㄖㄤˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "捧",
+     "z": "ㄆㄥˇ"
+    },
+    {
+     "c": "腹",
+     "z": "ㄈㄨˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:告訴",
+   "target": "告訴",
+   "text": "請告訴我你的名字。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "告",
+     "z": "ㄍㄠˋ"
+    },
+    {
+     "c": "訴",
+     "z": "ㄙㄨˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "名",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "字",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:完整",
+   "target": "完整",
+   "text": "這幅拼圖很完整。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "幅",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "拼",
+     "z": "ㄆㄧㄣ"
+    },
+    {
+     "c": "圖",
+     "z": "ㄊㄨˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "完",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "整",
+     "z": "ㄓㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:廁所",
+   "target": "廁所",
+   "text": "廁所在教室旁邊。",
+   "ruby": [
+    {
+     "c": "廁",
+     "z": "ㄘㄜˋ"
+    },
+    {
+     "c": "所",
+     "z": "ㄙㄨㄛˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "旁",
+     "z": "ㄆㄤˊ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:足球",
+   "target": "足球",
+   "text": "我們在操場踢足球。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "操",
+     "z": "ㄘㄠ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "踢",
+     "z": "ㄊㄧ"
+    },
+    {
+     "c": "足",
+     "z": "ㄗㄨˊ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:禮貌",
+   "target": "禮貌",
+   "text": "跟人說話要有禮貌。",
+   "ruby": [
+    {
+     "c": "跟",
+     "z": "ㄍㄣ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "禮",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "貌",
+     "z": "ㄇㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l06:example-word:學校",
+   "target": "學校",
+   "text": "我的學校有大操場。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "校",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "操",
+     "z": "ㄘㄠ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:從",
+   "type": "dictation",
+   "target": "從",
+   "line": "自從搬家後我認識新朋友。（從ㄘㄨㄥˊ）",
+   "zhuyin": "ㄘㄨㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:臺",
+   "type": "dictation",
+   "target": "臺",
+   "line": "我們站在舞臺上表演。（臺ㄊㄞˊ）",
+   "zhuyin": "ㄊㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:夠",
+   "type": "dictation",
+   "target": "夠",
+   "line": "水壺裡的水夠我喝一天。（夠ㄍㄡˋ）",
+   "zhuyin": "ㄍㄡˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:昨",
+   "type": "dictation",
+   "target": "昨",
+   "line": "昨天我們去動物園玩。（昨ㄗㄨㄛˊ）",
+   "zhuyin": "ㄗㄨㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:球",
+   "type": "dictation",
+   "target": "球",
+   "line": "弟弟把球踢得好遠。（球ㄑㄧㄡˊ）",
+   "zhuyin": "ㄑㄧㄡˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:捧",
+   "type": "dictation",
+   "target": "捧",
+   "line": "他雙手捧著一碗熱湯。（捧ㄆㄥˇ）",
+   "zhuyin": "ㄆㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:腹",
+   "type": "dictation",
+   "target": "腹",
+   "line": "哥哥捧腹大笑停不下來。（腹ㄈㄨˋ）",
+   "zhuyin": "ㄈㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:告",
+   "type": "dictation",
+   "target": "告",
+   "line": "媽媽告訴我明天要早起。（告ㄍㄠˋ）",
+   "zhuyin": "ㄍㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:訴",
+   "type": "dictation",
+   "target": "訴",
+   "line": "我把秘密訴說給姐姐聽。（訴ㄙㄨˋ）",
+   "zhuyin": "ㄙㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:整",
+   "type": "dictation",
+   "target": "整",
+   "line": "我把書桌整理得很整齊。（整ㄓㄥˇ）",
+   "zhuyin": "ㄓㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:廁",
+   "type": "dictation",
+   "target": "廁",
+   "line": "廁所的門要輕輕關上。（廁ㄘㄜˋ）",
+   "zhuyin": "ㄘㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:所",
+   "type": "dictation",
+   "target": "所",
+   "line": "圖書館是讀書的場所。（所ㄙㄨㄛˇ）",
+   "zhuyin": "ㄙㄨㄛˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:踢",
+   "type": "dictation",
+   "target": "踢",
+   "line": "我們在草地上踢足球。（踢ㄊㄧ）",
+   "zhuyin": "ㄊㄧ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:足",
+   "type": "dictation",
+   "target": "足",
+   "line": "足球比賽大家都很努力。（足ㄗㄨˊ）",
+   "zhuyin": "ㄗㄨˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:比",
+   "type": "dictation",
+   "target": "比",
+   "line": "哥哥比我高一個頭。（比ㄅㄧˇ）",
+   "zhuyin": "ㄅㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:校",
+   "type": "dictation",
+   "target": "校",
+   "line": "學校裡有許多好朋友。（校ㄒㄧㄠˋ）",
+   "zhuyin": "ㄒㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:信",
+   "type": "dictation",
+   "target": "信",
+   "line": "我寫了一封信給奶奶。（信ㄒㄧㄣˋ）",
+   "zhuyin": "ㄒㄧㄣˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-char:祝",
+   "type": "dictation",
+   "target": "祝",
+   "line": "祝你生日快樂身體健康。（祝ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:自從",
+   "type": "dictation",
+   "target": "自從",
+   "line": "自從搬家後我常走路。（語詞：自從）",
+   "zhuyin": "ㄗˋ ㄘㄨㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:能夠",
+   "type": "dictation",
+   "target": "能夠",
+   "line": "我能夠自己穿鞋子。（語詞：能夠）",
+   "zhuyin": "ㄋㄥˊ ㄍㄡˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:昨天",
+   "type": "dictation",
+   "target": "昨天",
+   "line": "昨天我們去了動物園。（語詞：昨天）",
+   "zhuyin": "ㄗㄨㄛˊ ㄊㄧㄢ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:捧腹大笑",
+   "type": "dictation",
+   "target": "捧腹大笑",
+   "line": "笑話讓大家捧腹大笑。（語詞：捧腹大笑）",
+   "zhuyin": "ㄆㄥˇ ㄈㄨˋ ㄉㄚˋ ㄒㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:告訴",
+   "type": "dictation",
+   "target": "告訴",
+   "line": "請告訴我你的名字。（語詞：告訴）",
+   "zhuyin": "ㄍㄠˋ ㄙㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:完整",
+   "type": "dictation",
+   "target": "完整",
+   "line": "這幅拼圖很完整。（語詞：完整）",
+   "zhuyin": "ㄨㄢˊ ㄓㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:廁所",
+   "type": "dictation",
+   "target": "廁所",
+   "line": "廁所在教室旁邊。（語詞：廁所）",
+   "zhuyin": "ㄘㄜˋ ㄙㄨㄛˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:足球",
+   "type": "dictation",
+   "target": "足球",
+   "line": "我們在操場踢足球。（語詞：足球）",
+   "zhuyin": "ㄗㄨˊ ㄑㄧㄡˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:禮貌",
+   "type": "dictation",
+   "target": "禮貌",
+   "line": "跟人說話要有禮貌。（語詞：禮貌）",
+   "zhuyin": "ㄌㄧˇ ㄇㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l06:dictation-word:學校",
+   "type": "dictation",
+   "target": "學校",
+   "line": "我的學校有大操場。（語詞：學校）",
+   "zhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ"
+  }
+ ]
 }
