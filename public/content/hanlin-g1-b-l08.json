@@ -5077,5 +5077,431 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l08:example-word:教室",
+   "target": "教室",
+   "text": "教室裡很安靜。",
+   "ruby": [
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "安",
+     "z": "ㄢ"
+    },
+    {
+     "c": "靜",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08:example-word:看見",
+   "target": "看見",
+   "text": "我看見一隻貓。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "隻",
+     "z": "ㄓ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08:example-word:對不起",
+   "target": "對不起",
+   "text": "對不起，我遲到了。",
+   "ruby": [
+    {
+     "c": "對",
+     "z": "ㄉㄨㄟˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "遲",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08:example-word:不好意思",
+   "target": "不好意思",
+   "text": "不好意思，打擾你了。",
+   "ruby": [
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "意",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "思",
+     "z": "˙ㄙ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "擾",
+     "z": "ㄖㄠˇ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08:example-word:忍不住",
+   "target": "忍不住",
+   "text": "他忍不住笑了。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "忍",
+     "z": "ㄖㄣˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08:example-word:忽然",
+   "target": "忽然",
+   "text": "天忽然下雨了。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "忽",
+     "z": "ㄏㄨ"
+    },
+    {
+     "c": "然",
+     "z": "ㄖㄢˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l08:example-word:一樣",
+   "target": "一樣",
+   "text": "我們一樣高。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "樣",
+     "z": "ㄧㄤˋ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:兩",
+   "type": "dictation",
+   "target": "兩",
+   "line": "我有兩張卡片。（兩ㄌㄧㄤˇ）",
+   "zhuyin": "ㄌㄧㄤˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:教",
+   "type": "dictation",
+   "target": "教",
+   "line": "我在教室。（教ㄐㄧㄠˋ）",
+   "zhuyin": "ㄐㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:室",
+   "type": "dictation",
+   "target": "室",
+   "line": "教室真大。（室ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:見",
+   "type": "dictation",
+   "target": "見",
+   "line": "我看見卡片。（見ㄐㄧㄢˋ）",
+   "zhuyin": "ㄐㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:桌",
+   "type": "dictation",
+   "target": "桌",
+   "line": "卡片在桌上。（桌ㄓㄨㄛ）",
+   "zhuyin": "ㄓㄨㄛ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:等",
+   "type": "dictation",
+   "target": "等",
+   "line": "請等一等。（等ㄉㄥˇ）",
+   "zhuyin": "ㄉㄥˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:意",
+   "type": "dictation",
+   "target": "意",
+   "line": "這是什麼意思。（意ㄧˋ）",
+   "zhuyin": "ㄧˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:思",
+   "type": "dictation",
+   "target": "思",
+   "line": "我思念朋友。（思ㄙ）",
+   "zhuyin": "ㄙ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:忍",
+   "type": "dictation",
+   "target": "忍",
+   "line": "我忍住不笑。（忍ㄖㄣˇ）",
+   "zhuyin": "ㄖㄣˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:住",
+   "type": "dictation",
+   "target": "住",
+   "line": "我忍住不哭。（住ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:忽",
+   "type": "dictation",
+   "target": "忽",
+   "line": "忽然下雨了。（忽ㄏㄨ）",
+   "zhuyin": "ㄏㄨ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:然",
+   "type": "dictation",
+   "target": "然",
+   "line": "忽然來了。（然ㄖㄢˊ）",
+   "zhuyin": "ㄖㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:啊",
+   "type": "dictation",
+   "target": "啊",
+   "line": "真好啊。（啊ㄚ）",
+   "zhuyin": "ㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:忘",
+   "type": "dictation",
+   "target": "忘",
+   "line": "我忘了帶筆。（忘ㄨㄤˋ）",
+   "zhuyin": "ㄨㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:用",
+   "type": "dictation",
+   "target": "用",
+   "line": "我用筆寫字。（用ㄩㄥˋ）",
+   "zhuyin": "ㄩㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-char:吧",
+   "type": "dictation",
+   "target": "吧",
+   "line": "我們走吧。（吧˙ㄅㄚ）",
+   "zhuyin": "˙ㄅㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:教室",
+   "type": "dictation",
+   "target": "教室",
+   "line": "教室裡很安靜。（語詞：教室）",
+   "zhuyin": "ㄐㄧㄠˋ ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:看見",
+   "type": "dictation",
+   "target": "看見",
+   "line": "我看見一隻貓。（語詞：看見）",
+   "zhuyin": "ㄎㄢˋ ㄐㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:對不起",
+   "type": "dictation",
+   "target": "對不起",
+   "line": "對不起，我遲到了。（語詞：對不起）",
+   "zhuyin": "ㄉㄨㄟˋ ㄅㄨˋ ㄑㄧˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:不好意思",
+   "type": "dictation",
+   "target": "不好意思",
+   "line": "不好意思，打擾你了。（語詞：不好意思）",
+   "zhuyin": "ㄅㄨˋ ㄏㄠˇ ㄧˋ ˙ㄙ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:忍不住",
+   "type": "dictation",
+   "target": "忍不住",
+   "line": "他忍不住笑了。（語詞：忍不住）",
+   "zhuyin": "ㄖㄣˇ ㄅㄨˋ ㄓㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:忽然",
+   "type": "dictation",
+   "target": "忽然",
+   "line": "天忽然下雨了。（語詞：忽然）",
+   "zhuyin": "ㄏㄨ ㄖㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l08:dictation-word:一樣",
+   "type": "dictation",
+   "target": "一樣",
+   "line": "我們一樣高。（語詞：一樣）",
+   "zhuyin": "ㄧˊ ㄧㄤˋ"
+  }
+ ]
 }

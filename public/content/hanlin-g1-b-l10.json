@@ -5092,5 +5092,446 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l10:example-word:打雷",
+   "target": "打雷",
+   "text": "外面在打雷。",
+   "ruby": [
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "雷",
+     "z": "ㄌㄟˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:發抖",
+   "target": "發抖",
+   "text": "他冷得發抖。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "冷",
+     "z": "ㄌㄥˇ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "抖",
+     "z": "ㄉㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:害怕",
+   "target": "害怕",
+   "text": "我不害怕黑夜。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "害",
+     "z": "ㄏㄞˋ"
+    },
+    {
+     "c": "怕",
+     "z": "ㄆㄚˋ"
+    },
+    {
+     "c": "黑",
+     "z": "ㄏㄟ"
+    },
+    {
+     "c": "夜",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:長大",
+   "target": "長大",
+   "text": "我長大想當老師。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "當",
+     "z": "ㄉㄤ"
+    },
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:溫柔",
+   "target": "溫柔",
+   "text": "老師說話很溫柔。",
+   "ruby": [
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "溫",
+     "z": "ㄨㄣ"
+    },
+    {
+     "c": "柔",
+     "z": "ㄖㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:勇敢",
+   "target": "勇敢",
+   "text": "他真的很勇敢。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "勇",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "敢",
+     "z": "ㄍㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:聽見",
+   "target": "聽見",
+   "text": "我聽見鳥叫聲。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "聽",
+     "z": "ㄊㄧㄥ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "叫",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l10:example-word:這裡",
+   "target": "這裡",
+   "text": "這裡有公園。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:棵",
+   "type": "dictation",
+   "target": "棵",
+   "line": "一棵小樹。（棵ㄎㄜ）",
+   "zhuyin": "ㄎㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:樹",
+   "type": "dictation",
+   "target": "樹",
+   "line": "小樹長大了。（樹ㄕㄨˋ）",
+   "zhuyin": "ㄕㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:打",
+   "type": "dictation",
+   "target": "打",
+   "line": "天上打雷了。（打ㄉㄚˇ）",
+   "zhuyin": "ㄉㄚˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:雷",
+   "type": "dictation",
+   "target": "雷",
+   "line": "雷聲好大。（雷ㄌㄟˊ）",
+   "zhuyin": "ㄌㄟˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:土",
+   "type": "dictation",
+   "target": "土",
+   "line": "土裡有小樹。（土ㄊㄨˇ）",
+   "zhuyin": "ㄊㄨˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:抖",
+   "type": "dictation",
+   "target": "抖",
+   "line": "小樹在發抖。（抖ㄉㄡˇ）",
+   "zhuyin": "ㄉㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:害",
+   "type": "dictation",
+   "target": "害",
+   "line": "不要害怕。（害ㄏㄞˋ）",
+   "zhuyin": "ㄏㄞˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:怕",
+   "type": "dictation",
+   "target": "怕",
+   "line": "我不怕黑。（怕ㄆㄚˋ）",
+   "zhuyin": "ㄆㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:長",
+   "type": "dictation",
+   "target": "長",
+   "line": "小樹長大了。（長ㄓㄤˇ）",
+   "zhuyin": "ㄓㄤˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:咬",
+   "type": "dictation",
+   "target": "咬",
+   "line": "羊咬小草。（咬ㄧㄠˇ）",
+   "zhuyin": "ㄧㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:羊",
+   "type": "dictation",
+   "target": "羊",
+   "line": "小羊吃草。（羊ㄧㄤˊ）",
+   "zhuyin": "ㄧㄤˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:吃",
+   "type": "dictation",
+   "target": "吃",
+   "line": "羊吃青草。（吃ㄔ）",
+   "zhuyin": "ㄔ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:勇",
+   "type": "dictation",
+   "target": "勇",
+   "line": "勇敢的小樹。（勇ㄩㄥˇ）",
+   "zhuyin": "ㄩㄥˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:敢",
+   "type": "dictation",
+   "target": "敢",
+   "line": "我敢向前走。（敢ㄍㄢˇ）",
+   "zhuyin": "ㄍㄢˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-char:這",
+   "type": "dictation",
+   "target": "這",
+   "line": "這裡有小樹。（這ㄓㄜˋ）",
+   "zhuyin": "ㄓㄜˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:打雷",
+   "type": "dictation",
+   "target": "打雷",
+   "line": "外面在打雷。（語詞：打雷）",
+   "zhuyin": "ㄉㄚˇ ㄌㄟˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:發抖",
+   "type": "dictation",
+   "target": "發抖",
+   "line": "他冷得發抖。（語詞：發抖）",
+   "zhuyin": "ㄈㄚ ㄉㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:害怕",
+   "type": "dictation",
+   "target": "害怕",
+   "line": "我不害怕黑夜。（語詞：害怕）",
+   "zhuyin": "ㄏㄞˋ ㄆㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:長大",
+   "type": "dictation",
+   "target": "長大",
+   "line": "我長大想當老師。（語詞：長大）",
+   "zhuyin": "ㄓㄤˇ ㄉㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:溫柔",
+   "type": "dictation",
+   "target": "溫柔",
+   "line": "老師說話很溫柔。（語詞：溫柔）",
+   "zhuyin": "ㄨㄣ ㄖㄡˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:勇敢",
+   "type": "dictation",
+   "target": "勇敢",
+   "line": "他真的很勇敢。（語詞：勇敢）",
+   "zhuyin": "ㄩㄥˇ ㄍㄢˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:聽見",
+   "type": "dictation",
+   "target": "聽見",
+   "line": "我聽見鳥叫聲。（語詞：聽見）",
+   "zhuyin": "ㄊㄧㄥ ㄐㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l10:dictation-word:這裡",
+   "type": "dictation",
+   "target": "這裡",
+   "line": "這裡有公園。（語詞：這裡）",
+   "zhuyin": "ㄓㄜˋ ㄌㄧˇ"
+  }
+ ]
 }

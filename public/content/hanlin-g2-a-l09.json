@@ -10133,5 +10133,543 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l09:example-word:米粒",
+   "target": "米粒",
+   "text": "碗裡剩下一顆米粒。",
+   "ruby": [
+    {
+     "c": "碗",
+     "z": "ㄨㄢˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "剩",
+     "z": "ㄕㄥˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "顆",
+     "z": "ㄎㄜ"
+    },
+    {
+     "c": "米",
+     "z": "ㄇㄧˇ"
+    },
+    {
+     "c": "粒",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:浴室",
+   "target": "浴室",
+   "text": "我在浴室裡洗澡。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "浴",
+     "z": "ㄩˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "洗",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "澡",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:點名",
+   "target": "點名",
+   "text": "老師上課前先點名。",
+   "ruby": [
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "課",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "先",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "點",
+     "z": "ㄉㄧㄢˇ"
+    },
+    {
+     "c": "名",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:海苔",
+   "target": "海苔",
+   "text": "飯糰外面包著海苔。",
+   "ruby": [
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "糰",
+     "z": "ㄊㄨㄢˊ"
+    },
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "包",
+     "z": "ㄅㄠ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "苔",
+     "z": "ㄊㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:蔬菜",
+   "target": "蔬菜",
+   "text": "蔬菜湯喝起來很清甜。",
+   "ruby": [
+    {
+     "c": "蔬",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "菜",
+     "z": "ㄘㄞˋ"
+    },
+    {
+     "c": "湯",
+     "z": "ㄊㄤ"
+    },
+    {
+     "c": "喝",
+     "z": "ㄏㄜ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "清",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "甜",
+     "z": "ㄊㄧㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:通通",
+   "target": "通通",
+   "text": "我把玩具通通收好了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "把",
+     "z": "ㄅㄚˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "具",
+     "z": "ㄐㄩˋ"
+    },
+    {
+     "c": "通",
+     "z": "ㄊㄨㄥ"
+    },
+    {
+     "c": "通",
+     "z": "ㄊㄨㄥ"
+    },
+    {
+     "c": "收",
+     "z": "ㄕㄡ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:細心",
+   "target": "細心",
+   "text": "她細心地檢查作業。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "細",
+     "z": "ㄒㄧˋ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "檢",
+     "z": "ㄐㄧㄢˇ"
+    },
+    {
+     "c": "查",
+     "z": "ㄔㄚˊ"
+    },
+    {
+     "c": "作",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "業",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l09:example-word:淡淡",
+   "target": "淡淡",
+   "text": "花園裡有淡淡的花香。",
+   "ruby": [
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "淡",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "淡",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:黃",
+   "type": "dictation",
+   "target": "黃",
+   "line": "香蕉成熟後變成黃色。（黃ㄏㄨㄤˊ）",
+   "zhuyin": "ㄏㄨㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:沖",
+   "type": "dictation",
+   "target": "沖",
+   "line": "我沖了一杯溫溫的牛奶。（沖ㄔㄨㄥ）",
+   "zhuyin": "ㄔㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:澡",
+   "type": "dictation",
+   "target": "澡",
+   "line": "運動後洗澡最舒服了。（澡ㄗㄠˇ）",
+   "zhuyin": "ㄗㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:蘿",
+   "type": "dictation",
+   "target": "蘿",
+   "line": "蘿蔔湯喝起來甜甜的。（蘿ㄌㄨㄛˊ）",
+   "zhuyin": "ㄌㄨㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:蔔",
+   "type": "dictation",
+   "target": "蔔",
+   "line": "兔子最喜歡吃蘿蔔。（蔔ㄅㄛˊ）",
+   "zhuyin": "ㄅㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:哪",
+   "type": "dictation",
+   "target": "哪",
+   "line": "我的鉛筆盒在哪裡呢。（哪ㄋㄚˇ）",
+   "zhuyin": "ㄋㄚˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:粒",
+   "type": "dictation",
+   "target": "粒",
+   "line": "一粒米掉在桌子下面。（粒ㄌㄧˋ）",
+   "zhuyin": "ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:熱",
+   "type": "dictation",
+   "target": "熱",
+   "line": "太陽很大，天氣好熱。（熱ㄖㄜˋ）",
+   "zhuyin": "ㄖㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:浴",
+   "type": "dictation",
+   "target": "浴",
+   "line": "浴室的地板有點滑。（浴ㄩˋ）",
+   "zhuyin": "ㄩˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:蒸",
+   "type": "dictation",
+   "target": "蒸",
+   "line": "媽媽蒸了一盤香香的蛋。（蒸ㄓㄥ）",
+   "zhuyin": "ㄓㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:胖",
+   "type": "dictation",
+   "target": "胖",
+   "line": "小貓吃飽後肚子胖胖的。（胖ㄆㄤˋ）",
+   "zhuyin": "ㄆㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:名",
+   "type": "dictation",
+   "target": "名",
+   "line": "我的名字寫在課本上。（名ㄇㄧㄥˊ）",
+   "zhuyin": "ㄇㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:苔",
+   "type": "dictation",
+   "target": "苔",
+   "line": "海苔包飯吃起來脆脆的。（苔ㄊㄞˊ）",
+   "zhuyin": "ㄊㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:蛋",
+   "type": "dictation",
+   "target": "蛋",
+   "line": "早餐我吃了一顆蛋。（蛋ㄉㄢˋ）",
+   "zhuyin": "ㄉㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:蔬",
+   "type": "dictation",
+   "target": "蔬",
+   "line": "多吃蔬菜對眼睛很好。（蔬ㄕㄨ）",
+   "zhuyin": "ㄕㄨ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:通",
+   "type": "dictation",
+   "target": "通",
+   "line": "這條路可以通到學校。（通ㄊㄨㄥ）",
+   "zhuyin": "ㄊㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:細",
+   "type": "dictation",
+   "target": "細",
+   "line": "細細的雨絲落在窗邊。（細ㄒㄧˋ）",
+   "zhuyin": "ㄒㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-char:淡",
+   "type": "dictation",
+   "target": "淡",
+   "line": "淡淡的花香飄進房間。（淡ㄉㄢˋ）",
+   "zhuyin": "ㄉㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:米粒",
+   "type": "dictation",
+   "target": "米粒",
+   "line": "碗裡剩下一顆米粒。（語詞：米粒）",
+   "zhuyin": "ㄇㄧˇ ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:浴室",
+   "type": "dictation",
+   "target": "浴室",
+   "line": "我在浴室裡洗澡。（語詞：浴室）",
+   "zhuyin": "ㄩˋ ㄕˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:點名",
+   "type": "dictation",
+   "target": "點名",
+   "line": "老師上課前先點名。（語詞：點名）",
+   "zhuyin": "ㄉㄧㄢˇ ㄇㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:海苔",
+   "type": "dictation",
+   "target": "海苔",
+   "line": "飯糰外面包著海苔。（語詞：海苔）",
+   "zhuyin": "ㄏㄞˇ ㄊㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:蔬菜",
+   "type": "dictation",
+   "target": "蔬菜",
+   "line": "蔬菜湯喝起來很清甜。（語詞：蔬菜）",
+   "zhuyin": "ㄕㄨ ㄘㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:通通",
+   "type": "dictation",
+   "target": "通通",
+   "line": "我把玩具通通收好了。（語詞：通通）",
+   "zhuyin": "ㄊㄨㄥ ㄊㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:細心",
+   "type": "dictation",
+   "target": "細心",
+   "line": "她細心地檢查作業。（語詞：細心）",
+   "zhuyin": "ㄒㄧˋ ㄒㄧㄣ"
+  },
+  {
+   "id": "hanlin-g2-a-l09:dictation-word:淡淡",
+   "type": "dictation",
+   "target": "淡淡",
+   "line": "花園裡有淡淡的花香。（語詞：淡淡）",
+   "zhuyin": "ㄉㄢˋ ㄉㄢˋ"
+  }
+ ]
 }

@@ -2697,5 +2697,125 @@
         ]
       }
     ]
-  }
+  },
+  "examples": [
+    {
+      "id": "hanlin-g1-a-l01:example-word:一起",
+      "target": "一起",
+      "text": "我們一起去玩球。",
+      "ruby": [
+        {
+          "c": "我",
+          "z": "ㄨㄛˇ"
+        },
+        {
+          "c": "們",
+          "z": "˙ㄇㄣ"
+        },
+        {
+          "c": "一",
+          "z": "ㄧˋ"
+        },
+        {
+          "c": "起",
+          "z": "ㄑㄧˇ"
+        },
+        {
+          "c": "去",
+          "z": "ㄑㄩˋ"
+        },
+        {
+          "c": "玩",
+          "z": "ㄨㄢˊ"
+        },
+        {
+          "c": "球",
+          "z": "ㄑㄧㄡˊ"
+        },
+        {
+          "c": "。",
+          "z": null
+        }
+      ]
+    }
+  ],
+  "dictation": [
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:起",
+      "type": "dictation",
+      "target": "起",
+      "line": "你和我一起走。（起ㄑㄧˇ）",
+      "zhuyin": "ㄑㄧˇ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:走",
+      "type": "dictation",
+      "target": "走",
+      "line": "小貓慢慢走。（走ㄗㄡˇ）",
+      "zhuyin": "ㄗㄡˇ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:你",
+      "type": "dictation",
+      "target": "你",
+      "line": "你來我家玩。（你ㄋㄧˇ）",
+      "zhuyin": "ㄋㄧˇ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:在",
+      "type": "dictation",
+      "target": "在",
+      "line": "我在家裡。（在ㄗㄞˋ）",
+      "zhuyin": "ㄗㄞˋ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:左",
+      "type": "dictation",
+      "target": "左",
+      "line": "左手拿球。（左ㄗㄨㄛˇ）",
+      "zhuyin": "ㄗㄨㄛˇ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:我",
+      "type": "dictation",
+      "target": "我",
+      "line": "我愛我家。（我ㄨㄛˇ）",
+      "zhuyin": "ㄨㄛˇ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:右",
+      "type": "dictation",
+      "target": "右",
+      "line": "右手拿筆。（右ㄧㄡˋ）",
+      "zhuyin": "ㄧㄡˋ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:和",
+      "type": "dictation",
+      "target": "和",
+      "line": "你和我玩。（和ㄏㄜˊ）",
+      "zhuyin": "ㄏㄜˊ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:向",
+      "type": "dictation",
+      "target": "向",
+      "line": "我們向前走。（向ㄒㄧㄤˋ）",
+      "zhuyin": "ㄒㄧㄤˋ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-char:前",
+      "type": "dictation",
+      "target": "前",
+      "line": "我走在前面。（前ㄑㄧㄢˊ）",
+      "zhuyin": "ㄑㄧㄢˊ"
+    },
+    {
+      "id": "hanlin-g1-a-l01:dictation-word:一起",
+      "type": "dictation",
+      "target": "一起",
+      "line": "我們一起去玩球。（語詞：一起）",
+      "zhuyin": "ㄧˋ ㄑㄧˇ"
+    }
+  ]
 }
