@@ -434,11 +434,6 @@ export default function App() {
   return (
     <SettingsContext.Provider value={settings}>
       {bgScreen && <ScreenBg screen={bgScreen} />}
-      <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
-      <OverlayScrollbar />
-      <RestReminder />
-      <OrientationNotice />
-      <QaBadge />
       {/* 看板 #145：QA 跳關選單，僅 ?qa=1 顯示；福利社鎖不繞過（routeLocked 照常）。 */}
       <QaJumpMenu
         index={index}
@@ -449,6 +444,11 @@ export default function App() {
         onOpenQuiz={(id, quizIndex) => go({ name: 'quiz', lessonId: id, quizIndex })}
         onOpenStory={(id) => go({ name: 'story', lessonId: id })}
       />
+      <QaBadge />
+      <div className={`app-shell ${settings.hand === 'left' ? 'hand-left' : 'hand-right'}`}>{body}</div>
+      <OverlayScrollbar />
+      <RestReminder />
+      <OrientationNotice />
     </SettingsContext.Provider>
   );
 }

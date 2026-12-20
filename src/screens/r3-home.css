@@ -67,8 +67,10 @@
   #root .home.screen .app-title { top: 76px; }
   #root .home.screen .home-quiz-stars {
     position: absolute; top: 18px; left: 9px; right: auto;
-    max-width: 29%; margin: 0; z-index: 2;
-    white-space: normal; text-align: center;
+    /* 看板 #639：360 寬星數牌單行不換行（29% 會折成 3 行）；
+       46% 仍與右上按鈕留間距。 */
+    max-width: 46%; margin: 0; z-index: 2;
+    white-space: nowrap; text-align: center;
   }
   #root .hand-left .home.screen .home-quiz-stars { inset-inline: auto 9px; }
   #root .home.screen .grade-row { margin:0 var(--space-4) var(--space-8); column-gap:var(--space-4); row-gap:var(--space-4); }
@@ -260,9 +262,12 @@
 #root .home.screen .home-search { order: 3; margin: var(--space-8) var(--space-16); }
 #root .home.screen .home-search-label { display: block; font-size: var(--fs-sm); color: var(--ink); margin-bottom: var(--space-4); }
 #root .home.screen .home-search-input { width: 100%; min-height: var(--size-btn-h); box-sizing: border-box; font-size: var(--fs-md); color: var(--ink); background: var(--card); border: var(--space-4) solid var(--line); border-radius: var(--radius-tag); padding: var(--space-8) var(--space-16); }
-#root .home.screen .home-search-results { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
-#root .home.screen .home-search-result { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); min-height: var(--size-btn-h); text-align: left; font-size: var(--fs-md); color: var(--ink); background: var(--card); border: var(--space-4) solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); cursor: pointer; }
-#root .home.screen .home-search-result-meta { font-size: var(--fs-xs); color: var(--ink-soft); white-space: nowrap; }
+#root .home.screen .home-search-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); margin-top: var(--space-8); }
+/* 看板 #639：搜尋結果列右端溢出——flex 子元素 min-width:auto 撐爆列寬，
+   標題與 meta 都要能縮、能換行，列本身 border-box 全寬。 */
+#root .home.screen .home-search-result { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--size-btn-h); text-align: left; font-size: var(--fs-md); color: var(--ink); background: var(--card); border: var(--space-4) solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1); padding: var(--space-8) var(--space-16); cursor: pointer; }
+#root .home.screen .home-search-result-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+#root .home.screen .home-search-result-meta { flex: 0 1 auto; min-width: 0; font-size: var(--fs-xs); color: var(--ink-soft); white-space: normal; text-align: right; overflow-wrap: anywhere; }
 #root .home.screen .home-search-empty { font-size: var(--fs-sm); color: var(--ink-soft); margin: var(--space-4); }
 #root .home.screen .grade-card.grade-selected { box-shadow: var(--shadow-1), inset 0 0 0 var(--space-4) var(--primary) !important; }
 #root .home.screen .term-section { scroll-margin-top: var(--space-16); }
