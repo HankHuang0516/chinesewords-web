@@ -1966,7 +1966,7 @@ details:not([open]) > *:not(summary) { display: none !important; }
 #root .clay-lesson-map .station-quiz-stars .art-slot { width: 18px; height: 18px; min-width: 0; max-width: 18px; }
 #root .quiz-screen .quiz-pic { overflow: hidden; }
 #root .quiz-screen .quiz-pic > .quiz-lesson-picture {
-  width: min(100%, var(--quiz-picture-height)); height: auto; aspect-ratio: 1;
+  width: 100%; height: auto; aspect-ratio: 1;
   max-width: 100%; max-height: 100%; min-width: 0;
 }
 

@@ -21,7 +21,7 @@ test('每一課使用同一套黏土地圖，缺專屬背景不請求 404，路�
     const bg = page.getByTestId('screen-bg');
     const variant = info.project.name === 'mobile' ? 'phone' : 'tablet';
     await expect(bg).toHaveAttribute('data-requested-bg-id', `bg/map-${id}-${variant}`);
-    await expect(bg).toHaveAttribute('data-bg-id', `bg/map-${id}-${variant}`);
+    await expect(bg).toHaveAttribute('data-bg-id', `bg/home-${variant}`); // Hank #120: map 用無路 home 場景，路線只畫一條
     await expect.poll(() => bg.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const issues = await map.evaluate(root => {
       // Include the protruding caption and earned stars, not just the 56px hit area.
