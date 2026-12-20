@@ -138,6 +138,11 @@
 #root .clay-parent label.big-btn{width:280px !important;flex:none !important;display:inline-flex !important;align-items:center !important;justify-content:center !important}
 #root .clay-parent .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .clay-parent .big-btn{min-width:280px !important;flex:none !important}
+/* Feedback sits inside the narrower progress card; keep both button margins inside it. */
+#root .clay-parent .parent-feedback-entry > .parent-feedback-open {
+  min-width: 0 !important;
+  max-width: min(var(--size-btn-w), calc(100% - var(--space-4) - var(--space-4)));
+}
 #root .clay-parent .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 
 /* 看板 #155 快檢：裝飾人物退到課程卡後 */
