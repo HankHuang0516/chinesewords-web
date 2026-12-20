@@ -128,8 +128,14 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
 
   useLayoutEffect(() => {
     if (restore.current === null) return;
-    window.scrollTo(0, restore.current);
+    const target = restore.current;
     restore.current = null;
+    let tries = 0;
+    const attempt = () => {
+      window.scrollTo(0, target);
+      if (Math.abs(scrollY - target) > 1 && tries++ < 40) setTimeout(attempt, 50);
+    };
+    attempt();
   }, [revision]);
 
   const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
