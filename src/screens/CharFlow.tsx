@@ -65,7 +65,7 @@ function CharStroke({
     w.quiz({
       // 看板 #183：每次寫錯都播該筆紅色筆順引導（overlay 不擋筆，播放中提早下筆照常判定，不改計分）。
       showHintAfterMisses: false,
-      leniency: 1.2,
+      leniency: 2.5, // 看板 #215：短橫筆（堂第8筆）1.2門檻210且平行後筆觸發leniency下修而誤拒，兒童練習放寬
       onMistake: (strokeData) => {
         mistakesRef.current += 1;
         setMistake({ stroke: strokeData.strokeNum, revision: ++mistakeRevision.current });
