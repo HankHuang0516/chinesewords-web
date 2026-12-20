@@ -1,0 +1,7 @@
+# 翰林五年級語音來源登錄（看板 #413）
+
+- 生成工具：gTTS（Google Text-to-Speech）lang=zh-TW，固定同一聲音，2026-12-20。全批同工具同聲音，未複製任何既有音檔。
+- 輸入：docs/voice/manifest 分片中 hanlin-g5 條目的 text；無破音字同音替換（全批直接以 manifest text 生成）。
+- 後處理照 docs/voice/PLAN.md：ffmpeg 頭尾靜音修至約 80ms、loudnorm I=-16 LUFS TP=-1 dBTP、mp3 單聲道 24kHz 48kbps（照既有冊別實檔碼率；64kbps 每課總量逾 2.5MB 上限）；逐檔 ffprobe 驗 codec/取樣率/聲道/時長。
+- 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），id 一一對應。.b64 為傳輸編碼，合併流程解碼還原正式 mp3，未解碼前不算資產上站。
+- 全批：2308 筆（hanlin-g5-a-l01..l12、hanlin-g5-b-l01..l12；char 325 / char_done 143 / word 419 / sentence 440 / quiz 773 / story 208）。另 318 筆 uses alias 指向他冊既有同文錄音，不重複生成。
