@@ -17,7 +17,7 @@ const items: Item[] = [];
 for (let i = 1; i <= 12; i++) {
 const rel = `public/content/hanlin-g3-a-l${String(i).padStart(2, '0')}.json`;
 const lesson = JSON.parse(readFileSync(rel, 'utf-8'));
-for (const quiz of lesson.quizzes) items.push(...(quiz.items?? [quiz]));
+items.push(...lesson.quizBank);
 }
 return items;
 }

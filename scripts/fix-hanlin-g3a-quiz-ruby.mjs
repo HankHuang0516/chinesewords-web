@@ -125,27 +125,12 @@ for (const L of source.lessons.filter((l) => l.id.startsWith('hanlin-g3-a-'))) {
 const rel = `public/content/${L.id}.json`;
 const lesson = readJson(rel);
 let changed = 0;
-const items = lesson.quizzes.flatMap((quiz) => quiz.items ?? [quiz]);
-for (const item of items) {
+// #398 後原題庫在 quizBank，quizzes 為 app 格式（勿動）。
+for (const item of lesson.quizBank) {
 if (fixQuizItem(item, annotate, L.zhuyin)) changed++;
 }
-// 原本 12 課皆單組全題，測驗進度軌溢出手機寬；照其他冊依生字 groups 分組
-// （target 任一字所屬組），空組不建測驗。
-const grouped = lesson.groups.map((group) => ({ afterChars: group, items: [] }));
-for (const item of items) {
-let gi = -1;
-for (const c of item.target) {
-gi = lesson.groups.findIndex((group) => group.includes(c));
-if (gi >= 0) break;
-}
-if (gi < 0) throw new Error(`target 無所屬 group：${item.id} ${item.target}`);
-grouped[gi].items.push(item);
-}
-const quizzes = grouped.filter((quiz) => quiz.items.length);
-const regrouped = JSON.stringify(quizzes) !== JSON.stringify(lesson.quizzes);
-if (regrouped) lesson.quizzes = quizzes;
-if (changed || regrouped) writeFileSync(join(root, rel), JSON.stringify(lesson, null, 1));
-console.log(`${L.id}: 修 ${changed} 題，分 ${lesson.quizzes.length} 組（${lesson.quizzes.map((q) => q.items.length).join('/')}）`);
+if (changed) writeFileSync(join(root, rel), JSON.stringify(lesson, null, 1));
+console.log(`${L.id}: 修 ${changed} 題（quizBank ${lesson.quizBank.length} 題）`);
 total += changed;
 }
 console.log(`合計修 ${total} 題`);
