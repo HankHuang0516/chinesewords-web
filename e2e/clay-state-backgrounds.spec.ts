@@ -69,7 +69,10 @@ test('測驗錯誤、答對及結算只換背景，仍依原規則扣心與計�
   await expectArt(page, `bg/quiz-result-${size}`);
   await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars', '2');
   await page.getByTestId('btn-back-map').click();
-  await expectArt(page, `bg/map-k1-01-${size}`);
+  // Hank #120: map screens intentionally use the non-road home scene;
+  // the requested map background is still recorded on the element.
+  await expect(page.getByTestId('screen-bg')).toHaveAttribute('data-requested-bg-id', `bg/map-k1-01-${size}`);
+  await expectArt(page, `bg/home-${size}`);
 });
 
 test('缺少未完成圖示，不會擋住換題後有效的完成圖示', async ({ page }) => {
