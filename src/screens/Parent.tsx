@@ -122,10 +122,10 @@ export function Parent({
       <Art id="ui/stage-skins/map-mascot" className="r1-parent-sprout" decorative />
       <section className="parent-progress-board" aria-label="學習時間與進度備份">
         <h2 className="parent-app-name">國小認字寫字</h2>
-        <p className="r1-parent-stars" aria-label={`測驗共 ${totalQuizStars(progress)} 顆星`}>
+        <p className="r1-parent-stars" aria-label={`測驗共 ${totalQuizStars(progress, index.grades.flatMap((g) => g.terms.flatMap((tm) => tm.lessons.map((l) => l.id))))} 顆星`}>
           <Art id="ui/book" decorative />
-          <ArtStars count={Math.min(3, totalQuizStars(progress))} empty={3 - Math.min(3, totalQuizStars(progress))} />
-          <strong>{totalQuizStars(progress)} 顆星</strong>
+          <ArtStars count={Math.min(3, totalQuizStars(progress, index.grades.flatMap((g) => g.terms.flatMap((tm) => tm.lessons.map((l) => l.id)))))} empty={3 - Math.min(3, totalQuizStars(progress, index.grades.flatMap((g) => g.terms.flatMap((tm) => tm.lessons.map((l) => l.id)))))} />
+          <strong>{totalQuizStars(progress, index.grades.flatMap((g) => g.terms.flatMap((tm) => tm.lessons.map((l) => l.id))))} 顆星</strong>
         </p>
         <p className="parent-total" data-testid="parent-total-time">
           <Art id="ui/pencil" decorative /> 總學習時間：<span className="stroke-count">{elapsed}</span>

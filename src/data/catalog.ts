@@ -158,13 +158,15 @@ export interface LessonSearchEntry {
   lessonId: string;
   title: string;
   chars: string;
+  /** 詞彙池（空白分隔，public/content/search-words.json 懶載入）；看板 #222 */
+  words?: string;
 }
 
-/** 課搜尋：課名或任一生字命中即回傳，順序照輸入（目錄順序）。 */
+/** 課搜尋：課名、生字或語詞命中即回傳，順序照輸入（目錄順序）。 */
 export function searchLessons<T extends LessonSearchEntry>(lessons: T[], query: string): T[] {
   const q = query.trim();
   if (!q) return lessons;
-  return lessons.filter((l) => l.title.includes(q) || l.chars.includes(q) || l.lessonId.includes(q));
+  return lessons.filter((l) => l.title.includes(q) || l.chars.includes(q) || l.lessonId.includes(q) || (l.words ?? '').includes(q));
 }
 
 /**
