@@ -17,6 +17,7 @@ import './clay-r3-word.css';
 import './clay-r2-stroke.css';
 import './clay-r4-sentence.css';
 import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
+import { quizParamsForStroke } from './stroke-leniency';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -55,17 +56,24 @@ function CharStroke({
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
 
-  const startQuiz = useCallback(() => {
+  // 看板 #571：leniency 收回 1.2；只有短筆＋平行後筆（堂第8筆情境）放寬
+  // averageDistanceThreshold。參數逐筆不同，參數變換的筆用 quizStartStrokeNum
+  // 重啟 quiz（已寫對的筆保留顯示），參數相同就讓原 quiz 繼續、不重啟。
+  const startQuiz = useCallback((strokeNum = 0) => {
     const w = writerRef.current;
     if (!w) return;
     clearTimeout(autoStart.current);
-    mistakesRef.current = 0;
+    if (strokeNum === 0) mistakesRef.current = 0;
     setMistake(null);
     setPhase('quiz');
+    const medians = data.hanziWriter.medians;
+    const params = quizParamsForStroke(medians, strokeNum);
     w.quiz({
       // 看板 #183：每次寫錯都播該筆紅色筆順引導（overlay 不擋筆，播放中提早下筆照常判定，不改計分）。
       showHintAfterMisses: false,
-      leniency: 2.5, // 看板 #215：短橫筆（堂第8筆）1.2門檻210且平行後筆觸發leniency下修而誤拒，兒童練習放寬
+      leniency: params.leniency,
+      averageDistanceThreshold: params.averageDistanceThreshold,
+      quizStartStrokeNum: strokeNum,
       onMistake: (strokeData) => {
         mistakesRef.current += 1;
         setMistake({ stroke: strokeData.strokeNum, revision: ++mistakeRevision.current });
@@ -75,7 +83,19 @@ function CharStroke({
           sayFeedback('wrong');
         }
       },
-      onCorrectStroke: () => setMistake(null),
+      onCorrectStroke: (strokeData) => {
+        setMistake(null);
+        const next = strokeData.strokeNum + 1;
+        if (next < medians.length) {
+          const nextParams = quizParamsForStroke(medians, next);
+          if (nextParams.averageDistanceThreshold !== params.averageDistanceThreshold) {
+            // 等 hanzi-writer 把這一筆的完成動畫排完再重啟，避免互相干擾。
+            setTimeout(() => {
+              if (writerRef.current === w) startQuiz(next);
+            }, 0);
+          }
+        }
+      },
       onComplete: () => {
         setMistake(null);
         setPhase('done');
@@ -85,7 +105,7 @@ function CharStroke({
         onWritingDone(mistakesRef.current);
       },
     });
-  }, [onWritingDone]);
+  }, [onWritingDone, data.hanziWriter.medians]);
 
   const playAnimation = useCallback(() => {
     const demo = demoWriterRef.current;
