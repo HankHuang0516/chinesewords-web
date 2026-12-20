@@ -93,7 +93,10 @@ export function migrate(raw: unknown): Progress {
 export function loadProgress(fallback: Progress = emptyProgress()): Progress {
   try {
     const s = localStorage.getItem(KEY);
-    return s === null ? fallback : migrate(JSON.parse(s));
+    // key 不存在＝進度已清除（看板 #599）：回空進度，不能回舊 fallback，
+    // 否則前景計時結算會把清除前的進度（含 guidesSeen）回寫復活。
+    // 只有讀取真的 throw（瀏覽器拒絕）才保留當前畫面的 fallback。
+    return s === null ? emptyProgress() : migrate(JSON.parse(s));
   } catch {
     return fallback;
   }
