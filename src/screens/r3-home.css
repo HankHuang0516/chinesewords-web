@@ -240,7 +240,7 @@
 #root .home .home-town{position:relative !important;z-index:2 !important;margin-top:var(--space-8) !important;margin-bottom:var(--space-8) !important;margin-inline:auto !important;background-color:var(--panel) !important}
 #root .home .grade-row{margin-top:var(--space-16) !important}
 #root .home .lesson-info{background-color:transparent !important}
-#root .home .topbar-actions{background-color:transparent !important;box-shadow:none !important}
+#root .home .topbar-actions{background-color:var(--panel) !important}
 
 /* 看板 #155 快檢：home-town 回到文件流，不再以 top 偏移蓋住年級列 */
 #root .home.screen .home-town{top:auto !important;left:auto !important;right:auto !important;order:1;z-index:5 !important}
