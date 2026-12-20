@@ -6055,5 +6055,611 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l07:example-word:烏雲",
+   "target": "烏雲",
+   "text": "烏雲遮住了太陽。",
+   "ruby": [
+    {
+     "c": "烏",
+     "z": "ㄨ"
+    },
+    {
+     "c": "雲",
+     "z": "ㄩㄣˊ"
+    },
+    {
+     "c": "遮",
+     "z": "ㄓㄜ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "太",
+     "z": "ㄊㄞˋ"
+    },
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:爺爺",
+   "target": "爺爺",
+   "text": "爺爺在院子澆花。",
+   "ruby": [
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "爺",
+     "z": "˙ㄧㄝ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "院",
+     "z": "ㄩㄢˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "澆",
+     "z": "ㄐㄧㄠ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:謎語",
+   "target": "謎語",
+   "text": "老師出了一個謎語。",
+   "ruby": [
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "謎",
+     "z": "ㄇㄧˊ"
+    },
+    {
+     "c": "語",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:撐開",
+   "target": "撐開",
+   "text": "他撐開雨傘走路。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "撐",
+     "z": "ㄔㄥ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "傘",
+     "z": "ㄙㄢˇ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:屋頂",
+   "target": "屋頂",
+   "text": "屋頂上有一隻貓。",
+   "ruby": [
+    {
+     "c": "屋",
+     "z": "ㄨ"
+    },
+    {
+     "c": "頂",
+     "z": "ㄉㄧㄥˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "隻",
+     "z": "ㄓ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:枴杖",
+   "target": "枴杖",
+   "text": "爺爺拄著枴杖走路。",
+   "ruby": [
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "爺",
+     "z": "˙ㄧㄝ"
+    },
+    {
+     "c": "拄",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "枴",
+     "z": "ㄍㄨㄞˇ"
+    },
+    {
+     "c": "杖",
+     "z": "ㄓㄤˋ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:滴滴答答",
+   "target": "滴滴答答",
+   "text": "雨滴滴答答落下。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "滴",
+     "z": "ㄉㄧ"
+    },
+    {
+     "c": "滴",
+     "z": "ㄉㄧ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚ"
+    },
+    {
+     "c": "落",
+     "z": "ㄌㄨㄛˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:嘻嘻哈哈",
+   "target": "嘻嘻哈哈",
+   "text": "孩子們嘻嘻哈哈笑著。",
+   "ruby": [
+    {
+     "c": "孩",
+     "z": "ㄏㄞˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "嘻",
+     "z": "ㄒㄧ"
+    },
+    {
+     "c": "嘻",
+     "z": "ㄒㄧ"
+    },
+    {
+     "c": "哈",
+     "z": "ㄏㄚ"
+    },
+    {
+     "c": "哈",
+     "z": "ㄏㄚ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:大街",
+   "target": "大街",
+   "text": "大街上人來人往。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "街",
+     "z": "ㄐㄧㄝ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "往",
+     "z": "ㄨㄤˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l07:example-word:答案",
+   "target": "答案",
+   "text": "我知道這個答案。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "知",
+     "z": "ㄓ"
+    },
+    {
+     "c": "道",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚˊ"
+    },
+    {
+     "c": "案",
+     "z": "ㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l07:dictation-char:傘",
+   "type": "dictation",
+   "target": "傘",
+   "line": "我撐著雨傘。（傘ㄙㄢˇ）",
+   "zhuyin": "ㄙㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:烏",
+   "type": "dictation",
+   "target": "烏",
+   "line": "天上有烏雲。（烏ㄨ）",
+   "zhuyin": "ㄨ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:暗",
+   "type": "dictation",
+   "target": "暗",
+   "line": "屋裡很暗。（暗ㄢˋ）",
+   "zhuyin": "ㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:爺",
+   "type": "dictation",
+   "target": "爺",
+   "line": "爺爺在屋裡。（爺ㄧㄝˊ）",
+   "zhuyin": "ㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:字",
+   "type": "dictation",
+   "target": "字",
+   "line": "我寫大字。（字ㄗˋ）",
+   "zhuyin": "ㄗˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:謎",
+   "type": "dictation",
+   "target": "謎",
+   "line": "我猜謎語。（謎ㄇㄧˊ）",
+   "zhuyin": "ㄇㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:語",
+   "type": "dictation",
+   "target": "語",
+   "line": "謎語真好玩。（語ㄩˇ）",
+   "zhuyin": "ㄩˇ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:屋",
+   "type": "dictation",
+   "target": "屋",
+   "line": "雨打在屋頂。（屋ㄨ）",
+   "zhuyin": "ㄨ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:枴",
+   "type": "dictation",
+   "target": "枴",
+   "line": "爺爺拿枴杖。（枴ㄍㄨㄞˇ）",
+   "zhuyin": "ㄍㄨㄞˇ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:杖",
+   "type": "dictation",
+   "target": "杖",
+   "line": "枴杖在門邊。（杖ㄓㄤˋ）",
+   "zhuyin": "ㄓㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:滴",
+   "type": "dictation",
+   "target": "滴",
+   "line": "雨滴落下來。（滴ㄉㄧ）",
+   "zhuyin": "ㄉㄧ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:答",
+   "type": "dictation",
+   "target": "答",
+   "line": "我回答問題。（答ㄉㄚˊ）",
+   "zhuyin": "ㄉㄚˊ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:叩",
+   "type": "dictation",
+   "target": "叩",
+   "line": "有人叩門。（叩ㄎㄡˋ）",
+   "zhuyin": "ㄎㄡˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:嘻",
+   "type": "dictation",
+   "target": "嘻",
+   "line": "大家嘻嘻笑。（嘻ㄒㄧ）",
+   "zhuyin": "ㄒㄧ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:哈",
+   "type": "dictation",
+   "target": "哈",
+   "line": "我哈哈大笑。（哈ㄏㄚ）",
+   "zhuyin": "ㄏㄚ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:落",
+   "type": "dictation",
+   "target": "落",
+   "line": "雨落在大街。（落ㄌㄨㄛˋ）",
+   "zhuyin": "ㄌㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:街",
+   "type": "dictation",
+   "target": "街",
+   "line": "大街上有雨。（街ㄐㄧㄝ）",
+   "zhuyin": "ㄐㄧㄝ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-char:案",
+   "type": "dictation",
+   "target": "案",
+   "line": "答案在紙上。（案ㄢˋ）",
+   "zhuyin": "ㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:烏雲",
+   "type": "dictation",
+   "target": "烏雲",
+   "line": "烏雲遮住了太陽。（語詞：烏雲）",
+   "zhuyin": "ㄨ ㄩㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:爺爺",
+   "type": "dictation",
+   "target": "爺爺",
+   "line": "爺爺在院子澆花。（語詞：爺爺）",
+   "zhuyin": "ㄧㄝˊ ˙ㄧㄝ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:謎語",
+   "type": "dictation",
+   "target": "謎語",
+   "line": "老師出了一個謎語。（語詞：謎語）",
+   "zhuyin": "ㄇㄧˊ ㄩˇ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:撐開",
+   "type": "dictation",
+   "target": "撐開",
+   "line": "他撐開雨傘走路。（語詞：撐開）",
+   "zhuyin": "ㄔㄥ ㄎㄞ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:屋頂",
+   "type": "dictation",
+   "target": "屋頂",
+   "line": "屋頂上有一隻貓。（語詞：屋頂）",
+   "zhuyin": "ㄨ ㄉㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:枴杖",
+   "type": "dictation",
+   "target": "枴杖",
+   "line": "爺爺拄著枴杖走路。（語詞：枴杖）",
+   "zhuyin": "ㄍㄨㄞˇ ㄓㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:滴滴答答",
+   "type": "dictation",
+   "target": "滴滴答答",
+   "line": "雨滴滴答答落下。（語詞：滴滴答答）",
+   "zhuyin": "ㄉㄧ ㄉㄧ ㄉㄚ ㄉㄚ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:嘻嘻哈哈",
+   "type": "dictation",
+   "target": "嘻嘻哈哈",
+   "line": "孩子們嘻嘻哈哈笑著。（語詞：嘻嘻哈哈）",
+   "zhuyin": "ㄒㄧ ㄒㄧ ㄏㄚ ㄏㄚ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:大街",
+   "type": "dictation",
+   "target": "大街",
+   "line": "大街上人來人往。（語詞：大街）",
+   "zhuyin": "ㄉㄚˋ ㄐㄧㄝ"
+  },
+  {
+   "id": "nani-g2-b-l07:dictation-word:答案",
+   "type": "dictation",
+   "target": "答案",
+   "line": "我知道這個答案。（語詞：答案）",
+   "zhuyin": "ㄉㄚˊ ㄢˋ"
+  }
+ ]
 }
