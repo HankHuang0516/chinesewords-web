@@ -24,8 +24,19 @@ export function validateHanlinG3({ source, content, lessons }) {
       if (c.kind === 'write' && !(c.sentences ?? []).length) err(`${L.id} ${c.char} 缺 #248 例句`);
     }
     if (JSON.stringify((lesson.words ?? []).map((w) => w.w)) !== JSON.stringify(L.words)) err(`${L.id} 語詞與 #235 不符`);
-    const quizItems = (lesson.quizzes ?? []).flatMap((q) => q.items ?? [q]);
+    // 看板 #398 退回修：題庫 674 題（ruby 空、聽寫無選項）原塞 quizzes 使測驗頁 crash；
+    // 題庫移 quizBank 逐筆保留，quizzes 改 app 格式（逐字例句挖空）供畫面作答。
+    const quizItems = lesson.quizBank ?? [];
     stats.quiz += quizItems.length;
+    if ((lesson.quizzes ?? []).length !== (lesson.groups ?? []).length) err(`${L.id} 測驗組數與 groups 不符`);
+    for (const q of lesson.quizzes ?? []) {
+      if ((q.items ?? []).length !== 5) err(`${L.id} 測驗每組須 5 題`);
+      for (const it of q.items ?? []) {
+        if ((it.ruby ?? []).map((r) => r.c).join('') !== it.sentence) err(`${L.id} 測驗 ruby 與句不符：${it.sentence}`);
+        if (it.ruby?.[it.blank]?.c !== it.answer) err(`${L.id} 測驗空格字不符：${it.sentence}`);
+        if ((it.options ?? []).length !== 4 || new Set(it.options).size !== 4 || !it.options.includes(it.answer)) err(`${L.id} 測驗選項不符：${it.sentence}`);
+      }
+    }
     stats.dictation += (lesson.dictation ?? []).length;
     if ((lesson.dictation ?? []).length !== L.write.length + L.words.length) err(`${L.id} 聽寫條數不符`);
     if (!lesson.story?.text) err(`${L.id} 缺故事`); else stats.stories++;
