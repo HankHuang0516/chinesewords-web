@@ -61,7 +61,7 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps ${{ matrix.browser }}
       - name: Run playwright e2e (${{ matrix.project }})
-        run: npx playwright test --project=${{ matrix.project }} --workers=2
+        run: npx playwright test --project=${{ matrix.project }}
       - name: Upload playwright test-results on failure
         if: failure()
         uses: actions/upload-artifact@v4
