@@ -21,7 +21,14 @@ describe('看板 #592 ㄅㄆㄇ語音索引接線', () => {
     const missing = Object.entries(index.files)
       .filter(([, path]) => {
         const file = join(process.cwd(), 'public/voice', path);
-        return !existsSync(file) || statSync(file).size === 0;
+        // .mp3 入口可由同名 .mp3.b64 來源在合併時 assets.decode 產生
+        //（看板 #644）；兩者皆不存在才是接線錯位。
+        const backed =
+          (existsSync(file) && statSync(file).size > 0) ||
+          (path.endsWith('.mp3') &&
+            existsSync(`${file}.b64`) &&
+            statSync(`${file}.b64`).size > 0);
+        return !backed;
       })
       .map(([text, path]) => `${text} -> ${path}`);
     expect(missing).toEqual([]);
