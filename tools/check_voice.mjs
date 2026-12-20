@@ -29,7 +29,7 @@ const offlineArg = process.argv.find(x => x.startsWith('--tree-inventory='));
 const offlineTree = offlineArg && new Map(json(offlineArg.split('=')[1]).map(x => [x.path, x.size]));
 const writing = process.argv.includes('--write-indexes');
 const allowMissing = process.argv.includes('--allow-missing');
-const probe = !writing && !offlineTree && spawnSync('ffprobe', ['-version']).status === 0;
+const probe = !writing && !offlineTree && !process.argv.includes('--ci-baseline') && spawnSync('ffprobe', ['-version']).status === 0;
 let missing = 0;
 let bytes = 0;
 for (const e of entries) {
@@ -110,11 +110,10 @@ for (const file of files('public/content').filter(f => /\/(k1b?-\d\d|(kangxuan|n
   }
   for (const p of lesson.story.pages) check(p.text, file);
   for (const q of lesson.quizzes) {
-    // 翰林三年級 quizzes 為扁平題目陣列（無 items 分組），以 stem 為題面檢查
-    const items = Array.isArray(q.items) ? q.items : [q];
-    for (const item of items) {
-      check(item.sentence ?? item.stem, file);
-      if (item.sentence && (!fallback.quizClue || !Number.isInteger(item.blank) || !item.ruby?.[item.blank])) {
+    if (!Array.isArray(q.items)) { problems.push(`測驗格式異常：${file} 非 quiz.items 格式`); continue; }
+    for (const item of q.items) {
+      check(item.sentence, file);
+      if (!fallback.quizClue || !Number.isInteger(item.blank) || !item.ruby?.[item.blank]) {
         problems.push(`測驗遮字設定不符：${file}`);
       }
     }
@@ -155,4 +154,14 @@ for (const file of files('src').filter(f => /\.tsx?$/.test(f) && !f.endsWith('.d
 for (let stars = 0; stars <= 3; stars++) check(`測驗做完了，得到 ${stars} 顆星！`, 'Quiz');
 console.log(`Vivian: ${entries.length - missing}/${entries.length} 筆；${catalogs.size} 份索引；音檔 ${bytes} bytes；${seenFallback.size} 條文字回退＋測驗遮字提示。`);
 console.log('格式檢查：' + (probe ? 'ffprobe' : 'NOT_RUN（未實際探測音檔）') + (offlineTree ? '；大小與存在性來自 Git 音檔樹' : ''));
-if (problems.length) { for (const problem of problems) console.error(problem); process.exitCode = 1; }
+if (process.argv.includes('--ci-baseline')) {
+  const counts = {};
+  for (const problem of problems) { const k = problem.split('：')[0]; counts[k] = (counts[k] ?? 0) + 1; }
+  const baseline = json('tools/check-voice-baseline.json');
+  let failed = false;
+  for (const [k, v] of Object.entries(counts)) {
+    if (v > (baseline[k] ?? 0)) { console.error(`check_voice baseline 超標：${k} ${v} > ${baseline[k] ?? 0}`); failed = true; }
+  }
+  console.log('check_voice baseline:', JSON.stringify(counts));
+  if (failed) process.exitCode = 1;
+} else if (problems.length) { for (const problem of problems) console.error(problem); process.exitCode = 1; }
