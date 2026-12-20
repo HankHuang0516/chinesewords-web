@@ -30,6 +30,7 @@ import { ClayLoading, LockedGrade } from './screens/ClayEntry';
 import { LessonMap, quizUnlocked, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
+import { QuizBank } from './screens/QuizBank';
 import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
@@ -58,6 +59,7 @@ type Route =
   | { name: 'map'; lessonId: string }
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
   | { name: 'quiz'; lessonId: string; quizIndex: number }
+  | { name: 'quiz-bank'; lessonId: string }
   | { name: 'story'; lessonId: string; complete?: boolean };
 
 function parseHash(): Route {
@@ -80,6 +82,7 @@ function parseHash(): Route {
       const quizIndex = Number.parseInt(parts[3] ?? '0', 10);
       return { name: 'quiz', lessonId: parts[1], quizIndex: Number.isNaN(quizIndex) ? 0 : quizIndex };
     }
+    if (parts[2] === 'quiz-bank') return { name: 'quiz-bank', lessonId: parts[1] };
     if (parts[2] === 'story') return { name: 'story', lessonId: parts[1], complete: parts[3] === 'complete' };
     return { name: 'map', lessonId: parts[1] };
   }
@@ -93,6 +96,7 @@ function routeHash(route: Route): string {
   if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
   if (route.name === 'map') return `#/lesson/${route.lessonId}`;
   if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
+  if (route.name === 'quiz-bank') return `#/lesson/${route.lessonId}/quiz-bank`;
   if (route.name === 'story') return `#/lesson/${route.lessonId}/story${route.complete ? '/complete' : ''}`;
   return `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
 }
@@ -298,6 +302,7 @@ export default function App() {
             : goBack({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
+          onOpenQuizBank={() => go({ name: 'quiz-bank', lessonId: lesson.id })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
       );
@@ -330,6 +335,26 @@ export default function App() {
               recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
             );
           }}
+        />
+      );
+    } else if (route.name === 'quiz-bank' && !storyUnlocked(lesson, progress)) {
+      body = (
+        <main className="screen center-screen" data-testid="locked-quiz-bank">
+          <ClayPanel titleId="locked-quiz-bank-title" testId="locked-quiz-bank-panel" onDismissOutside={() => goBack({ name: 'map', lessonId: lesson.id })}>
+            <h2 id="locked-quiz-bank-title">題庫挑戰還沒開啟</h2>
+            <p>先完成這一課的生字和小測驗，就能挑戰題庫。</p>
+            <div className="clay-panel-actions">
+              <PrimaryButton className="big-btn big-btn-primary" onClick={() => goBack({ name: 'map', lessonId: lesson.id })}>回地圖</PrimaryButton>
+            </div>
+          </ClayPanel>
+        </main>
+      );
+    } else if (route.name === 'quiz-bank') {
+      body = (
+        <QuizBank
+          key={`${lesson.id}-quiz-bank`}
+          lesson={lesson}
+          onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
         />
       );
     } else if (route.name === 'story' && !storyUnlocked(lesson, progress)) {
@@ -426,7 +451,7 @@ export default function App() {
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' || route.name === 'ui-showcase' ? null
+      : route.name === 'quiz' || route.name === 'quiz-bank' || route.name === 'ui-showcase' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
             : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
@@ -442,6 +467,7 @@ export default function App() {
         onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
         onOpenChar={(id, char) => go({ name: 'char', lessonId: id, char, step: 'stroke' })}
         onOpenQuiz={(id, quizIndex) => go({ name: 'quiz', lessonId: id, quizIndex })}
+        onOpenQuizBank={(id) => go({ name: 'quiz-bank', lessonId: id })}
         onOpenStory={(id) => go({ name: 'story', lessonId: id })}
       />
       <QaBadge />

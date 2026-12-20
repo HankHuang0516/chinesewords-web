@@ -4149,5 +4149,386 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l01:example-word:太陽",
+   "target": "太陽",
+   "text": "太陽升起來了。",
+   "ruby": [
+    {
+     "c": "太",
+     "z": "ㄊㄞˋ"
+    },
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "升",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01:example-word:過後",
+   "target": "過後",
+   "text": "雨過後有彩虹。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "彩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "虹",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01:example-word:冬天",
+   "target": "冬天",
+   "text": "冬天天氣很冷。",
+   "ruby": [
+    {
+     "c": "冬",
+     "z": "ㄉㄨㄥ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "冷",
+     "z": "ㄌㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01:example-word:土地",
+   "target": "土地",
+   "text": "土地是乾的。",
+   "ruby": [
+    {
+     "c": "土",
+     "z": "ㄊㄨˇ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "乾",
+     "z": "ㄍㄢ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01:example-word:青草",
+   "target": "青草",
+   "text": "青草長出來了。",
+   "ruby": [
+    {
+     "c": "青",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01:example-word:大哭",
+   "target": "大哭",
+   "text": "小寶寶大哭。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "哭",
+     "z": "ㄎㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l01:example-word:開心",
+   "target": "開心",
+   "text": "我今天很開心。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l01:dictation-char:太",
+   "type": "dictation",
+   "target": "太",
+   "line": "太陽出來了。（太ㄊㄞˋ）",
+   "zhuyin": "ㄊㄞˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:充",
+   "type": "dictation",
+   "target": "充",
+   "line": "我來充電。（充ㄔㄨㄥ）",
+   "zhuyin": "ㄔㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:電",
+   "type": "dictation",
+   "target": "電",
+   "line": "電燈亮了。（電ㄉㄧㄢˋ）",
+   "zhuyin": "ㄉㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:雨",
+   "type": "dictation",
+   "target": "雨",
+   "line": "下雨了。（雨ㄩˇ）",
+   "zhuyin": "ㄩˇ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:過",
+   "type": "dictation",
+   "target": "過",
+   "line": "他走過來。（過ㄍㄨㄛˋ）",
+   "zhuyin": "ㄍㄨㄛˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:後",
+   "type": "dictation",
+   "target": "後",
+   "line": "我在後面。（後ㄏㄡˋ）",
+   "zhuyin": "ㄏㄡˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:為",
+   "type": "dictation",
+   "target": "為",
+   "line": "為什麼呢。（為ㄨㄟˋ）",
+   "zhuyin": "ㄨㄟˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:冬",
+   "type": "dictation",
+   "target": "冬",
+   "line": "冬天來了。（冬ㄉㄨㄥ）",
+   "zhuyin": "ㄉㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:土",
+   "type": "dictation",
+   "target": "土",
+   "line": "土裡有花。（土ㄊㄨˇ）",
+   "zhuyin": "ㄊㄨˇ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:草",
+   "type": "dictation",
+   "target": "草",
+   "line": "小草長大了。（草ㄘㄠˇ）",
+   "zhuyin": "ㄘㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:冒",
+   "type": "dictation",
+   "target": "冒",
+   "line": "花冒出來。（冒ㄇㄠˋ）",
+   "zhuyin": "ㄇㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:哭",
+   "type": "dictation",
+   "target": "哭",
+   "line": "他哭了。（哭ㄎㄨ）",
+   "zhuyin": "ㄎㄨ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-char:心",
+   "type": "dictation",
+   "target": "心",
+   "line": "我很開心。（心ㄒㄧㄣ）",
+   "zhuyin": "ㄒㄧㄣ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:太陽",
+   "type": "dictation",
+   "target": "太陽",
+   "line": "太陽升起來了。（語詞：太陽）",
+   "zhuyin": "ㄊㄞˋ ㄧㄤˊ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:過後",
+   "type": "dictation",
+   "target": "過後",
+   "line": "雨過後有彩虹。（語詞：過後）",
+   "zhuyin": "ㄍㄨㄛˋ ㄏㄡˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:冬天",
+   "type": "dictation",
+   "target": "冬天",
+   "line": "冬天天氣很冷。（語詞：冬天）",
+   "zhuyin": "ㄉㄨㄥ ㄊㄧㄢ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:土地",
+   "type": "dictation",
+   "target": "土地",
+   "line": "土地是乾的。（語詞：土地）",
+   "zhuyin": "ㄊㄨˇ ㄉㄧˋ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:青草",
+   "type": "dictation",
+   "target": "青草",
+   "line": "青草長出來了。（語詞：青草）",
+   "zhuyin": "ㄑㄧㄥ ㄘㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:大哭",
+   "type": "dictation",
+   "target": "大哭",
+   "line": "小寶寶大哭。（語詞：大哭）",
+   "zhuyin": "ㄉㄚˋ ㄎㄨ"
+  },
+  {
+   "id": "nani-g1-b-l01:dictation-word:開心",
+   "type": "dictation",
+   "target": "開心",
+   "line": "我今天很開心。（語詞：開心）",
+   "zhuyin": "ㄎㄞ ㄒㄧㄣ"
+  }
+ ]
 }

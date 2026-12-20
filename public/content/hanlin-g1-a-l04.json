@@ -4156,5 +4156,356 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-a-l04:example-word:請問",
+   "target": "請問",
+   "text": "請問廁所在哪裡？",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "問",
+     "z": "ㄨㄣˋ"
+    },
+    {
+     "c": "廁",
+     "z": "ㄘㄜˋ"
+    },
+    {
+     "c": "所",
+     "z": "ㄙㄨㄛˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "哪",
+     "z": "ㄋㄚˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l04:example-word:小草",
+   "target": "小草",
+   "text": "小草長得很高。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l04:example-word:星星",
+   "target": "星星",
+   "text": "天上的星星好亮。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l04:example-word:多少",
+   "target": "多少",
+   "text": "這裡有多少人？",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "少",
+     "z": "ㄕㄠˇ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l04:example-word:太陽",
+   "target": "太陽",
+   "text": "太陽出來了。",
+   "ruby": [
+    {
+     "c": "太",
+     "z": "ㄊㄞˋ"
+    },
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l04:example-word:水珠",
+   "target": "水珠",
+   "text": "葉子上有水珠。",
+   "ruby": [
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "珠",
+     "z": "ㄓㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:請",
+   "type": "dictation",
+   "target": "請",
+   "line": "請你坐下。（請ㄑㄧㄥˇ）",
+   "zhuyin": "ㄑㄧㄥˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:問",
+   "type": "dictation",
+   "target": "問",
+   "line": "我問媽媽。（問ㄨㄣˋ）",
+   "zhuyin": "ㄨㄣˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:草",
+   "type": "dictation",
+   "target": "草",
+   "line": "小草綠綠的。（草ㄘㄠˇ）",
+   "zhuyin": "ㄘㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:天",
+   "type": "dictation",
+   "target": "天",
+   "line": "天上有雲。（天ㄊㄧㄢ）",
+   "zhuyin": "ㄊㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:有",
+   "type": "dictation",
+   "target": "有",
+   "line": "我有書包。（有ㄧㄡˇ）",
+   "zhuyin": "ㄧㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:多",
+   "type": "dictation",
+   "target": "多",
+   "line": "星星很多。（多ㄉㄨㄛ）",
+   "zhuyin": "ㄉㄨㄛ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:高",
+   "type": "dictation",
+   "target": "高",
+   "line": "大樹很高。（高ㄍㄠ）",
+   "zhuyin": "ㄍㄠ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:星",
+   "type": "dictation",
+   "target": "星",
+   "line": "星星亮亮的。（星ㄒㄧㄥ）",
+   "zhuyin": "ㄒㄧㄥ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:少",
+   "type": "dictation",
+   "target": "少",
+   "line": "人很少。（少ㄕㄠˇ）",
+   "zhuyin": "ㄕㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:太",
+   "type": "dictation",
+   "target": "太",
+   "line": "太陽出來了。（太ㄊㄞˋ）",
+   "zhuyin": "ㄊㄞˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:了",
+   "type": "dictation",
+   "target": "了",
+   "line": "風來了。（了˙ㄌㄜ）",
+   "zhuyin": "˙ㄌㄜ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:水",
+   "type": "dictation",
+   "target": "水",
+   "line": "水珠亮亮的。（水ㄕㄨㄟˇ）",
+   "zhuyin": "ㄕㄨㄟˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-char:去",
+   "type": "dictation",
+   "target": "去",
+   "line": "我去玩球。（去ㄑㄩˋ）",
+   "zhuyin": "ㄑㄩˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-word:請問",
+   "type": "dictation",
+   "target": "請問",
+   "line": "請問廁所在哪裡？（語詞：請問）",
+   "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-word:小草",
+   "type": "dictation",
+   "target": "小草",
+   "line": "小草長得很高。（語詞：小草）",
+   "zhuyin": "ㄒㄧㄠˇ ㄘㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-word:星星",
+   "type": "dictation",
+   "target": "星星",
+   "line": "天上的星星好亮。（語詞：星星）",
+   "zhuyin": "ㄒㄧㄥ ˙ㄒㄧㄥ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-word:多少",
+   "type": "dictation",
+   "target": "多少",
+   "line": "這裡有多少人？（語詞：多少）",
+   "zhuyin": "ㄉㄨㄛ ㄕㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-word:太陽",
+   "type": "dictation",
+   "target": "太陽",
+   "line": "太陽出來了。（語詞：太陽）",
+   "zhuyin": "ㄊㄞˋ ㄧㄤˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l04:dictation-word:水珠",
+   "type": "dictation",
+   "target": "水珠",
+   "line": "葉子上有水珠。（語詞：水珠）",
+   "zhuyin": "ㄕㄨㄟˇ ㄓㄨ"
+  }
+ ]
 }

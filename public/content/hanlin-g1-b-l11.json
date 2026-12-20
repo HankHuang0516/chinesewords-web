@@ -5724,5 +5724,587 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l11:example-word:鉛筆",
+   "target": "鉛筆",
+   "text": "我用鉛筆寫字。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "鉛",
+     "z": "ㄑㄧㄢ"
+    },
+    {
+     "c": "筆",
+     "z": "ㄅㄧˇ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "字",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:橡皮擦",
+   "target": "橡皮擦",
+   "text": "橡皮擦不見了。",
+   "ruby": [
+    {
+     "c": "橡",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "皮",
+     "z": "ㄆㄧˊ"
+    },
+    {
+     "c": "擦",
+     "z": "ㄘㄚ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˊ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:常常",
+   "target": "常常",
+   "text": "我常常看書。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:錯字",
+   "target": "錯字",
+   "text": "這裡有一個錯字。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "錯",
+     "z": "ㄘㄨㄛˋ"
+    },
+    {
+     "c": "字",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:不久",
+   "target": "不久",
+   "text": "不久後雨停了。",
+   "ruby": [
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "久",
+     "z": "ㄐㄧㄡˇ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "停",
+     "z": "ㄊㄧㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:加油",
+   "target": "加油",
+   "text": "加油，你可以的！",
+   "ruby": [
+    {
+     "c": "加",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "油",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "可",
+     "z": "ㄎㄜˇ"
+    },
+    {
+     "c": "以",
+     "z": "ㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "！",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:後來",
+   "target": "後來",
+   "text": "後來他回家了。",
+   "ruby": [
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:正確",
+   "target": "正確",
+   "text": "你的答案正確。",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚˊ"
+    },
+    {
+     "c": "案",
+     "z": "ㄢˋ"
+    },
+    {
+     "c": "正",
+     "z": "ㄓㄥˋ"
+    },
+    {
+     "c": "確",
+     "z": "ㄑㄩㄝˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:漂亮",
+   "target": "漂亮",
+   "text": "這朵花很漂亮。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "漂",
+     "z": "ㄆㄧㄠˋ"
+    },
+    {
+     "c": "亮",
+     "z": "˙ㄌㄧㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:進步",
+   "target": "進步",
+   "text": "我寫字進步了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "字",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l11:example-word:需要",
+   "target": "需要",
+   "text": "我需要一枝筆。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "需",
+     "z": "ㄒㄩ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "枝",
+     "z": "ㄓ"
+    },
+    {
+     "c": "筆",
+     "z": "ㄅㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:鉛",
+   "type": "dictation",
+   "target": "鉛",
+   "line": "鉛筆寫字。（鉛ㄑㄧㄢ）",
+   "zhuyin": "ㄑㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:皮",
+   "type": "dictation",
+   "target": "皮",
+   "line": "皮球圓圓。（皮ㄆㄧˊ）",
+   "zhuyin": "ㄆㄧˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:常",
+   "type": "dictation",
+   "target": "常",
+   "line": "我常常寫字。（常ㄔㄤˊ）",
+   "zhuyin": "ㄔㄤˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:錯",
+   "type": "dictation",
+   "target": "錯",
+   "line": "寫錯字了。（錯ㄘㄨㄛˋ）",
+   "zhuyin": "ㄘㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:久",
+   "type": "dictation",
+   "target": "久",
+   "line": "不久就好了。（久ㄐㄧㄡˇ）",
+   "zhuyin": "ㄐㄧㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:哭",
+   "type": "dictation",
+   "target": "哭",
+   "line": "他哭了。（哭ㄎㄨ）",
+   "zhuyin": "ㄎㄨ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:加",
+   "type": "dictation",
+   "target": "加",
+   "line": "大家加油。（加ㄐㄧㄚ）",
+   "zhuyin": "ㄐㄧㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:油",
+   "type": "dictation",
+   "target": "油",
+   "line": "加油向前走。（油ㄧㄡˊ）",
+   "zhuyin": "ㄧㄡˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:試",
+   "type": "dictation",
+   "target": "試",
+   "line": "試一試看看。（試ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:後",
+   "type": "dictation",
+   "target": "後",
+   "line": "後來寫對了。（後ㄏㄡˋ）",
+   "zhuyin": "ㄏㄡˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:正",
+   "type": "dictation",
+   "target": "正",
+   "line": "正好寫完。（正ㄓㄥˋ）",
+   "zhuyin": "ㄓㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:漂",
+   "type": "dictation",
+   "target": "漂",
+   "line": "字寫得漂亮。（漂ㄆㄧㄠˋ）",
+   "zhuyin": "ㄆㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:亮",
+   "type": "dictation",
+   "target": "亮",
+   "line": "字很漂亮。（亮ㄌㄧㄤˋ）",
+   "zhuyin": "ㄌㄧㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:進",
+   "type": "dictation",
+   "target": "進",
+   "line": "我進步了。（進ㄐㄧㄣˋ）",
+   "zhuyin": "ㄐㄧㄣˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:需",
+   "type": "dictation",
+   "target": "需",
+   "line": "我需要鉛筆。（需ㄒㄩ）",
+   "zhuyin": "ㄒㄩ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-char:學",
+   "type": "dictation",
+   "target": "學",
+   "line": "我愛學習。（學ㄒㄩㄝˊ）",
+   "zhuyin": "ㄒㄩㄝˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:鉛筆",
+   "type": "dictation",
+   "target": "鉛筆",
+   "line": "我用鉛筆寫字。（語詞：鉛筆）",
+   "zhuyin": "ㄑㄧㄢ ㄅㄧˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:橡皮擦",
+   "type": "dictation",
+   "target": "橡皮擦",
+   "line": "橡皮擦不見了。（語詞：橡皮擦）",
+   "zhuyin": "ㄒㄧㄤˋ ㄆㄧˊ ㄘㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:常常",
+   "type": "dictation",
+   "target": "常常",
+   "line": "我常常看書。（語詞：常常）",
+   "zhuyin": "ㄔㄤˊ ㄔㄤˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:錯字",
+   "type": "dictation",
+   "target": "錯字",
+   "line": "這裡有一個錯字。（語詞：錯字）",
+   "zhuyin": "ㄘㄨㄛˋ ㄗˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:不久",
+   "type": "dictation",
+   "target": "不久",
+   "line": "不久後雨停了。（語詞：不久）",
+   "zhuyin": "ㄅㄨˋ ㄐㄧㄡˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:加油",
+   "type": "dictation",
+   "target": "加油",
+   "line": "加油，你可以的！（語詞：加油）",
+   "zhuyin": "ㄐㄧㄚ ㄧㄡˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:後來",
+   "type": "dictation",
+   "target": "後來",
+   "line": "後來他回家了。（語詞：後來）",
+   "zhuyin": "ㄏㄡˋ ㄌㄞˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:正確",
+   "type": "dictation",
+   "target": "正確",
+   "line": "你的答案正確。（語詞：正確）",
+   "zhuyin": "ㄓㄥˋ ㄑㄩㄝˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:漂亮",
+   "type": "dictation",
+   "target": "漂亮",
+   "line": "這朵花很漂亮。（語詞：漂亮）",
+   "zhuyin": "ㄆㄧㄠˋ ˙ㄌㄧㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:進步",
+   "type": "dictation",
+   "target": "進步",
+   "line": "我寫字進步了。（語詞：進步）",
+   "zhuyin": "ㄐㄧㄣˋ ㄅㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l11:dictation-word:需要",
+   "type": "dictation",
+   "target": "需要",
+   "line": "我需要一枝筆。（語詞：需要）",
+   "zhuyin": "ㄒㄩ ㄧㄠˋ"
+  }
+ ]
 }

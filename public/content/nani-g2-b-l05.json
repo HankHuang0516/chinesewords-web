@@ -5363,5 +5363,745 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l05:example-word:眼睛",
+   "target": "眼睛",
+   "text": "他的眼睛亮晶晶。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "眼",
+     "z": "ㄧㄢˇ"
+    },
+    {
+     "c": "睛",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "晶",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "晶",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:一份",
+   "target": "一份",
+   "text": "我吃了一份早餐。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "份",
+     "z": "ㄈㄣˋ"
+    },
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "餐",
+     "z": "ㄘㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:一步",
+   "target": "一步",
+   "text": "一步一步慢慢走。",
+   "ruby": [
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:一段",
+   "target": "一段",
+   "text": "我讀了一段故事。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "讀",
+     "z": "ㄉㄨˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "段",
+     "z": "ㄉㄨㄢˋ"
+    },
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:毛毛雨",
+   "target": "毛毛雨",
+   "text": "外面下著毛毛雨。",
+   "ruby": [
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "毛",
+     "z": "ㄇㄠˊ"
+    },
+    {
+     "c": "毛",
+     "z": "ㄇㄠˊ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:搖搖晃晃",
+   "target": "搖搖晃晃",
+   "text": "小船搖搖晃晃的。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "船",
+     "z": "ㄔㄨㄢˊ"
+    },
+    {
+     "c": "搖",
+     "z": "ㄧㄠˊ"
+    },
+    {
+     "c": "搖",
+     "z": "ㄧㄠˊ"
+    },
+    {
+     "c": "晃",
+     "z": "ㄏㄨㄤˋ"
+    },
+    {
+     "c": "晃",
+     "z": "ㄏㄨㄤˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:搖籃",
+   "target": "搖籃",
+   "text": "寶寶睡在搖籃裡。",
+   "ruby": [
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "睡",
+     "z": "ㄕㄨㄟˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "搖",
+     "z": "ㄧㄠˊ"
+    },
+    {
+     "c": "籃",
+     "z": "ㄌㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:忍不住",
+   "target": "忍不住",
+   "text": "他忍不住笑出聲。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "忍",
+     "z": "ㄖㄣˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:神祕",
+   "target": "神祕",
+   "text": "山洞裡面很神祕。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "洞",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "神",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "祕",
+     "z": "ㄇㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:味道",
+   "target": "味道",
+   "text": "這碗湯的味道真香。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "碗",
+     "z": "ㄨㄢˇ"
+    },
+    {
+     "c": "湯",
+     "z": "ㄊㄤ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "味",
+     "z": "ㄨㄟˋ"
+    },
+    {
+     "c": "道",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:海浪",
+   "target": "海浪",
+   "text": "海浪一波波湧來。",
+   "ruby": [
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "浪",
+     "z": "ㄌㄤˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "波",
+     "z": "ㄅㄛ"
+    },
+    {
+     "c": "波",
+     "z": "ㄅㄛ"
+    },
+    {
+     "c": "湧",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:寶貝",
+   "target": "寶貝",
+   "text": "小狗是我的寶貝。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "狗",
+     "z": "ㄍㄡˇ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "貝",
+     "z": "ㄅㄟˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l05:example-word:清涼",
+   "target": "清涼",
+   "text": "山泉水喝起來真清涼。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "泉",
+     "z": "ㄑㄩㄢˊ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "喝",
+     "z": "ㄏㄜ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "清",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "涼",
+     "z": "ㄌㄧㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l05:dictation-char:病",
+   "type": "dictation",
+   "target": "病",
+   "line": "他生病了。（病ㄅㄧㄥˋ）",
+   "zhuyin": "ㄅㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:睛",
+   "type": "dictation",
+   "target": "睛",
+   "line": "眼睛亮亮。（睛ㄐㄧㄥ）",
+   "zhuyin": "ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:份",
+   "type": "dictation",
+   "target": "份",
+   "line": "一份禮物。（份ㄈㄣˋ）",
+   "zhuyin": "ㄈㄣˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:牽",
+   "type": "dictation",
+   "target": "牽",
+   "line": "牽手走路。（牽ㄑㄧㄢ）",
+   "zhuyin": "ㄑㄧㄢ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:步",
+   "type": "dictation",
+   "target": "步",
+   "line": "走一步路。（步ㄅㄨˋ）",
+   "zhuyin": "ㄅㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:段",
+   "type": "dictation",
+   "target": "段",
+   "line": "一段路長。（段ㄉㄨㄢˋ）",
+   "zhuyin": "ㄉㄨㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:毛",
+   "type": "dictation",
+   "target": "毛",
+   "line": "毛毛雨下。（毛ㄇㄠˊ）",
+   "zhuyin": "ㄇㄠˊ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:晃",
+   "type": "dictation",
+   "target": "晃",
+   "line": "船晃晃的。（晃ㄏㄨㄤˇ）",
+   "zhuyin": "ㄏㄨㄤˇ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:籃",
+   "type": "dictation",
+   "target": "籃",
+   "line": "籃子有花。（籃ㄌㄢˊ）",
+   "zhuyin": "ㄌㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:亭",
+   "type": "dictation",
+   "target": "亭",
+   "line": "亭子小小。（亭ㄊㄧㄥˊ）",
+   "zhuyin": "ㄊㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:忍",
+   "type": "dictation",
+   "target": "忍",
+   "line": "忍不住笑。（忍ㄖㄣˇ）",
+   "zhuyin": "ㄖㄣˇ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:祕",
+   "type": "dictation",
+   "target": "祕",
+   "line": "神祕禮物。（祕ㄇㄧˋ）",
+   "zhuyin": "ㄇㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:耳",
+   "type": "dictation",
+   "target": "耳",
+   "line": "耳朵聽歌。（耳ㄦˇ）",
+   "zhuyin": "ㄦˇ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:聞",
+   "type": "dictation",
+   "target": "聞",
+   "line": "聞花香香。（聞ㄨㄣˊ）",
+   "zhuyin": "ㄨㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:味",
+   "type": "dictation",
+   "target": "味",
+   "line": "味道香香。（味ㄨㄟˋ）",
+   "zhuyin": "ㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:浪",
+   "type": "dictation",
+   "target": "浪",
+   "line": "海浪大大的。（浪ㄌㄤˋ）",
+   "zhuyin": "ㄌㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:寶",
+   "type": "dictation",
+   "target": "寶",
+   "line": "寶貝來了。（寶ㄅㄠˇ）",
+   "zhuyin": "ㄅㄠˇ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-char:清",
+   "type": "dictation",
+   "target": "清",
+   "line": "水清涼涼。（清ㄑㄧㄥ）",
+   "zhuyin": "ㄑㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:眼睛",
+   "type": "dictation",
+   "target": "眼睛",
+   "line": "他的眼睛亮晶晶。（語詞：眼睛）",
+   "zhuyin": "ㄧㄢˇ ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:一份",
+   "type": "dictation",
+   "target": "一份",
+   "line": "我吃了一份早餐。（語詞：一份）",
+   "zhuyin": "ㄧ ㄈㄣˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:一步",
+   "type": "dictation",
+   "target": "一步",
+   "line": "一步一步慢慢走。（語詞：一步）",
+   "zhuyin": "ㄧ ㄅㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:一段",
+   "type": "dictation",
+   "target": "一段",
+   "line": "我讀了一段故事。（語詞：一段）",
+   "zhuyin": "ㄧ ㄉㄨㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:毛毛雨",
+   "type": "dictation",
+   "target": "毛毛雨",
+   "line": "外面下著毛毛雨。（語詞：毛毛雨）",
+   "zhuyin": "ㄇㄠˊ ㄇㄠˊ ㄩˇ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:搖搖晃晃",
+   "type": "dictation",
+   "target": "搖搖晃晃",
+   "line": "小船搖搖晃晃的。（語詞：搖搖晃晃）",
+   "zhuyin": "ㄧㄠˊ ㄧㄠˊ ㄏㄨㄤˋ ㄏㄨㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:搖籃",
+   "type": "dictation",
+   "target": "搖籃",
+   "line": "寶寶睡在搖籃裡。（語詞：搖籃）",
+   "zhuyin": "ㄧㄠˊ ㄌㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:忍不住",
+   "type": "dictation",
+   "target": "忍不住",
+   "line": "他忍不住笑出聲。（語詞：忍不住）",
+   "zhuyin": "ㄖㄣˇ ㄅㄨˋ ㄓㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:神祕",
+   "type": "dictation",
+   "target": "神祕",
+   "line": "山洞裡面很神祕。（語詞：神祕）",
+   "zhuyin": "ㄕㄣˊ ㄇㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:味道",
+   "type": "dictation",
+   "target": "味道",
+   "line": "這碗湯的味道真香。（語詞：味道）",
+   "zhuyin": "ㄨㄟˋ ㄉㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:海浪",
+   "type": "dictation",
+   "target": "海浪",
+   "line": "海浪一波波湧來。（語詞：海浪）",
+   "zhuyin": "ㄏㄞˇ ㄌㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:寶貝",
+   "type": "dictation",
+   "target": "寶貝",
+   "line": "小狗是我的寶貝。（語詞：寶貝）",
+   "zhuyin": "ㄅㄠˇ ㄅㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l05:dictation-word:清涼",
+   "type": "dictation",
+   "target": "清涼",
+   "line": "山泉水喝起來真清涼。（語詞：清涼）",
+   "zhuyin": "ㄑㄧㄥ ㄌㄧㄤˊ"
+  }
+ ]
 }

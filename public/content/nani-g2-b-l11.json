@@ -6262,5 +6262,649 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l11:example-word:失敗",
+   "target": "失敗",
+   "text": "失敗後再試一次。",
+   "ruby": [
+    {
+     "c": "失",
+     "z": "ㄕ"
+    },
+    {
+     "c": "敗",
+     "z": "ㄅㄞˋ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "再",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "試",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "次",
+     "z": "ㄘˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:鼓勵",
+   "target": "鼓勵",
+   "text": "老師鼓勵我們努力。",
+   "ruby": [
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "師",
+     "z": "ㄕ"
+    },
+    {
+     "c": "鼓",
+     "z": "ㄍㄨˇ"
+    },
+    {
+     "c": "勵",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "努",
+     "z": "ㄋㄨˇ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:操場",
+   "target": "操場",
+   "text": "操場上有人跑步。",
+   "ruby": [
+    {
+     "c": "操",
+     "z": "ㄘㄠ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:脖子",
+   "target": "脖子",
+   "text": "長頸鹿脖子很長。",
+   "ruby": [
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "頸",
+     "z": "ㄐㄧㄥˇ"
+    },
+    {
+     "c": "鹿",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "脖",
+     "z": "ㄅㄛˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:祕密",
+   "target": "祕密",
+   "text": "這是我們的小祕密。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "祕",
+     "z": "ㄇㄧˋ"
+    },
+    {
+     "c": "密",
+     "z": "ㄇㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:特別",
+   "target": "特別",
+   "text": "這件禮物很特別。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "件",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "禮",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "特",
+     "z": "ㄊㄜˋ"
+    },
+    {
+     "c": "別",
+     "z": "ㄅㄧㄝˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:唱歌",
+   "target": "唱歌",
+   "text": "她喜歡唱歌跳舞。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "唱",
+     "z": "ㄔㄤˋ"
+    },
+    {
+     "c": "歌",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "舞",
+     "z": "ㄨˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:練習",
+   "target": "練習",
+   "text": "每天練習會進步。",
+   "ruby": [
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "練",
+     "z": "ㄌㄧㄢˋ"
+    },
+    {
+     "c": "習",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:彈琴",
+   "target": "彈琴",
+   "text": "姐姐在房間彈琴。",
+   "ruby": [
+    {
+     "c": "姐",
+     "z": "ㄐㄧㄝˇ"
+    },
+    {
+     "c": "姐",
+     "z": "˙ㄐㄧㄝ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "房",
+     "z": "ㄈㄤˊ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "彈",
+     "z": "ㄊㄢˊ"
+    },
+    {
+     "c": "琴",
+     "z": "ㄑㄧㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:不論",
+   "target": "不論",
+   "text": "不論多遠我都去。",
+   "ruby": [
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "論",
+     "z": "ㄌㄨㄣˋ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "遠",
+     "z": "ㄩㄢˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "都",
+     "z": "ㄉㄡ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l11:example-word:颳風",
+   "target": "颳風",
+   "text": "外面開始颳風了。",
+   "ruby": [
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "始",
+     "z": "ㄕˇ"
+    },
+    {
+     "c": "颳",
+     "z": "ㄍㄨㄚ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l11:dictation-char:敗",
+   "type": "dictation",
+   "target": "敗",
+   "line": "失敗不怕。（敗ㄅㄞˋ）",
+   "zhuyin": "ㄅㄞˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:操",
+   "type": "dictation",
+   "target": "操",
+   "line": "操場上跑步。（操ㄘㄠ）",
+   "zhuyin": "ㄘㄠ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:旁",
+   "type": "dictation",
+   "target": "旁",
+   "line": "坐在我旁邊。（旁ㄆㄤˊ）",
+   "zhuyin": "ㄆㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:脖",
+   "type": "dictation",
+   "target": "脖",
+   "line": "脖子長長的。（脖ㄅㄛˊ）",
+   "zhuyin": "ㄅㄛˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:瞇",
+   "type": "dictation",
+   "target": "瞇",
+   "line": "瞇眼笑。（瞇ㄇㄧ）",
+   "zhuyin": "ㄇㄧ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:密",
+   "type": "dictation",
+   "target": "密",
+   "line": "祕密在心裡。（密ㄇㄧˋ）",
+   "zhuyin": "ㄇㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:件",
+   "type": "dictation",
+   "target": "件",
+   "line": "一件小事。（件ㄐㄧㄢˋ）",
+   "zhuyin": "ㄐㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:特",
+   "type": "dictation",
+   "target": "特",
+   "line": "特別的禮物。（特ㄊㄜˋ）",
+   "zhuyin": "ㄊㄜˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:別",
+   "type": "dictation",
+   "target": "別",
+   "line": "別哭了。（別ㄅㄧㄝˊ）",
+   "zhuyin": "ㄅㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:唱",
+   "type": "dictation",
+   "target": "唱",
+   "line": "我唱歌。（唱ㄔㄤˋ）",
+   "zhuyin": "ㄔㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:歌",
+   "type": "dictation",
+   "target": "歌",
+   "line": "歌曲真好聽。（歌ㄍㄜ）",
+   "zhuyin": "ㄍㄜ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:練",
+   "type": "dictation",
+   "target": "練",
+   "line": "練習彈琴。（練ㄌㄧㄢˋ）",
+   "zhuyin": "ㄌㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:習",
+   "type": "dictation",
+   "target": "習",
+   "line": "學習唱歌。（習ㄒㄧˊ）",
+   "zhuyin": "ㄒㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:彈",
+   "type": "dictation",
+   "target": "彈",
+   "line": "彈琴給你聽。（彈ㄊㄢˊ）",
+   "zhuyin": "ㄊㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:琴",
+   "type": "dictation",
+   "target": "琴",
+   "line": "鋼琴聲音美。（琴ㄑㄧㄣˊ）",
+   "zhuyin": "ㄑㄧㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:講",
+   "type": "dictation",
+   "target": "講",
+   "line": "講給你聽。（講ㄐㄧㄤˇ）",
+   "zhuyin": "ㄐㄧㄤˇ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:論",
+   "type": "dictation",
+   "target": "論",
+   "line": "不論多遠。（論ㄌㄨㄣˋ）",
+   "zhuyin": "ㄌㄨㄣˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-char:颳",
+   "type": "dictation",
+   "target": "颳",
+   "line": "颳風了。（颳ㄍㄨㄚ）",
+   "zhuyin": "ㄍㄨㄚ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:失敗",
+   "type": "dictation",
+   "target": "失敗",
+   "line": "失敗後再試一次。（語詞：失敗）",
+   "zhuyin": "ㄕ ㄅㄞˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:鼓勵",
+   "type": "dictation",
+   "target": "鼓勵",
+   "line": "老師鼓勵我們努力。（語詞：鼓勵）",
+   "zhuyin": "ㄍㄨˇ ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:操場",
+   "type": "dictation",
+   "target": "操場",
+   "line": "操場上有人跑步。（語詞：操場）",
+   "zhuyin": "ㄘㄠ ㄔㄤˇ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:脖子",
+   "type": "dictation",
+   "target": "脖子",
+   "line": "長頸鹿脖子很長。（語詞：脖子）",
+   "zhuyin": "ㄅㄛˊ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:祕密",
+   "type": "dictation",
+   "target": "祕密",
+   "line": "這是我們的小祕密。（語詞：祕密）",
+   "zhuyin": "ㄇㄧˋ ㄇㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:特別",
+   "type": "dictation",
+   "target": "特別",
+   "line": "這件禮物很特別。（語詞：特別）",
+   "zhuyin": "ㄊㄜˋ ㄅㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:唱歌",
+   "type": "dictation",
+   "target": "唱歌",
+   "line": "她喜歡唱歌跳舞。（語詞：唱歌）",
+   "zhuyin": "ㄔㄤˋ ㄍㄜ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:練習",
+   "type": "dictation",
+   "target": "練習",
+   "line": "每天練習會進步。（語詞：練習）",
+   "zhuyin": "ㄌㄧㄢˋ ㄒㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:彈琴",
+   "type": "dictation",
+   "target": "彈琴",
+   "line": "姐姐在房間彈琴。（語詞：彈琴）",
+   "zhuyin": "ㄊㄢˊ ㄑㄧㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:不論",
+   "type": "dictation",
+   "target": "不論",
+   "line": "不論多遠我都去。（語詞：不論）",
+   "zhuyin": "ㄅㄨˋ ㄌㄨㄣˋ"
+  },
+  {
+   "id": "nani-g2-b-l11:dictation-word:颳風",
+   "type": "dictation",
+   "target": "颳風",
+   "line": "外面開始颳風了。（語詞：颳風）",
+   "zhuyin": "ㄍㄨㄚ ㄈㄥ"
+  }
+ ]
 }

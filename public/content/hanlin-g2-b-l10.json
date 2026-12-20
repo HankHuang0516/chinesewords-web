@@ -10397,5 +10397,731 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l10:example-word:醜小鴨",
+   "target": "醜小鴨",
+   "text": "醜小鴨變成了天鵝。",
+   "ruby": [
+    {
+     "c": "醜",
+     "z": "ㄔㄡˇ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鴨",
+     "z": "ㄧㄚ"
+    },
+    {
+     "c": "變",
+     "z": "ㄅㄧㄢˋ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "鵝",
+     "z": "ㄜˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:其中",
+   "target": "其中",
+   "text": "其中一顆糖是我的。",
+   "ruby": [
+    {
+     "c": "其",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "中",
+     "z": "ㄓㄨㄥ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "顆",
+     "z": "ㄎㄜ"
+    },
+    {
+     "c": "糖",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:特別",
+   "target": "特別",
+   "text": "今天是特別的日子。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "特",
+     "z": "ㄊㄜˋ"
+    },
+    {
+     "c": "別",
+     "z": "ㄅㄧㄝˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "日",
+     "z": "ㄖˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:打破",
+   "target": "打破",
+   "text": "他不小心打破杯子。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "破",
+     "z": "ㄆㄛˋ"
+    },
+    {
+     "c": "杯",
+     "z": "ㄅㄟ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:碗盤",
+   "target": "碗盤",
+   "text": "媽媽洗好碗盤了。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "洗",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "碗",
+     "z": "ㄨㄢˇ"
+    },
+    {
+     "c": "盤",
+     "z": "ㄆㄢˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:麻煩",
+   "target": "麻煩",
+   "text": "麻煩你幫我拿書好嗎？",
+   "ruby": [
+    {
+     "c": "麻",
+     "z": "ㄇㄚˊ"
+    },
+    {
+     "c": "煩",
+     "z": "ㄈㄢˊ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "幫",
+     "z": "ㄅㄤ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "拿",
+     "z": "ㄋㄚˊ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "嗎",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:雪花",
+   "target": "雪花",
+   "text": "雪花慢慢飄下來。",
+   "ruby": [
+    {
+     "c": "雪",
+     "z": "ㄒㄩㄝˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "飄",
+     "z": "ㄆㄧㄠ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:蘆葦",
+   "target": "蘆葦",
+   "text": "河邊長著高高的蘆葦。",
+   "ruby": [
+    {
+     "c": "河",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "蘆",
+     "z": "ㄌㄨˊ"
+    },
+    {
+     "c": "葦",
+     "z": "ㄨㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:孤單",
+   "target": "孤單",
+   "text": "一個人時我有點孤單。",
+   "ruby": [
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "點",
+     "z": "ㄉㄧㄢˇ"
+    },
+    {
+     "c": "孤",
+     "z": "ㄍㄨ"
+    },
+    {
+     "c": "單",
+     "z": "ㄉㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:眼淚",
+   "target": "眼淚",
+   "text": "她感動得流下眼淚。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "感",
+     "z": "ㄍㄢˇ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "流",
+     "z": "ㄌㄧㄡˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "眼",
+     "z": "ㄧㄢˇ"
+    },
+    {
+     "c": "淚",
+     "z": "ㄌㄟˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:天鵝",
+   "target": "天鵝",
+   "text": "天鵝在湖上游泳。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "鵝",
+     "z": "ㄜˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "湖",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l10:example-word:迎接",
+   "target": "迎接",
+   "text": "我們迎接新同學。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "迎",
+     "z": "ㄧㄥˊ"
+    },
+    {
+     "c": "接",
+     "z": "ㄐㄧㄝ"
+    },
+    {
+     "c": "新",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "同",
+     "z": "ㄊㄨㄥˊ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:醜",
+   "type": "dictation",
+   "target": "醜",
+   "line": "不要笑別人長得醜。（醜ㄔㄡˇ）",
+   "zhuyin": "ㄔㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:鴨",
+   "type": "dictation",
+   "target": "鴨",
+   "line": "小鴨跟著媽媽去游泳。（鴨ㄧㄚ）",
+   "zhuyin": "ㄧㄚ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:其",
+   "type": "dictation",
+   "target": "其",
+   "line": "其中一顆蘋果是紅色的。（其ㄑㄧˊ）",
+   "zhuyin": "ㄑㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:特",
+   "type": "dictation",
+   "target": "特",
+   "line": "今天有特別的表演。（特ㄊㄜˋ）",
+   "zhuyin": "ㄊㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:抱",
+   "type": "dictation",
+   "target": "抱",
+   "line": "妹妹抱著心愛的布偶。（抱ㄅㄠˋ）",
+   "zhuyin": "ㄅㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:破",
+   "type": "dictation",
+   "target": "破",
+   "line": "杯子破了要小心碎片。（破ㄆㄛˋ）",
+   "zhuyin": "ㄆㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:碗",
+   "type": "dictation",
+   "target": "碗",
+   "line": "我用碗盛熱熱的湯。（碗ㄨㄢˇ）",
+   "zhuyin": "ㄨㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:煩",
+   "type": "dictation",
+   "target": "煩",
+   "line": "功課很多時不要煩惱。（煩ㄈㄢˊ）",
+   "zhuyin": "ㄈㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:雪",
+   "type": "dictation",
+   "target": "雪",
+   "line": "冬天高山上會下大雪。（雪ㄒㄩㄝˇ）",
+   "zhuyin": "ㄒㄩㄝˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:餓",
+   "type": "dictation",
+   "target": "餓",
+   "line": "肚子餓了就吃點心。（餓ㄜˋ）",
+   "zhuyin": "ㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:縮",
+   "type": "dictation",
+   "target": "縮",
+   "line": "小貓縮在紙箱裡睡覺。（縮ㄙㄨㄛ）",
+   "zhuyin": "ㄙㄨㄛ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:孤",
+   "type": "dictation",
+   "target": "孤",
+   "line": "他一個人感到孤單。（孤ㄍㄨ）",
+   "zhuyin": "ㄍㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:單",
+   "type": "dictation",
+   "target": "單",
+   "line": "孤單時可以找朋友玩。（單ㄉㄢ）",
+   "zhuyin": "ㄉㄢ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:掉",
+   "type": "dictation",
+   "target": "掉",
+   "line": "黃葉子慢慢掉到地上。（掉ㄉㄧㄠˋ）",
+   "zhuyin": "ㄉㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:淚",
+   "type": "dictation",
+   "target": "淚",
+   "line": "她感動得流下眼淚。（淚ㄌㄟˋ）",
+   "zhuyin": "ㄌㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:鵝",
+   "type": "dictation",
+   "target": "鵝",
+   "line": "天鵝在湖上慢慢游。（鵝ㄜˊ）",
+   "zhuyin": "ㄜˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:飛",
+   "type": "dictation",
+   "target": "飛",
+   "line": "小鳥飛過高高的大樹。（飛ㄈㄟ）",
+   "zhuyin": "ㄈㄟ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-char:迎",
+   "type": "dictation",
+   "target": "迎",
+   "line": "我們到門口迎接新同學。（迎ㄧㄥˊ）",
+   "zhuyin": "ㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:醜小鴨",
+   "type": "dictation",
+   "target": "醜小鴨",
+   "line": "醜小鴨變成了天鵝。（語詞：醜小鴨）",
+   "zhuyin": "ㄔㄡˇ ㄒㄧㄠˇ ㄧㄚ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:其中",
+   "type": "dictation",
+   "target": "其中",
+   "line": "其中一顆糖是我的。（語詞：其中）",
+   "zhuyin": "ㄑㄧˊ ㄓㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:特別",
+   "type": "dictation",
+   "target": "特別",
+   "line": "今天是特別的日子。（語詞：特別）",
+   "zhuyin": "ㄊㄜˋ ㄅㄧㄝˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:打破",
+   "type": "dictation",
+   "target": "打破",
+   "line": "他不小心打破杯子。（語詞：打破）",
+   "zhuyin": "ㄉㄚˇ ㄆㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:碗盤",
+   "type": "dictation",
+   "target": "碗盤",
+   "line": "媽媽洗好碗盤了。（語詞：碗盤）",
+   "zhuyin": "ㄨㄢˇ ㄆㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:麻煩",
+   "type": "dictation",
+   "target": "麻煩",
+   "line": "麻煩你幫我拿書好嗎？（語詞：麻煩）",
+   "zhuyin": "ㄇㄚˊ ㄈㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:雪花",
+   "type": "dictation",
+   "target": "雪花",
+   "line": "雪花慢慢飄下來。（語詞：雪花）",
+   "zhuyin": "ㄒㄩㄝˇ ㄏㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:蘆葦",
+   "type": "dictation",
+   "target": "蘆葦",
+   "line": "河邊長著高高的蘆葦。（語詞：蘆葦）",
+   "zhuyin": "ㄌㄨˊ ㄨㄟˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:孤單",
+   "type": "dictation",
+   "target": "孤單",
+   "line": "一個人時我有點孤單。（語詞：孤單）",
+   "zhuyin": "ㄍㄨ ㄉㄢ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:眼淚",
+   "type": "dictation",
+   "target": "眼淚",
+   "line": "她感動得流下眼淚。（語詞：眼淚）",
+   "zhuyin": "ㄧㄢˇ ㄌㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:天鵝",
+   "type": "dictation",
+   "target": "天鵝",
+   "line": "天鵝在湖上游泳。（語詞：天鵝）",
+   "zhuyin": "ㄊㄧㄢ ㄜˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l10:dictation-word:迎接",
+   "type": "dictation",
+   "target": "迎接",
+   "line": "我們迎接新同學。（語詞：迎接）",
+   "zhuyin": "ㄧㄥˊ ㄐㄧㄝ"
+  }
+ ]
 }

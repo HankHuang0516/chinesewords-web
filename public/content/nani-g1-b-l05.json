@@ -5577,5 +5577,400 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l05:example-word:喜歡",
+   "target": "喜歡",
+   "text": "我喜歡蘋果。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "蘋",
+     "z": "ㄆㄧㄥˊ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05:example-word:氣球",
+   "target": "氣球",
+   "text": "氣球飛走了。",
+   "ruby": [
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05:example-word:輕輕",
+   "target": "輕輕",
+   "text": "風輕輕的吹。",
+   "ruby": [
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "輕",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "輕",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05:example-word:突然",
+   "target": "突然",
+   "text": "他突然笑了。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "突",
+     "z": "ㄊㄨˊ"
+    },
+    {
+     "c": "然",
+     "z": "ㄖㄢˊ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05:example-word:可是",
+   "target": "可是",
+   "text": "我想玩，可是要寫字。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "可",
+     "z": "ㄎㄜˇ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "字",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05:example-word:不理",
+   "target": "不理",
+   "text": "小貓不理我。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "理",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05:example-word:只是",
+   "target": "只是",
+   "text": "我只是想看看。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "只",
+     "z": "ㄓˇ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l05:dictation-char:喜",
+   "type": "dictation",
+   "target": "喜",
+   "line": "我喜歡風。（喜ㄒㄧˇ）",
+   "zhuyin": "ㄒㄧˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:帶",
+   "type": "dictation",
+   "target": "帶",
+   "line": "風帶我來。（帶ㄉㄞˋ）",
+   "zhuyin": "ㄉㄞˋ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:氣",
+   "type": "dictation",
+   "target": "氣",
+   "line": "氣球好大。（氣ㄑㄧˋ）",
+   "zhuyin": "ㄑㄧˋ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:球",
+   "type": "dictation",
+   "target": "球",
+   "line": "小球在地上。（球ㄑㄧㄡˊ）",
+   "zhuyin": "ㄑㄧㄡˊ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:始",
+   "type": "dictation",
+   "target": "始",
+   "line": "開始玩了。（始ㄕˇ）",
+   "zhuyin": "ㄕˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:吹",
+   "type": "dictation",
+   "target": "吹",
+   "line": "風吹過來。（吹ㄔㄨㄟ）",
+   "zhuyin": "ㄔㄨㄟ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:突",
+   "type": "dictation",
+   "target": "突",
+   "line": "突然下雨了。（突ㄊㄨˊ）",
+   "zhuyin": "ㄊㄨˊ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:然",
+   "type": "dictation",
+   "target": "然",
+   "line": "然後笑了。（然ㄖㄢˊ）",
+   "zhuyin": "ㄖㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:得",
+   "type": "dictation",
+   "target": "得",
+   "line": "我得到氣球。（得ㄉㄜˊ）",
+   "zhuyin": "ㄉㄜˊ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:高",
+   "type": "dictation",
+   "target": "高",
+   "line": "氣球好高。（高ㄍㄠ）",
+   "zhuyin": "ㄍㄠ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:樹",
+   "type": "dictation",
+   "target": "樹",
+   "line": "大樹好高。（樹ㄕㄨˋ）",
+   "zhuyin": "ㄕㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:給",
+   "type": "dictation",
+   "target": "給",
+   "line": "他給我球。（給ㄍㄟˇ）",
+   "zhuyin": "ㄍㄟˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:可",
+   "type": "dictation",
+   "target": "可",
+   "line": "小鳥好可愛。（可ㄎㄜˇ）",
+   "zhuyin": "ㄎㄜˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:理",
+   "type": "dictation",
+   "target": "理",
+   "line": "他不理我。（理ㄌㄧˇ）",
+   "zhuyin": "ㄌㄧˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-char:只",
+   "type": "dictation",
+   "target": "只",
+   "line": "只有我來。（只ㄓˇ）",
+   "zhuyin": "ㄓˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:喜歡",
+   "type": "dictation",
+   "target": "喜歡",
+   "line": "我喜歡蘋果。（語詞：喜歡）",
+   "zhuyin": "ㄒㄧˇ ㄏㄨㄢ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:氣球",
+   "type": "dictation",
+   "target": "氣球",
+   "line": "氣球飛走了。（語詞：氣球）",
+   "zhuyin": "ㄑㄧˋ ㄑㄧㄡˊ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:輕輕",
+   "type": "dictation",
+   "target": "輕輕",
+   "line": "風輕輕的吹。（語詞：輕輕）",
+   "zhuyin": "ㄑㄧㄥ ㄑㄧㄥ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:突然",
+   "type": "dictation",
+   "target": "突然",
+   "line": "他突然笑了。（語詞：突然）",
+   "zhuyin": "ㄊㄨˊ ㄖㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:可是",
+   "type": "dictation",
+   "target": "可是",
+   "line": "我想玩，可是要寫字。（語詞：可是）",
+   "zhuyin": "ㄎㄜˇ ㄕˋ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:不理",
+   "type": "dictation",
+   "target": "不理",
+   "line": "小貓不理我。（語詞：不理）",
+   "zhuyin": "ㄅㄨˋ ㄌㄧˇ"
+  },
+  {
+   "id": "nani-g1-b-l05:dictation-word:只是",
+   "type": "dictation",
+   "target": "只是",
+   "line": "我只是想看看。（語詞：只是）",
+   "zhuyin": "ㄓˇ ㄕˋ"
+  }
+ ]
 }

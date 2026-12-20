@@ -6240,5 +6240,685 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l05:example-word:書蟲",
+   "target": "書蟲",
+   "text": "哥哥是愛看書的書蟲。",
+   "ruby": [
+    {
+     "c": "哥",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "哥",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "愛",
+     "z": "ㄞˋ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "蟲",
+     "z": "ㄔㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:森林",
+   "target": "森林",
+   "text": "森林裡有許多動物。",
+   "ruby": [
+    {
+     "c": "森",
+     "z": "ㄙㄣ"
+    },
+    {
+     "c": "林",
+     "z": "ㄌㄧㄣˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "許",
+     "z": "ㄒㄩˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:動物",
+   "target": "動物",
+   "text": "動物園裡動物很多。",
+   "ruby": [
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:大王",
+   "target": "大王",
+   "text": "獅子是森林大王。",
+   "ruby": [
+    {
+     "c": "獅",
+     "z": "ㄕ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "森",
+     "z": "ㄙㄣ"
+    },
+    {
+     "c": "林",
+     "z": "ㄌㄧㄣˊ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "王",
+     "z": "ㄨㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:下午",
+   "target": "下午",
+   "text": "下午我們去圖書館。",
+   "ruby": [
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "午",
+     "z": "ㄨˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "圖",
+     "z": "ㄊㄨˊ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "館",
+     "z": "ㄍㄨㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:一座",
+   "target": "一座",
+   "text": "山上有一座小屋。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "座",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "屋",
+     "z": "ㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:圖書館",
+   "target": "圖書館",
+   "text": "圖書館裡有很多書。",
+   "ruby": [
+    {
+     "c": "圖",
+     "z": "ㄊㄨˊ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "館",
+     "z": "ㄍㄨㄢˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:百科全書",
+   "target": "百科全書",
+   "text": "百科全書裡知識很多。",
+   "ruby": [
+    {
+     "c": "百",
+     "z": "ㄅㄞˇ"
+    },
+    {
+     "c": "科",
+     "z": "ㄎㄜ"
+    },
+    {
+     "c": "全",
+     "z": "ㄑㄩㄢˊ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "知",
+     "z": "ㄓ"
+    },
+    {
+     "c": "識",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:原來",
+   "target": "原來",
+   "text": "原來你躲在這裡。",
+   "ruby": [
+    {
+     "c": "原",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "躲",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:從此",
+   "target": "從此",
+   "text": "從此他們成了好朋友。",
+   "ruby": [
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "此",
+     "z": "ㄘˇ"
+    },
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l05:example-word:不管",
+   "target": "不管",
+   "text": "不管多難都要試試。",
+   "ruby": [
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "管",
+     "z": "ㄍㄨㄢˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "難",
+     "z": "ㄋㄢˋ"
+    },
+    {
+     "c": "都",
+     "z": "ㄉㄡ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "試",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "試",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l05:dictation-char:蟲",
+   "type": "dictation",
+   "target": "蟲",
+   "line": "小書蟲看書。（蟲ㄔㄨㄥˊ）",
+   "zhuyin": "ㄔㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:森",
+   "type": "dictation",
+   "target": "森",
+   "line": "森林好大。（森ㄙㄣ）",
+   "zhuyin": "ㄙㄣ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:動",
+   "type": "dictation",
+   "target": "動",
+   "line": "動物來了。（動ㄉㄨㄥˋ）",
+   "zhuyin": "ㄉㄨㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:物",
+   "type": "dictation",
+   "target": "物",
+   "line": "我收到禮物。（物ㄨˋ）",
+   "zhuyin": "ㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:王",
+   "type": "dictation",
+   "target": "王",
+   "line": "大王來了。（王ㄨㄤˊ）",
+   "zhuyin": "ㄨㄤˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:坐",
+   "type": "dictation",
+   "target": "坐",
+   "line": "我坐好。（坐ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:午",
+   "type": "dictation",
+   "target": "午",
+   "line": "下午去玩。（午ㄨˇ）",
+   "zhuyin": "ㄨˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:停",
+   "type": "dictation",
+   "target": "停",
+   "line": "車停下來。（停ㄊㄧㄥˊ）",
+   "zhuyin": "ㄊㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:座",
+   "type": "dictation",
+   "target": "座",
+   "line": "一座大山。（座ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:急",
+   "type": "dictation",
+   "target": "急",
+   "line": "他好著急。（急ㄐㄧˊ）",
+   "zhuyin": "ㄐㄧˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:百",
+   "type": "dictation",
+   "target": "百",
+   "line": "我有一百元。（百ㄅㄞˇ）",
+   "zhuyin": "ㄅㄞˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:科",
+   "type": "dictation",
+   "target": "科",
+   "line": "我愛科學。（科ㄎㄜ）",
+   "zhuyin": "ㄎㄜ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:全",
+   "type": "dictation",
+   "target": "全",
+   "line": "全部都來了。（全ㄑㄩㄢˊ）",
+   "zhuyin": "ㄑㄩㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:原",
+   "type": "dictation",
+   "target": "原",
+   "line": "原來是你。（原ㄩㄢˊ）",
+   "zhuyin": "ㄩㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:從",
+   "type": "dictation",
+   "target": "從",
+   "line": "從前有座山。（從ㄘㄨㄥˊ）",
+   "zhuyin": "ㄘㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:此",
+   "type": "dictation",
+   "target": "此",
+   "line": "從此不一樣。（此ㄘˇ）",
+   "zhuyin": "ㄘˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:管",
+   "type": "dictation",
+   "target": "管",
+   "line": "不管多遠。（管ㄍㄨㄢˇ）",
+   "zhuyin": "ㄍㄨㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-char:種",
+   "type": "dictation",
+   "target": "種",
+   "line": "我種花。（種ㄓㄨㄥˇ）",
+   "zhuyin": "ㄓㄨㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:書蟲",
+   "type": "dictation",
+   "target": "書蟲",
+   "line": "哥哥是愛看書的書蟲。（語詞：書蟲）",
+   "zhuyin": "ㄕㄨ ㄔㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:森林",
+   "type": "dictation",
+   "target": "森林",
+   "line": "森林裡有許多動物。（語詞：森林）",
+   "zhuyin": "ㄙㄣ ㄌㄧㄣˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:動物",
+   "type": "dictation",
+   "target": "動物",
+   "line": "動物園裡動物很多。（語詞：動物）",
+   "zhuyin": "ㄉㄨㄥˋ ㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:大王",
+   "type": "dictation",
+   "target": "大王",
+   "line": "獅子是森林大王。（語詞：大王）",
+   "zhuyin": "ㄉㄚˋ ㄨㄤˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:下午",
+   "type": "dictation",
+   "target": "下午",
+   "line": "下午我們去圖書館。（語詞：下午）",
+   "zhuyin": "ㄒㄧㄚˋ ㄨˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:一座",
+   "type": "dictation",
+   "target": "一座",
+   "line": "山上有一座小屋。（語詞：一座）",
+   "zhuyin": "ㄧ ㄗㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:圖書館",
+   "type": "dictation",
+   "target": "圖書館",
+   "line": "圖書館裡有很多書。（語詞：圖書館）",
+   "zhuyin": "ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:百科全書",
+   "type": "dictation",
+   "target": "百科全書",
+   "line": "百科全書裡知識很多。（語詞：百科全書）",
+   "zhuyin": "ㄅㄞˇ ㄎㄜ ㄑㄩㄢˊ ㄕㄨ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:原來",
+   "type": "dictation",
+   "target": "原來",
+   "line": "原來你躲在這裡。（語詞：原來）",
+   "zhuyin": "ㄩㄢˊ ㄌㄞˊ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:從此",
+   "type": "dictation",
+   "target": "從此",
+   "line": "從此他們成了好朋友。（語詞：從此）",
+   "zhuyin": "ㄘㄨㄥˊ ㄘˇ"
+  },
+  {
+   "id": "nani-g2-a-l05:dictation-word:不管",
+   "type": "dictation",
+   "target": "不管",
+   "line": "不管多難都要試試。（語詞：不管）",
+   "zhuyin": "ㄅㄨˋ ㄍㄨㄢˇ"
+  }
+ ]
 }

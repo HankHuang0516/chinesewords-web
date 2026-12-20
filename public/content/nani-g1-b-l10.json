@@ -5123,5 +5123,324 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l10:example-word:青蛙",
+   "target": "青蛙",
+   "text": "青蛙在池塘邊。",
+   "ruby": [
+    {
+     "c": "青",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "蛙",
+     "z": "ㄨㄚ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "塘",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l10:example-word:睡覺",
+   "target": "睡覺",
+   "text": "我要去睡覺了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "睡",
+     "z": "ㄕㄨㄟˋ"
+    },
+    {
+     "c": "覺",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l10:example-word:東西",
+   "target": "東西",
+   "text": "這是什麼東西？",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "什",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "東",
+     "z": "ㄉㄨㄥ"
+    },
+    {
+     "c": "西",
+     "z": "˙ㄒㄧ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l10:example-word:肚子",
+   "target": "肚子",
+   "text": "我的肚子餓了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "肚",
+     "z": "ㄉㄨˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "餓",
+     "z": "ㄜˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l10:example-word:世界",
+   "target": "世界",
+   "text": "這個世界很大。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "世",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "界",
+     "z": "ㄐㄧㄝˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l10:dictation-char:井",
+   "type": "dictation",
+   "target": "井",
+   "line": "井裡有水。（井ㄐㄧㄥˇ）",
+   "zhuyin": "ㄐㄧㄥˇ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:隻",
+   "type": "dictation",
+   "target": "隻",
+   "line": "一隻小鳥。（隻ㄓ）",
+   "zhuyin": "ㄓ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:除",
+   "type": "dictation",
+   "target": "除",
+   "line": "我除草。（除ㄔㄨˊ）",
+   "zhuyin": "ㄔㄨˊ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:睡",
+   "type": "dictation",
+   "target": "睡",
+   "line": "蛙睡覺了。（睡ㄕㄨㄟˋ）",
+   "zhuyin": "ㄕㄨㄟˋ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:覺",
+   "type": "dictation",
+   "target": "覺",
+   "line": "我想睡覺。（覺ㄐㄧㄠˋ）",
+   "zhuyin": "ㄐㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:東",
+   "type": "dictation",
+   "target": "東",
+   "line": "東西在這裡。（東ㄉㄨㄥ）",
+   "zhuyin": "ㄉㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:西",
+   "type": "dictation",
+   "target": "西",
+   "line": "西邊有樹。（西ㄒㄧ）",
+   "zhuyin": "ㄒㄧ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:拍",
+   "type": "dictation",
+   "target": "拍",
+   "line": "蛙拍肚子。（拍ㄆㄞ）",
+   "zhuyin": "ㄆㄞ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:肚",
+   "type": "dictation",
+   "target": "肚",
+   "line": "我拍肚子。（肚ㄉㄨˋ）",
+   "zhuyin": "ㄉㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:唉",
+   "type": "dictation",
+   "target": "唉",
+   "line": "唉，好高啊。（唉ㄞ）",
+   "zhuyin": "ㄞ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:幾",
+   "type": "dictation",
+   "target": "幾",
+   "line": "幾隻蛙。（幾ㄐㄧˇ）",
+   "zhuyin": "ㄐㄧˇ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:世",
+   "type": "dictation",
+   "target": "世",
+   "line": "世界好大。（世ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:界",
+   "type": "dictation",
+   "target": "界",
+   "line": "井外是世界。（界ㄐㄧㄝˋ）",
+   "zhuyin": "ㄐㄧㄝˋ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:連",
+   "type": "dictation",
+   "target": "連",
+   "line": "連忙跑來。（連ㄌㄧㄢˊ）",
+   "zhuyin": "ㄌㄧㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-char:裝",
+   "type": "dictation",
+   "target": "裝",
+   "line": "把水裝好。（裝ㄓㄨㄤ）",
+   "zhuyin": "ㄓㄨㄤ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-word:青蛙",
+   "type": "dictation",
+   "target": "青蛙",
+   "line": "青蛙在池塘邊。（語詞：青蛙）",
+   "zhuyin": "ㄑㄧㄥ ㄨㄚ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-word:睡覺",
+   "type": "dictation",
+   "target": "睡覺",
+   "line": "我要去睡覺了。（語詞：睡覺）",
+   "zhuyin": "ㄕㄨㄟˋ ㄐㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-word:東西",
+   "type": "dictation",
+   "target": "東西",
+   "line": "這是什麼東西？（語詞：東西）",
+   "zhuyin": "ㄉㄨㄥ ˙ㄒㄧ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-word:肚子",
+   "type": "dictation",
+   "target": "肚子",
+   "line": "我的肚子餓了。（語詞：肚子）",
+   "zhuyin": "ㄉㄨˋ ˙ㄗ"
+  },
+  {
+   "id": "nani-g1-b-l10:dictation-word:世界",
+   "type": "dictation",
+   "target": "世界",
+   "line": "這個世界很大。（語詞：世界）",
+   "zhuyin": "ㄕˋ ㄐㄧㄝˋ"
+  }
+ ]
 }

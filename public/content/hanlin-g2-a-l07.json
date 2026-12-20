@@ -10285,5 +10285,747 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l07:example-word:不一樣",
+   "target": "不一樣",
+   "text": "這兩朵花不一樣。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "兩",
+     "z": "ㄌㄧㄤˇ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "樣",
+     "z": "ㄧㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:美食",
+   "target": "美食",
+   "text": "夜市裡有很多美食。",
+   "ruby": [
+    {
+     "c": "夜",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "市",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "食",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:郊外",
+   "target": "郊外",
+   "text": "我們去郊外野餐。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "郊",
+     "z": "ㄐㄧㄠ"
+    },
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "野",
+     "z": "ㄧㄝˇ"
+    },
+    {
+     "c": "餐",
+     "z": "ㄘㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:活動",
+   "target": "活動",
+   "text": "今天學校有活動。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "校",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "活",
+     "z": "ㄏㄨㄛˊ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:好奇",
+   "target": "好奇",
+   "text": "弟弟對星星很好奇。",
+   "ruby": [
+    {
+     "c": "弟",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "弟",
+     "z": "˙ㄉㄧ"
+    },
+    {
+     "c": "對",
+     "z": "ㄉㄨㄟˋ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˋ"
+    },
+    {
+     "c": "奇",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:竹筒",
+   "target": "竹筒",
+   "text": "竹筒裡裝著香香的飯。",
+   "ruby": [
+    {
+     "c": "竹",
+     "z": "ㄓㄨˊ"
+    },
+    {
+     "c": "筒",
+     "z": "ㄊㄨㄥˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "裝",
+     "z": "ㄓㄨㄤ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:香味",
+   "target": "香味",
+   "text": "廚房飄出飯菜的香味。",
+   "ruby": [
+    {
+     "c": "廚",
+     "z": "ㄔㄨˊ"
+    },
+    {
+     "c": "房",
+     "z": "ㄈㄤˊ"
+    },
+    {
+     "c": "飄",
+     "z": "ㄆㄧㄠ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "菜",
+     "z": "ㄘㄞˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "味",
+     "z": "ㄨㄟˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:祖先",
+   "target": "祖先",
+   "text": "我們要記得祖先的故事。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "記",
+     "z": "ㄐㄧˋ"
+    },
+    {
+     "c": "得",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "祖",
+     "z": "ㄗㄨˇ"
+    },
+    {
+     "c": "先",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:便當盒",
+   "target": "便當盒",
+   "text": "我把便當盒放進書包。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "把",
+     "z": "ㄅㄚˇ"
+    },
+    {
+     "c": "便",
+     "z": "ㄅㄧㄢˋ"
+    },
+    {
+     "c": "當",
+     "z": "ㄉㄤ"
+    },
+    {
+     "c": "盒",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "包",
+     "z": "ㄅㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:艾粄",
+   "target": "艾粄",
+   "text": "奶奶做了好吃的艾粄。",
+   "ruby": [
+    {
+     "c": "奶",
+     "z": "ㄋㄞˇ"
+    },
+    {
+     "c": "奶",
+     "z": "˙ㄋㄞ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "艾",
+     "z": "ㄞˋ"
+    },
+    {
+     "c": "粄",
+     "z": "ㄅㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:客家人",
+   "target": "客家人",
+   "text": "我的爺爺是客家人。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "爺",
+     "z": "˙ㄧㄝ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "客",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l07:example-word:清明節",
+   "target": "清明節",
+   "text": "清明節我們去掃墓。",
+   "ruby": [
+    {
+     "c": "清",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "明",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "節",
+     "z": "ㄐㄧㄝˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "掃",
+     "z": "ㄙㄠˇ"
+    },
+    {
+     "c": "墓",
+     "z": "ㄇㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:樣",
+   "type": "dictation",
+   "target": "樣",
+   "line": "這件衣服的樣子很可愛。（樣ㄧㄤˋ）",
+   "zhuyin": "ㄧㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:食",
+   "type": "dictation",
+   "target": "食",
+   "line": "午餐時我要慢慢吃食物。（食ㄕˊ）",
+   "zhuyin": "ㄕˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:郊",
+   "type": "dictation",
+   "target": "郊",
+   "line": "假日我們去郊外野餐。（郊ㄐㄧㄠ）",
+   "zhuyin": "ㄐㄧㄠ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:活",
+   "type": "dictation",
+   "target": "活",
+   "line": "小狗活潑地在草地跑。（活ㄏㄨㄛˊ）",
+   "zhuyin": "ㄏㄨㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:奇",
+   "type": "dictation",
+   "target": "奇",
+   "line": "這顆石頭的形狀真奇怪。（奇ㄑㄧˊ）",
+   "zhuyin": "ㄑㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:筒",
+   "type": "dictation",
+   "target": "筒",
+   "line": "奶奶用竹筒裝香噴噴的飯。（筒ㄊㄨㄥˇ）",
+   "zhuyin": "ㄊㄨㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:香",
+   "type": "dictation",
+   "target": "香",
+   "line": "廚房飄出香香的味道。（香ㄒㄧㄤ）",
+   "zhuyin": "ㄒㄧㄤ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:味",
+   "type": "dictation",
+   "target": "味",
+   "line": "這碗湯的味道有點鹹。（味ㄨㄟˋ）",
+   "zhuyin": "ㄨㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:便",
+   "type": "dictation",
+   "target": "便",
+   "line": "媽媽幫我準備了便當。（便ㄅㄧㄢˋ）",
+   "zhuyin": "ㄅㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:當",
+   "type": "dictation",
+   "target": "當",
+   "line": "我當然想吃阿嬤的艾粄。（當ㄉㄤ）",
+   "zhuyin": "ㄉㄤ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:盒",
+   "type": "dictation",
+   "target": "盒",
+   "line": "弟弟把餅乾放進盒子裡。（盒ㄏㄜˊ）",
+   "zhuyin": "ㄏㄜˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:客",
+   "type": "dictation",
+   "target": "客",
+   "line": "家裡來了客人，媽媽泡茶招待。（客ㄎㄜˋ）",
+   "zhuyin": "ㄎㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:清",
+   "type": "dictation",
+   "target": "清",
+   "line": "清晨的空氣讓人很舒服。（清ㄑㄧㄥ）",
+   "zhuyin": "ㄑㄧㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:節",
+   "type": "dictation",
+   "target": "節",
+   "line": "過節時全家人一起吃飯。（節ㄐㄧㄝˊ）",
+   "zhuyin": "ㄐㄧㄝˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:保",
+   "type": "dictation",
+   "target": "保",
+   "line": "我們要保護公園裡的樹。（保ㄅㄠˇ）",
+   "zhuyin": "ㄅㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:平",
+   "type": "dictation",
+   "target": "平",
+   "line": "妹妹平安回到家了。（平ㄆㄧㄥˊ）",
+   "zhuyin": "ㄆㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:安",
+   "type": "dictation",
+   "target": "安",
+   "line": "晚上睡覺前要關好門窗才安心。（安ㄢ）",
+   "zhuyin": "ㄢ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-char:南",
+   "type": "dictation",
+   "target": "南",
+   "line": "南方的天氣常常很溫暖。（南ㄋㄢˊ）",
+   "zhuyin": "ㄋㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:不一樣",
+   "type": "dictation",
+   "target": "不一樣",
+   "line": "這兩朵花不一樣。（語詞：不一樣）",
+   "zhuyin": "ㄅㄨˋ ㄧˊ ㄧㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:美食",
+   "type": "dictation",
+   "target": "美食",
+   "line": "夜市裡有很多美食。（語詞：美食）",
+   "zhuyin": "ㄇㄟˇ ㄕˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:郊外",
+   "type": "dictation",
+   "target": "郊外",
+   "line": "我們去郊外野餐。（語詞：郊外）",
+   "zhuyin": "ㄐㄧㄠ ㄨㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:活動",
+   "type": "dictation",
+   "target": "活動",
+   "line": "今天學校有活動。（語詞：活動）",
+   "zhuyin": "ㄏㄨㄛˊ ㄉㄨㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:好奇",
+   "type": "dictation",
+   "target": "好奇",
+   "line": "弟弟對星星很好奇。（語詞：好奇）",
+   "zhuyin": "ㄏㄠˋ ㄑㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:竹筒",
+   "type": "dictation",
+   "target": "竹筒",
+   "line": "竹筒裡裝著香香的飯。（語詞：竹筒）",
+   "zhuyin": "ㄓㄨˊ ㄊㄨㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:香味",
+   "type": "dictation",
+   "target": "香味",
+   "line": "廚房飄出飯菜的香味。（語詞：香味）",
+   "zhuyin": "ㄒㄧㄤ ㄨㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:祖先",
+   "type": "dictation",
+   "target": "祖先",
+   "line": "我們要記得祖先的故事。（語詞：祖先）",
+   "zhuyin": "ㄗㄨˇ ㄒㄧㄢ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:便當盒",
+   "type": "dictation",
+   "target": "便當盒",
+   "line": "我把便當盒放進書包。（語詞：便當盒）",
+   "zhuyin": "ㄅㄧㄢˋ ㄉㄤ ㄏㄜˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:艾粄",
+   "type": "dictation",
+   "target": "艾粄",
+   "line": "奶奶做了好吃的艾粄。（語詞：艾粄）",
+   "zhuyin": "ㄞˋ ㄅㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:客家人",
+   "type": "dictation",
+   "target": "客家人",
+   "line": "我的爺爺是客家人。（語詞：客家人）",
+   "zhuyin": "ㄎㄜˋ ㄐㄧㄚ ㄖㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l07:dictation-word:清明節",
+   "type": "dictation",
+   "target": "清明節",
+   "line": "清明節我們去掃墓。（語詞：清明節）",
+   "zhuyin": "ㄑㄧㄥ ㄇㄧㄥˊ ㄐㄧㄝˊ"
+  }
+ ]
 }

@@ -6330,5 +6330,673 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l12:example-word:野外",
+   "target": "野外",
+   "text": "我們去野外觀察昆蟲。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "野",
+     "z": "ㄧㄝˇ"
+    },
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "觀",
+     "z": "ㄍㄨㄢ"
+    },
+    {
+     "c": "察",
+     "z": "ㄔㄚˊ"
+    },
+    {
+     "c": "昆",
+     "z": "ㄎㄨㄣ"
+    },
+    {
+     "c": "蟲",
+     "z": "ㄔㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:課本",
+   "target": "課本",
+   "text": "課本放在桌子上。",
+   "ruby": [
+    {
+     "c": "課",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "本",
+     "z": "ㄅㄣˇ"
+    },
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "桌",
+     "z": "ㄓㄨㄛ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:模型",
+   "target": "模型",
+   "text": "他做了一個飛機模型。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "機",
+     "z": "ㄐㄧ"
+    },
+    {
+     "c": "模",
+     "z": "ㄇㄛˊ"
+    },
+    {
+     "c": "型",
+     "z": "ㄒㄧㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:蜜蜂",
+   "target": "蜜蜂",
+   "text": "蜜蜂在花間飛舞。",
+   "ruby": [
+    {
+     "c": "蜜",
+     "z": "ㄇㄧˋ"
+    },
+    {
+     "c": "蜂",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "舞",
+     "z": "ㄨˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:蝴蝶",
+   "target": "蝴蝶",
+   "text": "蝴蝶停在花朵上。",
+   "ruby": [
+    {
+     "c": "蝴",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "蝶",
+     "z": "ㄉㄧㄝˊ"
+    },
+    {
+     "c": "停",
+     "z": "ㄊㄧㄥˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:活生生",
+   "target": "活生生",
+   "text": "小鳥活生生站在枝頭。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "活",
+     "z": "ㄏㄨㄛˊ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "站",
+     "z": "ㄓㄢˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "枝",
+     "z": "ㄓ"
+    },
+    {
+     "c": "頭",
+     "z": "ㄊㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:圖片",
+   "target": "圖片",
+   "text": "書裡有許多圖片。",
+   "ruby": [
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "許",
+     "z": "ㄒㄩˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "圖",
+     "z": "ㄊㄨˊ"
+    },
+    {
+     "c": "片",
+     "z": "ㄆㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:顏料",
+   "target": "顏料",
+   "text": "顏料沾到我的手了。",
+   "ruby": [
+    {
+     "c": "顏",
+     "z": "ㄧㄢˊ"
+    },
+    {
+     "c": "料",
+     "z": "ㄌㄧㄠˋ"
+    },
+    {
+     "c": "沾",
+     "z": "ㄓㄢ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:調色盤",
+   "target": "調色盤",
+   "text": "她拿著調色盤畫畫。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "拿",
+     "z": "ㄋㄚˊ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "調",
+     "z": "ㄉㄧㄠˋ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "盤",
+     "z": "ㄆㄢˊ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:迷宮",
+   "target": "迷宮",
+   "text": "我們走出迷宮了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "迷",
+     "z": "ㄇㄧˊ"
+    },
+    {
+     "c": "宮",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l12:example-word:魚兒",
+   "target": "魚兒",
+   "text": "魚兒在水裡游泳。",
+   "ruby": [
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "兒",
+     "z": "ㄦˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l12:dictation-char:野",
+   "type": "dictation",
+   "target": "野",
+   "line": "野外真好玩。（野ㄧㄝˇ）",
+   "zhuyin": "ㄧㄝˇ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:本",
+   "type": "dictation",
+   "target": "本",
+   "line": "課本放書包。（本ㄅㄣˇ）",
+   "zhuyin": "ㄅㄣˇ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:模",
+   "type": "dictation",
+   "target": "模",
+   "line": "模型小飛機。（模ㄇㄛˊ）",
+   "zhuyin": "ㄇㄛˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:型",
+   "type": "dictation",
+   "target": "型",
+   "line": "模型真好看。（型ㄒㄧㄥˊ）",
+   "zhuyin": "ㄒㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:蜜",
+   "type": "dictation",
+   "target": "蜜",
+   "line": "蜜蜂採花蜜。（蜜ㄇㄧˋ）",
+   "zhuyin": "ㄇㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:蜂",
+   "type": "dictation",
+   "target": "蜂",
+   "line": "蜜蜂飛來了。（蜂ㄈㄥ）",
+   "zhuyin": "ㄈㄥ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:蝴",
+   "type": "dictation",
+   "target": "蝴",
+   "line": "蝴蝶飛舞著。（蝴ㄏㄨˊ）",
+   "zhuyin": "ㄏㄨˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:蝶",
+   "type": "dictation",
+   "target": "蝶",
+   "line": "蝴蝶真美麗。（蝶ㄉㄧㄝˊ）",
+   "zhuyin": "ㄉㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:飛",
+   "type": "dictation",
+   "target": "飛",
+   "line": "蝴蝶飛高高。（飛ㄈㄟ）",
+   "zhuyin": "ㄈㄟ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:活",
+   "type": "dictation",
+   "target": "活",
+   "line": "活生生的魚。（活ㄏㄨㄛˊ）",
+   "zhuyin": "ㄏㄨㄛˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:圖",
+   "type": "dictation",
+   "target": "圖",
+   "line": "圖片真好看。（圖ㄊㄨˊ）",
+   "zhuyin": "ㄊㄨˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:筆",
+   "type": "dictation",
+   "target": "筆",
+   "line": "用畫筆畫畫。（筆ㄅㄧˇ）",
+   "zhuyin": "ㄅㄧˇ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:料",
+   "type": "dictation",
+   "target": "料",
+   "line": "顏料顏色多。（料ㄌㄧㄠˋ）",
+   "zhuyin": "ㄌㄧㄠˋ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:湖",
+   "type": "dictation",
+   "target": "湖",
+   "line": "湖邊有魚兒。（湖ㄏㄨˊ）",
+   "zhuyin": "ㄏㄨˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:調",
+   "type": "dictation",
+   "target": "調",
+   "line": "調色盤真美。（調ㄊㄧㄠˊ）",
+   "zhuyin": "ㄊㄧㄠˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:迷",
+   "type": "dictation",
+   "target": "迷",
+   "line": "迷宮真有趣。（迷ㄇㄧˊ）",
+   "zhuyin": "ㄇㄧˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:逛",
+   "type": "dictation",
+   "target": "逛",
+   "line": "逛逛大自然。（逛ㄍㄨㄤˋ）",
+   "zhuyin": "ㄍㄨㄤˋ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-char:兒",
+   "type": "dictation",
+   "target": "兒",
+   "line": "魚兒游啊游。（兒ㄦˊ）",
+   "zhuyin": "ㄦˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:野外",
+   "type": "dictation",
+   "target": "野外",
+   "line": "我們去野外觀察昆蟲。（語詞：野外）",
+   "zhuyin": "ㄧㄝˇ ㄨㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:課本",
+   "type": "dictation",
+   "target": "課本",
+   "line": "課本放在桌子上。（語詞：課本）",
+   "zhuyin": "ㄎㄜˋ ㄅㄣˇ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:模型",
+   "type": "dictation",
+   "target": "模型",
+   "line": "他做了一個飛機模型。（語詞：模型）",
+   "zhuyin": "ㄇㄛˊ ㄒㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:蜜蜂",
+   "type": "dictation",
+   "target": "蜜蜂",
+   "line": "蜜蜂在花間飛舞。（語詞：蜜蜂）",
+   "zhuyin": "ㄇㄧˋ ㄈㄥ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:蝴蝶",
+   "type": "dictation",
+   "target": "蝴蝶",
+   "line": "蝴蝶停在花朵上。（語詞：蝴蝶）",
+   "zhuyin": "ㄏㄨˊ ㄉㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:活生生",
+   "type": "dictation",
+   "target": "活生生",
+   "line": "小鳥活生生站在枝頭。（語詞：活生生）",
+   "zhuyin": "ㄏㄨㄛˊ ㄕㄥ ㄕㄥ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:圖片",
+   "type": "dictation",
+   "target": "圖片",
+   "line": "書裡有許多圖片。（語詞：圖片）",
+   "zhuyin": "ㄊㄨˊ ㄆㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:顏料",
+   "type": "dictation",
+   "target": "顏料",
+   "line": "顏料沾到我的手了。（語詞：顏料）",
+   "zhuyin": "ㄧㄢˊ ㄌㄧㄠˋ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:調色盤",
+   "type": "dictation",
+   "target": "調色盤",
+   "line": "她拿著調色盤畫畫。（語詞：調色盤）",
+   "zhuyin": "ㄉㄧㄠˋ ㄙㄜˋ ㄆㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:迷宮",
+   "type": "dictation",
+   "target": "迷宮",
+   "line": "我們走出迷宮了。（語詞：迷宮）",
+   "zhuyin": "ㄇㄧˊ ㄍㄨㄥ"
+  },
+  {
+   "id": "nani-g2-a-l12:dictation-word:魚兒",
+   "type": "dictation",
+   "target": "魚兒",
+   "line": "魚兒在水裡游泳。（語詞：魚兒）",
+   "zhuyin": "ㄩˊ ㄦˊ"
+  }
+ ]
 }

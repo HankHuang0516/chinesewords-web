@@ -134,6 +134,8 @@ const dynamic = {
   'src/screens/CharFlow.tsx': ['data.say', "prompt", "prompt ?? ''", "recallActive ? '' : prompt ?? ''", 'word.w', 'sentence.text'],
   'src/screens/Quiz.tsx': ['prompt', 'OUT_OF_HEARTS', 'item.sentence', '`測驗做完了，得到 ${stars} 顆星！`', "phase === 'exhausted' ? '' : prompt"],
   'src/screens/Storybook.tsx': ['pages[page].text'],
+  // 看板 #637：題庫挑戰題幹為教材文字，點我聽以 TTS 回退朗讀。
+  'src/screens/QuizBank.tsx': ['item.stem'],
   'src/screens/LessonMap.tsx': ['text'],
   'src/speech/usePromptSpeech.ts': ['text'],
 };

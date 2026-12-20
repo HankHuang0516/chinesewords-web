@@ -5856,5 +5856,723 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l06:example-word:親愛",
+   "target": "親愛",
+   "text": "親愛的媽媽謝謝你。",
+   "ruby": [
+    {
+     "c": "親",
+     "z": "ㄑㄧㄣ"
+    },
+    {
+     "c": "愛",
+     "z": "ㄞˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "謝",
+     "z": "ㄒㄧㄝˋ"
+    },
+    {
+     "c": "謝",
+     "z": "˙ㄒㄧㄝ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:寶貴",
+   "target": "寶貴",
+   "text": "時間很寶貴要珍惜。",
+   "ruby": [
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "貴",
+     "z": "ㄍㄨㄟˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "珍",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "惜",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:海洋",
+   "target": "海洋",
+   "text": "海洋裡有許多魚。",
+   "ruby": [
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "洋",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "許",
+     "z": "ㄒㄩˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:魚蝦",
+   "target": "魚蝦",
+   "text": "市場裡賣新鮮魚蝦。",
+   "ruby": [
+    {
+     "c": "市",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "賣",
+     "z": "ㄇㄞˋ"
+    },
+    {
+     "c": "新",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "鮮",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "蝦",
+     "z": "ㄒㄧㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:動植物",
+   "target": "動植物",
+   "text": "我們保護動植物。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "保",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "護",
+     "z": "ㄏㄨˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "植",
+     "z": "ㄓˊ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:大量",
+   "target": "大量",
+   "text": "大量雨水流進河裡。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "量",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "流",
+     "z": "ㄌㄧㄡˊ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "河",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:汙染",
+   "target": "汙染",
+   "text": "我們不要汙染河水。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "汙",
+     "z": "ㄨ"
+    },
+    {
+     "c": "染",
+     "z": "ㄖㄢˇ"
+    },
+    {
+     "c": "河",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:決定",
+   "target": "決定",
+   "text": "我們決定明天出發。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "決",
+     "z": "ㄐㄩㄝˊ"
+    },
+    {
+     "c": "定",
+     "z": "ㄉㄧㄥˋ"
+    },
+    {
+     "c": "明",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:餐具",
+   "target": "餐具",
+   "text": "吃飯時要用餐具。",
+   "ruby": [
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "餐",
+     "z": "ㄘㄢ"
+    },
+    {
+     "c": "具",
+     "z": "ㄐㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:資源回收",
+   "target": "資源回收",
+   "text": "資源回收能保護地球。",
+   "ruby": [
+    {
+     "c": "資",
+     "z": "ㄗ"
+    },
+    {
+     "c": "源",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "收",
+     "z": "ㄕㄡ"
+    },
+    {
+     "c": "能",
+     "z": "ㄋㄥˊ"
+    },
+    {
+     "c": "保",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "護",
+     "z": "ㄏㄨˋ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:浪費",
+   "target": "浪費",
+   "text": "我們不要浪費食物。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "浪",
+     "z": "ㄌㄤˋ"
+    },
+    {
+     "c": "費",
+     "z": "ㄈㄟˋ"
+    },
+    {
+     "c": "食",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l06:example-word:康復",
+   "target": "康復",
+   "text": "爺爺的病康復了。",
+   "ruby": [
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "爺",
+     "z": "˙ㄧㄝ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "病",
+     "z": "ㄅㄧㄥˋ"
+    },
+    {
+     "c": "康",
+     "z": "ㄎㄤ"
+    },
+    {
+     "c": "復",
+     "z": "ㄈㄨˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l06:dictation-char:封",
+   "type": "dictation",
+   "target": "封",
+   "line": "一封信來。（封ㄈㄥ）",
+   "zhuyin": "ㄈㄥ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:信",
+   "type": "dictation",
+   "target": "信",
+   "line": "我寫信給你。（信ㄒㄧㄣˋ）",
+   "zhuyin": "ㄒㄧㄣˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:親",
+   "type": "dictation",
+   "target": "親",
+   "line": "親愛的媽。（親ㄑㄧㄣ）",
+   "zhuyin": "ㄑㄧㄣ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:貴",
+   "type": "dictation",
+   "target": "貴",
+   "line": "水很寶貴。（貴ㄍㄨㄟˋ）",
+   "zhuyin": "ㄍㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:洋",
+   "type": "dictation",
+   "target": "洋",
+   "line": "海洋大大的。（洋ㄧㄤˊ）",
+   "zhuyin": "ㄧㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:蝦",
+   "type": "dictation",
+   "target": "蝦",
+   "line": "蝦子紅紅。（蝦ㄒㄧㄚ）",
+   "zhuyin": "ㄒㄧㄚ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:植",
+   "type": "dictation",
+   "target": "植",
+   "line": "植物長大。（植ㄓˊ）",
+   "zhuyin": "ㄓˊ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:量",
+   "type": "dictation",
+   "target": "量",
+   "line": "大量魚來。（量ㄌㄧㄤˋ）",
+   "zhuyin": "ㄌㄧㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:汙",
+   "type": "dictation",
+   "target": "汙",
+   "line": "汙水黑黑。（汙ㄨ）",
+   "zhuyin": "ㄨ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:染",
+   "type": "dictation",
+   "target": "染",
+   "line": "布染色了。（染ㄖㄢˇ）",
+   "zhuyin": "ㄖㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:使",
+   "type": "dictation",
+   "target": "使",
+   "line": "使用杯子。（使ㄕˇ）",
+   "zhuyin": "ㄕˇ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:決",
+   "type": "dictation",
+   "target": "決",
+   "line": "我決定了。（決ㄐㄩㄝˊ）",
+   "zhuyin": "ㄐㄩㄝˊ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:具",
+   "type": "dictation",
+   "target": "具",
+   "line": "玩具好玩。（具ㄐㄩˋ）",
+   "zhuyin": "ㄐㄩˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:資",
+   "type": "dictation",
+   "target": "資",
+   "line": "資源回收。（資ㄗ）",
+   "zhuyin": "ㄗ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:源",
+   "type": "dictation",
+   "target": "源",
+   "line": "水源清清。（源ㄩㄢˊ）",
+   "zhuyin": "ㄩㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:費",
+   "type": "dictation",
+   "target": "費",
+   "line": "不浪費水。（費ㄈㄟˋ）",
+   "zhuyin": "ㄈㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:康",
+   "type": "dictation",
+   "target": "康",
+   "line": "身體健康。（康ㄎㄤ）",
+   "zhuyin": "ㄎㄤ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-char:復",
+   "type": "dictation",
+   "target": "復",
+   "line": "他康復了。（復ㄈㄨˋ）",
+   "zhuyin": "ㄈㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:親愛",
+   "type": "dictation",
+   "target": "親愛",
+   "line": "親愛的媽媽謝謝你。（語詞：親愛）",
+   "zhuyin": "ㄑㄧㄣ ㄞˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:寶貴",
+   "type": "dictation",
+   "target": "寶貴",
+   "line": "時間很寶貴要珍惜。（語詞：寶貴）",
+   "zhuyin": "ㄅㄠˇ ㄍㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:海洋",
+   "type": "dictation",
+   "target": "海洋",
+   "line": "海洋裡有許多魚。（語詞：海洋）",
+   "zhuyin": "ㄏㄞˇ ㄧㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:魚蝦",
+   "type": "dictation",
+   "target": "魚蝦",
+   "line": "市場裡賣新鮮魚蝦。（語詞：魚蝦）",
+   "zhuyin": "ㄩˊ ㄒㄧㄚ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:動植物",
+   "type": "dictation",
+   "target": "動植物",
+   "line": "我們保護動植物。（語詞：動植物）",
+   "zhuyin": "ㄉㄨㄥˋ ㄓˊ ㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:大量",
+   "type": "dictation",
+   "target": "大量",
+   "line": "大量雨水流進河裡。（語詞：大量）",
+   "zhuyin": "ㄉㄚˋ ㄌㄧㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:汙染",
+   "type": "dictation",
+   "target": "汙染",
+   "line": "我們不要汙染河水。（語詞：汙染）",
+   "zhuyin": "ㄨ ㄖㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:決定",
+   "type": "dictation",
+   "target": "決定",
+   "line": "我們決定明天出發。（語詞：決定）",
+   "zhuyin": "ㄐㄩㄝˊ ㄉㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:餐具",
+   "type": "dictation",
+   "target": "餐具",
+   "line": "吃飯時要用餐具。（語詞：餐具）",
+   "zhuyin": "ㄘㄢ ㄐㄩˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:資源回收",
+   "type": "dictation",
+   "target": "資源回收",
+   "line": "資源回收能保護地球。（語詞：資源回收）",
+   "zhuyin": "ㄗ ㄩㄢˊ ㄏㄨㄟˊ ㄕㄡ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:浪費",
+   "type": "dictation",
+   "target": "浪費",
+   "line": "我們不要浪費食物。（語詞：浪費）",
+   "zhuyin": "ㄌㄤˋ ㄈㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l06:dictation-word:康復",
+   "type": "dictation",
+   "target": "康復",
+   "line": "爺爺的病康復了。（語詞：康復）",
+   "zhuyin": "ㄎㄤ ㄈㄨˋ"
+  }
+ ]
 }

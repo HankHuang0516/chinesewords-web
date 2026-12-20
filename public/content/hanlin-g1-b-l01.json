@@ -4671,5 +4671,539 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l01:example-word:春天",
+   "target": "春天",
+   "text": "春天花都開了。",
+   "ruby": [
+    {
+     "c": "春",
+     "z": "ㄔㄨㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "都",
+     "z": "ㄉㄡ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:花園",
+   "target": "花園",
+   "text": "花園裡有蝴蝶。",
+   "ruby": [
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "蝴",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "蝶",
+     "z": "ㄉㄧㄝˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:媽媽",
+   "target": "媽媽",
+   "text": "媽媽煮飯給我吃。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "煮",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "給",
+     "z": "ㄍㄟˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:弟弟",
+   "target": "弟弟",
+   "text": "弟弟在玩積木。",
+   "ruby": [
+    {
+     "c": "弟",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "弟",
+     "z": "˙ㄉㄧ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "積",
+     "z": "ㄐㄧ"
+    },
+    {
+     "c": "木",
+     "z": "ㄇㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:坐車",
+   "target": "坐車",
+   "text": "我們坐車去公園。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "坐",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:還是",
+   "target": "還是",
+   "text": "你要茶還是水？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "茶",
+     "z": "ㄔㄚˊ"
+    },
+    {
+     "c": "還",
+     "z": "ㄏㄞˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:走路",
+   "target": "走路",
+   "text": "我走路去學校。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "校",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:天氣",
+   "target": "天氣",
+   "text": "今天天氣很好。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:暖和",
+   "target": "暖和",
+   "text": "太陽下很暖和。",
+   "ruby": [
+    {
+     "c": "太",
+     "z": "ㄊㄞˋ"
+    },
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "暖",
+     "z": "ㄋㄨㄢˇ"
+    },
+    {
+     "c": "和",
+     "z": "˙ㄏㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l01:example-word:就是",
+   "target": "就是",
+   "text": "他就是我的朋友。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "就",
+     "z": "ㄐㄧㄡˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:春",
+   "type": "dictation",
+   "target": "春",
+   "line": "春天來了。（春ㄔㄨㄣ）",
+   "zhuyin": "ㄔㄨㄣ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:裡",
+   "type": "dictation",
+   "target": "裡",
+   "line": "花園裡有花。（裡ㄌㄧˇ）",
+   "zhuyin": "ㄌㄧˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:綠",
+   "type": "dictation",
+   "target": "綠",
+   "line": "小草綠了。（綠ㄌㄩˋ）",
+   "zhuyin": "ㄌㄩˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:美",
+   "type": "dictation",
+   "target": "美",
+   "line": "花園好美。（美ㄇㄟˇ）",
+   "zhuyin": "ㄇㄟˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:呀",
+   "type": "dictation",
+   "target": "呀",
+   "line": "春天來了呀。（呀ㄧㄚ）",
+   "zhuyin": "ㄧㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:媽",
+   "type": "dictation",
+   "target": "媽",
+   "line": "媽媽陪我。（媽ㄇㄚ）",
+   "zhuyin": "ㄇㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:弟",
+   "type": "dictation",
+   "target": "弟",
+   "line": "弟弟坐車。（弟ㄉㄧˋ）",
+   "zhuyin": "ㄉㄧˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:坐",
+   "type": "dictation",
+   "target": "坐",
+   "line": "媽媽坐車。（坐ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:還",
+   "type": "dictation",
+   "target": "還",
+   "line": "還是走路好。（還ㄏㄨㄢˊ）",
+   "zhuyin": "ㄏㄨㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:路",
+   "type": "dictation",
+   "target": "路",
+   "line": "我走路回家。（路ㄌㄨˋ）",
+   "zhuyin": "ㄌㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:著",
+   "type": "dictation",
+   "target": "著",
+   "line": "我看著花園。（著ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:氣",
+   "type": "dictation",
+   "target": "氣",
+   "line": "今天天氣好。（氣ㄑㄧˋ）",
+   "zhuyin": "ㄑㄧˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:暖",
+   "type": "dictation",
+   "target": "暖",
+   "line": "春天好暖和。（暖ㄋㄨㄢˇ）",
+   "zhuyin": "ㄋㄨㄢˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-char:就",
+   "type": "dictation",
+   "target": "就",
+   "line": "這就是春天。（就ㄐㄧㄡˋ）",
+   "zhuyin": "ㄐㄧㄡˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:春天",
+   "type": "dictation",
+   "target": "春天",
+   "line": "春天花都開了。（語詞：春天）",
+   "zhuyin": "ㄔㄨㄣ ㄊㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:花園",
+   "type": "dictation",
+   "target": "花園",
+   "line": "花園裡有蝴蝶。（語詞：花園）",
+   "zhuyin": "ㄏㄨㄚ ㄩㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:媽媽",
+   "type": "dictation",
+   "target": "媽媽",
+   "line": "媽媽煮飯給我吃。（語詞：媽媽）",
+   "zhuyin": "ㄇㄚ ˙ㄇㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:弟弟",
+   "type": "dictation",
+   "target": "弟弟",
+   "line": "弟弟在玩積木。（語詞：弟弟）",
+   "zhuyin": "ㄉㄧˋ ˙ㄉㄧ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:坐車",
+   "type": "dictation",
+   "target": "坐車",
+   "line": "我們坐車去公園。（語詞：坐車）",
+   "zhuyin": "ㄗㄨㄛˋ ㄔㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:還是",
+   "type": "dictation",
+   "target": "還是",
+   "line": "你要茶還是水？（語詞：還是）",
+   "zhuyin": "ㄏㄞˊ ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:走路",
+   "type": "dictation",
+   "target": "走路",
+   "line": "我走路去學校。（語詞：走路）",
+   "zhuyin": "ㄗㄡˇ ㄌㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:天氣",
+   "type": "dictation",
+   "target": "天氣",
+   "line": "今天天氣很好。（語詞：天氣）",
+   "zhuyin": "ㄊㄧㄢ ㄑㄧˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:暖和",
+   "type": "dictation",
+   "target": "暖和",
+   "line": "太陽下很暖和。（語詞：暖和）",
+   "zhuyin": "ㄋㄨㄢˇ ˙ㄏㄨㄛ"
+  },
+  {
+   "id": "hanlin-g1-b-l01:dictation-word:就是",
+   "type": "dictation",
+   "target": "就是",
+   "line": "他就是我的朋友。（語詞：就是）",
+   "zhuyin": "ㄐㄧㄡˋ ㄕˋ"
+  }
+ ]
 }

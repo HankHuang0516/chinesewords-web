@@ -5081,5 +5081,473 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l02:example-word:顏色",
+   "target": "顏色",
+   "text": "你喜歡什麼顏色？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "什",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "顏",
+     "z": "ㄧㄢˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:綠色",
+   "target": "綠色",
+   "text": "葉子是綠色的。",
+   "ruby": [
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "綠",
+     "z": "ㄌㄩˋ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:蜻蜓",
+   "target": "蜻蜓",
+   "text": "蜻蜓飛來了。",
+   "ruby": [
+    {
+     "c": "蜻",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "蜓",
+     "z": "ㄊㄧㄥˊ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:藍色",
+   "target": "藍色",
+   "text": "天空是藍色的。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "藍",
+     "z": "ㄌㄢˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:天空",
+   "target": "天空",
+   "text": "天空有彩虹。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "彩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "虹",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:媽媽",
+   "target": "媽媽",
+   "text": "媽媽抱抱我。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "抱",
+     "z": "ㄅㄠˋ"
+    },
+    {
+     "c": "抱",
+     "z": "ㄅㄠˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:彩色",
+   "target": "彩色",
+   "text": "這是彩色的筆。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "彩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "筆",
+     "z": "ㄅㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:空中",
+   "target": "空中",
+   "text": "小鳥在空中飛。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "中",
+     "z": "ㄓㄨㄥ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l02:example-word:彩虹",
+   "target": "彩虹",
+   "text": "雨後有彩虹。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "彩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "虹",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l02:dictation-char:顏",
+   "type": "dictation",
+   "target": "顏",
+   "line": "顏色好多。（顏ㄧㄢˊ）",
+   "zhuyin": "ㄧㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:色",
+   "type": "dictation",
+   "target": "色",
+   "line": "紅色花開了。（色ㄙㄜˋ）",
+   "zhuyin": "ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:細",
+   "type": "dictation",
+   "target": "細",
+   "line": "細雨落下來。（細ㄒㄧˋ）",
+   "zhuyin": "ㄒㄧˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:著",
+   "type": "dictation",
+   "target": "著",
+   "line": "我看著花。（著˙ㄓㄜ）",
+   "zhuyin": "˙ㄓㄜ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:問",
+   "type": "dictation",
+   "target": "問",
+   "line": "我問媽媽。（問ㄨㄣˋ）",
+   "zhuyin": "ㄨㄣˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:鳥",
+   "type": "dictation",
+   "target": "鳥",
+   "line": "小鳥飛來了。（鳥ㄋㄧㄠˇ）",
+   "zhuyin": "ㄋㄧㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:綠",
+   "type": "dictation",
+   "target": "綠",
+   "line": "綠草好美。（綠ㄌㄩˋ）",
+   "zhuyin": "ㄌㄩˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:看",
+   "type": "dictation",
+   "target": "看",
+   "line": "我看見小鳥。（看ㄎㄢˋ）",
+   "zhuyin": "ㄎㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:藍",
+   "type": "dictation",
+   "target": "藍",
+   "line": "藍天好美。（藍ㄌㄢˊ）",
+   "zhuyin": "ㄌㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:空",
+   "type": "dictation",
+   "target": "空",
+   "line": "天空有雲。（空ㄎㄨㄥ）",
+   "zhuyin": "ㄎㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:媽",
+   "type": "dictation",
+   "target": "媽",
+   "line": "媽媽笑了。（媽ㄇㄚ）",
+   "zhuyin": "ㄇㄚ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:彩",
+   "type": "dictation",
+   "target": "彩",
+   "line": "彩色筆好多。（彩ㄘㄞˇ）",
+   "zhuyin": "ㄘㄞˇ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:中",
+   "type": "dictation",
+   "target": "中",
+   "line": "我在中間。（中ㄓㄨㄥ）",
+   "zhuyin": "ㄓㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-char:虹",
+   "type": "dictation",
+   "target": "虹",
+   "line": "彩虹出來了。（虹ㄏㄨㄥˊ）",
+   "zhuyin": "ㄏㄨㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:顏色",
+   "type": "dictation",
+   "target": "顏色",
+   "line": "你喜歡什麼顏色？（語詞：顏色）",
+   "zhuyin": "ㄧㄢˊ ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:綠色",
+   "type": "dictation",
+   "target": "綠色",
+   "line": "葉子是綠色的。（語詞：綠色）",
+   "zhuyin": "ㄌㄩˋ ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:蜻蜓",
+   "type": "dictation",
+   "target": "蜻蜓",
+   "line": "蜻蜓飛來了。（語詞：蜻蜓）",
+   "zhuyin": "ㄑㄧㄥ ㄊㄧㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:藍色",
+   "type": "dictation",
+   "target": "藍色",
+   "line": "天空是藍色的。（語詞：藍色）",
+   "zhuyin": "ㄌㄢˊ ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:天空",
+   "type": "dictation",
+   "target": "天空",
+   "line": "天空有彩虹。（語詞：天空）",
+   "zhuyin": "ㄊㄧㄢ ㄎㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:媽媽",
+   "type": "dictation",
+   "target": "媽媽",
+   "line": "媽媽抱抱我。（語詞：媽媽）",
+   "zhuyin": "ㄇㄚ ˙ㄇㄚ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:彩色",
+   "type": "dictation",
+   "target": "彩色",
+   "line": "這是彩色的筆。（語詞：彩色）",
+   "zhuyin": "ㄘㄞˇ ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:空中",
+   "type": "dictation",
+   "target": "空中",
+   "line": "小鳥在空中飛。（語詞：空中）",
+   "zhuyin": "ㄎㄨㄥ ㄓㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l02:dictation-word:彩虹",
+   "type": "dictation",
+   "target": "彩虹",
+   "line": "雨後有彩虹。（語詞：彩虹）",
+   "zhuyin": "ㄘㄞˇ ㄏㄨㄥˊ"
+  }
+ ]
 }

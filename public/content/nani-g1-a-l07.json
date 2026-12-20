@@ -3610,5 +3610,346 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-a-l07:example-word:為什麼",
+   "target": "為什麼",
+   "text": "你為什麼哭？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "為",
+     "z": "ㄨㄟˋ"
+    },
+    {
+     "c": "什",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "哭",
+     "z": "ㄎㄨ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l07:example-word:春天",
+   "target": "春天",
+   "text": "春天到了，花開了。",
+   "ruby": [
+    {
+     "c": "春",
+     "z": "ㄔㄨㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l07:example-word:家裡",
+   "target": "家裡",
+   "text": "家裡有人嗎？",
+   "ruby": [
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "裡",
+     "z": "˙ㄌㄧ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "嗎",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l07:example-word:好不好",
+   "target": "好不好",
+   "text": "我們去玩，好不好？",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l07:example-word:房子",
+   "target": "房子",
+   "text": "這間房子很大。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "房",
+     "z": "ㄈㄤˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l07:example-word:幸福",
+   "target": "幸福",
+   "text": "我覺得很幸福。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "覺",
+     "z": "ㄐㄩㄝˊ"
+    },
+    {
+     "c": "得",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "幸",
+     "z": "ㄒㄧㄥˋ"
+    },
+    {
+     "c": "福",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-a-l07:dictation-char:春",
+   "type": "dictation",
+   "target": "春",
+   "line": "春天來了。（春ㄔㄨㄣ）",
+   "zhuyin": "ㄔㄨㄣ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:貼",
+   "type": "dictation",
+   "target": "貼",
+   "line": "福貼在門上。（貼ㄊㄧㄝ）",
+   "zhuyin": "ㄊㄧㄝ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:呢",
+   "type": "dictation",
+   "target": "呢",
+   "line": "朋友呢？（呢˙ㄋㄜ）",
+   "zhuyin": "˙ㄋㄜ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:了",
+   "type": "dictation",
+   "target": "了",
+   "line": "我回家了。（了˙ㄌㄜ）",
+   "zhuyin": "˙ㄌㄜ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:請",
+   "type": "dictation",
+   "target": "請",
+   "line": "請來我家。（請ㄑㄧㄥˇ）",
+   "zhuyin": "ㄑㄧㄥˇ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:天",
+   "type": "dictation",
+   "target": "天",
+   "line": "天上有星星。（天ㄊㄧㄢ）",
+   "zhuyin": "ㄊㄧㄢ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:家",
+   "type": "dictation",
+   "target": "家",
+   "line": "我家在山上。（家ㄐㄧㄚ）",
+   "zhuyin": "ㄐㄧㄚ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:把",
+   "type": "dictation",
+   "target": "把",
+   "line": "把福貼在門上。（把ㄅㄚˇ）",
+   "zhuyin": "ㄅㄚˇ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:不",
+   "type": "dictation",
+   "target": "不",
+   "line": "他不來了。（不ㄅㄨˋ）",
+   "zhuyin": "ㄅㄨˋ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:房",
+   "type": "dictation",
+   "target": "房",
+   "line": "房子好大。（房ㄈㄤˊ）",
+   "zhuyin": "ㄈㄤˊ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-char:福",
+   "type": "dictation",
+   "target": "福",
+   "line": "門上有福字。（福ㄈㄨˊ）",
+   "zhuyin": "ㄈㄨˊ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-word:為什麼",
+   "type": "dictation",
+   "target": "為什麼",
+   "line": "你為什麼哭？（語詞：為什麼）",
+   "zhuyin": "ㄨㄟˋ ㄕㄣˊ ˙ㄇㄜ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-word:春天",
+   "type": "dictation",
+   "target": "春天",
+   "line": "春天到了，花開了。（語詞：春天）",
+   "zhuyin": "ㄔㄨㄣ ㄊㄧㄢ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-word:家裡",
+   "type": "dictation",
+   "target": "家裡",
+   "line": "家裡有人嗎？（語詞：家裡）",
+   "zhuyin": "ㄐㄧㄚ ˙ㄌㄧ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-word:好不好",
+   "type": "dictation",
+   "target": "好不好",
+   "line": "我們去玩，好不好？（語詞：好不好）",
+   "zhuyin": "ㄏㄠˇ ㄅㄨˋ ㄏㄠˇ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-word:房子",
+   "type": "dictation",
+   "target": "房子",
+   "line": "這間房子很大。（語詞：房子）",
+   "zhuyin": "ㄈㄤˊ ˙ㄗ"
+  },
+  {
+   "id": "nani-g1-a-l07:dictation-word:幸福",
+   "type": "dictation",
+   "target": "幸福",
+   "line": "我覺得很幸福。（語詞：幸福）",
+   "zhuyin": "ㄒㄧㄥˋ ㄈㄨˊ"
+  }
+ ]
 }

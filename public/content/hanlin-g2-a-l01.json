@@ -10188,5 +10188,693 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l01:example-word:時候",
+   "target": "時候",
+   "text": "下雨的時候要帶傘。",
+   "ruby": [
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "候",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "帶",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "傘",
+     "z": "ㄙㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:冷冷",
+   "target": "冷冷",
+   "text": "冷冷的風吹過臉頰。",
+   "ruby": [
+    {
+     "c": "冷",
+     "z": "ㄌㄥˇ"
+    },
+    {
+     "c": "冷",
+     "z": "ㄌㄥˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "臉",
+     "z": "ㄌㄧㄢˇ"
+    },
+    {
+     "c": "頰",
+     "z": "ㄐㄧㄚˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:閃電",
+   "target": "閃電",
+   "text": "天空忽然出現閃電。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "忽",
+     "z": "ㄏㄨ"
+    },
+    {
+     "c": "然",
+     "z": "ㄖㄢˊ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "現",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "閃",
+     "z": "ㄕㄢˇ"
+    },
+    {
+     "c": "電",
+     "z": "ㄉㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:難過",
+   "target": "難過",
+   "text": "小狗不見了我很難過。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "狗",
+     "z": "ㄍㄡˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˊ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "難",
+     "z": "ㄋㄢˊ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:烏雲密布",
+   "target": "烏雲密布",
+   "text": "天空烏雲密布快下雨了。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "烏",
+     "z": "ㄨ"
+    },
+    {
+     "c": "雲",
+     "z": "ㄩㄣˊ"
+    },
+    {
+     "c": "密",
+     "z": "ㄇㄧˋ"
+    },
+    {
+     "c": "布",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:傾盆大雨",
+   "target": "傾盆大雨",
+   "text": "外面下起傾盆大雨。",
+   "ruby": [
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "傾",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "盆",
+     "z": "ㄆㄣˊ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:充滿",
+   "target": "充滿",
+   "text": "教室裡充滿歡笑聲。",
+   "ruby": [
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "充",
+     "z": "ㄔㄨㄥ"
+    },
+    {
+     "c": "滿",
+     "z": "ㄇㄢˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "笑",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:放晴",
+   "target": "放晴",
+   "text": "雨停了天空放晴了。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "停",
+     "z": "ㄊㄧㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "晴",
+     "z": "ㄑㄧㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:出現",
+   "target": "出現",
+   "text": "太陽從雲後出現了。",
+   "ruby": [
+    {
+     "c": "太",
+     "z": "ㄊㄞˋ"
+    },
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "雲",
+     "z": "ㄩㄣˊ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "現",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:美麗",
+   "target": "美麗",
+   "text": "花園裡的花真美麗。",
+   "ruby": [
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "麗",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l01:example-word:彩虹",
+   "target": "彩虹",
+   "text": "雨後天空有彩虹。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "彩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "虹",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:候",
+   "type": "dictation",
+   "target": "候",
+   "line": "放學的時候，我在校門口等媽媽。（候ㄏㄡˋ）",
+   "zhuyin": "ㄏㄡˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:颳",
+   "type": "dictation",
+   "target": "颳",
+   "line": "昨晚颳起大風，樹葉飛滿地。（颳ㄍㄨㄚ）",
+   "zhuyin": "ㄍㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:冷",
+   "type": "dictation",
+   "target": "冷",
+   "line": "清晨的風很冷，我拉緊外套。（冷ㄌㄥˇ）",
+   "zhuyin": "ㄌㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:躲",
+   "type": "dictation",
+   "target": "躲",
+   "line": "小貓躲在紙箱裡睡覺。（躲ㄉㄨㄛˇ）",
+   "zhuyin": "ㄉㄨㄛˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:閃",
+   "type": "dictation",
+   "target": "閃",
+   "line": "天空閃了一下，接著打雷了。（閃ㄕㄢˇ）",
+   "zhuyin": "ㄕㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:電",
+   "type": "dictation",
+   "target": "電",
+   "line": "停電時，我們點起小蠟燭。（電ㄉㄧㄢˋ）",
+   "zhuyin": "ㄉㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:難",
+   "type": "dictation",
+   "target": "難",
+   "line": "這道題目很難，我想了好久。（難ㄋㄢˊ）",
+   "zhuyin": "ㄋㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:烏",
+   "type": "dictation",
+   "target": "烏",
+   "line": "烏鴉停在電線桿上叫。（烏ㄨ）",
+   "zhuyin": "ㄨ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:雲",
+   "type": "dictation",
+   "target": "雲",
+   "line": "白雲慢慢飄過山頭。（雲ㄩㄣˊ）",
+   "zhuyin": "ㄩㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:密",
+   "type": "dictation",
+   "target": "密",
+   "line": "樹葉長得很密，遮住了陽光。（密ㄇㄧˋ）",
+   "zhuyin": "ㄇㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:布",
+   "type": "dictation",
+   "target": "布",
+   "line": "奶奶用花布做了一個小袋子。（布ㄅㄨˋ）",
+   "zhuyin": "ㄅㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:盆",
+   "type": "dictation",
+   "target": "盆",
+   "line": "媽媽端來一盆熱湯。（盆ㄆㄣˊ）",
+   "zhuyin": "ㄆㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:充",
+   "type": "dictation",
+   "target": "充",
+   "line": "手機充好電，就可以出門了。（充ㄔㄨㄥ）",
+   "zhuyin": "ㄔㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:滿",
+   "type": "dictation",
+   "target": "滿",
+   "line": "籃子裡裝滿了橘子。（滿ㄇㄢˇ）",
+   "zhuyin": "ㄇㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:放",
+   "type": "dictation",
+   "target": "放",
+   "line": "我把書包放在椅子旁邊。（放ㄈㄤˋ）",
+   "zhuyin": "ㄈㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:晴",
+   "type": "dictation",
+   "target": "晴",
+   "line": "雨停了，天空慢慢放晴。（晴ㄑㄧㄥˊ）",
+   "zhuyin": "ㄑㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:現",
+   "type": "dictation",
+   "target": "現",
+   "line": "太陽從雲後面出現了。（現ㄒㄧㄢˋ）",
+   "zhuyin": "ㄒㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-char:虹",
+   "type": "dictation",
+   "target": "虹",
+   "line": "雨後的彩虹掛在天邊。（虹ㄏㄨㄥˊ）",
+   "zhuyin": "ㄏㄨㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:時候",
+   "type": "dictation",
+   "target": "時候",
+   "line": "下雨的時候要帶傘。（語詞：時候）",
+   "zhuyin": "ㄕˊ ㄏㄡˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:冷冷",
+   "type": "dictation",
+   "target": "冷冷",
+   "line": "冷冷的風吹過臉頰。（語詞：冷冷）",
+   "zhuyin": "ㄌㄥˇ ㄌㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:閃電",
+   "type": "dictation",
+   "target": "閃電",
+   "line": "天空忽然出現閃電。（語詞：閃電）",
+   "zhuyin": "ㄕㄢˇ ㄉㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:難過",
+   "type": "dictation",
+   "target": "難過",
+   "line": "小狗不見了我很難過。（語詞：難過）",
+   "zhuyin": "ㄋㄢˊ ㄍㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:烏雲密布",
+   "type": "dictation",
+   "target": "烏雲密布",
+   "line": "天空烏雲密布快下雨了。（語詞：烏雲密布）",
+   "zhuyin": "ㄨ ㄩㄣˊ ㄇㄧˋ ㄅㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:傾盆大雨",
+   "type": "dictation",
+   "target": "傾盆大雨",
+   "line": "外面下起傾盆大雨。（語詞：傾盆大雨）",
+   "zhuyin": "ㄑㄧㄥ ㄆㄣˊ ㄉㄚˋ ㄩˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:充滿",
+   "type": "dictation",
+   "target": "充滿",
+   "line": "教室裡充滿歡笑聲。（語詞：充滿）",
+   "zhuyin": "ㄔㄨㄥ ㄇㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:放晴",
+   "type": "dictation",
+   "target": "放晴",
+   "line": "雨停了天空放晴了。（語詞：放晴）",
+   "zhuyin": "ㄈㄤˋ ㄑㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:出現",
+   "type": "dictation",
+   "target": "出現",
+   "line": "太陽從雲後出現了。（語詞：出現）",
+   "zhuyin": "ㄔㄨ ㄒㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:美麗",
+   "type": "dictation",
+   "target": "美麗",
+   "line": "花園裡的花真美麗。（語詞：美麗）",
+   "zhuyin": "ㄇㄟˇ ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l01:dictation-word:彩虹",
+   "type": "dictation",
+   "target": "彩虹",
+   "line": "雨後天空有彩虹。（語詞：彩虹）",
+   "zhuyin": "ㄘㄞˇ ㄏㄨㄥˊ"
+  }
+ ]
 }

@@ -5188,5 +5188,477 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l02:example-word:梯子",
+   "target": "梯子",
+   "text": "爸爸爬上梯子修燈。",
+   "ruby": [
+    {
+     "c": "爸",
+     "z": "ㄅㄚˋ"
+    },
+    {
+     "c": "爸",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "爬",
+     "z": "ㄆㄚˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "梯",
+     "z": "ㄊㄧ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "修",
+     "z": "ㄒㄧㄡ"
+    },
+    {
+     "c": "燈",
+     "z": "ㄉㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02:example-word:白紙",
+   "target": "白紙",
+   "text": "她用白紙摺紙鶴。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "白",
+     "z": "ㄅㄞˊ"
+    },
+    {
+     "c": "紙",
+     "z": "ㄓˇ"
+    },
+    {
+     "c": "摺",
+     "z": "ㄓㄜˊ"
+    },
+    {
+     "c": "紙",
+     "z": "ㄓˇ"
+    },
+    {
+     "c": "鶴",
+     "z": "ㄏㄜˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02:example-word:好像",
+   "target": "好像",
+   "text": "雲朵好像棉花糖。",
+   "ruby": [
+    {
+     "c": "雲",
+     "z": "ㄩㄣˊ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "像",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "棉",
+     "z": "ㄇㄧㄢˊ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "糖",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02:example-word:身高",
+   "target": "身高",
+   "text": "我的身高長高了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02:example-word:生日",
+   "target": "生日",
+   "text": "今天是妹妹的生日。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "妹",
+     "z": "ㄇㄟˋ"
+    },
+    {
+     "c": "妹",
+     "z": "˙ㄇㄟ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "日",
+     "z": "ㄖˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02:example-word:迫不及待",
+   "target": "迫不及待",
+   "text": "我迫不及待想拆禮物。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "迫",
+     "z": "ㄆㄛˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "及",
+     "z": "ㄐㄧˊ"
+    },
+    {
+     "c": "待",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "拆",
+     "z": "ㄔㄞ"
+    },
+    {
+     "c": "禮",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l02:example-word:頭頂",
+   "target": "頭頂",
+   "text": "帽子戴在我的頭頂。",
+   "ruby": [
+    {
+     "c": "帽",
+     "z": "ㄇㄠˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "戴",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "頭",
+     "z": "ㄊㄡˊ"
+    },
+    {
+     "c": "頂",
+     "z": "ㄉㄧㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l02:dictation-char:爬",
+   "type": "dictation",
+   "target": "爬",
+   "line": "我爬梯子。（爬ㄆㄚˊ）",
+   "zhuyin": "ㄆㄚˊ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:梯",
+   "type": "dictation",
+   "target": "梯",
+   "line": "梯子好高。（梯ㄊㄧ）",
+   "zhuyin": "ㄊㄧ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:紙",
+   "type": "dictation",
+   "target": "紙",
+   "line": "我在白紙上畫。（紙ㄓˇ）",
+   "zhuyin": "ㄓˇ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:條",
+   "type": "dictation",
+   "target": "條",
+   "line": "一條線好直。（條ㄊㄧㄠˊ）",
+   "zhuyin": "ㄊㄧㄠˊ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:線",
+   "type": "dictation",
+   "target": "線",
+   "line": "線條好直。（線ㄒㄧㄢˋ）",
+   "zhuyin": "ㄒㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:像",
+   "type": "dictation",
+   "target": "像",
+   "line": "雲好像羊。（像ㄒㄧㄤˋ）",
+   "zhuyin": "ㄒㄧㄤˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:身",
+   "type": "dictation",
+   "target": "身",
+   "line": "我量身高。（身ㄕㄣ）",
+   "zhuyin": "ㄕㄣ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:生",
+   "type": "dictation",
+   "target": "生",
+   "line": "今天我生日。（生ㄕㄥ）",
+   "zhuyin": "ㄕㄥ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:迫",
+   "type": "dictation",
+   "target": "迫",
+   "line": "我迫不及待。（迫ㄆㄛˋ）",
+   "zhuyin": "ㄆㄛˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:及",
+   "type": "dictation",
+   "target": "及",
+   "line": "我們來得及。（及ㄐㄧˊ）",
+   "zhuyin": "ㄐㄧˊ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:待",
+   "type": "dictation",
+   "target": "待",
+   "line": "我等待朋友。（待ㄉㄞˋ）",
+   "zhuyin": "ㄉㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:站",
+   "type": "dictation",
+   "target": "站",
+   "line": "我站好。（站ㄓㄢˋ）",
+   "zhuyin": "ㄓㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:沿",
+   "type": "dictation",
+   "target": "沿",
+   "line": "沿著線走。（沿ㄧㄢˊ）",
+   "zhuyin": "ㄧㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:頂",
+   "type": "dictation",
+   "target": "頂",
+   "line": "鳥在頭頂飛。（頂ㄉㄧㄥˇ）",
+   "zhuyin": "ㄉㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:格",
+   "type": "dictation",
+   "target": "格",
+   "line": "紙上有格子。（格ㄍㄜˊ）",
+   "zhuyin": "ㄍㄜˊ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:哪",
+   "type": "dictation",
+   "target": "哪",
+   "line": "你在哪裡。（哪ㄋㄚˇ）",
+   "zhuyin": "ㄋㄚˇ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:才",
+   "type": "dictation",
+   "target": "才",
+   "line": "他剛才來。（才ㄘㄞˊ）",
+   "zhuyin": "ㄘㄞˊ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-char:最",
+   "type": "dictation",
+   "target": "最",
+   "line": "他爬最高。（最ㄗㄨㄟˋ）",
+   "zhuyin": "ㄗㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:梯子",
+   "type": "dictation",
+   "target": "梯子",
+   "line": "爸爸爬上梯子修燈。（語詞：梯子）",
+   "zhuyin": "ㄊㄧ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:白紙",
+   "type": "dictation",
+   "target": "白紙",
+   "line": "她用白紙摺紙鶴。（語詞：白紙）",
+   "zhuyin": "ㄅㄞˊ ㄓˇ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:好像",
+   "type": "dictation",
+   "target": "好像",
+   "line": "雲朵好像棉花糖。（語詞：好像）",
+   "zhuyin": "ㄏㄠˇ ㄒㄧㄤˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:身高",
+   "type": "dictation",
+   "target": "身高",
+   "line": "我的身高長高了。（語詞：身高）",
+   "zhuyin": "ㄕㄣ ㄍㄠ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:生日",
+   "type": "dictation",
+   "target": "生日",
+   "line": "今天是妹妹的生日。（語詞：生日）",
+   "zhuyin": "ㄕㄥ ㄖˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:迫不及待",
+   "type": "dictation",
+   "target": "迫不及待",
+   "line": "我迫不及待想拆禮物。（語詞：迫不及待）",
+   "zhuyin": "ㄆㄛˋ ㄅㄨˋ ㄐㄧˊ ㄉㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l02:dictation-word:頭頂",
+   "type": "dictation",
+   "target": "頭頂",
+   "line": "帽子戴在我的頭頂。（語詞：頭頂）",
+   "zhuyin": "ㄊㄡˊ ㄉㄧㄥˇ"
+  }
+ ]
 }
