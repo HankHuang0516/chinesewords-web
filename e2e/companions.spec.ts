@@ -89,14 +89,18 @@ test('休息提醒：可控時鐘實際遊玩 12 分鐘觸發、只一次、不�
   await page.clock.install({ time: new Date('2026-12-16T10:00:00') });
   await seedLearnedGroups(page, 0);
   await expect(page.getByTestId('rest-banner')).toHaveCount(0);
-  // 每分鐘互動一次，快轉 12 分鐘
-  for (let m = 0; m < 12; m++) {
+  const firstLesson = page.getByTestId('lesson-card').first();
+  await expect(firstLesson).toBeVisible();
+  // Let every timer tick fire and interact before the 60-second idle cutoff.
+  for (let m = 0; m < 14; m++) {
     await page.mouse.click(20, 20);
-    await page.clock.fastForward(60 * 1000);
+    await page.clock.runFor(50 * 1000);
   }
-  await page.mouse.click(20, 20);
-  await page.clock.fastForward(10 * 1000);
   const banner = page.getByTestId('rest-banner');
+  // 700 seconds of interaction is still below the 720-second threshold.
+  await expect(banner).toHaveCount(0);
+  await page.mouse.click(20, 20);
+  await page.clock.runFor(50 * 1000);
   await expect(banner).toBeVisible();
   await expect(banner).toContainText('休息');
   if (process.env.COMPANION_SHOTS) {
@@ -105,15 +109,17 @@ test('休息提醒：可控時鐘實際遊玩 12 分鐘觸發、只一次、不�
   await page.getByTestId('rest-dismiss').click();
   await expect(banner).toHaveCount(0);
   // 同日再玩不重複催
-  for (let m = 0; m < 13; m++) {
+  for (let m = 0; m < 15; m++) {
     await page.mouse.click(20, 20);
-    await page.clock.fastForward(60 * 1000);
+    await page.clock.runFor(50 * 1000);
   }
   await expect(page.getByTestId('rest-banner')).toHaveCount(0);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+  await firstLesson.click();
+  await expect(page.getByTestId('station').first()).toBeVisible();
 });
 
 test('休息提醒：閒置不誤觸', async ({ page }) => {
