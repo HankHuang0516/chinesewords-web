@@ -66,7 +66,7 @@ describe('board157 ui tokens', () => {
     expect(quiz).toContain('<PrimaryButton autoFocus');
     expect(quiz).toContain('<SecondaryButton');
     const app = readFileSync('src/App.tsx', 'utf8');
-    expect(app.match(/<PrimaryButton className="big-btn big-btn-primary" onClick=\{\(\) => goBack\(\{ name: 'map'/g)).toHaveLength(2);
+    expect(app.match(/<PrimaryButton className="big-btn big-btn-primary" onClick=\{\(\) => goBack\(\{ name: 'map'/g)).toHaveLength(3); // #637 新增題庫挑戰鎖住彈窗，共 3 個（小測驗/故事/題庫）
     const panel = readFileSync('src/components/ClayPanel.tsx', 'utf8');
     expect(panel).toContain('<Panel className="clay-panel"');
   });

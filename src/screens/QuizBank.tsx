@@ -1,0 +1,131 @@
+import { useMemo, useState } from 'react';
+import type { Lesson } from '../data/types';
+import { quizBankChoices } from '../data/quiz-bank';
+import { say, sayFeedback, stopSaying } from '../speech/say';
+import { Art, ScreenBg } from '../art/Art';
+import { MascotReaction } from '../components/MascotReaction';
+import './quiz-bank.css';
+
+/** 看板 #637：題庫挑戰。quizBank 全部題目逐題作答，不計星、不動小測驗進度。 */
+export function QuizBank({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
+  const bank = lesson.quizBank ?? [];
+  const [itemIdx, setItemIdx] = useState(0);
+  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
+  const [wrong, setWrong] = useState<string | null>(null);
+  const item = bank[itemIdx];
+  const choices = useMemo(
+    () => (item ? quizBankChoices(lesson, item) : []),
+    [lesson, item],
+  );
+
+  if (!bank.length || !item) {
+    return (
+      <main className="screen center-screen">
+        <p className="big-message">這一課沒有題庫</p>
+        <button type="button" className="big-btn" data-ui="secondary-btn" onClick={onBack}>
+          回地圖
+        </button>
+      </main>
+    );
+  }
+
+  const choose = (choice: string) => {
+    if (phase !== 'answer') return;
+    if (choice === item.answer) {
+      setWrong(null);
+      setPhase('correct');
+      sayFeedback('correct');
+    } else {
+      setWrong(choice);
+      sayFeedback('wrong');
+    }
+  };
+
+  const next = () => {
+    if (phase !== 'correct') return;
+    stopSaying();
+    window.scrollTo(0, 0);
+    if (itemIdx + 1 < bank.length) {
+      setItemIdx(itemIdx + 1);
+      setPhase('answer');
+    } else {
+      setPhase('finished');
+      sayFeedback('complete');
+    }
+  };
+
+  return (
+    <main className="screen flow-screen quiz-screen quiz-bank-screen">
+      <ScreenBg screen={phase === 'finished' ? 'quiz-result' : 'quiz'} />
+      <header className="topbar">
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={onBack}>
+          <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
+        </button>
+        <h1 className="map-title">題庫挑戰</h1>
+        <span className="topbar-spacer" />
+      </header>
+      {phase === 'finished' ? (
+        <section className="quiz-body quiz-finished" data-testid="quiz-bank-finished">
+          <h2 className="big-message">題庫挑戰做完了！</h2>
+          <p className="quiz-bank-count">共 {bank.length} 題</p>
+          <button type="button" className="big-btn big-btn-primary" data-testid="btn-bank-back-map" onClick={onBack}>
+            回地圖
+          </button>
+        </section>
+      ) : (
+        <section className="quiz-body">
+          <p className="quiz-progress" data-testid="quiz-bank-progress">
+            <span className="quiz-question-count">
+              第 {itemIdx + 1} 題／共 {bank.length} 題・{item.type}
+            </span>
+          </p>
+          <p className="quiz-bank-stem" data-testid="quiz-bank-stem">{item.stem}</p>
+          <div className="quiz-bank-choices">
+            {choices.map((choice) => (
+              <button
+                key={choice}
+                type="button"
+                className={`big-btn quiz-bank-choice${wrong === choice ? ' quiz-bank-choice-wrong' : ''}${phase === 'correct' && choice === item.answer ? ' quiz-bank-choice-correct' : ''}`}
+                data-ui="choice"
+                data-testid="quiz-bank-choice"
+                disabled={phase === 'correct'}
+                onClick={() => choose(choice)}
+              >
+                {choice}
+              </button>
+            ))}
+          </div>
+          <div className="quiz-correct">
+            {phase === 'correct' ? (
+              <div className="quiz-answer-celebration">
+                <MascotReaction reaction="cheer" />
+                <p className="quiz-correct-text" role="status">答對了！</p>
+              </div>
+            ) : wrong ? (
+              <p className="build-prompt" role="status" data-testid="quiz-bank-feedback">
+                差一點，再想想看！
+              </p>
+            ) : (
+              <p className="build-prompt" role="status">選出正確的答案</p>
+            )}
+            <div className="quiz-actions">
+              <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-bank-say" onClick={() => say(item.stem)}>
+                <Art id="ui/speaker" decorative /> 點我聽
+              </button>
+              <button
+                type="button"
+                className="big-btn big-btn-primary next-btn"
+                data-ui="next-btn"
+                data-testid="btn-bank-next"
+                disabled={phase !== 'correct'}
+                onClick={next}
+              >
+                <span>{itemIdx + 1 < bank.length ? '下一題' : '完成'}</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
