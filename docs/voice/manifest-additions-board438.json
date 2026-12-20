@@ -1,1 +1,2936 @@
-[{"id":"hanlin-g6-a-l02-char-07","text":"暈，暈倒的暈","zhuyin":"ㄩㄣ， ㄩㄣ ㄉㄠˇ ˙ㄉㄜ ㄩㄣ","kind":"char","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-07.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l01"}],"alias":true},{"id":"hanlin-g6-a-l02-done-05","text":"「暈」學完了！","zhuyin":"「 ㄩㄣ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l01"}],"alias":true},{"id":"hanlin-g6-a-l02-word-05","text":"暈倒","zhuyin":"ㄩㄣ ㄉㄠˇ","kind":"word","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-05.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l01"}],"alias":true},{"id":"hanlin-g6-a-l05-char-15","text":"栽，栽種的栽","zhuyin":"ㄗㄞ， ㄗㄞ ㄓㄨㄥˋ ˙ㄉㄜ ㄗㄞ","kind":"char","lesson":"hanlin-g6-a-l05","file":"public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-char-15.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g6-a-l05-done-11","text":"「栽」學完了！","zhuyin":"「 ㄗㄞ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l05","file":"public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-done-11.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g6-a-l05-word-12","text":"栽種","zhuyin":"ㄗㄞ ㄓㄨㄥˋ","kind":"word","lesson":"hanlin-g6-a-l05","file":"public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-word-12.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g4-b-l11-done-06","text":"「藤」學完了！","zhuyin":"「 ㄊㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g4-b-l11-word-15","text":"藤蔓","zhuyin":"ㄊㄥˊ ㄇㄢˋ","kind":"word","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-15.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g4-a-l10-char-09","text":"隙，縫隙的隙","zhuyin":"ㄒㄧˋ， ㄈㄥˋ ㄒㄧˋ ˙ㄉㄜ ㄒㄧˋ","kind":"char","lesson":"hanlin-g4-a-l10","file":"public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-char-09.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g4-a-l10-done-04","text":"「隙」學完了！","zhuyin":"「 ㄒㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l10","file":"public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g4-a-l10-word-10","text":"縫隙","zhuyin":"ㄈㄥˋ ㄒㄧˋ","kind":"word","lesson":"hanlin-g4-a-l10","file":"public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g6-b-l08-done-10","text":"「稿」學完了！","zhuyin":"「 ㄍㄠˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-10.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g6-b-l03-done-02","text":"「絨」學完了！","zhuyin":"「 ㄖㄨㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l02"}],"alias":true},{"id":"hanlin-g4-b-l03-done-04","text":"「舍」學完了！","zhuyin":"「 ㄕㄜˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l03"}],"alias":true},{"id":"hanlin-g4-b-l03-word-10","text":"宿舍","zhuyin":"ㄙㄨˋ ㄕㄜˋ","kind":"word","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l03"}],"alias":true},{"id":"hanlin-g6-b-l06-done-04","text":"「兼」學完了！","zhuyin":"「 ㄐㄧㄢ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l06","file":"public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l03"}],"alias":true},{"id":"hanlin-g6-a-l03-done-11","text":"「舊」學完了！","zhuyin":"「 ㄐㄧㄡˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l03","file":"public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-11.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l03"}],"alias":true},{"id":"hanlin-g6-b-l03-done-14","text":"「陋」學完了！","zhuyin":"「 ㄌㄡˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-14.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l03"}],"alias":true},{"id":"hanlin-g6-a-l09-done-07","text":"「騰」學完了！","zhuyin":"「 ㄊㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l09","file":"public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l04"},{"kind":"char_done","lesson":"hanlin-g3-a-l04"}],"alias":true},{"id":"hanlin-g6-b-l04-done-11","text":"「唯」學完了！","zhuyin":"「 ㄨㄟˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l04","file":"public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-11.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l04"}],"alias":true},{"id":"hanlin-g6-b-l05-done-06","text":"「勺」學完了！","zhuyin":"「 ㄕㄠˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l05","file":"public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l04"}],"alias":true},{"id":"hanlin-g6-b-l01-done-14","text":"「襯」學完了！","zhuyin":"「 ㄔㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-14.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l04"}],"alias":true},{"id":"hanlin-g4-a-l12-char-08","text":"載，載歌載舞的載","zhuyin":"ㄗㄞˋ， ㄗㄞˋ ㄍㄜ ㄗㄞˋ ㄨˇ ˙ㄉㄜ ㄗㄞˋ","kind":"char","lesson":"hanlin-g4-a-l12","file":"public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-char-08.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-a-l12-done-05","text":"「載」學完了！","zhuyin":"「 ㄗㄞˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l12","file":"public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-a-l12-word-12","text":"載歌載舞","zhuyin":"ㄗㄞˋ ㄍㄜ ㄗㄞˋ ㄨˇ","kind":"word","lesson":"hanlin-g4-a-l12","file":"public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-word-12.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-a-l12-word-13","text":"載重","zhuyin":"ㄗㄞˋ ㄓㄨㄥˋ","kind":"word","lesson":"hanlin-g4-a-l12","file":"public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-word-13.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-a-l08-done-05","text":"「副」學完了！","zhuyin":"「 ㄈㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l08","file":"public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-a-l12-done-13","text":"「監」學完了！","zhuyin":"「 ㄐㄧㄢ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l12","file":"public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-done-13.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-b-l08-done-02","text":"「噪」學完了！","zhuyin":"「 ㄗㄠˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-b-l08-word-05","text":"噪音","zhuyin":"ㄗㄠˋ ㄧㄣ","kind":"word","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-05.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-b-l08-word-04","text":"鼓噪","zhuyin":"ㄍㄨˇ ㄗㄠˋ","kind":"word","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-a-l04-done-09","text":"「液」學完了！","zhuyin":"「 ㄧㄝˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l04","file":"public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-b-l07-done-03","text":"「觸」學完了！","zhuyin":"「 ㄔㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l07","file":"public/voice/hanlin-g4-b-l07/hanlin-g4-b-l07-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-b-l07-word-09","text":"接觸","zhuyin":"ㄐㄧㄝ ㄔㄨˋ","kind":"word","lesson":"hanlin-g4-b-l07","file":"public/voice/hanlin-g4-b-l07/hanlin-g4-b-l07-word-09.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-b-l01-char-04","text":"陌，陌生的陌","zhuyin":"ㄇㄛˋ， ㄇㄛˋ ㄕㄥ ˙ㄉㄜ ㄇㄛˋ","kind":"char","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-04.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-b-l01-done-04","text":"「陌」學完了！","zhuyin":"「 ㄇㄛˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-b-l01-word-02","text":"陌生","zhuyin":"ㄇㄛˋ ㄕㄥ","kind":"word","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-word-02.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-b-l03-done-08","text":"「攝」學完了！","zhuyin":"「 ㄕㄜˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-08.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-a-l10-done-07","text":"「撈」學完了！","zhuyin":"「 ㄌㄠ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l10","file":"public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-a-l10-word-17","text":"大海撈針","zhuyin":"ㄉㄚˋ ㄏㄞˇ ㄌㄠ ㄓㄣ","kind":"word","lesson":"hanlin-g4-a-l10","file":"public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-word-17.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g6-a-l01-done-06","text":"「註」學完了！","zhuyin":"「 ㄓㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l01","file":"public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l05"}],"alias":true},{"id":"hanlin-g4-b-l09-char-02","text":"劃，劃破的劃","zhuyin":"ㄏㄨㄚˋ， ㄏㄨㄚˋ ㄆㄛˋ ˙ㄉㄜ ㄏㄨㄚˋ","kind":"char","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-char-02.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-done-02","text":"「劃」學完了！","zhuyin":"「 ㄏㄨㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-word-03","text":"劃破","zhuyin":"ㄏㄨㄚˋ ㄆㄛˋ","kind":"word","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-03.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-word-04","text":"劃火柴","zhuyin":"ㄏㄨㄚˋ ㄏㄨㄛˇ ㄔㄞˊ","kind":"word","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g6-b-l08-done-01","text":"「駕」學完了！","zhuyin":"「 ㄐㄧㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g6-b-l06-done-16","text":"「凌」學完了！","zhuyin":"「 ㄌㄧㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l06","file":"public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-16.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-a-l06-done-02","text":"「隕」學完了！","zhuyin":"「 ㄩㄣˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l06","file":"public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-a-l06-word-04","text":"隕淚","zhuyin":"ㄩㄣˇ ㄌㄟˋ","kind":"word","lesson":"hanlin-g4-a-l06","file":"public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-char-11","text":"眺，眺望的眺","zhuyin":"ㄊㄧㄠˋ， ㄊㄧㄠˋ ㄨㄤˋ ˙ㄉㄜ ㄊㄧㄠˋ","kind":"char","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-char-11.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-done-08","text":"「眺」學完了！","zhuyin":"「 ㄊㄧㄠˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-done-08.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-word-20","text":"眺望","zhuyin":"ㄊㄧㄠˋ ㄨㄤˋ","kind":"word","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-20.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-b-l09-word-21","text":"遠眺","zhuyin":"ㄩㄢˇ ㄊㄧㄠˋ","kind":"word","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-21.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-a-l06-char-01","text":"億，億萬富翁的億","zhuyin":"ㄧˋ， ㄧˋ ㄨㄢˋ ㄈㄨˋ ㄨㄥ ˙ㄉㄜ ㄧˋ","kind":"char","lesson":"hanlin-g4-a-l06","file":"public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-char-01.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-a-l06-done-01","text":"「億」學完了！","zhuyin":"「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l06","file":"public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-a-l06-word-01","text":"億萬富翁","zhuyin":"ㄧˋ ㄨㄢˋ ㄈㄨˋ ㄨㄥ","kind":"word","lesson":"hanlin-g4-a-l06","file":"public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-word-01.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g4-a-l06-word-02","text":"億萬","zhuyin":"ㄧˋ ㄨㄢˋ","kind":"word","lesson":"hanlin-g4-a-l06","file":"public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-word-02.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l06"}],"alias":true},{"id":"hanlin-g6-b-l08-char-08","text":"抉，抉擇的抉","zhuyin":"ㄐㄩㄝˊ， ㄐㄩㄝˊ ㄗㄜˊ ˙ㄉㄜ ㄐㄩㄝˊ","kind":"char","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-char-08.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g6-b-l08-done-07","text":"「抉」學完了！","zhuyin":"「 ㄐㄩㄝˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g6-b-l08-word-06","text":"抉擇","zhuyin":"ㄐㄩㄝˊ ㄗㄜˊ","kind":"word","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-word-06.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l07"},{"kind":"word","lesson":"hanlin-g5-a-l11"}],"alias":true},{"id":"hanlin-g4-b-l12-char-04","text":"犧，犧牲的犧","zhuyin":"ㄒㄧ， ㄒㄧ ㄕㄥ ˙ㄉㄜ ㄒㄧ","kind":"char","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-char-04.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l12-done-02","text":"「犧」學完了！","zhuyin":"「 ㄒㄧ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l12-word-08","text":"犧牲","zhuyin":"ㄒㄧ ㄕㄥ","kind":"word","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-word-08.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l12-word-09","text":"犧牲品","zhuyin":"ㄒㄧ ㄕㄥ ㄆㄧㄣˇ","kind":"word","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-word-09.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l12-char-05","text":"牲，犧牲的牲","zhuyin":"ㄕㄥ， ㄒㄧ ㄕㄥ ˙ㄉㄜ ㄕㄥ","kind":"char","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-char-05.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l12-done-03","text":"「牲」學完了！","zhuyin":"「 ㄕㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l12-word-10","text":"牲畜","zhuyin":"ㄕㄥ ㄔㄨˋ","kind":"word","lesson":"hanlin-g4-b-l12","file":"public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l07"}],"alias":true},{"id":"hanlin-g4-b-l10-char-02","text":"焰，火焰的焰","zhuyin":"ㄧㄢˋ， ㄏㄨㄛˇ ㄧㄢˋ ˙ㄉㄜ ㄧㄢˋ","kind":"char","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-char-02.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l10-done-02","text":"「焰」學完了！","zhuyin":"「 ㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l10-word-03","text":"火焰","zhuyin":"ㄏㄨㄛˇ ㄧㄢˋ","kind":"word","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-03.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l10-word-04","text":"烈焰","zhuyin":"ㄌㄧㄝˋ ㄧㄢˋ","kind":"word","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l10-done-03","text":"「熄」學完了！","zhuyin":"「 ㄒㄧˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l10-word-07","text":"熄滅","zhuyin":"ㄒㄧˊ ㄇㄧㄝˋ","kind":"word","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-07.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l10-word-06","text":"熄火","zhuyin":"ㄒㄧˊ ㄏㄨㄛˇ","kind":"word","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-06.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l06-char-08","text":"瞬，瞬間的瞬","zhuyin":"ㄕㄨㄣˋ， ㄕㄨㄣˋ ㄐㄧㄢ ˙ㄉㄜ ㄕㄨㄣˋ","kind":"char","lesson":"hanlin-g4-b-l06","file":"public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-char-08.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l06-done-03","text":"「瞬」學完了！","zhuyin":"「 ㄕㄨㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l06","file":"public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l06-word-13","text":"瞬間","zhuyin":"ㄕㄨㄣˋ ㄐㄧㄢ","kind":"word","lesson":"hanlin-g4-b-l06","file":"public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-word-13.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-b-l06-word-14","text":"瞬息萬變","zhuyin":"ㄕㄨㄣˋ ㄒㄧˊ ㄨㄢˋ ㄅㄧㄢˋ","kind":"word","lesson":"hanlin-g4-b-l06","file":"public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-word-14.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g6-b-l06-done-07","text":"「飢」學完了！","zhuyin":"「 ㄐㄧ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l06","file":"public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l08"}],"alias":true},{"id":"hanlin-g4-a-l05-word-01","text":"懸掛","zhuyin":"ㄒㄩㄢˊ ㄍㄨㄚˋ","kind":"word","lesson":"hanlin-g4-a-l05","file":"public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-01.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g6-b-l03-done-15","text":"「寡」學完了！","zhuyin":"「 ㄍㄨㄚˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-15.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g4-b-l04-char-01","text":"艘，糧艘的艘","zhuyin":"ㄙㄠ， ㄌㄧㄤˊ ㄙㄠ ˙ㄉㄜ ㄙㄠ","kind":"char","lesson":"hanlin-g4-b-l04","file":"public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-char-01.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g4-b-l04-done-01","text":"「艘」學完了！","zhuyin":"「 ㄙㄠ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l04","file":"public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g4-b-l04-word-01","text":"糧艘","zhuyin":"ㄌㄧㄤˊ ㄙㄠ","kind":"word","lesson":"hanlin-g4-b-l04","file":"public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-word-01.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g4-b-l04-word-02","text":"龍艘","zhuyin":"ㄌㄨㄥˊ ㄙㄠ","kind":"word","lesson":"hanlin-g4-b-l04","file":"public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-word-02.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g6-b-l03-done-13","text":"「欠」學完了！","zhuyin":"「 ㄑㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-13.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g4-a-l08-done-03","text":"「江」學完了！","zhuyin":"「 ㄐㄧㄤ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l08","file":"public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g4-a-l08-word-06","text":"長江","zhuyin":"ㄔㄤˊ ㄐㄧㄤ","kind":"word","lesson":"hanlin-g4-a-l08","file":"public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-word-06.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l09"}],"alias":true},{"id":"hanlin-g6-a-l02-done-01","text":"「固」學完了！","zhuyin":"「 ㄍㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l09"},{"kind":"char_done","lesson":"hanlin-g3-a-l05"}],"alias":true},{"id":"hanlin-g6-a-l03-done-13","text":"「亦」學完了！","zhuyin":"「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l03","file":"public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-13.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l06-char-03","text":"傾，傾注的傾","zhuyin":"ㄑㄧㄥ， ㄑㄧㄥ ㄓㄨˋ ˙ㄉㄜ ㄑㄧㄥ","kind":"char","lesson":"hanlin-g6-b-l06","file":"public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-char-03.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l06-word-03","text":"傾注","zhuyin":"ㄑㄧㄥ ㄓㄨˋ","kind":"word","lesson":"hanlin-g6-b-l06","file":"public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-word-03.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g4-b-l08-done-03","text":"「猶」學完了！","zhuyin":"「 ㄧㄡˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g4-b-l08-word-09","text":"猶如","zhuyin":"ㄧㄡˊ ㄖㄨˊ","kind":"word","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-09.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l04-done-17","text":"「述」學完了！","zhuyin":"「 ㄕㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l04","file":"public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-17.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l01-char-05","text":"俐，俐落的俐","zhuyin":"ㄌㄧˋ， ㄌㄧˋ ㄌㄨㄛˋ ˙ㄉㄜ ㄌㄧˋ","kind":"char","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-05.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l01-done-05","text":"「俐」學完了！","zhuyin":"「 ㄌㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l01-word-03","text":"俐落","zhuyin":"ㄌㄧˋ ㄌㄨㄛˋ","kind":"word","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-word-03.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l08-char-06","text":"詫，詫異的詫","zhuyin":"ㄔㄚˋ， ㄔㄚˋ ㄧˋ ˙ㄉㄜ ㄔㄚˋ","kind":"char","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-char-06.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l08-done-05","text":"「詫」學完了！","zhuyin":"「 ㄔㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g6-b-l08-word-04","text":"詫異","zhuyin":"ㄔㄚˋ ㄧˋ","kind":"word","lesson":"hanlin-g6-b-l08","file":"public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l10"}],"alias":true},{"id":"hanlin-g4-b-l06-done-01","text":"「遍」學完了！","zhuyin":"「 ㄅㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l06","file":"public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g4-b-l06-word-10","text":"遍地","zhuyin":"ㄅㄧㄢˋ ˙ㄉㄜ","kind":"word","lesson":"hanlin-g4-b-l06","file":"public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g4-b-l05-done-03","text":"「庭」學完了！","zhuyin":"「 ㄊㄧㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l05","file":"public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g4-b-l05-word-13","text":"庭院","zhuyin":"ㄊㄧㄥˊ ㄩㄢˋ","kind":"word","lesson":"hanlin-g4-b-l05","file":"public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-word-13.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g4-b-l05-char-05","text":"袖，袖口的袖","zhuyin":"ㄒㄧㄡˋ， ㄒㄧㄡˋ ㄎㄡˇ ˙ㄉㄜ ㄒㄧㄡˋ","kind":"char","lesson":"hanlin-g4-b-l05","file":"public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-char-05.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g4-b-l05-word-09","text":"袖口","zhuyin":"ㄒㄧㄡˋ ㄎㄡˇ","kind":"word","lesson":"hanlin-g4-b-l05","file":"public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-word-09.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g6-a-l02-char-15","text":"涕，鼻涕的涕","zhuyin":"ㄊㄧˋ， ㄅㄧˊ ㄊㄧˋ ˙ㄉㄜ ㄊㄧˋ","kind":"char","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-15.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g6-a-l02-done-12","text":"「涕」學完了！","zhuyin":"「 ㄊㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-12.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l11"}],"alias":true},{"id":"hanlin-g6-a-l02-word-10","text":"鼻涕","zhuyin":"ㄅㄧˊ ㄊㄧˋ","kind":"word","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l11"},{"kind":"word","lesson":"hanlin-g5-b-l10"}],"alias":true},{"id":"hanlin-g6-a-l04-done-03","text":"「仿」學完了！","zhuyin":"「 ㄈㄤˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l04","file":"public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g6-a-l02-done-02","text":"「辯」學完了！","zhuyin":"「 ㄅㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-02.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g6-a-l02-word-02","text":"辯論","zhuyin":"ㄅㄧㄢˋ ㄌㄨㄣˋ","kind":"word","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-02.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g4-b-l11-word-05","text":"瘦弱","zhuyin":"ㄕㄡˋ ㄖㄨㄛˋ","kind":"word","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-05.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g4-b-l11-char-06","text":"咳，咳嗽的咳","zhuyin":"ㄎㄜˊ， ㄎㄜˊ ㄙㄡˋ ˙ㄉㄜ ㄎㄜˊ","kind":"char","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-char-06.mp3","uses":[{"kind":"char","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g4-b-l11-done-04","text":"「咳」學完了！","zhuyin":"「 ㄎㄜˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g4-b-l11-word-08","text":"咳嗽","zhuyin":"ㄎㄜˊ ㄙㄡˋ","kind":"word","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-08.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g6-a-l03-done-07","text":"「徒」學完了！","zhuyin":"「 ㄊㄨˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l03","file":"public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l12"},{"kind":"char_done","lesson":"hanlin-g3-a-l04"}],"alias":true},{"id":"hanlin-g6-a-l03-done-05","text":"「撫」學完了！","zhuyin":"「 ㄈㄨˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l03","file":"public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g6-a-l03-word-04","text":"撫慰","zhuyin":"ㄈㄨˇ ㄨㄟˋ","kind":"word","lesson":"hanlin-g6-a-l03","file":"public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-a-l12"}],"alias":true},{"id":"hanlin-g4-a-l08-char-12","text":"帥，帥氣的帥","zhuyin":"ㄕㄨㄞˋ， ㄕㄨㄞˋ ㄑㄧˋ ˙ㄉㄜ ㄕㄨㄞˋ","kind":"char","lesson":"hanlin-g4-a-l08","file":"public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-char-12.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g4-a-l08-done-07","text":"「帥」學完了！","zhuyin":"「 ㄕㄨㄞˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l08","file":"public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g4-a-l08-word-19","text":"帥氣","zhuyin":"ㄕㄨㄞˋ ㄑㄧˋ","kind":"word","lesson":"hanlin-g4-a-l08","file":"public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-word-19.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g4-a-l08-word-20","text":"元帥","zhuyin":"ㄩㄢˊ ㄕㄨㄞˋ","kind":"word","lesson":"hanlin-g4-a-l08","file":"public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-word-20.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g6-a-l04-done-06","text":"「叮」學完了！","zhuyin":"「 ㄉㄧㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l04","file":"public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g6-a-l05-char-03","text":"霎，霎時的霎","zhuyin":"ㄕㄚˋ， ㄕㄚˋ ㄕˊ ˙ㄉㄜ ㄕㄚˋ","kind":"char","lesson":"hanlin-g6-a-l05","file":"public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-char-03.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g6-a-l05-done-03","text":"「霎」學完了！","zhuyin":"「 ㄕㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l05","file":"public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g6-a-l05-word-03","text":"霎時","zhuyin":"ㄕㄚˋ ㄕˊ","kind":"word","lesson":"hanlin-g6-a-l05","file":"public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-word-03.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l01"}],"alias":true},{"id":"hanlin-g6-a-l01-done-05","text":"「翼」學完了！","zhuyin":"「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l01","file":"public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l02"}],"alias":true},{"id":"hanlin-g6-a-l11-done-05","text":"「喉」學完了！","zhuyin":"「 ㄏㄡˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l11","file":"public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l02"}],"alias":true},{"id":"hanlin-g6-b-l02-done-14","text":"「梁」學完了！","zhuyin":"「 ㄌㄧㄤˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l02","file":"public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-done-14.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"},{"kind":"char_done","lesson":"hanlin-g3-b-l11"}],"alias":true},{"id":"hanlin-g6-b-l03-done-09","text":"「氏」學完了！","zhuyin":"「 ㄕˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g4-b-l10-done-09","text":"「乃」學完了！","zhuyin":"「 ㄋㄞˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l10","file":"public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-a-l07-done-05","text":"「梅」學完了！","zhuyin":"「 ㄇㄟˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l07","file":"public/voice/hanlin-g6-a-l07/hanlin-g6-a-l07-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-a-l07-word-06","text":"梅花鹿","zhuyin":"ㄇㄟˊ ㄏㄨㄚ ㄌㄨˋ","kind":"word","lesson":"hanlin-g6-a-l07","file":"public/voice/hanlin-g6-a-l07/hanlin-g6-a-l07-word-06.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-a-l03-done-09","text":"「曰」學完了！","zhuyin":"「 ㄩㄝ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l03","file":"public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g4-b-l11-word-13","text":"尊嚴","zhuyin":"ㄗㄨㄣ ㄧㄢˊ","kind":"word","lesson":"hanlin-g4-b-l11","file":"public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-13.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g4-b-l09-done-03","text":"「選」學完了！","zhuyin":"「 ㄒㄩㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l09","file":"public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-b-l04-char-06","text":"軼，軼聞的軼","zhuyin":"ㄧˋ， ㄧˋ ㄨㄣˊ ˙ㄉㄜ ㄧˋ","kind":"char","lesson":"hanlin-g6-b-l04","file":"public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-06.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-b-l04-done-06","text":"「軼」學完了！","zhuyin":"「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l04","file":"public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-b-l04-word-03","text":"軼聞","zhuyin":"ㄧˋ ㄨㄣˊ","kind":"word","lesson":"hanlin-g6-b-l04","file":"public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-word-03.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-a-l09-done-09","text":"「典」學完了！","zhuyin":"「 ㄉㄧㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l09","file":"public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-a-l09-word-10","text":"經典","zhuyin":"ㄐㄧㄥ ㄉㄧㄢˇ","kind":"word","lesson":"hanlin-g6-a-l09","file":"public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g4-b-l03-char-03","text":"捷，敏捷的捷","zhuyin":"ㄐㄧㄝˊ， ㄇㄧㄣˇ ㄐㄧㄝˊ ˙ㄉㄜ ㄐㄧㄝˊ","kind":"char","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-char-03.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g4-b-l03-done-03","text":"「捷」學完了！","zhuyin":"「 ㄐㄧㄝˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g4-b-l03-word-04","text":"敏捷","zhuyin":"ㄇㄧㄣˇ ㄐㄧㄝˊ","kind":"word","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l03"}],"alias":true},{"id":"hanlin-g6-b-l07-char-13","text":"域，領域的域","zhuyin":"ㄩˋ， ㄌㄧㄥˇ ㄩˋ ˙ㄉㄜ ㄩˋ","kind":"char","lesson":"hanlin-g6-b-l07","file":"public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-char-13.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l04"}],"alias":true},{"id":"hanlin-g6-b-l07-done-12","text":"「域」學完了！","zhuyin":"「 ㄩˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l07","file":"public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-done-12.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l04"}],"alias":true},{"id":"hanlin-g6-b-l07-word-12","text":"領域","zhuyin":"ㄌㄧㄥˇ ㄩˋ","kind":"word","lesson":"hanlin-g6-b-l07","file":"public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-word-12.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l04"}],"alias":true},{"id":"hanlin-g4-b-l08-done-04","text":"「豫」學完了！","zhuyin":"「 ㄩˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l04"}],"alias":true},{"id":"hanlin-g4-b-l08-word-10","text":"猶豫","zhuyin":"ㄧㄡˊ ㄩˋ","kind":"word","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-10.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l04"}],"alias":true},{"id":"hanlin-g4-b-l08-word-08","text":"猶豫不決","zhuyin":"ㄧㄡˊ ㄩˋ ㄅㄨˋ ㄐㄩㄝˊ","kind":"word","lesson":"hanlin-g4-b-l08","file":"public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-08.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l04"}],"alias":true},{"id":"hanlin-g6-a-l04-done-01","text":"「鰭」學完了！","zhuyin":"「 ㄑㄧˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l04","file":"public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l05"}],"alias":true},{"id":"hanlin-g4-b-l03-done-06","text":"「蒼」學完了！","zhuyin":"「 ㄘㄤ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l05"}],"alias":true},{"id":"hanlin-g4-b-l03-word-14","text":"蒼老","zhuyin":"ㄘㄤ ㄌㄠˇ","kind":"word","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-14.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l05"}],"alias":true},{"id":"hanlin-g6-b-l01-done-08","text":"「倚」學完了！","zhuyin":"「 ㄧˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-08.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l05"}],"alias":true},{"id":"hanlin-g6-b-l03-done-04","text":"「濺」學完了！","zhuyin":"「 ㄐㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l03","file":"public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l05"}],"alias":true},{"id":"hanlin-g4-a-l12-done-07","text":"「賓」學完了！","zhuyin":"「 ㄅㄧㄣ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l12","file":"public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-done-07.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g4-a-l12-word-14","text":"嘉賓","zhuyin":"ㄐㄧㄚ ㄅㄧㄣ","kind":"word","lesson":"hanlin-g4-a-l12","file":"public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-word-14.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l01-done-12","text":"「赴」學完了！","zhuyin":"「 ㄈㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l01","file":"public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-12.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l12-done-05","text":"「竊」學完了！","zhuyin":"「 ㄑㄧㄝˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l12","file":"public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l12-word-05","text":"竊賊","zhuyin":"ㄑㄧㄝˋ ㄗㄟˊ","kind":"word","lesson":"hanlin-g6-a-l12","file":"public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-word-05.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l08-done-13","text":"「按」學完了！","zhuyin":"「 ㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l08","file":"public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-13.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l02-done-09","text":"「憤」學完了！","zhuyin":"「 ㄈㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l02-word-07","text":"憤慨","zhuyin":"ㄈㄣˋ ㄎㄞˇ","kind":"word","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-07.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-b-l01-done-10","text":"「恨」學完了！","zhuyin":"「 ㄏㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l01","file":"public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-10.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l09-char-03","text":"涯，生涯的涯","zhuyin":"ㄧㄚˊ， ㄕㄥ ㄧㄚˊ ˙ㄉㄜ ㄧㄚˊ","kind":"char","lesson":"hanlin-g6-a-l09","file":"public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-char-03.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l09-done-03","text":"「涯」學完了！","zhuyin":"「 ㄧㄚˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l09","file":"public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l09-word-02","text":"生涯","zhuyin":"ㄕㄥ ㄧㄚˊ","kind":"word","lesson":"hanlin-g6-a-l09","file":"public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-word-02.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l06"}],"alias":true},{"id":"hanlin-g6-a-l11-char-12","text":"狹，狹小的狹","zhuyin":"ㄒㄧㄚˊ， ㄒㄧㄚˊ ㄒㄧㄠˇ ˙ㄉㄜ ㄒㄧㄚˊ","kind":"char","lesson":"hanlin-g6-a-l11","file":"public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-12.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l11-done-11","text":"「狹」學完了！","zhuyin":"「 ㄒㄧㄚˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l11","file":"public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-done-11.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l11-word-04","text":"狹小","zhuyin":"ㄒㄧㄚˊ ㄒㄧㄠˇ","kind":"word","lesson":"hanlin-g6-a-l11","file":"public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-word-04.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l02-char-18","text":"寞，寂寞的寞","zhuyin":"ㄇㄛˋ， ㄐㄧˊ ㄇㄛˋ ˙ㄉㄜ ㄇㄛˋ","kind":"char","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-18.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l02-done-13","text":"「寞」學完了！","zhuyin":"「 ㄇㄛˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-13.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l02-word-11","text":"寂寞","zhuyin":"ㄐㄧˊ ㄇㄛˋ","kind":"word","lesson":"hanlin-g6-a-l02","file":"public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-11.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g4-a-l05-done-06","text":"「循」學完了！","zhuyin":"「 ㄒㄩㄣˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l05","file":"public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-done-06.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g4-a-l05-word-17","text":"循規蹈矩","zhuyin":"ㄒㄩㄣˊ ㄍㄨㄟ ㄉㄠˋ ㄐㄩˇ","kind":"word","lesson":"hanlin-g4-a-l05","file":"public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-17.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g4-a-l05-word-16","text":"依循","zhuyin":"ㄧ ㄒㄩㄣˊ","kind":"word","lesson":"hanlin-g4-a-l05","file":"public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-16.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l08-done-16","text":"「矩」學完了！","zhuyin":"「 ㄐㄩˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l08","file":"public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-16.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g4-a-l05-word-15","text":"攀登","zhuyin":"ㄆㄢ ㄉㄥ","kind":"word","lesson":"hanlin-g4-a-l05","file":"public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-15.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l10-char-13","text":"殷，殷勤的殷","zhuyin":"ㄧㄣ， ㄧㄣ ㄑㄧㄣˊ ˙ㄉㄜ ㄧㄣ","kind":"char","lesson":"hanlin-g6-a-l10","file":"public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-13.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l10-done-11","text":"「殷」學完了！","zhuyin":"「 ㄧㄣ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l10","file":"public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-done-11.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-a-l10-word-08","text":"殷勤","zhuyin":"ㄧㄣ ㄑㄧㄣˊ","kind":"word","lesson":"hanlin-g6-a-l10","file":"public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-word-08.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l07"}],"alias":true},{"id":"hanlin-g6-b-l05-done-01","text":"「凰」學完了！","zhuyin":"「 ㄏㄨㄤˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-b-l05","file":"public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-done-01.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g4-b-l03-done-05","text":"「伏」學完了！","zhuyin":"「 ㄈㄨˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-05.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g6-a-l01-done-04","text":"「摯」學完了！","zhuyin":"「 ㄓˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g6-a-l01","file":"public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-04.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g6-a-l01-word-05","text":"真摯","zhuyin":"ㄓㄣ ㄓˋ","kind":"word","lesson":"hanlin-g6-a-l01","file":"public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-word-05.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g4-b-l03-char-12","text":"迴，迴盪的迴","zhuyin":"ㄏㄨㄟˊ， ㄏㄨㄟˊ ㄉㄤˋ ˙ㄉㄜ ㄏㄨㄟˊ","kind":"char","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-char-12.mp3","uses":[{"kind":"char","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g4-b-l03-done-09","text":"「迴」學完了！","zhuyin":"「 ㄏㄨㄟˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-09.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g4-b-l03-word-23","text":"迴盪","zhuyin":"ㄏㄨㄟˊ ㄉㄤˋ","kind":"word","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-23.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g4-b-l03-word-24","text":"迴廊","zhuyin":"ㄏㄨㄟˊ ㄌㄤˊ","kind":"word","lesson":"hanlin-g4-b-l03","file":"public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-24.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l08"}],"alias":true},{"id":"hanlin-g4-a-l01-done-03","text":"「忠」學完了！","zhuyin":"「 ㄓㄨㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！","kind":"char_done","lesson":"hanlin-g4-a-l01","file":"public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-done-03.mp3","uses":[{"kind":"char_done","lesson":"nani-g6-b-l09"}],"alias":true},{"id":"hanlin-g4-a-l01-word-07","text":"忠誠","zhuyin":"ㄓㄨㄥ ㄔㄥˊ","kind":"word","lesson":"hanlin-g4-a-l01","file":"public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-word-07.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l09"}],"alias":true},{"id":"hanlin-g4-a-l01-word-06","text":"忠實","zhuyin":"ㄓㄨㄥ ㄕˊ","kind":"word","lesson":"hanlin-g4-a-l01","file":"public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-word-06.mp3","uses":[{"kind":"word","lesson":"nani-g6-b-l09"}],"alias":true}]
+[
+ {
+  "id": "hanlin-g6-a-l02-char-07",
+  "text": "暈，暈倒的暈",
+  "zhuyin": "ㄩㄣ， ㄩㄣ ㄉㄠˇ ˙ㄉㄜ ㄩㄣ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-07.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-done-05",
+  "text": "「暈」學完了！",
+  "zhuyin": "「 ㄩㄣ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-word-05",
+  "text": "暈倒",
+  "zhuyin": "ㄩㄣ ㄉㄠˇ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l05-char-15",
+  "text": "栽，栽種的栽",
+  "zhuyin": "ㄗㄞ， ㄗㄞ ㄓㄨㄥˋ ˙ㄉㄜ ㄗㄞ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-char-15.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l05-done-11",
+  "text": "「栽」學完了！",
+  "zhuyin": "「 ㄗㄞ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-done-11.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l05-word-12",
+  "text": "栽種",
+  "zhuyin": "ㄗㄞ ㄓㄨㄥˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-done-06",
+  "text": "「藤」學完了！",
+  "zhuyin": "「 ㄊㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-word-15",
+  "text": "藤蔓",
+  "zhuyin": "ㄊㄥˊ ㄇㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l10-char-09",
+  "text": "隙，縫隙的隙",
+  "zhuyin": "ㄒㄧˋ， ㄈㄥˋ ㄒㄧˋ ˙ㄉㄜ ㄒㄧˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l10",
+  "file": "public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-char-09.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l10-done-04",
+  "text": "「隙」學完了！",
+  "zhuyin": "「 ㄒㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l10",
+  "file": "public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l10-word-10",
+  "text": "縫隙",
+  "zhuyin": "ㄈㄥˋ ㄒㄧˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l10",
+  "file": "public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-done-10",
+  "text": "「稿」學完了！",
+  "zhuyin": "「 ㄍㄠˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-10.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-02",
+  "text": "「絨」學完了！",
+  "zhuyin": "「 ㄖㄨㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-done-04",
+  "text": "「舍」學完了！",
+  "zhuyin": "「 ㄕㄜˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-word-10",
+  "text": "宿舍",
+  "zhuyin": "ㄙㄨˋ ㄕㄜˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l06-done-04",
+  "text": "「兼」學完了！",
+  "zhuyin": "「 ㄐㄧㄢ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-11",
+  "text": "「舊」學完了！",
+  "zhuyin": "「 ㄐㄧㄡˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-11.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-14",
+  "text": "「陋」學完了！",
+  "zhuyin": "「 ㄌㄡˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-14.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l09-done-07",
+  "text": "「騰」學完了！",
+  "zhuyin": "「 ㄊㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l04"
+   },
+   {
+    "kind": "char_done",
+    "lesson": "hanlin-g3-a-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l04-done-11",
+  "text": "「唯」學完了！",
+  "zhuyin": "「 ㄨㄟˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-11.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l05-done-06",
+  "text": "「勺」學完了！",
+  "zhuyin": "「 ㄕㄠˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l05",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-done-14",
+  "text": "「襯」學完了！",
+  "zhuyin": "「 ㄔㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-14.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l12-char-08",
+  "text": "載，載歌載舞的載",
+  "zhuyin": "ㄗㄞˋ， ㄗㄞˋ ㄍㄜ ㄗㄞˋ ㄨˇ ˙ㄉㄜ ㄗㄞˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l12",
+  "file": "public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l12-done-05",
+  "text": "「載」學完了！",
+  "zhuyin": "「 ㄗㄞˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l12",
+  "file": "public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l12-word-12",
+  "text": "載歌載舞",
+  "zhuyin": "ㄗㄞˋ ㄍㄜ ㄗㄞˋ ㄨˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l12",
+  "file": "public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l12-word-13",
+  "text": "載重",
+  "zhuyin": "ㄗㄞˋ ㄓㄨㄥˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l12",
+  "file": "public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l08-done-05",
+  "text": "「副」學完了！",
+  "zhuyin": "「 ㄈㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l08",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l12-done-13",
+  "text": "「監」學完了！",
+  "zhuyin": "「 ㄐㄧㄢ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-done-13.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-done-02",
+  "text": "「噪」學完了！",
+  "zhuyin": "「 ㄗㄠˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-word-05",
+  "text": "噪音",
+  "zhuyin": "ㄗㄠˋ ㄧㄣ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-word-04",
+  "text": "鼓噪",
+  "zhuyin": "ㄍㄨˇ ㄗㄠˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-done-09",
+  "text": "「液」學完了！",
+  "zhuyin": "「 ㄧㄝˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l07-done-03",
+  "text": "「觸」學完了！",
+  "zhuyin": "「 ㄔㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l07",
+  "file": "public/voice/hanlin-g4-b-l07/hanlin-g4-b-l07-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l07-word-09",
+  "text": "接觸",
+  "zhuyin": "ㄐㄧㄝ ㄔㄨˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l07",
+  "file": "public/voice/hanlin-g4-b-l07/hanlin-g4-b-l07-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-04",
+  "text": "陌，陌生的陌",
+  "zhuyin": "ㄇㄛˋ， ㄇㄛˋ ㄕㄥ ˙ㄉㄜ ㄇㄛˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-done-04",
+  "text": "「陌」學完了！",
+  "zhuyin": "「 ㄇㄛˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-word-02",
+  "text": "陌生",
+  "zhuyin": "ㄇㄛˋ ㄕㄥ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-08",
+  "text": "「攝」學完了！",
+  "zhuyin": "「 ㄕㄜˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-08.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l10-done-07",
+  "text": "「撈」學完了！",
+  "zhuyin": "「 ㄌㄠ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l10",
+  "file": "public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l10-word-17",
+  "text": "大海撈針",
+  "zhuyin": "ㄉㄚˋ ㄏㄞˇ ㄌㄠ ㄓㄣ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l10",
+  "file": "public/voice/hanlin-g4-a-l10/hanlin-g4-a-l10-word-17.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l01-done-06",
+  "text": "「註」學完了！",
+  "zhuyin": "「 ㄓㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-char-02",
+  "text": "劃，劃破的劃",
+  "zhuyin": "ㄏㄨㄚˋ， ㄏㄨㄚˋ ㄆㄛˋ ˙ㄉㄜ ㄏㄨㄚˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-done-02",
+  "text": "「劃」學完了！",
+  "zhuyin": "「 ㄏㄨㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-word-03",
+  "text": "劃破",
+  "zhuyin": "ㄏㄨㄚˋ ㄆㄛˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-word-04",
+  "text": "劃火柴",
+  "zhuyin": "ㄏㄨㄚˋ ㄏㄨㄛˇ ㄔㄞˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-done-01",
+  "text": "「駕」學完了！",
+  "zhuyin": "「 ㄐㄧㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l06-done-16",
+  "text": "「凌」學完了！",
+  "zhuyin": "「 ㄌㄧㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-16.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l06-done-02",
+  "text": "「隕」學完了！",
+  "zhuyin": "「 ㄩㄣˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l06",
+  "file": "public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l06-word-04",
+  "text": "隕淚",
+  "zhuyin": "ㄩㄣˇ ㄌㄟˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l06",
+  "file": "public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-char-11",
+  "text": "眺，眺望的眺",
+  "zhuyin": "ㄊㄧㄠˋ， ㄊㄧㄠˋ ㄨㄤˋ ˙ㄉㄜ ㄊㄧㄠˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-char-11.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-done-08",
+  "text": "「眺」學完了！",
+  "zhuyin": "「 ㄊㄧㄠˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-done-08.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-word-20",
+  "text": "眺望",
+  "zhuyin": "ㄊㄧㄠˋ ㄨㄤˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-20.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-word-21",
+  "text": "遠眺",
+  "zhuyin": "ㄩㄢˇ ㄊㄧㄠˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-21.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l06-char-01",
+  "text": "億，億萬富翁的億",
+  "zhuyin": "ㄧˋ， ㄧˋ ㄨㄢˋ ㄈㄨˋ ㄨㄥ ˙ㄉㄜ ㄧˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l06",
+  "file": "public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l06-done-01",
+  "text": "「億」學完了！",
+  "zhuyin": "「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l06",
+  "file": "public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l06-word-01",
+  "text": "億萬富翁",
+  "zhuyin": "ㄧˋ ㄨㄢˋ ㄈㄨˋ ㄨㄥ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l06",
+  "file": "public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l06-word-02",
+  "text": "億萬",
+  "zhuyin": "ㄧˋ ㄨㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l06",
+  "file": "public/voice/hanlin-g4-a-l06/hanlin-g4-a-l06-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-char-08",
+  "text": "抉，抉擇的抉",
+  "zhuyin": "ㄐㄩㄝˊ， ㄐㄩㄝˊ ㄗㄜˊ ˙ㄉㄜ ㄐㄩㄝˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-done-07",
+  "text": "「抉」學完了！",
+  "zhuyin": "「 ㄐㄩㄝˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-word-06",
+  "text": "抉擇",
+  "zhuyin": "ㄐㄩㄝˊ ㄗㄜˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l07"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g5-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-char-04",
+  "text": "犧，犧牲的犧",
+  "zhuyin": "ㄒㄧ， ㄒㄧ ㄕㄥ ˙ㄉㄜ ㄒㄧ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-done-02",
+  "text": "「犧」學完了！",
+  "zhuyin": "「 ㄒㄧ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-word-08",
+  "text": "犧牲",
+  "zhuyin": "ㄒㄧ ㄕㄥ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-word-09",
+  "text": "犧牲品",
+  "zhuyin": "ㄒㄧ ㄕㄥ ㄆㄧㄣˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-char-05",
+  "text": "牲，犧牲的牲",
+  "zhuyin": "ㄕㄥ， ㄒㄧ ㄕㄥ ˙ㄉㄜ ㄕㄥ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-done-03",
+  "text": "「牲」學完了！",
+  "zhuyin": "「 ㄕㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l12-word-10",
+  "text": "牲畜",
+  "zhuyin": "ㄕㄥ ㄔㄨˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l12",
+  "file": "public/voice/hanlin-g4-b-l12/hanlin-g4-b-l12-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-char-02",
+  "text": "焰，火焰的焰",
+  "zhuyin": "ㄧㄢˋ， ㄏㄨㄛˇ ㄧㄢˋ ˙ㄉㄜ ㄧㄢˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-done-02",
+  "text": "「焰」學完了！",
+  "zhuyin": "「 ㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-03",
+  "text": "火焰",
+  "zhuyin": "ㄏㄨㄛˇ ㄧㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-04",
+  "text": "烈焰",
+  "zhuyin": "ㄌㄧㄝˋ ㄧㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-done-03",
+  "text": "「熄」學完了！",
+  "zhuyin": "「 ㄒㄧˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-07",
+  "text": "熄滅",
+  "zhuyin": "ㄒㄧˊ ㄇㄧㄝˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-06",
+  "text": "熄火",
+  "zhuyin": "ㄒㄧˊ ㄏㄨㄛˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l06-char-08",
+  "text": "瞬，瞬間的瞬",
+  "zhuyin": "ㄕㄨㄣˋ， ㄕㄨㄣˋ ㄐㄧㄢ ˙ㄉㄜ ㄕㄨㄣˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l06",
+  "file": "public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l06-done-03",
+  "text": "「瞬」學完了！",
+  "zhuyin": "「 ㄕㄨㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l06",
+  "file": "public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l06-word-13",
+  "text": "瞬間",
+  "zhuyin": "ㄕㄨㄣˋ ㄐㄧㄢ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l06",
+  "file": "public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l06-word-14",
+  "text": "瞬息萬變",
+  "zhuyin": "ㄕㄨㄣˋ ㄒㄧˊ ㄨㄢˋ ㄅㄧㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l06",
+  "file": "public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l06-done-07",
+  "text": "「飢」學完了！",
+  "zhuyin": "「 ㄐㄧ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l05-word-01",
+  "text": "懸掛",
+  "zhuyin": "ㄒㄩㄢˊ ㄍㄨㄚˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l05",
+  "file": "public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-15",
+  "text": "「寡」學完了！",
+  "zhuyin": "「 ㄍㄨㄚˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-15.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l04-char-01",
+  "text": "艘，糧艘的艘",
+  "zhuyin": "ㄙㄠ， ㄌㄧㄤˊ ㄙㄠ ˙ㄉㄜ ㄙㄠ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l04",
+  "file": "public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l04-done-01",
+  "text": "「艘」學完了！",
+  "zhuyin": "「 ㄙㄠ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l04",
+  "file": "public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l04-word-01",
+  "text": "糧艘",
+  "zhuyin": "ㄌㄧㄤˊ ㄙㄠ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l04",
+  "file": "public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l04-word-02",
+  "text": "龍艘",
+  "zhuyin": "ㄌㄨㄥˊ ㄙㄠ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l04",
+  "file": "public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-13",
+  "text": "「欠」學完了！",
+  "zhuyin": "「 ㄑㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-13.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-done-03",
+  "text": "「江」學完了！",
+  "zhuyin": "「 ㄐㄧㄤ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-word-06",
+  "text": "長江",
+  "zhuyin": "ㄔㄤˊ ㄐㄧㄤ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-done-01",
+  "text": "「固」學完了！",
+  "zhuyin": "「 ㄍㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l09"
+   },
+   {
+    "kind": "char_done",
+    "lesson": "hanlin-g3-a-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-13",
+  "text": "「亦」學完了！",
+  "zhuyin": "「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-13.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l06-char-03",
+  "text": "傾，傾注的傾",
+  "zhuyin": "ㄑㄧㄥ， ㄑㄧㄥ ㄓㄨˋ ˙ㄉㄜ ㄑㄧㄥ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l06-word-03",
+  "text": "傾注",
+  "zhuyin": "ㄑㄧㄥ ㄓㄨˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-done-03",
+  "text": "「猶」學完了！",
+  "zhuyin": "「 ㄧㄡˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-word-09",
+  "text": "猶如",
+  "zhuyin": "ㄧㄡˊ ㄖㄨˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l04-done-17",
+  "text": "「述」學完了！",
+  "zhuyin": "「 ㄕㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-17.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-05",
+  "text": "俐，俐落的俐",
+  "zhuyin": "ㄌㄧˋ， ㄌㄧˋ ㄌㄨㄛˋ ˙ㄉㄜ ㄌㄧˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-done-05",
+  "text": "「俐」學完了！",
+  "zhuyin": "「 ㄌㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-word-03",
+  "text": "俐落",
+  "zhuyin": "ㄌㄧˋ ㄌㄨㄛˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-char-06",
+  "text": "詫，詫異的詫",
+  "zhuyin": "ㄔㄚˋ， ㄔㄚˋ ㄧˋ ˙ㄉㄜ ㄔㄚˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-done-05",
+  "text": "「詫」學完了！",
+  "zhuyin": "「 ㄔㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l08-word-04",
+  "text": "詫異",
+  "zhuyin": "ㄔㄚˋ ㄧˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l06-done-01",
+  "text": "「遍」學完了！",
+  "zhuyin": "「 ㄅㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l06",
+  "file": "public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l06-word-10",
+  "text": "遍地",
+  "zhuyin": "ㄅㄧㄢˋ ˙ㄉㄜ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l06",
+  "file": "public/voice/hanlin-g4-b-l06/hanlin-g4-b-l06-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l05-done-03",
+  "text": "「庭」學完了！",
+  "zhuyin": "「 ㄊㄧㄥˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l05",
+  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l05-word-13",
+  "text": "庭院",
+  "zhuyin": "ㄊㄧㄥˊ ㄩㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l05",
+  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l05-char-05",
+  "text": "袖，袖口的袖",
+  "zhuyin": "ㄒㄧㄡˋ， ㄒㄧㄡˋ ㄎㄡˇ ˙ㄉㄜ ㄒㄧㄡˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l05",
+  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l05-word-09",
+  "text": "袖口",
+  "zhuyin": "ㄒㄧㄡˋ ㄎㄡˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l05",
+  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-char-15",
+  "text": "涕，鼻涕的涕",
+  "zhuyin": "ㄊㄧˋ， ㄅㄧˊ ㄊㄧˋ ˙ㄉㄜ ㄊㄧˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-15.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-done-12",
+  "text": "「涕」學完了！",
+  "zhuyin": "「 ㄊㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-12.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-word-10",
+  "text": "鼻涕",
+  "zhuyin": "ㄅㄧˊ ㄊㄧˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l11"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g5-b-l10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-done-03",
+  "text": "「仿」學完了！",
+  "zhuyin": "「 ㄈㄤˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-done-02",
+  "text": "「辯」學完了！",
+  "zhuyin": "「 ㄅㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-word-02",
+  "text": "辯論",
+  "zhuyin": "ㄅㄧㄢˋ ㄌㄨㄣˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-word-05",
+  "text": "瘦弱",
+  "zhuyin": "ㄕㄡˋ ㄖㄨㄛˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-char-06",
+  "text": "咳，咳嗽的咳",
+  "zhuyin": "ㄎㄜˊ， ㄎㄜˊ ㄙㄡˋ ˙ㄉㄜ ㄎㄜˊ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-done-04",
+  "text": "「咳」學完了！",
+  "zhuyin": "「 ㄎㄜˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-word-08",
+  "text": "咳嗽",
+  "zhuyin": "ㄎㄜˊ ㄙㄡˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-07",
+  "text": "「徒」學完了！",
+  "zhuyin": "「 ㄊㄨˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l12"
+   },
+   {
+    "kind": "char_done",
+    "lesson": "hanlin-g3-a-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-05",
+  "text": "「撫」學完了！",
+  "zhuyin": "「 ㄈㄨˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l03-word-04",
+  "text": "撫慰",
+  "zhuyin": "ㄈㄨˇ ㄨㄟˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l12"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-char-12",
+  "text": "帥，帥氣的帥",
+  "zhuyin": "ㄕㄨㄞˋ， ㄕㄨㄞˋ ㄑㄧˋ ˙ㄉㄜ ㄕㄨㄞˋ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-char-12.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-done-07",
+  "text": "「帥」學完了！",
+  "zhuyin": "「 ㄕㄨㄞˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-word-19",
+  "text": "帥氣",
+  "zhuyin": "ㄕㄨㄞˋ ㄑㄧˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-word-19.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-word-20",
+  "text": "元帥",
+  "zhuyin": "ㄩㄢˊ ㄕㄨㄞˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-word-20.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-done-06",
+  "text": "「叮」學完了！",
+  "zhuyin": "「 ㄉㄧㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l05-char-03",
+  "text": "霎，霎時的霎",
+  "zhuyin": "ㄕㄚˋ， ㄕㄚˋ ㄕˊ ˙ㄉㄜ ㄕㄚˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l05-done-03",
+  "text": "「霎」學完了！",
+  "zhuyin": "「 ㄕㄚˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l05-word-03",
+  "text": "霎時",
+  "zhuyin": "ㄕㄚˋ ㄕˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l01-done-05",
+  "text": "「翼」學完了！",
+  "zhuyin": "「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l11-done-05",
+  "text": "「喉」學完了！",
+  "zhuyin": "「 ㄏㄡˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l02-done-14",
+  "text": "「梁」學完了！",
+  "zhuyin": "「 ㄌㄧㄤˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l02",
+  "file": "public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-done-14.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   },
+   {
+    "kind": "char_done",
+    "lesson": "hanlin-g3-b-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-09",
+  "text": "「氏」學完了！",
+  "zhuyin": "「 ㄕˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l10-done-09",
+  "text": "「乃」學完了！",
+  "zhuyin": "「 ㄋㄞˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l10",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l07-done-05",
+  "text": "「梅」學完了！",
+  "zhuyin": "「 ㄇㄟˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l07",
+  "file": "public/voice/hanlin-g6-a-l07/hanlin-g6-a-l07-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l07-word-06",
+  "text": "梅花鹿",
+  "zhuyin": "ㄇㄟˊ ㄏㄨㄚ ㄌㄨˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l07",
+  "file": "public/voice/hanlin-g6-a-l07/hanlin-g6-a-l07-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-09",
+  "text": "「曰」學完了！",
+  "zhuyin": "「 ㄩㄝ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l11-word-13",
+  "text": "尊嚴",
+  "zhuyin": "ㄗㄨㄣ ㄧㄢˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l11",
+  "file": "public/voice/hanlin-g4-b-l11/hanlin-g4-b-l11-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-done-03",
+  "text": "「選」學完了！",
+  "zhuyin": "「 ㄒㄩㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-06",
+  "text": "軼，軼聞的軼",
+  "zhuyin": "ㄧˋ， ㄧˋ ㄨㄣˊ ˙ㄉㄜ ㄧˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l04-done-06",
+  "text": "「軼」學完了！",
+  "zhuyin": "「 ㄧˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l04-word-03",
+  "text": "軼聞",
+  "zhuyin": "ㄧˋ ㄨㄣˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l09-done-09",
+  "text": "「典」學完了！",
+  "zhuyin": "「 ㄉㄧㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l09-word-10",
+  "text": "經典",
+  "zhuyin": "ㄐㄧㄥ ㄉㄧㄢˇ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-char-03",
+  "text": "捷，敏捷的捷",
+  "zhuyin": "ㄐㄧㄝˊ， ㄇㄧㄣˇ ㄐㄧㄝˊ ˙ㄉㄜ ㄐㄧㄝˊ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-done-03",
+  "text": "「捷」學完了！",
+  "zhuyin": "「 ㄐㄧㄝˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-word-04",
+  "text": "敏捷",
+  "zhuyin": "ㄇㄧㄣˇ ㄐㄧㄝˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l07-char-13",
+  "text": "域，領域的域",
+  "zhuyin": "ㄩˋ， ㄌㄧㄥˇ ㄩˋ ˙ㄉㄜ ㄩˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l07",
+  "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-char-13.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l07-done-12",
+  "text": "「域」學完了！",
+  "zhuyin": "「 ㄩˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l07",
+  "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-done-12.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l07-word-12",
+  "text": "領域",
+  "zhuyin": "ㄌㄧㄥˇ ㄩˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l07",
+  "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-done-04",
+  "text": "「豫」學完了！",
+  "zhuyin": "「 ㄩˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-word-10",
+  "text": "猶豫",
+  "zhuyin": "ㄧㄡˊ ㄩˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l08-word-08",
+  "text": "猶豫不決",
+  "zhuyin": "ㄧㄡˊ ㄩˋ ㄅㄨˋ ㄐㄩㄝˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l08",
+  "file": "public/voice/hanlin-g4-b-l08/hanlin-g4-b-l08-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-done-01",
+  "text": "「鰭」學完了！",
+  "zhuyin": "「 ㄑㄧˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-done-06",
+  "text": "「蒼」學完了！",
+  "zhuyin": "「 ㄘㄤ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-word-14",
+  "text": "蒼老",
+  "zhuyin": "ㄘㄤ ㄌㄠˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-done-08",
+  "text": "「倚」學完了！",
+  "zhuyin": "「 ㄧˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-08.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-04",
+  "text": "「濺」學完了！",
+  "zhuyin": "「 ㄐㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l05"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l12-done-07",
+  "text": "「賓」學完了！",
+  "zhuyin": "「 ㄅㄧㄣ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l12",
+  "file": "public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l12-word-14",
+  "text": "嘉賓",
+  "zhuyin": "ㄐㄧㄚ ㄅㄧㄣ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l12",
+  "file": "public/voice/hanlin-g4-a-l12/hanlin-g4-a-l12-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l01-done-12",
+  "text": "「赴」學完了！",
+  "zhuyin": "「 ㄈㄨˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-12.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l12-done-05",
+  "text": "「竊」學完了！",
+  "zhuyin": "「 ㄑㄧㄝˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l12-word-05",
+  "text": "竊賊",
+  "zhuyin": "ㄑㄧㄝˋ ㄗㄟˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l08-done-13",
+  "text": "「按」學完了！",
+  "zhuyin": "「 ㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l08",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-13.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-done-09",
+  "text": "「憤」學完了！",
+  "zhuyin": "「 ㄈㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-word-07",
+  "text": "憤慨",
+  "zhuyin": "ㄈㄣˋ ㄎㄞˇ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-done-10",
+  "text": "「恨」學完了！",
+  "zhuyin": "「 ㄏㄣˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-done-10.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l09-char-03",
+  "text": "涯，生涯的涯",
+  "zhuyin": "ㄧㄚˊ， ㄕㄥ ㄧㄚˊ ˙ㄉㄜ ㄧㄚˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l09-done-03",
+  "text": "「涯」學完了！",
+  "zhuyin": "「 ㄧㄚˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l09-word-02",
+  "text": "生涯",
+  "zhuyin": "ㄕㄥ ㄧㄚˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-12",
+  "text": "狹，狹小的狹",
+  "zhuyin": "ㄒㄧㄚˊ， ㄒㄧㄚˊ ㄒㄧㄠˇ ˙ㄉㄜ ㄒㄧㄚˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-12.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l11-done-11",
+  "text": "「狹」學完了！",
+  "zhuyin": "「 ㄒㄧㄚˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-done-11.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l11-word-04",
+  "text": "狹小",
+  "zhuyin": "ㄒㄧㄚˊ ㄒㄧㄠˇ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-char-18",
+  "text": "寞，寂寞的寞",
+  "zhuyin": "ㄇㄛˋ， ㄐㄧˊ ㄇㄛˋ ˙ㄉㄜ ㄇㄛˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-18.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-done-13",
+  "text": "「寞」學完了！",
+  "zhuyin": "「 ㄇㄛˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-done-13.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l02-word-11",
+  "text": "寂寞",
+  "zhuyin": "ㄐㄧˊ ㄇㄛˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l05-done-06",
+  "text": "「循」學完了！",
+  "zhuyin": "「 ㄒㄩㄣˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l05",
+  "file": "public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l05-word-17",
+  "text": "循規蹈矩",
+  "zhuyin": "ㄒㄩㄣˊ ㄍㄨㄟ ㄉㄠˋ ㄐㄩˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l05",
+  "file": "public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-17.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l05-word-16",
+  "text": "依循",
+  "zhuyin": "ㄧ ㄒㄩㄣˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l05",
+  "file": "public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l08-done-16",
+  "text": "「矩」學完了！",
+  "zhuyin": "「 ㄐㄩˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l08",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-16.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l05-word-15",
+  "text": "攀登",
+  "zhuyin": "ㄆㄢ ㄉㄥ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l05",
+  "file": "public/voice/hanlin-g4-a-l05/hanlin-g4-a-l05-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l10-char-13",
+  "text": "殷，殷勤的殷",
+  "zhuyin": "ㄧㄣ， ㄧㄣ ㄑㄧㄣˊ ˙ㄉㄜ ㄧㄣ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-13.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l10-done-11",
+  "text": "「殷」學完了！",
+  "zhuyin": "「 ㄧㄣ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-done-11.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l10-word-08",
+  "text": "殷勤",
+  "zhuyin": "ㄧㄣ ㄑㄧㄣˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l07"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l05-done-01",
+  "text": "「凰」學完了！",
+  "zhuyin": "「 ㄏㄨㄤˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-b-l05",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-done-05",
+  "text": "「伏」學完了！",
+  "zhuyin": "「 ㄈㄨˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l01-done-04",
+  "text": "「摯」學完了！",
+  "zhuyin": "「 ㄓˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l01-word-05",
+  "text": "真摯",
+  "zhuyin": "ㄓㄣ ㄓˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-char-12",
+  "text": "迴，迴盪的迴",
+  "zhuyin": "ㄏㄨㄟˊ， ㄏㄨㄟˊ ㄉㄤˋ ˙ㄉㄜ ㄏㄨㄟˊ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-char-12.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-done-09",
+  "text": "「迴」學完了！",
+  "zhuyin": "「 ㄏㄨㄟˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-09.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-word-23",
+  "text": "迴盪",
+  "zhuyin": "ㄏㄨㄟˊ ㄉㄤˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-23.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l03-word-24",
+  "text": "迴廊",
+  "zhuyin": "ㄏㄨㄟˊ ㄌㄤˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l03",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-24.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l01-done-03",
+  "text": "「忠」學完了！",
+  "zhuyin": "「 ㄓㄨㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "hanlin-g4-a-l01",
+  "file": "public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "nani-g6-b-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l01-word-07",
+  "text": "忠誠",
+  "zhuyin": "ㄓㄨㄥ ㄔㄥˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l01",
+  "file": "public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l09"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l01-word-06",
+  "text": "忠實",
+  "zhuyin": "ㄓㄨㄥ ㄕˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l01",
+  "file": "public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g6-b-l09"
+   }
+  ],
+  "alias": true
+ }
+]
