@@ -889,7 +889,7 @@
    "publisher": "hanlin",
    "grade": 3,
    "semester": "a",
-   "status": "in-progress",
+   "status": "live",
    "legacyId": null,
    "lessonCount": 12,
    "charCount": 187,
@@ -915,9 +915,7 @@
     "bibliography": "教育部教育百科「生字詞彙表」逐課清單（每課 URL 見 data/expansion/hanlin-g3-source.json）；看板 #235 來源對照表已結案、#284 內容資料匯入；整包參考做變化，圖片 AI 生成、語音固定聲音生成",
     "capturedAt": "2026-12-18",
     "gaps": [
-     "刷次未查證",
-     "語音/圖片資產未齊，未齊前不得標 live/open",
-     "index ready:false，資產齊後才開放"
+     "刷次未查證"
     ]
    }
   },
@@ -926,7 +924,7 @@
    "publisher": "hanlin",
    "grade": 3,
    "semester": "b",
-   "status": "in-progress",
+   "status": "live",
    "legacyId": null,
    "lessonCount": 12,
    "charCount": 227,
@@ -953,8 +951,6 @@
     "capturedAt": "2026-12-18",
     "gaps": [
      "刷次未查證",
-     "語音/圖片資產未齊，未齊前不得標 live/open",
-     "index ready:false，資產齊後才開放",
      "115_2 教育百科查證時未上架，取 114 學年度第六冊，115_2 上架後須重核"
     ]
    }

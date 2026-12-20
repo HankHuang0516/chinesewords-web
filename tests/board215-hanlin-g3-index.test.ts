@@ -1,4 +1,4 @@
-// 看板 #215 片1：翰林三年級 index/books 接線（ready:false 先行，資產未齊不開放）。
+// 看板 #215 open片：翰林三年級 index/books 開放（語音 #398、圖片 #399 已結案，24課 ready、books live）。
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 const readJson = (rel: string) => JSON.parse(readFileSync(rel, 'utf-8'));
@@ -6,11 +6,11 @@ const index = readJson('public/content/index.json');
 const books = readJson('data/expansion/books.json').books;
 const source = readJson('data/expansion/hanlin-g3-source.json');
 describe('board215 hanlin g3 index wiring', () => {
-  it('24 課入 index 且全 ready:false（語音/圖片未齊不開放）', () => {
+  it('24 課入 index 且全 ready:true（open）', () => {
     const g3 = index.grades.find((g: any) => g.grade === 3);
     const hanlin = g3.terms.flatMap((t: any) => t.lessons).filter((l: any) => l.publisher === 'hanlin');
     expect(hanlin).toHaveLength(24);
-    expect(hanlin.every((l: any) => l.ready === false)).toBe(true);
+    expect(hanlin.every((l: any) => l.ready === true)).toBe(true);
     expect(g3.lessonCount).toBe(48);
     expect(g3.charCount).toBe(771);
   });
@@ -25,10 +25,10 @@ describe('board215 hanlin g3 index wiring', () => {
       expect(entry.file).toBe(`content/${L.id}.json`);
     }
   });
-  it('books 兩冊 in-progress、來源 verified、數量 12 課/187+227 字', () => {
+  it('books 兩冊 live、來源 verified、數量 12 課/187+227 字', () => {
     for (const [sem, chars] of [['a', 187], ['b', 227]] as const) {
       const book = books.find((b: any) => b.bookId === `hanlin-g3-${sem}`);
-      expect(book.status).toBe('in-progress');
+      expect(book.status).toBe('live');
       expect(book.lessonCount).toBe(12);
       expect(book.charCount).toBe(chars);
       expect(book.expectedLessonIds).toHaveLength(12);
