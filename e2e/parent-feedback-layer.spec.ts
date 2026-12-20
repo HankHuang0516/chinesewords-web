@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('回饋表單捲動後的分類仍可點，不誤關表單或回首頁', async ({ page, baseURL }, info) => {
+test('點外只關閉回饋表單，下一次觸控立即回首頁', async ({ page, baseURL }, info) => {
   await page.setViewportSize({ width: 320, height: 568 });
   const localOrigin = new URL(baseURL!).origin;
   await page.route('**/*', route => {
@@ -57,4 +57,13 @@ test('回饋表單捲動後的分類仍可點，不誤關表單或回首頁', as
   await expect(sheet).toHaveCount(0);
   await expect(page).toHaveURL(parentUrl);
   await expect(page.getByTestId('parent-total-time')).toBeVisible();
+  // Do not wait out the click guard: the very next gesture must work.
+  await page.touchscreen.tap(backBox.x + backBox.width / 2, backBox.y + backBox.height / 2);
+  try {
+    await expect(page.getByTestId('btn-parent')).toBeVisible({ timeout: 1500 });
+  } finally {
+    if (process.env.DOT_FEEDBACK_CAPTURE) {
+      await page.screenshot({ path: info.outputPath('after-second-touch.png') });
+    }
+  }
 });
