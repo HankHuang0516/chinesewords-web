@@ -283,17 +283,17 @@ export default function App() {
       <Settings
         settings={settings}
         onChange={updateSettings}
-        onBack={() => go({ name: 'home' })}
+        onBack={() => go({ name: 'home' }, { back: true })}
       />
     );
   } else if (route.name === 'about') {
-    body = <About onBack={() => go({ name: 'home' })} />;
+    body = <About onBack={() => go({ name: 'home' }, { back: true })} />;
   } else if (route.name === 'parent') {
     body = (
       <Parent
         index={index}
         progress={progress}
-        onBack={() => go({ name: 'home' })}
+        onBack={() => go({ name: 'home' }, { back: true })}
         onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p)}
@@ -320,7 +320,7 @@ export default function App() {
         <LessonMap
           lesson={lesson}
           progress={progress}
-          onBack={() => go({ name: 'home' })}
+          onBack={() => go({ name: 'home' }, { back: true })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenPicQuiz={(groupIndex) => go({ name: 'picquiz', lessonId: lesson.id, groupIndex })}
@@ -342,7 +342,7 @@ export default function App() {
           key={`${lesson.id}-quiz-${route.quizIndex}`}
           lesson={lesson}
           quizIndex={route.quizIndex}
-          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
           onFinish={(result) =>
             updateProgress((p) =>
               recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
@@ -365,7 +365,7 @@ export default function App() {
           key={`${lesson.id}-picquiz-${route.groupIndex}`}
           lesson={lesson}
           groupIndex={route.groupIndex}
-          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
           onFinish={(result) =>
             updateProgress((p) =>
               recordQuiz(p, lesson.id, 10 + route.groupIndex, result.stars, result.mistakes),
@@ -384,7 +384,7 @@ export default function App() {
       body = (
         <Storybook
           lesson={lesson}
-          onBack={() => go({ name: 'map', lessonId: lesson.id })}
+          onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
           onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
         />
       );
