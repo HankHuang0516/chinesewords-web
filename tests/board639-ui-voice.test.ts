@@ -53,7 +53,7 @@ describe('board639 UI 三項', () => {
   });
 
   it('360 星數牌單行不換行', () => {
-    expect(homeCss).toContain('max-width: 46%');
+    expect(homeCss).toContain('max-width: 55%');
     expect(homeCss).toContain('white-space: nowrap; text-align: center');
   });
 

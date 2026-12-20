@@ -68,8 +68,10 @@
   #root .home.screen .home-quiz-stars {
     position: absolute; top: 18px; left: 9px; right: auto;
     /* 看板 #639：360 寬星數牌單行不換行（29% 會折成 3 行）；
-       46% 仍與右上按鈕留間距。 */
-    max-width: 46%; margin: 0; z-index: 2;
+       全星四位數時內容寬約 183px，46%（166px）會裁字（部署快檢擋點），
+       改 55% 並縮 padding/gap，右緣仍與右上按鈕留間距。 */
+    max-width: 55%; margin: 0; z-index: 2;
+    padding-inline: var(--space-8); gap: var(--space-4);
     white-space: nowrap; text-align: center;
   }
   #root .hand-left .home.screen .home-quiz-stars { inset-inline: auto 9px; }
