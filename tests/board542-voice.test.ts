@@ -3,12 +3,16 @@
 // 正式站層（合併換版後）由核對 muse-17 做完整 E2E。
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-type FakeVoice = { lang: string; name: string };
+// FakeVoice 具備 SpeechSynthesisVoice 全部 5 個欄位，才能直接傳給 isTaiwanMandarinVoice（tsc strict）。
+type FakeVoice = { lang: string; name: string; voiceURI: string; default: boolean; localService: boolean };
 
-const ZH_HK: FakeVoice = { lang: 'zh-HK', name: 'Google 粵語（香港）' };
-const ZH_TW: FakeVoice = { lang: 'zh-TW', name: 'Google 國語（臺灣）' };
-const ZH_CN: FakeVoice = { lang: 'zh-CN', name: 'Google 普通話（中國）' };
-const CMN_HANT_TW: FakeVoice = { lang: 'cmn-Hant-TW', name: 'Microsoft HsiaoChen Online' };
+const ZH_HK: FakeVoice = { lang: 'zh-HK', name: 'Google 粵語（香港）', voiceURI: 'Google 粵語（香港）', default: false, localService: true };
+const ZH_TW: FakeVoice = { lang: 'zh-TW', name: 'Google 國語（臺灣）', voiceURI: 'Google 國語（臺灣）', default: false, localService: true };
+const ZH_CN: FakeVoice = { lang: 'zh-CN', name: 'Google 普通話（中國）', voiceURI: 'Google 普通話（中國）', default: false, localService: true };
+const CMN_HANT_TW: FakeVoice = { lang: 'cmn-Hant-TW', name: 'Microsoft HsiaoChen Online', voiceURI: 'Microsoft HsiaoChen Online', default: false, localService: false };
+const HSIAOCHEN_US: FakeVoice = { lang: 'en-US', name: 'Microsoft HsiaoChen Online', voiceURI: 'Microsoft HsiaoChen Online', default: false, localService: false };
+const YUE_HK: FakeVoice = { lang: 'yue-Hant-HK', name: 'Google 粵語（香港）', voiceURI: 'Google 粵語（香港）', default: false, localService: true };
+const YUNYANG_CN: FakeVoice = { lang: 'cmn-Hans-CN', name: 'Microsoft Yunyang Online', voiceURI: 'Microsoft Yunyang Online', default: false, localService: false };
 
 class FakeUtterance {
   text: string;
@@ -124,10 +128,10 @@ describe('看板 #542 選聲線（qa-playbook #108）', () => {
     const { say } = await setup([], fetch503);
     expect(say.isTaiwanMandarinVoice(ZH_TW)).toBe(true);
     expect(say.isTaiwanMandarinVoice(CMN_HANT_TW)).toBe(true);
-    expect(say.isTaiwanMandarinVoice({ lang: 'en-US', name: 'Microsoft HsiaoChen Online' })).toBe(true);
+    expect(say.isTaiwanMandarinVoice(HSIAOCHEN_US)).toBe(true);
     expect(say.isTaiwanMandarinVoice(ZH_HK)).toBe(false);
-    expect(say.isTaiwanMandarinVoice({ lang: 'yue-Hant-HK', name: 'Google 粵語（香港）' })).toBe(false);
+    expect(say.isTaiwanMandarinVoice(YUE_HK)).toBe(false);
     expect(say.isTaiwanMandarinVoice(ZH_CN)).toBe(false);
-    expect(say.isTaiwanMandarinVoice({ lang: 'cmn-Hans-CN', name: 'Microsoft Yunyang Online' })).toBe(false);
+    expect(say.isTaiwanMandarinVoice(YUNYANG_CN)).toBe(false);
   });
 });
