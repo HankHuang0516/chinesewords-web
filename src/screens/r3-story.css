@@ -42,6 +42,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
+  /* Keep the whole reading surface above decorative art. */
+  z-index: 1;
   isolation: auto;
 }
 #root .clay-r3-story .story-body::before,
@@ -324,6 +326,7 @@
   #root .clay-r3-story .r3-story-next { right: calc(var(--space-16) * -1); }
   #root .clay-r3-story .story-page-no { bottom: calc(var(--space-12) * -1); }
   #root .clay-r3-story .r3-story-finish { min-height: 0; }
+  #root .clay-r3-story .r3-story-sleeping { bottom: var(--space-8); }
 }
 
 /* Board #203 real-art audit: phone turn buttons overlapped the first line
@@ -352,4 +355,13 @@
   }
   #root .clay-r3-story[data-last-page] .story-reading-area .story-body { align-self: start; }
   #root .clay-r3-story[data-last-page] .r3-story-finish { padding-top: var(--space-8); }
+}
+
+/* On the narrowest phones, long text changes the book's midpoint.
+   Anchor the controls to the illustration row, not to the reading area. */
+@media (max-width: 340px) {
+  #root .clay-r3-story .story-pic > img { width: min(100%, calc(200px - var(--space-24))); }
+  #root .clay-r3-story .r3-story-turn { grid-row: 1 / 2; top: calc(50% - var(--story-turn) / 2); }
+  #root .clay-r3-story .r3-story-prev .r4-story-turn-label { transform: translateX(calc(-50% + var(--space-8))); }
+  #root .clay-r3-story .r3-story-next .r4-story-turn-label { transform: translateX(calc(-50% - var(--space-8))); }
 }
