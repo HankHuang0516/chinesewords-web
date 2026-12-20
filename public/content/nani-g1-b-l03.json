@@ -4293,5 +4293,309 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l03:example-word:音樂會",
+   "target": "音樂會",
+   "text": "我們去音樂會。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "音",
+     "z": "ㄧㄣ"
+    },
+    {
+     "c": "樂",
+     "z": "ㄩㄝˋ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l03:example-word:山坡",
+   "target": "山坡",
+   "text": "山坡上有花。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "坡",
+     "z": "ㄆㄛ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l03:example-word:布置",
+   "target": "布置",
+   "text": "我們布置教室。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "布",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "置",
+     "z": "ㄓˋ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l03:example-word:會場",
+   "target": "會場",
+   "text": "會場裡人很多。",
+   "ruby": [
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l03:example-word:入口",
+   "target": "入口",
+   "text": "入口在那邊。",
+   "ruby": [
+    {
+     "c": "入",
+     "z": "ㄖㄨˋ"
+    },
+    {
+     "c": "口",
+     "z": "ㄎㄡˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "那",
+     "z": "ㄋㄚˋ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l03:dictation-char:音",
+   "type": "dictation",
+   "target": "音",
+   "line": "音樂好聽。（音ㄧㄣ）",
+   "zhuyin": "ㄧㄣ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:樂",
+   "type": "dictation",
+   "target": "樂",
+   "line": "我好快樂。（樂ㄩㄝˋ）",
+   "zhuyin": "ㄩㄝˋ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:會",
+   "type": "dictation",
+   "target": "會",
+   "line": "我會唱歌。（會ㄏㄨㄟˋ）",
+   "zhuyin": "ㄏㄨㄟˋ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:坡",
+   "type": "dictation",
+   "target": "坡",
+   "line": "山坡有花。（坡ㄆㄛ）",
+   "zhuyin": "ㄆㄛ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:忙",
+   "type": "dictation",
+   "target": "忙",
+   "line": "媽媽好忙。（忙ㄇㄤˊ）",
+   "zhuyin": "ㄇㄤˊ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:布",
+   "type": "dictation",
+   "target": "布",
+   "line": "我布置房間。（布ㄅㄨˋ）",
+   "zhuyin": "ㄅㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:場",
+   "type": "dictation",
+   "target": "場",
+   "line": "會場好大。（場ㄔㄤˇ）",
+   "zhuyin": "ㄔㄤˇ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:入",
+   "type": "dictation",
+   "target": "入",
+   "line": "入口在那裡。（入ㄖㄨˋ）",
+   "zhuyin": "ㄖㄨˋ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:口",
+   "type": "dictation",
+   "target": "口",
+   "line": "我開口唱。（口ㄎㄡˇ）",
+   "zhuyin": "ㄎㄡˇ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:河",
+   "type": "dictation",
+   "target": "河",
+   "line": "小河在唱歌。（河ㄏㄜˊ）",
+   "zhuyin": "ㄏㄜˊ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:林",
+   "type": "dictation",
+   "target": "林",
+   "line": "林間有鳥。（林ㄌㄧㄣˊ）",
+   "zhuyin": "ㄌㄧㄣˊ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:間",
+   "type": "dictation",
+   "target": "間",
+   "line": "我在中間。（間ㄐㄧㄢ）",
+   "zhuyin": "ㄐㄧㄢ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:風",
+   "type": "dictation",
+   "target": "風",
+   "line": "風來了。（風ㄈㄥ）",
+   "zhuyin": "ㄈㄥ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-char:跑",
+   "type": "dictation",
+   "target": "跑",
+   "line": "他跑來了。（跑ㄆㄠˇ）",
+   "zhuyin": "ㄆㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-word:音樂會",
+   "type": "dictation",
+   "target": "音樂會",
+   "line": "我們去音樂會。（語詞：音樂會）",
+   "zhuyin": "ㄧㄣ ㄩㄝˋ ㄏㄨㄟˋ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-word:山坡",
+   "type": "dictation",
+   "target": "山坡",
+   "line": "山坡上有花。（語詞：山坡）",
+   "zhuyin": "ㄕㄢ ㄆㄛ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-word:布置",
+   "type": "dictation",
+   "target": "布置",
+   "line": "我們布置教室。（語詞：布置）",
+   "zhuyin": "ㄅㄨˋ ㄓˋ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-word:會場",
+   "type": "dictation",
+   "target": "會場",
+   "line": "會場裡人很多。（語詞：會場）",
+   "zhuyin": "ㄏㄨㄟˋ ㄔㄤˇ"
+  },
+  {
+   "id": "nani-g1-b-l03:dictation-word:入口",
+   "type": "dictation",
+   "target": "入口",
+   "line": "入口在那邊。（語詞：入口）",
+   "zhuyin": "ㄖㄨˋ ㄎㄡˇ"
+  }
+ ]
 }

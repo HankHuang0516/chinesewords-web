@@ -5899,5 +5899,404 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l06:example-word:鄰居",
+   "target": "鄰居",
+   "text": "鄰居阿姨很好。",
+   "ruby": [
+    {
+     "c": "鄰",
+     "z": "ㄌㄧㄣˊ"
+    },
+    {
+     "c": "居",
+     "z": "ㄐㄩ"
+    },
+    {
+     "c": "阿",
+     "z": "ㄚ"
+    },
+    {
+     "c": "姨",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06:example-word:小孩",
+   "target": "小孩",
+   "text": "小孩在公園玩。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "孩",
+     "z": "ㄏㄞˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06:example-word:常常",
+   "target": "常常",
+   "text": "他常常運動。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "運",
+     "z": "ㄩㄣˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06:example-word:發現",
+   "target": "發現",
+   "text": "我發現一隻蟲。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "現",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "隻",
+     "z": "ㄓ"
+    },
+    {
+     "c": "蟲",
+     "z": "ㄔㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06:example-word:但是",
+   "target": "但是",
+   "text": "天冷，但是我不怕。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "冷",
+     "z": "ㄌㄥˇ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "但",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "怕",
+     "z": "ㄆㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06:example-word:怎麼",
+   "target": "怎麼",
+   "text": "這要怎麼做？",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "怎",
+     "z": "ㄗㄣˇ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l06:example-word:知道",
+   "target": "知道",
+   "text": "我知道答案。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "知",
+     "z": "ㄓ"
+    },
+    {
+     "c": "道",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚˊ"
+    },
+    {
+     "c": "案",
+     "z": "ㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l06:dictation-char:居",
+   "type": "dictation",
+   "target": "居",
+   "line": "我們居住這裡。（居ㄐㄩ）",
+   "zhuyin": "ㄐㄩ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:孩",
+   "type": "dictation",
+   "target": "孩",
+   "line": "小孩笑了。（孩ㄏㄞˊ）",
+   "zhuyin": "ㄏㄞˊ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:常",
+   "type": "dictation",
+   "target": "常",
+   "line": "他常常來。（常ㄔㄤˊ）",
+   "zhuyin": "ㄔㄤˊ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:躲",
+   "type": "dictation",
+   "target": "躲",
+   "line": "他躲起來。（躲ㄉㄨㄛˇ）",
+   "zhuyin": "ㄉㄨㄛˇ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:發",
+   "type": "dictation",
+   "target": "發",
+   "line": "我發現小鳥。（發ㄈㄚ）",
+   "zhuyin": "ㄈㄚ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:現",
+   "type": "dictation",
+   "target": "現",
+   "line": "現在來玩。（現ㄒㄧㄢˋ）",
+   "zhuyin": "ㄒㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:就",
+   "type": "dictation",
+   "target": "就",
+   "line": "我就來了。（就ㄐㄧㄡˋ）",
+   "zhuyin": "ㄐㄧㄡˋ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:頭",
+   "type": "dictation",
+   "target": "頭",
+   "line": "石頭好大。（頭ㄊㄡˊ）",
+   "zhuyin": "ㄊㄡˊ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:回",
+   "type": "dictation",
+   "target": "回",
+   "line": "我回家了。（回ㄏㄨㄟˊ）",
+   "zhuyin": "ㄏㄨㄟˊ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:想",
+   "type": "dictation",
+   "target": "想",
+   "line": "我想媽媽。（想ㄒㄧㄤˇ）",
+   "zhuyin": "ㄒㄧㄤˇ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:但",
+   "type": "dictation",
+   "target": "但",
+   "line": "但是我來了。（但ㄉㄢˋ）",
+   "zhuyin": "ㄉㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:怎",
+   "type": "dictation",
+   "target": "怎",
+   "line": "怎麼了。（怎ㄗㄣˇ）",
+   "zhuyin": "ㄗㄣˇ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:知",
+   "type": "dictation",
+   "target": "知",
+   "line": "我知道了。（知ㄓ）",
+   "zhuyin": "ㄓ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:道",
+   "type": "dictation",
+   "target": "道",
+   "line": "知道了。（道ㄉㄠˋ）",
+   "zhuyin": "ㄉㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-char:先",
+   "type": "dictation",
+   "target": "先",
+   "line": "我先走了。（先ㄒㄧㄢ）",
+   "zhuyin": "ㄒㄧㄢ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:鄰居",
+   "type": "dictation",
+   "target": "鄰居",
+   "line": "鄰居阿姨很好。（語詞：鄰居）",
+   "zhuyin": "ㄌㄧㄣˊ ㄐㄩ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:小孩",
+   "type": "dictation",
+   "target": "小孩",
+   "line": "小孩在公園玩。（語詞：小孩）",
+   "zhuyin": "ㄒㄧㄠˇ ㄏㄞˊ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:常常",
+   "type": "dictation",
+   "target": "常常",
+   "line": "他常常運動。（語詞：常常）",
+   "zhuyin": "ㄔㄤˊ ㄔㄤˊ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:發現",
+   "type": "dictation",
+   "target": "發現",
+   "line": "我發現一隻蟲。（語詞：發現）",
+   "zhuyin": "ㄈㄚ ㄒㄧㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:但是",
+   "type": "dictation",
+   "target": "但是",
+   "line": "天冷，但是我不怕。（語詞：但是）",
+   "zhuyin": "ㄉㄢˋ ㄕˋ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:怎麼",
+   "type": "dictation",
+   "target": "怎麼",
+   "line": "這要怎麼做？（語詞：怎麼）",
+   "zhuyin": "ㄗㄣˇ ˙ㄇㄜ"
+  },
+  {
+   "id": "nani-g1-b-l06:dictation-word:知道",
+   "type": "dictation",
+   "target": "知道",
+   "line": "我知道答案。（語詞：知道）",
+   "zhuyin": "ㄓ ㄉㄠˋ"
+  }
+ ]
 }

@@ -5756,5 +5756,392 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l04:example-word:打開",
+   "target": "打開",
+   "text": "請打開書本。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "本",
+     "z": "ㄅㄣˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04:example-word:恐龍",
+   "target": "恐龍",
+   "text": "恐龍很大隻。",
+   "ruby": [
+    {
+     "c": "恐",
+     "z": "ㄎㄨㄥˇ"
+    },
+    {
+     "c": "龍",
+     "z": "ㄌㄨㄥˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "隻",
+     "z": "ㄓ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04:example-word:冒險",
+   "target": "冒險",
+   "text": "我們去冒險。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "冒",
+     "z": "ㄇㄠˋ"
+    },
+    {
+     "c": "險",
+     "z": "ㄒㄧㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04:example-word:海豚",
+   "target": "海豚",
+   "text": "海豚跳出水面。",
+   "ruby": [
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "豚",
+     "z": "ㄊㄨㄣˊ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04:example-word:歡樂",
+   "target": "歡樂",
+   "text": "大家很歡樂。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "樂",
+     "z": "ㄌㄜˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04:example-word:神奇",
+   "target": "神奇",
+   "text": "這本書很神奇。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "本",
+     "z": "ㄅㄣˇ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "神",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "奇",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l04:example-word:下次",
+   "target": "下次",
+   "text": "下次再一起玩。",
+   "ruby": [
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "次",
+     "z": "ㄘˋ"
+    },
+    {
+     "c": "再",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l04:dictation-char:書",
+   "type": "dictation",
+   "target": "書",
+   "line": "我看書。（書ㄕㄨ）",
+   "zhuyin": "ㄕㄨ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:打",
+   "type": "dictation",
+   "target": "打",
+   "line": "我打開書。（打ㄉㄚˇ）",
+   "zhuyin": "ㄉㄚˇ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:跳",
+   "type": "dictation",
+   "target": "跳",
+   "line": "他跳高了。（跳ㄊㄧㄠˋ）",
+   "zhuyin": "ㄊㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:陪",
+   "type": "dictation",
+   "target": "陪",
+   "line": "書陪我玩。（陪ㄆㄟˊ）",
+   "zhuyin": "ㄆㄟˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:去",
+   "type": "dictation",
+   "target": "去",
+   "line": "我去看海。（去ㄑㄩˋ）",
+   "zhuyin": "ㄑㄩˋ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:險",
+   "type": "dictation",
+   "target": "險",
+   "line": "我去冒險。（險ㄒㄧㄢˇ）",
+   "zhuyin": "ㄒㄧㄢˇ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:海",
+   "type": "dictation",
+   "target": "海",
+   "line": "大海好藍。（海ㄏㄞˇ）",
+   "zhuyin": "ㄏㄞˇ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:找",
+   "type": "dictation",
+   "target": "找",
+   "line": "我找朋友。（找ㄓㄠˇ）",
+   "zhuyin": "ㄓㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:歡",
+   "type": "dictation",
+   "target": "歡",
+   "line": "大家歡笑。（歡ㄏㄨㄢ）",
+   "zhuyin": "ㄏㄨㄢ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:神",
+   "type": "dictation",
+   "target": "神",
+   "line": "神奇的書。（神ㄕㄣˊ）",
+   "zhuyin": "ㄕㄣˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:奇",
+   "type": "dictation",
+   "target": "奇",
+   "line": "好奇怪啊。（奇ㄑㄧˊ）",
+   "zhuyin": "ㄑㄧˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:猜",
+   "type": "dictation",
+   "target": "猜",
+   "line": "你猜一猜。（猜ㄘㄞ）",
+   "zhuyin": "ㄘㄞ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:次",
+   "type": "dictation",
+   "target": "次",
+   "line": "這次我來。（次ㄘˋ）",
+   "zhuyin": "ㄘˋ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:誰",
+   "type": "dictation",
+   "target": "誰",
+   "line": "誰來了。（誰ㄕㄟˊ）",
+   "zhuyin": "ㄕㄟˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-char:跟",
+   "type": "dictation",
+   "target": "跟",
+   "line": "你跟我來。（跟ㄍㄣ）",
+   "zhuyin": "ㄍㄣ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:打開",
+   "type": "dictation",
+   "target": "打開",
+   "line": "請打開書本。（語詞：打開）",
+   "zhuyin": "ㄉㄚˇ ㄎㄞ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:恐龍",
+   "type": "dictation",
+   "target": "恐龍",
+   "line": "恐龍很大隻。（語詞：恐龍）",
+   "zhuyin": "ㄎㄨㄥˇ ㄌㄨㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:冒險",
+   "type": "dictation",
+   "target": "冒險",
+   "line": "我們去冒險。（語詞：冒險）",
+   "zhuyin": "ㄇㄠˋ ㄒㄧㄢˇ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:海豚",
+   "type": "dictation",
+   "target": "海豚",
+   "line": "海豚跳出水面。（語詞：海豚）",
+   "zhuyin": "ㄏㄞˇ ㄊㄨㄣˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:歡樂",
+   "type": "dictation",
+   "target": "歡樂",
+   "line": "大家很歡樂。（語詞：歡樂）",
+   "zhuyin": "ㄏㄨㄢ ㄌㄜˋ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:神奇",
+   "type": "dictation",
+   "target": "神奇",
+   "line": "這本書很神奇。（語詞：神奇）",
+   "zhuyin": "ㄕㄣˊ ㄑㄧˊ"
+  },
+  {
+   "id": "nani-g1-b-l04:dictation-word:下次",
+   "type": "dictation",
+   "target": "下次",
+   "line": "下次再一起玩。（語詞：下次）",
+   "zhuyin": "ㄒㄧㄚˋ ㄘˋ"
+  }
+ ]
 }

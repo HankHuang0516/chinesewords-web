@@ -5468,5 +5468,515 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l07:example-word:兔子",
+   "target": "兔子",
+   "text": "兔子愛吃紅蘿蔔。",
+   "ruby": [
+    {
+     "c": "兔",
+     "z": "ㄊㄨˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "愛",
+     "z": "ㄞˋ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "紅",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "蘿",
+     "z": "ㄌㄨㄛˊ"
+    },
+    {
+     "c": "蔔",
+     "z": "˙ㄅㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:農夫",
+   "target": "農夫",
+   "text": "農夫每天照顧田地。",
+   "ruby": [
+    {
+     "c": "農",
+     "z": "ㄋㄨㄥˊ"
+    },
+    {
+     "c": "夫",
+     "z": "ㄈㄨ"
+    },
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "照",
+     "z": "ㄓㄠˋ"
+    },
+    {
+     "c": "顧",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "田",
+     "z": "ㄊㄧㄢˊ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:夏天",
+   "target": "夏天",
+   "text": "夏天我們去游泳。",
+   "ruby": [
+    {
+     "c": "夏",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:趕路",
+   "target": "趕路",
+   "text": "他急著趕路回家。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "急",
+     "z": "ㄐㄧˊ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "趕",
+     "z": "ㄍㄢˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:幸運",
+   "target": "幸運",
+   "text": "我今天真的很幸運。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "幸",
+     "z": "ㄒㄧㄥˋ"
+    },
+    {
+     "c": "運",
+     "z": "ㄩㄣˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:以後",
+   "target": "以後",
+   "text": "以後我要早點睡。",
+   "ruby": [
+    {
+     "c": "以",
+     "z": "ㄧˇ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "點",
+     "z": "ㄉㄧㄢˇ"
+    },
+    {
+     "c": "睡",
+     "z": "ㄕㄨㄟˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:夜晚",
+   "target": "夜晚",
+   "text": "夜晚星星出來了。",
+   "ruby": [
+    {
+     "c": "夜",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "晚",
+     "z": "ㄨㄢˇ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l07:example-word:北風",
+   "target": "北風",
+   "text": "北風吹得樹葉搖晃。",
+   "ruby": [
+    {
+     "c": "北",
+     "z": "ㄅㄟˇ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "搖",
+     "z": "ㄧㄠˊ"
+    },
+    {
+     "c": "晃",
+     "z": "ㄏㄨㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l07:dictation-char:等",
+   "type": "dictation",
+   "target": "等",
+   "line": "等兔子來。（等ㄉㄥˇ）",
+   "zhuyin": "ㄉㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:兔",
+   "type": "dictation",
+   "target": "兔",
+   "line": "兔子跑很快。（兔ㄊㄨˋ）",
+   "zhuyin": "ㄊㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:撞",
+   "type": "dictation",
+   "target": "撞",
+   "line": "兔子撞樹。（撞ㄓㄨㄤˋ）",
+   "zhuyin": "ㄓㄨㄤˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:農",
+   "type": "dictation",
+   "target": "農",
+   "line": "農夫在耕田。（農ㄋㄨㄥˊ）",
+   "zhuyin": "ㄋㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:夫",
+   "type": "dictation",
+   "target": "夫",
+   "line": "農夫守大樹。（夫ㄈㄨ）",
+   "zhuyin": "ㄈㄨ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:夏",
+   "type": "dictation",
+   "target": "夏",
+   "line": "夏天很熱。（夏ㄒㄧㄚˋ）",
+   "zhuyin": "ㄒㄧㄚˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:剛",
+   "type": "dictation",
+   "target": "剛",
+   "line": "兔子剛跑過。（剛ㄍㄤ）",
+   "zhuyin": "ㄍㄤ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:趕",
+   "type": "dictation",
+   "target": "趕",
+   "line": "農夫趕路回家。（趕ㄍㄢˇ）",
+   "zhuyin": "ㄍㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:路",
+   "type": "dictation",
+   "target": "路",
+   "line": "小路通農場。（路ㄌㄨˋ）",
+   "zhuyin": "ㄌㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:幸",
+   "type": "dictation",
+   "target": "幸",
+   "line": "今天真幸運。（幸ㄒㄧㄥˋ）",
+   "zhuyin": "ㄒㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:運",
+   "type": "dictation",
+   "target": "運",
+   "line": "好運來了。（運ㄩㄣˋ）",
+   "zhuyin": "ㄩㄣˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:以",
+   "type": "dictation",
+   "target": "以",
+   "line": "以後要努力。（以ㄧˇ）",
+   "zhuyin": "ㄧˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:耕",
+   "type": "dictation",
+   "target": "耕",
+   "line": "農夫耕田忙。（耕ㄍㄥ）",
+   "zhuyin": "ㄍㄥ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:守",
+   "type": "dictation",
+   "target": "守",
+   "line": "守著大樹等。（守ㄕㄡˇ）",
+   "zhuyin": "ㄕㄡˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:夜",
+   "type": "dictation",
+   "target": "夜",
+   "line": "夜晚星星亮。（夜ㄧㄝˋ）",
+   "zhuyin": "ㄧㄝˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:晚",
+   "type": "dictation",
+   "target": "晚",
+   "line": "晚上回家去。（晚ㄨㄢˇ）",
+   "zhuyin": "ㄨㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:北",
+   "type": "dictation",
+   "target": "北",
+   "line": "北風吹來了。（北ㄅㄟˇ）",
+   "zhuyin": "ㄅㄟˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-char:搖",
+   "type": "dictation",
+   "target": "搖",
+   "line": "大樹搖啊搖。（搖ㄧㄠˊ）",
+   "zhuyin": "ㄧㄠˊ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:兔子",
+   "type": "dictation",
+   "target": "兔子",
+   "line": "兔子愛吃紅蘿蔔。（語詞：兔子）",
+   "zhuyin": "ㄊㄨˋ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:農夫",
+   "type": "dictation",
+   "target": "農夫",
+   "line": "農夫每天照顧田地。（語詞：農夫）",
+   "zhuyin": "ㄋㄨㄥˊ ㄈㄨ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:夏天",
+   "type": "dictation",
+   "target": "夏天",
+   "line": "夏天我們去游泳。（語詞：夏天）",
+   "zhuyin": "ㄒㄧㄚˋ ㄊㄧㄢ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:趕路",
+   "type": "dictation",
+   "target": "趕路",
+   "line": "他急著趕路回家。（語詞：趕路）",
+   "zhuyin": "ㄍㄢˇ ㄌㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:幸運",
+   "type": "dictation",
+   "target": "幸運",
+   "line": "我今天真的很幸運。（語詞：幸運）",
+   "zhuyin": "ㄒㄧㄥˋ ㄩㄣˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:以後",
+   "type": "dictation",
+   "target": "以後",
+   "line": "以後我要早點睡。（語詞：以後）",
+   "zhuyin": "ㄧˇ ㄏㄡˋ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:夜晚",
+   "type": "dictation",
+   "target": "夜晚",
+   "line": "夜晚星星出來了。（語詞：夜晚）",
+   "zhuyin": "ㄧㄝˋ ㄨㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l07:dictation-word:北風",
+   "type": "dictation",
+   "target": "北風",
+   "line": "北風吹得樹葉搖晃。（語詞：北風）",
+   "zhuyin": "ㄅㄟˇ ㄈㄥ"
+  }
+ ]
 }

@@ -4734,5 +4734,335 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l04:example-word:什麼",
+   "target": "什麼",
+   "text": "你在看什麼？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "什",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l04:example-word:生日",
+   "target": "生日",
+   "text": "今天是我的生日。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "日",
+     "z": "ㄖˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l04:example-word:爸爸",
+   "target": "爸爸",
+   "text": "爸爸去上班了。",
+   "ruby": [
+    {
+     "c": "爸",
+     "z": "ㄅㄚˋ"
+    },
+    {
+     "c": "爸",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "班",
+     "z": "ㄅㄢ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l04:example-word:姐姐",
+   "target": "姐姐",
+   "text": "姐姐教我寫字。",
+   "ruby": [
+    {
+     "c": "姐",
+     "z": "ㄐㄧㄝˇ"
+    },
+    {
+     "c": "姐",
+     "z": "˙ㄐㄧㄝ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "字",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l04:example-word:卡片",
+   "target": "卡片",
+   "text": "我做了一張卡片。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "張",
+     "z": "ㄓㄤ"
+    },
+    {
+     "c": "卡",
+     "z": "ㄎㄚˇ"
+    },
+    {
+     "c": "片",
+     "z": "ㄆㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:送",
+   "type": "dictation",
+   "target": "送",
+   "line": "我送卡片。（送ㄙㄨㄥˋ）",
+   "zhuyin": "ㄙㄨㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:什",
+   "type": "dictation",
+   "target": "什",
+   "line": "這是什麼。（什ㄕㄣˊ）",
+   "zhuyin": "ㄕㄣˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:呢",
+   "type": "dictation",
+   "target": "呢",
+   "line": "姐姐呢。（呢˙ㄋㄜ）",
+   "zhuyin": "˙ㄋㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:生",
+   "type": "dictation",
+   "target": "生",
+   "line": "今天生日。（生ㄕㄥ）",
+   "zhuyin": "ㄕㄥ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:日",
+   "type": "dictation",
+   "target": "日",
+   "line": "生日快樂。（日ㄖˋ）",
+   "zhuyin": "ㄖˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:要",
+   "type": "dictation",
+   "target": "要",
+   "line": "我要畫畫。（要ㄧㄠˋ）",
+   "zhuyin": "ㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:爸",
+   "type": "dictation",
+   "target": "爸",
+   "line": "爸爸來了。（爸ㄅㄚˋ）",
+   "zhuyin": "ㄅㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:姐",
+   "type": "dictation",
+   "target": "姐",
+   "line": "姐姐笑了。（姐ㄐㄧㄝˇ）",
+   "zhuyin": "ㄐㄧㄝˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:束",
+   "type": "dictation",
+   "target": "束",
+   "line": "一束花。（束ㄕㄨˋ）",
+   "zhuyin": "ㄕㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:做",
+   "type": "dictation",
+   "target": "做",
+   "line": "我做卡片。（做ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:張",
+   "type": "dictation",
+   "target": "張",
+   "line": "一張卡片。（張ㄓㄤ）",
+   "zhuyin": "ㄓㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:卡",
+   "type": "dictation",
+   "target": "卡",
+   "line": "這張卡片。（卡ㄎㄚˇ）",
+   "zhuyin": "ㄎㄚˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:片",
+   "type": "dictation",
+   "target": "片",
+   "line": "卡片真美。（片ㄆㄧㄢˋ）",
+   "zhuyin": "ㄆㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:畫",
+   "type": "dictation",
+   "target": "畫",
+   "line": "我畫一朵花。（畫ㄏㄨㄚˋ）",
+   "zhuyin": "ㄏㄨㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:寫",
+   "type": "dictation",
+   "target": "寫",
+   "line": "我寫一句話。（寫ㄒㄧㄝˇ）",
+   "zhuyin": "ㄒㄧㄝˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-char:話",
+   "type": "dictation",
+   "target": "話",
+   "line": "我說一句話。（話ㄏㄨㄚˋ）",
+   "zhuyin": "ㄏㄨㄚˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-word:什麼",
+   "type": "dictation",
+   "target": "什麼",
+   "line": "你在看什麼？（語詞：什麼）",
+   "zhuyin": "ㄕㄣˊ ˙ㄇㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-word:生日",
+   "type": "dictation",
+   "target": "生日",
+   "line": "今天是我的生日。（語詞：生日）",
+   "zhuyin": "ㄕㄥ ㄖˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-word:爸爸",
+   "type": "dictation",
+   "target": "爸爸",
+   "line": "爸爸去上班了。（語詞：爸爸）",
+   "zhuyin": "ㄅㄚˋ ˙ㄅㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-word:姐姐",
+   "type": "dictation",
+   "target": "姐姐",
+   "line": "姐姐教我寫字。（語詞：姐姐）",
+   "zhuyin": "ㄐㄧㄝˇ ˙ㄐㄧㄝ"
+  },
+  {
+   "id": "hanlin-g1-b-l04:dictation-word:卡片",
+   "type": "dictation",
+   "target": "卡片",
+   "line": "我做了一張卡片。（語詞：卡片）",
+   "zhuyin": "ㄎㄚˇ ㄆㄧㄢˋ"
+  }
+ ]
 }

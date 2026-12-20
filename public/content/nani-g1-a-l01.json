@@ -3174,5 +3174,159 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-a-l01:example-word:向前",
+   "target": "向前",
+   "text": "我們向前走。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "向",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l01:example-word:加油",
+   "target": "加油",
+   "text": "加油，你最棒！",
+   "ruby": [
+    {
+     "c": "加",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "油",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "最",
+     "z": "ㄗㄨㄟˋ"
+    },
+    {
+     "c": "棒",
+     "z": "ㄅㄤˋ"
+    },
+    {
+     "c": "！",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-a-l01:dictation-char:小",
+   "type": "dictation",
+   "target": "小",
+   "line": "小船在水上。（小ㄒㄧㄠˇ）",
+   "zhuyin": "ㄒㄧㄠˇ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:上",
+   "type": "dictation",
+   "target": "上",
+   "line": "人上小船。（上ㄕㄤˋ）",
+   "zhuyin": "ㄕㄤˋ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:走",
+   "type": "dictation",
+   "target": "走",
+   "line": "人走上山。（走ㄗㄡˇ）",
+   "zhuyin": "ㄗㄡˇ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:左",
+   "type": "dictation",
+   "target": "左",
+   "line": "魚在左邊。（左ㄗㄨㄛˇ）",
+   "zhuyin": "ㄗㄨㄛˇ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:右",
+   "type": "dictation",
+   "target": "右",
+   "line": "右手有水。（右ㄧㄡˋ）",
+   "zhuyin": "ㄧㄡˋ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:向",
+   "type": "dictation",
+   "target": "向",
+   "line": "船向前走。（向ㄒㄧㄤˋ）",
+   "zhuyin": "ㄒㄧㄤˋ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:魚",
+   "type": "dictation",
+   "target": "魚",
+   "line": "魚在水裡。（魚ㄩˊ）",
+   "zhuyin": "ㄩˊ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:也",
+   "type": "dictation",
+   "target": "也",
+   "line": "人也走上山。（也ㄧㄝˇ）",
+   "zhuyin": "ㄧㄝˇ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:來",
+   "type": "dictation",
+   "target": "來",
+   "line": "小船來了。（來ㄌㄞˊ）",
+   "zhuyin": "ㄌㄞˊ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-char:加",
+   "type": "dictation",
+   "target": "加",
+   "line": "船加油了。（加ㄐㄧㄚ）",
+   "zhuyin": "ㄐㄧㄚ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-word:向前",
+   "type": "dictation",
+   "target": "向前",
+   "line": "我們向前走。（語詞：向前）",
+   "zhuyin": "ㄒㄧㄤˋ ㄑㄧㄢˊ"
+  },
+  {
+   "id": "nani-g1-a-l01:dictation-word:加油",
+   "type": "dictation",
+   "target": "加油",
+   "line": "加油，你最棒！（語詞：加油）",
+   "zhuyin": "ㄐㄧㄚ ㄧㄡˊ"
+  }
+ ]
 }

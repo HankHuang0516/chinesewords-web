@@ -5928,5 +5928,723 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l10:example-word:成群",
+   "target": "成群",
+   "text": "鴨子成群游過池塘。",
+   "ruby": [
+    {
+     "c": "鴨",
+     "z": "ㄧㄚ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "群",
+     "z": "ㄑㄩㄣˊ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "塘",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:靜靜的",
+   "target": "靜靜的",
+   "text": "她靜靜的看著月亮。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "靜",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "靜",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "月",
+     "z": "ㄩㄝˋ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:非常",
+   "target": "非常",
+   "text": "這朵小花非常香。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "非",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:有趣",
+   "target": "有趣",
+   "text": "這個遊戲真有趣。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "遊",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "戲",
+     "z": "ㄒㄧˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "趣",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:棉花",
+   "target": "棉花",
+   "text": "棉花摸起來軟軟的。",
+   "ruby": [
+    {
+     "c": "棉",
+     "z": "ㄇㄧㄢˊ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "摸",
+     "z": "ㄇㄛ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "軟",
+     "z": "ㄖㄨㄢˇ"
+    },
+    {
+     "c": "軟",
+     "z": "ㄖㄨㄢˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:風景畫",
+   "target": "風景畫",
+   "text": "牆上掛著一幅風景畫。",
+   "ruby": [
+    {
+     "c": "牆",
+     "z": "ㄑㄧㄤˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "掛",
+     "z": "ㄍㄨㄚˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "幅",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "景",
+     "z": "ㄐㄧㄥˇ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:忽然",
+   "target": "忽然",
+   "text": "忽然下起大雨來。",
+   "ruby": [
+    {
+     "c": "忽",
+     "z": "ㄏㄨ"
+    },
+    {
+     "c": "然",
+     "z": "ㄖㄢˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:聽見",
+   "target": "聽見",
+   "text": "我聽見鳥兒唱歌。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "聽",
+     "z": "ㄊㄧㄥ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "兒",
+     "z": "ㄦˊ"
+    },
+    {
+     "c": "唱",
+     "z": "ㄔㄤˋ"
+    },
+    {
+     "c": "歌",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:揮手",
+   "target": "揮手",
+   "text": "她揮手跟我說再見。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "揮",
+     "z": "ㄏㄨㄟ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "跟",
+     "z": "ㄍㄣ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "再",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "見",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:慢慢",
+   "target": "慢慢",
+   "text": "他慢慢走上樓梯。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "樓",
+     "z": "ㄌㄡˊ"
+    },
+    {
+     "c": "梯",
+     "z": "ㄊㄧ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:依依不捨",
+   "target": "依依不捨",
+   "text": "我們依依不捨地道別。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "依",
+     "z": "ㄧ"
+    },
+    {
+     "c": "依",
+     "z": "ㄧ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "捨",
+     "z": "ㄕㄜˇ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "道",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "別",
+     "z": "ㄅㄧㄝˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l10:example-word:放假",
+   "target": "放假",
+   "text": "明天放假不用上學。",
+   "ruby": [
+    {
+     "c": "明",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "假",
+     "z": "ㄐㄧㄚˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l10:dictation-char:群",
+   "type": "dictation",
+   "target": "群",
+   "line": "羊群在吃草。（群ㄑㄩㄣˊ）",
+   "zhuyin": "ㄑㄩㄣˊ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:靜",
+   "type": "dictation",
+   "target": "靜",
+   "line": "農場靜靜的。（靜ㄐㄧㄥˋ）",
+   "zhuyin": "ㄐㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:抬",
+   "type": "dictation",
+   "target": "抬",
+   "line": "抬頭看天空。（抬ㄊㄞˊ）",
+   "zhuyin": "ㄊㄞˊ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:非",
+   "type": "dictation",
+   "target": "非",
+   "line": "非常有趣啊。（非ㄈㄟ）",
+   "zhuyin": "ㄈㄟ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:趣",
+   "type": "dictation",
+   "target": "趣",
+   "line": "有趣的一天。（趣ㄑㄩˋ）",
+   "zhuyin": "ㄑㄩˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:近",
+   "type": "dictation",
+   "target": "近",
+   "line": "靠近小羊看。（近ㄐㄧㄣˋ）",
+   "zhuyin": "ㄐㄧㄣˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:堆",
+   "type": "dictation",
+   "target": "堆",
+   "line": "一堆棉花白。（堆ㄉㄨㄟ）",
+   "zhuyin": "ㄉㄨㄟ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:棉",
+   "type": "dictation",
+   "target": "棉",
+   "line": "棉花白又軟。（棉ㄇㄧㄢˊ）",
+   "zhuyin": "ㄇㄧㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:遠",
+   "type": "dictation",
+   "target": "遠",
+   "line": "遠處有大山。（遠ㄩㄢˇ）",
+   "zhuyin": "ㄩㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:景",
+   "type": "dictation",
+   "target": "景",
+   "line": "風景真美啊。（景ㄐㄧㄥˇ）",
+   "zhuyin": "ㄐㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:忽",
+   "type": "dictation",
+   "target": "忽",
+   "line": "忽然下雨了。（忽ㄏㄨ）",
+   "zhuyin": "ㄏㄨ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:聽",
+   "type": "dictation",
+   "target": "聽",
+   "line": "聽見鳥叫聲。（聽ㄊㄧㄥ）",
+   "zhuyin": "ㄊㄧㄥ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:揮",
+   "type": "dictation",
+   "target": "揮",
+   "line": "揮手說再見。（揮ㄏㄨㄟ）",
+   "zhuyin": "ㄏㄨㄟ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:慢",
+   "type": "dictation",
+   "target": "慢",
+   "line": "慢慢走回家。（慢ㄇㄢˋ）",
+   "zhuyin": "ㄇㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:依",
+   "type": "dictation",
+   "target": "依",
+   "line": "依依不捨啊。（依ㄧ）",
+   "zhuyin": "ㄧ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:捨",
+   "type": "dictation",
+   "target": "捨",
+   "line": "真捨不得走。（捨ㄕㄜˇ）",
+   "zhuyin": "ㄕㄜˇ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:放",
+   "type": "dictation",
+   "target": "放",
+   "line": "放假去農場。（放ㄈㄤˋ）",
+   "zhuyin": "ㄈㄤˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-char:假",
+   "type": "dictation",
+   "target": "假",
+   "line": "假日真開心。（假ㄐㄧㄚˋ）",
+   "zhuyin": "ㄐㄧㄚˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:成群",
+   "type": "dictation",
+   "target": "成群",
+   "line": "鴨子成群游過池塘。（語詞：成群）",
+   "zhuyin": "ㄔㄥˊ ㄑㄩㄣˊ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:靜靜的",
+   "type": "dictation",
+   "target": "靜靜的",
+   "line": "她靜靜的看著月亮。（語詞：靜靜的）",
+   "zhuyin": "ㄐㄧㄥˋ ㄐㄧㄥˋ ˙ㄉㄜ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:非常",
+   "type": "dictation",
+   "target": "非常",
+   "line": "這朵小花非常香。（語詞：非常）",
+   "zhuyin": "ㄈㄟ ㄔㄤˊ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:有趣",
+   "type": "dictation",
+   "target": "有趣",
+   "line": "這個遊戲真有趣。（語詞：有趣）",
+   "zhuyin": "ㄧㄡˇ ㄑㄩˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:棉花",
+   "type": "dictation",
+   "target": "棉花",
+   "line": "棉花摸起來軟軟的。（語詞：棉花）",
+   "zhuyin": "ㄇㄧㄢˊ ㄏㄨㄚ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:風景畫",
+   "type": "dictation",
+   "target": "風景畫",
+   "line": "牆上掛著一幅風景畫。（語詞：風景畫）",
+   "zhuyin": "ㄈㄥ ㄐㄧㄥˇ ㄏㄨㄚˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:忽然",
+   "type": "dictation",
+   "target": "忽然",
+   "line": "忽然下起大雨來。（語詞：忽然）",
+   "zhuyin": "ㄏㄨ ㄖㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:聽見",
+   "type": "dictation",
+   "target": "聽見",
+   "line": "我聽見鳥兒唱歌。（語詞：聽見）",
+   "zhuyin": "ㄊㄧㄥ ㄐㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:揮手",
+   "type": "dictation",
+   "target": "揮手",
+   "line": "她揮手跟我說再見。（語詞：揮手）",
+   "zhuyin": "ㄏㄨㄟ ㄕㄡˇ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:慢慢",
+   "type": "dictation",
+   "target": "慢慢",
+   "line": "他慢慢走上樓梯。（語詞：慢慢）",
+   "zhuyin": "ㄇㄢˋ ㄇㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:依依不捨",
+   "type": "dictation",
+   "target": "依依不捨",
+   "line": "我們依依不捨地道別。（語詞：依依不捨）",
+   "zhuyin": "ㄧ ㄧ ㄅㄨˋ ㄕㄜˇ"
+  },
+  {
+   "id": "nani-g2-a-l10:dictation-word:放假",
+   "type": "dictation",
+   "target": "放假",
+   "line": "明天放假不用上學。（語詞：放假）",
+   "zhuyin": "ㄈㄤˋ ㄐㄧㄚˋ"
+  }
+ ]
 }

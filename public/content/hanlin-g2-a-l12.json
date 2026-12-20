@@ -10902,5 +10902,497 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l12:example-word:詩人",
+   "target": "詩人",
+   "text": "詩人寫了美麗的詩。",
+   "ruby": [
+    {
+     "c": "詩",
+     "z": "ㄕ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "麗",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "詩",
+     "z": "ㄕ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12:example-word:伸長",
+   "target": "伸長",
+   "text": "長頸鹿伸長脖子吃葉子。",
+   "ruby": [
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "頸",
+     "z": "ㄐㄧㄥˇ"
+    },
+    {
+     "c": "鹿",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "伸",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "脖",
+     "z": "ㄅㄛˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12:example-word:脖子",
+   "target": "脖子",
+   "text": "我的脖子有點痠。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "脖",
+     "z": "ㄅㄛˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "點",
+     "z": "ㄉㄧㄢˇ"
+    },
+    {
+     "c": "痠",
+     "z": "ㄙㄨㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12:example-word:身體",
+   "target": "身體",
+   "text": "運動讓身體更健康。",
+   "ruby": [
+    {
+     "c": "運",
+     "z": "ㄩㄣˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "讓",
+     "z": "ㄖㄤˋ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "體",
+     "z": "ㄊㄧˇ"
+    },
+    {
+     "c": "更",
+     "z": "ㄍㄥˋ"
+    },
+    {
+     "c": "健",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "康",
+     "z": "ㄎㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12:example-word:翻跟頭",
+   "target": "翻跟頭",
+   "text": "小猴子在草地上翻跟頭。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "猴",
+     "z": "ㄏㄡˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "翻",
+     "z": "ㄈㄢ"
+    },
+    {
+     "c": "跟",
+     "z": "ㄍㄣ"
+    },
+    {
+     "c": "頭",
+     "z": "˙ㄊㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12:example-word:倒立",
+   "target": "倒立",
+   "text": "哥哥會靠牆倒立。",
+   "ruby": [
+    {
+     "c": "哥",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "哥",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "靠",
+     "z": "ㄎㄠˋ"
+    },
+    {
+     "c": "牆",
+     "z": "ㄑㄧㄤˊ"
+    },
+    {
+     "c": "倒",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "立",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l12:example-word:肚皮",
+   "target": "肚皮",
+   "text": "小貓露出圓圓的肚皮。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "露",
+     "z": "ㄌㄡˋ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "圓",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "圓",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "肚",
+     "z": "ㄉㄨˋ"
+    },
+    {
+     "c": "皮",
+     "z": "ㄆㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:念",
+   "type": "dictation",
+   "target": "念",
+   "line": "奶奶念故事給我聽。（念ㄋㄧㄢˋ）",
+   "zhuyin": "ㄋㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:曲",
+   "type": "dictation",
+   "target": "曲",
+   "line": "這首歌曲的旋律很好聽。（曲ㄑㄩ）",
+   "zhuyin": "ㄑㄩ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:項",
+   "type": "dictation",
+   "target": "項",
+   "line": "這項活動需要大家合作。（項ㄒㄧㄤˋ）",
+   "zhuyin": "ㄒㄧㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:浮",
+   "type": "dictation",
+   "target": "浮",
+   "line": "小船浮在平靜的湖面上。（浮ㄈㄨˊ）",
+   "zhuyin": "ㄈㄨˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:掌",
+   "type": "dictation",
+   "target": "掌",
+   "line": "我的手掌上有五根手指。（掌ㄓㄤˇ）",
+   "zhuyin": "ㄓㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:撥",
+   "type": "dictation",
+   "target": "撥",
+   "line": "我撥動琴弦，聲音真好聽。（撥ㄅㄛ）",
+   "zhuyin": "ㄅㄛ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:波",
+   "type": "dictation",
+   "target": "波",
+   "line": "湖面上的波浪一圈一圈。（波ㄅㄛ）",
+   "zhuyin": "ㄅㄛ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:詩",
+   "type": "dictation",
+   "target": "詩",
+   "line": "我寫了一首短短的詩。（詩ㄕ）",
+   "zhuyin": "ㄕ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:作",
+   "type": "dictation",
+   "target": "作",
+   "line": "我的作業已經寫完了。（作ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:首",
+   "type": "dictation",
+   "target": "首",
+   "line": "這首歌大家都會唱。（首ㄕㄡˇ）",
+   "zhuyin": "ㄕㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:指",
+   "type": "dictation",
+   "target": "指",
+   "line": "我用手指指著天空的雲。（指ㄓˇ）",
+   "zhuyin": "ㄓˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:伸",
+   "type": "dictation",
+   "target": "伸",
+   "line": "伸出雙手接住落葉。（伸ㄕㄣ）",
+   "zhuyin": "ㄕㄣ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:脖",
+   "type": "dictation",
+   "target": "脖",
+   "line": "長頸鹿的脖子很長。（脖ㄅㄛˊ）",
+   "zhuyin": "ㄅㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:身",
+   "type": "dictation",
+   "target": "身",
+   "line": "運動前要先暖身。（身ㄕㄣ）",
+   "zhuyin": "ㄕㄣ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:體",
+   "type": "dictation",
+   "target": "體",
+   "line": "每天運動讓身體更健康。（體ㄊㄧˇ）",
+   "zhuyin": "ㄊㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:隻",
+   "type": "dictation",
+   "target": "隻",
+   "line": "一隻小鳥停在樹枝上。（隻ㄓ）",
+   "zhuyin": "ㄓ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:倒",
+   "type": "dictation",
+   "target": "倒",
+   "line": "他倒立時雙腳靠著牆。（倒ㄉㄠˋ）",
+   "zhuyin": "ㄉㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-char:肚",
+   "type": "dictation",
+   "target": "肚",
+   "line": "吃太飽時肚子會不舒服。（肚ㄉㄨˋ）",
+   "zhuyin": "ㄉㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:詩人",
+   "type": "dictation",
+   "target": "詩人",
+   "line": "詩人寫了美麗的詩。（語詞：詩人）",
+   "zhuyin": "ㄕ ㄖㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:伸長",
+   "type": "dictation",
+   "target": "伸長",
+   "line": "長頸鹿伸長脖子吃葉子。（語詞：伸長）",
+   "zhuyin": "ㄕㄣ ㄓㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:脖子",
+   "type": "dictation",
+   "target": "脖子",
+   "line": "我的脖子有點痠。（語詞：脖子）",
+   "zhuyin": "ㄅㄛˊ ˙ㄗ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:身體",
+   "type": "dictation",
+   "target": "身體",
+   "line": "運動讓身體更健康。（語詞：身體）",
+   "zhuyin": "ㄕㄣ ㄊㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:翻跟頭",
+   "type": "dictation",
+   "target": "翻跟頭",
+   "line": "小猴子在草地上翻跟頭。（語詞：翻跟頭）",
+   "zhuyin": "ㄈㄢ ㄍㄣ ˙ㄊㄡ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:倒立",
+   "type": "dictation",
+   "target": "倒立",
+   "line": "哥哥會靠牆倒立。（語詞：倒立）",
+   "zhuyin": "ㄉㄠˋ ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l12:dictation-word:肚皮",
+   "type": "dictation",
+   "target": "肚皮",
+   "line": "小貓露出圓圓的肚皮。（語詞：肚皮）",
+   "zhuyin": "ㄉㄨˋ ㄆㄧˊ"
+  }
+ ]
 }

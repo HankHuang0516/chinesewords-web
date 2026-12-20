@@ -11060,5 +11060,581 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l04:example-word:呱呱",
+   "target": "呱呱",
+   "text": "青蛙呱呱地叫著。",
+   "ruby": [
+    {
+     "c": "青",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "蛙",
+     "z": "ㄨㄚ"
+    },
+    {
+     "c": "呱",
+     "z": "ㄍㄨ"
+    },
+    {
+     "c": "呱",
+     "z": "ㄍㄨ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "叫",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:蝦蟆",
+   "target": "蝦蟆",
+   "text": "池邊有一隻蝦蟆。",
+   "ruby": [
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "隻",
+     "z": "ㄓ"
+    },
+    {
+     "c": "蝦",
+     "z": "ㄏㄚˊ"
+    },
+    {
+     "c": "蟆",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:青蛙",
+   "target": "青蛙",
+   "text": "青蛙跳進池塘裡。",
+   "ruby": [
+    {
+     "c": "青",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "蛙",
+     "z": "ㄨㄚ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "塘",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:靠近",
+   "target": "靠近",
+   "text": "小貓慢慢靠近我。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "靠",
+     "z": "ㄎㄠˋ"
+    },
+    {
+     "c": "近",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:擔心",
+   "target": "擔心",
+   "text": "媽媽擔心我著涼。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "擔",
+     "z": "ㄉㄢ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "著",
+     "z": "ㄓㄠ"
+    },
+    {
+     "c": "涼",
+     "z": "ㄌㄧㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:如果",
+   "target": "如果",
+   "text": "如果下雨就待在家。",
+   "ruby": [
+    {
+     "c": "如",
+     "z": "ㄖㄨˊ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "就",
+     "z": "ㄐㄧㄡˋ"
+    },
+    {
+     "c": "待",
+     "z": "ㄉㄞ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:腦袋瓜",
+   "target": "腦袋瓜",
+   "text": "他動動腦袋瓜想辦法。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "腦",
+     "z": "ㄋㄠˇ"
+    },
+    {
+     "c": "袋",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "瓜",
+     "z": "ㄍㄨㄚ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "辦",
+     "z": "ㄅㄢˋ"
+    },
+    {
+     "c": "法",
+     "z": "ㄈㄚˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:證明",
+   "target": "證明",
+   "text": "他努力證明自己做得到。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "努",
+     "z": "ㄋㄨˇ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "證",
+     "z": "ㄓㄥˋ"
+    },
+    {
+     "c": "明",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04:example-word:頂呱呱",
+   "target": "頂呱呱",
+   "text": "你的表現真是頂呱呱。",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "表",
+     "z": "ㄅㄧㄠˇ"
+    },
+    {
+     "c": "現",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "頂",
+     "z": "ㄉㄧㄥˇ"
+    },
+    {
+     "c": "呱",
+     "z": "ㄍㄨ"
+    },
+    {
+     "c": "呱",
+     "z": "ㄍㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:呱",
+   "type": "dictation",
+   "target": "呱",
+   "line": "小寶寶呱呱墜地，哭得大聲。（呱ㄍㄨ）",
+   "zhuyin": "ㄍㄨ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:聞",
+   "type": "dictation",
+   "target": "聞",
+   "line": "我聞到麵包的香味。（聞ㄨㄣˊ）",
+   "zhuyin": "ㄨㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:聲",
+   "type": "dictation",
+   "target": "聲",
+   "line": "門外傳來敲門的聲音。（聲ㄕㄥ）",
+   "zhuyin": "ㄕㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:猜",
+   "type": "dictation",
+   "target": "猜",
+   "line": "你猜猜看，盒子裡有什麼。（猜ㄘㄞ）",
+   "zhuyin": "ㄘㄞ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:蛙",
+   "type": "dictation",
+   "target": "蛙",
+   "line": "青蛙一跳，跳進池塘裡。（蛙ㄨㄚ）",
+   "zhuyin": "ㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:別",
+   "type": "dictation",
+   "target": "別",
+   "line": "別跑太快，小心跌倒。（別ㄅㄧㄝˊ）",
+   "zhuyin": "ㄅㄧㄝˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:靠",
+   "type": "dictation",
+   "target": "靠",
+   "line": "小船靠在岸邊停好。（靠ㄎㄠˋ）",
+   "zhuyin": "ㄎㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:近",
+   "type": "dictation",
+   "target": "近",
+   "line": "學校離我家很近，走路就到。（近ㄐㄧㄣˋ）",
+   "zhuyin": "ㄐㄧㄣˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:抓",
+   "type": "dictation",
+   "target": "抓",
+   "line": "我抓緊欄杆，慢慢下樓。（抓ㄓㄨㄚ）",
+   "zhuyin": "ㄓㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:如",
+   "type": "dictation",
+   "target": "如",
+   "line": "他的笑容如陽光一樣暖。（如ㄖㄨˊ）",
+   "zhuyin": "ㄖㄨˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:果",
+   "type": "dictation",
+   "target": "果",
+   "line": "阿公的果園裡，芒果一顆顆變黃了。（果ㄍㄨㄛˇ）",
+   "zhuyin": "ㄍㄨㄛˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:乖",
+   "type": "dictation",
+   "target": "乖",
+   "line": "小狗很乖，安靜地坐著。（乖ㄍㄨㄞ）",
+   "zhuyin": "ㄍㄨㄞ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:腦",
+   "type": "dictation",
+   "target": "腦",
+   "line": "我動腦想出一個好主意。（腦ㄋㄠˇ）",
+   "zhuyin": "ㄋㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:袋",
+   "type": "dictation",
+   "target": "袋",
+   "line": "口袋裡有一顆糖果。（袋ㄉㄞˋ）",
+   "zhuyin": "ㄉㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:瓜",
+   "type": "dictation",
+   "target": "瓜",
+   "line": "夏天的西瓜又甜又多汁。（瓜ㄍㄨㄚ）",
+   "zhuyin": "ㄍㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:證",
+   "type": "dictation",
+   "target": "證",
+   "line": "這張票是入場的證明。（證ㄓㄥˋ）",
+   "zhuyin": "ㄓㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:明",
+   "type": "dictation",
+   "target": "明",
+   "line": "明天我們要去動物園。（明ㄇㄧㄥˊ）",
+   "zhuyin": "ㄇㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-char:頂",
+   "type": "dictation",
+   "target": "頂",
+   "line": "山頂上有一座小亭子。（頂ㄉㄧㄥˇ）",
+   "zhuyin": "ㄉㄧㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:呱呱",
+   "type": "dictation",
+   "target": "呱呱",
+   "line": "青蛙呱呱地叫著。（語詞：呱呱）",
+   "zhuyin": "ㄍㄨ ㄍㄨ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:蝦蟆",
+   "type": "dictation",
+   "target": "蝦蟆",
+   "line": "池邊有一隻蝦蟆。（語詞：蝦蟆）",
+   "zhuyin": "ㄏㄚˊ ˙ㄇㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:青蛙",
+   "type": "dictation",
+   "target": "青蛙",
+   "line": "青蛙跳進池塘裡。（語詞：青蛙）",
+   "zhuyin": "ㄑㄧㄥ ㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:靠近",
+   "type": "dictation",
+   "target": "靠近",
+   "line": "小貓慢慢靠近我。（語詞：靠近）",
+   "zhuyin": "ㄎㄠˋ ㄐㄧㄣˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:擔心",
+   "type": "dictation",
+   "target": "擔心",
+   "line": "媽媽擔心我著涼。（語詞：擔心）",
+   "zhuyin": "ㄉㄢ ㄒㄧㄣ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:如果",
+   "type": "dictation",
+   "target": "如果",
+   "line": "如果下雨就待在家。（語詞：如果）",
+   "zhuyin": "ㄖㄨˊ ㄍㄨㄛˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:腦袋瓜",
+   "type": "dictation",
+   "target": "腦袋瓜",
+   "line": "他動動腦袋瓜想辦法。（語詞：腦袋瓜）",
+   "zhuyin": "ㄋㄠˇ ㄉㄞˋ ㄍㄨㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:證明",
+   "type": "dictation",
+   "target": "證明",
+   "line": "他努力證明自己做得到。（語詞：證明）",
+   "zhuyin": "ㄓㄥˋ ㄇㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l04:dictation-word:頂呱呱",
+   "type": "dictation",
+   "target": "頂呱呱",
+   "line": "你的表現真是頂呱呱。（語詞：頂呱呱）",
+   "zhuyin": "ㄉㄧㄥˇ ㄍㄨ ㄍㄨ"
+  }
+ ]
 }

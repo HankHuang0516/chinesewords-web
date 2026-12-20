@@ -10416,5 +10416,531 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l03:example-word:悄悄",
+   "target": "悄悄",
+   "text": "小貓悄悄走進房間。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "悄",
+     "z": "ㄑㄧㄠˇ"
+    },
+    {
+     "c": "悄",
+     "z": "ㄑㄧㄠˇ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "房",
+     "z": "ㄈㄤˊ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:擔心",
+   "target": "擔心",
+   "text": "媽媽擔心我著涼。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "擔",
+     "z": "ㄉㄢ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "著",
+     "z": "ㄓㄠ"
+    },
+    {
+     "c": "涼",
+     "z": "ㄌㄧㄤˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:翅膀",
+   "target": "翅膀",
+   "text": "小鳥拍著翅膀飛走了。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "拍",
+     "z": "ㄆㄞ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "翅",
+     "z": "ㄔˋ"
+    },
+    {
+     "c": "膀",
+     "z": "ㄅㄤˇ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:滑梯",
+   "target": "滑梯",
+   "text": "滑梯旁邊排了很多人。",
+   "ruby": [
+    {
+     "c": "滑",
+     "z": "ㄏㄨㄚˊ"
+    },
+    {
+     "c": "梯",
+     "z": "ㄊㄧ"
+    },
+    {
+     "c": "旁",
+     "z": "ㄆㄤˊ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "排",
+     "z": "ㄆㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:終於",
+   "target": "終於",
+   "text": "雨終於停下來了。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "終",
+     "z": "ㄓㄨㄥ"
+    },
+    {
+     "c": "於",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "停",
+     "z": "ㄊㄧㄥˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:樹木",
+   "target": "樹木",
+   "text": "公園裡的樹木很高。",
+   "ruby": [
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "木",
+     "z": "ㄇㄨˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:這些",
+   "target": "這些",
+   "text": "這些書都是我的。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "些",
+     "z": "ㄒㄧㄝ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "都",
+     "z": "ㄉㄡ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l03:example-word:同伴",
+   "target": "同伴",
+   "text": "我和同伴一起玩球。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "和",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "同",
+     "z": "ㄊㄨㄥˊ"
+    },
+    {
+     "c": "伴",
+     "z": "ㄅㄢˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:紫",
+   "type": "dictation",
+   "target": "紫",
+   "line": "院子裡開滿紫色的花。（紫ㄗˇ）",
+   "zhuyin": "ㄗˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:北",
+   "type": "dictation",
+   "target": "北",
+   "line": "我們往北方走就能到車站。（北ㄅㄟˇ）",
+   "zhuyin": "ㄅㄟˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:悄",
+   "type": "dictation",
+   "target": "悄",
+   "line": "小妹妹悄悄躲在門後面。（悄ㄑㄧㄠˇ）",
+   "zhuyin": "ㄑㄧㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:擔",
+   "type": "dictation",
+   "target": "擔",
+   "line": "媽媽擔心我會淋到雨。（擔ㄉㄢ）",
+   "zhuyin": "ㄉㄢ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:翅",
+   "type": "dictation",
+   "target": "翅",
+   "line": "蝴蝶的翅膀有美麗花紋。（翅ㄔˋ）",
+   "zhuyin": "ㄔˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:膀",
+   "type": "dictation",
+   "target": "膀",
+   "line": "鳥兒拍動翅膀飛上天空。（膀ㄅㄤˇ）",
+   "zhuyin": "ㄅㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:讓",
+   "type": "dictation",
+   "target": "讓",
+   "line": "請讓座給需要的人坐。（讓ㄖㄤˋ）",
+   "zhuyin": "ㄖㄤˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:溜",
+   "type": "dictation",
+   "target": "溜",
+   "line": "弟弟溜下溜滑梯開心大笑。（溜ㄌㄧㄡ）",
+   "zhuyin": "ㄌㄧㄡ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:滑",
+   "type": "dictation",
+   "target": "滑",
+   "line": "地板很滑走路要小心。（滑ㄏㄨㄚˊ）",
+   "zhuyin": "ㄏㄨㄚˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:梯",
+   "type": "dictation",
+   "target": "梯",
+   "line": "我們爬樓梯到二樓教室。（梯ㄊㄧ）",
+   "zhuyin": "ㄊㄧ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:碰",
+   "type": "dictation",
+   "target": "碰",
+   "line": "我的手碰到冰冰的水。（碰ㄆㄥˋ）",
+   "zhuyin": "ㄆㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:遇",
+   "type": "dictation",
+   "target": "遇",
+   "line": "我在路上遇見老朋友。（遇ㄩˋ）",
+   "zhuyin": "ㄩˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:鳥",
+   "type": "dictation",
+   "target": "鳥",
+   "line": "樹上的鳥唱著好聽的歌。（鳥ㄋㄧㄠˇ）",
+   "zhuyin": "ㄋㄧㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:終",
+   "type": "dictation",
+   "target": "終",
+   "line": "比賽終於結束了大家歡呼。（終ㄓㄨㄥ）",
+   "zhuyin": "ㄓㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:於",
+   "type": "dictation",
+   "target": "於",
+   "line": "這本書屬於圖書館的。（於ㄩˊ）",
+   "zhuyin": "ㄩˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:木",
+   "type": "dictation",
+   "target": "木",
+   "line": "木頭做的椅子很堅固。（木ㄇㄨˋ）",
+   "zhuyin": "ㄇㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:些",
+   "type": "dictation",
+   "target": "些",
+   "line": "桌上有一些新鮮的水果。（些ㄒㄧㄝ）",
+   "zhuyin": "ㄒㄧㄝ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-char:伴",
+   "type": "dictation",
+   "target": "伴",
+   "line": "陪伴奶奶散步我很開心。（伴ㄅㄢˋ）",
+   "zhuyin": "ㄅㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:悄悄",
+   "type": "dictation",
+   "target": "悄悄",
+   "line": "小貓悄悄走進房間。（語詞：悄悄）",
+   "zhuyin": "ㄑㄧㄠˇ ㄑㄧㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:擔心",
+   "type": "dictation",
+   "target": "擔心",
+   "line": "媽媽擔心我著涼。（語詞：擔心）",
+   "zhuyin": "ㄉㄢ ㄒㄧㄣ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:翅膀",
+   "type": "dictation",
+   "target": "翅膀",
+   "line": "小鳥拍著翅膀飛走了。（語詞：翅膀）",
+   "zhuyin": "ㄔˋ ㄅㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:滑梯",
+   "type": "dictation",
+   "target": "滑梯",
+   "line": "滑梯旁邊排了很多人。（語詞：滑梯）",
+   "zhuyin": "ㄏㄨㄚˊ ㄊㄧ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:終於",
+   "type": "dictation",
+   "target": "終於",
+   "line": "雨終於停下來了。（語詞：終於）",
+   "zhuyin": "ㄓㄨㄥ ㄩˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:樹木",
+   "type": "dictation",
+   "target": "樹木",
+   "line": "公園裡的樹木很高。（語詞：樹木）",
+   "zhuyin": "ㄕㄨˋ ㄇㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:這些",
+   "type": "dictation",
+   "target": "這些",
+   "line": "這些書都是我的。（語詞：這些）",
+   "zhuyin": "ㄓㄜˋ ㄒㄧㄝ"
+  },
+  {
+   "id": "hanlin-g2-b-l03:dictation-word:同伴",
+   "type": "dictation",
+   "target": "同伴",
+   "line": "我和同伴一起玩球。（語詞：同伴）",
+   "zhuyin": "ㄊㄨㄥˊ ㄅㄢˋ"
+  }
+ ]
 }

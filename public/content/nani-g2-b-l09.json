@@ -6094,5 +6094,511 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l09:example-word:安排",
+   "target": "安排",
+   "text": "媽媽安排好行程。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "安",
+     "z": "ㄢ"
+    },
+    {
+     "c": "排",
+     "z": "ㄆㄞˊ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "行",
+     "z": "ㄒㄧㄥˊ"
+    },
+    {
+     "c": "程",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:介紹",
+   "target": "介紹",
+   "text": "他介紹自己的畫。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "介",
+     "z": "ㄐㄧㄝˋ"
+    },
+    {
+     "c": "紹",
+     "z": "ㄕㄠˋ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:其中",
+   "target": "其中",
+   "text": "其中一本書是我的。",
+   "ruby": [
+    {
+     "c": "其",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "中",
+     "z": "ㄓㄨㄥ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "本",
+     "z": "ㄅㄣˇ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:蛋糕",
+   "target": "蛋糕",
+   "text": "生日蛋糕真好吃。",
+   "ruby": [
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "日",
+     "z": "ㄖˋ"
+    },
+    {
+     "c": "蛋",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "糕",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:休息",
+   "target": "休息",
+   "text": "累了就休息一下。",
+   "ruby": [
+    {
+     "c": "累",
+     "z": "ㄌㄟˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "就",
+     "z": "ㄐㄧㄡˋ"
+    },
+    {
+     "c": "休",
+     "z": "ㄒㄧㄡ"
+    },
+    {
+     "c": "息",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:猴子",
+   "target": "猴子",
+   "text": "小猴子爬上大樹。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "猴",
+     "z": "ㄏㄡˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "爬",
+     "z": "ㄆㄚˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:精采",
+   "target": "精采",
+   "text": "這場表演十分精采。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "表",
+     "z": "ㄅㄧㄠˇ"
+    },
+    {
+     "c": "演",
+     "z": "ㄧㄢˇ"
+    },
+    {
+     "c": "十",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "分",
+     "z": "ㄈㄣ"
+    },
+    {
+     "c": "精",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "采",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l09:example-word:希望",
+   "target": "希望",
+   "text": "我希望家人健康。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "希",
+     "z": "ㄒㄧ"
+    },
+    {
+     "c": "望",
+     "z": "ㄨㄤˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "健",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "康",
+     "z": "ㄎㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l09:dictation-char:排",
+   "type": "dictation",
+   "target": "排",
+   "line": "我們排隊。（排ㄆㄞˊ）",
+   "zhuyin": "ㄆㄞˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:介",
+   "type": "dictation",
+   "target": "介",
+   "line": "我介紹自己。（介ㄐㄧㄝˋ）",
+   "zhuyin": "ㄐㄧㄝˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:紹",
+   "type": "dictation",
+   "target": "紹",
+   "line": "介紹好朋友。（紹ㄕㄠˋ）",
+   "zhuyin": "ㄕㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:其",
+   "type": "dictation",
+   "target": "其",
+   "line": "其中一本書。（其ㄑㄧˊ）",
+   "zhuyin": "ㄑㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:賣",
+   "type": "dictation",
+   "target": "賣",
+   "line": "阿姨賣蛋糕。（賣ㄇㄞˋ）",
+   "zhuyin": "ㄇㄞˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:帽",
+   "type": "dictation",
+   "target": "帽",
+   "line": "我戴帽子。（帽ㄇㄠˋ）",
+   "zhuyin": "ㄇㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:蛋",
+   "type": "dictation",
+   "target": "蛋",
+   "line": "蛋糕真好吃。（蛋ㄉㄢˋ）",
+   "zhuyin": "ㄉㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:糕",
+   "type": "dictation",
+   "target": "糕",
+   "line": "我吃蛋糕。（糕ㄍㄠ）",
+   "zhuyin": "ㄍㄠ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:扶",
+   "type": "dictation",
+   "target": "扶",
+   "line": "扶著爺爺走。（扶ㄈㄨˊ）",
+   "zhuyin": "ㄈㄨˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:買",
+   "type": "dictation",
+   "target": "買",
+   "line": "媽媽買蛋糕。（買ㄇㄞˇ）",
+   "zhuyin": "ㄇㄞˇ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:休",
+   "type": "dictation",
+   "target": "休",
+   "line": "我們休息一下。（休ㄒㄧㄡ）",
+   "zhuyin": "ㄒㄧㄡ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:息",
+   "type": "dictation",
+   "target": "息",
+   "line": "休息真舒服。（息ㄒㄧˊ）",
+   "zhuyin": "ㄒㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:拿",
+   "type": "dictation",
+   "target": "拿",
+   "line": "我拿著書。（拿ㄋㄚˊ）",
+   "zhuyin": "ㄋㄚˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:精",
+   "type": "dictation",
+   "target": "精",
+   "line": "故事真精采。（精ㄐㄧㄥ）",
+   "zhuyin": "ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:采",
+   "type": "dictation",
+   "target": "采",
+   "line": "精采的故事。（采ㄘㄞˇ）",
+   "zhuyin": "ㄘㄞˇ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:希",
+   "type": "dictation",
+   "target": "希",
+   "line": "我希望長大。（希ㄒㄧ）",
+   "zhuyin": "ㄒㄧ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:望",
+   "type": "dictation",
+   "target": "望",
+   "line": "望著天空。（望ㄨㄤˋ）",
+   "zhuyin": "ㄨㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-char:讀",
+   "type": "dictation",
+   "target": "讀",
+   "line": "我讀故事書。（讀ㄉㄨˊ）",
+   "zhuyin": "ㄉㄨˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:安排",
+   "type": "dictation",
+   "target": "安排",
+   "line": "媽媽安排好行程。（語詞：安排）",
+   "zhuyin": "ㄢ ㄆㄞˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:介紹",
+   "type": "dictation",
+   "target": "介紹",
+   "line": "他介紹自己的畫。（語詞：介紹）",
+   "zhuyin": "ㄐㄧㄝˋ ㄕㄠˋ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:其中",
+   "type": "dictation",
+   "target": "其中",
+   "line": "其中一本書是我的。（語詞：其中）",
+   "zhuyin": "ㄑㄧˊ ㄓㄨㄥ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:蛋糕",
+   "type": "dictation",
+   "target": "蛋糕",
+   "line": "生日蛋糕真好吃。（語詞：蛋糕）",
+   "zhuyin": "ㄉㄢˋ ㄍㄠ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:休息",
+   "type": "dictation",
+   "target": "休息",
+   "line": "累了就休息一下。（語詞：休息）",
+   "zhuyin": "ㄒㄧㄡ ㄒㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:猴子",
+   "type": "dictation",
+   "target": "猴子",
+   "line": "小猴子爬上大樹。（語詞：猴子）",
+   "zhuyin": "ㄏㄡˊ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:精采",
+   "type": "dictation",
+   "target": "精采",
+   "line": "這場表演十分精采。（語詞：精采）",
+   "zhuyin": "ㄐㄧㄥ ㄘㄞˇ"
+  },
+  {
+   "id": "nani-g2-b-l09:dictation-word:希望",
+   "type": "dictation",
+   "target": "希望",
+   "line": "我希望家人健康。（語詞：希望）",
+   "zhuyin": "ㄒㄧ ㄨㄤˋ"
+  }
+ ]
 }

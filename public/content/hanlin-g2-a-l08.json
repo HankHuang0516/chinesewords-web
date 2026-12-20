@@ -10064,5 +10064,581 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l08:example-word:介紹",
+   "target": "介紹",
+   "text": "我來介紹我的朋友。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "介",
+     "z": "ㄐㄧㄝˋ"
+    },
+    {
+     "c": "紹",
+     "z": "ㄕㄠˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:圓形",
+   "target": "圓形",
+   "text": "月亮看起來是圓形的。",
+   "ruby": [
+    {
+     "c": "月",
+     "z": "ㄩㄝˋ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "圓",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "形",
+     "z": "ㄒㄧㄥˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:白紙",
+   "target": "白紙",
+   "text": "我在白紙上畫畫。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "白",
+     "z": "ㄅㄞˊ"
+    },
+    {
+     "c": "紙",
+     "z": "ㄓˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:舉手",
+   "target": "舉手",
+   "text": "回答問題要先舉手。",
+   "ruby": [
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "答",
+     "z": "ㄉㄚˊ"
+    },
+    {
+     "c": "問",
+     "z": "ㄨㄣˋ"
+    },
+    {
+     "c": "題",
+     "z": "ㄊㄧˊ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "先",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "舉",
+     "z": "ㄐㄩˇ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:食材",
+   "target": "食材",
+   "text": "媽媽買了新鮮食材。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "買",
+     "z": "ㄇㄞˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "新",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "鮮",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "食",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "材",
+     "z": "ㄘㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:蝦子",
+   "target": "蝦子",
+   "text": "盤子裡有大蝦子。",
+   "ruby": [
+    {
+     "c": "盤",
+     "z": "ㄆㄢˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "蝦",
+     "z": "ㄒㄧㄚ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:米線",
+   "target": "米線",
+   "text": "我喜歡吃熱熱的米線。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "熱",
+     "z": "ㄖㄜˋ"
+    },
+    {
+     "c": "熱",
+     "z": "ㄖㄜˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "米",
+     "z": "ㄇㄧˇ"
+    },
+    {
+     "c": "線",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:各種",
+   "target": "各種",
+   "text": "花園裡有各種花朵。",
+   "ruby": [
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "各",
+     "z": "ㄍㄜˋ"
+    },
+    {
+     "c": "種",
+     "z": "ㄓㄨㄥˋ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l08:example-word:青菜",
+   "target": "青菜",
+   "text": "多吃青菜身體好。",
+   "ruby": [
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "青",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "菜",
+     "z": "ㄘㄞˋ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "體",
+     "z": "ㄊㄧˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:介",
+   "type": "dictation",
+   "target": "介",
+   "line": "老師請我介紹自己的畫。（介ㄐㄧㄝˋ）",
+   "zhuyin": "ㄐㄧㄝˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:圓",
+   "type": "dictation",
+   "target": "圓",
+   "line": "月亮今晚看起來又圓又亮。（圓ㄩㄢˊ）",
+   "zhuyin": "ㄩㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:形",
+   "type": "dictation",
+   "target": "形",
+   "line": "這塊餅乾的形狀像星星。（形ㄒㄧㄥˊ）",
+   "zhuyin": "ㄒㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:白",
+   "type": "dictation",
+   "target": "白",
+   "line": "小白兔在草地上跳來跳去。（白ㄅㄞˊ）",
+   "zhuyin": "ㄅㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:紙",
+   "type": "dictation",
+   "target": "紙",
+   "line": "我用彩色紙摺了一隻船。（紙ㄓˇ）",
+   "zhuyin": "ㄓˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:米",
+   "type": "dictation",
+   "target": "米",
+   "line": "媽媽買了一包米回家。（米ㄇㄧˇ）",
+   "zhuyin": "ㄇㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:變",
+   "type": "dictation",
+   "target": "變",
+   "line": "天氣變冷了，要穿外套。（變ㄅㄧㄢˋ）",
+   "zhuyin": "ㄅㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:軟",
+   "type": "dictation",
+   "target": "軟",
+   "line": "這張沙發坐起來好軟。（軟ㄖㄨㄢˇ）",
+   "zhuyin": "ㄖㄨㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:搶",
+   "type": "dictation",
+   "target": "搶",
+   "line": "大家搶著回答老師的問題。（搶ㄑㄧㄤˇ）",
+   "zhuyin": "ㄑㄧㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:材",
+   "type": "dictation",
+   "target": "材",
+   "line": "這些食材可以煮一鍋湯。（材ㄘㄞˊ）",
+   "zhuyin": "ㄘㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:蝦",
+   "type": "dictation",
+   "target": "蝦",
+   "line": "盤子裡的蝦子紅通通的。（蝦ㄒㄧㄚ）",
+   "zhuyin": "ㄒㄧㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:線",
+   "type": "dictation",
+   "target": "線",
+   "line": "奶奶用紅線縫好我的鈕扣。（線ㄒㄧㄢˋ）",
+   "zhuyin": "ㄒㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:各",
+   "type": "dictation",
+   "target": "各",
+   "line": "各位同學請排好隊。（各ㄍㄜˋ）",
+   "zhuyin": "ㄍㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:種",
+   "type": "dictation",
+   "target": "種",
+   "line": "花盆裡有一顆小種子。（種ㄓㄨㄥˇ）",
+   "zhuyin": "ㄓㄨㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:菜",
+   "type": "dictation",
+   "target": "菜",
+   "line": "菜園裡的菜長得很高。（菜ㄘㄞˋ）",
+   "zhuyin": "ㄘㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:接",
+   "type": "dictation",
+   "target": "接",
+   "line": "我接到同學傳來的球。（接ㄐㄧㄝ）",
+   "zhuyin": "ㄐㄧㄝ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:聽",
+   "type": "dictation",
+   "target": "聽",
+   "line": "我聽見窗外有鳥叫聲。（聽ㄊㄧㄥ）",
+   "zhuyin": "ㄊㄧㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-char:更",
+   "type": "dictation",
+   "target": "更",
+   "line": "今天的風比昨天更涼。（更ㄍㄥˋ）",
+   "zhuyin": "ㄍㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:介紹",
+   "type": "dictation",
+   "target": "介紹",
+   "line": "我來介紹我的朋友。（語詞：介紹）",
+   "zhuyin": "ㄐㄧㄝˋ ㄕㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:圓形",
+   "type": "dictation",
+   "target": "圓形",
+   "line": "月亮看起來是圓形的。（語詞：圓形）",
+   "zhuyin": "ㄩㄢˊ ㄒㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:白紙",
+   "type": "dictation",
+   "target": "白紙",
+   "line": "我在白紙上畫畫。（語詞：白紙）",
+   "zhuyin": "ㄅㄞˊ ㄓˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:舉手",
+   "type": "dictation",
+   "target": "舉手",
+   "line": "回答問題要先舉手。（語詞：舉手）",
+   "zhuyin": "ㄐㄩˇ ㄕㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:食材",
+   "type": "dictation",
+   "target": "食材",
+   "line": "媽媽買了新鮮食材。（語詞：食材）",
+   "zhuyin": "ㄕˊ ㄘㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:蝦子",
+   "type": "dictation",
+   "target": "蝦子",
+   "line": "盤子裡有大蝦子。（語詞：蝦子）",
+   "zhuyin": "ㄒㄧㄚ ˙ㄗ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:米線",
+   "type": "dictation",
+   "target": "米線",
+   "line": "我喜歡吃熱熱的米線。（語詞：米線）",
+   "zhuyin": "ㄇㄧˇ ㄒㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:各種",
+   "type": "dictation",
+   "target": "各種",
+   "line": "花園裡有各種花朵。（語詞：各種）",
+   "zhuyin": "ㄍㄜˋ ㄓㄨㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l08:dictation-word:青菜",
+   "type": "dictation",
+   "target": "青菜",
+   "line": "多吃青菜身體好。（語詞：青菜）",
+   "zhuyin": "ㄑㄧㄥ ㄘㄞˋ"
+  }
+ ]
 }
