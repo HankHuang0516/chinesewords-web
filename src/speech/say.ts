@@ -1,23 +1,37 @@
 // 語音：提示句與代表詞用 AI 生成錄音（Vivian，public/voice/bpmf/），
 // 回饋由陪伴角色圓圓用自己的固定聲音念（public/voice/companions/yuanyuan/），
-// 注音符號本身維持教育部錄音（[[audio/bpmf/...]]），查不到錄音才退回瀏覽器朗讀。
+// 注音符號本身維持教育部錄音（[[audio/bpmf/...]]），查不到錄音才退回瀏覽器朗讀
+// （只用台灣國語聲線，沒有相符聲線就不念，不退回粵語；看板 #542）。
 import { SPEED_RATE, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
 import { createLineRotation, type CompanionLine, type CompanionLineCategory } from '../companions/lines';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
+/**
+ * 台灣國語聲線（qa-playbook #108，看板 #542）：只接受台灣國語。
+ * 接受：lang === 'zh-TW'（台灣國語，精確相符）；lang 為 cmn-TW／cmn-Hant-TW
+ * （同一種台灣國語，只是平台用 cmn 標籤回報）；名稱含 Taiwan／臺灣／台灣／
+ * HsiaoChen／美佳／Mei-Jia（廠商名稱指明台灣聲線，lang 標籤不準時仍可認）。
+ * 不接受：zh-HK、yue-*（粵語，例詞是國語，念出來音調全錯）；zh-CN、
+ * cmn-Hans-CN（普通話，不是台灣國語，注音例詞讀音會走音）；其他 zh-* 一律不接受，
+ * 不再用「任何中文聲線」退回。
+ */
+export function isTaiwanMandarinVoice(v: SpeechSynthesisVoice): boolean {
+  if (v.lang === 'zh-TW') return true;
+  if (/^cmn(-Hant)?-TW$/i.test(v.lang)) return true;
+  return /Taiwan|臺灣|台灣|HsiaoChen|美佳|Mei-Jia/i.test(v.name);
+}
+
 function pickVoice(): SpeechSynthesisVoice | null {
   if (voicePicked) return voice;
   const voices = window.speechSynthesis?.getVoices() ?? [];
   if (voices.length === 0) return null;
   voicePicked = true;
-  const byName = (re: RegExp) => voices.find((v) => re.test(v.name));
   voice =
     voices.find((v) => v.lang === 'zh-TW' && /美佳|Mei-Jia/i.test(v.name)) ??
     voices.find((v) => v.lang === 'zh-TW') ??
-    byName(/Taiwan|臺灣|台灣|HsiaoChen/i) ??
-    voices.find((v) => v.lang.startsWith('zh')) ??
+    voices.find((v) => isTaiwanMandarinVoice(v)) ??
     null;
   return voice;
 }
@@ -31,9 +45,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 
 export function hasTaiwanVoice(): boolean {
   const voices = window.speechSynthesis?.getVoices() ?? [];
-  return voices.some(
-    (v) => v.lang === 'zh-TW' || /Taiwan|臺灣|台灣|HsiaoChen|美佳|Mei-Jia/i.test(v.name),
-  );
+  return voices.some(isTaiwanMandarinVoice);
 }
 
 const CLIP = /\[\[([^\]]+)\]\]/;
@@ -73,11 +85,14 @@ export function say(text: string): void {
 function utter(text: string, onEnd: () => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
+  const v = pickVoice();
+  // 沒有台灣國語聲線就不念：不要退回粵語／普通話聲線（qa-playbook #108，看板 #542）。
+  // 首頁已有「這台裝置還沒有台灣國語聲音」提示（hasTaiwanVoice），這裡靜默就是無錄音狀態。
+  if (!v) { onEnd(); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
   u.rate = SPEED_RATE[currentSettings().speed];
-  const v = pickVoice();
-  if (v) u.voice = v;
+  u.voice = v;
   let finished = false;
   const done = () => { if (!finished) { finished = true; onEnd(); } };
   u.onend = done;
