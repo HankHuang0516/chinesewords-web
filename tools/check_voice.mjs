@@ -36,6 +36,8 @@ let bytes = 0;
 // 看板 #639：逐段全數 frame 解析計數（distinct 檔、索引條目、總 frames）。
 let decodedFiles = 0;
 let decodedFrames = 0;
+let decodedMaxDuration = 0;
+let longStoryFiles = 0;
 const decodedNames = new Set();
 for (const e of entries) {
   const { id, file, text, zhuyin, kind, lesson } = e;
@@ -84,13 +86,16 @@ for (const e of entries) {
     decodedNames.add(file);
     const buf = audioBuf ?? fs.readFileSync(file);
     const parsed = parseMp3Frames(buf);
-    const maxDuration = kind === 'story' ? 30 : 15;
-    if (!parsed || parsed.channels !== 1 || parsed.sampleRate !== 24000 ||
-        !(parsed.duration >= 0.2 && parsed.duration <= maxDuration)) {
+    // 「無法解析」只判能不能播：frame 全走完且時長 > 0。聲道/取樣率/
+    // 時長上限是規格檢查，維持下方 ffprobe probe 的「音檔規格不符」，
+    // 不混進 CI 基準（長故事頁可播但超過舊上限，不算解析失敗）。
+    if (!parsed || !(parsed.duration > 0)) {
       problems.push(`音檔無法解析：${id}`);
     } else {
       decodedFiles += 1;
       decodedFrames += parsed.frames;
+      decodedMaxDuration = Math.max(decodedMaxDuration, parsed.duration);
+      if (kind === 'story' && parsed.duration > 30) longStoryFiles += 1;
     }
   }
   if (probe && !viaB64) {
@@ -189,7 +194,7 @@ for (const file of files('src').filter(f => /\.tsx?$/.test(f) && !f.endsWith('.d
 for (let stars = 0; stars <= 3; stars++) check(`測驗做完了，得到 ${stars} 顆星！`, 'Quiz');
 console.log(`Vivian: ${entries.length - missing}/${entries.length} 筆；${catalogs.size} 份索引；音檔 ${bytes} bytes；${seenFallback.size} 條文字回退＋測驗遮字提示。`);
 const indexEntries = [...catalogs.values()].reduce((n, c) => n + Object.keys(c.files).length, 0);
-console.log(`逐段全數檢查：索引條目 ${indexEntries}；distinct 音檔 ${decodedNames.size}；frame 解析通過 ${decodedFiles} 檔/${decodedFrames} frames；未解釋 ${decodedNames.size - decodedFiles}。`);
+console.log(`逐段全數檢查：索引條目 ${indexEntries}；distinct 音檔 ${decodedNames.size}；frame 解析通過 ${decodedFiles} 檔/${decodedFrames} frames；最長 ${decodedMaxDuration.toFixed(1)}s；長故事(>30s) ${longStoryFiles} 檔；未解釋 ${decodedNames.size - decodedFiles}。`);
 console.log('格式檢查：MP3 frame 全數解析' + (probe ? '＋ffprobe' : '') + (offlineTree ? '；大小與存在性來自 Git 音檔樹（frame 未跑）' : ''));
 if (process.argv.includes('--ci-baseline')) {
   const counts = {};
