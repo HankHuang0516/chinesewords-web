@@ -17,6 +17,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const pendingSeal = useRef<{ index: number; hash: string } | null>(null);
   const previousHash = useRef('');
   const restore = useRef<number | null>(null);
+  const restoring = useRef(false);
   const sameSession = (entry?: Entry) => entry?.session === active.current.session;
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
@@ -38,7 +39,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     history.scrollRestoration = 'manual';
     write(active.current, true);
     const savePosition = () => {
-      if (currentHash() === active.current.hash && !reversing.current) {
+      if (currentHash() === active.current.hash && !reversing.current && !restoring.current) {
         positions.current.set(active.current.index, scrollY);
       }
     };
@@ -108,8 +109,15 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
 
   useLayoutEffect(() => {
     if (restore.current === null) return;
-    window.scrollTo(0, restore.current);
+    const target = restore.current;
     restore.current = null;
+    restoring.current = true;
+    const applyScroll = () => window.scrollTo(0, target);
+    applyScroll();
+    const raf = requestAnimationFrame(applyScroll);
+    const timers = [50, 150, 350].map(ms => setTimeout(applyScroll, ms));
+    const done = setTimeout(() => { applyScroll(); restoring.current = false; }, 500);
+    return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); clearTimeout(done); restoring.current = false; };
   }, [revision]);
 
   const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
