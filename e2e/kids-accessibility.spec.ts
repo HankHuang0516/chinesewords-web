@@ -43,7 +43,7 @@ test('首頁、設定、練習與關於頁的操作區至少 56px，字卡至少
 
 test('關於頁家長說明的 2 秒不被拆開，且獨立置於不透明底上', async ({page}) => {
   await page.goto('./#/about');
-  const time = page.locator('.about-list h2 .about-hold-duration');
+  const time = page.locator('h2.about-hold-heading .about-hold-duration');
   await expect(time).toHaveText('2 秒');
   expect(await time.evaluate(node => getComputedStyle(node).whiteSpace)).toBe('nowrap');
   await time.scrollIntoViewIfNeeded();

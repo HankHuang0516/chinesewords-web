@@ -376,7 +376,7 @@
     margin-top: var(--stroke-layout-5);
   }
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .writer-box {
-    width: min(100%, 41vw) !important;
+    width: min(100%, 49vw) !important;
   }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-demo .r2-stroke-action {
     width: 21.5vw;
@@ -536,5 +536,18 @@
   .flow-stroke.flow-screen.clay-stroke .r2-writing-focus { margin-top: var(--space-32); }
   .flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
     width: min(100%, 46dvh, 404px) !important;
+  }
+}
+
+/* 看板 #468：手機雙板寫字區太窄（360 寬 writer-box 僅 140px < 168）。
+   加寬雙板容器並放大寫字板，示範板同步，控制鈕仍在首屏內。 */
+@media (max-width: 760px) {
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) {
+    width: 100%;
+    column-gap: var(--space-4);
+    margin-top: 0;
+  }
+  .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .writer-box {
+    width: min(100%, 49vw) !important;
   }
 }

@@ -524,3 +524,8 @@
  /* cast girl box top 390 crossed last paragraph box bottom 408 (real font) */
  #root .clay-about .r1-about-mobile-cast img:last-child{transform:translateY(24px)!important}
 }
+
+/* #467: rainbow emblem sits behind the opaque about panel at every size
+   (mobile already hidden in #203); its box still crossed the copy.
+   Hide the emblem so no decoration box covers about text. */
+#root .clay-about .r1-about-emblem{display:none!important}

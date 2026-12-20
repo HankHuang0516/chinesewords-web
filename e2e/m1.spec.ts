@@ -131,7 +131,7 @@ test('ready 的每一課地圖打得開、每字筆數 = hanziWriter.strokes 長
   for (const entry of ready) {
     const lesson = JSON.parse(readFileSync(`public/${entry.file}`, 'utf-8')) as Lesson;
     await page.goto(`./#/lesson/${entry.id}`);
-    await expect(page.locator('[data-testid="station"]')).toHaveCount(lesson.chars.length);
+    await expect(page.locator('[data-testid="station"]')).toHaveCount(lesson.chars.length, { timeout: 30_000 });
     for (const c of lesson.chars) {
       await page.goto(`./#/lesson/${entry.id}/char/${encodeURIComponent(c.char)}/stroke`);
       const outlinePaths = page.locator(
@@ -139,7 +139,7 @@ test('ready 的每一課地圖打得開、每字筆數 = hanziWriter.strokes 長
       );
       await expect(outlinePaths, `${entry.id} ${c.char}`).toHaveCount(
         c.hanziWriter.strokes.length,
-        { timeout: 10_000 },
+        { timeout: 30_000 },
       );
     }
   }

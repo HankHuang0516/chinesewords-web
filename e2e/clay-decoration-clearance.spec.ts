@@ -55,7 +55,9 @@ for (const [width, height] of [[360,640],[360,780],[412,730],[1024,768]]) {
     await page.goto('./#/about');
     await expect(page.getByTestId('about-build')).toContainText('2026-12-16 04:30:00');
     const rainbow = page.locator('img.r1-about-rainbow');
-    await expect(rainbow).toBeVisible();
+    // #203/#467: the emblem is hidden behind the opaque about panel at
+    // every size; it must stay hidden and cover no copy.
+    await expect(rainbow).toBeHidden();
     expect(await overlappingPixels(rainbow, '.clay-about button, .clay-about h1, .clay-about h2, .about-box p')).toEqual([]);
   });
 }

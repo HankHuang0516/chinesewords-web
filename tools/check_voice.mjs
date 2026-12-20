@@ -52,13 +52,27 @@ for (const e of entries) {
     }
   }
   if (writing) continue;
-  const size = offlineTree ? offlineTree.get(file) : (fs.existsSync(file) ? fs.statSync(file).size : undefined);
+  // 資產以 .mp3.b64 提交、合併時執行器 assets.decode 還原 mp3（connector 不能推二進位）：
+  // mp3 不在時認同名 .b64，但須驗證 base64 可解且為 mp3，解碼後大小照常計入門檻。
+  let size = offlineTree ? offlineTree.get(file) : (fs.existsSync(file) ? fs.statSync(file).size : undefined);
+  let viaB64 = false;
+  if (size === undefined && !offlineTree && fs.existsSync(`${file}.b64`)) {
+    const text64 = read(`${file}.b64`).replace(/\s/g, '');
+    const buf = /^[A-Za-z0-9+/]+={0,2}$/.test(text64) ? Buffer.from(text64, 'base64') : Buffer.alloc(0);
+    const isMp3 = buf.subarray(0, 3).toString('latin1') === 'ID3' ||
+      (buf.length > 1 && buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0);
+    if (isMp3) { size = buf.length; viaB64 = true; }
+  }
+  if (size === undefined && offlineTree && offlineTree.has(`${file}.b64`)) {
+    size = Math.floor(offlineTree.get(`${file}.b64`) * 3 / 4);
+    viaB64 = true;
+  }
   if (size === undefined) { missing++; if (!allowMissing) problems.push(`缺檔：${id} ${file}`); continue; }
   bytes += size;
   if (size <= 1024) problems.push(`檔案過小：${id} ${size} bytes`);
   if (size > 200_000) warn(`單檔超過 200 KB：${id} ${size} bytes`);
   totals.set(lesson, (totals.get(lesson) ?? 0) + size);
-  if (probe) {
+  if (probe && !viaB64) {
     try {
       const { streams: [a], format } = JSON.parse(execFileSync('ffprobe', [
         '-v', 'error', '-select_streams', 'a:0', '-show_entries',
