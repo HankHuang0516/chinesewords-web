@@ -110,6 +110,14 @@
   flex: 1 1 0 !important;
 }
 
+/* 看板 #427：家長頁 .big-btn 固定寬/min-width 280px !important，
+   320px 時意見回饋入口鈕右緣超出畫面造成 overflowX。入口鈕改不超過容器寬，
+   較寬螢幕維持原 280px。 */
+#root .clay-parent .parent-feedback-entry .parent-feedback-open {
+  width: min(280px, 100%) !important;
+  min-width: min(280px, 100%) !important;
+}
+
 /* 表單長標籤在窄螢幕可換行，不沿用家長頁的單行標籤樣式。 */
 #root .clay-parent .parent-feedback-sheet .parent-feedback-field {
   white-space: normal;
