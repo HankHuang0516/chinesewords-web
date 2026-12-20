@@ -269,7 +269,7 @@ function CharStroke({
       <aside className="stroke-side">
         <div className="stroke-reference">
           <p className="stroke-meta stroke-meta-inline" data-testid="stroke-meta-inline">
-            <span>注音：{data.zhuyin}</span>
+            {currentSettings().zhuyin && <span>注音：{data.zhuyin}</span>}
             <span>部首：{data.radical}</span>
             <span className="stroke-count">{data.strokeCount} 畫</span>
           </p>
