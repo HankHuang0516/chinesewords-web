@@ -87,12 +87,26 @@ test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放',
 test('秋字的 Vivian 實際音檔照慢速與小音量設定播放',async({page})=>{
   await page.addInitScript(()=>{
     localStorage.setItem('chinesewords-voice-note-seen','1');
+    // iOS uses a Web Audio gain instead of relying on the media element's volume alone.
+    const mediaGains = new WeakMap<HTMLMediaElement, GainNode>();
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (this: AudioNode, ...args: unknown[]) {
+      const result = Reflect.apply(connect, this, args);
+      if (this instanceof MediaElementAudioSourceNode && args[0] instanceof GainNode) {
+        mediaGains.set(this.mediaElement, args[0]);
+      }
+      return result;
+    } as typeof AudioNode.prototype.connect;
     const original=HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play=function(this:HTMLMediaElement){
       const playing=this;
       playing.addEventListener('timeupdate',()=>{
         if(playing.currentTime>0 && new URL(playing.currentSrc).pathname.endsWith('/voice/k1-03/k1-l03-char-01.mp3')){
-          document.body.dataset.actualClip=[playing.playbackRate,Number(playing.volume.toFixed(3))].join('|');
+          const gain = mediaGains.get(playing);
+          const effectiveVolume = playing.volume * (gain?.gain.value ?? 1);
+          document.body.dataset.actualClip = [playing.playbackRate, Number(effectiveVolume.toFixed(3))].join('|');
+          document.body.dataset.volumeRoute = gain ? 'webaudio' : 'element';
+          if (gain) document.body.dataset.volumeContext = gain.context.state;
         }
       });
       return original.call(this);
@@ -107,4 +121,9 @@ test('秋字的 Vivian 實際音檔照慢速與小音量設定播放',async({pag
   await page.getByTestId('station').first().click();
   await page.getByTestId('btn-say').click();
   await expect(page.locator('body')).toHaveAttribute('data-actual-clip','0.8125|0.35');
+  const needsGain = await page.evaluate(() =>
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  await expect(page.locator('body')).toHaveAttribute('data-volume-route', needsGain ? 'webaudio' : 'element');
+  if (needsGain) await expect(page.locator('body')).toHaveAttribute('data-volume-context', 'running');
 });
