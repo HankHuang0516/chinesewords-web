@@ -303,3 +303,10 @@
 
 /* 看板 #196 退回修：chip 跨畫面同寬。 */
 #root .clay-r2-quiz .chip-btn { width: var(--size-chip-w); min-width: var(--size-chip-w); max-width: var(--size-chip-w); }
+
+/* 看板 #468：iPad 測驗句子列寬 53% 不足，注音 flex-shrink:0 把空格
+   擠到 12px。空格是拖放目標不可縮；句子列加寬至放得下注音＋空格。 */
+#root .clay-r2-quiz .quiz-sentence .slots > .slot { flex: none; }
+@media (min-width: 900px) and (min-height: 700px) {
+  #root .clay-r2-quiz .quiz-sentence .slots { width: min(92%, 760px); }
+}
