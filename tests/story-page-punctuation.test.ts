@@ -10,8 +10,8 @@ const art = json<{ entries: ArtEntry[] }>('docs/art/manifest.json').entries;
 const voice = readdirSync('docs/voice').filter(path => /^manifest(?:-\d+)?\.json$/.test(path))
   .flatMap(path => json<{ entries: VoiceEntry[] }>(`docs/voice/${path}`).entries);
 
-describe('翰林二上故事書頁面標點與素材', () => {
-  it.each(['hanlin-g2-a-l01', 'hanlin-g2-a-l02', 'hanlin-g2-a-l04'])('%s 第 3、4 頁文字與素材一致', id => {
+describe('故事書頁面標點與素材', () => {
+  it.each(['hanlin-g2-a-l01', 'hanlin-g2-a-l02', 'hanlin-g2-a-l04', 'nani-g3-b-l06'])('%s 第 3、4 頁文字與素材一致', id => {
     const { story } = json<{ story: { title: string; pages: StoryPage[] } }>(`public/content/${id}.json`);
     expect(story.pages).toHaveLength(5);
     expect(story.pages[2].text).toMatch(/」$/u);
