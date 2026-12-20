@@ -6520,5 +6520,519 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l08:example-word:口渴",
+   "target": "口渴",
+   "text": "口渴時要多喝水。",
+   "ruby": [
+    {
+     "c": "口",
+     "z": "ㄎㄡˇ"
+    },
+    {
+     "c": "渴",
+     "z": "ㄎㄜˇ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "喝",
+     "z": "ㄏㄜ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:倒影",
+   "target": "倒影",
+   "text": "湖面有大樹的倒影。",
+   "ruby": [
+    {
+     "c": "湖",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "倒",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "影",
+     "z": "ㄧㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:滿意",
+   "target": "滿意",
+   "text": "媽媽對作品很滿意。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "對",
+     "z": "ㄉㄨㄟˋ"
+    },
+    {
+     "c": "作",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "品",
+     "z": "ㄆㄧㄣˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "滿",
+     "z": "ㄇㄢˇ"
+    },
+    {
+     "c": "意",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:獅子",
+   "target": "獅子",
+   "text": "獅子在草原上休息。",
+   "ruby": [
+    {
+     "c": "獅",
+     "z": "ㄕ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "原",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "休",
+     "z": "ㄒㄧㄡ"
+    },
+    {
+     "c": "息",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:樹枝",
+   "target": "樹枝",
+   "text": "小鳥站在樹枝上。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "站",
+     "z": "ㄓㄢˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "枝",
+     "z": "ㄓ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:掙脫",
+   "target": "掙脫",
+   "text": "小魚掙脫了漁網。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "掙",
+     "z": "ㄓㄥ"
+    },
+    {
+     "c": "脫",
+     "z": "ㄊㄨㄛ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "漁",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "網",
+     "z": "ㄨㄤˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:速度",
+   "target": "速度",
+   "text": "汽車的速度很快。",
+   "ruby": [
+    {
+     "c": "汽",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "速",
+     "z": "ㄙㄨˋ"
+    },
+    {
+     "c": "度",
+     "z": "ㄉㄨˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l08:example-word:直到",
+   "target": "直到",
+   "text": "直到天黑他才回家。",
+   "ruby": [
+    {
+     "c": "直",
+     "z": "ㄓˊ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "黑",
+     "z": "ㄏㄟ"
+    },
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "才",
+     "z": "ㄘㄞˊ"
+    },
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l08:dictation-char:角",
+   "type": "dictation",
+   "target": "角",
+   "line": "鹿角真漂亮。（角ㄐㄧㄠˇ）",
+   "zhuyin": "ㄐㄧㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:腳",
+   "type": "dictation",
+   "target": "腳",
+   "line": "小鹿腳細細。（腳ㄐㄧㄠˇ）",
+   "zhuyin": "ㄐㄧㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:渴",
+   "type": "dictation",
+   "target": "渴",
+   "line": "小鹿口渴了。（渴ㄎㄜˇ）",
+   "zhuyin": "ㄎㄜˇ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:鹿",
+   "type": "dictation",
+   "target": "鹿",
+   "line": "小鹿在喝水。（鹿ㄌㄨˋ）",
+   "zhuyin": "ㄌㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:喝",
+   "type": "dictation",
+   "target": "喝",
+   "line": "喝水解口渴。（喝ㄏㄜ）",
+   "zhuyin": "ㄏㄜ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:影",
+   "type": "dictation",
+   "target": "影",
+   "line": "水中有倒影。（影ㄧㄥˇ）",
+   "zhuyin": "ㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:意",
+   "type": "dictation",
+   "target": "意",
+   "line": "小鹿很滿意。（意ㄧˋ）",
+   "zhuyin": "ㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:卻",
+   "type": "dictation",
+   "target": "卻",
+   "line": "腳卻不好看。（卻ㄑㄩㄝˋ）",
+   "zhuyin": "ㄑㄩㄝˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:獅",
+   "type": "dictation",
+   "target": "獅",
+   "line": "獅子跑來了。（獅ㄕ）",
+   "zhuyin": "ㄕ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:追",
+   "type": "dictation",
+   "target": "追",
+   "line": "獅子追小鹿。（追ㄓㄨㄟ）",
+   "zhuyin": "ㄓㄨㄟ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:被",
+   "type": "dictation",
+   "target": "被",
+   "line": "角被樹枝卡住。（被ㄅㄟˋ）",
+   "zhuyin": "ㄅㄟˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:枝",
+   "type": "dictation",
+   "target": "枝",
+   "line": "樹枝卡住角。（枝ㄓ）",
+   "zhuyin": "ㄓ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:掙",
+   "type": "dictation",
+   "target": "掙",
+   "line": "小鹿用力掙脫。（掙ㄓㄥ）",
+   "zhuyin": "ㄓㄥ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:脫",
+   "type": "dictation",
+   "target": "脫",
+   "line": "終於掙脫了。（脫ㄊㄨㄛ）",
+   "zhuyin": "ㄊㄨㄛ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:速",
+   "type": "dictation",
+   "target": "速",
+   "line": "速度真快啊。（速ㄙㄨˋ）",
+   "zhuyin": "ㄙㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:度",
+   "type": "dictation",
+   "target": "度",
+   "line": "速度快如風。（度ㄉㄨˋ）",
+   "zhuyin": "ㄉㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:直",
+   "type": "dictation",
+   "target": "直",
+   "line": "一直跑不停。（直ㄓˊ）",
+   "zhuyin": "ㄓˊ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-char:救",
+   "type": "dictation",
+   "target": "救",
+   "line": "雙腳救了小鹿。（救ㄐㄧㄡˋ）",
+   "zhuyin": "ㄐㄧㄡˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:口渴",
+   "type": "dictation",
+   "target": "口渴",
+   "line": "口渴時要多喝水。（語詞：口渴）",
+   "zhuyin": "ㄎㄡˇ ㄎㄜˇ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:倒影",
+   "type": "dictation",
+   "target": "倒影",
+   "line": "湖面有大樹的倒影。（語詞：倒影）",
+   "zhuyin": "ㄉㄠˋ ㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:滿意",
+   "type": "dictation",
+   "target": "滿意",
+   "line": "媽媽對作品很滿意。（語詞：滿意）",
+   "zhuyin": "ㄇㄢˇ ㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:獅子",
+   "type": "dictation",
+   "target": "獅子",
+   "line": "獅子在草原上休息。（語詞：獅子）",
+   "zhuyin": "ㄕ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:樹枝",
+   "type": "dictation",
+   "target": "樹枝",
+   "line": "小鳥站在樹枝上。（語詞：樹枝）",
+   "zhuyin": "ㄕㄨˋ ㄓ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:掙脫",
+   "type": "dictation",
+   "target": "掙脫",
+   "line": "小魚掙脫了漁網。（語詞：掙脫）",
+   "zhuyin": "ㄓㄥ ㄊㄨㄛ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:速度",
+   "type": "dictation",
+   "target": "速度",
+   "line": "汽車的速度很快。（語詞：速度）",
+   "zhuyin": "ㄙㄨˋ ㄉㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l08:dictation-word:直到",
+   "type": "dictation",
+   "target": "直到",
+   "line": "直到天黑他才回家。（語詞：直到）",
+   "zhuyin": "ㄓˊ ㄉㄠˋ"
+  }
+ ]
 }

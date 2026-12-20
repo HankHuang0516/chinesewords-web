@@ -5655,5 +5655,631 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l06:example-word:自己",
+   "target": "自己",
+   "text": "我自己穿好衣服。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "穿",
+     "z": "ㄔㄨㄢ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "衣",
+     "z": "ㄧ"
+    },
+    {
+     "c": "服",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:沙灘",
+   "target": "沙灘",
+   "text": "沙灘上有許多貝殼。",
+   "ruby": [
+    {
+     "c": "沙",
+     "z": "ㄕㄚ"
+    },
+    {
+     "c": "灘",
+     "z": "ㄊㄢ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "許",
+     "z": "ㄒㄩˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "貝",
+     "z": "ㄅㄟˋ"
+    },
+    {
+     "c": "殼",
+     "z": "ㄎㄜˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:垃圾",
+   "target": "垃圾",
+   "text": "請把垃圾丟進桶裡。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "把",
+     "z": "ㄅㄚˇ"
+    },
+    {
+     "c": "垃",
+     "z": "ㄌㄜˋ"
+    },
+    {
+     "c": "圾",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "丟",
+     "z": "ㄉㄧㄡ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "桶",
+     "z": "ㄊㄨㄥˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:眼前",
+   "target": "眼前",
+   "text": "眼前是一片大海。",
+   "ruby": [
+    {
+     "c": "眼",
+     "z": "ㄧㄢˇ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "片",
+     "z": "ㄆㄧㄢˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:塑膠",
+   "target": "塑膠",
+   "text": "塑膠袋不要亂丟。",
+   "ruby": [
+    {
+     "c": "塑",
+     "z": "ㄙㄨˋ"
+    },
+    {
+     "c": "膠",
+     "z": "ㄐㄧㄠ"
+    },
+    {
+     "c": "袋",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "亂",
+     "z": "ㄌㄨㄢˋ"
+    },
+    {
+     "c": "丟",
+     "z": "ㄉㄧㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:牠們",
+   "target": "牠們",
+   "text": "牠們在草地上玩耍。",
+   "ruby": [
+    {
+     "c": "牠",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "耍",
+     "z": "ㄕㄨㄚˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:安全",
+   "target": "安全",
+   "text": "過馬路要注意安全。",
+   "ruby": [
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "馬",
+     "z": "ㄇㄚˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "注",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "意",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "安",
+     "z": "ㄢ"
+    },
+    {
+     "c": "全",
+     "z": "ㄑㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:如果",
+   "target": "如果",
+   "text": "如果明天晴天就去玩。",
+   "ruby": [
+    {
+     "c": "如",
+     "z": "ㄖㄨˊ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "明",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "晴",
+     "z": "ㄑㄧㄥˊ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "就",
+     "z": "ㄐㄧㄡˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:便條",
+   "target": "便條",
+   "text": "媽媽留了一張便條。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "留",
+     "z": "ㄌㄧㄡˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "張",
+     "z": "ㄓㄤ"
+    },
+    {
+     "c": "便",
+     "z": "ㄅㄧㄢˋ"
+    },
+    {
+     "c": "條",
+     "z": "ㄊㄧㄠˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l06:example-word:減少",
+   "target": "減少",
+   "text": "我們要減少浪費食物。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "減",
+     "z": "ㄐㄧㄢˇ"
+    },
+    {
+     "c": "少",
+     "z": "ㄕㄠˇ"
+    },
+    {
+     "c": "浪",
+     "z": "ㄌㄤˋ"
+    },
+    {
+     "c": "費",
+     "z": "ㄈㄟˋ"
+    },
+    {
+     "c": "食",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l06:dictation-char:自",
+   "type": "dictation",
+   "target": "自",
+   "line": "我自己做。（自ㄗˋ）",
+   "zhuyin": "ㄗˋ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:己",
+   "type": "dictation",
+   "target": "己",
+   "line": "自己來試。（己ㄐㄧˇ）",
+   "zhuyin": "ㄐㄧˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:沙",
+   "type": "dictation",
+   "target": "沙",
+   "line": "沙子好細。（沙ㄕㄚ）",
+   "zhuyin": "ㄕㄚ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:撿",
+   "type": "dictation",
+   "target": "撿",
+   "line": "我撿垃圾。（撿ㄐㄧㄢˇ）",
+   "zhuyin": "ㄐㄧㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:垃",
+   "type": "dictation",
+   "target": "垃",
+   "line": "垃圾好臭。（垃ㄌㄜˋ）",
+   "zhuyin": "ㄌㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:圾",
+   "type": "dictation",
+   "target": "圾",
+   "line": "垃圾車來了。（圾ㄙㄜˋ）",
+   "zhuyin": "ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:眼",
+   "type": "dictation",
+   "target": "眼",
+   "line": "眼前是海。（眼ㄧㄢˇ）",
+   "zhuyin": "ㄧㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:膠",
+   "type": "dictation",
+   "target": "膠",
+   "line": "塑膠袋子。（膠ㄐㄧㄠ）",
+   "zhuyin": "ㄐㄧㄠ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:對",
+   "type": "dictation",
+   "target": "對",
+   "line": "你說對了。（對ㄉㄨㄟˋ）",
+   "zhuyin": "ㄉㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:牠",
+   "type": "dictation",
+   "target": "牠",
+   "line": "牠們來了。（牠ㄊㄚ）",
+   "zhuyin": "ㄊㄚ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:安",
+   "type": "dictation",
+   "target": "安",
+   "line": "這樣很安全。（安ㄢ）",
+   "zhuyin": "ㄢ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:吧",
+   "type": "dictation",
+   "target": "吧",
+   "line": "我們走吧。（吧˙ㄅㄚ）",
+   "zhuyin": "˙ㄅㄚ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:如",
+   "type": "dictation",
+   "target": "如",
+   "line": "如果下雨。（如ㄖㄨˊ）",
+   "zhuyin": "ㄖㄨˊ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:該",
+   "type": "dictation",
+   "target": "該",
+   "line": "我應該努力。（該ㄍㄞ）",
+   "zhuyin": "ㄍㄞ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:留",
+   "type": "dictation",
+   "target": "留",
+   "line": "留下腳印。（留ㄌㄧㄡˊ）",
+   "zhuyin": "ㄌㄧㄡˊ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:便",
+   "type": "dictation",
+   "target": "便",
+   "line": "我寫便條。（便ㄅㄧㄢˋ）",
+   "zhuyin": "ㄅㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:減",
+   "type": "dictation",
+   "target": "減",
+   "line": "垃圾減少了。（減ㄐㄧㄢˇ）",
+   "zhuyin": "ㄐㄧㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-char:少",
+   "type": "dictation",
+   "target": "少",
+   "line": "人很少。（少ㄕㄠˇ）",
+   "zhuyin": "ㄕㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:自己",
+   "type": "dictation",
+   "target": "自己",
+   "line": "我自己穿好衣服。（語詞：自己）",
+   "zhuyin": "ㄗˋ ㄐㄧˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:沙灘",
+   "type": "dictation",
+   "target": "沙灘",
+   "line": "沙灘上有許多貝殼。（語詞：沙灘）",
+   "zhuyin": "ㄕㄚ ㄊㄢ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:垃圾",
+   "type": "dictation",
+   "target": "垃圾",
+   "line": "請把垃圾丟進桶裡。（語詞：垃圾）",
+   "zhuyin": "ㄌㄜˋ ㄙㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:眼前",
+   "type": "dictation",
+   "target": "眼前",
+   "line": "眼前是一片大海。（語詞：眼前）",
+   "zhuyin": "ㄧㄢˇ ㄑㄧㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:塑膠",
+   "type": "dictation",
+   "target": "塑膠",
+   "line": "塑膠袋不要亂丟。（語詞：塑膠）",
+   "zhuyin": "ㄙㄨˋ ㄐㄧㄠ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:牠們",
+   "type": "dictation",
+   "target": "牠們",
+   "line": "牠們在草地上玩耍。（語詞：牠們）",
+   "zhuyin": "ㄊㄚ ˙ㄇㄣ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:安全",
+   "type": "dictation",
+   "target": "安全",
+   "line": "過馬路要注意安全。（語詞：安全）",
+   "zhuyin": "ㄢ ㄑㄩㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:如果",
+   "type": "dictation",
+   "target": "如果",
+   "line": "如果明天晴天就去玩。（語詞：如果）",
+   "zhuyin": "ㄖㄨˊ ㄍㄨㄛˇ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:便條",
+   "type": "dictation",
+   "target": "便條",
+   "line": "媽媽留了一張便條。（語詞：便條）",
+   "zhuyin": "ㄅㄧㄢˋ ㄊㄧㄠˊ"
+  },
+  {
+   "id": "nani-g2-a-l06:dictation-word:減少",
+   "type": "dictation",
+   "target": "減少",
+   "line": "我們要減少浪費食物。（語詞：減少）",
+   "zhuyin": "ㄐㄧㄢˇ ㄕㄠˇ"
+  }
+ ]
 }

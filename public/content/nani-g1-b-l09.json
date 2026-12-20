@@ -5584,5 +5584,512 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-b-l09:example-word:奶奶",
+   "target": "奶奶",
+   "text": "奶奶煮湯給我喝。",
+   "ruby": [
+    {
+     "c": "奶",
+     "z": "ㄋㄞˇ"
+    },
+    {
+     "c": "奶",
+     "z": "˙ㄋㄞ"
+    },
+    {
+     "c": "煮",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "湯",
+     "z": "ㄊㄤ"
+    },
+    {
+     "c": "給",
+     "z": "ㄍㄟˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "喝",
+     "z": "ㄏㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:寶貝",
+   "target": "寶貝",
+   "text": "你是媽媽的寶貝。",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "寶",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "貝",
+     "z": "ㄅㄟˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:早上",
+   "target": "早上",
+   "text": "早上我吃早餐。",
+   "ruby": [
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "餐",
+     "z": "ㄘㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:校園",
+   "target": "校園",
+   "text": "校園裡有大樹。",
+   "ruby": [
+    {
+     "c": "校",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:工作",
+   "target": "工作",
+   "text": "爸爸去工作。",
+   "ruby": [
+    {
+     "c": "爸",
+     "z": "ㄅㄚˋ"
+    },
+    {
+     "c": "爸",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "工",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "作",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:一邊",
+   "target": "一邊",
+   "text": "他一邊走一邊唱。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "唱",
+     "z": "ㄔㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:學校",
+   "target": "學校",
+   "text": "學校離我家很近。",
+   "ruby": [
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "校",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "離",
+     "z": "ㄌㄧˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "近",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:一樣",
+   "target": "一樣",
+   "text": "我們的衣服一樣。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "衣",
+     "z": "ㄧ"
+    },
+    {
+     "c": "服",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "樣",
+     "z": "ㄧㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-b-l09:example-word:當成",
+   "target": "當成",
+   "text": "他把石頭當成球。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "把",
+     "z": "ㄅㄚˇ"
+    },
+    {
+     "c": "石",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "頭",
+     "z": "˙ㄊㄡ"
+    },
+    {
+     "c": "當",
+     "z": "ㄉㄤˋ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-b-l09:dictation-char:奶",
+   "type": "dictation",
+   "target": "奶",
+   "line": "張奶奶來了。（奶ㄋㄞˇ）",
+   "zhuyin": "ㄋㄞˇ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:貝",
+   "type": "dictation",
+   "target": "貝",
+   "line": "這是寶貝。（貝ㄅㄟˋ）",
+   "zhuyin": "ㄅㄟˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:早",
+   "type": "dictation",
+   "target": "早",
+   "line": "早上好。（早ㄗㄠˇ）",
+   "zhuyin": "ㄗㄠˇ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:校",
+   "type": "dictation",
+   "target": "校",
+   "line": "我愛校園。（校ㄒㄧㄠˋ）",
+   "zhuyin": "ㄒㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:園",
+   "type": "dictation",
+   "target": "園",
+   "line": "校園好漂亮。（園ㄩㄢˊ）",
+   "zhuyin": "ㄩㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:工",
+   "type": "dictation",
+   "target": "工",
+   "line": "奶奶工作。（工ㄍㄨㄥ）",
+   "zhuyin": "ㄍㄨㄥ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:作",
+   "type": "dictation",
+   "target": "作",
+   "line": "她工作很忙。（作ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:她",
+   "type": "dictation",
+   "target": "她",
+   "line": "她是奶奶。（她ㄊㄚ）",
+   "zhuyin": "ㄊㄚ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:邊",
+   "type": "dictation",
+   "target": "邊",
+   "line": "河邊有草。（邊ㄅㄧㄢ）",
+   "zhuyin": "ㄅㄧㄢ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:汗",
+   "type": "dictation",
+   "target": "汗",
+   "line": "她流汗了。（汗ㄏㄢˋ）",
+   "zhuyin": "ㄏㄢˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:學",
+   "type": "dictation",
+   "target": "學",
+   "line": "我是學生。（學ㄒㄩㄝˊ）",
+   "zhuyin": "ㄒㄩㄝˊ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:您",
+   "type": "dictation",
+   "target": "您",
+   "line": "您好，奶奶。（您ㄋㄧㄣˊ）",
+   "zhuyin": "ㄋㄧㄣˊ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:樣",
+   "type": "dictation",
+   "target": "樣",
+   "line": "這樣好。（樣ㄧㄤˋ）",
+   "zhuyin": "ㄧㄤˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:當",
+   "type": "dictation",
+   "target": "當",
+   "line": "她把草當成寶貝。（當ㄉㄤ）",
+   "zhuyin": "ㄉㄤ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-char:成",
+   "type": "dictation",
+   "target": "成",
+   "line": "小草長成了。（成ㄔㄥˊ）",
+   "zhuyin": "ㄔㄥˊ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:奶奶",
+   "type": "dictation",
+   "target": "奶奶",
+   "line": "奶奶煮湯給我喝。（語詞：奶奶）",
+   "zhuyin": "ㄋㄞˇ ˙ㄋㄞ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:寶貝",
+   "type": "dictation",
+   "target": "寶貝",
+   "line": "你是媽媽的寶貝。（語詞：寶貝）",
+   "zhuyin": "ㄅㄠˇ ㄅㄟˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:早上",
+   "type": "dictation",
+   "target": "早上",
+   "line": "早上我吃早餐。（語詞：早上）",
+   "zhuyin": "ㄗㄠˇ ㄕㄤˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:校園",
+   "type": "dictation",
+   "target": "校園",
+   "line": "校園裡有大樹。（語詞：校園）",
+   "zhuyin": "ㄒㄧㄠˋ ㄩㄢˊ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:工作",
+   "type": "dictation",
+   "target": "工作",
+   "line": "爸爸去工作。（語詞：工作）",
+   "zhuyin": "ㄍㄨㄥ ㄗㄨㄛˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:一邊",
+   "type": "dictation",
+   "target": "一邊",
+   "line": "他一邊走一邊唱。（語詞：一邊）",
+   "zhuyin": "ㄧˋ ㄅㄧㄢ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:學校",
+   "type": "dictation",
+   "target": "學校",
+   "line": "學校離我家很近。（語詞：學校）",
+   "zhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:一樣",
+   "type": "dictation",
+   "target": "一樣",
+   "line": "我們的衣服一樣。（語詞：一樣）",
+   "zhuyin": "ㄧˊ ㄧㄤˋ"
+  },
+  {
+   "id": "nani-g1-b-l09:dictation-word:當成",
+   "type": "dictation",
+   "target": "當成",
+   "line": "他把石頭當成球。（語詞：當成）",
+   "zhuyin": "ㄉㄤˋ ㄔㄥˊ"
+  }
+ ]
 }

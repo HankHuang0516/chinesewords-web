@@ -5832,5 +5832,627 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l03:example-word:勇氣",
+   "target": "勇氣",
+   "text": "他有勇氣上台說話。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "勇",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "台",
+     "z": "ㄊㄞˊ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:教室",
+   "target": "教室",
+   "text": "上課時教室裡很安靜。",
+   "ruby": [
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "課",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "安",
+     "z": "ㄢ"
+    },
+    {
+     "c": "靜",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:葉子",
+   "target": "葉子",
+   "text": "葉子從樹上落下。",
+   "ruby": [
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "落",
+     "z": "ㄌㄨㄛˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:克服",
+   "target": "克服",
+   "text": "他克服害怕學游泳。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "克",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "服",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "害",
+     "z": "ㄏㄞˋ"
+    },
+    {
+     "c": "怕",
+     "z": "ㄆㄚˋ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:害怕",
+   "target": "害怕",
+   "text": "我害怕打雷的聲音。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "害",
+     "z": "ㄏㄞˋ"
+    },
+    {
+     "c": "怕",
+     "z": "ㄆㄚˋ"
+    },
+    {
+     "c": "打",
+     "z": "ㄉㄚˇ"
+    },
+    {
+     "c": "雷",
+     "z": "ㄌㄟˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "音",
+     "z": "ㄧㄣ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:努力",
+   "target": "努力",
+   "text": "她努力練習跳繩。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "努",
+     "z": "ㄋㄨˇ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "練",
+     "z": "ㄌㄧㄢˋ"
+    },
+    {
+     "c": "習",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "繩",
+     "z": "ㄕㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:完成",
+   "target": "完成",
+   "text": "我完成今天的功課。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "完",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "功",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "課",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:跌倒",
+   "target": "跌倒",
+   "text": "小心走路不要跌倒。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "跌",
+     "z": "ㄉㄧㄝˊ"
+    },
+    {
+     "c": "倒",
+     "z": "ㄉㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:騎車",
+   "target": "騎車",
+   "text": "哥哥騎車去公園。",
+   "ruby": [
+    {
+     "c": "哥",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "哥",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "騎",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l03:example-word:故事",
+   "target": "故事",
+   "text": "奶奶說了一個故事。",
+   "ruby": [
+    {
+     "c": "奶",
+     "z": "ㄋㄞˇ"
+    },
+    {
+     "c": "奶",
+     "z": "˙ㄋㄞ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l03:dictation-char:勇",
+   "type": "dictation",
+   "target": "勇",
+   "line": "我有勇氣。（勇ㄩㄥˇ）",
+   "zhuyin": "ㄩㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:教",
+   "type": "dictation",
+   "target": "教",
+   "line": "我在教室。（教ㄐㄧㄠˋ）",
+   "zhuyin": "ㄐㄧㄠˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:室",
+   "type": "dictation",
+   "target": "室",
+   "line": "教室好大。（室ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:棵",
+   "type": "dictation",
+   "target": "棵",
+   "line": "一棵大樹。（棵ㄎㄜ）",
+   "zhuyin": "ㄎㄜ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:葉",
+   "type": "dictation",
+   "target": "葉",
+   "line": "葉子綠綠的。（葉ㄧㄝˋ）",
+   "zhuyin": "ㄧㄝˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:克",
+   "type": "dictation",
+   "target": "克",
+   "line": "我克服害怕。（克ㄎㄜˋ）",
+   "zhuyin": "ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:服",
+   "type": "dictation",
+   "target": "服",
+   "line": "我穿衣服。（服ㄈㄨˊ）",
+   "zhuyin": "ㄈㄨˊ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:害",
+   "type": "dictation",
+   "target": "害",
+   "line": "我不害怕。（害ㄏㄞˋ）",
+   "zhuyin": "ㄏㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:怕",
+   "type": "dictation",
+   "target": "怕",
+   "line": "他怕黑。（怕ㄆㄚˋ）",
+   "zhuyin": "ㄆㄚˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:努",
+   "type": "dictation",
+   "target": "努",
+   "line": "我努力學習。（努ㄋㄨˇ）",
+   "zhuyin": "ㄋㄨˇ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:完",
+   "type": "dictation",
+   "target": "完",
+   "line": "我完成作業。（完ㄨㄢˊ）",
+   "zhuyin": "ㄨㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:事",
+   "type": "dictation",
+   "target": "事",
+   "line": "我聽故事。（事ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:倒",
+   "type": "dictation",
+   "target": "倒",
+   "line": "他跌倒了。（倒ㄉㄠˇ）",
+   "zhuyin": "ㄉㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:時",
+   "type": "dictation",
+   "target": "時",
+   "line": "時間到了。（時ㄕˊ）",
+   "zhuyin": "ㄕˊ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:黑",
+   "type": "dictation",
+   "target": "黑",
+   "line": "夜晚好黑。（黑ㄏㄟ）",
+   "zhuyin": "ㄏㄟ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:低",
+   "type": "dictation",
+   "target": "低",
+   "line": "我低頭看書。（低ㄉㄧ）",
+   "zhuyin": "ㄉㄧ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:聲",
+   "type": "dictation",
+   "target": "聲",
+   "line": "聲音好大。（聲ㄕㄥ）",
+   "zhuyin": "ㄕㄥ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-char:故",
+   "type": "dictation",
+   "target": "故",
+   "line": "故事好好聽。（故ㄍㄨˋ）",
+   "zhuyin": "ㄍㄨˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:勇氣",
+   "type": "dictation",
+   "target": "勇氣",
+   "line": "他有勇氣上台說話。（語詞：勇氣）",
+   "zhuyin": "ㄩㄥˇ ㄑㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:教室",
+   "type": "dictation",
+   "target": "教室",
+   "line": "上課時教室裡很安靜。（語詞：教室）",
+   "zhuyin": "ㄐㄧㄠˋ ㄕˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:葉子",
+   "type": "dictation",
+   "target": "葉子",
+   "line": "葉子從樹上落下。（語詞：葉子）",
+   "zhuyin": "ㄧㄝˋ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:克服",
+   "type": "dictation",
+   "target": "克服",
+   "line": "他克服害怕學游泳。（語詞：克服）",
+   "zhuyin": "ㄎㄜˋ ㄈㄨˊ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:害怕",
+   "type": "dictation",
+   "target": "害怕",
+   "line": "我害怕打雷的聲音。（語詞：害怕）",
+   "zhuyin": "ㄏㄞˋ ㄆㄚˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:努力",
+   "type": "dictation",
+   "target": "努力",
+   "line": "她努力練習跳繩。（語詞：努力）",
+   "zhuyin": "ㄋㄨˇ ㄌㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:完成",
+   "type": "dictation",
+   "target": "完成",
+   "line": "我完成今天的功課。（語詞：完成）",
+   "zhuyin": "ㄨㄢˊ ㄔㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:跌倒",
+   "type": "dictation",
+   "target": "跌倒",
+   "line": "小心走路不要跌倒。（語詞：跌倒）",
+   "zhuyin": "ㄉㄧㄝˊ ㄉㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:騎車",
+   "type": "dictation",
+   "target": "騎車",
+   "line": "哥哥騎車去公園。（語詞：騎車）",
+   "zhuyin": "ㄑㄧˊ ㄔㄜ"
+  },
+  {
+   "id": "nani-g2-a-l03:dictation-word:故事",
+   "type": "dictation",
+   "target": "故事",
+   "line": "奶奶說了一個故事。（語詞：故事）",
+   "zhuyin": "ㄍㄨˋ ㄕˋ"
+  }
+ ]
 }
