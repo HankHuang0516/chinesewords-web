@@ -11,6 +11,7 @@ import { isQaMode } from '../support/qa-mode';
 type Station =
   | { kind: 'char'; char: string }
   | { kind: 'quiz'; label: string; quizIndex: number }
+  | { kind: 'quizBank'; label: string }
   | { kind: 'story'; label: string };
 
 export function buildStations(lesson: Lesson): Station[] {
@@ -19,6 +20,8 @@ export function buildStations(lesson: Lesson): Station[] {
     group.forEach((char) => stations.push({ kind: 'char', char }));
     stations.push({ kind: 'quiz', label: '小測驗', quizIndex: gi });
   });
+  // 看板 #637：有 quizBank 的課加題庫挑戰站點，全部題目可達。
+  if (lesson.quizBank?.length) stations.push({ kind: 'quizBank', label: '題庫挑戰' });
   stations.push({ kind: 'story', label: '故事書' });
   return stations;
 }
@@ -117,6 +120,7 @@ export function LessonMap({
   onBack,
   onOpenChar,
   onOpenQuiz,
+  onOpenQuizBank,
   onOpenStory,
   returnToStory = false,
   backLabel = '回首頁',
@@ -126,6 +130,7 @@ export function LessonMap({
   onBack: () => void;
   onOpenChar: (char: string) => void;
   onOpenQuiz: (quizIndex: number) => void;
+  onOpenQuizBank?: () => void;
   onOpenStory: () => void;
   returnToStory?: boolean;
   backLabel?: string;
@@ -237,19 +242,20 @@ export function LessonMap({
           } as CSSProperties;
           if (st.kind !== 'char') {
             const isQuiz = st.kind === 'quiz';
+            const isBank = st.kind === 'quizBank';
             const unlocked = isQuiz
               ? quizUnlocked(lesson, progress, st.quizIndex)
               : storyUnlocked(lesson, progress);
             const stars = isQuiz ? quizStarsOf(progress, lesson.id, st.quizIndex) : 0;
-            const done = isQuiz ? stars > 0 : Boolean(progress.storyRead[lesson.id]);
+            const done = isQuiz ? stars > 0 : isBank ? false : Boolean(progress.storyRead[lesson.id]);
             const state = done ? 'done' : unlocked ? 'unlocked' : 'locked';
             return (
               <div key={i} className="station-wrap" style={style} onClick={!unlocked ? () => hintLocked(isQuiz ? "先學完這一段的字喔" : "先完成生字和小測驗喔") : undefined}>
                 <button
                   type="button"
                   className={`station station-special station-${state}`}
-                  ref={isQuiz ? undefined : lastStation}
-                  data-testid={isQuiz ? 'quiz-station' : 'story-station'}
+                  ref={st.kind === 'story' ? lastStation : undefined}
+                  data-testid={isQuiz ? 'quiz-station' : isBank ? 'quiz-bank-station' : 'story-station'}
                   data-quiz-index={isQuiz ? st.quizIndex : undefined}
                   data-state={state}
                   disabled={!unlocked}
@@ -260,7 +266,7 @@ export function LessonMap({
                         : st.label
                       : `${st.label}（還沒解鎖）`
                   }
-                  onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : onOpenStory())}
+                  onClick={() => (isQuiz ? onOpenQuiz(st.quizIndex) : isBank ? onOpenQuizBank?.() : onOpenStory())}
                 >
                   <span className="station-icon">{clay ? <Art id={`ui/stage-skins/map-${state === 'unlocked' ? 'current' : state}`} decorative /> : isQuiz ? <Art id="ui/balloon" alt="氣球" decorative /> : <Art id="ui/book" alt="故事書" decorative />}</span>
                   <span className="station-label">

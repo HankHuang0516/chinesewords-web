@@ -71,6 +71,7 @@ export function QaJumpMenu({
   onOpenLesson,
   onOpenChar,
   onOpenQuiz,
+  onOpenQuizBank,
   onOpenStory,
 }: {
   index: LessonIndex | null;
@@ -79,6 +80,7 @@ export function QaJumpMenu({
   onOpenLesson: (lessonId: string) => void;
   onOpenChar: (lessonId: string, char: string) => void;
   onOpenQuiz: (lessonId: string, quizIndex: number) => void;
+  onOpenQuizBank?: (lessonId: string) => void;
   onOpenStory: (lessonId: string) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -157,6 +159,16 @@ export function QaJumpMenu({
                     小測驗{currentLesson.quizzes.length > 1 ? ` ${qi + 1}` : ''}
                   </button>
                 ))}
+                {currentLesson.quizBank?.length ? (
+                  <button
+                    type="button"
+                    style={itemBtn}
+                    data-testid="qa-jump-quiz-bank"
+                    onClick={jump(() => onOpenQuizBank?.(currentLesson.id))}
+                  >
+                    題庫挑戰
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   style={itemBtn}
