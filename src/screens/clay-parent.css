@@ -144,6 +144,11 @@
 #root .clay-parent .r1-parent-dad,#root .clay-parent .r1-parent-mom,#root .clay-parent .r1-parent-sprout{z-index:0 !important}
 #root .clay-parent .parent-lesson,#root .clay-parent .parent-progress-board{position:relative;z-index:2}
 
+/* 回饋表單開啟時，讓其遮罩脫離進度卡的堆疊層，蓋住固定返回鈕。 */
+#root .clay-parent .parent-progress-board:has(.parent-feedback-backdrop) {
+  z-index: auto;
+}
+
 /* 看板 #210 部署快檢：回首頁圓鈕 fixed 在左上，家長頁課卡文字左緣留 gutter，
    捲動時字與展開鈕不被圓鈕蓋住（圓鈕右緣 = space-16 + size-icon-btn）。 */
 #root .clay-parent .parent-lesson {

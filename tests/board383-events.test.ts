@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  EVENTS_ENDPOINT,
   initEvents,
   maybeFirstComplete,
   parseSrc,
@@ -22,7 +23,9 @@ vi.stubGlobal('localStorage', {
 });
 
 let fetchCalls: KidsEventPayload[] = [];
-const fetchMock = vi.fn(async (_url: unknown, init?: { body?: string }) => {
+let fetchUrls: unknown[] = [];
+const fetchMock = vi.fn(async (url: unknown, init?: { body?: string }) => {
+  fetchUrls.push(url);
   if (init?.body) fetchCalls.push(JSON.parse(init.body) as KidsEventPayload);
   return { ok: true };
 });
@@ -30,6 +33,7 @@ const fetchMock = vi.fn(async (_url: unknown, init?: { body?: string }) => {
 beforeEach(() => {
   store.clear();
   fetchCalls = [];
+  fetchUrls = [];
   fetchMock.mockClear();
   vi.stubGlobal('fetch', fetchMock);
   resetEventsForTest();
@@ -166,14 +170,14 @@ describe('看板 #383 付費牆三事件', () => {
 });
 
 describe('看板 #383 payload 只含匿名欄位', () => {
-  it('app_open payload 欄位白名單：無個資、無裝置 ID、無課號', () => {
+  it('app_open payload 欄位白名單：無個資、無裝置 ID、無課號、無 date', () => {
     initEvents({ search: '?src=th01', today: day('2026-12-20') });
     const payload = eventsOf('app_open')[0] as unknown as Record<string, unknown>;
     expect(Object.keys(payload).sort()).toEqual(
-      ['app', 'date', 'event', 'eventId', 'src'],
+      ['app', 'event', 'eventId', 'src'],
     );
     expect(payload.app).toBe('chinesewords');
-    expect(payload.date).toBe('2026-12-20');
+    expect(payload).not.toHaveProperty('date');
     for (const banned of ['name', 'email', 'deviceId', 'lessonId', 'progress', 'ip', 'ua']) {
       expect(payload).not.toHaveProperty(banned);
     }
@@ -183,10 +187,10 @@ describe('看板 #383 payload 只含匿名欄位', () => {
     maybeFirstComplete(2);
     paySuccess();
     expect(Object.keys(eventsOf('first_complete')[0] ?? {}).sort()).toEqual(
-      ['app', 'date', 'event', 'eventId', 'grade', 'src'],
+      ['app', 'event', 'eventId', 'grade', 'src'],
     );
     expect(Object.keys(eventsOf('pay_success')[0] ?? {}).sort()).toEqual(
-      ['app', 'date', 'event', 'eventId', 'plan', 'src'],
+      ['app', 'event', 'eventId', 'plan', 'src'],
     );
   });
 
@@ -195,6 +199,47 @@ describe('看板 #383 payload 只含匿名欄位', () => {
     expect(() => sendEvent('paywall_view')).not.toThrow();
     await new Promise((r) => setTimeout(r, 0));
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('看板 #383 退回修復：端點與 payload 欄位（muse-19 06:34）', () => {
+  it('事件送到 /api/aihankapps/kids-events/events，不是舊的 /api/aihankapps/kids-events', () => {
+    // 舊端點沒有此路由，正式站實測 POST 回 404「Cannot POST /api/aihankapps/kids-events」。
+    expect(EVENTS_ENDPOINT).toBe('/api/aihankapps/kids-events/events');
+    initEvents({ search: '', today: day('2026-12-20') });
+    paywallView();
+    expect(fetchUrls.length).toBeGreaterThan(0);
+    for (const url of fetchUrls) expect(url).toBe('/api/aihankapps/kids-events/events');
+  });
+
+  it('六種事件 payload 只有後端允許的欄位，不含 date', () => {
+    initEvents({ search: '?src=th01', today: day('2026-12-20') });
+    resetEventsForTest();
+    initEvents({ search: '', today: day('2026-12-21') });
+    maybeFirstComplete(2);
+    paywallView();
+    payClick();
+    paySuccess();
+    // 後端 ALLOWED_FIELDS（EClaw backend/kids-events.js）：date 不在內。
+    const allowed = ['app', 'bucket', 'event', 'eventId', 'grade', 'plan', 'src'];
+    expect(fetchCalls.map((p) => p.event).sort()).toEqual(
+      ['app_open', 'app_open', 'first_complete', 'pay_click', 'pay_success', 'paywall_view', 'return'],
+    );
+    for (const payload of fetchCalls) {
+      for (const key of Object.keys(payload)) expect(allowed).toContain(key);
+      expect(payload).not.toHaveProperty('date');
+    }
+  });
+
+  it('對照：含 date 的 payload 會被後端拒絕', () => {
+    // muse-19 正式站實測：正確路徑帶 date → 400 unknown_field；不帶 date → 200 accepted:true。
+    // 本地對照：舊形狀（多一個 date）含有後端白名單外的欄位，新形狀沒有。
+    const allowed = ['app', 'bucket', 'event', 'eventId', 'grade', 'plan', 'src'];
+    initEvents({ search: '', today: day('2026-12-20') });
+    const fresh = eventsOf('app_open')[0] as unknown as Record<string, unknown>;
+    expect(Object.keys(fresh).every((k) => allowed.includes(k))).toBe(true);
+    const oldShape = { ...fresh, date: '2026-12-20' };
+    expect(Object.keys(oldShape).some((k) => !allowed.includes(k))).toBe(true);
   });
 });
 

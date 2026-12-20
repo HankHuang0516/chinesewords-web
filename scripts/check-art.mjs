@@ -30,13 +30,21 @@ for (const file of walk(join(root, 'src'))) {
 
 if (!allowMissing) {
   const manifest = JSON.parse(readFileSync(join(root, 'docs/art/manifest.json'), 'utf8'));
-  const missing = manifest.entries.filter((e) => !existsSync(join(root, e.path)));
+  // Keep malformed records visible without aborting checks on all other assets.
+  const invalidPaths = manifest.entries.filter((e) => typeof e.path !== 'string' || !e.path.trim());
+  const checkableEntries = manifest.entries.filter((e) => typeof e.path === 'string' && e.path.trim());
+  if (invalidPaths.length) {
+    console.error(`美術路徑無效 ${invalidPaths.length}/${manifest.total} 筆（前 10 筆）：`);
+    for (const e of invalidPaths.slice(0, 10)) console.error(`  ${e.id}（${e.art}）`);
+    failed = true;
+  }
+  const missing = checkableEntries.filter((e) => !existsSync(join(root, e.path)));
   if (missing.length) {
     console.error(`美術缺檔 ${missing.length}/${manifest.total} 張（前 10 張）：`);
     for (const e of missing.slice(0, 10)) console.error(`  ${e.path}（${e.art}）`);
     failed = true;
   }
-  const oversize = manifest.entries.filter(
+  const oversize = checkableEntries.filter(
     (e) => existsSync(join(root, e.path)) && statSync(join(root, e.path)).size > e.maxBytes,
   );
   for (const e of oversize) {
