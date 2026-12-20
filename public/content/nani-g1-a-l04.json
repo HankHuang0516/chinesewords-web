@@ -4248,5 +4248,208 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-a-l04:example-word:爸爸",
+   "target": "爸爸",
+   "text": "爸爸抱著我。",
+   "ruby": [
+    {
+     "c": "爸",
+     "z": "ㄅㄚˋ"
+    },
+    {
+     "c": "爸",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "抱",
+     "z": "ㄅㄠˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l04:example-word:一下子",
+   "target": "一下子",
+   "text": "天一下子黑了。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "黑",
+     "z": "ㄏㄟ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l04:example-word:朋友",
+   "target": "朋友",
+   "text": "他是我的朋友。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-a-l04:dictation-char:爸",
+   "type": "dictation",
+   "target": "爸",
+   "line": "爸爸來了。（爸ㄅㄚˋ）",
+   "zhuyin": "ㄅㄚˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:到",
+   "type": "dictation",
+   "target": "到",
+   "line": "爸爸到家了。（到ㄉㄠˋ）",
+   "zhuyin": "ㄉㄠˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:青",
+   "type": "dictation",
+   "target": "青",
+   "line": "青山好大。（青ㄑㄧㄥ）",
+   "zhuyin": "ㄑㄧㄥ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:叫",
+   "type": "dictation",
+   "target": "叫",
+   "line": "我叫爸爸。（叫ㄐㄧㄠˋ）",
+   "zhuyin": "ㄐㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:下",
+   "type": "dictation",
+   "target": "下",
+   "line": "人下山了。（下ㄒㄧㄚˋ）",
+   "zhuyin": "ㄒㄧㄚˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:那",
+   "type": "dictation",
+   "target": "那",
+   "line": "那是青山。（那ㄋㄚˋ）",
+   "zhuyin": "ㄋㄚˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:和",
+   "type": "dictation",
+   "target": "和",
+   "line": "我和你玩。（和ㄏㄢˋ）",
+   "zhuyin": "ㄏㄢˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:要",
+   "type": "dictation",
+   "target": "要",
+   "line": "我要下山。（要ㄧㄠˋ）",
+   "zhuyin": "ㄧㄠˋ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:他",
+   "type": "dictation",
+   "target": "他",
+   "line": "他來我家。（他ㄊㄚ）",
+   "zhuyin": "ㄊㄚ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:朋",
+   "type": "dictation",
+   "target": "朋",
+   "line": "朋友來了。（朋ㄆㄥˊ）",
+   "zhuyin": "ㄆㄥˊ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-char:友",
+   "type": "dictation",
+   "target": "友",
+   "line": "好朋友笑了。（友ㄧㄡˇ）",
+   "zhuyin": "ㄧㄡˇ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-word:爸爸",
+   "type": "dictation",
+   "target": "爸爸",
+   "line": "爸爸抱著我。（語詞：爸爸）",
+   "zhuyin": "ㄅㄚˋ ˙ㄅㄚ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-word:一下子",
+   "type": "dictation",
+   "target": "一下子",
+   "line": "天一下子黑了。（語詞：一下子）",
+   "zhuyin": "ㄧˊ ㄒㄧㄚˋ ˙ㄗ"
+  },
+  {
+   "id": "nani-g1-a-l04:dictation-word:朋友",
+   "type": "dictation",
+   "target": "朋友",
+   "line": "他是我的朋友。（語詞：朋友）",
+   "zhuyin": "ㄆㄥˊ ˙ㄧㄡ"
+  }
+ ]
 }

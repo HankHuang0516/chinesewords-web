@@ -1810,5 +1810,64 @@
     ]
    }
   ]
- }
+ },
+ "examples": [],
+ "dictation": [
+  {
+   "id": "nani-g1-a-l00:dictation-char:日",
+   "type": "dictation",
+   "target": "日",
+   "line": "日出山上。（日ㄖˋ）",
+   "zhuyin": "ㄖˋ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:月",
+   "type": "dictation",
+   "target": "月",
+   "line": "月亮圓圓。（月ㄩㄝˋ）",
+   "zhuyin": "ㄩㄝˋ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:山",
+   "type": "dictation",
+   "target": "山",
+   "line": "山上有樹。（山ㄕㄢ）",
+   "zhuyin": "ㄕㄢ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:木",
+   "type": "dictation",
+   "target": "木",
+   "line": "木頭在山上。（木ㄇㄨˋ）",
+   "zhuyin": "ㄇㄨˋ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:水",
+   "type": "dictation",
+   "target": "水",
+   "line": "人喝水。（水ㄕㄨㄟˇ）",
+   "zhuyin": "ㄕㄨㄟˇ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:人",
+   "type": "dictation",
+   "target": "人",
+   "line": "山上有人。（人ㄖㄣˊ）",
+   "zhuyin": "ㄖㄣˊ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:手",
+   "type": "dictation",
+   "target": "手",
+   "line": "手心有水。（手ㄕㄡˇ）",
+   "zhuyin": "ㄕㄡˇ"
+  },
+  {
+   "id": "nani-g1-a-l00:dictation-char:門",
+   "type": "dictation",
+   "target": "門",
+   "line": "門口有人。（門ㄇㄣˊ）",
+   "zhuyin": "ㄇㄣˊ"
+  }
+ ]
 }
