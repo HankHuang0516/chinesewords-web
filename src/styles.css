@@ -1888,11 +1888,18 @@ html, body, #root, button, .screen {
 }
 .home .home-voice-note[open] { width: min(580px, calc(100% - 20px)); }
 .home .home-voice-note summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
   min-height: 56px;
-  padding: 15px 12px;
+  padding: 8px 12px;
+  line-height: 1.25;
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 750;
 }
+.home .home-voice-note summary .art-slot { width: 28px; height: 28px; object-fit: contain; flex: none; }
 .home-voice-help { padding: 0 12px 10px; }
 .home .home-voice-help button { min-width: 56px; min-height: 56px; }
 .home .topbar-actions {
