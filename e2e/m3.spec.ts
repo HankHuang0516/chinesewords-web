@@ -82,14 +82,11 @@ test('關於頁：外部連結短按不開、長按 2 秒才開', async ({ page 
 
 test('沒有台灣語音時首次提示一次，關掉後不再跳', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'ipad', '語音環境只在 Chromium iPad 驗');
+  // 模擬「無錄音語音、無台灣 TTS」的裝置：站內錄音已上線後提示本來不跳，
+  // 要驗提示本身必須把兩個來源都關掉，不能靠測試機環境。
+  await page.route('**/voice/common/index.json', (route) => route.fulfill({ status: 404, body: 'not found' }));
+  await page.addInitScript(() => { speechSynthesis.getVoices = () => []; });
   await page.goto('./#/');
-  const hasTw = await page.evaluate(() => {
-    const voices = window.speechSynthesis?.getVoices() ?? [];
-    return voices.some(
-      (v) => v.lang === 'zh-TW' || /Taiwan|臺灣|台灣|HsiaoChen|美佳|Mei-Jia/i.test(v.name),
-    );
-  });
-  test.skip(hasTw, '這台測試機有台灣語音，提示本來就不該跳');
   const note = page.locator('[data-testid="voice-first-note"]');
   await expect(note).toBeVisible({ timeout: 10_000 });
   await note.locator("summary").click();
@@ -142,10 +139,10 @@ test('家長頁只展開有進度的課，其餘收合可點開', async ({ page 
   ).toHaveAttribute('data-expanded', 'true');
   const collapsed = page.locator('[data-testid="parent-lesson"][data-lesson="k1-02"]');
   await expect(collapsed).toHaveAttribute('data-expanded', 'false');
-  await expect(collapsed.locator('table')).toHaveCount(0);
+  await expect(collapsed.locator('ul.r1-practice-records')).toHaveCount(0);
   await collapsed.locator('[data-testid="parent-lesson-toggle"]').click();
   await expect(collapsed).toHaveAttribute('data-expanded', 'true');
-  await expect(collapsed.locator('table')).toHaveCount(1);
+  await expect(collapsed.locator('ul.r1-practice-records')).toHaveCount(1);
 });
 
 test('課不存在（404）：顯示還沒準備好＋回首頁，不一直重試', async ({ page }, testInfo) => {
@@ -197,6 +194,7 @@ test('首頁課卡圖示是 Art 插槽（<課號>/cover），19 課不重複', a
     '只在 iPad（Chromium/WebKit）跑',
   );
   await page.goto('./#/');
+  await expect(page.locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')).toHaveCount(19, { timeout: 30_000 });
   const ids = await page
     .locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')
     .evaluateAll((els) => els.map((e) => e.getAttribute('data-art-id')));

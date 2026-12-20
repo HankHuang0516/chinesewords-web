@@ -41,13 +41,18 @@ test('寫錯播紅色引導、連續寫錯再播、寫對才進下一筆', async
   expect(strokeColor).toBe('rgb(214, 40, 40)');
   // 方向描繪：dashoffset 由 1 往 0 走（不是整筆同時變色／閃爍）
   // 某些瀏覽器會將 SVG dashoffset 序列化為帶 px 的 CSS 字串。
-  const readOffset = () => guide.evaluate((el) => Number.parseFloat(getComputedStyle(el).strokeDashoffset));
-  const offsetA = await readOffset();
-  expect(Number.isFinite(offsetA)).toBe(true);
-  await page.waitForTimeout(250);
-  const offsetB = await readOffset();
-  expect(Number.isFinite(offsetB)).toBe(true);
-  expect(offsetB).toBeLessThan(offsetA);
+  // 用動畫時間軸取樣，不靠真實時間等待（WebKit 描繪較快時真實取樣會同值）。
+  const offsets = await guide.evaluate((el) => {
+    const animation = el.getAnimations()[0];
+    const duration = Number(animation.effect!.getComputedTiming().duration);
+    return [0.1, 0.5, 0.9].map((fraction) => {
+      animation.currentTime = duration * fraction;
+      return Number.parseFloat(getComputedStyle(el).strokeDashoffset);
+    });
+  });
+  expect(offsets.every(Number.isFinite)).toBe(true);
+  expect(offsets[1]).toBeLessThan(offsets[0]);
+  expect(offsets[2]).toBeLessThan(offsets[1]);
 
   // 引導播完消失，仍停在同一筆可重寫
   await expect(hint).toHaveCount(0, { timeout: 5_000 });

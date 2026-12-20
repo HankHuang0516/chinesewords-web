@@ -25,8 +25,11 @@ for (const [width, height] of sizes) {
     await expect(note.getByText('這台裝置還沒有台灣國語聲音', {exact:false})).toBeVisible();
     await note.getByTestId('voice-note-dismiss').click();
     await expect(note).toHaveCount(0);
-    await page.getByRole('navigation', {name:'一年級學期'}).getByRole('button',{name:'下學期'}).click();
-    await expect(page.getByRole('heading', {name:'一年級下學期'})).toBeInViewport();
+    // Term sections are all rendered on the home page now (no term nav);
+    // the second-semester heading must be reachable by scrolling.
+    const termHeading = page.getByRole('heading', {name:'一年級下學期'});
+    await termHeading.scrollIntoViewIfNeeded();
+    await expect(termHeading).toBeInViewport();
 
     await page.goto('./#/lesson/k1b-05');
     await expect(page.getByRole('button',{name:'繼續這一課'}).getByText('繼續學習')).toBeVisible();
@@ -65,7 +68,7 @@ for (const [width, height] of sizes) {
     await expect(toggle).toHaveText('展開');
     await toggle.click();
     await expect(toggle).toHaveText('收合');
-    const last = card.locator('tr').last();
+    const last = card.locator('.r1-practice-card').last();
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport({ratio:1});
     expect(await card.innerText()).not.toMatch(/\p{Extended_Pictographic}/u);

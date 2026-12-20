@@ -13,11 +13,22 @@ export function trackForegroundTime(save: (seconds: number) => void): () => void
     }
     started = continueTiming ? now : null;
   };
-  const visibility = () => settle(document.visibilityState === 'visible');
+  const tick = () => {
+    if (document.visibilityState === 'visible') settle(true);
+  };
+  let timer = window.setInterval(tick, 10_000);
+  const visibility = () => {
+    const visible = document.visibilityState === 'visible';
+    settle(visible);
+    if (visible) {
+      // Align the next settle with the start of this foreground stretch.
+      // Otherwise a timer phased from mount can first fire 9.8s after
+      // returning to the foreground and credit only 9 of 10.2s.
+      window.clearInterval(timer);
+      timer = window.setInterval(tick, 10_000);
+    }
+  };
   const hide = () => settle(false);
-  const timer = window.setInterval(() => {
-    if (document.visibilityState === 'visible') visibility();
-  }, 10_000);
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('pagehide', hide);
   window.addEventListener('pageshow', visibility);

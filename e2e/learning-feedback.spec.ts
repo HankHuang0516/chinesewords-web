@@ -1,4 +1,4 @@
-import { unlockStoriesForTest } from './story-progress-fixture';
+import { unlockQuizzesForTest, unlockStoriesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
 const base = './#/lesson/k1-01';
@@ -11,18 +11,20 @@ async function mockVoice(page: Page, finishUtterance = false) {
     root.speechLog = [];
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
       cancel: () => root.speechLog!.push('stop'),
-      resume: () => {}, getVoices: () => [],
+      // #139：無國語聲音不播；mock 須提供 zh-TW 聲音才驗得到朗讀流程。
+      resume: () => {}, getVoices: () => [{ lang: 'zh-TW', name: 'QA Taiwan' }],
       addEventListener: () => {}, removeEventListener: () => {},
       speak: (utterance: SpeechSynthesisUtterance) => {
         root.speechLog!.push(utterance.text);
         if (finish) queueMicrotask(() => utterance.onend?.({} as SpeechSynthesisEvent));
       },
     }});
-    if (!window.SpeechSynthesisUtterance) {
-      Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {
-        constructor(public text: string) {}
-      }});
-    }
+    // 假 zh-TW 聲音須配假 utterance：原生 setter 只接受真實 voice 物件。
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, value: class {
+      lang = ''; rate = 1; volume = 1; voice: unknown = null;
+      onend: (() => void) | null = null; onerror: (() => void) | null = null;
+      constructor(public text: string) {}
+    }});
   }, finishUtterance);
 }
 const readSpeech = (page: Page) =>
@@ -43,7 +45,7 @@ async function place(page: Page, char: string, i = 0) {
   await page.mouse.up();
 }
 
-test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', async ({ page }, info) => {
+test('進拼詞朗讀、錯兩次提示、拼完才亮、下一題換聲音', async ({ page }, info) => {
   await mockVoice(page);
   await page.goto(`${char}/word`);
   await expect.poll(() => readSpeech(page)).toContain('拍手');
@@ -54,7 +56,6 @@ test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', as
     await next.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${process.env.CLAY_FLOW_CAPTURE}/${info.project.name}-disabled.png` });
   }
-  await place(page, '手');
   await place(page, '手');
   await expect(page.locator('[data-hint="true"]')).toHaveCount(0);
   await place(page, '手');
@@ -74,6 +75,7 @@ test('進拼詞朗讀、錯三次提示、拼完才亮、下一題換聲音', as
 
 test('生字、拼句、小測驗進題自動朗讀；返回不受限制', async ({ page }) => {
   await mockVoice(page);
+  await unlockQuizzesForTest(page, 'k1-01');
   await page.goto(`${char}/stroke`);
   await expect.poll(async () => (await readSpeech(page)).filter(v => v !== 'stop').join(' ')).toContain('拍');
   await expect(page.getByTestId('btn-next')).toBeDisabled();
@@ -114,7 +116,7 @@ test('關掉朗讀後仍可進題，不呼叫語音', async ({ page }) => {
 
 test('沒有錄音檔時，連續七次拖錯也會輪流鼓勵', async ({ page }) => {
   await mockVoice(page);
-  await page.route('**/audio/feedback/*.mp3', route => route.abort());
+  await page.route('**/voice/companions/**', route => route.abort());
   await page.goto(`${char}/word`);
   await expect.poll(() => readSpeech(page)).toContain('拍手');
   const start = (await readSpeech(page)).length;
@@ -131,7 +133,7 @@ test('沒有錄音檔時，連續七次拖錯也會輪流鼓勵', async ({ page 
 test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ page }) => {
   await mockVoice(page, true);
   await unlockStoriesForTest(page, 'k1-01');
-  await page.route('**/audio/feedback/*.mp3', route => route.abort());
+  await page.route('**/voice/companions/**', route => route.abort());
   await page.goto(`${base}/story`);
   const next = page.getByTestId('btn-next-page');
   await expect(next).toBeVisible();
@@ -143,6 +145,7 @@ test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ pa
 
 test('測驗中間留白不念答案；換畫面會取消待播的後半段', async ({ page }) => {
   await mockVoice(page, true);
+  await unlockQuizzesForTest(page, 'k1-01');
   await page.goto(`${base}/quiz/1`);
   await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop')).toContain('你拍手');
   await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop')).toContain('也拍手');
@@ -167,6 +170,9 @@ test('設定關閉朗讀即停止；關閉時試聽顯示提示；故事返回�
   await preview.click();
   await expect(page.getByText('語音已關閉，打開「語音」就能試聽。')).toBeVisible();
   expect((await readSpeech(page)).slice(-1)[0]).toBe('stop');
+  // #203：提示開啟時點外只關提示不誤觸底下，第一下關提示、第二下才開語音。
+  await page.getByTestId('setting-voice').click();
+  await expect(page.getByText('語音已關閉，打開「語音」就能試聽。')).toBeHidden();
   await page.getByTestId('setting-voice').click();
   await page.goto(`${base}/story`);
   await page.getByTestId('btn-next-page').click();

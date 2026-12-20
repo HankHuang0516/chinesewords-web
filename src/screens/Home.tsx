@@ -40,7 +40,7 @@ export function Home({
   onDismissLockedLink?: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
-  const voiceNoteRef = useRef<HTMLDivElement>(null); // 看板 #203 語音提示點外消失
+  const voiceNoteRef = useRef<HTMLDetailsElement>(null); // 看板 #203 語音提示點外消失
   const totalStars = totalQuizStars(progress);
   const [parentGate, setParentGate] = useState(false);
   const [holding, setHolding] = useState(false);
@@ -211,15 +211,16 @@ export function Home({
       </header>
 
       {showVoiceNote && (
-        <div ref={voiceNoteRef} className="voice-note home-voice-note" data-testid="voice-first-note" role="note">
-          <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
-          <details><summary>怎麼裝台灣國語聲音</summary>
+        <details ref={voiceNoteRef} className="voice-note home-voice-note" data-testid="voice-first-note">
+          <summary><Art id="ui/speaker" alt="喇叭" decorative /> 沒有台灣國語聲音，怎麼裝？</summary>
+          <div className="home-voice-help">
+            <p>這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
             <p>iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android 可在系統文字轉語音設定安裝中文（台灣）語音。</p>
-          </details>
-          <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
-            知道了
-          </button>
-        </div>
+            <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
+              知道了
+            </button>
+          </div>
+        </details>
       )}
 
       {(() => { const town = townState(progress, index.grades.filter((g) => g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons.filter(inVersion)))); return (
