@@ -9,15 +9,18 @@
  *   (7) src 先格式驗證（只收英數字、連字號、底線，長度上限 64）。
  *   (8) app_open 每日一次去重，return 分桶 D1/D7/D30。
  *
- * 只送匿名欄位：event、src、grade、bucket、plan、日期（＋app 與去重用
+ * 只送匿名欄位：event、src、grade、bucket、plan（＋app 與去重用
  * eventId，皆不含個資）。絕不送個資、裝置 ID、兒童資料、課號、學習進度。
+ * 日期只在裝置本地用於每日去重，不送後端（後端以伺服器 Asia/Taipei
+ * 日期彙總；送 date 會被後端以 unknown_field 拒絕，見 #383 退回）。
  * 送出失敗時靜默：不影響 App、不打擾使用者、不重試。
  */
 
 import { isQaMode, storageKey } from './qa-mode';
 
-/** 後端接收端點（EClaw 後端 PR 平行進行中，前端按此合約寫）。 */
-export const EVENTS_ENDPOINT = '/api/aihankapps/kids-events';
+/** 後端接收端點（EClaw #5934 已合併部署；#383 退回修復：舊值
+ *  '/api/aihankapps/kids-events' 沒有此路由，POST 會回 404）。 */
+export const EVENTS_ENDPOINT = '/api/aihankapps/kids-events/events';
 
 export const APP_ID = 'chinesewords';
 
@@ -48,8 +51,6 @@ export interface KidsEventPayload {
   app: typeof APP_ID;
   event: KidsEventName;
   src: string;
-  /** Asia/Taipei 當地日期（裝置本地日期），YYYY-MM-DD。 */
-  date: string;
   grade?: number;
   bucket?: ReturnBucket;
   plan?: typeof PLAN_FB30;
@@ -196,7 +197,7 @@ export function initEvents(options: InitEventsOptions = {}): void {
   if (!state.firstDate) state.firstDate = today;
 
   if (state.lastOpenDate !== today || state.lastOpenSrc !== effectiveSrc) {
-    sendEvent('app_open', { src: effectiveSrc, date: today });
+    sendEvent('app_open', { src: effectiveSrc });
     state.lastOpenDate = today;
     state.lastOpenSrc = effectiveSrc;
   }
@@ -205,7 +206,7 @@ export function initEvents(options: InitEventsOptions = {}): void {
     const days = daysBetween(state.firstDate, today);
     const bucket = days === null ? null : returnBucket(days);
     if (bucket !== null && state.lastReturnDate !== today) {
-      sendEvent('return', { src: effectiveSrc, date: today, bucket });
+      sendEvent('return', { src: effectiveSrc, bucket });
       state.lastReturnDate = today;
     }
   }
@@ -215,7 +216,6 @@ export function initEvents(options: InitEventsOptions = {}): void {
 
 export interface SendEventOptions {
   src?: string;
-  date?: string;
   grade?: number;
   bucket?: ReturnBucket;
   plan?: typeof PLAN_FB30;
@@ -233,7 +233,6 @@ export function sendEvent(event: KidsEventName, options: SendEventOptions = {}):
     app: APP_ID,
     event,
     src: options.src ?? currentSrc(),
-    date: options.date ?? dateString(new Date()),
   };
   if (options.grade !== undefined) payload.grade = options.grade;
   if (options.bucket !== undefined) payload.bucket = options.bucket;
