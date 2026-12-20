@@ -87,9 +87,9 @@ describe('board571 stroke leniency', () => {
       }
     }
     expect(chars).toBe(414);
-    expect(strokes).toBeGreaterThan(4800);
-    // 實測 312/4890（6.4%）；上限 10% 擋住日後誤改成全域放寬
-    expect(qualifying).toBeGreaterThan(0);
+    expect(strokes).toBe(4903);
+    // 實測 313/4903（6.38%，24 課課檔 medians 全數；先前 312/4890 為嗝補筆順前計數，嗝 13 筆含 1 符合筆）；上限 10% 擋住日後誤改成全域放寬
+    expect(qualifying).toBe(313);
     expect(qualifying / strokes).toBeLessThan(0.1);
   });
 
@@ -98,10 +98,10 @@ describe('board571 stroke leniency', () => {
       'hanlin-g3-a-l04:冒': [['ㄇㄛˋ', ['冒頓']]],
       'hanlin-g3-a-l05:結': [['ㄐㄧㄝ', ['結實']]],
       'hanlin-g3-a-l08:應': [['ㄧㄥˋ', ['應付', '答應']]],
-      'hanlin-g3-a-l10:參': [['ㄕㄣ', ['參星', '高麗人參']], ['ㄘㄣ', ['參差不齊']]],
+      'hanlin-g3-a-l10:參': [['ㄕㄣ', ['參星', '高麗人參']], ['ㄘㄣ', ['參差不齊']], ['ㄙㄢ', ['參拾']]],
       'hanlin-g3-a-l11:查': [['ㄓㄚ', ['山查']]],
-      'hanlin-g3-b-l03:骨': [['ㄍㄨˊ', ['骨頭']]],
-      'hanlin-g3-b-l05:參': [['ㄕㄣ', ['參星', '高麗人參']], ['ㄘㄣ', ['參差不齊']]],
+      'hanlin-g3-b-l03:骨': [['ㄍㄨˊ', ['骨頭']], ['ㄍㄨ', ['花骨朵']]],
+      'hanlin-g3-b-l05:參': [['ㄕㄣ', ['參星', '高麗人參']], ['ㄘㄣ', ['參差不齊']], ['ㄙㄢ', ['參拾']]],
       'hanlin-g3-b-l05:乾': [['ㄑㄧㄢˊ', ['乾隆']]],
       'hanlin-g3-b-l10:無': [['ㄇㄛˊ', ['南無']]],
       'hanlin-g3-b-l11:佛': [['ㄈㄨˊ', ['彷彿']]],

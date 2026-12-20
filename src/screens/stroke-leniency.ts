@@ -16,7 +16,7 @@ export const RELAXED_AVG_DIST_THRESHOLD = 550;
 const SHORT_STROKE_MAX_LENGTH = 240;
 // 平行後筆：整筆方向 cosine ≥ 0.9、後筆比本筆長、兩筆中心距離 100~200
 // （太遠不會誤判 better-match；太近的平行筆本來就難以區分，不放寬）。
-// 翰林 3 年級 414 字盤點：符合 312/4890 筆（6.4%），堂只有第 8 筆符合。
+// 翰林 3 年級 414 字盤點：符合 313/4903 筆（6.38%，24 課 medians 全數），堂只有第 8 筆符合。
 const PARALLEL_COSINE_MIN = 0.9;
 const PARALLEL_CENTROID_MIN_DIST = 100;
 const PARALLEL_CENTROID_MAX_DIST = 200;
