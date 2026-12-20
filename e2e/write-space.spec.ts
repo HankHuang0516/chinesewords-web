@@ -69,28 +69,41 @@ for (const viewport of [
   });
 }
 
-test('錯一筆即閃三次、紅框同步、重錯重新開始，提示中還能正確寫完', async ({page},info) => {
+test('錯一筆即播紅色方向引導、重錯重新開始，提示中還能正確寫完', async ({page},info) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
   await openWriting(page);
   await makeMistake(page);
   const hint=page.getByTestId('stroke-mistake-hint');
   await expect(hint).toBeVisible({timeout:1500});
+  await expect(hint).toHaveAttribute('data-guide','red-median');
   const rev=await hint.getAttribute('data-revision');
   const proof=await hint.evaluate(el=>{
-    const pulse=el.getAnimations()[0];
-    const duration=Number(pulse.effect!.getComputedTiming().duration);
-    const samples=[100,850,1100,1850,2100,2850].map(ms=>{
-      pulse.currentTime=ms;
+    const hold=el.getAnimations()[0];
+    const duration=Number(hold.effect!.getComputedTiming().duration);
+    const opacity=[0.1,0.5,0.82,0.95].map(f=>{
+      hold.currentTime=duration*f;
       return Number(getComputedStyle(el).opacity);
     });
-    pulse.currentTime=100;
-    return {duration,samples,hit:getComputedStyle(el).pointerEvents,color:getComputedStyle(el.querySelector('path')!).fill,frame:getComputedStyle(el.querySelector('.stroke-hint-frame')!).borderTopColor};
+    const path=el.querySelector('.stroke-guide-path')!;
+    const draw=path.getAnimations()[0];
+    const drawDuration=Number(draw.effect!.getComputedTiming().duration);
+    const offsets=[0.1,0.5,0.9].map(f=>{
+      draw.currentTime=drawDuration*f;
+      return Number.parseFloat(getComputedStyle(path).strokeDashoffset);
+    });
+    return {duration,drawDuration,opacity,offsets,hit:getComputedStyle(el).pointerEvents,
+      color:getComputedStyle(path).stroke};
   });
-  expect(proof.duration).toBeGreaterThanOrEqual(2500);
-  expect(proof.duration).toBeLessThanOrEqual(3500);
-  expect(proof.samples).toEqual([1,0,1,0,1,0]);
-  expect(proof.color).toBe('rgb(255, 183, 3)');
-  expect(proof.frame).not.toBe('rgba(0, 0, 0, 0)');
+  // 引導 650–1800ms 照筆長、播完停留 700ms（stroke-guide.ts 規格）
+  expect(proof.drawDuration).toBeGreaterThanOrEqual(650);
+  expect(proof.drawDuration).toBeLessThanOrEqual(1800);
+  expect(proof.duration).toBe(proof.drawDuration+700);
+  expect(proof.opacity.slice(0,3)).toEqual([1,1,1]);
+  expect(proof.opacity[3]).toBeGreaterThan(0);
+  expect(proof.opacity[3]).toBeLessThan(1);
+  expect(proof.offsets[1]).toBeLessThan(proof.offsets[0]);
+  expect(proof.offsets[2]).toBeLessThan(proof.offsets[1]);
+  expect(proof.color).toBe('rgb(214, 40, 40)');
   expect(proof.hit).toBe('none');
   await makeMistake(page);
   await expect(hint).not.toHaveAttribute('data-revision',rev!);
@@ -102,26 +115,33 @@ test('錯一筆即閃三次、紅框同步、重錯重新開始，提示中還�
   await expect(hint).toHaveCount(0);
 });
 
-test('減少動態時黃筆持續亮兩秒再淡出，不閃',async({page})=>{
+test('減少動態時紅色引導仍描方向、不閃爍，播完消失',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await openWriting(page);
   await makeMistake(page);
   const hint=page.getByTestId('stroke-mistake-hint');
   await expect(hint).toBeVisible({timeout:1500});
   const proof=await hint.evaluate(el=>{
-    const animation=el.getAnimations()[0];
-    const duration=Number(animation.effect!.getComputedTiming().duration);
-    const samples=[250,800,1450,1950,2100].map(ms=>{
-      animation.currentTime=ms;
-      return +getComputedStyle(el).opacity;
+    const hold=el.getAnimations()[0];
+    const duration=Number(hold.effect!.getComputedTiming().duration);
+    const opacity=[0.1,0.4,0.7,0.82,0.95].map(f=>{
+      hold.currentTime=duration*f;
+      return Number(getComputedStyle(el).opacity);
     });
-    animation.currentTime=0;
-    return {duration,samples,red:getComputedStyle(el.querySelector('.stroke-hint-frame')!).display};
+    const path=el.querySelector('.stroke-guide-path')!;
+    const draw=path.getAnimations()[0];
+    const drawDuration=Number(draw.effect!.getComputedTiming().duration);
+    const offsets=[0.1,0.9].map(f=>{
+      draw.currentTime=drawDuration*f;
+      return Number.parseFloat(getComputedStyle(path).strokeDashoffset);
+    });
+    return {duration,drawDuration,opacity,offsets,color:getComputedStyle(path).stroke};
   });
-  expect(proof.duration).toBeGreaterThanOrEqual(2100);
-  expect(proof.samples.slice(0,4)).toEqual([1,1,1,1]);
-  expect(proof.samples[4]).toBeGreaterThan(0);
-  expect(proof.samples[4]).toBeLessThan(1);
-  expect(proof.red).toBe('none');
+  expect(proof.duration).toBe(proof.drawDuration+700);
+  expect(proof.opacity.slice(0,4)).toEqual([1,1,1,1]);
+  expect(proof.opacity[4]).toBeGreaterThan(0);
+  expect(proof.opacity[4]).toBeLessThan(1);
+  expect(proof.offsets[1]).toBeLessThan(proof.offsets[0]);
+  expect(proof.color).toBe('rgb(214, 40, 40)');
   await expect(hint).toHaveCount(0,{timeout:3500});
 });

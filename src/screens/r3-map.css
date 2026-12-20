@@ -121,7 +121,8 @@
 #root .clay-lesson-map .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-lesson-map .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-lesson-map .station,#root .clay-lesson-map .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
-#root .clay-lesson-map .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+/* 看板 #469：小測驗/故事書標籤縮到 fs-xs＋8px 內距，12 站地圖標籤不再互疊或貼頁緣（字距框仍 ≥6px）。 */
+#root .clay-lesson-map .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; font-size:var(--fs-xs) !important; padding:var(--space-4) var(--space-8) !important; }
 #root .clay-lesson-map .option-btn { height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
 #root .clay-lesson-map .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
 #root .clay-lesson-map .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
