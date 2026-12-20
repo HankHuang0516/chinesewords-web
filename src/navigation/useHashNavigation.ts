@@ -30,7 +30,14 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   };
   const write = (entry: Entry, replace: boolean) => {
     const update = replace ? history.replaceState.bind(history) : history.pushState.bind(history);
-    update({ ...(history.state || {}), chinesewordsNav: entry }, '', entry.hash);
+    try {
+      update({ ...(history.state || {}), chinesewordsNav: entry }, '', entry.hash);
+    } catch {
+      // 看板 #600：WebKit 限制 history.replaceState/pushState 頻率
+      // （100 次/10 秒，超過丟 SecurityError）。快速連續導航時 history
+      // 條目寫不進去只是返回紀錄少一筆，不能讓例外擋住 apply()，
+      // 否則 hash 已變、畫面卻停在上一頁。
+    }
     if (!replace) {
       // A push also invalidates our records of the browser's forward entries.
       for (const index of stack.current.keys()) {

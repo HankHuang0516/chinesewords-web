@@ -79,6 +79,10 @@ test('錯一筆即播紅色方向引導、重錯重新開始，提示中還能�
   const rev=await hint.getAttribute('data-revision');
   const proof=await hint.evaluate(el=>{
     const hold=el.getAnimations()[0];
+    // 看板 #600：seek 量測前先暫停。動畫跑著 seek 到 82% 邊界時，
+    // WebKit getComputedStyle 會取到 seek 後數 ms 的值（opacity <1），
+    // Chromium 取 seek 值；暫停後兩邊都量到同一時刻，斷言不放寬。
+    hold.pause();
     const duration=Number(hold.effect!.getComputedTiming().duration);
     const opacity=[0.1,0.5,0.82,0.95].map(f=>{
       hold.currentTime=duration*f;
@@ -86,6 +90,7 @@ test('錯一筆即播紅色方向引導、重錯重新開始，提示中還能�
     });
     const path=el.querySelector('.stroke-guide-path')!;
     const draw=path.getAnimations()[0];
+    draw.pause();
     const drawDuration=Number(draw.effect!.getComputedTiming().duration);
     const offsets=[0.1,0.5,0.9].map(f=>{
       draw.currentTime=drawDuration*f;
@@ -123,6 +128,7 @@ test('減少動態時紅色引導仍描方向、不閃爍，播完消失',async(
   await expect(hint).toBeVisible({timeout:1500});
   const proof=await hint.evaluate(el=>{
     const hold=el.getAnimations()[0];
+    hold.pause(); // 看板 #600：同上，seek 量測前先暫停
     const duration=Number(hold.effect!.getComputedTiming().duration);
     const opacity=[0.1,0.4,0.7,0.82,0.95].map(f=>{
       hold.currentTime=duration*f;
@@ -130,6 +136,7 @@ test('減少動態時紅色引導仍描方向、不閃爍，播完消失',async(
     });
     const path=el.querySelector('.stroke-guide-path')!;
     const draw=path.getAnimations()[0];
+    draw.pause();
     const drawDuration=Number(draw.effect!.getComputedTiming().duration);
     const offsets=[0.1,0.9].map(f=>{
       draw.currentTime=drawDuration*f;
@@ -143,5 +150,6 @@ test('減少動態時紅色引導仍描方向、不閃爍，播完消失',async(
   expect(proof.opacity[4]).toBeLessThan(1);
   expect(proof.offsets[1]).toBeLessThan(proof.offsets[0]);
   expect(proof.color).toBe('rgb(214, 40, 40)');
+  await hint.evaluate(el=>{ for(const a of el.getAnimations()) a.play(); });
   await expect(hint).toHaveCount(0,{timeout:3500});
 });
