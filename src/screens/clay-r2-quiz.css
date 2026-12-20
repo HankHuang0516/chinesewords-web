@@ -13,7 +13,9 @@
   --r2-next: clamp(56px, 12dvh, 92px);
 }
 #root .clay-r2-quiz .quiz-body { max-width: none; }
-#root .clay-r2-quiz .quiz-progress { margin-block: 0; }
+#root .clay-r2-quiz .quiz-progress { margin-block: 0; max-width: 100%; }
+/* 看板 #435：題數多的測驗組進度點換行，不撐出手機寬度。 */
+#root .clay-r2-quiz .clay-quiz-track { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 #root .clay-r2-quiz .quiz-sentence { width: 100%; }
 #root .clay-r2-quiz .tile-board { position: relative; isolation: isolate; }
 #root .clay-r2-quiz .tile-board::before {
