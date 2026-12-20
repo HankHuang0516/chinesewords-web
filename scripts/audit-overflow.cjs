@@ -337,8 +337,12 @@ function auditInPage() {
     }
     await ctx.close();
   }
-  for (let i = 0; i < VIEWPORTS.length; i += 5) {
-    await Promise.all(VIEWPORTS.slice(i, i + 5).map(auditViewport));
+  // 看板 #558：五尺寸同時平行會讓瀏覽器 target crash（exit 3、無擋點筆數），
+  // 部署快檢因此跑不完。改同時最多 2 個尺寸：尺寸、畫面與判定全不減，
+  // 同一 --quick 實測 440 畫面／7076 次互擋檢查／0 筆跑完。
+  const CONCURRENCY = 2;
+  for (let i = 0; i < VIEWPORTS.length; i += CONCURRENCY) {
+    await Promise.all(VIEWPORTS.slice(i, i + CONCURRENCY).map(auditViewport));
   }
   await browser.close();
   const byKind = {}; for (const f of findings) byKind[f.kind] = (byKind[f.kind] || 0) + 1;
