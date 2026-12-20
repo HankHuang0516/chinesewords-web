@@ -70,19 +70,70 @@ function migrateDictation(raw: unknown): Record<string, Record<string, Dictation
   return out;
 }
 
+function isRecord(raw: unknown): raw is Record<string, unknown> {
+  return Boolean(raw) && typeof raw === 'object' && !Array.isArray(raw);
+}
+
+function nonNegInt(raw: unknown): number {
+  return Number.isFinite(raw) ? Math.max(0, Math.floor(raw as number)) : 0;
+}
+
+// 看板 #222：壞形狀存檔逐欄正規化，不讓首頁閃退（比照 migrateDictation）。
+function migrateChars(raw: unknown): Progress['chars'] {
+  if (!isRecord(raw)) return {};
+  const out: Progress['chars'] = {};
+  for (const [lessonId, chars] of Object.entries(raw)) {
+    if (!isRecord(chars)) continue;
+    const lesson: Record<string, CharProgress> = {};
+    for (const [char, entry] of Object.entries(chars)) {
+      if (!isRecord(entry)) continue;
+      lesson[char] = {
+        learnedAt: typeof entry.learnedAt === 'string' ? entry.learnedAt : '',
+        writeCount: nonNegInt(entry.writeCount),
+        mistakes: nonNegInt(entry.mistakes),
+        lastPracticedAt: typeof entry.lastPracticedAt === 'string' ? entry.lastPracticedAt : '',
+      };
+    }
+    if (Object.keys(lesson).length > 0) out[lessonId] = lesson;
+  }
+  return out;
+}
+
+function migrateQuizStars(raw: unknown): Progress['quizStars'] {
+  if (!isRecord(raw)) return {};
+  const out: Progress['quizStars'] = {};
+  for (const [lessonId, stars] of Object.entries(raw)) {
+    if (!Array.isArray(stars)) continue;
+    out[lessonId] = stars.map((n) => (Number.isFinite(n) && (n as number) > 0 ? Math.floor(n as number) : 0));
+  }
+  return out;
+}
+
+function migrateQuizMistakes(raw: unknown): Progress['quizMistakes'] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((m): m is Progress['quizMistakes'][number] =>
+    isRecord(m) && typeof m.lessonId === 'string' && Number.isFinite(m.quizIndex)
+    && Number.isFinite(m.itemIndex) && typeof m.chose === 'string' && typeof m.at === 'string');
+}
+
+function migrateTrueMap(raw: unknown): Record<string, boolean> {
+  if (!isRecord(raw)) return {};
+  return Object.fromEntries(Object.entries(raw).filter(([, v]) => v === true)) as Record<string, boolean>;
+}
+
 export function migrate(raw: unknown): Progress {
   if (!raw || typeof raw !== 'object') return emptyProgress();
   const r = raw as Partial<Progress>;
   if (r.version === 1) {
     return {
       version: 1,
-      chars: r.chars ?? {},
+      chars: migrateChars(r.chars),
       dictation: migrateDictation(r.dictation),
-      quizStars: r.quizStars ?? {},
-      quizMistakes: r.quizMistakes ?? [],
-      storyRead: r.storyRead ?? {},
-      totalSeconds: r.totalSeconds ?? 0,
-      guidesSeen: r.guidesSeen ?? {},
+      quizStars: migrateQuizStars(r.quizStars),
+      quizMistakes: migrateQuizMistakes(r.quizMistakes),
+      storyRead: migrateTrueMap(r.storyRead),
+      totalSeconds: Number.isFinite(r.totalSeconds) ? Math.max(0, r.totalSeconds!) : 0,
+      guidesSeen: migrateTrueMap(r.guidesSeen),
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
     };
   }
@@ -93,7 +144,10 @@ export function migrate(raw: unknown): Progress {
 export function loadProgress(fallback: Progress = emptyProgress()): Progress {
   try {
     const s = localStorage.getItem(KEY);
-    return s === null ? fallback : migrate(JSON.parse(s));
+    // key 不存在＝進度已清除（看板 #599）：回空進度，不能回舊 fallback，
+    // 否則前景計時結算會把清除前的進度（含 guidesSeen）回寫復活。
+    // 只有讀取真的 throw（瀏覽器拒絕）才保留當前畫面的 fallback。
+    return s === null ? emptyProgress() : migrate(JSON.parse(s));
   } catch {
     return fallback;
   }

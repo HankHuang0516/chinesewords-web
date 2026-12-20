@@ -11,8 +11,19 @@ for (const [width, height] of sizes) {
     await unlockQuizzesForTest(page, 'k1-01');
     test.skip(info.project.name === 'ipad' && width < 1024 || info.project.name === 'mobile' && width === 1024);
     await page.setViewportSize({ width, height });
+    // 看板 #598：站內錄音已上線後提示本來不跳，要驗提示本身必須把
+    // 錄音（voice/common/index.json warm）與台灣 TTS 兩個來源都關掉，
+    // 不能只 mock getVoices 靠測試機環境（同 m3／board203 量法）。
+    await page.route('**/voice/common/index.json', route => route.fulfill({
+      json: { version: 'test', files: {}, warm: [] },
+    }));
     await page.addInitScript(() => {
-      if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
+      const emptySpeech = Object.assign(new EventTarget(), {
+        getVoices: () => [],
+        cancel() {},
+        speak() {},
+      });
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: emptySpeech });
     });
 
     await page.goto('./#/');

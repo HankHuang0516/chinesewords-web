@@ -80,6 +80,18 @@ def paths_of(raw):
             parts.append(cmd + ' ' + ' '.join(n() for _ in range(k)))
         res.append(' '.join(parts) + ' Z')
     return res
+# 看板 #571：muse-2 盤點缺 otherReadings 的多音字，逐字補齊（含退回補參ㄙㄢ、骨ㄍㄨ）。
+OTHER_READINGS_OVERRIDE = {
+ '冒': [['ㄇㄛˋ', ['冒頓']]],
+ '結': [['ㄐㄧㄝ', ['結實']]],
+ '應': [['ㄧㄥˋ', ['應付', '答應']]],
+ '查': [['ㄓㄚ', ['山查']]],
+ '參': [['ㄕㄣ', ['參星', '高麗人參']], ['ㄘㄣ', ['參差不齊']], ['ㄙㄢ', ['參拾']]],
+ '骨': [['ㄍㄨˊ', ['骨頭']], ['ㄍㄨ', ['花骨朵']]],
+ '乾': [['ㄑㄧㄢˊ', ['乾隆']]],
+ '無': [['ㄇㄛˊ', ['南無']]],
+ '佛': [['ㄈㄨˊ', ['彷彿']]],
+}
 def char_base(lid, ch, zhuyin):
     g = glyph.get(ch)
     if g:
@@ -94,6 +106,8 @@ def char_base(lid, ch, zhuyin):
                 'moreWords': [], 'textbookWords': [], 'otherReadings': [], 'gloss': []}
         med_raw, out_raw = p[4], p[5]
     else: raise SystemExit(f'字形資料缺字：{ch}（{lid}），停下回報，不要編筆順')
+    if ch in OTHER_READINGS_OVERRIDE:
+        base['otherReadings'] = [o for o in OTHER_READINGS_OVERRIDE[ch] if o[0] != zhuyin]
     if not med_raw or not out_raw:
         base['hanziWriter'] = None; base['strokeCheck'] = False
         base['strokeNote'] = '筆順資料缺（kids-chinese 無此字軌跡，待補）'
