@@ -29,12 +29,22 @@ export function useDismissOutside(
       suppressClickUntil = Date.now() + 600;
       // 消失會卸載本 hook，隨後的 click 仍須吞掉，避免誤觸底下按鈕：
       // 另掛一個一次性 capture 攔截，不受 effect cleanup 影響。
+      // WebKit 可能不為已取消的觸控送出 click；下一個 pointerdown
+      // 是新操作，不能讓前一次留下的攔截吞掉它的 click。
+      const clearGuard = () => {
+        suppressClickUntil = 0;
+        document.removeEventListener('click', swallow, true);
+        document.removeEventListener('pointerdown', clearGuard, true);
+        window.clearTimeout(timer);
+      };
       const swallow = (click: MouseEvent) => {
+        clearGuard();
         click.preventDefault();
         click.stopPropagation();
       };
-      document.addEventListener('click', swallow, { capture: true, once: true });
-      window.setTimeout(() => document.removeEventListener('click', swallow, true), 700);
+      const timer = window.setTimeout(clearGuard, 700);
+      document.addEventListener('click', swallow, true);
+      document.addEventListener('pointerdown', clearGuard, true);
       onDismiss();
     };
     const onClick = (event: MouseEvent) => {
