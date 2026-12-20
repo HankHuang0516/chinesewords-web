@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const feedbackDir = fileURLToPath(new URL('./public/audio/feedback/', import.meta.url));
@@ -34,9 +34,31 @@ const ogStablePlugin = {
   },
 };
 
+// 看板 #431：預覽伺服器沒有 kids-events 後端（正式站 EClaw #5934 才有）。
+// App 啟動送 app_open 會拿 404，瀏覽器記一筆「Failed to load resource」
+// console 錯誤；部署快檢（audit-overflow.cjs 全量模式 console 錯誤即紅）
+// 因此 PR #328 CI 紅（run 50605110526，本地 vitest／tsc／build 全過，
+// 溢出 0 筆，只剩每尺寸 1 筆 404 console 錯誤）。只在 vite preview 把
+// 這個端點 stub 回 204（行為與正式後端收下事件一致）：不改 App 行為、
+// 不放寬稽核；正式站與 dev 伺服器不受影響。
+const kidsEventsPreviewStub: Plugin = {
+  name: 'kids-events-preview-stub',
+  apply: 'serve',
+  configurePreviewServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (req.method === 'POST' && req.url?.startsWith('/api/aihankapps/kids-events/')) {
+        res.statusCode = 204;
+        res.end();
+        return;
+      }
+      next();
+    });
+  },
+};
+
 export default defineConfig({
   define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi), __BUILD_TIME__: JSON.stringify(buildTime) },
-  plugins: [react(), ogStablePlugin],
+  plugins: [react(), ogStablePlugin, kidsEventsPreviewStub],
   base: '/AiHankApps/bpmf/',
   test: {
     include: ['tests/**/*.test.ts'],
