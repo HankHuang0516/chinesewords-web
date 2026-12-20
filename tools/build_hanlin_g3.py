@@ -10,6 +10,8 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
 source = json.load(open(os.path.join(root, 'data/expansion/hanlin-g3-source.json'), encoding='utf-8'))
 content = json.load(open(os.path.join(root, 'data/expansion/hanlin-g3-content.json'), encoding='utf-8'))
+# 看板 #453：標桿補齊（每字第2詞；認讀字例句已併入 content sentences）
+extra453 = json.load(open(os.path.join(root, 'data/expansion/hanlin-g3-extra453.json'), encoding='utf-8'))['lessons']
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WDMAX = max(len(w) for w in WD); ZYT = D['ZYT']
@@ -120,6 +122,8 @@ for L in source['lessons']:
         tw = [w for w in L['words'] if ch in w]
         if tw: e['textbookWords'] = tw
         words = tw[:2] if tw else ([e['mainWord'][0]] if e['mainWord'] else [ch])
+        extra_word = extra453.get(lid, {}).get('words', {}).get(ch)
+        if extra_word and extra_word not in words and len(words) < 2: words = words + [extra_word]
         e['words'] = [{'w': w, 'ruby': annotate(w, f'{lid} {ch} 詞語', L['zhuyin'])} for w in words]
         if not e['mainWord']:
             e['mainWord'] = [words[0], '.'.join(r['z'] or '' for r in e['words'][0]['ruby'])]
