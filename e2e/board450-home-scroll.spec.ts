@@ -14,7 +14,7 @@ for (const viewport of [
     page.on('console', (m) => {
       if (m.type() === 'error' && !m.location().url.includes('/cdn-cgi/rum')) errors.push(m.text());
     });
-    await page.goto('./#/?qa=1');
+    await page.goto('./');
     await expect(page.getByTestId('lesson-card').first()).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(300);
