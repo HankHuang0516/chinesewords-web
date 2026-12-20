@@ -90,6 +90,15 @@ export function Quiz({
     );
   }
 
+  // Use the same blank as the visible tiles and the spoken prompt. Some
+  // generated art descriptions quote the stem verbatim; mask that quote, too.
+  const writtenPrompt = item.ruby.map((r, i) => i === item.blank ? '空格' : r.c).join('');
+  const withoutFinalPunctuation = (text: string) => text.replace(/[。！？!?]+$/u, '');
+  const quotedStem = withoutFinalPunctuation(item.sentence);
+  const pictureDescription = quotedStem
+    ? item.art.split(quotedStem).join(withoutFinalPunctuation(writtenPrompt))
+    : item.art;
+
   const stars = starsForHearts(hearts);
   const clay = true;
 
@@ -186,7 +195,7 @@ export function Quiz({
             )}</span>}
             <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
-          <div className={`quiz-sentence${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} aria-label={`句子：${item.sentence}，空格要填哪個字`}>
+          <div className={`quiz-sentence${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
             <TileBoard
               key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}
@@ -206,7 +215,7 @@ export function Quiz({
                       <Art id="ui/stage-skins/quiz-cheer-board" decorative />
                     </div>
                   : <><div className="r2-quiz-scene"><div className="emoji-pic quiz-pic" data-testid="quiz-pic">
-                      <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={item.art} />
+                      <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={pictureDescription} />
 
                     </div></div>
                     <div className="r3-quiz-mascot-mobile"><Art id="ui/stage-skins/map-mascot" decorative /></div></>
