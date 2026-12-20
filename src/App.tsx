@@ -1,4 +1,5 @@
 import { confirmSupporter, isLessonSupportLocked, isSupporter } from './support/lesson-access';
+import { maybeFirstComplete, paySuccess } from './support/events';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
 import { loadIndex, loadLesson } from './data/load';
@@ -153,6 +154,17 @@ export default function App() {
     return () => { active = false; };
   }, [lessonId, lessonLoaded, routeLocked]);
 
+  // 看板 #431：first_complete 只送年級數字，不送課號。查不到課號就不送。
+  const gradeOfLesson = (id: string): number | null => {
+    if (!index) return null;
+    for (const g of index.grades) {
+      for (const t of g.terms) {
+        if (t.lessons.some((l) => l.id === id)) return g.grade;
+      }
+    }
+    return null;
+  };
+
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
     // A different tab may have saved progress since this screen was opened.
     const next = fn(loadProgress(progressRef.current));
@@ -275,7 +287,11 @@ export default function App() {
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
-        onConfirmSupport={() => updateProgress((p) => confirmSupporter(p, true))}
+        onConfirmSupport={() => {
+          // 看板 #431：家長自行申報確認、非驗證付款（pay_success 帶 plan）。
+          paySuccess();
+          updateProgress((p) => confirmSupporter(p, true));
+        }}
       />
     );
   } else if (route.name === 'settings') {
@@ -343,11 +359,13 @@ export default function App() {
           lesson={lesson}
           quizIndex={route.quizIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
-          onFinish={(result) =>
+          onFinish={(result) => {
+            const grade = gradeOfLesson(lesson.id);
+            if (grade !== null) maybeFirstComplete(grade);
             updateProgress((p) =>
               recordQuiz(p, lesson.id, route.quizIndex, result.stars, result.mistakes),
-            )
-          }
+            );
+          }}
         />
       );
     } else if (route.name === 'picquiz' && !quizUnlocked(lesson, progress, route.groupIndex)) {
@@ -366,11 +384,13 @@ export default function App() {
           lesson={lesson}
           groupIndex={route.groupIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
-          onFinish={(result) =>
+          onFinish={(result) => {
+            const grade = gradeOfLesson(lesson.id);
+            if (grade !== null) maybeFirstComplete(grade);
             updateProgress((p) =>
               recordQuiz(p, lesson.id, 10 + route.groupIndex, result.stars, result.mistakes),
-            )
-          }
+            );
+          }}
         />
       );
     } else if (route.name === 'story' && !lesson.story?.pages?.length) {
@@ -385,7 +405,11 @@ export default function App() {
         <Storybook
           lesson={lesson}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
-          onRead={() => updateProgress((p) => markStoryRead(p, lesson.id))}
+          onRead={() => {
+            const grade = gradeOfLesson(lesson.id);
+            if (grade !== null) maybeFirstComplete(grade);
+            updateProgress((p) => markStoryRead(p, lesson.id));
+          }}
         />
       );
     } else {
@@ -420,6 +444,8 @@ export default function App() {
             updateProgress((p) => recordWriting(p, lesson.id, data.char, mistakes))
           }
           onFinish={() => {
+            const grade = gradeOfLesson(lesson.id);
+            if (grade !== null) maybeFirstComplete(grade);
             updateProgress((p) => markLearned(p, lesson.id, data.char));
             go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true });
           }}
