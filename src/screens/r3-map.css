@@ -163,3 +163,6 @@
 #root .clay-lesson-map .map-scroll-row{pointer-events:none}
 #root .clay-lesson-map .map-scroll-row .map-scroll-cue{pointer-events:auto}
 #root .clay-lesson-map .topbar>.round-btn{z-index:30 !important}
+
+/* #778 下一步按鈕首屏內：手機地圖底部動作列間距，避開主畫面按鈕 */
+@media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
