@@ -139,11 +139,9 @@
 #root .clay-lesson-map .map-companions{position:absolute !important;top:148px !important;left:6px !important;margin-top:0 !important;margin-bottom:0 !important;margin-inline:0 !important}
 @media (max-width:640px){#root .clay-lesson-map .map-companions{top:176px !important}#root .clay-lesson-map:not(.clay-lesson-map-dense) .map-companions{top:max(176px,calc(20.6% + 52px)) !important}} /* 看板 #203：216 壓到南一首站（夥伴名被站圖蓋），上移避開站列；非 dense 高螢幕星列 top 20.6% 下移，夥伴列跟著避開星列不蓋泡泡字（dense 星列固定 135px，夥伴列維持 176 不壓 scroll cue） */
 @media (max-width:640px){#root .clay-lesson-map .clay-map-stars .art-slot{width:23px !important;height:23px !important;min-width:0 !important;max-width:23px !important}} /* 看板 #203 快檢 p412s：星圖實際 61px 蓋夥伴泡泡字，手機明確限 23px（原設計值） */
-@media (max-width:640px){#root .clay-lesson-map .map-scroll-row{position:relative;z-index:7;margin-top:124px !important}}
 #root .clay-lesson-map .map-companions{z-index:1 !important}
 #root .clay-lesson-map .topbar>.round-btn{z-index:10 !important}
 
-/* 看板 #170 快檢：往下還有故事書 cue 與地圖路徑之間留間距，第一排 station 不被擋 */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-bottom:40px !important}}
 
 /* 看板 #195：map B26 G8。
@@ -163,7 +161,6 @@
 #root .clay-lesson-map .map-scroll-row{pointer-events:none}
 #root .clay-lesson-map .map-scroll-row .map-scroll-cue{pointer-events:auto}
 #root .clay-lesson-map .topbar>.round-btn{z-index:30 !important}
-
 /* #778 下一步按鈕首屏內：手機地圖底部動作列間距，避開主畫面按鈕 */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
 @media (max-width:640px){#root .clay-lesson-map{min-height:calc(100dvh - 40px) !important}}
