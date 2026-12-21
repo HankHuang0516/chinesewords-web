@@ -15,6 +15,9 @@ for (const file of readdirSync(dir).sort()) {
   const lesson = JSON.parse(readFileSync(join(dir, file), 'utf8'));
   if (!lesson.id || !known.has(lesson.id)) continue;
   const words = new Set();
+  for (const w of lesson.textbookWords ?? []) if (typeof w === 'string' && w) words.add(w);
+  for (const w of lesson.words ?? []) if (typeof w === 'string' && w) words.add(w);
+  for (const e of [...(lesson.wordSentences ?? []), ...(lesson.wordExamples ?? [])]) if (e?.word) words.add(e.word);
   for (const c of lesson.chars ?? []) {
     for (const w of c.words ?? []) if (w?.w) words.add(w.w);
     for (const w of c.textbookWords ?? []) if (typeof w === 'string' && w) words.add(w);
