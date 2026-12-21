@@ -399,6 +399,12 @@ export function CharFlow({
         </div>
       )}
 
+      {step === 'word' && memoryCard && (
+        <p className="blend-hint" data-testid="blend-hint" aria-hidden="true">
+          {memoryCard.slogan}・{memoryCard.shape}
+        </p>
+      )}
+
       {step === 'word' && word && (
         <section className="build-section">
           {clayPractice && <Art id="ui/stage-skins/word-art" decorative className="practice-lesson-art" />}
