@@ -65,3 +65,76 @@ for (const width of [320, 360, 390, 1280]) {
     expect(small).toEqual([]);
   });
 }
+
+test('320×568：十關地圖的陪伴泡泡不蓋住關卡，第一站點中央能進入', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (let number = 1; number <= 10; number++) {
+    const lesson = `bpmf-${String(number).padStart(2, '0')}`;
+    await page.goto(`./#/lesson/${lesson}`);
+    const station = page.locator('.station').first();
+    await expect(station).toBeVisible();
+    const layout = await station.evaluate(el => {
+      const map = el.closest('.clay-lesson-map')!;
+      const bubble = map.querySelector('.companion-bubble')!.getBoundingClientRect();
+      const story = map.querySelector('.story-progress')!.getBoundingClientRect();
+      const buttons = [...map.querySelectorAll('.companion-face-btn,.companion-say')];
+      const stations = [...map.querySelectorAll('.station')];
+      const hit = (node: Element) => {
+        const r = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      };
+      return {
+        storyGap: bubble.top - story.bottom,
+        stationGap: Math.min(...stations.map(s => s.getBoundingClientRect().top)) - bubble.bottom,
+        controls: buttons.map(button => {
+          const r = button.getBoundingClientRect();
+          return { width: r.width, height: r.height, hit: hit(button) };
+        }),
+        blocked: stations.filter(s => !hit(s)).map(s => s.textContent),
+      };
+    });
+    expect(layout.storyGap, lesson).toBeGreaterThanOrEqual(6);
+    expect(layout.stationGap, lesson).toBeGreaterThanOrEqual(6);
+    expect(layout.controls, lesson).toEqual([
+      { width: 56, height: 56, hit: true },
+      { width: 56, height: 56, hit: true },
+    ]);
+    expect(layout.blocked, lesson).toEqual([]);
+    if (number === 1) {
+      const rect = (await station.boundingBox())!;
+      await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      await expect(page).toHaveURL(new RegExp(`#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/image$`));
+      await expect(page.getByTestId('image-memory')).toBeVisible();
+    }
+  }
+});
+
+test('短版地圖跨寬度不互蓋，超矮視窗可以捲到最後一站與繼續鈕', async ({ page }) => {
+  for (const [width, height] of [[320, 480], [320, 620], [320, 621], [340, 568], [341, 568], [360, 640], [390, 700], [412, 730], [390, 844], [640, 568], [640, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./#/lesson/bpmf-01');
+    const first = page.locator('.station').first();
+    await expect(first).toBeVisible();
+    const gap = await first.evaluate(el => {
+      const bubble = el.closest('.clay-lesson-map')!.querySelector('.companion-bubble')!;
+      return el.getBoundingClientRect().top - bubble.getBoundingClientRect().bottom;
+    });
+    expect(gap, `${width}×${height}`).toBeGreaterThanOrEqual(6);
+    const last = page.locator('.station').last();
+    const cta = page.getByRole('button', { name: '繼續這一課' });
+    expect(await cta.evaluate(button => {
+      const a = button.getBoundingClientRect();
+      return [...button.closest('.clay-lesson-map')!.querySelectorAll('.station-char,.station-label')].filter(label => {
+        const b = label.getBoundingClientRect();
+        return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      }).map(label => label.textContent);
+    }), `${width}×${height}`).toEqual([]);
+    for (const target of [last, cta]) {
+      await target.scrollIntoViewIfNeeded();
+      expect(await target.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }), `${width}×${height}`).toBe(true);
+    }
+  }
+});
