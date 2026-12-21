@@ -5,6 +5,23 @@ function box(locator: Locator) {
   return locator.evaluate(el => el.getBoundingClientRect().toJSON() as DOMRect);
 }
 
+// On narrow WebKit, scroll can still move after Playwright's implicit
+// scroll-to-click. Settle the real button in the viewport before clicking.
+async function clickSettledToggle(toggle: Locator) {
+  await toggle.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+  await expect(toggle).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => toggle.evaluate(async el => {
+    const initial = el.getBoundingClientRect();
+    for (let frame = 0; frame < 3; frame++) {
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      const current = el.getBoundingClientRect();
+      if (Math.abs(current.y - initial.y) > .5 || Math.abs(current.x - initial.x) > .5) return false;
+    }
+    return el.contains(document.elementFromPoint(initial.x + initial.width / 2, initial.y + initial.height / 2));
+  }), { message: '課程紀錄按鈕位置穩定且可點' }).toBe(true);
+  await toggle.click();
+}
+
 const sizes = [[1024, 768], [390, 844], [412, 730], [360, 640]] as const;
 for (const [width, height] of sizes) {
   test(`試玩清單：${width}×${height} 首頁、課程地圖、測驗及設定`, async ({ page }, info) => {
@@ -21,6 +38,7 @@ for (const [width, height] of sizes) {
       const emptySpeech = Object.assign(new EventTarget(), {
         getVoices: () => [],
         cancel() {},
+        resume() {},
         speak() {},
       });
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: emptySpeech });
@@ -74,13 +92,18 @@ for (const [width, height] of sizes) {
     await page.goto('./#/parent');
     const card = page.locator('[data-lesson="k1-01"]');
     const toggle = card.getByTestId('parent-lesson-toggle');
+    await expect(card.locator('.r1-practice-card').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     await expect(toggle).toHaveText('收合');
-    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await clickSettledToggle(toggle);
     await expect(toggle).toHaveText('展開');
-    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await clickSettledToggle(toggle);
     await expect(toggle).toHaveText('收合');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     const last = card.locator('.r1-practice-card').last();
-    await last.scrollIntoViewIfNeeded();
+    await last.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
     await expect(last).toBeInViewport({ratio:1});
     expect(await card.innerText()).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
