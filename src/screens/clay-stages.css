@@ -90,9 +90,11 @@
   /* 手機：標題到 20.6%、星星 25.6% 起，浮層放星星下方、站點（50.6% 起）上方，緊湊高度不壓站 */
   .clay-lesson-map .story-progress,
   .clay-lesson-map .companion-bubble { width:94vw; }
-  .clay-lesson-map .story-progress { top:30.8%; padding:5px 12px; }
+  .clay-lesson-map .story-progress { top:30.8%; padding:3px 12px; }
   .clay-lesson-map .story-progress p { font-size:14px; }
-  .clay-lesson-map .companion-bubble { top:calc(30.8% + 62px); padding:5px 10px; }
+  /* #763：泡泡鈕 56px 後泡泡變高，360×640 底緣會壓第一站中心（audit 20 筆被擋）；
+     故事框與泡泡上下 padding 收緊、泡泡上移 8px，底緣離站中心留 7px。 */
+  .clay-lesson-map .companion-bubble { top:calc(30.8% + 54px); padding:2px 10px; }
   .clay-lesson-map .companion-face-btn { width:56px; height:56px; padding:11px; }
   .clay-lesson-map .companion-text { font-size:16px; }
   .clay-lesson-map .companion-say { width:56px; height:56px; padding:8px; }
