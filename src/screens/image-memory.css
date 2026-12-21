@@ -10,6 +10,9 @@
 .image-memory .big-btn .art-slot { width: 32px; height: 32px; object-fit: contain; }
 .image-memory-slogan, .image-memory-shape { background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }
 
+.image-memory-audio-status { margin: 0; max-width: 100%; padding: 4px 12px; border-radius: 12px; background: #fff; color: #243249; text-align: center; font-size: 1rem; }
+.image-memory-audio-status:empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; }
+
 /* 拼讀提示淡出（看板 #735 退修）：拼詞站先顯示口訣＋形狀聯想，停留後淡出不擋操作 */
 .blend-hint {
   pointer-events: none;
