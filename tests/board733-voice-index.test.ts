@@ -1,7 +1,7 @@
 // 看板 #733：錯調 3 筆修復接線。bpmf 兩筆索引指向 .mp3 實檔
 //（#592 教訓；.mp3.b64 來源合併時 assets.decode 解成 .mp3 並移除 .b64，
 // 解碼前後兩種狀態都守實際入口）；圓圓 hint-01 維持 .mp3.b64 檔名
-// 覆寫內容，版本參數 bump 到 v=102 避免舊快取。兩者皆無或檔頭錯就失敗。
+// 覆寫內容，版本參數 bump 到 v=103 避免舊快取。兩者皆無或檔頭錯就失敗。
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -33,7 +33,7 @@ describe('看板 #733 錯調3筆語音接線', () => {
     }
   });
 
-  it('圓圓 hint-01 .mp3.b64 解碼為 MP3，版本 v=102', () => {
+  it('圓圓 hint-01 .mp3.b64 解碼為 MP3，版本 v=103', () => {
     const file = join(
       process.cwd(),
       'public/voice/companions/yuanyuan/hint-01.mp3.b64',
@@ -48,8 +48,8 @@ describe('看板 #733 錯調3筆語音接線', () => {
         'utf8',
       ),
     ) as { version: string };
-    expect(yu.version).toBe('102');
+    expect(yu.version).toBe('103');
     const say = readFileSync(join(process.cwd(), 'src/speech/say.ts'), 'utf8');
-    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=102');
+    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=103');
   });
 });
