@@ -168,3 +168,4 @@
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
 @media (max-width:640px){#root .clay-lesson-map .clay-map-next{top:calc(100dvh - 156px) !important;bottom:auto !important}}
 @media (max-width:640px){#root .clay-lesson-map .clay-map-next{z-index:5 !important}}
+@media (max-width:640px){#root .clay-lesson-map .clay-map-next{left:auto !important;right:12px !important;max-width:46vw !important}}
