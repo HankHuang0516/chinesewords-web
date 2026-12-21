@@ -23,3 +23,23 @@ test('第10關ㄦ圖像站圖檔與口訣正確', async ({ page }) => {
   await expect(card.locator('img').first()).toHaveAttribute('src', /bpmf-memory\/\d+\.webp$/);
   await expect(card).toContainText('耳朵聽聽，ㄦㄦㄦ');
 });
+
+// 看板 #735：首頁捲600進圖像站再返回，scrollY精確還原（語音提示延遲插入不得推移）
+test('返回首頁 scrollY 精確還原 600', async ({ page }) => {
+  await page.goto('./?qa=1');
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => scrollY)).toBe(600);
+  await page.evaluate(() => {
+    const els = [...document.querySelectorAll<HTMLElement>('[data-testid="lesson-card"]')];
+    (els.find((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < 800; }) || els[0]).click();
+  });
+  await page.locator('button').filter({ hasText: 'ㄅ' }).first().click();
+  await expect(page.getByTestId('image-memory')).toBeVisible();
+  await page.goBack();
+  await page.waitForTimeout(800);
+  await page.goBack();
+  await page.waitForTimeout(1800);
+  expect(await page.evaluate(() => scrollY)).toBe(600);
+});
