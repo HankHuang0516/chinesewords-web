@@ -1,52 +1,39 @@
 import { expect, test, type Page } from '@playwright/test';
-import { unlockStoriesForTest } from './story-progress-fixture';
 
-// 注音＋聲調整組最右端距邊框內緣 >= 6 CSS px（聲調不得掛在版面外）。
-// tile 為生成圖框，框厚 8px；量整組（含 .ruby-tone）到 tile 內緣。
-async function tileGaps(page: Page) {
-  return page.locator('.tile .ruby').evaluateAll(els => els.map(el => {
-    const tile = el.closest('.tile')!.getBoundingClientRect();
-    const zhuyin = el.querySelector('.ruby-zhuyin')!.getBoundingClientRect();
-    const tone = el.querySelector('.ruby-tone')?.getBoundingClientRect();
-    const right = Math.max(zhuyin.right, tone?.right ?? -Infinity);
-    const char = el.querySelector('.ruby-char')!.getBoundingClientRect();
-    return {
-      text: (el.textContent || '').trim(),
-      gap: +(tile.right - 8 - right).toFixed(2),
-      leftGap: +(char.left - (tile.left + 8)).toFixed(2),
-    };
-  }));
+// 注音符號距邊框內緣 >= 6 CSS px（Hank 選 B；ㄅㄆㄇ無漢字＋聲調整組，量符號本身）。
+async function seed(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('bpmf-progress', JSON.stringify({
+    version: 1, totalSeconds: 0,
+    chars: { 'bpmf-01': Object.fromEntries(['ㄅ', 'ㄆ', 'ㄇ'].map(c => [c, { learnedAt: '2026-12-18T00:00:00Z', writeCount: 1, mistakes: 0 }])) },
+    quizStars: { 'bpmf-01': [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3] }, quizMistakes: [], storyRead: {},
+  })));
 }
 
 for (const width of [360, 390, 1280]) {
-  test(`注音＋聲調整組距 tile 邊框內緣 >=6px（寬 ${width}）`, async ({ page }) => {
+  test(`注音符號距邊框內緣 >=6px（寬 ${width}）`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
-    await unlockStoriesForTest(page, 'k1-01');
+    await seed(page);
     const failures: unknown[] = [];
-    for (const route of [
-      'lesson/k1-01/char/%E5%B7%A6/word',
-      'lesson/k1-01/quiz/0',
-      'lesson/k1-02/quiz/0',
-    ]) {
-      await page.goto('./#/' + route);
-      await expect(page.locator('.tile .ruby').first()).toBeVisible();
-      const gaps = await tileGaps(page);
-      expect(gaps.length, route).toBeGreaterThan(0);
-      failures.push(...gaps.filter(g => g.gap < 6 || g.leftGap < 6).map(g => ({ route, ...g })));
-    }
-    // 例句/故事：整組（含聲調）不得超出畫面邊 6px 內
-    for (const route of ['lesson/k1-01/char/%E5%B7%A6/sentence', 'lesson/k1-01/story']) {
-      await page.goto('./#/' + route);
-      await expect(page.locator('.ruby-zhuyin').first()).toBeVisible();
-      const bad = await page.locator('.ruby').evaluateAll(els => els.flatMap(el => {
-        const zhuyin = el.querySelector('.ruby-zhuyin');
-        if (!zhuyin) return [];
-        const tone = el.querySelector('.ruby-tone')?.getBoundingClientRect();
-        const right = Math.max(zhuyin.getBoundingClientRect().right, tone?.right ?? -Infinity);
-        return right > innerWidth - 6 ? [{ text: (el.textContent || '').trim(), right, innerWidth }] : [];
-      }));
-      failures.push(...bad.map(b => ({ route, ...b })));
-    }
+    // 地圖站點：符號距站點框內緣（框厚 0，照實量）
+    await page.goto('./#/lesson/bpmf-01');
+    await expect(page.locator('.station-char').first()).toBeVisible();
+    failures.push(...await page.locator('.station-char').evaluateAll(els => els.flatMap(el => {
+      const frame = el.closest('.station')!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const gap = +(frame.right - r.right).toFixed(2);
+      const leftGap = +(r.left - frame.left).toFixed(2);
+      return gap < 6 || leftGap < 6 ? [{ route: 'map', text: el.textContent, gap, leftGap }] : [];
+    })));
+    // 圖卡測驗選項：符號距選項框內緣（框厚 6px）
+    await page.goto('./#/lesson/bpmf-01/picquiz/0');
+    await expect(page.locator('.picquiz-option-symbol').first()).toBeVisible();
+    failures.push(...await page.locator('.picquiz-option-symbol').evaluateAll(els => els.flatMap(el => {
+      const frame = el.closest('.picquiz-option')!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const gap = +(frame.right - 6 - r.right).toFixed(2);
+      const leftGap = +(r.left - (frame.left + 6)).toFixed(2);
+      return gap < 6 || leftGap < 6 ? [{ route: 'picquiz', text: el.textContent, gap, leftGap }] : [];
+    })));
     expect(failures).toEqual([]);
   });
 }
