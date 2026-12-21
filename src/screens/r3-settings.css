@@ -115,3 +115,14 @@
   #root .clay-settings .option-btn{width:56px !important;min-width:56px !important;height:56px !important;min-height:56px !important;padding:2px !important}
   #root .clay-settings .setting-label img{width:28px !important;height:28px !important}
 }
+
+/* Keep the three full-size speed controls on a separate line when needed. */
+@media (max-width:740px){
+  #root .clay-settings .setting-row:is(.r2-speed-row,.r3-settings-stroke) {
+    flex-wrap:wrap !important;
+    row-gap:var(--space-8);
+  }
+  #root .clay-settings :is(.r2-speed-row,.r3-settings-stroke) .setting-options {
+    flex:none;
+  }
+}
