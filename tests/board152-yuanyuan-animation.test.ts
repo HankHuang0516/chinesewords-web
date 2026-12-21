@@ -38,8 +38,8 @@ describe('看板 #152 圓圓動畫', () => {
     const bubble = readFileSync('src/components/CompanionBubble.tsx', 'utf8');
     const clay = readFileSync('src/screens/clay-stages.css', 'utf8');
     expect(bubble).toContain('className="companion-face-btn"');
-    expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:40px; height:40px; }');
-    expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:34px; height:34px; }');
+    expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:56px; height:56px; padding:8px; box-sizing:border-box; }');
+    expect(clay).toContain('.clay-lesson-map .companion-face-btn { width:56px; height:56px; padding:11px; }');
     expect(clay).not.toContain('.companion-face {');
   });
   it('快檢退回修：sprite 在 face-btn 內填滿按鈕，不固定 64px 蓋字', () => {
