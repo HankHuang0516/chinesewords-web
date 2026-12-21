@@ -1,3 +1,4 @@
+import { imageToStroke, strokeToMap } from './bpmf-image-flow';
 import { expect, test, type Page } from '@playwright/test';
 
 type MediaEvent = { kind: 'play' | 'ended'; url: string };
@@ -95,7 +96,7 @@ test('BPMF 回地圖：延遲的例詞錄音不能在離開筆順後開始播放
     await page.goto(stroke('bpmf-01', 'ㄅ'));
     await page.getByTestId('btn-say').click();
     await waiting;
-    await page.getByTestId('btn-flow-back').click();
+    await strokeToMap(page);
     await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
     const response = page.waitForResponse(r => matchesAsset(file)(new URL(r.url())));
     release();
@@ -107,6 +108,7 @@ test('BPMF 回地圖：延遲的例詞錄音不能在離開筆順後開始播放
     expect((await probe(page)).played).not.toContain(decoded);
     // The bytes were valid: reopening and replaying uses the very same decoded recording.
     await page.getByTestId('station').first().click();
+    await imageToStroke(page);
     await page.getByTestId('btn-say').click();
     await expect.poll(async () => (await probe(page)).ended.filter(url => url.startsWith('blob:')).length,
       { timeout: 8_000 }).toBe(1);

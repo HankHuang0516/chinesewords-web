@@ -1,3 +1,4 @@
+import { imageToStroke, strokeToMap } from './bpmf-image-flow';
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Lesson } from '../src/data/types';
@@ -13,7 +14,7 @@ test('末關完成 ㄣ 後，ㄦ 畫一半返回不誤記，重開再完成各�
   const stations=page.getByTestId('station'), writer=page.getByTestId('writer-box');
   const board=page.getByTestId('clay-board'), surface=page.locator('.clay-svg');
   const rewrite=page.getByTestId('btn-rewrite'), next=page.getByTestId('btn-next');
-  const back=page.getByTestId('btn-flow-back'), quiz=page.getByTestId('quiz-station');
+  const quiz=page.getByTestId('quiz-station');
   const values=()=>page.evaluate(() => {
     const data=JSON.parse(localStorage.getItem('bpmf-progress') || '{}').chars?.['bpmf-10'] || {};
     return {en:data['ㄣ']?.writeCount??0,er:data['ㄦ']?.writeCount??0};
@@ -39,6 +40,7 @@ test('末關完成 ㄣ 後，ㄦ 畫一半返回不誤記，重開再完成各�
   };
   const begin=async(i:number)=>{
     await stations.nth(i).tap();
+    await imageToStroke(page, 'tap');
     await rewrite.tap();
     await expect(writer).toHaveAttribute('data-phase','quiz');
   };
@@ -59,7 +61,7 @@ test('末關完成 ㄣ 後，ㄦ 畫一半返回不誤記，重開再完成各�
   await expect(next).toBeDisabled();
   expect(await values()).toEqual({en:1,er:0});
   await page.screenshot({path:info.outputPath('half-complete.png'),animations:'disabled'});
-  await back.tap();
+  await strokeToMap(page, 'tap');
   await expect(stations.nth(1)).toHaveAttribute('data-state','current');
   await page.reload();
   expect(await values()).toEqual({en:1,er:0});

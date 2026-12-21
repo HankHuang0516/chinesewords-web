@@ -1,3 +1,4 @@
+import { imageToStroke, strokeToMap } from './bpmf-image-flow';
 import { expect, test } from '@playwright/test';
 
 const lesson = 'bpmf-10';
@@ -20,8 +21,8 @@ test('退出筆順後按一次上一頁回首頁，前進不重開筆順', async
   await page.goto('./#/');
   await page.locator('[data-testid=lesson-card][data-lesson=' + lesson + ']').click();
   await page.getByTestId('station').first().click();
-  await expect(page.getByTestId('writer-box')).toBeVisible();
-  await page.getByTestId('btn-flow-back').click();
+  await imageToStroke(page);
+  await strokeToMap(page);
   await expect(page.getByTestId('station').first()).toHaveAttribute('data-state', 'current');
   await page.goBack();
   await expect(page).toHaveURL(/\/AiHankApps\/bpmf\/#\/$/);
@@ -36,7 +37,7 @@ test('退出筆順後按一次上一頁回首頁，前進不重開筆順', async
 test('直接開筆順時，畫面返回仍能回該課地圖', async ({ page }) => {
   await page.goto('./#/lesson/' + lesson + '/char/' + encodeURIComponent('ㄣ') + '/stroke');
   await expect(page.getByTestId('writer-box')).toBeVisible();
-  await page.getByTestId('btn-flow-back').click();
+  await strokeToMap(page);
   await expect(page).toHaveURL(/#\/lesson\/bpmf-10$/);
   await expect(page.getByTestId('station').first()).toHaveAttribute('data-state','current');
 });

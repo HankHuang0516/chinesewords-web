@@ -1,3 +1,4 @@
+import { imageToStroke } from './bpmf-image-flow';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -46,11 +47,13 @@ test('首頁 10 關、第 10 關最後一個符號能聽、看筆順、捏完', 
   await expect(page.getByTestId('station')).toHaveCount(2);
   await expect(page.getByTestId('station').last()).toBeDisabled();
   await page.getByTestId('station').first().click();
+  await imageToStroke(page);
   await page.getByTestId('btn-rewrite').click();
   await mold(page,0);
   await page.getByTestId('btn-next').click();
   await expect(page.getByTestId('station').last()).toBeEnabled();
   await page.getByTestId('station').last().click();
+  await imageToStroke(page);
 
   // 等自動示範結束，才另按筆順（Hanzi Writer 播放中不開第二段）。
   await expect(page.getByTestId('writer-box')).toHaveAttribute('data-phase', 'quiz');
