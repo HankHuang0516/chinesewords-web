@@ -107,6 +107,8 @@
 
 /* #467: phone settings single-line rows (panel fits viewport). */
 @media (max-width:740px){
+  /* Limit the preview button to the inner panel width on narrow screens. */
+  #root .clay-settings .r2-settings-listen-btn { width: min(280px, 100%) !important; }
   #root .clay-settings .setting-row{flex-wrap:nowrap !important;min-height:64px !important}
   #root .clay-settings .r3-settings-stroke{display:flex !important}
   #root .clay-settings :is(.r3-settings-zhuyin,.r3-settings-stroke,.r3-settings-hand,.r4-settings-volume){margin-inline-start:0 !important}
