@@ -9,7 +9,7 @@
 ## A BreezyVoice（當初討論模型）
 - 模型 MediaTek-Research/BreezyVoice（Apache-2.0），經 HF Space sheep52031/breezyvoice-hybrid 雲端生成（本機 RAM 不足，未在本機跑）。
 - 固定參考音：#42 林老師 teacher.wav（qwen-serena 合成聲降 1.5 半音，11.05s），逐字稿照 #42 README。
-- 檔：A-breezy-01-duck.wav 2.844s／02 4.516s／03 3.762s／04 8.429s，22050Hz 單聲道，全解碼 OK。
+- 檔：A-breezy-01-duck.wav 2.844s／02 4.516s／03 3.762s／04 4.229s（2026-12-21 Dot 複審退回後修復：原 8.429s 於 1.055–4.114s 有 3.059s 低於 -50dB 句中停頓，已剪除長停頓只換 A04，同聲音同參數、未重生；修後最長停頓 0.369s），22050Hz 單聲道，全解碼 OK。
 - Whisper base 辨識：01「壓直黏壓在後面」02「小朋友,我们一起慢慢念鸭子的在后面」03「沒關係,我陪你再試一次,你做得很好」04「起庭好哪一个是的选好了,就点下去」（注音句辨識器弱，04 偏長，待 Hank 實聽，不寫口音結論）。
 - 註：Splend1dchan/paxton0222 playground 同句回 0.104–0.348s 截斷檔，已棄用不列入。
 
@@ -32,7 +32,7 @@ GitHub 連接器只收 UTF-8 文字，12 個音檔以 base64 文字檔（原檔�
 | A-breezy-01-duck.wav | 125484 | 65a290d040b34c2d8f13ddf9dac234b131272e13961969f74bf8cbabbfd2317d |
 | A-breezy-02-teacher.wav | 199212 | caab3123fd796e549fdaf5e081e601ad41ae5a22b34e55fbced5f578a5de63c2 |
 | A-breezy-03-companion.wav | 165932 | 954b27e63a3f91ee8498817afea6238797429f982055e76a58ccf2b06fedc4dc |
-| A-breezy-04-quiz.wav | 371756 | 84dc0257aee34ba926fc8c9d1cdb42120e96adc73fed139bf191a6ec1319d428 |
+| A-breezy-04-quiz.wav | 186570 | 54f0ab538c0e81ab54c0f60ee5a9816e251aa7c87067dcb2596b6aac58be5346 |
 | B-qwen-vivian-01-duck.wav | 106454 | a5dc644cf197f9a2a6710a999628205ae5a81f423c96eae5fc9f226f20b43d2c |
 | B-qwen-vivian-02-teacher.wav | 267734 | ebe6e12d02ef278f09389d75e3560ac111b050bbf94a5aa8502334a3e6a1cff8 |
 | B-qwen-vivian-03-companion.wav | 210134 | 044869d3aef92254611a61a048641fe864d677053005a45e63cb7d69d8f193c6 |
