@@ -153,11 +153,13 @@ export function loadProgress(fallback: Progress = emptyProgress()): Progress {
   }
 }
 
-export function saveProgress(p: Progress): void {
+export function saveProgress(p: Progress): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
+    return true;
   } catch {
-    // 存不進去（無痕模式等）就繼續玩，不擋畫面
+    // 一般練習可保留記憶體狀態，明確的匯入則需確認寫入。
+    return false;
   }
 }
 

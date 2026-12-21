@@ -172,12 +172,14 @@ export default function App() {
     return () => { stale = true; };
   }, [lessonId, lessons, routeLocked]);
 
-  const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
+  const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
     // A different tab may have saved progress since this screen was opened.
     const next = fn(loadProgress(progressRef.current));
-    saveProgress(next);
+    const saved = saveProgress(next);
+    if (requirePersistence && !saved) return false;
     progressRef.current = next;
     setProgress(next);
+    return saved;
   }, []);
 
   // 看板 #383：first_complete 只送年級數字，不送課號。查不到課號就不送。
@@ -281,7 +283,7 @@ export default function App() {
         onBack={() => goBack({ name: 'home' })}
         onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
-        onRestoreProgress={(p) => updateProgress(() => p)}
+        onRestoreProgress={(p) => updateProgress(() => p, true)}
       />
     );
   } else {
