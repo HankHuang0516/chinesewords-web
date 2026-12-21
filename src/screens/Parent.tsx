@@ -3,7 +3,7 @@ import { deserializeProgress, serializeProgress } from '../progress/backup';
 import { useEffect, useRef, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
-import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
+import { learnedCount, loadProgress, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
 import { useDismissOutside } from '../components/dismiss-outside';
@@ -46,7 +46,8 @@ export function Parent({
   useDismissOutside(Boolean(pendingRestore), pendingRestoreRef, () => setPendingRestore(null));
 
   const exportBackup = () => {
-    const url = URL.createObjectURL(new Blob([serializeProgress(progress)], { type: 'application/json' }));
+    // An already-open parent tab can be stale after another tab saves or clears progress.
+    const url = URL.createObjectURL(new Blob([serializeProgress(loadProgress(progress))], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = '國小認字寫字-學習進度.json';
