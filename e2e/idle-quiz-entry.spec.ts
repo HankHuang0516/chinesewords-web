@@ -27,15 +27,15 @@ test('已學完第一段可從地圖開始測驗，瀏覽器返回原地圖', as
   await expect(page.locator('.quiz-screen')).toHaveCount(0);
 });
 
-// 私人 QA #31：現版地圖鎖住時，直接進測驗頁仍顯示作答。
-// https://github.com/HankHuang0516/qa-playbook/issues/31
-test.skip('第一段尚未學完，直接開測驗頁也不能作答', async ({ page, context }) => {
+test('第一段尚未學完，直接開測驗頁也不能作答', async ({ page, context }) => {
   await page.goto(route);
   await expect(page.locator(quizStation).first()).toBeDisabled();
   const deepLink = await context.newPage();
   await deepLink.goto(`${route}/quiz/0`);
-  await expect(deepLink.locator('.quiz-screen, [data-testid="quiz-locked"], [data-testid="quiz-station"]').first()).toBeVisible();
-  await expect(deepLink.locator('.quiz-screen')).toHaveCount(0);
+  await expect(deepLink).toHaveURL(/\/quiz\/0$/);
+  await expect(deepLink.getByTestId('locked-quiz-panel')).toBeVisible({ timeout: 5_000 });
+  await expect(deepLink.getByTestId('quiz-progress')).toHaveCount(0);
+  await expect(deepLink.getByTestId('slot')).toHaveCount(0);
 });
 
 test('窄手機或平板作答時，字卡與空格都沒有左右超出', async ({ page }) => {
