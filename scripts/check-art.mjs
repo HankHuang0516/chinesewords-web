@@ -30,6 +30,11 @@ for (const file of walk(join(root, 'src'))) {
 
 if (!allowMissing) {
   const manifest = JSON.parse(readFileSync(join(root, 'docs/art/manifest.json'), 'utf8'));
+  // 看板 #222 additions 分片併入檢查。
+  try {
+    const extra = ['a', 'b'].flatMap((x) => JSON.parse(readFileSync(join(root, `docs/art/manifest-additions-222-${x}.json`), 'utf8')));
+    manifest.entries.push(...extra); manifest.total = manifest.entries.length;
+  } catch { /* 無分片 */ }
   // Keep malformed records visible without aborting checks on all other assets.
   const invalidPaths = manifest.entries.filter((e) => typeof e.path !== 'string' || !e.path.trim());
   const checkableEntries = manifest.entries.filter((e) => typeof e.path === 'string' && e.path.trim());

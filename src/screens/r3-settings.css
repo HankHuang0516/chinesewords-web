@@ -107,9 +107,22 @@
 
 /* #467: phone settings single-line rows (panel fits viewport). */
 @media (max-width:740px){
+  /* Limit the preview button to the inner panel width on narrow screens. */
+  #root .clay-settings .r2-settings-listen-btn { width: min(280px, 100%) !important; }
   #root .clay-settings .setting-row{flex-wrap:nowrap !important;min-height:64px !important}
   #root .clay-settings .r3-settings-stroke{display:flex !important}
   #root .clay-settings :is(.r3-settings-zhuyin,.r3-settings-stroke,.r3-settings-hand,.r4-settings-volume){margin-inline-start:0 !important}
   #root .clay-settings .option-btn{width:56px !important;min-width:56px !important;height:56px !important;min-height:56px !important;padding:2px !important}
   #root .clay-settings .setting-label img{width:28px !important;height:28px !important}
+}
+
+/* Keep the three full-size speed controls on a separate line when needed. */
+@media (max-width:740px){
+  #root .clay-settings .setting-row:is(.r2-speed-row,.r3-settings-stroke) {
+    flex-wrap:wrap !important;
+    row-gap:var(--space-8);
+  }
+  #root .clay-settings :is(.r2-speed-row,.r3-settings-stroke) .setting-options {
+    flex:none;
+  }
 }
