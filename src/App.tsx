@@ -383,7 +383,7 @@ export default function App() {
           key={`${lesson.id}-picquiz-${route.groupIndex}`}
           lesson={lesson}
           groupIndex={route.groupIndex}
-          onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
+          onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true })}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
