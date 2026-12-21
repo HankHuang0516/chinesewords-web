@@ -19,7 +19,7 @@ import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide'
 
 export type FlowStep = 'image' | 'stroke' | 'word' | 'sentence';
 
-type ImageMemoryRow = { level: string; symbol: string; word: string; slogan: string; shape: string; art: string };
+type ImageMemoryRow = { level: string; symbol: string; word: string; slogan: string; shape: string; art: string; wordZhuyin: string[] };
 const imageMemory = imageMemoryRows as ImageMemoryRow[];
 
 const WRITER_PADDING = 12;
@@ -30,12 +30,14 @@ function CharStroke({
   onWritingDone,
   clay,
   clayMode,
+  memoryCard,
 }: {
   lessonId: string;
   data: CharData;
   onWritingDone: (mistakes: number) => void;
   clay: boolean;
   clayMode: boolean;
+  memoryCard?: ImageMemoryRow;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
@@ -201,7 +203,7 @@ function CharStroke({
           <div className="bpmf-rep" data-testid="bpmf-rep">
             <Art id={lessonArtId(lessonId, data.say.replace(/\[\[[^\]]*\]\]/g, ''))}
               alt={data.say.replace(/\[\[[^\]]*\]\]/g, '')} />
-            <span>{data.char}，{data.say.replace(/\[\[[^\]]*\]\]/g, '')}的{data.char}</span>
+            <span>{memoryCard ? `${memoryCard.word} ${memoryCard.wordZhuyin.join(' ')}，${data.char}在裡面` : `${data.char}，${data.say.replace(/\[\[[^\]]*\]\]/g, '')}的${data.char}`}</span>
           </div>
         )}
         <p className="stroke-meta" data-testid="stroke-meta">
@@ -382,6 +384,7 @@ export function CharFlow({
         <section className="image-memory" data-testid="image-memory">
           <MemoryCardImg art={memoryCard.art} alt={`${memoryCard.symbol} ${memoryCard.word}圖像記憶卡`} />
           <p className="image-memory-slogan">{memoryCard.slogan}</p>
+          <p className="image-memory-zhuyin" data-testid="image-memory-zhuyin">{memoryCard.word} {memoryCard.wordZhuyin.join(' ')}</p>
           <p className="image-memory-shape">{memoryCard.shape}</p>
           <button type="button" className="big-btn" data-testid="btn-memory-say" onClick={() => say(memoryCard.slogan)}>
             <Art id="ui/speaker" decorative /> <span>點我聽口訣</span>
@@ -389,7 +392,7 @@ export function CharFlow({
         </section>
       )}
 
-      {step === 'stroke' && <CharStroke lessonId={lesson.id} data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
+      {step === 'stroke' && <CharStroke lessonId={lesson.id} data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} memoryCard={memoryCard} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
 
       {(step === 'word' || step === 'sentence') && prompt && (
         <div className="flow-prompt-audio">

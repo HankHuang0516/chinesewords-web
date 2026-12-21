@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../data/types';
-import { pictureQuizQuestions, repWord } from '../data/picture-quiz';
+import { pictureQuizQuestions, repWord, unambiguousOthers } from '../data/picture-quiz';
 import { Art, lessonArtId } from '../art/Art';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
@@ -31,7 +31,8 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   const options = useMemo(
     () => {
       if (!q) return [];
-      const others = seededShuffle(chars.filter((c) => c.char !== q.target.char),
+      // #770：排除完整注音含目標符號／符號在目標例詞裡的干擾選項（如目標ㄚ時的大象ㄉㄚˋ、ㄧ）。
+      const others = seededShuffle(unambiguousOthers(chars, q.target),
         `picquiz-others-${lesson.id}-${groupIndex}-${idx}`).slice(0, 2);
       return seededShuffle([q.target, ...others], `picquiz-${lesson.id}-${groupIndex}-${idx}`);
     },

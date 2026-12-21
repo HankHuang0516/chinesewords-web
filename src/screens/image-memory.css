@@ -2,13 +2,15 @@
 .image-memory { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 12px; }
 .image-memory .art-slot { width: min(420px, 86vw); height: auto; max-height: 58vh; object-fit: contain; border-radius: 24px; }
 .image-memory-slogan { font-size: clamp(26px, 6vw, 40px); font-weight: 700; margin: 0; text-align: center; }
+.image-memory-zhuyin { font-size: clamp(20px, 5vw, 30px); font-weight: 700; margin: 0; text-align: center; background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }
 .image-memory-shape { font-size: clamp(18px, 4.5vw, 24px); margin: 0; text-align: center; opacity: 0.85; }
 .image-memory .big-btn { min-height: 56px; }
 @media (max-height: 700px) {
   .image-memory .art-slot { max-height: 48vh; }
 }
 .image-memory .big-btn .art-slot { width: 32px; height: 32px; object-fit: contain; }
-.image-memory-slogan, .image-memory-shape { background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }
+.image-memory-slogan, .image-memory-zhuyin { font-size: clamp(20px, 5vw, 30px); font-weight: 700; margin: 0; text-align: center; background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }
+.image-memory-shape { background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }
 
 /* 拼讀提示淡出（看板 #735 退修）：拼詞站先顯示口訣＋形狀聯想，停留後淡出不擋操作 */
 .blend-hint {
