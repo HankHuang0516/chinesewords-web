@@ -40,15 +40,17 @@ export function Parent({
   // 且那一下不誤觸底下操作；框內按鈕照常。
   useEffect(() => {
     if (!confirmClear && !pendingRestore) return;
-    const cancelOutside = (event: PointerEvent) => {
-      if ((event.target as Element).closest?.('[data-confirm-box]')) return;
+    const cancelOutside = (event: MouseEvent) => {
+      if ((event.target as Element | null)?.closest?.('[data-confirm-box]')) return;
       event.preventDefault();
       event.stopPropagation();
       setConfirmClear(false);
       setPendingRestore(null);
     };
-    document.addEventListener('pointerdown', cancelOutside, true);
-    return () => document.removeEventListener('pointerdown', cancelOutside, true);
+    // 等完整點擊再取消；若在 pointerdown 就卸載確認框，隨後的 click
+    // 仍會觸發下方按鈕。capture 同時涵蓋觸控、滑鼠及鍵盤所產生的 click。
+    document.addEventListener('click', cancelOutside, true);
+    return () => document.removeEventListener('click', cancelOutside, true);
   }, [confirmClear, pendingRestore]);
 
   const exportBackup = () => {
