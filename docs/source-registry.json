@@ -13,7 +13,7 @@
    "book": "hanlin-g2",
    "sourceDoc": "docs/art/hanlin-g2-source.md",
    "status": "registered",
-   "manifestCount": 634
+   "manifestCount": 662
   },
   {
    "kind": "art",
@@ -27,7 +27,7 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/art/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 543
+   "manifestCount": 580
   },
   {
    "kind": "art",
@@ -2652,7 +2652,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/art/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 780,
+   "manifestCount": 1488,
    "pendingIds": [
     "bg/map-nani-g3-a-l01-phone",
     "bg/map-nani-g3-a-l01-tablet",
@@ -2732,8 +2732,25 @@
    "book": "site",
    "sourceDoc": "docs/art/site-source.md",
    "status": "partial",
-   "manifestCount": 93,
+   "manifestCount": 110,
    "unknownIds": [
+    "bg/complete-phone",
+    "bg/complete-tablet",
+    "ui/stage-skins/about-title-ipad",
+    "ui/stage-skins/about-title-mobile",
+    "ui/stage-skins/course-trophy",
+    "ui/stage-skins/parent-character-left",
+    "ui/stage-skins/parent-character-right",
+    "ui/stage-skins/parent-hold-button",
+    "ui/stage-skins/parent-hold-disc",
+    "ui/stage-skins/parent-panel-frame",
+    "ui/stage-skins/parent-title",
+    "ui/stage-skins/settings-girl",
+    "ui/stage-skins/settings-slider-knob",
+    "ui/stage-skins/settings-slider-track",
+    "ui/stage-skins/settings-title",
+    "ui/stage-skins/settings-toggle-off",
+    "ui/stage-skins/settings-toggle-on",
     "bg/about-phone",
     "bg/about-tablet",
     "bg/char-sentence-phone",
