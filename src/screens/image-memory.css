@@ -1,0 +1,11 @@
+/* 圖像記憶站（看板 #735）：符號沿圖像曲線融入的記憶卡＋口訣 */
+.image-memory { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 12px; }
+.image-memory .art-slot { width: min(420px, 86vw); height: auto; max-height: 58vh; object-fit: contain; border-radius: 24px; }
+.image-memory-slogan { font-size: clamp(26px, 6vw, 40px); font-weight: 700; margin: 0; text-align: center; }
+.image-memory-shape { font-size: clamp(18px, 4.5vw, 24px); margin: 0; text-align: center; opacity: 0.85; }
+.image-memory .big-btn { min-height: 56px; }
+@media (max-height: 700px) {
+  .image-memory .art-slot { max-height: 48vh; }
+}
+.image-memory .big-btn .art-slot { width: 32px; height: 32px; object-fit: contain; }
+.image-memory-slogan, .image-memory-shape { background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }

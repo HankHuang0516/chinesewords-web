@@ -63,9 +63,9 @@ function parseHash(): Route {
   if (parts[0] === 'parent') return { name: 'parent' };
   if (parts[0] === 'lesson' && parts[1]) {
     if (parts[2] === 'char' && parts[3]) {
-      const step = (['stroke', 'word', 'sentence'] as const).includes(parts[4] as FlowStep)
+      const step = (['image', 'stroke', 'word', 'sentence'] as const).includes(parts[4] as FlowStep)
         ? (parts[4] as FlowStep)
-        : 'stroke';
+        : parts[1].startsWith('bpmf') ? 'image' : 'stroke';
       return { name: 'char', lessonId: parts[1], char: parts[3], step };
     }
     if (parts[2] === 'quiz') {
@@ -337,7 +337,7 @@ export default function App() {
           lesson={lesson}
           progress={progress}
           onBack={() => go({ name: 'home' }, { back: true })}
-          onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
+          onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: lesson.id.startsWith('bpmf') ? 'image' : 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenPicQuiz={(groupIndex) => go({ name: 'picquiz', lessonId: lesson.id, groupIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
@@ -436,7 +436,9 @@ export default function App() {
             // 返回鍵回上一步：拼句→拼詞→筆順→地圖（WEB-PLAN 第 5 節）
             if (route.step === 'sentence' && data.words.length > 0)
               go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'word' });
-            else if (route.step !== 'stroke')
+            else if (route.step === 'stroke' && lesson.id.startsWith('bpmf'))
+              go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'image' });
+            else if (route.step !== 'stroke' && route.step !== 'image')
               go({ name: 'char', lessonId: lesson.id, char: data.char, step: 'stroke' });
             else go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true });
           }}
@@ -462,7 +464,7 @@ export default function App() {
     : !index || lessonPending ? 'load-loading'
       : route.name === 'quiz' || route.name === 'picquiz' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
-          : route.name === 'char' ? (`char-${route.step}` as BgScreen)
+          : route.name === 'char' ? (`char-${route.step === 'image' ? 'stroke' : route.step}` as BgScreen)
             : route.name;
 
   return (

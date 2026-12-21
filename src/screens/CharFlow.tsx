@@ -13,9 +13,14 @@ import { celebrate, centerOf } from '../fx/celebrate';
 import { ClayWrite } from './ClayWrite';
 import './writing-space.css';
 import './picture-quiz.css';
+import './image-memory.css';
+import imageMemoryRows from '../data/bpmf-image-memory.json';
 import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 
-export type FlowStep = 'stroke' | 'word' | 'sentence';
+export type FlowStep = 'image' | 'stroke' | 'word' | 'sentence';
+
+type ImageMemoryRow = { level: string; symbol: string; word: string; slogan: string; shape: string; art: string };
+const imageMemory = imageMemoryRows as ImageMemoryRow[];
 
 const WRITER_PADDING = 12;
 
@@ -248,6 +253,22 @@ function CharStroke({
   );
 }
 
+// 圖檔以 .webp.b64 入庫（connector 只推 UTF-8），runtime 解碼成 data URL（同 companions 模式）。
+function MemoryCardImg({ art, alt }: { art: string; alt: string }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => {
+    let live = true;
+    fetch(`${import.meta.env.BASE_URL}art/${art}.webp.b64`)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then((t) => { if (live) setSrc(`data:image/webp;base64,${t.trim()}`); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [art]);
+  return src
+    ? <img className="art-slot" data-art-id={art} src={src} alt={alt} draggable={false} />
+    : <span className="art-slot art-placeholder" data-art-id={art} role="img" aria-label={alt}><span className="art-placeholder-id">插圖準備中</span></span>;
+}
+
 function makeTiles(items: RubyChar[], seed: string, rotate: boolean): Tile[] {
   const tiles = items.map((item, i) => ({
     id: `${seed}-${i}-${item.c}`,
@@ -288,8 +309,9 @@ export function CharFlow({
 
   const word = data.words[wordIdx];
   const sentence = data.sentences[sentIdx];
-  const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
-  const prompt = step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
+  const memoryCard = lesson.id.startsWith('bpmf') ? imageMemory.find((r) => r.level === lesson.id && r.symbol === data.char) : undefined;
+  const canAdvance = step === 'image' ? true : step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
+  const prompt = step === 'image' ? memoryCard?.slogan : step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
   usePromptSpeech(`${lesson.id}/${data.char}/${step}/${wordIdx}/${sentIdx}`, prompt ?? '');
 
   const wordTiles = useMemo(() => {
@@ -321,7 +343,9 @@ export function CharFlow({
     if (!canAdvance) return;
     stopSaying();
     window.scrollTo(0, 0);
-    if (step === 'stroke') {
+    if (step === 'image') {
+      onStepChange('stroke');
+    } else if (step === 'stroke') {
       if (data.words.length > 0) onStepChange('word');
       else if (data.sentences.length > 0) onStepChange('sentence');
       else onFinish();
@@ -344,7 +368,7 @@ export function CharFlow({
 
   const clay = step === 'stroke' && isClayLesson(lesson.id);
   const clayPractice = step !== 'stroke' && isClayLesson(lesson.id);
-  const stepLabel = step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
+  const stepLabel = step === 'image' ? '圖像記憶' : step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
   return (
     <main className={`screen flow-screen flow-${step}${clay ? ' clay-stroke' : clayPractice ? ` clay-practice clay-${step}` : ''}`}>
@@ -357,12 +381,24 @@ export function CharFlow({
         </h1>
         <span className="flow-dots" aria-hidden>
           {(data.words.length > 0 || data.sentences.length > 0) && <>
+            {memoryCard && <span className={step === 'image' ? 'dot dot-on' : 'dot'} />}
             <span className={step === 'stroke' ? 'dot dot-on' : 'dot'} />
             <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
             <span className={step === 'sentence' ? 'dot dot-on' : 'dot'} />
           </>}
         </span>
       </header>
+
+      {step === 'image' && memoryCard && (
+        <section className="image-memory" data-testid="image-memory">
+          <MemoryCardImg art={memoryCard.art} alt={`${memoryCard.symbol} ${memoryCard.word}圖像記憶卡`} />
+          <p className="image-memory-slogan">{memoryCard.slogan}</p>
+          <p className="image-memory-shape">{memoryCard.shape}</p>
+          <button type="button" className="big-btn" data-testid="btn-memory-say" onClick={() => say(memoryCard.slogan)}>
+            <Art id="ui/speaker" decorative /> <span>點我聽口訣</span>
+          </button>
+        </section>
+      )}
 
       {step === 'stroke' && <CharStroke lessonId={lesson.id} data={data} onWritingDone={(mistakes) => { setStrokeDone(true); onWritingDone(mistakes); }} clay={clay} clayMode={lesson.id.startsWith('bpmf') && new URLSearchParams(window.location.search).get('mode') !== 'trace'} />}
 
