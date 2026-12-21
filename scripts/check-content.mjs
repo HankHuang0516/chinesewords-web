@@ -265,7 +265,9 @@ function loadRepo(root) {
     // manifest 分片存放（#219），additions 已併入分片、檢查時合併四片
     voiceManifest: loadVoiceManifest(root),
     allowedFallback: readJson('docs/voice/allowed-fallback.json'),
-    artManifest: readJson('docs/art/manifest.json'),
+    artManifest: (() => { const m = readJson('docs/art/manifest.json');
+      try { for (const x of ['a', 'b']) m.entries.push(...readJson(`docs/art/manifest-additions-222-${x}.json`)); } catch { /* 無分片 */ }
+      return m; })(),
   };
 }
 

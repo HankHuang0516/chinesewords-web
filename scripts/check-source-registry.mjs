@@ -33,6 +33,10 @@ function add(kind, book, id) {
   groups.get(key).add(id);
 }
 for (const e of readJson('docs/art/manifest.json').entries) add('art', bookOf(e.lesson, 'site'), e.id);
+// 看板 #222：實檔補登錄 790 張存 additions 分片，計入 manifest 宇宙。
+for (const f of ['manifest-additions-222-a.json', 'manifest-additions-222-b.json'])
+  if (existsSync(join(root, 'docs/art', f)))
+    for (const e of readJson(`docs/art/${f}`)) add('art', bookOf(e.lesson, 'site'), e.id);
 
 let voiceEntries;
 try {
