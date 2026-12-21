@@ -21,7 +21,7 @@
     "dev": "vite",
     "e2e": "playwright test",
     "preview": "vite preview --port 4173",
-    "test": "node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && vitest run && node scripts/deploy-audit-ci.mjs",
+    "test": "node scripts/check-seo.mjs && node scripts/check-art.mjs --allow-missing && node scripts/check-bpmf-image-memory.mjs && vitest run && node scripts/deploy-audit-ci.mjs",
     "check:art": "node scripts/check-art.mjs",
     "gen:art": "node scripts/gen-art-manifest.mjs",
     "audit:overflow": "node scripts/run-overflow-audit.mjs",
