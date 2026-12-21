@@ -1,0 +1,120 @@
+import { expect, test, type Page } from '@playwright/test';
+
+type MediaEvent = { kind: 'play' | 'ended'; url: string };
+type MediaProbe = { events: MediaEvent[]; decoded: string[]; played: string[]; ended: string[]; errors: string[]; spoken: string[] };
+type ProbeWindow = typeof window & { qaMedia: MediaProbe };
+async function installProbe(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('chinesewords-settings', JSON.stringify({ version: 1, voice: true }));
+    localStorage.setItem('bpmf-voice-note-seen', '1');
+    const probe: MediaProbe = { events: [], decoded: [], played: [], ended: [], errors: [], spoken: [] };
+    (window as ProbeWindow).qaMedia = probe;
+    const create = URL.createObjectURL;
+    URL.createObjectURL = function (blob) {
+      const url = create.call(URL, blob);
+      if (blob instanceof Blob && blob.type === 'audio/mpeg') probe.decoded.push(url);
+      return url;
+    };
+    const spoken = probe.spoken;
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+      getVoices: () => [{ lang: 'zh-TW', name: 'QA Taiwan' }],
+      resume() {},
+      cancel() {},
+      speak(u: SpeechSynthesisUtterance) {
+        if (u.volume > 0) spoken.push(u.text);
+        u.onend?.(new Event('end') as SpeechSynthesisEvent);
+      },
+    } });
+    const decorate = new WeakSet<HTMLMediaElement>();
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      // Keep the test quiet; let the real browser load and decode each asset.
+      this.muted = true;
+      if (!decorate.has(this)) {
+        decorate.add(this);
+        this.addEventListener('ended', () => {
+          probe.ended.push(this.currentSrc);
+          probe.events.push({ kind: 'ended', url: this.currentSrc });
+        });
+        this.addEventListener('error', () => probe.errors.push(this.currentSrc || this.src));
+      }
+      probe.played.push(this.src);
+      probe.events.push({ kind: 'play', url: this.src });
+      return play.call(this);
+    };
+  });
+}
+
+const probe = (page: Page) => page.evaluate(() => (window as ProbeWindow).qaMedia);
+const stroke = (lesson: string, symbol: string) =>
+  './#/lesson/' + lesson + '/char/' + encodeURIComponent(symbol) + '/stroke';
+const matchesAsset = (file: string) => (url: URL) => url.pathname.endsWith('/voice/bpmf/' + file);
+
+for (const { lesson, symbol, symbolFile, file, wrapped } of [
+  { lesson: 'bpmf-01', symbol: 'ㄅ', symbolFile: 'sym-b.mp3', file: 'bpmf-0001.mp3.b64', wrapped: true },
+  { lesson: 'bpmf-03', symbol: 'ㄠ', symbolFile: 'sym-ao.mp3', file: 'bpmf-0009.mp3', wrapped: false },
+]) {
+  test('BPMF 點我聽：符號錄音播完才接例詞 ' + file, async ({ page }) => {
+    await installProbe(page);
+    await page.goto(stroke(lesson, symbol));
+    const response = page.waitForResponse(r => matchesAsset(file)(new URL(r.url())));
+    await page.getByTestId('btn-say').click();
+    expect((await response).ok()).toBeTruthy();
+    const isMOE = (url: string) => new URL(url).pathname.endsWith('/audio/bpmf/' + symbolFile);
+    const isWord = (url: string) => wrapped ? url.startsWith('blob:') : matchesAsset(file)(new URL(url));
+    await expect.poll(async () => (await probe(page)).ended.some(isMOE),
+      { message: 'The Ministry recording finishes', timeout: 8_000 }).toBe(true);
+    await expect.poll(async () => (await probe(page)).ended.some(isWord),
+      { message: 'The indexed example recording finishes', timeout: 8_000 }).toBe(true);
+    const { events, errors, spoken } = await probe(page);
+    const relevant = events.flatMap(({ kind, url }) =>
+      isMOE(url) ? [kind + ':symbol'] : isWord(url) ? [kind + ':word'] : []);
+    // Opening the stroke screen may already request the symbol; the click
+    // can restart it. The word must start exactly once, after the symbol ends.
+    expect(relevant.filter(event => event !== 'play:symbol')).toEqual(
+      ['ended:symbol', 'play:word', 'ended:word'],
+    );
+    expect(errors).toEqual([]);
+    expect(spoken).toEqual([]);
+  });
+}
+
+test('BPMF 回地圖：延遲的例詞錄音不能在離開筆順後開始播放', async ({ page }) => {
+  await installProbe(page);
+  const file = 'bpmf-0001.mp3.b64';
+  let markRequested = () => {};
+  let release = () => {};
+  const waiting = new Promise<void>(resolve => { markRequested = resolve; });
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route(matchesAsset(file), async route => {
+    markRequested();
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto(stroke('bpmf-01', 'ㄅ'));
+    await page.getByTestId('btn-say').click();
+    await waiting;
+    await page.getByTestId('btn-flow-back').click();
+    await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
+    const response = page.waitForResponse(r => matchesAsset(file)(new URL(r.url())));
+    release();
+    expect((await response).ok()).toBeTruthy();
+    await expect.poll(async () => (await probe(page)).decoded.length).toBe(1);
+    // By the time the frame runs, the decoded URL's playback callback has settled.
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+    const [decoded] = (await probe(page)).decoded;
+    expect((await probe(page)).played).not.toContain(decoded);
+    // The bytes were valid: reopening and replaying uses the very same decoded recording.
+    await page.getByTestId('station').first().click();
+    await page.getByTestId('btn-say').click();
+    await expect.poll(async () => (await probe(page)).ended.filter(url => url.startsWith('blob:')).length,
+      { timeout: 8_000 }).toBe(1);
+    const { played, errors, spoken } = await probe(page);
+    expect(played.filter(url => url.startsWith('blob:'))).toHaveLength(1);
+    expect(errors).toEqual([]);
+    expect(spoken).toEqual([]);
+  } finally {
+    release();
+  }
+});
