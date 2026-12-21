@@ -6,8 +6,10 @@ import { join } from 'node:path';
 import { preview } from 'vite';
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const build = spawnSync(npm, ['run', 'build'], { stdio: 'inherit', shell: process.platform === 'win32' });
-if (build.status !== 0) process.exit(build.status ?? 2);
+if (process.env.AUDIT_SKIP_BUILD !== '1') {
+  const build = spawnSync(npm, ['run', 'build'], { stdio: 'inherit', shell: process.platform === 'win32' });
+  if (build.status !== 0) process.exit(build.status ?? 2);
+}
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 const { httpServer, config } = server;

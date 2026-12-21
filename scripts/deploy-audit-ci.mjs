@@ -10,7 +10,7 @@
 // 不得放寬快檢、不得用基準掩蓋新擋點：本檔只負責執行與傳遞結束碼。
 // 本機完整快檢：npm run test:full（輕量全套＋本快檢），或
 // npm run audit:deploy / npm run audit:overlap 單跑一支。
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export function shouldRunDeployAudit(env = process.env) {
@@ -32,7 +32,7 @@ function run(command, args, env) {
   return result.status ?? 2;
 }
 
-export function main(env = process.env) {
+export async function main(env = process.env) {
   if (!shouldRunDeployAudit(env)) {
     console.log(
       env.GITHUB_EVENT_NAME === 'pull_request'
@@ -47,13 +47,25 @@ export function main(env = process.env) {
     console.error(`部署快檢：Chromium 安裝失敗，結束碼 ${install}`);
     return install;
   }
-  console.log('部署快檢：audit-overflow --quick（擋點 >0 即紅）…');
-  const overflow = run(process.execPath, DEPLOY_AUDIT_ARGS, { ...env, AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' });
-  console.log('互擋稽核：audit-overlap 全數（真擋點 >0 即紅）…');
-  const overlap = run(process.execPath, OVERLAP_AUDIT_ARGS, { ...env, AUDIT_OUTPUT: env.AUDIT_OVERLAP_OUTPUT || 'audit-overlap-output' });
-  return overflow !== 0 ? overflow : overlap;
+  // 看板 #808：兩支稽核原本各自 build＋循序跑，push 輪跑滿 15 分被停。
+  // 改為只 build 一次、兩支稽核平行跑（各自 preview port 0 不衝突），
+  // 檢查範圍與擋點不變，任一非 0 即紅。
+  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  console.log('部署快檢：build（兩支稽核共用）…');
+  const build = run(npm, ['run', 'build'], env);
+  if (build !== 0) return build;
+  console.log('部署快檢：audit-overflow --quick 與 audit-overlap 全數平行跑（擋點 >0 即紅）…');
+  const runAsync = (args, extraEnv) => new Promise((resolve) => {
+    const child = spawn(process.execPath, args, { stdio: 'inherit', env: { ...env, AUDIT_SKIP_BUILD: '1', ...extraEnv } });
+    child.once('error', () => resolve(2));
+    child.once('exit', (code) => resolve(code ?? 2));
+  });
+  return Promise.all([
+    runAsync(DEPLOY_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' }),
+    runAsync(OVERLAP_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OVERLAP_OUTPUT || 'audit-overlap-output' }),
+  ]).then(([overflow, overlap]) => (overflow !== 0 ? overflow : overlap));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  process.exit(main());
+  main().then((code) => process.exit(code));
 }
