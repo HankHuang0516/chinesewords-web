@@ -300,6 +300,7 @@ export function CharFlow({
 
   const word = data.words[wordIdx];
   const sentence = data.sentences[sentIdx];
+  const [memorySayStatus, setMemorySayStatus] = useState('');
   const memoryCard = lesson.id.startsWith('bpmf') ? imageMemory.find((r) => r.level === lesson.id && r.symbol === data.char) : undefined;
   const canAdvance = step === 'image' ? true : step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
   const prompt = step === 'image' ? memoryCard?.slogan : step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
@@ -386,9 +387,17 @@ export function CharFlow({
           <p className="image-memory-slogan">{memoryCard.slogan}</p>
           <p className="image-memory-zhuyin" data-testid="image-memory-zhuyin">{memoryCard.word} {memoryCard.wordZhuyin.join(' ')}</p>
           <p className="image-memory-shape">{memoryCard.shape}</p>
-          <button type="button" className="big-btn" data-testid="btn-memory-say" onClick={() => say(memoryCard.slogan)}>
+          <button type="button" className="big-btn" data-testid="btn-memory-say" onClick={() => {
+            if (!currentSettings().voice) {
+              setMemorySayStatus('語音已關閉，可到設定開啟。');
+              return;
+            }
+            setMemorySayStatus('');
+            say(memoryCard.slogan, () => setMemorySayStatus('這個口訣目前無法播放。請安裝台灣國語語音，也可以直接點下一步。'));
+          }}>
             <Art id="ui/speaker" decorative /> <span>點我聽口訣</span>
           </button>
+          <p role="status" className="image-memory-audio-status" data-testid="memory-say-status">{memorySayStatus}</p>
         </section>
       )}
 

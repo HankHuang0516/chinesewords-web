@@ -73,22 +73,23 @@ async function findRecording(text: string): Promise<{ url: string; key: string }
 type Part = { kind: 'text' | 'clip'; value: string };
 
 /** 念一段話。[[audio/xxx.mp3]] 播教育部注音錄音，其餘文字先查 AI 錄音、查不到退回瀏覽器朗讀，照順序接著播。 */
-export function say(text: string): void {
+export function say(text: string, onUnavailable?: () => void): void {
   if (!currentSettings().voice) return;
   const parts: Part[] = text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim()).map((part) => {
     const clip = CLIP.exec(part)?.[1];
     return clip ? { kind: 'clip', value: clip } : { kind: 'text', value: part };
   });
-  playParts(parts);
+  playParts(parts, undefined, onUnavailable);
 }
 
-function utter(text: string, onEnd: () => void) {
+function utter(text: string, onEnd: () => void, onUnavailable?: () => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
-  if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
+  if (!clean) { onEnd(); return; }
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onUnavailable?.(); onEnd(); return; }
   const v = pickVoice();
   // 沒有台灣國語聲線就不念：不要退回粵語／普通話聲線（qa-playbook #108，看板 #542）。
   // 首頁已有「這台裝置還沒有台灣國語聲音」提示（hasTaiwanVoice），這裡靜默就是無錄音狀態。
-  if (!v) { onEnd(); return; }
+  if (!v) { onUnavailable?.(); onEnd(); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-TW';
   u.rate = SPEED_RATE[currentSettings().speed];
@@ -100,7 +101,11 @@ function utter(text: string, onEnd: () => void) {
   window.speechSynthesis.speak(u);
 }
 
-function playParts(parts: Part[], voiceOverride?: (text: string) => string | undefined) {
+function playParts(
+  parts: Part[],
+  voiceOverride?: (text: string) => string | undefined,
+  onUnavailable?: () => void,
+) {
   if (!currentSettings().voice) return;
   stopSaying();
   const id = playbackId;
@@ -114,7 +119,7 @@ function playParts(parts: Part[], voiceOverride?: (text: string) => string | und
       playFile(`${import.meta.env.BASE_URL}${part.value}`, 1, active, next, next);
       return;
     }
-    const fallback = () => { if (active()) utter(part.value, next); };
+    const fallback = () => { if (active()) utter(part.value, next, onUnavailable); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;

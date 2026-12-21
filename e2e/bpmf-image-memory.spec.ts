@@ -108,3 +108,81 @@ for (const level of memoryLevels) {
     }
   });
 }
+
+for (const mode of ['hk', 'tw', 'recorded'] as const) {
+  test(`圖像站口訣播放回報（${mode}）`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.addInitScript(mode => {
+      localStorage.setItem('bpmf-settings', JSON.stringify({ version: 1, voice: true }));
+      localStorage.setItem('bpmf-voice-note-seen', '1');
+      const speech: string[] = [];
+      const media: string[] = [];
+      const ended: string[] = [];
+      Object.assign(window, { sloganSpeech: speech, sloganMedia: media, sloganEnded: ended });
+      const observed = new WeakSet<HTMLMediaElement>();
+      const voices = [{ lang: 'zh-HK', name: 'Sin-ji' }];
+      if (mode === 'tw') voices.push({ lang: 'zh-TW', name: 'Mei-Jia' });
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+        value: class { volume = 1; lang = ''; constructor(readonly text: string) {} },
+      });
+      Object.defineProperty(window, 'speechSynthesis', {
+        value: Object.assign(new EventTarget(), {
+          getVoices: () => voices, cancel() {}, resume() {},
+          speak(u: SpeechSynthesisUtterance) {
+            if (u.volume > 0) speech.push(u.voice?.lang + ':' + u.text);
+          },
+        }),
+      });
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        if (!observed.has(this)) {
+          observed.add(this);
+          this.addEventListener('ended', () => {
+            if (!this.src.startsWith('data:')) ended.push(this.src);
+          });
+        }
+        if (!this.src.startsWith('data:')) media.push(this.src);
+        this.muted = true;
+        return play.call(this);
+      };
+    }, mode);
+    await page.route('**/voice/bpmf/index.json', route => route.fulfill({
+      json: {
+        version: 'test',
+        files: mode === 'recorded' ? { '爸爸舉手，ㄅㄅㄅ': '../audio/bpmf/sym-b.mp3' } : {},
+      },
+    }));
+    const events = () => page.evaluate(() => {
+      const w = window as unknown as { sloganSpeech: string[]; sloganMedia: string[]; sloganEnded: string[] };
+      return { speech: w.sloganSpeech, media: w.sloganMedia, ended: w.sloganEnded };
+    });
+    const index = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/voice/bpmf/index.json'));
+    await page.goto('./#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/image');
+    await index;
+    if (mode === 'tw') await expect.poll(async () => (await events()).speech.length).toBe(1);
+    if (mode === 'recorded') await expect.poll(async () => (await events()).ended.length).toBe(1);
+    const status = page.getByTestId('memory-say-status');
+    await expect(page.getByText('請安裝台灣國語語音', { exact: false })).toHaveCount(0);
+    await page.getByTestId('btn-memory-say').tap();
+    if (mode === 'hk') {
+      await expect(status).toContainText('請安裝台灣國語語音');
+      expect(await events()).toEqual({ speech: [], media: [], ended: [] });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    } else if (mode === 'tw') {
+      await expect.poll(async () => (await events()).speech).toEqual([
+        'zh-TW:爸爸舉手 ㄅㄅㄅ', 'zh-TW:爸爸舉手 ㄅㄅㄅ',
+      ]);
+      await expect(page.getByText('請安裝台灣國語語音', { exact: false })).toHaveCount(0);
+    } else {
+      await expect.poll(async () => (await events()).ended.length).toBe(2);
+      expect((await events()).media).toEqual((await events()).ended);
+      expect((await events()).speech).toEqual([]);
+      await expect(page.getByText('請安裝台灣國語語音', { exact: false })).toHaveCount(0);
+    }
+    await page.getByTestId('btn-next').tap();
+    await expect(page.getByTestId('writer-box')).toBeVisible();
+    await page.getByTestId('btn-flow-back').tap();
+    await expect(page.getByTestId('image-memory')).toBeVisible();
+    await expect(page.getByText('請安裝台灣國語語音', { exact: false })).toHaveCount(0);
+  });
+}
