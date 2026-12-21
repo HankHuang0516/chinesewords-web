@@ -167,5 +167,5 @@
 /* #778 下一步按鈕首屏內：手機地圖底部動作列間距，避開主畫面按鈕 */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
 @media (max-width:640px){#root .clay-lesson-map{min-height:calc(100dvh - 40px) !important}}
-@media (min-width:761px){#root .clay-lesson-map{min-height:calc(100dvh - 60px) !important}}
+@media (min-width:1000px){#root .clay-lesson-map{min-height:calc(100dvh - 60px) !important}}
 @media (max-width:640px){#root .clay-lesson-map .clay-map-next{top:6px !important;bottom:auto !important;width:100px !important;height:56px !important}}
