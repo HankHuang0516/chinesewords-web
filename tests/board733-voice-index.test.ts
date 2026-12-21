@@ -19,7 +19,7 @@ describe('看板 #733 錯調3筆語音接線', () => {
     const index = JSON.parse(
       readFileSync(join(process.cwd(), 'public/voice/bpmf/index.json'), 'utf8'),
     ) as { version: string; files: Record<string, string> };
-    expect(index.version).toBe('bpmf-740fix2');
+    expect(index.version).toBe('bpmf-753fix1');
     const want: Record<string, string> = {
       '衣服': 'bpmf/bpmf-0004.mp3',
       '再聽一次，想一想': 'bpmf/bpmf-0041.mp3',

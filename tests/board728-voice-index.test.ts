@@ -19,7 +19,7 @@ describe('看板 #728 錯調12筆語音接線', () => {
     const index = JSON.parse(
       readFileSync(join(process.cwd(), 'public/voice/bpmf/index.json'), 'utf8'),
     ) as { version: string; files: Record<string, string> };
-    expect(index.version).toBe('bpmf-740fix2');
+    expect(index.version).toBe('bpmf-753fix1');
     const want: Record<string, string> = {
       '心用完了，沒關係！再挑戰一次': 'bpmf/bpmf-0045.mp3',
       '答對了！哥哥的ㄍ': 'bpmf/bpmf-0098.mp3',
