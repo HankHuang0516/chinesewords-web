@@ -104,6 +104,11 @@
 #root .clay-lesson-map, #root .clay-lesson-map * { font-size:var(--fs-md) !important; color:var(--ink) !important; }
 #root .clay-lesson-map button,#root .clay-lesson-map section,#root .clay-lesson-map div,#root .clay-lesson-map span,#root .clay-lesson-map p,#root .clay-lesson-map li,#root .clay-lesson-map label,#root .clay-lesson-map h1,#root .clay-lesson-map h2 { border-radius:var(--radius-card) !important; box-shadow:none !important; }
 #root .clay-lesson-map h1, #root .clay-lesson-map h1 * { font-size:var(--fs-xl) !important; }
+/* 看板 #218：手機長課名標題降 fs-xs 單行放下（標題牌近全寬見 clay-stages.css），
+   不溢出 scrollW、不裁切、不低於規格下限。 */
+@media (max-width:640px) {
+  #root .clay-lesson-map h1.map-title { font-size:var(--fs-xs) !important; }
+}
 #root .clay-lesson-map h2, #root .clay-lesson-map h2 * { font-size:var(--fs-lg) !important; }
 #root .clay-lesson-map .lesson-no,#root .clay-lesson-map .lesson-chars,#root .clay-lesson-map .lesson-count,#root .clay-lesson-map .lesson-stars,#root .clay-lesson-map .grade-meta,#root .clay-lesson-map .companion-name,#root .clay-lesson-map .companion-speaker,#root .clay-lesson-map .parent-lesson-meta,#root .clay-lesson-map .parent-quiz-stars,#root .clay-lesson-map .about-link-note,#root .clay-lesson-map .station-quiz-stars { font-size:var(--fs-xs) !important; color:var(--ink-soft) !important; }
 #root .clay-lesson-map .home-town,#root .clay-lesson-map .home-quiz-stars,#root .clay-lesson-map .lesson-title,#root .clay-lesson-map .grade-name,#root .clay-lesson-map .setting-label,#root .clay-lesson-map .clay-switch-label,#root .clay-lesson-map .station-label,#root .clay-lesson-map p,#root .clay-lesson-map li,#root .clay-lesson-map dt,#root .clay-lesson-map dd { font-size:var(--fs-sm) !important; }
@@ -116,7 +121,8 @@
 #root .clay-lesson-map .lesson-card { height:192px !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-lesson-map .grade-card { height:var(--size-btn-h) !important; min-height:var(--size-btn-h) !important; border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
 #root .clay-lesson-map .station,#root .clay-lesson-map .station-wrap .station { border-radius:var(--radius-pill) !important; box-shadow:var(--shadow-1) !important; }
-#root .clay-lesson-map .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; }
+/* 看板 #469：小測驗/故事書標籤縮到 fs-xs＋8px 內距，12 站地圖標籤不再互疊或貼頁緣（字距框仍 ≥6px）。 */
+#root .clay-lesson-map .station-label { border-radius:var(--radius-pill) !important; background-color:var(--card) !important; font-size:var(--fs-xs) !important; padding:var(--space-4) var(--space-8) !important; }
 #root .clay-lesson-map .option-btn { height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; min-width:72px !important; border-radius:var(--radius-pill) !important; background-color:var(--card) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
 #root .clay-lesson-map .option-on { background-color:var(--ok) !important; color:var(--card) !important; }
 #root .clay-lesson-map .parent-lesson-toggle { width:96px !important; height:var(--size-chip-h) !important; min-height:var(--size-chip-h) !important; border-radius:var(--radius-pill) !important; background-color:var(--panel) !important; box-shadow:var(--shadow-1) !important; font-size:var(--fs-sm) !important; padding:var(--space-8) var(--space-12) !important; }
@@ -151,5 +157,12 @@
   #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-wrap { width: 100px; height: 100px; }
 }
 
-/* #778 下一步按鈕首屏內：手機地圖底部動作列固定，避開主畫面按鈕 */
+/* 看板 #361：360/390 地圖捲動時 map-scroll-row 整列盒子蓋住 fixed 回首頁鈕
+   （elementFromPoint 命中 DIV.map-scroll-row）。列本身不吃點擊、只有 cue 鈕可點，
+   回首頁鈕 z-index 拉高確保在捲動內容之上。 */
+#root .clay-lesson-map .map-scroll-row{pointer-events:none}
+#root .clay-lesson-map .map-scroll-row .map-scroll-cue{pointer-events:auto}
+#root .clay-lesson-map .topbar>.round-btn{z-index:30 !important}
+
+/* #778 下一步按鈕首屏內：手機地圖底部動作列間距，避開主畫面按鈕 */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
