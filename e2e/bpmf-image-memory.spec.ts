@@ -6,7 +6,7 @@ test('第1關ㄅ先圖像站再筆順，返回回圖像站', async ({ page }) =>
   const card = page.getByTestId('image-memory');
   await expect(card).toBeVisible();
   await expect(card.locator('img').first()).toHaveAttribute('data-art-id', 'bpmf-memory/01');
-  await expect(card.locator('img').first()).toHaveAttribute('src', /^data:image\/webp;base64,/);
+  await expect(card.locator('img').first()).toHaveAttribute('src', /bpmf-memory\/\d+\.webp$/);
   await expect(card).toContainText('爸爸舉手，ㄅㄅㄅ');
   await expect(page.getByTestId('btn-next')).toBeEnabled();
   await page.getByTestId('btn-next').click();
@@ -20,6 +20,6 @@ test('第10關ㄦ圖像站圖檔與口訣正確', async ({ page }) => {
   const card = page.getByTestId('image-memory');
   await expect(card).toBeVisible();
   await expect(card.locator('img').first()).toHaveAttribute('data-art-id', 'bpmf-memory/37');
-  await expect(card.locator('img').first()).toHaveAttribute('src', /^data:image\/webp;base64,/);
+  await expect(card.locator('img').first()).toHaveAttribute('src', /bpmf-memory\/\d+\.webp$/);
   await expect(card).toContainText('耳朵聽聽，ㄦㄦㄦ');
 });

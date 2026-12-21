@@ -7,7 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rows = JSON.parse(readFileSync(join(root, 'src/data/bpmf-image-memory.json'), 'utf8'));
 const symbols = new Set(rows.map((r) => r.symbol));
 const arts = new Set(rows.map((r) => r.art));
-const missing = rows.filter((r) => !existsSync(join(root, 'public/art', `${r.art}.webp.b64`)));
+const missing = rows.filter((r) => !existsSync(join(root, 'public/art', `${r.art}.webp`)));
 const incomplete = rows.filter((r) => !r.level || !r.symbol || !r.word || !r.slogan || !r.shape || !r.art);
 const levels = new Set(rows.map((r) => r.level));
 

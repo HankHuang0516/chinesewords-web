@@ -253,20 +253,9 @@ function CharStroke({
   );
 }
 
-// 圖檔以 .webp.b64 入庫（connector 只推 UTF-8），runtime 解碼成 data URL（同 companions 模式）。
+// 圖檔以 .webp 入庫（public/art/bpmf-memory/），直接引用。
 function MemoryCardImg({ art, alt }: { art: string; alt: string }) {
-  const [src, setSrc] = useState('');
-  useEffect(() => {
-    let live = true;
-    fetch(`${import.meta.env.BASE_URL}art/${art}.webp.b64`)
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((t) => { if (live) setSrc(`data:image/webp;base64,${t.trim()}`); })
-      .catch(() => {});
-    return () => { live = false; };
-  }, [art]);
-  return src
-    ? <img className="art-slot" data-art-id={art} src={src} alt={alt} draggable={false} />
-    : <span className="art-slot art-placeholder" data-art-id={art} role="img" aria-label={alt}><span className="art-placeholder-id">插圖準備中</span></span>;
+  return <img className="art-slot" data-art-id={art} src={`${import.meta.env.BASE_URL}art/${art}.webp`} alt={alt} draggable={false} />;
 }
 
 function makeTiles(items: RubyChar[], seed: string, rotate: boolean): Tile[] {
