@@ -30,8 +30,9 @@
 }
 .companion-say {
   flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
+  /* #763：按鈕命中區 >=56px（圖示不變形，圓圈隨鈕放大） */
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   border: 3px solid #e8a93d;
   background: #fff;

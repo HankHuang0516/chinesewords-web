@@ -32,9 +32,10 @@
 .clay-lesson-map .story-progress p { margin:2px 0; font-size:17px; line-height:1.3; }
 .clay-lesson-map .companion-bubble { top:calc(17% + 76px); padding:6px 12px; }
 /* #163：圓圓鈕在地圖要縮小，泡泡才不壓第一站；class 名須跟 CompanionBubble 一致（舊 .companion-face 已改名，漏改會讓 68px 撐高泡泡蓋住站點，cw-audit 30 筆） */
-.clay-lesson-map .companion-face-btn { width:40px; height:40px; }
+/* #763：命中區 56px，padding 讓圓圓圖示維持 40px、56px 仍不壓第一站 */
+.clay-lesson-map .companion-face-btn { width:56px; height:56px; padding:8px; box-sizing:border-box; }
 .clay-lesson-map .companion-text { font-size:19px; }
-.clay-lesson-map .companion-say { width:44px; height:44px; }
+.clay-lesson-map .companion-say { width:56px; height:56px; padding:6px; box-sizing:border-box; }
 .clay-map-stars { position:absolute; top:9.4%; right:3.3%; display:flex; font-size:clamp(23px,5vw,54px); }
 .clay-map-star-total { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .clay-map-star-total > span:last-child {
@@ -89,12 +90,14 @@
   /* 手機：標題到 20.6%、星星 25.6% 起，浮層放星星下方、站點（50.6% 起）上方，緊湊高度不壓站 */
   .clay-lesson-map .story-progress,
   .clay-lesson-map .companion-bubble { width:94vw; }
-  .clay-lesson-map .story-progress { top:30.8%; padding:5px 12px; }
+  .clay-lesson-map .story-progress { top:30.8%; padding:3px 12px; }
   .clay-lesson-map .story-progress p { font-size:14px; }
-  .clay-lesson-map .companion-bubble { top:calc(30.8% + 62px); padding:5px 10px; }
-  .clay-lesson-map .companion-face-btn { width:34px; height:34px; }
+  /* #763：泡泡鈕 56px 後泡泡變高，360×640 底緣會壓第一站中心（audit 20 筆被擋）；
+     故事框與泡泡上下 padding 收緊、泡泡上移 8px，底緣離站中心留 7px。 */
+  .clay-lesson-map .companion-bubble { top:calc(30.8% + 54px); padding:2px 10px; }
+  .clay-lesson-map .companion-face-btn { width:56px; height:56px; padding:11px; }
   .clay-lesson-map .companion-text { font-size:16px; }
-  .clay-lesson-map .companion-say { width:40px; height:40px; }
+  .clay-lesson-map .companion-say { width:56px; height:56px; padding:8px; }
   .clay-lesson-map .clay-map-kids { top:32.2%; left:12%; width:49%; }
   .clay-lesson-map .clay-map-mascot { bottom:4%; left:0; width:38%; }
   .clay-map-next { width:22%; right:3%; bottom:0.8%; }
