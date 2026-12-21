@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { unlockStoriesForTest } from './story-progress-fixture';
+import { unlockQuizzesForTest, unlockStoriesForTest } from './story-progress-fixture';
 
 // 注音＋聲調整組最右端距邊框內緣 >= 6 CSS px（聲調不得掛在版面外）。
 // tile 為生成圖框，框厚 8px；量整組（含 .ruby-tone）到 tile 內緣。
@@ -22,6 +22,7 @@ for (const width of [360, 390, 1280]) {
   test(`注音＋聲調整組距 tile 邊框內緣 >=6px（寬 ${width}）`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
     await unlockStoriesForTest(page, 'k1-01');
+    await unlockQuizzesForTest(page, 'k1-01', 'k1-02');
     const failures: unknown[] = [];
     for (const route of [
       'lesson/k1-01/char/%E5%B7%A6/word',
