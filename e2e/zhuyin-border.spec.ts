@@ -18,7 +18,7 @@ async function tileGaps(page: Page) {
   }));
 }
 
-for (const width of [360, 390, 1280]) {
+for (const width of [320, 360, 390, 1280]) {
   test(`注音＋聲調整組距 tile 邊框內緣 >=6px（寬 ${width}）`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
     await unlockStoriesForTest(page, 'k1-01');
