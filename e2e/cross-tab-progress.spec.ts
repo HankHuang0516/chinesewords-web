@@ -53,16 +53,16 @@ test('已打開的另一分頁只結算前景時間，不會清掉第一分頁�
 });
 
 test('瀏覽器暫時拒絕讀取存檔，結算時間仍保留當前畫面的星數', async ({page})=>{
-  await page.addInitScript(k=>{
+  await page.addInitScript(({k,id})=>{
     localStorage.setItem('chinesewords-voice-note-seen','1');
-    localStorage.setItem(k,JSON.stringify({version:1,quizStars:{sample:[3]}}));
+    localStorage.setItem(k,JSON.stringify({version:1,quizStars:{[id]:[3]}})); // #745 seed real lessonId; orphan stars not counted
     let visible=true;
     Object.defineProperty(document,'visibilityState',{get:()=>visible?'visible':'hidden',configurable:true});
     document.addEventListener('unit19vis',e=>{
       visible=(e as CustomEvent<boolean>).detail;
       document.dispatchEvent(new Event('visibilitychange'));
     });
-  },key);
+  },{k:key,id});
   await page.goto('./#/');
   const total=page.getByTestId('home-quiz-stars');
   await expect(total).toContainText('3 顆星');
