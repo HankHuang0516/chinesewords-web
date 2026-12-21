@@ -4,3 +4,4 @@
 - 生成：AI 生成 41 張 5x5 格圖（末格10張）切格，512x512、圖上無字、詞義不變；粉彩黏土霧面圓鈍、低飽和，參考 #687 樣張與基準圖 hanlin-g1-a-l01/02jdk8o.webp；飽和平均 0.383（基準0.395、#687黏土樣張0.384）。
 - 檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原為同名 .webp（覆蓋既有同檔名圖）；manifest/registry 條目不變（同 id 同檔名），無新增條目。
 - 逐筆清單（課/檔名/種類/詞義）已貼看板 #749 分段留言；排除70清單同卡。
+- CI 複驗：head 7e7643821 e2e(webkit-ipad) 單案 clay-playtest-fixes 390×844 toggle 文字失敗，Chromium 同案通過、PR 無程式變更，推新 head 同一方式重跑。
