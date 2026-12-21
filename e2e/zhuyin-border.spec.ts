@@ -110,7 +110,7 @@ test('320×568：十關地圖的陪伴泡泡不蓋住關卡，第一站點中央
 });
 
 test('短版地圖跨寬度不互蓋，超矮視窗可以捲到最後一站與繼續鈕', async ({ page }) => {
-  for (const [width, height] of [[320, 480], [320, 620], [320, 621], [340, 568], [341, 568], [360, 640], [390, 700], [412, 730], [390, 844]]) {
+  for (const [width, height] of [[320, 480], [320, 620], [320, 621], [340, 568], [341, 568], [360, 640], [390, 700], [412, 730], [390, 844], [640, 568], [640, 844]]) {
     await page.setViewportSize({ width, height });
     await page.goto('./#/lesson/bpmf-01');
     const first = page.locator('.station').first();
@@ -122,6 +122,13 @@ test('短版地圖跨寬度不互蓋，超矮視窗可以捲到最後一站與�
     expect(gap, `${width}×${height}`).toBeGreaterThanOrEqual(6);
     const last = page.locator('.station').last();
     const cta = page.getByRole('button', { name: '繼續這一課' });
+    expect(await cta.evaluate(button => {
+      const a = button.getBoundingClientRect();
+      return [...button.closest('.clay-lesson-map')!.querySelectorAll('.station-char,.station-label')].filter(label => {
+        const b = label.getBoundingClientRect();
+        return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      }).map(label => label.textContent);
+    }), `${width}×${height}`).toEqual([]);
     for (const target of [last, cta]) {
       await target.scrollIntoViewIfNeeded();
       expect(await target.evaluate(el => {
