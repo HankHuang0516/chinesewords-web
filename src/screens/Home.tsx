@@ -11,6 +11,9 @@ import { storyProgress, STORY_STAGES } from '../companions/story';
 import { readyLessons } from '../data/types';
 
 const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
+// 看板 #735：語音提示決策快取在模組層，Home 重掛（返回首頁）立即同高渲染，
+// 不再延遲 800ms 插入把已還原的 scrollY 推走（600→889）。
+let voiceNoteDecision: boolean | null = null;
 const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
 
 export function Home({
@@ -36,7 +39,7 @@ export function Home({
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
-  const [showVoiceNote, setShowVoiceNote] = useState(false);
+  const [showVoiceNote, setShowVoiceNote] = useState(() => voiceNoteDecision ?? false);
   const greeting = useCompanionLine('greeting');
   const story = storyProgress(progress, readyLessons(index));
 
@@ -48,9 +51,9 @@ export function Home({
     } catch {
       seen = false;
     }
-    if (seen) return;
+    if (seen) { voiceNoteDecision = false; return; }
     const check = () => {
-      if (!hasTaiwanVoice()) setShowVoiceNote(true);
+      if (!hasTaiwanVoice()) { voiceNoteDecision = true; setShowVoiceNote(true); }
     };
     const t = setTimeout(check, 800);
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
@@ -61,6 +64,7 @@ export function Home({
   }, []);
 
   const dismissVoiceNote = () => {
+    voiceNoteDecision = false;
     setShowVoiceNote(false);
     try {
       localStorage.setItem('bpmf-voice-note-seen', '1');
