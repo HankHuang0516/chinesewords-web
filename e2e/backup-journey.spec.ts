@@ -76,3 +76,41 @@ for (const oldFile of ['valid','malformed'] as const) {
   expect((await stored(page)).quizStars).toEqual(backup.quizStars);
  });
 }
+
+test('拒絕損壞、版本不符與過大的備份，仍可確認匯入有效檔', async ({ page }) => {
+  await page.addInitScript(({ k, p }) => {
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(p));
+  }, { k: key, p: backup });
+  await openParent(page);
+
+  const input = page.getByLabel('匯入進度');
+  const confirmation = page.getByRole('group', { name: '確認匯入' });
+  const invalid = '這不是可讀取的學習進度檔，沒有匯入。';
+  const scenarios = [
+    { name: 'JSON 不完整', buffer: Buffer.from('{'), message: invalid },
+    { name: '版本不符', buffer: Buffer.from(JSON.stringify({ ...backup, version: 99 })), message: invalid },
+    { name: '檔案超過 10 MiB', buffer: Buffer.alloc(11 * 1024 * 1024), message: '這份進度檔太大，沒有匯入。' },
+  ];
+  for (const { name, buffer, message } of scenarios) {
+    await test.step(name, async () => {
+      await input.setInputFiles({ name: 'candidate.json', mimeType: 'application/json', buffer });
+      await expect(page.getByText(message, { exact: true })).toBeVisible();
+      await expect(confirmation).toHaveCount(0);
+      expect(await stored(page)).toMatchObject({
+        chars: backup.chars, quizStars: backup.quizStars, supporterConfirmed: true,
+      });
+    });
+  }
+
+  const replacement = { ...backup, quizStars: { [el[0]]: [1] }, supporterConfirmed: false };
+  await input.setInputFiles(upload('valid', replacement));
+  await expect(confirmation).toBeVisible();
+  expect(await stored(page)).toMatchObject({ quizStars: backup.quizStars, supporterConfirmed: true });
+
+  await confirmation.getByRole('button', { name: '確認匯入', exact: true }).tap();
+  await expect(page.getByText('已匯入學習進度。', { exact: true })).toBeVisible();
+  await expect.poll(() => stored(page)).toMatchObject({
+    chars: replacement.chars, quizStars: replacement.quizStars,
+  });
+  expect((await stored(page)).supporterConfirmed).not.toBe(true);
+});
