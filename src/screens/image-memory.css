@@ -9,3 +9,23 @@
 }
 .image-memory .big-btn .art-slot { width: 32px; height: 32px; object-fit: contain; }
 .image-memory-slogan, .image-memory-shape { background: rgba(255,255,255,0.88); border-radius: 999px; padding: 4px 18px; }
+
+/* 拼讀提示淡出（看板 #735 退修）：拼詞站先顯示口訣＋形狀聯想，停留後淡出不擋操作 */
+.blend-hint {
+  pointer-events: none;
+  text-align: center;
+  font-size: clamp(20px, 5vw, 30px);
+  font-weight: 700;
+  margin: 6px 12px;
+  background: rgba(255,255,255,0.88);
+  border-radius: 999px;
+  padding: 6px 18px;
+  animation: blend-hint-fade 4s ease-out forwards;
+}
+@keyframes blend-hint-fade {
+  0%, 50% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blend-hint { animation-duration: 4s; }
+}

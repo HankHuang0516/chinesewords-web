@@ -43,3 +43,17 @@ test('返回首頁 scrollY 精確還原 600', async ({ page }) => {
   await page.waitForTimeout(1800);
   expect(await page.evaluate(() => scrollY)).toBe(600);
 });
+
+// 看板 #735 退修：拼詞站拼讀提示出現後 opacity 淡出（ㄅ words 空也顯示），淡出後不擋操作
+test('拼詞站拼讀提示淡出', async ({ page }) => {
+  await page.goto('./?qa=1#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/word');
+  const hint = page.getByTestId('blend-hint');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('爸爸舉手，ㄅㄅㄅ');
+  const opacity = () => hint.evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(await opacity()).toBeGreaterThan(0.9);
+  await page.waitForTimeout(4600);
+  expect(await opacity()).toBeLessThan(0.05);
+  expect(await hint.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+  await expect(page.getByTestId('btn-next')).toBeEnabled();
+});
