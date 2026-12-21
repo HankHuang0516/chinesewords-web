@@ -5301,5 +5301,447 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l09:example-word:友情",
+   "target": "友情",
+   "text": "我們的友情很好。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "友",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "情",
+     "z": "ㄑㄧㄥˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:枴杖",
+   "target": "枴杖",
+   "text": "爺爺拿著枴杖。",
+   "ruby": [
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "爺",
+     "z": "˙ㄧㄝ"
+    },
+    {
+     "c": "拿",
+     "z": "ㄋㄚˊ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "枴",
+     "z": "ㄍㄨㄞˇ"
+    },
+    {
+     "c": "杖",
+     "z": "ㄓㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:受傷",
+   "target": "受傷",
+   "text": "他的手受傷了。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "受",
+     "z": "ㄕㄡˋ"
+    },
+    {
+     "c": "傷",
+     "z": "ㄕㄤ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:一直",
+   "target": "一直",
+   "text": "他一直跑步。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "直",
+     "z": "ㄓˊ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:健康",
+   "target": "健康",
+   "text": "運動讓人健康。",
+   "ruby": [
+    {
+     "c": "運",
+     "z": "ㄩㄣˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "讓",
+     "z": "ㄖㄤˋ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "健",
+     "z": "ㄐㄧㄢˋ"
+    },
+    {
+     "c": "康",
+     "z": "ㄎㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:覺得",
+   "target": "覺得",
+   "text": "我覺得很開心。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "覺",
+     "z": "ㄐㄩㄝˊ"
+    },
+    {
+     "c": "得",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:溫暖",
+   "target": "溫暖",
+   "text": "媽媽的手很溫暖。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "溫",
+     "z": "ㄨㄣ"
+    },
+    {
+     "c": "暖",
+     "z": "ㄋㄨㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09:example-word:一雙",
+   "target": "一雙",
+   "text": "我有一雙鞋子。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "雙",
+     "z": "ㄕㄨㄤ"
+    },
+    {
+     "c": "鞋",
+     "z": "ㄒㄧㄝˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:情",
+   "type": "dictation",
+   "target": "情",
+   "line": "友情真溫暖。（情ㄑㄧㄥˊ）",
+   "zhuyin": "ㄑㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:杖",
+   "type": "dictation",
+   "target": "杖",
+   "line": "枴杖扶著我。（杖ㄓㄤˋ）",
+   "zhuyin": "ㄓㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:時",
+   "type": "dictation",
+   "target": "時",
+   "line": "時間到了。（時ㄕˊ）",
+   "zhuyin": "ㄕˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:受",
+   "type": "dictation",
+   "target": "受",
+   "line": "他受傷了。（受ㄕㄡˋ）",
+   "zhuyin": "ㄕㄡˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:傷",
+   "type": "dictation",
+   "target": "傷",
+   "line": "傷口不疼了。（傷ㄕㄤ）",
+   "zhuyin": "ㄕㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:疼",
+   "type": "dictation",
+   "target": "疼",
+   "line": "腳疼慢慢走。（疼ㄊㄥˊ）",
+   "zhuyin": "ㄊㄥˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:直",
+   "type": "dictation",
+   "target": "直",
+   "line": "一直向前走。（直ㄓˊ）",
+   "zhuyin": "ㄓˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:步",
+   "type": "dictation",
+   "target": "步",
+   "line": "慢慢走一步。（步ㄅㄨˋ）",
+   "zhuyin": "ㄅㄨˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:健",
+   "type": "dictation",
+   "target": "健",
+   "line": "身體很健康。（健ㄐㄧㄢˋ）",
+   "zhuyin": "ㄐㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:康",
+   "type": "dictation",
+   "target": "康",
+   "line": "健康最重要。（康ㄎㄤ）",
+   "zhuyin": "ㄎㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:覺",
+   "type": "dictation",
+   "target": "覺",
+   "line": "我覺得溫暖。（覺ㄐㄧㄠˋ）",
+   "zhuyin": "ㄐㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:得",
+   "type": "dictation",
+   "target": "得",
+   "line": "他得到幫助。（得ㄉㄜˊ）",
+   "zhuyin": "ㄉㄜˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:溫",
+   "type": "dictation",
+   "target": "溫",
+   "line": "溫暖的雙手。（溫ㄨㄣ）",
+   "zhuyin": "ㄨㄣ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-char:雙",
+   "type": "dictation",
+   "target": "雙",
+   "line": "一雙鞋子。（雙ㄕㄨㄤ）",
+   "zhuyin": "ㄕㄨㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:友情",
+   "type": "dictation",
+   "target": "友情",
+   "line": "我們的友情很好。（語詞：友情）",
+   "zhuyin": "ㄧㄡˇ ㄑㄧㄥˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:枴杖",
+   "type": "dictation",
+   "target": "枴杖",
+   "line": "爺爺拿著枴杖。（語詞：枴杖）",
+   "zhuyin": "ㄍㄨㄞˇ ㄓㄤˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:受傷",
+   "type": "dictation",
+   "target": "受傷",
+   "line": "他的手受傷了。（語詞：受傷）",
+   "zhuyin": "ㄕㄡˋ ㄕㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:一直",
+   "type": "dictation",
+   "target": "一直",
+   "line": "他一直跑步。（語詞：一直）",
+   "zhuyin": "ㄧ ㄓˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:健康",
+   "type": "dictation",
+   "target": "健康",
+   "line": "運動讓人健康。（語詞：健康）",
+   "zhuyin": "ㄐㄧㄢˋ ㄎㄤ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:覺得",
+   "type": "dictation",
+   "target": "覺得",
+   "line": "我覺得很開心。（語詞：覺得）",
+   "zhuyin": "ㄐㄩㄝˊ ˙ㄉㄜ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:溫暖",
+   "type": "dictation",
+   "target": "溫暖",
+   "line": "媽媽的手很溫暖。（語詞：溫暖）",
+   "zhuyin": "ㄨㄣ ㄋㄨㄢˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l09:dictation-word:一雙",
+   "type": "dictation",
+   "target": "一雙",
+   "line": "我有一雙鞋子。（語詞：一雙）",
+   "zhuyin": "ㄧ ㄕㄨㄤ"
+  }
+ ]
 }

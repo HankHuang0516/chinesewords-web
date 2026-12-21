@@ -45,6 +45,21 @@ export interface QuizItem {
   ruby: RubyChar[];
 }
 
+export interface QuizBankItem {
+  id: string;
+  lesson?: string;
+  type: string;
+  target?: string;
+  stem: string;
+  options: string[];
+  answer: string;
+  sentence?: string;
+  blank?: number;
+  pic?: string;
+  art?: string;
+  ruby?: RubyChar[];
+}
+
 export interface Lesson {
   id: string;
   lesson: number;
@@ -53,6 +68,8 @@ export interface Lesson {
   groups: string[][];
   chars: CharData[];
   quizzes: { afterChars: string[]; items: QuizItem[] }[];
+  /** 看板 #637：資料層題庫（翰林3/4/6、南一5），由題庫挑戰站點接上 runtime。 */
+  quizBank?: QuizBankItem[];
   story: { title: string; pages: { text: string; ruby: RubyChar[] }[] };
 }
 

@@ -3534,5 +3534,212 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-a-l06:example-word:秋千",
+   "target": "秋千",
+   "text": "妹妹在盪秋千。",
+   "ruby": [
+    {
+     "c": "妹",
+     "z": "ㄇㄟˋ"
+    },
+    {
+     "c": "妹",
+     "z": "˙ㄇㄟ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "盪",
+     "z": "ㄉㄤˋ"
+    },
+    {
+     "c": "秋",
+     "z": "ㄑㄧㄡ"
+    },
+    {
+     "c": "千",
+     "z": "ㄑㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l06:example-word:一下子",
+   "target": "一下子",
+   "text": "雨一下子停了。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "停",
+     "z": "ㄊㄧㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l06:example-word:天空",
+   "target": "天空",
+   "text": "天空是藍色的。",
+   "ruby": [
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "藍",
+     "z": "ㄌㄢˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:秋",
+   "type": "dictation",
+   "target": "秋",
+   "line": "秋天來了。（秋ㄑㄧㄡ）",
+   "zhuyin": "ㄑㄧㄡ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:千",
+   "type": "dictation",
+   "target": "千",
+   "line": "我坐秋千。（千ㄑㄧㄢ）",
+   "zhuyin": "ㄑㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:子",
+   "type": "dictation",
+   "target": "子",
+   "line": "孩子坐秋千。（子˙ㄗ）",
+   "zhuyin": "˙ㄗ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:空",
+   "type": "dictation",
+   "target": "空",
+   "line": "天空好藍。（空ㄎㄨㄥ）",
+   "zhuyin": "ㄎㄨㄥ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:說",
+   "type": "dictation",
+   "target": "說",
+   "line": "他說早安。（說ㄕㄨㄛ）",
+   "zhuyin": "ㄕㄨㄛ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:早",
+   "type": "dictation",
+   "target": "早",
+   "line": "早上坐秋千。（早ㄗㄠˇ）",
+   "zhuyin": "ㄗㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:田",
+   "type": "dictation",
+   "target": "田",
+   "line": "田裡有水。（田ㄊㄧㄢˊ）",
+   "zhuyin": "ㄊㄧㄢˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:是",
+   "type": "dictation",
+   "target": "是",
+   "line": "這是秋千。（是ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:誰",
+   "type": "dictation",
+   "target": "誰",
+   "line": "誰來陪我。（誰ㄕㄟˊ）",
+   "zhuyin": "ㄕㄟˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:陪",
+   "type": "dictation",
+   "target": "陪",
+   "line": "媽媽陪我。（陪ㄆㄟˊ）",
+   "zhuyin": "ㄆㄟˊ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-char:他",
+   "type": "dictation",
+   "target": "他",
+   "line": "他坐秋千。（他ㄊㄚ）",
+   "zhuyin": "ㄊㄚ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-word:秋千",
+   "type": "dictation",
+   "target": "秋千",
+   "line": "妹妹在盪秋千。（語詞：秋千）",
+   "zhuyin": "ㄑㄧㄡ ㄑㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-word:一下子",
+   "type": "dictation",
+   "target": "一下子",
+   "line": "雨一下子停了。（語詞：一下子）",
+   "zhuyin": "ㄧˊ ㄒㄧㄚˋ ˙ㄗ"
+  },
+  {
+   "id": "hanlin-g1-a-l06:dictation-word:天空",
+   "type": "dictation",
+   "target": "天空",
+   "line": "天空是藍色的。（語詞：天空）",
+   "zhuyin": "ㄊㄧㄢ ㄎㄨㄥ"
+  }
+ ]
 }

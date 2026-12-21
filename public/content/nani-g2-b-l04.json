@@ -6200,5 +6200,795 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l04:example-word:水珠",
+   "target": "水珠",
+   "text": "葉子上有晶亮水珠。",
+   "ruby": [
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "晶",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "珠",
+     "z": "ㄓㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:微微",
+   "target": "微微",
+   "text": "風微微地吹著臉。",
+   "ruby": [
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "微",
+     "z": "ㄨㄟˊ"
+    },
+    {
+     "c": "微",
+     "z": "ㄨㄟˊ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "臉",
+     "z": "ㄌㄧㄢˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:甲蟲",
+   "target": "甲蟲",
+   "text": "甲蟲爬在葉子上。",
+   "ruby": [
+    {
+     "c": "甲",
+     "z": "ㄐㄧㄚˇ"
+    },
+    {
+     "c": "蟲",
+     "z": "ㄔㄨㄥˊ"
+    },
+    {
+     "c": "爬",
+     "z": "ㄆㄚˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:瓢蟲",
+   "target": "瓢蟲",
+   "text": "瓢蟲有紅色翅膀。",
+   "ruby": [
+    {
+     "c": "瓢",
+     "z": "ㄆㄧㄠˊ"
+    },
+    {
+     "c": "蟲",
+     "z": "ㄔㄨㄥˊ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "紅",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "翅",
+     "z": "ㄔˋ"
+    },
+    {
+     "c": "膀",
+     "z": "ㄅㄤˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:伸懶腰",
+   "target": "伸懶腰",
+   "text": "起床後我伸懶腰。",
+   "ruby": [
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "床",
+     "z": "ㄔㄨㄤˊ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "伸",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "懶",
+     "z": "ㄌㄢˇ"
+    },
+    {
+     "c": "腰",
+     "z": "ㄧㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:花香",
+   "target": "花香",
+   "text": "淡淡花香飄進房間。",
+   "ruby": [
+    {
+     "c": "淡",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "淡",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "香",
+     "z": "ㄒㄧㄤ"
+    },
+    {
+     "c": "飄",
+     "z": "ㄆㄧㄠ"
+    },
+    {
+     "c": "進",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "房",
+     "z": "ㄈㄤˊ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:一閃",
+   "target": "一閃",
+   "text": "星星一閃一閃的。",
+   "ruby": [
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "閃",
+     "z": "ㄕㄢˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "閃",
+     "z": "ㄕㄢˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:亮晶晶",
+   "target": "亮晶晶",
+   "text": "星星亮晶晶的真美。",
+   "ruby": [
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "晶",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "晶",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:項鍊",
+   "target": "項鍊",
+   "text": "她戴著珍珠項鍊。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "戴",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "珍",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "珠",
+     "z": "ㄓㄨ"
+    },
+    {
+     "c": "項",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "鍊",
+     "z": "ㄌㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:仙子",
+   "target": "仙子",
+   "text": "仙子揮著魔法棒。",
+   "ruby": [
+    {
+     "c": "仙",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "子",
+     "z": "ㄗˇ"
+    },
+    {
+     "c": "揮",
+     "z": "ㄏㄨㄟ"
+    },
+    {
+     "c": "著",
+     "z": "ㄓㄠˊ"
+    },
+    {
+     "c": "魔",
+     "z": "ㄇㄛˊ"
+    },
+    {
+     "c": "法",
+     "z": "ㄈㄚˇ"
+    },
+    {
+     "c": "棒",
+     "z": "ㄅㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:禮物",
+   "target": "禮物",
+   "text": "我收到生日禮物。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "收",
+     "z": "ㄕㄡ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "生",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "日",
+     "z": "ㄖˋ"
+    },
+    {
+     "c": "禮",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "物",
+     "z": "ㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:滾動",
+   "target": "滾動",
+   "text": "小球在地上滾動。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "滾",
+     "z": "ㄍㄨㄣˇ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:幫忙",
+   "target": "幫忙",
+   "text": "請你幫忙搬椅子。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "幫",
+     "z": "ㄅㄤ"
+    },
+    {
+     "c": "忙",
+     "z": "ㄇㄤˊ"
+    },
+    {
+     "c": "搬",
+     "z": "ㄅㄢ"
+    },
+    {
+     "c": "椅",
+     "z": "ㄧˇ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l04:example-word:姐姐",
+   "target": "姐姐",
+   "text": "姐姐陪我一起讀書。",
+   "ruby": [
+    {
+     "c": "姐",
+     "z": "ㄐㄧㄝˇ"
+    },
+    {
+     "c": "姐",
+     "z": "˙ㄐㄧㄝ"
+    },
+    {
+     "c": "陪",
+     "z": "ㄆㄟˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "讀",
+     "z": "ㄉㄨˊ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l04:dictation-char:珠",
+   "type": "dictation",
+   "target": "珠",
+   "line": "水珠亮亮。（珠ㄓㄨ）",
+   "zhuyin": "ㄓㄨ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:微",
+   "type": "dictation",
+   "target": "微",
+   "line": "她微微笑。（微ㄨㄟˊ）",
+   "zhuyin": "ㄨㄟˊ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:醒",
+   "type": "dictation",
+   "target": "醒",
+   "line": "我醒來了。（醒ㄒㄧㄥˇ）",
+   "zhuyin": "ㄒㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:甲",
+   "type": "dictation",
+   "target": "甲",
+   "line": "甲蟲爬爬。（甲ㄐㄧㄚˇ）",
+   "zhuyin": "ㄐㄧㄚˇ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:瓢",
+   "type": "dictation",
+   "target": "瓢",
+   "line": "瓢蟲紅紅。（瓢ㄆㄧㄠˊ）",
+   "zhuyin": "ㄆㄧㄠˊ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:腰",
+   "type": "dictation",
+   "target": "腰",
+   "line": "伸懶腰了。（腰ㄧㄠ）",
+   "zhuyin": "ㄧㄠ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:香",
+   "type": "dictation",
+   "target": "香",
+   "line": "花香香的。（香ㄒㄧㄤ）",
+   "zhuyin": "ㄒㄧㄤ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:掛",
+   "type": "dictation",
+   "target": "掛",
+   "line": "畫掛牆上。（掛ㄍㄨㄚˋ）",
+   "zhuyin": "ㄍㄨㄚˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:閃",
+   "type": "dictation",
+   "target": "閃",
+   "line": "星星閃亮。（閃ㄕㄢˇ）",
+   "zhuyin": "ㄕㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:晶",
+   "type": "dictation",
+   "target": "晶",
+   "line": "水亮晶晶。（晶ㄐㄧㄥ）",
+   "zhuyin": "ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:串",
+   "type": "dictation",
+   "target": "串",
+   "line": "一串珠子。（串ㄔㄨㄢˋ）",
+   "zhuyin": "ㄔㄨㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:項",
+   "type": "dictation",
+   "target": "項",
+   "line": "項鍊美美。（項ㄒㄧㄤˋ）",
+   "zhuyin": "ㄒㄧㄤˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:鍊",
+   "type": "dictation",
+   "target": "鍊",
+   "line": "鍊子亮亮。（鍊ㄌㄧㄢˋ）",
+   "zhuyin": "ㄌㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:仙",
+   "type": "dictation",
+   "target": "仙",
+   "line": "仙子來了。（仙ㄒㄧㄢ）",
+   "zhuyin": "ㄒㄧㄢ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:禮",
+   "type": "dictation",
+   "target": "禮",
+   "line": "禮物大大的。（禮ㄌㄧˇ）",
+   "zhuyin": "ㄌㄧˇ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:探",
+   "type": "dictation",
+   "target": "探",
+   "line": "貓探頭看。（探ㄊㄢˋ）",
+   "zhuyin": "ㄊㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:幫",
+   "type": "dictation",
+   "target": "幫",
+   "line": "我幫忙你。（幫ㄅㄤ）",
+   "zhuyin": "ㄅㄤ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-char:姐",
+   "type": "dictation",
+   "target": "姐",
+   "line": "姐姐笑了。（姐ㄐㄧㄝˇ）",
+   "zhuyin": "ㄐㄧㄝˇ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:水珠",
+   "type": "dictation",
+   "target": "水珠",
+   "line": "葉子上有晶亮水珠。（語詞：水珠）",
+   "zhuyin": "ㄕㄨㄟˇ ㄓㄨ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:微微",
+   "type": "dictation",
+   "target": "微微",
+   "line": "風微微地吹著臉。（語詞：微微）",
+   "zhuyin": "ㄨㄟˊ ㄨㄟˊ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:甲蟲",
+   "type": "dictation",
+   "target": "甲蟲",
+   "line": "甲蟲爬在葉子上。（語詞：甲蟲）",
+   "zhuyin": "ㄐㄧㄚˇ ㄔㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:瓢蟲",
+   "type": "dictation",
+   "target": "瓢蟲",
+   "line": "瓢蟲有紅色翅膀。（語詞：瓢蟲）",
+   "zhuyin": "ㄆㄧㄠˊ ㄔㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:伸懶腰",
+   "type": "dictation",
+   "target": "伸懶腰",
+   "line": "起床後我伸懶腰。（語詞：伸懶腰）",
+   "zhuyin": "ㄕㄣ ㄌㄢˇ ㄧㄠ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:花香",
+   "type": "dictation",
+   "target": "花香",
+   "line": "淡淡花香飄進房間。（語詞：花香）",
+   "zhuyin": "ㄏㄨㄚ ㄒㄧㄤ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:一閃",
+   "type": "dictation",
+   "target": "一閃",
+   "line": "星星一閃一閃的。（語詞：一閃）",
+   "zhuyin": "ㄧ ㄕㄢˇ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:亮晶晶",
+   "type": "dictation",
+   "target": "亮晶晶",
+   "line": "星星亮晶晶的真美。（語詞：亮晶晶）",
+   "zhuyin": "ㄌㄧㄤˋ ㄐㄧㄥ ㄐㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:項鍊",
+   "type": "dictation",
+   "target": "項鍊",
+   "line": "她戴著珍珠項鍊。（語詞：項鍊）",
+   "zhuyin": "ㄒㄧㄤˋ ㄌㄧㄢˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:仙子",
+   "type": "dictation",
+   "target": "仙子",
+   "line": "仙子揮著魔法棒。（語詞：仙子）",
+   "zhuyin": "ㄒㄧㄢ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:禮物",
+   "type": "dictation",
+   "target": "禮物",
+   "line": "我收到生日禮物。（語詞：禮物）",
+   "zhuyin": "ㄌㄧˇ ㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:滾動",
+   "type": "dictation",
+   "target": "滾動",
+   "line": "小球在地上滾動。（語詞：滾動）",
+   "zhuyin": "ㄍㄨㄣˇ ㄉㄨㄥˋ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:幫忙",
+   "type": "dictation",
+   "target": "幫忙",
+   "line": "請你幫忙搬椅子。（語詞：幫忙）",
+   "zhuyin": "ㄅㄤ ㄇㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l04:dictation-word:姐姐",
+   "type": "dictation",
+   "target": "姐姐",
+   "line": "姐姐陪我一起讀書。（語詞：姐姐）",
+   "zhuyin": "ㄐㄧㄝˇ ˙ㄐㄧㄝ"
+  }
+ ]
 }

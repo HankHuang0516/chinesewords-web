@@ -5074,5 +5074,407 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-b-l07:example-word:剛才",
+   "target": "剛才",
+   "text": "他剛才來過。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "剛",
+     "z": "ㄍㄤ"
+    },
+    {
+     "c": "才",
+     "z": "ㄘㄞˊ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07:example-word:一整天",
+   "target": "一整天",
+   "text": "我玩了一整天。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "整",
+     "z": "ㄓㄥˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07:example-word:每天",
+   "target": "每天",
+   "text": "我每天刷牙。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "刷",
+     "z": "ㄕㄨㄚ"
+    },
+    {
+     "c": "牙",
+     "z": "ㄧㄚˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07:example-word:回家",
+   "target": "回家",
+   "text": "放學後我回家。",
+   "ruby": [
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "回",
+     "z": "ㄏㄨㄟˊ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07:example-word:今天",
+   "target": "今天",
+   "text": "今天是星期一。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "期",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07:example-word:自己",
+   "target": "自己",
+   "text": "我自己穿鞋子。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "穿",
+     "z": "ㄔㄨㄢ"
+    },
+    {
+     "c": "鞋",
+     "z": "ㄒㄧㄝˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l07:example-word:書包",
+   "target": "書包",
+   "text": "我的書包很重。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "包",
+     "z": "ㄅㄠ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "重",
+     "z": "ㄓㄨㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:借",
+   "type": "dictation",
+   "target": "借",
+   "line": "我借一支筆。（借ㄐㄧㄝˋ）",
+   "zhuyin": "ㄐㄧㄝˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:筆",
+   "type": "dictation",
+   "target": "筆",
+   "line": "這支筆真好。（筆ㄅㄧˇ）",
+   "zhuyin": "ㄅㄧˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:跟",
+   "type": "dictation",
+   "target": "跟",
+   "line": "你跟我來。（跟ㄍㄣ）",
+   "zhuyin": "ㄍㄣ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:她",
+   "type": "dictation",
+   "target": "她",
+   "line": "她笑了。（她ㄊㄚ）",
+   "zhuyin": "ㄊㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:把",
+   "type": "dictation",
+   "target": "把",
+   "line": "把筆拿來。（把ㄅㄚˇ）",
+   "zhuyin": "ㄅㄚˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:拿",
+   "type": "dictation",
+   "target": "拿",
+   "line": "她拿一支筆。（拿ㄋㄚˊ）",
+   "zhuyin": "ㄋㄚˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:很",
+   "type": "dictation",
+   "target": "很",
+   "line": "這支筆很好。（很ㄏㄣˇ）",
+   "zhuyin": "ㄏㄣˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:都",
+   "type": "dictation",
+   "target": "都",
+   "line": "大家都來了。（都ㄉㄡ）",
+   "zhuyin": "ㄉㄡ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:每",
+   "type": "dictation",
+   "target": "每",
+   "line": "我每天上學。（每ㄇㄟˇ）",
+   "zhuyin": "ㄇㄟˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:家",
+   "type": "dictation",
+   "target": "家",
+   "line": "我回家了。（家ㄐㄧㄚ）",
+   "zhuyin": "ㄐㄧㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:今",
+   "type": "dictation",
+   "target": "今",
+   "line": "今天上學。（今ㄐㄧㄣ）",
+   "zhuyin": "ㄐㄧㄣ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:自",
+   "type": "dictation",
+   "target": "自",
+   "line": "我自己寫。（自ㄗˋ）",
+   "zhuyin": "ㄗˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:己",
+   "type": "dictation",
+   "target": "己",
+   "line": "自己整理。（己ㄐㄧˇ）",
+   "zhuyin": "ㄐㄧˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:背",
+   "type": "dictation",
+   "target": "背",
+   "line": "我背書包。（背ㄅㄟˋ）",
+   "zhuyin": "ㄅㄟˋ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:書",
+   "type": "dictation",
+   "target": "書",
+   "line": "我看一本書。（書ㄕㄨ）",
+   "zhuyin": "ㄕㄨ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-char:包",
+   "type": "dictation",
+   "target": "包",
+   "line": "書包真大。（包ㄅㄠ）",
+   "zhuyin": "ㄅㄠ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:剛才",
+   "type": "dictation",
+   "target": "剛才",
+   "line": "他剛才來過。（語詞：剛才）",
+   "zhuyin": "ㄍㄤ ㄘㄞˊ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:一整天",
+   "type": "dictation",
+   "target": "一整天",
+   "line": "我玩了一整天。（語詞：一整天）",
+   "zhuyin": "ㄧ ㄓㄥˇ ㄊㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:每天",
+   "type": "dictation",
+   "target": "每天",
+   "line": "我每天刷牙。（語詞：每天）",
+   "zhuyin": "ㄇㄟˇ ㄊㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:回家",
+   "type": "dictation",
+   "target": "回家",
+   "line": "放學後我回家。（語詞：回家）",
+   "zhuyin": "ㄏㄨㄟˊ ㄐㄧㄚ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:今天",
+   "type": "dictation",
+   "target": "今天",
+   "line": "今天是星期一。（語詞：今天）",
+   "zhuyin": "ㄐㄧㄣ ㄊㄧㄢ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:自己",
+   "type": "dictation",
+   "target": "自己",
+   "line": "我自己穿鞋子。（語詞：自己）",
+   "zhuyin": "ㄗˋ ㄐㄧˇ"
+  },
+  {
+   "id": "hanlin-g1-b-l07:dictation-word:書包",
+   "type": "dictation",
+   "target": "書包",
+   "line": "我的書包很重。（語詞：書包）",
+   "zhuyin": "ㄕㄨ ㄅㄠ"
+  }
+ ]
 }

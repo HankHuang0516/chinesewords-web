@@ -9056,5 +9056,512 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l08:example-word:平靜",
+   "target": "平靜",
+   "text": "湖面看起來很平靜。",
+   "ruby": [
+    {
+     "c": "湖",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "平",
+     "z": "ㄆㄧㄥˊ"
+    },
+    {
+     "c": "靜",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:早晨",
+   "target": "早晨",
+   "text": "早晨的空氣真清新。",
+   "ruby": [
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "晨",
+     "z": "ㄔㄣˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "空",
+     "z": "ㄎㄨㄥ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "清",
+     "z": "ㄑㄧㄥ"
+    },
+    {
+     "c": "新",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:吵雜",
+   "target": "吵雜",
+   "text": "市場裡十分吵雜。",
+   "ruby": [
+    {
+     "c": "市",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "十",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "分",
+     "z": "ㄈㄣ"
+    },
+    {
+     "c": "吵",
+     "z": "ㄔㄠˇ"
+    },
+    {
+     "c": "雜",
+     "z": "ㄗㄚˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:女主人",
+   "target": "女主人",
+   "text": "女主人端來熱茶。",
+   "ruby": [
+    {
+     "c": "女",
+     "z": "ㄋㄩˇ"
+    },
+    {
+     "c": "主",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "端",
+     "z": "ㄉㄨㄢ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "熱",
+     "z": "ㄖㄜˋ"
+    },
+    {
+     "c": "茶",
+     "z": "ㄔㄚˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:羽毛",
+   "target": "羽毛",
+   "text": "地上有一根羽毛。",
+   "ruby": [
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "根",
+     "z": "ㄍㄣ"
+    },
+    {
+     "c": "羽",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "毛",
+     "z": "ㄇㄠˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:求助",
+   "target": "求助",
+   "text": "遇到困難可以求助。",
+   "ruby": [
+    {
+     "c": "遇",
+     "z": "ㄩˋ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "困",
+     "z": "ㄎㄨㄣˋ"
+    },
+    {
+     "c": "難",
+     "z": "ㄋㄢˊ"
+    },
+    {
+     "c": "可",
+     "z": "ㄎㄜˇ"
+    },
+    {
+     "c": "以",
+     "z": "ㄧˇ"
+    },
+    {
+     "c": "求",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "助",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:離開",
+   "target": "離開",
+   "text": "他離開教室去喝水。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "離",
+     "z": "ㄌㄧˊ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "教",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "室",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "喝",
+     "z": "ㄏㄜ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l08:example-word:凡事",
+   "target": "凡事",
+   "text": "凡事都要慢慢來。",
+   "ruby": [
+    {
+     "c": "凡",
+     "z": "ㄈㄢˊ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "都",
+     "z": "ㄉㄡ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:男",
+   "type": "dictation",
+   "target": "男",
+   "line": "男生和女生一起玩遊戲。（男ㄋㄢˊ）",
+   "zhuyin": "ㄋㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:孩",
+   "type": "dictation",
+   "target": "孩",
+   "line": "孩子們在操場上跑步。（孩ㄏㄞˊ）",
+   "zhuyin": "ㄏㄞˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:靜",
+   "type": "dictation",
+   "target": "靜",
+   "line": "圖書館裡大家都很安靜。（靜ㄐㄧㄥˋ）",
+   "zhuyin": "ㄐㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:晨",
+   "type": "dictation",
+   "target": "晨",
+   "line": "清晨的空氣特別新鮮。（晨ㄔㄣˊ）",
+   "zhuyin": "ㄔㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:傳",
+   "type": "dictation",
+   "target": "傳",
+   "line": "遠處傳來小鳥的歌聲。（傳ㄔㄨㄢˊ）",
+   "zhuyin": "ㄔㄨㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:雞",
+   "type": "dictation",
+   "target": "雞",
+   "line": "母雞帶小雞找食物。（雞ㄐㄧ）",
+   "zhuyin": "ㄐㄧ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:吵",
+   "type": "dictation",
+   "target": "吵",
+   "line": "弟弟吵著要聽故事。（吵ㄔㄠˇ）",
+   "zhuyin": "ㄔㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:雜",
+   "type": "dictation",
+   "target": "雜",
+   "line": "桌上堆滿雜誌和鉛筆。（雜ㄗㄚˊ）",
+   "zhuyin": "ㄗㄚˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:女",
+   "type": "dictation",
+   "target": "女",
+   "line": "女老師溫柔地說故事。（女ㄋㄩˇ）",
+   "zhuyin": "ㄋㄩˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:窩",
+   "type": "dictation",
+   "target": "窩",
+   "line": "小鳥在樹上做了一個窩。（窩ㄨㄛ）",
+   "zhuyin": "ㄨㄛ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:根",
+   "type": "dictation",
+   "target": "根",
+   "line": "大樹的根抓緊泥土。（根ㄍㄣ）",
+   "zhuyin": "ㄍㄣ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:羽",
+   "type": "dictation",
+   "target": "羽",
+   "line": "羽毛輕輕落在地上。（羽ㄩˇ）",
+   "zhuyin": "ㄩˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:啄",
+   "type": "dictation",
+   "target": "啄",
+   "line": "小雞啄著地上的米粒。（啄ㄓㄨㄛˊ）",
+   "zhuyin": "ㄓㄨㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:母",
+   "type": "dictation",
+   "target": "母",
+   "line": "母親節我做卡片給媽媽。（母ㄇㄨˇ）",
+   "zhuyin": "ㄇㄨˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:求",
+   "type": "dictation",
+   "target": "求",
+   "line": "遇到困難可以求助老師。（求ㄑㄧㄡˊ）",
+   "zhuyin": "ㄑㄧㄡˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:助",
+   "type": "dictation",
+   "target": "助",
+   "line": "幫助別人是一件快樂事。（助ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-char:凡",
+   "type": "dictation",
+   "target": "凡",
+   "line": "凡是努力練習都會進步。（凡ㄈㄢˊ）",
+   "zhuyin": "ㄈㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:平靜",
+   "type": "dictation",
+   "target": "平靜",
+   "line": "湖面看起來很平靜。（語詞：平靜）",
+   "zhuyin": "ㄆㄧㄥˊ ㄐㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:早晨",
+   "type": "dictation",
+   "target": "早晨",
+   "line": "早晨的空氣真清新。（語詞：早晨）",
+   "zhuyin": "ㄗㄠˇ ㄔㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:吵雜",
+   "type": "dictation",
+   "target": "吵雜",
+   "line": "市場裡十分吵雜。（語詞：吵雜）",
+   "zhuyin": "ㄔㄠˇ ㄗㄚˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:女主人",
+   "type": "dictation",
+   "target": "女主人",
+   "line": "女主人端來熱茶。（語詞：女主人）",
+   "zhuyin": "ㄋㄩˇ ㄓㄨˇ ㄖㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:羽毛",
+   "type": "dictation",
+   "target": "羽毛",
+   "line": "地上有一根羽毛。（語詞：羽毛）",
+   "zhuyin": "ㄩˇ ㄇㄠˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:求助",
+   "type": "dictation",
+   "target": "求助",
+   "line": "遇到困難可以求助。（語詞：求助）",
+   "zhuyin": "ㄑㄧㄡˊ ㄓㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:離開",
+   "type": "dictation",
+   "target": "離開",
+   "line": "他離開教室去喝水。（語詞：離開）",
+   "zhuyin": "ㄌㄧˊ ㄎㄞ"
+  },
+  {
+   "id": "hanlin-g2-b-l08:dictation-word:凡事",
+   "type": "dictation",
+   "target": "凡事",
+   "line": "凡事都要慢慢來。（語詞：凡事）",
+   "zhuyin": "ㄈㄢˊ ㄕˋ"
+  }
+ ]
 }

@@ -10510,5 +10510,619 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l03:example-word:國王",
+   "target": "國王",
+   "text": "國王住在城堡裡。",
+   "ruby": [
+    {
+     "c": "國",
+     "z": "ㄍㄨㄛˊ"
+    },
+    {
+     "c": "王",
+     "z": "ㄨㄤˊ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "城",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "堡",
+     "z": "ㄅㄠˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:喜歡",
+   "target": "喜歡",
+   "text": "我喜歡吃草莓蛋糕。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "莓",
+     "z": "ㄇㄟˊ"
+    },
+    {
+     "c": "蛋",
+     "z": "ㄉㄢˋ"
+    },
+    {
+     "c": "糕",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:大臣",
+   "target": "大臣",
+   "text": "大臣站在國王身邊。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "臣",
+     "z": "ㄔㄣˊ"
+    },
+    {
+     "c": "站",
+     "z": "ㄓㄢˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "國",
+     "z": "ㄍㄨㄛˊ"
+    },
+    {
+     "c": "王",
+     "z": "ㄨㄤˊ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "邊",
+     "z": "ㄅㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:一點",
+   "target": "一點",
+   "text": "請給我一點水喝。",
+   "ruby": [
+    {
+     "c": "請",
+     "z": "ㄑㄧㄥˇ"
+    },
+    {
+     "c": "給",
+     "z": "ㄍㄟˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "點",
+     "z": "ㄉㄧㄢˇ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "喝",
+     "z": "ㄏㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:袖子",
+   "target": "袖子",
+   "text": "他的袖子弄濕了。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "袖",
+     "z": "ㄒㄧㄡˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "弄",
+     "z": "ㄋㄨㄥˋ"
+    },
+    {
+     "c": "濕",
+     "z": "ㄕ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:驚喜",
+   "target": "驚喜",
+   "text": "媽媽給我一個驚喜。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "給",
+     "z": "ㄍㄟˇ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "驚",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:設計",
+   "target": "設計",
+   "text": "我設計了一張卡片。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "設",
+     "z": "ㄕㄜˋ"
+    },
+    {
+     "c": "計",
+     "z": "ㄐㄧˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "張",
+     "z": "ㄓㄤ"
+    },
+    {
+     "c": "卡",
+     "z": "ㄎㄚˇ"
+    },
+    {
+     "c": "片",
+     "z": "ㄆㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:發現",
+   "target": "發現",
+   "text": "我發現草地有小花。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "現",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:方法",
+   "target": "方法",
+   "text": "這個方法真好用。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "方",
+     "z": "ㄈㄤ"
+    },
+    {
+     "c": "法",
+     "z": "ㄈㄚˇ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l03:example-word:分享",
+   "target": "分享",
+   "text": "我和朋友分享餅乾。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "和",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "分",
+     "z": "ㄈㄣ"
+    },
+    {
+     "c": "享",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "餅",
+     "z": "ㄅㄧㄥˇ"
+    },
+    {
+     "c": "乾",
+     "z": "ㄍㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:國",
+   "type": "dictation",
+   "target": "國",
+   "line": "我愛我的國家和家鄉。（國ㄍㄨㄛˊ）",
+   "zhuyin": "ㄍㄨㄛˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:王",
+   "type": "dictation",
+   "target": "王",
+   "line": "國王住在高高的城堡裡。（王ㄨㄤˊ）",
+   "zhuyin": "ㄨㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:喜",
+   "type": "dictation",
+   "target": "喜",
+   "line": "我喜歡和朋友踢球。（喜ㄒㄧˇ）",
+   "zhuyin": "ㄒㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:歡",
+   "type": "dictation",
+   "target": "歡",
+   "line": "大家歡樂地唱著歌。（歡ㄏㄨㄢ）",
+   "zhuyin": "ㄏㄨㄢ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:穿",
+   "type": "dictation",
+   "target": "穿",
+   "line": "今天我穿紅色的鞋子。（穿ㄔㄨㄢ）",
+   "zhuyin": "ㄔㄨㄢ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:只",
+   "type": "dictation",
+   "target": "只",
+   "line": "桌上只有一顆蘋果。（只ㄓˇ）",
+   "zhuyin": "ㄓˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:件",
+   "type": "dictation",
+   "target": "件",
+   "line": "這件外套是媽媽買的。（件ㄐㄧㄢˋ）",
+   "zhuyin": "ㄐㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:點",
+   "type": "dictation",
+   "target": "點",
+   "line": "請你點一點頭，表示同意。（點ㄉㄧㄢˇ）",
+   "zhuyin": "ㄉㄧㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:改",
+   "type": "dictation",
+   "target": "改",
+   "line": "我改了錯字，重新寫好。（改ㄍㄞˇ）",
+   "zhuyin": "ㄍㄞˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:領",
+   "type": "dictation",
+   "target": "領",
+   "line": "衣領歪了，我幫你拉好。（領ㄌㄧㄥˇ）",
+   "zhuyin": "ㄌㄧㄥˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:越",
+   "type": "dictation",
+   "target": "越",
+   "line": "雨越下越大，我們先躲雨。（越ㄩㄝˋ）",
+   "zhuyin": "ㄩㄝˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:設",
+   "type": "dictation",
+   "target": "設",
+   "line": "我們設計了一張海報。（設ㄕㄜˋ）",
+   "zhuyin": "ㄕㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:計",
+   "type": "dictation",
+   "target": "計",
+   "line": "我們計畫週末去野餐。（計ㄐㄧˋ）",
+   "zhuyin": "ㄐㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:發",
+   "type": "dictation",
+   "target": "發",
+   "line": "小種子發芽了，長出綠葉。（發ㄈㄚ）",
+   "zhuyin": "ㄈㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:方",
+   "type": "dictation",
+   "target": "方",
+   "line": "這個盒子是方形的。（方ㄈㄤ）",
+   "zhuyin": "ㄈㄤ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:法",
+   "type": "dictation",
+   "target": "法",
+   "line": "用這個方法，題目變簡單了。（法ㄈㄚˇ）",
+   "zhuyin": "ㄈㄚˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:分",
+   "type": "dictation",
+   "target": "分",
+   "line": "我把餅乾分給弟弟。（分ㄈㄣ）",
+   "zhuyin": "ㄈㄣ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-char:享",
+   "type": "dictation",
+   "target": "享",
+   "line": "分享玩具，大家都開心。（享ㄒㄧㄤˇ）",
+   "zhuyin": "ㄒㄧㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:國王",
+   "type": "dictation",
+   "target": "國王",
+   "line": "國王住在城堡裡。（語詞：國王）",
+   "zhuyin": "ㄍㄨㄛˊ ㄨㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:喜歡",
+   "type": "dictation",
+   "target": "喜歡",
+   "line": "我喜歡吃草莓蛋糕。（語詞：喜歡）",
+   "zhuyin": "ㄒㄧˇ ㄏㄨㄢ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:大臣",
+   "type": "dictation",
+   "target": "大臣",
+   "line": "大臣站在國王身邊。（語詞：大臣）",
+   "zhuyin": "ㄉㄚˋ ㄔㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:一點",
+   "type": "dictation",
+   "target": "一點",
+   "line": "請給我一點水喝。（語詞：一點）",
+   "zhuyin": "ㄧ ㄉㄧㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:袖子",
+   "type": "dictation",
+   "target": "袖子",
+   "line": "他的袖子弄濕了。（語詞：袖子）",
+   "zhuyin": "ㄒㄧㄡˋ ˙ㄗ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:驚喜",
+   "type": "dictation",
+   "target": "驚喜",
+   "line": "媽媽給我一個驚喜。（語詞：驚喜）",
+   "zhuyin": "ㄐㄧㄥ ㄒㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:設計",
+   "type": "dictation",
+   "target": "設計",
+   "line": "我設計了一張卡片。（語詞：設計）",
+   "zhuyin": "ㄕㄜˋ ㄐㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:發現",
+   "type": "dictation",
+   "target": "發現",
+   "line": "我發現草地有小花。（語詞：發現）",
+   "zhuyin": "ㄈㄚ ㄒㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:方法",
+   "type": "dictation",
+   "target": "方法",
+   "line": "這個方法真好用。（語詞：方法）",
+   "zhuyin": "ㄈㄤ ㄈㄚˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l03:dictation-word:分享",
+   "type": "dictation",
+   "target": "分享",
+   "line": "我和朋友分享餅乾。（語詞：分享）",
+   "zhuyin": "ㄈㄣ ㄒㄧㄤˇ"
+  }
+ ]
 }

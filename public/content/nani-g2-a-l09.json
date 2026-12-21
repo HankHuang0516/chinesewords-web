@@ -6530,5 +6530,857 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l09:example-word:赤腳",
+   "target": "赤腳",
+   "text": "他赤腳走在沙灘上。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "赤",
+     "z": "ㄔˋ"
+    },
+    {
+     "c": "腳",
+     "z": "ㄐㄧㄠˇ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "沙",
+     "z": "ㄕㄚ"
+    },
+    {
+     "c": "灘",
+     "z": "ㄊㄢ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:國王",
+   "target": "國王",
+   "text": "國王頭上戴著金冠。",
+   "ruby": [
+    {
+     "c": "國",
+     "z": "ㄍㄨㄛˊ"
+    },
+    {
+     "c": "王",
+     "z": "ㄨㄤˊ"
+    },
+    {
+     "c": "頭",
+     "z": "ㄊㄡˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "戴",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "金",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "冠",
+     "z": "ㄍㄨㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:王宮",
+   "target": "王宮",
+   "text": "王宮又大又漂亮。",
+   "ruby": [
+    {
+     "c": "王",
+     "z": "ㄨㄤˊ"
+    },
+    {
+     "c": "宮",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "又",
+     "z": "ㄧㄡˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "又",
+     "z": "ㄧㄡˋ"
+    },
+    {
+     "c": "漂",
+     "z": "ㄆㄧㄠˋ"
+    },
+    {
+     "c": "亮",
+     "z": "˙ㄌㄧㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:涼快",
+   "target": "涼快",
+   "text": "樹下吹風真涼快。",
+   "ruby": [
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "涼",
+     "z": "ㄌㄧㄤˊ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:地毯",
+   "target": "地毯",
+   "text": "地毯軟軟的很舒服。",
+   "ruby": [
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "毯",
+     "z": "ㄊㄢˇ"
+    },
+    {
+     "c": "軟",
+     "z": "ㄖㄨㄢˇ"
+    },
+    {
+     "c": "軟",
+     "z": "ㄖㄨㄢˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "舒",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "服",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:暖和",
+   "target": "暖和",
+   "text": "陽光照著身體真暖和。",
+   "ruby": [
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "光",
+     "z": "ㄍㄨㄤ"
+    },
+    {
+     "c": "照",
+     "z": "ㄓㄠˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "體",
+     "z": "ㄊㄧˇ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "暖",
+     "z": "ㄋㄨㄢˇ"
+    },
+    {
+     "c": "和",
+     "z": "˙ㄏㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:馬車",
+   "target": "馬車",
+   "text": "馬車慢慢走過橋。",
+   "ruby": [
+    {
+     "c": "馬",
+     "z": "ㄇㄚˇ"
+    },
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "慢",
+     "z": "ㄇㄢˋ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "橋",
+     "z": "ㄑㄧㄠˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:難走",
+   "target": "難走",
+   "text": "這條山路很難走。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "條",
+     "z": "ㄊㄧㄠˊ"
+    },
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "難",
+     "z": "ㄋㄢˊ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:一定",
+   "target": "一定",
+   "text": "我一定會準時到。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "定",
+     "z": "ㄉㄧㄥˋ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "準",
+     "z": "ㄓㄨㄣˇ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:踩高蹺",
+   "target": "踩高蹺",
+   "text": "他練習踩高蹺走路。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "練",
+     "z": "ㄌㄧㄢˋ"
+    },
+    {
+     "c": "習",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "踩",
+     "z": "ㄘㄞˇ"
+    },
+    {
+     "c": "高",
+     "z": "ㄍㄠ"
+    },
+    {
+     "c": "蹺",
+     "z": "ㄑㄧㄠ"
+    },
+    {
+     "c": "走",
+     "z": "ㄗㄡˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:隨身",
+   "target": "隨身",
+   "text": "我隨身帶著水壺。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "隨",
+     "z": "ㄙㄨㄟˊ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "帶",
+     "z": "ㄉㄞˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "壺",
+     "z": "ㄏㄨˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:主意",
+   "target": "主意",
+   "text": "他想出一個好主意。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "主",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "意",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:想法",
+   "target": "想法",
+   "text": "你的想法真有趣。",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "法",
+     "z": "ㄈㄚˇ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "趣",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:於是",
+   "target": "於是",
+   "text": "於是我們一起出發。",
+   "ruby": [
+    {
+     "c": "於",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l09:example-word:舒服",
+   "target": "舒服",
+   "text": "躺在床上真舒服。",
+   "ruby": [
+    {
+     "c": "躺",
+     "z": "ㄊㄤˇ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "床",
+     "z": "ㄔㄨㄤˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "舒",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "服",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l09:dictation-char:赤",
+   "type": "dictation",
+   "target": "赤",
+   "line": "國王赤腳走。（赤ㄔˋ）",
+   "zhuyin": "ㄔˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:國",
+   "type": "dictation",
+   "target": "國",
+   "line": "國王在王宮。（國ㄍㄨㄛˊ）",
+   "zhuyin": "ㄍㄨㄛˊ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:熱",
+   "type": "dictation",
+   "target": "熱",
+   "line": "天氣真炎熱。（熱ㄖㄜˋ）",
+   "zhuyin": "ㄖㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:宮",
+   "type": "dictation",
+   "target": "宮",
+   "line": "王宮真大啊。（宮ㄍㄨㄥ）",
+   "zhuyin": "ㄍㄨㄥ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:涼",
+   "type": "dictation",
+   "target": "涼",
+   "line": "涼快又舒服。（涼ㄌㄧㄤˊ）",
+   "zhuyin": "ㄌㄧㄤˊ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:踩",
+   "type": "dictation",
+   "target": "踩",
+   "line": "踩在地毯上。（踩ㄘㄞˇ）",
+   "zhuyin": "ㄘㄞˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:毯",
+   "type": "dictation",
+   "target": "毯",
+   "line": "地毯軟軟的。（毯ㄊㄢˇ）",
+   "zhuyin": "ㄊㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:暖",
+   "type": "dictation",
+   "target": "暖",
+   "line": "暖和的陽光。（暖ㄋㄨㄢˇ）",
+   "zhuyin": "ㄋㄨㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:馬",
+   "type": "dictation",
+   "target": "馬",
+   "line": "馬車跑來了。（馬ㄇㄚˇ）",
+   "zhuyin": "ㄇㄚˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:壞",
+   "type": "dictation",
+   "target": "壞",
+   "line": "鞋子壞了。（壞ㄏㄨㄞˋ）",
+   "zhuyin": "ㄏㄨㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:難",
+   "type": "dictation",
+   "target": "難",
+   "line": "路真難走啊。（難ㄋㄢˊ）",
+   "zhuyin": "ㄋㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:定",
+   "type": "dictation",
+   "target": "定",
+   "line": "一定有辦法。（定ㄉㄧㄥˋ）",
+   "zhuyin": "ㄉㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:更",
+   "type": "dictation",
+   "target": "更",
+   "line": "辦法更好了。（更ㄍㄥˋ）",
+   "zhuyin": "ㄍㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:隨",
+   "type": "dictation",
+   "target": "隨",
+   "line": "隨身帶著走。（隨ㄙㄨㄟˊ）",
+   "zhuyin": "ㄙㄨㄟˊ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:主",
+   "type": "dictation",
+   "target": "主",
+   "line": "想出好主意。（主ㄓㄨˇ）",
+   "zhuyin": "ㄓㄨˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:法",
+   "type": "dictation",
+   "target": "法",
+   "line": "辦法真好啊。（法ㄈㄚˇ）",
+   "zhuyin": "ㄈㄚˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:於",
+   "type": "dictation",
+   "target": "於",
+   "line": "於是出發了。（於ㄩˊ）",
+   "zhuyin": "ㄩˊ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-char:舒",
+   "type": "dictation",
+   "target": "舒",
+   "line": "舒服又涼快。（舒ㄕㄨ）",
+   "zhuyin": "ㄕㄨ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:赤腳",
+   "type": "dictation",
+   "target": "赤腳",
+   "line": "他赤腳走在沙灘上。（語詞：赤腳）",
+   "zhuyin": "ㄔˋ ㄐㄧㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:國王",
+   "type": "dictation",
+   "target": "國王",
+   "line": "國王頭上戴著金冠。（語詞：國王）",
+   "zhuyin": "ㄍㄨㄛˊ ㄨㄤˊ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:王宮",
+   "type": "dictation",
+   "target": "王宮",
+   "line": "王宮又大又漂亮。（語詞：王宮）",
+   "zhuyin": "ㄨㄤˊ ㄍㄨㄥ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:涼快",
+   "type": "dictation",
+   "target": "涼快",
+   "line": "樹下吹風真涼快。（語詞：涼快）",
+   "zhuyin": "ㄌㄧㄤˊ ㄎㄨㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:地毯",
+   "type": "dictation",
+   "target": "地毯",
+   "line": "地毯軟軟的很舒服。（語詞：地毯）",
+   "zhuyin": "ㄉㄧˋ ㄊㄢˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:暖和",
+   "type": "dictation",
+   "target": "暖和",
+   "line": "陽光照著身體真暖和。（語詞：暖和）",
+   "zhuyin": "ㄋㄨㄢˇ ˙ㄏㄨㄛ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:馬車",
+   "type": "dictation",
+   "target": "馬車",
+   "line": "馬車慢慢走過橋。（語詞：馬車）",
+   "zhuyin": "ㄇㄚˇ ㄔㄜ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:難走",
+   "type": "dictation",
+   "target": "難走",
+   "line": "這條山路很難走。（語詞：難走）",
+   "zhuyin": "ㄋㄢˊ ㄗㄡˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:一定",
+   "type": "dictation",
+   "target": "一定",
+   "line": "我一定會準時到。（語詞：一定）",
+   "zhuyin": "ㄧˊ ㄉㄧㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:踩高蹺",
+   "type": "dictation",
+   "target": "踩高蹺",
+   "line": "他練習踩高蹺走路。（語詞：踩高蹺）",
+   "zhuyin": "ㄘㄞˇ ㄍㄠ ㄑㄧㄠ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:隨身",
+   "type": "dictation",
+   "target": "隨身",
+   "line": "我隨身帶著水壺。（語詞：隨身）",
+   "zhuyin": "ㄙㄨㄟˊ ㄕㄣ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:主意",
+   "type": "dictation",
+   "target": "主意",
+   "line": "他想出一個好主意。（語詞：主意）",
+   "zhuyin": "ㄓㄨˇ ㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:想法",
+   "type": "dictation",
+   "target": "想法",
+   "line": "你的想法真有趣。（語詞：想法）",
+   "zhuyin": "ㄒㄧㄤˇ ㄈㄚˇ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:於是",
+   "type": "dictation",
+   "target": "於是",
+   "line": "於是我們一起出發。（語詞：於是）",
+   "zhuyin": "ㄩˊ ㄕˋ"
+  },
+  {
+   "id": "nani-g2-a-l09:dictation-word:舒服",
+   "type": "dictation",
+   "target": "舒服",
+   "line": "躺在床上真舒服。（語詞：舒服）",
+   "zhuyin": "ㄕㄨ ㄈㄨˊ"
+  }
+ ]
 }

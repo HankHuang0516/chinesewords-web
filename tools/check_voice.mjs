@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import ts from 'typescript';
 import { VOICE_MANIFEST_SHARDS, loadVoiceManifest, voiceManifestAdditions } from '../scripts/voice-manifest.mjs';
+import { parseMp3Frames } from './mp3-frames.mjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
 const json = file => JSON.parse(read(file));
@@ -32,6 +33,12 @@ const allowMissing = process.argv.includes('--allow-missing');
 const probe = !writing && !offlineTree && !process.argv.includes('--ci-baseline') && spawnSync('ffprobe', ['-version']).status === 0;
 let missing = 0;
 let bytes = 0;
+// 看板 #639：逐段全數 frame 解析計數（distinct 檔、索引條目、總 frames）。
+let decodedFiles = 0;
+let decodedFrames = 0;
+let decodedMaxDuration = 0;
+let longStoryFiles = 0;
+const decodedNames = new Set();
 for (const e of entries) {
   const { id, file, text, zhuyin, kind, lesson } = e;
   if (first.has(id) || names.has(file) || voiced.has(text)) problems.push(`重複：${id} ${file}`);
@@ -56,12 +63,13 @@ for (const e of entries) {
   // mp3 不在時認同名 .b64，但須驗證 base64 可解且為 mp3，解碼後大小照常計入門檻。
   let size = offlineTree ? offlineTree.get(file) : (fs.existsSync(file) ? fs.statSync(file).size : undefined);
   let viaB64 = false;
+  let audioBuf = null;
   if (size === undefined && !offlineTree && fs.existsSync(`${file}.b64`)) {
     const text64 = read(`${file}.b64`).replace(/\s/g, '');
     const buf = /^[A-Za-z0-9+/]+={0,2}$/.test(text64) ? Buffer.from(text64, 'base64') : Buffer.alloc(0);
     const isMp3 = buf.subarray(0, 3).toString('latin1') === 'ID3' ||
       (buf.length > 1 && buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0);
-    if (isMp3) { size = buf.length; viaB64 = true; }
+    if (isMp3) { size = buf.length; viaB64 = true; audioBuf = buf; }
   }
   if (size === undefined && offlineTree && offlineTree.has(`${file}.b64`)) {
     size = Math.floor(offlineTree.get(`${file}.b64`) * 3 / 4);
@@ -72,6 +80,24 @@ for (const e of entries) {
   if (size <= 1024) problems.push(`檔案過小：${id} ${size} bytes`);
   if (size > 200_000) warn(`單檔超過 200 KB：${id} ${size} bytes`);
   totals.set(lesson, (totals.get(lesson) ?? 0) + size);
+  // 看板 #639：每一支音檔全數走完 MP3 frames（含 --ci-baseline 與
+  // .mp3.b64），截斷/壞 header/時長異常必失敗，不再只驗檔頭。
+  if (!offlineTree && !decodedNames.has(file)) {
+    decodedNames.add(file);
+    const buf = audioBuf ?? fs.readFileSync(file);
+    const parsed = parseMp3Frames(buf);
+    // 「無法解析」只判能不能播：frame 全走完且時長 > 0。聲道/取樣率/
+    // 時長上限是規格檢查，維持下方 ffprobe probe 的「音檔規格不符」，
+    // 不混進 CI 基準（長故事頁可播但超過舊上限，不算解析失敗）。
+    if (!parsed || !(parsed.duration > 0)) {
+      problems.push(`音檔無法解析：${id}`);
+    } else {
+      decodedFiles += 1;
+      decodedFrames += parsed.frames;
+      decodedMaxDuration = Math.max(decodedMaxDuration, parsed.duration);
+      if (kind === 'story' && parsed.duration > 30) longStoryFiles += 1;
+    }
+  }
   if (probe && !viaB64) {
     try {
       const { streams: [a], format } = JSON.parse(execFileSync('ffprobe', [
@@ -108,6 +134,8 @@ const dynamic = {
   'src/screens/CharFlow.tsx': ['data.say', "prompt", "prompt ?? ''", "recallActive ? '' : prompt ?? ''", 'word.w', 'sentence.text'],
   'src/screens/Quiz.tsx': ['prompt', 'OUT_OF_HEARTS', 'item.sentence', '`測驗做完了，得到 ${stars} 顆星！`', "phase === 'exhausted' ? '' : prompt"],
   'src/screens/Storybook.tsx': ['pages[page].text'],
+  // 看板 #637：題庫挑戰題幹為教材文字，點我聽以 TTS 回退朗讀。
+  'src/screens/QuizBank.tsx': ['item.stem'],
   'src/screens/LessonMap.tsx': ['text'],
   'src/speech/usePromptSpeech.ts': ['text'],
 };
@@ -167,7 +195,9 @@ for (const file of files('src').filter(f => /\.tsx?$/.test(f) && !f.endsWith('.d
 }
 for (let stars = 0; stars <= 3; stars++) check(`測驗做完了，得到 ${stars} 顆星！`, 'Quiz');
 console.log(`Vivian: ${entries.length - missing}/${entries.length} 筆；${catalogs.size} 份索引；音檔 ${bytes} bytes；${seenFallback.size} 條文字回退＋測驗遮字提示。`);
-console.log('格式檢查：' + (probe ? 'ffprobe' : 'NOT_RUN（未實際探測音檔）') + (offlineTree ? '；大小與存在性來自 Git 音檔樹' : ''));
+const indexEntries = [...catalogs.values()].reduce((n, c) => n + Object.keys(c.files).length, 0);
+console.log(`逐段全數檢查：索引條目 ${indexEntries}；distinct 音檔 ${decodedNames.size}；frame 解析通過 ${decodedFiles} 檔/${decodedFrames} frames；最長 ${decodedMaxDuration.toFixed(1)}s；長故事(>30s) ${longStoryFiles} 檔；未解釋 ${decodedNames.size - decodedFiles}。`);
+console.log('格式檢查：MP3 frame 全數解析' + (probe ? '＋ffprobe' : '') + (offlineTree ? '；大小與存在性來自 Git 音檔樹（frame 未跑）' : ''));
 if (process.argv.includes('--ci-baseline')) {
   const counts = {};
   for (const problem of problems) { const k = problem.split('：')[0]; counts[k] = (counts[k] ?? 0) + 1; }

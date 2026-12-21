@@ -3,7 +3,7 @@ import { existsSync,readFileSync } from 'node:fs';
 import type { Lesson } from '../src/data/types';
 const bpmf=existsSync(new URL('../public/content/bpmf-01.json',import.meta.url));
 const id=bpmf?'bpmf-01':'k1-01';
-const key=bpmf?'bpmf-progress':'chinesewords-progress';
+const key='chinesewords-progress'; // #634 App progress key is fixed; seed must match
 const lesson=JSON.parse(readFileSync(new URL(`../public/content/${id}.json`,import.meta.url),'utf8')) as Lesson;
 test('已打開的另一分頁只結算前景時間，不會清掉第一分頁新得的測驗星',async({context,page,baseURL})=>{
   const scratch=new URL('qa-seed',baseURL).href;

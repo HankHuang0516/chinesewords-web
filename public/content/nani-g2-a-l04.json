@@ -5708,5 +5708,585 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-a-l04:example-word:一塊",
+   "target": "一塊",
+   "text": "我吃了一塊餅乾。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "塊",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "餅",
+     "z": "ㄅㄧㄥˇ"
+    },
+    {
+     "c": "乾",
+     "z": "ㄍㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:圓形",
+   "target": "圓形",
+   "text": "圓形的盤子真好看。",
+   "ruby": [
+    {
+     "c": "圓",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "形",
+     "z": "ㄒㄧㄥˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "盤",
+     "z": "ㄆㄢˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:吃飯",
+   "target": "吃飯",
+   "text": "吃飯前要先洗手。",
+   "ruby": [
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "先",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "洗",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "手",
+     "z": "ㄕㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:功課",
+   "target": "功課",
+   "text": "我先寫完功課再玩。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "先",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "完",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "功",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "課",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "再",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:洗澡",
+   "target": "洗澡",
+   "text": "弟弟自己洗澡真棒。",
+   "ruby": [
+    {
+     "c": "弟",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "弟",
+     "z": "˙ㄉㄧ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "洗",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "澡",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "棒",
+     "z": "ㄅㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:收拾",
+   "target": "收拾",
+   "text": "我收拾好自己的玩具。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "收",
+     "z": "ㄕㄡ"
+    },
+    {
+     "c": "拾",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "己",
+     "z": "ㄐㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "具",
+     "z": "ㄐㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:整理",
+   "target": "整理",
+   "text": "媽媽整理房間真乾淨。",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "整",
+     "z": "ㄓㄥˇ"
+    },
+    {
+     "c": "理",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "房",
+     "z": "ㄈㄤˊ"
+    },
+    {
+     "c": "間",
+     "z": "ㄐㄧㄢ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "乾",
+     "z": "ㄍㄢ"
+    },
+    {
+     "c": "淨",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:書包",
+   "target": "書包",
+   "text": "我的書包是藍色的。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "包",
+     "z": "ㄅㄠ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "藍",
+     "z": "ㄌㄢˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-a-l04:example-word:遊戲",
+   "target": "遊戲",
+   "text": "我們玩捉迷藏遊戲。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "捉",
+     "z": "ㄓㄨㄛ"
+    },
+    {
+     "c": "迷",
+     "z": "ㄇㄧˊ"
+    },
+    {
+     "c": "藏",
+     "z": "ㄘㄤˊ"
+    },
+    {
+     "c": "遊",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "戲",
+     "z": "ㄒㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-a-l04:dictation-char:塊",
+   "type": "dictation",
+   "target": "塊",
+   "line": "一塊餅乾。（塊ㄎㄨㄞˋ）",
+   "zhuyin": "ㄎㄨㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:圓",
+   "type": "dictation",
+   "target": "圓",
+   "line": "月亮圓圓的。（圓ㄩㄢˊ）",
+   "zhuyin": "ㄩㄢˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:形",
+   "type": "dictation",
+   "target": "形",
+   "line": "這是圓形。（形ㄒㄧㄥˊ）",
+   "zhuyin": "ㄒㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:芝",
+   "type": "dictation",
+   "target": "芝",
+   "line": "芝麻好小。（芝ㄓ）",
+   "zhuyin": "ㄓ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:麻",
+   "type": "dictation",
+   "target": "麻",
+   "line": "餅上有芝麻。（麻ㄇㄚˊ）",
+   "zhuyin": "ㄇㄚˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:餅",
+   "type": "dictation",
+   "target": "餅",
+   "line": "我吃餅乾。（餅ㄅㄧㄥˇ）",
+   "zhuyin": "ㄅㄧㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:咬",
+   "type": "dictation",
+   "target": "咬",
+   "line": "我咬一口。（咬ㄧㄠˇ）",
+   "zhuyin": "ㄧㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:飯",
+   "type": "dictation",
+   "target": "飯",
+   "line": "我吃飯。（飯ㄈㄢˋ）",
+   "zhuyin": "ㄈㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:做",
+   "type": "dictation",
+   "target": "做",
+   "line": "我做功課。（做ㄗㄨㄛˋ）",
+   "zhuyin": "ㄗㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:課",
+   "type": "dictation",
+   "target": "課",
+   "line": "我上課了。（課ㄎㄜˋ）",
+   "zhuyin": "ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:洗",
+   "type": "dictation",
+   "target": "洗",
+   "line": "我洗手。（洗ㄒㄧˇ）",
+   "zhuyin": "ㄒㄧˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:澡",
+   "type": "dictation",
+   "target": "澡",
+   "line": "我洗澡。（澡ㄗㄠˇ）",
+   "zhuyin": "ㄗㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:拾",
+   "type": "dictation",
+   "target": "拾",
+   "line": "我收拾書包。（拾ㄕˊ）",
+   "zhuyin": "ㄕˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:整",
+   "type": "dictation",
+   "target": "整",
+   "line": "我整理桌面。（整ㄓㄥˇ）",
+   "zhuyin": "ㄓㄥˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:包",
+   "type": "dictation",
+   "target": "包",
+   "line": "書包好重。（包ㄅㄠ）",
+   "zhuyin": "ㄅㄠ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:遊",
+   "type": "dictation",
+   "target": "遊",
+   "line": "我玩遊戲。（遊ㄧㄡˊ）",
+   "zhuyin": "ㄧㄡˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:戲",
+   "type": "dictation",
+   "target": "戲",
+   "line": "遊戲好好玩。（戲ㄒㄧˋ）",
+   "zhuyin": "ㄒㄧˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-char:剩",
+   "type": "dictation",
+   "target": "剩",
+   "line": "餅乾剩一塊。（剩ㄕㄥˋ）",
+   "zhuyin": "ㄕㄥˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:一塊",
+   "type": "dictation",
+   "target": "一塊",
+   "line": "我吃了一塊餅乾。（語詞：一塊）",
+   "zhuyin": "ㄧ ㄎㄨㄞˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:圓形",
+   "type": "dictation",
+   "target": "圓形",
+   "line": "圓形的盤子真好看。（語詞：圓形）",
+   "zhuyin": "ㄩㄢˊ ㄒㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:吃飯",
+   "type": "dictation",
+   "target": "吃飯",
+   "line": "吃飯前要先洗手。（語詞：吃飯）",
+   "zhuyin": "ㄔ ㄈㄢˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:功課",
+   "type": "dictation",
+   "target": "功課",
+   "line": "我先寫完功課再玩。（語詞：功課）",
+   "zhuyin": "ㄍㄨㄥ ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:洗澡",
+   "type": "dictation",
+   "target": "洗澡",
+   "line": "弟弟自己洗澡真棒。（語詞：洗澡）",
+   "zhuyin": "ㄒㄧˇ ㄗㄠˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:收拾",
+   "type": "dictation",
+   "target": "收拾",
+   "line": "我收拾好自己的玩具。（語詞：收拾）",
+   "zhuyin": "ㄕㄡ ㄕˊ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:整理",
+   "type": "dictation",
+   "target": "整理",
+   "line": "媽媽整理房間真乾淨。（語詞：整理）",
+   "zhuyin": "ㄓㄥˇ ㄌㄧˇ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:書包",
+   "type": "dictation",
+   "target": "書包",
+   "line": "我的書包是藍色的。（語詞：書包）",
+   "zhuyin": "ㄕㄨ ㄅㄠ"
+  },
+  {
+   "id": "nani-g2-a-l04:dictation-word:遊戲",
+   "type": "dictation",
+   "target": "遊戲",
+   "line": "我們玩捉迷藏遊戲。（語詞：遊戲）",
+   "zhuyin": "ㄧㄡˊ ㄒㄧˋ"
+  }
+ ]
 }

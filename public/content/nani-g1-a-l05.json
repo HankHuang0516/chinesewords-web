@@ -4437,5 +4437,380 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g1-a-l05:example-word:外星人",
+   "target": "外星人",
+   "text": "外星人住在星球上。",
+   "ruby": [
+    {
+     "c": "外",
+     "z": "ㄨㄞˋ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05:example-word:哪個",
+   "target": "哪個",
+   "text": "你喜歡哪個？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "喜",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "哪",
+     "z": "ㄋㄚˇ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05:example-word:星球",
+   "target": "星球",
+   "text": "地球是一個星球。",
+   "ruby": [
+    {
+     "c": "地",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "球",
+     "z": "ㄑㄧㄡˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05:example-word:我們",
+   "target": "我們",
+   "text": "我們是好朋友。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "朋",
+     "z": "ㄆㄥˊ"
+    },
+    {
+     "c": "友",
+     "z": "˙ㄧㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05:example-word:這裡",
+   "target": "這裡",
+   "text": "這裡是學校。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "校",
+     "z": "ㄒㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05:example-word:什麼",
+   "target": "什麼",
+   "text": "你想吃什麼？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "想",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "什",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g1-a-l05:example-word:河流",
+   "target": "河流",
+   "text": "河流流向大海。",
+   "ruby": [
+    {
+     "c": "河",
+     "z": "ㄏㄜˊ"
+    },
+    {
+     "c": "流",
+     "z": "ㄌㄧㄡˊ"
+    },
+    {
+     "c": "流",
+     "z": "ㄌㄧㄡˊ"
+    },
+    {
+     "c": "向",
+     "z": "ㄒㄧㄤˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "海",
+     "z": "ㄏㄞˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g1-a-l05:dictation-char:外",
+   "type": "dictation",
+   "target": "外",
+   "line": "外星人來了。（外ㄨㄞˋ）",
+   "zhuyin": "ㄨㄞˋ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:住",
+   "type": "dictation",
+   "target": "住",
+   "line": "他住山上。（住ㄓㄨˋ）",
+   "zhuyin": "ㄓㄨˋ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:個",
+   "type": "dictation",
+   "target": "個",
+   "line": "他一個人。（個ㄍㄜˋ）",
+   "zhuyin": "ㄍㄜˋ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:們",
+   "type": "dictation",
+   "target": "們",
+   "line": "我們住山上。（們˙ㄇㄣ）",
+   "zhuyin": "˙ㄇㄣ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:這",
+   "type": "dictation",
+   "target": "這",
+   "line": "這是外星人。（這ㄓㄜˋ）",
+   "zhuyin": "ㄓㄜˋ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:裡",
+   "type": "dictation",
+   "target": "裡",
+   "line": "他在這裡。（裡ㄌㄧˇ）",
+   "zhuyin": "ㄌㄧˇ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:有",
+   "type": "dictation",
+   "target": "有",
+   "line": "這裡有人。（有ㄧㄡˇ）",
+   "zhuyin": "ㄧㄡˇ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:沒",
+   "type": "dictation",
+   "target": "沒",
+   "line": "他沒有來。（沒ㄇㄟˊ）",
+   "zhuyin": "ㄇㄟˊ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:是",
+   "type": "dictation",
+   "target": "是",
+   "line": "他是外星人。（是ㄕˋ）",
+   "zhuyin": "ㄕˋ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:什",
+   "type": "dictation",
+   "target": "什",
+   "line": "這是什麼。（什ㄕㄣˊ）",
+   "zhuyin": "ㄕㄣˊ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-char:麼",
+   "type": "dictation",
+   "target": "麼",
+   "line": "你做什麼。（麼˙ㄇㄜ）",
+   "zhuyin": "˙ㄇㄜ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:外星人",
+   "type": "dictation",
+   "target": "外星人",
+   "line": "外星人住在星球上。（語詞：外星人）",
+   "zhuyin": "ㄨㄞˋ ㄒㄧㄥ ㄖㄣˊ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:哪個",
+   "type": "dictation",
+   "target": "哪個",
+   "line": "你喜歡哪個？（語詞：哪個）",
+   "zhuyin": "ㄋㄚˇ ˙ㄍㄜ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:星球",
+   "type": "dictation",
+   "target": "星球",
+   "line": "地球是一個星球。（語詞：星球）",
+   "zhuyin": "ㄒㄧㄥ ㄑㄧㄡˊ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:我們",
+   "type": "dictation",
+   "target": "我們",
+   "line": "我們是好朋友。（語詞：我們）",
+   "zhuyin": "ㄨㄛˇ ˙ㄇㄣ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:這裡",
+   "type": "dictation",
+   "target": "這裡",
+   "line": "這裡是學校。（語詞：這裡）",
+   "zhuyin": "ㄓㄜˋ ㄌㄧˇ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:什麼",
+   "type": "dictation",
+   "target": "什麼",
+   "line": "你想吃什麼？（語詞：什麼）",
+   "zhuyin": "ㄕㄣˊ ˙ㄇㄜ"
+  },
+  {
+   "id": "nani-g1-a-l05:dictation-word:河流",
+   "type": "dictation",
+   "target": "河流",
+   "line": "河流流向大海。（語詞：河流）",
+   "zhuyin": "ㄏㄜˊ ㄌㄧㄡˊ"
+  }
+ ]
 }

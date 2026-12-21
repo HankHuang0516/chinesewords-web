@@ -9317,5 +9317,715 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l04:example-word:農夫",
+   "target": "農夫",
+   "text": "農夫在田裡種稻子。",
+   "ruby": [
+    {
+     "c": "農",
+     "z": "ㄋㄨㄥˊ"
+    },
+    {
+     "c": "夫",
+     "z": "ㄈㄨ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "田",
+     "z": "ㄊㄧㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "種",
+     "z": "ㄓㄨㄥˋ"
+    },
+    {
+     "c": "稻",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:口渴",
+   "target": "口渴",
+   "text": "跑完步我覺得口渴。",
+   "ruby": [
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "完",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "覺",
+     "z": "ㄐㄩㄝˊ"
+    },
+    {
+     "c": "得",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "口",
+     "z": "ㄎㄡˇ"
+    },
+    {
+     "c": "渴",
+     "z": "ㄎㄜˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:稻子",
+   "target": "稻子",
+   "text": "田裡的稻子黃了。",
+   "ruby": [
+    {
+     "c": "田",
+     "z": "ㄊㄧㄢˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "稻",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "黃",
+     "z": "ㄏㄨㄤˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:洗澡",
+   "target": "洗澡",
+   "text": "睡覺前我要先洗澡。",
+   "ruby": [
+    {
+     "c": "睡",
+     "z": "ㄕㄨㄟˋ"
+    },
+    {
+     "c": "覺",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "先",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "洗",
+     "z": "ㄒㄧˇ"
+    },
+    {
+     "c": "澡",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:蚯蚓",
+   "target": "蚯蚓",
+   "text": "雨後蚯蚓爬出泥土。",
+   "ruby": [
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "蚯",
+     "z": "ㄑㄧㄡ"
+    },
+    {
+     "c": "蚓",
+     "z": "ㄧㄣˇ"
+    },
+    {
+     "c": "爬",
+     "z": "ㄆㄚˊ"
+    },
+    {
+     "c": "出",
+     "z": "ㄔㄨ"
+    },
+    {
+     "c": "泥",
+     "z": "ㄋㄧˊ"
+    },
+    {
+     "c": "土",
+     "z": "ㄊㄨˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:尾巴",
+   "target": "尾巴",
+   "text": "小狗搖著尾巴跑來。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "狗",
+     "z": "ㄍㄡˇ"
+    },
+    {
+     "c": "搖",
+     "z": "ㄧㄠˊ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "尾",
+     "z": "ㄨㄟˇ"
+    },
+    {
+     "c": "巴",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:淹水",
+   "target": "淹水",
+   "text": "大雨讓街道淹水了。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "讓",
+     "z": "ㄖㄤˋ"
+    },
+    {
+     "c": "街",
+     "z": "ㄐㄧㄝ"
+    },
+    {
+     "c": "道",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "淹",
+     "z": "ㄧㄢ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:泥巴",
+   "target": "泥巴",
+   "text": "鞋子上沾了泥巴。",
+   "ruby": [
+    {
+     "c": "鞋",
+     "z": "ㄒㄧㄝˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "沾",
+     "z": "ㄓㄢ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "泥",
+     "z": "ㄋㄧˊ"
+    },
+    {
+     "c": "巴",
+     "z": "ㄅㄚ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:蝌蚪",
+   "target": "蝌蚪",
+   "text": "池塘裡有小蝌蚪。",
+   "ruby": [
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "塘",
+     "z": "ㄊㄤˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "蝌",
+     "z": "ㄎㄜ"
+    },
+    {
+     "c": "蚪",
+     "z": "ㄉㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:努力",
+   "target": "努力",
+   "text": "他努力練習寫字。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "努",
+     "z": "ㄋㄨˇ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "練",
+     "z": "ㄌㄧㄢˋ"
+    },
+    {
+     "c": "習",
+     "z": "ㄒㄧˊ"
+    },
+    {
+     "c": "寫",
+     "z": "ㄒㄧㄝˇ"
+    },
+    {
+     "c": "字",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:老天爺",
+   "target": "老天爺",
+   "text": "老天爺下了一場雨。",
+   "ruby": [
+    {
+     "c": "老",
+     "z": "ㄌㄠˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "爺",
+     "z": "ㄧㄝˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "場",
+     "z": "ㄔㄤˇ"
+    },
+    {
+     "c": "雨",
+     "z": "ㄩˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l04:example-word:剛好",
+   "target": "剛好",
+   "text": "這雙鞋大小剛好。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "雙",
+     "z": "ㄕㄨㄤ"
+    },
+    {
+     "c": "鞋",
+     "z": "ㄒㄧㄝˊ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "剛",
+     "z": "ㄍㄤ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:場",
+   "type": "dictation",
+   "target": "場",
+   "line": "操場上同學們正在跑步。（場ㄔㄤˇ）",
+   "zhuyin": "ㄔㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:農",
+   "type": "dictation",
+   "target": "農",
+   "line": "農田裡種滿綠油油的稻子。（農ㄋㄨㄥˊ）",
+   "zhuyin": "ㄋㄨㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:夫",
+   "type": "dictation",
+   "target": "夫",
+   "line": "農夫一大早就去田裡工作。（夫ㄈㄨ）",
+   "zhuyin": "ㄈㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:渴",
+   "type": "dictation",
+   "target": "渴",
+   "line": "跑完步我覺得非常口渴。（渴ㄎㄜˇ）",
+   "zhuyin": "ㄎㄜˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:稻",
+   "type": "dictation",
+   "target": "稻",
+   "line": "稻穗在風中輕輕搖晃。（稻ㄉㄠˋ）",
+   "zhuyin": "ㄉㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:喝",
+   "type": "dictation",
+   "target": "喝",
+   "line": "我喝了一大杯溫開水。（喝ㄏㄜ）",
+   "zhuyin": "ㄏㄜ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:飽",
+   "type": "dictation",
+   "target": "飽",
+   "line": "吃飽飯後我們去散步。（飽ㄅㄠˇ）",
+   "zhuyin": "ㄅㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:洗",
+   "type": "dictation",
+   "target": "洗",
+   "line": "飯前要洗手才衛生。（洗ㄒㄧˇ）",
+   "zhuyin": "ㄒㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:蚯",
+   "type": "dictation",
+   "target": "蚯",
+   "line": "蚯蚓在泥土裡慢慢爬。（蚯ㄑㄧㄡ）",
+   "zhuyin": "ㄑㄧㄡ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:蚓",
+   "type": "dictation",
+   "target": "蚓",
+   "line": "雨後蚯蚓爬出地面來。（蚓ㄧㄣˇ）",
+   "zhuyin": "ㄧㄣˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:扭",
+   "type": "dictation",
+   "target": "扭",
+   "line": "小蛇扭動身體向前爬。（扭ㄋㄧㄡˇ）",
+   "zhuyin": "ㄋㄧㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:尾",
+   "type": "dictation",
+   "target": "尾",
+   "line": "小狗的尾巴搖個不停。（尾ㄨㄟˇ）",
+   "zhuyin": "ㄨㄟˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:泥",
+   "type": "dictation",
+   "target": "泥",
+   "line": "鞋子沾滿了泥巴好髒。（泥ㄋㄧˊ）",
+   "zhuyin": "ㄋㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:蝌",
+   "type": "dictation",
+   "target": "蝌",
+   "line": "蝌蚪在池塘裡游來游去。（蝌ㄎㄜ）",
+   "zhuyin": "ㄎㄜ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:蚪",
+   "type": "dictation",
+   "target": "蚪",
+   "line": "小蝌蚪慢慢長出後腿。（蚪ㄉㄡˇ）",
+   "zhuyin": "ㄉㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:努",
+   "type": "dictation",
+   "target": "努",
+   "line": "只要努力練習就會進步。（努ㄋㄨˇ）",
+   "zhuyin": "ㄋㄨˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:爺",
+   "type": "dictation",
+   "target": "爺",
+   "line": "爺爺坐在樹下乘涼。（爺ㄧㄝˊ）",
+   "zhuyin": "ㄧㄝˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-char:剛",
+   "type": "dictation",
+   "target": "剛",
+   "line": "我剛寫完功課就去玩。（剛ㄍㄤ）",
+   "zhuyin": "ㄍㄤ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:農夫",
+   "type": "dictation",
+   "target": "農夫",
+   "line": "農夫在田裡種稻子。（語詞：農夫）",
+   "zhuyin": "ㄋㄨㄥˊ ㄈㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:口渴",
+   "type": "dictation",
+   "target": "口渴",
+   "line": "跑完步我覺得口渴。（語詞：口渴）",
+   "zhuyin": "ㄎㄡˇ ㄎㄜˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:稻子",
+   "type": "dictation",
+   "target": "稻子",
+   "line": "田裡的稻子黃了。（語詞：稻子）",
+   "zhuyin": "ㄉㄠˋ ˙ㄗ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:洗澡",
+   "type": "dictation",
+   "target": "洗澡",
+   "line": "睡覺前我要先洗澡。（語詞：洗澡）",
+   "zhuyin": "ㄒㄧˇ ㄗㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:蚯蚓",
+   "type": "dictation",
+   "target": "蚯蚓",
+   "line": "雨後蚯蚓爬出泥土。（語詞：蚯蚓）",
+   "zhuyin": "ㄑㄧㄡ ㄧㄣˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:尾巴",
+   "type": "dictation",
+   "target": "尾巴",
+   "line": "小狗搖著尾巴跑來。（語詞：尾巴）",
+   "zhuyin": "ㄨㄟˇ ˙ㄅㄚ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:淹水",
+   "type": "dictation",
+   "target": "淹水",
+   "line": "大雨讓街道淹水了。（語詞：淹水）",
+   "zhuyin": "ㄧㄢ ㄕㄨㄟˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:泥巴",
+   "type": "dictation",
+   "target": "泥巴",
+   "line": "鞋子上沾了泥巴。（語詞：泥巴）",
+   "zhuyin": "ㄋㄧˊ ㄅㄚ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:蝌蚪",
+   "type": "dictation",
+   "target": "蝌蚪",
+   "line": "池塘裡有小蝌蚪。（語詞：蝌蚪）",
+   "zhuyin": "ㄎㄜ ㄉㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:努力",
+   "type": "dictation",
+   "target": "努力",
+   "line": "他努力練習寫字。（語詞：努力）",
+   "zhuyin": "ㄋㄨˇ ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:老天爺",
+   "type": "dictation",
+   "target": "老天爺",
+   "line": "老天爺下了一場雨。（語詞：老天爺）",
+   "zhuyin": "ㄌㄠˇ ㄊㄧㄢ ㄧㄝˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l04:dictation-word:剛好",
+   "type": "dictation",
+   "target": "剛好",
+   "line": "這雙鞋大小剛好。（語詞：剛好）",
+   "zhuyin": "ㄍㄤ ㄏㄠˇ"
+  }
+ ]
 }

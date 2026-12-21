@@ -6236,5 +6236,765 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l12:example-word:牆壁",
+   "target": "牆壁",
+   "text": "牆壁上掛著一幅畫。",
+   "ruby": [
+    {
+     "c": "牆",
+     "z": "ㄑㄧㄤˊ"
+    },
+    {
+     "c": "壁",
+     "z": "ㄅㄧˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "掛",
+     "z": "ㄍㄨㄚˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "幅",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:門窗",
+   "target": "門窗",
+   "text": "睡覺前要關好門窗。",
+   "ruby": [
+    {
+     "c": "睡",
+     "z": "ㄕㄨㄟˋ"
+    },
+    {
+     "c": "覺",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "前",
+     "z": "ㄑㄧㄢˊ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "關",
+     "z": "ㄍㄨㄢ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "門",
+     "z": "ㄇㄣˊ"
+    },
+    {
+     "c": "窗",
+     "z": "ㄔㄨㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:床鋪",
+   "target": "床鋪",
+   "text": "床鋪整理得很整齊。",
+   "ruby": [
+    {
+     "c": "床",
+     "z": "ㄔㄨㄤˊ"
+    },
+    {
+     "c": "鋪",
+     "z": "ㄆㄨˋ"
+    },
+    {
+     "c": "整",
+     "z": "ㄓㄥˇ"
+    },
+    {
+     "c": "理",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "整",
+     "z": "ㄓㄥˇ"
+    },
+    {
+     "c": "齊",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:不錯",
+   "target": "不錯",
+   "text": "你的表現很不錯。",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "表",
+     "z": "ㄅㄧㄠˇ"
+    },
+    {
+     "c": "現",
+     "z": "ㄒㄧㄢˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "錯",
+     "z": "ㄘㄨㄛˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:輪子",
+   "target": "輪子",
+   "text": "車子的輪子轉動著。",
+   "ruby": [
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "輪",
+     "z": "ㄌㄨㄣˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "轉",
+     "z": "ㄓㄨㄢˇ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:北極",
+   "target": "北極",
+   "text": "北極有許多冰山。",
+   "ruby": [
+    {
+     "c": "北",
+     "z": "ㄅㄟˇ"
+    },
+    {
+     "c": "極",
+     "z": "ㄐㄧˊ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "許",
+     "z": "ㄒㄩˇ"
+    },
+    {
+     "c": "多",
+     "z": "ㄉㄨㄛ"
+    },
+    {
+     "c": "冰",
+     "z": "ㄅㄧㄥ"
+    },
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:冰屋",
+   "target": "冰屋",
+   "text": "冰屋是用冰塊蓋的。",
+   "ruby": [
+    {
+     "c": "冰",
+     "z": "ㄅㄧㄥ"
+    },
+    {
+     "c": "屋",
+     "z": "ㄨ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "冰",
+     "z": "ㄅㄧㄥ"
+    },
+    {
+     "c": "塊",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "蓋",
+     "z": "ㄍㄞˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:冰磚",
+   "target": "冰磚",
+   "text": "冰磚堆成了小屋。",
+   "ruby": [
+    {
+     "c": "冰",
+     "z": "ㄅㄧㄥ"
+    },
+    {
+     "c": "磚",
+     "z": "ㄓㄨㄢ"
+    },
+    {
+     "c": "堆",
+     "z": "ㄉㄨㄟ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "屋",
+     "z": "ㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:而且",
+   "target": "而且",
+   "text": "他聰明而且努力。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "聰",
+     "z": "ㄘㄨㄥ"
+    },
+    {
+     "c": "明",
+     "z": "ㄇㄧㄥˊ"
+    },
+    {
+     "c": "而",
+     "z": "ㄦˊ"
+    },
+    {
+     "c": "且",
+     "z": "ㄑㄧㄝˇ"
+    },
+    {
+     "c": "努",
+     "z": "ㄋㄨˇ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:立刻",
+   "target": "立刻",
+   "text": "聽到鈴聲立刻坐好。",
+   "ruby": [
+    {
+     "c": "聽",
+     "z": "ㄊㄧㄥ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "鈴",
+     "z": "ㄌㄧㄥˊ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "立",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "刻",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "坐",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:新鮮",
+   "target": "新鮮",
+   "text": "這些水果很新鮮。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "些",
+     "z": "ㄒㄧㄝ"
+    },
+    {
+     "c": "水",
+     "z": "ㄕㄨㄟˇ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "新",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "鮮",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:早晨",
+   "target": "早晨",
+   "text": "早晨我去公園跑步。",
+   "ruby": [
+    {
+     "c": "早",
+     "z": "ㄗㄠˇ"
+    },
+    {
+     "c": "晨",
+     "z": "ㄔㄣˊ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l12:example-word:自由自在",
+   "target": "自由自在",
+   "text": "小魚自由自在游泳。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "魚",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "由",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "自",
+     "z": "ㄗˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l12:dictation-char:牆",
+   "type": "dictation",
+   "target": "牆",
+   "line": "牆壁白白的。（牆ㄑㄧㄤˊ）",
+   "zhuyin": "ㄑㄧㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:壁",
+   "type": "dictation",
+   "target": "壁",
+   "line": "壁畫在牆上。（壁ㄅㄧˋ）",
+   "zhuyin": "ㄅㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:窗",
+   "type": "dictation",
+   "target": "窗",
+   "line": "窗戶開著。（窗ㄔㄨㄤ）",
+   "zhuyin": "ㄔㄨㄤ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:床",
+   "type": "dictation",
+   "target": "床",
+   "line": "床上很舒服。（床ㄔㄨㄤˊ）",
+   "zhuyin": "ㄔㄨㄤˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:鋪",
+   "type": "dictation",
+   "target": "鋪",
+   "line": "床鋪整齊。（鋪ㄆㄨ）",
+   "zhuyin": "ㄆㄨ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:錯",
+   "type": "dictation",
+   "target": "錯",
+   "line": "今天不錯。（錯ㄘㄨㄛˋ）",
+   "zhuyin": "ㄘㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:輪",
+   "type": "dictation",
+   "target": "輪",
+   "line": "輪子圓圓的。（輪ㄌㄨㄣˊ）",
+   "zhuyin": "ㄌㄨㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:搬",
+   "type": "dictation",
+   "target": "搬",
+   "line": "搬東西進房間。（搬ㄅㄢ）",
+   "zhuyin": "ㄅㄢ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:冰",
+   "type": "dictation",
+   "target": "冰",
+   "line": "冰屋亮晶晶。（冰ㄅㄧㄥ）",
+   "zhuyin": "ㄅㄧㄥ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:且",
+   "type": "dictation",
+   "target": "且",
+   "line": "房間大而且亮。（且ㄑㄧㄝˇ）",
+   "zhuyin": "ㄑㄧㄝˇ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:交",
+   "type": "dictation",
+   "target": "交",
+   "line": "交新朋友。（交ㄐㄧㄠ）",
+   "zhuyin": "ㄐㄧㄠ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:往",
+   "type": "dictation",
+   "target": "往",
+   "line": "往窗外看。（往ㄨㄤˇ）",
+   "zhuyin": "ㄨㄤˇ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:刻",
+   "type": "dictation",
+   "target": "刻",
+   "line": "立刻起床。（刻ㄎㄜˋ）",
+   "zhuyin": "ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:顆",
+   "type": "dictation",
+   "target": "顆",
+   "line": "一顆星星。（顆ㄎㄜ）",
+   "zhuyin": "ㄎㄜ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:鮮",
+   "type": "dictation",
+   "target": "鮮",
+   "line": "新鮮的空氣。（鮮ㄒㄧㄢ）",
+   "zhuyin": "ㄒㄧㄢ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:汁",
+   "type": "dictation",
+   "target": "汁",
+   "line": "喝果汁。（汁ㄓ）",
+   "zhuyin": "ㄓ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:晨",
+   "type": "dictation",
+   "target": "晨",
+   "line": "早晨太陽升起。（晨ㄔㄣˊ）",
+   "zhuyin": "ㄔㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-char:由",
+   "type": "dictation",
+   "target": "由",
+   "line": "自由自在玩。（由ㄧㄡˊ）",
+   "zhuyin": "ㄧㄡˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:牆壁",
+   "type": "dictation",
+   "target": "牆壁",
+   "line": "牆壁上掛著一幅畫。（語詞：牆壁）",
+   "zhuyin": "ㄑㄧㄤˊ ㄅㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:門窗",
+   "type": "dictation",
+   "target": "門窗",
+   "line": "睡覺前要關好門窗。（語詞：門窗）",
+   "zhuyin": "ㄇㄣˊ ㄔㄨㄤ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:床鋪",
+   "type": "dictation",
+   "target": "床鋪",
+   "line": "床鋪整理得很整齊。（語詞：床鋪）",
+   "zhuyin": "ㄔㄨㄤˊ ㄆㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:不錯",
+   "type": "dictation",
+   "target": "不錯",
+   "line": "你的表現很不錯。（語詞：不錯）",
+   "zhuyin": "ㄅㄨˋ ㄘㄨㄛˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:輪子",
+   "type": "dictation",
+   "target": "輪子",
+   "line": "車子的輪子轉動著。（語詞：輪子）",
+   "zhuyin": "ㄌㄨㄣˊ ˙ㄗ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:北極",
+   "type": "dictation",
+   "target": "北極",
+   "line": "北極有許多冰山。（語詞：北極）",
+   "zhuyin": "ㄅㄟˇ ㄐㄧˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:冰屋",
+   "type": "dictation",
+   "target": "冰屋",
+   "line": "冰屋是用冰塊蓋的。（語詞：冰屋）",
+   "zhuyin": "ㄅㄧㄥ ㄨ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:冰磚",
+   "type": "dictation",
+   "target": "冰磚",
+   "line": "冰磚堆成了小屋。（語詞：冰磚）",
+   "zhuyin": "ㄅㄧㄥ ㄓㄨㄢ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:而且",
+   "type": "dictation",
+   "target": "而且",
+   "line": "他聰明而且努力。（語詞：而且）",
+   "zhuyin": "ㄦˊ ㄑㄧㄝˇ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:立刻",
+   "type": "dictation",
+   "target": "立刻",
+   "line": "聽到鈴聲立刻坐好。（語詞：立刻）",
+   "zhuyin": "ㄌㄧˋ ㄎㄜˋ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:新鮮",
+   "type": "dictation",
+   "target": "新鮮",
+   "line": "這些水果很新鮮。（語詞：新鮮）",
+   "zhuyin": "ㄒㄧㄣ ㄒㄧㄢ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:早晨",
+   "type": "dictation",
+   "target": "早晨",
+   "line": "早晨我去公園跑步。（語詞：早晨）",
+   "zhuyin": "ㄗㄠˇ ㄔㄣˊ"
+  },
+  {
+   "id": "nani-g2-b-l12:dictation-word:自由自在",
+   "type": "dictation",
+   "target": "自由自在",
+   "line": "小魚自由自在游泳。（語詞：自由自在）",
+   "zhuyin": "ㄗˋ ㄧㄡˊ ㄗˋ ㄗㄞˋ"
+  }
+ ]
 }

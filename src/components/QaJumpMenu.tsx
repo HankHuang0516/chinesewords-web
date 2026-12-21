@@ -17,10 +17,12 @@ export function qaJumpLessons(index: LessonIndex | null): LessonIndexEntry[] {
   return index ? readyLessons(index) : [];
 }
 
+// 看板 #639：QA 鈕改頁首 in-flow（App 排在 app-shell 前），不再 fixed
+// 浮在左下遮住卡片文字；面板仍 fixed overlay，點外關閉照舊。
 const pill: CSSProperties = {
-  position: 'fixed',
-  left: 8,
-  bottom: 36,
+  position: 'relative',
+  display: 'inline-block',
+  margin: '8px',
   zIndex: 9998,
   boxSizing: 'border-box',
   padding: '6px 12px',
@@ -71,6 +73,7 @@ export function QaJumpMenu({
   onOpenLesson,
   onOpenChar,
   onOpenQuiz,
+  onOpenQuizBank,
   onOpenStory,
 }: {
   index: LessonIndex | null;
@@ -79,6 +82,7 @@ export function QaJumpMenu({
   onOpenLesson: (lessonId: string) => void;
   onOpenChar: (lessonId: string, char: string) => void;
   onOpenQuiz: (lessonId: string, quizIndex: number) => void;
+  onOpenQuizBank?: (lessonId: string) => void;
   onOpenStory: (lessonId: string) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -157,6 +161,16 @@ export function QaJumpMenu({
                     小測驗{currentLesson.quizzes.length > 1 ? ` ${qi + 1}` : ''}
                   </button>
                 ))}
+                {currentLesson.quizBank?.length ? (
+                  <button
+                    type="button"
+                    style={itemBtn}
+                    data-testid="qa-jump-quiz-bank"
+                    onClick={jump(() => onOpenQuizBank?.(currentLesson.id))}
+                  >
+                    題庫挑戰
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   style={itemBtn}

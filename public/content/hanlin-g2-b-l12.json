@@ -8296,5 +8296,520 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l12:example-word:玉兔",
+   "target": "玉兔",
+   "text": "月亮裡有玉兔的傳說。",
+   "ruby": [
+    {
+     "c": "月",
+     "z": "ㄩㄝˋ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "玉",
+     "z": "ㄩˋ"
+    },
+    {
+     "c": "兔",
+     "z": "ㄊㄨˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "傳",
+     "z": "ㄔㄨㄢˊ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:姑娘",
+   "target": "姑娘",
+   "text": "姑娘穿著紅裙子。",
+   "ruby": [
+    {
+     "c": "姑",
+     "z": "ㄍㄨ"
+    },
+    {
+     "c": "娘",
+     "z": "˙ㄋㄧㄤ"
+    },
+    {
+     "c": "穿",
+     "z": "ㄔㄨㄢ"
+    },
+    {
+     "c": "著",
+     "z": "ㄓㄨㄛˊ"
+    },
+    {
+     "c": "紅",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "裙",
+     "z": "ㄑㄩㄣˊ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:仙藥",
+   "target": "仙藥",
+   "text": "故事裡有神奇仙藥。",
+   "ruby": [
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "神",
+     "z": "ㄕㄣˊ"
+    },
+    {
+     "c": "奇",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "仙",
+     "z": "ㄒㄧㄢ"
+    },
+    {
+     "c": "藥",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:桂樹",
+   "target": "桂樹",
+   "text": "院子裡種了一棵桂樹。",
+   "ruby": [
+    {
+     "c": "院",
+     "z": "ㄩㄢˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "種",
+     "z": "ㄓㄨㄥˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "棵",
+     "z": "ㄎㄜ"
+    },
+    {
+     "c": "桂",
+     "z": "ㄍㄨㄟˋ"
+    },
+    {
+     "c": "樹",
+     "z": "ㄕㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:嚇一跳",
+   "target": "嚇一跳",
+   "text": "雷聲讓我嚇一跳。",
+   "ruby": [
+    {
+     "c": "雷",
+     "z": "ㄌㄟˊ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "讓",
+     "z": "ㄖㄤˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "嚇",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:體操",
+   "target": "體操",
+   "text": "我們每天做體操。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "體",
+     "z": "ㄊㄧˇ"
+    },
+    {
+     "c": "操",
+     "z": "ㄘㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:夜夜",
+   "target": "夜夜",
+   "text": "星星夜夜陪著月亮。",
+   "ruby": [
+    {
+     "c": "星",
+     "z": "ㄒㄧㄥ"
+    },
+    {
+     "c": "星",
+     "z": "˙ㄒㄧㄥ"
+    },
+    {
+     "c": "夜",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "夜",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "陪",
+     "z": "ㄆㄟˊ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "月",
+     "z": "ㄩㄝˋ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l12:example-word:運動",
+   "target": "運動",
+   "text": "每天運動身體好。",
+   "ruby": [
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "運",
+     "z": "ㄩㄣˋ"
+    },
+    {
+     "c": "動",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "身",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "體",
+     "z": "ㄊㄧˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:玉",
+   "type": "dictation",
+   "target": "玉",
+   "line": "玉做的手鐲亮亮的。（玉ㄩˋ）",
+   "zhuyin": "ㄩˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:兔",
+   "type": "dictation",
+   "target": "兔",
+   "line": "小兔子最愛吃紅蘿蔔。（兔ㄊㄨˋ）",
+   "zhuyin": "ㄊㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:搗",
+   "type": "dictation",
+   "target": "搗",
+   "line": "奶奶搗蒜頭做成醬料。（搗ㄉㄠˇ）",
+   "zhuyin": "ㄉㄠˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:藥",
+   "type": "dictation",
+   "target": "藥",
+   "line": "生病要照醫生說的吃藥。（藥ㄧㄠˋ）",
+   "zhuyin": "ㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:姑",
+   "type": "dictation",
+   "target": "姑",
+   "line": "姑姑帶我去逛夜市。（姑ㄍㄨ）",
+   "zhuyin": "ㄍㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:娘",
+   "type": "dictation",
+   "target": "娘",
+   "line": "姑娘穿著漂亮的裙子。（娘ㄋㄧㄤˊ）",
+   "zhuyin": "ㄋㄧㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:養",
+   "type": "dictation",
+   "target": "養",
+   "line": "我養了一隻小金魚。（養ㄧㄤˇ）",
+   "zhuyin": "ㄧㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:仙",
+   "type": "dictation",
+   "target": "仙",
+   "line": "神仙故事大家都愛聽。（仙ㄒㄧㄢ）",
+   "zhuyin": "ㄒㄧㄢ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:重",
+   "type": "dictation",
+   "target": "重",
+   "line": "健康比什麼都重要。（重ㄓㄨㄥˋ）",
+   "zhuyin": "ㄓㄨㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:鬧",
+   "type": "dictation",
+   "target": "鬧",
+   "line": "夜市裡人多熱鬧極了。（鬧ㄋㄠˋ）",
+   "zhuyin": "ㄋㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:桂",
+   "type": "dictation",
+   "target": "桂",
+   "line": "桂花開的時候香香的。（桂ㄍㄨㄟˋ）",
+   "zhuyin": "ㄍㄨㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:砍",
+   "type": "dictation",
+   "target": "砍",
+   "line": "不要隨便砍樹，要愛護森林。（砍ㄎㄢˇ）",
+   "zhuyin": "ㄎㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:嚇",
+   "type": "dictation",
+   "target": "嚇",
+   "line": "突然的聲音嚇我一跳。（嚇ㄒㄧㄚˋ）",
+   "zhuyin": "ㄒㄧㄚˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:棍",
+   "type": "dictation",
+   "target": "棍",
+   "line": "他拿木棍輕敲鼓面。（棍ㄍㄨㄣˋ）",
+   "zhuyin": "ㄍㄨㄣˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:操",
+   "type": "dictation",
+   "target": "操",
+   "line": "早上做體操身體好。（操ㄘㄠ）",
+   "zhuyin": "ㄘㄠ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:夜",
+   "type": "dictation",
+   "target": "夜",
+   "line": "夜晚星星一閃一閃。（夜ㄧㄝˋ）",
+   "zhuyin": "ㄧㄝˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-char:運",
+   "type": "dictation",
+   "target": "運",
+   "line": "運動前要先做暖身操。（運ㄩㄣˋ）",
+   "zhuyin": "ㄩㄣˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:玉兔",
+   "type": "dictation",
+   "target": "玉兔",
+   "line": "月亮裡有玉兔的傳說。（語詞：玉兔）",
+   "zhuyin": "ㄩˋ ㄊㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:姑娘",
+   "type": "dictation",
+   "target": "姑娘",
+   "line": "姑娘穿著紅裙子。（語詞：姑娘）",
+   "zhuyin": "ㄍㄨ ˙ㄋㄧㄤ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:仙藥",
+   "type": "dictation",
+   "target": "仙藥",
+   "line": "故事裡有神奇仙藥。（語詞：仙藥）",
+   "zhuyin": "ㄒㄧㄢ ㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:桂樹",
+   "type": "dictation",
+   "target": "桂樹",
+   "line": "院子裡種了一棵桂樹。（語詞：桂樹）",
+   "zhuyin": "ㄍㄨㄟˋ ㄕㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:嚇一跳",
+   "type": "dictation",
+   "target": "嚇一跳",
+   "line": "雷聲讓我嚇一跳。（語詞：嚇一跳）",
+   "zhuyin": "ㄒㄧㄚˋ ㄧ ㄊㄧㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:體操",
+   "type": "dictation",
+   "target": "體操",
+   "line": "我們每天做體操。（語詞：體操）",
+   "zhuyin": "ㄊㄧˇ ㄘㄠ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:夜夜",
+   "type": "dictation",
+   "target": "夜夜",
+   "line": "星星夜夜陪著月亮。（語詞：夜夜）",
+   "zhuyin": "ㄧㄝˋ ㄧㄝˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l12:dictation-word:運動",
+   "type": "dictation",
+   "target": "運動",
+   "line": "每天運動身體好。（語詞：運動）",
+   "zhuyin": "ㄩㄣˋ ㄉㄨㄥˋ"
+  }
+ ]
 }

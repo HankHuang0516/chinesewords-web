@@ -9898,5 +9898,797 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l11:example-word:奇怪",
+   "target": "奇怪",
+   "text": "這聲音聽起來真奇怪。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "音",
+     "z": "ㄧㄣ"
+    },
+    {
+     "c": "聽",
+     "z": "ㄊㄧㄥ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "奇",
+     "z": "ㄑㄧˊ"
+    },
+    {
+     "c": "怪",
+     "z": "ㄍㄨㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:立刻",
+   "target": "立刻",
+   "text": "聽到叫聲他立刻跑來。",
+   "ruby": [
+    {
+     "c": "聽",
+     "z": "ㄊㄧㄥ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "叫",
+     "z": "ㄐㄧㄠˋ"
+    },
+    {
+     "c": "聲",
+     "z": "ㄕㄥ"
+    },
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "立",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "刻",
+     "z": "ㄎㄜˋ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:發慌",
+   "target": "發慌",
+   "text": "找不到媽媽他很發慌。",
+   "ruby": [
+    {
+     "c": "找",
+     "z": "ㄓㄠˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "媽",
+     "z": "ㄇㄚ"
+    },
+    {
+     "c": "媽",
+     "z": "˙ㄇㄚ"
+    },
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "發",
+     "z": "ㄈㄚ"
+    },
+    {
+     "c": "慌",
+     "z": "ㄏㄨㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:仔細",
+   "target": "仔細",
+   "text": "我仔細看著圖畫書。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "仔",
+     "z": "ㄗˇ"
+    },
+    {
+     "c": "細",
+     "z": "ㄒㄧˋ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "圖",
+     "z": "ㄊㄨˊ"
+    },
+    {
+     "c": "畫",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "書",
+     "z": "ㄕㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:耳朵",
+   "target": "耳朵",
+   "text": "兔子的耳朵長長的。",
+   "ruby": [
+    {
+     "c": "兔",
+     "z": "ㄊㄨˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "耳",
+     "z": "ㄦˇ"
+    },
+    {
+     "c": "朵",
+     "z": "˙ㄉㄨㄛ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "長",
+     "z": "ㄓㄤˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:主播",
+   "target": "主播",
+   "text": "主播在電視上說話。",
+   "ruby": [
+    {
+     "c": "主",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "播",
+     "z": "ㄅㄛˋ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "電",
+     "z": "ㄉㄧㄢˋ"
+    },
+    {
+     "c": "視",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:播報",
+   "target": "播報",
+   "text": "她播報今天的天氣。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "播",
+     "z": "ㄅㄛˋ"
+    },
+    {
+     "c": "報",
+     "z": "ㄅㄠˋ"
+    },
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:用力",
+   "target": "用力",
+   "text": "大家用力推大石頭。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "用",
+     "z": "ㄩㄥˋ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "推",
+     "z": "ㄊㄨㄟ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "石",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "頭",
+     "z": "˙ㄊㄡ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:竟然",
+   "target": "竟然",
+   "text": "他竟然跑得這麼快。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "竟",
+     "z": "ㄐㄧㄥˋ"
+    },
+    {
+     "c": "然",
+     "z": "ㄖㄢˊ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "得",
+     "z": "ㄉㄜˊ"
+    },
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "麼",
+     "z": "˙ㄇㄜ"
+    },
+    {
+     "c": "快",
+     "z": "ㄎㄨㄞˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:嘴巴",
+   "target": "嘴巴",
+   "text": "小鳥張開嘴巴唱歌。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "鳥",
+     "z": "ㄋㄧㄠˇ"
+    },
+    {
+     "c": "張",
+     "z": "ㄓㄤ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "嘴",
+     "z": "ㄗㄨㄟˇ"
+    },
+    {
+     "c": "巴",
+     "z": "˙ㄅㄚ"
+    },
+    {
+     "c": "唱",
+     "z": "ㄔㄤˋ"
+    },
+    {
+     "c": "歌",
+     "z": "ㄍㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:問東問西",
+   "target": "問東問西",
+   "text": "弟弟總是問東問西。",
+   "ruby": [
+    {
+     "c": "弟",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "弟",
+     "z": "˙ㄉㄧ"
+    },
+    {
+     "c": "總",
+     "z": "ㄗㄨㄥˇ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "問",
+     "z": "ㄨㄣˋ"
+    },
+    {
+     "c": "東",
+     "z": "ㄉㄨㄥ"
+    },
+    {
+     "c": "問",
+     "z": "ㄨㄣˋ"
+    },
+    {
+     "c": "西",
+     "z": "ㄒㄧ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:到底",
+   "target": "到底",
+   "text": "你到底要去哪裡？",
+   "ruby": [
+    {
+     "c": "你",
+     "z": "ㄋㄧˇ"
+    },
+    {
+     "c": "到",
+     "z": "ㄉㄠˋ"
+    },
+    {
+     "c": "底",
+     "z": "ㄉㄧˇ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "哪",
+     "z": "ㄋㄚˇ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "？",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l11:example-word:妖怪",
+   "target": "妖怪",
+   "text": "故事裡的妖怪不嚇人。",
+   "ruby": [
+    {
+     "c": "故",
+     "z": "ㄍㄨˋ"
+    },
+    {
+     "c": "事",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "妖",
+     "z": "ㄧㄠ"
+    },
+    {
+     "c": "怪",
+     "z": "ㄍㄨㄞˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "嚇",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "人",
+     "z": "ㄖㄣˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:怪",
+   "type": "dictation",
+   "target": "怪",
+   "line": "這隻怪獸的眼睛好大。（怪ㄍㄨㄞˋ）",
+   "zhuyin": "ㄍㄨㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:門",
+   "type": "dictation",
+   "target": "門",
+   "line": "請輕輕把門關上。（門ㄇㄣˊ）",
+   "zhuyin": "ㄇㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:扇",
+   "type": "dictation",
+   "target": "扇",
+   "line": "這扇門後面是圖書室。（扇ㄕㄢˋ）",
+   "zhuyin": "ㄕㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:立",
+   "type": "dictation",
+   "target": "立",
+   "line": "我們立正站好聽老師說話。（立ㄌㄧˋ）",
+   "zhuyin": "ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:刻",
+   "type": "dictation",
+   "target": "刻",
+   "line": "現在立刻出發還來得及。（刻ㄎㄜˋ）",
+   "zhuyin": "ㄎㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:閒",
+   "type": "dictation",
+   "target": "閒",
+   "line": "星期天我有空閒去公園。（閒ㄒㄧㄢˊ）",
+   "zhuyin": "ㄒㄧㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:馬",
+   "type": "dictation",
+   "target": "馬",
+   "line": "馬在草原上自由奔跑。（馬ㄇㄚˇ）",
+   "zhuyin": "ㄇㄚˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:闖",
+   "type": "dictation",
+   "target": "闖",
+   "line": "小狗闖進花園裡玩。（闖ㄔㄨㄤˇ）",
+   "zhuyin": "ㄔㄨㄤˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:耳",
+   "type": "dictation",
+   "target": "耳",
+   "line": "兔子的耳朵長長的。（耳ㄦˇ）",
+   "zhuyin": "ㄦˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:主",
+   "type": "dictation",
+   "target": "主",
+   "line": "今天由我主持班會。（主ㄓㄨˇ）",
+   "zhuyin": "ㄓㄨˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:播",
+   "type": "dictation",
+   "target": "播",
+   "line": "廣播裡傳來好聽的音樂。（播ㄅㄛˋ）",
+   "zhuyin": "ㄅㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:報",
+   "type": "dictation",
+   "target": "報",
+   "line": "爸爸每天早上看報紙。（報ㄅㄠˋ）",
+   "zhuyin": "ㄅㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:力",
+   "type": "dictation",
+   "target": "力",
+   "line": "搬桌子需要大家出力。（力ㄌㄧˋ）",
+   "zhuyin": "ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:竟",
+   "type": "dictation",
+   "target": "竟",
+   "line": "他竟然把整本書看完了。（竟ㄐㄧㄥˋ）",
+   "zhuyin": "ㄐㄧㄥˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:巴",
+   "type": "dictation",
+   "target": "巴",
+   "line": "下巴碰到桌子有點痛。（巴ㄅㄚ）",
+   "zhuyin": "ㄅㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:東",
+   "type": "dictation",
+   "target": "東",
+   "line": "太陽從東邊升起來。（東ㄉㄨㄥ）",
+   "zhuyin": "ㄉㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:西",
+   "type": "dictation",
+   "target": "西",
+   "line": "西邊的天空有晚霞。（西ㄒㄧ）",
+   "zhuyin": "ㄒㄧ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-char:底",
+   "type": "dictation",
+   "target": "底",
+   "line": "盒子的底部有一張貼紙。（底ㄉㄧˇ）",
+   "zhuyin": "ㄉㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:奇怪",
+   "type": "dictation",
+   "target": "奇怪",
+   "line": "這聲音聽起來真奇怪。（語詞：奇怪）",
+   "zhuyin": "ㄑㄧˊ ㄍㄨㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:立刻",
+   "type": "dictation",
+   "target": "立刻",
+   "line": "聽到叫聲他立刻跑來。（語詞：立刻）",
+   "zhuyin": "ㄌㄧˋ ㄎㄜˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:發慌",
+   "type": "dictation",
+   "target": "發慌",
+   "line": "找不到媽媽他很發慌。（語詞：發慌）",
+   "zhuyin": "ㄈㄚ ㄏㄨㄤ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:仔細",
+   "type": "dictation",
+   "target": "仔細",
+   "line": "我仔細看著圖畫書。（語詞：仔細）",
+   "zhuyin": "ㄗˇ ㄒㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:耳朵",
+   "type": "dictation",
+   "target": "耳朵",
+   "line": "兔子的耳朵長長的。（語詞：耳朵）",
+   "zhuyin": "ㄦˇ ˙ㄉㄨㄛ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:主播",
+   "type": "dictation",
+   "target": "主播",
+   "line": "主播在電視上說話。（語詞：主播）",
+   "zhuyin": "ㄓㄨˇ ㄅㄛˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:播報",
+   "type": "dictation",
+   "target": "播報",
+   "line": "她播報今天的天氣。（語詞：播報）",
+   "zhuyin": "ㄅㄛˋ ㄅㄠˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:用力",
+   "type": "dictation",
+   "target": "用力",
+   "line": "大家用力推大石頭。（語詞：用力）",
+   "zhuyin": "ㄩㄥˋ ㄌㄧˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:竟然",
+   "type": "dictation",
+   "target": "竟然",
+   "line": "他竟然跑得這麼快。（語詞：竟然）",
+   "zhuyin": "ㄐㄧㄥˋ ㄖㄢˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:嘴巴",
+   "type": "dictation",
+   "target": "嘴巴",
+   "line": "小鳥張開嘴巴唱歌。（語詞：嘴巴）",
+   "zhuyin": "ㄗㄨㄟˇ ˙ㄅㄚ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:問東問西",
+   "type": "dictation",
+   "target": "問東問西",
+   "line": "弟弟總是問東問西。（語詞：問東問西）",
+   "zhuyin": "ㄨㄣˋ ㄉㄨㄥ ㄨㄣˋ ㄒㄧ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:到底",
+   "type": "dictation",
+   "target": "到底",
+   "line": "你到底要去哪裡？（語詞：到底）",
+   "zhuyin": "ㄉㄠˋ ㄉㄧˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l11:dictation-word:妖怪",
+   "type": "dictation",
+   "target": "妖怪",
+   "line": "故事裡的妖怪不嚇人。（語詞：妖怪）",
+   "zhuyin": "ㄧㄠ ㄍㄨㄞˋ"
+  }
+ ]
 }

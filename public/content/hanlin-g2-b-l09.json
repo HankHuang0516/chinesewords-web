@@ -9339,5 +9339,665 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-b-l09:example-word:油燈",
+   "target": "油燈",
+   "text": "桌上放著一盞油燈。",
+   "ruby": [
+    {
+     "c": "桌",
+     "z": "ㄓㄨㄛ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "盞",
+     "z": "ㄓㄢˇ"
+    },
+    {
+     "c": "油",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "燈",
+     "z": "ㄉㄥ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:非常",
+   "target": "非常",
+   "text": "今天的天氣非常好。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "非",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "常",
+     "z": "ㄔㄤˊ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:成功",
+   "target": "成功",
+   "text": "他成功爬上山頂。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "成",
+     "z": "ㄔㄥˊ"
+    },
+    {
+     "c": "功",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "爬",
+     "z": "ㄆㄚˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "頂",
+     "z": "ㄉㄧㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:白費",
+   "target": "白費",
+   "text": "努力不會白費的。",
+   "ruby": [
+    {
+     "c": "努",
+     "z": "ㄋㄨˇ"
+    },
+    {
+     "c": "力",
+     "z": "ㄌㄧˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "白",
+     "z": "ㄅㄞˊ"
+    },
+    {
+     "c": "費",
+     "z": "ㄈㄟˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:燈絲",
+   "target": "燈絲",
+   "text": "燈泡裡的燈絲亮了。",
+   "ruby": [
+    {
+     "c": "燈",
+     "z": "ㄉㄥ"
+    },
+    {
+     "c": "泡",
+     "z": "ㄆㄠˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "燈",
+     "z": "ㄉㄥ"
+    },
+    {
+     "c": "絲",
+     "z": "ㄙ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:失敗",
+   "target": "失敗",
+   "text": "失敗了也不要放棄。",
+   "ruby": [
+    {
+     "c": "失",
+     "z": "ㄕ"
+    },
+    {
+     "c": "敗",
+     "z": "ㄅㄞˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "也",
+     "z": "ㄧㄝˇ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "放",
+     "z": "ㄈㄤˋ"
+    },
+    {
+     "c": "棄",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:實驗",
+   "target": "實驗",
+   "text": "我們做了一個小實驗。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "做",
+     "z": "ㄗㄨㄛˋ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "實",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "驗",
+     "z": "ㄧㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:歡呼",
+   "target": "歡呼",
+   "text": "大家開心地歡呼。",
+   "ruby": [
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "家",
+     "z": "ㄐㄧㄚ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "地",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "歡",
+     "z": "ㄏㄨㄢ"
+    },
+    {
+     "c": "呼",
+     "z": "ㄏㄨ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:改良",
+   "target": "改良",
+   "text": "他改良了紙飛機。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "改",
+     "z": "ㄍㄞˇ"
+    },
+    {
+     "c": "良",
+     "z": "ㄌㄧㄤˊ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "紙",
+     "z": "ㄓˇ"
+    },
+    {
+     "c": "飛",
+     "z": "ㄈㄟ"
+    },
+    {
+     "c": "機",
+     "z": "ㄐㄧ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:持久",
+   "target": "持久",
+   "text": "這個電池很持久。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "電",
+     "z": "ㄉㄧㄢˋ"
+    },
+    {
+     "c": "池",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "持",
+     "z": "ㄔˊ"
+    },
+    {
+     "c": "久",
+     "z": "ㄐㄧㄡˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-b-l09:example-word:便宜",
+   "target": "便宜",
+   "text": "這支鉛筆很便宜。",
+   "ruby": [
+    {
+     "c": "這",
+     "z": "ㄓㄜˋ"
+    },
+    {
+     "c": "支",
+     "z": "ㄓ"
+    },
+    {
+     "c": "鉛",
+     "z": "ㄑㄧㄢ"
+    },
+    {
+     "c": "筆",
+     "z": "ㄅㄧˇ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "便",
+     "z": "ㄆㄧㄢˊ"
+    },
+    {
+     "c": "宜",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:歲",
+   "type": "dictation",
+   "target": "歲",
+   "line": "我今年八歲，讀二年級。（歲ㄙㄨㄟˋ）",
+   "zhuyin": "ㄙㄨㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:燈",
+   "type": "dictation",
+   "target": "燈",
+   "line": "晚上開燈看書比較清楚。（燈ㄉㄥ）",
+   "zhuyin": "ㄉㄥ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:賣",
+   "type": "dictation",
+   "target": "賣",
+   "line": "市場裡有人賣新鮮水果。（賣ㄇㄞˋ）",
+   "zhuyin": "ㄇㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:非",
+   "type": "dictation",
+   "target": "非",
+   "line": "這件事非常有趣又好玩。（非ㄈㄟ）",
+   "zhuyin": "ㄈㄟ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:貴",
+   "type": "dictation",
+   "target": "貴",
+   "line": "這枝筆不貴，只要十元。（貴ㄍㄨㄟˋ）",
+   "zhuyin": "ㄍㄨㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:買",
+   "type": "dictation",
+   "target": "買",
+   "line": "媽媽買了牛奶和麵包。（買ㄇㄞˇ）",
+   "zhuyin": "ㄇㄞˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:燒",
+   "type": "dictation",
+   "target": "燒",
+   "line": "奶奶燒了一鍋熱湯。（燒ㄕㄠ）",
+   "zhuyin": "ㄕㄠ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:壞",
+   "type": "dictation",
+   "target": "壞",
+   "line": "我的玩具車壞掉了。（壞ㄏㄨㄞˋ）",
+   "zhuyin": "ㄏㄨㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:功",
+   "type": "dictation",
+   "target": "功",
+   "line": "努力練習就會成功。（功ㄍㄨㄥ）",
+   "zhuyin": "ㄍㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:費",
+   "type": "dictation",
+   "target": "費",
+   "line": "不要浪費食物和水。（費ㄈㄟˋ）",
+   "zhuyin": "ㄈㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:絲",
+   "type": "dictation",
+   "target": "絲",
+   "line": "蜘蛛吐絲結網抓蟲子。（絲ㄙ）",
+   "zhuyin": "ㄙ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:敗",
+   "type": "dictation",
+   "target": "敗",
+   "line": "失敗了也不要放棄。（敗ㄅㄞˋ）",
+   "zhuyin": "ㄅㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:實",
+   "type": "dictation",
+   "target": "實",
+   "line": "他說話很誠實，不騙人。（實ㄕˊ）",
+   "zhuyin": "ㄕˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:驗",
+   "type": "dictation",
+   "target": "驗",
+   "line": "我們做實驗觀察種子。（驗ㄧㄢˋ）",
+   "zhuyin": "ㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:呼",
+   "type": "dictation",
+   "target": "呼",
+   "line": "大家歡呼著迎接冠軍。（呼ㄏㄨ）",
+   "zhuyin": "ㄏㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:良",
+   "type": "dictation",
+   "target": "良",
+   "line": "良好的習慣要從小養成。（良ㄌㄧㄤˊ）",
+   "zhuyin": "ㄌㄧㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:持",
+   "type": "dictation",
+   "target": "持",
+   "line": "堅持運動身體會更健康。（持ㄔˊ）",
+   "zhuyin": "ㄔˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-char:宜",
+   "type": "dictation",
+   "target": "宜",
+   "line": "便宜的文具也可以很好用。（宜ㄧˊ）",
+   "zhuyin": "ㄧˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:油燈",
+   "type": "dictation",
+   "target": "油燈",
+   "line": "桌上放著一盞油燈。（語詞：油燈）",
+   "zhuyin": "ㄧㄡˊ ㄉㄥ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:非常",
+   "type": "dictation",
+   "target": "非常",
+   "line": "今天的天氣非常好。（語詞：非常）",
+   "zhuyin": "ㄈㄟ ㄔㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:成功",
+   "type": "dictation",
+   "target": "成功",
+   "line": "他成功爬上山頂。（語詞：成功）",
+   "zhuyin": "ㄔㄥˊ ㄍㄨㄥ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:白費",
+   "type": "dictation",
+   "target": "白費",
+   "line": "努力不會白費的。（語詞：白費）",
+   "zhuyin": "ㄅㄞˊ ㄈㄟˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:燈絲",
+   "type": "dictation",
+   "target": "燈絲",
+   "line": "燈泡裡的燈絲亮了。（語詞：燈絲）",
+   "zhuyin": "ㄉㄥ ㄙ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:失敗",
+   "type": "dictation",
+   "target": "失敗",
+   "line": "失敗了也不要放棄。（語詞：失敗）",
+   "zhuyin": "ㄕ ㄅㄞˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:實驗",
+   "type": "dictation",
+   "target": "實驗",
+   "line": "我們做了一個小實驗。（語詞：實驗）",
+   "zhuyin": "ㄕˊ ㄧㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:歡呼",
+   "type": "dictation",
+   "target": "歡呼",
+   "line": "大家開心地歡呼。（語詞：歡呼）",
+   "zhuyin": "ㄏㄨㄢ ㄏㄨ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:改良",
+   "type": "dictation",
+   "target": "改良",
+   "line": "他改良了紙飛機。（語詞：改良）",
+   "zhuyin": "ㄍㄞˇ ㄌㄧㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:持久",
+   "type": "dictation",
+   "target": "持久",
+   "line": "這個電池很持久。（語詞：持久）",
+   "zhuyin": "ㄔˊ ㄐㄧㄡˇ"
+  },
+  {
+   "id": "hanlin-g2-b-l09:dictation-word:便宜",
+   "type": "dictation",
+   "target": "便宜",
+   "line": "這支鉛筆很便宜。（語詞：便宜）",
+   "zhuyin": "ㄆㄧㄢˊ ㄧˊ"
+  }
+ ]
 }

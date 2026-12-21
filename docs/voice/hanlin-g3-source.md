@@ -1,0 +1,15 @@
+# 翰林三年級語音來源登錄（看板 #398／#453／#509，#638 補登錄）
+
+- 範圍：voice manifest 四分片 hanlin-g3 條目 0；本冊條目全在增補檔
+  `docs/voice/manifest-additions-board398.json`（2580 筆，hanlin-g3 新條目 1929、
+  其餘為指向既有同文錄音的 alias）與
+  `docs/voice/manifest-additions-board453.json`（468 筆，hanlin-g3 264 筆）。
+  合併（同 `scripts/voice-manifest.mjs` 語意）後 hanlin-g3 共 2188 筆，
+  由 `docs/source-registry.json` voice/hanlin-g3 宣告對帳。
+- 生成工具：gTTS（Google Text-to-Speech）lang=zh-TW，固定同一聲音。
+  #398 新生成 1929 段（mp3 mono 24kHz 40kbps，2026-12-20，卡上證據）；
+  #453 新生成 259 段、alias 210 筆次（見 `hanlin-g3-board453-source.md`）；
+  #509 兩句縮短重生成 2 段（見 `hanlin-g3-board509-source.md`）。
+  全批同工具同聲音，未複製任何既有音檔，未付費、未註冊帳號。
+- 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），id 一一對應；
+  alias 條目重用既有同文錄音、不重複生成，來源同其指向的既有條目所在冊登錄。

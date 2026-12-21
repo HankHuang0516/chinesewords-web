@@ -9637,5 +9637,481 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g2-a-l06:example-word:草叢",
+   "target": "草叢",
+   "text": "草叢裡躲著一隻貓。",
+   "ruby": [
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "叢",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "躲",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "著",
+     "z": "˙ㄓㄜ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧ"
+    },
+    {
+     "c": "隻",
+     "z": "ㄓ"
+    },
+    {
+     "c": "貓",
+     "z": "ㄇㄠ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06:example-word:奶奶",
+   "target": "奶奶",
+   "text": "奶奶煮了好吃的湯。",
+   "ruby": [
+    {
+     "c": "奶",
+     "z": "ㄋㄞˇ"
+    },
+    {
+     "c": "奶",
+     "z": "˙ㄋㄞ"
+    },
+    {
+     "c": "煮",
+     "z": "ㄓㄨˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "湯",
+     "z": "ㄊㄤ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06:example-word:晚飯",
+   "target": "晚飯",
+   "text": "我們一起吃晚飯。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˋ"
+    },
+    {
+     "c": "起",
+     "z": "ㄑㄧˇ"
+    },
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "晚",
+     "z": "ㄨㄢˇ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06:example-word:散步",
+   "target": "散步",
+   "text": "晚飯後我們去散步。",
+   "ruby": [
+    {
+     "c": "晚",
+     "z": "ㄨㄢˇ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "後",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "們",
+     "z": "˙ㄇㄣ"
+    },
+    {
+     "c": "去",
+     "z": "ㄑㄩˋ"
+    },
+    {
+     "c": "散",
+     "z": "ㄙㄢˋ"
+    },
+    {
+     "c": "步",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06:example-word:竹林",
+   "target": "竹林",
+   "text": "竹林裡風吹沙沙響。",
+   "ruby": [
+    {
+     "c": "竹",
+     "z": "ㄓㄨˊ"
+    },
+    {
+     "c": "林",
+     "z": "ㄌㄧㄣˊ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "沙",
+     "z": "ㄕㄚ"
+    },
+    {
+     "c": "沙",
+     "z": "ㄕㄚ"
+    },
+    {
+     "c": "響",
+     "z": "ㄒㄧㄤˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06:example-word:盡頭",
+   "target": "盡頭",
+   "text": "小路的盡頭是公園。",
+   "ruby": [
+    {
+     "c": "小",
+     "z": "ㄒㄧㄠˇ"
+    },
+    {
+     "c": "路",
+     "z": "ㄌㄨˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "盡",
+     "z": "ㄐㄧㄣˋ"
+    },
+    {
+     "c": "頭",
+     "z": "ㄊㄡˊ"
+    },
+    {
+     "c": "是",
+     "z": "ㄕˋ"
+    },
+    {
+     "c": "公",
+     "z": "ㄍㄨㄥ"
+    },
+    {
+     "c": "園",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l06:example-word:眼睛",
+   "target": "眼睛",
+   "text": "她的眼睛又大又亮。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "眼",
+     "z": "ㄧㄢˇ"
+    },
+    {
+     "c": "睛",
+     "z": "ㄐㄧㄥ"
+    },
+    {
+     "c": "又",
+     "z": "ㄧㄡˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "又",
+     "z": "ㄧㄡˋ"
+    },
+    {
+     "c": "亮",
+     "z": "ㄌㄧㄤˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:月",
+   "type": "dictation",
+   "target": "月",
+   "line": "彎彎的月亮掛在夜空中。（月ㄩㄝˋ）",
+   "zhuyin": "ㄩㄝˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:奶",
+   "type": "dictation",
+   "target": "奶",
+   "line": "奶奶煮了熱湯給我喝。（奶ㄋㄞˇ）",
+   "zhuyin": "ㄋㄞˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:晚",
+   "type": "dictation",
+   "target": "晚",
+   "line": "晚上我們一起看星星。（晚ㄨㄢˇ）",
+   "zhuyin": "ㄨㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:飯",
+   "type": "dictation",
+   "target": "飯",
+   "line": "晚餐我吃了一碗飯。（飯ㄈㄢˋ）",
+   "zhuyin": "ㄈㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:散",
+   "type": "dictation",
+   "target": "散",
+   "line": "晚飯後，我們去散步。（散ㄙㄢˋ）",
+   "zhuyin": "ㄙㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:屋",
+   "type": "dictation",
+   "target": "屋",
+   "line": "小屋旁邊有一棵樹。（屋ㄨ）",
+   "zhuyin": "ㄨ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:竹",
+   "type": "dictation",
+   "target": "竹",
+   "line": "竹子長得又高又直。（竹ㄓㄨˊ）",
+   "zhuyin": "ㄓㄨˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:林",
+   "type": "dictation",
+   "target": "林",
+   "line": "樹林裡有許多小鳥。（林ㄌㄧㄣˊ）",
+   "zhuyin": "ㄌㄧㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:頭",
+   "type": "dictation",
+   "target": "頭",
+   "line": "他抬頭看著天空。（頭ㄊㄡˊ）",
+   "zhuyin": "ㄊㄡˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:溪",
+   "type": "dictation",
+   "target": "溪",
+   "line": "小溪的水清清涼涼。（溪ㄒㄧ）",
+   "zhuyin": "ㄒㄧ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:旁",
+   "type": "dictation",
+   "target": "旁",
+   "line": "我坐在媽媽旁邊。（旁ㄆㄤˊ）",
+   "zhuyin": "ㄆㄤˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:暗",
+   "type": "dictation",
+   "target": "暗",
+   "line": "天暗了，我們回家吧。（暗ㄢˋ）",
+   "zhuyin": "ㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:眼",
+   "type": "dictation",
+   "target": "眼",
+   "line": "他的眼睛亮亮的，很有精神。（眼ㄧㄢˇ）",
+   "zhuyin": "ㄧㄢˇ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:睛",
+   "type": "dictation",
+   "target": "睛",
+   "line": "看書時，眼睛要好好保護。（睛ㄐㄧㄥ）",
+   "zhuyin": "ㄐㄧㄥ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:那",
+   "type": "dictation",
+   "target": "那",
+   "line": "那朵紅花開得真美。（那ㄋㄚˋ）",
+   "zhuyin": "ㄋㄚˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:聚",
+   "type": "dictation",
+   "target": "聚",
+   "line": "大家聚在一起吃晚餐。（聚ㄐㄩˋ）",
+   "zhuyin": "ㄐㄩˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:成",
+   "type": "dictation",
+   "target": "成",
+   "line": "小種子長成大樹了。（成ㄔㄥˊ）",
+   "zhuyin": "ㄔㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-char:顆",
+   "type": "dictation",
+   "target": "顆",
+   "line": "我吃了一顆甜甜的葡萄。（顆ㄎㄜ）",
+   "zhuyin": "ㄎㄜ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:草叢",
+   "type": "dictation",
+   "target": "草叢",
+   "line": "草叢裡躲著一隻貓。（語詞：草叢）",
+   "zhuyin": "ㄘㄠˇ ㄘㄨㄥˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:奶奶",
+   "type": "dictation",
+   "target": "奶奶",
+   "line": "奶奶煮了好吃的湯。（語詞：奶奶）",
+   "zhuyin": "ㄋㄞˇ ˙ㄋㄞ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:晚飯",
+   "type": "dictation",
+   "target": "晚飯",
+   "line": "我們一起吃晚飯。（語詞：晚飯）",
+   "zhuyin": "ㄨㄢˇ ㄈㄢˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:散步",
+   "type": "dictation",
+   "target": "散步",
+   "line": "晚飯後我們去散步。（語詞：散步）",
+   "zhuyin": "ㄙㄢˋ ㄅㄨˋ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:竹林",
+   "type": "dictation",
+   "target": "竹林",
+   "line": "竹林裡風吹沙沙響。（語詞：竹林）",
+   "zhuyin": "ㄓㄨˊ ㄌㄧㄣˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:盡頭",
+   "type": "dictation",
+   "target": "盡頭",
+   "line": "小路的盡頭是公園。（語詞：盡頭）",
+   "zhuyin": "ㄐㄧㄣˋ ㄊㄡˊ"
+  },
+  {
+   "id": "hanlin-g2-a-l06:dictation-word:眼睛",
+   "type": "dictation",
+   "target": "眼睛",
+   "line": "她的眼睛又大又亮。（語詞：眼睛）",
+   "zhuyin": "ㄧㄢˇ ㄐㄧㄥ"
+  }
+ ]
 }

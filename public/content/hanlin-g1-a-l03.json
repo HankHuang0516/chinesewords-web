@@ -3398,5 +3398,212 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "hanlin-g1-a-l03:example-word:火車",
+   "target": "火車",
+   "text": "火車開過大橋。",
+   "ruby": [
+    {
+     "c": "火",
+     "z": "ㄏㄨㄛˇ"
+    },
+    {
+     "c": "車",
+     "z": "ㄔㄜ"
+    },
+    {
+     "c": "開",
+     "z": "ㄎㄞ"
+    },
+    {
+     "c": "過",
+     "z": "ㄍㄨㄛˋ"
+    },
+    {
+     "c": "大",
+     "z": "ㄉㄚˋ"
+    },
+    {
+     "c": "橋",
+     "z": "ㄑㄧㄠˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l03:example-word:山洞",
+   "target": "山洞",
+   "text": "山洞裡面很黑。",
+   "ruby": [
+    {
+     "c": "山",
+     "z": "ㄕㄢ"
+    },
+    {
+     "c": "洞",
+     "z": "ㄉㄨㄥˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "面",
+     "z": "ㄇㄧㄢˋ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "黑",
+     "z": "ㄏㄟ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "hanlin-g1-a-l03:example-word:一個",
+   "target": "一個",
+   "text": "我有一個蘋果。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "一",
+     "z": "ㄧˊ"
+    },
+    {
+     "c": "個",
+     "z": "˙ㄍㄜ"
+    },
+    {
+     "c": "蘋",
+     "z": "ㄆㄧㄥˊ"
+    },
+    {
+     "c": "果",
+     "z": "ㄍㄨㄛˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:火",
+   "type": "dictation",
+   "target": "火",
+   "line": "火車來了。（火ㄏㄨㄛˇ）",
+   "zhuyin": "ㄏㄨㄛˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:車",
+   "type": "dictation",
+   "target": "車",
+   "line": "車子開走了。（車ㄔㄜ）",
+   "zhuyin": "ㄔㄜ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:山",
+   "type": "dictation",
+   "target": "山",
+   "line": "大山很高。（山ㄕㄢ）",
+   "zhuyin": "ㄕㄢ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:洞",
+   "type": "dictation",
+   "target": "洞",
+   "line": "洞裡很黑。（洞ㄉㄨㄥˋ）",
+   "zhuyin": "ㄉㄨㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:個",
+   "type": "dictation",
+   "target": "個",
+   "line": "我有一個球。（個ㄍㄜˋ）",
+   "zhuyin": "ㄍㄜˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:又",
+   "type": "dictation",
+   "target": "又",
+   "line": "風又來了。（又ㄧㄡˋ）",
+   "zhuyin": "ㄧㄡˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:出",
+   "type": "dictation",
+   "target": "出",
+   "line": "太陽出來了。（出ㄔㄨ）",
+   "zhuyin": "ㄔㄨ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:小",
+   "type": "dictation",
+   "target": "小",
+   "line": "小狗很可愛。（小ㄒㄧㄠˇ）",
+   "zhuyin": "ㄒㄧㄠˇ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:堆",
+   "type": "dictation",
+   "target": "堆",
+   "line": "一堆小石頭。（堆ㄉㄨㄟ）",
+   "zhuyin": "ㄉㄨㄟ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:開",
+   "type": "dictation",
+   "target": "開",
+   "line": "火車開走了。（開ㄎㄞ）",
+   "zhuyin": "ㄎㄞ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-char:心",
+   "type": "dictation",
+   "target": "心",
+   "line": "我很開心。（心ㄒㄧㄣ）",
+   "zhuyin": "ㄒㄧㄣ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-word:火車",
+   "type": "dictation",
+   "target": "火車",
+   "line": "火車開過大橋。（語詞：火車）",
+   "zhuyin": "ㄏㄨㄛˇ ㄔㄜ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-word:山洞",
+   "type": "dictation",
+   "target": "山洞",
+   "line": "山洞裡面很黑。（語詞：山洞）",
+   "zhuyin": "ㄕㄢ ㄉㄨㄥˋ"
+  },
+  {
+   "id": "hanlin-g1-a-l03:dictation-word:一個",
+   "type": "dictation",
+   "target": "一個",
+   "line": "我有一個蘋果。（語詞：一個）",
+   "zhuyin": "ㄧˊ ˙ㄍㄜ"
+  }
+ ]
 }

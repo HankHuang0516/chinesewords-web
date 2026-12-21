@@ -5681,5 +5681,819 @@
     ]
    }
   ]
- }
+ },
+ "examples": [
+  {
+   "id": "nani-g2-b-l01:example-word:心情",
+   "target": "心情",
+   "text": "今天我的心情很好。",
+   "ruby": [
+    {
+     "c": "今",
+     "z": "ㄐㄧㄣ"
+    },
+    {
+     "c": "天",
+     "z": "ㄊㄧㄢ"
+    },
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "心",
+     "z": "ㄒㄧㄣ"
+    },
+    {
+     "c": "情",
+     "z": "ㄑㄧㄥˊ"
+    },
+    {
+     "c": "很",
+     "z": "ㄏㄣˇ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:時候",
+   "target": "時候",
+   "text": "吃飯的時候不要說話。",
+   "ruby": [
+    {
+     "c": "吃",
+     "z": "ㄔ"
+    },
+    {
+     "c": "飯",
+     "z": "ㄈㄢˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "時",
+     "z": "ㄕˊ"
+    },
+    {
+     "c": "候",
+     "z": "ㄏㄡˋ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "要",
+     "z": "ㄧㄠˋ"
+    },
+    {
+     "c": "說",
+     "z": "ㄕㄨㄛ"
+    },
+    {
+     "c": "話",
+     "z": "ㄏㄨㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:翠綠",
+   "target": "翠綠",
+   "text": "翠綠的葉子真好看。",
+   "ruby": [
+    {
+     "c": "翠",
+     "z": "ㄘㄨㄟˋ"
+    },
+    {
+     "c": "綠",
+     "z": "ㄌㄩˋ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "葉",
+     "z": "ㄧㄝˋ"
+    },
+    {
+     "c": "子",
+     "z": "˙ㄗ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "好",
+     "z": "ㄏㄠˇ"
+    },
+    {
+     "c": "看",
+     "z": "ㄎㄢˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:滑梯",
+   "target": "滑梯",
+   "text": "弟弟從滑梯滑下來。",
+   "ruby": [
+    {
+     "c": "弟",
+     "z": "ㄉㄧˋ"
+    },
+    {
+     "c": "弟",
+     "z": "˙ㄉㄧ"
+    },
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "滑",
+     "z": "ㄏㄨㄚˊ"
+    },
+    {
+     "c": "梯",
+     "z": "ㄊㄧ"
+    },
+    {
+     "c": "滑",
+     "z": "ㄏㄨㄚˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "來",
+     "z": "ㄌㄞˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:游泳",
+   "target": "游泳",
+   "text": "我終於學會游泳了。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "終",
+     "z": "ㄓㄨㄥ"
+    },
+    {
+     "c": "於",
+     "z": "ㄩˊ"
+    },
+    {
+     "c": "學",
+     "z": "ㄒㄩㄝˊ"
+    },
+    {
+     "c": "會",
+     "z": "ㄏㄨㄟˋ"
+    },
+    {
+     "c": "游",
+     "z": "ㄧㄡˊ"
+    },
+    {
+     "c": "泳",
+     "z": "ㄩㄥˇ"
+    },
+    {
+     "c": "了",
+     "z": "˙ㄌㄜ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:眼淚",
+   "target": "眼淚",
+   "text": "眼淚從臉上流下。",
+   "ruby": [
+    {
+     "c": "眼",
+     "z": "ㄧㄢˇ"
+    },
+    {
+     "c": "淚",
+     "z": "ㄌㄟˋ"
+    },
+    {
+     "c": "從",
+     "z": "ㄘㄨㄥˊ"
+    },
+    {
+     "c": "臉",
+     "z": "ㄌㄧㄢˇ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "流",
+     "z": "ㄌㄧㄡˊ"
+    },
+    {
+     "c": "下",
+     "z": "ㄒㄧㄚˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:火紅",
+   "target": "火紅",
+   "text": "火紅的夕陽真美。",
+   "ruby": [
+    {
+     "c": "火",
+     "z": "ㄏㄨㄛˇ"
+    },
+    {
+     "c": "紅",
+     "z": "ㄏㄨㄥˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "夕",
+     "z": "ㄒㄧˋ"
+    },
+    {
+     "c": "陽",
+     "z": "ㄧㄤˊ"
+    },
+    {
+     "c": "真",
+     "z": "ㄓㄣ"
+    },
+    {
+     "c": "美",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:奔跑",
+   "target": "奔跑",
+   "text": "馬兒在草原奔跑。",
+   "ruby": [
+    {
+     "c": "馬",
+     "z": "ㄇㄚˇ"
+    },
+    {
+     "c": "兒",
+     "z": "ㄦˊ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "草",
+     "z": "ㄘㄠˇ"
+    },
+    {
+     "c": "原",
+     "z": "ㄩㄢˊ"
+    },
+    {
+     "c": "奔",
+     "z": "ㄅㄣ"
+    },
+    {
+     "c": "跑",
+     "z": "ㄆㄠˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:怒氣",
+   "target": "怒氣",
+   "text": "他深呼吸消怒氣。",
+   "ruby": [
+    {
+     "c": "他",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "深",
+     "z": "ㄕㄣ"
+    },
+    {
+     "c": "呼",
+     "z": "ㄏㄨ"
+    },
+    {
+     "c": "吸",
+     "z": "ㄒㄧ"
+    },
+    {
+     "c": "消",
+     "z": "ㄒㄧㄠ"
+    },
+    {
+     "c": "怒",
+     "z": "ㄋㄨˋ"
+    },
+    {
+     "c": "氣",
+     "z": "ㄑㄧˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:潔白",
+   "target": "潔白",
+   "text": "潔白的雪蓋住屋頂。",
+   "ruby": [
+    {
+     "c": "潔",
+     "z": "ㄐㄧㄝˊ"
+    },
+    {
+     "c": "白",
+     "z": "ㄅㄞˊ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "雪",
+     "z": "ㄒㄩㄝˇ"
+    },
+    {
+     "c": "蓋",
+     "z": "ㄍㄞˋ"
+    },
+    {
+     "c": "住",
+     "z": "ㄓㄨˋ"
+    },
+    {
+     "c": "屋",
+     "z": "ㄨ"
+    },
+    {
+     "c": "頂",
+     "z": "ㄉㄧㄥˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:跳舞",
+   "target": "跳舞",
+   "text": "她在舞台上跳舞。",
+   "ruby": [
+    {
+     "c": "她",
+     "z": "ㄊㄚ"
+    },
+    {
+     "c": "在",
+     "z": "ㄗㄞˋ"
+    },
+    {
+     "c": "舞",
+     "z": "ㄨˇ"
+    },
+    {
+     "c": "台",
+     "z": "ㄊㄞˊ"
+    },
+    {
+     "c": "上",
+     "z": "ㄕㄤˋ"
+    },
+    {
+     "c": "跳",
+     "z": "ㄊㄧㄠˋ"
+    },
+    {
+     "c": "舞",
+     "z": "ㄨˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:各種",
+   "target": "各種",
+   "text": "商店裡有各種玩具。",
+   "ruby": [
+    {
+     "c": "商",
+     "z": "ㄕㄤ"
+    },
+    {
+     "c": "店",
+     "z": "ㄉㄧㄢˋ"
+    },
+    {
+     "c": "裡",
+     "z": "ㄌㄧˇ"
+    },
+    {
+     "c": "有",
+     "z": "ㄧㄡˇ"
+    },
+    {
+     "c": "各",
+     "z": "ㄍㄜˋ"
+    },
+    {
+     "c": "種",
+     "z": "ㄓㄨㄥˇ"
+    },
+    {
+     "c": "玩",
+     "z": "ㄨㄢˊ"
+    },
+    {
+     "c": "具",
+     "z": "ㄐㄩˋ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:不同",
+   "target": "不同",
+   "text": "每朵花的顏色都不同。",
+   "ruby": [
+    {
+     "c": "每",
+     "z": "ㄇㄟˇ"
+    },
+    {
+     "c": "朵",
+     "z": "ㄉㄨㄛˇ"
+    },
+    {
+     "c": "花",
+     "z": "ㄏㄨㄚ"
+    },
+    {
+     "c": "的",
+     "z": "˙ㄉㄜ"
+    },
+    {
+     "c": "顏",
+     "z": "ㄧㄢˊ"
+    },
+    {
+     "c": "色",
+     "z": "ㄙㄜˋ"
+    },
+    {
+     "c": "都",
+     "z": "ㄉㄡ"
+    },
+    {
+     "c": "不",
+     "z": "ㄅㄨˋ"
+    },
+    {
+     "c": "同",
+     "z": "ㄊㄨㄥˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  },
+  {
+   "id": "nani-g2-b-l01:example-word:感受",
+   "target": "感受",
+   "text": "我感受微風吹拂。",
+   "ruby": [
+    {
+     "c": "我",
+     "z": "ㄨㄛˇ"
+    },
+    {
+     "c": "感",
+     "z": "ㄍㄢˇ"
+    },
+    {
+     "c": "受",
+     "z": "ㄕㄡˋ"
+    },
+    {
+     "c": "微",
+     "z": "ㄨㄟˊ"
+    },
+    {
+     "c": "風",
+     "z": "ㄈㄥ"
+    },
+    {
+     "c": "吹",
+     "z": "ㄔㄨㄟ"
+    },
+    {
+     "c": "拂",
+     "z": "ㄈㄨˊ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "nani-g2-b-l01:dictation-char:情",
+   "type": "dictation",
+   "target": "情",
+   "line": "今天心情好。（情ㄑㄧㄥˊ）",
+   "zhuyin": "ㄑㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:候",
+   "type": "dictation",
+   "target": "候",
+   "line": "下課時候到。（候ㄏㄡˋ）",
+   "zhuyin": "ㄏㄡˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:翠",
+   "type": "dictation",
+   "target": "翠",
+   "line": "山是翠綠的。（翠ㄘㄨㄟˋ）",
+   "zhuyin": "ㄘㄨㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:溜",
+   "type": "dictation",
+   "target": "溜",
+   "line": "我溜滑梯。（溜ㄌㄧㄡ）",
+   "zhuyin": "ㄌㄧㄡ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:滑",
+   "type": "dictation",
+   "target": "滑",
+   "line": "滑梯好高。（滑ㄏㄨㄚˊ）",
+   "zhuyin": "ㄏㄨㄚˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:傳",
+   "type": "dictation",
+   "target": "傳",
+   "line": "他傳球給我。（傳ㄔㄨㄢˊ）",
+   "zhuyin": "ㄔㄨㄢˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:深",
+   "type": "dictation",
+   "target": "深",
+   "line": "海水很深。（深ㄕㄣ）",
+   "zhuyin": "ㄕㄣ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:泳",
+   "type": "dictation",
+   "target": "泳",
+   "line": "魚游泳快。（泳ㄩㄥˇ）",
+   "zhuyin": "ㄩㄥˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:淚",
+   "type": "dictation",
+   "target": "淚",
+   "line": "她流眼淚。（淚ㄌㄟˋ）",
+   "zhuyin": "ㄌㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:火",
+   "type": "dictation",
+   "target": "火",
+   "line": "太陽火紅。（火ㄏㄨㄛˇ）",
+   "zhuyin": "ㄏㄨㄛˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:奔",
+   "type": "dictation",
+   "target": "奔",
+   "line": "馬奔跑快。（奔ㄅㄣ）",
+   "zhuyin": "ㄅㄣ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:怒",
+   "type": "dictation",
+   "target": "怒",
+   "line": "他有怒氣。（怒ㄋㄨˋ）",
+   "zhuyin": "ㄋㄨˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:拋",
+   "type": "dictation",
+   "target": "拋",
+   "line": "我拋球高。（拋ㄆㄠ）",
+   "zhuyin": "ㄆㄠ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:潔",
+   "type": "dictation",
+   "target": "潔",
+   "line": "雲潔白美。（潔ㄐㄧㄝˊ）",
+   "zhuyin": "ㄐㄧㄝˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:舞",
+   "type": "dictation",
+   "target": "舞",
+   "line": "她跳舞美。（舞ㄨˇ）",
+   "zhuyin": "ㄨˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:各",
+   "type": "dictation",
+   "target": "各",
+   "line": "各種花開。（各ㄍㄜˋ）",
+   "zhuyin": "ㄍㄜˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:同",
+   "type": "dictation",
+   "target": "同",
+   "line": "同學來了。（同ㄊㄨㄥˊ）",
+   "zhuyin": "ㄊㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-char:受",
+   "type": "dictation",
+   "target": "受",
+   "line": "我感受風。（受ㄕㄡˋ）",
+   "zhuyin": "ㄕㄡˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:心情",
+   "type": "dictation",
+   "target": "心情",
+   "line": "今天我的心情很好。（語詞：心情）",
+   "zhuyin": "ㄒㄧㄣ ㄑㄧㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:時候",
+   "type": "dictation",
+   "target": "時候",
+   "line": "吃飯的時候不要說話。（語詞：時候）",
+   "zhuyin": "ㄕˊ ㄏㄡˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:翠綠",
+   "type": "dictation",
+   "target": "翠綠",
+   "line": "翠綠的葉子真好看。（語詞：翠綠）",
+   "zhuyin": "ㄘㄨㄟˋ ㄌㄩˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:滑梯",
+   "type": "dictation",
+   "target": "滑梯",
+   "line": "弟弟從滑梯滑下來。（語詞：滑梯）",
+   "zhuyin": "ㄏㄨㄚˊ ㄊㄧ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:游泳",
+   "type": "dictation",
+   "target": "游泳",
+   "line": "我終於學會游泳了。（語詞：游泳）",
+   "zhuyin": "ㄧㄡˊ ㄩㄥˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:眼淚",
+   "type": "dictation",
+   "target": "眼淚",
+   "line": "眼淚從臉上流下。（語詞：眼淚）",
+   "zhuyin": "ㄧㄢˇ ㄌㄟˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:火紅",
+   "type": "dictation",
+   "target": "火紅",
+   "line": "火紅的夕陽真美。（語詞：火紅）",
+   "zhuyin": "ㄏㄨㄛˇ ㄏㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:奔跑",
+   "type": "dictation",
+   "target": "奔跑",
+   "line": "馬兒在草原奔跑。（語詞：奔跑）",
+   "zhuyin": "ㄅㄣ ㄆㄠˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:怒氣",
+   "type": "dictation",
+   "target": "怒氣",
+   "line": "他深呼吸消怒氣。（語詞：怒氣）",
+   "zhuyin": "ㄋㄨˋ ㄑㄧˋ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:潔白",
+   "type": "dictation",
+   "target": "潔白",
+   "line": "潔白的雪蓋住屋頂。（語詞：潔白）",
+   "zhuyin": "ㄐㄧㄝˊ ㄅㄞˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:跳舞",
+   "type": "dictation",
+   "target": "跳舞",
+   "line": "她在舞台上跳舞。（語詞：跳舞）",
+   "zhuyin": "ㄊㄧㄠˋ ㄨˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:各種",
+   "type": "dictation",
+   "target": "各種",
+   "line": "商店裡有各種玩具。（語詞：各種）",
+   "zhuyin": "ㄍㄜˋ ㄓㄨㄥˇ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:不同",
+   "type": "dictation",
+   "target": "不同",
+   "line": "每朵花的顏色都不同。（語詞：不同）",
+   "zhuyin": "ㄅㄨˋ ㄊㄨㄥˊ"
+  },
+  {
+   "id": "nani-g2-b-l01:dictation-word:感受",
+   "type": "dictation",
+   "target": "感受",
+   "line": "我感受微風吹拂。（語詞：感受）",
+   "zhuyin": "ㄍㄢˇ ㄕㄡˋ"
+  }
+ ]
 }
