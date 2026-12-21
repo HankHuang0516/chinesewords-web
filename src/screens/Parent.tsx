@@ -255,8 +255,9 @@ export function Parent({
           </button>
         ) : (
           <div ref={confirmClearRef} className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎">
-            <p>確定要清除全部進度嗎？星星和紀錄都會不見。</p>
-            {clearFailed && <p role="alert">這台裝置無法儲存變更，學習進度沒有清除。</p>}
+            {clearFailed
+              ? <p key="error" role="alert">無法儲存，進度未清除。</p>
+              : <p key="confirm">確定要清除全部進度嗎？星星和紀錄都會不見。</p>}
             <div className="sentence-actions">
               <button
                 type="button"

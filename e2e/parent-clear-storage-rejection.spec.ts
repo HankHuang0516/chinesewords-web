@@ -33,7 +33,7 @@ test('國小家長頁清除寫入被拒時保留進度，恢復寫入後才清�
   const stored = () => page.evaluate(k => JSON.parse(localStorage.getItem(k) || '{}').quizStars, key);
   expect(await stored()).toEqual(prior.quizStars);
   await expect(stars).toHaveAttribute('aria-label', '測驗共 3 顆星', {timeout:1500});
-  await expect(dialog.getByRole('alert')).toHaveText('這台裝置無法儲存變更，學習進度沒有清除。');
+  await expect(dialog.getByRole('alert')).toHaveText('無法儲存，進度未清除。');
   await expect(confirm).toBeVisible();
   await page.evaluate(() => document.dispatchEvent(new Event('qa-allow-clear-write')));
   await confirm.click();
