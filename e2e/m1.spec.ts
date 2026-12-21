@@ -122,13 +122,17 @@ test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', as
   await expect(page).toHaveURL(/#\/$/);
 });
 
-test('ready 的每一課地圖打得開、每字筆數 = hanziWriter.strokes 長度', async (
+const readyChunks = Array.from({ length: Math.ceil(ready.length / 10) }, (_, i) =>
+  ready.slice(i * 10, i * 10 + 10),
+);
+for (const [chunkIndex, chunk] of readyChunks.entries()) {
+test(`ready 第 ${chunkIndex + 1} 組（${chunk[0].id} 起 ${chunk.length} 課）地圖打得開、每字筆數 = hanziWriter.strokes 長度`, async (
   { page },
   testInfo,
 ) => {
   test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   test.setTimeout(600_000);
-  for (const entry of ready) {
+  for (const entry of chunk) {
     const lesson = JSON.parse(readFileSync(`public/${entry.file}`, 'utf-8')) as Lesson;
     await page.goto(`./#/lesson/${entry.id}`);
     await expect(page.locator('[data-testid="station"]')).toHaveCount(lesson.chars.length, { timeout: 30_000 });
@@ -144,6 +148,7 @@ test('ready 的每一課地圖打得開、每字筆數 = hanziWriter.strokes 長
     }
   }
 });
+}
 
 test('手機 390×844：字卡拖得動、沒有超出畫面', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', '只在手機跑');

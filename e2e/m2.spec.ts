@@ -102,7 +102,8 @@ async function expectLessonImage(page: Page, selector: string) {
   )).toBe(true);
 }
 
-test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
+for (let groupIndex = 0; groupIndex < lesson1.groups.length; groupIndex++) {
+test(`第 1 課第 ${groupIndex + 1} 組從頭玩到${groupIndex === lesson1.groups.length - 1 ? '故事書' : '小測驗'}`, async ({ page }, testInfo) => {
   const field = testInfo.project.name === 'mobile';
   if (field) await page.setViewportSize({width:412,height:730});
   const done = new Set<string>();
@@ -119,11 +120,16 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
     await page.setViewportSize({width:412,height:730});
   }
   test.setTimeout(600_000);
+  if (groupIndex > 0) {
+    await seedProgress(page, learnedProgress(lesson1.groups.slice(0, groupIndex).flat(), {
+      quizStars: { 'k1-01': Array(groupIndex).fill(3) },
+    }));
+  }
   await page.goto('./#/');
   await page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]').click();
 
   await shot('map');
-  for (let gi = 0; gi < lesson1.groups.length; gi++) {
+  for (let gi = groupIndex; gi <= groupIndex; gi++) {
     for (const char of lesson1.groups[gi]) {
       const data = lesson1.chars.find((c) => c.char === char)!;
       await page.locator(`[data-testid="station"][data-char="${char}"]`).click();
@@ -173,7 +179,7 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
     await expect(quizStation).toHaveAttribute('data-state', 'done');
   }
 
-  if (field) {
+  if (field && groupIndex === lesson1.groups.length - 1) {
     await page.locator('[data-testid="quiz-station"][data-quiz-index="0"]').click();
     const item = lesson1.quizzes[0].items[0];
     const wrong = item.options.find(choice => choice !== item.answer)!;
@@ -188,6 +194,7 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
     await page.getByTestId('quiz-exhausted').getByRole('button',{name:'回地圖'}).click();
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('chinesewords-progress')!).quizStars['k1-01'][0])).toBe(3);
   }
+  if (groupIndex === lesson1.groups.length - 1) {
   const storyStation = page.locator('[data-testid="story-station"]');
   await expect(storyStation).toHaveAttribute('data-state', 'unlocked');
   await storyStation.click();
@@ -205,7 +212,9 @@ test('第 1 課從頭玩到故事書', async ({ page }, testInfo) => {
   await expect(page.locator('[data-testid="story-done"]')).toContainText('第 1 課完成');
   await page.locator('[data-testid="btn-back-map"]').click();
   await expect(storyStation).toHaveAttribute('data-state', 'done');
+  }
 });
+}
 
 test('家長頁長按 2 秒進入、看得到錯題；設定關注音生效', async ({ page }, testInfo) => {
   test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
