@@ -227,7 +227,7 @@ export function sayRestLine(detail?: string): void {
 // 圓圓台詞（9 分類 40 句）：固定聲音 .mp3.b64，帶 ?v= 版本參數也要解碼播放
 // （resolveRecordingUrl 先切掉 ? 再判 .mp3.b64）。錄音失敗才退回瀏覽器朗讀。
 export function companionLineUrl(line: CompanionLine): string {
-  return `${import.meta.env.BASE_URL}voice/companions/yuanyuan/${line.file}?v=102`;
+  return `${import.meta.env.BASE_URL}voice/companions/yuanyuan/${line.file}?v=104`;
 }
 
 export function sayCompanionLine(line: CompanionLine, detail?: string): void {
