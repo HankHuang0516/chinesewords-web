@@ -35,11 +35,19 @@ test('返回首頁 scrollY 精確還原 600', async ({ page }) => {
     const els = [...document.querySelectorAll<HTMLElement>('[data-testid="lesson-card"]')];
     (els.find((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < 800; }) || els[0]).click();
   });
-  await page.locator('button').filter({ hasText: 'ㄅ' }).first().click();
+  await expect(page).toHaveURL(/#\/lesson\/bpmf-\d+$/);
+  const station = page.locator('[data-testid="station"][data-char]:enabled').first();
+  await expect(station).toBeVisible();
+  const symbol = await station.getAttribute('data-char');
+  expect(symbol).toBeTruthy();
+  await station.click();
   await expect(page.getByTestId('image-memory')).toBeVisible();
+  expect(decodeURIComponent(new URL(page.url()).hash).endsWith('/char/' + symbol + '/image')).toBe(true);
   await page.goBack();
-  await page.waitForTimeout(800);
+  await expect(page).toHaveURL(/#\/lesson\/bpmf-\d+$/);
   await page.goBack();
+  await expect(page).toHaveURL(/#\/?$/);
+  // 保留延遲語音提示出現後的驗證，避免只檢查初次還原。
   await page.waitForTimeout(1800);
   expect(await page.evaluate(() => scrollY)).toBe(600);
 });
