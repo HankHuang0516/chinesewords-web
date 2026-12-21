@@ -282,3 +282,11 @@
 /* 幼稚園ㄅㄆㄇ：題目圖是正方形黏土圖，圓角置中 */
 .clay-quiz .quiz-pic > img[src*="/bpmf-"] { width:auto; max-width:100%; aspect-ratio:1/1; border-radius:22px; }
 .clay-quiz .quiz-listen { font-size:22px; padding:14px 22px; }
+
+/* Keep the story, 56px companion controls and trail in distinct bands.
+   The trail inlet tapers as the canvas gets taller, with no jump at 320px. */
+@media (max-width:640px) {
+  .screen.clay-lesson-map { min-height:max(568px,100dvh); }
+  .clay-lesson-map .companion-bubble { top:calc(30.8% + 64px); }
+  .clay-lesson-map .map-path { top:max(0px,calc(380px - 46%)); }
+}
