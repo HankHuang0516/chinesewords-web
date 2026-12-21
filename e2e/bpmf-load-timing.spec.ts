@@ -1,3 +1,4 @@
+import { imageToStroke } from './bpmf-image-flow';
 import { expect, test } from '@playwright/test';
 
 const lessonPath = (id: string) => (url: URL) => url.pathname.endsWith('/content/' + id + '.json');
@@ -27,7 +28,7 @@ test('上一課的 404 晚回時，新課仍可開始寫字', async ({ page }) =
     await page.waitForTimeout(250);
     await expect(station).toBeVisible();
     await station.click();
-    await expect(page.getByTestId('writer-box')).toBeVisible();
+    await imageToStroke(page);
   } finally {
     release();
   }
