@@ -1,7 +1,7 @@
 // 看板 #742：錯調 3 筆修復接線。bpmf 一筆索引指向 .mp3 實檔
 //（#592 教訓；.mp3.b64 來源合併時 assets.decode 解成 .mp3 並移除 .b64，
 // 解碼前後兩種狀態都守實際入口）；圓圓 ending-02/hint-05 維持 .mp3.b64
-// 檔名覆寫內容，版本參數 bump 到 v=105 避免舊快取（排 #740 v=104 後）。
+// 檔名覆寫內容，版本參數 bump 到 v=106 避免舊快取。
 // 兩者皆無或檔頭錯就失敗。
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,7 +20,7 @@ describe('看板 #742 錯調3筆語音接線', () => {
     const index = JSON.parse(
       readFileSync(join(process.cwd(), 'public/voice/bpmf/index.json'), 'utf8'),
     ) as { version: string; files: Record<string, string> };
-    expect(index.version).toBe('bpmf-742fix1');
+    expect(index.version).toBe('bpmf-740fix2');
     expect(index.files['答對了！衣服的ㄧ']).toBe('bpmf/bpmf-0052.mp3');
     const decoded = mp3Bytes(
       join(process.cwd(), 'public/voice/bpmf/bpmf-0052.mp3'),
@@ -30,7 +30,7 @@ describe('看板 #742 錯調3筆語音接線', () => {
     expect(decoded!.length).toBeGreaterThan(5000);
   });
 
-  it('圓圓 ending-02/hint-05 .mp3.b64 解碼為 MP3，版本 v=105', () => {
+  it('圓圓 ending-02/hint-05 .mp3.b64 解碼為 MP3，版本 v=106', () => {
     for (const slug of ['ending-02', 'hint-05']) {
       const file = join(
         process.cwd(),
@@ -47,8 +47,8 @@ describe('看板 #742 錯調3筆語音接線', () => {
         'utf8',
       ),
     ) as { version: string };
-    expect(yu.version).toBe('105');
+    expect(yu.version).toBe('106');
     const say = readFileSync(join(process.cwd(), 'src/speech/say.ts'), 'utf8');
-    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=105');
+    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=106');
   });
 });
