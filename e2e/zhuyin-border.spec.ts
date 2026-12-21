@@ -9,9 +9,9 @@ async function seed(page: Page) {
   })));
 }
 
-for (const width of [360, 390, 1280]) {
+for (const width of [320, 360, 390, 1280]) {
   test(`注音符號距邊框內緣 >=6px（寬 ${width}）`, async ({ page }) => {
-    await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
+    await page.setViewportSize({ width, height: width === 1280 ? 800 : width === 320 ? 568 : 844 });
     await seed(page);
     const failures: unknown[] = [];
     // 地圖站點：符號距站點框內緣（框厚 0，照實量）
