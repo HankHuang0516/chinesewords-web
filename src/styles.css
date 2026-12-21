@@ -1609,3 +1609,16 @@ html, body, #root, button, .screen {
 }
 #root .clay-map-next > span { padding: 14px 12px !important; }
 @media (max-width: 760px) { #root .clay-map-next > span { padding: 10px 10px !important; } }
+
+/* 注音＋聲調整組距邊框內緣 >=6px：聲調入版面預留欄，不再絕對定位掛在注音欄外；
+   手機 tile 80px 內整組縮放至含聲調距生成圖框內緣（框厚 8px）>=6px 且不遮漢字。 */
+.ruby-zhuyin{display:grid;grid-template-columns:max-content max-content;column-gap:1px;justify-items:center;align-content:center}
+.ruby-zhuyin>:is(.ruby-letter,.ruby-light){grid-column:1}
+.ruby-zhuyin>.ruby-tone{grid-column:2;grid-row:1/span 3;align-self:center;position:static;transform:none}
+.ruby:has(.ruby-zhuyin){padding-inline-end:0}
+@media (max-width:760px){
+  #root .tile>.ruby,
+  #root .flow-word.clay-word .r3-word-stage .tile>.ruby{zoom:.70}
+  #root .flow-sentence.clay-sentence :is(.sentence-show,.sentence-done) .ruby{font-size:42px !important}
+  #root .flow-sentence :is(.sentence-show,.sentence-done)>.ruby-line{padding-inline:14px;box-sizing:border-box}
+}
