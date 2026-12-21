@@ -281,7 +281,7 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => goBack({ name: 'home' })}
-        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
+        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p, true)}
       />

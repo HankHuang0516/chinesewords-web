@@ -27,7 +27,7 @@ export function Parent({
   index: LessonIndex;
   progress: Progress;
   onBack: () => void;
-  onClearProgress: () => void;
+  onClearProgress: () => boolean;
   onCancelSupport: () => void;
   onRestoreProgress: (p: Progress) => boolean;
 }) {
@@ -35,6 +35,7 @@ export function Parent({
   const [unavailable, setUnavailable] = useState<Record<string, boolean>>({});
   const entries = readyLessons(index);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [clearFailed, setClearFailed] = useState(false);
   const [backupStatus, setBackupStatus] = useState('');
   const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
   const backupSelection = useRef(0);
@@ -248,20 +249,25 @@ export function Parent({
             type="button"
             className="big-btn ui-primary-btn parent-clear-btn" data-ui="primary-btn"
             data-testid="btn-clear-progress"
-            onClick={() => setConfirmClear(true)}
+            onClick={() => { setClearFailed(false); setConfirmClear(true); }}
           >
             清除進度
           </button>
         ) : (
           <div ref={confirmClearRef} className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎">
-            <p>確定要清除全部進度嗎？星星和紀錄都會不見。</p>
+            {clearFailed
+              ? <p key="error" role="alert">無法儲存，進度未清除。</p>
+              : <p key="confirm">確定要清除全部進度嗎？星星和紀錄都會不見。</p>}
             <div className="sentence-actions">
               <button
                 type="button"
                 className="big-btn ui-primary-btn parent-clear-btn" data-ui="primary-btn"
                 data-testid="btn-clear-confirm"
                 onClick={() => {
-                  onClearProgress();
+                  if (!onClearProgress()) {
+                    setClearFailed(true);
+                    return;
+                  }
                   setConfirmClear(false);
                 }}
               >
