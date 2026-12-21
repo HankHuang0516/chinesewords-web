@@ -1,7 +1,7 @@
 // 看板 #728：錯調 12 筆修復接線。bpmf 兩筆索引指向 .mp3 實檔
 //（#592 教訓；.mp3.b64 來源合併時 assets.decode 解成 .mp3 並移除 .b64，
 // 解碼前後兩種狀態都守實際入口）；圓圓十筆維持 .mp3.b64 檔名覆寫內容，
-// 版本參數 bump 到 v=103 避免舊快取。兩者皆無或檔頭錯就失敗。
+// 版本參數 bump 到 v=105 避免舊快取。兩者皆無或檔頭錯就失敗。
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +19,7 @@ describe('看板 #728 錯調12筆語音接線', () => {
     const index = JSON.parse(
       readFileSync(join(process.cwd(), 'public/voice/bpmf/index.json'), 'utf8'),
     ) as { version: string; files: Record<string, string> };
-    expect(index.version).toBe('bpmf-733fix1');
+    expect(index.version).toBe('bpmf-742fix1');
     const want: Record<string, string> = {
       '心用完了，沒關係！再挑戰一次': 'bpmf/bpmf-0045.mp3',
       '答對了！哥哥的ㄍ': 'bpmf/bpmf-0098.mp3',
@@ -33,7 +33,7 @@ describe('看板 #728 錯調12筆語音接線', () => {
     }
   });
 
-  it('圓圓十筆 .mp3.b64 解碼為 MP3，版本 v=103', () => {
+  it('圓圓十筆 .mp3.b64 解碼為 MP3，版本 v=105', () => {
     const slugs = [
       'correct-01', 'correct-05', 'ending-03', 'greeting-01', 'greeting-02',
       'rest-01', 'rest-03', 'wrong1-05', 'wrong2-03', 'wrong2-05',
@@ -54,8 +54,8 @@ describe('看板 #728 錯調12筆語音接線', () => {
         'utf8',
       ),
     ) as { version: string };
-    expect(yu.version).toBe('103');
+    expect(yu.version).toBe('105');
     const say = readFileSync(join(process.cwd(), 'src/speech/say.ts'), 'utf8');
-    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=103');
+    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=105');
   });
 });
