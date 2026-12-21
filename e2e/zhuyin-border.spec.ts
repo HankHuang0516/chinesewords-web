@@ -1,0 +1,39 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// 注音符號距邊框內緣 >= 6 CSS px（Hank 選 B；ㄅㄆㄇ無漢字＋聲調整組，量符號本身）。
+async function seed(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('bpmf-progress', JSON.stringify({
+    version: 1, totalSeconds: 0,
+    chars: { 'bpmf-01': Object.fromEntries(['ㄅ', 'ㄆ', 'ㄇ'].map(c => [c, { learnedAt: '2026-12-18T00:00:00Z', writeCount: 1, mistakes: 0 }])) },
+    quizStars: { 'bpmf-01': [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3] }, quizMistakes: [], storyRead: {},
+  })));
+}
+
+for (const width of [360, 390, 1280]) {
+  test(`注音符號距邊框內緣 >=6px（寬 ${width}）`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
+    await seed(page);
+    const failures: unknown[] = [];
+    // 地圖站點：符號距站點框內緣（框厚 0，照實量）
+    await page.goto('./#/lesson/bpmf-01');
+    await expect(page.locator('.station-char').first()).toBeVisible();
+    failures.push(...await page.locator('.station-char').evaluateAll(els => els.flatMap(el => {
+      const frame = el.closest('.station')!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const gap = +(frame.right - r.right).toFixed(2);
+      const leftGap = +(r.left - frame.left).toFixed(2);
+      return gap < 6 || leftGap < 6 ? [{ route: 'map', text: el.textContent, gap, leftGap }] : [];
+    })));
+    // 圖卡測驗選項：符號距選項框內緣（框厚 6px）
+    await page.goto('./#/lesson/bpmf-01/picquiz/0');
+    await expect(page.locator('.picquiz-option-symbol').first()).toBeVisible();
+    failures.push(...await page.locator('.picquiz-option-symbol').evaluateAll(els => els.flatMap(el => {
+      const frame = el.closest('.picquiz-option')!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const gap = +(frame.right - 6 - r.right).toFixed(2);
+      const leftGap = +(r.left - (frame.left + 6)).toFixed(2);
+      return gap < 6 || leftGap < 6 ? [{ route: 'picquiz', text: el.textContent, gap, leftGap }] : [];
+    })));
+    expect(failures).toEqual([]);
+  });
+}
