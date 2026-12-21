@@ -29,7 +29,7 @@ export function Parent({
   onBack: () => void;
   onClearProgress: () => void;
   onCancelSupport: () => void;
-  onRestoreProgress: (p: Progress) => void;
+  onRestoreProgress: (p: Progress) => boolean;
 }) {
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [unavailable, setUnavailable] = useState<Record<string, boolean>>({});
@@ -151,11 +151,14 @@ export function Parent({
             <div ref={pendingRestoreRef} role="group" aria-label="確認匯入">
               <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
               <button type="button" className="big-btn ui-primary-btn" data-ui="primary-btn" onClick={() => {
-                onRestoreProgress(pendingRestore);
+                if (!onRestoreProgress(pendingRestore)) {
+                  setBackupStatus('瀏覽器無法儲存這份進度，原有紀錄未變更。');
+                  return;
+                }
                 setPendingRestore(null);
                 setBackupStatus('已匯入學習進度。');
               }}>確認匯入</button>
-              <button type="button" className="big-btn ui-primary-btn" data-ui="primary-btn" onClick={() => setPendingRestore(null)}>不要匯入</button>
+              <button type="button" className="big-btn ui-primary-btn" data-ui="primary-btn" onClick={() => { setPendingRestore(null); setBackupStatus(''); }}>不要匯入</button>
             </div>
           )}
           {backupStatus && <p role="status">{backupStatus}</p>}
