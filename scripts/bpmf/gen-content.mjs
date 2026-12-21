@@ -119,6 +119,9 @@ const LESSONS = [
   { id: 'bpmf-10', lesson: 10, chars: 'ㄣㄦ' },
 ];
 const bySym = new Map([...SYMBOLS, ...laterSymbols].map((s) => [s.char, s]));
+// #770：例詞完整注音（鴨子ㄧㄚ ˙ㄗ），測驗選項不得含出現在例詞注音裡的非答案符號
+// （如鴨子題的ㄧ、大象題的ㄧ/ㄚ），否則是第二個合理答案。
+const wordZhuyin = new Map(JSON.parse(readFileSync(new URL('../../src/data/bpmf-image-memory.json', import.meta.url), 'utf8')).map((r) => [r.word, r.wordZhuyin.join('')]));
 const QUIZ_ORDER = { 2: [0, 1, 0, 1, 0], 3: [0, 2, 1, 2, 0], 4: [0, 2, 1, 3, 2, 0] };
 mkdirSync('public/content', { recursive: true });
 const indexLessons = [];
@@ -131,7 +134,7 @@ for (const L of LESSONS) {
     otherReadings: [], gloss: [], mainWord: null, moreWords: [], textbookWords: [],
   }));
   const opts = syms.map((s) => s.char);
-  const items = QUIZ_ORDER[syms.length].map((i, n) => { const s = syms[i]; const o = [...opts]; for (let k = 0; k < n; k++) o.push(o.shift());
+  const items = QUIZ_ORDER[syms.length].map((i, n) => { const s = syms[i]; const o = opts.filter((c) => c === s.char || !wordZhuyin.get(s.word)?.includes(c)); for (let k = 0; k < n; k++) o.push(o.shift());
     return { sentence: s.read, say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, blank: 0, answer: s.char, options: o, pic: '', art: s.word, ruby: [{ c: s.char, z: null }] }; });
   const title = `認識${L.chars}`, theme = `${opts.join('、')}：${syms.map((s) => s.word).join('、')}`;
   const lesson = { id: L.id, version: '注音', grade: 1, term: '上', lesson: L.lesson, title, theme, groups: [opts], chars,
