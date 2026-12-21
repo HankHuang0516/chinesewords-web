@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type MediaEvent = { kind: 'play' | 'ended'; url: string };
 type MediaProbe = { events: MediaEvent[]; decoded: string[]; played: string[]; ended: string[]; errors: string[]; spoken: string[] };
-type ProbeWindow = Window & { qaMedia: MediaProbe };
+type ProbeWindow = typeof window & { qaMedia: MediaProbe };
 async function installProbe(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('chinesewords-settings', JSON.stringify({ version: 1, voice: true }));
