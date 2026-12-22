@@ -80,5 +80,10 @@ test('下一步類按鈕四尺寸首屏完整可見（360x640/390x844/360x740/12
     await page.waitForSelector('[data-testid="btn-next"]', { timeout: 30_000, state: 'attached' });
     await page.waitForTimeout(600);
     await expectFirstScreen(page, '[data-testid="btn-next"]', size);
+
+    await seed(page, { 'bpmf-01': learned }, '#/lesson/bpmf-01/picquiz/0');
+    await page.waitForSelector('[data-testid="btn-picquiz-next"]', { timeout: 30_000, state: 'attached' });
+    await page.waitForTimeout(600);
+    await expectFirstScreen(page, '[data-testid="btn-picquiz-next"]', size);
   }
 });
