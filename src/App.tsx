@@ -57,7 +57,9 @@ type Route =
   | { name: 'story'; lessonId: string };
 
 function parseHash(): Route {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  let parts: string[];
+  try { parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
+  catch { return { name: 'home' }; }
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
