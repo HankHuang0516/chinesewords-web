@@ -18,7 +18,7 @@ console.log('溢出稽核報告：' + output);
 try {
   process.exitCode = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['scripts/audit-overflow.cjs',
-      `http://127.0.0.1:${port}${config.base}?qa=1`, output, ...process.argv.slice(2)], { stdio: 'inherit' });
+      `http://127.0.0.1:${port}${config.base}`, output, ...process.argv.slice(2)], { stdio: 'inherit' });
     child.once('error', reject);
     child.once('exit', (code) => resolve(code ?? 2));
   });

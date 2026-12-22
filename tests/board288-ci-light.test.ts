@@ -55,7 +55,9 @@ describe('board288 CI 變輕', () => {
       "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
     );
     expect(workflow).toContain('deploy-audit:');
-    expect(workflow).toContain("if: github.event_name == 'push'");
+    // 2026-12-22 看板 #808：只在合併後跑，主線紅了 2.5 小時才知道 → push 一律跑；PR 改到畫面、快檢程式或 workflow 也跑，只改音檔／文件的不跑
+    expect(workflow).toContain("if: needs.changes.outputs.audit == 'true'");
+    expect(workflow).toContain('if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then echo "audit=true"');
     expect(workflow).toContain('run: node scripts/deploy-audit-ci.mjs');
     // 逐情境核對 group key 語意：同 PR 同 key（新推取消舊輪）、
     // 不同 PR 不同 key（不互取消）、push 用 ref 且 cancel 關閉。
