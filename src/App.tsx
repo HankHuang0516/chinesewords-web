@@ -165,12 +165,14 @@ export default function App() {
     return null;
   };
 
-  const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
+  const updateProgress = useCallback((fn: (p: Progress) => Progress, requireSaved = false) => {
     // A different tab may have saved progress since this screen was opened.
     const next = fn(loadProgress(progressRef.current));
-    saveProgress(next);
+    const saved = saveProgress(next);
+    if (requireSaved && !saved) return false;
     progressRef.current = next;
     setProgress(next);
+    return saved;
   }, []);
 
   // 定期存檔，切換可見狀態或離開頁面也結算前景實際經過的時間。
@@ -310,9 +312,9 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => go({ name: 'home' }, { back: true })}
-        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)))}
+        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
-        onRestoreProgress={(p) => updateProgress(() => p)}
+        onRestoreProgress={(p) => updateProgress(() => p, true)}
       />
     );
   } else {
