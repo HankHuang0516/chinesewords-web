@@ -306,7 +306,7 @@ function CharStroke({
               {showOther &&
                 data.otherReadings.map(([z, words]) => (
                   <p key={z} className="other-reading-line">
-                    {z}：{words.join('、')}
+                    {words.length ? `${z}：${words.join('、')}` : z}
                   </p>
                 ))}
             </div>

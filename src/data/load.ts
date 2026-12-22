@@ -64,6 +64,17 @@ export function classifierReading(ruby: RubyChar[]): RubyChar[] {
     : item);
 }
 
+// 翰林二年級、南一三年級 47 課的「另一個讀音」只寫了音（'ㄋㄢˋ'），其他課是 [音, 詞]；
+// 不統一的話，按下「另一個讀音」整頁變空白（2026-12-23）。
+export function otherReadingPairs(raw: unknown): [string, string[]][] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((item): [string, string[]][] => {
+    if (typeof item === 'string') return item ? [[item, []]] : [];
+    if (!Array.isArray(item) || typeof item[0] !== 'string' || !item[0]) return [];
+    return [[item[0], Array.isArray(item[1]) ? item[1].filter((w): w is string => typeof w === 'string') : []]];
+  });
+}
+
 const lessons = new Map<string, Promise<Lesson>>();
 export function loadLesson(id: string): Promise<Lesson> {
   const cached = lessons.get(id);
@@ -76,7 +87,7 @@ export function loadLesson(id: string): Promise<Lesson> {
   const p = Promise.all([fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`), supplement, loadLessonMedia(id)]).then(([lesson, extra]) => ({
     ...lesson,
     quizBank: [...(lesson.quizBank ?? []), ...extra],
-    chars: lesson.chars.map(char => ({ ...char, words: char.words.map(fix), sentences: char.sentences.map(fix) })),
+    chars: lesson.chars.map(char => ({ ...char, otherReadings: otherReadingPairs(char.otherReadings), words: char.words.map(fix), sentences: char.sentences.map(fix) })),
     quizzes: lesson.quizzes.map(quiz => ({ ...quiz, items: quiz.items.map(fix) })),
     story: { ...lesson.story, pages: lesson.story.pages.map(fix) },
   }));
