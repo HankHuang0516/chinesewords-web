@@ -5,10 +5,12 @@
 連詞「和」也沒有全站一致規則。
 
 規則（教育部辭典）：
-- 詞表覆寫 data/ruby-word-overrides.json（279 詞，含荷花ㄏㄜˊ、薄荷ㄅㄛˋ˙ㄏㄜ）：
+- 詞表覆寫 data/ruby-word-overrides.json（含荷花ㄏㄜˊ、薄荷ㄅㄛˋ˙ㄏㄜ；只放完整詞，
+  從句子中間切出來的寫整段，如排成長龍／受到處罰／奪目的，見 docs/ruby/board829-regression.md）：
   最長詞優先，詞表有依據才標；覆寫同時寫回 zhuyin-dict.json 的 WD，
   各 build_*.py 產生器下次產生時直接用對的詞音，不再套第一個音。
-- 語法輕聲：補語得˙ㄉㄜ、副詞地˙ㄉㄜ、助詞著˙ㄓㄜ、詞尾子˙ㄗ、
+- 語法輕聲（先查辭典：zhuyin-dict WD／覆寫表有蓋住這個字的詞就照辭典，
+  如地球／睡著／祥和；沒有才用文法規則）：補語得˙ㄉㄜ、副詞地˙ㄉㄜ、助詞著˙ㄓㄜ、詞尾子˙ㄗ、
   量詞個˙ㄍㄜ（整個/各個/個人ㄍㄜˋ 例外，見覆寫表）。
 - 連詞「和」全站ㄏㄢˋ；和諧/溫和/柔和等詞彙義ㄏㄜˊ（見覆寫表）。
 - 疊字親屬稱謂等詞彙輕聲見覆寫表（媽媽/奶奶/爺爺…）。
@@ -30,7 +32,7 @@ MAXW = max(len(w) for w in WD)
 isHan = lambda c: '一' <= c <= '鿿'
 # 語法規則例外（詞彙義，覆寫表優先於規則；這裡只擋單字規則誤傷）
 DE_KEEP = set('意到獎知罪')          # 得意/得到/得獎/得知/得罪 的得ㄉㄜˊ
-DI_NOUN = set('上下方圖址震區點面毯瓜鐵形道主名獄盤勢質帶段基窖牢雷皮契勤攤痞磚標產處利步界貌層殼軸線坪')  # 地X 名詞
+DI_NOUN = set('上下方圖址震區面毯瓜鐵形道主名獄盤勢質帶段基窖牢雷皮契勤攤痞磚標產處利步界貌層殼軸線坪')  # 地X 名詞
 ZHE_KEEP = set('名作稱急火迷陸手重想落實意力墨書錄述譯者裝眼')  # 著名/著急/著陸…
 ZI_KEEP = {'王子','仙子','蓮子','君子','孔子','孟子','老子','莊子','才子','天子','太子','赤子','女子','男子','母子','父子'}
 GE_MEASURE_PREV = set('一二三四五六七八九十百千萬幾每這那哪兩半')
@@ -50,14 +52,24 @@ def fix_ruby(ruby):
         hit = 0
         for k in range(min(MAXW, n-i), 1, -1):
             w = ''.join(chars[i:i+k])
+            if w == '個人' and i > 0 and chars[i-1] in GE_MEASURE_PREV:
+                continue   # 一個｜人、每個｜人：不是「個人」這個詞；ㄍㄜˋ／˙ㄍㄜ 課文兩種都有，規則不改
             if w in OV:
                 for j, z in enumerate(OV[w].split('.')):
                     setz(i+j, z); covered[i+j] = True
                 hit = k; break
         i += hit if hit else 1
-    # 2) 語法規則（未被詞表覆蓋處）
+    # 2) 語法規則（未被詞表覆蓋處；辭典有蓋住這個字的詞就照辭典、不套文法）
+    def dict_covers(i):
+        for a in range(max(0, i - MAXW + 1), i + 1):
+            for k in range(2, min(MAXW, n - a) + 1):
+                if a + k > i and ''.join(chars[a:a+k]) in WD:
+                    return True
+        return False
     for i, ch in enumerate(chars):
         if covered[i] or out[i] is None or not isHan(ch):
+            continue
+        if ch in '地得著和子個待挑' and dict_covers(i):
             continue
         prev = chars[i-1] if i > 0 else ''
         nxt = chars[i+1] if i+1 < n else ''
@@ -65,11 +77,11 @@ def fix_ruby(ruby):
             setz(i, '˙ㄉㄜ')
         elif ch == '地' and isHan(prev) and nxt not in DI_NOUN:
             setz(i, '˙ㄉㄜ')
-        elif ch == '著' and isHan(prev) and nxt not in ZHE_KEEP:
+        elif ch == '著' and isHan(prev) and nxt not in ZHE_KEEP and not (prev == '穿' and not isHan(nxt)):
             setz(i, '˙ㄓㄜ')
         elif ch == '子' and isHan(prev) and not isHan(nxt) and (prev+ch) not in ZI_KEEP:
             setz(i, '˙ㄗ')
-        elif ch == '個' and prev in GE_MEASURE_PREV:
+        elif ch == '個' and prev in GE_MEASURE_PREV and nxt != '人':
             setz(i, '˙ㄍㄜ')
         elif ch == '和' and isHan(prev) and isHan(nxt) and (ch+nxt) not in HE_WORD and (prev+ch) not in HE_WORD:
             setz(i, 'ㄏㄢˋ')
@@ -141,6 +153,30 @@ def fix_stem(obj):
         answer = ''.join(pieces)
     if sorted(pieces) == sorted(segment(answer)):
         return None
+    # 切段是打亂順序的：先依答案順序還原切點，切點沒落在詞內就不算切斷詞
+    rest, bounds, pos = list(pieces), [], 0
+    while rest and pos < len(answer):
+        hit = next((p for p in rest if answer.startswith(p, pos)), None)
+        if hit is None:
+            break
+        rest.remove(hit); pos += len(hit)
+        if rest:
+            bounds.append(pos)
+    if not rest and pos == len(answer):
+        i = 0
+        while i < len(answer):
+            hit = 0
+            for k in range(min(MAXW, len(answer)-i), 1, -1):
+                if answer[i:i+k] in WD:
+                    hit = k; break
+            if hit:
+                if any(i < b < i+hit for b in bounds):
+                    break
+                i += hit
+            else:
+                i += 1
+        else:
+            return None
     # 切點以答案句為準：把 stem 切段依答案順序還原後檢查
     if not cut_breaks_word(pieces, answer) and ''.join(pieces) == answer:
         return None
