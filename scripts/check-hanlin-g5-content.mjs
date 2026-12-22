@@ -72,8 +72,11 @@ export function validateHanlinG5Content({ source, lessons }) {
       for (const w of c.words ?? []) {
         if (!w.w?.includes(c.char)) err(`${L.id} ${c.char} 詞「${w.w}」未含本字`);
         if ((w.ruby ?? []).map((r) => r.c).join('') !== w.w) err(`${L.id} ${c.char} 詞「${w.w}」ruby 不符`);
-        if (w.ruby?.[w.w.indexOf(c.char)]?.z !== c.zhuyin) {
-          err(`${L.id} ${c.char} 詞「${w.w}」本字讀音 != 本課注音`);
+        // 詞彙義多音（和煦ㄒㄩˋ、煞車ㄕㄚ）須在 otherReadings 申報才放行，
+        // 未申報的讀音仍擋下（#829 教育部辭典覆寫表依據）。
+        const declared = new Set([c.zhuyin, ...(c.otherReadings ?? []).map((o) => o[0])]);
+        if (!declared.has(w.ruby?.[w.w.indexOf(c.char)]?.z)) {
+          err(`${L.id} ${c.char} 詞「${w.w}」本字讀音 != 本課注音/已申報多音`);
         }
       }
       if ((c.moreWords ?? []).length !== (c.words ?? []).length - 1) {
