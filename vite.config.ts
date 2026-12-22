@@ -56,9 +56,33 @@ const kidsEventsPreviewStub: Plugin = {
   },
 };
 
+// Prevent the opt-in build from being mistaken for a legacy release artifact.
+let localSharedMediaBase: string | undefined;
+const localSharedMediaMarker: Plugin = {
+  name: 'local-shared-media-marker',
+  apply: 'build',
+  configResolved(config) {
+    localSharedMediaBase = undefined;
+    if (config.env.VITE_CW_SHARED_MEDIA !== '1') return;
+    if (!/^\/AiHankApps\/bpmf\/b\/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\/$/.test(config.base)) {
+      throw new Error('Shared media requires a versioned BPMF preview base');
+    }
+    localSharedMediaBase = config.base;
+  },
+  generateBundle() {
+    if (localSharedMediaBase) {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'cw-shared-media-enabled.txt',
+        source: JSON.stringify({ version: 1, app: 'bpmf', base: localSharedMediaBase }) + '\n',
+      });
+    }
+  },
+};
+
 export default defineConfig({
   define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi), __BUILD_TIME__: JSON.stringify(buildTime) },
-  plugins: [react(), ogStablePlugin, kidsEventsPreviewStub],
+  plugins: [react(), ogStablePlugin, kidsEventsPreviewStub, localSharedMediaMarker],
   base: '/AiHankApps/bpmf/',
   test: {
     include: ['tests/**/*.test.ts'],
