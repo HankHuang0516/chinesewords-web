@@ -11,10 +11,10 @@ describe('board829 ruby check', () => {
     expect(out).toContain('PASS')
   }, 60000)
 
-  it('荷定案：荷花ㄏㄜˊ、薄荷ㄅㄛˋㄏㄜˋ；quiz-01 待ㄉㄞ', () => {
+  it('荷定案：荷花ㄏㄜˊ、薄荷ㄅㄛˋ˙ㄏㄜ；quiz-01 待ㄉㄞ', () => {
     const ov = JSON.parse(fs.readFileSync('data/ruby-word-overrides.json', 'utf8'))
     expect(ov['荷花']).toBe('ㄏㄜˊ.ㄏㄨㄚ')
-    expect(ov['薄荷']).toBe('ㄅㄛˋ.ㄏㄜˋ')
+    expect(ov['薄荷']).toBe('ㄅㄛˋ.˙ㄏㄜ')
     const l01 = fs.readFileSync('public/content/hanlin-g3-a-l01.json', 'utf8')
     expect(l01).toContain('選出讀ㄉㄞ的字')
     expect(l01).not.toContain('選出讀ㄉㄞˋ的字')

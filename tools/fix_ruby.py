@@ -5,7 +5,7 @@
 連詞「和」也沒有全站一致規則。
 
 規則（教育部辭典）：
-- 詞表覆寫 data/ruby-word-overrides.json（279 詞，含荷花ㄏㄜˊ、薄荷ㄅㄛˋㄏㄜˋ）：
+- 詞表覆寫 data/ruby-word-overrides.json（279 詞，含荷花ㄏㄜˊ、薄荷ㄅㄛˋ˙ㄏㄜ）：
   最長詞優先，詞表有依據才標；覆寫同時寫回 zhuyin-dict.json 的 WD，
   各 build_*.py 產生器下次產生時直接用對的詞音，不再套第一個音。
 - 語法輕聲：補語得˙ㄉㄜ、副詞地˙ㄉㄜ、助詞著˙ㄓㄜ、詞尾子˙ㄗ、
@@ -206,7 +206,7 @@ for path in targets:
                         if not CHECK:
                             o['line'] = o['line'].replace(old, new)
             # 「荷」定案（Mac/值班 2026-12-22）：翰林二下第2課整課荷花/荷葉，
-            # 字卡主音ㄏㄜˊ、念的詞「荷，荷花的荷」、代表詞荷花/荷葉；薄荷ㄅㄛˋㄏㄜˋ不錄。
+            # 字卡主音ㄏㄜˊ、念的詞「荷，荷花的荷」、代表詞荷花/荷葉；薄荷ㄅㄛˋ˙ㄏㄜ不錄。
             if o.get('char') == '荷' and o.get('say') == '荷，薄荷的荷':
                 problems.append(f"{os.path.basename(path)} 荷字卡 薄荷->荷花/荷葉 主音ㄏㄜˊ")
                 changed[0] += 1
@@ -214,10 +214,23 @@ for path in targets:
                     o['zhuyin'] = 'ㄏㄜˊ'
                     o['mainWord'] = ['荷花', 'ㄏㄜˊ.ㄏㄨㄚ']
                     o['moreWords'] = [['荷葉', 'ㄏㄜˊ.ㄧㄝˋ']]
-                    o['otherReadings'] = [['ㄏㄜˋ', ['薄荷']]]
+                    o['otherReadings'] = [['˙ㄏㄜ', ['薄荷']]]
                     o['words'] = [{'w': '荷花', 'ruby': [{'c': '荷', 'z': 'ㄏㄜˊ'}, {'c': '花', 'z': 'ㄏㄨㄚ'}]},
                                   {'w': '荷葉', 'ruby': [{'c': '荷', 'z': 'ㄏㄜˊ'}, {'c': '葉', 'z': 'ㄧㄝˋ'}]}]
                     o['say'] = '荷，荷花的荷'
+            # 整句選項排句：answer 必須是選項內的正解（亂序拼接不算）
+            if (isinstance(o.get('options'), list) and isinstance(o.get('answer'), str)
+                    and len(o['answer']) > 1 and o['answer'] not in o['options']
+                    and any(len(str(x)) > 1 for x in o['options'])):
+                m0 = STEM_RE.match(o.get('stem', ''))
+                pcs = m0.group(2).split('／') if m0 else []
+                dot = '。' if any(str(x).endswith('。') for x in o['options']) else ''
+                correct = pcs[2] + pcs[0] + pcs[1] + dot if len(pcs) == 3 else None
+                if correct in o['options']:
+                    problems.append(f"{os.path.basename(path)} 排句 answer 不在選項 {o['answer']} -> {correct}")
+                    changed[0] += 1
+                    if not CHECK:
+                        o['answer'] = correct
             stem_fix = fix_stem(o) if 'stem' in o else None
             if stem_fix:
                 if stem_fix[0] == 'UNFIXABLE':
@@ -230,15 +243,17 @@ for path in targets:
                         m = STEM_RE.match(o['stem'])
                         scrambled = new_pieces[1:] + new_pieces[:1] if len(new_pieces) > 1 else new_pieces
                         o['stem'] = m.group(1) + '／'.join(scrambled) + m.group(3)
-                        if isinstance(o.get('options'), list) and len(new_pieces) == 3:
+                        # 單字選項題型（如翰林五 quizzes：answer=target 字）只重切 stem，
+                        # 不改 options/answer 格式；整句選項題型才同步 options 與正解。
+                        if (isinstance(o.get('options'), list) and len(new_pieces) == 3
+                                and any(len(str(x)) > 1 for x in o['options'])):
                             a = ''.join(new_pieces)
                             p = new_pieces
                             dot = '。' if any(str(x).endswith('。') for x in o['options']) else ''
                             o['options'] = [p[1] + p[2] + p[0] + dot, p[2] + p[0] + p[1] + dot,
                                             a + dot, p[1] + p[0] + p[2] + dot]
                             if 'answer' in o:
-                                # 部分題型 answer 存亂序拼接、部分存正解，照原格式
-                                o['answer'] = ''.join(scrambled) if o['answer'].rstrip('。') == ''.join(pieces) else (a + '。' if o['answer'].endswith('。') else a)
+                                o['answer'] = a + dot
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
