@@ -412,5 +412,5 @@
 
 /* 看板 #808：成果分享圖避開左上回故事書（360/390 重疊 32/17px） */
 @media (max-width:640px){
- #root .clay-r2-complete [data-testid="btn-share-card"]{margin-top:calc(var(--size-icon-btn) + var(--space-16)) !important}
+ #root .clay-r2-complete [data-testid="btn-share-card"]{margin-top:var(--size-icon-btn) !important}
 }
