@@ -63,8 +63,12 @@ export async function main(env = process.env) {
   // 看板 #808 第二輪：互擋稽核全量單片跑不完 15 分，拆 6 片平行（狀態序號
   // 取模分片，聯集=全量）；任一片失敗/缺跑整體 FAIL，不以部分通過算綠。
   const SHARDS = 6;
-  const jobs = [runAsync(DEPLOY_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' })];
+  const only = /^(\d+)\/(\d+)$/.exec(env.AUDIT_SHARD || '');
+  const jobs = (!only || only[1] === '1')
+    ? [runAsync(DEPLOY_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' })]
+    : [];
   for (let i = 1; i <= SHARDS; i++) {
+    if (only && i !== Number(only[1])) continue;
     jobs.push(runAsync(OVERLAP_AUDIT_ARGS, {
       AUDIT_OUTPUT: `${env.AUDIT_OVERLAP_OUTPUT || 'audit-overlap-output'}-${i}`,
       AUDIT_SHARD: `${i}/${SHARDS}`,
