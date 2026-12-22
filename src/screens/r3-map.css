@@ -167,3 +167,4 @@
 @media (min-width:1000px){#root .clay-lesson-map{min-height:calc(100dvh - 60px) !important}}
 @media (max-width:640px){#root .clay-lesson-map .clay-map-next{top:83px !important;bottom:auto !important;width:92px !important;height:56px !important}}
 @media (max-width:640px){#root .clay-lesson-map .clay-map-next .art-slot{height:56px !important;max-height:56px !important}}
+@media (max-width:640px){#root .clay-lesson-map .clay-map-next{left:auto !important;right:8px !important}}
