@@ -86,11 +86,13 @@ export function loadProgress(fallback: Progress = emptyProgress()): Progress {
   }
 }
 
-export function saveProgress(p: Progress): void {
+export function saveProgress(p: Progress): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
+    return true;
   } catch {
-    // 存不進去（無痕模式等）就繼續玩，不擋畫面
+    // 日常練習仍可繼續；明確的家長操作需要知道寫入結果。
+    return false;
   }
 }
 

@@ -27,12 +27,13 @@ export function Parent({
   index: LessonIndex;
   progress: Progress;
   onBack: () => void;
-  onClearProgress: () => void;
+  onClearProgress: () => boolean;
   onCancelSupport: () => void;
-  onRestoreProgress: (p: Progress) => void;
+  onRestoreProgress: (p: Progress) => boolean;
 }) {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [clearStatus, setClearStatus] = useState('');
   const [backupStatus, setBackupStatus] = useState('');
   const [pendingRestore, setPendingRestore] = useState<Progress | null>(null);
   const backupSelection = useRef(0);
@@ -45,6 +46,7 @@ export function Parent({
       event.preventDefault();
       event.stopPropagation();
       setConfirmClear(false);
+      setClearStatus('');
       setPendingRestore(null);
     };
     // 等完整點擊再取消；若在 pointerdown 就卸載確認框，隨後的 click
@@ -137,7 +139,10 @@ export function Parent({
           <div role="group" aria-label="確認匯入" data-confirm-box data-testid="restore-confirm">
             <p>匯入會取代這台裝置的學習進度和解鎖狀態。</p>
             <button type="button" className="big-btn" onClick={() => {
-              onRestoreProgress(pendingRestore);
+              if (!onRestoreProgress(pendingRestore)) {
+                setBackupStatus('這次無法儲存匯入的進度，原有紀錄未變更。');
+                return;
+              }
               setPendingRestore(null);
               setBackupStatus('已匯入學習進度。');
             }}>確認匯入</button>
@@ -270,26 +275,31 @@ export function Parent({
             type="button"
             className="big-btn parent-clear-btn"
             data-testid="btn-clear-progress"
-            onClick={() => setConfirmClear(true)}
+            onClick={() => { setClearStatus(''); setConfirmClear(true); }}
           >
             清除進度
           </button>
         ) : (
           <div className="parent-confirm" role="alertdialog" aria-label="確定清除進度嗎" data-confirm-box>
             <p>確定要清除全部進度嗎？星星和紀錄都會不見。</p>
+            {clearStatus && <p role="status">{clearStatus}</p>}
             <div className="sentence-actions">
               <button
                 type="button"
                 className="big-btn parent-clear-btn"
                 data-testid="btn-clear-confirm"
                 onClick={() => {
-                  onClearProgress();
+                  if (!onClearProgress()) {
+                    setClearStatus('這次無法儲存清除結果，原有紀錄未清除。');
+                    return;
+                  }
+                  setClearStatus('');
                   setConfirmClear(false);
                 }}
               >
                 確定清除
               </button>
-              <button type="button" className="big-btn" onClick={() => setConfirmClear(false)}>
+              <button type="button" className="big-btn" onClick={() => { setClearStatus(''); setConfirmClear(false); }}>
                 不要
               </button>
             </div>
