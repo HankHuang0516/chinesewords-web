@@ -1,3 +1,4 @@
+import { loadLessonMedia } from '../media/shared-media';
 import type { Lesson, LessonIndex, QuizBankItem, RubyChar } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
@@ -72,7 +73,7 @@ export function loadLesson(id: string): Promise<Lesson> {
   const supplement = Promise.all(['quiz-bank-222-a.json', 'quiz-bank-222-b.json'].map(
     (f) => fetchJson<Record<string, QuizBankItem[]>>(`${CONTENT_BASE}${f}`).catch(() => ({} as Record<string, QuizBankItem[]>)),
   )).then((parts) => parts.flatMap((part) => part[id] ?? []));
-  const p = Promise.all([fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`), supplement]).then(([lesson, extra]) => ({
+  const p = Promise.all([fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`), supplement, loadLessonMedia(id)]).then(([lesson, extra]) => ({
     ...lesson,
     quizBank: [...(lesson.quizBank ?? []), ...extra],
     chars: lesson.chars.map(char => ({ ...char, words: char.words.map(fix), sentences: char.sentences.map(fix) })),

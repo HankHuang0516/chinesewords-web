@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { init, pack, verify, activate } from './cw-shared-media-stage.mjs';
+import { init, pack, verify, activate, verifyExport } from './cw-shared-media-stage.mjs';
 
 async function fixture(t) {
     const fixtureRoot = await fs.mkdtemp(path.join(tmpdir(), 'elementary-stage-test-'));
@@ -206,4 +206,49 @@ test('compiled scope inventory covers ready curriculum and warm-only dependencie
     await assert.rejects(f.stage('unshipped-warm', { ...media,
         'voice/k1-01/index.json': JSON.stringify({version:'fixture',files:{},warm:['common/missing.mp3']}) }),
         /Invalid or unmapped voice entry/);
+});
+
+const prodMarker = build => JSON.stringify({
+    version: 2, app: 'chinesewords', build, base: '/AiHankApps/chinesewords/b/' + build + '/',
+    mode: 'shared', audience: 'production',
+});
+test('production requires exact v2 marker, creates only shell/per-course maps, leaves official audio, and requires explicit verification', async t => {
+    const f = await fixture(t), build = 'prod1';
+    const dist = await f.make(build, { ...media, 'cw-shared-media-enabled.txt': prodMarker(build),
+        'art/k1-01/cover.webp': 'cover', 'art/k1-01/exercise.webp': 'exercise' });
+    await assert.rejects(pack({ root:f.root,dist,build,production:true }), /requires --shared-media/);
+    await assert.rejects(pack({ root:f.root,dist,build,shared:true }), /does not match/);
+    await assert.rejects(pack({ root:f.root,dist,build:'wrong',shared:true,production:true }), /does not match/);
+    await pack({ root:f.root,dist,build,shared:true,production:true });
+    const folder = 'b/' + build + '/';
+    const shell = JSON.parse(await f.read(folder + 'media-map.json'));
+    const lesson = JSON.parse(await f.read(folder + 'media-map/k1-01.json'));
+    assert.equal(shell.version,2);
+    assert.deepEqual(shell.shards,['common','k1-01']);
+    assert.ok(shell.entries['art/k1-01/cover.webp']);
+    assert.ok(!shell.entries['art/k1-01/exercise.webp'] && !shell.entries['voice/k1-01/fixture.mp3']);
+    assert.ok(lesson.entries['art/k1-01/exercise.webp'] && lesson.entries['voice/k1-01/fixture.mp3']);
+    assert.equal(await f.read(folder + 'audio/official.mp3'),'official');
+    await assert.rejects(activate({root:f.root,build}), /verification mode/);
+    await verifyExport({root:f.root,build,production:true});
+    await activate({root:f.root,build,production:true});
+    assert.equal(await f.read('BUILD.txt'),'build '+build);
+    await fs.writeFile(path.join(f.root,folder+'media-map/k1-01.json'),JSON.stringify({version:1,entries:{}}));
+    await assert.rejects(verifyExport({root:f.root,build,production:true}), /Tampered exported media map/);
+    await assert.rejects(activate({root:f.root,build,production:true}), /Tampered build file/);
+    assert.equal(await f.read('BUILD.txt'),'build '+build);
+});
+
+test('production packing fails on a missing indexed dependency without activating an incomplete release', async t => {
+    const f = await fixture(t), build = 'prod-dependency';
+    const dist = await f.make(build,{...media,'cw-shared-media-enabled.txt':prodMarker(build),'voice/k1-01/fixture.mp3':undefined});
+    await assert.rejects(pack({root:f.root,dist,build,shared:true,production:true}), /unmapped voice entry/);
+    await assert.rejects(f.read('index.html'), /ENOENT/);
+});
+
+test('production rejects CSS pointing at retained old-build artwork rather than current build', async t => {
+    const f = await fixture(t), build = 'prod-stray';
+    const dist = await f.make(build,{...media,'cw-shared-media-enabled.txt':prodMarker(build),
+        'assets/demo.css':"div{background:url('/AiHankApps/chinesewords/b/old/art/main.webp')}"});
+    await assert.rejects(pack({root:f.root,dist,build,shared:true,production:true}), /Eligible URL outside selected build/);
 });

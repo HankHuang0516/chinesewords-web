@@ -6,15 +6,22 @@ import { pathToFileURL } from 'node:url';
 
 const BASE = '/AiHankApps/chinesewords/';
 const MAP = 'media-map.json';
+const INVENTORY = 'media-map-inventory.json';
+const MAX_SHELL_BYTES = 256 * 1024;
+const SCOPE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const LESSON = /^(?:k1b?-\d\d|(?:kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)$/;
 const MARKER = '.cw-local-only';
 const COMPILED_MARKER = 'cw-shared-media-enabled.txt';
 const buildBase = build => BASE + 'b/' + build + '/';
-async function checkCompiledMarker(folder, build) {
+async function checkCompiledMarker(folder, build, production = false) {
     let marker;
     try { marker = JSON.parse(await file(path.join(folder, COMPILED_MARKER))); }
     catch { throw Error('Invalid compiled marker'); }
-    requireValue(record(marker) && Object.keys(marker).length === 3 && marker.version === 1 &&
-        marker.app === 'chinesewords' && marker.base === buildBase(build), 'Compiled marker does not match selected build');
+    requireValue(record(marker) && marker.app === 'chinesewords' && marker.base === buildBase(build) &&
+        (production
+            ? Object.keys(marker).length === 6 && marker.version === 2 && marker.build === build &&
+                marker.mode === 'shared' && marker.audience === 'production'
+            : Object.keys(marker).length === 3 && marker.version === 1), 'Compiled marker does not match selected build and mode');
 }
 function checkLauncher(html, build, actual) {
     const base = buildBase(build);
@@ -107,6 +114,62 @@ function objectName(key, url) {
     return name;
 }
 
+function scopeOf(key) {
+    const [kind, folder, ...rest] = key.split('/');
+    if (!rest.length || !SCOPE.test(folder)) return;
+    if (kind === 'art' && LESSON.test(folder) && rest.join('/') !== 'cover.webp') return folder;
+    if (kind === 'voice' && folder !== 'companions' && folder !== 'dictation') return folder;
+}
+function shardPath(scope) { return 'media-map/' + scope + '.json'; }
+function partition(entries) {
+    const shell = Object.create(null), scopes = Object.create(null);
+    for (const [key, url] of Object.entries(entries)) {
+        const scope = scopeOf(key);
+        (scope ? (scopes[scope] ??= Object.create(null)) : shell)[key] = url;
+    }
+    return { shell, scopes };
+}
+function checkMap(value, version, count) {
+    requireValue(record(value) && Object.keys(value).length === count && value.version === version &&
+        record(value.entries) && Object.keys(value.entries).length > 0, 'Malformed or empty media map');
+}
+async function readEntries(dir, actual, production) {
+    const raw = await file(path.join(dir, MAP));
+    requireValue(!production || raw.length <= MAX_SHELL_BYTES, 'Production media shell exceeds 256 KiB before compression');
+    const manifest = JSON.parse(raw);
+    checkMap(manifest, production ? 2 : 1, production ? 3 : 2);
+    if (!production) return manifest.entries;
+    const { shards } = manifest;
+    requireValue(Array.isArray(shards) && shards.length && shards.every(s => typeof s === 'string' && SCOPE.test(s)) &&
+        new Set(shards).size === shards.length, 'Malformed media shard inventory');
+    const paths = new Set(shards.map(shardPath));
+    const inventory = JSON.parse(await file(path.join(dir, INVENTORY)));
+    const expected = [MAP, ...paths];
+    requireValue(record(inventory) && inventory.version === 2 && record(inventory.files) &&
+        Object.keys(inventory.files).length === expected.length &&
+        expected.every(key => HASH.test(inventory.files[key] || '')), 'Invalid exported media map inventory');
+    for (const key of expected) {
+        requireValue(hash(await file(path.join(dir, key))) === inventory.files[key], 'Tampered exported media map: ' + key);
+    }
+    requireValue(actual.filter(key => key.startsWith('media-map/')).length === paths.size &&
+        [...paths].every(key => actual.includes(key)), 'Missing or unexpected media shard file');
+    const all = Object.create(null), folded = new Set();
+    function add(group, scope) {
+        for (const [key, value] of Object.entries(group)) {
+            requireValue(scopeOf(key) === scope && !folded.has(key.toLowerCase()), 'Wrong media shard or duplicate path: ' + key);
+            folded.add(key.toLowerCase());
+            all[key] = value;
+        }
+    }
+    add(manifest.entries, undefined);
+    for (const scope of shards) {
+        const shard = JSON.parse(await file(path.join(dir, shardPath(scope))));
+        checkMap(shard, 1, 2);
+        add(shard.entries, scope);
+    }
+    return all;
+}
+
 async function check(dir, media, seal, build) {
     requireValue(record(seal) && seal.version === 1 && typeof seal.shared === 'boolean' && record(seal.files), 'Malformed build seal');
     const keys = Object.keys(seal.files);
@@ -118,15 +181,20 @@ async function check(dir, media, seal, build) {
         requireValue(!actual.includes(MAP), 'Legacy build contains a media map');
         return;
     }
-    await checkCompiledMarker(dir, build);
+    await checkShared(dir, media, build, actual, seal.production === true, seal.mediaKeys);
+}
+
+async function checkShared(dir, media, build, actual, production, sealedMediaKeys) {
+    await checkCompiledMarker(dir, build, production);
     checkLauncher((await file(path.join(dir, 'index.html'))).toString('utf8'), build, actual);
-    const manifest = JSON.parse(await file(path.join(dir, MAP)));
-    requireValue(record(manifest) && Object.keys(manifest).length === 2 && manifest.version === 1 && record(manifest.entries), 'Malformed media map');
-    requireValue(Object.keys(manifest.entries).length > 0 && !actual.some(ext), 'Unexpected staged media layout');
-    requireValue(Array.isArray(seal.mediaKeys) && seal.mediaKeys.length === Object.keys(manifest.entries).length &&
-        new Set(seal.mediaKeys).size === seal.mediaKeys.length &&
-        seal.mediaKeys.every(k => Object.hasOwn(manifest.entries, k)), 'Missing or extra media map entry');
-    const objects = new Set(Object.entries(manifest.entries).map(([key, url]) => objectName(key, url)));
+    const entries = await readEntries(dir, actual, production);
+    requireValue(!actual.some(ext), 'Unexpected staged media layout');
+    if (sealedMediaKeys !== undefined) {
+        requireValue(Array.isArray(sealedMediaKeys) && sealedMediaKeys.length === Object.keys(entries).length &&
+            new Set(sealedMediaKeys).size === sealedMediaKeys.length &&
+            sealedMediaKeys.every(k => Object.hasOwn(entries, k)), 'Missing or extra media map entry');
+    }
+    const objects = new Set(Object.entries(entries).map(([key, url]) => objectName(key, url)));
     for (const name of objects) {
         const bytes = await file(path.join(media, name));
         requireValue(bytes.length > 0 && hash(bytes) === name.slice(0, 64), 'Tampered media object: ' + name);
@@ -136,6 +204,8 @@ async function check(dir, media, seal, build) {
         transformUrls(key, await file(path.join(dir, key)), url => {
             if (url.startsWith(BASE + 'media/')) {
                 requireValue(objects.has(url.slice((BASE + 'media/').length)), 'Unmapped shared URL in ' + key);
+            } else if (production) {
+                requireValue(!strayEligibleUrl(url), 'Unrewritten eligible URL in ' + key);
             }
             requireValue(!versionedMediaKey(url, prefix), 'Unrewritten eligible URL in ' + key);
             return url;
@@ -173,7 +243,7 @@ async function check(dir, media, seal, build) {
         for (const name of [...Object.values(index.files), ...index.warm]) {
             const logical = 'voice/' + name;
             requireValue(typeof name === 'string' && relative(name) && ext(logical)
-                && MEDIA_KEY.test(logical) && Object.hasOwn(manifest.entries, logical),
+                && MEDIA_KEY.test(logical) && Object.hasOwn(entries, logical),
                 'Invalid or unmapped voice entry in ' + key);
         }
     }
@@ -200,11 +270,20 @@ function versionedMediaKey(url, prefix) {
     return key;
 }
 
-function rewritten(key, data, entries, build) {
+function strayEligibleUrl(url) {
+    // All static app-managed eligible media must be in this selected build before
+    // rewriting, or in the selected app's CAS pool after rewriting.
+    return /(?:^|\/)(?:art\/.+\.webp|voice\/.+\.mp3(?:\.b64)?)(?:[?#]|$)/.test(url);
+}
+
+function rewritten(key, data, entries, build, production) {
     const prefix = BASE + 'b/' + build + '/';
     return transformUrls(key, data, url => {
         const logical = versionedMediaKey(url, prefix);
-        if (logical === null) return url;
+        if (logical === null) {
+            if (production) requireValue(!strayEligibleUrl(url), 'Eligible URL outside selected build in ' + key);
+            return url;
+        }
         requireValue(Object.hasOwn(entries, logical), 'Unmapped eligible URL in ' + key);
         return entries[logical];
     });
@@ -218,8 +297,9 @@ function transformUrls(key, data, resolve) {
     return data;
 }
 
-export async function pack({ root: input, dist, build, shared = false }) {
+export async function pack({ root: input, dist, build, shared = false, production = false }) {
     buildId(build);
+    requireValue(!production || shared, 'Production requires --shared-media');
     const root = await localRoot(input);
     requireValue(typeof dist === 'string' && dist.length > 0 && (await fs.lstat(path.resolve(dist))).isDirectory(), 'Invalid dist directory');
     const source = await fs.realpath(dist);
@@ -229,9 +309,9 @@ export async function pack({ root: input, dist, build, shared = false }) {
         const final = path.join(builds, build), sealFile = path.join(seals, build + '.json');
         requireValue(!await exists(final) && !await exists(sealFile), 'Build already exists');
         const keys = await walk(source);
-        requireValue(keys.includes('index.html') && !keys.includes(MAP), 'Missing build entry or reserved media map');
+        requireValue(keys.includes('index.html') && !keys.includes(MAP) && !keys.includes(INVENTORY) && !keys.some(k => k.startsWith('media-map/')), 'Missing build entry or reserved media map');
         requireValue(keys.includes(COMPILED_MARKER) === shared, 'Compiled shared-media mode does not match staging mode');
-        if (shared) await checkCompiledMarker(source, build);
+        if (shared) await checkCompiledMarker(source, build, production);
         const entries = Object.create(null), files = Object.create(null);
         const temp = await fs.mkdtemp(path.join(root, '.cw-stage-'));
         const added = new Set(), objects = new Set();
@@ -255,46 +335,66 @@ export async function pack({ root: input, dist, build, shared = false }) {
                     objects.add(name);
                 }
                 requireValue(objects.size > 0, 'No eligible shared media');
-                const body = JSON.stringify({ version: 1, entries }) + '\n';
-                await fs.writeFile(path.join(temp, MAP), body, { flag: 'wx' });
-                files[MAP] = hash(body);
+                async function writeMap(key, spec) {
+                    const body = JSON.stringify(spec) + '\n';
+                    await fs.writeFile(path.join(temp, key), body, { flag: 'wx' });
+                    files[key] = hash(body);
+                }
+                if (production) {
+                    const { shell, scopes } = partition(entries);
+                    const shards = Object.keys(scopes).sort();
+                    await fs.mkdir(path.join(temp, 'media-map'));
+                    await writeMap(MAP, { version: 2, entries: shell, shards });
+                    for (const scope of shards) await writeMap(shardPath(scope), { version: 1, entries: scopes[scope] });
+                    await writeMap(INVENTORY, { version: 2, files: { ...files } });
+                } else await writeMap(MAP, { version: 1, entries });
             }
             for (const key of keys) {
                 if (Object.hasOwn(entries, key)) continue;
-                const raw = await file(path.join(source, key)), data = shared ? rewritten(key, raw, entries, build) : raw;
+                const raw = await file(path.join(source, key)), data = shared ? rewritten(key, raw, entries, build, production) : raw;
                 const out = path.join(temp, key);
                 await fs.mkdir(path.dirname(out), { recursive: true });
                 await fs.writeFile(out, data, { flag: 'wx' });
                 files[key] = hash(data);
             }
-            const seal = { version: 1, shared, files, mediaKeys: Object.keys(entries) };
+            const seal = { version: 1, shared, ...(production ? { production } : {}), files, mediaKeys: Object.keys(entries) };
             await check(temp, media, seal, build);
             await fs.rename(temp, final);
             await atomicFile(sealFile, json(seal));
-            return { build, shared, referenced: objects.size, added: added.size };
+            return { build, shared, ...(production ? { production } : {}), referenced: objects.size, added: added.size };
         } finally { await fs.rm(temp, { force: true, recursive: true }); }
     });
 }
 
-async function verifyAt(root, build) {
+async function verifyAt(root, build, production) {
     const { builds, seals, media } = await layout(root, false);
     const seal = JSON.parse(await file(path.join(seals, build + '.json')));
+    requireValue((seal.production === true) === production, 'Selected build and verification mode do not match');
     const folder = await directory(path.join(builds, build));
     if (seal.shared) await directory(media);
     await check(folder, media, seal, build);
-    return { build, shared: seal.shared };
+    return { build, shared: seal.shared, ...(production ? { production } : {}) };
 }
 
-export async function verify({ root: input, build }) {
+export async function verify({ root: input, build, production = false }) {
     buildId(build);
-    return verifyAt(await localRoot(input), build);
+    return verifyAt(await localRoot(input), build, production);
+}
+export async function verifyExport({ root: input, build, production = false }) {
+    buildId(build);
+    requireValue(production, 'Export verification requires --production');
+    const root = await localRoot(input, true);
+    const folder = await directory(path.join(root, 'b', build));
+    const media = await directory(path.join(root, 'media'));
+    await checkShared(folder, media, build, await walk(folder), true);
+    return { build, shared: true, production: true };
 }
 
-export async function activate({ root: input, build }) {
+export async function activate({ root: input, build, production = false }) {
     buildId(build);
     const root = await localRoot(input);
     return lock(root, async () => {
-        const result = await verifyAt(root, build);
+        const result = await verifyAt(root, build, production);
         const pointer = path.join(root, '.cw-active.json');
         let previous = null;
         if (await exists(pointer)) {
@@ -324,15 +424,18 @@ export async function activate({ root: input, build }) {
 if (process.argv[1] && pathToFileURL(await fs.realpath(process.argv[1])).href === import.meta.url) {
     try {
         const [action, ...args] = process.argv.slice(2);
-        const commands = { init, pack, verify, activate };
+        const commands = { init, pack, verify, activate, 'verify-export': verifyExport };
         requireValue(Object.hasOwn(commands, action), 'Use init, pack, verify or activate');
         const options = Object.create(null);
         for (let i = 0; i < args.length; i++) {
             const flag = args[i], key = flag.slice(2);
-            requireValue(['--root', '--dist', '--build', '--shared-media'].includes(flag), 'Unknown flag: ' + flag);
+            requireValue(['--root', '--dist', '--build', '--shared-media', '--production'].includes(flag), 'Unknown flag: ' + flag);
             if (flag === '--shared-media') {
                 requireValue(action === 'pack' && !Object.hasOwn(options, 'shared'), 'Unexpected feature flag');
                 options.shared = true;
+            } else if (flag === '--production') {
+                requireValue(action !== 'init' && !Object.hasOwn(options, 'production'), 'Unexpected production flag');
+                options.production = true;
             } else {
                 const value = args[++i];
                 requireValue(!Object.hasOwn(options, key) && value && !value.startsWith('--') &&
