@@ -9,7 +9,7 @@
 新圖請先跑這支再開 PR；總站解碼 .webp.b64 時也會檢查，不過就擋下。
 白線＝靠邊 6% 以內、整條 92% 以上接近純白、寬度不超過 2.5%，而且線的內側不是白的（白底圖不算）。
 """
-import base64, glob, io, os, sys
+import base64, glob, io, json, os, sys
 import numpy as np
 from PIL import Image
 
@@ -90,7 +90,25 @@ def run(path, fix=False, limit=61440):
         found = edges(load(path))
     return path, found
 
+def listed(path):
+    """總站解碼時用：清單檔一行一個檔，全部檢查並裁掉，印一行 JSON；壞檔不擋，留給解碼那邊判斷。"""
+    fixed, left, err = [], [], []
+    for f in [x.strip() for x in open(path, encoding='utf-8') if x.strip()]:
+        try:
+            before = os.path.getsize(f), open(f, 'rb').read()
+            _, found = run(f, True)
+            if open(f, 'rb').read() != before[1]:
+                fixed.append(f)
+            if found:
+                left.append(f)
+        except Exception as e:                       # noqa: BLE001
+            err.append(f'{f}: {e}')
+    print(json.dumps({'fixed': len(fixed), 'left': left[:20], 'errors': len(err)}, ensure_ascii=False))
+
 if __name__ == '__main__':
+    if '--list' in sys.argv:
+        listed(sys.argv[sys.argv.index('--list') + 1])
+        sys.exit(0)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__)
