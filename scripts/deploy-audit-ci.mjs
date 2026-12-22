@@ -60,10 +60,17 @@ export async function main(env = process.env) {
     child.once('error', () => resolve(2));
     child.once('exit', (code) => resolve(code ?? 2));
   });
-  return Promise.all([
-    runAsync(DEPLOY_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' }),
-    runAsync(OVERLAP_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OVERLAP_OUTPUT || 'audit-overlap-output' }),
-  ]).then(([overflow, overlap]) => (overflow !== 0 ? overflow : overlap));
+  // 看板 #808 第二輪：互擋稽核全量單片跑不完 15 分，拆 6 片平行（狀態序號
+  // 取模分片，聯集=全量）；任一片失敗/缺跑整體 FAIL，不以部分通過算綠。
+  const SHARDS = 6;
+  const jobs = [runAsync(DEPLOY_AUDIT_ARGS, { AUDIT_OUTPUT: env.AUDIT_OUTPUT || 'audit-output' })];
+  for (let i = 1; i <= SHARDS; i++) {
+    jobs.push(runAsync(OVERLAP_AUDIT_ARGS, {
+      AUDIT_OUTPUT: `${env.AUDIT_OVERLAP_OUTPUT || 'audit-overlap-output'}-${i}`,
+      AUDIT_SHARD: `${i}/${SHARDS}`,
+    }));
+  }
+  return Promise.all(jobs).then((codes) => codes.find((c) => c !== 0) ?? 0);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
