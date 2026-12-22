@@ -6,7 +6,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   --story-safe-top: max(var(--space-12), env(safe-area-inset-top));
-  --story-safe-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+  --story-safe-bottom: max(var(--space-16), env(safe-area-inset-bottom));
   padding: var(--story-safe-top) var(--space-12) var(--story-safe-bottom);
 }
 #root .clay-r3-story .topbar {
@@ -114,7 +114,7 @@
   justify-content: center;
   justify-items: stretch;
   grid-template-columns: repeat(2, auto);
-  gap: var(--space-8);
+  gap: var(--space-16);
 }
 #root .clay-r3-story .r3-story-finish .story-done {
   font-size: var(--fs-sm);

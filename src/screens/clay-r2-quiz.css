@@ -1,7 +1,7 @@
 /* 看板 #156：版面定位量（viewport 比例/安全區）集中成頁面變數；UI 字級/圓角/顏色/間距用 src/ui/tokens.css。 */
 :root {
   --quiz-layout-1: max(10px, 2dvh) 16px;
-  --quiz-layout-2: clamp(8px, 5vw, 55px);
+  --quiz-layout-2: clamp(16px, 5vw, 55px);
   --quiz-layout-3: clamp(15px, 4dvh, 34px);
   --quiz-layout-4: 7dvh;
 }
@@ -267,7 +267,7 @@
 #root .clay-r2-quiz .tray, #root .clay-r2-quiz .emoji-pic, #root .clay-r2-quiz .quiz-pic, #root .clay-r2-quiz .quiz-lesson-picture { border-radius: var(--radius-card); }
 #root .clay-r2-quiz .quiz-demo-card { font-size: var(--fs-char-48); border-radius: var(--radius-card); }
 #root .clay-r2-quiz .art-placeholder-id { font-size: var(--fs-xs); }
-#root .clay-r2-quiz .clay-panel-actions { display: flex; gap: var(--space-12); }
+#root .clay-r2-quiz .clay-panel-actions { display: flex; gap: var(--space-16); }
 #root .clay-r2-quiz .clay-panel-actions .big-btn { flex: 1 1 0; height: var(--size-btn-h); min-height: var(--size-btn-h); font-size: var(--fs-md); line-height: 1.5; border-radius: var(--radius-pill); padding: var(--space-12) var(--space-24); margin: 0; }
 #root .clay-r2-quiz > .topbar .hearts { font-size: var(--fs-lg); gap: var(--space-4); }
 #root .clay-r2-quiz .hearts .heart .art-slot { width: var(--size-icon); height: var(--size-icon); }

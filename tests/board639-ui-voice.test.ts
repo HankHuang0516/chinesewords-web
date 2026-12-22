@@ -7,6 +7,7 @@ import { parseMp3Frames } from '../tools/mp3-frames.mjs';
    360星數牌換行；語音逐段全數 frame 解析（故意改錯必失敗）。 */
 const homeCss = readFileSync('src/screens/r3-home.css', 'utf8');
 const qaMenu = readFileSync('src/components/QaJumpMenu.tsx', 'utf8');
+const qaBadge = readFileSync('src/components/QaBadge.tsx', 'utf8');
 const app = readFileSync('src/App.tsx', 'utf8');
 const checkVoice = readFileSync('tools/check_voice.mjs', 'utf8');
 
@@ -46,9 +47,18 @@ describe('board639 語音逐段 frame 解析', () => {
 });
 
 describe('board639 UI 三項', () => {
-  it('QA 鈕 in-flow 排在 app-shell 前，不再 fixed 浮蓋卡字', () => {
-    expect(qaMenu).toContain("position: 'relative'");
-    expect(qaMenu).not.toContain("bottom: 36");
+  it('QA 鈕與徽章 fixed 在頁首不佔版面，不再 in-flow 下推畫面（#778）', () => {
+    // #639 原本 in-flow 避開左下卡字，但把 100dvh 版面下推 51.6px、
+    // 下一步鈕掉出首屏（#778）；改 fixed 停在原本頁首位置、不佔版面。
+    expect(qaMenu).toContain("position: 'fixed'");
+    expect(qaMenu).toContain('top: 8');
+    expect(qaMenu).toContain('left: 8');
+    expect(qaMenu).not.toContain("position: 'relative'");
+    expect(qaMenu).not.toContain('bottom: 36');
+    expect(qaBadge).toContain("position: 'fixed'");
+    expect(qaBadge).toContain('top: 14');
+    expect(qaBadge).toContain('left: 96');
+    expect(qaBadge).toContain("pointerEvents: 'none'");
     expect(app.indexOf('<QaJumpMenu')).toBeLessThan(app.indexOf('app-shell'));
   });
 
