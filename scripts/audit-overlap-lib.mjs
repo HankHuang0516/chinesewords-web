@@ -56,6 +56,16 @@ export function classifyFinding(finding, { overlayVerified = true } = {}) {
       ? { real: false, reason: `dismissible-overlay:${v.overlay}` }
       : { real: true, reason: `overlay-not-dismissible:${v.overlay}` };
   }
+  // 看板 #824：victim 在可消失 overlay 內（QA 跳關面板按鈕）、blocker 是
+  // overlay 外的底層 decor 幾何重疊——面板畫在 decor 之上，decor 未蓋住
+  // 面板內容。比照 overlay 蓋底層：點外消失檢查通過才豁免，否則真擋點。
+  // 只限 decor 幾何重疊；click-center 等實際命中檢查不豁免。
+  if ((kind === 'decor-over-clickable' || kind === 'decor-over-text')
+    && v.overlay && v.overlay !== b.overlay) {
+    return verifiedFor(v.overlay)
+      ? { real: false, reason: `dismissible-overlay:${v.overlay}` }
+      : { real: true, reason: `overlay-not-dismissible:${v.overlay}` };
+  }
   // 同一 overlay 內部配對：全屏 backdrop 與卡片按鈕的幾何重疊屬設計；
   // backdrop 中心被選單本身蓋住、選單捲動區外項目中心落在 backdrop 上
   // （項目靠選單內捲動到達）同屬設計。非 backdrop 的內部真互擋不豁免。
