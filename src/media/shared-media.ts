@@ -1,0 +1,57 @@
+const base = import.meta.env.BASE_URL;
+export const sharedMediaEnabled = import.meta.env.VITE_CW_SHARED_MEDIA === '1';
+const appMedia = '/AiHankApps/chinesewords/media/';
+let entries: Map<string, string> | undefined;
+
+function eligibleSuffix(path: string): string | undefined {
+  if (!/^(art|voice)\/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(path)) return;
+  if (path.startsWith('art/') && path.endsWith('.webp')) return '.webp';
+  if (path.startsWith('voice/') && path.endsWith('.mp3.b64')) return '.mp3.b64';
+  if (path.startsWith('voice/') && path.endsWith('.mp3')) return '.mp3';
+}
+
+export async function loadSharedMedia(): Promise<void> {
+  if (!sharedMediaEnabled) return;
+  if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+      || !/^\/AiHankApps\/chinesewords\/b\/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\/$/.test(base)) {
+    throw new Error('Shared media is restricted to local elementary release previews');
+  }
+  const response = await fetch(`${base}media-map.json`, { redirect: 'error' });
+  if (!response.ok) throw new Error(`Shared media map HTTP ${response.status}`);
+  const manifest = await response.json();
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)
+      || manifest.version !== 1 || !manifest.entries || typeof manifest.entries !== 'object'
+      || Array.isArray(manifest.entries) || !Object.keys(manifest.entries).length) throw new Error('Invalid shared media map');
+  const validated = new Map<string, string>();
+  const lowerPaths = new Set<string>();
+  for (const [path, url] of Object.entries(manifest.entries)) {
+    const suffix = eligibleSuffix(path);
+    if (!suffix || typeof url !== 'string' || !url.startsWith(appMedia)
+        || !url.endsWith(suffix) || !/^[a-f0-9]{64}$/.test(url.slice(appMedia.length, -suffix.length))) {
+      throw new Error(`Invalid shared media entry: ${path}`);
+    }
+    if (lowerPaths.has(path.toLowerCase())) throw new Error(`Duplicate shared media path: ${path}`);
+    lowerPaths.add(path.toLowerCase());
+    validated.set(path, url);
+  }
+  entries = validated;
+}
+
+export function mediaUrl(legacyPath: string): string {
+  if (!sharedMediaEnabled) return `${base}${legacyPath}`;
+  const path = legacyPath.split('?', 1)[0];
+  const isCandidate = path.startsWith('art/') && path.endsWith('.webp')
+    || path.startsWith('voice/') && /\.mp3(?:\.b64)?$/.test(path);
+  if (!isCandidate) return `${base}${legacyPath}`;
+  if (!eligibleSuffix(path)) throw new Error(`Invalid shared media path: ${path}`);
+  const url = entries?.get(path);
+  if (!url) throw new Error(`Missing shared media entry: ${path}`);
+  return url;
+}
+
+export function isSharedRecording(url: string): boolean {
+  return sharedMediaEnabled && url.startsWith(appMedia);
+}
+
+/** Eligible art uses the strict map on shared previews; no removed path fallback. */
+export const artMediaUrl = mediaUrl;

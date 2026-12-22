@@ -145,11 +145,20 @@ function measureInPage() {
   // 穿透它，不能證明它被蓋，須看它是否畫在 blocker 之上。
   const paintAbove = (a, b) => {
     if (!a || !b || a === b) return false;
+    // 看板 #824：stacking 分類要傳遞祖先鏈。victim 本身 static、但祖先是
+    // positioned+z-index（如筆順注音 pill .stroke-meta relative z6、QA 面板
+    // fixed z9998、.map-companions absolute z6）時，整棵子樹畫在該祖先的
+    // stacking 層；只看元素本身會把底層 decor（absolute z auto）誤判在上。
+    // 取祖先鏈中 positioned 節點的最高 rank；decor 祖先層更高時仍判在上。
     const rank = el => {
-      const st = getComputedStyle(el);
-      const positioned = st.position !== 'static';
-      const z = st.zIndex === 'auto' ? 0 : Number(st.zIndex) || 0;
-      return (positioned ? 1000 : 0) + z;
+      let best = 0;
+      for (let n = el; n && n !== document.body; n = n.parentElement) {
+        const st = getComputedStyle(n);
+        if (st.position === 'static') continue;
+        const z = st.zIndex === 'auto' ? 0 : Number(st.zIndex) || 0;
+        best = Math.max(best, 1000 + z);
+      }
+      return best;
     };
     const ra = rank(a), rb = rank(b);
     if (ra !== rb) return ra > rb;

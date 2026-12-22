@@ -1,4 +1,4 @@
-import { confirmSupporter, isLessonSupportLocked, isSupporter } from './support/lesson-access';
+import { confirmSupporter, isLessonSupportLocked, isSupporter, totalQuizStars } from './support/lesson-access';
 import { maybeFirstComplete, paySuccess } from './support/events';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
@@ -156,21 +156,25 @@ export default function App() {
   }, []);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
-  const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
-  const readyQuizPhoneBackground = useQuizPhoneBackground(routeLocked ? null : lessonId);
+  // Use the same known-lesson star total as Home; keep old backup data intact.
+  const knownLessonIds = index?.grades.flatMap(g => g.terms.flatMap(term => term.lessons.map(entry => entry.id)));
+  const routeLocked = lessonId !== null && knownLessonIds !== undefined &&
+    isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, knownLessonIds));
+  const accessibleLessonId = index && !routeLocked ? lessonId : null;
+  const readyQuizPhoneBackground = useQuizPhoneBackground(accessibleLessonId);
   const quizBackgroundPending = route.name === 'quiz' && !readyQuizPhoneBackground;
-  useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
+  useEffect(() => { preloadVoice(accessibleLessonId); }, [accessibleLessonId]);
   useEffect(() => {
-    if (routeLocked || !lessonId || lessons[lessonId]) return;
+    if (!accessibleLessonId || lessons[accessibleLessonId]) return;
     // 看板 #137（Dot #37）：離開這一課後，舊請求晚回的錯誤不能蓋掉
     // 已開啟的下一課。成功仍按課號進快取；目前課的 404 照常提示，
     // 503 自動重取在 loadLesson 內，不受此 guard 影響。
     let stale = false;
-    loadLesson(lessonId)
+    loadLesson(accessibleLessonId)
       .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
       .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
     return () => { stale = true; };
-  }, [lessonId, lessons, routeLocked]);
+  }, [accessibleLessonId, lessons]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
     // A different tab may have saved progress since this screen was opened.

@@ -402,7 +402,7 @@
   .flow-stroke.flow-screen.clay-stroke .flow-footer {
     position: absolute;
     right: 1.5vw;
-    bottom: 4.5dvh;
+    bottom: max(var(--space-16), 4.5dvh);
     padding: 0;
   }
   #root .flow-stroke.flow-screen .flow-footer .r1-orange-next {
@@ -412,7 +412,7 @@
 @media (max-width: 760px) and (max-height: 690px) {
   .flow-stroke.flow-screen.clay-stroke > .topbar { grid-template-rows: 58px auto; }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-mascot { bottom: 16%; }
-  .flow-stroke.flow-screen.clay-stroke .flow-footer { bottom: 2dvh; }
+  .flow-stroke.flow-screen.clay-stroke .flow-footer { bottom: max(var(--space-16), 2dvh); }
 }
 
 @media (max-width: 760px) {

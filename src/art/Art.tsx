@@ -1,3 +1,4 @@
+import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useState } from 'react';
 
 /**
@@ -75,7 +76,7 @@ function ArtImage({
     <img
       className={`art-slot${className ? ` ${className}` : ''}`}
       data-art-id={id}
-      src={`${import.meta.env.BASE_URL}art/${id}.webp`}
+      src={artMediaUrl(`art/${id}.webp`)}
       alt={label}
       aria-hidden={decorative || undefined}
       draggable={false}
@@ -145,7 +146,7 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
         <img
           key={id}
           className="screen-bg-img"
-          src={`${import.meta.env.BASE_URL}art/${id}.webp`}
+          src={artMediaUrl(`art/${id}.webp`)}
           alt=""
           draggable={false}
           onError={() => setMissing(true)}

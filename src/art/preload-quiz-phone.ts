@@ -1,3 +1,4 @@
+import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useState } from 'react';
 import { bgId, isArtBundled } from './Art';
 
@@ -23,7 +24,7 @@ function loadPhoneQuizBackground() {
       else finish();
     };
     image.onerror = finish;
-    image.src = `${import.meta.env.BASE_URL}art/${QUIZ_PHONE}.webp`;
+    image.src = artMediaUrl(`art/${QUIZ_PHONE}.webp`);
   });
   return pending;
 }

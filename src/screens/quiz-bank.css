@@ -46,3 +46,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 看板 #778：短手機（360x640）題庫內容高把下一題推到貼底（底距 0.8）；
+   題幹字級收一級、收間距與選項高（仍 >=56），下一題底距回到 >=16。 */
+@media (max-width: 480px) and (max-height: 700px) {
+  .quiz-bank-stem { font-size: var(--fs-md); line-height: 1.5; padding: 8px 12px; }
+  .quiz-bank-choices { gap: 8px; }
+  .quiz-bank-choice { min-height: 56px; }
+}

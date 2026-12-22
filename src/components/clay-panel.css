@@ -18,7 +18,7 @@
 .clay-panel h2 { margin: var(--space-8) var(--space-4) var(--space-12); font-size: var(--fs-lg); line-height: 1.25; }
 .clay-panel p { margin: var(--space-8) var(--space-4); font-size: var(--fs-sm); line-height: 1.6; }
 .clay-panel .clay-panel-mascot { display: block; width: min(100%, 150px); height: 130px; object-fit: contain; margin: auto; }
-.clay-panel .clay-panel-actions { display: flex; flex-wrap: wrap; gap: var(--space-12); justify-content: center; margin-top: var(--space-16); }
+.clay-panel .clay-panel-actions { display: flex; flex-wrap: wrap; gap: var(--space-16); justify-content: center; margin-top: var(--space-16); }
 .clay-panel button { min-width: 56px; min-height: 56px; max-width: 100%; }
 .clay-support-dialog {
   width: min(calc(100% - 20px), 544px);

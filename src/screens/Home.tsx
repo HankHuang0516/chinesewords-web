@@ -1,3 +1,4 @@
+import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useRef, useState } from 'react';
 import './r3-home.css';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
@@ -15,7 +16,7 @@ import { storageKey } from '../support/qa-mode';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { searchLessons } from '../data/catalog';
 
-const HOME_SKINS=`${import.meta.env.BASE_URL}art/ui/home-skins/`;
+const HOME_SKINS='art/ui/home-skins/';
 
 export function Home({
   index,
@@ -185,13 +186,13 @@ export function Home({
         data-support-locked={String(locked)}
         aria-label={locked ? `${label} ${l.title}，尚未開放` : l.ready ? undefined : `${label} ${l.title}，準備中`}
         disabled={!l.ready}
-        style={{ '--home-card-skin': `url(${HOME_SKINS}card-${asset}.webp)` } as React.CSSProperties}
+        style={{ '--home-card-skin': `url(${artMediaUrl(`${HOME_SKINS}card-${asset}.webp`)})` } as React.CSSProperties}
         onClick={() => locked ? setSupportOpen(true) : onOpenLesson(l.id)}
       >
         <span className="lesson-emoji">
           <Art id={`${l.id}/cover`} alt={`《${l.title}》課卡圖：${l.theme ?? l.title}`} decorative />
         </span>
-        <span className="lesson-info" style={{ backgroundImage: `url(${HOME_SKINS}plaque.webp)` }}>
+        <span className="lesson-info" style={{ backgroundImage: `url(${artMediaUrl(`${HOME_SKINS}plaque.webp`)})` }}>
           <span className="lesson-text">
             <span className="lesson-title">{l.title}</span>
             <span className="lesson-no">{label}</span>
@@ -209,7 +210,7 @@ export function Home({
             ) : <span className="lesson-notready">準備中</span>}
             {l.ready && (locked
               ? <Art id="ui/stage-skins/map-locked" className="lesson-play" decorative />
-              : <img className="lesson-play" src={`${HOME_SKINS}play.webp`} alt="" aria-hidden />)}
+              : <img className="lesson-play" src={artMediaUrl(`${HOME_SKINS}play.webp`)} alt="" aria-hidden />)}
           </span>
         </span>
       </button>
@@ -217,11 +218,11 @@ export function Home({
   };
 
   return (
-    <main className="screen home" style={{'--home-title-tablet':`url(${HOME_SKINS}title-tablet.webp)`,'--home-title-phone':`url(${HOME_SKINS}title-phone.webp)`} as React.CSSProperties}>
+    <main className="screen home" style={{'--home-title-tablet':`url(${artMediaUrl(`${HOME_SKINS}title-tablet.webp`)})`,'--home-title-phone':`url(${artMediaUrl(`${HOME_SKINS}title-phone.webp`)})`} as React.CSSProperties}>
       <header className="topbar">
         <picture className="home-mascot" aria-hidden="true">
-          <source media="(max-width: 640px)" srcSet={`${HOME_SKINS}mascot-phone.webp`} />
-          <img src={`${HOME_SKINS}mascot-tablet.webp`} alt="" />
+          <source media="(max-width: 640px)" srcSet={artMediaUrl(`${HOME_SKINS}mascot-phone.webp`)} />
+          <img src={artMediaUrl(`${HOME_SKINS}mascot-tablet.webp`)} alt="" />
         </picture>
         <h1 className="app-title"><span>國小認字寫字</span></h1>
         <div className="topbar-actions">
@@ -286,7 +287,7 @@ export function Home({
             key={g.grade}
             type="button"
             className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}${selectedGrade === g.grade ? ' grade-selected' : ''}`}
-            style={{ backgroundImage: `url(${HOME_SKINS}grade-${g.grade}.webp)` }}
+            style={{ backgroundImage: `url(${artMediaUrl(`${HOME_SKINS}grade-${g.grade}.webp`)})` }}
             data-testid="grade-card" data-ui="grade-btn"
             data-grade={g.grade}
             data-open={String(g.open)}
