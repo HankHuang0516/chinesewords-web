@@ -1,0 +1,271 @@
+"""看板 #829：標音產生器修正（詞表覆寫＋語法規則）與擋下檢查。
+
+根因：data/zhuyin-dict.json 詞表查不到時，產生器套單字第一個音／該課音，
+音樂、睡覺、互相、長大、荷花等因此標錯；得/地/著/子/個等語法輕聲、
+連詞「和」也沒有全站一致規則。
+
+規則（教育部辭典）：
+- 詞表覆寫 data/ruby-word-overrides.json（279 詞，含荷花ㄏㄜˊ、薄荷ㄅㄛˋㄏㄜˋ）：
+  最長詞優先，詞表有依據才標；覆寫同時寫回 zhuyin-dict.json 的 WD，
+  各 build_*.py 產生器下次產生時直接用對的詞音，不再套第一個音。
+- 語法輕聲：補語得˙ㄉㄜ、副詞地˙ㄉㄜ、助詞著˙ㄓㄜ、詞尾子˙ㄗ、
+  量詞個˙ㄍㄜ（整個/各個/個人ㄍㄜˋ 例外，見覆寫表）。
+- 連詞「和」全站ㄏㄢˋ；和諧/溫和/柔和等詞彙義ㄏㄜˊ（見覆寫表）。
+- 疊字親屬稱謂等詞彙輕聲見覆寫表（媽媽/奶奶/爺爺…）。
+
+用法：
+  python3 tools/fix_ruby.py .           # 套用到 public/content 與 data/expansion 的 ruby
+  python3 tools/fix_ruby.py . --check   # 只檢查：有舊錯標音就 exit 1（擋下檢查）
+排句題（拼句 stem「把…排成正確的句子」）照詞切：以詞表最長匹配切分答案句，
+切點落在詞中間即擋下（--check）／重切（套用時重寫 stem 與 options）。
+"""
+import json, os, re, sys, glob
+
+root = sys.argv[1] if len(sys.argv) > 1 else '.'
+CHECK = '--check' in sys.argv
+OV = json.load(open(os.path.join(root, 'data/ruby-word-overrides.json'), encoding='utf-8'))
+D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+WD = dict(D['WD']); WD.update(OV)
+MAXW = max(len(w) for w in WD)
+isHan = lambda c: '一' <= c <= '鿿'
+# 語法規則例外（詞彙義，覆寫表優先於規則；這裡只擋單字規則誤傷）
+DE_KEEP = set('意到獎知罪')          # 得意/得到/得獎/得知/得罪 的得ㄉㄜˊ
+DI_NOUN = set('上下方圖址震區點面毯瓜鐵形道主名獄盤勢質帶段基窖牢雷皮契勤攤痞磚標產處利步界貌層殼軸線坪')  # 地X 名詞
+ZHE_KEEP = set('名作稱急火迷陸手重想落實意力墨書錄述譯者裝眼')  # 著名/著急/著陸…
+ZI_KEEP = {'王子','仙子','蓮子','君子','孔子','孟子','老子','莊子','才子','天子','太子','赤子','女子','男子','母子','父子'}
+GE_MEASURE_PREV = set('一二三四五六七八九十百千萬幾每這那哪兩半')
+HE_WORD = {'和諧','和緩','溫和','柔和','和藹','和平','和氣','和好','和尚','和風','和暖','和煦','和睦','和解','和悅','和美','和順','和暢','和樂','和音','和弦','和聲','和鳴','和局','和棋','和衣','和盤','和衷','和顏','和事','和麵','和稀','和詩','和歌','和牌'}
+
+def fix_ruby(ruby):
+    """ruby: [{c,z}] -> (new_ruby, changes[(pos,char,old,new)])"""
+    chars = [r['c'] for r in ruby]
+    out = [r.get('z') for r in ruby]
+    n = len(chars); covered = [False]*n; changes = []
+    def setz(i, z):
+        if out[i] != z and out[i] is not None:
+            changes.append((i, chars[i], out[i], z)); out[i] = z
+    # 1) 詞表覆寫（最長優先）
+    i = 0
+    while i < n:
+        hit = 0
+        for k in range(min(MAXW, n-i), 1, -1):
+            w = ''.join(chars[i:i+k])
+            if w in OV:
+                for j, z in enumerate(OV[w].split('.')):
+                    setz(i+j, z); covered[i+j] = True
+                hit = k; break
+        i += hit if hit else 1
+    # 2) 語法規則（未被詞表覆蓋處）
+    for i, ch in enumerate(chars):
+        if covered[i] or out[i] is None or not isHan(ch):
+            continue
+        prev = chars[i-1] if i > 0 else ''
+        nxt = chars[i+1] if i+1 < n else ''
+        if ch == '得' and isHan(prev) and nxt not in DE_KEEP and prev not in '須非必':
+            setz(i, '˙ㄉㄜ')
+        elif ch == '地' and isHan(prev) and nxt not in DI_NOUN:
+            setz(i, '˙ㄉㄜ')
+        elif ch == '著' and isHan(prev) and nxt not in ZHE_KEEP:
+            setz(i, '˙ㄓㄜ')
+        elif ch == '子' and isHan(prev) and not isHan(nxt) and (prev+ch) not in ZI_KEEP:
+            setz(i, '˙ㄗ')
+        elif ch == '個' and prev in GE_MEASURE_PREV:
+            setz(i, '˙ㄍㄜ')
+        elif ch == '和' and isHan(prev) and isHan(nxt) and (ch+nxt) not in HE_WORD and (prev+ch) not in HE_WORD:
+            setz(i, 'ㄏㄢˋ')
+        elif ch == '挑' and nxt in '了選鞋貨':
+            setz(i, 'ㄊㄧㄠ')
+        elif ch == '待' and nxt in '了在':
+            setz(i, 'ㄉㄞ')
+    return [{'c': chars[i], 'z': out[i]} for i in range(n)], changes
+
+def segment(text):
+    """照詞切：詞表最長匹配，標點黏在前一段。回傳切段 list。"""
+    parts, i, buf = [], 0, ''
+    han = [c for c in text]
+    while i < len(han):
+        if not isHan(han[i]):
+            buf += han[i]; i += 1
+            if buf.strip('，。！？、；：「」『』（）…—'):
+                parts.append(buf); buf = ''
+            continue
+        hit = None
+        for k in range(min(MAXW, len(han)-i), 1, -1):
+            w = ''.join(han[i:i+k])
+            if w in WD and all(isHan(c) for c in w):
+                hit = w; break
+        if hit:
+            if buf: parts.append(buf); buf = ''
+            parts.append(hit); i += len(hit)
+        else:
+            buf += han[i]; i += 1
+            if len(buf) >= 2:
+                parts.append(buf); buf = ''
+    if buf: parts.append(buf)
+    # 合併過短段（單字）到鄰段，維持 3 段左右
+    while len(parts) > 3:
+        j = min(range(len(parts)), key=lambda x: len(parts[x]))
+        if j == 0: parts[1] = parts[0] + parts[1]; del parts[0]
+        else: parts[j-1] += parts[j]; del parts[j]
+    return parts
+
+def cut_breaks_word(pieces, answer):
+    """切點是否切斷詞表詞：任一切點落在一個詞表詞的內部即 True。"""
+    bounds, pos = set(), 0
+    for p in pieces[:-1]:
+        pos += len(p); bounds.add(pos)
+    i = 0
+    while i < len(answer):
+        hit = 0
+        for k in range(min(MAXW, len(answer)-i), 1, -1):
+            if answer[i:i+k] in WD:
+                hit = k; break
+        if hit:
+            for b in bounds:
+                if i < b < i+hit:
+                    return True
+            i += hit
+        else:
+            i += 1
+    return False
+
+STEM_RE = re.compile(r'^(.*(?:把「|排成正確的句子：))(.+?)((?:」排成正確的句子。?)|)$')
+def fix_stem(obj):
+    stem = obj.get('stem', '')
+    m = STEM_RE.match(stem)
+    if not m:
+        return None
+    pieces = m.group(2).split('／')
+    answer = (obj.get('sentence') or obj.get('answer', '')).rstrip('。')
+    if not answer or sorted(''.join(pieces)) != sorted(answer):
+        answer = ''.join(pieces)
+    if sorted(pieces) == sorted(segment(answer)):
+        return None
+    # 切點以答案句為準：把 stem 切段依答案順序還原後檢查
+    if not cut_breaks_word(pieces, answer) and ''.join(pieces) == answer:
+        return None
+    # 舊切法：答案被等分硬切時切點落在詞內 -> 照詞重切答案
+    bounds, pos = [], 0
+    for p in pieces[:-1]:
+        pos += len(p); bounds.append(pos)
+    # 用答案長度等分切點近似舊切點位置檢查切斷詞
+    old_bounds = [round(len(answer) * (i+1) / len(pieces)) for i in range(len(pieces)-1)]
+    def breaks(bs):
+        i = 0
+        while i < len(answer):
+            hit = 0
+            for k in range(min(MAXW, len(answer)-i), 1, -1):
+                if answer[i:i+k] in WD:
+                    hit = k; break
+            if hit:
+                if any(i < b < i+hit for b in bs):
+                    return True
+                i += hit
+            else:
+                i += 1
+        return False
+    new_pieces = segment(answer)
+    if sorted(pieces) == sorted(new_pieces):
+        return None
+    if breaks([sum(len(x) for x in new_pieces[:i+1]) for i in range(len(new_pieces)-1)]):
+        return ('UNFIXABLE', pieces, new_pieces)
+    return (pieces, new_pieces)
+
+problems, total_changes, files_changed = [], 0, 0
+targets = sorted(glob.glob(os.path.join(root, 'public/content/*.json')) +
+                 glob.glob(os.path.join(root, 'data/expansion/**/*.json'), recursive=True))
+for path in targets:
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        continue
+    changed = [0]
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('ruby'), list) and o['ruby'] and isinstance(o['ruby'][0], dict) and 'c' in o['ruby'][0]:
+                new, ch = fix_ruby(o['ruby'])
+                if ch:
+                    total = ''.join(r['c'] for r in o['ruby'])
+                    for pos, c, old, newz in ch:
+                        problems.append(f"{os.path.basename(path)} {total} {c} {old}->{newz}")
+                    changed[0] += len(ch)
+                    if not CHECK:
+                        o['ruby'] = new
+            # quiz-01：待了五分鐘的待讀ㄉㄞ，題幹同步改音
+            if '選出讀ㄉㄞˋ的字' in str(o.get('stem', '')) and '待' in str(o.get('sentence', '')):
+                problems.append(f"{os.path.basename(path)} quiz-01 題幹 ㄉㄞˋ->ㄉㄞ")
+                changed[0] += 1
+                if not CHECK:
+                    o['stem'] = o['stem'].replace('選出讀ㄉㄞˋ的字', '選出讀ㄉㄞ的字')
+            if isinstance(o.get('line'), str):
+                for old, new in [('荷花開得好美。（荷ㄏㄜˋ）', '荷花開得好美。（荷ㄏㄜˊ）'),
+                                 ('待了五分鐘。（待ㄉㄞˋ）', '待了五分鐘。（待ㄉㄞ）')]:
+                    if old in o['line']:
+                        problems.append(f"{os.path.basename(path)} 聽寫 {old}->{new}")
+                        changed[0] += 1
+                        if not CHECK:
+                            o['line'] = o['line'].replace(old, new)
+            # 「荷」定案（Mac/值班 2026-12-22）：翰林二下第2課整課荷花/荷葉，
+            # 字卡主音ㄏㄜˊ、念的詞「荷，荷花的荷」、代表詞荷花/荷葉；薄荷ㄅㄛˋㄏㄜˋ不錄。
+            if o.get('char') == '荷' and o.get('say') == '荷，薄荷的荷':
+                problems.append(f"{os.path.basename(path)} 荷字卡 薄荷->荷花/荷葉 主音ㄏㄜˊ")
+                changed[0] += 1
+                if not CHECK:
+                    o['zhuyin'] = 'ㄏㄜˊ'
+                    o['mainWord'] = ['荷花', 'ㄏㄜˊ.ㄏㄨㄚ']
+                    o['moreWords'] = [['荷葉', 'ㄏㄜˊ.ㄧㄝˋ']]
+                    o['otherReadings'] = [['ㄏㄜˋ', ['薄荷']]]
+                    o['words'] = [{'w': '荷花', 'ruby': [{'c': '荷', 'z': 'ㄏㄜˊ'}, {'c': '花', 'z': 'ㄏㄨㄚ'}]},
+                                  {'w': '荷葉', 'ruby': [{'c': '荷', 'z': 'ㄏㄜˊ'}, {'c': '葉', 'z': 'ㄧㄝˋ'}]}]
+                    o['say'] = '荷，荷花的荷'
+            stem_fix = fix_stem(o) if 'stem' in o else None
+            if stem_fix:
+                if stem_fix[0] == 'UNFIXABLE':
+                    problems.append(f"{os.path.basename(path)} 排句切斷詞無法重切 {stem_fix[1]}")
+                else:
+                    pieces, new_pieces = stem_fix
+                    problems.append(f"{os.path.basename(path)} 排句切斷詞 {'／'.join(pieces)} -> {'／'.join(new_pieces)}")
+                    changed[0] += 1
+                    if not CHECK:
+                        m = STEM_RE.match(o['stem'])
+                        scrambled = new_pieces[1:] + new_pieces[:1] if len(new_pieces) > 1 else new_pieces
+                        o['stem'] = m.group(1) + '／'.join(scrambled) + m.group(3)
+                        if isinstance(o.get('options'), list) and len(new_pieces) == 3:
+                            a = ''.join(new_pieces)
+                            p = new_pieces
+                            dot = '。' if any(str(x).endswith('。') for x in o['options']) else ''
+                            o['options'] = [p[1] + p[2] + p[0] + dot, p[2] + p[0] + p[1] + dot,
+                                            a + dot, p[1] + p[0] + p[2] + dot]
+                            if 'answer' in o:
+                                # 部分題型 answer 存亂序拼接、部分存正解，照原格式
+                                o['answer'] = ''.join(scrambled) if o['answer'].rstrip('。') == ''.join(pieces) else (a + '。' if o['answer'].endswith('。') else a)
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(data)
+    if changed[0]:
+        total_changes += changed[0]; files_changed += 1
+        if not CHECK:
+            lines = open(path, encoding='utf-8').readlines()
+            indent = len(lines[1]) - len(lines[1].lstrip()) if len(lines) > 1 else 1
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False, indent=indent or 1)
+                f.write('\n')
+
+if CHECK:
+    if problems:
+        print(f'FAIL ruby/排句檢查：{len(problems)} 處舊錯（例：音樂ㄌㄜˋ、睡覺ㄐㄩㄝˊ、互相ㄒㄧㄤˋ、長大ㄔㄤˊ、荷花ㄏㄜˋ、得/地/著/子/個輕聲、和連詞、排句切斷詞）')
+        for p in problems[:30]:
+            print(' ', p)
+        sys.exit(1)
+    print('PASS ruby/排句檢查：0 處舊錯')
+else:
+    # 覆寫寫回詞表，產生器下次直接用對的詞音
+    D['WD'].update(OV)
+    with open(os.path.join(root, 'data/zhuyin-dict.json'), 'w', encoding='utf-8') as f:
+        json.dump(D, f, ensure_ascii=False, separators=(',', ':'))
+    print(f'套用完成：{files_changed} 檔、{total_changes} 處修正；詞表覆寫 {len(OV)} 詞已寫回 data/zhuyin-dict.json')
+    for p in problems[:20]:
+        print(' ', p)
