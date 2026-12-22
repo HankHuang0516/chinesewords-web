@@ -91,3 +91,61 @@ test('elementary voice validates files and warm references across lesson folders
   expect(() => validateSharedVoiceIndex({...valid,warm:['k1-01/missing.mp3']},'common')).toThrow('Missing shared media entry');
   expect(validateSharedVoiceIndex({version:'fixture',files:{},warm:[]},'k1-01').files).toEqual({});
 });
+
+const rootPath = '/AiHankApps/chinesewords/';
+const v2Map = { version:2, entries:{'art/ui/star.webp':shared('.webp')}, shards:['common','k1-01'] };
+test('production renders shell without fetching lesson maps, lazily loads one shard, and deduplicates concurrent calls', async () => {
+  const { request, loadSharedMedia, loadLessonMedia, artMediaUrl, mediaUrl } = await setup('production','eclawbot.com');
+  vi.stubGlobal('location', {hostname:'eclawbot.com',origin:'https://eclawbot.com',pathname:rootPath});
+  request.mockResolvedValueOnce(Response.json(v2Map));
+  await loadSharedMedia();
+  expect(request.mock.calls.map(([url])=>url)).toEqual([base+'media-map.json']);
+  expect(artMediaUrl('art/ui/star.webp')).toBe(shared('.webp'));
+  expect(() => artMediaUrl('art/k1-01/word.webp')).toThrow('Missing shared media entry');
+  request.mockResolvedValueOnce(Response.json({version:1,entries:{
+    'art/k1-01/word.webp':shared('.webp'),'voice/k1-01/word.mp3.b64':shared('.mp3.b64'),
+  }}));
+  await Promise.all([loadLessonMedia('k1-01'), loadLessonMedia('k1-01')]);
+  expect(request.mock.calls.map(([url])=>url)).toEqual([base+'media-map.json',base+'media-map/k1-01.json']);
+  expect(artMediaUrl('art/k1-01/word.webp')).toBe(shared('.webp'));
+  expect(mediaUrl('voice/k1-01/word.mp3.b64?v=1')).toBe(shared('.mp3.b64'));
+  expect(mediaUrl('audio/official.mp3')).toBe(base+'audio/official.mp3');
+});
+
+test.each([
+  ['eclawbot.com', 'http://eclawbot.com', rootPath],
+  ['eclawbot.com', 'https://eclawbot.com:9999', rootPath],
+  ['eclawbot.com.evil.example', 'https://eclawbot.com.evil.example', rootPath],
+  ['eclawbot.com', 'https://eclawbot.com', '/AiHankApps/bpmf/'],
+])('production rejects unsafe host/origin/path before fetching (%s %s %s)', async (hostname,origin,pathname) => {
+  const { request, loadSharedMedia } = await setup('production',hostname);
+  vi.stubGlobal('location',{ hostname, origin, pathname });
+  await expect(loadSharedMedia()).rejects.toThrow('authorized elementary release');
+  expect(request).not.toHaveBeenCalled();
+});
+
+test('production fails closed for a missing or mispartitioned lesson shard', async () => {
+  const { request, loadSharedMedia, loadLessonMedia, mediaUrl } = await setup('production');
+  vi.stubGlobal('location', {hostname:'localhost',origin:'http://localhost',pathname:rootPath});
+  request.mockResolvedValueOnce(Response.json(v2Map));
+  await loadSharedMedia();
+  request.mockResolvedValueOnce(new Response('missing',{status:404}));
+  await expect(loadLessonMedia('k1-01')).rejects.toThrow('HTTP 404');
+  request.mockResolvedValueOnce(Response.json({version:1,entries:{'voice/common/word.mp3':shared('.mp3')}}));
+  await expect(loadLessonMedia('k1-01')).rejects.toThrow('Invalid shared media entry');
+  expect(() => mediaUrl('voice/k1-01/word.mp3')).toThrow('Missing shared media entry');
+});
+
+test('production voice never loads a cross-lesson shard just because common indexes it; selecting it requires its mapped file', async () => {
+  const { request, loadSharedMedia } = await setup('production');
+  vi.stubGlobal('location', {hostname:'localhost',origin:'http://localhost',pathname:rootPath,hash:'#/'});
+  request.mockResolvedValueOnce(Response.json(v2Map));
+  await loadSharedMedia();
+  const {findRecording}=await import('../src/speech/voice-library');
+  request.mockResolvedValueOnce(Response.json({version:'fixture',files:{拍:'k1-01/word.mp3'},warm:['common/prompt.mp3']}));
+  await expect(findRecording('新句')).resolves.toBeNull();
+  expect(request.mock.calls.map(([url])=>url)).toEqual([base+'media-map.json',base+'voice/common/index.json']);
+  request.mockResolvedValueOnce(Response.json({version:1,entries:{'voice/k1-01/word.mp3':shared('.mp3')}}));
+  await expect(findRecording('拍')).resolves.toEqual({url:shared('.mp3'),key:'k1-01/word.mp3'});
+  expect(request.mock.calls[request.mock.calls.length - 1]?.[0]).toBe(base+'media-map/k1-01.json');
+});

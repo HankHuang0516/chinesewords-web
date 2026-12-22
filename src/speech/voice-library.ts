@@ -1,4 +1,4 @@
-import { mediaUrl, sharedMediaEnabled } from '../media/shared-media';
+import { mediaUrl, sharedMediaEnabled, loadRecordingMedia, productionSharedMedia } from '../media/shared-media';
 // Load only the common catalog and the active lesson's deduplicated recordings.
 type VoiceIndex = { version: string; files: Record<string, string>; warm: string[] };
 type Recording = { url: string; key: string };
@@ -11,7 +11,7 @@ const base = `${import.meta.env.BASE_URL}voice/`;
 declare const __SHARED_VOICE_SCOPES__: string[];
 const sharedVoiceScopes = sharedMediaEnabled ? new Set(__SHARED_VOICE_SCOPES__) : undefined;
 
-export function validateSharedVoiceIndex(input: unknown, scope: string): VoiceIndex {
+function parseSharedVoiceIndex(input: unknown, scope: string): VoiceIndex {
   const data = input as VoiceIndex;
   if (!data || typeof data !== 'object' || Array.isArray(data)
       || typeof data.version !== 'string' || !data.version.trim()
@@ -25,9 +25,18 @@ export function validateSharedVoiceIndex(input: unknown, scope: string): VoiceIn
         !/^(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.mp3(?:\.b64)?$/.test(path)) {
       throw new Error(`Invalid versioned voice index path: ${scope}`);
     }
-    mediaUrl(`voice/${path}`);
   }
   return data;
+}
+
+function recordingPaths(index: VoiceIndex) {
+  return [...new Set([...Object.values(index.files), ...index.warm])].map(path => `voice/${path}`);
+}
+
+export function validateSharedVoiceIndex(input: unknown, scope: string): VoiceIndex {
+  const index = parseSharedVoiceIndex(input, scope);
+  for (const path of recordingPaths(index)) mediaUrl(path);
+  return index;
 }
 
 function logWarmError(error: unknown) {
@@ -43,7 +52,8 @@ function index(scope: string): Promise<VoiceIndex | null> {
     promise = sharedMediaEnabled
       ? fetch(indexUrl, {redirect:'error'}).then(async res => {
           if (!res.ok) throw new Error(`Versioned voice index HTTP ${res.status}: ${scope}`);
-          return validateSharedVoiceIndex(await res.json(), scope);
+          const data: unknown = await res.json();
+          return productionSharedMedia ? parseSharedVoiceIndex(data, scope) : validateSharedVoiceIndex(data, scope);
         })
       : fetch(indexUrl).then(async res => res.ok ? await res.json() as VoiceIndex : null).catch(() => null);
     indexes.set(scope, promise);
@@ -80,9 +90,10 @@ function warm(scope: string, urls: string[]) {
 export function preloadVoice(scope: string | null) {
   activeScope = scope ?? 'common';
   const selected = activeScope;
-  void index(selected).then(data => {
+  void index(selected).then(async data => {
     if (data && (selected === 'common' || selected === activeScope)) {
-      warm(selected, data.warm.map(file => url(file, data.version)));
+      if (productionSharedMedia) await loadRecordingMedia(data.warm.map(file => `voice/${file}`));
+      if (selected === 'common' || selected === activeScope) warm(selected, data.warm.map(file => url(file, data.version)));
     }
   }).catch(logWarmError);
 }
@@ -93,9 +104,11 @@ function routeScope() {
 export async function findRecording(text: string): Promise<Recording | null> {
   const scope = routeScope();
   const [common, lesson] = await Promise.all([index('common'), scope === 'common' ? null : index(scope)]);
-  const lookup = (data: VoiceIndex | null) => data && Object.prototype.hasOwnProperty.call(data.files, text)
-    ? { url: url(data.files[text], data.version), key: data.files[text] } : null;
-  return lookup(lesson) ?? lookup(common);
+  const selected = [lesson, common].find(data => data && Object.prototype.hasOwnProperty.call(data.files, text));
+  if (!selected) return null;
+  const file = selected.files[text];
+  if (productionSharedMedia) await loadRecordingMedia([`voice/${file}`]);
+  return { url: url(file, selected.version), key: file };
 }
 export async function preloadNextVoice(text: string) {
   const scope = routeScope();
