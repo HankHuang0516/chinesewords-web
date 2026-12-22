@@ -52,6 +52,8 @@ def fix_ruby(ruby):
         hit = 0
         for k in range(min(MAXW, n-i), 1, -1):
             w = ''.join(chars[i:i+k])
+            if w == '個人' and i > 0 and chars[i-1] in GE_MEASURE_PREV:
+                continue   # 一個｜人、每個｜人：不是「個人」這個詞；ㄍㄜˋ／˙ㄍㄜ 課文兩種都有，規則不改
             if w in OV:
                 for j, z in enumerate(OV[w].split('.')):
                     setz(i+j, z); covered[i+j] = True
