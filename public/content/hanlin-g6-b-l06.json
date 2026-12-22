@@ -2761,8 +2761,8 @@
    "radical": "刀",
    "strokeCount": 5,
    "mainWord": [
-    "刊登",
-    "ㄎㄢ.ㄉㄥ"
+    "報刊",
+    "ㄅㄠˋ.ㄎㄢ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -2838,7 +2838,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "刊登"
+    "報刊"
    ],
    "words": [
     {
@@ -2855,15 +2855,15 @@
      ]
     },
     {
-     "w": "刊登",
+     "w": "報刊",
      "ruby": [
+      {
+       "c": "報",
+       "z": "ㄅㄠˋ"
+      },
       {
        "c": "刊",
        "z": "ㄎㄢ"
-      },
-      {
-       "c": "登",
-       "z": "ㄉㄥ"
       }
      ]
     }
@@ -3444,8 +3444,8 @@
    "radical": "手",
    "strokeCount": 10,
    "mainWord": [
-    "捍衛",
-    "ㄏㄢˋ.ㄨㄟˋ"
+    "捍衛家園",
+    "ㄏㄢˋ.ㄨㄟˋ.ㄐㄧㄚ.ㄩㄢˊ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -3700,7 +3700,7 @@
    "strokeCheck": true,
    "strokeNote": "筆順路徑補自 hanzi-writer-data@2.0.1（10筆，字典筆畫10）",
    "textbookWords": [
-    "捍衛"
+    "捍衛家園"
    ],
    "words": [
     {
@@ -3717,7 +3717,7 @@
      ]
     },
     {
-     "w": "捍衛",
+     "w": "捍衛家園",
      "ruby": [
       {
        "c": "捍",
@@ -3726,6 +3726,14 @@
       {
        "c": "衛",
        "z": "ㄨㄟˋ"
+      },
+      {
+       "c": "家",
+       "z": "ㄐㄧㄚ"
+      },
+      {
+       "c": "園",
+       "z": "ㄩㄢˊ"
       }
      ]
     }
@@ -3798,8 +3806,8 @@
    "radical": "口",
    "strokeCount": 7,
    "mainWord": [
-    "包含",
-    "ㄅㄠ.ㄏㄢˊ"
+    "蘊含",
+    "ㄩㄣˋ.ㄏㄢˊ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -3929,7 +3937,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "包含"
+    "蘊含"
    ],
    "words": [
     {
@@ -3946,11 +3954,11 @@
      ]
     },
     {
-     "w": "包含",
+     "w": "蘊含",
      "ruby": [
       {
-       "c": "包",
-       "z": "ㄅㄠ"
+       "c": "蘊",
+       "z": "ㄩㄣˋ"
       },
       {
        "c": "含",
@@ -4039,8 +4047,8 @@
    "radical": "止",
    "strokeCount": 8,
    "mainWord": [
-    "歧視",
-    "ㄑㄧˊ.ㄕˋ"
+    "分歧",
+    "ㄈㄣ.ㄑㄧˊ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -4165,7 +4173,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "歧視"
+    "分歧"
    ],
    "words": [
     {
@@ -4182,15 +4190,15 @@
      ]
     },
     {
-     "w": "歧視",
+     "w": "分歧",
      "ruby": [
+      {
+       "c": "分",
+       "z": "ㄈㄣ"
+      },
       {
        "c": "歧",
        "z": "ㄑㄧˊ"
-      },
-      {
-       "c": "視",
-       "z": "ㄕˋ"
       }
      ]
     }

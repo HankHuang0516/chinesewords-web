@@ -379,8 +379,8 @@
    "radical": "水",
    "strokeCount": 14,
    "mainWord": [
-    "漣漪",
-    "ㄌㄧㄢˊ.ㄧ"
+    "小漣漪",
+    "ㄒㄧㄠˇ.ㄌㄧㄢˊ.ㄧ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -599,7 +599,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "漣漪"
+    "小漣漪"
    ],
    "words": [
     {
@@ -616,8 +616,12 @@
      ]
     },
     {
-     "w": "漣漪",
+     "w": "小漣漪",
      "ruby": [
+      {
+       "c": "小",
+       "z": "ㄒㄧㄠˇ"
+      },
       {
        "c": "漣",
        "z": "ㄌㄧㄢˊ"

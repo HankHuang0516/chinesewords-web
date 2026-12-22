@@ -3410,8 +3410,8 @@
    "radical": "手",
    "strokeCount": 8,
    "mainWord": [
-    "攪拌",
-    "ㄐㄧㄠˇ.ㄅㄢˋ"
+    "拌勻",
+    "ㄅㄢˋ.ㄩㄣˊ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -3524,7 +3524,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "攪拌"
+    "拌勻"
    ],
    "words": [
     {
@@ -3541,15 +3541,15 @@
      ]
     },
     {
-     "w": "攪拌",
+     "w": "拌勻",
      "ruby": [
-      {
-       "c": "攪",
-       "z": "ㄐㄧㄠˇ"
-      },
       {
        "c": "拌",
        "z": "ㄅㄢˋ"
+      },
+      {
+       "c": "勻",
+       "z": "ㄩㄣˊ"
       }
      ]
     }
