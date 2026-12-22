@@ -27,17 +27,48 @@ export function emptyProgress(): Progress {
   return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
 }
 
+// A v1 JSON can parse successfully while individual fields are damaged.
+const record = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value);
+const entries = (value: unknown): [string, unknown][] => record(value) ? Object.entries(value) : [];
+const count = (value: unknown): number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0;
+const string = (value: unknown): string => typeof value === 'string' ? value : '';
+
+function normalizeChars(value: unknown): Progress['chars'] {
+  return Object.fromEntries(entries(value).filter(([, lesson]) => record(lesson)).map(([id, lesson]) =>
+    [id, Object.fromEntries(entries(lesson).flatMap(([char, data]) => record(data) ? [[char, {
+      learnedAt: string(data.learnedAt),
+      writeCount: count(data.writeCount),
+      mistakes: count(data.mistakes),
+      lastPracticedAt: string(data.lastPracticedAt),
+    }]] : []))]));
+}
+
+function normalizeStars(value: unknown): Progress['quizStars'] {
+  return Object.fromEntries(entries(value).flatMap(([id, scores]) => Array.isArray(scores)
+    ? [[id, scores.map(score => count(score) <= 3 ? count(score) : 0)]]
+    : []));
+}
+
+function normalizeMistakes(value: unknown): Progress['quizMistakes'] {
+  return Array.isArray(value) ? value.filter((entry): entry is Progress['quizMistakes'][number] =>
+    record(entry) && typeof entry.lessonId === 'string' && typeof entry.chose === 'string'
+    && typeof entry.at === 'string' && typeof entry.quizIndex === 'number'
+    && typeof entry.itemIndex === 'number' && Number.isSafeInteger(entry.quizIndex)
+    && Number.isSafeInteger(entry.itemIndex) && entry.quizIndex >= 0 && entry.itemIndex >= 0) : [];
+}
+
 export function migrate(raw: unknown): Progress {
   if (!raw || typeof raw !== 'object') return emptyProgress();
   const r = raw as Partial<Progress>;
   if (r.version === 1) {
     return {
       version: 1,
-      chars: r.chars ?? {},
-      quizStars: r.quizStars ?? {},
-      quizMistakes: r.quizMistakes ?? [],
-      storyRead: r.storyRead ?? {},
-      totalSeconds: r.totalSeconds ?? 0,
+      chars: normalizeChars(r.chars),
+      quizStars: normalizeStars(r.quizStars),
+      quizMistakes: normalizeMistakes(r.quizMistakes),
+      storyRead: Object.fromEntries(entries(r.storyRead).filter((entry): entry is [string, boolean] => typeof entry[1] === 'boolean')),
+      totalSeconds: count(r.totalSeconds),
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
       ...(typeof r.restRemindedOn === 'string' ? { restRemindedOn: r.restRemindedOn } : {}),
     };
