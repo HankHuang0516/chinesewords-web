@@ -114,3 +114,31 @@ test('拒絕損壞、版本不符與過大的備份，仍可確認匯入有效�
   });
   expect((await stored(page)).supporterConfirmed).not.toBe(true);
 });
+
+test('備份大小上限包含 10 MiB，超出 1 byte 清除舊確認且不改進度', async ({ page }) => {
+  await page.addInitScript(({ k, p }) => localStorage.setItem(k, JSON.stringify(p)), { k: key, p: backup });
+  await openParent(page);
+  const input = page.getByLabel('匯入進度');
+  const confirmation = page.getByRole('group', { name: '確認匯入' });
+  const replacement = { ...backup, quizStars: { [el[0]]: [1] } };
+  const json = Buffer.from(JSON.stringify(replacement));
+  const chooseSize = (bytes: number) => {
+    const buffer = Buffer.alloc(bytes, 0x20);
+    json.copy(buffer);
+    return input.setInputFiles({ name: 'candidate.json', mimeType: 'application/json', buffer });
+  };
+  const limit = 10 * 1024 * 1024;
+
+  await chooseSize(limit);
+  await expect(confirmation).toBeVisible();
+  expect((await stored(page)).quizStars).toEqual(backup.quizStars);
+
+  await chooseSize(limit + 1);
+  await expect(page.getByText('這份進度檔太大，沒有匯入。', { exact: true })).toBeVisible();
+  await expect(confirmation).toHaveCount(0);
+  expect((await stored(page)).quizStars).toEqual(backup.quizStars);
+
+  await chooseSize(limit);
+  await confirmation.getByRole('button', { name: '確認匯入', exact: true }).click();
+  await expect.poll(async () => (await stored(page)).quizStars).toEqual(replacement.quizStars);
+});
