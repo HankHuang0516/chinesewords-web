@@ -422,8 +422,8 @@
    "radical": "手",
    "strokeCount": 12,
    "mainWord": [
-    "揶揄",
-    "ㄧㄝˊ.ㄩˊ"
+    "遭人揶揄",
+    "ㄗㄠ.ㄖㄣˊ.ㄧㄝˊ.ㄩˊ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -604,7 +604,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "揶揄"
+    "遭人揶揄"
    ],
    "words": [
     {
@@ -621,8 +621,16 @@
      ]
     },
     {
-     "w": "揶揄",
+     "w": "遭人揶揄",
      "ruby": [
+      {
+       "c": "遭",
+       "z": "ㄗㄠ"
+      },
+      {
+       "c": "人",
+       "z": "ㄖㄣˊ"
+      },
       {
        "c": "揶",
        "z": "ㄧㄝˊ"
@@ -722,8 +730,8 @@
    "radical": "手",
    "strokeCount": 12,
    "mainWord": [
-    "揶揄",
-    "ㄧㄝˊ.ㄩˊ"
+    "揄弄",
+    "ㄩˊ.ㄋㄨㄥˋ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -912,7 +920,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "揶揄"
+    "揄弄"
    ],
    "words": [
     {
@@ -929,15 +937,15 @@
      ]
     },
     {
-     "w": "揶揄",
+     "w": "揄弄",
      "ruby": [
-      {
-       "c": "揶",
-       "z": "ㄧㄝˊ"
-      },
       {
        "c": "揄",
        "z": "ㄩˊ"
+      },
+      {
+       "c": "弄",
+       "z": "ㄋㄨㄥˋ"
       }
      ]
     }
@@ -3632,8 +3640,8 @@
    "radical": "一",
    "strokeCount": 4,
    "mainWord": [
-    "乞丐",
-    "ㄑㄧˇ.ㄍㄞˋ"
+    "小乞丐",
+    "ㄒㄧㄠˇ.ㄑㄧˇ.ㄍㄞˋ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -3738,7 +3746,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "乞丐"
+    "小乞丐"
    ],
    "words": [
     {
@@ -3755,8 +3763,12 @@
      ]
     },
     {
-     "w": "乞丐",
+     "w": "小乞丐",
      "ruby": [
+      {
+       "c": "小",
+       "z": "ㄒㄧㄠˇ"
+      },
       {
        "c": "乞",
        "z": "ㄑㄧˇ"

@@ -6,3 +6,7 @@
 - 時長例外：story 段落最長 65 字，自然語速有 11 筆超過 15s（15.07–21.50s，皆 story：nani-g4-b-l02-story-05、nani-g4-b-l03-story-05、nani-g4-b-l10-story-05、nani-g4-b-l01-story-01、nani-g4-a-l10-story-01、nani-g4-a-l11-story-03、nani-g4-a-l11-story-04、nani-g4-b-l10-story-04、nani-g4-a-l11-story-05、nani-g4-a-l10-story-03、nani-g4-b-l08-story-01）。未加速、未缺檔，照原語速交付。
 - 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），以 base64 文字存為 <id>.mp3.b64，id 一一對應、無缺無多。
 - 全批：2468 筆（nani-g4-a-l01..l12、nani-g4-b-l01..l12；char 345 / word 663 / sentence 350 / char_done 336 / quiz 654 / story 120），mp3 合計 64,574,400 B（61.58 MB），.b64 合計 86,101,668 B（82.11 MB）；每課 mp3 2.03–2.88 MB（PLAN 每課 2.5 MB 建議上限有 20 課超過，四年級內容較長）。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 2 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。

@@ -42,8 +42,8 @@
    "radical": "水",
    "strokeCount": 17,
    "mainWord": [
-    "泥濘",
-    "ㄋㄧˊ.ㄋㄧㄥˋ"
+    "泥濘路",
+    "ㄋㄧˊ.ㄋㄧㄥˋ.ㄌㄨˋ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -303,7 +303,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "泥濘"
+    "泥濘路"
    ],
    "words": [
     {
@@ -320,7 +320,7 @@
      ]
     },
     {
-     "w": "泥濘",
+     "w": "泥濘路",
      "ruby": [
       {
        "c": "泥",
@@ -329,6 +329,10 @@
       {
        "c": "濘",
        "z": "ㄋㄧㄥˋ"
+      },
+      {
+       "c": "路",
+       "z": "ㄌㄨˋ"
       }
      ]
     }
@@ -886,8 +890,8 @@
    "radical": "雨",
    "strokeCount": 16,
    "mainWord": [
-    "霎時",
-    "ㄕㄚˋ.ㄕˊ"
+    "霎時間",
+    "ㄕㄚˋ.ㄕˊ.ㄐㄧㄢ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -1120,7 +1124,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "霎時"
+    "霎時間"
    ],
    "words": [
     {
@@ -1137,7 +1141,7 @@
      ]
     },
     {
-     "w": "霎時",
+     "w": "霎時間",
      "ruby": [
       {
        "c": "霎",
@@ -1146,6 +1150,10 @@
       {
        "c": "時",
        "z": "ㄕˊ"
+      },
+      {
+       "c": "間",
+       "z": "ㄐㄧㄢ"
       }
      ]
     }

@@ -5,3 +5,7 @@
 - 後處理照 docs/voice/PLAN.md：ffmpeg 頭尾靜音修至約 80ms、loudnorm I=-16 LUFS TP=-1 dBTP、mp3 單聲道 24kHz 48kbps（照既有冊別實檔碼率；64kbps 每課總量逾 2.5MB 上限）；逐檔 ffprobe 驗 codec/取樣率/聲道/時長。
 - 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），id 一一對應。.b64 為傳輸編碼，合併流程解碼還原正式 mp3，未解碼前不算資產上站。
 - 全批：2308 筆（hanlin-g5-a-l01..l12、hanlin-g5-b-l01..l12；char 325 / char_done 143 / word 419 / sentence 440 / quiz 773 / story 208）。另 318 筆 uses alias 指向他冊既有同文錄音，不重複生成。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 13 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。

@@ -780,8 +780,8 @@
    "radical": "彐",
    "strokeCount": 13,
    "mainWord": [
-    "彙整",
-    "ㄏㄨㄟˋ.ㄓㄥˇ"
+    "詞彙",
+    "ㄘˊ.ㄏㄨㄟˋ"
    ],
    "moreWords": [],
    "otherReadings": [],
@@ -1005,7 +1005,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "彙整"
+    "詞彙"
    ],
    "words": [
     {
@@ -1022,15 +1022,15 @@
      ]
     },
     {
-     "w": "彙整",
+     "w": "詞彙",
      "ruby": [
+      {
+       "c": "詞",
+       "z": "ㄘˊ"
+      },
       {
        "c": "彙",
        "z": "ㄏㄨㄟˋ"
-      },
-      {
-       "c": "整",
-       "z": "ㄓㄥˇ"
       }
      ]
     }
@@ -4963,7 +4963,7 @@
    "strokeCheck": true,
    "strokeNote": null,
    "textbookWords": [
-    "苦澀"
+    "青澀"
    ],
    "words": [
     {
@@ -4980,11 +4980,11 @@
      ]
     },
     {
-     "w": "苦澀",
+     "w": "青澀",
      "ruby": [
       {
-       "c": "苦",
-       "z": "ㄎㄨˇ"
+       "c": "青",
+       "z": "ㄑㄧㄥ"
       },
       {
        "c": "澀",

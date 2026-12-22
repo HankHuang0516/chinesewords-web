@@ -6,3 +6,7 @@
 - 2026-12-22：`wordx` 語詞原本只剩雜音，228 個改用 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成）重生，短詞放慢、逐個過離線語音辨識；其餘列在 docs/voice/silent-known.json，陸續補。
 - 2026-12-22 第三批：`wordx` 語詞再補 56 個（BreezyVoice，本機生成），做法同上；其餘列在 docs/voice/silent-known.json。
 - 2026-12-22 第四批：`wordx` 語詞再補 21 個，做法同上。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 3 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。
