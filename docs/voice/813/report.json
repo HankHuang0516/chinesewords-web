@@ -1,0 +1,668 @@
+[
+ {
+  "id": "bpmf-0046",
+  "text": "答對了！爸爸的ㄅ",
+  "symbol": "sym-b.mp3",
+  "heardHalf": "答對了爸爸的。",
+  "tries": 3,
+  "pauseBeforeSymbol": 0.58,
+  "half": {
+   "sec": 1.7,
+   "lufs": -16.6,
+   "sha256": "cdedc7d95fe41f7f7d07b3e7a64238f0e33eff0e259a0aaa1220492511f01848"
+  },
+  "full": {
+   "sec": 3.48,
+   "lufs": -16.6,
+   "sha256": "db53625e5573d6c52b1b5c18b20d1b1b3cbde5d811f1cb37e6e063b79645b90e"
+  }
+ },
+ {
+  "id": "bpmf-0048",
+  "text": "答對了！媽媽的ㄇ",
+  "symbol": "sym-m.mp3",
+  "heardHalf": "答對了媽媽的。",
+  "tries": 2,
+  "pauseBeforeSymbol": 0.64,
+  "half": {
+   "sec": 1.99,
+   "lufs": -16.4,
+   "sha256": "b68c70d44b49446e3d33d1e725ae920d13a1ff18ba0d113b6f5004246850ca55"
+  },
+  "full": {
+   "sec": 3.93,
+   "lufs": -16.4,
+   "sha256": "1c4eff9b3997c41e7d4c03ced40c1bfc2d7b4e0502fb53b05d3645fa077153f4"
+  }
+ },
+ {
+  "id": "bpmf-0050",
+  "text": "答對了！蘋果的ㄆ",
+  "symbol": "sym-p.mp3",
+  "heardHalf": "答對了蘋果的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.38,
+   "lufs": -16.5,
+   "sha256": "332e0eebacd1fbe1a27b2883c88225fe450177202cf8d3eeb10e53d464b23e9e"
+  },
+  "full": {
+   "sec": 4.25,
+   "lufs": -16.5,
+   "sha256": "6e6c834b77793a67f1fe146c60ce036f18be58743789b63af58a2b98115c047c"
+  }
+ },
+ {
+  "id": "bpmf-0052",
+  "text": "答對了！衣服的ㄧ",
+  "symbol": "sym-i.mp3",
+  "heardHalf": "答對了衣服的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 2.29,
+   "lufs": -16.6,
+   "sha256": "d2ca1dc363eb64766f823d566c15cedf8370375a8369b5f5d828ce48f15fa742"
+  },
+  "full": {
+   "sec": 4.18,
+   "lufs": -16.5,
+   "sha256": "ab50ee4639dcf124f1f5693fcf77782797a0c9d4e12236971c9981aad8a6e902"
+  }
+ },
+ {
+  "id": "bpmf-0054",
+  "text": "答對了！兔子的ㄊ",
+  "symbol": "sym-t.mp3",
+  "heardHalf": "答對了兔子的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.59,
+  "half": {
+   "sec": 2.98,
+   "lufs": -17.0,
+   "sha256": "de049560cb4ec228fc4b137bdb36ee7a619d4327e85a02b64cdf4685c4e366bf"
+  },
+  "full": {
+   "sec": 4.85,
+   "lufs": -16.7,
+   "sha256": "6ab49200610dc599c138857a0f924e875c47296fafcb71573ffae52dd48e371a"
+  }
+ },
+ {
+  "id": "bpmf-0056",
+  "text": "答對了！鴨子的ㄚ",
+  "symbol": "sym-a.mp3",
+  "heardHalf": "答對了鴨子的",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.57,
+  "half": {
+   "sec": 2.32,
+   "lufs": -16.8,
+   "sha256": "77a13c92f529deb86ead125dd0f33bd8e656dc0d60136b4d31a3f009d5ccf337"
+  },
+  "full": {
+   "sec": 4.21,
+   "lufs": -16.9,
+   "sha256": "ab2c5a3a1383a0e0799e87c62a9f5d4459cfdc0f997f968cf8d7044c55f008f6"
+  }
+ },
+ {
+  "id": "bpmf-0058",
+  "text": "答對了！大象的ㄉ",
+  "symbol": "sym-d.mp3",
+  "heardHalf": "答對了大象的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.6,
+  "half": {
+   "sec": 2.48,
+   "lufs": -17.2,
+   "sha256": "13a62514d77026b6c25fdd329b8ba4b6107558c16d2b90dc85fba3a969a7eb5c"
+  },
+  "full": {
+   "sec": 4.31,
+   "lufs": -17.2,
+   "sha256": "24a235e16070cbd82e5f2c87b4c1a72f00109e59742511d3a7cc2f1137a61a13"
+  }
+ },
+ {
+  "id": "bpmf-0060",
+  "text": "答對了！烏龜的ㄨ",
+  "symbol": "sym-u.mp3",
+  "heardHalf": "答對了烏龜的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.08,
+   "lufs": -16.8,
+   "sha256": "26b55f5b0d43f704486b70549e07ef08bd0c1d614ad0927525b09d415e455033"
+  },
+  "full": {
+   "sec": 4.04,
+   "lufs": -16.6,
+   "sha256": "b926c1d134aee308535c653064834b03cb14227536922f8bffa673e807c842d8"
+  }
+ },
+ {
+  "id": "bpmf-0062",
+  "text": "答對了！葉子的ㄝ",
+  "symbol": "sym-eh.mp3",
+  "heardHalf": "答對了葉子的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 1.97,
+   "lufs": -16.7,
+   "sha256": "1ceaf0d48b2a6d86c3755067b041fee44898d385e8a1748cad8cc0650af4df90"
+  },
+  "full": {
+   "sec": 3.82,
+   "lufs": -16.8,
+   "sha256": "ac1aa1135d71c5b8686986896be9de27a0a66d50a077c486c60c887d0c059766"
+  }
+ },
+ {
+  "id": "bpmf-0064",
+  "text": "答對了！小貓的ㄠ",
+  "symbol": "sym-ao.mp3",
+  "heardHalf": "答對了小貓的。",
+  "tries": 3,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 1.93,
+   "lufs": -16.7,
+   "sha256": "9c64416c74bc026c76c65115ab059b2f35187728a9ace9828edd8912a7780150"
+  },
+  "full": {
+   "sec": 3.84,
+   "lufs": -16.6,
+   "sha256": "3c6f59306638ec5af21ac1551fcabe1c17311f1b9b6a034dc03ca50598de280e"
+  }
+ },
+ {
+  "id": "bpmf-0066",
+  "text": "答對了！老師的ㄌ",
+  "symbol": "sym-l.mp3",
+  "heardHalf": "答對了老師的。",
+  "tries": 2,
+  "pauseBeforeSymbol": 0.59,
+  "half": {
+   "sec": 2.39,
+   "lufs": -16.5,
+   "sha256": "06980be67e72269b3cb8f75633e6bd16cd52f962a24c006014abdcbb2df5913e"
+  },
+  "full": {
+   "sec": 4.32,
+   "lufs": -16.5,
+   "sha256": "94c38905909ff1f99699167632e872d819f6e91547aea337de2aa96e290c5184"
+  }
+ },
+ {
+  "id": "bpmf-0068",
+  "text": "答對了！喝水的ㄏ",
+  "symbol": "sym-h.mp3",
+  "heardHalf": "答對了喝水的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.64,
+  "half": {
+   "sec": 2.4,
+   "lufs": -16.7,
+   "sha256": "1f48c1e32b9875f31dbd71cbcc8b2e8c2cdc34e81bf04e1501442b193e95dfeb"
+  },
+  "full": {
+   "sec": 4.33,
+   "lufs": -16.5,
+   "sha256": "28e943d3c9438e9bbd676bdf31426bd23ce4e078775eaff17be0df5c0d6e5247"
+  }
+ },
+ {
+  "id": "bpmf-0070",
+  "text": "答對了！蛋糕的ㄢ",
+  "symbol": "sym-an.mp3",
+  "heardHalf": "答對了蛋糕的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 1.99,
+   "lufs": -16.6,
+   "sha256": "988a7f8a840ee70af810cdb050009833bda98b3cd77bd39e136a2d7605883b5d"
+  },
+  "full": {
+   "sec": 3.94,
+   "lufs": -16.7,
+   "sha256": "9fa5e0dad6e8962b4965831af7cec8812614c5fcdb91b21aacb7b03d757dd9e2"
+  }
+ },
+ {
+  "id": "bpmf-0072",
+  "text": "答對了！魚的ㄩ",
+  "symbol": "sym-yu.mp3",
+  "heardHalf": "答對了魚的。",
+  "tries": 4,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.27,
+   "lufs": -17.0,
+   "sha256": "3f6ed8cd9114228a8ee235bb90a3c49dc45422df4b9a04a9918df00abb3eb6be"
+  },
+  "full": {
+   "sec": 4.2,
+   "lufs": -16.7,
+   "sha256": "e52d0e21bbe717d8090ca45c0ac37a266e75c7f1677f5305c96c7f0a6b3bb0ef"
+  }
+ },
+ {
+  "id": "bpmf-0074",
+  "text": "答對了！飛機的ㄈ",
+  "symbol": "sym-f.mp3",
+  "heardHalf": "答對了飛機的。",
+  "tries": 2,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 1.82,
+   "lufs": -16.6,
+   "sha256": "d9b5557e91e74bc8453380dd651225ec701ef9068a4e03b4079eaed63b7fae99"
+  },
+  "full": {
+   "sec": 3.71,
+   "lufs": -16.5,
+   "sha256": "229bd584622a17d5126aab9d9a9619650fd0f5f7b8a8f3c7fff9714e9bb9efdd"
+  }
+ },
+ {
+  "id": "bpmf-0076",
+  "text": "答對了！牛奶的ㄋ",
+  "symbol": "sym-n.mp3",
+  "heardHalf": "答對了牛奶的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 2.25,
+   "lufs": -16.5,
+   "sha256": "87f52fb421cafb21310540157e522a2291d6314a7fc50c9fccf2a5d9dbba5104"
+  },
+  "full": {
+   "sec": 4.2,
+   "lufs": -16.7,
+   "sha256": "ba8941a91eb5642431892b2b19d013b14eb9a966055e069bd790a7365df10505"
+  }
+ },
+ {
+  "id": "bpmf-0078",
+  "text": "答對了！蜘蛛的ㄓ",
+  "symbol": "sym-zh.mp3",
+  "heardHalf": "答對了蜘蛛的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.4,
+   "lufs": -16.6,
+   "sha256": "a908bebdecdda2b4e6254da8b33c7c8431e3b839a5b70966c7a96b88feaeed7a"
+  },
+  "full": {
+   "sec": 4.33,
+   "lufs": -16.5,
+   "sha256": "620c1f2bf3ba37e8abbf5a801e67d53c66790363c1bdf02ef1442435a1becb09"
+  }
+ },
+ {
+  "id": "bpmf-0080",
+  "text": "答對了！小雞的ㄐ",
+  "symbol": "sym-j.mp3",
+  "heardHalf": "答對了小雞的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 2.59,
+   "lufs": -17.9,
+   "sha256": "df5efaf5a7bb210824b1a82baead0f48248ad2c3f10b372bc592f74de8b62968"
+  },
+  "full": {
+   "sec": 4.46,
+   "lufs": -17.5,
+   "sha256": "f34636bea1ce60b669be578601f505a909fc3cd5120badc072f351e011b59b95"
+  }
+ },
+ {
+  "id": "bpmf-0082",
+  "text": "答對了！草莓的ㄘ",
+  "symbol": "sym-c.mp3",
+  "heardHalf": "答對了草莓的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.63,
+  "half": {
+   "sec": 2.46,
+   "lufs": -16.8,
+   "sha256": "faaa9bd5a2e44e57e738db448e2b9321ff837cfb009b154808ec72b2c5735b46"
+  },
+  "full": {
+   "sec": 4.4,
+   "lufs": -16.5,
+   "sha256": "d65968242a9ac07d53315b919348d9fb902df182d5e5c8e52c5f50b58e2237cf"
+  }
+ },
+ {
+  "id": "bpmf-0084",
+  "text": "答對了！白鵝的ㄜ",
+  "symbol": "sym-e.mp3",
+  "heardHalf": "答對了白鵝的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.6,
+  "half": {
+   "sec": 2.4,
+   "lufs": -17.1,
+   "sha256": "172218d5d7a7979813501df66ae9537c29b3734c7439fd2a4b2359f18c78589d"
+  },
+  "full": {
+   "sec": 4.18,
+   "lufs": -17.1,
+   "sha256": "f739b5f1d632090a9c3147ef859a499ae64caf30c6fa5c74548327a80b8c15b2"
+  }
+ },
+ {
+  "id": "bpmf-0086",
+  "text": "答對了！西瓜的ㄒ",
+  "symbol": "sym-x.mp3",
+  "heardHalf": "答對了西瓜的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 2.61,
+   "lufs": -16.8,
+   "sha256": "21ac1f7fc777976c8968c476c6f141154237ca693979c8c39d0b10a4302dd2e0"
+  },
+  "full": {
+   "sec": 4.55,
+   "lufs": -16.5,
+   "sha256": "00b5c5cfdf0ae54388cec64525b5e5b27932fbf553a875adf0e09c191e82d604"
+  }
+ },
+ {
+  "id": "bpmf-0088",
+  "text": "答對了！杯子的ㄟ",
+  "symbol": "sym-ei.mp3",
+  "heardHalf": "答對了盃子的。",
+  "tries": 3,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 1.44,
+   "lufs": -16.6,
+   "sha256": "79ac8d19c610b2fbcad8748e47d870115dfba2f9887af29a8b6868b2a502679f"
+  },
+  "full": {
+   "sec": 3.39,
+   "lufs": -16.5,
+   "sha256": "f54c7089a223a4f9880c4904891ca16090d3543e8f793e14119c95a5d5822c88"
+  }
+ },
+ {
+  "id": "bpmf-0090",
+  "text": "答對了！火車的ㄔ",
+  "symbol": "sym-ch.mp3",
+  "heardHalf": "答對了火車的",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.34,
+   "lufs": -17.3,
+   "sha256": "9c23fc6915a5bab612f5c9b8f9792561e0cb193d68556117a43b910c59ec96f5"
+  },
+  "full": {
+   "sec": 4.22,
+   "lufs": -16.9,
+   "sha256": "92e6e90f5beb80255720578d11ace4abbf9f8c0b19c310d6fb7288dddb13b51f"
+  }
+ },
+ {
+  "id": "bpmf-0092",
+  "text": "答對了！獅子的ㄕ",
+  "symbol": "sym-sh.mp3",
+  "heardHalf": "答對了。獅子的。",
+  "tries": 2,
+  "pauseBeforeSymbol": 0.58,
+  "half": {
+   "sec": 3.6,
+   "lufs": -17.1,
+   "sha256": "7c232317b471cb8699548a2ce4ced58cc21b35cb688ced3894eb3f20c05ba4a1"
+  },
+  "full": {
+   "sec": 5.55,
+   "lufs": -16.8,
+   "sha256": "49376e02d338309982fad5b58758ac7f13da442a6b8d8feadd82f599ebead1a9"
+  }
+ },
+ {
+  "id": "bpmf-0094",
+  "text": "答對了！糖果的ㄤ",
+  "symbol": "sym-ang.mp3",
+  "heardHalf": "答對了。糖果的",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.46,
+   "lufs": -17.7,
+   "sha256": "ef07850f0fb720840f863c6b6b065cb711b913de28ffcaace9a37913f6fc01be"
+  },
+  "full": {
+   "sec": 4.4,
+   "lufs": -17.2,
+   "sha256": "308adaf2c8ca9cbbcaf7ec36029c64e8d9da8f26491ec6d427018b9ac1b9a902"
+  }
+ },
+ {
+  "id": "bpmf-0096",
+  "text": "答對了！紫色的ㄗ",
+  "symbol": "sym-z.mp3",
+  "heardHalf": "答對了紫色的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.6,
+  "half": {
+   "sec": 2.4,
+   "lufs": -16.5,
+   "sha256": "6d0560cd685b4e00962f4d1c20424a73ae4bd12cf7eccbd6b6f79c5951a4b64f"
+  },
+  "full": {
+   "sec": 4.31,
+   "lufs": -16.7,
+   "sha256": "d2eb42170a42024fe1ab464f06c59bea65791b974b7be89ae6f6979436ddcb0f"
+  }
+ },
+ {
+  "id": "bpmf-0098",
+  "text": "答對了！哥哥的ㄍ",
+  "symbol": "sym-g.mp3",
+  "heardHalf": "答對了哥哥的",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 2.21,
+   "lufs": -16.7,
+   "sha256": "50b8794cc3d32a807c7ab99124e14c91286d660b845139abc45f607616686ed6"
+  },
+  "full": {
+   "sec": 4.05,
+   "lufs": -16.6,
+   "sha256": "be1a635e3cc6a0e95f16b33dca19de70722cedb6b451217a2a09b5c1456b0643"
+  }
+ },
+ {
+  "id": "bpmf-0100",
+  "text": "答對了！波浪的ㄛ",
+  "symbol": "sym-o.mp3",
+  "heardHalf": "答對了波浪的",
+  "tries": 2,
+  "pauseBeforeSymbol": 0.63,
+  "half": {
+   "sec": 1.82,
+   "lufs": -16.6,
+   "sha256": "5dfa01fd4c9fcb73ab42bfb06ebaf430df79aed35b4ff6b843166f558258f95a"
+  },
+  "full": {
+   "sec": 3.69,
+   "lufs": -16.6,
+   "sha256": "a9caab9b365e4806e490d768aaed09a85a1f5af25fd15a42681320554fb338cc"
+  }
+ },
+ {
+  "id": "bpmf-0102",
+  "text": "答對了！小狗的ㄡ",
+  "symbol": "sym-ou.mp3",
+  "heardHalf": "答對了小狗的",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.6,
+  "half": {
+   "sec": 2.17,
+   "lufs": -16.8,
+   "sha256": "5a7e314ac881715ab3ba3370fbc59831281fcf4790d779ab33a631387c54e733"
+  },
+  "full": {
+   "sec": 4.12,
+   "lufs": -16.7,
+   "sha256": "86b51ff72b28e17c84ed3b3408fbc5b3f30af61c75dcaf6f4efdb6b383e3003e"
+  }
+ },
+ {
+  "id": "bpmf-0104",
+  "text": "答對了！愛心的ㄞ",
+  "symbol": "sym-ai.mp3",
+  "heardHalf": "答對了愛心的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.27,
+   "lufs": -16.9,
+   "sha256": "43445ef3ef028bb509b64455c8b65965fbf25986962c0a818449a630c16aa94f"
+  },
+  "full": {
+   "sec": 4.18,
+   "lufs": -17.0,
+   "sha256": "f467bb2ab533db320b1ef11019fad2ac02c018ee08e6bd014023a9bb1e21999e"
+  }
+ },
+ {
+  "id": "bpmf-0106",
+  "text": "答對了！氣球的ㄑ",
+  "symbol": "sym-q.mp3",
+  "heardHalf": "答對了氣球的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 1.99,
+   "lufs": -16.8,
+   "sha256": "5d8b61c30c852eb3410e838015a8f53a753752ebc4157ba65214945938cb2544"
+  },
+  "full": {
+   "sec": 3.9,
+   "lufs": -16.7,
+   "sha256": "5326ae27ad672edd808c220c554d7b7755e8f626489d8e43380965e6cf363f24"
+  }
+ },
+ {
+  "id": "bpmf-0108",
+  "text": "答對了！日曆的ㄖ",
+  "symbol": "sym-r.mp3",
+  "heardHalf": "答對了日歷的。",
+  "tries": 3,
+  "pauseBeforeSymbol": 0.59,
+  "half": {
+   "sec": 2.27,
+   "lufs": -16.7,
+   "sha256": "daec8ed8c2ca21894534502b9069513e06a0714e860525b64ef1bc43ee4b20a5"
+  },
+  "full": {
+   "sec": 4.22,
+   "lufs": -16.5,
+   "sha256": "2beae90fae00dcd0559180b76c7c4d5db3330712659e1bbbb81f21025a80c23d"
+  }
+ },
+ {
+  "id": "bpmf-0110",
+  "text": "答對了！褲子的ㄎ",
+  "symbol": "sym-k.mp3",
+  "heardHalf": "答對了褲子的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.57,
+  "half": {
+   "sec": 2.44,
+   "lufs": -16.9,
+   "sha256": "a38cc5dae01757ab7f08329e8289aa4894e0bc02b0d1ef29ed2a092859a9e13b"
+  },
+  "full": {
+   "sec": 4.39,
+   "lufs": -16.6,
+   "sha256": "5bf1b64f306c3523f146d9557cbef85b66b0c6bd10e44066fbe5ccac6b2dad8f"
+  }
+ },
+ {
+  "id": "bpmf-0112",
+  "text": "答對了！電燈的ㄥ",
+  "symbol": "sym-eng.mp3",
+  "heardHalf": "答對了電燈的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.57,
+  "half": {
+   "sec": 2.12,
+   "lufs": -16.6,
+   "sha256": "287ae891727952fc559ee92deb47a7e97b5408a18efb84a6b15e9569707572d7"
+  },
+  "full": {
+   "sec": 4.05,
+   "lufs": -16.5,
+   "sha256": "8eea2fce514ea721202e47975631bccc6a2e529f8203435d5e0d4cfb45a1ee84"
+  }
+ },
+ {
+  "id": "bpmf-0114",
+  "text": "答對了！雨傘的ㄙ",
+  "symbol": "sym-s.mp3",
+  "heardHalf": "答對了雨傘的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.62,
+  "half": {
+   "sec": 1.95,
+   "lufs": -17.1,
+   "sha256": "4125c031b02ecdc4f0dc33b0a9dd8ad16844d46a379d36621bc3ccb6b7111863"
+  },
+  "full": {
+   "sec": 3.88,
+   "lufs": -16.8,
+   "sha256": "dd99aa6eca1f3f008f602f24c6907bba90990ce6e6760476d9a93a964333e76c"
+  }
+ },
+ {
+  "id": "bpmf-0116",
+  "text": "答對了！大門的ㄣ",
+  "symbol": "sym-en.mp3",
+  "heardHalf": "答對了大門的。",
+  "tries": 1,
+  "pauseBeforeSymbol": 0.58,
+  "half": {
+   "sec": 3.02,
+   "lufs": -18.3,
+   "sha256": "da6abad8ac96044aa24b3c99ed2c135fb05004b09f1ce8e6542e5b0d273387f2"
+  },
+  "full": {
+   "sec": 4.95,
+   "lufs": -17.4,
+   "sha256": "ec2fdec491529cae9fde41ec14e7abb73ba7439f83cbb34d41196c2a410e4427"
+  }
+ },
+ {
+  "id": "bpmf-0118",
+  "text": "答對了！耳朵的ㄦ",
+  "symbol": "sym-er.mp3",
+  "heardHalf": "答對了耳朵的。",
+  "tries": 2,
+  "pauseBeforeSymbol": 0.61,
+  "half": {
+   "sec": 2.49,
+   "lufs": -16.7,
+   "sha256": "00dc0034ff2193a98f29b88eb23272360622a5691cdbf9d2c49b6bc49ee148e9"
+  },
+  "full": {
+   "sec": 4.44,
+   "lufs": -16.6,
+   "sha256": "d1ddabecb27082e53b8bbd0ee6fd23908d98b965cfc3b93d3dabd85f3a781944"
+  }
+ }
+]
