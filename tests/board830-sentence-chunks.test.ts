@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error plain .mjs module without types
 import {
   segmentSentence, generateChunks, checkBoundaries, chunkBoundaries,
   parseStemChunks, regenerateItem, collectOrderingItems,
@@ -19,7 +18,7 @@ describe('board830 sentence chunks on word boundaries', () => {
   it('old cut chunks FAIL the checker (deliberate-break)', () => {
     const sentence = '我們在車站等待回家的公車。';
     const old = parseStemChunks('把詞語排成正確的句子：站等待回／家的公車／我們在車');
-    const bounds = chunkBoundaries(sentence, old);
+    const bounds = chunkBoundaries(sentence, old!)!;
     const violations = checkBoundaries(sentence.replace(/。$/, ''), bounds, lex);
     expect(violations.map((v: { word: string }) => v.word)).toEqual(expect.arrayContaining(['車站', '回家']));
   });
@@ -43,7 +42,7 @@ describe('board830 sentence chunks on word boundaries', () => {
     };
     regenerateItem(item, lex);
     const chunks = parseStemChunks(item.stem);
-    const bounds = chunkBoundaries(item.sentence, chunks);
+    const bounds = chunkBoundaries(item.sentence, chunks!)!;
     expect(checkBoundaries(item.sentence.replace(/。$/, ''), bounds, lex)).toEqual([]);
     expect(item.options).toContain(item.answer);
     expect(item.options[1]).not.toBe('站等待回家的公車我們在車。');

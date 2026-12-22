@@ -1,0 +1,12 @@
+export function loadLexicon(root?: string): Set<string>;
+export function segmentSentence(sentence: string, lexicon: Set<string>): { text: string; start: number; end: number }[];
+export function wordBoundaries(sentence: string, lexicon: Set<string>): number[];
+export function checkBoundaries(sentence: string, boundaries: number[], lexicon: Set<string>): { at: number; word: string }[];
+export function generateChunks(sentence: string, lexicon: Set<string>, count?: number): string[];
+export function parseStemChunks(stem: string): string[] | null;
+export function chunkBoundaries(sentence: string, chunks: string[]): number[] | null;
+export function chunkPermutation(sentence: string, chunks: string[]): number[];
+export function regenerateStem(stem: string, sentence: string, lexicon: Set<string>): string;
+export function collectOrderingItems(json: unknown, file?: string): { file: string; item: Record<string, unknown> }[];
+export function itemSentence(item: Record<string, unknown>): string | null;
+export function regenerateItem<T extends Record<string, unknown>>(item: T, lexicon: Set<string>): T;
