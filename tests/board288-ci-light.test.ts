@@ -9,6 +9,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error mjs 無型別宣告檔時以 any 處理
 import { shouldRunDeployAudit } from '../scripts/deploy-audit-ci.mjs';
+// @ts-expect-error mjs 無型別宣告檔時以 any 處理
+import { runAll, splitChain } from '../scripts/run-all-checks.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const workflow = readFileSync(
@@ -32,11 +34,16 @@ describe('board288 CI 變輕', () => {
     expect(shouldRunDeployAudit({ CI: 'false', GITHUB_EVENT_NAME: 'push' })).toBe(false);
   });
 
-  it('workflow 在 PR 與 push 長期分支都跑 npm test、無 continue-on-error', () => {
+  it('workflow 在 PR 與 push 長期分支都跑 npm test 的每一步、無 continue-on-error', () => {
     expect(workflow).toContain('pull_request:');
     expect(workflow).toContain('branches: [main, art/b-impl, bpmf/main]');
-    expect(workflow).toContain('run: npm test');
+    // 12/22 看板 #829：改成每一步都跑完再一次列出失敗；要跑到 npm test 的每一步，任何一步失敗就是紅，不能用條件或 || 放行
+    const test = workflow.slice(workflow.indexOf('\n  test:'), workflow.indexOf('\n  e2e:'));
+    expect(test).toMatch(/^      - run: node scripts\/run-all-checks\.mjs$/m);
+    expect(splitChain(pkg.scripts.test).join(' && ')).toBe(pkg.scripts.test);
+    expect(runAll(['a', 'b'], (step: string) => (step === 'a' ? 1 : 0), () => {})).toBe(1);
     expect(workflow).not.toContain('continue-on-error');
+    expect(test).not.toContain('||');
   });
 
   it('workflow：concurrency 只取消同一支 PR 舊輪、deploy-audit 只在 push', () => {
