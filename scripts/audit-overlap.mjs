@@ -155,6 +155,7 @@ function measureInPage() {
     if (ra !== rb) return ra > rb;
     return Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING);
   };
+  const opaqueAt = (el, x, y) => { try { const img = el.matches?.('img') ? el : el.querySelector?.('img'); if (!img?.naturalWidth) return true; const r = img.getBoundingClientRect(); const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext('2d'); g.drawImage(img, 0, 0); const px = Math.floor((x - r.left) / r.width * img.naturalWidth), py = Math.floor((y - r.top) / r.height * img.naturalHeight); return g.getImageData(px, py, 1, 1).data[3] > 200; } catch { return true; } };
   const els = [...document.querySelectorAll('body *')];
   els.forEach((el, i) => el.dataset.invId = String(i));
   const findings = []; const seen = new Set();
@@ -291,7 +292,7 @@ function measureInPage() {
           const peNone = peNoneChain(d);
           if (decorOnTop || peNone) {
             if (peNone && !decorOnTop && top && (top === victim || victim.contains(top))) continue;
-            if (peNone && !decorOnTop && !paintAbove(d, victim)) continue; // #821 pointer-events:none 蓋住也算擋
+            if (peNone && !decorOnTop && (!paintAbove(d, victim) || !opaqueAt(d, cx, cy))) continue; // #821 pointer-events:none 蓋住也算擋
             // victim pointer-events:none 且畫在裝飾之上（提示 pill/toast）：
             // elementFromPoint 穿透它回報裝飾圖，文字實際可見，不算蓋。
             if (peNoneChain(victim) && paintAbove(victim, d)) continue;
