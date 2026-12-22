@@ -176,6 +176,8 @@ if (require.main === module) (async () => {
       else localStorage.setItem('chinesewords-progress', payload);
     });
     page.on('console', (m) => { if (m.type() === 'error') consoleErrs.add(vn + ' ' + m.text().slice(0, 120)); });
+    // 看板 #808：404 逐筆記完整 URL，不只 console 截斷文字。
+    page.on('response', (r) => { if (r.status() >= 400) consoleErrs.add(vn + ' HTTP ' + r.status() + ' ' + r.url()); });
     page.on('pageerror', (e) => consoleErrs.add(vn + ' PE ' + String(e).slice(0, 120)));
     const check = async (label) => {
       await page.waitForTimeout(75);
