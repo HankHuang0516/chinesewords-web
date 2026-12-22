@@ -8,3 +8,4 @@
 
 - 故事修正（#213）：新增 7 段故事語音，30 段重生成。
 - 2026-12-22 重生：原本 2,192 個檔幾乎全是靜音（音檔在、沒有聲音），同工具（gTTS zh-TW）、同文字、同後處理重生 2,075 個；另 117 個因服務限流排隊中，列在 docs/voice/silent-known.json。重生檔逐個過 `scripts/check-voice-silent.mjs` 和離線語音辨識（2,075 個都辨識得到字）。
+- 2026-12-22 第二批：76 個改用 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成）重生，因為 gTTS 被限流。短詞放慢到跟現有聲音差不多的速度，逐個過離線語音辨識。
