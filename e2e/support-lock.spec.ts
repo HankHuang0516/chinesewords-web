@@ -158,3 +158,27 @@ test('家長自助解鎖可保存、備份匯入與取消', async ({ page }, inf
   await page.goto('./?stars=40#/');
   await expect(card).toHaveAttribute('data-support-locked', 'false');
 });
+
+test('家長外連長按中移開鍵盤焦點，回來放鍵不開連結', async ({ page }) => {
+  await seed(page, 40);
+  await page.goto('./?stars=40#/');
+  const lesson = page.locator('[data-lesson="bpmf-08"]');
+  await expect(lesson).toHaveAttribute('data-support-locked', 'true');
+  await lesson.click();
+  const external = page.getByTestId('support-external');
+  await external.focus();
+  await page.keyboard.down('Enter');
+  await page.getByRole('button', { name: '返回', exact: true }).focus();
+  await expect(external).not.toBeFocused();
+  await page.waitForTimeout(2050);
+  await external.focus();
+  await page.keyboard.up('Enter');
+  await expect(page.locator('html')).not.toHaveAttribute('data-opened-count', /.+/);
+  await expect(page.getByRole('button', { name: '我已加入，解鎖' })).toHaveCount(0);
+  await expect(lesson).toHaveAttribute('data-support-locked', 'true');
+
+  await page.keyboard.down('Enter');
+  await page.waitForTimeout(2050);
+  await page.keyboard.up('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-opened-count', '1');
+});
