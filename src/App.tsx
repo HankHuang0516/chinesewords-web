@@ -1,4 +1,4 @@
-import { confirmSupporter, isLessonSupportLocked, isSupporter } from './support/lesson-access';
+import { confirmSupporter, isLessonSupportLocked, isSupporter, totalQuizStars } from './support/lesson-access';
 import { maybeFirstComplete, paySuccess } from './support/events';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
@@ -156,7 +156,10 @@ export default function App() {
   }, []);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
-  const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
+  // Use the same known-lesson star total as Home; keep old backup data intact.
+  const knownLessonIds = index?.grades.flatMap(g => g.terms.flatMap(term => term.lessons.map(entry => entry.id)));
+  const routeLocked = lessonId !== null && knownLessonIds !== undefined &&
+    isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, knownLessonIds));
   const readyQuizPhoneBackground = useQuizPhoneBackground(routeLocked ? null : lessonId);
   const quizBackgroundPending = route.name === 'quiz' && !readyQuizPhoneBackground;
   useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
