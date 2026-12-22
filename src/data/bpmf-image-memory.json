@@ -3,19 +3,35 @@
   "level": "bpmf-01",
   "symbol": "ㄅ",
   "word": "爸爸",
-  "slogan": "爸爸舉手，ㄅㄅㄅ",
-  "shape": "彎鉤像爸爸舉手打招呼",
+  "slogan": "揮棒打球，ㄅㄅㄅ",
+  "shape": "手伸直，身體往下彎再勾",
   "art": "bpmf-memory/01",
-  "wordZhuyin": ["ㄅㄚˋ", "˙ㄅㄚ"]
+  "wordZhuyin": [
+   "ㄅㄚˋ",
+   "˙ㄅㄚ"
+  ],
+  "pic": "棒球",
+  "picZhuyin": [
+   "ㄅㄤˋ",
+   "ㄑㄧㄡˊ"
+  ]
  },
  {
   "level": "bpmf-01",
   "symbol": "ㄆ",
   "word": "蘋果",
-  "slogan": "蘋果水滴，ㄆㄆㄆ",
-  "shape": "斜撇加一點像蘋果梗上葉子與水滴",
+  "slogan": "跑步加油，ㄆㄆㄆ",
+  "shape": "手往前擺，兩腳交叉跨大步",
   "art": "bpmf-memory/02",
-  "wordZhuyin": ["ㄆㄧㄥˊ", "ㄍㄨㄛˇ"]
+  "wordZhuyin": [
+   "ㄆㄧㄥˊ",
+   "ㄍㄨㄛˇ"
+  ],
+  "pic": "跑步",
+  "picZhuyin": [
+   "ㄆㄠˇ",
+   "ㄅㄨˋ"
+  ]
  },
  {
   "level": "bpmf-01",
@@ -24,7 +40,10 @@
   "slogan": "媽媽門口，ㄇㄇㄇ",
   "shape": "倒U像媽媽站的家門框",
   "art": "bpmf-memory/03",
-  "wordZhuyin": ["ㄇㄚ", "˙ㄇㄚ"]
+  "wordZhuyin": [
+   "ㄇㄚ",
+   "˙ㄇㄚ"
+  ]
  },
  {
   "level": "bpmf-02",
@@ -33,7 +52,10 @@
   "slogan": "衣服晾好，ㄧㄧㄧ",
   "shape": "一橫像衣服晾衣桿",
   "art": "bpmf-memory/04",
-  "wordZhuyin": ["ㄧ", "ㄈㄨˊ"]
+  "wordZhuyin": [
+   "ㄧ",
+   "ㄈㄨˊ"
+  ]
  },
  {
   "level": "bpmf-02",
@@ -42,25 +64,44 @@
   "slogan": "鴨子念ㄧㄚ，ㄚ在後面",
   "shape": "像鴨子張嘴的叉形",
   "art": "bpmf-memory/05",
-  "wordZhuyin": ["ㄧㄚ", "˙ㄗ"]
+  "wordZhuyin": [
+   "ㄧㄚ",
+   "˙ㄗ"
+  ]
  },
  {
   "level": "bpmf-02",
   "symbol": "ㄊ",
   "word": "兔子",
-  "slogan": "兔子跳跳，ㄊㄊㄊ",
-  "shape": "像兔子耳朵加一橫",
+  "slogan": "體操好棒，ㄊㄊㄊ",
+  "shape": "雙手張開，腳往前伸再翹起來",
   "art": "bpmf-memory/06",
-  "wordZhuyin": ["ㄊㄨˋ", "˙ㄗ"]
+  "wordZhuyin": [
+   "ㄊㄨˋ",
+   "˙ㄗ"
+  ],
+  "pic": "體操",
+  "picZhuyin": [
+   "ㄊㄧˇ",
+   "ㄘㄠ"
+  ]
  },
  {
   "level": "bpmf-02",
   "symbol": "ㄉ",
   "word": "大象",
-  "slogan": "大象鼻子，ㄉㄉㄉ",
-  "shape": "像大象長鼻子彎鉤",
+  "slogan": "刀子切菜，ㄉㄉㄉ",
+  "shape": "刀柄翹起，刀背往右往下",
   "art": "bpmf-memory/07",
-  "wordZhuyin": ["ㄉㄚˋ", "ㄒㄧㄤˋ"]
+  "wordZhuyin": [
+   "ㄉㄚˋ",
+   "ㄒㄧㄤˋ"
+  ],
+  "pic": "刀子",
+  "picZhuyin": [
+   "ㄉㄠ",
+   "˙ㄗ"
+  ]
  },
  {
   "level": "bpmf-03",
@@ -69,61 +110,111 @@
   "slogan": "烏龜慢慢，ㄨㄨㄨ",
   "shape": "像烏龜伸頭的屋頂",
   "art": "bpmf-memory/08",
-  "wordZhuyin": ["ㄨ", "ㄍㄨㄟ"]
+  "wordZhuyin": [
+   "ㄨ",
+   "ㄍㄨㄟ"
+  ]
  },
  {
   "level": "bpmf-03",
   "symbol": "ㄠ",
   "word": "小貓",
-  "slogan": "小貓喵喵，ㄠㄠㄠ",
-  "shape": "像小貓捲尾巴",
+  "slogan": "小貓伸懶腰，ㄠㄠㄠ",
+  "shape": "尾巴彎一次，身體再彎一次",
   "art": "bpmf-memory/09",
-  "wordZhuyin": ["ㄒㄧㄠˇ", "ㄇㄠ"]
+  "wordZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄇㄠ"
+  ],
+  "pic": "小貓",
+  "picZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄇㄠ"
+  ]
  },
  {
   "level": "bpmf-03",
   "symbol": "ㄝ",
   "word": "葉子",
-  "slogan": "葉子飄飄，ㄝㄝㄝ",
-  "shape": "像葉子彎彎的邊",
+  "slogan": "滑雪咻咻，ㄝㄝㄝ",
+  "shape": "手張開拿雪杖，腳踩滑雪板",
   "art": "bpmf-memory/10",
-  "wordZhuyin": ["ㄧㄝˋ", "˙ㄗ"]
+  "wordZhuyin": [
+   "ㄧㄝˋ",
+   "˙ㄗ"
+  ],
+  "pic": "滑雪",
+  "picZhuyin": [
+   "ㄏㄨㄚˊ",
+   "ㄒㄩㄝˇ"
+  ]
  },
  {
   "level": "bpmf-03",
   "symbol": "ㄌ",
   "word": "老師",
-  "slogan": "老師教鞭，ㄌㄌㄌ",
-  "shape": "像老師舉的教鞭彎鉤",
+  "slogan": "小鹿快跑，ㄌㄌㄌ",
+  "shape": "背是橫線，前腿勾，後腿蹬",
   "art": "bpmf-memory/11",
-  "wordZhuyin": ["ㄌㄠˇ", "ㄕ"]
+  "wordZhuyin": [
+   "ㄌㄠˇ",
+   "ㄕ"
+  ],
+  "pic": "小鹿",
+  "picZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄌㄨˋ"
+  ]
  },
  {
   "level": "bpmf-04",
   "symbol": "ㄏ",
   "word": "喝水",
-  "slogan": "喝水咕嚕，ㄏㄏㄏ",
-  "shape": "像喝水杯子的提把",
+  "slogan": "猴子吊樹枝，ㄏㄏㄏ",
+  "shape": "樹枝是橫線，猴子掛在左邊",
   "art": "bpmf-memory/12",
-  "wordZhuyin": ["ㄏㄜ", "ㄕㄨㄟˇ"]
+  "wordZhuyin": [
+   "ㄏㄜ",
+   "ㄕㄨㄟˇ"
+  ],
+  "pic": "猴子",
+  "picZhuyin": [
+   "ㄏㄡˊ",
+   "˙ㄗ"
+  ]
  },
  {
   "level": "bpmf-04",
   "symbol": "ㄩ",
   "word": "魚",
-  "slogan": "小魚游游，ㄩㄩㄩ",
-  "shape": "像小魚尾巴叉開",
+  "slogan": "浴缸泡澡，ㄩㄩㄩ",
+  "shape": "兩邊高高，下面圓圓裝滿水",
   "art": "bpmf-memory/13",
-  "wordZhuyin": ["ㄩˊ"]
+  "wordZhuyin": [
+   "ㄩˊ"
+  ],
+  "pic": "浴缸",
+  "picZhuyin": [
+   "ㄩˋ",
+   "ㄍㄤ"
+  ]
  },
  {
   "level": "bpmf-04",
   "symbol": "ㄢ",
   "word": "蛋糕",
-  "slogan": "蛋糕香香，ㄢㄢㄢ",
-  "shape": "像蛋糕上的蠟燭架",
+  "slogan": "籃球投籃，ㄢㄢㄢ",
+  "shape": "籃板的框框，加上下面的籃框",
   "art": "bpmf-memory/14",
-  "wordZhuyin": ["ㄉㄢˋ", "ㄍㄠ"]
+  "wordZhuyin": [
+   "ㄉㄢˋ",
+   "ㄍㄠ"
+  ],
+  "pic": "籃球",
+  "picZhuyin": [
+   "ㄌㄢˊ",
+   "ㄑㄧㄡˊ"
+  ]
  },
  {
   "level": "bpmf-04",
@@ -132,151 +223,286 @@
   "slogan": "飛機飛飛，ㄈㄈㄈ",
   "shape": "像飛機機翼彎鉤",
   "art": "bpmf-memory/15",
-  "wordZhuyin": ["ㄈㄟ", "ㄐㄧ"]
+  "wordZhuyin": [
+   "ㄈㄟ",
+   "ㄐㄧ"
+  ]
  },
  {
   "level": "bpmf-05",
   "symbol": "ㄋ",
   "word": "牛奶",
-  "slogan": "牛奶香香，ㄋㄋㄋ",
-  "shape": "像牛奶瓶的彎管吸管",
+  "slogan": "泥鰍扭扭，ㄋㄋㄋ",
+  "shape": "身體彎兩次，尾巴往左勾",
   "art": "bpmf-memory/16",
-  "wordZhuyin": ["ㄋㄧㄡˊ", "ㄋㄞˇ"]
+  "wordZhuyin": [
+   "ㄋㄧㄡˊ",
+   "ㄋㄞˇ"
+  ],
+  "pic": "泥鰍",
+  "picZhuyin": [
+   "ㄋㄧˊ",
+   "ㄑㄧㄡ"
+  ]
  },
  {
   "level": "bpmf-05",
   "symbol": "ㄐ",
   "word": "小雞",
-  "slogan": "小雞啾啾，ㄐㄐㄐ",
-  "shape": "像小雞尖嘴",
+  "slogan": "橘子樹高高，ㄐㄐㄐ",
+  "shape": "左邊樹枝彎，右邊樹幹直",
   "art": "bpmf-memory/17",
-  "wordZhuyin": ["ㄒㄧㄠˇ", "ㄐㄧ"]
+  "wordZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄐㄧ"
+  ],
+  "pic": "橘子",
+  "picZhuyin": [
+   "ㄐㄩˊ",
+   "˙ㄗ"
+  ]
  },
  {
   "level": "bpmf-05",
   "symbol": "ㄓ",
   "word": "蜘蛛",
-  "slogan": "蜘蛛結網，ㄓㄓㄓ",
-  "shape": "像蜘蛛垂絲的折線",
+  "slogan": "蠟燭亮亮，ㄓㄓㄓ",
+  "shape": "三支蠟燭站在燭台上",
   "art": "bpmf-memory/18",
-  "wordZhuyin": ["ㄓ", "ㄓㄨ"]
+  "wordZhuyin": [
+   "ㄓ",
+   "ㄓㄨ"
+  ],
+  "pic": "蠟燭",
+  "picZhuyin": [
+   "ㄌㄚˋ",
+   "ㄓㄨˊ"
+  ]
  },
  {
   "level": "bpmf-05",
   "symbol": "ㄘ",
   "word": "草莓",
-  "slogan": "草莓紅紅，ㄘㄘㄘ",
-  "shape": "像草莓葉子叉形",
+  "slogan": "蠶寶寶爬樹枝，ㄘㄘㄘ",
+  "shape": "樹枝是橫線，身體彎兩次",
   "art": "bpmf-memory/19",
-  "wordZhuyin": ["ㄘㄠˇ", "ㄇㄟˊ"]
+  "wordZhuyin": [
+   "ㄘㄠˇ",
+   "ㄇㄟˊ"
+  ],
+  "pic": "蠶寶寶",
+  "picZhuyin": [
+   "ㄘㄢˊ",
+   "ㄅㄠˇ",
+   "˙ㄅㄠ"
+  ]
  },
  {
   "level": "bpmf-06",
   "symbol": "ㄜ",
   "word": "白鵝",
-  "slogan": "白鵝彎頸，ㄜㄜㄜ",
-  "shape": "像白鵝彎脖子",
+  "slogan": "小蛇捲捲，ㄜㄜㄜ",
+  "shape": "尾巴掛樹枝，身體繞個彎",
   "art": "bpmf-memory/20",
-  "wordZhuyin": ["ㄅㄞˊ", "ㄜˊ"]
+  "wordZhuyin": [
+   "ㄅㄞˊ",
+   "ㄜˊ"
+  ],
+  "pic": "小蛇",
+  "picZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄕㄜˊ"
+  ]
  },
  {
   "level": "bpmf-06",
   "symbol": "ㄟ",
   "word": "杯子",
-  "slogan": "杯子滿滿，ㄟㄟㄟ",
-  "shape": "像杯子把手",
+  "slogan": "溜滑水道，ㄟㄟㄟ",
+  "shape": "先走一小段，再一路滑下來",
   "art": "bpmf-memory/21",
-  "wordZhuyin": ["ㄅㄟ", "˙ㄗ"]
+  "wordZhuyin": [
+   "ㄅㄟ",
+   "˙ㄗ"
+  ],
+  "pic": "滑水道",
+  "picZhuyin": [
+   "ㄏㄨㄚˊ",
+   "ㄕㄨㄟˇ",
+   "ㄉㄠˋ"
+  ]
  },
  {
   "level": "bpmf-06",
   "symbol": "ㄒ",
   "word": "西瓜",
-  "slogan": "西瓜甜甜，ㄒㄒㄒ",
-  "shape": "像西瓜切開的叉",
+  "slogan": "香菇撐傘，ㄒㄒㄒ",
+  "shape": "菇傘是橫線，菇柄直直的",
   "art": "bpmf-memory/22",
-  "wordZhuyin": ["ㄒㄧ", "ㄍㄨㄚ"]
+  "wordZhuyin": [
+   "ㄒㄧ",
+   "ㄍㄨㄚ"
+  ],
+  "pic": "香菇",
+  "picZhuyin": [
+   "ㄒㄧㄤ",
+   "ㄍㄨ"
+  ]
  },
  {
   "level": "bpmf-06",
   "symbol": "ㄔ",
   "word": "火車",
-  "slogan": "火車嗚嗚，ㄔㄔㄔ",
-  "shape": "像火車煙囪冒煙折線",
+  "slogan": "吃麵呼嚕，ㄔㄔㄔ",
+  "shape": "兩根筷子斜斜的，麵條直直的",
   "art": "bpmf-memory/23",
-  "wordZhuyin": ["ㄏㄨㄛˇ", "ㄔㄜ"]
+  "wordZhuyin": [
+   "ㄏㄨㄛˇ",
+   "ㄔㄜ"
+  ],
+  "pic": "吃麵",
+  "picZhuyin": [
+   "ㄔ",
+   "ㄇㄧㄢˋ"
+  ]
  },
  {
   "level": "bpmf-07",
   "symbol": "ㄕ",
   "word": "獅子",
-  "slogan": "獅子吼吼，ㄕㄕㄕ",
-  "shape": "像獅子鬃毛的豎線",
+  "slogan": "打開水龍頭，ㄕㄕㄕ",
+  "shape": "水管轉個彎，水往下流",
   "art": "bpmf-memory/24",
-  "wordZhuyin": ["ㄕ", "˙ㄗ"]
+  "wordZhuyin": [
+   "ㄕ",
+   "˙ㄗ"
+  ],
+  "pic": "水龍頭",
+  "picZhuyin": [
+   "ㄕㄨㄟˇ",
+   "ㄌㄨㄥˊ",
+   "ㄊㄡˊ"
+  ]
  },
  {
   "level": "bpmf-07",
   "symbol": "ㄗ",
   "word": "紫色",
-  "slogan": "紫色葡萄，ㄗㄗㄗ",
-  "shape": "像紫色葡萄串的折線",
+  "slogan": "洗澡沖水，ㄗㄗㄗ",
+  "shape": "水管直直的，蓮蓬頭往下彎",
   "art": "bpmf-memory/25",
-  "wordZhuyin": ["ㄗˇ", "ㄙㄜˋ"]
+  "wordZhuyin": [
+   "ㄗˇ",
+   "ㄙㄜˋ"
+  ],
+  "pic": "洗澡",
+  "picZhuyin": [
+   "ㄒㄧˇ",
+   "ㄗㄠˇ"
+  ]
  },
  {
   "level": "bpmf-07",
   "symbol": "ㄤ",
   "word": "糖果",
-  "slogan": "糖果甜甜，ㄤㄤㄤ",
-  "shape": "像糖果紙扭結",
+  "slogan": "國王駕到，ㄤㄤㄤ",
+  "shape": "雙手張開，兩隻腳站得開開的",
   "art": "bpmf-memory/26",
-  "wordZhuyin": ["ㄊㄤˊ", "ㄍㄨㄛˇ"]
+  "wordZhuyin": [
+   "ㄊㄤˊ",
+   "ㄍㄨㄛˇ"
+  ],
+  "pic": "國王",
+  "picZhuyin": [
+   "ㄍㄨㄛˊ",
+   "ㄨㄤˊ"
+  ]
  },
  {
   "level": "bpmf-07",
   "symbol": "ㄍ",
   "word": "哥哥",
-  "slogan": "哥哥比讚，ㄍㄍㄍ",
-  "shape": "像哥哥比讚的手勢",
+  "slogan": "哥哥鞠躬，ㄍㄍㄍ",
+  "shape": "哥哥帶著弟弟，一起彎腰",
   "art": "bpmf-memory/27",
-  "wordZhuyin": ["ㄍㄜ", "˙ㄍㄜ"]
+  "wordZhuyin": [
+   "ㄍㄜ",
+   "˙ㄍㄜ"
+  ],
+  "pic": "哥哥",
+  "picZhuyin": [
+   "ㄍㄜ",
+   "˙ㄍㄜ"
+  ]
  },
  {
   "level": "bpmf-08",
   "symbol": "ㄛ",
   "word": "波浪",
-  "slogan": "波浪捲捲，ㄛㄛㄛ",
-  "shape": "像波浪捲起",
+  "slogan": "躲在桌子下，ㄛㄛㄛ",
+  "shape": "桌面是橫線，人縮著坐在下面",
   "art": "bpmf-memory/28",
-  "wordZhuyin": ["ㄅㄛ", "ㄌㄤˋ"]
+  "wordZhuyin": [
+   "ㄅㄛ",
+   "ㄌㄤˋ"
+  ],
+  "pic": "桌子",
+  "picZhuyin": [
+   "ㄓㄨㄛ",
+   "˙ㄗ"
+  ]
  },
  {
   "level": "bpmf-08",
   "symbol": "ㄞ",
   "word": "愛心",
-  "slogan": "愛心抱抱，ㄞㄞㄞ",
-  "shape": "像愛心上半的叉",
+  "slogan": "用力抬木頭，ㄞㄞㄞ",
+  "shape": "上面一根木頭，下面兩隻腳",
   "art": "bpmf-memory/29",
-  "wordZhuyin": ["ㄞˋ", "ㄒㄧㄣ"]
+  "wordZhuyin": [
+   "ㄞˋ",
+   "ㄒㄧㄣ"
+  ],
+  "pic": "抬木頭",
+  "picZhuyin": [
+   "ㄊㄞˊ",
+   "ㄇㄨˋ",
+   "˙ㄊㄡ"
+  ]
  },
  {
   "level": "bpmf-08",
   "symbol": "ㄡ",
   "word": "小狗",
-  "slogan": "小狗搖尾，ㄡㄡㄡ",
-  "shape": "像小狗捲尾巴",
+  "slogan": "小狗汪汪，ㄡㄡㄡ",
+  "shape": "小狗的鼻子和嘴巴",
   "art": "bpmf-memory/30",
-  "wordZhuyin": ["ㄒㄧㄠˇ", "ㄍㄡˇ"]
+  "wordZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄍㄡˇ"
+  ],
+  "pic": "小狗",
+  "picZhuyin": [
+   "ㄒㄧㄠˇ",
+   "ㄍㄡˇ"
+  ]
  },
  {
   "level": "bpmf-08",
   "symbol": "ㄑ",
   "word": "氣球",
-  "slogan": "氣球飄飄，ㄑㄑㄑ",
-  "shape": "像氣球繩子彎鉤",
+  "slogan": "青蛙張嘴，ㄑㄑㄑ",
+  "shape": "嘴巴張得大大的",
   "art": "bpmf-memory/31",
-  "wordZhuyin": ["ㄑㄧˋ", "ㄑㄧㄡˊ"]
+  "wordZhuyin": [
+   "ㄑㄧˋ",
+   "ㄑㄧㄡˊ"
+  ],
+  "pic": "青蛙",
+  "picZhuyin": [
+   "ㄑㄧㄥ",
+   "ㄨㄚ"
+  ]
  },
  {
   "level": "bpmf-09",
@@ -285,25 +511,44 @@
   "slogan": "日曆翻翻，ㄖㄖㄖ",
   "shape": "像日曆的方框",
   "art": "bpmf-memory/32",
-  "wordZhuyin": ["ㄖˋ", "ㄌㄧˋ"]
+  "wordZhuyin": [
+   "ㄖˋ",
+   "ㄌㄧˋ"
+  ]
  },
  {
   "level": "bpmf-09",
   "symbol": "ㄥ",
   "word": "電燈",
-  "slogan": "電燈亮亮，ㄥㄥㄥ",
-  "shape": "像電燈燈罩",
+  "slogan": "檯燈亮亮，ㄥㄥㄥ",
+  "shape": "燈桿斜斜的，底座平平的",
   "art": "bpmf-memory/33",
-  "wordZhuyin": ["ㄉㄧㄢˋ", "ㄉㄥ"]
+  "wordZhuyin": [
+   "ㄉㄧㄢˋ",
+   "ㄉㄥ"
+  ],
+  "pic": "檯燈",
+  "picZhuyin": [
+   "ㄊㄞˊ",
+   "ㄉㄥ"
+  ]
  },
  {
   "level": "bpmf-09",
   "symbol": "ㄎ",
   "word": "褲子",
-  "slogan": "褲子穿好，ㄎㄎㄎ",
-  "shape": "像褲子褲管",
+  "slogan": "恐龍啃骨頭，ㄎㄎㄎ",
+  "shape": "骨頭是橫線，身體彎再勾",
   "art": "bpmf-memory/34",
-  "wordZhuyin": ["ㄎㄨˋ", "˙ㄗ"]
+  "wordZhuyin": [
+   "ㄎㄨˋ",
+   "˙ㄗ"
+  ],
+  "pic": "恐龍",
+  "picZhuyin": [
+   "ㄎㄨㄥˇ",
+   "ㄌㄨㄥˊ"
+  ]
  },
  {
   "level": "bpmf-09",
@@ -312,24 +557,42 @@
   "slogan": "雨傘撐開，ㄙㄙㄙ",
   "shape": "像雨傘傘面叉形",
   "art": "bpmf-memory/35",
-  "wordZhuyin": ["ㄩˇ", "ㄙㄢˇ"]
+  "wordZhuyin": [
+   "ㄩˇ",
+   "ㄙㄢˇ"
+  ]
  },
  {
   "level": "bpmf-10",
   "symbol": "ㄣ",
   "word": "大門",
-  "slogan": "大門開開，ㄣㄣㄣ",
-  "shape": "像大門門框",
+  "slogan": "坐好的人，ㄣㄣㄣ",
+  "shape": "背直直，腿往前，腳放下來",
   "art": "bpmf-memory/36",
-  "wordZhuyin": ["ㄉㄚˋ", "ㄇㄣˊ"]
+  "wordZhuyin": [
+   "ㄉㄚˋ",
+   "ㄇㄣˊ"
+  ],
+  "pic": "人",
+  "picZhuyin": [
+   "ㄖㄣˊ"
+  ]
  },
  {
   "level": "bpmf-10",
   "symbol": "ㄦ",
   "word": "耳朵",
   "slogan": "耳朵聽聽，ㄦㄦㄦ",
-  "shape": "像耳朵輪廓",
+  "shape": "兔子的兩隻長耳朵垂下來",
   "art": "bpmf-memory/37",
-  "wordZhuyin": ["ㄦˇ", "˙ㄉㄨㄛ"]
+  "wordZhuyin": [
+   "ㄦˇ",
+   "˙ㄉㄨㄛ"
+  ],
+  "pic": "耳朵",
+  "picZhuyin": [
+   "ㄦˇ",
+   "˙ㄉㄨㄛ"
+  ]
  }
 ]

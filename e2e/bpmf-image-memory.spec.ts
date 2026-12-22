@@ -11,7 +11,7 @@ test('第1關ㄅ先圖像站再筆順，返回回圖像站', async ({ page }) =>
   await expect(card).toBeVisible();
   await expect(card.locator('img').first()).toHaveAttribute('data-art-id', 'bpmf-memory/01');
   await expect(card.locator('img').first()).toHaveAttribute('src', /bpmf-memory\/\d+\.webp$/);
-  await expect(card).toContainText('爸爸舉手，ㄅㄅㄅ');
+  await expect(card).toContainText('揮棒打球，ㄅㄅㄅ');
   await expect(page.getByTestId('btn-next')).toBeEnabled();
   await page.getByTestId('btn-next').click();
   await expect(page.getByTestId('writer-box')).toBeVisible();
@@ -61,7 +61,7 @@ test('拼詞站拼讀提示淡出', async ({ page }) => {
   await page.goto('./?qa=1#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/word');
   const hint = page.getByTestId('blend-hint');
   await expect(hint).toBeVisible();
-  await expect(hint).toContainText('爸爸舉手，ㄅㄅㄅ');
+  await expect(hint).toContainText('揮棒打球，ㄅㄅㄅ');
   const opacity = () => hint.evaluate((el) => Number(getComputedStyle(el).opacity));
   expect(await opacity()).toBeGreaterThan(0.9);
   await page.waitForTimeout(4600);
@@ -149,7 +149,7 @@ for (const mode of ['hk', 'tw', 'recorded'] as const) {
     await page.route('**/voice/bpmf/index.json', route => route.fulfill({
       json: {
         version: 'test',
-        files: mode === 'recorded' ? { '爸爸舉手，ㄅㄅㄅ': '../audio/bpmf/sym-b.mp3' } : {},
+        files: mode === 'recorded' ? { '揮棒打球，ㄅㄅㄅ': '../audio/bpmf/sym-b.mp3' } : {},
       },
     }));
     const events = () => page.evaluate(() => {
@@ -170,7 +170,7 @@ for (const mode of ['hk', 'tw', 'recorded'] as const) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     } else if (mode === 'tw') {
       await expect.poll(async () => (await events()).speech).toEqual([
-        'zh-TW:爸爸舉手 ㄅㄅㄅ', 'zh-TW:爸爸舉手 ㄅㄅㄅ',
+        'zh-TW:揮棒打球 ㄅㄅㄅ', 'zh-TW:揮棒打球 ㄅㄅㄅ',
       ]);
       await expect(page.getByText('請安裝台灣國語語音', { exact: false })).toHaveCount(0);
     } else {
