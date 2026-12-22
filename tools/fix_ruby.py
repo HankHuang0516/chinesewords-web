@@ -29,6 +29,8 @@ OV = json.load(open(os.path.join(root, 'data/ruby-word-overrides.json'), encodin
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = dict(D['WD']); WD.update(OV)
 MAXW = max(len(w) for w in WD)
+# 簡編本（2026-12-23 起的標準）：有收的詞蓋住的字照詞，不套文法規則（瓜子 ㄗˇ 不是 ˙ㄗ）
+CONCISED = set(json.load(open(os.path.join(root, 'data/ruby-concised.json'), encoding='utf-8'))['words'])
 isHan = lambda c: '一' <= c <= '鿿'
 # 語法規則例外（詞彙義，覆寫表優先於規則；這裡只擋單字規則誤傷）
 DE_KEEP = set('意到獎知罪')          # 得意/得到/得獎/得知/得罪 的得ㄉㄜˊ
@@ -63,7 +65,7 @@ def fix_ruby(ruby):
     def dict_covers(i):
         for a in range(max(0, i - MAXW + 1), i + 1):
             for k in range(2, min(MAXW, n - a) + 1):
-                if a + k > i and ''.join(chars[a:a+k]) in WD:
+                if a + k > i and (''.join(chars[a:a+k]) in WD or ''.join(chars[a:a+k]) in CONCISED):
                     return True
         return False
     for i, ch in enumerate(chars):

@@ -33,7 +33,7 @@ function check(sentences: string[]) {
   try {
     fs.mkdirSync(path.join(dir, 'public/content'), { recursive: true });
     fs.mkdirSync(path.join(dir, 'data'));
-    for (const f of ['ruby-word-overrides.json', 'zhuyin-dict.json']) fs.copyFileSync(`data/${f}`, path.join(dir, 'data', f));
+    for (const f of ['ruby-word-overrides.json', 'zhuyin-dict.json', 'ruby-concised.json']) fs.copyFileSync(`data/${f}`, path.join(dir, 'data', f));
     fs.writeFileSync(path.join(dir, 'public/content/x.json'), JSON.stringify(sentences.map(S), null, 1));
     try {
       return execFileSync('python3', ['tools/fix_ruby.py', dir, '--check'], { encoding: 'utf8' });

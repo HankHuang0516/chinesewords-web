@@ -57,9 +57,9 @@ export function loadIndex(): Promise<LessonIndex> {
 }
 
 // Instructor-approved Taiwanese classifier reading. The base character and
-// the noun 個子 retain their authored pronunciation.
+// the noun 個子 retain their authored pronunciation. 某個 is ㄍㄜˋ in 簡編本.
 export function classifierReading(ruby: RubyChar[]): RubyChar[] {
-  return ruby.map((item, i) => item.c === '個' && item.z === 'ㄍㄜˋ' && /[一二三四五六七八九十百千萬億零兩這那每幾某各]/.test(ruby[i - 1]?.c ?? '')
+  return ruby.map((item, i) => item.c === '個' && item.z === 'ㄍㄜˋ' && /[一二三四五六七八九十百千萬億零兩這那每幾各]/.test(ruby[i - 1]?.c ?? '')
     ? { ...item, z: '˙ㄍㄜ' }
     : item);
 }

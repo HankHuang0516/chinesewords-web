@@ -23,6 +23,9 @@ describe('另一個讀音', () => {
       for (const [z, words] of pairs) {
         entries++;
         expect(() => words.join('、'), `${f} ${c.char}`).not.toThrow();
+        // 例詞那一格不能放注音（翰林六年級曾經顯示成「ㄏㄨㄤˋ：ㄏㄨㄤˇ」），也不能跟本音重複
+        expect(words.filter((w) => /^[˙ㄅ-ㄩˊˇˋ]+$/.test(w)), `${f} ${c.char}`).toEqual([]);
+        if (!words.length) expect(z, `${f} ${c.char}`).not.toBe(c.zhuyin);
         expect(z, `${f} ${c.char}`).toMatch(/^˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/);
       }
     }
