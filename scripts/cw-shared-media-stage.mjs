@@ -142,6 +142,7 @@ async function check(dir, media, seal, build, production) {
                 requireValue(objects.has(url.slice((BASE + 'media/').length)), 'Unmapped shared URL in ' + key);
             }
             requireValue(!versionedMediaKey(url, prefix), 'Unrewritten eligible URL in ' + key);
+            if (production) requireValue(!strayMediaUrl(url), 'Eligible media URL outside selected build in ' + key);
             return url;
         });
     }
@@ -189,6 +190,22 @@ function versionedMediaKey(url, prefix) {
     if (!ext(key)) return null;
     requireValue(MEDIA_KEY.test(key) && remainder === key, 'Unsafe versioned media URL');
     return key;
+}
+
+// Production never leaves a nested, stale-version, or unversioned eligible reference.
+function strayMediaUrl(url) {
+    if (/^(?:data|blob):/i.test(url)) return false;
+    try {
+        const parsed = new URL(url, 'https://eclawbot.com' + BASE);
+        const pathname = decodeURIComponent(parsed.pathname);
+        if (/^\/AiHankApps\/[^/]+\/media\/[a-f0-9]{64}\.(?:webp|mp3(?:\.b64)?)$/.test(pathname)) {
+            return parsed.origin !== 'https://eclawbot.com' || !url.startsWith(BASE + 'media/');
+        }
+        const logical = pathname.match(/(?:^|\/)((?:art|voice)\/.+)$/)?.[1];
+        return !!logical && !!ext(logical);
+    } catch {
+        return /(?:^|\/)(?:art|voice)\//.test(url);
+    }
 }
 
 function rewritten(key, data, entries, build) {
@@ -282,6 +299,39 @@ export async function verify({ root: input, build, production = false }) {
     return verifyAt(await localRoot(input), build, production);
 }
 
+export async function verifyExport({ root: input, build, production = false }) {
+    buildId(build);
+    requireValue(production, 'Export verification requires production mode');
+    const root = await localRoot(input, true);
+    const folder = await directory(path.join(await directory(path.join(root, 'b')), build));
+    const media = await directory(path.join(root, 'media'));
+    const stageMarker = await exists(path.join(root, MARKER));
+    if (stageMarker) {
+        await localRoot(root);
+        await verifyAt(root, build, true);
+        const active = JSON.parse(await file(path.join(root, '.cw-active.json')));
+        requireValue(record(active) && active.version === 1 && active.current === build, 'Export is not the active build');
+    } else {
+        // Public export omits private seals. Validate structural closure and content-addressed media.
+        // The publisher verifies the private sealed stage before copying these files.
+        const manifest = JSON.parse(await file(path.join(folder, MAP)));
+        requireValue(record(manifest?.entries), 'Malformed media map');
+        const files = Object.create(null);
+        for (const key of await walk(folder)) files[key] = hash(await file(path.join(folder, key)));
+        await check(folder, media, { version: 1, shared: true, production: true, files,
+            mediaKeys: Object.keys(manifest.entries) }, build, true);
+    }
+    for (const key of ['index.html', 'BUILD.txt']) {
+        requireValue((await file(path.join(root, key))).equals(await file(path.join(folder, key))),
+            'Export root differs from selected build: ' + key);
+    }
+    for (const key of await walk(media)) {
+        requireValue(/^[a-f0-9]{64}\.(?:webp|mp3(?:\.b64)?)$/.test(key) &&
+            hash(await file(path.join(media, key))) === key.slice(0,64), 'Invalid export media object: ' + key);
+    }
+    return { build, shared: true, production: true };
+}
+
 export async function activate({ root: input, build, production = false }) {
     buildId(build);
     const root = await localRoot(input);
@@ -316,8 +366,8 @@ export async function activate({ root: input, build, production = false }) {
 if (process.argv[1] && pathToFileURL(await fs.realpath(process.argv[1])).href === import.meta.url) {
     try {
         const [action, ...args] = process.argv.slice(2);
-        const commands = { init, pack, verify, activate };
-        requireValue(Object.hasOwn(commands, action), 'Use init, pack, verify or activate');
+        const commands = { init, pack, verify, activate, 'verify-export': verifyExport };
+        requireValue(Object.hasOwn(commands, action), 'Use init, pack, verify, activate or verify-export');
         const options = Object.create(null);
         for (let i = 0; i < args.length; i++) {
             const flag = args[i], key = flag.slice(2);

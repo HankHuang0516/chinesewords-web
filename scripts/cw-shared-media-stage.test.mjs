@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { init, pack, verify, activate } from './cw-shared-media-stage.mjs';
+import { init, pack, verify, activate, verifyExport } from './cw-shared-media-stage.mjs';
 
 async function fixture(t) {
     const fixtureRoot = await fs.mkdtemp(path.join(tmpdir(), 'bpmf-stage-test-'));
@@ -243,4 +243,37 @@ test('production no-change, changed/deleted objects and rollback keep old releas
     await activate({...opts, build:'prod1'});
     assert.equal(await f.read('BUILD.txt'), 'build prod1');
     assert.match(await f.read('index.html'), /\/b\/prod1\/audio\/official\.mp3/);
+});
+
+test('production rejects old-version and unversioned media in CSS and HTML but keeps official audio', async t => {
+    const f = await fixture(t);
+    const badUrls = ['/AiHankApps/bpmf/b/old/art/main.webp', '/AiHankApps/bpmf/art/main.webp',
+        '/art/main.webp', '../voice/bpmf/fixture.mp3', '/art/main%2Ewebp', '/AiHankApps/bpmf-write/media/' + 'a'.repeat(64) + '.mp3'];
+    for (const [i, url] of badUrls.entries()) {
+        const build = 'bad' + i;
+        const key = i % 2 ? 'assets/demo.css' : 'extra.html';
+        const body = i % 2 ? 'div{background:url("' + url + '")}' : '<img src="' + url + '">';
+        const dist = await f.make(build, {...media, [markerFile]: JSON.stringify(prodMarker(build)), [key]: body});
+        await assert.rejects(pack({root:f.root, build, dist, shared:true, production:true}), /Eligible media URL outside/);
+    }
+});
+
+test('production export CLI checks active pointer, exact root and exported media bytes', async t => {
+    const f = await fixture(t), build = 'export';
+    const dist = await f.make(build, {...media, [markerFile]: JSON.stringify(prodMarker(build))});
+    const opts = {root:f.root, build, production:true};
+    await pack({...opts, dist, shared:true});
+    await assert.rejects(verifyExport(opts), /ENOENT/);
+    await activate(opts);
+    assert.deepEqual(await verifyExport(opts), {build, shared:true, production:true});
+    await assert.rejects(verifyExport({...opts, production:false}), /requires production/);
+    const exported = path.join(f.fixtureRoot, 'public');
+    await fs.mkdir(exported);
+    for (const key of ['b', 'media', 'index.html', 'BUILD.txt']) await fs.cp(path.join(f.root,key), path.join(exported,key), {recursive:true});
+    assert.deepEqual(await verifyExport({...opts, root:exported}), {build, shared:true, production:true});
+    await fs.writeFile(path.join(exported,'index.html'), 'different');
+    await assert.rejects(verifyExport({...opts, root:exported}), /root differs/);
+    await fs.copyFile(path.join(f.root,'index.html'),path.join(exported,'index.html'));
+    await fs.writeFile(path.join(exported,'media','a'.repeat(64)+'.webp'),'different');
+    await assert.rejects(verifyExport({...opts, root:exported}), /Invalid export media object/);
 });

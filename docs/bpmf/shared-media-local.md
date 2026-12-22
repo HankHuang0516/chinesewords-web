@@ -33,6 +33,6 @@ ON 的 marker 記錄實際編譯 base，必須與 staging build ID 完全相同�
 
 ## 正式形狀的離線演練
 
-正式發布仍然預設關閉，這個流程不會發布或啟用正式站。要在另外的臨時目錄驗證候選，沿用上方流程，但編譯改用 `VITE_CW_SHARED_MEDIA=production`，打包加 `--shared-media --production`，驗證與切換都加 `--production`。不要在現有正式站目錄執行。
+正式發布仍然預設關閉，這個流程不會發布或啟用正式站。要在另外的臨時目錄驗證候選，沿用上方流程，但編譯改用 `VITE_CW_SHARED_MEDIA=production`，打包加 `--shared-media --production`，驗證與切換都加 `--production`。不要在現有正式站目錄執行。候選切換後，再以 `node scripts/cw-shared-media-stage.mjs verify-export --root "$stage" --build "$release" --production` 核對公開輸出；比對根目錄入口、版本檔與共用檔雜湊。
 
 正式候選編譯記號為 v2，包含 `app: bpmf`、實際 build ID、實際版本 base、`mode: shared`、`audience: production`。打包、驗證和切換會核對這些值；沒有明確要求 production 時不接受 v2。原本本機 `1` 的 v1 格式及關閉的舊版路徑不變。執行時只在 HTTPS 正式主機 `eclawbot.com` 或本機迴路讀取這個版本的 v2 記號，核對無誤才讀取同版本媒體清單；不允許轉址，也不回退到被移出的檔案。回滾同樣應先用該版本原本的模式驗證，再切回；不刪舊版本或仍被引用的媒體。
