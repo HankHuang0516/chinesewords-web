@@ -551,3 +551,8 @@
     width: min(100%, 49vw) !important;
   }
 }
+
+/* 看板 #808：360x640 筆順標題不被寫字框蓋 */
+@media (max-width:400px) and (max-height:700px){
+ .flow-stroke.flow-screen.clay-stroke .map-title{position:relative;z-index:5}
+}

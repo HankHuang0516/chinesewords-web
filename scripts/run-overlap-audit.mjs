@@ -20,7 +20,7 @@ try {
   process.exitCode = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [
       join('scripts', 'audit-overlap.mjs'),
-      `http://127.0.0.1:${port}${config.base}`,
+      `http://127.0.0.1:${port}${config.base}?qa=1`,
       output,
       ...process.argv.slice(2),
     ], { stdio: 'inherit' });
