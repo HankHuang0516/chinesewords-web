@@ -57,32 +57,35 @@ const kidsEventsPreviewStub: Plugin = {
 };
 
 // Prevent the opt-in build from being mistaken for a legacy release artifact.
-let localSharedMediaBase: string | undefined;
-const localSharedMediaMarker: Plugin = {
-  name: 'local-shared-media-marker',
+let sharedMediaBuild: { base: string; build: string; production: boolean } | undefined;
+const sharedMediaMarker: Plugin = {
+  name: 'shared-media-marker',
   apply: 'build',
   configResolved(config) {
-    localSharedMediaBase = undefined;
-    if (config.env.VITE_CW_SHARED_MEDIA !== '1') return;
-    if (!/^\/AiHankApps\/bpmf\/b\/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\/$/.test(config.base)) {
-      throw new Error('Shared media requires a versioned BPMF preview base');
-    }
-    localSharedMediaBase = config.base;
+    sharedMediaBuild = undefined;
+    const flag = config.env.VITE_CW_SHARED_MEDIA;
+    if (!flag || flag === '0') return;
+    if (flag !== '1' && flag !== 'production') throw new Error('Invalid VITE_CW_SHARED_MEDIA mode');
+    const match = /^\/AiHankApps\/bpmf\/b\/([A-Za-z0-9][A-Za-z0-9_-]{0,63})\/$/.exec(config.base);
+    if (!match) throw new Error('Shared media requires a versioned BPMF release base');
+    sharedMediaBuild = { base: config.base, build: match[1], production: flag === 'production' };
   },
   generateBundle() {
-    if (localSharedMediaBase) {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'cw-shared-media-enabled.txt',
-        source: JSON.stringify({ version: 1, app: 'bpmf', base: localSharedMediaBase }) + '\n',
-      });
-    }
+    if (!sharedMediaBuild) return;
+    const { base, build, production } = sharedMediaBuild;
+    const marker = production ? { version: 2, app: 'bpmf', build, base, mode: 'shared', audience: 'production' }
+      : { version: 1, app: 'bpmf', base };
+    this.emitFile({
+      type: 'asset',
+      fileName: 'cw-shared-media-enabled.txt',
+      source: JSON.stringify(marker) + '\n',
+    });
   },
 };
 
 export default defineConfig({
   define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi), __BUILD_TIME__: JSON.stringify(buildTime) },
-  plugins: [react(), ogStablePlugin, kidsEventsPreviewStub, localSharedMediaMarker],
+  plugins: [react(), ogStablePlugin, kidsEventsPreviewStub, sharedMediaMarker],
   base: '/AiHankApps/bpmf/',
   test: {
     include: ['tests/**/*.test.ts'],

@@ -3,11 +3,11 @@ import { afterEach, expect, test, vi } from 'vitest';
 const base = '/AiHankApps/bpmf/b/test-build/';
 const shared = (suffix: string) => `/AiHankApps/bpmf/media/${'a'.repeat(64)}${suffix}`;
 
-async function setup(flag: string, hostname = 'localhost', buildBase = base) {
+async function setup(flag: string, hostname = 'localhost', buildBase = base, origin = 'http://' + hostname) {
   vi.resetModules();
   vi.stubEnv('VITE_CW_SHARED_MEDIA', flag);
   vi.stubEnv('BASE_URL', buildBase);
-  vi.stubGlobal('location', { hostname });
+  vi.stubGlobal('location', { hostname, origin });
   const request = vi.fn();
   vi.stubGlobal('fetch', request);
   return { request, ...await import('../src/media/shared-media') };
@@ -84,4 +84,58 @@ test('on: rejects empty or malformed voice index but accepts a valid partial phr
   expect(() => sharedVoiceIndex({version: 'test', files: {phrase: 7}})).toThrow('Invalid versioned BPMF voice index');
   expect(sharedVoiceIndex({version: 'test', files: {phrase: 'bpmf/phrase.mp3.b64'}}).files.phrase)
     .toBe('bpmf/phrase.mp3.b64');
+});
+
+const productionMarker = {
+  version: 2, app: 'bpmf', build: 'test-build', base, mode: 'shared', audience: 'production',
+};
+
+test.each([
+  ['eclawbot.com', 'https://eclawbot.com'],
+  ['127.0.0.1', 'http://127.0.0.1:4290'],
+])('production reads the exact release marker before the map (%s)', async (hostname, origin) => {
+  const { request, loadSharedMedia, mediaUrl } = await setup('production', hostname, base, origin);
+  request.mockResolvedValueOnce(new Response(JSON.stringify(productionMarker)));
+  request.mockResolvedValueOnce(new Response(JSON.stringify({ version: 1, entries: {'art/a.webp': shared('.webp')} })));
+  await loadSharedMedia();
+  expect(request.mock.calls).toEqual([
+    [base + 'cw-shared-media-enabled.txt', { redirect: 'error' }],
+    [base + 'media-map.json', { redirect: 'error' }],
+  ]);
+  expect(mediaUrl('art/a.webp')).toBe(shared('.webp'));
+  expect(mediaUrl('audio/bpmf/sym-b.mp3')).toBe(base + 'audio/bpmf/sym-b.mp3');
+});
+
+test.each([
+  ['eclawbot.com', 'http://eclawbot.com', base],
+  ['eclawbot.com', 'https://eclawbot.com:444', base],
+  ['eclawbot.com.example', 'https://eclawbot.com.example', base],
+  ['eclawbot.com', 'https://eclawbot.com', '/AiHankApps/bpmf-write/b/test-build/'],
+])('production denies a wrong origin or base before fetching (%s %s %s)', async (host, origin, buildBase) => {
+  const { request, loadSharedMedia } = await setup('production', host, buildBase, origin);
+  await expect(loadSharedMedia()).rejects.toThrow('restricted');
+  expect(request).not.toHaveBeenCalled();
+});
+
+test.each([
+  { version: 1, app: 'bpmf', base },
+  { ...productionMarker, app: 'bpmf-write' },
+  { ...productionMarker, build: 'other-build' },
+  { ...productionMarker, base: '/AiHankApps/bpmf/b/other-build/' },
+  { ...productionMarker, audience: 'local' },
+  { ...productionMarker, mode: 'legacy' },
+  { ...productionMarker, additional: true },
+])('production stops before map when marker identity/mode is invalid (%j)', async (marker) => {
+  const { request, loadSharedMedia } = await setup('production');
+  request.mockResolvedValueOnce(new Response(JSON.stringify(marker)));
+  await expect(loadSharedMedia()).rejects.toThrow('marker does not match');
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
+test('production fails closed on missing marker', async () => {
+  const { request, loadSharedMedia, mediaUrl } = await setup('production');
+  request.mockResolvedValueOnce(new Response('', { status: 404 }));
+  await expect(loadSharedMedia()).rejects.toThrow('marker HTTP 404');
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(() => mediaUrl('voice/bpmf/a.mp3')).toThrow('Missing shared media entry');
 });

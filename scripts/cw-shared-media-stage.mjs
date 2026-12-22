@@ -9,12 +9,15 @@ const MAP = 'media-map.json';
 const MARKER = '.cw-local-only';
 const COMPILED_MARKER = 'cw-shared-media-enabled.txt';
 const buildBase = build => BASE + 'b/' + build + '/';
-async function checkCompiledMarker(folder, build) {
+async function checkCompiledMarker(folder, build, production) {
     let marker;
     try { marker = JSON.parse(await file(path.join(folder, COMPILED_MARKER))); }
     catch { throw Error('Invalid compiled marker'); }
-    requireValue(record(marker) && Object.keys(marker).length === 3 && marker.version === 1 &&
-        marker.app === 'bpmf' && marker.base === buildBase(build), 'Compiled marker does not match selected build');
+    const identity = record(marker) && marker.app === 'bpmf' && marker.base === buildBase(build);
+    const mode = production ? marker?.version === 2 && Object.keys(marker).length === 6 &&
+        marker.build === build && marker.mode === 'shared' && marker.audience === 'production'
+        : marker?.version === 1 && Object.keys(marker).length === 3;
+    requireValue(identity && mode, 'Compiled marker does not match selected build or mode');
 }
 function checkLauncher(html, build, actual) {
     const base = buildBase(build);
@@ -107,18 +110,19 @@ function objectName(key, url) {
     return name;
 }
 
-async function check(dir, media, seal, build) {
+async function check(dir, media, seal, build, production) {
     requireValue(record(seal) && seal.version === 1 && typeof seal.shared === 'boolean' && record(seal.files), 'Malformed build seal');
+    requireValue(seal.production === (production ? true : undefined) && (!production || seal.shared), 'Staged build mode does not match expected mode');
     const keys = Object.keys(seal.files);
     requireValue(keys.includes('index.html') && keys.every(k => relative(k) && HASH.test(seal.files[k])), 'Malformed build closure');
     const actual = await walk(dir);
     requireValue(actual.length === keys.length && actual.every(key => Object.hasOwn(seal.files, key)), 'Build files missing or unexpected');
     for (const key of actual) requireValue(hash(await file(path.join(dir, key))) === seal.files[key], 'Tampered build file: ' + key);
     if (!seal.shared) {
-        requireValue(!actual.includes(MAP), 'Legacy build contains a media map');
+        requireValue(!actual.includes(MAP) && !actual.includes(COMPILED_MARKER), 'Legacy build contains shared-media files');
         return;
     }
-    await checkCompiledMarker(dir, build);
+    await checkCompiledMarker(dir, build, production);
     checkLauncher((await file(path.join(dir, 'index.html'))).toString('utf8'), build, actual);
     const manifest = JSON.parse(await file(path.join(dir, MAP)));
     requireValue(record(manifest) && Object.keys(manifest).length === 2 && manifest.version === 1 && record(manifest.entries), 'Malformed media map');
@@ -138,6 +142,7 @@ async function check(dir, media, seal, build) {
                 requireValue(objects.has(url.slice((BASE + 'media/').length)), 'Unmapped shared URL in ' + key);
             }
             requireValue(!versionedMediaKey(url, prefix), 'Unrewritten eligible URL in ' + key);
+            if (production) requireValue(!strayMediaUrl(url), 'Eligible media URL outside selected build in ' + key);
             return url;
         });
     }
@@ -187,6 +192,22 @@ function versionedMediaKey(url, prefix) {
     return key;
 }
 
+// Production never leaves a nested, stale-version, or unversioned eligible reference.
+function strayMediaUrl(url) {
+    if (/^(?:data|blob):/i.test(url)) return false;
+    try {
+        const parsed = new URL(url, 'https://eclawbot.com' + BASE);
+        const pathname = decodeURIComponent(parsed.pathname);
+        if (/^\/AiHankApps\/[^/]+\/media\/[a-f0-9]{64}\.(?:webp|mp3(?:\.b64)?)$/.test(pathname)) {
+            return parsed.origin !== 'https://eclawbot.com' || !url.startsWith(BASE + 'media/');
+        }
+        const logical = pathname.match(/(?:^|\/)((?:art|voice)\/.+)$/)?.[1];
+        return !!logical && !!ext(logical);
+    } catch {
+        return /(?:^|\/)(?:art|voice)\//.test(url);
+    }
+}
+
 function rewritten(key, data, entries, build) {
     const prefix = BASE + 'b/' + build + '/';
     return transformUrls(key, data, url => {
@@ -205,8 +226,9 @@ function transformUrls(key, data, resolve) {
     return data;
 }
 
-export async function pack({ root: input, dist, build, shared = false }) {
+export async function pack({ root: input, dist, build, shared = false, production = false }) {
     buildId(build);
+    requireValue(!production || shared, 'Production mode requires shared media');
     const root = await localRoot(input);
     requireValue(typeof dist === 'string' && dist.length > 0 && (await fs.lstat(path.resolve(dist))).isDirectory(), 'Invalid dist directory');
     const source = await fs.realpath(dist);
@@ -218,7 +240,7 @@ export async function pack({ root: input, dist, build, shared = false }) {
         const keys = await walk(source);
         requireValue(keys.includes('index.html') && !keys.includes(MAP), 'Missing build entry or reserved media map');
         requireValue(keys.includes(COMPILED_MARKER) === shared, 'Compiled shared-media mode does not match staging mode');
-        if (shared) await checkCompiledMarker(source, build);
+        if (shared) await checkCompiledMarker(source, build, production);
         const entries = Object.create(null), files = Object.create(null);
         const temp = await fs.mkdtemp(path.join(root, '.cw-stage-'));
         const added = new Set(), objects = new Set();
@@ -254,8 +276,8 @@ export async function pack({ root: input, dist, build, shared = false }) {
                 await fs.writeFile(out, data, { flag: 'wx' });
                 files[key] = hash(data);
             }
-            const seal = { version: 1, shared, files, mediaKeys: Object.keys(entries) };
-            await check(temp, media, seal, build);
+            const seal = { version: 1, shared, files, mediaKeys: Object.keys(entries), ...(production ? { production: true } : {}) };
+            await check(temp, media, seal, build, production);
             await fs.rename(temp, final);
             await atomicFile(sealFile, json(seal));
             return { build, shared, referenced: objects.size, added: added.size };
@@ -263,25 +285,58 @@ export async function pack({ root: input, dist, build, shared = false }) {
     });
 }
 
-async function verifyAt(root, build) {
+async function verifyAt(root, build, production) {
     const { builds, seals, media } = await layout(root, false);
     const seal = JSON.parse(await file(path.join(seals, build + '.json')));
     const folder = await directory(path.join(builds, build));
     if (seal.shared) await directory(media);
-    await check(folder, media, seal, build);
+    await check(folder, media, seal, build, production);
     return { build, shared: seal.shared };
 }
 
-export async function verify({ root: input, build }) {
+export async function verify({ root: input, build, production = false }) {
     buildId(build);
-    return verifyAt(await localRoot(input), build);
+    return verifyAt(await localRoot(input), build, production);
 }
 
-export async function activate({ root: input, build }) {
+export async function verifyExport({ root: input, build, production = false }) {
+    buildId(build);
+    requireValue(production, 'Export verification requires production mode');
+    const root = await localRoot(input, true);
+    const folder = await directory(path.join(await directory(path.join(root, 'b')), build));
+    const media = await directory(path.join(root, 'media'));
+    const stageMarker = await exists(path.join(root, MARKER));
+    if (stageMarker) {
+        await localRoot(root);
+        await verifyAt(root, build, true);
+        const active = JSON.parse(await file(path.join(root, '.cw-active.json')));
+        requireValue(record(active) && active.version === 1 && active.current === build, 'Export is not the active build');
+    } else {
+        // Public export omits private seals. Validate structural closure and content-addressed media.
+        // The publisher verifies the private sealed stage before copying these files.
+        const manifest = JSON.parse(await file(path.join(folder, MAP)));
+        requireValue(record(manifest?.entries), 'Malformed media map');
+        const files = Object.create(null);
+        for (const key of await walk(folder)) files[key] = hash(await file(path.join(folder, key)));
+        await check(folder, media, { version: 1, shared: true, production: true, files,
+            mediaKeys: Object.keys(manifest.entries) }, build, true);
+    }
+    for (const key of ['index.html', 'BUILD.txt']) {
+        requireValue((await file(path.join(root, key))).equals(await file(path.join(folder, key))),
+            'Export root differs from selected build: ' + key);
+    }
+    for (const key of await walk(media)) {
+        requireValue(/^[a-f0-9]{64}\.(?:webp|mp3(?:\.b64)?)$/.test(key) &&
+            hash(await file(path.join(media, key))) === key.slice(0,64), 'Invalid export media object: ' + key);
+    }
+    return { build, shared: true, production: true };
+}
+
+export async function activate({ root: input, build, production = false }) {
     buildId(build);
     const root = await localRoot(input);
     return lock(root, async () => {
-        const result = await verifyAt(root, build);
+        const result = await verifyAt(root, build, production);
         const pointer = path.join(root, '.cw-active.json');
         let previous = null;
         if (await exists(pointer)) {
@@ -311,15 +366,18 @@ export async function activate({ root: input, build }) {
 if (process.argv[1] && pathToFileURL(await fs.realpath(process.argv[1])).href === import.meta.url) {
     try {
         const [action, ...args] = process.argv.slice(2);
-        const commands = { init, pack, verify, activate };
-        requireValue(Object.hasOwn(commands, action), 'Use init, pack, verify or activate');
+        const commands = { init, pack, verify, activate, 'verify-export': verifyExport };
+        requireValue(Object.hasOwn(commands, action), 'Use init, pack, verify, activate or verify-export');
         const options = Object.create(null);
         for (let i = 0; i < args.length; i++) {
             const flag = args[i], key = flag.slice(2);
-            requireValue(['--root', '--dist', '--build', '--shared-media'].includes(flag), 'Unknown flag: ' + flag);
+            requireValue(['--root', '--dist', '--build', '--shared-media', '--production'].includes(flag), 'Unknown flag: ' + flag);
             if (flag === '--shared-media') {
                 requireValue(action === 'pack' && !Object.hasOwn(options, 'shared'), 'Unexpected feature flag');
                 options.shared = true;
+            } else if (flag === '--production') {
+                requireValue(action !== 'init' && !Object.hasOwn(options, 'production'), 'Unexpected production flag');
+                options.production = true;
             } else {
                 const value = args[++i];
                 requireValue(!Object.hasOwn(options, key) && value && !value.startsWith('--') &&
