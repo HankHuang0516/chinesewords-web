@@ -81,9 +81,29 @@ jobs:
           if-no-files-found: ignore
   # 12/22 看板 #808 第三輪：互擋稽核 374 個狀態 × 3 尺寸＝1,122 次，6 片擠同一台 2 核跑不完 15 分（run 50935916665 做了 928 次被停）
   #   → 6 片各一台，每台約 187 次；audit-overflow 只在第 1 片跑。任一片紅或被停，整輪就紅，不以部分通過算綠
+  # 12/22：以前只在合併後跑，#778、#808 的 PR 綠燈合併後主線才紅，主線一路紅了 2.5 小時；cw#428 連快檢程式都改壞了，PR 上也看不到
+  #   → PR 改到畫面、快檢程式或這個檔，就在 PR 上跑；只改音檔、文件、測試的不跑
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      audit: ${{ steps.files.outputs.audit }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then echo "audit=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
+          if grep -qE '^(src/|scripts/(audit-|run-overflow-|run-overlap-|deploy-audit)|\.github/workflows/|index\.html$|package(-lock)?\.json$|vite\.config\.ts$)' files.txt; then echo "audit=true" >> "$GITHUB_OUTPUT"; else echo "audit=false" >> "$GITHUB_OUTPUT"; fi
   deploy-audit:
     name: deploy-audit (${{ matrix.shard }}/6)
-    if: github.event_name == 'push'
+    needs: changes
+    if: needs.changes.outputs.audit == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -92,6 +112,7 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6]
     env:
       AUDIT_SHARD: ${{ matrix.shard }}/6
+      AUDIT_DEPLOY_FORCE: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

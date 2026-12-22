@@ -20,7 +20,8 @@ let pw; try { pw = require('playwright'); } catch { pw = require(path.join(path.
 const CHANNEL = process.env.AUDIT_CHANNEL === 'none' ? undefined : process.env.AUDIT_CHANNEL;
 const BASE = process.argv[2], OUT = process.argv[3], QUICK = process.argv.includes('--quick');
 if (require.main === module) {
-  if (!BASE || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/> <輸出資料夾> [--quick]'); process.exit(2); }
+  // 網址後面會直接接 content/index.json 和 #/畫面，不能帶 ?qa=1 這類參數（12/22 帶了就讀到網頁、整支當掉，主線快檢等於沒跑）
+  if (!BASE || !BASE.endsWith('/') || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/，結尾要是 /、不帶參數> <輸出資料夾> [--quick]'); process.exit(2); }
   fs.mkdirSync(OUT, { recursive: true });
 }
 const VIEWPORTS = [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]];
@@ -162,6 +163,8 @@ if (require.main === module) (async () => {
   const ids = Object.keys(lessons).slice(0, QUICK ? 2 : 999);
   async function auditViewport([vn, w, h]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: vn !== 'ipad' });
+    // 本機預覽沒有後端，使用次數的回報一定 404；在這裡接住，其他 404 照樣算錯（看板 #808）
+    await ctx.route('**/api/aihankapps/kids-events/**', r => r.fulfill({ status: 204, body: '' }));
     const page = await ctx.newPage();
     // Test fixtures take effect in the new document, after the old page
     // has settled and persisted its final foreground time.
