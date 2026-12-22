@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { voiceIndexAssets } from './build/voice-index-assets';
 
@@ -30,9 +30,35 @@ const ogStablePlugin = {
   },
 };
 
+const voiceRoot = fileURLToPath(new URL('./public/voice/', import.meta.url));
+const sharedVoiceScopes = (existsSync(voiceRoot) ? readdirSync(voiceRoot, { withFileTypes: true }) : [])
+  .filter(entry => entry.isDirectory() && existsSync(`${voiceRoot}${entry.name}/index.json`))
+  .map(entry => entry.name).sort();
+
+let localSharedMediaBase: string | undefined;
+const localSharedMediaMarker: Plugin = {
+  name: 'local-shared-media-marker',
+  apply: 'build',
+  configResolved(config) {
+    localSharedMediaBase = undefined;
+    if (config.env.VITE_CW_SHARED_MEDIA !== '1') return;
+    if (!/^\/AiHankApps\/chinesewords\/b\/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\/$/.test(config.base)) {
+      throw new Error('Shared media requires a versioned elementary preview base');
+    }
+    localSharedMediaBase = config.base;
+  },
+  generateBundle() {
+    if (!localSharedMediaBase) return;
+    this.emitFile({type:'asset', fileName:'cw-shared-media-enabled.txt',
+      source: JSON.stringify({version:1, app:'chinesewords', base:localSharedMediaBase}) + '\n'});
+    this.emitFile({type:'asset', fileName:'cw-shared-media-voice-scopes.json',
+      source: JSON.stringify(sharedVoiceScopes) + '\n'});
+  },
+};
+
 export default defineConfig({
-  define: { __ART_FILES__: JSON.stringify(artFiles) },
-  plugins: [react(), ogStablePlugin, voiceIndexAssets()],
+  define: { __ART_FILES__: JSON.stringify(artFiles), __SHARED_VOICE_SCOPES__: JSON.stringify(sharedVoiceScopes) },
+  plugins: [react(), ogStablePlugin, voiceIndexAssets(), localSharedMediaMarker],
   base: '/AiHankApps/chinesewords/',
   test: {
     include: ['tests/**/*.test.ts'],
