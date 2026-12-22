@@ -11,3 +11,7 @@
 - 2026-12-22 第二批：76 個改用 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成）重生，因為 gTTS 被限流。短詞放慢到跟現有聲音差不多的速度，逐個過離線語音辨識。
 - 2026-12-22 第三批：28 個改用 BreezyVoice（本機生成）重生，短詞放慢、轉成 mp3 後逐個再過一次語音辨識。
 - 2026-12-22 第四批：11 個難念的短詞，BreezyVoice 多換幾個種子重生，轉成 mp3 後過語音辨識才放。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 1 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。

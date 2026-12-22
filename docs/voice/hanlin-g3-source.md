@@ -13,3 +13,7 @@
   全批同工具同聲音，未複製任何既有音檔，未付費、未註冊帳號。
 - 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），id 一一對應；
   alias 條目重用既有同文錄音、不重複生成，來源同其指向的既有條目所在冊登錄。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 1 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。

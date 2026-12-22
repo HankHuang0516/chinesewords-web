@@ -3,3 +3,7 @@
 - 範圍：docs/voice/manifest 分片中 lesson 為 nani-g6-* 的條目，共 2045 筆。
 - 生成工具：Google zh-TW 固定聲音（看板 #220 執行紀錄：gTTS 套件限流期間改用同一 Google zh-TW 固定聲音直連端點生成；ffmpeg 後處理 loudnorm、單聲道 24kHz 64kbps）。卡上生成總數 2283 條與 manifest 現版 2045 筆差異為 text 去重/reuse 口徑，照 manifest 逐筆對帳。
 - 對照：檔名即 manifest file，id 一一對應。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 5 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。

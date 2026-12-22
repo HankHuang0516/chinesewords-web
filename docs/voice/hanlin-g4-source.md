@@ -6,3 +6,7 @@
 - 單檔超過 200KB 共 12 筆（皆 story 長段落，check_voice 為警告）：hanlin-g4-a-l02-story-02、a-l06-story-01、a-l07-story-01、a-l11-story-02、b-l01-story-01、b-l02-story-01、b-l05-story-01、b-l07-story-01、b-l07-story-02、b-l08-story-01、b-l09-story-01、b-l11-story-01。未加速、未缺檔，照原語速交付。
 - 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），以 base64 文字存為 <id>.mp3.b64，id 一一對應、無缺無多；每課另附 public/voice/<lessonId>/index.json（text→檔案對照，含沿用既有條目）。
 - 全批新增 1826 筆（char 305／word 534／sentence 351／char_done 203／quiz 350／story 83），mp3 合計 48,785,088 B；每課 1.70–2.21 MB。
+
+## 看板 #837 拼詞新詞發音（2026-12-23）
+
+新增 9 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。
