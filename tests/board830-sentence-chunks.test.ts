@@ -48,12 +48,12 @@ describe('board830 sentence chunks on word boundaries', () => {
     expect(item.options[1]).not.toBe('站等待回家的公車我們在車。');
   });
 
-  it('all 162 ordering items are collected and generator cuts none', () => {
+  it('all 138 ordering items are collected and generator cuts none', () => {
     const dir = join(process.cwd(), 'public/content');
     let total = 0;
     for (const f of readdirSync(dir).filter((x) => /^(hanlin-g3|hanlin-g5|hanlin-g6|nani-g5)-.*\.json$/.test(x))) {
       total += collectOrderingItems(JSON.parse(readFileSync(join(dir, f), 'utf8')), f).length;
     }
-    expect(total).toBe(162);
+    expect(total).toBe(138);
   });
 });

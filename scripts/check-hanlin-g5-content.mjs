@@ -137,6 +137,14 @@ export function validateHanlinG5Content({ source, lessons }) {
         err(`${L.id} 測驗 ${q.id} ruby 與 sentence 不對齊`);
       }
       if (!q.pic || !q.art) err(`${L.id} 測驗 ${q.id} 缺 pic/art`);
+      // #834：題幹寫排句、選項卻是單字＝題型對不上，一律擋下。
+      if (q.stem?.includes('排成正確的句子') && (q.options ?? []).every((o) => [...o].length === 1)) {
+        err(`${L.id} 測驗 ${q.id} 題幹排句但選項全單字（#834）`);
+      }
+      if (q.type === '拼句' && q.id.endsWith('S02')) {
+        const expectStem = `選出正確的字填入空格：${q.sentence.slice(0, q.blank)}＿${q.sentence.slice(q.blank + 1)}。`;
+        if (q.stem !== expectStem) err(`${L.id} 測驗 ${q.id} stem 不是填空式：${q.stem}`);
+      }
     }
     // 故事（#277）：每課 1 篇，usedChars/usedWords 實際在 text 內
     if (!lesson.story?.text) err(`${L.id} 缺故事`);

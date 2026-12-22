@@ -205,10 +205,11 @@ def convert_quiz(item, lesson, group_chars):
                     o = next(c for c in distractors if c not in fixed and c != answer)
                 fixed.append(o)
             options = fixed
-    elif typ == "拼句":  # 重排題
+    elif typ == "拼句":  # 重排題：玩法是填空選字，題幹改填空式（#834 裁決 A）
         sentence = item["answer"].rstrip("。！？")
         blank = sentence.index(target)
         answer, options = target, char_options(target)
+        stem = f"選出正確的字填入空格：{sentence[:blank]}＿{sentence[blank + 1:]}。"
     else:
         raise SystemExit(f"未知題型 {item}")
     ruby = ruby_for(sentence, lesson)
