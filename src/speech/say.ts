@@ -1,3 +1,4 @@
+import { isSharedRecording, mediaUrl, sharedMediaEnabled } from '../media/shared-media';
 // 語音：提示句與代表詞用 AI 生成錄音（Vivian，public/voice/bpmf/），
 // 回饋由陪伴角色圓圓用自己的固定聲音念（public/voice/companions/yuanyuan/），
 // 注音符號本身維持教育部錄音（[[audio/bpmf/...]]），查不到錄音才退回瀏覽器朗讀
@@ -56,10 +57,32 @@ const failedRecordings = new Set<string>();
 
 interface VoiceIndex { version: string; files: Record<string, string> }
 let indexPromise: Promise<VoiceIndex | null> | null = null;
+export function sharedVoiceIndex(input: unknown): VoiceIndex {
+  const candidate = input as VoiceIndex;
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)
+      || typeof candidate.version !== 'string' || !candidate.version.trim()
+      || !candidate.files || typeof candidate.files !== 'object' || Array.isArray(candidate.files)
+      || !Object.keys(candidate.files).length
+      || Object.values(candidate.files).some(path => typeof path !== 'string'
+        || !/^bpmf\/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.mp3(?:\.b64)?$/.test(path))) {
+    throw new Error('Invalid versioned BPMF voice index');
+  }
+  return candidate;
+}
 function loadIndex(): Promise<VoiceIndex | null> {
-  indexPromise ??= fetch(`${import.meta.env.BASE_URL}voice/bpmf/index.json`)
-    .then((res) => (res.ok ? res.json() as Promise<VoiceIndex> : null))
-    .catch(() => null);
+  if (!indexPromise) {
+    const url = `${import.meta.env.BASE_URL}voice/bpmf/index.json`;
+    if (sharedMediaEnabled) {
+      indexPromise = fetch(url, { redirect: 'error' }).then(async (res) => {
+        if (!res.ok) throw new Error(`Versioned BPMF voice index HTTP ${res.status}`);
+        return sharedVoiceIndex(await res.json());
+      });
+    } else {
+      indexPromise = fetch(url)
+        .then((res) => (res.ok ? res.json() as Promise<VoiceIndex> : null))
+        .catch(() => null);
+    }
+  }
   return indexPromise;
 }
 
@@ -67,7 +90,7 @@ async function findRecording(text: string): Promise<{ url: string; key: string }
   const index = await loadIndex();
   if (!index || !Object.prototype.hasOwnProperty.call(index.files, text)) return null;
   const path = index.files[text];
-  return { url: `${import.meta.env.BASE_URL}voice/${path}?v=${index.version}`, key: path };
+  return { url: mediaUrl(`voice/${path}?v=${index.version}`), key: path };
 }
 
 type Part = { kind: 'text' | 'clip'; value: string };
@@ -115,27 +138,40 @@ function playParts(
     if (!active()) return;
     const part = parts[i++];
     if (!part) return;
+    const mediaFailure = (error: unknown) => {
+      if (!active()) return;
+      console.error(error);
+      onUnavailable?.();
+      next();
+    };
     if (part.kind === 'clip') {
-      playFile(`${import.meta.env.BASE_URL}${part.value}`, 1, active, next, next);
+      try {
+        const url = mediaUrl(part.value);
+        playFile(url, 1, active, next, isSharedRecording(url)
+          ? () => mediaFailure(new Error(`Shared recording unavailable: ${url}`)) : next);
+      } catch (error) { mediaFailure(error); }
       return;
     }
     const fallback = () => { if (active()) utter(part.value, next, onUnavailable); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
-      if (!recording || failedRecordings.has(recording.key)) { onFail(); return; }
+      const failed = recording && isSharedRecording(recording.url)
+        ? () => mediaFailure(new Error(`Shared recording unavailable: ${recording.url}`))
+        : onFail;
+      if (!recording || failedRecordings.has(recording.key)) { failed(); return; }
       playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
         failedRecordings.add(recording.key);
-        onFail();
+        failed();
       });
     };
     if (override) {
-      // 圓圓錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
+      // 舊版圓圓失敗會退回 Vivian；共用媒體缺檔則交給上面的預覽錯誤處理。
       playRecording({ url: override, key: override }, () => {
-        void findRecording(part.value).then((recording) => playRecording(recording, fallback), fallback);
+        void findRecording(part.value).then((recording) => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
       });
     } else {
-      void findRecording(part.value).then((recording) => playRecording(recording, fallback), fallback);
+      void findRecording(part.value).then((recording) => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
     }
   };
   next();
@@ -232,12 +268,14 @@ export function sayRestLine(detail?: string): void {
 // 圓圓台詞（9 分類 40 句）：固定聲音 .mp3.b64，帶 ?v= 版本參數也要解碼播放
 // （resolveRecordingUrl 先切掉 ? 再判 .mp3.b64）。錄音失敗才退回瀏覽器朗讀。
 export function companionLineUrl(line: CompanionLine): string {
-  return `${import.meta.env.BASE_URL}voice/companions/yuanyuan/${line.file}?v=106`;
+  return mediaUrl(`voice/companions/yuanyuan/${line.file}?v=106`);
 }
 
 export function sayCompanionLine(line: CompanionLine, detail?: string): void {
   if (!currentSettings().voice) return;
-  const url = companionLineUrl(line);
+  let url: string;
+  try { url = companionLineUrl(line); }
+  catch (error) { console.error(error); return; }
   playParts(
     detail
       ? [{ kind: 'text', value: line.text }, { kind: 'text', value: detail }]

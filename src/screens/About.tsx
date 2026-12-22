@@ -1,9 +1,10 @@
+import { artMediaUrl } from '../media/shared-media';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-about.css';
 
-const STAGE_ART = `${import.meta.env.BASE_URL}art/ui/stage-skins/`;
+const STAGE_ART = 'art/ui/stage-skins/';
 
 const LINKS: { label: string; url: string; note: string }[] = [
   {
@@ -58,8 +59,8 @@ export function About({ onBack }: { onBack: () => void }) {
         </button>
         <h1 className="map-title">
           <picture aria-hidden="true">
-            <source media="(max-width: 640px)" srcSet={`${STAGE_ART}about-title-mobile.webp`} />
-            <img src={`${STAGE_ART}about-title-ipad.webp`} alt="" />
+            <source media="(max-width: 640px)" srcSet={artMediaUrl(`${STAGE_ART}about-title-mobile.webp`)} />
+            <img src={artMediaUrl(`${STAGE_ART}about-title-ipad.webp`)} alt="" />
           </picture>
           <span>關於</span>
         </h1>

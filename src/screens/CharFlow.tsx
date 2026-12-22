@@ -1,3 +1,4 @@
+import { artMediaUrl } from '../media/shared-media';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isClayLesson } from '../appInfo';
 import HanziWriter from 'hanzi-writer';
@@ -259,7 +260,7 @@ function CharStroke({
 
 // 圖檔以 .webp 入庫（public/art/bpmf-memory/），直接引用。
 function MemoryCardImg({ art, alt }: { art: string; alt: string }) {
-  return <img className="art-slot" data-art-id={art} src={`${import.meta.env.BASE_URL}art/${art}.webp`} alt={alt} draggable={false} />;
+  return <img className="art-slot" data-art-id={art} src={artMediaUrl(`art/${art}.webp`)} alt={alt} draggable={false} />;
 }
 
 function makeTiles(items: RubyChar[], seed: string, rotate: boolean): Tile[] {
