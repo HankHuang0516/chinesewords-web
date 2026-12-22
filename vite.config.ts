@@ -35,22 +35,27 @@ const sharedVoiceScopes = (existsSync(voiceRoot) ? readdirSync(voiceRoot, { with
   .filter(entry => entry.isDirectory() && existsSync(`${voiceRoot}${entry.name}/index.json`))
   .map(entry => entry.name).sort();
 
-let localSharedMediaBase: string | undefined;
+let sharedMediaBuild: {base: string; build: string; production: boolean} | undefined;
 const localSharedMediaMarker: Plugin = {
   name: 'local-shared-media-marker',
   apply: 'build',
   configResolved(config) {
-    localSharedMediaBase = undefined;
-    if (config.env.VITE_CW_SHARED_MEDIA !== '1') return;
-    if (!/^\/AiHankApps\/chinesewords\/b\/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\/$/.test(config.base)) {
-      throw new Error('Shared media requires a versioned elementary preview base');
-    }
-    localSharedMediaBase = config.base;
+    sharedMediaBuild = undefined;
+    const flag = config.env.VITE_CW_SHARED_MEDIA;
+    if (flag === undefined || flag === '' || flag === '0') return;
+    if (flag !== '1' && flag !== 'production') throw new Error('Invalid elementary shared-media build mode');
+    const match = /^\/AiHankApps\/chinesewords\/b\/([A-Za-z0-9][A-Za-z0-9_-]{0,63})\/$/.exec(config.base);
+    if (!match) throw new Error('Shared media requires a versioned elementary build base');
+    sharedMediaBuild = { base: config.base, build: match[1], production: flag === 'production' };
   },
   generateBundle() {
-    if (!localSharedMediaBase) return;
+    if (!sharedMediaBuild) return;
+    const { base, build, production } = sharedMediaBuild;
+    const marker = production
+      ? {version:2, app:'chinesewords', build, base, mode:'shared', audience:'production'}
+      : {version:1, app:'chinesewords', base};
     this.emitFile({type:'asset', fileName:'cw-shared-media-enabled.txt',
-      source: JSON.stringify({version:1, app:'chinesewords', base:localSharedMediaBase}) + '\n'});
+      source: JSON.stringify(marker) + '\n'});
     this.emitFile({type:'asset', fileName:'cw-shared-media-voice-scopes.json',
       source: JSON.stringify(sharedVoiceScopes) + '\n'});
   },
