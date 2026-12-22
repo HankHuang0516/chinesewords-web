@@ -160,20 +160,21 @@ export default function App() {
   const knownLessonIds = index?.grades.flatMap(g => g.terms.flatMap(term => term.lessons.map(entry => entry.id)));
   const routeLocked = lessonId !== null && knownLessonIds !== undefined &&
     isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, knownLessonIds));
-  const readyQuizPhoneBackground = useQuizPhoneBackground(routeLocked ? null : lessonId);
+  const accessibleLessonId = index && !routeLocked ? lessonId : null;
+  const readyQuizPhoneBackground = useQuizPhoneBackground(accessibleLessonId);
   const quizBackgroundPending = route.name === 'quiz' && !readyQuizPhoneBackground;
-  useEffect(() => { preloadVoice(routeLocked ? null : lessonId); }, [lessonId, routeLocked]);
+  useEffect(() => { preloadVoice(accessibleLessonId); }, [accessibleLessonId]);
   useEffect(() => {
-    if (routeLocked || !lessonId || lessons[lessonId]) return;
+    if (!accessibleLessonId || lessons[accessibleLessonId]) return;
     // 看板 #137（Dot #37）：離開這一課後，舊請求晚回的錯誤不能蓋掉
     // 已開啟的下一課。成功仍按課號進快取；目前課的 404 照常提示，
     // 503 自動重取在 loadLesson 內，不受此 guard 影響。
     let stale = false;
-    loadLesson(lessonId)
+    loadLesson(accessibleLessonId)
       .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
       .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
     return () => { stale = true; };
-  }, [lessonId, lessons, routeLocked]);
+  }, [accessibleLessonId, lessons]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
     // A different tab may have saved progress since this screen was opened.
