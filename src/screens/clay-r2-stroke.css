@@ -524,6 +524,8 @@
 /* 看板 #156 E2E退回：390 meta 不被吉祥物蓋（層級高於裝飾圖，仍不攔點擊） */
 @media (max-width:760px){
 #root .flow-stroke .stroke-meta{position:relative;z-index:6}
+/* 看板 #827：注音 pill 內文同層級，mascot 裝飾圖不蓋字 */
+#root .flow-stroke .stroke-meta span{position:relative;z-index:6}
 }
 
 /* 看板 #203：手機筆順版面曾以負 margin 上拉，透明容器/demo svg

@@ -11,7 +11,9 @@
 .rest-reminder .companion-stage{margin:0;max-width:none}
 .rest-close{position:absolute;top:-10px;right:-6px;z-index:1;background:#fff;border:3px solid #8a6a42;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:44px}
 @media (max-width:480px){.companion-stage{gap:4px;padding:6px}.companion-btn{min-width:56px}.companion-bubble{padding:10px 12px}}
-.map-companions{position:absolute;top:148px;left:6px;z-index:6}.map-companions .companion-stage{flex-wrap:nowrap;padding:4px 8px}.map-companions .companion-btn svg{width:52px}.map-companions .companion-bubble{font-size:15px;padding:8px 10px;max-width:46vw}
+.map-companions{position:absolute;top:148px;left:6px;z-index:6}
+/* 看板 #827：地圖夥伴本體與文字同層級，map-kids 裝飾圖不蓋夥伴 */
+.map-companions .companion-btn,.map-companions .companion-name,.map-companions .companion-bubble-text{position:relative;z-index:6}.map-companions .companion-stage{flex-wrap:nowrap;padding:4px 8px}.map-companions .companion-btn svg{width:52px}.map-companions .companion-bubble{font-size:15px;padding:8px 10px;max-width:46vw}
 .complete-companions{position:relative;z-index:6;display:flex;justify-content:center;margin-top:8px}
 
 /* 看板 #203：休息提醒關閉鈕曾絕對定位壓在夥伴對話泡泡上；
