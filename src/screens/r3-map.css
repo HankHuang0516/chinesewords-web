@@ -163,29 +163,16 @@
 #root .clay-lesson-map .map-scroll-row{pointer-events:none}
 #root .clay-lesson-map .map-scroll-row .map-scroll-cue{pointer-events:auto}
 #root .clay-lesson-map .topbar>.round-btn{z-index:30 !important}
-
 /* #778 下一步按鈕首屏內：手機地圖底部動作列間距，避開主畫面按鈕 */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
 @media (max-width:640px){#root .clay-lesson-map{min-height:calc(100dvh - 40px) !important}}
-
-/* Keep the mobile resume action in the header row. The trail keeps its
-   natural scroll height, and the action scrolls with the map, not over it. */
-@media (max-width: 640px) {
-  #root .clay-lesson-map .clay-map-next {
-    top: 6px;
-    right: 20px;
-    bottom: auto;
-    width: 100px;
-    height: 56px;
-    justify-content: center;
-    gap: 0;
-  }
-  #root .clay-lesson-map .clay-map-next .art-slot {
-    width: 26px;
-    height: 26px;
-  }
-  #root .clay-lesson-map .clay-map-next > span:last-child {
-    padding: 0 var(--space-8) !important;
-    line-height: 28px;
-  }
+/* #778 繼續學習首屏內：手機放 header 列右側直排（圖24＋間距4＋標籤24=52<56
+   內容不溢出盒外、標籤在圖下），top:8 在標題（y70起）與星列（y135起）之上，
+   圖不超出螢幕上方。 */
+/* #778 桌面繼續學習離底16px（1280底距10→18、1024底距9→17），不縮地圖高度避免吉祥物上移蓋站 */
+@media (min-width:761px){#root .clay-lesson-map .clay-map-next{bottom:16px !important}}
+@media (max-width:640px){
+  #root .clay-lesson-map .clay-map-next{top:8px !important;right:8px !important;left:auto !important;bottom:auto !important;width:104px !important;height:56px !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:var(--space-4) !important}
+  #root .clay-lesson-map .clay-map-next .art-slot{width:24px !important;height:24px !important;flex:none !important}
+  #root .clay-lesson-map .clay-map-next > span:last-child{padding:0 var(--space-8) !important;line-height:24px !important}
 }
