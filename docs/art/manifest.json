@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 10944,
+ "total": 10947,
  "counts": {
   "介面圖示": 91,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1730,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 46
+  "拼詞圖": 49
  },
  "entries": [
   {
@@ -123986,6 +123986,39 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「找他」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1n6tgtl",
+   "path": "public/art/word/1n6tgtl.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「左邊」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0zb6sux",
+   "path": "public/art/word/0zb6sux.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「好看」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1e849fw",
+   "path": "public/art/word/1e849fw.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「不停」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
