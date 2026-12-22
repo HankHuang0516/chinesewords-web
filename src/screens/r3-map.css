@@ -165,4 +165,4 @@
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
 @media (max-width:640px){#root .clay-lesson-map{min-height:calc(100dvh - 40px) !important}}
 @media (min-width:1000px){#root .clay-lesson-map{min-height:calc(100dvh - 60px) !important}}
-@media (max-width:640px){#root .clay-lesson-map .clay-map-next{top:83px !important;bottom:auto !important;width:92px !important;height:56px !important}}
+@media (max-width:640px){#root .clay-lesson-map .clay-map-next{top:70px !important;bottom:auto !important;width:92px !important;height:56px !important}}
