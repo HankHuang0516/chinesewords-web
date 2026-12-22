@@ -612,7 +612,12 @@ const VIEWPORTS = [[360, 640], [390, 844], [1280, 800]];
 const browser = await chromium.launch({
   executablePath: process.env.AUDIT_EXECUTABLE || undefined,
 });
-const states = S.filter(s => !FILTER || s.name.includes(FILTER));
+const allStates = S.filter(s => !FILTER || s.name.includes(FILTER));
+// 看板 #808：AUDIT_SHARD=i/n 依狀態序號分片，全部片聯集=全量，缺片由彙總端判定 FAIL。
+const shardMatch = /^(\d+)\/(\d+)$/.exec(process.env.AUDIT_SHARD || '');
+const states = shardMatch
+  ? allStates.filter((_, i) => i % Number(shardMatch[2]) === Number(shardMatch[1]) - 1)
+  : allStates;
 console.log(`states=${states.length}`);
 
 async function newSeededPage(st, vp) {
