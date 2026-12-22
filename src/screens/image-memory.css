@@ -34,3 +34,11 @@
 @media (prefers-reduced-motion: reduce) {
   .blend-hint { animation-duration: 4s; }
 }
+
+/* 看板 #778：圖卡下一步首屏全見、底距 >=16。圖高依視高封頂
+   （手機非圖區約 380px、桌機約 473px，留底距與餘裕），
+   object-fit: contain 已在 .art-slot，圖不變形。 */
+.image-memory .art-slot { max-height: min(58vh, calc(100dvh - 500px)); }
+@media (max-width: 640px) {
+  .image-memory .art-slot { max-height: min(58vh, calc(100dvh - 404px)); }
+}
