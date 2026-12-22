@@ -12,7 +12,7 @@ const core = (s: string) => s.replace(/[。！？]$/, '');
 
 describe('board830 排句題照人工定稿', () => {
   it('每一題都照定稿，檢查會過', () => {
-    expect(items.length).toBe(162);
+    expect(items.length).toBe(138);   // 162 題扣掉翰林五 24 題（#834 改成填空式）
     expect(execFileSync('node', ['scripts/check-sentence-chunks.mjs'], { encoding: 'utf8' })).toContain('not following a reviewed cut: 0');
   }, 30000);
 
