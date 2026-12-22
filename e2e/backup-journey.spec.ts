@@ -76,3 +76,41 @@ for (const oldFile of ['valid','malformed'] as const) {
   expect((await stored(page)).quizStars).toEqual(backup.quizStars);
  });
 }
+
+test('10 MiB 邊界：超過 1 位元組不讀檔，剛好上限仍可確認匯入', async ({ page }) => {
+  await page.addInitScript(({ k, p }) => localStorage.setItem(k, JSON.stringify(p)), { k: key, p: backup });
+  await openParent(page);
+  await page.evaluate(() => {
+    const original = File.prototype.text;
+    document.documentElement.dataset.qaBackupReads = '0';
+    File.prototype.text = function () {
+      const state = document.documentElement.dataset;
+      state.qaBackupReads = String(Number(state.qaBackupReads) + 1);
+      return original.call(this);
+    };
+  });
+  const input = page.locator('input[type=file]');
+  const next = { ...backup, totalSeconds: 120 };
+  const payload = Buffer.from(JSON.stringify(next));
+  const limit = 10 * 1024 * 1024;
+  const choose = (name: string, bytes: number) => {
+    const buffer = Buffer.alloc(bytes, 0x20); // Valid JSON; trailing spaces count toward file size.
+    payload.copy(buffer);
+    return input.setInputFiles({ name, mimeType: 'application/json', buffer });
+  };
+  const confirm = page.getByRole('group', { name: '確認匯入' });
+  const readCount = () => page.locator('html').getAttribute('data-qa-backup-reads');
+  await choose('over-limit.json', limit + 1);
+  await expect(page.getByText('這份進度檔太大，沒有匯入。')).toBeVisible({ timeout: 4000 });
+  await expect(confirm).toHaveCount(0);
+  expect(await readCount()).toBe('0');
+  expect((await stored(page)).totalSeconds).toBe(backup.totalSeconds);
+
+  await choose('at-limit.json', limit);
+  await expect(confirm).toBeVisible({ timeout: 4000 });
+  expect(await readCount()).toBe('1');
+  expect((await stored(page)).totalSeconds).toBe(backup.totalSeconds);
+  await confirm.getByRole('button', { name: '確認匯入', exact: true }).click();
+  await expect(page.getByText('已匯入學習進度。')).toBeVisible();
+  expect((await stored(page)).totalSeconds).toBe(next.totalSeconds);
+});
