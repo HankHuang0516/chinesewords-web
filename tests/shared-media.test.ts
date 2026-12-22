@@ -141,7 +141,10 @@ test('production voice never loads a cross-lesson shard just because common inde
   vi.stubGlobal('location', {hostname:'localhost',origin:'http://localhost',pathname:rootPath,hash:'#/'});
   request.mockResolvedValueOnce(Response.json(v2Map));
   await loadSharedMedia();
-  const {findRecording}=await import('../src/speech/voice-library');
+  const {findRecording,preloadVoice}=await import('../src/speech/voice-library');
+  preloadVoice(null);
+  await Promise.resolve();
+  expect(request.mock.calls.map(([url])=>url)).toEqual([base+'media-map.json']);
   request.mockResolvedValueOnce(Response.json({version:'fixture',files:{拍:'k1-01/word.mp3'},warm:['common/prompt.mp3']}));
   await expect(findRecording('新句')).resolves.toBeNull();
   expect(request.mock.calls.map(([url])=>url)).toEqual([base+'media-map.json',base+'voice/common/index.json']);

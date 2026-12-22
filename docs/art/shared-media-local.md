@@ -53,9 +53,9 @@ only at the exact HTTPS production origin or a loopback rehearsal. Its initial
 directly played prompts, plus a list of shard names; it does not contain every
 exercise illustration or recording. The stage and export verifier cap the blocking
 shell at 256 KiB before compression. `media-map/<scope>.json` files are loaded
-only for the requested lesson or recording scope. Common warm-up does not
-download lesson scope maps simply because the common index includes some
-cross-lesson recordings. Indexes, official `audio/`, and noneligible assets
+only for the requested lesson or recording scope. Home does not preload common voice. Actual playback requests the selected
+recording and its required map; lesson warm-up only loads the maps of its
+warm list, even if another recording points across lesson scopes. Indexes, official `audio/`, and noneligible assets
 remain versioned. Indexed playback that cannot find its mapped recording does
 not silently switch to synthesized speech.
 

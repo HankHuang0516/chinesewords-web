@@ -89,6 +89,9 @@ function warm(scope: string, urls: string[]) {
 }
 export function preloadVoice(scope: string | null) {
   activeScope = scope ?? 'common';
+  // Production home does not compete with the first usable lesson card for
+  // bandwidth. The first explicit play still loads its exact indexed recording.
+  if (productionSharedMedia && scope === null) return;
   const selected = activeScope;
   void index(selected).then(async data => {
     if (data && (selected === 'common' || selected === activeScope)) {
