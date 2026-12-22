@@ -71,3 +71,35 @@ for (const mode of ['mouse', 'touch'] as const) {
     await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
   });
 }
+
+test('意見回饋對話框點外消失，不誤觸底下', async ({ page }) => {
+  await page.goto('./#/parent');
+  await page.getByTestId('btn-parent-feedback').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  await page.getByTestId('btn-parent-feedback').tap();
+  await page.waitForTimeout(800);
+  if (await page.getByTestId('parent-feedback-sheet').count() === 0) await page.getByTestId('btn-parent-feedback').tap();
+  await expect(page.getByTestId('parent-feedback-sheet')).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(page.getByTestId('parent-feedback-sheet')).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/parent/);
+  await page.waitForTimeout(800);
+  await page.getByTestId('btn-parent-feedback').tap();
+  await expect(page.getByTestId('parent-feedback-sheet')).toBeVisible();
+});
+
+test('福利社對話框點外消失，不誤觸底下', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('bpmf-progress', JSON.stringify({ version: 1, chars: {},
+      quizStars: { 'bpmf-02': [3,3,3,3], 'bpmf-03': [3,3,3,3], 'bpmf-04': [3,3,3,3], 'bpmf-05': [3], 'bpmf-06': [3] },
+      quizMistakes: [], storyRead: {}, totalSeconds: 0 }));
+  });
+  await page.goto('./#/');
+  const locked = page.locator('[data-support-locked="true"]').first();
+  await locked.scrollIntoViewIfNeeded();
+  await locked.click();
+  await expect(page.getByTestId('support-dialog')).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(page.getByTestId('support-dialog')).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/$/);
+});
