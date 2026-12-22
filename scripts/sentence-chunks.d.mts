@@ -1,4 +1,4 @@
-export function loadLexicon(root?: string): Set<string>;
+export function loadLexicon(root?: string): Set<string> & { curated: Map<string, string[] & { wrong: string[] }> };
 export function segmentSentence(sentence: string, lexicon: Set<string>): { text: string; start: number; end: number }[];
 export function wordBoundaries(sentence: string, lexicon: Set<string>): number[];
 export function checkBoundaries(sentence: string, boundaries: number[], lexicon: Set<string>): { at: number; word: string }[];
@@ -10,3 +10,7 @@ export function regenerateStem(stem: string, sentence: string, lexicon: Set<stri
 export function collectOrderingItems(json: unknown, file?: string): { file: string; item: Record<string, unknown> }[];
 export function itemSentence(item: Record<string, unknown>): string | null;
 export function regenerateItem<T extends Record<string, unknown>>(item: T, lexicon: Set<string>): T;
+export function loadCurated(root?: string): Map<string, string[] & { wrong: string[] }>;
+export function orderSentence(chunks: string[], order: string, end?: string): string;
+export function stemOrder(sentence: string): string;
+export function applyCurated<T extends Record<string, unknown>>(item: T, chunks: string[] & { wrong: string[] }): T;

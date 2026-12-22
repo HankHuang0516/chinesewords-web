@@ -28,7 +28,54 @@ export function loadLexicon(root = process.cwd()) {
     };
     walk(j);
   }
+  lex.curated = loadCurated(root);
   return lex;
+}
+
+/**
+ * Hand-reviewed cuts, sentence -> chunks. The lexicon alone reported "0 cut words"
+ * while 40 of 162 sentences still split words it does not know (團／結合作, 層／巒疊翠),
+ * because the checker and the generator shared the same word list. A reviewed cut always wins.
+ */
+export function loadCurated(root = process.cwd()) {
+  const map = new Map();
+  let rows = [];
+  try { rows = JSON.parse(readFileSync(join(root, 'data/sentence-chunks.json'), 'utf8')).chunks; } catch { return map; }
+  for (const row of rows) {
+    const chunks = (typeof row === 'string' ? row : row.cut).split('／');
+    // Default wrong orders. A natural cut can turn a "wrong" order into another valid sentence
+    // (中午／學校的食堂／很熱鬧), so every sentence was read through; the exceptions carry their own list.
+    chunks.wrong = (typeof row === 'string' ? null : row.wrong) || ['120', '021', '210'];
+    map.set(chunks.join(''), chunks);
+  }
+  return map;
+}
+
+const tail = (c) => c.replace(/[，、；：]$/, '');
+/** Sentence for one order of the chunks, e.g. "120"; the end mark follows the answer's. */
+export function orderSentence(chunks, order, end = '') {
+  return [...order].map((k, i, a) => (i === a.length - 1 ? tail(chunks[k]) : chunks[k])).join('') + end;
+}
+
+/** Shuffled stem order for a sentence: fixed per sentence, never the correct order. */
+export function stemOrder(sentence) {
+  let h = 0;
+  for (const ch of sentence) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return ['120', '201', '021', '102', '210'][h % 5];
+}
+
+/** Rebuild stem and whole-sentence options from the reviewed cut. The answer and its place stay. */
+export function applyCurated(item, chunks) {
+  const sentence = itemSentence(item);
+  const body = [...stemOrder(chunks.join(''))].map((k) => chunks[k]).join('／');
+  item.stem = /「[^」]+」/.test(item.stem) ? item.stem.replace(/「[^」]+」/, `「${body}」`) : item.stem.replace(/：.+$/, `：${body}`);
+  const at = Array.isArray(item.options) ? item.options.indexOf(item.answer) : -1;
+  if (at >= 0 && item.answer === sentence && item.options.length === 4) {
+    const end = (/[。！？]$/.exec(sentence) || [''])[0];
+    const wrong = chunks.wrong.map((o) => orderSentence(chunks, o, end));
+    item.options = item.options.map((_, i) => (i === at ? item.answer : wrong[i < at ? i : i - 1]));
+  }
+  return item;
 }
 
 /**
@@ -98,6 +145,8 @@ export function checkBoundaries(sentence, boundaries, lexicon) {
  */
 export function generateChunks(sentence, lexicon, count = 3) {
   const core = sentence.replace(/[。！？]$/, '');
+  const curated = lexicon.curated?.get(core);
+  if (curated) return [...curated];
   const len = [...core].length;
   const bounds = wordBoundaries(core, lexicon).filter((b) => b > 0 && b < len);
   if (bounds.length < count - 1) return [core];
@@ -207,6 +256,8 @@ export function regenerateItem(item, lexicon) {
   const sentence = itemSentence(item);
   const old = parseStemChunks(item.stem);
   if (!sentence || !old) return item;
+  const curated = lexicon.curated?.get(sentence.replace(/[。！？]$/, ''));
+  if (curated) return applyCurated(item, curated);
   const fresh = generateChunks(sentence, lexicon, old.length);
   if (fresh.length !== old.length) return item;
   item.stem = regenerateStem(item.stem, sentence, lexicon);
