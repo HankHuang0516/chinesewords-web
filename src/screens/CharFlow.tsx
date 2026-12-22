@@ -19,7 +19,9 @@ import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide'
 
 export type FlowStep = 'image' | 'stroke' | 'word' | 'sentence';
 
-type ImageMemoryRow = { level: string; symbol: string; word: string; slogan: string; shape: string; art: string; wordZhuyin: string[] };
+// word／wordZhuyin＝這一關的例字（聽寫、測驗、「爸爸的ㄅ」都用它）；pic／picZhuyin＝記憶圖上畫的東西，沒寫就跟例字一樣
+type ImageMemoryRow = { level: string; symbol: string; word: string; slogan: string; shape: string; art: string; wordZhuyin: string[]; pic?: string; picZhuyin?: string[] };
+const picOf = (r: ImageMemoryRow) => ({ name: r.pic ?? r.word, zhuyin: (r.picZhuyin ?? r.wordZhuyin).join(' ') });
 const imageMemory = imageMemoryRows as ImageMemoryRow[];
 
 const WRITER_PADDING = 12;
@@ -383,9 +385,9 @@ export function CharFlow({
 
       {step === 'image' && memoryCard && (
         <section className="image-memory" data-testid="image-memory">
-          <MemoryCardImg art={memoryCard.art} alt={`${memoryCard.symbol} ${memoryCard.word}圖像記憶卡`} />
+          <MemoryCardImg art={memoryCard.art} alt={`${memoryCard.symbol} ${picOf(memoryCard).name}圖像記憶卡`} />
           <p className="image-memory-slogan">{memoryCard.slogan}</p>
-          <p className="image-memory-zhuyin" data-testid="image-memory-zhuyin">{memoryCard.word} {memoryCard.wordZhuyin.join(' ')}</p>
+          <p className="image-memory-zhuyin" data-testid="image-memory-zhuyin">{picOf(memoryCard).name} {picOf(memoryCard).zhuyin}</p>
           <p className="image-memory-shape">{memoryCard.shape}</p>
           <button type="button" className="big-btn" data-testid="btn-memory-say" onClick={() => {
             if (!currentSettings().voice) {
