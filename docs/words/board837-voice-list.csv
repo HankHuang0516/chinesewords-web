@@ -1,9 +1,9 @@
 ﻿課,字,新詞,逐字注音,出現課
 hanlin-g2-a-l05,螃,螃蟹腳,ㄆㄤˊ.ㄒㄧㄝˋ.ㄐㄧㄠˇ,hanlin-g2-a-l05
 hanlin-g3-a-l10,連,連續,ㄌㄧㄢˊ.ㄒㄩˋ,hanlin-g3-a-l10
-hanlin-g4-a-l02,彷,彷徨,ㄈㄤˇ.ㄏㄨㄤˊ,hanlin-g4-a-l02
-hanlin-g4-a-l02,彿,彷彿像,ㄈㄤˇ.ㄈㄨˊ.ㄒㄧㄤˋ,hanlin-g4-a-l02
-hanlin-g4-b-l02,囪,煙囪口,ㄧㄢ.ㄘㄨㄥ.ㄎㄡˇ,hanlin-g4-b-l02
+hanlin-g4-a-l02,彷,彷若,ㄈㄤˇ.ㄖㄨㄛˋ,hanlin-g4-a-l02 nani-g4-a-l02
+hanlin-g4-a-l02,彿,彷彿看見,ㄈㄤˇ.ㄈㄨˊ.ㄎㄢˋ.ㄐㄧㄢˋ,hanlin-g4-a-l02
+hanlin-g4-b-l02,囪,大煙囪,ㄉㄚˋ.ㄧㄢ.ㄘㄨㄥ,hanlin-g4-b-l02 nani-g5-a-l04
 hanlin-g4-b-l04,艘,一艘船,ㄧ.ㄙㄠ.ㄔㄨㄢˊ,hanlin-g4-b-l04
 hanlin-g4-b-l04,艘,兩艘船,ㄌㄧㄤˇ.ㄙㄠ.ㄔㄨㄢˊ,hanlin-g4-b-l04
 hanlin-g4-b-l08,拚,打拚,ㄉㄚˇ.ㄆㄢˋ,hanlin-g4-b-l08
@@ -25,7 +25,7 @@ hanlin-g5-b-l11,丞,丞相府,ㄔㄥˊ.ㄒㄧㄤˋ.ㄈㄨˇ,hanlin-g5-b-l11 nani
 hanlin-g5-b-l12,諒,體諒,ㄊㄧˇ.ㄌㄧㄤˋ,hanlin-g5-b-l12 nani-g3-a-l05
 hanlin-g6-a-l01,漪,小漣漪,ㄒㄧㄠˇ.ㄌㄧㄢˊ.ㄧ,hanlin-g6-a-l01
 hanlin-g6-a-l05,濘,泥濘路,ㄋㄧˊ.ㄋㄧㄥˋ.ㄌㄨˋ,hanlin-g6-a-l05
-hanlin-g6-a-l06,揶,揶揄他人,ㄧㄝˊ.ㄩˊ.ㄊㄚ.ㄖㄣˊ,hanlin-g6-a-l06
+hanlin-g6-a-l06,揶,遭人揶揄,ㄗㄠ.ㄖㄣˊ.ㄧㄝˊ.ㄩˊ,hanlin-g6-a-l06
 hanlin-g6-a-l06,揄,揄弄,ㄩˊ.ㄋㄨㄥˋ,hanlin-g6-a-l06
 hanlin-g6-a-l06,丐,小乞丐,ㄒㄧㄠˇ.ㄑㄧˇ.ㄍㄞˋ,hanlin-g6-a-l06
 hanlin-g6-a-l07,蕨,蕨菜,ㄐㄩㄝˊ.ㄘㄞˋ,hanlin-g6-a-l07
@@ -39,18 +39,23 @@ hanlin-g6-b-l06,刊,報刊,ㄅㄠˋ.ㄎㄢ,hanlin-g6-b-l06
 hanlin-g6-b-l06,捍,捍衛家園,ㄏㄢˋ.ㄨㄟˋ.ㄐㄧㄚ.ㄩㄢˊ,hanlin-g6-b-l06
 hanlin-g6-b-l06,歧,分歧,ㄈㄣ.ㄑㄧˊ,hanlin-g6-b-l06
 hanlin-g6-b-l07,秉,秉承,ㄅㄧㄥˇ.ㄔㄥˊ,hanlin-g6-b-l07
+hanlin-g6-b-l07,俱,俱全,ㄐㄩˋ.ㄑㄩㄢˊ,hanlin-g6-b-l07
 hanlin-g6-b-l07,侷,侷促,ㄐㄩˊ.ㄘㄨˋ,hanlin-g6-b-l07
 hanlin-g6-b-l07,釐,釐定,ㄌㄧˊ.ㄉㄧㄥˋ,hanlin-g6-b-l07
-hanlin-g6-b-l08,拈,拈花惹草,ㄋㄧㄢˊ.ㄏㄨㄚ.ㄖㄜˇ.ㄘㄠˇ,hanlin-g6-b-l08
+hanlin-g6-b-l08,拈,拈起,ㄋㄧㄢˊ.ㄑㄧˇ,hanlin-g6-b-l08
 hanlin-g6-b-l08,抉,做抉擇,ㄗㄨㄛˋ.ㄐㄩㄝˊ.ㄗㄜˊ,hanlin-g6-b-l08
+hanlin-g6-b-l08,苛,苛刻,ㄎㄜ.ㄎㄜˋ,hanlin-g6-b-l08
+hanlin-g6-b-l08,旨,宗旨,ㄗㄨㄥ.ㄓˇ,hanlin-g6-b-l08
+hanlin-g6-b-l08,柢,根柢,ㄍㄣ.ㄉㄧˇ,hanlin-g6-b-l08
 hanlin-g6-b-l08,懵,懵懵懂懂,ㄇㄥˇ.ㄇㄥˇ.ㄉㄨㄥˇ.ㄉㄨㄥˇ,hanlin-g6-b-l08
+hanlin-g6-b-l08,驟,驟雨,ㄗㄡˋ.ㄩˇ,hanlin-g6-b-l08
 hanlin-g6-b-l09,雛,雛菊,ㄔㄨˊ.ㄐㄩˊ,hanlin-g6-b-l09
 hanlin-g6-b-l09,膛,挺起胸膛,ㄊㄧㄥˇ.ㄑㄧˇ.ㄒㄩㄥ.ㄊㄤˊ,hanlin-g6-b-l09
 hanlin-g6-b-l09,啾,啾啾鳥鳴,ㄐㄧㄡ.ㄐㄧㄡ.ㄋㄧㄠˇ.ㄇㄧㄥˊ,hanlin-g6-b-l09
 hanlin-g6-b-l09,鷗,小海鷗,ㄒㄧㄠˇ.ㄏㄞˇ.ㄡ,hanlin-g6-b-l09
 hanlin-g6-b-l09,嘹,嘹亮歌聲,ㄌㄧㄠˊ.ㄌㄧㄤˋ.ㄍㄜ.ㄕㄥ,hanlin-g6-b-l09
 hanlin-g6-b-l09,襲,偷襲,ㄊㄡ.ㄒㄧˊ,hanlin-g6-b-l09
-hanlin-g6-b-l09,阱,陷阱口,ㄒㄧㄢˋ.ㄐㄧㄥˇ.ㄎㄡˇ,hanlin-g6-b-l09
+hanlin-g6-b-l09,阱,設陷阱,ㄕㄜˋ.ㄒㄧㄢˋ.ㄐㄧㄥˇ,hanlin-g6-b-l09
 nani-g2-a-l11,盯,盯住,ㄉㄧㄥ.ㄓㄨˋ,nani-g2-a-l11
 nani-g3-a-l02,訂,預訂,ㄩˋ.ㄉㄧㄥˋ,nani-g3-a-l02
 nani-g3-a-l02,錄,錄音,ㄌㄨˋ.ㄧㄣ,nani-g3-a-l02
@@ -64,6 +69,7 @@ nani-g3-a-l07,仔,仔豬,ㄗˇ.ㄓㄨ,nani-g3-a-l07
 nani-g3-a-l07,藝,藝術,ㄧˋ.ㄕㄨˋ,nani-g3-a-l07
 nani-g3-a-l07,創,創作,ㄔㄨㄤˋ.ㄗㄨㄛˋ,nani-g3-a-l07
 nani-g3-a-l10,熊,熊貓,ㄒㄩㄥˊ.ㄇㄠ,nani-g3-a-l10
+nani-g3-a-l10,豬,豬圈,ㄓㄨ.ㄐㄩㄢˋ,nani-g3-a-l10
 nani-g3-a-l10,呆,發呆,ㄈㄚ.ㄉㄞ,nani-g3-a-l10
 nani-g3-a-l11,額,名額,ㄇㄧㄥˊ.ㄜˊ,nani-g3-a-l11
 nani-g3-a-l11,占,占領,ㄓㄢˋ.ㄌㄧㄥˇ,nani-g3-a-l11
@@ -77,7 +83,7 @@ nani-g3-b-l03,籽,葵花籽,ㄎㄨㄟˊ.ㄏㄨㄚ.ㄗˇ,nani-g3-b-l03
 nani-g3-b-l03,晒,晒太陽,ㄕㄞˋ.ㄊㄞˋ.ㄧㄤˊ,nani-g3-b-l03
 nani-g3-b-l03,綁,綁帶,ㄅㄤˇ.ㄉㄞˋ,nani-g3-b-l03
 nani-g3-b-l03,搓,搓揉,ㄘㄨㄛ.ㄖㄡˊ,nani-g3-b-l03
-nani-g3-b-l04,曹,陰曹地府,ㄧㄣ.ㄘㄠˊ.˙ㄉㄜ.ㄈㄨˇ,nani-g3-b-l04
+nani-g3-b-l04,曹,曹植,ㄘㄠˊ.ㄓˊ,nani-g3-b-l04
 nani-g3-b-l04,修,修理,ㄒㄧㄡ.ㄌㄧˇ,nani-g3-b-l04
 nani-g3-b-l05,鞠,鞠躬行禮,ㄐㄩˊ.ㄍㄨㄥ.ㄒㄧㄥˊ.ㄌㄧˇ,nani-g3-b-l05
 nani-g3-b-l05,躬,躬身,ㄍㄨㄥ.ㄕㄣ,nani-g3-b-l05
@@ -86,9 +92,11 @@ nani-g3-b-l05,察,觀察,ㄍㄨㄢ.ㄔㄚˊ,nani-g3-b-l05
 nani-g3-b-l05,偷,偷吃,ㄊㄡ.ㄔ,nani-g3-b-l05
 nani-g3-b-l06,展,展覽,ㄓㄢˇ.ㄌㄢˇ,nani-g3-b-l06
 nani-g3-b-l06,引,吸引,ㄒㄧ.ㄧㄣˇ,nani-g3-b-l06
+nani-g3-b-l06,咦,咦了一聲,ㄧˊ.˙ㄌㄜ.ㄧ.ㄕㄥ,nani-g3-b-l06
 nani-g3-b-l07,鹽,食鹽,ㄕˊ.ㄧㄢˊ,nani-g3-b-l07
 nani-g3-b-l07,耙,鐵耙,ㄊㄧㄝˇ.ㄆㄚˊ,nani-g3-b-l07
 nani-g3-b-l07,幢,一幢樓,ㄧ.ㄔㄨㄤˊ.ㄌㄡˊ,nani-g3-b-l07
+nani-g3-b-l07,雕,雕刻,ㄉㄧㄠ.ㄎㄜˋ,nani-g3-b-l07
 nani-g3-b-l07,霄,九霄,ㄐㄧㄡˇ.ㄒㄧㄠ,nani-g3-b-l07
 nani-g3-b-l09,峽,海峽,ㄏㄞˇ.ㄒㄧㄚˊ,nani-g3-b-l09
 nani-g3-b-l09,隧,隧洞,ㄙㄨㄟˋ.ㄉㄨㄥˋ,nani-g3-b-l09
@@ -106,9 +114,8 @@ nani-g3-b-l12,側,側邊,ㄘㄜˋ.ㄅㄧㄢ,nani-g3-b-l12
 nani-g3-b-l12,砌,砌牆,ㄑㄧˋ.ㄑㄧㄤˊ,nani-g3-b-l12
 nani-g3-b-l12,社,社團,ㄕㄜˋ.ㄊㄨㄢˊ,nani-g3-b-l12
 nani-g3-b-l12,商,商品,ㄕㄤ.ㄆㄧㄣˇ,nani-g3-b-l12
-nani-g4-a-l02,彷,彷彿聽見,ㄈㄤˇ.ㄈㄨˊ.ㄊㄧㄥ.ㄐㄧㄢˋ,nani-g4-a-l02
+nani-g4-a-l02,彿,彷彿聽見,ㄈㄤˇ.ㄈㄨˊ.ㄊㄧㄥ.ㄐㄧㄢˋ,nani-g4-a-l02
 nani-g4-a-l10,哄,亂哄哄,ㄌㄨㄢˋ.ㄏㄨㄥ.ㄏㄨㄥ,nani-g4-a-l10
-nani-g5-a-l04,囪,煙囪帽,ㄧㄢ.ㄘㄨㄥ.ㄇㄠˋ,nani-g5-a-l04
 nani-g5-a-l06,螃,螃蟹殼,ㄆㄤˊ.ㄒㄧㄝˋ.ㄎㄜˊ,nani-g5-a-l06
 nani-g5-b-l08,喂,喂一聲,ㄨㄟˋ.ㄧ.ㄕㄥ,nani-g5-b-l08
 nani-g5-b-l08,喂,喂喂,ㄨㄟˋ.ㄨㄟˋ,nani-g5-b-l08
@@ -116,4 +123,4 @@ nani-g6-a-l09,艘,一艘,ㄧ.ㄙㄠ,nani-g6-a-l09
 nani-g6-a-l09,艘,兩艘,ㄌㄧㄤˇ.ㄙㄠ,nani-g6-a-l09
 nani-g6-a-l10,勾,打勾,ㄉㄚˇ.ㄍㄡ,nani-g6-a-l10
 nani-g6-b-l07,矩,矩形,ㄐㄩˇ.ㄒㄧㄥˊ,nani-g6-b-l07
-nani-g6-b-l07,稔,熟稔朋友,ㄕㄡˊ.ㄖㄣˇ.ㄆㄥˊ.˙ㄧㄡ,nani-g6-b-l07
+nani-g6-b-l07,稔,彼此熟稔,ㄅㄧˇ.ㄘˇ.ㄕㄡˊ.ㄖㄣˇ,nani-g6-b-l07
