@@ -1,3 +1,4 @@
+import { artMediaUrl } from '../media/shared-media';
 import { Art } from '../art/Art';
 import type { LessonIndex } from '../data/types';
 
@@ -20,7 +21,7 @@ export function LockedGrade({ grade, index, onSelect, onBack, onHome }: {
       {index.grades.map(({ grade: candidate }) =>
         <button type="button" key={candidate} className="r1-grade-button"
           aria-current={grade === candidate ? 'page' : undefined}
-          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}art/ui/home-skins/grade-${candidate}.webp)` }}
+          style={{ backgroundImage: `url(${artMediaUrl(`art/ui/home-skins/grade-${candidate}.webp`)})` }}
           onClick={() => onSelect(candidate)}>{GRADE_NAMES[candidate - 1]}年級</button>
       )}
     </nav>

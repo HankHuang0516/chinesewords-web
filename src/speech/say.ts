@@ -1,3 +1,4 @@
+import { isSharedRecording, mediaUrl, sharedMediaEnabled } from '../media/shared-media';
 // Web Speech API：優先台灣國語聲音；速度照設定（預設 0.8）；新的念之前先停舊的。
 import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
@@ -109,33 +110,43 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
     const part = parts[i++];
     if (!part) { onDone?.(); return; }
     if (part.kind === 'pause') { speechGap = setTimeout(next, 300); return; }
+    const mediaFailure = (error: unknown) => {
+      if (!active()) return;
+      console.error(error);
+      next();
+    };
     if (part.kind === 'clip') {
       // clip 與錄音段同吃語速設定（#176：白紙提示原固定全速，與後接字音不一致）；
       // 載入失敗退回念提示文字（zh-TW TTS，無國語聲音不播），不靜默跳過。
       const clipFallback = part.fallbackText
         ? () => { if (active()) utter(part.fallbackText as string, next); }
         : next;
-      playFile(`${import.meta.env.BASE_URL}${part.value}`,
-        SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, clipFallback);
+      try {
+        const url = mediaUrl(part.value);
+        playFile(url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next,
+          isSharedRecording(url) ? () => mediaFailure(new Error(`Shared recording unavailable: ${url}`)) : clipFallback);
+      } catch (error) { mediaFailure(error); }
       return;
     }
     const fallback = () => { if (active()) utter(part.value, next); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
-      if (!recording || failedRecordings.has(recording.key)) { onFail(); return; }
+      const failed = recording && isSharedRecording(recording.url)
+        ? () => mediaFailure(new Error(`Shared recording unavailable: ${recording.url}`)) : onFail;
+      if (!recording || failedRecordings.has(recording.key)) { failed(); return; }
       playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
         failedRecordings.add(recording.key);
-        onFail();
+        failed();
       });
     };
     if (override) {
       // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
       playRecording({ url: override, key: override }, () => {
-        void findRecording(part.value).then(recording => playRecording(recording, fallback), fallback);
+        void findRecording(part.value).then(recording => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
       });
     } else {
-      void findRecording(part.value).then(recording => playRecording(recording, fallback), fallback);
+      void findRecording(part.value).then(recording => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
     }
   };
   next();
@@ -214,17 +225,23 @@ export function stopSaying(): void {
 // 回饋由陪伴角色用自己的固定聲音念（國小 4 位輪替）；
 // detail 句維持 Vivian，作為分開、可取消的第二段播放。
 // 看板 #118：點角色播該角色固定聲音（#54 音檔 .mp3.b64，?v=118 解碼播放）。
+function tryVoiceUrl(path: string): string | undefined {
+  try { return mediaUrl(path); }
+  catch (error) { console.error(error); return undefined; }
+}
 export function sayCompanion(role: CompanionRole, category: number): void {
   if (!currentSettings().voice) return;
   const line = companionLine(role, category);
-  const url = `${import.meta.env.BASE_URL}voice/${line.file}?v=118`;
+  const url = tryVoiceUrl(`voice/${line.file}?v=118`);
+  if (!url) return;
   playParts([textPart(line.text)], undefined, () => url);
 }
 
 export function sayFeedback(kind: FeedbackKind, detail?: string): void {
   if (!currentSettings().voice) return;
   const line = nextCompanionFeedback(kind);
-  const url = `${import.meta.env.BASE_URL}voice/${line.file}`;
+  const url = tryVoiceUrl(`voice/${line.file}`);
+  if (!url) return;
   playParts(detail ? [textPart(line.text), textPart(detail)] : [textPart(line.text)],
     undefined, () => url);
 }
