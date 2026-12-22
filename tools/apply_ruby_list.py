@@ -36,7 +36,7 @@ def run(csv_path, check=False, root=ROOT):
             continue
         if check:
             errs.append(f"{where} 現在 {z}，應該是 {r['應該是']}")
-        elif z != r['現在正式站']:
+        elif (z or '') != r['現在正式站']:
             errs.append(f"{where} 現在是 {z}，清單寫 {r['現在正式站']}")
         else:
             ruby[i]['z'] = r['應該是']
