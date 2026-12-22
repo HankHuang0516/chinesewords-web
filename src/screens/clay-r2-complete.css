@@ -410,7 +410,12 @@
   }
 }
 
-/* 看板 #808：成果分享圖避開左上回故事書（360/390 重疊 32/17px） */
-@media (max-width:640px){
- #root .clay-r2-complete [data-testid="btn-share-card"]{margin-top:var(--size-icon-btn) !important}
+/* 看板 #808：成果分享圖原本沒有安排位置，掉在畫面最上面：先是壓到左上「回故事書」，往下推又被標題蓋住。
+   固定放在舞台上、「下一課」上方一格；按了之後預覽圖往上展開，不會跑到畫面外。 */
+#root .clay-r2-complete .course-share {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 4;
+  bottom: calc(var(--space-16) + var(--size-btn-h) * 1.25 + var(--space-16));
+  display: flex; flex-direction: column-reverse; align-items: center; gap: var(--space-8);
 }
+#root .clay-r2-complete .course-share [data-testid="btn-share-card"] { width: auto; min-width: 0; margin: 0; padding: 0 var(--space-24); white-space: nowrap; }
+#root .clay-r2-complete .course-share img { max-height: 36vh; width: auto; border-radius: var(--radius-card); }
