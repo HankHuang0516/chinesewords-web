@@ -1,5 +1,7 @@
 const base = import.meta.env.BASE_URL;
-export const sharedMediaEnabled = import.meta.env.VITE_CW_SHARED_MEDIA === '1';
+const flag = import.meta.env.VITE_CW_SHARED_MEDIA;
+const production = flag === 'production';
+export const sharedMediaEnabled = flag === '1' || production;
 const appMedia = '/AiHankApps/bpmf/media/';
 let entries: Map<string, string> | undefined;
 
@@ -12,9 +14,22 @@ function eligibleSuffix(path: string): string | undefined {
 
 export async function loadSharedMedia(): Promise<void> {
   if (!sharedMediaEnabled) return;
-  if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-      || !/^\/AiHankApps\/bpmf\/b\/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\/$/.test(base)) {
-    throw new Error('Shared media is restricted to local BPMF release previews');
+  const match = /^\/AiHankApps\/bpmf\/b\/([A-Za-z0-9][A-Za-z0-9_-]{0,63})\/$/.exec(base);
+  const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const approvedOrigin = production && location.origin === 'https://eclawbot.com';
+  const build = match?.[1];
+  if (!build || (!loopback && !approvedOrigin)) {
+    throw new Error('Shared media is restricted to approved BPMF releases');
+  }
+  if (production) {
+    const response = await fetch(`${base}cw-shared-media-enabled.txt`, { redirect: 'error' });
+    if (!response.ok) throw new Error(`Shared media marker HTTP ${response.status}`);
+    const marker = await response.json();
+    if (!marker || typeof marker !== 'object' || Array.isArray(marker) || Object.keys(marker).length !== 6
+        || marker.version !== 2 || marker.app !== 'bpmf' || marker.build !== build || marker.base !== base
+        || marker.mode !== 'shared' || marker.audience !== 'production') {
+      throw new Error('Shared media marker does not match selected BPMF release');
+    }
   }
   const response = await fetch(`${base}media-map.json`, { redirect: 'error' });
   if (!response.ok) throw new Error(`Shared media map HTTP ${response.status}`);

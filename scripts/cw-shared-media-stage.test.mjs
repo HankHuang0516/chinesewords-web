@@ -196,3 +196,51 @@ test('rejects empty index contents, missing versions and out-of-format BPMF keys
     await assert.rejects(f.stage('empty-companion', { ...media,
         'voice/companions/yuanyuan/index.json': JSON.stringify({ version: 'fixture', lines: [] }) }), /Malformed Yuanyuan voice index/);
 });
+
+const markerFile = 'cw-shared-media-enabled.txt';
+function prodMarker(build) {
+    return { version: 2, app: 'bpmf', build, base: '/AiHankApps/bpmf/b/' + build + '/', mode: 'shared', audience: 'production' };
+}
+
+test('production stage binds marker and explicit mode, not local or legacy', async t => {
+    const f = await fixture(t);
+    const dist = await f.make('prod', { ...media, [markerFile]: JSON.stringify(prodMarker('prod')) });
+    const local = await f.make('local', media);
+    await assert.rejects(pack({ root: f.root, dist, build: 'prod', shared: true }), /does not match/);
+    await assert.rejects(pack({ root: f.root, dist, build: 'prod', production: true }), /requires shared media/);
+    await assert.rejects(pack({ root: f.root, dist: local, build: 'local', shared: true, production: true }), /does not match/);
+    for (const wrong of [{app:'bpmf-write'}, {build:'other'}, {base:'/wrong/'}, {audience:'local'}, {mode:'legacy'}]) {
+        await fs.writeFile(path.join(dist, markerFile), JSON.stringify({...prodMarker('prod'), ...wrong}));
+        await assert.rejects(pack({ root: f.root, dist, build: 'prod', shared: true, production: true }), /does not match/);
+    }
+    await fs.writeFile(path.join(dist, markerFile), JSON.stringify(prodMarker('prod')));
+    await pack({ root: f.root, dist, build: 'prod', shared: true, production: true });
+    await assert.rejects(verify({ root: f.root, build: 'prod' }), /expected mode/);
+    await assert.rejects(activate({ root: f.root, build: 'prod' }), /expected mode/);
+    assert.deepEqual(await verify({ root: f.root, build: 'prod', production: true }), {build:'prod', shared:true});
+    await activate({ root: f.root, build: 'prod', production: true });
+    assert.equal(await f.read('BUILD.txt'), 'build prod');
+});
+
+test('production no-change, changed/deleted objects and rollback keep old release playable', async t => {
+    const f = await fixture(t);
+    const put = async (build, changes) => pack({ root: f.root, build, shared: true, production: true,
+        dist: await f.make(build, { ...media, ...changes, [markerFile]: JSON.stringify(prodMarker(build)) }) });
+    const opts = {root:f.root, production:true};
+    await put('prod1', {});
+    await activate({...opts, build:'prod1'});
+    assert.equal((await put('prod2', {})).added, 0);
+    const a = await f.map('prod1'), b = await f.map('prod2');
+    assert.deepEqual(a, b);
+    assert.equal((await put('prod3', {'art/main.webp':'updated', 'voice/line.mp3.b64':undefined})).added, 1);
+    const c = await f.map('prod3');
+    assert.notEqual(a['art/main.webp'], c['art/main.webp']);
+    assert.equal(c['voice/line.mp3.b64'], undefined);
+    assert.equal(await f.read(a['voice/line.mp3.b64'].replace('/AiHankApps/bpmf/', '')), 'YQ==');
+    assert.equal(await f.read('b/prod3/audio/official.mp3'), 'official');
+    await activate({...opts, build:'prod3'});
+    await verify({...opts, build:'prod1'});
+    await activate({...opts, build:'prod1'});
+    assert.equal(await f.read('BUILD.txt'), 'build prod1');
+    assert.match(await f.read('index.html'), /\/b\/prod1\/audio\/official\.mp3/);
+});
