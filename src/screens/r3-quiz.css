@@ -148,7 +148,7 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-12);
+    gap: var(--space-16);
   }
   #root .clay-r2-quiz-finished .quiz-result-controls .next-btn {
     width: 100%;

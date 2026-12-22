@@ -69,7 +69,7 @@
   min-height: 0;
   object-fit: contain;
 }
-.quiz-result-controls { display:flex; justify-content:center; flex-wrap:wrap; gap: var(--space-8); }
+.quiz-result-controls { display:flex; justify-content:center; flex-wrap:wrap; gap: var(--space-16); }
 .quiz-result-controls .next-btn { width: auto; min-height: 56px; }
 .flow-mascot-corner { position:absolute; inset-inline-end:6px; inset-block-end:6px; pointer-events:none; }
 .flow-mascot-inline { display:flex; justify-content:center; align-items:center; gap:var(--space-8); }

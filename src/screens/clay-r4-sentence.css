@@ -159,7 +159,7 @@
 #root .flow-sentence.clay-sentence.flow-screen .flow-footer .next-btn {
   position: absolute;
   right: 1vw;
-  bottom: 4.5dvh;
+  bottom: max(var(--space-16), 4.5dvh);
   --r1-next-size: 13.8vw;
   min-width: 56px;
   min-height: 56px;
@@ -233,7 +233,7 @@
   }
   #root .flow-sentence.clay-sentence.flow-screen .flow-footer .next-btn {
     right: 1vw;
-    bottom: 1.2dvh;
+    bottom: max(var(--space-16), 1.2dvh);
     --r1-next-size: 28.7vw;
   }
 }

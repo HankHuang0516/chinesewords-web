@@ -17,12 +17,13 @@ export function qaJumpLessons(index: LessonIndex | null): LessonIndexEntry[] {
   return index ? readyLessons(index) : [];
 }
 
-// 看板 #639：QA 鈕改頁首 in-flow（App 排在 app-shell 前），不再 fixed
-// 浮在左下遮住卡片文字；面板仍 fixed overlay，點外關閉照舊。
+// 看板 #778：QA 鈕改頁首 fixed（與 #639 in-flow 時同位置），不佔版面、
+// 不把 100dvh 畫面下推；面板仍 fixed overlay，點外關閉照舊。
 const pill: CSSProperties = {
-  position: 'relative',
+  position: 'fixed',
+  top: 8,
+  left: 8,
   display: 'inline-block',
-  margin: '8px',
   zIndex: 9998,
   boxSizing: 'border-box',
   padding: '6px 12px',
