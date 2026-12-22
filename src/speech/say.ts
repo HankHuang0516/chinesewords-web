@@ -72,16 +72,19 @@ export function sharedVoiceIndex(input: unknown): VoiceIndex {
 function loadIndex(): Promise<VoiceIndex | null> {
   if (!indexPromise) {
     const url = `${import.meta.env.BASE_URL}voice/bpmf/index.json`;
-    if (sharedMediaEnabled) {
-      indexPromise = fetch(url, { redirect: 'error' }).then(async (res) => {
-        if (!res.ok) throw new Error(`Versioned BPMF voice index HTTP ${res.status}`);
-        return sharedVoiceIndex(await res.json());
+    // Cache successful indexes only. A transient failure must not poison
+    // subsequent taps; shared releases still fail closed for each failed request.
+    indexPromise = fetch(url, sharedMediaEnabled ? { redirect: 'error' } : undefined)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`BPMF voice index HTTP ${res.status}`);
+        const data = await res.json();
+        return sharedMediaEnabled ? sharedVoiceIndex(data) : data as VoiceIndex;
+      })
+      .catch((error) => {
+        indexPromise = null;
+        if (sharedMediaEnabled) throw error;
+        return null;
       });
-    } else {
-      indexPromise = fetch(url)
-        .then((res) => (res.ok ? res.json() as Promise<VoiceIndex> : null))
-        .catch(() => null);
-    }
   }
   return indexPromise;
 }
