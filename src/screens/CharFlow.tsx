@@ -363,6 +363,7 @@ export function CharFlow({
 }) {
   const [strokeDone, setStrokeDone] = useState(false);
   const [wordDone, setWordDone] = useState(false);
+  const [zhuyinRevealed, setZhuyinRevealed] = useState(false);
   const [wordIdx, setWordIdx] = useState(0);
   const [sentIdx, setSentIdx] = useState(0);
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
@@ -442,7 +443,7 @@ export function CharFlow({
       if (step === 'stroke') onStepChange('word');
       else {
         setWordDone(false);
-        setWordIdx(wordIdx + 1);
+        setWordIdx(wordIdx + 1); setZhuyinRevealed(false); setWordDone(false);
       }
     } else if (kind === 'sentence') {
       if (step !== 'sentence') onStepChange('sentence');
@@ -553,7 +554,7 @@ export function CharFlow({
       )}
 
       {step === 'word' && word && (
-        <section className="build-section r3-word-stage" data-word-length={word.ruby.length} data-long={wordTiles.length > 4} aria-label="把字卡拖進格子，拼出一個詞">
+        <section className={`build-section r3-word-stage ${zhuyinRevealed ? "zhuyin-revealed" : "zhuyin-hidden"}`} data-word-length={word.ruby.length} data-long={wordTiles.length > 4} aria-label="把字卡拖進格子，拼出一個詞">
           <WordCountingArt word={word.w} lesson={lesson} />
           <TileBoard
             key={`w-${wordIdx}`}
@@ -571,6 +572,7 @@ export function CharFlow({
             }
             completed={wordDone}
             hintAfter={2}
+            onWrong={() => setZhuyinRevealed(true)}
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);
