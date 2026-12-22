@@ -108,6 +108,25 @@ describe('board203 互擋稽核分類', () => {
     expect(classifyFinding(pillNoEvidence, { overlayVerified: true }).real).toBe(true);
   });
 
+  it('看板 #824：overlay 內 victim 被底層 decor 幾何重疊，點外檢查通過才豁免', () => {
+    const qaButton = {
+      kind: 'decor-over-clickable',
+      victimMeta: { overlay: 'qa-jump-menu' },
+      blockerMeta: { peNone: true },
+    };
+    const ok = classifyFinding(qaButton, { overlayVerified: { 'qa-jump-menu': true } });
+    expect(ok.real).toBe(false);
+    expect(ok.reason).toBe('dismissible-overlay:qa-jump-menu');
+    // 點外消失檢查沒過：不豁免（不放寬）。
+    expect(classifyFinding(qaButton, { overlayVerified: { 'qa-jump-menu': false } }).real).toBe(true);
+    // 實際命中檢查（click-center）不因 victim 在 overlay 內豁免。
+    const hit = { ...qaButton, kind: 'click-center-blocked' };
+    expect(classifyFinding(hit, { overlayVerified: true }).real).toBe(true);
+    // victim 不在 overlay 內：底層 decor 蓋住仍是真擋點。
+    const plain = { kind: 'decor-over-text', victimMeta: {}, blockerMeta: { peNone: true } };
+    expect(classifyFinding(plain, { overlayVerified: true }).real).toBe(true);
+  });
+
   it('全數互擋稽核接進部署快檢（#288：合併進長期分支才跑，PR 不跑）', () => {
     expect(pkg.scripts['audit:overlap']).toBe('node scripts/run-overlap-audit.mjs');
     expect(OVERLAP_AUDIT_ARGS).toEqual(['scripts/run-overlap-audit.mjs']);
