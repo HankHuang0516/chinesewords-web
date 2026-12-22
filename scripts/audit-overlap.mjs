@@ -291,7 +291,7 @@ function measureInPage() {
           const peNone = peNoneChain(d);
           if (decorOnTop || peNone) {
             if (peNone && !decorOnTop && top && (top === victim || victim.contains(top))) continue;
-            if (peNone && !decorOnTop && !transientOf(d)) continue;
+            if (peNone && !decorOnTop && !paintAbove(d, victim)) continue; // #821 pointer-events:none 蓋住也算擋
             // victim pointer-events:none 且畫在裝飾之上（提示 pill/toast）：
             // elementFromPoint 穿透它回報裝飾圖，文字實際可見，不算蓋。
             if (peNoneChain(victim) && paintAbove(victim, d)) continue;
