@@ -35,7 +35,7 @@ test('首頁不載課程音檔，進生字頁播放 Vivian，試聽速度可調'
   }
 });
 
-test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放', async ({ page }) => {
+test('音檔暫時失敗退回朗讀，自動播放被擋不亂念，恢復後點聽固定錄音', async ({ page }) => {
   await page.addInitScript(() => {
     const root = document.documentElement;
     const record = (key: string, value: string) => (document.documentElement ?? root).setAttribute(key, value);
@@ -66,7 +66,9 @@ test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放',
       if (!this.src.includes('k1-l01-char-01.mp3')) return Promise.resolve();
       record('data-attempts', String(++attempts));
       if (attempts === 1) return Promise.reject(new DOMException('gesture required', 'NotAllowedError'));
-      return Promise.reject(new DOMException('bad recording', 'NotSupportedError'));
+      if (attempts === 2) return Promise.reject(new DOMException('transient recording failure', 'NetworkError'));
+      record('data-recovered', 'true');
+      return Promise.resolve();
     };
   });
   await page.goto(lesson);
@@ -79,9 +81,11 @@ test('音檔失敗退回朗讀，自動播放被擋不亂念且可再次播放',
   await expect(html).toHaveAttribute('data-spoken-count', '1');
   await expect(html).toHaveAttribute('data-spoken', '拍 拍手的拍');
   await expect(html).toHaveAttribute('data-spoken-lang', 'zh-TW');
+  await expect(html).not.toHaveAttribute('data-recovered', 'true');
   await play.click();
-  await expect(html).toHaveAttribute('data-spoken-count', '2');
-  await expect(html).toHaveAttribute('data-attempts', '2');
+  await expect(html).toHaveAttribute('data-attempts', '3');
+  await expect(html).toHaveAttribute('data-recovered', 'true');
+  await expect(html).toHaveAttribute('data-spoken-count', '1');
 });
 
 test('秋字的 Vivian 實際音檔照慢速與小音量設定播放',async({page})=>{
