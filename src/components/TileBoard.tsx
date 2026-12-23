@@ -41,6 +41,7 @@ export function hitSlot(
 }
 
 interface DragState {
+  pointerId: number;
   tileId: string;
   x: number;
   y: number;
@@ -89,7 +90,6 @@ export function TileBoard({
   }, []);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dragRef = useRef<DragState | null>(null);
-  dragRef.current = drag;
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
   const usedIds = new Set(placed.filter(Boolean) as string[]);
@@ -125,12 +125,17 @@ export function TileBoard({
   useEffect(() => {
     if (!drag) return;
     const move = (e: PointerEvent) => {
-      setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY } : d));
+      const d = dragRef.current;
+      if (!d || d.pointerId !== e.pointerId) return;
+      const next = { ...d, x: e.clientX, y: e.clientY };
+      dragRef.current = next;
+      setDrag(next);
     };
     const up = (e: PointerEvent) => {
       const d = dragRef.current;
+      if (!d || d.pointerId !== e.pointerId) return;
+      dragRef.current = null;
       setDrag(null);
-      if (!d) return;
       const dist = Math.hypot(e.clientX - d.startX, e.clientY - d.startY);
       if (dist < 8) {
         // 輕點：選起來，再點格子放
@@ -140,11 +145,18 @@ export function TileBoard({
       const rects = slotRefs.current.map((el) => el?.getBoundingClientRect() ?? null);
       tryPlace(d.tileId, hitSlot(e.clientX, e.clientY, rects));
     };
+    const cancel = (e: PointerEvent) => {
+      if (dragRef.current?.pointerId !== e.pointerId) return;
+      dragRef.current = null;
+      setDrag(null);
+    };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', cancel);
     return () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', cancel);
     };
   }, [drag !== null, tryPlace]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -168,8 +180,8 @@ export function TileBoard({
               data-expected={s.c}
               data-filled={placedTile ? 'true' : 'false'}
               style={{ width: slotSize, height: slotSize }}
-              onPointerDown={() => {
-                if (selected) tryPlace(selected, i);
+              onPointerDown={(e) => {
+                if (e.isPrimary && e.button === 0 && !dragRef.current && selected) tryPlace(selected, i);
               }}
             >
               {placedTile ? (
@@ -205,14 +217,18 @@ export function TileBoard({
               style={{ transform: `rotate(${t.rotate}deg)` }}
               aria-label={`字卡 ${t.item.c}`}
               onPointerDown={(e) => {
+                if (!e.isPrimary || e.button !== 0 || dragRef.current) return;
                 e.preventDefault();
-                setDrag({
+                const next = {
+                  pointerId: e.pointerId,
                   tileId: t.id,
                   x: e.clientX,
                   y: e.clientY,
                   startX: e.clientX,
                   startY: e.clientY,
-                });
+                };
+                dragRef.current = next;
+                setDrag(next);
               }}
             >
               <Ruby item={t.item} size={44} />
