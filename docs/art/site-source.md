@@ -10,3 +10,5 @@
 
 - 補登錄（看板 #871 hanlin-g4-b）：拼詞圖 word/ 新增 205 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g4-b.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
 
+
+- 補登錄（看板 #871 退回修正）：拼詞圖 word/ 新增 2 張（赳赳、猶豫，一詞一圖重生）＋丁字褲同 id 換圖，AI 生成粉彩黏土風、圖上無字，見 docs/art/board848-hanlin-g4-b.md；.webp.b64 提交，assets.decode 前綴 public/art/ 還原。

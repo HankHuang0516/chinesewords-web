@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 11152,
+ "total": 11154,
  "counts": {
   "介面圖示": 91,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1730,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 254
+  "拼詞圖": 256
  },
  "entries": [
   {
@@ -126274,6 +126274,28 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「齊天大聖」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1stjyw3",
+   "path": "public/art/word/1stjyw3.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「赳赳」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/02by7ye",
+   "path": "public/art/word/02by7ye.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「猶豫」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
