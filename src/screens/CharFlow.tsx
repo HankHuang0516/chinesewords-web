@@ -18,6 +18,7 @@ import './clay-r2-stroke.css';
 import './clay-r4-sentence.css';
 import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 import { quizParamsForStroke } from './stroke-leniency';
+import { dedupeQuestions } from '../data/question-sequence';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -378,8 +379,15 @@ export function CharFlow({
   const [reappearDue, setReappearDue] = useState(false);
   const [pendingFinish, setPendingFinish] = useState(false);
 
-  const word = data.words[wordIdx];
-  const sentence = data.sentences[sentIdx];
+  // #905：拼詞與拼句是同一輪連續出題，以內容去重——拼句不得重出拼詞已出的詞
+  // （k1-01「拍」：拼詞「拍一拍」後拼句又是「拍一拍」），同組內重複也只留第一筆。
+  const words = useMemo(() => dedupeQuestions(data.words, (w) => w.w), [data.words]);
+  const sentences = useMemo(() => {
+    const wordTexts = new Set(words.map((w) => w.w));
+    return dedupeQuestions(data.sentences, (sent) => sent.text).filter((sent) => !wordTexts.has(sent.text));
+  }, [data.sentences, words]);
+  const word = words[wordIdx];
+  const sentence = sentences[sentIdx];
   const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
   const prompt = step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
   // 默寫中不念答案：提示語音整段停掉，默寫結束進下一關才念那一關的題目
@@ -424,16 +432,16 @@ export function CharFlow({
   type ResumeKind = 'word' | 'sentence' | 'finish';
   const nextKind = (): ResumeKind => {
     if (step === 'stroke') {
-      if (data.words.length > 0) return 'word';
-      if (data.sentences.length > 0) return 'sentence';
+      if (words.length > 0) return 'word';
+      if (sentences.length > 0) return 'sentence';
       return 'finish';
     }
     if (step === 'word') {
-      if (wordIdx + 1 < data.words.length) return 'word';
-      if (data.sentences.length > 0) return 'sentence';
+      if (wordIdx + 1 < words.length) return 'word';
+      if (sentences.length > 0) return 'sentence';
       return 'finish';
     }
-    return sentIdx + 1 < data.sentences.length ? 'sentence' : 'finish';
+    return sentIdx + 1 < sentences.length ? 'sentence' : 'finish';
   };
 
   /** 把底層關卡推進到下一關（默寫畫面蓋在上面，默寫完直接露出那一關）。 */
