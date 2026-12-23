@@ -49,7 +49,7 @@ describe('看板 #848 詞→圖對照表', () => {
   it('#872 修正 7 圖 sha256 對驗過版（掉檔舊版會被抓）', () => {
     const expected: Record<string, string> = {
       'word/1rpg1dl': 'd598f5ef3a38b9e9cfb0a10470a2c5f05e6674300f9178e67f5bc78755b78c17', // 徒然
-      'word/1kyhroh': 'f2531cf0a174d31627552200555e2873c6664495758b90d8dc74b750f6f24ec4', // 公車票
+      'word/1kyhroh': 'aeca0cc20fefb86ff47faee0ac4098ece3ba141f172cd068fd65363dc154fdca', // 公車票（#907 換圖：舊圖票缺席，釘新驗過版）
       'word/1laclgr': '03d77d8c855dce5ca62c8905fde171f43cc694882df0b3e4a5bc0aa8e91aca1e', // 薪水
       'word/0wcoekj': 'fcb7b4779a98de5333a9b0132e4b8d6ed81cd16785f4774514353916d5bd164c', // 另計
       'word/0e9lgba': '4017a50c5588dfeb131386bea1030b2a749e92de8bd6778c564748a8114118cc', // 垃圾桶
