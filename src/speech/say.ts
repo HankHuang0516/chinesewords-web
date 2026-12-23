@@ -67,7 +67,6 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
   } catch { /* Keep normal media playback if Web Audio is unavailable. */ }
 }
 let playbackId = 0;
-const failedRecordings = new Set<string>();
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
 type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string };
@@ -134,11 +133,9 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       if (!active()) return;
       const failed = recording && isSharedRecording(recording.url)
         ? () => mediaFailure(new Error(`Shared recording unavailable: ${recording.url}`)) : onFail;
-      if (!recording || failedRecordings.has(recording.key)) { failed(); return; }
-      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
-        failedRecordings.add(recording.key);
-        failed();
-      });
+      if (!recording) { failed(); return; }
+      // A transient media failure only affects this attempt; explicit replay can recover.
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, failed);
     };
     if (override) {
       // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
