@@ -1,0 +1,78 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import { JSDOM, VirtualConsole } from 'jsdom';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { TileBoard } from '../src/components/TileBoard';
+
+vi.mock('../src/speech/say', () => ({ sayFeedback: vi.fn() }));
+let dom: JSDOM | undefined;
+let root: Root | undefined;
+const slots = [{ c: '甲', z: null }];
+const tiles = ['甲','乙'].map((c,i)=>({id:String(i),item:{c,z:null},rotate:0}));
+const correct = () => document.querySelector('[data-char="甲"]')!;
+const wrong = () => document.querySelector('[data-char="乙"]')!;
+const slot = () => document.querySelector('[data-testid="slot"]')!;
+const floating = () => document.querySelector<HTMLElement>('.tile-floating');
+const filled = () => slot().getAttribute('data-filled');
+const selected = () => document.querySelector('.tile-selected');
+async function open() {
+  dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/', virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
+  for (const key of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent']) vi.stubGlobal(key,key==='window'?dom.window:(dom.window as any)[key]);
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
+  vi.useFakeTimers();
+  const onComplete=vi.fn(),onWrong=vi.fn(()=>true);
+  root=createRoot(document.getElementById('root')!);
+  await act(async()=>root!.render(React.createElement(TileBoard,{slots,tiles,onComplete,onWrong})));
+  vi.spyOn(slot(),'getBoundingClientRect').mockReturnValue({x:100,y:100,left:100,right:180,top:100,bottom:180,width:80,height:80,toJSON:()=>({})});
+  return {onComplete,onWrong};
+}
+function pointer(target:EventTarget,type:string,x=10,y=10,id=1,primary=true,button=0){
+  const event=new dom!.window.MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button});
+  Object.defineProperties(event,{pointerId:{value:id},isPrimary:{value:primary},pointerType:{value:'touch'}});
+  act(()=>target.dispatchEvent(event));
+}
+const tick=()=>act(()=>vi.advanceTimersByTime(600));
+afterEach(async()=>{
+  if(root)await act(async()=>root!.unmount());
+  dom?.window.close(); vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals();root=undefined;dom=undefined;
+});
+test('主指標取消時清除浮動字卡，遲到的放開不答題',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');expect(floating()).not.toBeNull();
+  pointer(window,'pointercancel');expect(floating()).toBeNull();pointer(window,'pointerup',140,140);tick();
+  expect(filled()).toBe('false');expect(c.onComplete).not.toHaveBeenCalled();expect(c.onWrong).not.toHaveBeenCalled();
+});
+test('其他指標放開不結束主指標拖曳，也不答題',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup',140,140,2,false);tick();
+  expect(filled()).toBe('false');expect(floating()).not.toBeNull();expect(c.onComplete).not.toHaveBeenCalled();
+});
+test('其他指標移動不拖走主指標字卡',async()=>{
+  await open();pointer(correct(),'pointerdown');pointer(window,'pointermove',150,150,2,false);
+  expect(floating()?.style.left).toBe('10px');
+});
+test('次要指標開始拖曳不可蓋掉主要字卡',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');pointer(wrong(),'pointerdown',20,20,2,false);
+  pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('true');expect(c.onWrong).not.toHaveBeenCalled();
+});
+test('次要指標取消不可取消主要拖曳',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointercancel',10,10,2,false);
+  expect(floating()).not.toBeNull();pointer(window,'pointerup',140,140);tick();expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+test('右鍵拖曳不會答題',async()=>{
+  const c=await open();pointer(correct(),'pointerdown',10,10,1,true,2);pointer(window,'pointerup',140,140,1,true,2);tick();
+  expect(filled()).toBe('false');expect(floating()).toBeNull();expect(c.onComplete).not.toHaveBeenCalled();
+});
+test('次要指標單獨按住不可開始拖曳',async()=>{
+  await open();pointer(correct(),'pointerdown',10,10,2,false);expect(floating()).toBeNull();
+});
+test('正常主指標拖曳正確只完成一次',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointermove',140,140);expect(floating()?.style.left).toBe('140px');pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+test('正常輕點選字卡，再輕點空格可完成',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup');expect(selected()).not.toBeNull();pointer(slot(),'pointerdown',140,140);tick();expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+test('主要指標放錯仍回報一次錯誤',async()=>{
+  const c=await open();pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('false');expect(c.onWrong).toHaveBeenCalledWith('乙',0);expect(c.onWrong).toHaveBeenCalledTimes(1);
+});
+test('選取字卡後，次要觸點不能填空格',async()=>{
+  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup');pointer(slot(),'pointerdown',140,140,2,false);tick();expect(filled()).toBe('false');expect(c.onComplete).not.toHaveBeenCalled();
+});
