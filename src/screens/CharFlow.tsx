@@ -217,7 +217,18 @@ function CharStroke({
             <span className="mizige-d1" />
             <span className="mizige-d2" />
           </div>
-          <div ref={boxRef} className="writer-host" />
+          <div
+            ref={boxRef}
+            className="writer-host"
+            onMouseDownCapture={(event) => {
+              // HanziWriter listens for native mousedown regardless of button.
+              // Only a left mouse press may begin a writing stroke; touch stays native.
+              if (event.button !== 0) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+            }}
+          />
           {phase === 'quiz' && mistake && surfaceSize > 0 && (
             <div
               key={mistake.revision}
