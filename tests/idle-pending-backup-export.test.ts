@@ -134,3 +134,44 @@ test('恢復寫入後匯出確實最新且不重複累計', async () => {
   expect(await exportBackup()).toEqual({...original,totalSeconds:240});
   expect(read()).toEqual({...original,totalSeconds:240});
 });
+test('匯出已看見別頁匯入後，暫時拒讀不能復活先前待存進度', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.otherTabImport();
+  expect(await exportBackup()).toEqual(imported);
+  ctx.denyReads(true);
+  expect(await exportBackup()).toEqual(imported);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+
+test('匯出已看見別頁清除後，拒讀時不能重新存回舊星星', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  localStorage.removeItem(key);
+  expect(await exportBackup()).toMatchObject({quizStars:{},totalSeconds:0});
+  ctx.denyReads(true);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toMatchObject({quizStars:{},totalSeconds:60});
+});
+
+test('沒有待存進度，匯出看見別頁新備份後拒讀仍用已知最新版本', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  expect(await exportBackup()).toEqual(imported);
+  ctx.denyReads(true);
+  expect(await exportBackup()).toEqual(imported);
+});
+
+test('匯出未改變的存檔時保留有效待存，下一次學習繼續累積', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  expect(await exportBackup()).toEqual({...original,totalSeconds:180});
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:240});
+});
