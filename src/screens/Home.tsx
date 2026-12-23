@@ -35,7 +35,7 @@ export function Home({
   onConfirmSupport: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
-  const totalStars = totalQuizStars(progress);
+  const totalStars = totalQuizStars(progress, index);
   const [toast, setToast] = useState('');
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

@@ -1,4 +1,5 @@
 import { learnedCount, type Progress } from '../progress/progress';
+import type { LessonIndex } from '../data/types';
 
 export const SUPPORT_STAR_THRESHOLD = 40;
 export const SUPPORT_URL = 'https://www.facebook.com/twopiggyhavefun/subscribe/';
@@ -11,8 +12,13 @@ export function confirmSupporter(progress: Progress, confirmed: boolean): Progre
   return { ...progress, supporterConfirmed: confirmed };
 }
 
-export function totalQuizStars(progress: Progress): number {
-  return Object.values(progress.quizStars).flat().reduce((sum, n) => sum + (Number.isFinite(n) && n > 0 ? n : 0), 0);
+// 與國小 #222 同口徑：舊備份的課號保留，但不存在於現行索引的星不計入。
+export function totalQuizStars(progress: Progress, index?: LessonIndex): number {
+  const known = index ? new Set(index.grades.flatMap(g => g.terms.flatMap(t => t.lessons.map(l => l.id)))) : null;
+  return Object.entries(progress.quizStars)
+    .filter(([id]) => known === null || known.has(id))
+    .flatMap(([, stars]) => stars)
+    .reduce((sum, n) => sum + (Number.isFinite(n) && n > 0 ? n : 0), 0);
 }
 
 export function isLessonSupportLocked(progress: Progress, lessonId: string, total = totalQuizStars(progress)): boolean {

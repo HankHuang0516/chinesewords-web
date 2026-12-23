@@ -1,4 +1,4 @@
-import { confirmSupporter, isLessonSupportLocked, isSupporter } from './support/lesson-access';
+import { confirmSupporter, isLessonSupportLocked, isSupporter, totalQuizStars } from './support/lesson-access';
 import { maybeFirstComplete, paySuccess } from './support/events';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson, LessonIndex } from './data/types';
@@ -137,13 +137,13 @@ export default function App() {
   }, []);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
-  const routeLocked = lessonId !== null && isLessonSupportLocked(progress, lessonId);
+  const routeLocked = index !== null && lessonId !== null && isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, index));
   useEffect(() => {
     if (routeLocked) go({ name: 'home' });
   }, [routeLocked]);
   const lessonLoaded = lessonId !== null && Boolean(lessons[lessonId]);
   useEffect(() => {
-    if (routeLocked || !lessonId || lessonLoaded) return;
+    if (!index || routeLocked || !lessonId || lessonLoaded) return;
     // 舊課可完成快取，但只有目前仍在看的課才能顯示教材錯誤。
     let active = true;
     loadLesson(lessonId)
@@ -154,7 +154,7 @@ export default function App() {
         setError('load-failed');
       });
     return () => { active = false; };
-  }, [lessonId, lessonLoaded, routeLocked]);
+  }, [index, lessonId, lessonLoaded, routeLocked]);
 
   // 看板 #431：first_complete 只送年級數字，不送課號。查不到課號就不送。
   const gradeOfLesson = (id: string): number | null => {
