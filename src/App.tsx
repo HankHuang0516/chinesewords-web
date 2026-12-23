@@ -180,6 +180,20 @@ export default function App() {
     return { snapshot, pending: currentPending, current: currentPending?.progress ?? snapshot.progress };
   }, []);
 
+  const getProgressForExport = useCallback(() => {
+    const { snapshot, pending, current } = readLatestProgress();
+    // A successful export read may observe a newer import or a clear in
+    // another tab. Remember that observation so a later read failure cannot
+    // resurrect an invalid pending snapshot or the old on-screen progress.
+    // This only synchronizes memory; exporting does not write to storage.
+    if (snapshot.raw !== undefined && pending === null) {
+      pendingProgressRef.current = null;
+      progressRef.current = current;
+      setProgress(current);
+    }
+    return current;
+  }, [readLatestProgress]);
+
   const updateProgress = useCallback((fn: (p: Progress) => Progress, requireSaved = false) => {
     const { snapshot, pending, current } = readLatestProgress();
     const next = fn(current);
@@ -340,7 +354,7 @@ export default function App() {
         onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p, true)}
-        getProgressForExport={() => readLatestProgress().current}
+        getProgressForExport={getProgressForExport}
       />
     );
   } else {
