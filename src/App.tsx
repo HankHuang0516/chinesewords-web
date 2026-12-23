@@ -179,30 +179,35 @@ export default function App() {
     return () => { stale = true; };
   }, [accessibleLessonId, lessons]);
 
-  const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
-    // Keep in-memory work after a transient write failure only while the
-    // backing storage has not changed (including another tab clearing it).
+  // Saving and exporting must use the same current view. Preserve unsaved
+  // work only while the backing storage has not changed.
+  const readLatestProgress = useCallback(() => {
     const snapshot = readProgressSnapshot(progressRef.current);
     const pending = pendingProgressRef.current;
-    const sameSource = pending !== null &&
-      (snapshot.raw === undefined || pending.raw === snapshot.raw);
-    const next = fn(sameSource ? pending.progress : snapshot.progress);
+    const currentPending = pending !== null &&
+      (snapshot.raw === undefined || pending.raw === snapshot.raw) ? pending : null;
+    return { snapshot, pending: currentPending, current: currentPending?.progress ?? snapshot.progress };
+  }, []);
+
+  const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
+    const { snapshot, pending, current } = readLatestProgress();
+    const next = fn(current);
     const saved = saveProgress(next);
     if (saved) {
       pendingProgressRef.current = null;
     } else if (!requirePersistence) {
       pendingProgressRef.current = {
-        raw: snapshot.raw === undefined && sameSource ? pending.raw : snapshot.raw,
+        raw: snapshot.raw === undefined && pending !== null ? pending.raw : snapshot.raw,
         progress: next,
       };
-    } else if (!sameSource) {
+    } else if (pending === null) {
       pendingProgressRef.current = null;
     }
     if (requirePersistence && !saved) return false;
     progressRef.current = next;
     setProgress(next);
     return saved;
-  }, []);
+  }, [readLatestProgress]);
 
   // 看板 #383：first_complete 只送年級數字，不送課號。查不到課號就不送。
   const gradeOfLesson = (id: string): number | null => {
@@ -306,6 +311,7 @@ export default function App() {
         onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p, true)}
+        getProgressForExport={() => readLatestProgress().current}
       />
     );
   } else {
