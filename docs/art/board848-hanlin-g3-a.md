@@ -1,11 +1,11 @@
 # 看板 #872 拼詞圖 hanlin-g3-a 判定紀錄（#848 子卡）
 
 - 範圍：hanlin-g3-a 首次出現缺圖詞 331（沿用候選 113、無候選 218），一詞一張、各課共用；只加本冊對照列，不改課文 JSON 注音、不動其他冊列。
-- 對帳：沿用既有圖 94＋AI 新生成 237＋仍缺 0＝331，未解釋 0。
-- 沿用判定：113 候選逐張親看（contact sheet），94 沿用、19 改生成（圖看不出詞義，詞見下表依據欄）。
-- 生成：AI 格圖 14 張（5x5 九張、2x2 一張、careful 3x3 一張含備選 2 格跳過、重生 4x3 一張換掉不合格 12 格、山坡單張一張、嚴格重生 4x2 一張換掉符號/行線 8 格），粉彩黏土風、圖上無字、抽象詞畫情境；切格找白色隔線實際位置、每邊內收 2%、512x512；詞↔格號見下表依據欄。
-- 白線檢查：故意白邊版 FAIL exit=1；新圖 237 張 PASS 0 FAIL exit=0（scripts/check-word-picture-cuts.py）。
-- 對照表 src/art/word-pictures.json 只加本冊 331 列（沿用=既有課圖 id、新生成=word/<詞hash>）；manifest 新增拼詞圖 237 筆（lesson=null，site 登錄 manifestCount 同步 +237）。
+- 對帳：沿用既有圖 93＋AI 新生成 238＋仍缺 0＝331，未解釋 0。
+- 沿用判定：113 候選逐張親看（contact sheet），93 沿用、20 改生成（圖看不出詞義，詞見下表依據欄）。
+- 生成：AI 格圖 14 張＋修正單張 2 張（叔叔、徒然重畫，muse-2 退回修正）（5x5 九張、2x2 一張、careful 3x3 一張含備選 2 格跳過、重生 4x3 一張換掉不合格 12 格、山坡單張一張、嚴格重生 4x2 一張換掉符號/行線 8 格），粉彩黏土風、圖上無字、抽象詞畫情境；切格找白色隔線實際位置、每邊內收 2%、512x512；詞↔格號見下表依據欄。
+- 白線檢查：故意白邊版 FAIL exit=1；新圖 238 張 PASS 0 FAIL exit=0（scripts/check-word-picture-cuts.py）。
+- 對照表 src/art/word-pictures.json 只加本冊 331 列（沿用=既有課圖 id、新生成=word/<詞hash>）；manifest 新增拼詞圖 238 筆（lesson=null，site 登錄 manifestCount 同步 +238）。
 - careful 詞照建議畫法：冒火營火無人、冒煙煙囪、反綁椅背緞帶雨窗枯葉、繫綁禮物緞帶、兵器玩具錫兵盾牌旗子棋盤、治病玩偶熊繃帶聽診器、敬酒只畫茶杯；煙囪/煙火沿用既有圖親看合格。
 
 | 詞 | 狀態 | 圖 id / 依據 |
@@ -102,7 +102,7 @@
 | 大師傅 | 新生成 | word/0gp0dli（grid-03.webp 格16） |
 | 學堂 | 新生成 | word/0izpzdr（grid-03.webp 格17） |
 | 師徒 | 新生成 | word/05g6ip4（grid-03.webp 格18） |
-| 徒然 | 新生成 | word/1rpg1dl（grid-14-redo2.webp 格2（重生格）） |
+| 徒然 | 新生成 | word/1rpg1dl（修正重畫單張：大石滾回坡底、男孩疲憊，徒勞無功情境；原 grid-14-redo2 格2 看不出詞義） |
 | 抽空 | 新生成 | word/0hpmeae（grid-03.webp 格20） |
 | 揚帆 | 新生成 | word/0p5wrdd（grid-03.webp 格21） |
 | 揚湯止沸 | 新生成 | word/1uynwzg（grid-03.webp 格22） |
@@ -317,7 +317,7 @@
 | 零件 | 新生成 | word/0v9xk8d（grid-09.webp 格12） |
 | 零用錢 | 沿用例句圖 | nani-g3-b-l05/11ksidd（生活情境：我把零用錢存進小豬撲滿裡） |
 | 剩下 | 沿用例句圖 | hanlin-g3-a-l12/06xhdh5（生活情境：盤子裡剩下兩塊蛋糕） |
-| 叔叔 | 沿用例句圖 | hanlin-g3-a-l12/1s77z4d（生活情境：叔叔帶我去騎腳踏車） |
+| 叔叔 | 新生成 | word/0a8a8fp（修正改生單張：成年叔叔扶小孩騎腳踏車；原候選 hanlin-g3-a-l12/1s77z4d 圖為兩個小孩、無叔叔，muse-2 退回） |
 | 叔父 | 新生成 | word/00qozhr（grid-09.webp 格13） |
 | 團圓 | 沿用例句圖 | nani-g2-a-l11/0yfjrt1（全家聚在一起團圓） |
 | 團扇 | 新生成 | word/1k1zmcg（grid-09.webp 格14） |

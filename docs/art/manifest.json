@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 11184,
+ "total": 11185,
  "counts": {
   "介面圖示": 91,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1730,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 286
+  "拼詞圖": 287
  },
  "entries": [
   {
@@ -126626,6 +126626,17 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「默讀」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0a8a8fp",
+   "path": "public/art/word/0a8a8fp.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「叔叔」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
