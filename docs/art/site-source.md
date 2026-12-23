@@ -67,3 +67,5 @@
 - 補登錄（看板 #879，#848 子卡 hanlin-g2-a）：拼詞圖 word/ 新增 234 張，AI 生成（粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g2-a.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
 
 - 補登錄（看板 #848 併車共用圖修正）：9 詞（凶猛／青菜／覓食／走廊／同伴／帽子／淋溼／調色盤／香蕉）各另 AI 生成 1 張（一詞一圖），word/ 編號 artHash(詞)。
+
+- 換圖登錄（看板 #885，#848 後續）：拼詞圖 5 張同編號換同檔（羞慚 word/1o9te9t、駕駛 word/0vrk3jl、橡皮筋 word/1lpy32v、鬼斧神工 word/1jkjxdt、魔爪 word/02ceqff），AI 生成（粉彩黏土風、圖上無字），逐詞清單見 docs/art/board885-replace5.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
