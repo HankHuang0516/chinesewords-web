@@ -1,5 +1,5 @@
 import { artMediaUrl } from '../media/shared-media';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { learnedCount, type Progress } from '../progress/progress';
 import { hasTaiwanVoice, say } from '../speech/say';
@@ -39,7 +39,7 @@ export function Home({
   const [toast, setToast] = useState('');
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const holdFired = useRef(false);
+  const holdPointer = useRef<number | null>(null);
   const [showVoiceNote, setShowVoiceNote] = useState(() => voiceNoteDecision ?? false);
   const greeting = useCompanionLine('greeting');
   const story = storyProgress(progress, readyLessons(index));
@@ -74,25 +74,38 @@ export function Home({
     }
   };
 
-  // 家長鎖：長按 2 秒才進家長頁，短按只提示
-  const startHold = () => {
-    holdFired.current = false;
+  // 家長鎖：只接受主要指標持續按住 2 秒。取消或離開首頁時，
+  // 不得讓舊計時器在另一個畫面開啟家長頁。
+  useEffect(() => () => {
+    if (holdTimer.current !== null) clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    holdPointer.current = null;
+  }, []);
+  const startHold = (event: PointerEvent<HTMLButtonElement>) => {
+    if (!event.isPrimary || event.button !== 0 || holdTimer.current !== null) return;
+    holdPointer.current = event.pointerId;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
-      holdFired.current = true;
+      holdTimer.current = null;
+      holdPointer.current = null;
       setHolding(false);
       onOpenParent();
     }, 2000);
   };
-  const endHold = () => {
-    if (holdTimer.current) clearTimeout(holdTimer.current);
+  const cancelHold = (event: PointerEvent<HTMLButtonElement>) => {
+    if (holdPointer.current !== event.pointerId) return;
+    if (holdTimer.current !== null) clearTimeout(holdTimer.current);
     holdTimer.current = null;
+    holdPointer.current = null;
     setHolding(false);
-    if (!holdFired.current) {
-      setToast('家長頁要長按 2 秒喔');
-      say('長按兩秒');
-      setTimeout(() => setToast(''), 2200);
-    }
+  };
+  const endHold = (event: PointerEvent<HTMLButtonElement>) => {
+    if (!event.isPrimary || event.button !== 0 ||
+        holdPointer.current !== event.pointerId || holdTimer.current === null) return;
+    cancelHold(event);
+    setToast('家長頁要長按 2 秒喔');
+    say('長按兩秒');
+    setTimeout(() => setToast(''), 2200);
   };
 
   const lessonCard = (l: LessonIndexEntry, i: number) => {
@@ -165,10 +178,8 @@ export function Home({
             data-testid="btn-parent"
             onPointerDown={startHold}
             onPointerUp={endHold}
-            onPointerLeave={() => {
-              if (holdTimer.current) clearTimeout(holdTimer.current);
-              setHolding(false);
-            }}
+            onPointerCancel={cancelHold}
+            onPointerLeave={cancelHold}
             onContextMenu={(e) => e.preventDefault()}
           >
             <Art id="ui/stage-skins/parent-hold-disc" className="clay-parent-hold-disc" decorative />
