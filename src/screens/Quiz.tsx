@@ -50,6 +50,8 @@ export function Quiz({
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished' | 'exhausted'>('answer');
   const [wrongArtwork, setWrongArtwork] = useState(false);
+  // 看板 #906：注音默認隱藏，選錯後才慢慢浮現（照 #850 拼詞頁）。
+  const [zhuyinRevealed, setZhuyinRevealed] = useState(false);
   const [burst, setBurst] = useState(false);
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
@@ -104,6 +106,7 @@ export function Quiz({
 
   const handleWrong = (chose: string) => {
     if (heartsRef.current <= 0) return true;
+    setZhuyinRevealed(true);
     setWrongArtwork(true);
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
     const remaining = --heartsRef.current;
@@ -127,6 +130,7 @@ export function Quiz({
     finishedRef.current = false;
     setBurst(false);
     setWrongArtwork(false);
+    setZhuyinRevealed(false);
     setItemIdx(0);
     setHearts(5);
     setInProgress?.(false);
@@ -146,6 +150,7 @@ export function Quiz({
 
   const next = () => {
     if (phase !== 'correct') return;
+    setZhuyinRevealed(false);
     stopSaying();
     window.scrollTo(0, 0);
     if (itemIdx + 1 < quiz.items.length) {
@@ -195,7 +200,7 @@ export function Quiz({
             )}</span>}
             <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
-          <div className={`quiz-sentence${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
+          <div className={`quiz-sentence ${zhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
             <TileBoard
               key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}
@@ -203,12 +208,13 @@ export function Quiz({
               slotSize={84}
               onWrong={handleWrong}
               onComplete={handleCorrect}
+              hideZhuyinLabel={!zhuyinRevealed}
               beforeSlots={item.ruby
                 .slice(0, item.blank)
-                .map((r, i) => <Ruby key={`b${i}`} item={r} size={56} />)}
+                .map((r, i) => <Ruby key={`b${i}`} item={r} size={56} hideZhuyinLabel={!zhuyinRevealed} />)}
               afterSlots={item.ruby
                 .slice(item.blank + 1)
-                .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
+                .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} hideZhuyinLabel={!zhuyinRevealed} />)}
               middle={
                 phase === 'correct'
                   ? <div className="quiz-picture-celebration" data-testid="quiz-celebration-board">

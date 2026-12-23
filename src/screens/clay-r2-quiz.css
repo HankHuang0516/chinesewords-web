@@ -310,3 +310,10 @@
 @media (min-width: 900px) and (min-height: 700px) {
   #root .clay-r2-quiz .quiz-sentence .slots { width: min(92%, 760px); }
 }
+
+/* 看板 #906：小測驗注音默認隱藏、選錯後慢慢浮現（照 #850 拼詞頁 1.2s 淡入）。
+   只套小測驗 quiz-sentence 容器（含題幹、選項、拖曳浮動卡、空格內字卡），
+   opacity 保留版面位置不跳動；其他頁與題庫挑戰不受影響。 */
+#root .clay-r2-quiz .quiz-sentence .ruby-zhuyin { transition: opacity 1.2s ease; }
+#root .clay-r2-quiz .quiz-sentence.zhuyin-hidden .ruby-zhuyin { opacity: 0; }
+#root .clay-r2-quiz .quiz-sentence.zhuyin-revealed .ruby-zhuyin { opacity: 1; }
