@@ -68,9 +68,20 @@
   .flow-stroke:has(.bpmf-rep) .writing-space .stroke-main { gap: 2px; }
   .flow-stroke:has(.bpmf-rep) .writing-space .stroke-hint { margin: 0; font-size: 16px; line-height: 1.25; }
   .flow-stroke .bpmf-side { position: relative; }
-  .flow-stroke .bpmf-side .bpmf-rep { flex-direction: row; justify-content: center; gap: 8px; margin-bottom: 0; }
-  .flow-stroke .bpmf-side .bpmf-rep .art-slot { width: 48px; height: 48px; max-height: 48px; }
-  .flow-stroke .bpmf-side .bpmf-rep span { font-size: 20px; }
+  /* #910：「N 畫」是絕對定位在右邊，說明字要先留出它的位置再置中，
+     不然長說明字（蘋果 ㄆㄧㄥˊ ㄍㄨㄛˇ，ㄆ在裡面）會被標籤蓋住尾巴。
+     說明字也比照同頁其他字給米色底，不要直接壓在木頭背景上。 */
+  .flow-stroke .bpmf-side .bpmf-rep {
+    flex-direction: row; justify-content: center; gap: 8px; margin-bottom: 0;
+    width: 100%; box-sizing: border-box; padding-right: 60px;
+  }
+  .flow-stroke .bpmf-side .bpmf-rep .art-slot { flex: none; width: 48px; height: 48px; max-height: 48px; }
+  .flow-stroke .bpmf-side .bpmf-rep span {
+    min-width: 0; padding: 5px 8px; border-radius: 12px;
+    background: #fff4d9; color: #442510;
+    font-size: clamp(16px, 4.5vw, 19px); line-height: 1.2; text-align: center;
+    overflow-wrap: anywhere;
+  }
   .flow-stroke .bpmf-side .stroke-meta {
     position: absolute; right: 0; top: 24px; transform: translateY(-50%);
     margin: 0; padding: 2px 8px; font-size: 14px;

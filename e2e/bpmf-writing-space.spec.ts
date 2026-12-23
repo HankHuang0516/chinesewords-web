@@ -156,3 +156,34 @@ for (const useClay of [false, true]) {
     expect(state.opacity[5]).toBeLessThan(state.opacity[4]);
   });
 }
+
+// #910：圖片旁的說明字不能被右邊「N 畫」標籤蓋住，也不能直接壓在木頭背景上。
+// ㄆ「蘋果 ㄆㄧㄥˊ ㄍㄨㄛˇ，ㄆ在裡面」是全部符號裡最長的說明字，一起驗。
+for (const width of [360, 390, 405, 430]) {
+  for (const symbol of ['ㄅ', 'ㄆ']) {
+    test(`ㄅㄆㄇ ${symbol} 說明字不被筆畫標籤蓋住 ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`./#/lesson/bpmf-01/char/${encodeURIComponent(symbol)}/stroke`);
+      await expect(page.getByTestId('bpmf-rep')).toBeVisible();
+      const geo = await page.evaluate(() => {
+        const span = document.querySelector('[data-testid="bpmf-rep"] span')!;
+        const meta = document.querySelector('[data-testid="stroke-meta"]')!;
+        const s = span.getBoundingClientRect();
+        const m = meta.getBoundingClientRect();
+        return {
+          overlapX: Math.max(0, Math.min(s.right, m.right) - Math.max(s.left, m.left)),
+          overlapY: Math.max(0, Math.min(s.bottom, m.bottom) - Math.max(s.top, m.top)),
+          left: s.left, right: s.right, metaRight: m.right,
+          bg: getComputedStyle(span).backgroundColor,
+          scrollW: document.documentElement.scrollWidth,
+        };
+      });
+      expect(geo.overlapX * geo.overlapY, '說明字與「N 畫」重疊面積').toBe(0);
+      expect(geo.left).toBeGreaterThanOrEqual(0);
+      expect(geo.right).toBeLessThanOrEqual(width);
+      expect(geo.metaRight).toBeLessThanOrEqual(width);
+      expect(geo.scrollW).toBeLessThanOrEqual(width);
+      expect(geo.bg).not.toBe('rgba(0, 0, 0, 0)');
+    });
+  }
+}
