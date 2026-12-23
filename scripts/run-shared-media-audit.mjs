@@ -4,7 +4,7 @@
 // 這支照部署的做法打包（VITE_CW_SHARED_MEDIA=production ＋ cw-shared-media-stage pack），擺成正式站的樣子（b/<版本>/）再跑
 // audit-overflow --quick。跟一般快檢不同：畫面有任何 console／網路／頁面錯誤，或有圖沒載到，就算不過。
 import { spawnSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
@@ -16,6 +16,8 @@ const work = mkdtempSync(join(tmpdir(), 'cw-shared-media-'));
 const dist = join(work, 'dist');
 const root = join(work, 'site');
 const output = process.env.AUDIT_OUTPUT || join(work, 'report');
+// 一次打包兩份約 2 GB，跑完就刪（AUDIT_KEEP=1 留著查）
+process.on('exit', () => { if (process.env.AUDIT_KEEP !== '1') rmSync(work, { recursive: true, force: true }); });
 
 function run(command, args, env = {}) {
   const r = spawnSync(command, args, { stdio: 'inherit', env: { ...process.env, ...env } });
