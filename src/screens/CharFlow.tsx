@@ -46,6 +46,8 @@ function CharStroke({
   const demoHostRef = useRef<HTMLDivElement>(null);
   const demoWriterRef = useRef<HanziWriter | null>(null);
   const demoRun = useRef(0);
+  const quizRun = useRef(0);
+  const nextStrokeRef = useRef(0);
   const [focusWriting, setFocusWriting] = useState(false);
   const mistakesRef = useRef(0);
   const lastSayRef = useRef(0);
@@ -60,11 +62,13 @@ function CharStroke({
   // 看板 #571：leniency 收回 1.2；只有短筆＋平行後筆（堂第8筆情境）放寬
   // averageDistanceThreshold。參數逐筆不同，參數變換的筆用 quizStartStrokeNum
   // 重啟 quiz（已寫對的筆保留顯示），參數相同就讓原 quiz 繼續、不重啟。
-  const startQuiz = useCallback((strokeNum = 0) => {
+  const startQuiz = useCallback((strokeNum = 0, resetMistakes = strokeNum === 0) => {
     const w = writerRef.current;
     if (!w) return;
     clearTimeout(autoStart.current);
-    if (strokeNum === 0) mistakesRef.current = 0;
+    const run = ++quizRun.current;
+    nextStrokeRef.current = strokeNum;
+    if (resetMistakes) mistakesRef.current = 0;
     setMistake(null);
     setPhase('quiz');
     const medians = data.hanziWriter.medians;
@@ -76,6 +80,7 @@ function CharStroke({
       averageDistanceThreshold: params.averageDistanceThreshold,
       quizStartStrokeNum: strokeNum,
       onMistake: (strokeData) => {
+        if (run !== quizRun.current) return;
         mistakesRef.current += 1;
         setMistake({ stroke: strokeData.strokeNum, revision: ++mistakeRevision.current });
         const now = Date.now();
@@ -85,19 +90,22 @@ function CharStroke({
         }
       },
       onCorrectStroke: (strokeData) => {
+        if (run !== quizRun.current) return;
         setMistake(null);
         const next = strokeData.strokeNum + 1;
+        nextStrokeRef.current = next;
         if (next < medians.length) {
           const nextParams = quizParamsForStroke(medians, next);
           if (nextParams.averageDistanceThreshold !== params.averageDistanceThreshold) {
             // 等 hanzi-writer 把這一筆的完成動畫排完再重啟，避免互相干擾。
             setTimeout(() => {
-              if (writerRef.current === w) startQuiz(next);
+              if (writerRef.current === w && run === quizRun.current) startQuiz(next);
             }, 0);
           }
         }
       },
       onComplete: () => {
+        if (run !== quizRun.current) return;
         setMistake(null);
         setPhase('done');
         setBurst(true);
@@ -114,6 +122,7 @@ function CharStroke({
     if (!w || !demo) return;
     clearTimeout(autoStart.current);
     const run = ++demoRun.current;
+    ++quizRun.current;
     setFocusWriting(false);
     w.cancelQuiz();
     if (!alreadyWritten) void w.hideCharacter({ duration: 0 });
@@ -181,6 +190,7 @@ function CharStroke({
       writerRef.current = null;
       demoWriterRef.current = null;
       ++demoRun.current;
+      ++quizRun.current;
       writer.cancelQuiz();
       demo.cancelQuiz();
     };
@@ -220,6 +230,13 @@ function CharStroke({
           <div
             ref={boxRef}
             className="writer-host"
+            onTouchCancelCapture={() => {
+              // HanziWriter otherwise holds a cancelled touch until the next start.
+              // Restore the first unfinished stroke without losing real mistakes.
+              if (phase !== 'quiz' || nextStrokeRef.current >= data.hanziWriter.medians.length) return;
+              writerRef.current?.cancelQuiz();
+              startQuiz(nextStrokeRef.current, false);
+            }}
             onMouseDownCapture={(event) => {
               // HanziWriter listens for native mousedown regardless of button.
               // Only a left mouse press may begin a writing stroke; touch stays native.
