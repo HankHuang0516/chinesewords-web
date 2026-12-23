@@ -14,6 +14,7 @@ import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 import { PrimaryButton, SecondaryButton } from '../ui/components';
 import { GestureGuide } from '../components/GestureGuide';
+import { questionSequence } from '../data/question-sequence';
 
 import './clay-r2-quiz.css';
 import './r3-quiz.css';
@@ -56,7 +57,13 @@ export function Quiz({
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
 
-  const item = quiz?.items[itemIdx];
+  // #905：同一輪 exact 同題（同句同空格同答案）只留一筆；同句不同空格重排不相鄰，
+  // 重做一輪第一題也不同於上一輪最後一題（arrangeNoAdjacent 的 wrap 處理）。
+  const items = useMemo(
+    () => questionSequence(quiz?.items ?? [], (i) => `${i.sentence}|${i.blank}|${i.answer}`, (i) => i.sentence),
+    [quiz],
+  );
+  const item = items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
   const prompt = item ? item.ruby.map((r, i) => i === item.blank ? SPOKEN_PAUSE : r.c).join('') : '';
   usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
@@ -153,7 +160,7 @@ export function Quiz({
     setZhuyinRevealed(false);
     stopSaying();
     window.scrollTo(0, 0);
-    if (itemIdx + 1 < quiz.items.length) {
+    if (itemIdx + 1 < items.length) {
       setItemIdx(itemIdx + 1);
       setPhase('answer');
     } else {
@@ -195,10 +202,10 @@ export function Quiz({
       ) : phase !== 'finished' ? (
         <section className="quiz-body">
           <p className="quiz-progress" data-testid="quiz-progress">
-            {clay && <span className="clay-quiz-track" aria-hidden="true">{quiz.items.map((_, i) =>
+            {clay && <span className="clay-quiz-track" aria-hidden="true">{items.map((_, i) =>
               <Art key={i} id={`ui/stage-skins/quiz-dot-${i <= itemIdx ? 'done' : 'todo'}`} decorative />
             )}</span>}
-            <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
+            <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {items.length} 題</span>
           </p>
           <div className={`quiz-sentence ${zhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
             <TileBoard
@@ -248,9 +255,9 @@ export function Quiz({
             <div className="quiz-actions">
               <div className="r2-quiz-mascot"><Art id="ui/stage-skins/map-mascot" decorative /></div>
               <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-say" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button>
-              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" data-ui="next-btn" aria-label={itemIdx + 1 < quiz.items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
+              <button type="button" className="big-btn big-btn-primary next-btn r1-orange-next" data-ui="next-btn" aria-label={itemIdx + 1 < items.length ? "下一題" : "看星星"} data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
                 <Art id="ui/stage-skins/practice-next" decorative />
-                <span className="r1-next-label">{itemIdx + 1 < quiz.items.length ? '下一題' : '看星星'}</span>
+                <span className="r1-next-label">{itemIdx + 1 < items.length ? '下一題' : '看星星'}</span>
               </button>
             </div>
           </div>

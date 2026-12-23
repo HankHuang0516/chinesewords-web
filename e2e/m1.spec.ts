@@ -66,7 +66,7 @@ test('首頁：逐版核對年級鎖定與課卡準備狀態', async ({ page }) 
   }
 });
 
-test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', async ({ page }, testInfo) => {
+test('第 1 課「拍」：筆順→描寫→拼詞→地圖變黃（拼句同題不重出）', async ({ page }, testInfo) => {
   test.skip(!['ipad', 'webkit-ipad'].includes(testInfo.project.name), '只在 iPad（Chromium/WebKit）跑');
   await page.goto('./#/');
   await page.locator('[data-testid="lesson-card"][data-lesson="k1-01"]').click();
@@ -106,14 +106,12 @@ test('第 1 課「拍」：筆順→描寫→拼詞→拼句→地圖變黃', as
   await page.locator('[data-testid="btn-next"]').click();
   await fillSlots(page, ['拍', '一', '拍']);
 
-  // 拼句：拍一拍
+  // 拼句只有「拍一拍」、與拼詞上一題同題：Hank #407 要求不重複出題，
+  // 照流程做完拼詞後直接完成回地圖，不再進拼句重做一次（#905 需求變更）。
   await page.locator('[data-testid="btn-next"]').click();
-  await page.locator('[data-testid="btn-scatter"]').click();
-  await fillSlots(page, ['拍', '一', '拍']);
-  await expect(page.locator('[data-testid="emoji-pic"]')).toBeVisible();
+  await expect(page.locator('[data-testid="btn-scatter"]')).toHaveCount(0);
 
   // 回地圖，那一站變黃色（learned）
-  await page.locator('[data-testid="btn-next"]').click();
   await expect(page.locator('[data-testid="station"][data-char="拍"]')).toHaveAttribute(
     'data-state',
     'learned',

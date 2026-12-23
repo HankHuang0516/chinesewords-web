@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { quizBankChoices } from '../data/quiz-bank';
+import { questionSequence } from '../data/question-sequence';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { Art, ScreenBg } from '../art/Art';
 import { MascotReaction } from '../components/MascotReaction';
@@ -8,7 +9,11 @@ import './quiz-bank.css';
 
 /** 看板 #637：題庫挑戰。quizBank 全部題目逐題作答，不計星、不動小測驗進度。 */
 export function QuizBank({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
-  const bank = lesson.quizBank ?? [];
+  // #905：題庫同一輪 exact 同題只留一筆、同題幹重排不相鄰。
+  const bank = useMemo(
+    () => questionSequence(lesson.quizBank ?? [], (i) => `${i.stem}|${i.answer}`, (i) => i.stem),
+    [lesson.quizBank],
+  );
   const [itemIdx, setItemIdx] = useState(0);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
   const [wrong, setWrong] = useState<string | null>(null);
