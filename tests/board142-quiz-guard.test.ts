@@ -31,7 +31,9 @@ describe('看板 #142 小測驗/圖卡入口 guard', () => {
 
   it('Dot #40 窄畫面插圖與符號提示同列、下一步至少 56px', () => {
     const css = read('../src/screens/picture-quiz.css');
-    expect(css).toContain('.flow-stroke .bpmf-side .bpmf-rep { flex-direction: row;');
+    expect(css).toContain('.flow-stroke .bpmf-side .bpmf-rep {\n    flex-direction: row;');
+    // #910：說明字要留出右邊「N 畫」標籤的位置，不能被蓋住
+    expect(css).toContain('padding-right: 60px;');
     expect(css).toContain('.flow-stroke.clay-stroke:has(.bpmf-rep) .flow-footer .next-btn { height: 56px; min-height: 56px;');
   });
 });
