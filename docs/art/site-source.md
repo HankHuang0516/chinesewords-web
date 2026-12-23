@@ -7,3 +7,5 @@
 - 補登錄（看板 #222）：實檔未入 manifest 17 張（bg/complete 2＋ui/stage-skins 15）已補入 manifest，來源未查到，逐筆列 registry unknownIds，不假造。康軒 847＋site 既有 91 共 938 unknown 維持誠實登錄。
 
 - 補登錄（看板 #848 第一批）：拼詞圖 word/ 共 49 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-source.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 補登錄（看板 #867，#848 子卡 nani-g5-b）：拼詞圖 word/ 新增 151 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字；修正格 3 詞），逐詞清單與沿用判定見 docs/art/board848-nani-g5-b.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
