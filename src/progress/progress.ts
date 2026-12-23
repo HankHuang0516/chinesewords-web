@@ -104,7 +104,7 @@ function migrateQuizStars(raw: unknown): Progress['quizStars'] {
   const out: Progress['quizStars'] = {};
   for (const [lessonId, stars] of Object.entries(raw)) {
     if (!Array.isArray(stars)) continue;
-    out[lessonId] = stars.map((n) => (Number.isFinite(n) && (n as number) > 0 ? Math.floor(n as number) : 0));
+    out[lessonId] = stars.map((n) => (Number.isSafeInteger(n) && (n as number) >= 0 && (n as number) <= 3 ? n as number : 0));
   }
   return out;
 }
