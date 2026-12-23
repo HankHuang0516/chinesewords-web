@@ -53,7 +53,6 @@ const CLIP = /\[\[([^\]]+)\]\]/;
 
 let audioElement: HTMLAudioElement | null = null;
 let playbackId = 0;
-const failedRecordings = new Set<string>();
 
 interface VoiceIndex { version: string; files: Record<string, string> }
 let indexPromise: Promise<VoiceIndex | null> | null = null;
@@ -162,11 +161,10 @@ function playParts(
       const failed = recording && isSharedRecording(recording.url)
         ? () => mediaFailure(new Error(`Shared recording unavailable: ${recording.url}`))
         : onFail;
-      if (!recording || failedRecordings.has(recording.key)) { failed(); return; }
-      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, () => {
-        failedRecordings.add(recording.key);
-        failed();
-      });
+      if (!recording) { failed(); return; }
+      // A playback error belongs to this attempt. An explicit later tap
+      // may succeed after the browser or network recovers.
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, failed);
     };
     if (override) {
       // 舊版圓圓失敗會退回 Vivian；共用媒體缺檔則交給上面的預覽錯誤處理。
