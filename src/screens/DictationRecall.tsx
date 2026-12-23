@@ -41,7 +41,7 @@ export function DictationRecall({
   onBackToMap: () => void;
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
-  const drawingRef = useRef<Pt[] | null>(null);
+  const drawingRef = useRef<{ pointerId: number; points: Pt[] } | null>(null);
   const [strokes, setStrokes] = useState<Pt[][]>([]);
   const [current, setCurrent] = useState<Pt[]>([]);
   const [result, setResult] = useState<DictationScore | null>(null);
@@ -64,33 +64,44 @@ export function DictationRecall({
     };
   };
 
+  const discardStroke = () => {
+    drawingRef.current = null;
+    setCurrent([]);
+  };
+
   const startStroke = (e: React.PointerEvent) => {
-    if (result) return;
+    if (result || !e.isPrimary || e.button !== 0 || drawingRef.current) return;
     e.preventDefault();
     boardRef.current?.setPointerCapture(e.pointerId);
     const p = toBoard(e);
-    drawingRef.current = [p];
+    drawingRef.current = { pointerId: e.pointerId, points: [p] };
     setCurrent([p]);
   };
   const moveStroke = (e: React.PointerEvent) => {
-    if (result || !drawingRef.current) return;
+    const drawing = drawingRef.current;
+    if (result || !drawing || drawing.pointerId !== e.pointerId) return;
     const p = toBoard(e);
-    const last = drawingRef.current[drawingRef.current.length - 1];
+    const last = drawing.points[drawing.points.length - 1];
     if (Math.hypot(p.x - last.x, p.y - last.y) < 0.004) return;
-    drawingRef.current = [...drawingRef.current, p];
-    setCurrent(drawingRef.current);
+    drawing.points = [...drawing.points, p];
+    setCurrent(drawing.points);
   };
-  const endStroke = () => {
-    if (!drawingRef.current) return;
-    const done = drawingRef.current;
-    drawingRef.current = null;
-    setCurrent([]);
-    // 幾乎沒動的誤觸不算一筆
+  const endStroke = (e: React.PointerEvent) => {
+    const drawing = drawingRef.current;
+    if (!drawing || drawing.pointerId !== e.pointerId) return;
+    const done = drawing.points;
+    discardStroke();
+    // 幾乎沒動的誤觸不算一筆；只有主指標正常放開才提交。
     if (done.length > 1) setStrokes((s) => [...s, done]);
+  };
+  const cancelStroke = (e: React.PointerEvent) => {
+    if (drawingRef.current?.pointerId !== e.pointerId) return;
+    discardStroke();
   };
 
   const submit = () => {
     if (result) return;
+    discardStroke();
     const scored = scoreDictation(data.hanziWriter.medians, strokes);
     setResult(scored);
     onResult(scored.score);
@@ -150,7 +161,8 @@ export function DictationRecall({
         onPointerDown={startStroke}
         onPointerMove={moveStroke}
         onPointerUp={endStroke}
-        onPointerCancel={endStroke}
+        onPointerCancel={cancelStroke}
+        onLostPointerCapture={cancelStroke}
       >
         <div className="dictation-cross" aria-hidden>
           <span className="dictation-cross-h" />
@@ -218,7 +230,7 @@ export function DictationRecall({
               className="big-btn" data-ui="secondary-btn"
               data-testid="btn-dictation-clear"
               disabled={strokes.length === 0}
-              onClick={() => setStrokes([])}
+              onClick={() => { discardStroke(); setStrokes([]); }}
             >
               清除重寫
             </button>
