@@ -4,7 +4,9 @@ import { unlockQuizzesForTest } from './story-progress-fixture';
 test('拼詞優先顯示核對過的教材圖，沒有對應圖則用同一課封面', async ({ page }) => {
   await page.goto('./#/lesson/k1-00/char/%E4%B8%80/word');
   let artwork = page.locator('img.practice-lesson-art');
-  await expect(artwork).toHaveAttribute('data-art-id', 'k1-00/cover');
+  // 看板 #848：詞「一個」已進詞→圖對照表（hanlin-g1-a-l03/14g1zmr），對照表優先於封面；
+  // 查不到對照才用封面的路徑由 tests/board848-word-pictures.test.ts 覆蓋。
+  await expect(artwork).toHaveAttribute('data-art-id', 'hanlin-g1-a-l03/14g1zmr');
   await expect.poll(() => artwork.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   await page.goto('./#/lesson/k1-01/char/%E6%8B%8D/word');
   artwork = page.locator('img.practice-lesson-art');

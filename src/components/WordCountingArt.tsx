@@ -1,5 +1,5 @@
 import { Art, isArtBundled, lessonArtId } from '../art/Art';
-import { wordPictureSubject } from '../art/word-picture';
+import { wordPictureArtId, wordPictureSubject } from '../art/word-picture';
 import type { Lesson } from '../data/types';
 import './word-counting-art.css';
 
@@ -20,6 +20,10 @@ export function WordCountingArt({ word, lesson }: { word: string; lesson: Lesson
       ...lesson.chars.flatMap(char => char.sentences.map(sentence => sentence.art)),
       ...lesson.quizzes.flatMap(quiz => quiz.items.map(item => item.art)),
     ];
+    const mapped = wordPictureArtId(word);
+    if (mapped && isArtBundled(mapped)) {
+      return <Art id={mapped} decorative className="practice-lesson-art" />;
+    }
     const subject = wordPictureSubject(lesson.id, word, subjects);
     const id = subject && lessonArtId(lesson.id, subject);
     return <Art id={id && isArtBundled(id) ? id : `${lesson.id}/cover`} decorative className="practice-lesson-art" />;
