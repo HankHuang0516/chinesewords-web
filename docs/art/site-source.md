@@ -43,3 +43,15 @@
 - 補登錄（看板 #868，#848 子卡 nani-g6-a）：拼詞圖 word/ 新增 215 張，AI 生成（粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-nani-g6-a.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
 
 - 補登錄（看板 #848 併車重做）：「香香」另 AI 生成 1 張 word/0x47n07（與「花香」分開、粉彩黏土、圖上無字）；#860/#867 編號全用 artHash(詞) 重算修正。檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 補登錄（看板 #869，#848 子卡 hanlin-g6-b）：拼詞圖 word/ 新增 162 張，AI 生成（粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g6-b.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 補登錄（看板 #870，#848 子卡 hanlin-g4-a）：拼詞圖 word/ 新增 201 張，AI 生成（粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g4-a.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 補登錄（看板 #871，#848 子卡 hanlin-g4-b）：拼詞圖 word/ 新增 207 張，AI 生成（粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g4-b.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 補登錄（看板 #872，#848 子卡 hanlin-g3-a）：拼詞圖 word/ 新增 238 張，AI 生成（粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g3-a.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 口徑同步（看板 #855 值班裁決）：nani-g3-a 表頭改沿用 63＋新生成 53＝116（菜刀改新生成），對照表/manifest 實數不動。
+
+- 補登錄（看板 #848 併車共用圖修正）：12 詞各另 AI 生成 1 張（一詞一圖），word/ 編號 artHash(詞)。
