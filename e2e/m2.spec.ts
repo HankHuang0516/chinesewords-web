@@ -147,7 +147,10 @@ test(`第 1 課第 ${groupIndex + 1} 組從頭玩到${groupIndex === lesson1.gro
         await page.locator('[data-testid="btn-next"]').click();
       }
       await shot('sentence');
-      for (const sentence of data.sentences) {
+      // #905：照流程做完拼詞後，與拼詞同題的拼句不重出（Hank #407）；
+      // 只做實際會出的拼句（如「拍」拼句拍一拍已在拼詞出過、直接回地圖）。
+      const wordTexts = new Set(data.words.map((w) => w.w));
+      for (const sentence of data.sentences.filter((s) => !wordTexts.has(s.text))) {
         await page.locator('[data-testid="btn-scatter"]').click();
         const expected = sentence.ruby
           .filter((r) => r.z !== null || /[一-鿿]/.test(r.c))
