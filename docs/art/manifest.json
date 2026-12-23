@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 10999,
+ "total": 11000,
  "counts": {
   "背景圖": 520,
   "測驗圖": 2429,
@@ -124591,6 +124591,17 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「占為己有」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0lb0ny9",
+   "path": "public/art/word/0lb0ny9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「菜刀」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
