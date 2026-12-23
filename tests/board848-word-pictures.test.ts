@@ -11,9 +11,10 @@ const manifestIds = new Set(manifest.entries.map(e => e.id));
 const pictures = wordPictures as Record<string, string>;
 
 describe('看板 #848 詞→圖對照表', () => {
-  it('查得到顯示對應圖、查不到回 undefined（顯示封面）', () => {
-    expect(wordPictureArtId('一起')).toBe(pictures['一起']);
-    expect(wordPictureArtId('不存在的詞xyz')).toBeUndefined();
+  it('查得到顯示對應圖、查不到回 undefined（顯示封面）', async () => {
+    expect(await wordPictureArtId('一起')).toBe(pictures['一起']);
+    expect(await wordPictureArtId('不存在的詞xyz')).toBeUndefined();
+    expect(await wordPictureArtId('constructor')).toBeUndefined();
   });
 
   it('舊「圖說明＝詞」路徑不退化', () => {

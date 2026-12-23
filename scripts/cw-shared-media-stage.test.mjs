@@ -215,7 +215,7 @@ const prodMarker = build => JSON.stringify({
 test('production requires exact v2 marker, creates only shell/per-course maps, leaves official audio, and requires explicit verification', async t => {
     const f = await fixture(t), build = 'prod1';
     const dist = await f.make(build, { ...media, 'cw-shared-media-enabled.txt': prodMarker(build),
-        'art/k1-01/cover.webp': 'cover', 'art/k1-01/exercise.webp': 'exercise' });
+        'art/k1-01/cover.webp': 'cover', 'art/k1-01/exercise.webp': 'exercise', 'art/word/0hzsxms.webp': 'word picture' });
     await assert.rejects(pack({ root:f.root,dist,build,production:true }), /requires --shared-media/);
     await assert.rejects(pack({ root:f.root,dist,build,shared:true }), /does not match/);
     await assert.rejects(pack({ root:f.root,dist,build:'wrong',shared:true,production:true }), /does not match/);
@@ -224,7 +224,9 @@ test('production requires exact v2 marker, creates only shell/per-course maps, l
     const shell = JSON.parse(await f.read(folder + 'media-map.json'));
     const lesson = JSON.parse(await f.read(folder + 'media-map/k1-01.json'));
     assert.equal(shell.version,2);
-    assert.deepEqual(shell.shards,['common','k1-01']);
+    assert.deepEqual(shell.shards,['common','k1-01','word-h']);
+    // 拼詞圖會到三千多張：不能進開頁清單（上限 256 KiB），照 hash 第二個字分小包
+    assert.ok(!shell.entries['art/word/0hzsxms.webp'] && JSON.parse(await f.read(folder + 'media-map/word-h.json')).entries['art/word/0hzsxms.webp']);
     assert.ok(shell.entries['art/k1-01/cover.webp']);
     assert.ok(!shell.entries['art/k1-01/exercise.webp'] && !shell.entries['voice/k1-01/fixture.mp3']);
     assert.ok(lesson.entries['art/k1-01/exercise.webp'] && lesson.entries['voice/k1-01/fixture.mp3']);

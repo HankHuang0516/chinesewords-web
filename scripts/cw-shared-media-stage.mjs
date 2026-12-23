@@ -118,6 +118,8 @@ function scopeOf(key) {
     const [kind, folder, ...rest] = key.split('/');
     if (!rest.length || !SCOPE.test(folder)) return;
     if (kind === 'art' && LESSON.test(folder) && rest.join('/') !== 'cover.webp') return folder;
+    // 跟 src/media/shared-media.ts 的 wordScope 一樣：拼詞圖照 hash 第二個字分小包
+    if (kind === 'art' && folder === 'word') return rest.length === 1 && /^[a-z0-9]{2,}\.webp$/.test(rest[0]) ? 'word-' + rest[0][1] : undefined;
     if (kind === 'voice' && folder !== 'companions' && folder !== 'dictation') return folder;
 }
 function shardPath(scope) { return 'media-map/' + scope + '.json'; }

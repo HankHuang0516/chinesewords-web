@@ -30,3 +30,5 @@
   height: clamp(9px, 2.2vw, 20px);
   object-fit: contain;
 }
+/* 還在查拼詞圖的那一下：位置先留著，不要先閃過這一課的封面 */
+.practice-lesson-art-waiting { opacity: 0; }
