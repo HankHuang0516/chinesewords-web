@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
 import { PICTURE_QUIZ_FIRST_INDEX, pictureQuizQuestions, repWord } from '../data/picture-quiz';
-import { learnedCount, loadProgress, quizStarsOf, type Progress } from '../progress/progress';
+import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
 import { ParentFeedback } from '../components/ParentFeedback';
@@ -23,6 +23,7 @@ export function Parent({
   onClearProgress,
   onCancelSupport,
   onRestoreProgress,
+  getProgressForExport,
 }: {
   index: LessonIndex;
   progress: Progress;
@@ -30,6 +31,7 @@ export function Parent({
   onClearProgress: () => boolean;
   onCancelSupport: () => void;
   onRestoreProgress: (p: Progress) => boolean;
+  getProgressForExport: () => Progress;
 }) {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -56,8 +58,8 @@ export function Parent({
   }, [confirmClear, pendingRestore]);
 
   const exportBackup = () => {
-    // Another tab may have saved or cleared progress since this page opened.
-    const url = URL.createObjectURL(new Blob([serializeProgress(loadProgress(progress))], { type: 'application/json' }));
+    // Resolve current saved or pending progress at the instant of export.
+    const url = URL.createObjectURL(new Blob([serializeProgress(getProgressForExport())], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = '幼稚園ㄅㄆㄇ-學習進度.json';
