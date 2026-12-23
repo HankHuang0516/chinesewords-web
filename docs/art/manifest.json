@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 10947,
+ "total": 11162,
  "counts": {
   "介面圖示": 91,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1730,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 49
+  "拼詞圖": 264
  },
  "entries": [
   {
@@ -124019,6 +124019,2371 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「不停」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1wzzmt2",
+   "path": "public/art/word/1wzzmt2.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「塵垢」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0whdlyi",
+   "path": "public/art/word/0whdlyi.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「塵霾」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1yvlt6y",
+   "path": "public/art/word/1yvlt6y.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「暈船」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/07wovou",
+   "path": "public/art/word/07wovou.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「曝晒」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1jcaovm",
+   "path": "public/art/word/1jcaovm.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「書頁」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ucmjaa",
+   "path": "public/art/word/0ucmjaa.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「油垢」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0o8fqv5",
+   "path": "public/art/word/0o8fqv5.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「活頁」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0r7spbm",
+   "path": "public/art/word/0r7spbm.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「涼爽」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0snmlf7",
+   "path": "public/art/word/0snmlf7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「牽涉」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0xpn2e1",
+   "path": "public/art/word/0xpn2e1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「腳跡」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ono5eg",
+   "path": "public/art/word/0ono5eg.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「舒爽」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/00b27uh",
+   "path": "public/art/word/00b27uh.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「跋涉」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ul7595",
+   "path": "public/art/word/0ul7595.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「野人獻曝」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0br5csj",
+   "path": "public/art/word/0br5csj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「陰霾」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0p53bqs",
+   "path": "public/art/word/0p53bqs.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「依賴」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/14igepk",
+   "path": "public/art/word/14igepk.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「傾瀉」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1kqj0q3",
+   "path": "public/art/word/1kqj0q3.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「咂舌」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0diepce",
+   "path": "public/art/word/0diepce.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「增添」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0nhi52m",
+   "path": "public/art/word/0nhi52m.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「孔隙」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0n4wggr",
+   "path": "public/art/word/0n4wggr.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「尚且」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0y7d0jj",
+   "path": "public/art/word/0y7d0jj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「栽植」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1e39di1",
+   "path": "public/art/word/1e39di1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「櫥櫃」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1n6txj5",
+   "path": "public/art/word/1n6txj5.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「添丁」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1okbk5n",
+   "path": "public/art/word/1okbk5n.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「知悉」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1czw2b9",
+   "path": "public/art/word/1czw2b9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「稿紙」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/035cypz",
+   "path": "public/art/word/035cypz.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「絲絨」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1i55itn",
+   "path": "public/art/word/1i55itn.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「肩頭」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0y5fc1m",
+   "path": "public/art/word/0y5fc1m.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「茂盛」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0oc54qp",
+   "path": "public/art/word/0oc54qp.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「草稿」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1sjqvqi",
+   "path": "public/art/word/1sjqvqi.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「藤條」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0s8po3n",
+   "path": "public/art/word/0s8po3n.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「衣櫃」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1pt9slh",
+   "path": "public/art/word/1pt9slh.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「佳醅」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ltzkcq",
+   "path": "public/art/word/1ltzkcq.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「兼併」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1k6q9ug",
+   "path": "public/art/word/1k6q9ug.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「兼味」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1lghnx8",
+   "path": "public/art/word/1lghnx8.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「圍籬」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/14iv6nh",
+   "path": "public/art/word/14iv6nh.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「城鎮」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0puehlv",
+   "path": "public/art/word/0puehlv.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「孤寂」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1nnxxdl",
+   "path": "public/art/word/1nnxxdl.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「房舍」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1icz3f4",
+   "path": "public/art/word/1icz3f4.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「晨飧」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0dyiolp",
+   "path": "public/art/word/0dyiolp.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「潺湲」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0bqo2np",
+   "path": "public/art/word/0bqo2np.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「潺潺」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0yu5ffs",
+   "path": "public/art/word/0yu5ffs.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「濾紙」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1o0dfx7",
+   "path": "public/art/word/1o0dfx7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「玉樽」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0f40yf2",
+   "path": "public/art/word/0f40yf2.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「眾所皆知」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/066hhu7",
+   "path": "public/art/word/066hhu7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「笆籬」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1g2dsq1",
+   "path": "public/art/word/1g2dsq1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「簡便」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1qda0tx",
+   "path": "public/art/word/1qda0tx.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「緣故」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1d3ae5k",
+   "path": "public/art/word/1d3ae5k.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「舊日」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/08vaij5",
+   "path": "public/art/word/08vaij5.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「蓬門」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ui0hrx",
+   "path": "public/art/word/0ui0hrx.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「過濾」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/07iluf2",
+   "path": "public/art/word/07iluf2.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鄉鎮」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0c23gi9",
+   "path": "public/art/word/0c23gi9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「酒精」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1y0zlhm",
+   "path": "public/art/word/1y0zlhm.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鋪陳」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0zkjl3j",
+   "path": "public/art/word/0zkjl3j.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「陳列」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1wzzs8x",
+   "path": "public/art/word/1wzzs8x.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「亂搞」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1vhjjed",
+   "path": "public/art/word/1vhjjed.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「唯有」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1vdes1i",
+   "path": "public/art/word/1vdes1i.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「嗩吶」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0n4eea5",
+   "path": "public/art/word/0n4eea5.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「惹火」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1pckeh1",
+   "path": "public/art/word/1pckeh1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「抵抗」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1hwt915",
+   "path": "public/art/word/1hwt915.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「招惹」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0vgy4u3",
+   "path": "public/art/word/0vgy4u3.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「搞砸」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/00yl7nx",
+   "path": "public/art/word/00yl7nx.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「摟抱」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1t9vmf9",
+   "path": "public/art/word/1t9vmf9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「摟肩」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0f83w5j",
+   "path": "public/art/word/0f83w5j.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「汗衫」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0mnluwb",
+   "path": "public/art/word/0mnluwb.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「煮沸」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1qogtr8",
+   "path": "public/art/word/1qogtr8.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「突兀」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1cellc6",
+   "path": "public/art/word/1cellc6.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「繁榮」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/077a893",
+   "path": "public/art/word/077a893.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「襯衣」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/03rqvwj",
+   "path": "public/art/word/03rqvwj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「親屬」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0qj1a1q",
+   "path": "public/art/word/0qj1a1q.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鐵勺」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1o8fy97",
+   "path": "public/art/word/1o8fy97.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「頒發」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0dd7jtb",
+   "path": "public/art/word/0dd7jtb.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「黝黝」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1vd2f76",
+   "path": "public/art/word/1vd2f76.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「副官」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1hp5g0f",
+   "path": "public/art/word/1hp5g0f.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「副手」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/00i7tg1",
+   "path": "public/art/word/00i7tg1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「增益」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/14fcntq",
+   "path": "public/art/word/14fcntq.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「打撈」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1xs8i48",
+   "path": "public/art/word/1xs8i48.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「承辦」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1qeoehr",
+   "path": "public/art/word/1qeoehr.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「拍攝」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0v1on5q",
+   "path": "public/art/word/0v1on5q.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「援助」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1f53jbs",
+   "path": "public/art/word/1f53jbs.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「救援」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0jva9nz",
+   "path": "public/art/word/0jva9nz.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「日蝕」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0kc1vc9",
+   "path": "public/art/word/0kc1vc9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「歸檔」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/05jk856",
+   "path": "public/art/word/05jk856.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「液態」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1h72ze7",
+   "path": "public/art/word/1h72ze7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「燒毀」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/17naurl",
+   "path": "public/art/word/17naurl.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「牴觸」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0vthapj",
+   "path": "public/art/word/0vthapj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「監察」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/05tu265",
+   "path": "public/art/word/05tu265.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「監聽」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1xs5mpa",
+   "path": "public/art/word/1xs5mpa.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「腐蝕」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1uk7gb9",
+   "path": "public/art/word/1uk7gb9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「迅捷」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1cc9ych",
+   "path": "public/art/word/1cc9ych.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「一系列」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0611qbj",
+   "path": "public/art/word/0611qbj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「不朽」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1e18epl",
+   "path": "public/art/word/1e18epl.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「凌晨」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/10h9y91",
+   "path": "public/art/word/10h9y91.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「器械」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1jsssjt",
+   "path": "public/art/word/1jsssjt.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「墾荒」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ltpvgv",
+   "path": "public/art/word/1ltpvgv.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「宇宙學」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0nqyuqc",
+   "path": "public/art/word/0nqyuqc.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「征伐」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0590llf",
+   "path": "public/art/word/0590llf.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「指揮艙」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/09t5ahl",
+   "path": "public/art/word/09t5ahl.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「搶奪」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1utz3pa",
+   "path": "public/art/word/1utz3pa.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「燦爛奪目」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0jitn10",
+   "path": "public/art/word/0jitn10.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「登月小艇」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/13hyhhk",
+   "path": "public/art/word/13hyhhk.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「直系」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0h2s6jb",
+   "path": "public/art/word/0h2s6jb.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「船艙」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0o01naj",
+   "path": "public/art/word/0o01naj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「荒涼」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/17gqyep",
+   "path": "public/art/word/17gqyep.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「誌哀」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1rs9i26",
+   "path": "public/art/word/1rs9i26.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「遊艇」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0tmik62",
+   "path": "public/art/word/0tmik62.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「遠征」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0a6na2f",
+   "path": "public/art/word/0a6na2f.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「隕落」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/16xncl1",
+   "path": "public/art/word/16xncl1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「雜誌」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/04s12p2",
+   "path": "public/art/word/04s12p2.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「勞心」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0lmb293",
+   "path": "public/art/word/0lmb293.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「叢書」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0a9bym7",
+   "path": "public/art/word/0a9bym7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「含苞待放」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1jqmr9k",
+   "path": "public/art/word/1jqmr9k.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「土灶」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0srss3g",
+   "path": "public/art/word/0srss3g.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「天壤之別」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ewqtok",
+   "path": "public/art/word/1ewqtok.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「履行」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0hww3jt",
+   "path": "public/art/word/0hww3jt.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「度量衡」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0rw9b5g",
+   "path": "public/art/word/0rw9b5g.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「抉摘」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ssfgbu",
+   "path": "public/art/word/1ssfgbu.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「搔頭」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/05sknkv",
+   "path": "public/art/word/05sknkv.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「步履」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0aypnln",
+   "path": "public/art/word/0aypnln.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「爐灶」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/14gcxnd",
+   "path": "public/art/word/14gcxnd.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「衡量」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0x4cwam",
+   "path": "public/art/word/0x4cwam.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「跆拳」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0hbx7rz",
+   "path": "public/art/word/0hbx7rz.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「蹣跚學步」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/16csht2",
+   "path": "public/art/word/16csht2.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「剝削」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1f7vvk6",
+   "path": "public/art/word/1f7vvk6.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「剝奪」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ah7kc8",
+   "path": "public/art/word/0ah7kc8.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「參鬚」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/19iblta",
+   "path": "public/art/word/19iblta.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「思緒」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ha7j01",
+   "path": "public/art/word/0ha7j01.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「懲艾」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0wg5leg",
+   "path": "public/art/word/0wg5leg.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「流竄」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ys66zu",
+   "path": "public/art/word/1ys66zu.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「炭化」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/18ieukr",
+   "path": "public/art/word/18ieukr.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「熾烈」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1iz1zfi",
+   "path": "public/art/word/1iz1zfi.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「竄改」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1qgd3zj",
+   "path": "public/art/word/1qgd3zj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「緒言」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1dakpxr",
+   "path": "public/art/word/1dakpxr.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「茶葉枕」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0s0nwwy",
+   "path": "public/art/word/0s0nwwy.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「頹廢」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/146iq3q",
+   "path": "public/art/word/146iq3q.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「頹然」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0osf4uw",
+   "path": "public/art/word/0osf4uw.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「餘音裊裊」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/17m7gda",
+   "path": "public/art/word/17m7gda.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「三足鼎立」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0fpn2rj",
+   "path": "public/art/word/0fpn2rj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「以寡擊眾」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/04o5ggp",
+   "path": "public/art/word/04o5ggp.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「倉皇」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1aqsdjo",
+   "path": "public/art/word/1aqsdjo.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「兩艘」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/02jily1",
+   "path": "public/art/word/02jily1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「勃然大怒」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/01ukugu",
+   "path": "public/art/word/01ukugu.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「只欠東風」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ev1u0q",
+   "path": "public/art/word/1ev1u0q.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「否則」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0j8k9gi",
+   "path": "public/art/word/0j8k9gi.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「守寡」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0d8wb0t",
+   "path": "public/art/word/0d8wb0t.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「江山」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/061s6ck",
+   "path": "public/art/word/061s6ck.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「瀰散」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1jbreja",
+   "path": "public/art/word/1jbreja.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「獻計」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0hene5e",
+   "path": "public/art/word/0hene5e.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「穀倉」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0vq5o6e",
+   "path": "public/art/word/0vq5o6e.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「策士」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0qq8eg7",
+   "path": "public/art/word/0qq8eg7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「簸揚」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/08jqywj",
+   "path": "public/art/word/08jqywj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「計策」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/14i6bql",
+   "path": "public/art/word/14i6bql.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「軍糧」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1223vqa",
+   "path": "public/art/word/1223vqa.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「銅鎖」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0mulkmf",
+   "path": "public/art/word/0mulkmf.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鐵棍」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1j5jdmu",
+   "path": "public/art/word/1j5jdmu.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鞏膜」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0q2ac1q",
+   "path": "public/art/word/0q2ac1q.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「顛峰」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/15nmu92",
+   "path": "public/art/word/15nmu92.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「顛簸」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0cqhbb2",
+   "path": "public/art/word/0cqhbb2.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鼎盛」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/18ozp00",
+   "path": "public/art/word/18ozp00.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「亦復」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0hck2wm",
+   "path": "public/art/word/0hck2wm.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「傳述」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1q6hrc3",
+   "path": "public/art/word/1q6hrc3.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「勾結」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/03nn6pd",
+   "path": "public/art/word/03nn6pd.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「嘖有煩言」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/18axi7r",
+   "path": "public/art/word/18axi7r.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「墊子」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0p626zc",
+   "path": "public/art/word/0p626zc.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「墊底」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/179rcuk",
+   "path": "public/art/word/179rcuk.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「奢靡」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ato1wt",
+   "path": "public/art/word/1ato1wt.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「少頃」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1i7q89g",
+   "path": "public/art/word/1i7q89g.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「打勾」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/049np1b",
+   "path": "public/art/word/049np1b.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「空蕩蕩」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0qlq4l9",
+   "path": "public/art/word/0qlq4l9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「莫測高深」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0b1td4x",
+   "path": "public/art/word/0b1td4x.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「蕩舟」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/10belth",
+   "path": "public/art/word/10belth.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「變幻莫測」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0y8sl6e",
+   "path": "public/art/word/0y8sl6e.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「過猶不及」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/18jvcr1",
+   "path": "public/art/word/18jvcr1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「重複」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1cxifx6",
+   "path": "public/art/word/1cxifx6.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鉅款」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ud5zas",
+   "path": "public/art/word/1ud5zas.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「銅鑼」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1qn89du",
+   "path": "public/art/word/1qn89du.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「開鑼」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0q4xxfa",
+   "path": "public/art/word/0q4xxfa.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「陳述」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1instny",
+   "path": "public/art/word/1instny.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「入不敷出」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/10kyggl",
+   "path": "public/art/word/10kyggl.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「國徽」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/14sk71a",
+   "path": "public/art/word/14sk71a.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「庭園」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/08j0plk",
+   "path": "public/art/word/08j0plk.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「徽章」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0xktl3s",
+   "path": "public/art/word/0xktl3s.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「擤鼻子」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1gg9jjd",
+   "path": "public/art/word/1gg9jjd.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「敷藥」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1pjtnac",
+   "path": "public/art/word/1pjtnac.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「枇杷膏」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/18sip6e",
+   "path": "public/art/word/18sip6e.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「氧化鎂」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1hr900x",
+   "path": "public/art/word/1hr900x.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「水痘」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1jaf1j8",
+   "path": "public/art/word/1jaf1j8.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「泛論」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0byl032",
+   "path": "public/art/word/0byl032.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「浮腫」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0yuyk2l",
+   "path": "public/art/word/0yuyk2l.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「玄關」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0rrrvpp",
+   "path": "public/art/word/0rrrvpp.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「痛斥」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1r64wq9",
+   "path": "public/art/word/1r64wq9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「紅腫」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0qsugr5",
+   "path": "public/art/word/0qsugr5.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「肅立」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/18ksj29",
+   "path": "public/art/word/18ksj29.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「遍布」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0zcrv0k",
+   "path": "public/art/word/0zcrv0k.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「鎂光燈」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/056pj94",
+   "path": "public/art/word/056pj94.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「青春痘」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/12t4ihi",
+   "path": "public/art/word/12t4ihi.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「乾咳」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/106xgt0",
+   "path": "public/art/word/106xgt0.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「仿冒」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0mskhhd",
+   "path": "public/art/word/0mskhhd.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「哭泣」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0matoo8",
+   "path": "public/art/word/0matoo8.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「啜泣」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0kolwjh",
+   "path": "public/art/word/0kolwjh.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「憊色」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0rg5gkr",
+   "path": "public/art/word/0rg5gkr.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「懊悔」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1y3130f",
+   "path": "public/art/word/1y3130f.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「抄家」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1lliyso",
+   "path": "public/art/word/1lliyso.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「抄寫」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/17amg9e",
+   "path": "public/art/word/17amg9e.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「拮抗」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1dgv16k",
+   "path": "public/art/word/1dgv16k.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「拮据度日」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0995f7b",
+   "path": "public/art/word/0995f7b.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「昨晚」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1dfhiw9",
+   "path": "public/art/word/1dfhiw9.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「模仿」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1scni6b",
+   "path": "public/art/word/1scni6b.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「消瘦」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1rda56v",
+   "path": "public/art/word/1rda56v.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「煎熬」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/01j8zos",
+   "path": "public/art/word/01j8zos.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「熬湯」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1j5li4t",
+   "path": "public/art/word/1j5li4t.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「躡足」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1555ts7",
+   "path": "public/art/word/1555ts7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「辯解」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/08o5wee",
+   "path": "public/art/word/08o5wee.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「酣戰」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1uoyn9l",
+   "path": "public/art/word/1uoyn9l.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「酣睡」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0ksdsiy",
+   "path": "public/art/word/0ksdsiy.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「長吁短嘆」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
