@@ -1,4 +1,5 @@
 import type { Lesson } from './types';
+import { questionSequence } from './question-sequence';
 import imageMemoryRows from './bpmf-image-memory.json';
 
 /** 與既有圖卡複習的進度索引一致；匯入的舊備份仍可讀。 */
@@ -33,8 +34,11 @@ export function pictureQuizQuestions(lesson: Lesson, groupIndex: number) {
   const chars = (lesson.groups[groupIndex] ?? [])
     .map(char => lesson.chars.find(item => item.char === char))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
-  return chars.flatMap(target => [
+  const questions = chars.flatMap(target => [
     { kind: 'pic-to-sym' as const, target },
     { kind: 'sym-to-pic' as const, target },
   ]);
+  // #905：同一符號兩種題型不得相鄰（修前每符號連出兩次同例詞）；
+  // 以符號為 prompt 重排，exact 以題型+符號去重。只剩 1 符號時兩題型相鄰為具名例外。
+  return questionSequence(questions, (q) => `${q.kind}|${q.target.char}`, (q) => q.target.char);
 }

@@ -5,6 +5,7 @@ import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
 import { RubyLine } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
+import { dedupeQuestions } from '../data/question-sequence';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
@@ -301,8 +302,14 @@ export function CharFlow({
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
   const [burst, setBurst] = useState(false);
 
-  const word = data.words[wordIdx];
-  const sentence = data.sentences[sentIdx];
+  // #905：拼詞與拼句同一輪連續出題，以內容去重（拼句不重出拼詞已出的詞）。
+  const words = useMemo(() => dedupeQuestions(data.words, (w) => w.w), [data.words]);
+  const sentences = useMemo(() => {
+    const wordTexts = new Set(words.map((w) => w.w));
+    return dedupeQuestions(data.sentences, (sent) => sent.text).filter((sent) => !wordTexts.has(sent.text));
+  }, [data.sentences, words]);
+  const word = words[wordIdx];
+  const sentence = sentences[sentIdx];
   const [memorySayStatus, setMemorySayStatus] = useState('');
   const memoryCard = lesson.id.startsWith('bpmf') ? imageMemory.find((r) => r.level === lesson.id && r.symbol === data.char) : undefined;
   const canAdvance = step === 'image' ? true : step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
@@ -341,20 +348,20 @@ export function CharFlow({
     if (step === 'image') {
       onStepChange('stroke');
     } else if (step === 'stroke') {
-      if (data.words.length > 0) onStepChange('word');
-      else if (data.sentences.length > 0) onStepChange('sentence');
+      if (words.length > 0) onStepChange('word');
+      else if (sentences.length > 0) onStepChange('sentence');
       else onFinish();
     } else if (step === 'word') {
-      if (wordIdx + 1 < data.words.length) {
+      if (wordIdx + 1 < words.length) {
         setWordDone(false);
         setWordIdx(wordIdx + 1);
       }
-      else if (data.sentences.length > 0) {
+      else if (sentences.length > 0) {
         onStepChange('sentence');
         setSentPhase('show');
       } else onFinish();
     } else {
-      if (sentIdx + 1 < data.sentences.length) {
+      if (sentIdx + 1 < sentences.length) {
         setSentIdx(sentIdx + 1);
         setSentPhase('show');
       } else onFinish();
@@ -375,7 +382,7 @@ export function CharFlow({
           「{data.char}」{stepLabel}
         </h1>
         <span className="flow-dots" aria-hidden>
-          {(data.words.length > 0 || data.sentences.length > 0) && <>
+          {(words.length > 0 || sentences.length > 0) && <>
             {memoryCard && <span className={step === 'image' ? 'dot dot-on' : 'dot'} />}
             <span className={step === 'stroke' ? 'dot dot-on' : 'dot'} />
             <span className={step === 'word' ? 'dot dot-on' : 'dot'} />
