@@ -113,7 +113,7 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   const [bounce, setBounce] = useState(0);
   const arrowUrl = useFxSprite('arrow');
   const xiaoyaUrl = useFxSprite('xiaoya-face');
-  const dragRef = useRef(false);
+  const dragRef = useRef<number | null>(null);
   const failedThisDrag = useRef(false);
   const totalFails = useRef(0);
   const lastSay = useRef(0);
@@ -180,21 +180,22 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   };
 
   const onDown = (e: React.PointerEvent) => {
+    if (!e.isPrimary || e.button !== 0 || dragRef.current !== null) return;
     if (state === 'done' || state === 'demo' || state === 'stroke-done') return;
     const p = toSvg(e);
     if (Math.hypot(p[0] - head[0], p[1] - head[1]) > 190) return;
-    dragRef.current = true;
+    dragRef.current = e.pointerId;
     failedThisDrag.current = false;
-    (e.target as Element).setPointerCapture?.(e.pointerId);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
   const onMove = (e: React.PointerEvent) => {
-    if (!dragRef.current || state === 'done' || state === 'demo') return;
+    if (dragRef.current !== e.pointerId || state === 'done' || state === 'demo') return;
     const p = toSvg(e);
     const { d, dist } = project(strokes[cur], cums[cur], p);
     if (dist > OFF) {
       if (!failedThisDrag.current) {
         failedThisDrag.current = true;
-        dragRef.current = false;
+        dragRef.current = null;
         setState('off');
         registerFail();
         setTimeout(() => setState((s) => (s === 'off' ? 'ready' : s)), 900);
@@ -211,13 +212,15 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
       const nd = Math.min(d, totals[cur]);
       setProgress((pr) => { const n = [...pr]; n[cur] = nd; return n; });
       if (nd >= totals[cur] - 12) {
-        dragRef.current = false;
+        dragRef.current = null;
         setProgress((pr) => { const n = [...pr]; n[cur] = totals[cur]; return n; });
         finishStroke(cur);
       }
     }
   };
-  const onUp = () => { dragRef.current = false; };
+  const onUp = (e: React.PointerEvent) => {
+    if (dragRef.current === e.pointerId) dragRef.current = null;
+  };
 
   useEffect(() => { setProgress(strokes.map(() => 0)); setStrokeIdx(0); setFails(0); setState('ready'); doneRef.current = false; totalFails.current = 0; }, [data.char, strokes]);
 
@@ -238,7 +241,7 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
       data-progress={Math.round(progress[cur])} data-total={Math.round(totals[cur])}
       data-head={`${Math.round(head[0])},${Math.round(head[1])}`} data-fails={fails}>
       <svg ref={svgRef} viewBox="0 0 1024 1024" className="clay-svg"
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onLostPointerCapture={onUp}
         role="img" aria-label={`把黏土沿凹槽推，寫${data.char}`}>
         <defs>
           <radialGradient id="clay-ball" cx="35%" cy="30%" r="80%">
