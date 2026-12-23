@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import fs from 'node:fs';
+describe('#850',()=>{it('默認隱藏選錯淡入',()=>{const s=fs.readFileSync('src/screens/CharFlow.tsx','utf8');const c=fs.readFileSync('src/screens/clay-r3-word.css','utf8');expect(s).toContain('zhuyin-hidden');expect(s).toContain('onWrong={() => setZhuyinRevealed(true)}');expect(c).toContain('transition:opacity 1.2s');expect(c).toContain('.zhuyin-hidden .ruby-zhuyin{opacity:0}');});});
