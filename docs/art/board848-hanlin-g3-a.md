@@ -3,7 +3,7 @@
 - 範圍：hanlin-g3-a 首次出現缺圖詞 331（沿用候選 113、無候選 218），一詞一張、各課共用；只加本冊對照列，不改課文 JSON 注音、不動其他冊列。
 - 對帳：沿用既有圖 94＋AI 新生成 237＋仍缺 0＝331，未解釋 0。
 - 沿用判定：113 候選逐張親看（contact sheet），94 沿用、19 改生成（圖看不出詞義，詞見下表依據欄）。
-- 生成：AI 格圖 13 張（5x5 九張、2x2 一張、careful 3x3 一張含備選 2 格跳過、重生 4x3 一張換掉不合格 12 格、山坡單張一張），粉彩黏土風、圖上無字、抽象詞畫情境；切格找白色隔線實際位置、每邊內收 2%、512x512；詞↔格號見下表依據欄。
+- 生成：AI 格圖 14 張（5x5 九張、2x2 一張、careful 3x3 一張含備選 2 格跳過、重生 4x3 一張換掉不合格 12 格、山坡單張一張、嚴格重生 4x2 一張換掉符號/行線 8 格），粉彩黏土風、圖上無字、抽象詞畫情境；切格找白色隔線實際位置、每邊內收 2%、512x512；詞↔格號見下表依據欄。
 - 白線檢查：故意白邊版 FAIL exit=1；新圖 237 張 PASS 0 FAIL exit=0（scripts/check-word-picture-cuts.py）。
 - 對照表 src/art/word-pictures.json 只加本冊 331 列（沿用=既有課圖 id、新生成=word/<詞hash>）；manifest 新增拼詞圖 237 筆（lesson=null，site 登錄 manifestCount 同步 +237）。
 - careful 詞照建議畫法：冒火營火無人、冒煙煙囪、反綁椅背緞帶雨窗枯葉、繫綁禮物緞帶、兵器玩具錫兵盾牌旗子棋盤、治病玩偶熊繃帶聽診器、敬酒只畫茶杯；煙囪/煙火沿用既有圖親看合格。
@@ -69,7 +69,7 @@
 | 鬧鐘 | 新生成 | word/006b4ai（grid-02.webp 格20） |
 | 三角板 | 新生成 | word/00f1urr（grid-02.webp 格21） |
 | 傳統 | 沿用例句圖 | nani-g4-a-l07/00v4zay（生活情境：傳統的節慶有許多有趣習俗） |
-| 公車票 | 新生成 | word/1kyhroh（grid-12-redo.webp 格3（重生格）） |
+| 公車票 | 新生成 | word/1kyhroh（grid-14-redo2.webp 格1（重生格）） |
 | 剩餘 | 沿用例句圖 | hanlin-g4-b-l04/0dntxtc（插圖：剩餘的飯菜放進冰箱） |
 | 匆匆 | 新生成 | word/0iz8g31（grid-02.webp 格23） |
 | 匆忙 | 沿用例句圖 | hanlin-g3-a-l03/bf75z7o（生活情境：他匆忙吃完早餐，就趕去上學） |
@@ -102,7 +102,7 @@
 | 大師傅 | 新生成 | word/0gp0dli（grid-03.webp 格16） |
 | 學堂 | 新生成 | word/0izpzdr（grid-03.webp 格17） |
 | 師徒 | 新生成 | word/05g6ip4（grid-03.webp 格18） |
-| 徒然 | 新生成 | word/1rpg1dl（grid-12-redo.webp 格4（重生格）） |
+| 徒然 | 新生成 | word/1rpg1dl（grid-14-redo2.webp 格2（重生格）） |
 | 抽空 | 新生成 | word/0hpmeae（grid-03.webp 格20） |
 | 揚帆 | 新生成 | word/0p5wrdd（grid-03.webp 格21） |
 | 揚湯止沸 | 新生成 | word/1uynwzg（grid-03.webp 格22） |
@@ -116,7 +116,7 @@
 | 破釜沉舟 | 新生成 | word/1hh2jm1（grid-04.webp 格3） |
 | 舀水 | 沿用例句圖 | hanlin-g3-a-l04/mv7fzpu（生活情境：奶奶舀水澆花，花開得很漂亮） |
 | 舀湯 | 新生成 | word/0bw768g（grid-04.webp 格4） |
-| 薪水 | 新生成 | word/1laclgr（grid-12-redo.webp 格5（重生格）；候選圖看不出詞義改生（原候選 hanlin-g3-a-l04/1uqrb3h：生活情境：爸爸每個月都會領到薪水）） |
+| 薪水 | 新生成 | word/1laclgr（grid-14-redo2.webp 格3（重生格）；候選圖看不出詞義改生（原候選 hanlin-g3-a-l04/1uqrb3h：生活情境：爸爸每個月都會領到薪水）） |
 | 解決 | 新生成 | word/1wzjypk（grid-04.webp 格6） |
 | 釜底抽薪 | 沿用例句圖 | hanlin-g3-a-l04/zx5ro15（生活情境：釜底抽薪，先找真正原因） |
 | 銅鈴 | 新生成 | word/0avb8yk（grid-04.webp 格7） |
@@ -162,7 +162,7 @@
 | 凹地 | 新生成 | word/1ysbmdo（grid-05.webp 格8） |
 | 削皮 | 新生成 | word/08ksfk9（grid-05.webp 格9） |
 | 另外 | 新生成 | word/0w5ai71（grid-05.webp 格10；候選圖看不出詞義改生（原候選 hanlin-g3-a-l06/1ag60w2：生活情境：我另外準備了一支鉛筆備用）） |
-| 另計 | 新生成 | word/0wcoekj（grid-12-redo.webp 格7（重生格）） |
+| 另計 | 新生成 | word/0wcoekj（grid-14-redo2.webp 格4（重生格）） |
 | 墨綠 | 新生成 | word/0105b4l（grid-05.webp 格12） |
 | 放入 | 新生成 | word/077q2a4（grid-05.webp 格13） |
 | 斷裂 | 新生成 | word/1pulvfg（grid-05.webp 格14） |
@@ -199,7 +199,7 @@
 | 野外 | 沿用例句圖 | nani-g2-a-l12/1yjrik1（野外有花有草很好玩） |
 | 閉上 | 沿用例句圖 | hanlin-g3-a-l07/0n6vxl4（生活情境：睡覺前要閉上眼睛休息） |
 | 閉目 | 新生成 | word/0m41v26（grid-06.webp 格9） |
-| 隱瞞 | 新生成 | word/02307xi（grid-12-redo.webp 格8（重生格）） |
+| 隱瞞 | 新生成 | word/02307xi（grid-14-redo2.webp 格5（重生格）） |
 | 雪橇 | 沿用例句圖 | hanlin-g3-a-l07/03ciuct（生活情境：雪橇在雪地上滑得很快） |
 | 鹹菜 | 新生成 | word/0vcdlvc（grid-06.webp 格11） |
 | 鹹魚 | 新生成 | word/1wkdfca（grid-06.webp 格12） |
@@ -207,7 +207,7 @@
 | 人類 | 新生成 | word/1wqw6a1（grid-06.webp 格13） |
 | 位子 | 新生成 | word/1egut08（grid-06.webp 格14） |
 | 垃圾 | 沿用例句圖 | hanlin-g2-b-l05/1nlf0y9（生活情境：不要把垃圾丟在地上） |
-| 垃圾桶 | 新生成 | word/0e9lgba（grid-12-redo.webp 格9（重生格）） |
+| 垃圾桶 | 新生成 | word/0e9lgba（grid-14-redo2.webp 格6（重生格）） |
 | 垃圾車 | 沿用例句圖 | hanlin-g3-a-l08/1go8y7p（生活情境：垃圾車每天晚上來收垃圾） |
 | 寄居蟹 | 新生成 | word/1mwncsh（grid-06.webp 格16） |
 | 寄託 | 新生成 | word/0lhbsng（grid-06.webp 格17） |
@@ -215,7 +215,7 @@
 | 布幕 | 沿用例句圖 | nani-g3-a-l06/19clgh7（生活情境：舞台的布幕慢慢拉開了） |
 | 帳幕 | 新生成 | word/12fyyid（grid-06.webp 格19） |
 | 座位 | 新生成 | word/103rbdd（grid-06.webp 格20） |
-| 志向 | 新生成 | word/1kb3jr9（grid-12-redo.webp 格11（重生格）） |
+| 志向 | 新生成 | word/1kb3jr9（grid-14-redo2.webp 格7（重生格）） |
 | 志工 | 新生成 | word/0f9ch55（grid-06.webp 格22） |
 | 愛護 | 新生成 | word/0jownef（grid-06.webp 格23） |
 | 應當 | 新生成 | word/0e57tna（grid-06.webp 格24） |
@@ -240,7 +240,7 @@
 | 投入 | 新生成 | word/0ki5uhb（grid-07.webp 格12） |
 | 投球 | 新生成 | word/1ajcd55（grid-07.webp 格13） |
 | 挑戰 | 新生成 | word/03dllyc（grid-07.webp 格14） |
-| 挑燈 | 新生成 | word/1vs0skc（grid-12-redo.webp 格12（重生格）） |
+| 挑燈 | 新生成 | word/1vs0skc（grid-14-redo2.webp 格8（重生格）） |
 | 沿路 | 新生成 | word/14pz1o3（grid-07.webp 格16） |
 | 沿途 | 沿用例句圖 | hanlin-g4-b-l09/089dwql（插圖：沿途風景美不勝收） |
 | 淺水 | 沿用例句圖 | hanlin-g3-a-l09/133k79c（生活情境：淺水區適合小朋友玩水） |
