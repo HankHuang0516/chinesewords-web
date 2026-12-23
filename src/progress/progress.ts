@@ -141,16 +141,29 @@ export function migrate(raw: unknown): Progress {
   return emptyProgress();
 }
 
-export function loadProgress(fallback: Progress = emptyProgress()): Progress {
+export interface ProgressSnapshot {
+  // undefined means the browser refused the read; null means there is no saved progress.
+  raw: string | null | undefined;
+  progress: Progress;
+}
+
+export function readProgressSnapshot(fallback: Progress = emptyProgress()): ProgressSnapshot {
+  let raw: string | null;
   try {
-    const s = localStorage.getItem(KEY);
-    // key 不存在＝進度已清除（看板 #599）：回空進度，不能回舊 fallback，
-    // 否則前景計時結算會把清除前的進度（含 guidesSeen）回寫復活。
-    // 只有讀取真的 throw（瀏覽器拒絕）才保留當前畫面的 fallback。
-    return s === null ? emptyProgress() : migrate(JSON.parse(s));
+    raw = localStorage.getItem(KEY);
   } catch {
-    return fallback;
+    return { raw: undefined, progress: fallback };
   }
+  try {
+    // #599：已移除 key 表示已清除；不可回舊 fallback 讓舊進度復活。
+    return { raw, progress: raw === null ? emptyProgress() : migrate(JSON.parse(raw)) };
+  } catch {
+    return { raw, progress: fallback };
+  }
+}
+
+export function loadProgress(fallback: Progress = emptyProgress()): Progress {
+  return readProgressSnapshot(fallback).progress;
 }
 
 export function saveProgress(p: Progress): boolean {

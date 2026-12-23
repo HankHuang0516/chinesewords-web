@@ -8,6 +8,8 @@ import {
   dictationPending,
   emptyProgress,
   loadProgress,
+  readProgressSnapshot,
+  type ProgressSnapshot,
   markGuideSeen,
   markLearned,
   markStoryRead,
@@ -133,6 +135,7 @@ export default function App() {
   });
   const [error, setError] = useState('');
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
+  const pendingProgressRef = useRef<ProgressSnapshot | null>(null);
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
@@ -177,9 +180,24 @@ export default function App() {
   }, [accessibleLessonId, lessons]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
-    // A different tab may have saved progress since this screen was opened.
-    const next = fn(loadProgress(progressRef.current));
+    // Keep in-memory work after a transient write failure only while the
+    // backing storage has not changed (including another tab clearing it).
+    const snapshot = readProgressSnapshot(progressRef.current);
+    const pending = pendingProgressRef.current;
+    const sameSource = pending !== null &&
+      (snapshot.raw === undefined || pending.raw === snapshot.raw);
+    const next = fn(sameSource ? pending.progress : snapshot.progress);
     const saved = saveProgress(next);
+    if (saved) {
+      pendingProgressRef.current = null;
+    } else if (!requirePersistence) {
+      pendingProgressRef.current = {
+        raw: snapshot.raw === undefined && sameSource ? pending.raw : snapshot.raw,
+        progress: next,
+      };
+    } else if (!sameSource) {
+      pendingProgressRef.current = null;
+    }
     if (requirePersistence && !saved) return false;
     progressRef.current = next;
     setProgress(next);

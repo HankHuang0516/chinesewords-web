@@ -1,0 +1,162 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import { JSDOM } from 'jsdom';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import App from '../src/App';
+import type { Progress } from '../src/progress/progress';
+
+let tick: ((seconds: number) => void) | undefined;
+vi.mock('../src/data/load', () => ({
+  loadIndex: async () => ({ grades: [], versions: [] }),
+  loadLesson: async () => { throw new Error('not needed'); },
+}));
+vi.mock('../src/progress/foreground-time', () => ({
+  trackForegroundTime: (onTick: (seconds: number) => void) => { tick = onTick; return () => { tick = undefined; }; },
+}));
+vi.mock('../src/art/Art', async (importOriginal) => ({ ...await importOriginal<typeof import('../src/art/Art')>(), Art: () => null, ArtStars: () => null, ScreenBg: () => null }));
+vi.mock('../src/components/ParentFeedback', () => ({ ParentFeedback: () => null }));
+vi.mock('../src/speech/say', async (importOriginal) => ({ ...await importOriginal<typeof import('../src/speech/say')>(), preloadVoice: () => {} }));
+
+let dom: JSDOM | undefined;
+let root: Root | undefined;
+const key = 'chinesewords-progress';
+const original: Progress = { version: 1, chars: {}, dictation: {}, quizStars: { 'k1-01': [3] }, quizMistakes: [], storyRead: {}, totalSeconds: 120, guidesSeen: {}, supporterConfirmed: true };
+const imported: Progress = { ...original, quizStars: {'k1-02':[1]}, totalSeconds: 300 };
+const read = () => JSON.parse(localStorage.getItem(key)!);
+const content = () => document.body.textContent ?? '';
+async function elapsed(seconds: number) {
+  expect(tick).toBeTypeOf('function');
+  await act(async () => { tick!(seconds); });
+}
+async function clickText(text: string) {
+  const b = [...document.querySelectorAll('button')].find(el => el.textContent?.trim() === text);
+  expect(b, text).toBeTruthy();
+  await act(async () => b!.click());
+}
+async function open(seed: Progress | null = original) {
+  dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/#/parent', pretendToBeVisual: true });
+  for (const name of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent','MutationObserver','requestAnimationFrame','cancelAnimationFrame']) {
+    vi.stubGlobal(name, name === 'window' ? dom.window : (dom.window as any)[name]);
+  }
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  Object.defineProperty(dom.window,'matchMedia',{value: (query: string)=>({matches:false,media:query,addEventListener:()=>{},removeEventListener:()=>{}})});
+  if (seed) localStorage.setItem(key, JSON.stringify(seed));
+  const baseSet = dom.window.Storage.prototype.setItem;
+  let denied = true;
+  let denyReads = false;
+  const baseGet = dom.window.Storage.prototype.getItem;
+  vi.spyOn(dom.window.Storage.prototype, 'getItem').mockImplementation(function(this: Storage, k: string) {
+    if (k === key && denyReads) throw new Error('storage read rejected');
+    return baseGet.call(this, k);
+  });
+  vi.spyOn(dom.window.Storage.prototype, 'setItem').mockImplementation(function(this: Storage, k: string, v: string) {
+    if (k === key && denied) throw new Error('storage write rejected');
+    return baseSet.call(this, k, v);
+  });
+  root = createRoot(document.getElementById('root')!);
+  await act(async () => { root!.render(React.createElement(App)); });
+  return {
+    allow: () => { denied = false; },
+    denyReads: (value: boolean) => { denyReads = value; },
+    otherTabImport: () => baseSet.call(localStorage,key,JSON.stringify(imported)),
+  };
+}
+afterEach(async () => {
+  if (root) await act(async () => root!.unmount());
+  dom?.window.close();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  root = undefined; dom = undefined; tick = undefined;
+});
+
+test('連續進度寫入拒絕時保留每次前景計時，復原後完整寫回', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  expect(content()).toContain('3 分鐘');
+  await elapsed(60);
+  expect(content()).toContain('4 分鐘');
+  expect(read()).toEqual(original);
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:300});
+  expect(content()).toContain('5 分鐘');
+});
+test('新帳號尚未有存檔時，連續寫入拒絕也保留記憶體進度', async () => {
+  const ctx = await open(null);
+  await elapsed(60);
+  await elapsed(60);
+  expect(content()).toContain('2 分鐘');
+  expect(localStorage.getItem(key)).toBeNull();
+  ctx.allow();
+  await elapsed(60);
+  expect(read().totalSeconds).toBe(180);
+});
+test('另一分頁匯入不同備份後，不將待寫入的舊進度覆蓋新備份', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.otherTabImport();
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+test('另一分頁移除存檔後，不將待寫入舊進度復活', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  localStorage.removeItem(key);
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toMatchObject({totalSeconds:60,quizStars:{},chars:{}});
+  expect(read().supporterConfirmed).toBeUndefined();
+});
+test('明確清除寫入失敗不能破壞待寫入進度，後續一般寫入可恢復', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  await clickText('清除進度');
+  await clickText('確定清除');
+  expect(content()).toContain('進度未清除');
+  expect(content()).toContain('3 分鐘');
+  expect(read()).toEqual(original);
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:240});
+});
+test('明確清除成功後，後續計時不能恢復之前待寫入的進度', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.allow();
+  await clickText('清除進度');
+  await clickText('確定清除');
+  await elapsed(60);
+  expect(read().totalSeconds).toBe(60);
+  expect(read().quizStars).toEqual({});
+});
+
+test('成功匯入與舊存檔相同的備份，也須丟掉先前未寫入進度', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.allow();
+  const input = document.querySelector('input[type=file]') as HTMLInputElement;
+  expect(input).toBeTruthy();
+  Object.defineProperty(input, 'files', { configurable: true, value: [{ name: 'backup.json', size: 123, text: async () => JSON.stringify(original) }] });
+  await act(async () => input.dispatchEvent(new dom!.window.Event('change', { bubbles: true })));
+  await clickText('確認匯入');
+  expect(content()).toContain('已匯入學習進度。');
+  expect(read()).toEqual(original);
+  // The import must match the original persisted bytes, not merely equivalent data.
+  expect(localStorage.getItem(key)).toBe(JSON.stringify(original));
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:180});
+});
+
+
+test('拒寫期間臨時讀取失敗，恢復讀寫時仍保留同一來源的累積進度', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.denyReads(true);
+  await elapsed(60);
+  expect(content()).toContain('4 分鐘');
+  ctx.denyReads(false);
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:300});
+});
