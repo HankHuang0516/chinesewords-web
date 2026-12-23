@@ -101,7 +101,23 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then echo "audit=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
-          if grep -qE '^(src/|scripts/(audit-|run-overflow-|run-overlap-|deploy-audit)|\.github/workflows/|index\.html$|package(-lock)?\.json$|vite\.config\.ts$)' files.txt; then echo "audit=true" >> "$GITHUB_OUTPUT"; else echo "audit=false" >> "$GITHUB_OUTPUT"; fi
+          if grep -qE '^(src/|scripts/(audit-|run-overflow-|run-overlap-|run-shared-media-|cw-shared-media-|deploy-audit)|\.github/workflows/|index\.html$|package(-lock)?\.json$|vite\.config\.ts$)' files.txt; then echo "audit=true" >> "$GITHUB_OUTPUT"; else echo "audit=false" >> "$GITHUB_OUTPUT"; fi
+  # 12/23 看板 #862：其他檢查都用一般打包，正式版（共用圖音）的行為不一樣；cw#470 十三個檢查全綠，合併後部署才發現拼詞頁整頁當掉
+  #   → 照部署的做法打包，再跑一次快檢；有任何頁面錯誤或圖沒載到就紅
+  shared-media:
+    needs: changes
+    if: needs.changes.outputs.audit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/run-shared-media-audit.mjs
   deploy-audit:
     name: deploy-audit (${{ matrix.shard }}/6)
     needs: changes
