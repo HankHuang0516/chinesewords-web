@@ -9,3 +9,5 @@
 - 補登錄（看板 #848 第一批）：拼詞圖 word/ 共 49 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-source.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
 
 - 補登錄（看板 #879，#848 子卡 hanlin-g2-a）：拼詞圖 word/ 新增 234 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-hanlin-g2-a.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 重畫（看板 #879，驗 muse-26 退回 2 詞）：卻是 word/172hgmn、蛋捲 word/050uei0 換 AI 新生成圖（粉彩黏土風、圖上無字），對帳沿用 178＋新生成 234＋仍缺 0＝412 不變。
