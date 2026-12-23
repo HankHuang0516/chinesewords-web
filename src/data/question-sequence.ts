@@ -56,3 +56,22 @@ export function questionSequence<T>(
 ): T[] {
   return arrangeNoAdjacent(dedupeQuestions(items, exactKey), promptKey, previousKey);
 }
+
+/**
+ * CharFlow 跨關去重（拼詞→拼句）：只有真的照流程做完拼詞關才濾掉
+ * 與拼詞同文的拼句。直接跳進拼句（地圖點選／深連結／筆順跳拼句／
+ * 拼詞未做完就跳拼句）時上一題不是拼詞，不套跨關去重——否則
+ * k1-01「拍」拼句只剩「拍一拍」被濾光、整關空白（cw#510 ipad e2e 紅）。
+ * enteredAtSentence 只看首次 mount 不夠：同一 CharFlow 內換 step
+ * （hash 跳關）不會 remount，必須以「是否照流程做完拼詞」為準。
+ */
+export function flowSentences<T>(
+  sentences: readonly T[],
+  sentenceText: (item: T) => string,
+  wordTexts: ReadonlySet<string>,
+  flowedThroughWords: boolean,
+): T[] {
+  const deduped = dedupeQuestions(sentences, sentenceText);
+  if (!flowedThroughWords) return deduped;
+  return deduped.filter((item) => !wordTexts.has(sentenceText(item)));
+}

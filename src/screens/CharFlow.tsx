@@ -18,7 +18,7 @@ import './clay-r2-stroke.css';
 import './clay-r4-sentence.css';
 import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 import { quizParamsForStroke } from './stroke-leniency';
-import { dedupeQuestions } from '../data/question-sequence';
+import { dedupeQuestions, flowSentences } from '../data/question-sequence';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -382,15 +382,23 @@ export function CharFlow({
   // #905：拼詞與拼句是同一輪連續出題，以內容去重——拼句不得重出拼詞已出的詞
   // （k1-01「拍」：拼詞「拍一拍」後拼句又是「拍一拍」），同組內重複也只留第一筆。
   const words = useMemo(() => dedupeQuestions(data.words, (w) => w.w), [data.words]);
-  // 直接進拼句關（地圖點選／深連結）時上一題不是拼詞，不套跨關去重，
-  // 否則 k1-01「拍」拼句只剩「拍一拍」被濾光、整關空白走不下去。
-  const enteredAtSentence = useRef(step === 'sentence').current;
-  const sentences = useMemo(() => {
-    const deduped = dedupeQuestions(data.sentences, (sent) => sent.text);
-    if (enteredAtSentence) return deduped;
-    const wordTexts = new Set(words.map((w) => w.w));
-    return deduped.filter((sent) => !wordTexts.has(sent.text));
-  }, [data.sentences, words, enteredAtSentence]);
+  // 跨關去重只在真的照流程做完拼詞關、由 advanceRegular 進拼句時套用。
+  // 直接跳進拼句（地圖點選／深連結／筆順跳拼句／拼詞未做完就跳）時
+  // 上一題不是拼詞，不套去重，否則 k1-01「拍」拼句只剩「拍一拍」
+  // 被濾光、整關空白（btn-scatter 不存在，cw#510 ipad e2e 紅）。
+  // 不能只看首次 mount 的 step：同一 CharFlow 內 hash 換 step 不 remount。
+  const [flowedThroughWords, setFlowedThroughWords] = useState(false);
+  const wordTexts = useMemo(() => new Set(words.map((w) => w.w)), [words]);
+  const sentences = useMemo(
+    () => flowSentences(data.sentences, (sent) => sent.text, wordTexts, flowedThroughWords),
+    [data.sentences, wordTexts, flowedThroughWords],
+  );
+  // 照流程做完拼詞後拼句還剩幾題（nextKind 用：剩 0 就直接結束，
+  // 不進空白拼句關）。
+  const flowSentenceCount = useMemo(
+    () => flowSentences(data.sentences, (sent) => sent.text, wordTexts, true).length,
+    [data.sentences, wordTexts],
+  );
   const word = words[wordIdx];
   const sentence = sentences[sentIdx];
   const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
@@ -443,7 +451,8 @@ export function CharFlow({
     }
     if (step === 'word') {
       if (wordIdx + 1 < words.length) return 'word';
-      if (sentences.length > 0) return 'sentence';
+      // 跨關去重後拼句剩 0 題（k1-01「拍」）就直接結束，不進空白關
+      if (flowSentenceCount > 0) return 'sentence';
       return 'finish';
     }
     return sentIdx + 1 < sentences.length ? 'sentence' : 'finish';
@@ -459,6 +468,7 @@ export function CharFlow({
         setWordIdx(wordIdx + 1); setZhuyinRevealed(false); setWordDone(false);
       }
     } else if (kind === 'sentence') {
+      if (step === 'word') setFlowedThroughWords(true);
       if (step !== 'sentence') onStepChange('sentence');
       else setSentIdx(sentIdx + 1);
       setSentPhase('show');

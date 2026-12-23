@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { dedupeQuestions, questionSequence } from '../src/data/question-sequence';
+import { dedupeQuestions, flowSentences, questionSequence } from '../src/data/question-sequence';
 
 // 看板 #905：同一輪不重複、相鄰不同題（含重洗牌邊界）、1/2 題邊界。
 function seededRandom(seed: number) {
@@ -83,5 +83,16 @@ describe('#905 questionSequence', () => {
     expect(questionSequence(['拍一拍', '拍手'], (x) => x, (x) => x, '拍一拍')).toEqual(['拍手', '拍一拍']);
     // 只剩該題時具名例外：照出那 1 題
     expect(questionSequence(['拍一拍'], (x) => x, (x) => x, '拍一拍')).toEqual(['拍一拍']);
+  });
+});
+
+describe('#905 flowSentences 跨關去重入口', () => {
+  const sentences = [{ text: '拍一拍' }];
+  const wordTexts = new Set(['拍手', '拍一拍']);
+  it('照流程做完拼詞：拼句同文濾掉（不連續同題，剩 0 題直接結束）', () => {
+    expect(flowSentences(sentences, (s) => s.text, wordTexts, true)).toEqual([]);
+  });
+  it('跳關進拼句（筆順→拼句／拼詞未做完→拼句）：不濾光，btn-scatter 有題可出', () => {
+    expect(flowSentences(sentences, (s) => s.text, wordTexts, false)).toEqual(sentences);
   });
 });
