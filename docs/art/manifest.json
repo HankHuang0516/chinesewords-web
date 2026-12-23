@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 10947,
+ "total": 10960,
  "counts": {
   "介面圖示": 91,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1730,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 49
+  "拼詞圖": 62
  },
  "entries": [
   {
@@ -124019,6 +124019,149 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「不停」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/02clk5v",
+   "path": "public/art/word/02clk5v.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「也是」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/02t4pvt",
+   "path": "public/art/word/02t4pvt.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「沒來」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0dyvx36",
+   "path": "public/art/word/0dyvx36.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「哪個」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0h670vw",
+   "path": "public/art/word/0h670vw.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「星空」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0pf3uk7",
+   "path": "public/art/word/0pf3uk7.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「泡澡」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0wt6ijg",
+   "path": "public/art/word/0wt6ijg.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「想家」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/10v7eyu",
+   "path": "public/art/word/10v7eyu.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「洞口」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/12v2f3i",
+   "path": "public/art/word/12v2f3i.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「太大」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ab46l3",
+   "path": "public/art/word/1ab46l3.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「大火」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1mx11gf",
+   "path": "public/art/word/1mx11gf.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「請問」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1sqo9ta",
+   "path": "public/art/word/1sqo9ta.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「請坐」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1tym0j4",
+   "path": "public/art/word/1tym0j4.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「有水」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ys066m",
+   "path": "public/art/word/1ys066m.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「回去」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"

@@ -6,4 +6,6 @@
 
 - 補登錄（看板 #222）：實檔未入 manifest 17 張（bg/complete 2＋ui/stage-skins 15）已補入 manifest，來源未查到，逐筆列 registry unknownIds，不假造。康軒 847＋site 既有 91 共 938 unknown 維持誠實登錄。
 
-- 補登錄（看板 #848 第一批）：拼詞圖 word/ 共 49 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-source.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+- 補登錄（看板 #848 第一批）：拼詞圖 word/ 共 62 張，AI 生成（5x5 格圖切格、粉彩黏土風、圖上無字），逐詞清單與沿用判定見 docs/art/board848-source.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
+
+- 補登錄（看板 #861）：第一批仍缺 13 詞（大火/洞口/哪個/回去/太大/星空/有水/請問/請坐/想家/沒來/泡澡/也是）AI 生成補齊（泡澡畫浴缸小鴨、大火畫營火、其他 11 詞 5x5 格圖切格），逐詞清單見 docs/art/board848-source.md；檔案以 .webp.b64 提交，assets.decode 前綴 public/art/ 還原。
