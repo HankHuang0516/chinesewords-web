@@ -43,6 +43,7 @@ import {
   type PlayClock,
 } from './companions/rest';
 import { nextCompanionLine } from './components/CompanionBubble';
+import { ClayPanel } from './components/ClayPanel';
 import { YuanyuanFigure } from './components/YuanyuanFigure';
 import type { CompanionLine } from './companions/lines';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
@@ -473,6 +474,14 @@ export default function App() {
           >
             回地圖
           </button>
+        </main>
+      ) : (route.step === 'word' && data.words.length === 0) ||
+          (route.step === 'sentence' && data.sentences.length === 0) ? (
+        <main className="screen center-screen" data-testid="char-step-unavailable">
+          <ClayPanel titleId="char-step-unavailable-title" testId="char-step-unavailable-panel">
+            <h2 id="char-step-unavailable-title">這個符號沒有這個練習</h2>
+            <button type="button" className="big-btn big-btn-primary" onClick={() => go({ name: 'map', lessonId: lesson.id })}>回地圖</button>
+          </ClayPanel>
         </main>
       ) : (
         <CharFlow
