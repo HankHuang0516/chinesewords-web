@@ -17,10 +17,14 @@ const lessonPattern = /^(?:k1b?-\d\d|(?:kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)
 let shards = new Set<string>();
 const pending = new Map<string, Promise<void>>();
 
+const wordScope = (rest: string[]) => rest.length === 1 && /^[a-z0-9]{2,}\.webp$/.test(rest[0]) ? `word-${rest[0][1]}` : undefined;
+
 function mediaScope(path: string): string | undefined {
   const [kind, folder, ...rest] = path.split('/');
   if (!rest.length || !scopePattern.test(folder)) return;
   if (kind === 'art' && lessonPattern.test(folder) && rest.join('/') !== 'cover.webp') return folder;
+  // 拼詞圖（art/word/<詞 hash>，會到三千多張）照 hash 第二個字分小包，用到才載；放在開頁清單會超過 256 KiB
+  if (kind === 'art' && folder === 'word') return wordScope(rest);
   if (kind === 'voice' && folder !== 'companions' && folder !== 'dictation') return folder;
 }
 
@@ -103,6 +107,18 @@ export function mediaUrl(legacyPath: string): string {
   const url = entries?.get(path);
   if (!url) throw new Error(`Missing shared media entry: ${path}`);
   return url;
+}
+
+/** 這張圖現在能不能直接顯示（清單已經載到）。不是正式版打包時一律可以。 */
+export function hasMedia(legacyPath: string): boolean {
+  return !sharedMediaEnabled || !!entries?.has(legacyPath);
+}
+
+/** 顯示別課或共用的圖之前先把它那一小包清單載好；載不到回 false，畫面自己退回別的圖。 */
+export async function loadArtMedia(id: string): Promise<boolean> {
+  const path = `art/${id}.webp`;
+  try { await loadRecordingMedia([path]); } catch { return false; }
+  return hasMedia(path);
 }
 
 export function isSharedRecording(url: string): boolean {

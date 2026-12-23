@@ -152,3 +152,41 @@ test('production voice never loads a cross-lesson shard just because common inde
   await expect(findRecording('拍')).resolves.toEqual({url:shared('.mp3'),key:'k1-01/word.mp3'});
   expect(request.mock.calls[request.mock.calls.length - 1]?.[0]).toBe(base+'media-map/k1-01.json');
 });
+
+// 2026-12-23：cw#470 的拼詞圖借用別課的圖，正式版只載自己那課的清單，一進拼詞頁就 Missing shared media entry、整頁當掉。
+// 一般建置測不出來（不走共用圖音），是部署快檢擋下的。
+test('production: another lesson\'s picture and word pictures load only their own small map, and failure falls back instead of throwing', async () => {
+  const { request, loadSharedMedia, loadLessonMedia, loadArtMedia, hasMedia, artMediaUrl } = await setup('production', 'localhost');
+  vi.stubGlobal('location', { hostname: 'localhost', origin: 'http://localhost', pathname: base });
+  request.mockImplementation(async (url: string) => {
+    const body: Record<string, unknown> = {
+      'media-map.json': { version: 2, entries: { 'art/ui/example.webp': shared('.webp') }, shards: ['k1-05', 'hanlin-g1-a-l03', 'word-h'] },
+      'media-map/k1-05.json': { version: 1, entries: { 'art/k1-05/own.webp': shared('.webp') } },
+      'media-map/hanlin-g1-a-l03.json': { version: 1, entries: { 'art/hanlin-g1-a-l03/14g1zmr.webp': shared('.webp') } },
+      'media-map/word-h.json': { version: 1, entries: { 'art/word/0hzsxms.webp': shared('.webp') } },
+    };
+    const name = String(url).slice(base.length);
+    return name in body ? new Response(JSON.stringify(body[name])) : new Response('', { status: 404 });
+  });
+  await loadSharedMedia();
+  await loadLessonMedia('k1-05');
+  expect(() => artMediaUrl('art/hanlin-g1-a-l03/14g1zmr.webp')).toThrow('Missing shared media entry');   // 修前就是這樣當掉
+  expect(hasMedia('art/hanlin-g1-a-l03/14g1zmr.webp')).toBe(false);
+  expect(await loadArtMedia('hanlin-g1-a-l03/14g1zmr')).toBe(true);
+  expect(artMediaUrl('art/hanlin-g1-a-l03/14g1zmr.webp')).toBe(shared('.webp'));
+  expect(await loadArtMedia('word/0hzsxms')).toBe(true);
+  expect(artMediaUrl('art/word/0hzsxms.webp')).toBe(shared('.webp'));
+  const calls = request.mock.calls.length;
+  expect(await loadArtMedia('word/0hzsxms')).toBe(true);
+  expect(request.mock.calls.length).toBe(calls);                     // 同一包只載一次
+  expect(await loadArtMedia('word/0zzzzzz')).toBe(false);            // 沒有這一包
+  expect(await loadArtMedia('word/0h11111')).toBe(false);            // 有這一包、沒有這張
+  expect(await loadArtMedia('hanlin-g9-z-l99/x')).toBe(false);
+});
+
+test('off: art is always ready, no request', async () => {
+  const { request, loadArtMedia, hasMedia } = await setup('0');
+  expect(await loadArtMedia('word/0hzsxms')).toBe(true);
+  expect(hasMedia('art/any/thing.webp')).toBe(true);
+  expect(request).not.toHaveBeenCalled();
+});

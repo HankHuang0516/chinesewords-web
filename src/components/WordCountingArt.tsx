@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Art, isArtBundled, lessonArtId } from '../art/Art';
+import { loadArtMedia } from '../media/shared-media';
 import { wordPictureArtId, wordPictureSubject } from '../art/word-picture';
 import type { Lesson } from '../data/types';
 import './word-counting-art.css';
@@ -12,18 +14,33 @@ function smallNumber(word: string): number | null {
   return (tens ? digit(tens) : 1) * 10 + (units ? digit(units) : 0);
 }
 
+/** 拼詞圖會借用別課的圖。正式版每一課只載入自己那課的圖音清單，直接顯示會找不到、整頁當掉
+ * （2026-12-23 部署快檢擋下 cw#470）→ 先把那張圖的清單載好才顯示；查不到或載不到就用這一課的圖。 */
+function useWordPicture(word: string): { word: string; id?: string } | undefined {
+  const [picture, setPicture] = useState<{ word: string; id?: string }>();
+  useEffect(() => {
+    let live = true;
+    void wordPictureArtId(word)
+      .then(async id => (id && isArtBundled(id) && await loadArtMedia(id) ? id : undefined))
+      .catch(() => undefined)
+      .then(id => { if (live) setPicture({ word, id }); });
+    return () => { live = false; };
+  }, [word]);
+  return picture?.word === word ? picture : undefined;
+}
+
 /** Reuse the approved clay star as a counting counter; groups of ten differ visually from loose ones. */
 export function WordCountingArt({ word, lesson }: { word: string; lesson: Lesson }) {
   const count = smallNumber(word);
+  const picture = useWordPicture(word);
   if (!count || count > 39) {
     const subjects = [
       ...lesson.chars.flatMap(char => char.sentences.map(sentence => sentence.art)),
       ...lesson.quizzes.flatMap(quiz => quiz.items.map(item => item.art)),
     ];
-    const mapped = wordPictureArtId(word);
-    if (mapped && isArtBundled(mapped)) {
-      return <Art id={mapped} decorative className="practice-lesson-art" />;
-    }
+    // 還在查的那一下先留空框，不要先閃過這一課的封面再換圖
+    if (!picture) return <Art id={`${lesson.id}/cover`} decorative className="practice-lesson-art practice-lesson-art-waiting" />;
+    if (picture.id) return <Art id={picture.id} decorative className="practice-lesson-art" />;
     const subject = wordPictureSubject(lesson.id, word, subjects);
     const id = subject && lessonArtId(lesson.id, subject);
     return <Art id={id && isArtBundled(id) ? id : `${lesson.id}/cover`} decorative className="practice-lesson-art" />;
