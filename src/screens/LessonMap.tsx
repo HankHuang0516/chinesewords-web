@@ -112,23 +112,23 @@ export function LessonMap({
   const clay = isClayLesson(lesson.id);
   const desktopPoints = clay ? distributeTrail(tabletTrail, stations.length, 1024/768, tabletBlocked) : [];
   const mobilePoints = clay ? distributeTrail(phoneTrail, stations.length, 390/844, phoneBlocked) : [];
+  // Use one actual station for both visibility and navigation. A lesson
+  // without a story can satisfy storyUnlocked after the ordinary quiz,
+  // even when there is no station left to continue to.
+  const next = stations.find((st) => st.kind === 'char'
+    ? st.char === firstUnlearned
+    : st.kind === 'quiz'
+      ? quizUnlocked(lesson, progress, st.quizIndex) && quizStarsOf(progress, lesson.id, st.quizIndex) === 0
+      : st.kind === 'picquiz'
+        ? quizUnlocked(lesson, progress, st.groupIndex) && quizStarsOf(progress, lesson.id, PICTURE_QUIZ_FIRST_INDEX + st.groupIndex) === 0
+        : storyUnlocked(lesson, progress));
   const resume = () => {
-    // Continue invokes the same existing action as the reachable station.
-    const next = stations.find((st) => st.kind === 'char'
-      ? st.char === firstUnlearned
-      : st.kind === 'quiz'
-        ? quizUnlocked(lesson, progress, st.quizIndex) && quizStarsOf(progress, lesson.id, st.quizIndex) === 0
-        : st.kind === 'picquiz'
-          ? quizUnlocked(lesson, progress, st.groupIndex) && quizStarsOf(progress, lesson.id, 10 + st.groupIndex) === 0
-          : storyUnlocked(lesson, progress));
     if (next?.kind === 'char') onOpenChar(next.char);
     if (next?.kind === 'quiz') onOpenQuiz(next.quizIndex);
     if (next?.kind === 'picquiz') onOpenPicQuiz(next.groupIndex);
     if (next?.kind === 'story') onOpenStory();
   };
-  const canContinue = Boolean(firstUnlearned)
-    || lesson.quizzes.some((_, i) => quizUnlocked(lesson, progress, i) && !quizStarsOf(progress, lesson.id, i))
-    || storyUnlocked(lesson, progress);
+  const canContinue = next !== undefined;
   const earned = stations.reduce((sum, station) => {
     if (station.kind === 'quiz') return sum + quizStarsOf(progress, lesson.id, station.quizIndex);
     if (station.kind === 'picquiz') {
