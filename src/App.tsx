@@ -59,14 +59,16 @@ type Route =
   | { name: 'picquiz'; lessonId: string; groupIndex: number }
   | { name: 'story'; lessonId: string };
 
-function parseHash(): Route {
+export function parseHash(hash = location.hash): Route {
   let parts: string[];
-  try { parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
+  try { parts = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
   catch { return { name: 'home' }; }
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
-  if (parts[0] === 'lesson' && parts[1]) {
+  // Lesson IDs are lower-case, hyphen-delimited slugs in both content indexes.
+  // Reject malformed IDs before indexing the lesson cache or progress.
+  if (parts[0] === 'lesson' && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(parts[1] ?? '')) {
     if (parts[2] === 'char' && parts[3]) {
       const step = (['image', 'stroke', 'word', 'sentence'] as const).includes(parts[4] as FlowStep)
         ? (parts[4] as FlowStep)
