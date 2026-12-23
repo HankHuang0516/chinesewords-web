@@ -160,3 +160,67 @@ test('拒寫期間臨時讀取失敗，恢復讀寫時仍保留同一來源的�
   await elapsed(60);
   expect(read()).toEqual({...original,totalSeconds:300});
 });
+
+test('外頁匯入後本頁清除被拒，後續暫時拒讀不覆寫新備份', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.otherTabImport();
+  await clickText('清除進度');
+  await clickText('確定清除');
+  expect(content()).toMatch(/未清除/);
+  expect(read()).toEqual(imported);
+  ctx.denyReads(true);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+
+test('外頁清除後本頁匯入被拒，後續暫時拒讀不復活舊進度', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  localStorage.removeItem(key);
+  const input = document.querySelector('input[type=file]') as HTMLInputElement;
+  expect(input).toBeTruthy();
+  Object.defineProperty(input, 'files', { configurable: true, value: [{ name: 'backup.json', size: 123, text: async () => JSON.stringify(imported) }] });
+  await act(async () => input.dispatchEvent(new dom!.window.Event('change', { bubbles: true })));
+  await clickText('確認匯入');
+  expect(content()).toContain('原有紀錄未變更');
+  expect(localStorage.getItem(key)).toBeNull();
+  ctx.denyReads(true);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toMatchObject({quizStars:{},chars:{},totalSeconds:60});
+  expect(read().supporterConfirmed).toBeUndefined();
+});
+
+test('沒有待存進度，外頁匯入後清除被拒也記住剛讀到的最新備份', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  await clickText('清除進度');
+  await clickText('確定清除');
+  expect(content()).toMatch(/未清除/);
+  expect(read()).toEqual(imported);
+  ctx.denyReads(true);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+
+test('存檔未變且拒寫清除後再拒讀，仍保留有效待存進度', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  await clickText('清除進度');
+  await clickText('確定清除');
+  expect(content()).toMatch(/未清除/);
+  expect(read()).toEqual(original);
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:240});
+  ctx.denyReads(true);
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual({...original,totalSeconds:300});
+});
