@@ -119,6 +119,24 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   const lastSay = useRef(0);
   const svgRef = useRef<SVGSVGElement>(null);
   const doneRef = useRef(false);
+  const failsRef = useRef(0);
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  const demoFrame = useRef<number | null>(null);
+
+  const later = (callback: () => void, delay: number) => {
+    const id = setTimeout(() => {
+      timers.current.delete(id);
+      callback();
+    }, delay);
+    timers.current.add(id);
+  };
+
+  const cancelPending = () => {
+    for (const id of timers.current) clearTimeout(id);
+    timers.current.clear();
+    if (demoFrame.current !== null) cancelAnimationFrame(demoFrame.current);
+    demoFrame.current = null;
+  };
 
   const cur = Math.min(strokeIdx, strokes.length - 1);
   const head = pointAt(strokes[cur], cums[cur], progress[cur]);
@@ -131,6 +149,7 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   };
 
   const demo = (idx: number) => {
+    dragRef.current = null;
     setState('demo');
     const target = totals[idx] * 0.35;
     const dur = 1400 / STROKE_SPEED[currentSettings().strokeSpeed].speed;
@@ -138,24 +157,26 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
     const tick = (t: number) => {
       const k = Math.min(1, (t - t0) / dur);
       setProgress((p) => { const n = [...p]; n[idx] = Math.max(n[idx], target * k); return n; });
-      if (k < 1) requestAnimationFrame(tick);
-      else { setFails(0); setState('ready'); }
+      if (k < 1) demoFrame.current = requestAnimationFrame(tick);
+      else { demoFrame.current = null; failsRef.current = 0; setFails(0); setState('ready'); }
     };
-    requestAnimationFrame(tick);
+    demoFrame.current = requestAnimationFrame(tick);
   };
 
   const registerFail = () => {
     totalFails.current += 1;
     onMistake(cur);
     encourage();
-    setFails((f) => {
-      const nf = f + 1;
-      if (nf >= 3) setTimeout(() => demo(cur), 450);
-      return nf;
-    });
+    const nf = ++failsRef.current;
+    setFails(nf);
+    // Schedule exactly once for this group of failures, outside a state updater.
+    if (nf === 3) later(() => demo(cur), 450);
   };
 
   const finishStroke = (idx: number) => {
+    // A successful stroke supersedes delayed hints for that stroke.
+    cancelPending();
+    failsRef.current = 0;
     onCorrectStroke();
     popSound();
     setBounce((b) => b + 1);
@@ -167,10 +188,10 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
       const m = data.say.match(/\[\[(audio\/[^\]]+)\]\]/);
       if (m) say(`[[${m[1]}]]`); else say(data.say);
       celebrate('done', centerOf(svgRef.current));
-      setTimeout(() => onDone(totalFails.current), 700);
+      later(() => onDone(totalFails.current), 700);
     } else {
       setState('stroke-done');
-      setTimeout(() => { setStrokeIdx(idx + 1); setState('ready'); }, 550);
+      later(() => { setStrokeIdx(idx + 1); setState('ready'); }, 550);
     }
   };
 
@@ -198,7 +219,7 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
         dragRef.current = null;
         setState('off');
         registerFail();
-        setTimeout(() => setState((s) => (s === 'off' ? 'ready' : s)), 900);
+        later(() => setState((s) => (s === 'off' ? 'ready' : s)), 900);
       }
       return;
     }
@@ -222,7 +243,17 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
     if (dragRef.current === e.pointerId) dragRef.current = null;
   };
 
-  useEffect(() => { setProgress(strokes.map(() => 0)); setStrokeIdx(0); setFails(0); setState('ready'); doneRef.current = false; totalFails.current = 0; }, [data.char, strokes]);
+  useEffect(() => {
+    setProgress(strokes.map(() => 0));
+    setStrokeIdx(0);
+    setFails(0);
+    setState('ready');
+    doneRef.current = false;
+    totalFails.current = 0;
+    failsRef.current = 0;
+    dragRef.current = null;
+    return cancelPending;
+  }, [data.char, strokes]);
 
   useEffect(() => {
     const instruction = {
