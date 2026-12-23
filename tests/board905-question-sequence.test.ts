@@ -21,6 +21,27 @@ describe('#905 questionSequence', () => {
     expect(qs[0].target.char).not.toBe(qs[qs.length - 1].target.char);
   });
 
+  it('圖卡只剩 1 符號：兩種題型都出、不捨題（具名例外）', async () => {
+    const { pictureQuizQuestions } = await import('../src/data/picture-quiz');
+    const lesson = { groups: [['ㄅ']], chars: [{ char: 'ㄅ', say: '[[x]]ㄅ詞' }] } as never;
+    expect(pictureQuizQuestions(lesson, 0)).toHaveLength(2);
+  });
+
+  it('ㄅㄆㄇ小測驗題庫：間隔重複複習、相鄰同題 0（不套 exact 去重縮題）', async () => {
+    // bpmf-08/09/10 測驗設計為隔題重複同一符號複習（6/6/5 題），
+    // exact 去重會縮成 4/4/2 題、稽核照原題數走第 5 題已結束（cw#511 CI 紅）。
+    // Quiz 不套 questionSequence；這裡鎖住資料本身相鄰同題 0。
+    const fs = await import('node:fs');
+    for (const id of ['bpmf-08', 'bpmf-09', 'bpmf-10']) {
+      const lesson = JSON.parse(fs.readFileSync(`public/content/${id}.json`, 'utf8'));
+      for (const quiz of lesson.quizzes) {
+        for (let i = 1; i < quiz.items.length; i += 1) {
+          expect(quiz.items[i].sentence).not.toBe(quiz.items[i - 1].sentence);
+        }
+      }
+    }
+  });
+
   it('大量種子：同一輪 exact 重複 0、相鄰同 prompt 0、wrap 邊界同題 0', () => {
     for (let seed = 1; seed <= 2000; seed += 1) {
       const rand = seededRandom(seed);

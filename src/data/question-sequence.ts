@@ -30,6 +30,9 @@ export function arrangeNoAdjacent<T>(
     const key = promptKey(item);
     buckets.set(key, [...(buckets.get(key) ?? []), item]);
   }
+  // 只剩 1 種 prompt（如圖卡只剩 1 符號、兩種題型）：無法避相鄰，
+  // 具名例外照出全部（exact 已去重），不捨題。
+  if (buckets.size === 1) return [...items];
   const out: T[] = [];
   let last = previousKey;
   for (;;) {

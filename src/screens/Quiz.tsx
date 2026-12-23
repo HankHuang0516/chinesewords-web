@@ -3,7 +3,6 @@ import { isClayLesson } from '../appInfo';
 import type { Lesson } from '../data/types';
 import { Ruby } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
-import { questionSequence } from '../data/question-sequence';
 import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
@@ -46,12 +45,7 @@ export function Quiz({
   const finishedRef = useRef(false);
   const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
 
-  // #905：同一輪 exact 同題只留一筆、同句不同空格重排不相鄰、首尾不同題。
-  const items = useMemo(
-    () => questionSequence(quiz?.items ?? [], (i) => `${i.sentence}|${i.blank}|${i.answer}`, (i) => i.sentence),
-    [quiz],
-  );
-  const item = items[itemIdx];
+  const item = quiz?.items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
   const listen = Boolean(item?.say); // 注音關卡：聽音選符號，沒有句子
   const prompt = item ? item.say ?? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
@@ -156,7 +150,7 @@ export function Quiz({
     if (phase !== 'correct') return;
     stopSaying();
     window.scrollTo(0, 0);
-    if (itemIdx + 1 < items.length) {
+    if (itemIdx + 1 < quiz.items.length) {
       setItemIdx(itemIdx + 1);
       setPhase('answer');
     } else {
@@ -194,10 +188,10 @@ export function Quiz({
       ) : phase !== 'finished' ? (
         <section className="quiz-body">
           <p className="quiz-progress" data-testid="quiz-progress">
-            {clay && <span className="clay-quiz-track" aria-hidden="true">{items.map((_, i) =>
+            {clay && <span className="clay-quiz-track" aria-hidden="true">{quiz.items.map((_, i) =>
               <Art key={i} id={`ui/stage-skins/quiz-dot-${i <= itemIdx ? 'done' : 'todo'}`} decorative />
             )}</span>}
-            <span>第 {itemIdx + 1} 題／共 {items.length} 題</span>
+            <span>第 {itemIdx + 1} 題／共 {quiz.items.length} 題</span>
           </p>
           <div className="quiz-sentence" aria-label={`句子：${item.sentence}，空格要填哪個字`}>
             <TileBoard
@@ -231,7 +225,7 @@ export function Quiz({
               <p className="build-prompt">{listen ? '聽聲音，把對的符號拖進空格' : '看圖，把對的字拖進空格'} <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
             )}
             <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
-              {itemIdx + 1 < items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
+              {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
             </button>
           </div>
         </section>
