@@ -24,27 +24,19 @@ export function arrangeNoAdjacent<T>(
   promptKey: (item: T) => string,
   previousKey?: string,
 ): T[] {
-  // 同 prompt 分桶、每次先拿剩最多的非上一題，避免同句佔多數時尾端被迫相鄰。
-  const buckets = new Map<string, T[]>();
-  for (const item of items) {
-    const key = promptKey(item);
-    buckets.set(key, [...(buckets.get(key) ?? []), item]);
-  }
+  // 穩定排序：盡量照課程資料原順序出題，只在下一題會與上一題同 prompt 時，
+  // 才把後面第一題不同 prompt 的題目提前（被跳過的題目下一輪再出）。
+  // 不要用分桶重排整組：那會把同句佔多數的題目整批搬到最前面，
+  // 打亂課程順序，也讓照原順序走的稽核／E2E 對不上現題（cw#510 CI 紅）。
+  const remaining = [...items];
   const out: T[] = [];
   let last = previousKey;
   for (;;) {
-    let bestKey: string | undefined;
-    let bestCount = 0;
-    for (const [key, bucket] of buckets) {
-      if (key !== last && bucket.length > bestCount) {
-        bestKey = key;
-        bestCount = bucket.length;
-      }
-    }
-    if (bestKey === undefined) break;
-    const picked = buckets.get(bestKey)!.shift()!;
+    const idx = remaining.findIndex((item) => promptKey(item) !== last);
+    if (idx === -1) break;
+    const [picked] = remaining.splice(idx, 1);
     out.push(picked);
-    last = bestKey;
+    last = promptKey(picked);
   }
   // 只剩同 prompt 的過剩題（同句不同空格佔絕大多數）：相鄰絕不同題優先，
   // 過剩的同題本輪不出（exact 同題已先去重，這裡是同句異空格的過剩量）。

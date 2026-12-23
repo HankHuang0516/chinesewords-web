@@ -234,13 +234,39 @@ if (require.main === module) (async () => {
     await page.evaluate(() => sessionStorage.setItem('overflow-audit-progress', 'clear'));
     await page.reload();
 
+    // #905 起出題會去重／避相鄰同題而換位，稽核不假設畫面順序＝資料順序：
+    // 照現題 aria-label（句子＋空格位置）回查資料裡那一題的答案再拖。
+    const currentQuizItem = async (lesson, qi) => {
+      const aria = await page.locator('.quiz-sentence').first().getAttribute('aria-label').catch(() => null);
+      const written = aria?.match(/^句子：(.+)，空格要填哪個字$/)?.[1];
+      if (!written) return null;
+      const candidates = lesson.quizzes[qi].items.filter((x) =>
+        x.ruby.map((r, i) => (i === x.blank ? '空格' : r.c)).join('') === written);
+      if (candidates.length <= 1) return candidates[0] ?? null;
+      // 空格句相同、只差答案字時，先用題圖 alt（art 描述，句幹已遮空格）消歧，
+      // 如「空格手拍一下」左手／右手兩題選項集合也相同、只有圖不同。
+      const picAlt = await page.locator('[data-testid="quiz-pic"] [data-art-id]').first()
+        .evaluate((el) => el.getAttribute('alt') ?? el.getAttribute('aria-label')).catch(() => null);
+      if (picAlt) {
+        const byAlt = candidates.find((x) => {
+          const stem = x.sentence.replace(/[。！？!?]+$/u, '');
+          const desc = stem ? x.art.split(stem).join(written.replace(/[。！？!?]+$/u, '')) : x.art;
+          return desc === picAlt;
+        });
+        if (byAlt) return byAlt;
+      }
+      // 再用畫面字卡集合消歧（如「空格個蘋果」二／一）。
+      const tiles = await page.getByTestId('tile').evaluateAll((els) => els.map((el) => el.dataset.char).sort().join(''));
+      return candidates.find((x) => [...x.options].sort().join('') === tiles) ?? candidates[0];
+    };
+
     // Test the first quiz with five wrong attempts (no simulated state changes).
     const exhaustedLesson = lessons['k1-00'] ?? lessons[ids[0]];
-    const firstItem = exhaustedLesson?.quizzes?.[0]?.items?.[0];
-    const wrongChar = firstItem?.options.find(option => option !== firstItem.answer);
-    if (!wrongChar) throw new Error('缺少可驗證零顆心的測驗');
     await seedLearned(exhaustedLesson);
     await goto(`/lesson/${exhaustedLesson.id}/quiz/0`);
+    const firstItem = await currentQuizItem(exhaustedLesson, 0) ?? exhaustedLesson?.quizzes?.[0]?.items?.[0];
+    const wrongChar = firstItem?.options.find(option => option !== firstItem.answer);
+    if (!wrongChar) throw new Error('缺少可驗證零顆心的測驗');
     await page.locator('[data-hearts="5"]').waitFor({ timeout: 8000 });
     await page.getByTestId('slot').first().waitFor({ timeout: 8000 });
     for (let i = 0; i < 5; i += 1) {
@@ -272,8 +298,11 @@ if (require.main === module) (async () => {
       await seedLearned(L);
       for (let qi = 0; qi < L.quizzes.length; qi++) {
         await goto(`/lesson/${id}/quiz/${qi}`);
-        for (let ii = 0; ii < L.quizzes[qi].items.length; ii++) {
-          const it = L.quizzes[qi].items[ii];
+        // 去重後題數可能少於資料筆數，照畫面「共 N 題」走，不照資料長度。
+        const progText = await page.getByTestId('quiz-progress').textContent().catch(() => '');
+        const total = Number(progText?.match(/共\s*(\d+)\s*題/)?.[1]) || L.quizzes[qi].items.length;
+        for (let ii = 0; ii < total; ii++) {
+          const it = await currentQuizItem(L, qi) ?? L.quizzes[qi].items[ii];
           await check(`${id} 測驗${qi + 1} 第${ii + 1}題 作答中`);
           let ok = await drag(it.answer);
           const nextBtn = page.locator('[data-testid="btn-next"]:enabled');

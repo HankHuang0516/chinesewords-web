@@ -59,6 +59,22 @@ describe('#905 questionSequence', () => {
     expect(seq.map((i) => `${i.sentence}|${i.blank}`)).toEqual(['拍一拍|0', '拍手|0']);
   });
 
+  it('穩定排序：只在相鄰衝突時換位，不整組重排（cw#510 audit 對不上現題）', () => {
+    // k1-01 測驗2 原順序：同句「左手上，右手下」在第 3、4 題相鄰，
+    // 只把第 5 題提前到第 4 位，其餘照原順序（分桶重排會把同句搬到最前）。
+    const items = [
+      { sentence: '你拍手，他也拍手', blank: 4, answer: '他' },
+      { sentence: '他也拍手', blank: 1, answer: '也' },
+      { sentence: '左手上，右手下', blank: 2, answer: '上' },
+      { sentence: '左手上，右手下', blank: 6, answer: '下' },
+      { sentence: '拍一下', blank: 2, answer: '下' },
+    ];
+    const seq = questionSequence(items, (i) => `${i.sentence}|${i.blank}|${i.answer}`, (i) => i.sentence);
+    expect(seq.map((i) => i.answer)).toEqual(['他', '也', '上', '下', '下']);
+    expect(seq[0].sentence).toBe('你拍手，他也拍手');
+    for (let i = 1; i < seq.length; i += 1) expect(seq[i].sentence).not.toBe(seq[i - 1].sentence);
+  });
+
   it('1 題、2 題邊界不當機不無限迴圈；答錯複習不緊接重出', () => {
     expect(questionSequence(['拍一拍'], (x) => x)).toEqual(['拍一拍']);
     expect(questionSequence(['拍一拍', '拍一拍'], (x) => x)).toEqual(['拍一拍']);

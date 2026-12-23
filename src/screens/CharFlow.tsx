@@ -382,10 +382,15 @@ export function CharFlow({
   // #905：拼詞與拼句是同一輪連續出題，以內容去重——拼句不得重出拼詞已出的詞
   // （k1-01「拍」：拼詞「拍一拍」後拼句又是「拍一拍」），同組內重複也只留第一筆。
   const words = useMemo(() => dedupeQuestions(data.words, (w) => w.w), [data.words]);
+  // 直接進拼句關（地圖點選／深連結）時上一題不是拼詞，不套跨關去重，
+  // 否則 k1-01「拍」拼句只剩「拍一拍」被濾光、整關空白走不下去。
+  const enteredAtSentence = useRef(step === 'sentence').current;
   const sentences = useMemo(() => {
+    const deduped = dedupeQuestions(data.sentences, (sent) => sent.text);
+    if (enteredAtSentence) return deduped;
     const wordTexts = new Set(words.map((w) => w.w));
-    return dedupeQuestions(data.sentences, (sent) => sent.text).filter((sent) => !wordTexts.has(sent.text));
-  }, [data.sentences, words]);
+    return deduped.filter((sent) => !wordTexts.has(sent.text));
+  }, [data.sentences, words, enteredAtSentence]);
   const word = words[wordIdx];
   const sentence = sentences[sentIdx];
   const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
