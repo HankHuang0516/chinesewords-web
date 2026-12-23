@@ -77,13 +77,28 @@ export function migrate(raw: unknown): Progress {
   return emptyProgress();
 }
 
-export function loadProgress(fallback: Progress = emptyProgress()): Progress {
+export interface ProgressSnapshot {
+  // undefined means the browser refused the read; null means there is no saved progress.
+  raw: string | null | undefined;
+  progress: Progress;
+}
+
+export function readProgressSnapshot(fallback: Progress = emptyProgress()): ProgressSnapshot {
+  let raw: string | null;
   try {
-    const s = localStorage.getItem(KEY);
-    return s === null ? fallback : migrate(JSON.parse(s));
+    raw = localStorage.getItem(KEY);
   } catch {
-    return fallback;
+    return { raw: undefined, progress: fallback };
   }
+  try {
+    return { raw, progress: raw === null ? emptyProgress() : migrate(JSON.parse(raw)) };
+  } catch {
+    return { raw, progress: fallback };
+  }
+}
+
+export function loadProgress(fallback: Progress = emptyProgress()): Progress {
+  return readProgressSnapshot(fallback).progress;
 }
 
 export function saveProgress(p: Progress): boolean {
