@@ -24,11 +24,14 @@ export function Ruby({
   size = 56,
   color,
   showZhuyin = true,
+  hideZhuyinLabel = false,
 }: {
   item: RubyChar;
   size?: number;
   color?: string;
   showZhuyin?: boolean;
+  /** 看板 #906：注音默認隱藏時，讀屏標籤也不洩注音；預設不影響其他頁。 */
+  hideZhuyinLabel?: boolean;
 }) {
   const settings = useSettings();
   const z = showZhuyin && settings.zhuyin ? item.z : null;
@@ -37,7 +40,7 @@ export function Ruby({
     <span
       className="ruby"
       style={{ fontSize: size, color }}
-      aria-label={z ? `${item.c} ${z}` : item.c}
+      aria-label={z && !hideZhuyinLabel ? `${item.c} ${z}` : item.c}
     >
       <span className="ruby-char" data-ui="char">{item.c}</span>
       {parts && (

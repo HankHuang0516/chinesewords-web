@@ -86,7 +86,13 @@ test('十一、十二、二十三的黏土計數插圖不相同', async ({ page 
 test('量詞個顯示輕聲，個子的個維持四聲', async ({ page }) => {
   await unlockStoriesForTest(page, 'k1-00');
   await page.goto('./#/lesson/k1-00/quiz/0');
+  // 看板 #906：小測驗注音默認隱藏，讀屏標籤也不洩注音；選錯後才浮現輕聲標籤。
+  await expect(page.getByLabel('個 ˙ㄍㄜ', { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel('個', { exact: true })).toBeVisible();
+  await drop(page, '一');
   await expect(page.getByLabel('個 ˙ㄍㄜ', { exact: true })).toBeVisible();
+  // 答錯後測驗進行中，離開會跳確認框；接受後才跳拼詞頁。
+  page.once('dialog', (dialog) => dialog.accept());
   await page.goto(`./#/lesson/k1-04/char/${encodeURIComponent('子')}/word`);
   await expect(page.getByTestId('slot').first()).toHaveAttribute('data-expected', '個');
   await expect(page.getByLabel('個 ㄍㄜˋ', { exact: true })).toBeVisible();

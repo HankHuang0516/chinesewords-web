@@ -60,6 +60,7 @@ export function TileBoard({
   beforeSlots,
   afterSlots,
   middle,
+  hideZhuyinLabel = false,
 }: {
   slots: RubyChar[];
   tiles: Tile[];
@@ -75,6 +76,8 @@ export function TileBoard({
   afterSlots?: ReactNode;
   /** 格子列與字卡區之間（測驗的圖） */
   middle?: ReactNode;
+  /** 看板 #906：小測驗注音隱藏時讀屏不洩注音；預設不影響其他頁。 */
+  hideZhuyinLabel?: boolean;
 }) {
   const [placed, setPlaced] = useState<(string | null)[]>(() => {
     if (!completed) return slots.map(() => null);
@@ -186,7 +189,7 @@ export function TileBoard({
               }}
             >
               {placedTile ? (
-                <Ruby item={placedTile.item} size={slotSize * 0.62} />
+                <Ruby item={placedTile.item} size={slotSize * 0.62} hideZhuyinLabel={hideZhuyinLabel} />
               ) : null}
             </div>
           );
@@ -224,7 +227,7 @@ export function TileBoard({
                 });
               }}
             >
-              <Ruby item={t.item} size={44} />
+              <Ruby item={t.item} size={44} hideZhuyinLabel={hideZhuyinLabel} />
             </button>
           ),
         )}
@@ -235,7 +238,7 @@ export function TileBoard({
           style={{ left: drag.x, top: drag.y }}
           aria-hidden
         >
-          <Ruby item={dragTile.item} size={44} />
+          <Ruby item={dragTile.item} size={44} hideZhuyinLabel={hideZhuyinLabel} />
         </div>
       )}
     </div>
