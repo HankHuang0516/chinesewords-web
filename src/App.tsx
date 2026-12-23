@@ -207,6 +207,13 @@ export default function App() {
       };
     } else if (pending === null) {
       pendingProgressRef.current = null;
+      // A rejected explicit import/clear must not apply next, but it may
+      // have observed a newer external snapshot. Keep that known current
+      // value for a later read failure, just as exporting does.
+      if (snapshot.raw !== undefined) {
+        progressRef.current = current;
+        setProgress(current);
+      }
     }
     if (requireSaved && !saved) return false;
     progressRef.current = next;
