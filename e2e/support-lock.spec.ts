@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SUPPORT_COPY, SUPPORT_URL } from '../src/support/lesson-access';
+import { SUPPORT_COPY, SUPPORT_LOGIN_HELP, SUPPORT_URL } from '../src/support/lesson-access';
 import { emptyProgress, markLearned } from '../src/progress/progress';
 
 async function seed(page: Page, stars: number) {
@@ -44,6 +44,7 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   const panel = page.getByTestId('support-panel');
   await expect(panel).toBeVisible();
   await expect(panel.getByTestId('support-copy')).toHaveText(SUPPORT_COPY);
+  await expect(panel.getByTestId('support-login-help')).toHaveText(SUPPORT_LOGIN_HELP);
   const external = panel.getByTestId('support-external');
   await expect(external).toHaveAttribute('href', SUPPORT_URL);
   await expect(external).toHaveAttribute('rel', 'noopener noreferrer');
@@ -66,7 +67,11 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await expect(page.locator('html')).toHaveAttribute('data-opened-url', SUPPORT_URL);
   await expect(page.locator('html')).toHaveAttribute('data-opened-target', '_blank');
   await expect(page.locator('html')).toHaveAttribute('data-opened-features', 'noopener,noreferrer');
-  await panel.getByRole('button', { name: '還沒，先返回' }).click();
+  await expect(panel.getByRole('button', { name: '還沒，先返回' })).toBeVisible();
+  // 看板 #963：停在粉專首頁的家長，登入後回來可以再開一次
+  await panel.getByTestId('support-reopen').click();
+  await expect(external).toBeVisible();
+  await panel.getByRole('button', { name: '返回', exact: true }).click();
   await expect(panel).toHaveCount(0);
   await expect(page).toHaveURL(/#\/$/);
   // Direct hashes cannot bypass the lock and receive the same support panel.

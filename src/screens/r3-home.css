@@ -313,3 +313,20 @@
   /* 「第幾課」貼在圖上，底色要蓋得住圖 */
   #root .home.screen .lesson-no { background: var(--panel) !important; color: var(--ink) !important; padding-inline: var(--space-8) !important; }
 }
+
+/* 看板 #963：總複習這顆原本是黑框的平面黃塊，改用站上同一塊黏土木牌（九宮格，四角不變形），
+   右邊加播放鈕看得出可以按。只改首頁這顆，考試頁不動。 */
+#root .home.screen .exam-banner {
+  position: relative; width: min(100% - var(--space-16), var(--size-content-max)); margin: var(--space-8) auto; padding: var(--space-4) var(--space-32) var(--space-4) 0;
+  border: 24px solid transparent; border-image: var(--exam-banner-skin) 30 34 fill / 24px 26px;
+  background: none !important; box-shadow: none !important; line-height: 1.3 !important; text-align: center;
+}
+#root .home.screen .exam-banner small { font-size: var(--fs-xs) !important; color: var(--primary-ink) !important; }
+#root .home.screen .exam-banner::after {
+  content: ''; position: absolute; right: calc(var(--space-8) * -1); top: 50%; width: 36px; height: 36px; transform: translateY(-50%);
+  background: var(--exam-banner-play) center / contain no-repeat;
+}
+/* 「找課程」和學期標題的深色字原本直接壓在草地、彩虹上，加底板才看得清楚 */
+#root .home.screen .home-search-label, #root .home.screen .term-title:not(.home-visually-hidden) {
+  width: fit-content; padding: var(--space-4) var(--space-16); background: var(--panel); border-radius: var(--radius-pill) !important;
+}
