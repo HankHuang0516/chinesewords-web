@@ -47,3 +47,21 @@ test('同一返回頁面恢復高度後仍會回復原位置',async({page})=>{
   await style.evaluate(el=>(el as Element).remove());
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(initial);
 });
+
+test('返回頁載入期間手動捲動，內容變高後不被重試拉走',async({page},info)=>{
+  const {style,initial}=await openReturn(page);
+  // Genuine wheel input while the return is clamped. The user wants the top
+  // instead of the historical position; late content must not override it.
+  await page.evaluate(()=>window.addEventListener('wheel',()=>{
+    (window as any).qaWheelSeen=true;
+  },{once:true,capture:true}));
+  await page.mouse.move(100,100);
+  await page.mouse.wheel(0,-300);
+  await expect.poll(()=>page.evaluate(()=>(window as any).qaWheelSeen)).toBe(true);
+  await style.evaluate(el=>(el as Element).remove());
+  await page.waitForTimeout(350);
+  const y=await page.evaluate(()=>scrollY);
+  console.log(`initial=${initial} after wheel and layout growth=${y}`);
+  if(process.env.QA_SHOTS)await page.screenshot({path:`${process.env.QA_SHOTS}/manual-${info.project.name}.png`});
+  expect(y).toBeLessThan(initial-5);
+});
