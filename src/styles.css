@@ -932,6 +932,14 @@ button {
 .quiz-correct-text { font-size: 32px; font-weight: 800; margin: 0; }
 .quiz-stars { font-size: 72px; letter-spacing: 8px; }
 .quiz-stars-empty { color: #adb5bd; }
+/* 看板 #985：完成畫面左重做、右下一關同一列首屏可見，不用滑。 */
+.quiz-finished-actions {
+  display: flex; gap: 12px; width: min(100%, 560px); padding: 0 10px; box-sizing: border-box;
+}
+.quiz-finished-actions .big-btn {
+  flex: 1 1 0; min-width: 0; min-height: 64px; white-space: nowrap;
+}
+.finished-last-note { margin: 0; font-size: 18px; font-weight: 700; opacity: .8; }
 .tile-shake { background: #ffe3e3; }
 .quiz-demo {
   position: fixed; z-index: 65; pointer-events: none;

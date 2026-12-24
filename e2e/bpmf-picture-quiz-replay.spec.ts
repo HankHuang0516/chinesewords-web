@@ -36,6 +36,9 @@ test('圖卡複習較低分的重玩保留原有三星，仍記錄本輪錯題',
     await expect(next).toBeEnabled();
     await next.click();
   }
+  // 看板 #985：完成先停完成畫面（最後一站右鈕明寫回地圖），按了才回地圖。
+  await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+  await page.getByTestId('btn-back-map').click();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
   await page.reload();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
@@ -49,6 +52,9 @@ test('圖卡重玩半途返回不扣星也不存錯題，下一輪從第 1 題�
   await page.getByTestId('btn-picquiz-next').click();
   await expect(page.locator('.picture-quiz .flow-dots')).toHaveText('2 / 6');
   await page.getByTestId('btn-picquiz-back').click();
+  // 看板 #985：完成先停完成畫面（最後一站右鈕明寫回地圖），按了才回地圖。
+  await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+  await page.getByTestId('btn-back-map').click();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
   await page.reload();
   expect(await saved(page)).toEqual({stars:3,misses:0});
@@ -77,6 +83,8 @@ for (const [wrongAttempts, expectedStars] of [[2, 2], [3, 1]] as const) {
         await next.tap();
       }
     }
+    await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+    await page.getByTestId('btn-back-map').tap();
     const mapStars = page.locator('.clay-map-stars');
     await expect(mapStars).toHaveAttribute('aria-label', `本課已得 ${expectedStars + 3} 顆星`);
     await page.reload();

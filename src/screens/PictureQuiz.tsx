@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { pictureQuizQuestions, repWord, unambiguousOthers } from '../data/picture-quiz';
-import { Art, lessonArtId } from '../art/Art';
+import { Art, ArtStars, lessonArtId } from '../art/Art';
+import { YuanyuanFigure } from '../components/YuanyuanFigure';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { seededShuffle } from '../components/TileBoard';
@@ -13,11 +14,13 @@ import './picture-quiz.css';
  * 圖卡複習（看板 #53）：看圖找符號、符號找圖交替出題。
  * 選項只出已學過（本組）的符號，答錯不扣心、正確的發光。
  */
-export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
+export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   lesson: Lesson;
   groupIndex: number;
   onBack: () => void;
   onFinish: (result: { stars: number; mistakes: { itemIndex: number; chose: string }[] }) => void;
+  /** 下一站（地圖站點順序）；null＝最後一站或未解鎖，右鈕明寫回地圖。 */
+  onNext?: (() => void) | null;
 }) {
   const questions = useMemo(() => pictureQuizQuestions(lesson, groupIndex), [lesson, groupIndex]);
   const chars = useMemo(() => questions.filter(q => q.kind === 'pic-to-sym').map(q => q.target), [questions]);
@@ -27,6 +30,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   const [solved, setSolved] = useState(false);
   const [mistakes, setMistakes] = useState<{ itemIndex: number; chose: string }[]>([]);
   const [burst, setBurst] = useState(false);
+  const [finished, setFinished] = useState(false);
   const q = questions[idx];
   const options = useMemo(
     () => {
@@ -52,6 +56,42 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
 
   if (!q) return null;
   const word = repWord(q.target.say);
+  if (finished) {
+    return (
+      <main className="screen flow-screen picture-quiz">
+        <header className="topbar">
+          <button type="button" className="round-btn" aria-label="回地圖" data-testid="btn-picquiz-back" onClick={onBack}>
+            <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
+          </button>
+          <h1 className="map-title">圖卡複習</h1>
+          <span className="flow-dots" aria-hidden>{questions.length} / {questions.length}</span>
+        </header>
+        <section className="quiz-body quiz-finished" data-testid="picquiz-finished">
+          <YuanyuanFigure size={104} action="celebrate" />
+          <p className="big-message">圖卡複習做完了！</p>
+          <div className="quiz-stars" data-testid="picquiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
+            <ArtStars count={stars} empty={3 - stars} />
+          </div>
+          <div className="quiz-finished-actions">
+            <button type="button" className="big-btn" data-testid="btn-picquiz-retry" onClick={retry}>
+              再玩一次
+            </button>
+            {onNext ? (
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={onNext}>
+                下一關 <Art id="ui/stage-skins/quiz-next" alt="右箭頭" decorative />
+              </button>
+            ) : (
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={onBack}>
+                回地圖 <Art id="ui/map" alt="地圖" decorative />
+              </button>
+            )}
+          </div>
+          {!onNext && <p className="finished-last-note">這是最後一關了，回地圖選下一課。</p>}
+        </section>
+        {burst && <StarBurst onDone={() => setBurst(false)} />}
+      </main>
+    );
+  }
 
   const pick = (c: string) => {
     if (solved) return;
@@ -67,13 +107,28 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
     }
   };
 
+  const stars = mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1;
   const next = () => {
     stopSaying();
     if (idx + 1 < questions.length) setIdx(idx + 1);
     else {
-      onFinish({ stars: mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1, mistakes });
-      onBack();
+      // 看板 #985：完成先停在完成畫面（左再玩一次、右下一關），不直接回地圖找下一站。
+      onFinish({ stars, mistakes });
+      setFinished(true);
+      setBurst(true);
+      celebrate('finish');
+      sayFeedback('complete', `圖卡複習做完了，得到 ${stars} 顆星！`);
     }
+  };
+  const retry = () => {
+    stopSaying();
+    window.scrollTo(0, 0);
+    setIdx(0);
+    setWrong([]);
+    setSolved(false);
+    setMistakes([]);
+    setBurst(false);
+    setFinished(false);
   };
 
   return (

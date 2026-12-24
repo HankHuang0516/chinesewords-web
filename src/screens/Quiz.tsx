@@ -26,11 +26,14 @@ export function Quiz({
   quizIndex,
   onBack,
   onFinish,
+  onNext,
 }: {
   lesson: Lesson;
   quizIndex: number;
   onBack: () => void;
   onFinish: (result: QuizResult) => void;
+  /** 下一站（地圖站點順序）；null＝最後一站或未解鎖，右鈕明寫回地圖。 */
+  onNext?: (() => void) | null;
 }) {
   const quiz = lesson.quizzes[quizIndex];
   const [itemIdx, setItemIdx] = useState(0);
@@ -237,14 +240,22 @@ export function Quiz({
             <ArtStars count={stars} empty={3 - stars} />
           </div>
           <Hearts left={hearts} />
-          <button
-            type="button"
-            className="big-btn big-btn-primary next-btn"
-            data-testid="btn-back-map"
-            onClick={onBack}
-          >
-            回地圖 <Art id="ui/map" alt="地圖" decorative />
-          </button>
+          {/* 看板 #985：完成畫面左重做、右下一關，首屏不用滑；回地圖退左上返回。 */}
+          <div className="quiz-finished-actions">
+            <button type="button" className="big-btn" data-testid="btn-retry" onClick={retry}>
+              再玩一次
+            </button>
+            {onNext ? (
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={onNext}>
+                下一關 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative />
+              </button>
+            ) : (
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={onBack}>
+                回地圖 <Art id="ui/map" alt="地圖" decorative />
+              </button>
+            )}
+          </div>
+          {!onNext && <p className="finished-last-note">這是最後一關了，回地圖選下一課。</p>}
         </section>
       )}
       {demo && phase === 'answer' && (
