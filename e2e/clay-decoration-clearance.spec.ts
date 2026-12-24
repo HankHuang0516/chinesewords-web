@@ -42,11 +42,11 @@ for (const [width, height] of [[360,640],[360,780],[412,730],[1024,768]]) {
       if (width >= 412) await expect(art).toBeVisible();
       const controls = '.quiz-finished button, .quiz-finished h1';
       expect.soft(await overlappingPixels(art, controls), `${id} 結算`).toEqual([]);
-      const back = page.getByTestId('btn-next-stage'); // 看板 #982
+      const next = page.getByTestId('btn-next-stage'); // 看板 #982：右邊下一關
       const replay = page.getByRole('button', { name:'再玩一次' });
-      await expect(back).toBeInViewport({ ratio:1 });
+      await expect(next).toBeInViewport({ ratio:1 });
       await expect(replay).toBeInViewport({ ratio:1 });
-      await back.click();
+      await page.getByRole('button', { name: '回地圖' }).click(); // 看板 #982：回地圖在左上返回鈕
       await expect(page).toHaveURL(new RegExp(`/lesson/${id}$`));
     }
     await page.route('**/BUILD.txt', route => route.fulfill({
