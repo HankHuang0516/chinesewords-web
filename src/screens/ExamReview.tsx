@@ -131,8 +131,17 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     }
     persist(s);
     await loadChars(s);
+    // 看板 #979：開始寫加一筆瀏覽紀錄，返回先回選範圍（保留選擇），
+    // 再返回才回上一層，不跳級回首頁。
+    window.history.pushState({ examReview: 'writing' }, '');
     setPhase(s.cursor >= s.queue.length ? 'round-end' : 'writing');
   };
+
+  useEffect(() => {
+    const onPop = () => setPhase(prev => (prev === 'select' ? prev : 'select'));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   useEffect(() => {
     // 佇列已寫完卻還在 writing（例如舊存檔）→ 直接結算，不卡載入中。
@@ -192,7 +201,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
               if (s.cursor >= s.queue.length) setPhase('round-end');
               else setSession(s);
             }}
-            onBackToMap={onBack}
+            onBackToMap={() => window.history.back()}
           />
         )}
       </div>
@@ -322,7 +331,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
           </p>
         ) : (
           <>
-            <div className="exam-row"><span>要寫的字（去重後）</span><b data-testid="exam-char-count">{scope?.chars.length ?? 0} 字</b></div>
+            <div className="exam-row"><span>要寫的字（重複的字只算一次）</span><b data-testid="exam-char-count">{scope?.chars.length ?? 0} 字</b></div>
             <button type="button" className="exam-big" data-testid="exam-start"
               disabled={!scope || scope.chars.length === 0} onClick={() => void start(false)}>
               開始寫<small>你念我寫・全部白紙，寫到全部過關</small>

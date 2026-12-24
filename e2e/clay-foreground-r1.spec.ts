@@ -49,6 +49,7 @@ test('家長頁保留紀錄與備份，逐字紀錄改用卡片', async ({ page 
   await expect(page.getByTestId('parent-total-time')).toContainText('總學習時間');
   await expect(page.getByRole('button', { name: '匯出進度' })).toBeVisible();
   await expect(page.getByText('匯入進度', { exact: true })).toBeVisible();
+  for (const g of await page.getByTestId('parent-group-toggle').all()) await g.click();
   await page.getByTestId('parent-lesson-toggle').first().click();
   const card = page.locator('.r1-practice-card').first();
   for (const name of ['描寫次數', '錯幾筆', '最後練習']) await expect(card.getByText(name)).toBeVisible();

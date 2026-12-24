@@ -9,6 +9,7 @@ import './clay-parent.css';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { ParentFeedback } from '../components/ParentFeedback';
 import { ExamRangeSettings } from './ExamReview';
+import { storageKey } from '../support/qa-mode';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -81,6 +82,14 @@ export function Parent({
   };
   // 只展開有進度的課，其餘收合（家長頁不要太長）；點標題可展開/收合
   const [expandedOverride, setExpandedOverride] = useState<Record<string, boolean>>({});
+  // 看板 #979：未練課次依版本收合，預設只列練過的課；其他可逐層展開。
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const currentPublisher = (() => {
+    try {
+      const saved = localStorage.getItem(storageKey('chinesewords-version'));
+      return ({ k: 'kangxuan', n: 'nani', h: 'hanlin' } as Record<string, string>)[saved ?? ''] ?? 'kangxuan';
+    } catch { return 'kangxuan'; }
+  })();
 
   useEffect(() => {
     let alive = true;
@@ -111,6 +120,91 @@ export function Parent({
   const seconds = progress.totalSeconds % 60;
   const elapsed = minutes > 0 ? `${minutes} 分鐘 ${seconds} 秒` : `${seconds} 秒`;
 
+  const hasActivity = (id: string) => {
+    const chars = Object.values(progress.chars[id] ?? {});
+    return chars.some(c => c.learnedAt || c.writeCount > 0)
+      || progress.quizMistakes.some(m => m.lessonId === id)
+      || Boolean(progress.storyRead[id])
+      || progress.quizStars[id]?.some(stars => stars > 0);
+  };
+  const practiced = entries.filter(e => hasActivity(e.id));
+  const publisherName: Record<string, string> = { kangxuan: '康軒版', nani: '南一版', hanlin: '翰林版' };
+  const unpracticedGroups = ['kangxuan', 'nani', 'hanlin']
+    .map(pub => ({ pub, list: entries.filter(e => (e.publisher ?? 'kangxuan') === pub && !hasActivity(e.id)) }))
+    .filter(g => g.list.length > 0)
+    .sort((a, b) => Number(b.pub === currentPublisher) - Number(a.pub === currentPublisher));
+  const renderLesson = (entry: (typeof entries)[number]) => {
+      const lesson = lessons[entry.id];
+      const learned = learnedCount(progress, entry.id);
+      const mistakes = progress.quizMistakes.filter((m) => m.lessonId === entry.id);
+      const expanded = expandedOverride[entry.id] ?? entry.id === recent;
+      return (
+        <section key={entry.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={entry.id} data-expanded={String(expanded)}>
+          <h2 className="parent-lesson-title">
+            <button
+              type="button"
+              className="parent-lesson-toggle"
+              data-testid="parent-lesson-toggle"
+              aria-expanded={expanded}
+              aria-label={expanded ? '收合課程紀錄' : '展開課程紀錄'}
+              onClick={() =>
+                setExpandedOverride((prev) => ({ ...prev, [entry.id]: !expanded }))
+              }
+            >
+              {expanded ? "收合" : "展開"}
+            </button>
+            <span className="parent-lesson-name">{entry.lesson === 0 ? '首課' : `第 ${entry.lesson} 課`}〈{entry.title}〉</span>
+            <span className="parent-lesson-meta">
+              完成 {learned}／{[...entry.chars].length} 個字
+              {(lesson?.quizzes ?? progress.quizStars[entry.id] ?? []).map((_, qi) => {
+                const s = quizStarsOf(progress, entry.id, qi);
+                return (
+                  <span key={qi} className="parent-quiz-stars">
+                    測驗{qi + 1}：{s > 0 ? <><ArtStars count={s} /><span>{s} 顆星</span></> : '未完成'}
+                  </span>
+                );
+              })}
+              {progress.storyRead[entry.id] && <span className="parent-quiz-stars">故事書：讀完了 <Art id="ui/book" alt="故事書" decorative /></span>}
+            </span>
+          </h2>
+          {expanded && (
+            <>
+          <ul className="r1-practice-records" aria-label="逐字練習紀錄">
+            {[...entry.chars].map((char) => {
+              const cp = progress.chars[entry.id]?.[char];
+              return <li key={char} className="r1-practice-card">
+                <strong className="parent-char">{char}</strong>
+                <dl>
+                  <div><dt>描寫次數</dt><dd>{cp?.writeCount ?? 0}</dd></div>
+                  <div><dt>錯幾筆</dt><dd>{cp?.mistakes ?? 0}</dd></div>
+                  <div><dt>最後練習</dt><dd>{formatDate(cp?.lastPracticedAt ?? '')}</dd></div>
+                </dl>
+              </li>;
+            })}
+          </ul>
+          {mistakes.length > 0 && (
+            <div className="parent-mistakes">
+              <h3>測驗錯過的題目</h3>
+              <ul>
+                {mistakes.map((m, i) => {
+                  const item = lesson?.quizzes[m.quizIndex]?.items[m.itemIndex];
+                  if (!item) return <li key={i} data-testid="parent-mistake">測驗 {m.quizIndex + 1} 第 {m.itemIndex + 1} 題，選了「{m.chose}」。{lesson || unavailable[entry.id] ? '原題目前無法顯示。' : '題目載入中。'}</li>;
+                  const shown =
+                    item.sentence.slice(0, item.blank) + '＿' + item.sentence.slice(item.blank + 1);
+                  return (
+                    <li key={i} data-testid="parent-mistake">
+                      「{shown}」他選了「{m.chose}」，答案是「{item.answer}」
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+            </>
+          )}
+        </section>
+      );
+  };
   return (
     <main className="screen parent-screen clay-parent">
       <header className="topbar">
@@ -174,80 +268,6 @@ export function Parent({
 
       </div>
 
-      {entries.map(entry => {
-        const lesson = lessons[entry.id];
-        const learned = learnedCount(progress, entry.id);
-        const mistakes = progress.quizMistakes.filter((m) => m.lessonId === entry.id);
-        const expanded = expandedOverride[entry.id] ?? entry.id === recent;
-        return (
-          <section key={entry.id} className="parent-lesson" data-testid="parent-lesson" data-lesson={entry.id} data-expanded={String(expanded)}>
-            <h2 className="parent-lesson-title">
-              <button
-                type="button"
-                className="parent-lesson-toggle"
-                data-testid="parent-lesson-toggle"
-                aria-expanded={expanded}
-                aria-label={expanded ? '收合課程紀錄' : '展開課程紀錄'}
-                onClick={() =>
-                  setExpandedOverride((prev) => ({ ...prev, [entry.id]: !expanded }))
-                }
-              >
-                {expanded ? "收合" : "展開"}
-              </button>
-              <span className="parent-lesson-name">{entry.lesson === 0 ? '首課' : `第 ${entry.lesson} 課`}〈{entry.title}〉</span>
-              <span className="parent-lesson-meta">
-                完成 {learned}／{[...entry.chars].length} 個字
-                {(lesson?.quizzes ?? progress.quizStars[entry.id] ?? []).map((_, qi) => {
-                  const s = quizStarsOf(progress, entry.id, qi);
-                  return (
-                    <span key={qi} className="parent-quiz-stars">
-                      測驗{qi + 1}：{s > 0 ? <><ArtStars count={s} /><span>{s} 顆星</span></> : '未完成'}
-                    </span>
-                  );
-                })}
-                {progress.storyRead[entry.id] && <span className="parent-quiz-stars">故事書：讀完了 <Art id="ui/book" alt="故事書" decorative /></span>}
-              </span>
-            </h2>
-            {expanded && (
-              <>
-            <ul className="r1-practice-records" aria-label="逐字練習紀錄">
-              {[...entry.chars].map((char) => {
-                const cp = progress.chars[entry.id]?.[char];
-                return <li key={char} className="r1-practice-card">
-                  <strong className="parent-char">{char}</strong>
-                  <dl>
-                    <div><dt>描寫次數</dt><dd>{cp?.writeCount ?? 0}</dd></div>
-                    <div><dt>錯幾筆</dt><dd>{cp?.mistakes ?? 0}</dd></div>
-                    <div><dt>最後練習</dt><dd>{formatDate(cp?.lastPracticedAt ?? '')}</dd></div>
-                  </dl>
-                </li>;
-              })}
-            </ul>
-            {mistakes.length > 0 && (
-              <div className="parent-mistakes">
-                <h3>測驗錯過的題目</h3>
-                <ul>
-                  {mistakes.map((m, i) => {
-                    const item = lesson?.quizzes[m.quizIndex]?.items[m.itemIndex];
-                    if (!item) return <li key={i} data-testid="parent-mistake">測驗 {m.quizIndex + 1} 第 {m.itemIndex + 1} 題，選了「{m.chose}」。{lesson || unavailable[entry.id] ? '原題目前無法顯示。' : '題目載入中。'}</li>;
-                    const shown =
-                      item.sentence.slice(0, item.blank) + '＿' + item.sentence.slice(item.blank + 1);
-                    return (
-                      <li key={i} data-testid="parent-mistake">
-                        「{shown}」他選了「{m.chose}」，答案是「{item.answer}」
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-              </>
-            )}
-          </section>
-        );
-      })}
-
-      <ExamRangeSettings index={index} />
       <section className="parent-danger">
         {!confirmClear ? (
           <button
@@ -285,6 +305,28 @@ export function Parent({
           </div>
         )}
       </section>
+
+      {practiced.length > 0 && (
+        <h2 className="parent-group-title">練過的課（{practiced.length} 課）</h2>
+      )}
+      {practiced.map(renderLesson)}
+      {unpracticedGroups.map(({ pub, list }) => (
+        <section key={pub} className="parent-group" data-testid="parent-group" data-publisher={pub}>
+          <button
+            type="button"
+            className="big-btn ui-primary-btn parent-group-toggle"
+            data-ui="primary-btn"
+            data-testid="parent-group-toggle"
+            aria-expanded={Boolean(openGroups[pub])}
+            onClick={() => setOpenGroups(prev => ({ ...prev, [pub]: !prev[pub] }))}
+          >
+            {publisherName[pub]}{pub === currentPublisher ? '（目前）' : ''}未練 {list.length} 課・{openGroups[pub] ? '收合' : '展開'}
+          </button>
+          {openGroups[pub] && list.map(renderLesson)}
+        </section>
+      ))}
+
+      <ExamRangeSettings index={index} />
     </main>
   );
 }
