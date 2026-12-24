@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SUPPORT_COPY, SUPPORT_URL } from '../support/lesson-access';
+import { SUPPORT_COPY, SUPPORT_LOGIN_HELP, SUPPORT_URL } from '../support/lesson-access';
 import { payClick, paywallView } from '../support/events';
 import { ClayPanel } from './ClayPanel';
 
@@ -72,15 +72,17 @@ export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onCo
           <h2 id="support-title">加入兩隻小豬福利社了嗎？謝謝您的支持！</h2>
           <div className="clay-panel-actions">
             <button ref={confirmButton} type="button" className="big-btn big-btn-primary" onClick={onConfirm}>我已加入，解鎖</button>
+            <button type="button" className="big-btn" data-testid="support-reopen" onClick={() => setReturned(false)}>再開訂閱頁</button>
             <button type="button" className="big-btn" onClick={onClose}>還沒，先返回</button>
           </div>
         </> : <>
         <h2 id="support-title">給爸爸媽媽</h2>
         <p data-testid="support-copy">{SUPPORT_COPY}</p>
+        <p data-testid="support-login-help" id="support-login-help">{SUPPORT_LOGIN_HELP}</p>
         <p id="support-hold-help">請爸爸媽媽長按 2 秒</p>
         <div className="clay-panel-actions">
           <a className="big-btn big-btn-primary" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer"
-            data-testid="support-external" aria-describedby="support-hold-help"
+            data-testid="support-external" aria-describedby="support-login-help support-hold-help"
             onClick={(event) => event.preventDefault()}
             onAuxClick={(event) => event.preventDefault()}
             onContextMenu={(event) => event.preventDefault()}

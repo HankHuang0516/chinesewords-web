@@ -316,3 +316,14 @@
   .clay-lesson-map .clay-map-kids { top:auto; bottom:.5%; left:40%; right:auto; width:30%; }
 }
 @media (max-width:640px) and (max-height:680px) { .clay-lesson-map .clay-map-kids { width:25%; left:42%; } }
+
+/* 看板 #963：題目圖蓋到金色畫框、提示字貼著左框。圖和字都往框內縮。 */
+.quiz-screen.clay-quiz.flow-screen .quiz-pic { padding-block:26px; }
+.quiz-screen.clay-quiz.flow-screen .build-prompt { padding-inline:32px 14px; }
+@media (min-width:761px) and (max-height:900px) { .quiz-screen.clay-quiz.flow-screen .quiz-pic { padding-block:22px; } }
+@media (min-width:761px) and (max-height:790px) { .quiz-screen.clay-quiz.flow-screen .quiz-pic > img { height:min(14dvh,106px); } }
+@media (max-width:640px) {
+  .quiz-screen.clay-quiz.flow-screen .quiz-pic { padding-block:15px; }
+  .quiz-screen.clay-quiz.flow-screen .quiz-pic > img { height:clamp(72px,15dvh,140px); }
+  .quiz-screen.clay-quiz.flow-screen .build-prompt { padding:13px 10px 7px 20px; }
+}
