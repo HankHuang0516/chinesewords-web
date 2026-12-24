@@ -23,6 +23,8 @@
   padding: 16px;
   margin: 12px auto;
   width: min(94vw, 640px);
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 .exam-card.center { text-align: center; }
@@ -62,12 +64,13 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 0; border-bottom: 2px dashed #dee2e6; font-size: 16px; flex-wrap: wrap;
 }
-.exam-stepper { display: inline-flex; align-items: center; gap: 8px; }
+.exam-stepper { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.exam-set-row > * { min-width: 0; }
 .exam-stepper button {
-  width: 38px; height: 38px; border-radius: 12px; border: 2.5px solid #22223b;
+  width: 38px; height: 38px; min-width: 38px; padding: 0; border-radius: 12px; border: 2.5px solid #22223b;
   background: #fff; font-size: 19px; font-weight: 800; cursor: pointer;
 }
-.exam-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-weight: 700; }
+.exam-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-weight: 700; flex-wrap: wrap; min-width: 0; }
 .exam-check input { width: 22px; height: 22px; }
 /* 首頁 flex order：年級列 order 2、搜尋 order 3，橫幅同 2 且 DOM 在年級列後 → 鑲嵌兩者之間 */
 #root .home.screen .exam-banner {
@@ -76,3 +79,5 @@
   margin: 10px 16px 2px;
   align-self: center;
 }
+
+.r1-parent-scene .exam-settings { grid-column: 1 / -1; width: min(100%, 640px); justify-self: center; }
