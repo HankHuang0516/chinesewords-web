@@ -18,9 +18,11 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const previousHash = useRef('');
   const restore = useRef<number | null>(null);
   const restoring = useRef(false);
+  const stopRestore = useRef<(() => void) | null>(null);
   const sameSession = (entry?: Entry) => entry?.session === active.current.session;
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
+    stopRestore.current?.();
     stopSaying();
     previousHash.current = active.current.hash;
     active.current = entry;
@@ -116,8 +118,29 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     applyScroll();
     const raf = requestAnimationFrame(applyScroll);
     const timers = [50, 150, 350].map(ms => setTimeout(applyScroll, ms));
-    const done = setTimeout(() => { applyScroll(); restoring.current = false; }, 500);
-    return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); clearTimeout(done); restoring.current = false; };
+    const done = setTimeout(() => { applyScroll(); stop(); }, 500);
+    // Once the user takes over scrolling, delayed layout restoration must
+    // not pull the viewport back or suppress their new scroll position.
+    const inputOptions = { capture: true, passive: true };
+    const scrollIntents = ['wheel', 'touchstart', 'pointerdown'] as const;
+    const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+    const onKey = (event: KeyboardEvent) => { if (scrollKeys.has(event.key)) stop(); };
+    let stopped = false;
+    function stop() {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      clearTimeout(done);
+      scrollIntents.forEach(type => window.removeEventListener(type, stop, true));
+      window.removeEventListener('keydown', onKey, true);
+      restoring.current = false;
+      if (stopRestore.current === stop) stopRestore.current = null;
+    }
+    stopRestore.current = stop;
+    scrollIntents.forEach(type => window.addEventListener(type, stop, inputOptions));
+    window.addEventListener('keydown', onKey, inputOptions);
+    return stop;
   }, [revision]);
 
   const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
