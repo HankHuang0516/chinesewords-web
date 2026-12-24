@@ -37,6 +37,7 @@ import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
+import { ExamReview } from './screens/ExamReview';
 import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
@@ -58,6 +59,7 @@ type Route =
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'parent' }
+  | { name: 'exam-review' }
   | { name: 'map'; lessonId: string }
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
   | { name: 'quiz'; lessonId: string; quizIndex: number }
@@ -73,6 +75,7 @@ export function parseHash(hash = location.hash): Route {
   if (parts[0] === 'settings') return { name: 'settings' };
   if (parts[0] === 'about') return { name: 'about' };
   if (parts[0] === 'parent') return { name: 'parent' };
+  if (parts[0] === 'exam-review') return { name: 'exam-review' };
   // Lesson IDs are lower-case, hyphen-delimited slugs in both content indexes.
   // Reject malformed IDs before indexing the lesson cache or progress.
   if (parts[0] === 'lesson' && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(parts[1] ?? '')) {
@@ -97,7 +100,7 @@ function routeHash(route: Route): string {
   if (route.name === 'home') return '#/';
   if (route.name === 'ui-showcase') return '#/ui-showcase';
   if (route.name === 'locked-grade') return `#/grade/${route.grade}`;
-  if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
+  if (route.name === 'settings' || route.name === 'about' || route.name === 'parent' || route.name === 'exam-review') return `#/${route.name}`;
   if (route.name === 'map') return `#/lesson/${route.lessonId}`;
   if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
   if (route.name === 'quiz-bank') return `#/lesson/${route.lessonId}/quiz-bank`;
@@ -306,6 +309,7 @@ export default function App() {
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
+        onOpenExamReview={() => go({ name: 'exam-review' })}
         forceSupportPanel={routeLocked}
         onDismissLockedLink={() => go({ name: 'home' }, { replace: true })}
         onConfirmSupport={() => {
@@ -315,6 +319,8 @@ export default function App() {
         }}
       />
     );
+  } else if (route.name === 'exam-review') {
+    body = <ExamReview index={index} onBack={() => goBack({ name: 'home' })} />;
   } else if (route.name === 'settings') {
     body = (
       <Settings
@@ -507,7 +513,8 @@ export default function App() {
       : route.name === 'quiz' || route.name === 'quiz-bank' || route.name === 'ui-showcase' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step}` as BgScreen)
-            : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete' : route.name;
+            : route.name === 'story' && route.complete && progress.storyRead[route.lessonId] ? 'complete'
+            : route.name === 'exam-review' ? 'home' : route.name;
 
   return (
     <SettingsContext.Provider value={settings}>

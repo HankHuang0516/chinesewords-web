@@ -8,6 +8,7 @@ import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { ParentFeedback } from '../components/ParentFeedback';
+import { ExamRangeSettings } from './ExamReview';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -246,6 +247,7 @@ export function Parent({
         );
       })}
 
+      <ExamRangeSettings index={index} />
       <section className="parent-danger">
         {!confirmClear ? (
           <button
