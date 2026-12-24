@@ -119,7 +119,7 @@ def run(root='.', check=False):
             line = raw.split('\n')[1] if '\n' in raw else ''
             indent = len(line) - len(line.lstrip()) or 1
             with open(path, 'w', encoding='utf-8') as f:
-                json.dump(lesson, f, ensure_ascii=False, indent=indent); f.write('\n')
+                f.write(json.dumps(lesson, ensure_ascii=False, indent=indent) + ('\n' if raw.endswith('\n') else ''))
     missing = [i for i in ids if not os.path.exists(os.path.join(content, i + '.json'))]
     return problems + [f'{i} 課檔不存在' for i in missing]
 
