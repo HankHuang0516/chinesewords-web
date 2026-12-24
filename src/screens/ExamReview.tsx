@@ -78,9 +78,10 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
       {row('final', '期末範圍')}
       <label className="exam-check">
         <input type="checkbox" data-testid="exam-grade6-lesson9"
+          aria-label="六年級下學期第九課納入期末考"
           checked={settings.grade6Lesson9}
           onChange={(e) => update({ ...settings, grade6Lesson9: e.target.checked })} />
-        六年級下學期第九課納入期末考
+        六下第九課納入期末考
       </label>
       <p className="exam-note">
         預設照全年級統計：一年級上學期無期中考、期末第一冊全；二到五與六上期中第1–6課、期末第7–12課；

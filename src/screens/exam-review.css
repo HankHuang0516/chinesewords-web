@@ -82,6 +82,15 @@
 
 .r1-parent-scene .exam-settings { grid-column: 1 / -1; width: min(100%, 640px); justify-self: center; }
 
-/* 看板 #952 部署快檢：家長頁捲到底時考試設定最後一排不可停在固定回首頁鈕（y16-72）下，底部留白讓它捲得離開 */
-.parent-screen .exam-settings { margin-bottom: 132px; }
-.parent-screen .exam-chips { padding-left: 56px; }
+/* 看板 #952 部署快檢：回首頁鈕 fixed 左上（x16-72、y16-72），家長頁捲動全程
+   考試設定區（標題／範圍列／資料準備中／年級鈕／勾選／說明）都不可進鈕下方：
+   整區左 gutter 讓內容左緣 >= 78px（鈕右緣 72 + 6 安全餘裕），寬螢幕卡片置中後 gutter 自動縮回 16px。
+   底部留白讓最後一排捲得離開鈕的高度帶。 */
+.parent-screen .exam-settings {
+  margin-bottom: 132px;
+  padding-left: clamp(16px, calc(63px - max(0px, (100vw - 664px) / 2)), 63px);
+}
+/* 左 gutter 後 320px 內容只剩約 211px：標題改可換行，
+   不可被全域 h2 nowrap 撐出畫面（clay-parent-narrow／feedback-overflow 320px）。
+   勾選文字已縮短為單行可放下（UI文字換行快檢），不改 label nowrap。 */
+#root .parent-screen .exam-settings h2 { white-space: normal; }
