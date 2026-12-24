@@ -113,13 +113,6 @@ for (const e of entries) {
     } catch { problems.push(`音檔無法解析：${id}`); }
   }
 }
-// 看板 #996：測驗挖空片段錄音（docs/voice/quiz-fragments.md，#54）不在 manifest，
-// 先前 common 索引重產時遺失、片段退回裝置 TTS。照表放回 common 索引（各課都查 common），
-// 不進 warm（進課不預載片段）。
-for (const line of read('docs/voice/quiz-fragments.md').split('\n')) {
-  const m = /^\| (frag-\d+\.mp3\.b64) \| (.+) \|$/.exec(line);
-  if (m && !catalog('common').files[m[2]]) catalog('common').files[m[2]] = `common/frag/${m[1]}`;
-}
 for (const [scope, data] of catalogs) {
   const index = `public/voice/${scope}/index.json`;
   const output = JSON.stringify(data) + '\n';
