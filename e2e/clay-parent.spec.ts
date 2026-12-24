@@ -38,6 +38,7 @@ test('家長頁仍須長按，課程紀錄可展開，取消不會清除', async
   for (const img of [bg.locator('img'), title.locator('img')]) {
     await expect.poll(() => img.evaluate(e => e instanceof HTMLImageElement && e.naturalWidth > 0)).toBe(true);
   }
+  await expect(page.getByTestId('parent-group-toggle').first()).toBeVisible();
   for (const g of await page.getByTestId('parent-group-toggle').all()) await g.click();
   const lesson = page.locator('[data-lesson="k1-01"]');
   const toggle = lesson.getByTestId('parent-lesson-toggle');

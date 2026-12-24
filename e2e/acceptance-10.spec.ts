@@ -48,6 +48,7 @@ test('家長頁單課資料不被其他課載入阻塞；顯示紀錄及清除�
     quizMistakes: [{ lessonId: lesson.id, quizIndex: 0, itemIndex: 0, chose: '花', at: '2026-12-14T09:00:00Z' }] });
   await page.route('**/content/k1-00.json', route => route.fulfill({ status: 503, body: '{}' }));
   await page.goto('./#/parent');
+  await expect(page.getByTestId('parent-group-toggle').first()).toBeVisible();
   for (const g of await page.getByTestId('parent-group-toggle').all()) await g.click();
   const row = page.locator('[data-testid="parent-lesson"][data-lesson="k1-01"]');
   await expect(row).toContainText('完成 1／9 個字', {timeout: 3500});

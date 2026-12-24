@@ -16,6 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('家長頁 360：全部課名不裁切（scrollWidth <= clientWidth）', async ({ page }) => {
   await page.goto('./#/parent');
+  await expect(page.getByTestId('parent-group-toggle').first()).toBeVisible();
   for (const g of await page.getByTestId('parent-group-toggle').all()) await g.click();
   await expect(page.locator('.parent-lesson-title').first()).toBeVisible();
   const result = await page.evaluate(() => {
