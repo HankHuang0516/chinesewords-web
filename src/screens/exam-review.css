@@ -90,7 +90,7 @@
   margin-bottom: 132px;
   padding-left: clamp(16px, calc(63px - max(0px, (100vw - 664px) / 2)), 63px);
 }
-/* 左 gutter 後 320px 內容只剩約 211px：標題與勾選文字改可換行，
-   不可被全域 label/h2 nowrap 撐出畫面（clay-parent-narrow／feedback-overflow 320px） */
-#root .parent-screen .exam-settings h2,
-#root .parent-screen .exam-check { white-space: normal; }
+/* 左 gutter 後 320px 內容只剩約 211px：標題改可換行，
+   不可被全域 h2 nowrap 撐出畫面（clay-parent-narrow／feedback-overflow 320px）。
+   勾選文字已縮短為單行可放下（UI文字換行快檢），不改 label nowrap。 */
+#root .parent-screen .exam-settings h2 { white-space: normal; }
