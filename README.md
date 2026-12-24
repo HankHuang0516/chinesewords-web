@@ -1,6 +1,6 @@
-# 認字網頁版（原型）
+# 國小認字寫字
 
-小朋友認字網站：看筆順、照著寫、拼詞拼句、小測驗、故事書。第一版做康軒一年級（19 課、272 字），上線在 eclawbot.com/AiHankApps/chinesewords/；其他年級、版本先鎖住。
+一到六年級小朋友自己玩的認字網站：看筆順、照著寫、拼詞拼句、小測驗、故事書。進度只存在這台裝置，沒有廣告。上線在 eclawbot.com/AiHankApps/chinesewords/。
 
 - 計畫：`docs/WEB-PLAN.md`（網頁版要做什麼、怎麼驗收）、`docs/PLAN.md`（整個產品）
 - 每課計畫：`docs/lessons/`（一上 k1-00～k1-06 已寫好；一下 k1b-01～k1b-12 陸續加）
