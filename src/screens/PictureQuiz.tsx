@@ -129,7 +129,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
       setFinished(true);
       setBurst(true);
       celebrate('finish');
-      sayFeedback('complete', `圖卡複習做完了，得到 ${stars} 顆星！`);
+      sayFeedback('complete', `圖卡複習做完了，得到 ${stars} 顆星星！`);
     }
   };
 
