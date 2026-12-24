@@ -6,7 +6,7 @@
 
 ## 1. 目標
 
-做一個小朋友（6～7 歲）自己就能玩的認字網站，上線在 https://eclawbot.com/AiHankApps/chinesewords/ 。
+做一個一到六年級小朋友自己就能玩的認字網站，上線在 https://eclawbot.com/AiHankApps/chinesewords/ 。
 
 範圍是康軒一年級整年，共 19 課、272 字：
 - 一上：國字真簡單＋第 1～6 課
