@@ -81,3 +81,7 @@
 }
 
 .r1-parent-scene .exam-settings { grid-column: 1 / -1; width: min(100%, 640px); justify-self: center; }
+
+/* 看板 #952 部署快檢：家長頁捲到底時考試設定最後一排不可停在固定回首頁鈕（y16-72）下，底部留白讓它捲得離開 */
+.parent-screen .exam-settings { margin-bottom: 132px; }
+.parent-screen .exam-chips { padding-left: 56px; }
