@@ -320,7 +320,7 @@ export function Parent({
             aria-expanded={Boolean(openGroups[pub])}
             onClick={() => setOpenGroups(prev => ({ ...prev, [pub]: !prev[pub] }))}
           >
-            {publisherName[pub]}{pub === currentPublisher ? '（目前）' : ''}未練 {list.length} 課・{openGroups[pub] ? '收合' : '展開'}
+            {publisherName[pub]}未練{list.length}課・{openGroups[pub] ? '收合' : '展開'}
           </button>
           {openGroups[pub] && list.map(renderLesson)}
         </section>

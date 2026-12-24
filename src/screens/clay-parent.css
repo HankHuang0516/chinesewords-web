@@ -176,12 +176,16 @@
 }
 
 /* 看板 #979：未練課次依版本收合；清除進度移到課表前容易找到。 */
-.parent-screen .parent-group { margin: 12px 16px 12px clamp(62px, calc(50vw - 320px), 62px); max-width: 640px; box-sizing: border-box; }
+.parent-screen .parent-group { margin: 12px auto; max-width: 640px; box-sizing: border-box; }
 #root .parent-screen .parent-group-toggle { min-height: 56px; width: 100%; white-space: normal !important; }
-.parent-screen .parent-group-title { margin: 16px 16px 8px clamp(62px, calc(50vw - 320px), 62px); max-width: 640px; box-sizing: border-box; }
-.parent-screen .parent-danger { margin: 12px 16px 12px clamp(62px, calc(50vw - 320px), 62px); max-width: 640px; box-sizing: border-box; }
+.parent-screen .parent-group-title { margin: 16px auto 8px; max-width: 640px; padding-left: 62px; box-sizing: border-box; }
+.parent-screen .parent-danger { margin: 12px auto; max-width: 640px; box-sizing: border-box; }
 .parent-screen .parent-clear-btn { min-height: 56px; }
 #root .parent-screen .parent-danger .parent-clear-btn { width: 100%; min-width: 0; }
 #root .parent-screen .parent-group-toggle { min-width: 0; }
 #root .parent-screen .parent-danger .parent-clear-btn,
 #root .parent-screen .parent-group-toggle { width: 100% !important; min-width: 0 !important; max-width: 100% !important; margin-inline: 0 !important; }
+#root .parent-screen .parent-group-toggle { padding-inline: 8px !important; font-size: 18px !important; }
+
+#root .parent-screen .parent-group-toggle { margin-left: 62px !important; width: calc(100% - 62px) !important; }
+#root .parent-screen .parent-danger .parent-clear-btn { margin-left: 62px !important; width: calc(100% - 62px) !important; }
