@@ -14,8 +14,14 @@ import {
 import './clay-dictation.css';
 import { GestureGuide } from '../components/GestureGuide';
 
+const DICTATION_TRACE = [
+  { x: 0.3, y: 0.32 }, { x: 0.45, y: 0.26 }, { x: 0.62, y: 0.3 },
+  { x: 0.7, y: 0.42 }, { x: 0.58, y: 0.52 }, { x: 0.42, y: 0.6 },
+];
+
 // 白紙默寫（#100）：框內無提示字、無注音、無筆畫數，不念答案。
-// 可白卷交卷、可自由默寫、交卷前可清除重寫。
+// 可自由默寫、交卷前可清除重寫。課程裡一筆都沒寫就按交卷，不打分數，
+// 提醒先寫寫看並再示範一次（看板 #963）；總複習沿用可白卷交卷。
 // 交卷後原字慢慢浮現重疊，缺/錯的筆劃閃紅（有限次，減少動態時只靜態標紅）。
 export function DictationRecall({
   data,
@@ -24,6 +30,7 @@ export function DictationRecall({
   onGuideSeen,
   isRepeat,
   canReappear,
+  remindWhenBlank = false,
   onResult,
   onNext,
   onBackToMap,
@@ -36,6 +43,8 @@ export function DictationRecall({
   isRepeat: boolean;
   /** 後面還有其他關，<60 分可以隔一關重現 */
   canReappear: boolean;
+  /** 一筆都沒寫就交卷時，提醒先寫寫看，不送出 0 分 */
+  remindWhenBlank?: boolean;
   onResult: (score: number) => void;
   onNext: () => void;
   onBackToMap: () => void;
@@ -45,6 +54,7 @@ export function DictationRecall({
   const [strokes, setStrokes] = useState<Pt[][]>([]);
   const [current, setCurrent] = useState<Pt[]>([]);
   const [result, setResult] = useState<DictationScore | null>(null);
+  const [blankReminders, setBlankReminders] = useState(0);
   // 語音提示（#113）：進默寫隨機挑一版自動播（含當下字讀音，畫面不顯示答案）；
   // 重現默寫重新掛載也會再隨機、盡量不與上次同一版。
   const [promptVariant] = useState(() => pickDictationPromptVariant());
@@ -102,6 +112,11 @@ export function DictationRecall({
   const submit = () => {
     if (result) return;
     discardStroke();
+    if (remindWhenBlank && strokes.length === 0) {
+      setBlankReminders((n) => n + 1);
+      playPrompt();
+      return;
+    }
     const scored = scoreDictation(data.hanziWriter.medians, strokes);
     setResult(scored);
     onResult(scored.score);
@@ -115,7 +130,21 @@ export function DictationRecall({
     // <60 不放錯誤音、不扣星，只給鼓勵與重現提示
   };
 
+  const showBlankReminder = blankReminders > 0 && !result && strokes.length === 0;
   const band = result ? dictationBand(result.score) : null;
+  const promptText = result
+    ? band === 'great'
+      ? '太棒了！你記得這個字！'
+      : band === 'ok'
+        ? '很接近了，繼續加油！'
+        : canReappear
+          ? '沒關係，等一下我們再寫一次。'
+          : '沒關係，這個字我們下次再練習。'
+    : showBlankReminder
+      ? '還沒寫字喔！先寫寫看，記得多少寫多少。'
+    : isRepeat
+      ? '再想一想剛剛學的字，寫在白紙上。'
+      : '想一想剛剛學的字，寫在白紙上。';
   const transform = HanziWriter.getScalingTransform(100, 100, 0).transform;
   const weak = new Set(result?.weakStrokes ?? []);
 
@@ -138,17 +167,9 @@ export function DictationRecall({
       </header>
 
       <p className="dictation-prompt" role="status">
-        {result
-          ? band === 'great'
-            ? '太棒了！你記得這個字！'
-            : band === 'ok'
-              ? '很接近了，繼續加油！'
-              : canReappear
-                ? '沒關係，隔下一關我們再寫一次。'
-                : '沒關係，這個字我們下次再練習。'
-          : isRepeat
-            ? '再想一想剛剛學的字，寫在白紙上。'
-            : '想一想剛剛學的字，寫在白紙上。'}
+        {promptText.split(/(?<=[，！])/).map((clause) => (
+          <span key={clause} className="dictation-clause">{clause}</span>
+        ))}
       </p>
 
       <div
@@ -200,16 +221,15 @@ export function DictationRecall({
         </svg>
       </div>
 
-      {!result && !guideSeen && (
+      {!result && (showBlankReminder || !guideSeen) && (
         <GestureGuide
+          key={blankReminders}
           guideKey={guideKey}
           kind="trace"
           caption="聽一聽，在白紙上寫寫看"
+          captionInside
           toSelector='[data-testid="dictation-board"]'
-          tracePoints={[
-            { x: 0.3, y: 0.32 }, { x: 0.45, y: 0.26 }, { x: 0.62, y: 0.3 },
-            { x: 0.7, y: 0.42 }, { x: 0.58, y: 0.52 }, { x: 0.42, y: 0.6 },
-          ]}
+          tracePoints={DICTATION_TRACE}
           onSeen={onGuideSeen}
         />
       )}
@@ -249,7 +269,7 @@ export function DictationRecall({
               相似度 {result.score}%
               {band === 'again' && canReappear && (
                 <span className="dictation-again" data-testid="dictation-again">
-                  隔下一關再來一次
+                  過一關再寫一次
                 </span>
               )}
             </p>

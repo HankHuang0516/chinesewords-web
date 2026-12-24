@@ -34,7 +34,7 @@ import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { QuizBank } from './screens/QuizBank';
 import { Storybook } from './screens/Storybook';
-import { Parent } from './screens/Parent';
+import { ParentRecords } from './screens/ParentRecords';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { ExamReview } from './screens/ExamReview';
@@ -333,7 +333,7 @@ export default function App() {
     body = <About onBack={() => goBack({ name: 'home' })} />;
   } else if (route.name === 'parent') {
     body = (
-      <Parent
+      <ParentRecords
         index={index}
         progress={progress}
         onBack={() => goBack({ name: 'home' })}

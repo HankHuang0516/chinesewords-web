@@ -622,6 +622,7 @@ export function CharFlow({
         onGuideSeen={onGuideSeen}
         isRepeat={recallIsRepeat}
         canReappear={recallCanReappear}
+        remindWhenBlank
         onResult={handleDictationResult}
         onNext={handleDictationNext}
         onBackToMap={onBackToMap}

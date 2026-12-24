@@ -6,6 +6,8 @@
   transition: opacity .28s ease;
 }
 .gesture-guide-leaving { opacity: 0; }
+/* 看板 #963：白紙默寫的示範都在空白寫字板裡面，要蓋在板子上才看得到。 */
+.gesture-guide-inside { z-index: 2; }
 .gesture-hand {
   width: 64px;
   position: fixed; transform: translate(-50%, -50%);

@@ -14,7 +14,7 @@ import { celebrate, centerOf } from '../fx/celebrate';
 import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 import { PrimaryButton, SecondaryButton } from '../ui/components';
 import { GestureGuide } from '../components/GestureGuide';
-import { questionSequence } from '../data/question-sequence';
+import { quizItemKey, quizPlayOrder } from '../progress/quiz-mistakes';
 
 import './clay-r2-quiz.css';
 import './r3-quiz.css';
@@ -23,7 +23,8 @@ const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 
 export interface QuizResult {
   stars: number;
-  mistakes: { itemIndex: number; chose: string }[];
+  /** itemIndex 是教材順序的位置，item 是題目內容（quizItemKey） */
+  mistakes: { itemIndex: number; item: string; chose: string }[];
 }
 
 /** 小測驗：每段 5 題看圖填空、5 顆心、答錯碎心彈回、答對念整句。 */
@@ -54,13 +55,13 @@ export function Quiz({
   // 看板 #906：注音默認隱藏，選錯後才慢慢浮現（照 #850 拼詞頁）。
   const [zhuyinRevealed, setZhuyinRevealed] = useState(false);
   const [burst, setBurst] = useState(false);
-  const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
+  const mistakesRef = useRef<QuizResult['mistakes']>([]);
   const finishedRef = useRef(false);
 
   // #905：同一輪 exact 同題（同句同空格同答案）只留一筆；同句不同空格重排不相鄰，
   // 重做一輪第一題也不同於上一輪最後一題（arrangeNoAdjacent 的 wrap 處理）。
   const items = useMemo(
-    () => questionSequence(quiz?.items ?? [], (i) => `${i.sentence}|${i.blank}|${i.answer}`, (i) => i.sentence),
+    () => quizPlayOrder(quiz?.items ?? []),
     [quiz],
   );
   const item = items[itemIdx];
@@ -115,7 +116,7 @@ export function Quiz({
     if (heartsRef.current <= 0) return true;
     setZhuyinRevealed(true);
     setWrongArtwork(true);
-    mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
+    mistakesRef.current = [...mistakesRef.current, { itemIndex: quiz.items.indexOf(item), item: quizItemKey(item), chose }];
     const remaining = --heartsRef.current;
     setHearts(remaining);
     setInProgress?.(remaining > 0);

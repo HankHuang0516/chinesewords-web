@@ -319,3 +319,25 @@
 }
 .r1-entry-back { position: fixed; inset: var(--space-16) auto auto var(--space-16); }
 .r1-entry .round-btn { border-radius: var(--radius-pill); }
+
+/* 看板 #963：筆順、拼詞、拼句、小測驗的「下一步／下一題」字牌原本疊在圖上或把圖擠到
+   只剩一點，看不到箭頭。改成箭頭在上、字牌在下，兩個都看得到。 */
+#root :is(.flow-stroke, .flow-word, .flow-sentence, .quiz-screen).flow-screen .r1-orange-next.next-btn {
+  display: flex !important; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--space-4);
+  width: auto !important; height: auto !important; padding: var(--space-4) !important;
+}
+#root :is(.flow-stroke, .flow-word, .flow-sentence, .quiz-screen).flow-screen .r1-orange-next.next-btn .art-slot {
+  order: 0; flex: none; width: var(--next-art, 56px) !important; height: var(--next-art, 56px) !important;
+}
+#root :is(.flow-stroke, .flow-word, .flow-sentence, .quiz-screen).flow-screen .r1-orange-next.next-btn > .r1-next-label {
+  order: 1; position: static; transform: none; margin: 0; line-height: 1.2 !important;
+  padding: var(--space-4) var(--space-12) !important; background: var(--panel); color: var(--primary-ink);
+}
+@media (min-width: 768px) {
+  #root :is(.flow-stroke, .flow-word, .flow-sentence, .quiz-screen).flow-screen .r1-orange-next.next-btn { --next-art: 72px; }
+}
+/* 筆順的箭頭是橫的木牌（約 2:1），用橫框才不會變小 */
+#root .flow-stroke.flow-screen .r1-orange-next.next-btn .art-slot { width: 88px !important; height: 46px !important; }
+@media (min-width: 768px) {
+  #root .flow-stroke.flow-screen .r1-orange-next.next-btn .art-slot { width: 116px !important; height: 60px !important; }
+}

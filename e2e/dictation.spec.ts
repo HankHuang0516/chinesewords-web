@@ -18,17 +18,34 @@ async function dragTileToSlot(page: Page, char: string, slotIndex: number) {
   await expect(slot).toHaveAttribute('data-filled', 'true');
 }
 
-// 白紙默寫（#100）：寫字後無提示默寫、白卷 <60 隔一關重現、寫對 >=80 過關、佇列存檔
-test('三：白卷交卷重現提示，隔拼詞一關再默寫，寫對過關', async ({ page }) => {
+// 白紙默寫（#100）：寫字後無提示默寫、低分 <60 隔一關重現、寫對 >=80 過關、佇列存檔
+// 看板 #963：一筆都沒寫就交卷不打分數，先提醒寫寫看
+test('三：沒寫先提醒，寫太少重現提示，隔拼詞一關再默寫，寫對過關', async ({ page }) => {
   await page.goto(`./#/lesson/k1-00/char/${encodeURIComponent('三')}/stroke`);
   await writeCharacter(page, san);
   await page.locator('[data-testid="btn-next"]').click();
 
-  // 白紙：無提示字標題、交卷鈕清楚、可白卷交卷
+  // 白紙：無提示字標題、交卷鈕清楚；沒寫就交卷只提醒，不給 0 分、不記一次
   await expect(page.getByTestId('dictation-board')).toBeVisible();
   await expect(page.getByRole('heading', { name: '白紙默寫' })).toBeVisible();
   await page.getByTestId('btn-dictation-submit').click();
-  await expect(page.getByTestId('dictation-score')).toContainText('相似度 0%');
+  await expect(page.locator('.dictation-prompt')).toHaveText('還沒寫字喔！先寫寫看，記得多少寫多少。');
+  await expect(page.getByTestId('dictation-score')).toHaveCount(0);
+  await expect(page.getByTestId('dictation-board')).toHaveAttribute('data-phase', 'writing');
+  await expect(page.locator('.gesture-guide-inside .gesture-caption')).toBeVisible();
+  expect(await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('chinesewords-progress') ?? '{}').dictation?.['k1-00']?.['三'],
+  )).toBeUndefined();
+
+  // 角落畫一小筆：低分，說明過一關再寫
+  const board = (await page.getByTestId('dictation-board').boundingBox())!;
+  await page.mouse.move(board.x + board.width * 0.05, board.y + board.height * 0.95);
+  await page.mouse.down();
+  await page.mouse.move(board.x + board.width * 0.12, board.y + board.height * 0.88, { steps: 3 });
+  await page.mouse.up();
+  await expect(page.locator('.dictation-prompt')).toHaveText('想一想剛剛學的字，寫在白紙上。');
+  await page.getByTestId('btn-dictation-submit').click();
+  await expect(page.getByTestId('dictation-score')).toContainText('過一關再寫一次');
   await expect(page.getByTestId('dictation-again')).toBeVisible();
   await expect(page.getByTestId('dictation-weak-stroke')).toHaveCount(3);
 

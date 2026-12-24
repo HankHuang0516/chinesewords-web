@@ -398,8 +398,8 @@
    chin-on-hands, right girl not holding a book (+white vs blue
    shoes). No open-book/prone/holding art exists in the repo
    (checked public/art/ui + stage-skins), so CSS overlays only:
-   - story button: hide red-book art, purple clay circle + inline
-     SVG open book (white pages, blue cover) like target
+   - story button: 看板 #963 把書的圖顯示回來（原本藏掉圖、蓋上去的
+     開書圖後來拿掉了，只剩空白圓圈）
    - girl: purple book overlay on her torso + blue shoe caps,
      hung off .r1-about-emblem pseudos (above girl, no layout)
    - prone kids: crop standing bodies away (clip-path, boxes
@@ -407,8 +407,6 @@
      via .topbar::before, so heads rest on hands like target.
    Element boxes/centres unchanged. */
 #root .clay-about .r1-about-tools .round-btn:first-child{position:relative!important;border-radius:var(--radius-pill) !important;background:transparent !important;box-shadow:var(--shadow-1) !important;overflow:visible!important}
-#root .clay-about .r1-about-tools .round-btn:first-child img{opacity:0!important}
-#root .clay-about .r1-about-tools .round-btn:first-child::before{content:"";position:absolute;left:16%;top:24%;width:68%;height:52%;pointer-events:none;background:transparent;filter:drop-shadow(0 3px 2px rgba(40,10,90,.35))}
 #root .clay-about .r1-about-emblem{overflow:visible!important;z-index:6!important}
 #root .clay-about .r1-about-emblem::after{content:"";position:absolute;pointer-events:none;border-radius:var(--radius-tag);background:transparent;box-shadow:var(--shadow-1);transform:rotate(-6deg)}
 #root .clay-about .r1-about-emblem::before{content:"";position:absolute;pointer-events:none;background:transparent}

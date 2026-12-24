@@ -24,7 +24,8 @@ export interface Progress {
   dictation: Record<string, Record<string, DictationEntry>>;
   // 之後 M2 用：測驗星星與錯題，先留欄位
   quizStars: Record<string, number[]>;
-  quizMistakes: { lessonId: string; quizIndex: number; itemIndex: number; chose: string; at: string }[];
+  // item 是題目內容的識別（quizItemKey）；看板 #963 之前的存檔沒有這欄
+  quizMistakes: { lessonId: string; quizIndex: number; itemIndex: number; item?: string; chose: string; at: string }[];
   // 故事書讀完的課：lessonId -> true
   storyRead: Record<string, boolean>;
   totalSeconds: number;
@@ -113,7 +114,7 @@ function migrateQuizMistakes(raw: unknown): Progress['quizMistakes'] {
   if (!Array.isArray(raw)) return [];
   return raw.filter((m): m is Progress['quizMistakes'][number] =>
     isRecord(m) && typeof m.lessonId === 'string' && Number.isFinite(m.quizIndex)
-    && Number.isFinite(m.itemIndex) && typeof m.chose === 'string' && typeof m.at === 'string');
+    && Number.isFinite(m.itemIndex) && (m.item === undefined || typeof m.item === 'string') && typeof m.chose === 'string' && typeof m.at === 'string');
 }
 
 function migrateTrueMap(raw: unknown): Record<string, boolean> {
@@ -237,7 +238,7 @@ export function recordQuiz(
   lessonId: string,
   quizIndex: number,
   stars: number,
-  mistakes: { itemIndex: number; chose: string }[],
+  mistakes: { itemIndex: number; item?: string; chose: string }[],
 ): Progress {
   const now = new Date().toISOString();
   const prev = [...(p.quizStars[lessonId] ?? [])];
@@ -247,7 +248,7 @@ export function recordQuiz(
     quizStars: stars > 0 ? { ...p.quizStars, [lessonId]: prev } : p.quizStars,
     quizMistakes: [
       ...p.quizMistakes,
-      ...mistakes.map((m) => ({ lessonId, quizIndex, itemIndex: m.itemIndex, chose: m.chose, at: now })),
+      ...mistakes.map((m) => ({ lessonId, quizIndex, itemIndex: m.itemIndex, ...(m.item === undefined ? {} : { item: m.item }), chose: m.chose, at: now })),
     ],
   };
 }
