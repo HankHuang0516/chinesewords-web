@@ -69,7 +69,7 @@ test('考試範圍只在這一冊有的課裡調，加過頭可以減回來，�
   await expect(page.getByTestId('exam-kind-final')).toHaveText('期末（第1–5課）');
 });
 
-for (const [width, height] of [[360, 640], [360, 800], [390, 844], [768, 1024], [1280, 800]]) {
+for (const [width, height] of [[360, 640], [360, 800], [390, 844], [412, 915], [768, 1024], [1280, 800], [1280, 1000]]) {
   test(`故事書第一頁 ${width}×${height}：提示整句在書上面、不壓翻頁鈕；只有一個籃子`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await unlockStoriesForTest(page, 'k1-01');
@@ -96,9 +96,9 @@ for (const [width, height] of [[360, 640], [360, 800], [390, 844], [768, 1024], 
       };
     });
     expect(report).toEqual({ readable: true, inside: true, blocks: [], fingerOnText: false, fingerOnButton: false });
-    // 小芽的籃子照背景圖的位置疊上去：右邊是圖的邊，要貼到（或超出）畫面右緣，才看不到直的切線
+    // 小芽的籃子照背景圖的位置疊上去：右邊是圖的邊，要剛好貼在畫面右緣，才看不到直的切線，也不會伸到外面
     const basketRight = await page.locator('img.r3-story-sleeping').evaluate((el) => el.getBoundingClientRect().right);
-    expect(basketRight).toBeGreaterThanOrEqual(width - 1);
+    expect(Math.abs(basketRight - width)).toBeLessThanOrEqual(1);
     await expect(page.getByTestId('story-page')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   });
 }

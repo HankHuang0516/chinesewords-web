@@ -23,11 +23,12 @@ const PUBLISHERS = [
 
 type Phase = 'select' | 'writing' | 'round-end' | 'report';
 
-/** 首頁「期中／期末總複習」那塊黏土木牌：標題和主要按鈕共用同一張圖。 */
-const plankSkin = {
+/** 首頁「期中／期末總複習」那塊黏土木牌：標題和主要按鈕共用同一張圖。
+ *  要在畫面畫的時候才算：正式版的圖網址表載好之後才查得到，放在模組最外層會讓整個 App 開不起來。 */
+const plankSkin = () => ({
   '--exam-banner-skin': `url(${artMediaUrl('art/ui/stage-skins/stroke-title.webp')})`,
   '--exam-banner-play': `url(${artMediaUrl('art/ui/home-skins/play.webp')})`,
-} as CSSProperties;
+} as CSSProperties);
 const publisherName = (id: string) => PUBLISHERS.find((p) => p.id === id)?.name ?? '';
 const examLabel = (s: ExamSession) => (s.exam === 'custom'
   ? `家長客製化（${(s.lessons ?? []).map(lessonLabel).join('、')}）`
@@ -272,7 +273,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     const summary = roundSummary(session);
     const finished = summary.rewrite.length === 0;
     return (
-      <main className="screen exam-screen" style={plankSkin}>
+      <main className="screen exam-screen" style={plankSkin()}>
         {header(finished ? '全部寫完了！' : `第 ${summary.round} 輪完成！`)}
         <section className="exam-card center" data-testid="exam-round-end">
           <p className="exam-score">{summary.average}</p>
@@ -307,7 +308,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   if (phase === 'report' && session) {
     const recs = Object.values(session.records);
     return (
-      <main className="screen exam-screen" style={plankSkin}>
+      <main className="screen exam-screen" style={plankSkin()}>
         {header('總複習成績單')}
         <section className="exam-card" data-testid="exam-report">
           <p className="exam-note">
@@ -340,7 +341,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
 
   const resumable = session && !session.finished;
   return (
-    <main className="screen exam-screen" style={plankSkin}>
+    <main className="screen exam-screen" style={plankSkin()}>
       {header('總複習・選範圍')}
       <section className="exam-card" data-testid="exam-select">
         {resumable && (

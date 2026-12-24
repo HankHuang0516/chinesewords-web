@@ -196,3 +196,6 @@
   #root .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-kids { top: auto; left: auto; right: 2%; bottom: 7%; width: 36%; }
   #root .clay-lesson-map-dense .clay-map-kids { display: none; }
 }
+
+/* 從故事書回地圖會捲到那一站：留一點邊，不要貼著畫面下緣（貼齊時差不到 1px 就算沒看到整顆） */
+#root .clay-lesson-map .station { scroll-margin-block: var(--space-24); }
