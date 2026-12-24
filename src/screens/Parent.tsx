@@ -9,7 +9,7 @@ import './clay-parent.css';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { ParentFeedback } from '../components/ParentFeedback';
 import { ExamRangeSettings } from './ExamReview';
-import { storageKey } from '../support/qa-mode';
+import { savedPublisher } from '../settings/book-choice';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -84,12 +84,7 @@ export function Parent({
   const [expandedOverride, setExpandedOverride] = useState<Record<string, boolean>>({});
   // 看板 #979：未練課次依版本收合，預設只列練過的課；其他可逐層展開。
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const currentPublisher = (() => {
-    try {
-      const saved = localStorage.getItem(storageKey('chinesewords-version'));
-      return ({ k: 'kangxuan', n: 'nani', h: 'hanlin' } as Record<string, string>)[saved ?? ''] ?? 'kangxuan';
-    } catch { return 'kangxuan'; }
-  })();
+  const currentPublisher = savedPublisher();
 
   useEffect(() => {
     let alive = true;

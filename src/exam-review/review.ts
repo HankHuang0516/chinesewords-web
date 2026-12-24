@@ -1,4 +1,4 @@
-import type { LessonIndex } from '../data/types';
+import type { LessonIndex, LessonIndexEntry } from '../data/types';
 import { storageKey } from '../support/qa-mode';
 
 // 看板 #952（Hank #445／#415／#416／#421，規格照 #908）：
@@ -28,8 +28,8 @@ export const EXAM_SETTINGS_KEY = 'chinesewords-exam-review-settings';
 export const EXAM_SESSION_KEY = 'chinesewords-exam-review-session';
 
 /**
- * 預設範圍（#908 統計）：一年級無期中考（回 null）、一上期末第一冊全
- * （課次上限依版本 6/7 課，collect 時以實際課表夾住，先給 1-12 全冊）；
+ * 預設範圍（#908 統計）：一年級無期中考（回 null）、一上期末考整冊
+ * （含首課＝第 0 課；每版課數不同，顯示和收字都用 fitRange 夾到實際的課）；
  * 二到五與六上期中 1-6／期末 7-12；六下期中 1-5／期末 6-8（第九課家長勾選）。
  */
 export function defaultRange(grade: number, term: Term, exam: ExamKind): ExamRange | null {
@@ -37,7 +37,7 @@ export function defaultRange(grade: number, term: Term, exam: ExamKind): ExamRan
   if (grade === 6 && term === '下') {
     return exam === 'midterm' ? { from: 1, to: 5 } : { from: 6, to: 8 };
   }
-  if (grade === 1 && term === '上') return { from: 1, to: 12 };
+  if (grade === 1 && term === '上') return { from: 0, to: 12 };
   return exam === 'midterm' ? { from: 1, to: 6 } : { from: 7, to: 12 };
 }
 
@@ -59,12 +59,43 @@ export function effectiveRange(
   return range;
 }
 
+/** 這一冊（版本＋年級＋學期）的課，照課次排。首頁、家長頁、總複習的課數和字數都從這裡算。 */
+export function bookLessons(
+  index: LessonIndex, publisher: string, grade: number, term: Term,
+): LessonIndexEntry[] {
+  return (index.grades.find((g) => g.grade === grade)?.terms ?? [])
+    .filter((t) => t.term === term)
+    .flatMap((t) => t.lessons)
+    .filter((l) => (l.publisher ?? 'kangxuan') === publisher)
+    .sort((a, b) => a.lesson - b.lesson);
+}
+
+/** 這一冊要學的字數，重複出現的字只算一次。 */
+export function bookCharCount(
+  index: LessonIndex, publisher: string, grade: number, term: Term,
+): number {
+  return new Set(bookLessons(index, publisher, grade, term).flatMap((l) => [...l.chars])).size;
+}
+
+/** 把設定的範圍夾到這一冊真的有的課；這一段沒有課就回 null。 */
+export function fitRange(
+  index: LessonIndex, publisher: string, grade: number, term: Term, range: ExamRange,
+): ExamRange | null {
+  const inside = bookLessons(index, publisher, grade, term)
+    .filter((l) => l.ready && l.file && l.lesson >= range.from && l.lesson <= range.to);
+  return inside.length ? { from: inside[0].lesson, to: inside[inside.length - 1].lesson } : null;
+}
+
+export const lessonLabel = (n: number): string => (n === 0 ? '首課' : `第${n}課`);
+export const rangeLabel = ({ from, to }: ExamRange): string => (
+  from === to ? lessonLabel(from) : from === 0 ? `首課～第${to}課` : `第${from}–${to}課`);
+
 export interface ReviewChar { char: string; lessonId: string; lesson: number }
 
 export interface CollectedScope {
   chars: ReviewChar[];
   lessonIds: string[];
-  /** 範圍內有課但資料未 ready（康軒缺冊等）：顯示資料準備中、不可進空關卡。 */
+  /** 範圍內有課但資料未 ready（康軒缺冊等）：顯示「這版還沒有」、不可進空關卡。 */
   preparing: boolean;
 }
 
@@ -72,13 +103,8 @@ export interface CollectedScope {
 export function collectScope(
   index: LessonIndex, publisher: string, grade: number, term: Term, range: ExamRange,
 ): CollectedScope {
-  const gradeEntry = index.grades.find((g) => g.grade === grade);
-  const lessons = (gradeEntry?.terms ?? [])
-    .filter((t) => t.term === term)
-    .flatMap((t) => t.lessons)
-    .filter((l) => (l.publisher ?? 'kangxuan') === publisher)
-    .filter((l) => l.lesson >= range.from && l.lesson <= range.to)
-    .sort((a, b) => a.lesson - b.lesson);
+  const lessons = bookLessons(index, publisher, grade, term)
+    .filter((l) => l.lesson >= range.from && l.lesson <= range.to);
   const ready = lessons.filter((l) => l.ready && l.file);
   const seen = new Set<string>();
   const chars: ReviewChar[] = [];
@@ -104,12 +130,7 @@ export interface PickableLesson {
 export function pickableLessons(
   index: LessonIndex, publisher: string, grade: number, term: Term,
 ): PickableLesson[] {
-  const gradeEntry = index.grades.find((g) => g.grade === grade);
-  return (gradeEntry?.terms ?? [])
-    .filter((t) => t.term === term)
-    .flatMap((t) => t.lessons)
-    .filter((l) => (l.publisher ?? 'kangxuan') === publisher)
-    .sort((a, b) => a.lesson - b.lesson)
+  return bookLessons(index, publisher, grade, term)
     .map((l) => ({
       lesson: l.lesson, title: l.title,
       charCount: new Set(l.chars).size, ready: Boolean(l.ready && l.file),
@@ -122,13 +143,8 @@ export function collectCustomScope(
 ): CollectedScope {
   if (picked.length === 0) return { chars: [], lessonIds: [], preparing: false };
   const wanted = new Set(picked);
-  const gradeEntry = index.grades.find((g) => g.grade === grade);
-  const lessons = (gradeEntry?.terms ?? [])
-    .filter((t) => t.term === term)
-    .flatMap((t) => t.lessons)
-    .filter((l) => (l.publisher ?? 'kangxuan') === publisher)
-    .filter((l) => wanted.has(l.lesson) && l.ready && l.file)
-    .sort((a, b) => a.lesson - b.lesson);
+  const lessons = bookLessons(index, publisher, grade, term)
+    .filter((l) => wanted.has(l.lesson) && l.ready && l.file);
   const seen = new Set<string>();
   const chars: ReviewChar[] = [];
   for (const l of lessons) {

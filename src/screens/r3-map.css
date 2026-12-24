@@ -164,19 +164,26 @@
 #root .clay-lesson-map .map-scroll-row .map-scroll-cue{pointer-events:auto}
 #root .clay-lesson-map .topbar>.round-btn{z-index:30 !important}
 /* #778 下一步按鈕首屏內：手機地圖底部動作列間距，避開主畫面按鈕 */
-@media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:96px !important}}
+@media (max-width:640px){#root .clay-lesson-map .map-scroll-row{margin-top:24px !important;margin-bottom:var(--space-24) !important}}
+/* 站點多的長地圖：高一點的手機（360×800）上緣原本照 40dvh 撐開，對話框和第一排中間空一大塊；對話框底在 283，固定留到這裡就好。 */
+@media (max-width:640px){#root .clay-lesson-map.clay-lesson-map-dense{padding-top:275px}}
 @media (max-width:640px){#root .clay-lesson-map{min-height:calc(100dvh - 40px) !important}}
-/* #778 繼續學習首屏內：手機放 header 列右側直排（圖24＋間距4＋標籤24=52<56
-   內容不溢出盒外、標籤在圖下），top:8 在標題（y70起）與星列（y135起）之上，
-   圖不超出螢幕上方。 */
 /* #778 桌面繼續學習首屏內：寬140（圖140＋間距4＋標籤56=高200），
    top 以 100dvh 錨首屏（地圖 top52，底緣=vh-16），不錨地圖底（地圖高=vh、底在 vh+52 會超首屏36px），不縮地圖避免吉祥物上移蓋站 */
 @media (min-width:761px) and (max-width:1024px){#root .clay-lesson-map .clay-map-next{bottom:16px !important}}
 @media (min-width:1025px){#root .clay-lesson-map .clay-map-next{width:140px !important;top:calc(100dvh - 268px) !important;bottom:auto !important}}
-@media (max-width:640px){
-  #root .clay-lesson-map .clay-map-next{top:8px !important;right:8px !important;left:auto !important;bottom:auto !important;width:104px !important;height:56px !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:var(--space-4) !important}
-  #root .clay-lesson-map .clay-map-next .art-slot{width:24px !important;height:24px !important;flex:none !important}
-  #root .clay-lesson-map .clay-map-next > span:last-child{padding:0 var(--space-8) !important;line-height:24px !important}
+/* 手機的繼續學習：放在標題牌上面的右邊（#778 要在首屏內）。標題牌上面只有 64px 高，
+   原本圖和字上下疊，播放鈕只剩 24px；改成一顆橫的膠囊鈕，播放圖 48px 在左、字在右。 */
+@media (max-width: 640px) {
+  #root .clay-lesson-map .clay-map-next {
+    inset: var(--space-8) var(--space-8) auto auto !important;
+    width: auto !important; height: var(--size-btn-h) !important;
+    flex-direction: row !important; align-items: center !important; justify-content: center !important;
+    gap: var(--space-4) !important; padding: 0 var(--space-12) 0 var(--space-4) !important;
+    background: var(--panel); border-radius: var(--radius-pill) !important; box-shadow: var(--shadow-1) !important;
+  }
+  #root .clay-lesson-map .clay-map-next .art-slot { width: 48px !important; height: 48px !important; flex: none !important; }
+  #root .clay-lesson-map .clay-map-next > span:last-child { padding: 0 !important; line-height: 1.4 !important; background: none; font-weight: 800; }
 }
 
 /* 看板 #963：夥伴對話框在左上，會蓋住拍手小朋友的臉。
