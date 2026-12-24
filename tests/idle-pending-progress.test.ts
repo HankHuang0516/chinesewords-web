@@ -132,20 +132,21 @@ test('明確清除成功後，後續計時不能恢復之前待寫入的進度',
 });
 
 test('成功匯入與舊存檔相同的備份，也須丟掉先前未寫入進度', async () => {
-  const ctx = await open();
+  const same = { ...original, examSession: null };
+  const ctx = await open(same);
   await elapsed(60);
   ctx.allow();
   const input = document.querySelector('input[type=file]') as HTMLInputElement;
   expect(input).toBeTruthy();
-  Object.defineProperty(input, 'files', { configurable: true, value: [{ name: 'backup.json', size: 123, text: async () => JSON.stringify(original) }] });
+  Object.defineProperty(input, 'files', { configurable: true, value: [{ name: 'backup.json', size: 123, text: async () => JSON.stringify(same) }] });
   await act(async () => input.dispatchEvent(new dom!.window.Event('change', { bubbles: true })));
   await clickText('確認匯入');
   expect(content()).toContain('已匯入學習進度。');
-  expect(read()).toEqual(original);
+  expect(read()).toEqual(same);
   // The import must match the original persisted bytes, not merely equivalent data.
-  expect(localStorage.getItem(key)).toBe(JSON.stringify(original));
+  expect(localStorage.getItem(key)).toBe(JSON.stringify(same));
   await elapsed(60);
-  expect(read()).toEqual({...original,totalSeconds:180});
+  expect(read()).toEqual({...same,totalSeconds:180});
 });
 
 

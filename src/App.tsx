@@ -38,6 +38,7 @@ import { ParentRecords } from './screens/ParentRecords';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { ExamReview } from './screens/ExamReview';
+import type { ExamSession } from './exam-review/review';
 import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
@@ -245,6 +246,17 @@ export default function App() {
     return saved;
   }, [readLatestProgress]);
 
+  const readExamSession = () => readLatestProgress().current.examSession ?? null;
+  const updateExamSession = (expected: ExamSession | null, next: ExamSession | null): boolean => {
+    const { snapshot, current } = readLatestProgress();
+    // Unknown storage cannot establish that the parent has not replaced it.
+    if (snapshot.raw === undefined) return false;
+    // A parent clear/import in another tab invalidates an old exam screen.
+    if (JSON.stringify(current.examSession ?? null) !== JSON.stringify(expected)) return false;
+    updateProgress((p) => ({ ...p, examSession: next }));
+    return true;
+  };
+
   // 看板 #383：first_complete 只送年級數字，不送課號。查不到課號就不送。
   const gradeOfLesson = (id: string): number | null => {
     if (!index) return null;
@@ -330,7 +342,7 @@ export default function App() {
       />
     );
   } else if (route.name === 'exam-review') {
-    body = <ExamReview index={index} onBack={() => goBack({ name: 'home' })} />;
+    body = <ExamReview index={index} readSession={readExamSession} saveSession={updateExamSession} onBack={() => goBack({ name: 'home' })} />;
   } else if (route.name === 'settings') {
     body = (
       <Settings
@@ -347,9 +359,9 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => goBack({ name: 'home' })}
-        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
+        onClearProgress={() => updateProgress((p) => confirmSupporter({ ...emptyProgress(), examSession: null }, isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
-        onRestoreProgress={(p) => updateProgress(() => p, true)}
+        onRestoreProgress={(p) => updateProgress(() => ({ ...p, examSession: p.examSession ?? null }), true)}
         getProgressForExport={getProgressForExport}
       />
     );
