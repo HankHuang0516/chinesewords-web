@@ -29,6 +29,8 @@
 .clay-support-dialog::backdrop { background: #382b2170; }
 .clay-support-dialog .clay-panel { max-width: 100%; margin: 0; }
 .clay-support-dialog .clay-panel p[data-testid="support-copy"], .clay-support-dialog .clay-panel p[data-testid="support-login-help"] { text-align: start; }
+.clay-support-dialog .clay-panel .support-locked-note { padding: 8px; border-radius: 12px; background: #fff; font-weight: 800; }
+.clay-support-dialog .clay-panel .support-locked-note span { display: block; }
 .clay-support-dialog a {
   color: inherit;
   min-height: 56px;

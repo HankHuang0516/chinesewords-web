@@ -36,12 +36,7 @@
 .clay-lesson-map .companion-face-btn { width:56px; height:56px; padding:8px; box-sizing:border-box; }
 .clay-lesson-map .companion-text { font-size:19px; }
 .clay-lesson-map .companion-say { width:56px; height:56px; padding:6px; box-sizing:border-box; }
-.clay-map-stars { position:absolute; top:9.4%; right:3.3%; display:flex; font-size:clamp(23px,5vw,54px); }
-.clay-map-star-total { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
-.clay-map-star-total > span:last-child {
-  padding:2px 8px; border-radius:999px; background:#fff3d3; color:#66380d;
-  font-size:clamp(18px,3vw,28px); font-weight:900; line-height:1.2;
-}
+.clay-map-stars { position:absolute; top:9.4%; right:3.3%; display:flex; font-size:clamp(23px,4.2vw,46px); }
 .clay-lesson-map .clay-map-kids,
 .clay-lesson-map .clay-map-mascot { position:absolute; height:auto; pointer-events:none; }
 .clay-lesson-map .clay-map-kids { top:16.5%; left:21%; width:29%; }
@@ -74,9 +69,18 @@
 .clay-lesson-map .clay-station-art,
 .clay-lesson-map .station-icon, .clay-lesson-map .station-icon > .art-slot { position:absolute; inset:0; width:100%; height:100%; }
 .clay-lesson-map .station-char, .clay-lesson-map .station-label {
-  position:absolute; bottom:-3px; left:50%; transform:translateX(-50%); white-space:nowrap;
-  padding: 4px 8px; border-radius: 12px; background:#fff7dd; color:#48260e;
-  font-size:clamp(13px,2.3vw,25px); font-weight:800; line-height:1;
+  /* 放在圓牌下面，不蓋住打勾、播放和鎖頭；注音是這一站要學的字，要比站名大 */
+  position:absolute; top:calc(100% - 8px); left:50%; transform:translateX(-50%); white-space:nowrap;
+  border-radius: 12px; background:#fff7dd; color:#48260e; font-weight:800;
+}
+#root .clay-lesson-map .station-char, #root .clay-lesson-map .station-label { padding:6px 10px !important; line-height:1.1 !important; }
+.clay-lesson-map .station-char { font-size:clamp(22px,3.2vw,36px); }
+.clay-lesson-map .station-label { font-size:clamp(16px,2.2vw,25px); }
+/* 矮的手機（360×640）兩排站點很近：牌子矮一點不碰到下一站；小朋友的位置讓給「圖卡複習」。 */
+@media (max-width:640px) and (max-height:700px) {
+  #root .clay-lesson-map .station-char, #root .clay-lesson-map .station-label { padding-block:4px !important; }
+  .clay-lesson-map .station-char { font-size:20px; }
+  #root .clay-lesson-map .clay-map-kids { display:none; }
 }
 .clay-lesson-map .station-quiz-stars { position:absolute; top:-9px; right:3px; font-size:15px; }
 .clay-lesson-map :is(.station,.clay-map-next,.round-btn):focus-visible { outline:3px solid #1a2848; outline-offset:2px; }
@@ -86,7 +90,7 @@
   .clay-lesson-map .map-title { left:19%; top:11.7%; width:62%; height:8.9%; font-size:clamp(16px,5vw,22px); }
   /* 四個符號的關名比較長（第 2 關〈認識ㄧㄚㄊㄉ〉），縮一點字、不換行，才不會掉到第二行。 */
   .clay-lesson-map .map-title[data-long] { font-size:clamp(13px,4.2vw,20px); white-space:nowrap; }
-  .clay-map-stars { top:25.6%; inset-inline:0; justify-content:center; font-size:36px; }
+  .clay-map-stars { top:23.4%; inset-inline:0; justify-content:center; font-size:36px; }
   /* 手機：標題到 20.6%、星星 25.6% 起，浮層放星星下方、站點（50.6% 起）上方，緊湊高度不壓站 */
   .clay-lesson-map .story-progress,
   .clay-lesson-map .companion-bubble { width:94vw; }
@@ -102,7 +106,6 @@
   .clay-lesson-map .clay-map-mascot { bottom:4%; left:0; width:38%; }
   .clay-map-next { width:22%; right:3%; bottom:max(16px,0.8%); }
   .clay-lesson-map .station-wrap { left:clamp(30px,var(--map-mx),calc(100% - 30px)); top:var(--map-my); width:56px; height:56px; }
-  .clay-lesson-map .station-char,.clay-lesson-map .station-label { bottom:-4px; font-size:13px; padding:4px 6px; }
 }
 
 .clay-stroke { max-width:none; padding: 12px clamp(10px,3vw,32px); }

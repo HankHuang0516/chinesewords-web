@@ -99,7 +99,7 @@ test('圖卡複習星要計入本關星數，與首頁一致', async({page})=>{
   await expect(total).toBeVisible();
   await expect(page.getByTestId('picquiz-station')).toHaveAttribute('data-state','done');
   await expect(total).toHaveAttribute('aria-label','本課已得 6 顆星',{timeout:2000});
-  await expect(total).toContainText('6');
+  await expect(total.locator('img[data-art-id="ui/star"]')).toHaveCount(6); // 6 格全亮，不再寫「× 6」
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
 });
 
@@ -120,7 +120,7 @@ test('看板 #188 第1關圖卡複習星計入地圖右上總數', async({page})
   await expect(page.getByTestId('quiz-station')).toHaveAttribute('data-state','done');
   await expect(page.getByTestId('picquiz-station')).toHaveAttribute('data-state','done');
   await expect(total).toHaveAttribute('aria-label','本課已得 6 顆星',{timeout:2000});
-  await expect(total).toContainText('6');
+  await expect(total.locator('img[data-art-id="ui/star"]')).toHaveCount(6); // 6 格全亮，不再寫「× 6」
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
 });
 
@@ -156,7 +156,7 @@ test('實際作答得六星，換關後重載仍保留在原關', async ({page,b
   const mapScore=page.locator('.clay-map-stars');
   await expect(page.getByTestId('picquiz-station')).toHaveAttribute('data-state','done');
   await expect(mapScore).toHaveAttribute('aria-label','本課已得 6 顆星');
-  await expect(mapScore).toContainText('6');
+  await expect(mapScore.locator('img[data-art-id="ui/star"]')).toHaveCount(6);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
   await page.goto('./#/');
   await expect(page.getByTestId('home-quiz-stars')).toContainText('已獲得 6 顆星');

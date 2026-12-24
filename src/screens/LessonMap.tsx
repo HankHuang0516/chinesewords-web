@@ -136,6 +136,8 @@ export function LessonMap({
     }
     return sum;
   }, 0);
+  // 這一關最多幾顆：小測驗和圖卡複習一站 3 顆
+  const maxStars = 3 * stations.filter((st) => st.kind === 'quiz' || st.kind === 'picquiz').length;
   const stage = storyStageFor(lesson.lesson - 1);
   const lessonLearned = lesson.chars.every((c) => isLearned(progress, lesson.id, c.char));
   const promptLine = useCompanionLine(lessonLearned ? 'story' : 'prompt');
@@ -163,12 +165,7 @@ export function LessonMap({
           {`第 ${lesson.lesson} 關`}〈{lesson.title}〉
         </h1>
         {clay ? <div className="clay-map-stars" role="img" aria-label={`本課已得 ${earned} 顆星`}>
-          {earned > 5 ? (
-            <span className="clay-map-star-total" aria-hidden>
-              <ArtStars count={1} />
-              <span>× {earned}</span>
-            </span>
-          ) : <ArtStars count={earned} empty={5 - earned} />}
+          <ArtStars count={Math.min(earned, maxStars)} empty={Math.max(0, maxStars - earned)} />
         </div> : <span className="topbar-spacer" />}
       </header>
       <section className="story-progress" data-testid="map-story" aria-label="這一組的故事">
