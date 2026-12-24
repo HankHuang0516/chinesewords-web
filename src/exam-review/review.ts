@@ -90,6 +90,17 @@ export const lessonLabel = (n: number): string => (n === 0 ? '首課' : `第${n}
 export const rangeLabel = ({ from, to }: ExamRange): string => (
   from === to ? lessonLabel(from) : from === 0 ? `首課～第${to}課` : `第${from}–${to}課`);
 
+/** 挑的課寫短一點：連著的課合成一段，例如「第1–3課、第7課」。 */
+export function lessonsLabel(lessons: number[]): string {
+  const runs: ExamRange[] = [];
+  for (const n of [...lessons].sort((a, b) => a - b)) {
+    const last = runs[runs.length - 1];
+    if (last && n === last.to + 1) last.to = n;
+    else runs.push({ from: n, to: n });
+  }
+  return runs.map(rangeLabel).join('、');
+}
+
 export interface ReviewChar { char: string; lessonId: string; lesson: number }
 
 export interface CollectedScope {

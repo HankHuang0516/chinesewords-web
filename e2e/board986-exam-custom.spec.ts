@@ -27,6 +27,10 @@ test('#986 客製化挑課：0課提示、全選/清除、勾選保留', async (
   await page.getByTestId('btn-dictation-back').click();
   await expect(page.getByTestId('exam-select')).toBeVisible();
   await expect(page.getByTestId('exam-lesson-1')).toHaveAttribute('aria-pressed', 'true');
+  // muse-5 E2E 退回項：返回後「繼續上次進度」長標籤不可切字/溢出
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
 });
 
 test('#986 按鈕最小 56px、360 無水平溢出', async ({ page }) => {

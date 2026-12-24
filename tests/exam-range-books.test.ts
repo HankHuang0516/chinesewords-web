@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  bookCharCount, bookLessons, collectScope, defaultRange, fitRange, rangeLabel, type ExamKind, type Term,
+  bookCharCount, bookLessons, collectScope, defaultRange, fitRange, lessonsLabel, rangeLabel, type ExamKind, type Term,
 } from '../src/exam-review/review';
 import { saveGrade, savedGrade, savedPublisher, saveVersionId } from '../src/settings/book-choice';
 import type { LessonIndex } from '../src/data/types';
@@ -47,6 +47,8 @@ describe('考試範圍照每一冊實際的課', () => {
     expect(rangeLabel({ from: 0, to: 0 })).toBe('首課');
     expect(rangeLabel({ from: 9, to: 9 })).toBe('第9課');
     expect(rangeLabel({ from: 7, to: 12 })).toBe('第7–12課');
+    expect(lessonsLabel([1])).toBe('第1課');
+    expect(lessonsLabel([7, 1, 3, 2, 0])).toBe('首課～第3課、第7課');
   });
 });
 

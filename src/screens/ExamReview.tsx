@@ -8,7 +8,7 @@ import { GRADE_NAMES } from './ClayEntry';
 import { DictationRecall } from './DictationRecall';
 import {
   applyScore, bookLessons, collectCustomScope, collectScope, createSession, customKey,
-  defaultRange, effectiveRange, fitRange, lessonLabel, loadExamSession, loadExamSettings, nextRound,
+  defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSession, loadExamSettings, nextRound,
   pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSession, saveExamSettings,
   type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
@@ -31,7 +31,7 @@ const plankSkin = () => ({
 } as CSSProperties);
 const publisherName = (id: string) => PUBLISHERS.find((p) => p.id === id)?.name ?? '';
 const examLabel = (s: ExamSession) => (s.exam === 'custom'
-  ? `家長客製化（${(s.lessons ?? []).map(lessonLabel).join('、')}）`
+  ? `家長客製化（${lessonsLabel(s.lessons ?? [])}）`
   : s.exam === 'midterm' ? '期中' : '期末');
 
 export function ExamRangeSettings({ index }: { index: LessonIndex }) {
@@ -349,8 +349,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             繼續上次進度
             <small>
               {GRADE_NAMES[session.grade - 1]}年級{session.term}・
-              {examLabel(session)}・第 {session.round} 輪
-              {session.cursor}/{session.queue.length}
+              {examLabel(session)}・第 {session.round} 輪・寫到 {session.cursor}/{session.queue.length}
             </small>
           </button>
         )}

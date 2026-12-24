@@ -122,3 +122,34 @@ for (const width of [360, 390, 1280]) {
     expect(split).toEqual([]);
   });
 }
+
+for (const width of [360, 1280]) {
+  test(`${width}：挑課的卡片字不碰到框，繼續上次進度的說明不被播放鈕蓋住`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('./#/exam-review');
+    await page.getByRole('button', { name: '一年級下' }).click();
+    await page.getByTestId('exam-kind-custom').click();
+    for (const n of [1, 3, 5, 7, 9, 11]) await page.getByTestId(`exam-lesson-${n}`).click();
+    const report = await page.evaluate(() => ({
+      pill: [...document.querySelectorAll('.exam-lesson-btn')].filter((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) > 20).length,
+      tight: [...document.querySelectorAll('.exam-lesson-btn')].filter((el) => {
+        const box = el.getBoundingClientRect();
+        return [...el.children].some((c) => c.getBoundingClientRect().left - box.left < 6);
+      }).length,
+    }));
+    expect(report).toEqual({ pill: 0, tight: 0 });
+    await page.getByTestId('exam-start').click();
+    await expect(page.getByTestId('dictation-board')).toBeVisible();
+    await page.goBack();
+    const resume = page.getByTestId('exam-resume');
+    await expect(resume).toContainText('第 1 輪・寫到 0/');
+    const gap = await resume.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el.querySelector('small')!);
+      const right = Math.max(...[...range.getClientRects()].map((r) => r.right));
+      const inner = el.getBoundingClientRect().right - parseFloat(getComputedStyle(el).borderRightWidth);
+      return inner - parseFloat(getComputedStyle(el, '::after').width) - right;
+    });
+    expect(gap).toBeGreaterThanOrEqual(0);
+  });
+}
