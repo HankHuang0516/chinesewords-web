@@ -75,3 +75,20 @@ test('看完結果沒按下一個字就返回：繼續上次進度從下一個�
   await expect(page.getByTestId('exam-progress')).toContainText('第 2 個字，共 3 個');
   expect((await saved(page)).records['一'].first).toBeGreaterThanOrEqual(60);
 });
+
+test('很矮的視窗（分割畫面）寫字板不會縮到不能寫；換題後回到最上面，看得到第幾個字', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 460 });
+  await openWriting(page);
+  const progress = page.getByTestId('exam-progress');
+  await expect(progress).toBeInViewport({ ratio: 1 });
+  expect((await page.getByTestId('dictation-board').boundingBox())!.width).toBeGreaterThanOrEqual(220);
+  await page.getByTestId('dictation-board').scrollIntoViewIfNeeded();
+  await drawOnDictationBoard(page, charOf('一'));
+  await page.getByTestId('btn-dictation-submit').click();
+  await expect(page.getByTestId('dictation-score')).toBeVisible();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  expect(await page.evaluate(() => scrollY), '這個大小要真的會捲').toBeGreaterThan(20);
+  await page.getByTestId('btn-dictation-next').click();
+  await expect(progress).toContainText('第 2 個字，共 3 個');
+  await expect(progress).toBeInViewport({ ratio: 1 });
+});

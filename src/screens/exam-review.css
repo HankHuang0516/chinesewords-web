@@ -147,6 +147,10 @@
    寫字板照剩下的高度縮一點，整頁一個畫面放得下，不用捲。 */
 .exam-wrap { display: flow-root; }
 .exam-wrap .dictation-screen { min-height: 0; }
-.exam-wrap .dictation-board { width: min(92vw, 54dvh, calc(100dvh - 336px), 540px); height: min(92vw, 54dvh, calc(100dvh - 336px), 540px); }
+/* 最小 220px：分割畫面、很矮的視窗也要寫得下字，這時就讓頁面往下捲 */
+.exam-wrap .dictation-board {
+  width: max(220px, min(92vw, 54dvh, calc(100dvh - 336px), 540px));
+  height: max(220px, min(92vw, 54dvh, calc(100dvh - 336px), 540px));
+}
 .exam-wrap .dictation-screen .topbar .round-btn { padding: var(--space-4); }
 .exam-wrap .dictation-screen .topbar .round-btn .art-slot { width: 100%; height: 100%; object-fit: contain; }
