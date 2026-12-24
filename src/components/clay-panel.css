@@ -51,3 +51,5 @@
 }
 .home .home-quiz-stars img { width: 24px; height: 24px; object-fit: contain; }
 .home .lesson-support-locked .lesson-play { object-fit: contain; }
+/* 只在標點後換行，不把「再挑戰一次」拆成兩截 */
+.clay-panel h2 { word-break: keep-all; }

@@ -1368,6 +1368,14 @@ html, body, #root, button, .screen {
   .home .lesson-info { padding-inline: 6px; }
 }
 
+/* 看板 #963：手機、平板課卡的字板蓋住大半張圖，只看得到頭頂。
+   圖和字板改成上下排，圖的人物整張臉都看得到。 */
+@media (max-width: 1199px) {
+  .home .lesson-card { flex-direction: column; justify-content: flex-start; }
+  .home .lesson-emoji { position: relative; inset: auto; flex: none; width: 100%; height: auto; min-height: 0; aspect-ratio: 1.6; }
+  .home .lesson-info { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; margin-top: -8px; }
+}
+
 /* Approved clay disc behind the existing two-second parent control. */
 .home .parent-hold-btn {
   position: relative;

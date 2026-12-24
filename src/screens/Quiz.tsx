@@ -178,7 +178,7 @@ export function Quiz({
 
       {phase === 'exhausted' ? (
         <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted">
-          <Art id="ui/home-skins/mascot-phone" className="clay-panel-mascot" decorative />
+          <Art id="ui/stage-skins/map-mascot" className="clay-panel-mascot" decorative />
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
             <button ref={retryRef} type="button" className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</button>

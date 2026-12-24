@@ -308,3 +308,11 @@
   .clay-quiz .quiz-pic > img { height: min(17dvh, 150px); }
   .clay-quiz .quiz-correct { gap: 8px; }
 }
+
+/* 看板 #963：故事框和對話框在中間，會蓋住拍手小朋友的臉。
+   平板、電腦：移到框的右邊；手機：站到吉祥物和播放鈕中間。 */
+.clay-lesson-map .clay-map-kids { top:19%; left:auto; right:1%; width:18%; }
+@media (max-width:640px) {
+  .clay-lesson-map .clay-map-kids { top:auto; bottom:.5%; left:40%; right:auto; width:30%; }
+}
+@media (max-width:640px) and (max-height:680px) { .clay-lesson-map .clay-map-kids { width:25%; left:42%; } }

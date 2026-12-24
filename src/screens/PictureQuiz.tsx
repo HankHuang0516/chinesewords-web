@@ -23,6 +23,8 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
   const chars = useMemo(() => questions.filter(q => q.kind === 'pic-to-sym').map(q => q.target), [questions]);
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
+  // 還沒作答不說「沒關係」：先說帶題目的話，選錯後才換提示（看板 #963）
+  const promptLine = useCompanionLine('prompt');
   const hintLine = useCompanionLine('hint');
   const [solved, setSolved] = useState(false);
   const [mistakes, setMistakes] = useState<{ itemIndex: number; chose: string }[]>([]);
@@ -95,7 +97,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish }: {
         </button>
       </p>
 
-      <CompanionBubble line={hintLine} testId="picquiz-hint"
+      <CompanionBubble line={wrong.length > 0 ? hintLine : promptLine} testId="picquiz-hint"
         action={solved ? 'celebrate' : wrong.length > 0 ? 'encourage' : undefined} />
       {q.kind === 'pic-to-sym' ? (
         <div className="picquiz-target" data-testid="picquiz-target">
