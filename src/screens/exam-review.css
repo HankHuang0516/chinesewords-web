@@ -94,3 +94,24 @@
    不可被全域 h2 nowrap 撐出畫面（clay-parent-narrow／feedback-overflow 320px）。
    勾選文字已縮短為單行可放下（UI文字換行快檢），不改 label nowrap。 */
 #root .parent-screen .exam-settings h2 { white-space: normal; }
+/* 看板 #986 家長客製化挑課：按鈕最小 56px */
+.exam-chip { min-height: 56px; }
+.exam-custom-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+.exam-custom-actions button {
+  min-width: 56px; min-height: 56px; padding: 10px 18px; border-radius: 999px;
+  border: 2.5px solid #22223b; background: #fff; font-size: 16px; font-weight: 800;
+  color: #22223b; cursor: pointer;
+}
+.exam-custom-actions span { font-weight: 800; color: #4a4a6a; }
+.exam-lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+.exam-lesson-btn {
+  min-height: 56px; padding: 10px; border-radius: 16px; border: 2.5px solid #22223b;
+  background: #fff; color: #22223b; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.exam-lesson-btn b { font-size: 16px; }
+.exam-lesson-btn span { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.exam-lesson-btn small { font-size: 13px; color: #4a4a6a; font-weight: 700; }
+.exam-lesson-btn.on { background: #4361ee; color: #fff; }
+.exam-lesson-btn.on small { color: #dbe4ff; }
+.exam-lesson-btn:disabled { opacity: .5; cursor: default; }
