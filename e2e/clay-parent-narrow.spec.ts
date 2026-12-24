@@ -13,6 +13,8 @@ test('家長頁長課名和備份操作不讓 320px 手機橫向捲動', async (
     await page.keyboard.up('Space');
   }
 
+  await expect(page.getByTestId('parent-group-toggle').first()).toBeVisible();
+  for (const g of await page.getByTestId('parent-group-toggle').all()) await g.click();
   const longLesson = page.getByTestId('parent-lesson').filter({
     has: page.getByRole('heading', { name: /讀書報告—佐賀的超級阿嬤/ }),
   });

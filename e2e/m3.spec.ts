@@ -137,6 +137,8 @@ test('家長頁只展開有進度的課，其餘收合可點開', async ({ page 
   await expect(
     page.locator('[data-testid="parent-lesson"][data-lesson="k1-01"]'),
   ).toHaveAttribute('data-expanded', 'true');
+  await expect(page.getByTestId('parent-group-toggle').first()).toBeVisible();
+  for (const g of await page.getByTestId('parent-group-toggle').all()) await g.click();
   const collapsed = page.locator('[data-testid="parent-lesson"][data-lesson="k1-02"]');
   await expect(collapsed).toHaveAttribute('data-expanded', 'false');
   await expect(collapsed.locator('ul.r1-practice-records')).toHaveCount(0);
