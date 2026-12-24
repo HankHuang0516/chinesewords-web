@@ -293,7 +293,7 @@ export function Home({
         </button>
         <span className="build-time" data-testid="build-time">更新 {__BUILD_TIME__}</span>
       </footer>
-      {supportOpen && <SupportPanel onClose={() => setSupportOpen(false)} onConfirm={() => {
+      {supportOpen && <SupportPanel fromLockedLesson onClose={() => setSupportOpen(false)} onConfirm={() => {
         onConfirmSupport();
         setSupportOpen(false);
         say('謝謝您的支持');
