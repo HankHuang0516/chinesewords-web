@@ -95,5 +95,9 @@ test('量詞個顯示輕聲，個子的個維持四聲', async ({ page }) => {
   page.once('dialog', (dialog) => dialog.accept());
   await page.goto(`./#/lesson/k1-04/char/${encodeURIComponent('子')}/word`);
   await expect(page.getByTestId('slot').first()).toHaveAttribute('data-expected', '個');
+  // 看板 #980：拼詞注音默認隱藏，讀屏標籤也不洩注音；選錯後才浮現四聲標籤。
+  await expect(page.getByLabel('個 ㄍㄜˋ', { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel('個', { exact: true })).toBeVisible();
+  await drop(page, '子');
   await expect(page.getByLabel('個 ㄍㄜˋ', { exact: true })).toBeVisible();
 });

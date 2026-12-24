@@ -816,3 +816,10 @@
     --sentence-board-shift: -8dvh;
   }
 }
+
+/* 看板 #980：拼句注音默認隱藏、答錯後 1.2s 慢慢浮現（照 #850/#906）。
+   只套拼句 stage 容器（show 例句、build 字卡/空格/拖曳浮動卡），
+   opacity 保留版面位置不跳動；done 階段切 zhuyin-revealed 顯示例句注音。 */
+#root .flow-sentence .r4-sentence-stage .ruby-zhuyin { transition: opacity 1.2s ease; }
+#root .flow-sentence .r4-sentence-stage.zhuyin-hidden .ruby-zhuyin { opacity: 0; }
+#root .flow-sentence .r4-sentence-stage.zhuyin-revealed .ruby-zhuyin { opacity: 1; }
