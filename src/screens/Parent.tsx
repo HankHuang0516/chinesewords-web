@@ -33,7 +33,7 @@ export function Parent({
   onClearProgress: () => boolean;
   onCancelSupport: () => void;
   onRestoreProgress: (p: Progress) => boolean;
-  getProgressForExport: () => Progress;
+  getProgressForExport: () => Progress | null;
 }) {
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [unavailable, setUnavailable] = useState<Record<string, boolean>>({});
@@ -51,7 +51,11 @@ export function Parent({
 
   const exportBackup = () => {
     // An already-open parent tab can be stale after another tab saves or clears progress.
-    const url = URL.createObjectURL(new Blob([serializeProgress(getProgressForExport())], { type: 'application/json' }));
+    const current = getProgressForExport();
+    const unavailable = '其他分頁已更新進度，但瀏覽器暫時無法讀取，沒有匯出。';
+    if (!current) { setBackupStatus(unavailable); return; }
+    setBackupStatus((status) => status === unavailable ? '' : status);
+    const url = URL.createObjectURL(new Blob([serializeProgress(current)], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = '國小認字寫字-學習進度.json';

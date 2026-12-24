@@ -225,3 +225,174 @@ test('舊分開存檔可直接匯出；遷移拒寫時不移除舊考卷，成�
   expect(await readExam(page)).toBeNull();
   console.log('legacy direct export preserved, failed write kept old key, confirmed clear retired key');
 });
+
+test('另一分頁在交卷的兩次讀取之間清除，實際寫入時也要拒絕舊考卷',async({page})=>{
+  await writeOne(page);
+  await page.goto('./?qa=1#/exam-review');
+  await page.getByTestId('exam-resume').click();
+  await expect(page.getByTestId('dictation-board')).toBeVisible();
+  await drawOnDictationBoard(page,lesson.chars.find(c=>c.char==='二')!);
+  // Control the interleaving exactly at getItem. The first reader sees the
+  // old session; before the next read, another tab has committed clear.
+  await page.evaluate(key=>{
+    const native=Storage.prototype.getItem;
+    const set=Storage.prototype.setItem;
+    let inserted=false;
+    Storage.prototype.getItem=function(k){
+      const old=native.call(this,k);
+      if(k===key&&!inserted){
+        inserted=true;
+        set.call(this,key,JSON.stringify({version:1,chars:{},dictation:{},quizStars:{},quizMistakes:[],storyRead:{},totalSeconds:0,guidesSeen:{},supporterConfirmed:true,examSession:null}));
+      }
+      return old;
+    };
+  },PROGRESS);
+  await page.getByTestId('btn-dictation-submit').click();
+  await expect(page.getByTestId('exam-select')).toBeVisible();
+  await expect(page.getByTestId('exam-resume')).toHaveCount(0);
+  expect(await readExam(page)).toBeNull();
+  console.log('interleaved clear: stale write refused by actual update snapshot');
+});
+
+test('另一分頁清除後暫時拒讀，前景計時不得把舊總複習和星星寫回',async({page,context})=>{
+  await writeOne(page);
+  const stale=await context.newPage();
+  await stale.addInitScript(()=>{
+    let visibility='hidden';
+    Object.defineProperty(document,'visibilityState',{get:()=>visibility,configurable:true});
+    document.addEventListener('test-visibility',e=>{
+      visibility=(e as CustomEvent<string>).detail;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+  });
+  try{
+    await stale.goto('./?qa=1#/');
+    await expect(stale.getByTestId('exam-review-banner')).toContainText('繼續上次進度');
+    await page.bringToFront();
+    await page.getByTestId('btn-clear-progress').click();
+    await page.getByTestId('btn-clear-confirm').click();
+    await expect(page.getByRole('alertdialog')).toHaveCount(0);
+    await stale.evaluate(key=>{
+      const native=Storage.prototype.getItem;
+      Storage.prototype.getItem=function(k){if(k===key) throw new Error('test read denied');return native.call(this,k);};
+      document.dispatchEvent(new CustomEvent('test-visibility',{detail:'visible'}));
+    },PROGRESS);
+    await stale.waitForTimeout(1350);
+    await stale.evaluate(()=>document.dispatchEvent(new CustomEvent('test-visibility',{detail:'hidden'})));
+    expect(await readExam(page)).toBeNull();
+    expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)??'{}').quizStars,PROGRESS)).toEqual({});
+    console.log('read-denied stale foreground tick cannot resurrect exam or stars');
+  }finally{await stale.close();}
+});
+
+test('沒有舊考卷的分頁暫時拒讀，不能覆蓋另一分頁新匯入的總複習',async({page,context})=>{
+  const scored=await writeOne(page);
+  await page.getByTestId('btn-clear-progress').click();
+  await page.getByTestId('btn-clear-confirm').click();
+  // Simulate a tab that has never seen the new exam field (pre-migration).
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({version:1,quizStars:{'k1-00':[1]}})),PROGRESS);
+  const stale=await context.newPage();
+  await stale.addInitScript(()=>{
+    let visibility='hidden';
+    Object.defineProperty(document,'visibilityState',{get:()=>visibility,configurable:true});
+    document.addEventListener('test-visibility',e=>{
+      visibility=(e as CustomEvent<string>).detail;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    window.addEventListener('storage',e=>{
+      if(e.key==='chinesewords-progress-qa') document.documentElement.dataset.externalProgress='yes';
+    });
+  });
+  try{
+    await stale.goto('./?qa=1#/');
+    await expect(stale.getByTestId('exam-review-banner')).not.toContainText('繼續上次進度');
+    await stale.evaluate(key=>{
+      const native=Storage.prototype.getItem;
+      Storage.prototype.getItem=function(k){if(k===key) throw new Error('test read denied');return native.call(this,k);};
+    },PROGRESS);
+    await page.bringToFront();
+    await page.locator('input[type=file]').setInputFiles({name:'new.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,quizStars:{'k1-00':[3,2]},examSession:scored}))});
+    await page.getByRole('button',{name:'確認匯入'}).click();
+    await expect(page.getByText('已匯入學習進度。')).toBeVisible();
+    await expect(stale.locator('html')).toHaveAttribute('data-external-progress','yes');
+    await stale.evaluate(()=>document.dispatchEvent(new CustomEvent('test-visibility',{detail:'visible'})));
+    await stale.waitForTimeout(1350);
+    await stale.evaluate(()=>document.dispatchEvent(new CustomEvent('test-visibility',{detail:'hidden'})));
+    expect(await readExam(page)).toEqual(scored);
+    expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)??'{}').quizStars,PROGRESS)).toEqual({'k1-00':[3,2]});
+    console.log('external import observed while reads denied: new exam preserved');
+  }finally{await stale.close();}
+});
+
+test('總複習交卷遭拒寫仍可在家長頁匯出記憶體中的最新分數',async({page})=>{
+  const before=await writeOne(page);
+  await page.goto('./?qa=1#/exam-review');
+  await page.getByTestId('exam-resume').click();
+  await expect(page.getByTestId('dictation-board')).toBeVisible();
+  await page.evaluate(key=>{
+    const native=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){
+      if(k===key)throw new DOMException('test storage denied','QuotaExceededError');
+      return native.call(this,k,v);
+    };
+  },PROGRESS);
+  await drawOnDictationBoard(page,lesson.chars.find(c=>c.char==='二')!);
+  await page.getByTestId('btn-dictation-submit').click();
+  await expect(page.getByTestId('dictation-score')).toBeVisible();
+  expect(await readExam(page)).toEqual(before);
+  await page.getByTestId('btn-dictation-back').click();
+  await expect(page.getByTestId('exam-resume')).toContainText('寫到 2/3');
+  await page.getByTestId('btn-exam-back').click();
+  await expect(page.getByTestId('exam-review-banner')).toContainText('2/3');
+  const gate=page.getByTestId('btn-parent');
+  await gate.scrollIntoViewIfNeeded();
+  await gate.hover();
+  await page.mouse.down();
+  await expect(page.getByRole('heading',{name:/家長頁$/})).toBeVisible();
+  await page.mouse.up();
+  const exported=page.waitForEvent('download');
+  await page.getByRole('button',{name:'匯出進度',exact:true}).click();
+  const file=await (await exported).path();
+  const data=JSON.parse(readFileSync(file!,'utf8'));
+  expect(data.examSession.cursor).toBe(2);
+  expect(data.examSession.records['二'].first).toBeGreaterThanOrEqual(60);
+  expect(data.quizStars).toEqual({'k1-00':[3,2]});
+  expect(await readExam(page)).toEqual(before);
+  console.log('pending score exported: durable cursor',before.cursor,'backup cursor',data.examSession.cursor);
+});
+
+test('已知另一分頁匯入新考卷但拒讀時，不可下載過時備份；恢復讀取後才匯出',async({page,context})=>{
+  const scored=await writeOne(page);
+  const stale=await context.newPage();
+  await stale.addInitScript(()=>{
+    window.addEventListener('storage',e=>{
+      if(e.key==='chinesewords-progress-qa')document.documentElement.dataset.externalProgress='yes';
+    });
+  });
+  try{
+    await stale.goto('./?qa=1#/parent');
+    await expect(stale.getByRole('heading',{name:/家長頁$/})).toBeVisible();
+    await stale.evaluate(key=>{
+      const native=Storage.prototype.getItem;
+      (window as any).restoreProgressRead=()=>{Storage.prototype.getItem=native;};
+      Storage.prototype.getItem=function(k){if(k===key)throw new Error('test read denied');return native.call(this,k);};
+    },PROGRESS);
+    const newer={...scored,cursor:2,records:{...scored.records,'二':{...scored.records['二'],first:80,best:80,done:true}}};
+    await page.bringToFront();
+    await page.locator('input[type=file]').setInputFiles({name:'new.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,quizStars:{'k1-00':[3]},examSession:newer}))});
+    await page.getByRole('button',{name:'確認匯入'}).click();
+    await expect(page.getByText('已匯入學習進度。')).toBeVisible();
+    await expect(stale.locator('html')).toHaveAttribute('data-external-progress','yes');
+    let downloads=0;
+    stale.on('download',()=>downloads++);
+    await stale.getByRole('button',{name:'匯出進度',exact:true}).click();
+    await expect(stale.getByText('其他分頁已更新進度，但瀏覽器暫時無法讀取，沒有匯出。')).toBeVisible();
+    expect(downloads).toBe(0);
+    await stale.evaluate(()=>(window as any).restoreProgressRead());
+    const exported=stale.waitForEvent('download');
+    await stale.getByRole('button',{name:'匯出進度',exact:true}).click();
+    const file=await (await exported).path();
+    expect(JSON.parse(readFileSync(file!,'utf8')).examSession).toEqual(newer);
+    console.log('export refused when known stale; recovered export cursor',newer.cursor);
+  }finally{await stale.close();}
+});

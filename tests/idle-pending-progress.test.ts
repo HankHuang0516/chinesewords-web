@@ -4,6 +4,7 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import App from '../src/App';
 import type { Progress } from '../src/progress/progress';
+import { createSession } from '../src/exam-review/review';
 
 let tick: ((seconds: number) => void) | undefined;
 vi.mock('../src/data/load', () => ({
@@ -224,4 +225,19 @@ test('存檔未變且拒寫清除後再拒讀，仍保留有效待存進度', as
   await elapsed(60);
   ctx.denyReads(false);
   expect(read()).toEqual({...original,totalSeconds:300});
+});
+
+test('有總複習時暫時拒讀先不覆寫，確認原檔不變後補存待計時間', async () => {
+  const examSession = createSession('kangxuan',1,'上','final',{from:0,to:0},
+    [{char:'一',lessonId:'k1-00',lesson:0}],42);
+  const seed = {...original,examSession};
+  const ctx = await open(seed);
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  expect(content()).toContain('3 分鐘');
+  ctx.denyReads(false);
+  expect(read()).toEqual(seed);
+  await elapsed(60);
+  expect(read()).toEqual({...seed,totalSeconds:240});
 });
