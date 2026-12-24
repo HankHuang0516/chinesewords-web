@@ -3,6 +3,9 @@
 // B manifest 有錄音但索引沒接上（有錄音≠老師錄音，聲紋未確認；等 Mac 老師清單再接線）；
 // C 根本沒錄（走裝置 TTS，列清單交 Mac 用老師模型補錄）；
 // D #809 已知批次（allowed-fallback 的測驗整句/故事，不重複開工）。
+// 另加「是不是老師聲音」：A 類入口解析到的檔，對照 Mac 聲紋清單
+// docs/voice/teacher-files-20261225.txt（不在清單＝不是老師），算還有幾個不是；
+// baseline 只准變少（tests/board996-voice-coverage.test.ts 鎖上限，重錄後更新清單數字下降）。
 // 用法：node scripts/voice-coverage.mjs [--json]；B>0 時結束碼 1。
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -23,20 +26,52 @@ export function parseQuizFragments(markdown) {
   return frag;
 }
 
+export function parseTeacherFiles(text) {
+  return new Set(text.split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#')));
+}
+
+/** A 類 rows（須帶 file）：對照老師清單算 occurrence 與 distinct 檔的老師/不是老師數 */
+export function countTeacherVoice(aRows, teacherFiles) {
+  const byKind = {};
+  const teacherDistinct = new Set(), notDistinct = new Set();
+  let occTeacher = 0, occNot = 0;
+  for (const r of aRows) {
+    const isTeacher = teacherFiles.has(r.file);
+    const b = (byKind[r.kind] ??= { occTeacher: 0, occNot: 0, filesTeacher: new Set(), filesNot: new Set() });
+    if (isTeacher) { occTeacher++; b.occTeacher++; teacherDistinct.add(r.file); b.filesTeacher.add(r.file); }
+    else { occNot++; b.occNot++; notDistinct.add(r.file); b.filesNot.add(r.file); }
+  }
+  for (const b of Object.values(byKind)) {
+    b.filesTeacher = b.filesTeacher.size;
+    b.filesNot = b.filesNot.size;
+  }
+  return {
+    occTeacher, occNot,
+    filesTeacher: teacherDistinct.size, filesNot: notDistinct.size,
+    byKind,
+  };
+}
+
 /** rows: [{scope,kind,text,ctx}]；indexes: {scope:{text:file}}；recorded: Set<text>；fallback: Set<text> */
 export function classifyEntrances(rows, indexes, recorded, fallback) {
-  const inIndex = (scope, text) => recordingVariants(text)
-    .some(v => indexes[scope]?.[v] || indexes.common?.[v]);
+  const resolveFile = (scope, text) => {
+    for (const v of recordingVariants(text)) {
+      const f = indexes[scope]?.[v] || indexes.common?.[v];
+      if (f) return f;
+    }
+    return null;
+  };
   const isRecorded = text => recordingVariants(text).some(v => recorded.has(v));
   const detail = { A: [], B: [], C: [], D: [] };
   for (const row of rows) {
     if (!row.text?.trim()) continue;
+    const file = resolveFile(row.scope, row.text);
     let k;
-    if (inIndex(row.scope, row.text)) k = 'A';
+    if (file) k = 'A';
     else if (isRecorded(row.text)) k = 'B';
     else if (fallback.has(row.text) && (row.kind === 'quiz-full' || row.kind === 'story')) k = 'D';
     else k = 'C';
-    detail[k].push(row);
+    detail[k].push(file ? { ...row, file } : row);
   }
   const counts = Object.fromEntries(Object.entries(detail).map(([k, v]) => [k, v.length]));
   return { detail, counts, total: Object.values(counts).reduce((a, b) => a + b, 0) };
@@ -97,13 +132,18 @@ export function loadCoverage(root) {
     if (existsSync(path)) indexes[scope] = JSON.parse(readFileSync(path, 'utf8')).files;
   }
   const { rows, lessonIds } = enumerateEntrances(root);
-  return { ...classifyEntrances(rows, indexes, recorded, fallback), lessonIds, entries, frag };
+  const classified = classifyEntrances(rows, indexes, recorded, fallback);
+  const teacherPath = join(root, 'docs/voice/teacher-files-20261225.txt');
+  const teacherFiles = existsSync(teacherPath)
+    ? parseTeacherFiles(readFileSync(teacherPath, 'utf8')) : new Set();
+  const teacher = countTeacherVoice(classified.detail.A, teacherFiles);
+  return { ...classified, lessonIds, entries, frag, teacherFiles, teacher };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const { detail, counts, total, lessonIds } = loadCoverage(root);
+  const { detail, counts, total, lessonIds, teacherFiles, teacher } = loadCoverage(root);
   const byKind = {};
   for (const [k, rows] of Object.entries(detail)) {
     for (const r of rows) (byKind[r.kind] ??= {})[k] = ((byKind[r.kind] ?? {})[k] ?? 0) + 1;
@@ -116,5 +156,9 @@ if (isMain) {
     console.log(`${k} 唯一文字 ${uniq.size} 條`);
     if (process.argv.includes('--list')) for (const r of uniq.values()) console.log(`${k}\t${r.scope}\t${r.kind}\t${r.text}`);
   }
-  if (counts.B > 0) console.log(`B 已錄未接 ${counts.B} 處：等 Mac 老師錄音清單確認後才接線（有錄音≠老師錄音）`);
+  console.log(`是不是老師聲音（清單 ${teacherFiles.size} 檔）：A 入口 ${counts.A} 處，老師 ${teacher.occTeacher} 處／不是老師 ${teacher.occNot} 處；distinct 檔老師 ${teacher.filesTeacher}／不是老師 ${teacher.filesNot}（baseline 只准變少）`);
+  for (const [kind, b] of Object.entries(teacher.byKind).sort()) {
+    console.log(`  ${kind}: 老師 ${b.filesTeacher} 檔（${b.occTeacher} 處）／不是老師 ${b.filesNot} 檔（${b.occNot} 處）`);
+  }
+  if (counts.B > 0) console.log(`B 已錄未接 ${counts.B} 處：測驗挖空念法未定，不先接線（有錄音≠老師錄音）`);
 }
