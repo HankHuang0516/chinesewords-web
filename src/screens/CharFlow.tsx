@@ -116,6 +116,67 @@ function CharStroke({
     });
   }, [onWritingDone, data.hanziWriter.medians]);
 
+  // HanziWriter has no touch identifier tracking: a second touchstart
+  // ends its current stroke, and any document touchend can finish it.
+  // A multi-contact gesture is ambiguous; discard only the unfinished
+  // stroke and wait until all contacts lift before accepting new ink.
+  const restartUnfinishedRef = useRef(() => {});
+  restartUnfinishedRef.current = () => {
+    if (phase !== 'quiz' || nextStrokeRef.current >= data.hanziWriter.medians.length) return;
+    writerRef.current?.cancelQuiz();
+    startQuiz(nextStrokeRef.current, false);
+  };
+
+  useEffect(() => {
+    const host = boxRef.current;
+    if (!host || phase !== 'quiz') return;
+    let active = false;
+    const interrupt = () => {
+      if (active) restartUnfinishedRef.current();
+      active = false;
+    };
+    const onDocumentStart = (event: TouchEvent) => {
+      if (event.touches.length > 1 && (active || host.contains(event.target as Node))) interrupt();
+    };
+    const onDocumentEnd = (event: TouchEvent) => {
+      // Also protect against an outside contact ending while writing.
+      // Do not stop propagation on document: unrelated controls must work.
+      if (active && event.touches.length > 0) interrupt();
+      if (event.touches.length === 0) {
+        active = false;
+      }
+    };
+    const onHostStart = (event: TouchEvent) => {
+      if (event.touches.length > 1) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      // A fresh single-contact start also recovers if the browser coalesced
+      // final release events from the previous multi-contact gesture.
+      active = true;
+    };
+    const onHostMove = (event: TouchEvent) => {
+      if (!active) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    const onDocumentCancel = () => { active = false; };
+    document.addEventListener('touchstart', onDocumentStart, true);
+    document.addEventListener('touchend', onDocumentEnd, true);
+    document.addEventListener('touchcancel', onDocumentCancel, true);
+    host.addEventListener('touchstart', onHostStart, { capture: true, passive: false });
+    host.addEventListener('touchmove', onHostMove, { capture: true, passive: false });
+    return () => {
+      document.removeEventListener('touchstart', onDocumentStart, true);
+      document.removeEventListener('touchend', onDocumentEnd, true);
+      document.removeEventListener('touchcancel', onDocumentCancel, true);
+      host.removeEventListener('touchstart', onHostStart, true);
+      host.removeEventListener('touchmove', onHostMove, true);
+    };
+  }, [phase, data.char]);
+
   const playAnimation = useCallback(() => {
     const demo = demoWriterRef.current;
     const w = writerRef.current;
