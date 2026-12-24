@@ -79,6 +79,10 @@ function measureInPage() {
     if (inClosedDetails(el)) return true;
     const r = el.getBoundingClientRect();
     if (r.width <= 1 && r.height <= 1) return true;
+    // 長故事分段翻頁：整個字都在文字窗外面＝翻過去了、看不到；切到一半的還是算看得到，照樣檢查
+    //（一個字都不能少由 e2e/story-long-pages.spec.ts 檢查）
+    const view = el.closest('.story-window')?.getBoundingClientRect();
+    if (view && !el.contains(el.closest('.story-window')) && (r.bottom <= view.top + 1 || r.top >= view.bottom - 1)) return true;
     return false;
   };
   const overlayOf = el => {
@@ -459,6 +463,25 @@ add('parent-restore-error', { seed: progress(), setup: async p => {
 } });
 add('exam-review', { seed: progress(), setup: p => goto(p, '#/exam-review', 900) });
 add('exam-review-custom', { seed: progress(), setup: async p => { await goto(p, '#/exam-review', 900); await p.getByTestId('exam-kind-custom').click(); await p.waitForTimeout(300); } });
+// 12/25：總複習寫字（進題、沒寫就交卷的提醒、寫完看結果）
+const examWriting = async p => {
+  await goto(p, '#/about', 300);
+  await p.evaluate(queue => localStorage.setItem('chinesewords-exam-review-session', JSON.stringify({
+    publisher: 'kangxuan', grade: 1, term: '上', exam: 'final', range: { from: 0, to: 6 }, seed: 1, round: 1, queue, cursor: 0,
+    records: Object.fromEntries(queue.map(char => [char, { char, lessonId: 'k1-00', first: null, best: null, rewrites: 0, done: false }])),
+    finished: false, startedAt: '2026-12-25T00:00:00.000Z' })), ['一', '二', '三']);
+  await goto(p, '#/exam-review', 700);
+  await p.getByTestId('exam-resume').click(); await p.getByTestId('dictation-board').waitFor(); await p.waitForTimeout(500);
+};
+add('exam-writing', { seed: progress({ guidesAll: true }), setup: examWriting });
+add('exam-writing-blank', { seed: progress({ guidesAll: true }), setup: async p => { await examWriting(p); await p.getByTestId('btn-dictation-submit').click(); await p.waitForTimeout(600); } });
+add('exam-writing-result', { seed: progress({ guidesAll: true }), setup: async p => {
+  await examWriting(p);
+  const box = await p.getByTestId('dictation-board').boundingBox();
+  await p.mouse.move(box.x + box.width * .1, box.y + box.height * .9); await p.mouse.down();
+  await p.mouse.move(box.x + box.width * .3, box.y + box.height * .7, { steps: 4 }); await p.mouse.up();
+  await p.getByTestId('btn-dictation-submit').click(); await p.waitForTimeout(600);
+} });
 add('ui-showcase', { seed: progress(), setup: p => goto(p, '#/ui-showcase') });
 // loading / error / not-found
 add('loading', { seed: progress(), route: async p => { await p.route('**/content/*.json', async r => { await new Promise(res => setTimeout(res, 8000)); r.continue().catch(() => {}); }); }, setup: async p => { await p.goto(BASE + '#/lesson/k1-01', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(900); } });
@@ -590,6 +613,17 @@ add('story-last-celebrate', { seed: unlocked('k1-01', { guidesAll: true }), quic
   for (let i = 0; i < 4; i++) { await p.getByTestId('btn-next-page').click(); await p.waitForTimeout(350); }
   await p.waitForTimeout(250);
 } });
+// 12/25：全站最長的一頁（173 字）分段翻頁：第一段、最後一段
+const longStory = async (p, last) => {
+  await goto(p, '#/lesson/hanlin-g6-b-l09/story', 900);
+  const story = p.getByTestId('story-page');
+  for (let n = 0; n < 80 && Number(await story.getAttribute('data-page')) < 4; n++) { await p.getByTestId('btn-next-page').click(); await p.waitForTimeout(60); }
+  await p.waitForTimeout(400);
+  if (last) for (let n = 0; n < 40 && await p.getByTestId('btn-next-page').count(); n++) { await p.getByTestId('btn-next-page').click(); await p.waitForTimeout(60); }
+  await p.waitForTimeout(500);
+};
+add('story-long-first-part', { seed: unlocked('hanlin-g6-b-l09', { guidesAll: true }), setup: p => longStory(p, false) });
+add('story-long-last-part', { seed: unlocked('hanlin-g6-b-l09', { guidesAll: true }), setup: p => longStory(p, true) });
 add('complete-trophy', { seed: unlocked('k1-01', { guidesAll: true }), setup: p => goto(p, '#/lesson/k1-01/story/complete', 1000) });
 add('complete-last-lesson', { seed: unlocked('k1b-12', { guidesAll: true }), setup: p => goto(p, '#/lesson/k1b-12/story/complete', 1000) });
 // global overlays

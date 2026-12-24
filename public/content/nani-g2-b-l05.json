@@ -1627,12 +1627,12 @@
   {
    "char": "晃",
    "kind": "write",
-   "zhuyin": "ㄏㄨㄤˇ",
+   "zhuyin": "ㄏㄨㄤˋ",
    "radical": "日",
    "strokeCount": 10,
    "mainWord": [
-    "明晃晃",
-    "ㄇㄧㄥˊ.ㄏㄨㄤˇ.ㄏㄨㄤˇ"
+    "搖搖晃晃",
+    "ㄧㄠˊ.ㄧㄠˊ.ㄏㄨㄤˋ.ㄏㄨㄤˋ"
    ],
    "moreWords": [],
    "textbookWords": [
@@ -1640,10 +1640,10 @@
    ],
    "otherReadings": [
     [
-     "ㄏㄨㄤˋ",
+     "ㄏㄨㄤˇ",
      [
-      "樹影搖晃",
-      "搖頭晃腦"
+      "一晃眼",
+      "明晃晃"
      ]
     ]
    ],
@@ -1875,7 +1875,7 @@
      ]
     }
    ],
-   "say": "晃，搖搖晃晃的晃"
+   "say": "搖搖晃晃的晃"
   },
   {
    "char": "籃",
@@ -5939,8 +5939,8 @@
    "id": "nani-g2-b-l05:dictation-char:晃",
    "type": "dictation",
    "target": "晃",
-   "line": "船晃晃的。（晃ㄏㄨㄤˇ）",
-   "zhuyin": "ㄏㄨㄤˇ"
+   "line": "船晃晃的。（晃ㄏㄨㄤˋ）",
+   "zhuyin": "ㄏㄨㄤˋ"
   },
   {
    "id": "nani-g2-b-l05:dictation-char:籃",

@@ -1,0 +1,148 @@
+[
+ {
+  "id": "nani-g5-b-l01-wordx-04",
+  "text": "咖啡廳",
+  "zhuyin": "ㄎㄚ ㄈㄟ ㄊㄧㄥ",
+  "kind": "word",
+  "lesson": "nani-g5-b-l01",
+  "file": "public/voice/nani-g5-b-l01/nani-g5-b-l01-wordx-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "hanlin-g6-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g6-b-l02-word-15",
+  "text": "殺蟲劑",
+  "zhuyin": "ㄕㄚ ㄔㄨㄥˊ ㄐㄧˋ",
+  "kind": "word",
+  "lesson": "nani-g6-b-l02",
+  "file": "public/voice/nani-g6-b-l02/nani-g6-b-l02-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "hanlin-g5-b-l11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l06-word-13",
+  "text": "胸口",
+  "zhuyin": "ㄒㄩㄥ ㄎㄡˇ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l06",
+  "file": "public/voice/nani-g3-a-l06/nani-g3-a-l06-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "hanlin-g3-b-l08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l12-char-11",
+  "text": "嚇，嚇一跳的嚇",
+  "zhuyin": "ㄒㄧㄚˋ， ㄒㄧㄚˋ ㄧ ㄊㄧㄠˋ ˙ㄉㄜ ㄒㄧㄚˋ",
+  "kind": "char",
+  "lesson": "hanlin-g2-b-l12",
+  "file": "public/voice/hanlin-g2-b-l12/hanlin-g2-b-l12-char-11.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g2-a-l08"
+   },
+   {
+    "kind": "char",
+    "lesson": "hanlin-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l09-word-1225",
+  "text": "凶巴巴",
+  "zhuyin": "ㄒㄩㄥ ㄅㄚ ㄅㄚ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l09",
+  "file": "public/voice/nani-g4-a-l09/nani-g4-a-l09-word-1225.mp3"
+ },
+ {
+  "id": "nani-g4-b-l01-word-1225",
+  "text": "炸開",
+  "zhuyin": "ㄓㄚˋ ㄎㄞ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l01",
+  "file": "public/voice/nani-g4-b-l01/nani-g4-b-l01-word-1225.mp3"
+ },
+ {
+  "id": "nani-g3-b-l11-word-1225",
+  "text": "枯萎",
+  "zhuyin": "ㄎㄨ ㄨㄟ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l11",
+  "file": "public/voice/nani-g3-b-l11/nani-g3-b-l11-word-1225.mp3"
+ },
+ {
+  "id": "nani-g3-a-l05-word-1225",
+  "text": "死結",
+  "zhuyin": "ㄙˇ ㄐㄧㄝˊ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l05",
+  "file": "public/voice/nani-g3-a-l05/nani-g3-a-l05-word-1225.mp3"
+ },
+ {
+  "id": "hanlin-g4-b-l09-sent-1225",
+  "text": "流星劃破夜空。",
+  "zhuyin": "ㄌㄧㄡˊ ㄒㄧㄥ ㄏㄨㄚˊ ㄆㄛˋ ㄧㄝˋ ㄎㄨㄥ。",
+  "kind": "sentence",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-sent-1225.mp3"
+ },
+ {
+  "id": "hanlin-g4-b-l09-quiz-1225",
+  "text": "流星劃破夜空",
+  "zhuyin": "ㄌㄧㄡˊ ㄒㄧㄥ ㄏㄨㄚˊ ㄆㄛˋ ㄧㄝˋ ㄎㄨㄥ",
+  "kind": "quiz",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-quiz-1225.mp3"
+ },
+ {
+  "id": "k1-l02-char-11",
+  "text": "個子的個",
+  "zhuyin": "ㄍㄜˋ ˙ㄗ ˙ㄉㄜ ㄍㄜˋ",
+  "kind": "char",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-l02-char-11.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g1-a-l05"
+   },
+   {
+    "kind": "char",
+    "lesson": "hanlin-g1-a-l03"
+   }
+  ]
+ },
+ {
+  "id": "common-prompt-dictation-blank",
+  "text": "還沒寫字喔！先寫寫看，記得多少寫多少。",
+  "zhuyin": "ㄏㄞˊ ㄇㄟˊ ㄒㄧㄝˇ ㄗˋ ˙ㄛ！ ㄒㄧㄢ ㄒㄧㄝˇ ㄒㄧㄝˇ ㄎㄢˋ， ㄐㄧˋ ˙ㄉㄜ ㄉㄨㄛ ㄕㄠˇ ㄒㄧㄝˇ ㄉㄨㄛ ㄕㄠˇ。",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-dictation-blank.mp3"
+ },
+ {
+  "id": "common-prompt-dictation-again",
+  "text": "沒關係，等一下我們再寫一次。",
+  "zhuyin": "ㄇㄟˊ ㄍㄨㄢ ㄒㄧ， ㄉㄥˇ ㄧˊ ㄒㄧㄚˋ ㄨㄛˇ ˙ㄇㄣ ㄗㄞˋ ㄒㄧㄝˇ ㄧˊ ㄘˋ。",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-dictation-again.mp3"
+ }
+]

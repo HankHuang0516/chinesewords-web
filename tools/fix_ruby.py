@@ -335,6 +335,12 @@ for path in targets:
                 json.dump(data, f, ensure_ascii=False, indent=indent or 1)
                 f.write('\n')
 
+# 生字卡逐張定稿（data/card-fixes.json）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fix_cards
+card_problems = fix_cards.run(root, CHECK)
+problems += card_problems; files_changed += 0 if CHECK else len(card_problems)
+
 if CHECK:
     if problems:
         print(f'FAIL ruby/排句檢查：{len(problems)} 處舊錯（例：音樂ㄌㄜˋ、睡覺ㄐㄩㄝˊ、互相ㄒㄧㄤˋ、長大ㄔㄤˊ、荷花ㄏㄜˋ、得/地/著/子/個輕聲、和連詞、排句切斷詞）')

@@ -3,6 +3,10 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
+// 字卡讀音的定稿（data/card-fixes.json）優先於來源表：來源表把「大剌剌」的剌標成 ㄌㄚˊ，辭典是 ㄌㄚˋ。
+const fixedReading = new Map(JSON.parse(readFileSync(new URL('../data/card-fixes.json', import.meta.url), 'utf8')).readings
+  .map((r) => [`${r.lesson}/${r.char}`, r.zhuyin]));
+
 export function validateHanlinG6({ source, lessons }) {
   const errors = [];
   const stats = { lessons: 0, write: 0, recognize: 0, words: 0, quiz: 0, dictation: 0, stories: 0, zhuyinChecked: 0 };
@@ -21,7 +25,8 @@ export function validateHanlinG6({ source, lessons }) {
     chars.forEach((c, i) => {
       stats.write += 1; stats.zhuyinChecked += 1;
       if (c.kind !== 'write') errors.push(`${L.id} ${c.char} kind 不是 write`);
-      if (c.zhuyin !== L.zhuyin[i]) errors.push(`${L.id} ${c.char} 注音 ${c.zhuyin} != ${L.zhuyin[i]}`);
+      const want = fixedReading.get(`${L.id}/${c.char}`) ?? L.zhuyin[i];
+      if (c.zhuyin !== want) errors.push(`${L.id} ${c.char} 注音 ${c.zhuyin} != ${want}`);
       if (!c.radical || !c.strokeCount) errors.push(`${L.id} ${c.char} 缺部首/筆畫`);
       if (!c.sentences?.length || !c.sentences[0].text.includes(c.char)) errors.push(`${L.id} ${c.char} 缺例句`);
       if (c.hanziWriter?.strokes?.length && c.hanziWriter.strokes.length !== c.hanziWriter.medians.length)

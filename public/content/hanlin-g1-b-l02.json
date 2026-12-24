@@ -1807,18 +1807,26 @@
   {
    "char": "樂",
    "kind": "write",
-   "zhuyin": "ㄩㄝˋ",
+   "zhuyin": "ㄌㄜˋ",
    "radical": "木",
    "strokeCount": 15,
    "mainWord": [
-    "音樂會",
-    "ㄧㄣ.ㄩㄝˋ.ㄏㄨㄟˋ"
+    "快樂",
+    "ㄎㄨㄞˋ.ㄌㄜˋ"
    ],
    "moreWords": [],
    "textbookWords": [
     "快樂"
    ],
-   "otherReadings": [],
+   "otherReadings": [
+    [
+     "ㄩㄝˋ",
+     [
+      "音樂",
+      "樂器"
+     ]
+    ]
+   ],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -2107,7 +2115,7 @@
      "unlearned": []
     }
    ],
-   "say": "樂，快樂的樂"
+   "say": "快樂的樂"
   },
   {
    "char": "街",
@@ -5715,8 +5723,8 @@
    "id": "hanlin-g1-b-l02:dictation-char:樂",
    "type": "dictation",
    "target": "樂",
-   "line": "我好快樂。（樂ㄩㄝˋ）",
-   "zhuyin": "ㄩㄝˋ"
+   "line": "我好快樂。（樂ㄌㄜˋ）",
+   "zhuyin": "ㄌㄜˋ"
   },
   {
    "id": "hanlin-g1-b-l02:dictation-char:街",

@@ -79,7 +79,7 @@ export function RubyLine({
   words?: ReadonlySet<string>;
 }) {
   const groups: RubyChar[][] = [];
-  const trailing = /^[，。！？、；：）」』》…]+$/;
+  const trailing = /^[，。！？、；：）」』》…—]+$/;
   const opening = /^[（「『《]+$/;
   for (const item of ruby) {
     const last = groups[groups.length - 1];

@@ -1566,7 +1566,7 @@
   {
    "char": "興",
    "kind": "write",
-   "zhuyin": "ㄒㄧㄥ",
+   "zhuyin": "ㄒㄧㄥˋ",
    "radical": "臼",
    "strokeCount": 16,
    "mainWord": [
@@ -1582,7 +1582,15 @@
    "textbookWords": [
     "高興"
    ],
-   "otherReadings": [],
+   "otherReadings": [
+    [
+     "ㄒㄧㄥ",
+     [
+      "興奮",
+      "興建"
+     ]
+    ]
+   ],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -6027,8 +6035,8 @@
    "id": "nani-g2-b-l08:dictation-char:興",
    "type": "dictation",
    "target": "興",
-   "line": "我很高興。（興ㄒㄧㄥ）",
-   "zhuyin": "ㄒㄧㄥ"
+   "line": "我很高興。（興ㄒㄧㄥˋ）",
+   "zhuyin": "ㄒㄧㄥˋ"
   },
   {
    "id": "nani-g2-b-l08:dictation-char:照",
