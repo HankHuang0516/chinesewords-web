@@ -323,7 +323,7 @@ export function Home({
 
       {(() => { const s = loadExamSession(); const resume = s && !s.finished; return (
         <button type="button" className="exam-banner" data-testid="exam-review-banner" onClick={() => onOpenExamReview?.()}>
-          🏆 期中／期末總複習
+          期中／期末總複習
           <small>{resume ? `繼續上次進度：第 ${s.round} 輪 ${s.cursor}/${s.queue.length}` : '把範圍內的字全部白紙寫一輪'}</small>
         </button> ); })()}
 
