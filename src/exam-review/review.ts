@@ -6,6 +6,8 @@ import { storageKey } from '../support/qa-mode';
 // >=80 噴彩帶、60-79 算過、<60 下一輪只重寫未過直到全部寫完。
 
 export type ExamKind = 'midterm' | 'final';
+/** 看板 #986：家長客製化自己挑課，與期中／期末特定選項並存。 */
+export type ExamMode = ExamKind | 'custom';
 export type Term = '上' | '下';
 
 export interface ExamRange { from: number; to: number }
@@ -14,6 +16,12 @@ export interface ExamRange { from: number; to: number }
 export interface ExamSettings {
   ranges: Record<string, ExamRange>;
   grade6Lesson9: boolean;
+  /** #986 家長客製化勾選：key = `${publisher}|${grade}|${term}`，值為課次陣列。 */
+  customLessons?: Record<string, number[]>;
+}
+
+export function customKey(publisher: string, grade: number, term: Term): string {
+  return `${publisher}|${grade}|${term}`;
 }
 
 export const EXAM_SETTINGS_KEY = 'chinesewords-exam-review-settings';
@@ -88,6 +96,51 @@ export function collectScope(
   };
 }
 
+export interface PickableLesson {
+  lesson: number; title: string; charCount: number; ready: boolean;
+}
+
+/** #986 該版本／年級／學期可挑的全部課次（含首課 lesson 0），照課次排序。 */
+export function pickableLessons(
+  index: LessonIndex, publisher: string, grade: number, term: Term,
+): PickableLesson[] {
+  const gradeEntry = index.grades.find((g) => g.grade === grade);
+  return (gradeEntry?.terms ?? [])
+    .filter((t) => t.term === term)
+    .flatMap((t) => t.lessons)
+    .filter((l) => (l.publisher ?? 'kangxuan') === publisher)
+    .sort((a, b) => a.lesson - b.lesson)
+    .map((l) => ({
+      lesson: l.lesson, title: l.title,
+      charCount: new Set(l.chars).size, ready: Boolean(l.ready && l.file),
+    }));
+}
+
+/** #986 只收集勾選課次的生字（可不連續、可跨單元），去重保留首次出現的課。 */
+export function collectCustomScope(
+  index: LessonIndex, publisher: string, grade: number, term: Term, picked: number[],
+): CollectedScope {
+  if (picked.length === 0) return { chars: [], lessonIds: [], preparing: false };
+  const wanted = new Set(picked);
+  const gradeEntry = index.grades.find((g) => g.grade === grade);
+  const lessons = (gradeEntry?.terms ?? [])
+    .filter((t) => t.term === term)
+    .flatMap((t) => t.lessons)
+    .filter((l) => (l.publisher ?? 'kangxuan') === publisher)
+    .filter((l) => wanted.has(l.lesson) && l.ready && l.file)
+    .sort((a, b) => a.lesson - b.lesson);
+  const seen = new Set<string>();
+  const chars: ReviewChar[] = [];
+  for (const l of lessons) {
+    for (const char of l.chars) {
+      if (seen.has(char)) continue;
+      seen.add(char);
+      chars.push({ char, lessonId: l.id, lesson: l.lesson });
+    }
+  }
+  return { chars, lessonIds: lessons.map((l) => l.id), preparing: chars.length === 0 };
+}
+
 /** 門檻（Hank #421 定案）：>=80 噴彩帶、60-79 算過、<60 重寫。 */
 export type ScoreBand = 'confetti' | 'pass' | 'rewrite';
 export function scoreBand(score: number): ScoreBand {
@@ -124,8 +177,10 @@ export interface ExamSession {
   publisher: string;
   grade: number;
   term: Term;
-  exam: ExamKind;
+  exam: ExamMode;
   range: ExamRange;
+  /** #986 客製化勾選的課次（exam==='custom' 時有值，成績單顯示用）。 */
+  lessons?: number[];
   seed: number;
   round: number;
   /** 本輪佇列（字序），cursor 為目前位置。 */
@@ -137,15 +192,15 @@ export interface ExamSession {
 }
 
 export function createSession(
-  publisher: string, grade: number, term: Term, exam: ExamKind,
-  range: ExamRange, chars: ReviewChar[], seed = Date.now(),
+  publisher: string, grade: number, term: Term, exam: ExamMode,
+  range: ExamRange, chars: ReviewChar[], seed = Date.now(), lessons?: number[],
 ): ExamSession {
   const records: Record<string, CharRecord> = {};
   for (const c of chars) {
     records[c.char] = { char: c.char, lessonId: c.lessonId, first: null, best: null, rewrites: 0, done: false };
   }
   return {
-    publisher, grade, term, exam, range, seed, round: 1,
+    publisher, grade, term, exam, range, lessons, seed, round: 1,
     queue: shuffled(chars.map((c) => c.char), seed),
     cursor: 0, records, finished: chars.length === 0,
     startedAt: new Date().toISOString(),
@@ -213,7 +268,7 @@ export function loadExamSettings(): ExamSettings {
     const raw = localStorage.getItem(storageKey(EXAM_SETTINGS_KEY));
     if (raw) {
       const j = JSON.parse(raw) as Partial<ExamSettings>;
-      return { ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9) };
+      return { ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {} };
     }
   } catch { /* 存不到用預設 */ }
   return { ranges: {}, grade6Lesson9: false };

@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CharData, LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
 import { Art } from '../art/Art';
 import { GRADE_NAMES } from './ClayEntry';
 import { DictationRecall } from './DictationRecall';
 import {
-  applyScore, collectScope, createSession, defaultRange, effectiveRange,
-  loadExamSession, loadExamSettings, nextRound, rangeKey, roundSummary,
-  saveExamSession, saveExamSettings,
-  type ExamKind, type ExamSession, type ExamSettings, type Term,
+  applyScore, collectCustomScope, collectScope, createSession, customKey,
+  defaultRange, effectiveRange, loadExamSession, loadExamSettings, nextRound,
+  pickableLessons, rangeKey, roundSummary, saveExamSession, saveExamSettings,
+  type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
 import './exam-review.css';
 
@@ -20,6 +20,11 @@ const PUBLISHERS = [
 ] as const;
 
 type Phase = 'select' | 'writing' | 'round-end' | 'report';
+
+const lessonLabel = (n: number) => (n === 0 ? '首課' : `第${n}課`);
+const examLabel = (s: ExamSession) => (s.exam === 'custom'
+  ? `家長客製化（${(s.lessons ?? []).map(lessonLabel).join('、')}）`
+  : s.exam === 'midterm' ? '期中' : '期末');
 
 export function ExamRangeSettings({ index }: { index: LessonIndex }) {
   const [settings, setSettings] = useState<ExamSettings>(loadExamSettings);
@@ -92,20 +97,41 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
 }
 
 export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () => void }) {
-  const [settings] = useState<ExamSettings>(loadExamSettings);
+  const [settings, setSettings] = useState<ExamSettings>(loadExamSettings);
   const [publisher, setPublisher] = useState<string>('kangxuan');
   const [grade, setGrade] = useState(1);
   const [term, setTerm] = useState<Term>('上');
-  const [exam, setExam] = useState<ExamKind>('final');
+  const [exam, setExam] = useState<ExamMode>('final');
+  const selectScrollY = useRef(0);
   const [phase, setPhase] = useState<Phase>('select');
   const [session, setSession] = useState<ExamSession | null>(() => loadExamSession());
   const [charData, setCharData] = useState<Record<string, CharData>>({});
   const [loading, setLoading] = useState(false);
 
-  const range = effectiveRange(settings, publisher, grade, term, exam);
+  const range = exam === 'custom' ? null : effectiveRange(settings, publisher, grade, term, exam);
+  const lessons = useMemo(
+    () => pickableLessons(index, publisher, grade, term),
+    [index, publisher, grade, term],
+  );
+  const picked = useMemo(
+    () => (settings.customLessons?.[customKey(publisher, grade, term)] ?? [])
+      .filter((n) => lessons.some((l) => l.lesson === n && l.ready)),
+    [settings, publisher, grade, term, lessons],
+  );
+  const setPicked = (next: number[]) => {
+    const sorted = [...new Set(next)].sort((a, b) => a - b);
+    const updated = {
+      ...settings,
+      customLessons: { ...(settings.customLessons ?? {}), [customKey(publisher, grade, term)]: sorted },
+    };
+    setSettings(updated);
+    saveExamSettings(updated);
+  };
   const scope = useMemo(
-    () => (range ? collectScope(index, publisher, grade, term, range) : null),
-    [index, publisher, grade, term, range?.from, range?.to], // eslint-disable-line react-hooks/exhaustive-deps
+    () => (exam === 'custom'
+      ? collectCustomScope(index, publisher, grade, term, picked)
+      : range ? collectScope(index, publisher, grade, term, range) : null),
+    [index, publisher, grade, term, exam, picked, range?.from, range?.to], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const persist = (s: ExamSession | null) => { setSession(s); saveExamSession(s); };
@@ -126,9 +152,18 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   const start = async (resume: boolean) => {
     let s = resume ? session : null;
     if (!s || s.finished) {
-      if (!range || !scope || scope.preparing) return;
-      s = createSession(publisher, grade, term, exam, range, scope.chars);
+      if (!scope || scope.preparing || scope.chars.length === 0) return;
+      if (exam === 'custom') {
+        if (picked.length === 0) return;
+        s = createSession(publisher, grade, term, 'custom',
+          { from: Math.min(...picked), to: Math.max(...picked) }, scope.chars,
+          Date.now(), picked);
+      } else {
+        if (!range) return;
+        s = createSession(publisher, grade, term, exam, range, scope.chars);
+      }
     }
+    selectScrollY.current = window.scrollY;
     persist(s);
     await loadChars(s);
     // 看板 #979：開始寫加一筆瀏覽紀錄，返回先回選範圍（保留選擇），
@@ -138,7 +173,11 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   };
 
   useEffect(() => {
-    const onPop = () => setPhase(prev => (prev === 'select' ? prev : 'select'));
+    const onPop = () => {
+      setPhase(prev => (prev === 'select' ? prev : 'select'));
+      // #986 返回選範圍：勾選保留（settings 已保存），捲動位置還原。
+      requestAnimationFrame(() => window.scrollTo(0, selectScrollY.current));
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -174,7 +213,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     return (
       <div className="exam-wrap">
         <p className="exam-progress" data-testid="exam-progress" role="status">
-          {GRADE_NAMES[session.grade - 1]}年級{session.term}・{session.exam === 'midterm' ? '期中' : '期末'}總複習
+          {GRADE_NAMES[session.grade - 1]}年級{session.term}・{examLabel(session)}總複習
           第 {session.round} 輪・進度 {session.cursor}/{session.queue.length}・已過 {doneCount}/{total}
         </p>
         {loading || !data ? (
@@ -252,7 +291,9 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
         <section className="exam-card" data-testid="exam-report">
           <p className="exam-note">
             {GRADE_NAMES[session.grade - 1]}年級{session.term}學期・
-            {session.exam === 'midterm' ? '期中' : '期末'}（第{session.range.from}–{session.range.to}課）・
+            {session.exam === 'custom'
+              ? examLabel(session)
+              : `${session.exam === 'midterm' ? '期中' : '期末'}（第${session.range.from}–${session.range.to}課）`}・
             共 {recs.length} 字・{session.round} 輪
           </p>
           <div className="exam-row"><span>一次過</span><b>{recs.filter((r) => r.done && r.rewrites === 0).length} 字</b></div>
@@ -286,7 +327,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             繼續上次進度
             <small>
               {GRADE_NAMES[session.grade - 1]}年級{session.term}・
-              {session.exam === 'midterm' ? '期中' : '期末'}・第 {session.round} 輪
+              {examLabel(session)}・第 {session.round} 輪
               {session.cursor}/{session.queue.length}
             </small>
           </button>
@@ -306,14 +347,14 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
               aria-pressed={grade === g && term === t}
               onClick={() => {
                 setGrade(g); setTerm(t);
-                if (!defaultRange(g, t, exam)) setExam('final');
+                if (exam !== 'custom' && !defaultRange(g, t, exam)) setExam('final');
               }}>
               {GRADE_NAMES[g - 1]}年級{t}
             </button>
           )))}
         </div>
-        <p className="exam-label">考試{grade === 1 && term === '上' ? '（一年級沒有期中考）' : ''}</p>
-        <div className="exam-chips" role="group" aria-label="選期中期末">
+        <p className="exam-label">考試範圍{grade === 1 && term === '上' ? '（一年級沒有期中考）' : ''}</p>
+        <div className="exam-chips" role="group" aria-label="選考試範圍">
           {(['midterm', 'final'] as ExamKind[]).map((e) => {
             const r = effectiveRange(settings, publisher, grade, term, e);
             if (!r) return null;
@@ -324,7 +365,51 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
               </button>
             );
           })}
+          <button type="button" className={`exam-chip${exam === 'custom' ? ' on' : ''}`}
+            aria-pressed={exam === 'custom'} data-testid="exam-kind-custom"
+            onClick={() => setExam('custom')}>
+            家長客製化／自己挑課
+          </button>
         </div>
+        {exam === 'custom' && (
+          <div data-testid="exam-custom-picker">
+            <p className="exam-label">挑要考的課（可跨單元、不用連續）</p>
+            <div className="exam-custom-actions">
+              <button type="button" data-testid="exam-custom-all"
+                onClick={() => setPicked(lessons.filter((l) => l.ready).map((l) => l.lesson))}>
+                全選
+              </button>
+              <button type="button" data-testid="exam-custom-clear" onClick={() => setPicked([])}>
+                清除
+              </button>
+              <span data-testid="exam-custom-summary" role="status">
+                已勾 {picked.length} 課・預估 {scope?.chars.length ?? 0} 題
+              </span>
+            </div>
+            <div className="exam-lesson-grid" role="group" aria-label="勾選課次">
+              {lessons.map((l) => {
+                const on = picked.includes(l.lesson);
+                return (
+                  <button key={l.lesson} type="button" disabled={!l.ready}
+                    className={`exam-lesson-btn${on ? ' on' : ''}`}
+                    aria-pressed={on} data-testid={`exam-lesson-${l.lesson}`}
+                    onClick={() => setPicked(on
+                      ? picked.filter((n) => n !== l.lesson)
+                      : [...picked, l.lesson])}>
+                    <b>{lessonLabel(l.lesson)}</b>
+                    <span>{l.title}</span>
+                    <small>{l.ready ? `${l.charCount} 字` : '資料準備中'}</small>
+                  </button>
+                );
+              })}
+            </div>
+            {picked.length === 0 && (
+              <p className="exam-preparing" data-testid="exam-custom-hint" role="status">
+                請至少勾 1 課才能開始。
+              </p>
+            )}
+          </div>
+        )}
         {scope?.preparing ? (
           <p className="exam-preparing" data-testid="exam-preparing" role="status">
             這個範圍資料準備中，還不能開始。換個版本或年級試試。
@@ -338,7 +423,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             </button>
           </>
         )}
-        <p className="exam-note">範圍可在家長頁調整起訖課次。80 分以上噴彩帶、60–79 分算過、60 分以下下一輪重寫。</p>
+        <p className="exam-note">期中／期末範圍可在家長頁調整起訖課次，也可以自己挑課。80 分以上噴彩帶、60–79 分算過、60 分以下下一輪重寫。</p>
       </section>
     </main>
   );
