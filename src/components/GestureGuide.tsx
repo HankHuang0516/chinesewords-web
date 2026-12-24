@@ -26,6 +26,7 @@ export function GestureGuide({
   toSelector,
   tracePoints,
   ghostLabel,
+  captionInside = false,
   onSeen,
 }: {
   guideKey: string;
@@ -39,9 +40,11 @@ export function GestureGuide({
   tracePoints?: Pt[];
   /** drag 幽靈卡上的字（不洩漏答案時用「？」） */
   ghostLabel?: string;
+  /** 文案放在目標元件裡面靠下（空白的寫字板），不壓到上方的題目文字 */
+  captionInside?: boolean;
   onSeen: (guideKey: string) => void;
 }) {
-  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number; toTop: number; toBottom: number } | null>(null);
+  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number; toTop: number; toBottom: number; toCenterX: number } | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [tracePos, setTracePos] = useState<Pt | null>(null);
   const [gone, setGone] = useState(false);
@@ -101,7 +104,7 @@ export function GestureGuide({
         y: tr.top + p.y * tr.height,
       }));
       if (trace.length > 0) from = trace[0];
-      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom, toTop: tr.top, toBottom: tr.bottom });
+      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom, toTop: tr.top, toBottom: tr.bottom, toCenterX: tr.left + tr.width / 2 });
     };
     raf = requestAnimationFrame(measure);
     const t = setTimeout(measure, 350);
@@ -167,14 +170,16 @@ export function GestureGuide({
   // 拖曳弧線控制點：往上拱，軌跡自然不直線生硬
   const mid = { x: (geo.from.x + geo.to.x) / 2, y: (geo.from.y + geo.to.y) / 2 };
   // 文案不蓋題目/下一步：目標靠底（故事下一頁）放目標上方；拖曳/描寫放畫面下方空區；點按放目標下方
-  const captionY =
-    kind === 'drag'
+  const captionY = captionInside
+    ? geo.toBottom - 80
+    : kind === 'drag'
       ? Math.max(84, geo.toTop - 196)
       : kind === 'trace'
         ? Math.max(96, geo.toTop - 50)
         : Math.max(84, geo.toTop - 64);
-  const captionX =
-    kind === 'tap'
+  const captionX = captionInside
+    ? geo.toCenterX
+    : kind === 'tap'
       ? Math.max(110, Math.min(window.innerWidth - 110, geo.to.x))
       : kind === 'trace' && window.innerWidth > 900
         ? window.innerWidth * 0.26
@@ -182,7 +187,7 @@ export function GestureGuide({
 
   return (
     <div
-      className={`gesture-guide${leaving ? ' gesture-guide-leaving' : ''}`}
+      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
       data-testid="gesture-guide"
       data-guide-key={guideKey}
       data-guide-kind={kind}

@@ -483,9 +483,18 @@ add('dictation-guide', { seed: progress(), setup: async p => {
   await goto(p, '#/lesson/k1-00/char/' + encodeURIComponent('三') + '/stroke', 300); await writeChar(p, san);
   await p.getByTestId('btn-next').click(); await p.waitForTimeout(800);
 } });
-add('dictation-result-blank', { seed: progress({ guidesAll: true }), setup: async p => {
+// 看板 #963：一筆都沒寫就交卷是提醒畫面（示範再播一次）；寫太少才會看到低分結果
+add('dictation-blank-reminder', { seed: progress({ guidesAll: true }), setup: async p => {
   await goto(p, '#/lesson/k1-00/char/' + encodeURIComponent('三') + '/stroke', 300); await writeChar(p, san);
   await p.getByTestId('btn-next').click(); await p.waitForTimeout(600);
+  await p.getByTestId('btn-dictation-submit').click(); await p.waitForTimeout(600);
+} });
+add('dictation-result-again', { seed: progress({ guidesAll: true }), setup: async p => {
+  await goto(p, '#/lesson/k1-00/char/' + encodeURIComponent('三') + '/stroke', 300); await writeChar(p, san);
+  await p.getByTestId('btn-next').click(); await p.waitForTimeout(600);
+  const box = await p.getByTestId('dictation-board').boundingBox();
+  await p.mouse.move(box.x + box.width * .1, box.y + box.height * .9); await p.mouse.down();
+  await p.mouse.move(box.x + box.width * .3, box.y + box.height * .7, { steps: 4 }); await p.mouse.up();
   await p.getByTestId('btn-dictation-submit').click(); await p.waitForTimeout(600);
 } });
 add('dictation-result-great', { seed: progress({ guidesAll: true }), quick: true, setup: async p => {

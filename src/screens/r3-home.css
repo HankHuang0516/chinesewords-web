@@ -273,3 +273,60 @@
 #root .home.screen .home-search-empty { font-size: var(--fs-sm); color: var(--ink-soft); margin: var(--space-4); }
 #root .home.screen .grade-card.grade-selected { box-shadow: var(--shadow-1), inset 0 0 0 var(--space-4) var(--primary) !important; }
 #root .home.screen .term-section { scroll-margin-top: var(--space-16); }
+
+/* 看板 #963：課本版本放在年級上面，三顆等寬一列；選的版本沒有那個年級時
+   年級鈕寫「這版還沒有」，下面說明列讓人自己選要看哪一版（不偷偷換版）。 */
+#root .home.screen .version-row { order: 2; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--space-8); width: 100%; max-width: var(--size-content-max); box-sizing: border-box; margin: var(--space-4) auto; padding-inline: var(--space-8); }
+#root .home.screen .version-label { font-size: var(--fs-sm) !important; padding: var(--space-4) var(--space-12); background: var(--panel); white-space: nowrap; }
+#root .home.screen .version-chip { width: 100% !important; min-width: 0; padding: var(--space-4) var(--space-8) !important; line-height: 1.5 !important; white-space: nowrap; }
+#root .home.screen .grade-row { margin-top: var(--space-4) !important; }
+#root .home.screen .grade-card { line-height: 1.2 !important; padding-block: var(--space-4) !important; }
+#root .home.screen .grade-card.grade-missing { filter: saturate(0.45); }
+#root .home.screen .grade-card.grade-missing .grade-meta { display: block; }
+#root .home.screen .grade-missing-note { order: 2; width: min(100%, var(--size-content-max)); box-sizing: border-box; margin: var(--space-4) auto var(--space-8); padding: var(--space-12) var(--space-16); background: var(--panel); text-align: center; }
+#root .home.screen .grade-missing-note p { margin: 0 0 var(--space-8); }
+#root .home.screen .grade-missing-actions { display: flex; justify-content: center; gap: var(--space-12); }
+#root .home.screen .grade-missing-actions .big-btn { flex: 0 1 var(--size-btn-w); width: auto !important; min-width: 0; line-height: 1.5 !important; padding: var(--space-8) var(--space-12) !important; background-color: var(--card) !important; color: var(--ink) !important; }
+@media (max-width: 640px) {
+  #root .home.screen .version-row { gap: var(--space-4); padding-inline: var(--space-4); }
+  #root .home.screen .version-label { padding: var(--space-4) var(--space-8); }
+}
+#root .home.screen .grade-card.grade-missing .grade-meta { color: var(--ink) !important; }
+#root .home.screen .grade-meta-chars { font-size: inherit !important; color: inherit !important; }
+/* 768 寬六顆一列時放不下「19 課・272 字」，只留課數 */
+@media (min-width: 641px) and (max-width: 960px) { #root .home.screen .grade-meta-chars { display: none; } }
+
+/* 看板 #963：課卡圖有 2:1 和 1:1 兩種，contain 會在左右留大塊白；
+   改成 2:1 圖框填滿，1:1 的取中間偏上（人物的臉都在這一段）。
+   圖框變高的份量加在卡片高度，字區大小不變。 */
+#root .home.screen .lesson-emoji { aspect-ratio: 2; }
+#root .home.screen .lesson-emoji .art-slot { object-fit: cover; object-position: center 40%; }
+@media (max-width: 640px) { #root .home.screen .lesson-card { height: 240px !important; } }
+@media (min-width: 768px) { #root .home.screen .lesson-card { height: 312px !important; } }
+/* 長課名在手機、直式平板佔兩欄：圖框用固定高度，字區才放得下、圖也不會變細長條。 */
+@media (max-width: 960px) {
+  #root .home.screen .lesson-card-wide-title .lesson-emoji { aspect-ratio: auto; height: 184px; }
+  #root .home.screen .lesson-card-wide-title .lesson-emoji .art-slot { object-position: center 45%; }
+}
+@media (max-width: 640px) {
+  #root .home.screen .lesson-card-wide-title .lesson-emoji { height: 124px; }
+  /* 「第幾課」貼在圖上，底色要蓋得住圖 */
+  #root .home.screen .lesson-no { background: var(--panel) !important; color: var(--ink) !important; padding-inline: var(--space-8) !important; }
+}
+
+/* 看板 #963：總複習這顆原本是黑框的平面黃塊，改用站上同一塊黏土木牌（九宮格，四角不變形），
+   右邊加播放鈕看得出可以按。只改首頁這顆，考試頁不動。 */
+#root .home.screen .exam-banner {
+  position: relative; width: min(100% - var(--space-16), var(--size-content-max)); margin: var(--space-8) auto; padding: var(--space-4) var(--space-32) var(--space-4) 0;
+  border: 24px solid transparent; border-image: var(--exam-banner-skin) 30 34 fill / 24px 26px;
+  background: none !important; box-shadow: none !important; line-height: 1.3 !important; text-align: center;
+}
+#root .home.screen .exam-banner small { font-size: var(--fs-xs) !important; color: var(--primary-ink) !important; }
+#root .home.screen .exam-banner::after {
+  content: ''; position: absolute; right: calc(var(--space-8) * -1); top: 50%; width: 36px; height: 36px; transform: translateY(-50%);
+  background: var(--exam-banner-play) center / contain no-repeat;
+}
+/* 「找課程」和學期標題的深色字原本直接壓在草地、彩虹上，加底板才看得清楚 */
+#root .home.screen .home-search-label, #root .home.screen .term-title:not(.home-visually-hidden) {
+  width: fit-content; padding: var(--space-4) var(--space-16); background: var(--panel); border-radius: var(--radius-pill) !important;
+}

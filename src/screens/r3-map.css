@@ -178,3 +178,14 @@
   #root .clay-lesson-map .clay-map-next .art-slot{width:24px !important;height:24px !important;flex:none !important}
   #root .clay-lesson-map .clay-map-next > span:last-child{padding:0 var(--space-8) !important;line-height:24px !important}
 }
+
+/* 看板 #963：夥伴對話框在左上，會蓋住拍手小朋友的臉。
+   平板、電腦：小朋友往右移到對話框旁邊；手機：移到右下角的空草地
+   （繼續學習已經移到右上，那一塊沒有站點）；站點多的長地圖手機放不下，不顯示。 */
+@media (min-width: 641px) {
+  #root .clay-lesson-map .clay-map-kids { left: max(36%, 350px); }
+}
+@media (max-width: 640px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-kids { top: auto; left: auto; right: 2%; bottom: 7%; width: 36%; }
+  #root .clay-lesson-map-dense .clay-map-kids { display: none; }
+}

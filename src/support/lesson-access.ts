@@ -3,6 +3,8 @@ import { learnedCount, lessonQuizStarTotal, type Progress } from '../progress/pr
 export const SUPPORT_STAR_THRESHOLD = 40;
 export const SUPPORT_URL = 'https://www.facebook.com/twopiggyhavefun/subscribe/';
 export const SUPPORT_COPY = '感謝使用國小認字寫字！我們致力提供許多優質教育服務的功能，但精力有限，需要您的支持。加入我們的「兩隻小豬福利社」，每個月 30 元的教育基金，讓我們繼續為您服務，並且開放更多功能。';
+/** 手機沒登入臉書時，訂閱連結會停在粉專首頁（看板 #963）。給家長看的字，不念出來。 */
+export const SUPPORT_LOGIN_HELP = '請先登入臉書再按。會打開主辦粉專「兩隻小豬」，沒有走錯；沒看到訂閱畫面，登入後回這頁再按一次。';
 
 /** Local self-confirmation only. A future entitlement integration belongs here. */
 export function isSupporter(progress: Progress): boolean { return progress.supporterConfirmed === true; }

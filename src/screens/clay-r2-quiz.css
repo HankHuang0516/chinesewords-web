@@ -237,18 +237,9 @@
   #root .clay-r2-quiz .r2-quiz-mascot { bottom: 62px; }
 }
 
-/* The full-height phone target has a separate, centered heart row. The
-   short-height layout keeps the same hearts next to the heading. */
+/* 看板 #963：高螢幕手機的愛心原本另外排在畫框上緣，整列被畫框和題號蓋住，
+   答錯扣心看不到。所有手機都跟矮螢幕一樣，放在標題右邊。 */
 @media (max-width: 640px) and (min-height: 795px) {
-  #root .clay-r2-quiz:not(.clay-r2-quiz-finished):has(.quiz-progress) > .topbar .hearts {
-    position: absolute;
-    z-index: 1;
-    top: max(133px, 16dvh);
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: var(--fs-char-48);
-    gap: var(--space-4);
-  }
   #root .clay-r2-quiz-finished .quiz-result-platform {
     transform: translateY(clamp(18px, 4dvh, 39px));
   }

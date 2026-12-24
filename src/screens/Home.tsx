@@ -91,21 +91,25 @@ export function Home({
     }))));
   const searchResults = searchQuery.trim() ? searchLessons(searchEntries, searchQuery).slice(0, 12) : [];
   // 看板 #222：年級卡選中態＋捲到該年級段。
+  // 看板 #963：選的版本沒有這個年級時不偷偷換版，說清楚並讓人自己選要看哪一版。
   const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
   const termSectionRefs = useRef(new Map<number, HTMLElement>());
   const pendingGradeScroll = useRef<number | null>(null);
+  const lessonsOf = (grade: number) =>
+    index.grades.filter((g) => g.grade === grade && g.open).flatMap((g) => g.terms.flatMap((tm) => tm.lessons));
+  const versionName = index.versions.find((v) => v.id === versionId)?.name ?? '';
+  const missingGrade = selectedGrade !== null && !lessonsOf(selectedGrade).some(inVersion) ? selectedGrade : null;
+  const versionsWithMissingGrade = missingGrade === null ? [] : index.versions.filter((v) =>
+    v.open && lessonsOf(missingGrade).some((l) => publisherOf(l) === versionPublisher[v.id]));
   const selectGrade = (grade: number) => {
     setSelectedGrade(grade);
-    const section = termSectionRefs.current.get(grade);
-    if (section) { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    // 目前版本沒有這個年級（如康軒只有一年級）：切到有該年級的版本再捲。
-    const gradeEntry = index.grades.find((g) => g.grade === grade);
-    const publishers = gradeEntry?.terms.flatMap((tm) => tm.lessons.map((l) => publisherOf(l))) ?? [];
-    const target = index.versions.find((v) => v.open && publishers.includes(versionPublisher[v.id]));
-    if (target && target.id !== versionId) {
-      pendingGradeScroll.current = grade;
-      selectVersion(target.id);
+    if (lessonsOf(grade).some(inVersion)) {
+      termSectionRefs.current.get(grade)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+  const openGradeInVersion = (grade: number, id: string) => {
+    pendingGradeScroll.current = grade;
+    selectVersion(id);
   };
   useEffect(() => {
     if (pendingGradeScroll.current === null) return;
@@ -286,16 +290,37 @@ export function Home({
       <CompanionStage roles={['xiaocheng', 'aju', 'xiaoya']} category="greeting" testId="home-companions" />
       <p className="home-quiz-stars" data-testid="home-quiz-stars"><Art id="ui/star" decorative /> 已獲得 {totalStars} 顆星</p>
 
+      <div className="version-row" role="group" aria-label="選課本版本" data-testid="version-row">
+        <span className="version-label" aria-hidden>課本</span>
+        {index.versions.map((v) => (
+          <button
+            key={v.id}
+            type="button"
+            className={`version-chip${v.open ? ' version-open' : ' version-locked'}`}
+            data-testid="version-chip"
+            data-version={v.id}
+            data-open={String(v.open)}
+            disabled={!v.open}
+            aria-pressed={versionId === v.id}
+            aria-label={v.open ? v.name : `${v.name}，即將推出`}
+            onClick={v.open ? () => selectVersion(v.id) : undefined}
+          >
+            {v.name}
+            {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
+          </button>
+        ))}
+      </div>
       <div className="grade-row" role="group" aria-label="選年級">
         {index.grades.map((g) => {
           const vLessons = g.terms.flatMap((tm) => tm.lessons.filter(inVersion));
           const vLessonCount = g.open ? vLessons.length : g.lessonCount;
           const vCharCount = g.open ? vLessons.reduce((n, l) => n + [...l.chars].length, 0) : g.charCount;
+          const missing = g.open && vLessonCount === 0;
           return (
           <button
             key={g.grade}
             type="button"
-            className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}${selectedGrade === g.grade ? ' grade-selected' : ''}`}
+            className={`grade-card${g.open ? ' grade-open' : ' grade-locked'}${missing ? ' grade-missing' : ''}${selectedGrade === g.grade ? ' grade-selected' : ''}`}
             style={{ backgroundImage: `url(${artMediaUrl(`${HOME_SKINS}grade-${g.grade}.webp`)})` }}
             data-testid="grade-card" data-ui="grade-btn"
             data-grade={g.grade}
@@ -303,7 +328,9 @@ export function Home({
             aria-pressed={selectedGrade === g.grade}
             onClick={g.open ? () => selectGrade(g.grade) : () => onOpenLockedGrade(g.grade)}
             aria-label={
-              g.open
+              missing
+                ? `${GRADE_NAMES[g.grade - 1]}年級，${versionName}還沒有`
+                : g.open
                 ? `${GRADE_NAMES[g.grade - 1]}年級，${vLessonCount} 課，${vCharCount} 字`
                 : `${GRADE_NAMES[g.grade - 1]}年級，即將推出`
             }
@@ -311,7 +338,7 @@ export function Home({
             <span className="grade-name">{GRADE_NAMES[g.grade - 1]}年級</span>
             {g.open ? (
               <span className="grade-meta">
-                {vLessonCount} 課・{vCharCount} 字
+                {missing ? '這版還沒有' : <>{vLessonCount} 課<span className="grade-meta-chars">・{vCharCount} 字</span></>}
               </span>
             ) : (
               <span className="grade-meta"><Art id="ui/lock" alt="鎖頭" decorative /> 即將推出</span>
@@ -321,8 +348,22 @@ export function Home({
         })}
       </div>
 
+      {missingGrade !== null && (
+        <section className="grade-missing-note" data-testid="grade-missing-note" role="status">
+          <p>{versionName}還沒有{GRADE_NAMES[missingGrade - 1]}年級，先看別版：</p>
+          <div className="grade-missing-actions">
+            {versionsWithMissingGrade.map((v) => (
+              <button key={v.id} type="button" className="big-btn" data-ui="secondary-btn" data-testid="grade-missing-switch" data-version={v.id}
+                onClick={() => openGradeInVersion(missingGrade, v.id)}>
+                看{v.name}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {(() => { const s = loadExamSession(); const resume = s && !s.finished; return (
-        <button type="button" className="exam-banner" data-testid="exam-review-banner" onClick={() => onOpenExamReview?.()}>
+        <button type="button" className="exam-banner" data-testid="exam-review-banner" style={{ '--exam-banner-skin': `url(${artMediaUrl('art/ui/stage-skins/stroke-title.webp')})`, '--exam-banner-play': `url(${artMediaUrl(`${HOME_SKINS}play.webp`)})` } as React.CSSProperties} onClick={() => onOpenExamReview?.()}>
           期中／期末總複習
           <small>{resume ? `繼續上次進度：第 ${s.round} 輪 ${s.cursor}/${s.queue.length}` : '把範圍內的字全部白紙寫一輪'}</small>
         </button> ); })()}
@@ -386,25 +427,6 @@ export function Home({
       )}
 
       <footer className="home-footer">
-        <div className="version-row" role="group" aria-label="選版本">
-          {index.versions.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              className={`version-chip${v.open ? ' version-open' : ' version-locked'}`}
-              data-testid="version-chip"
-              data-version={v.id}
-              data-open={String(v.open)}
-              disabled={!v.open}
-              aria-pressed={versionId === v.id}
-              aria-label={v.open ? v.name : `${v.name}，即將推出`}
-              onClick={v.open ? () => selectVersion(v.id) : undefined}
-            >
-              {v.name}
-              {!v.open && <> <Art id="ui/lock" alt="鎖頭" decorative /></>}
-            </button>
-          ))}
-        </div>
         <button type="button" className="chip-btn ui-chip" data-ui="chip" data-testid="btn-about" onClick={onOpenAbout}>
           關於
         </button>

@@ -128,7 +128,7 @@
   display: block;
   font-size: var(--fs-xs);
   font-weight: 800;
-  color: var(--primary);
+  color: var(--primary-ink);
   text-align: center;
 }
 
@@ -149,3 +149,7 @@
 #root .dictation-screen .dictation-actions { display: flex; gap: var(--space-12); }
 #root .dictation-screen .dictation-actions .big-btn { flex: 1 1 0; height: var(--size-btn-h); min-height: var(--size-btn-h); font-size: var(--fs-md); line-height: 1.5; border-radius: var(--radius-pill); background: var(--card); color: var(--ink); box-shadow: var(--shadow-1); padding: var(--space-12) var(--space-24); margin: 0; }
 #root .dictation-screen .dictation-actions .big-btn-primary { background: var(--primary); color: var(--primary-ink); box-shadow: var(--shadow-2); }
+/* 看板 #963：三顆並排的字比內距寬，字會偏一邊；內距縮小、字置中，整列跟寫字板同寬 */
+#root .dictation-screen .dictation-actions { width: min(92vw, 540px); }
+#root .dictation-screen .dictation-actions .big-btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: var(--space-8) !important; }
+.dictation-clause { display: inline-block; }
