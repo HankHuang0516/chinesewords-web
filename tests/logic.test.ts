@@ -9,7 +9,7 @@ import {
   migrate,
   recordWriting,
 } from '../src/progress/progress';
-import { buildStations } from '../src/screens/LessonMap';
+import { buildStations, nextStationAfter } from '../src/screens/LessonMap';
 import type { Lesson } from '../src/data/types';
 
 describe('注音拆解', () => {
@@ -74,6 +74,16 @@ describe('地圖站點', () => {
       'quiz',
       'story',
     ]);
+  });
+  it('看板 #982：測驗下一關是地圖下一站，題庫後是故事書', () => {
+    const lesson = {
+      groups: [['拍', '手'], ['左']],
+      quizBank: [{ stem: 'x', answer: '拍' }],
+    } as unknown as Lesson;
+    expect(nextStationAfter(lesson, { kind: 'quiz', quizIndex: 0 })).toEqual({ kind: 'char', char: '左' });
+    expect(nextStationAfter(lesson, { kind: 'quiz', quizIndex: 1 })?.kind).toBe('quizBank');
+    expect(nextStationAfter(lesson, { kind: 'quizBank' })?.kind).toBe('story');
+    expect(nextStationAfter(lesson, { kind: 'quiz', quizIndex: 9 })).toBeUndefined();
   });
 });
 

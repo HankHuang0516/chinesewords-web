@@ -42,7 +42,7 @@ for (const [width, height] of [[360,640],[360,780],[412,730],[1024,768]]) {
       if (width >= 412) await expect(art).toBeVisible();
       const controls = '.quiz-finished button, .quiz-finished h1';
       expect.soft(await overlappingPixels(art, controls), `${id} 結算`).toEqual([]);
-      const back = page.getByTestId('btn-back-map');
+      const back = page.getByTestId('btn-next-stage'); // 看板 #982
       const replay = page.getByRole('button', { name:'再玩一次' });
       await expect(back).toBeInViewport({ ratio:1 });
       await expect(replay).toBeInViewport({ ratio:1 });

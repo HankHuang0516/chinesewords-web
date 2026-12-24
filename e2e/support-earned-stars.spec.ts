@@ -37,7 +37,7 @@ test('正常完成測驗跨過 40 星門檻：返回地圖與首頁後只鎖住�
     await page.getByTestId('btn-next').click();
   }
   await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars', '3');
-  await page.getByTestId('btn-back-map').click();
+  await page.getByRole('button', { name: '回地圖' }).click(); // 看板 #982
   await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
   await page.getByRole('button', { name: '回首頁', exact: true }).click();
 

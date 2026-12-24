@@ -7,15 +7,18 @@ import { Art, ScreenBg } from '../art/Art';
 import { MascotReaction } from '../components/MascotReaction';
 import './quiz-bank.css';
 
+// 看板 #982：按「下一關」離開後按返回，回到完成畫面；重做／回地圖清掉。
+let pendingReturnKey: string | null = null;
+
 /** 看板 #637：題庫挑戰。quizBank 全部題目逐題作答，不計星、不動小測驗進度。 */
-export function QuizBank({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
+export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBack: () => void; onNextStage?: () => void }) {
   // #905：題庫同一輪 exact 同題只留一筆、同題幹重排不相鄰。
   const bank = useMemo(
     () => questionSequence(lesson.quizBank ?? [], (i) => `${i.stem}|${i.answer}`, (i) => i.stem),
     [lesson.quizBank],
   );
   const [itemIdx, setItemIdx] = useState(0);
-  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>('answer');
+  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>(pendingReturnKey === lesson.id ? 'finished' : 'answer');
   const [wrong, setWrong] = useState<string | null>(null);
   const item = bank[itemIdx];
   const choices = useMemo(
@@ -63,7 +66,7 @@ export function QuizBank({ lesson, onBack }: { lesson: Lesson; onBack: () => voi
     <main className="screen flow-screen quiz-screen quiz-bank-screen">
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : 'quiz'} />
       <header className="topbar">
-        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={onBack}>
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={() => { pendingReturnKey = null; onBack(); }}>
           <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">題庫挑戰</h1>
@@ -73,9 +76,23 @@ export function QuizBank({ lesson, onBack }: { lesson: Lesson; onBack: () => voi
         <section className="quiz-body quiz-finished" data-testid="quiz-bank-finished">
           <h2 className="big-message">題庫挑戰做完了！</h2>
           <p className="quiz-bank-count">共 {bank.length} 題</p>
-          <button type="button" className="big-btn big-btn-primary" data-testid="btn-bank-back-map" onClick={onBack}>
-            回地圖
-          </button>
+          {/* 看板 #982：與小測驗完成畫面一致，左邊重做、右邊下一關；
+              沒有下一關／未解鎖時右鈕明寫回地圖。 */}
+          <div className="quiz-result-controls">
+            <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-replay"
+              onClick={() => { pendingReturnKey = null; stopSaying(); window.scrollTo(0, 0); setWrong(null); setItemIdx(0); setPhase('answer'); }}>
+              <Art id="ui/stage-skins/quiz-result-replay-r2" decorative /><span>再玩一次</span>
+            </button>
+            {onNextStage ? (
+              <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-next-stage" onClick={() => { pendingReturnKey = lesson.id; onNextStage(); }}>
+                <Art id="ui/stage-skins/practice-next" decorative /><span>下一關</span>
+              </button>
+            ) : (
+              <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-back-map" onClick={() => { pendingReturnKey = null; onBack(); }}>
+                <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
+              </button>
+            )}
+          </div>
         </section>
       ) : (
         <section className="quiz-body">

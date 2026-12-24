@@ -14,7 +14,7 @@ test('結算首屏完整顯示兩個按鈕，重玩保留已得星星', async ({
   await expect(page.getByTestId('quiz-finished')).toBeVisible();
   await expect(page.getByTestId('hearts')).toHaveCount(1);
   const replay = page.getByRole('button', { name: '再玩一次' });
-  const map = page.getByTestId('btn-back-map');
+  const map = page.getByTestId('btn-next-stage'); // 看板 #982：右邊主要位置改下一關
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: test.info().outputPath('result-first-screen.png'), animations: 'disabled' });
   const footprint = await page.evaluate(() => {
