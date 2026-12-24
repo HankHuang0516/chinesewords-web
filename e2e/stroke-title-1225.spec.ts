@@ -1,6 +1,26 @@
 import { expect, test } from '@playwright/test';
 
 // 12/25：筆順頁標題在手機上碰到返回鈕、右上兩顆鈕，矮的手機還蓋住寫字格最上面一截（第一筆看不清楚）。
+// 按「寫字」放大後：同樣不碰標題，第一筆的提示看得到、在寫字格裡面
+for (const [width, height] of [[360, 640], [360, 800], [390, 844], [412, 730]]) {
+  test(`放大寫字 ${width}×${height}：標題不蓋寫字格，「跟著手指」整句看得到`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
+    await page.goto(`./#/lesson/k1-02/char/${encodeURIComponent('的')}/stroke`);
+    await page.getByTestId('btn-rewrite').click();
+    const caption = page.locator('.gesture-caption');
+    await expect(caption).toHaveText('跟著手指，寫第一筆');
+    await expect.poll(() => caption.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    const gap = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const [title, writer, cap] = [box('.flow-stroke .map-title'), box('[data-testid="writer-box"]'), box('.gesture-caption')];
+      return { titleToWriter: writer.top - title.bottom, inside: Math.min(cap.top - writer.top, writer.bottom - cap.bottom, cap.left - writer.left, writer.right - cap.right) };
+    });
+    expect(gap.titleToWriter).toBeGreaterThanOrEqual(0);
+    expect(gap.inside).toBeGreaterThanOrEqual(6);
+  });
+}
+
 for (const [width, height] of [[320, 568], [360, 640], [360, 800], [390, 844], [768, 1024], [1024, 768], [1280, 800]]) {
   test(`筆順頁 ${width}×${height}：標題不疊到按鈕、不蓋住寫字格`, async ({ page }) => {
     await page.setViewportSize({ width, height });

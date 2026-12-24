@@ -341,6 +341,7 @@ function CharStroke({
               guideKey={guideKey}
               kind="trace"
               caption="跟著手指，寫第一筆"
+              captionInside={window.innerWidth <= 760}   /* 手機寫字格上面就是標題，放上面會被標題蓋住 */
               toSelector='[data-testid="writer-box"]'
               tracePoints={(data.hanziWriter.medians[0] ?? []).map(([x, y]) => {
                 const edge = surfaceSize || 300;

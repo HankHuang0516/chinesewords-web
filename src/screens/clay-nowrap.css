@@ -41,9 +41,19 @@
     white-space: nowrap;
   }
 }
+/* 「寫字」放大後：標題下移的高度從寫字格拿回來（還是比規格大很多），「下一步」不被擠出畫面 */
+@media (max-width: 760px) {
+  #root main.flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(calc(100% - var(--space-24)), 58dvh, 404px) !important;
+  }
+}
 /* 矮的手機：寫字格往下讓開標題，空間從下面留給「下一步」的空白拿回來，還是一個畫面放完 */
 @media (max-width: 760px) and (max-height: 700px) {
   #root main.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) { margin-top: 0; }
+  #root main.flow-stroke.flow-screen.clay-stroke .r2-writing-focus { margin-top: 0; }
+  #root main.flow-stroke.flow-screen.clay-stroke .r2-writing-focus .r2-writing-easel .writer-box {
+    width: min(calc(100% - var(--space-24) * 2), 53.5dvh) !important;
+  }
   #root main.flow-stroke.flow-screen.clay-stroke .stroke-side { --stroke-side-pad: var(--size-btn-h); }
 }
 @media (max-width: 340px) and (max-height: 700px) {
