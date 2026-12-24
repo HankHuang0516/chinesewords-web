@@ -33,3 +33,18 @@ for (const [width, height] of [[360, 640], [1280, 800]]) {
     await expect(note).toHaveCount(0);
   });
 }
+
+test('「個」的字卡念 ㄍㄜˋ，一個、這個拼好都寫出 ˙ㄍㄜ', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
+  await page.goto(`./#/lesson/k1-02/char/${encodeURIComponent('個')}/word`);
+  for (const word of ['一個', '這個']) {
+    await expect(page.locator(`[data-testid="slot"][data-expected="${word[0]}"]`)).toBeVisible();
+    for (const [i, char] of [...word].entries()) {
+      await page.locator(`[data-testid="tile"][data-char="${char}"]`).first().click();
+      await page.locator(`[data-testid="slot"][data-index="${i}"]`).click();
+    }
+    await expect(page.getByTestId('word-reading')).toHaveText('「個」這裡念 ˙ㄍㄜ');
+    if (word === '一個') await page.getByTestId('btn-next').click();
+  }
+});

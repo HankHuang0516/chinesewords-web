@@ -2901,7 +2901,7 @@
    "book": "k1",
    "sourceDoc": "docs/voice/k1-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 544,
+   "manifestCount": 543,
    "note": "看板 #11 Qwen3-TTS Vivian，合計 1915"
   },
   {
@@ -2924,7 +2924,7 @@
    "book": "nani-g2",
    "sourceDoc": "docs/voice/nani-g2-source.md",
    "status": "registered",
-   "manifestCount": 1940
+   "manifestCount": 1939
   },
   {
    "kind": "voice",
@@ -3201,7 +3201,8 @@
    "nani-g5-b-l12-done-17",
    "nani-g5-b-l12-word-02",
    "nani-g4-a-l09-word-18",
-   "nani-g4-b-l01-word-19"
+   "nani-g4-b-l01-word-19",
+   "k1-l02-char-11"
   ]
  }
 }

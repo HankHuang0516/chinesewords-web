@@ -1,9 +1,7 @@
 {
- "說明": "生字卡逐張定稿（12/25）。readings＝字卡的音跟同一張卡的例詞不一樣，改成例詞的音，原本的音放到「另一個讀音」；words＝拼詞換詞；sentences＝例句連同那一題測驗、題庫、聽寫一起換。改這裡，再跑 python3 tools/fix_ruby.py .",
+ "說明": "生字卡逐張定稿（12/25）。readings＝字卡的音跟同一張卡的例詞不一樣，改成例詞的音，原本的音放到「另一個讀音」；words＝拼詞換詞；sentences＝例句連同那一題測驗、題庫、聽寫一起換；says＝字卡念的那一句，全部課一起換。「個」照《簡編本》本音 ㄍㄜˋ，一個、這個、哪個裡念輕聲由拼詞關提示。改這裡，再跑 python3 tools/fix_ruby.py .",
  "readings": [
   {"lesson": "k1-02", "char": "啊", "zhuyin": "˙ㄚ", "other": [["ㄚ", ["啊哈"]]]},
-  {"lesson": "k1-02", "char": "個", "zhuyin": "˙ㄍㄜ", "other": [["ㄍㄜˋ", ["個人", "個性"]]]},
-  {"lesson": "nani-g1-a-l05", "char": "個", "zhuyin": "˙ㄍㄜ", "other": [["ㄍㄜˋ", ["個人", "個性"]]]},
   {"lesson": "hanlin-g1-b-l01", "char": "呀", "zhuyin": "˙ㄧㄚ", "other": [["ㄧㄚ", ["唉呀"]]]},
   {"lesson": "hanlin-g1-b-l01", "char": "還", "zhuyin": "ㄏㄞˊ", "other": [["ㄏㄨㄢˊ", ["還書", "歸還"]]]},
   {"lesson": "hanlin-g1-b-l02", "char": "樂", "zhuyin": "ㄌㄜˋ", "other": [["ㄩㄝˋ", ["音樂", "樂器"]]]},
@@ -25,6 +23,9 @@
   {"lesson": "nani-g3-b-l11", "char": "枯", "old": "枯死", "new": "枯萎", "zhuyin": "ㄎㄨ.ㄨㄟ"}
  ],
  "sentences": [
-  {"lesson": "hanlin-g4-b-l09", "char": "劃", "old": "他在紙上劃了一條直線", "new": "流星劃過夜空", "zhuyin": "ㄌㄧㄡˊ.ㄒㄧㄥ.ㄏㄨㄚˊ.ㄍㄨㄛˋ.ㄧㄝˋ.ㄎㄨㄥ", "answer": {"old": "ㄏㄨㄚˋ", "new": "ㄏㄨㄚˊ"}}
+  {"lesson": "hanlin-g4-b-l09", "char": "劃", "old": "他在紙上劃了一條直線", "new": "流星劃破夜空", "zhuyin": "ㄌㄧㄡˊ.ㄒㄧㄥ.ㄏㄨㄚˊ.ㄆㄛˋ.ㄧㄝˋ.ㄎㄨㄥ", "answer": {"old": "ㄏㄨㄚˋ", "new": "ㄏㄨㄚˊ"}}
+ ],
+ "says": [
+  {"char": "個", "old": "個，一個的個", "new": "個，個子的個"}
  ]
 }

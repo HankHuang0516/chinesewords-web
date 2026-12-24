@@ -43,5 +43,24 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l12-char-11",
+  "text": "嚇，嚇一跳的嚇",
+  "zhuyin": "ㄒㄧㄚˋ， ㄒㄧㄚˋ ㄧ ㄊㄧㄠˋ ˙ㄉㄜ ㄒㄧㄚˋ",
+  "kind": "char",
+  "lesson": "hanlin-g2-b-l12",
+  "file": "public/voice/hanlin-g2-b-l12/hanlin-g2-b-l12-char-11.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g2-a-l08"
+   },
+   {
+    "kind": "char",
+    "lesson": "hanlin-g3-b-l01"
+   }
+  ],
+  "alias": true
  }
 ]

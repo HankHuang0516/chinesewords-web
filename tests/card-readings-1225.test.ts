@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { lessonArtId } from '../src/art/Art';
 import { otherReadingIn } from '../src/data/reading';
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 import type { Lesson } from '../src/data/types';
@@ -11,7 +12,7 @@ const card = (id: string, char: string) => lessons.find((l) => l.id === id)!.cha
 
 describe('字卡的音和例詞的音（12/25）', () => {
   it.each([
-    ['k1-02', '啊', '˙ㄚ'], ['k1-02', '個', '˙ㄍㄜ'], ['nani-g1-a-l05', '個', '˙ㄍㄜ'], ['hanlin-g1-b-l01', '呀', '˙ㄧㄚ'],
+    ['k1-02', '啊', '˙ㄚ'], ['hanlin-g1-b-l01', '呀', '˙ㄧㄚ'],
     ['hanlin-g1-b-l01', '還', 'ㄏㄞˊ'], ['hanlin-g1-b-l02', '樂', 'ㄌㄜˋ'], ['hanlin-g1-b-l08', '啊', '˙ㄚ'], ['hanlin-g2-a-l12', '曲', 'ㄑㄩˇ'],
     ['nani-g2-a-l08', '嚇', 'ㄒㄧㄚˋ'], ['nani-g2-b-l05', '晃', 'ㄏㄨㄤˋ'], ['nani-g2-b-l08', '興', 'ㄒㄧㄥˋ'], ['hanlin-g4-b-l09', '劃', 'ㄏㄨㄚˊ'],
     ['hanlin-g6-b-l01', '剌', 'ㄌㄚˋ'],
@@ -27,8 +28,37 @@ describe('字卡的音和例詞的音（12/25）', () => {
     for (const s of c.sentences) expect(otherReadingIn(s.ruby, char, zhuyin), s.text).toBeNull();
   });
 
-  it('全部課文：沒有一張字卡的例詞「每一個」都跟字卡的音不同', () => {
-    const wrong = lessons.flatMap((l) => l.chars.filter((c) => c.words.every((w) => otherReadingIn(w.ruby, c.char, c.zhuyin)))
+  it('「個」照《簡編本》本音 ㄍㄜˋ，字卡念「個子的個」；一個、這個裡念輕聲，靠拼詞關提示', () => {
+    const cards = lessons.flatMap((l) => l.chars.filter((c) => c.char === '個').map((c) => ({ id: l.id, c })));
+    expect(cards.map(({ id }) => id).sort()).toEqual(['hanlin-g1-a-l03', 'k1-02', 'nani-g1-a-l05']);
+    for (const { id, c } of cards) {
+      expect([c.zhuyin, c.say], id).toEqual(['ㄍㄜˋ', '個，個子的個']);
+      for (const w of c.words.filter((x) => ['一個', '這個', '哪個'].includes(x.w))) expect(otherReadingIn(w.ruby, '個', c.zhuyin), w.w).toBe('˙ㄍㄜ');
+    }
+  });
+
+  it('「劃」的例句、測驗、題庫、聽寫都是「流星劃破夜空」，念 ㄏㄨㄚˊ', () => {
+    const lesson = lessons.find((l) => l.id === 'hanlin-g4-b-l09')!;
+    expect(card('hanlin-g4-b-l09', '劃').sentences.map((x) => [x.text, x.ruby.find((r) => r.c === '劃')!.z])).toEqual([['流星劃破夜空。', 'ㄏㄨㄚˊ']]);
+    const quiz = lesson.quizzes.flatMap((q) => q.items).filter((i) => i.answer === '劃');
+    expect(quiz.map((i) => [i.sentence, i.ruby.find((r) => r.c === '劃')!.z])).toEqual([['流星劃破夜空', 'ㄏㄨㄚˊ']]);
+    const raw = readFileSync('public/content/hanlin-g4-b-l09.json', 'utf8');
+    expect(raw).not.toContain('劃過夜空');
+    expect(raw).not.toContain('劃了一條直線');
+    expect(readFileSync(`public/art/${lessonArtId('hanlin-g4-b-l09', card('hanlin-g4-b-l09', '劃').sentences[0].art)}.webp`).length).toBeGreaterThan(1000);
+  });
+
+  it('「嚇，嚇一跳的嚇」三課都用念 ㄒㄧㄚˋ 的那支，標 ㄏㄜˋ 的舊錄音不在了', () => {
+    const { entries } = loadVoiceManifest('.') as { entries: { text: string; zhuyin: string }[] };
+    expect(entries.filter((e) => e.text === '嚇，嚇一跳的嚇').map((e) => e.zhuyin.split('，')[0])).toEqual(['ㄒㄧㄚˋ']);
+    for (const id of ['nani-g2-a-l08', 'hanlin-g3-b-l01', 'hanlin-g2-b-l12']) {
+      const index = JSON.parse(readFileSync(`public/voice/${id}/index.json`, 'utf8')) as { files: Record<string, string> };
+      expect(index.files['嚇，嚇一跳的嚇'], id).toBe('hanlin-g2-b-l12/hanlin-g2-b-l12-char-11.mp3');
+    }
+  });
+
+  it('全部課文：除了「個」，沒有一張字卡的例詞「每一個」都跟字卡的音不同', () => {
+    const wrong = lessons.flatMap((l) => l.chars.filter((c) => c.char !== '個' && c.words.every((w) => otherReadingIn(w.ruby, c.char, c.zhuyin)))
       .map((c) => `${l.id} ${c.char} ${c.zhuyin}`));
     expect(wrong).toEqual([]);
   });

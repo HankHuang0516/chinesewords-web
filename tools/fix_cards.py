@@ -7,6 +7,7 @@
   （它們放在「另一個讀音」），代表詞沒了就用第一個拼詞；聽寫註記的音一起改。
 - words：拼詞換詞，代表詞、延伸詞、課本詞裡的同一個詞一起換；別張卡延伸詞裡的舊詞也拿掉。
 - sentences：例句、同一題測驗、題庫題幹與答案、聽寫一起換。
+- says：字卡念的那一句（say），全部課裡同一個字、同一句的都換。
 只動清單上寫的那幾張；--check 有任何一處不一樣就列出來。
 """
 import json, os, sys
@@ -109,6 +110,8 @@ def run(root='.', check=False):
             for c in lesson['chars']:
                 if c['char'] == r['char']: fix_reading(c, r, lesson.get('dictation') or [], look)
         for c in lesson['chars']:
+            for r in spec.get('says', []):
+                if c['char'] == r['char'] and c.get('say') == r['old']: c['say'] = r['new']
             if any(m[0] in gone for m in c.get('moreWords') or []): c['moreWords'] = [m for m in c['moreWords'] if m[0] not in gone]
         if json.dumps(lesson, ensure_ascii=False) == before: continue
         problems.append(f"{name} 生字卡跟 data/card-fixes.json 不一樣")
