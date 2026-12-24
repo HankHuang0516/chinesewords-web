@@ -124,6 +124,14 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   const [session, setSession] = useState<ExamSession | null>(() => loadExamSession());
   const [charData, setCharData] = useState<Record<string, CharData>>({});
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  // A start/resume is a single operation even before React paints disabled
+  // buttons. Leaving the selection invalidates its pending async result.
+  const pendingStart = useRef<symbol | null>(null);
+  const cancelStart = () => {
+    pendingStart.current = null;
+    setLoading(false);
+  };
 
   /** 這一冊真的有的課次；這一段沒有課就是 null。 */
   const actualRange = (kind: ExamKind) => {
@@ -159,19 +167,18 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   const persist = (s: ExamSession | null) => { setSession(s); saveExamSession(s); };
 
   const loadChars = async (s: ExamSession) => {
-    setLoading(true);
     const lessonIds = [...new Set(Object.values(s.records).map((r) => r.lessonId))];
     const lessons = await Promise.all(lessonIds.map((id) => loadLesson(id).catch(() => null)));
     const map: Record<string, CharData> = {};
     for (const lesson of lessons) {
       if (!lesson) continue;
-      for (const c of lesson.chars) if (s.records[c.char]) map[c.char] = c;
+      for (const c of lesson.chars) if (s.records[c.char]?.lessonId === lesson.id) map[c.char] = c;
     }
-    setCharData(map);
-    setLoading(false);
+    return map;
   };
 
   const start = async (resume: boolean) => {
+    if (pendingStart.current !== null) return;
     let s = resume ? session : null;
     if (!s || s.finished) {
       if (!scope || scope.preparing || scope.chars.length === 0) return;
@@ -185,41 +192,66 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
         s = createSession(publisher, grade, term, exam, range, scope.chars);
       }
     }
+    const token = Symbol('exam-start');
+    pendingStart.current = token;
     selectScrollY.current = window.scrollY;
-    persist(s);
-    await loadChars(s);
-    // 看板 #979：開始寫加一筆瀏覽紀錄，返回先回選範圍（保留選擇），
-    // 再返回才回上一層，不跳級回首頁。
-    window.history.pushState({ examReview: 'writing' }, '');
-    setPhase(s.cursor >= s.queue.length ? 'round-end' : 'writing');
+    setLoadError(false);
+    setLoading(true);
+    try {
+      const map = await loadChars(s);
+      if (pendingStart.current !== token) return;
+      // A missing lesson or character must not create an unanswerable
+      // writing screen or replace the last saved session.
+      if (!Object.values(s.records).every((record) => map[record.char])) {
+        setLoadError(true);
+        return;
+      }
+      setCharData(map);
+      persist(s);
+      // 看板 #979：開始寫加一筆瀏覽紀錄，返回先回選範圍（保留選擇），
+      // 再返回才回上一層，不跳級回首頁。
+      window.history.pushState({ examReview: 'writing' }, '');
+      setPhase(s.cursor >= s.queue.length ? 'round-end' : 'writing');
+    } catch {
+      if (pendingStart.current === token) setLoadError(true);
+    } finally {
+      if (pendingStart.current === token) cancelStart();
+    }
   };
 
   useEffect(() => {
+    let restoreFrame = 0;
     const onPop = () => {
-      setPhase(prev => (prev === 'select' ? prev : 'select'));
+      cancelStart();
+      cancelAnimationFrame(restoreFrame);
+      if (location.hash !== '#/exam-review') return;
+      setPhase('select');
       // #986 返回選範圍：勾選保留（settings 已保存），捲動位置還原。
-      requestAnimationFrame(() => window.scrollTo(0, selectScrollY.current));
+      restoreFrame = requestAnimationFrame(() => {
+        if (location.hash === '#/exam-review') window.scrollTo(0, selectScrollY.current);
+      });
     };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    return () => {
+      pendingStart.current = null;
+      cancelAnimationFrame(restoreFrame);
+      window.removeEventListener('popstate', onPop);
+    };
   }, []);
 
   useEffect(() => {
     // 佇列已寫完卻還在 writing（例如舊存檔）→ 直接結算，不卡載入中。
     if (phase === 'writing' && session && session.cursor >= session.queue.length) {
       setPhase('round-end');
-      return;
     }
-    if (phase === 'writing' && session && Object.keys(charData).length === 0 && !loading) {
-      void loadChars(session);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase]);
+  }, [phase, session]);
+
+  useEffect(() => { setLoadError(false); }, [scope]);
 
   const header = (title: string) => (
     <header className="topbar">
       <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回首頁"
-        data-testid="btn-exam-back" onClick={onBack}>
+        data-testid="btn-exam-back" onClick={() => { cancelStart(); onBack(); }}>
         <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
       </button>
       <h1 className="map-title">{title}</h1>
@@ -345,7 +377,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
       {header('總複習・選範圍')}
       <section className="exam-card" data-testid="exam-select">
         {resumable && (
-          <button type="button" className="exam-big" data-testid="exam-resume" onClick={() => void start(true)}>
+          <button type="button" className="exam-big" data-testid="exam-resume" disabled={loading} onClick={() => void start(true)}>
             繼續上次進度
             <small>
               {GRADE_NAMES[session.grade - 1]}年級{session.term}・
@@ -357,7 +389,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
         <div className="exam-chips exam-chips-version" role="group" aria-label="選版本">
           {PUBLISHERS.map((p) => (
             <button key={p.id} type="button" className={`exam-chip${publisher === p.id ? ' on' : ''}`}
-              aria-pressed={publisher === p.id} onClick={() => setPublisher(p.id)}>{p.name}</button>
+              aria-pressed={publisher === p.id} disabled={loading} onClick={() => setPublisher(p.id)}>{p.name}</button>
           ))}
         </div>
         <p className="exam-label">年級／學期</p>
@@ -366,6 +398,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             <button key={`${g}${t}`} type="button"
               className={`exam-chip${grade === g && term === t ? ' on' : ''}`}
               aria-pressed={grade === g && term === t}
+              disabled={loading}
               onClick={() => {
                 setGrade(g); setTerm(t);
                 if (exam !== 'custom' && !defaultRange(g, t, exam)) setExam('final');
@@ -381,13 +414,13 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             const r = actualRange(e);
             return (
               <button key={e} type="button" className={`exam-chip${exam === e ? ' on' : ''}`}
-                aria-pressed={exam === e} data-testid={`exam-kind-${e}`} onClick={() => setExam(e)}>
+                aria-pressed={exam === e} disabled={loading} data-testid={`exam-kind-${e}`} onClick={() => setExam(e)}>
                 {e === 'midterm' ? '期中' : '期末'}{r && `（${rangeLabel(r)}）`}
               </button>
             );
           })}
           <button type="button" className={`exam-chip${exam === 'custom' ? ' on' : ''}`}
-            aria-pressed={exam === 'custom'} data-testid="exam-kind-custom"
+            aria-pressed={exam === 'custom'} disabled={loading} data-testid="exam-kind-custom"
             onClick={() => setExam('custom')}>
             家長客製化／自己挑課
           </button>
@@ -396,11 +429,11 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
           <div data-testid="exam-custom-picker">
             <p className="exam-label">挑要考的課（可跨單元、不用連續）</p>
             <div className="exam-custom-actions">
-              <button type="button" data-testid="exam-custom-all"
+              <button type="button" data-testid="exam-custom-all" disabled={loading}
                 onClick={() => setPicked(lessons.filter((l) => l.ready).map((l) => l.lesson))}>
                 全選
               </button>
-              <button type="button" data-testid="exam-custom-clear" onClick={() => setPicked([])}>
+              <button type="button" data-testid="exam-custom-clear" disabled={loading} onClick={() => setPicked([])}>
                 清除
               </button>
               <span data-testid="exam-custom-summary" role="status">
@@ -411,7 +444,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
               {lessons.map((l) => {
                 const on = picked.includes(l.lesson);
                 return (
-                  <button key={l.lesson} type="button" disabled={!l.ready}
+                  <button key={l.lesson} type="button" disabled={loading || !l.ready}
                     className={`exam-lesson-btn${on ? ' on' : ''}`}
                     aria-pressed={on} data-testid={`exam-lesson-${l.lesson}`}
                     onClick={() => setPicked(on
@@ -439,11 +472,13 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
           <>
             <div className="exam-row"><span>要寫的字（重複只算一次）</span><b data-testid="exam-char-count">{scope?.chars.length ?? 0} 字</b></div>
             <button type="button" className="exam-big" data-testid="exam-start"
-              disabled={!scope || scope.chars.length === 0} onClick={() => void start(false)}>
+              disabled={loading || !scope || scope.chars.length === 0} onClick={() => void start(false)}>
               開始寫<small>聽聲音，在空白格寫出來</small>
             </button>
           </>
         )}
+        {loading && <p className="exam-note" data-testid="exam-loading" role="status">教材載入中…</p>}
+        {loadError && <p className="exam-preparing" data-testid="exam-load-error" role="status">這個範圍的教材還沒準備好，可先換別的範圍。</p>}
         <p className="exam-note">考試範圍可以在家長頁改，也可以自己挑課。80 分以上會噴彩帶，60 分以上算過，沒過的字下一輪再寫一次。</p>
       </section>
     </main>
