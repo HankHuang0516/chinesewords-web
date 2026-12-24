@@ -26,7 +26,7 @@ import {
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
-import { LessonMap, quizUnlocked } from './screens/LessonMap';
+import { LessonMap, buildStations, quizUnlocked, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { PictureQuiz } from './screens/PictureQuiz';
@@ -291,6 +291,36 @@ export default function App() {
     saveSettings(s);
   }, []);
 
+  // 看板 #985：測驗完成「下一關」＝地圖站點順序（buildStations）的下一站；
+  // 無下一站或下一站未解鎖回 null，完成畫面右鈕明寫「回地圖」，不假裝有下一關。
+  const nextStationAfter = (
+    lesson: Lesson,
+    kind: 'quiz' | 'picquiz',
+    index: number,
+  ): (() => void) | null => {
+    const stations = buildStations(lesson);
+    const at = stations.findIndex((st) =>
+      kind === 'quiz'
+        ? st.kind === 'quiz' && st.quizIndex === index
+        : st.kind === 'picquiz' && st.groupIndex === index,
+    );
+    const next = at >= 0 ? stations[at + 1] : undefined;
+    if (!next) return null;
+    if (next.kind === 'char')
+      return () => go({ name: 'char', lessonId: lesson.id, char: next.char, step: lesson.id.startsWith('bpmf') ? 'image' : 'stroke' });
+    if (next.kind === 'quiz')
+      return quizUnlocked(lesson, progress, next.quizIndex)
+        ? () => go({ name: 'quiz', lessonId: lesson.id, quizIndex: next.quizIndex })
+        : null;
+    if (next.kind === 'picquiz')
+      return quizUnlocked(lesson, progress, next.groupIndex)
+        ? () => go({ name: 'picquiz', lessonId: lesson.id, groupIndex: next.groupIndex })
+        : null;
+    return storyUnlocked(lesson, progress)
+      ? () => go({ name: 'story', lessonId: lesson.id })
+      : null;
+  };
+
   let body: React.ReactNode;
   if (error) {
     body = (
@@ -411,6 +441,7 @@ export default function App() {
           lesson={lesson}
           quizIndex={route.quizIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
+          onNext={nextStationAfter(lesson, 'quiz', route.quizIndex)}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
@@ -436,6 +467,7 @@ export default function App() {
           lesson={lesson}
           groupIndex={route.groupIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true })}
+          onNext={nextStationAfter(lesson, 'picquiz', route.groupIndex)}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);

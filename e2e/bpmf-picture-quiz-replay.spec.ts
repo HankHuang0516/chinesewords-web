@@ -16,6 +16,20 @@ async function seed(page: Page, baseURL: string | undefined, pictureStars = 3) {
 function answer(page:Page,c:string) {
   return page.getByTestId('picquiz-option').and(page.locator('[data-char="'+c+'"]'));
 }
+// 題序經 questionSequence 重排（#905），讀題面找正解，不假設順序、不多記錯題。
+async function correctChar(page:Page) {
+  return page.evaluate(() => {
+    const wordToChar: Record<string,string> = {'爸爸':'ㄅ','蘋果':'ㄆ','媽媽':'ㄇ'};
+    const sym = document.querySelector('.picquiz-symbol')?.textContent?.trim();
+    if (sym) return sym;
+    const word = document.querySelector('.picquiz-word')?.textContent?.trim() ?? '';
+    return wordToChar[word];
+  });
+}
+async function answerCurrent(page:Page, tap=false) {
+  const c = await correctChar(page);
+  if (tap) await answer(page,c).tap(); else await answer(page,c).click();
+}
 async function saved(page:Page) {
   return page.evaluate(({lesson,quiz})=>{
     const p=JSON.parse(localStorage.getItem('bpmf-progress')||'{}');
@@ -27,15 +41,19 @@ test('圖卡複習較低分的重玩保留原有三星，仍記錄本輪錯題',
   await page.getByTestId('picquiz-station').first().click();
   const next=page.getByTestId('btn-picquiz-next');
   await expect(next).toBeDisabled();
-  const wrong=page.getByTestId('picquiz-option').and(page.locator('[data-char]:not([data-char="ㄅ"])')).first();
+  const firstCorrect=await correctChar(page);
+  const wrong=page.getByTestId('picquiz-option').and(page.locator(`[data-char]:not([data-char="${firstCorrect}"])`)).first();
   await wrong.click();
   await expect(next).toBeDisabled();
   if(process.env.QA_SHOTS)await page.screenshot({path:process.env.QA_SHOTS+'/bpmf-replay-wrong-'+info.project.name+'.jpg',type:'jpeg',quality:76});
-  for (const c of symbols) for (let kind=0;kind<2;kind++){
-    await answer(page,c).click();
+  for (let q=0;q<symbols.length*2;q++){
+    await answerCurrent(page);
     await expect(next).toBeEnabled();
     await next.click();
   }
+  // 看板 #985：完成先停完成畫面（最後一站右鈕明寫回地圖），按了才回地圖。
+  await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+  await page.getByTestId('btn-back-map').click();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
   await page.reload();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
@@ -44,8 +62,9 @@ test('圖卡複習較低分的重玩保留原有三星，仍記錄本輪錯題',
 test('圖卡重玩半途返回不扣星也不存錯題，下一輪從第 1 題開始',async({page,baseURL})=>{
   await seed(page,baseURL);
   await page.getByTestId('picquiz-station').first().click();
-  await page.getByTestId('picquiz-option').and(page.locator('[data-char]:not([data-char="ㄅ"])')).first().click();
-  await answer(page,'ㄅ').click();
+  const firstCorrect = await correctChar(page);
+  await page.getByTestId('picquiz-option').and(page.locator(`[data-char]:not([data-char="${firstCorrect}"])`)).first().click();
+  await answerCurrent(page);
   await page.getByTestId('btn-picquiz-next').click();
   await expect(page.locator('.picture-quiz .flow-dots')).toHaveText('2 / 6');
   await page.getByTestId('btn-picquiz-back').click();
@@ -65,18 +84,21 @@ for (const [wrongAttempts, expectedStars] of [[2, 2], [3, 1]] as const) {
     await seed(page, baseURL, 0);
     await page.getByTestId('picquiz-station').first().tap();
     const next = page.getByTestId('btn-picquiz-next');
-    const wrong = page.getByTestId('picquiz-option').and(page.locator('[data-char]:not([data-char="ㄅ"])')).first();
+    const firstCorrect = await correctChar(page);
+    const wrong = page.getByTestId('picquiz-option').and(page.locator(`[data-char]:not([data-char="${firstCorrect}"])`)).first();
     for (let i = 0; i < wrongAttempts; i++) {
       await wrong.tap();
       await expect(next).toBeDisabled();
     }
-    for (const symbol of symbols) {
-      for (let direction = 0; direction < 2; direction++) {
-        await answer(page, symbol).tap();
+    for (let q = 0; q < symbols.length * 2; q++) {
+      {
+        await answerCurrent(page, true);
         await expect(next).toBeEnabled();
         await next.tap();
       }
     }
+    await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+    await page.getByTestId('btn-back-map').tap();
     const mapStars = page.locator('.clay-map-stars');
     await expect(mapStars).toHaveAttribute('aria-label', `本課已得 ${expectedStars + 3} 顆星`);
     await page.reload();
