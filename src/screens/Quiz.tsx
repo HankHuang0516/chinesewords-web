@@ -160,7 +160,7 @@ export function Quiz({
       setPhase('finished');
       setBurst(true);
       celebrate('finish');
-      sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星！`);
+      sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星星！`);
       if (!finishedRef.current) {
         finishedRef.current = true;
         onFinish({ stars, mistakes: mistakesRef.current });
