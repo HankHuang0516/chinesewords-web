@@ -70,3 +70,24 @@ test('導航已提交但下一頁尚未渲染時，也不執行舊重試',async(
   expect(document.querySelector('main')!.textContent).toBe('#/settings');
   expect(scroll).toBe(0);
 });
+
+// A bounded retry must yield when the user starts scrolling the returning page.
+for (const type of ['wheel','touchstart','pointerdown','keydown'] as const) {
+  test(`載入中的返回頁收到 ${type} 後不再搶走手動捲動`, async()=>{
+    await startIncompleteRestore();
+    act(()=>{
+      const event = type==='keydown' ? new dom!.window.KeyboardEvent(type,{key:'PageUp'}) : new dom!.window.Event(type);
+      window.dispatchEvent(event);
+      scroll=40;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    maxScroll=1500;scrollTo.mockClear();
+    tick(250);expect(scrollTo).not.toHaveBeenCalled();expect(scroll).toBe(40);
+    const home=history.state;go('#/map');backTo('#/',home);expect(scroll).toBe(40);
+  });
+}
+test('非捲動鍵不中斷同頁延遲恢復',async()=>{
+  await startIncompleteRestore();
+  act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydown',{key:'Tab'})));
+  maxScroll=1500;tick(50);expect(scroll).toBe(800);
+});

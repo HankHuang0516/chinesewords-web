@@ -50,7 +50,9 @@ describe('board157 ui tokens', () => {
     for (const name of ['<IconButton', '<PrimaryButton', '<SecondaryButton']) {
       expect(story).toContain(name);
     }
-    expect(story).toContain('size={48}'); // 故事字照大字表
+    // 故事字照大字表（文字搬到 StoryText，12/25）
+    expect(story).toContain('<StoryText');
+    expect(readFileSync('src/components/StoryText.tsx', 'utf8')).toContain('size={48}');
   });
 
   it('拼句用共用元件（Chip/PrimaryButton/IconButton），不動筆順/拼詞', () => {

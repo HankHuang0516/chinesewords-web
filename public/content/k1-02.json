@@ -1138,7 +1138,7 @@
      "unlearned": []
     }
    ],
-   "say": "的，你的的的"
+   "say": "你的的的"
   },
   {
    "char": "我",
@@ -1961,25 +1961,24 @@
      "unlearned": []
     }
    ],
-   "say": "了，好了的了"
+   "say": "好了的了"
   },
   {
    "char": "啊",
-   "zhuyin": "ㄚ",
+   "zhuyin": "˙ㄚ",
    "radical": "口",
    "strokeCount": 11,
    "mainWord": [
-    "啊哈",
-    "ㄚ.ㄏㄚ"
+    "好啊",
+    "ㄏㄠˇ.˙ㄚ"
    ],
    "moreWords": [],
    "textbookWords": [],
    "otherReadings": [
     [
-     "˙ㄚ",
+     "ㄚ",
      [
-      "好美啊",
-      "很好啊"
+      "啊哈"
      ]
     ]
    ],
@@ -2233,7 +2232,7 @@
      "unlearned": []
     }
    ],
-   "say": "啊，好啊的啊"
+   "say": "好啊的啊"
   },
   {
    "char": "多",
@@ -2717,7 +2716,7 @@
      "unlearned": []
     }
    ],
-   "say": "個，一個的個"
+   "say": "個子的個"
   }
  ],
  "quizzes": [

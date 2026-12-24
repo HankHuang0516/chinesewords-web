@@ -18,7 +18,9 @@ for (const [width, height] of [[360, 640], [360, 780], [412, 730], [390, 844], [
       const left = get('.r3-story-prev');
       const right = get('.r3-story-next');
       const page = book.getBoundingClientRect();
-      const y = page.y + page.height / 2;
+      // 手機字在插圖下面：鈕對齊插圖，字多列時才不會壓到字；平板、電腦對齊書的中間
+      const row = innerWidth <= 640 ? get('.story-pic img') : page;
+      const y = row.y + row.height / 2;
       return [left, right].every(r => r.width >= 56 && r.height >= 56 && r.left >= 0 && r.right <= innerWidth && r.top <= y && r.bottom >= y)
         && left.right < page.x + page.width / 3
         && right.left > page.x + page.width * 2 / 3;

@@ -3,7 +3,7 @@ import HanziWriter from 'hanzi-writer';
 import type { CharData } from '../data/types';
 import { Art } from '../art/Art';
 import { celebrate, centerOf } from '../fx/celebrate';
-import { sayDictationPrompt, sayFeedback } from '../speech/say';
+import { say, sayDictationPrompt, sayFeedback } from '../speech/say';
 import { dictationPromptVariants, pickDictationPromptVariant } from '../dictation/prompt';
 import {
   dictationBand,
@@ -19,9 +19,13 @@ const DICTATION_TRACE = [
   { x: 0.7, y: 0.42 }, { x: 0.58, y: 0.52 }, { x: 0.42, y: 0.6 },
 ];
 
+// 這兩句有老師錄音（common），畫面的字要跟錄音一樣。
+const BLANK_REMINDER = '還沒寫字喔！先寫寫看，記得多少寫多少。';
+const WRITE_AGAIN = '沒關係，等一下我們再寫一次。';
+
 // 白紙默寫（#100）：框內無提示字、無注音、無筆畫數，不念答案。
-// 可自由默寫、交卷前可清除重寫。課程裡一筆都沒寫就按交卷，不打分數，
-// 提醒先寫寫看並再示範一次（看板 #963）；總複習沿用可白卷交卷。
+// 可自由默寫、交卷前可清除重寫。一筆都沒寫就按交卷，不打分數，
+// 提醒先寫寫看並再示範一次（看板 #963；總複習 12/25 起也一樣）。
 // 交卷後原字慢慢浮現重疊，缺/錯的筆劃閃紅（有限次，減少動態時只靜態標紅）。
 export function DictationRecall({
   data,
@@ -30,7 +34,8 @@ export function DictationRecall({
   onGuideSeen,
   isRepeat,
   canReappear,
-  remindWhenBlank = false,
+  forExam = false,
+  nextLabel = '下一關',
   onResult,
   onNext,
   onBackToMap,
@@ -43,8 +48,9 @@ export function DictationRecall({
   isRepeat: boolean;
   /** 後面還有其他關，<60 分可以隔一關重現 */
   canReappear: boolean;
-  /** 一筆都沒寫就交卷時，提醒先寫寫看，不送出 0 分 */
-  remindWhenBlank?: boolean;
+  /** 總複習：字不是剛剛學的，寫不好的排到下一輪，不是隔一關 */
+  forExam?: boolean;
+  nextLabel?: string;
   onResult: (score: number) => void;
   onNext: () => void;
   onBackToMap: () => void;
@@ -112,9 +118,9 @@ export function DictationRecall({
   const submit = () => {
     if (result) return;
     discardStroke();
-    if (remindWhenBlank && strokes.length === 0) {
+    if (strokes.length === 0) {
       setBlankReminders((n) => n + 1);
-      playPrompt();
+      say(BLANK_REMINDER, playPrompt);
       return;
     }
     const scored = scoreDictation(data.hanziWriter.medians, strokes);
@@ -126,6 +132,8 @@ export function DictationRecall({
       sayFeedback('correct');
     } else if (band === 'ok') {
       sayFeedback('correct');
+    } else if (canReappear) {
+      say(WRITE_AGAIN);
     }
     // <60 不放錯誤音、不扣星，只給鼓勵與重現提示
   };
@@ -138,10 +146,12 @@ export function DictationRecall({
       : band === 'ok'
         ? '很接近了，繼續加油！'
         : canReappear
-          ? '沒關係，等一下我們再寫一次。'
+          ? WRITE_AGAIN
           : '沒關係，這個字我們下次再練習。'
     : showBlankReminder
-      ? '還沒寫字喔！先寫寫看，記得多少寫多少。'
+      ? BLANK_REMINDER
+    : forExam
+      ? '聽聲音，把字寫在白紙上。'
     : isRepeat
       ? '再想一想剛剛學的字，寫在白紙上。'
       : '想一想剛剛學的字，寫在白紙上。';
@@ -154,7 +164,7 @@ export function DictationRecall({
         <button
           type="button"
           className="round-btn" data-ui="icon-btn"
-          aria-label="回地圖"
+          aria-label={forExam ? '回選範圍' : '回地圖'}
           data-testid="btn-dictation-back"
           onClick={onBackToMap}
         >
@@ -269,7 +279,7 @@ export function DictationRecall({
               相似度 {result.score}%
               {band === 'again' && canReappear && (
                 <span className="dictation-again" data-testid="dictation-again">
-                  過一關再寫一次
+                  {forExam ? '下一輪再寫一次' : '過一關再寫一次'}
                 </span>
               )}
             </p>
@@ -279,7 +289,7 @@ export function DictationRecall({
               data-testid="btn-dictation-next"
               onClick={onNext}
             >
-              下一關
+              {nextLabel}
             </button>
           </>
         )}

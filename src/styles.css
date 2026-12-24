@@ -1656,6 +1656,8 @@ html, body, #root, button, .screen {
 }
 
 .ruby-group { display: inline-flex; align-items: center; white-space: nowrap; }
+/* 一個詞放一起換行；詞比一行還寬時才在詞裡面換。 */
+.ruby-word { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: inherit; max-width: 100%; }
 .hand-left :is(.flow-word, .flow-sentence).flow-screen .flow-footer,
 .hand-left :is(.flow-word, .flow-sentence).flow-screen .flow-prompt-audio {
   justify-content: flex-start;

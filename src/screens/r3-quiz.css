@@ -113,7 +113,6 @@
  #root .clay-r2-quiz-finished .quiz-finished{transform:translateY(-25px)}
  #root .clay-r2-quiz-finished .quiz-result-platform{width:min(58vw,600px)}
  #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size:var(--fs-char-96)}
- #root .clay-r2-quiz-finished .quiz-finished-hearts .hearts{font-size:var(--fs-char-72)}
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:262px;height:262px}
  #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translateY(48px)}
  #root .clay-r2-quiz-finished .quiz-result-controls{gap:var(--r3quiz-layout-4)}
@@ -122,7 +121,6 @@
 @media (max-width:640px){
  #root .clay-r2-quiz-finished .quiz-result-platform{transform:translate(12px,20px)}
  #root .clay-r2-quiz-finished .quiz-result-platform .quiz-stars{font-size: var(--fs-char-72);justify-content:center}
- #root .clay-r2-quiz-finished .quiz-finished-hearts{transform:translateY(12px)}
  #root .clay-r2-quiz-finished .quiz-result-mascot{transform:translate(-16px,-14px)}
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:182px;height:182px}
  #root .clay-r2-quiz-finished .quiz-result-controls{transform:translateY(-10px)}
@@ -131,6 +129,10 @@
 @media (max-width:640px) and (max-height:760px){
  #root .clay-r2-quiz-finished .quiz-result-mascot img{width:118px;height:118px}
  #root .clay-r2-quiz-finished .quiz-result-controls .next-btn .art-slot{width:83px;height:83px}
+}
+/* 直的平板：吉祥物往下推 48px 會讓旁邊的小朋友蓋到「下一關」，這個寬度不推。 */
+@media (min-width: 641px) and (max-width: 899px) {
+  #root .clay-r2-quiz-finished .quiz-result-mascot { transform: none; }
 }
 /* Result page: the finished section must not swallow clicks meant for the
    back (round-btn) button it overlaps; only its own controls stay clickable. */

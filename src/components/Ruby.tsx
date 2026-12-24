@@ -1,5 +1,6 @@
 import type { RubyChar } from '../data/types';
 import { useSettings } from '../settings/settings';
+import { wordLengths } from '../story/segment.mjs';
 
 const TONES = ['ˊ', 'ˇ', 'ˋ', '˙'];
 
@@ -65,6 +66,7 @@ export function RubyLine({
   showZhuyin = true,
   keepPunctuation = false,
   hideZhuyinLabel = false,
+  words,
 }: {
   ruby: RubyChar[];
   size?: number;
@@ -73,9 +75,11 @@ export function RubyLine({
   keepPunctuation?: boolean;
   /** 看板 #980：作答關卡注音默認隱藏時，讀屏標籤也不洩注音；預設不影響教學/閱讀頁。 */
   hideZhuyinLabel?: boolean;
+  /** 給詞表就以詞換行：「什麼」「右手」不拆成兩行（整個詞放不下一行時才在詞裡換）。 */
+  words?: ReadonlySet<string>;
 }) {
   const groups: RubyChar[][] = [];
-  const trailing = /^[，。！？、；：）」』》…]+$/;
+  const trailing = /^[，。！？、；：）」』》…—]+$/;
   const opening = /^[（「『《]+$/;
   for (const item of ruby) {
     const last = groups[groups.length - 1];
@@ -86,10 +90,26 @@ export function RubyLine({
     <Ruby key={key} item={item} size={size} color={highlight && item.c === highlight ? '#b62331' : undefined}
       showZhuyin={showZhuyin} hideZhuyinLabel={hideZhuyinLabel} />
   );
+  const drawGroup = (group: RubyChar[], i: number) => group.length === 1 ? draw(group[0], i) : (
+    <span key={i} className="ruby-group">{group.map(draw)}</span>
+  );
+  if (!words) return <span className="ruby-line">{groups.map(drawGroup)}</span>;
+  // 每個字屬於第幾個詞；標點跟著它貼著的字走，所以看每組裡的第一個國字。
+  const wordOf = wordLengths(ruby.map((it) => it.c), words).flatMap((n, word) => Array<number>(n).fill(word));
+  const lines: { word: number; groups: RubyChar[][] }[] = [];
+  let at = 0;
+  for (const group of groups) {
+    const han = group.findIndex((it) => it.z !== null);
+    const word = wordOf[at + Math.max(0, han)];
+    at += group.length;
+    const last = lines[lines.length - 1];
+    if (last && last.word === word) last.groups.push(group);
+    else lines.push({ word, groups: [group] });
+  }
   return (
     <span className="ruby-line">
-      {groups.map((group, i) => group.length === 1 ? draw(group[0], i) : (
-        <span key={i} className="ruby-group">{group.map(draw)}</span>
+      {lines.map((line, i) => line.groups.length === 1 ? drawGroup(line.groups[0], i) : (
+        <span key={i} className="ruby-word">{line.groups.map(drawGroup)}</span>
       ))}
     </span>
   );

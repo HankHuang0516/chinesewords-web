@@ -65,16 +65,18 @@ test('地圖不顯示心、星星保留、續玩標籤完整、站點不會搶�
         rewardsSeparate: !intersect(get('.r3-map-hearts'), get('.clay-map-stars')),
         // The decorative pill can be wider than the arrow. Test its text,
         // not the pill's padding, against the actual controls and viewport.
-        labelBelowIcon: runs.length > 0 && runs.every(text =>
-          text.top >= arrow.bottom && text.bottom <= button.bottom + 1
+        // 手機是一顆橫的膠囊鈕，字在圖右邊；平板、電腦字在圖下面。兩種都不能疊到圖。
+        labelClearOfIcon: runs.length > 0 && runs.every(text =>
+          (text.top >= arrow.bottom || text.left >= arrow.right) && text.bottom <= button.bottom + 1
           && text.left >= Math.max(0, labelBox.left) - 1
           && text.right <= Math.min(innerWidth, labelBox.right) + 1),
+        iconBigEnough: Math.min(arrow.width, arrow.height) >= 44,
         stationOverlaps: stations.flatMap((a, i) => stations.slice(i + 1).flatMap((b, j) =>
           [a, labels[i]].some(x => [b, labels[i + j + 1]].some(y => intersect(x, y))) ? [[i, i + j + 1]] : [])),
         blocksContinue: [...stations, ...labels].some(a => intersect(a, button)),
       };
     });
-    expect(result, `${width}×${height}`).toEqual({ rewardsSeparate: true, labelBelowIcon: true, stationOverlaps: [], blocksContinue: false });
+    expect(result, `${width}×${height}`).toEqual({ rewardsSeparate: true, labelClearOfIcon: true, iconBigEnough: true, stationOverlaps: [], blocksContinue: false });
     await label.scrollIntoViewIfNeeded();
     await expect(label).toBeInViewport({ ratio: 1 });
     const covered = await label.evaluate(element => {

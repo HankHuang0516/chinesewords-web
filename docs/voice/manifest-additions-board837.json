@@ -1776,6 +1776,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-a-l10"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g6-b-l08"
    }
   ]
  },
@@ -1790,6 +1794,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-b-l07"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g6-a-l07"
    }
   ]
  },
@@ -1988,6 +1996,10 @@
    {
     "kind": "word",
     "lesson": "hanlin-g6-b-l07"
+   },
+   {
+    "kind": "word",
+    "lesson": "nani-g5-b-l10"
    }
   ],
   "alias": true
@@ -2018,6 +2030,14 @@
    {
     "kind": "word",
     "lesson": "hanlin-g6-b-l07"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-b-l09"
+   },
+   {
+    "kind": "word",
+    "lesson": "nani-g6-a-l05"
    }
   ],
   "alias": true
@@ -2153,6 +2173,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-a-l01"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-a-l08"
    }
   ],
   "alias": true
@@ -2397,6 +2421,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-a-l03"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-b-l12"
    }
   ],
   "alias": true
@@ -2671,6 +2699,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-a-l05"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-a-l12"
    }
   ],
   "alias": true
@@ -3166,6 +3198,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-a-l09"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-a-l03"
    }
   ],
   "alias": true
@@ -3391,6 +3427,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-a-l10"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-a-l05"
    }
   ],
   "alias": true
@@ -4460,6 +4500,10 @@
    {
     "kind": "word",
     "lesson": "nani-g3-b-l08"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-a-l12"
    }
   ],
   "alias": true
@@ -4810,21 +4854,6 @@
   "alias": true
  },
  {
-  "id": "nani-g3-a-l05-word-25",
-  "text": "枯死",
-  "zhuyin": "ㄎㄨ ㄙˇ",
-  "kind": "word",
-  "lesson": "nani-g3-a-l05",
-  "file": "public/voice/nani-g3-a-l05/nani-g3-a-l05-word-25.mp3",
-  "uses": [
-   {
-    "kind": "word",
-    "lesson": "nani-g3-b-l11"
-   }
-  ],
-  "alias": true
- },
- {
   "id": "hanlin-g2-b-l10-word-16",
   "text": "孤單",
   "zhuyin": "ㄍㄨ ㄉㄢ",
@@ -5075,6 +5104,10 @@
    {
     "kind": "word",
     "lesson": "nani-g5-b-l10"
+   },
+   {
+    "kind": "word",
+    "lesson": "hanlin-g2-b-l01"
    }
   ],
   "alias": true

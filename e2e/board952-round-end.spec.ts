@@ -26,16 +26,27 @@ async function seedSession(page: Page, queue: string[]) {
   await expect(page.getByTestId('dictation-board')).toBeVisible();
 }
 
-test('#952 最後一字交卷（有未過）不重整直接進輪次結算', async ({ page }) => {
+/** 在角落畫一小筆：交得出去、但分數很低（12/25 起沒寫不能交卷）。 */
+async function scribble(page: Page) {
+  const board = (await page.getByTestId('dictation-board').boundingBox())!;
+  await page.mouse.move(board.x + board.width * 0.05, board.y + board.height * 0.95);
+  await page.mouse.down();
+  await page.mouse.move(board.x + board.width * 0.12, board.y + board.height * 0.88, { steps: 3 });
+  await page.mouse.up();
+}
+
+test('#952 最後一字交卷（有未過）不重整進輪次結算', async ({ page }) => {
   await seedSession(page, ['一', '二']);
-  // 第一字白卷交卷（0 分未過）
+  await scribble(page);
   await page.getByTestId('btn-dictation-submit').click();
-  const next = page.getByTestId('btn-dictation-next');
-  if (await next.isVisible().catch(() => false)) await next.click();
-  await expect(page.getByTestId('dictation-board')).toBeVisible();
-  await expect(page.getByTestId('exam-progress')).toContainText('進度 1/2');
-  // 最後一字白卷交卷 → 直接結算，不卡載入中
+  await expect(page.getByTestId('dictation-again')).toHaveText('下一輪再寫一次');
+  await page.getByTestId('btn-dictation-next').click();
+  await expect(page.getByTestId('exam-progress')).toContainText('第 2 個字，共 2 個');
+  // 最後一個字：看完結果按「看結果」→ 結算，不卡載入中
+  await scribble(page);
   await page.getByTestId('btn-dictation-submit').click();
+  await expect(page.getByTestId('btn-dictation-next')).toHaveText('看結果');
+  await page.getByTestId('btn-dictation-next').click();
   await expect(page.getByTestId('exam-round-end')).toBeVisible({ timeout: 5_000 });
   await expect(page.getByText('載入中…')).toHaveCount(0);
   await expect(page.getByTestId('exam-next-round')).toBeVisible();
@@ -45,6 +56,7 @@ test('#952 最後一字交卷（全部過）進結算並有看成績單入口', 
   await seedSession(page, ['一']);
   await drawOnDictationBoard(page, yi);
   await page.getByTestId('btn-dictation-submit').click();
+  await page.getByTestId('btn-dictation-next').click();
   await expect(page.getByTestId('exam-round-end')).toBeVisible({ timeout: 5_000 });
   await expect(page.getByText('載入中…')).toHaveCount(0);
   await expect(page.getByTestId('exam-to-report')).toBeVisible();

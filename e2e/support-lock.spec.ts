@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SUPPORT_COPY, SUPPORT_LOGIN_HELP, SUPPORT_URL } from '../src/support/lesson-access';
+import { SUPPORT_COPY, SUPPORT_LOCKED_NOTE, SUPPORT_LOGIN_HELP, SUPPORT_URL } from '../src/support/lesson-access';
 import { emptyProgress, markLearned } from '../src/progress/progress';
 
 async function seed(page: Page, stars: number) {
@@ -43,6 +43,9 @@ test('39 顆不鎖，40 顆只鎖沒開始的課；外連須家長長按', async
   await locked.click();
   const panel = page.getByTestId('support-panel');
   await expect(panel).toBeVisible();
+  // 第一行先說這一課為什麼打不開；原本那段一個字都不動，接在後面
+  await expect(panel.locator('p').nth(0)).toHaveText(SUPPORT_LOCKED_NOTE.join(''));
+  await expect(panel.locator('p').nth(1)).toHaveText(SUPPORT_COPY);
   await expect(panel.getByTestId('support-copy')).toHaveText(SUPPORT_COPY);
   await expect(panel.getByTestId('support-login-help')).toHaveText(SUPPORT_LOGIN_HELP);
   const external = panel.getByTestId('support-external');
