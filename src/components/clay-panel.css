@@ -28,8 +28,9 @@
 }
 .clay-support-dialog::backdrop { background: #382b2170; }
 .clay-support-dialog .clay-panel { max-width: 100%; margin: 0; }
-.clay-support-dialog .clay-panel p[data-testid="support-copy"] { text-align: start; }
+.clay-support-dialog .clay-panel p[data-testid="support-copy"], .clay-support-dialog .clay-panel p[data-testid="support-login-help"] { text-align: start; }
 .clay-support-dialog a {
+  color: inherit;
   min-height: 56px;
   max-width: 100%;
   text-decoration: none;
@@ -51,3 +52,5 @@
 }
 .home .home-quiz-stars img { width: 24px; height: 24px; object-fit: contain; }
 .home .lesson-support-locked .lesson-play { object-fit: contain; }
+/* 只在標點後換行，不把「再挑戰一次」拆成兩截 */
+.clay-panel h2 { word-break: keep-all; }
