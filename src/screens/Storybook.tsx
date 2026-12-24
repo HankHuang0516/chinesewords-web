@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Lesson } from '../data/types';
-import { RubyLine } from '../components/Ruby';
+import { StoryText } from '../components/StoryText';
+import { isLongStory, PHONE_STORY_CHARS, storyChars } from '../story/pages';
 import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
@@ -21,7 +22,8 @@ const storyWords: ReadonlySet<string> = new Set(storyWordList);
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
-/** 故事書：每頁一句、進頁自動念、左右翻頁，最後一頁撒星星。 */
+/** 故事書：每頁一張圖、進頁自動念、左右翻頁，最後一頁撒星星。
+ *  文字一頁放不下（三年級起一頁最多 173 字）時分成幾段，「下一頁」先翻完這一頁的字，再換下一張圖。 */
 export function Storybook({
   lesson,
   guidesSeen,
@@ -49,32 +51,48 @@ export function Storybook({
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
   const [shareImg, setShareImg] = useState('');
-  const isLast = page === pages.length - 1;
+  // 這一頁的文字分幾段、看到第幾段；量好之前 count 是 0，不能先當成最後一段
+  const [part, setPart] = useState(0);
+  const [measured, setMeasured] = useState({ page: -1, count: 0 });
+  const parts = measured.page === page ? measured.count : 0;
+  const onParts = useCallback((count: number) => setMeasured((m) => (m.page === page && m.count === count ? m : { page, count })), [page]);
+  const shownPart = parts ? Math.min(part, parts - 1) : 0;
+  const lastPage = page === pages.length - 1;
+  /** 整本看到最後一段了 */
+  const isLast = lastPage && parts > 0 && shownPart === parts - 1;
+  const long = isLongStory(pages[page].text);
   const arrived = completedView && page === 0 && pages.length > 1;
 
   useEffect(() => {
     if (completedView) return stopSaying;
-    say(pages[page].text, isLast ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined);
+    // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
+    say(pages[page].text, lastPage ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
-    if (isLast) {
-      setBurst(true);
-      celebrate('finish');
-      onRead();
-    }
     return stopSaying;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, completedView]);
 
-  const goPage = (n: number) => {
+  useEffect(() => {
+    if (completedView || !isLast) return;
+    setBurst(true);
+    celebrate('finish');
+    onRead();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLast, completedView]);
+
+  const goPage = (n: number, atEnd = false) => {
     stopSaying();
     setPage(Math.max(0, Math.min(pages.length - 1, n)));
+    setPart(atEnd ? Number.MAX_SAFE_INTEGER : 0);
   };
+  const next = () => (shownPart + 1 < parts ? setPart(shownPart + 1) : goPage(page + 1));
+  const prev = () => (shownPart > 0 ? setPart(shownPart - 1) : goPage(page - 1, true));
 
   if (completedView) return (
     <main className="screen course-finished clay-r2-complete" data-testid="course-finished">
       <header className="topbar">
         <IconButton className="round-btn r2-complete-back" aria-label="回故事書" onClick={() => {
-          if (arrived) setPage(pages.length - 1);
+          if (arrived) goPage(pages.length - 1, true);
           onBack();
         }}><Art id="ui/stage-skins/complete-back" decorative /></IconButton>
         <Art id="ui/stage-skins/complete-title" className="r2-complete-title" decorative />
@@ -98,7 +116,8 @@ export function Storybook({
     </main>
   );
   return (
-    <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story" data-last-page={isLast || undefined}>
+    <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story" data-last-page={lastPage || undefined} data-long={long || undefined}
+      data-fit={lastPage || storyChars(pages[page].text) > PHONE_STORY_CHARS || undefined}>
       <header className="topbar">
         <IconButton className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
@@ -110,27 +129,28 @@ export function Storybook({
       </header>
 
       <div className="story-reading-area">
-        <section className="story-body" data-testid="story-page" data-page={page}>
+        <section className="story-body" data-testid="story-page" data-page={page} data-part={shownPart} data-parts={parts || undefined}>
           <div className="emoji-pic story-pic">
             <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
           </div>
-          <div className="story-words">
-            <RubyLine ruby={pages[page].ruby} size={48} keepPunctuation words={storyWords} />
-          </div>
+          <StoryText key={page} ruby={pages[page].ruby} words={storyWords} part={shownPart} onParts={onParts} />
           <IconButton className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
-            data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
+            data-testid="btn-prev-page" disabled={page === 0 && shownPart === 0} onClick={prev}>
             <Art id="ui/stage-skins/story-prev" decorative />
             <span className="r4-story-turn-label">上一頁</span>
           </IconButton>
           {!isLast && (
             <IconButton className="round-btn r3-story-turn r3-story-next" aria-label="下一頁"
-              data-testid="btn-next-page" onClick={() => goPage(page + 1)}>
+              data-testid="btn-next-page" onClick={next}>
               <Art id="ui/stage-skins/story-next" decorative />
               <span className="r4-story-turn-label">下一頁</span>
             </IconButton>
           )}
-          <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁`}>
+          <span className="story-page-no" aria-label={`第 ${page + 1} 頁，共 ${pages.length} 頁${parts > 1 ? `；這一頁的第 ${shownPart + 1} 段，共 ${parts} 段` : ''}`}>
             {page + 1}／{pages.length}
+            {parts > 1 && <span className="story-parts" aria-hidden>
+              {Array.from({ length: parts }, (_, i) => <i key={i} data-on={i === shownPart || undefined} />)}
+            </span>}
           </span>
         </section>
       </div>
@@ -149,7 +169,7 @@ export function Storybook({
           </>
         )}
       </footer>
-      {page === 0 && !isLast && !completedView && !guidesSeen[`story:${lesson.id}`] && (
+      {page === 0 && shownPart === 0 && !isLast && !completedView && !guidesSeen[`story:${lesson.id}`] && (
         <GestureGuide
           guideKey={`story:${lesson.id}`}
           kind="tap"

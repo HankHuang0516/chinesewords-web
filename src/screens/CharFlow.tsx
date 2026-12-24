@@ -653,7 +653,7 @@ export function CharFlow({
         )}
         <h1 className={step === 'word' ? 'r4-word-heading' : 'map-title'}>
           {step === 'word' ? <>拼詞 {wordDone && wordReading
-            ? <span className="r4-word-hint r4-word-reading" role="status" data-testid="word-reading">「{data.char}」在這裡念 {wordReading}</span>
+            ? <span className="r4-word-hint r4-word-reading" role="status" data-testid="word-reading">「{data.char}」這裡念 {wordReading}</span>
             : <span className="r4-word-hint">把字卡拖進空格</span>}</> : <>「{data.char}」{stepLabel}</>}
         </h1>
         {step === 'word' && prompt && (

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { unlockStoriesForTest } from './story-progress-fixture';
+import { turnToStoryPage, unlockStoriesForTest } from './story-progress-fixture';
 
 const lesson = 'nani-g4-b-l05';
 async function playing(page: Page, storyPage: string) {
@@ -29,7 +29,7 @@ test('故事書換頁播放新的一頁，回地圖停止未播完的錄音', as
   await expect(page.getByTestId('story-page')).toHaveAttribute('data-page', '0');
   await page.getByRole('button', { name: '朗讀本頁' }).click();
   await playing(page, '01');
-  await page.getByTestId('btn-next-page').click();
+  await turnToStoryPage(page, 1);
   await expect(page.getByTestId('story-page')).toHaveAttribute('data-page', '1');
   // Some browsers reject automatic audio without a fresh playback gesture.
   await page.getByRole('button', { name: '朗讀本頁' }).click();

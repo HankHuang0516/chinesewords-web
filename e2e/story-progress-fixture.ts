@@ -25,3 +25,21 @@ export async function unlockQuizzesForTest(page: Page, ...ids: string[]) {
     localStorage.setItem('chinesewords-progress', JSON.stringify({...progress, chars: {...progress.chars, ...chars}}));
   }, progress.chars);
 }
+
+/** 長的故事一頁分好幾段，「下一頁」先翻完這一頁的字；翻到第 index 頁（0 起）為止。 */
+export async function turnToStoryPage(page: Page, index: number) {
+  const story = page.getByTestId('story-page');
+  await story.and(page.locator('[data-parts]')).waitFor();
+  for (let turns = 0; turns < 80 && Number(await story.getAttribute('data-page')) < index; turns++) {
+    await page.getByTestId('btn-next-page').click();
+  }
+  await story.and(page.locator(`[data-page="${index}"]`)).waitFor();
+}
+
+/** 翻到這一頁的最後一段。 */
+export async function turnToLastPart(page: Page) {
+  const story = page.getByTestId('story-page');
+  await story.and(page.locator('[data-parts]')).waitFor();
+  const parts = Number(await story.getAttribute('data-parts'));
+  while (Number(await story.getAttribute('data-part')) < parts - 1) await page.getByTestId('btn-next-page').click();
+}
