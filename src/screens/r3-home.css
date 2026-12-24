@@ -292,6 +292,7 @@
   #root .home.screen .version-label { padding: var(--space-4) var(--space-8); }
 }
 #root .home.screen .grade-card.grade-missing .grade-meta { color: var(--ink) !important; }
+#root .home.screen .grade-meta-chars { font-size: inherit !important; color: inherit !important; }
 /* 768 寬六顆一列時放不下「19 課・272 字」，只留課數 */
 @media (min-width: 641px) and (max-width: 960px) { #root .home.screen .grade-meta-chars { display: none; } }
 
