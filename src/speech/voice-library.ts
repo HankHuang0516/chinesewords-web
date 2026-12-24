@@ -104,12 +104,20 @@ function routeScope() {
   // 看板 #210：scope 由 lessonId 推導，認 legacy（k1-00）與新格式（nani-g1-a-l00）
   return /^#\/?lesson\/(k1b?-\d\d|(?:kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)(?:\/|$)/.exec(location.hash)?.[1] ?? 'common';
 }
+// 同一句話，例句寫「…竹筍湯。」、測驗寫「…竹筍湯」：句尾標點不同也是同一段錄音。
+// 以前要一字不差才找得到，945 句明明有老師錄音卻用裝置的聲音念（2026-12-25）。
+export function recordingTexts(text: string): string[] {
+  const bare = text.replace(/[。！？]+$/u, '');
+  return bare ? [...new Set([text, bare, `${bare}。`, `${bare}！`, `${bare}？`])] : [text];
+}
 export async function findRecording(text: string): Promise<Recording | null> {
   const scope = routeScope();
   const [common, lesson] = await Promise.all([index('common'), scope === 'common' ? null : index(scope)]);
-  const selected = [lesson, common].find(data => data && Object.prototype.hasOwnProperty.call(data.files, text));
-  if (!selected) return null;
-  const file = selected.files[text];
+  const has = (data: VoiceIndex | null, key: string) => Boolean(data && Object.prototype.hasOwnProperty.call(data.files, key));
+  const match = recordingTexts(text).flatMap(key => [lesson, common].filter(data => has(data, key)).map(data => ({ data: data!, key })))[0];
+  if (!match) return null;
+  const { data: selected, key } = match;
+  const file = selected.files[key];
   if (productionSharedMedia) await loadRecordingMedia([`voice/${file}`]);
   return { url: url(file, selected.version), key: file };
 }
