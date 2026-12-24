@@ -64,12 +64,15 @@ export function RubyLine({
   highlight,
   showZhuyin = true,
   keepPunctuation = false,
+  hideZhuyinLabel = false,
 }: {
   ruby: RubyChar[];
   size?: number;
   highlight?: string;
   showZhuyin?: boolean;
   keepPunctuation?: boolean;
+  /** 看板 #980：作答關卡注音默認隱藏時，讀屏標籤也不洩注音；預設不影響教學/閱讀頁。 */
+  hideZhuyinLabel?: boolean;
 }) {
   const groups: RubyChar[][] = [];
   const trailing = /^[，。！？、；：）」』》…]+$/;
@@ -81,7 +84,7 @@ export function RubyLine({
   }
   const draw = (item: RubyChar, key: number) => (
     <Ruby key={key} item={item} size={size} color={highlight && item.c === highlight ? '#b62331' : undefined}
-      showZhuyin={showZhuyin} />
+      showZhuyin={showZhuyin} hideZhuyinLabel={hideZhuyinLabel} />
   );
   return (
     <span className="ruby-line">
