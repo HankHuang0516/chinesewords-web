@@ -135,6 +135,11 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   };
 
   useEffect(() => {
+    // 佇列已寫完卻還在 writing（例如舊存檔）→ 直接結算，不卡載入中。
+    if (phase === 'writing' && session && session.cursor >= session.queue.length) {
+      setPhase('round-end');
+      return;
+    }
     if (phase === 'writing' && session && Object.keys(charData).length === 0 && !loading) {
       void loadChars(session);
     }
@@ -174,7 +179,14 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             onGuideSeen={() => undefined}
             isRepeat={session.round > 1}
             canReappear
-            onResult={(score) => persist(applyScore(session, char, score))}
+            onResult={(score) => {
+              const s = applyScore(session, char, score);
+              persist(s);
+              // 最後一字交卷 cursor 已到 queue.length：直接進結算。
+              // 不轉的話 writing 畫面 queue[cursor] 為 undefined 顯示
+              // 「載入中…」、本元件被卸載 onNext 永不呼叫（看板 #952）。
+              if (s.cursor >= s.queue.length) setPhase('round-end');
+            }}
             onNext={() => {
               const s = loadExamSession() ?? session;
               if (s.cursor >= s.queue.length) setPhase('round-end');
