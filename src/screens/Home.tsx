@@ -431,7 +431,8 @@ export function Home({
           關於
         </button>
       </footer>
-      {(supportOpen || forceSupportPanel) && <SupportPanel onClose={() => {
+      {/* 首頁打開這個視窗只有兩種：點鎖住的課、直接開鎖住的課的網址 */}
+      {(supportOpen || forceSupportPanel) && <SupportPanel fromLockedLesson onClose={() => {
         setSupportOpen(false);
         if (forceSupportPanel) onDismissLockedLink?.();
       }} onConfirm={() => {

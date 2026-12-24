@@ -209,6 +209,8 @@ def fix_stem(obj):
         return ('UNFIXABLE', pieces, new_pieces)
     return (pieces, new_pieces)
 
+CARD_READING = {'嗎': '˙ㄇㄚ', '給': 'ㄍㄟˇ', '著': '˙ㄓㄜ'}
+UNFIT_WORDS = {'嗎啡', '再嫁', '捉拿', '可憐蟲', '吸菸', '菸蒂'}
 problems, total_changes, files_changed = [], 0, 0
 targets = sorted(glob.glob(os.path.join(root, 'public/content/*.json')) +
                  glob.glob(os.path.join(root, 'data/expansion/**/*.json'), recursive=True))
@@ -256,6 +258,32 @@ for path in targets:
                     o['words'] = [{'w': '荷花', 'ruby': [{'c': '荷', 'z': 'ㄏㄜˊ'}, {'c': '花', 'z': 'ㄏㄨㄚ'}]},
                                   {'w': '荷葉', 'ruby': [{'c': '荷', 'z': 'ㄏㄜˊ'}, {'c': '葉', 'z': 'ㄧㄝˋ'}]}]
                     o['say'] = '荷，荷花的荷'
+            # 生字卡（12/24）：①總指揮 12/14 在 build_lessons.py 定的讀音（嗎˙ㄇㄚ、給ㄍㄟˇ、著˙ㄓㄜ）三個版本都要一樣，
+            # 南一、翰林的產生器沒套到，卡上寫嗎ㄇㄚˇ、給ㄐㄧˇ、著ㄓㄨˋ，跟同一課的「好嗎、給我、看著」對不起來。
+            # ②字庫帶進來、不適合小學生的詞（build_lessons.py CLEAR_WORDS 只清了康軒）不當代表詞，也不進搜尋。
+            if o.get('char') in CARD_READING and isinstance(o.get('words'), list):
+                want = CARD_READING[o['char']]
+                used = {r['z'] for w in o['words'] for r in w['ruby'] if r['c'] == o['char']}
+                if o.get('zhuyin') != want and used == {want}:
+                    problems.append(f"{os.path.basename(path)} 生字卡 {o['char']} {o.get('zhuyin')}->{want}")
+                    changed[0] += 1
+                    if not CHECK:
+                        o['zhuyin'] = want
+                        o['otherReadings'] = [x for x in o.get('otherReadings') or [] if (x[0] if isinstance(x, list) else x) != want]
+            if 'char' in o and isinstance(o.get('words'), list) and o['words']:
+                bad = sorted({w for w in [(o.get('mainWord') or [None])[0], *[m[0] for m in o.get('moreWords') or []], *(o.get('textbookWords') or [])] if w in UNFIT_WORDS})
+                if bad:
+                    problems.append(f"{os.path.basename(path)} 生字卡 {o['char']} 不適合的詞 {'、'.join(bad)}")
+                    changed[0] += 1
+                    if not CHECK:
+                        first = o['words'][0]
+                        if (o.get('mainWord') or [None])[0] in UNFIT_WORDS:
+                            o['mainWord'] = [first['w'], '.'.join(r['z'] or '' for r in first['ruby'])]
+                        o['moreWords'] = [m for m in o.get('moreWords') or [] if m[0] not in UNFIT_WORDS]
+                        kept = [w for w in o.get('textbookWords') or [] if w not in UNFIT_WORDS]
+                        if o.get('textbookWords') and not kept:
+                            kept = [first['w']]
+                        o['textbookWords'] = kept
             # 整句選項排句：answer 必須是選項內的正解（亂序拼接不算）
             if (isinstance(o.get('options'), list) and isinstance(o.get('answer'), str)
                     and len(o['answer']) > 1 and o['answer'] not in o['options']
