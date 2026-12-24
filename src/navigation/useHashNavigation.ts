@@ -18,9 +18,15 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const pendingFallback = useRef<{ index: number; hash: string } | null>(null);
   const previousHash = useRef('');
   const restore = useRef<number | null>(null);
+  const scrollRetry = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearScrollRetry = () => {
+    if (scrollRetry.current !== null) clearTimeout(scrollRetry.current);
+    scrollRetry.current = null;
+  };
   const sameSession = (entry?: Entry) => entry?.session === active.current.session;
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
+    clearScrollRetry();
     stopSaying();
     previousHash.current = active.current.hash;
     active.current = entry;
@@ -139,10 +145,13 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     restore.current = null;
     let tries = 0;
     const attempt = () => {
+      scrollRetry.current = null;
       window.scrollTo(0, target);
-      if (Math.abs(scrollY - target) > 1 && tries++ < 40) setTimeout(attempt, 50);
+      if (Math.abs(scrollY - target) > 1 && tries++ < 40) scrollRetry.current = setTimeout(attempt, 50);
     };
     attempt();
+    // A later page or unmount must not inherit an earlier page's retry.
+    return clearScrollRetry;
   }, [revision]);
 
   const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
