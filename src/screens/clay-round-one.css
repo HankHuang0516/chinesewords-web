@@ -336,6 +336,10 @@
 @media (min-width: 768px) {
   #root :is(.flow-stroke, .flow-word, .flow-sentence, .quiz-screen).flow-screen .r1-orange-next.next-btn { --next-art: 72px; }
 }
+/* 最矮的手機（360×640）整頁要不用捲，箭頭縮一點 */
+@media (max-width: 640px) and (max-height: 705px) {
+  #root .quiz-screen.flow-screen .r1-orange-next.next-btn { --next-art: 48px; }
+}
 /* 筆順的箭頭是橫的木牌（約 2:1），用橫框才不會變小 */
 #root .flow-stroke.flow-screen .r1-orange-next.next-btn .art-slot { width: 88px !important; height: 46px !important; }
 @media (min-width: 768px) {

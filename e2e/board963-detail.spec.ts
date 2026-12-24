@@ -103,6 +103,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1280, 800]]) {
     await seed(page);
     await page.goto('./#/lesson/k1-01');
     await expect(page.getByTestId('station').first()).toBeVisible();
+    await page.locator('.clay-map-kids').evaluate((img: HTMLImageElement) => img.decode());
     const hits = await page.evaluate(() => {
       const r = document.querySelector('.clay-map-kids')!.getBoundingClientRect();
       const face = { left: r.left + r.width * 0.03, right: r.right - r.width * 0.03, top: r.top + r.height * 0.07, bottom: r.top + r.height * 0.6 };

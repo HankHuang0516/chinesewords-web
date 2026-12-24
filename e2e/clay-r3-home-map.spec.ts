@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('首頁課卡保留每課的完整封面，窄版保留課號與生字預覽', async ({ page }, info) => {
+test('首頁課卡封面填滿圖框、幾乎不裁到畫面，窄版保留課號與生字預覽', async ({ page }, info) => {
   await page.goto('./#/');
   const cards = page.getByTestId('lesson-card');
   for (const id of ['k1-00', 'k1-01', 'k1-02', 'k1-03', 'k1-04', 'k1-05']) {
@@ -8,7 +8,15 @@ test('首頁課卡保留每課的完整封面，窄版保留課號與生字預�
     const image = card.locator('.lesson-emoji img');
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     await expect(image).toHaveAttribute('data-art-id', `${id}/cover`);
-    await expect(image).toHaveCSS('object-fit', 'contain');
+    // 看板 #963：三年級起的封面是正方形，contain 會在左右留大塊白，改成填滿。
+    // 一上這幾課的橫幅封面仍要看得到九成以上。
+    await expect(image).toHaveCSS('object-fit', 'cover');
+    const visible = await image.evaluate((el: HTMLImageElement) => {
+      const box = el.clientWidth / el.clientHeight;
+      const art = el.naturalWidth / el.naturalHeight;
+      return Math.min(box / art, art / box);
+    });
+    expect(visible, `${id} 封面看得到的比例`).toBeGreaterThan(0.9);
     await expect(card.locator('.lesson-title')).toBeVisible();
     if (info.project.name === 'mobile') {
       await expect(card.locator('.lesson-chars')).toBeVisible();

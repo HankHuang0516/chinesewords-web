@@ -70,7 +70,8 @@
 @media (max-width:640px) and (max-height:800px) {
   #root .clay-r2-quiz {
     --r3-mascot-height: clamp(48px, 7.8dvh, 62px);
-    --r2-picture: clamp(72px, calc(100dvh - 584px), 151px);
+    /* 看板 #963：下一題改成箭頭在上、字牌在下，多出來的高度從題目圖讓出來 */
+    --r2-picture: clamp(72px, calc(100dvh - 612px), 151px);
   }
   #root .clay-r2-quiz .quiz-body { row-gap: var(--space-4); }
   #root .clay-r2-quiz .tile-board { row-gap: var(--space-4); }
