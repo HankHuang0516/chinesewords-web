@@ -454,6 +454,8 @@ export function CharFlow({
   const [strokeDone, setStrokeDone] = useState(false);
   const [wordDone, setWordDone] = useState(false);
   const [zhuyinRevealed, setZhuyinRevealed] = useState(false);
+  // 看板 #980：拼句注音默認隱藏（show＋build），答錯才慢慢浮現；與拼詞狀態分開，換題/進關重置。
+  const [sentZhuyinRevealed, setSentZhuyinRevealed] = useState(false);
   const [wordIdx, setWordIdx] = useState(0);
   const [sentIdx, setSentIdx] = useState(0);
   const [sentPhase, setSentPhase] = useState<'show' | 'build' | 'done'>('show');
@@ -490,6 +492,9 @@ export function CharFlow({
   );
   const word = words[wordIdx];
   const sentence = sentences[sentIdx];
+  // 看板 #980：換題/重進關卡重置注音隱藏（答錯浮現只維持到該題完成）。
+  useEffect(() => { setZhuyinRevealed(false); }, [step, data.char, wordIdx]);
+  useEffect(() => { setSentZhuyinRevealed(false); }, [step, data.char, sentIdx]);
   const canAdvance = step === 'stroke' ? strokeDone : step === 'word' ? !word || wordDone : !sentence || sentPhase === 'done';
   const prompt = step === 'stroke' ? data.say : step === 'word' ? word?.w : sentence?.text;
   // 默寫中不念答案：提示語音整段停掉，默寫結束進下一關才念那一關的題目
@@ -560,6 +565,7 @@ export function CharFlow({
       if (step === 'word') setFlowedThroughWords(true);
       if (step !== 'sentence') onStepChange('sentence');
       else setSentIdx(sentIdx + 1);
+      setSentZhuyinRevealed(false);
       setSentPhase('show');
     }
     return kind;
@@ -684,6 +690,7 @@ export function CharFlow({
             }
             completed={wordDone}
             hintAfter={2}
+            hideZhuyinLabel={!zhuyinRevealed}
             onWrong={() => setZhuyinRevealed(true)}
             tiles={wordTiles}
             onComplete={() => {
@@ -709,13 +716,13 @@ export function CharFlow({
       )}
 
       {step === 'sentence' && sentence && (
-        <section className="build-section">
+        <section className={`build-section r4-sentence-stage ${sentPhase === 'done' || sentZhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}`}>
           {/* Target sentence stage shows the boy/girl stage skin while building;
               the lesson illustration still appears on the done screen below. */}
           {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
-              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
+              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} hideZhuyinLabel={!sentZhuyinRevealed} />
               <div className="sentence-actions">
                 <PrimaryButton
                   className="big-btn big-btn-primary"
@@ -746,6 +753,8 @@ export function CharFlow({
                 slots={sentSlots}
                 tiles={sentTiles}
                 hintAfter={2}
+                hideZhuyinLabel={!sentZhuyinRevealed}
+                onWrong={() => setSentZhuyinRevealed(true)}
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');
