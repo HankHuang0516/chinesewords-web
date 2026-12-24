@@ -394,31 +394,26 @@
   {
    "char": "個",
    "kind": "write",
-   "zhuyin": "ㄍㄜˋ",
+   "zhuyin": "˙ㄍㄜ",
    "radical": "人",
    "strokeCount": 10,
    "mainWord": [
     "哪個",
-    "ㄋㄚˇ.ㄍㄜˋ"
+    "ㄋㄚˇ.˙ㄍㄜ"
    ],
-   "moreWords": [
-    [
-     "個人",
-     "ㄍㄜˋ.ㄖㄣˊ"
-    ],
-    [
-     "個性",
-     "ㄍㄜˋ.ㄒㄧㄥˋ"
-    ],
-    [
-     "個體",
-     "ㄍㄜˋ.ㄊㄧˇ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "哪個"
    ],
-   "otherReadings": [],
+   "otherReadings": [
+    [
+     "ㄍㄜˋ",
+     [
+      "個人",
+      "個性"
+     ]
+    ]
+   ],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -4704,8 +4699,8 @@
    "id": "nani-g1-a-l05:dictation-char:個",
    "type": "dictation",
    "target": "個",
-   "line": "他一個人。（個ㄍㄜˋ）",
-   "zhuyin": "ㄍㄜˋ"
+   "line": "他一個人。（個˙ㄍㄜ）",
+   "zhuyin": "˙ㄍㄜ"
   },
   {
    "id": "nani-g1-a-l05:dictation-char:們",

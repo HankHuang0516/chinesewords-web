@@ -2872,7 +2872,7 @@
    "book": "hanlin-g3",
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 2179,
+   "manifestCount": 2178,
    "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md"
   },
   {
@@ -2880,14 +2880,14 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1769
+   "manifestCount": 1767
   },
   {
    "kind": "voice",
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2302
+   "manifestCount": 2301
   },
   {
    "kind": "voice",
@@ -2931,14 +2931,14 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2398
+   "manifestCount": 2397
   },
   {
    "kind": "voice",
    "book": "nani-g4",
    "sourceDoc": "docs/voice/nani-g4-source.md",
    "status": "registered",
-   "manifestCount": 2470
+   "manifestCount": 2468
   },
   {
    "kind": "voice",
@@ -2952,7 +2952,7 @@
    "book": "nani-g6",
    "sourceDoc": "docs/voice/nani-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2050
+   "manifestCount": 2049
   }
  ],
  "provenance": {
@@ -3199,7 +3199,9 @@
    "nani-g5-b-l12-done-10",
    "nani-g5-b-l12-done-16",
    "nani-g5-b-l12-done-17",
-   "nani-g5-b-l12-word-02"
+   "nani-g5-b-l12-word-02",
+   "nani-g4-a-l09-word-18",
+   "nani-g4-b-l01-word-19"
   ]
  }
 }

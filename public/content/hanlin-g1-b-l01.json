@@ -1061,21 +1061,20 @@
   {
    "char": "呀",
    "kind": "write",
-   "zhuyin": "ㄧㄚ",
+   "zhuyin": "˙ㄧㄚ",
    "radical": "口",
    "strokeCount": 7,
    "mainWord": [
-    "唉呀",
-    "ㄞ.ㄧㄚ"
+    "好呀",
+    "ㄏㄠˇ.˙ㄧㄚ"
    ],
    "moreWords": [],
    "textbookWords": [],
    "otherReadings": [
     [
-     "˙ㄧㄚ",
+     "ㄧㄚ",
      [
-      "媽呀",
-      "是呀"
+      "唉呀"
      ]
     ]
    ],
@@ -1918,32 +1917,23 @@
   {
    "char": "還",
    "kind": "write",
-   "zhuyin": "ㄏㄨㄢˊ",
+   "zhuyin": "ㄏㄞˊ",
    "radical": "辵",
    "strokeCount": 17,
    "mainWord": [
-    "還鄉",
-    "ㄏㄨㄢˊ.ㄒㄧㄤ"
+    "還是",
+    "ㄏㄞˊ.ㄕˋ"
    ],
-   "moreWords": [
-    [
-     "生還",
-     "ㄕㄥ.ㄏㄨㄢˊ"
-    ],
-    [
-     "往還",
-     "ㄨㄤˇ.ㄏㄨㄢˊ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "還是"
    ],
    "otherReadings": [
     [
-     "ㄏㄞˊ",
+     "ㄏㄨㄢˊ",
      [
-      "還早",
-      "還有"
+      "還書",
+      "歸還"
      ]
     ]
    ],
@@ -5069,8 +5059,8 @@
    "id": "hanlin-g1-b-l01:dictation-char:呀",
    "type": "dictation",
    "target": "呀",
-   "line": "春天來了呀。（呀ㄧㄚ）",
-   "zhuyin": "ㄧㄚ"
+   "line": "春天來了呀。（呀˙ㄧㄚ）",
+   "zhuyin": "˙ㄧㄚ"
   },
   {
    "id": "hanlin-g1-b-l01:dictation-char:媽",
@@ -5097,8 +5087,8 @@
    "id": "hanlin-g1-b-l01:dictation-char:還",
    "type": "dictation",
    "target": "還",
-   "line": "還是走路好。（還ㄏㄨㄢˊ）",
-   "zhuyin": "ㄏㄨㄢˊ"
+   "line": "還是走路好。（還ㄏㄞˊ）",
+   "zhuyin": "ㄏㄞˊ"
   },
   {
    "id": "hanlin-g1-b-l01:dictation-char:路",

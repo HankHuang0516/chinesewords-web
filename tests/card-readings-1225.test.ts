@@ -1,0 +1,71 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { otherReadingIn } from '../src/data/reading';
+import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
+import type { Lesson } from '../src/data/types';
+
+const lessons = readdirSync('public/content').filter((f) => /-(?:l)?\d\d\.json$/.test(f))
+  .map((f) => JSON.parse(readFileSync(`public/content/${f}`, 'utf8')) as Lesson);
+const card = (id: string, char: string) => lessons.find((l) => l.id === id)!.chars.find((c) => c.char === char)!;
+
+describe('字卡的音和例詞的音（12/25）', () => {
+  it.each([
+    ['k1-02', '啊', '˙ㄚ'], ['k1-02', '個', '˙ㄍㄜ'], ['nani-g1-a-l05', '個', '˙ㄍㄜ'], ['hanlin-g1-b-l01', '呀', '˙ㄧㄚ'],
+    ['hanlin-g1-b-l01', '還', 'ㄏㄞˊ'], ['hanlin-g1-b-l02', '樂', 'ㄌㄜˋ'], ['hanlin-g1-b-l08', '啊', '˙ㄚ'], ['hanlin-g2-a-l12', '曲', 'ㄑㄩˇ'],
+    ['nani-g2-a-l08', '嚇', 'ㄒㄧㄚˋ'], ['nani-g2-b-l05', '晃', 'ㄏㄨㄤˋ'], ['nani-g2-b-l08', '興', 'ㄒㄧㄥˋ'], ['hanlin-g4-b-l09', '劃', 'ㄏㄨㄚˊ'],
+    ['hanlin-g6-b-l01', '剌', 'ㄌㄚˋ'],
+  ])('%s「%s」念 %s，原本的音在「另一個讀音」', (id, char, zhuyin) => {
+    const c = card(id, char);
+    expect(c.zhuyin).toBe(zhuyin);
+    expect(c.otherReadings.length).toBeGreaterThan(0);
+    for (const [z, words] of c.otherReadings) {
+      expect(z).not.toBe(zhuyin);
+      expect(words.length).toBeGreaterThan(0);
+      for (const w of words) expect(w).toContain(char);
+    }
+    for (const s of c.sentences) expect(otherReadingIn(s.ruby, char, zhuyin), s.text).toBeNull();
+  });
+
+  it('全部課文：沒有一張字卡的例詞「每一個」都跟字卡的音不同', () => {
+    const wrong = lessons.flatMap((l) => l.chars.filter((c) => c.words.every((w) => otherReadingIn(w.ruby, c.char, c.zhuyin)))
+      .map((c) => `${l.id} ${c.char} ${c.zhuyin}`));
+    expect(wrong).toEqual([]);
+  });
+
+  it('只有一個例詞不同的字卡，拼好後畫面會寫出那個音', () => {
+    expect(otherReadingIn([{ c: '背', z: 'ㄅㄟ' }, { c: '書', z: 'ㄕㄨ' }, { c: '包', z: 'ㄅㄠ' }], '背', 'ㄅㄟˋ')).toBe('ㄅㄟ');
+    expect(otherReadingIn([{ c: '長', z: 'ㄔㄤˊ' }, { c: '長', z: 'ㄓㄤˇ' }], '長', 'ㄓㄤˇ')).toBeNull();
+    const mixed = lessons.flatMap((l) => l.chars.filter((c) => c.words.some((w) => otherReadingIn(w.ruby, c.char, c.zhuyin))));
+    expect(mixed.length).toBeGreaterThan(50);
+    const flow = readFileSync('src/screens/CharFlow.tsx', 'utf8');
+    expect(flow).toContain('data-testid="word-reading"');
+    expect(flow).toContain('if (wordReading) setZhuyinRevealed(true)');
+  });
+
+  it('清單和課文一致；重新產生教材後忘了套用會被擋', () => {
+    expect(execFileSync('python3', ['tools/fix_cards.py', '.', '--check'], { encoding: 'utf8' })).toContain('PASS');
+    expect(readFileSync('tools/fix_ruby.py', 'utf8')).toContain('fix_cards.run(');
+  });
+});
+
+describe('不適合的拼詞換掉（12/25）', () => {
+  it('凶手、殺手、炸藥、死了、胸部、葡萄酒不當拼詞，錄音和搜尋也沒有', () => {
+    const gone = ['凶手', '殺手', '炸藥', '死了', '胸部', '葡萄酒'];
+    const used = lessons.flatMap((l) => l.chars.flatMap((c) => [c.mainWord, ...(c.moreWords as [string][] ?? [])].filter(Boolean).map((m) => (m as [string])[0])
+      .concat(c.textbookWords ?? [], c.words.map((w) => w.w)).filter((w) => gone.includes(w)).map((w) => `${l.id} ${c.char} ${w}`)));
+    expect(used).toEqual([]);
+    const { entries } = loadVoiceManifest('.') as { entries: { text: string; uses?: { lesson: string }[] }[] };
+    expect(entries.filter((e) => gone.includes(e.text))).toEqual([]);
+    expect(card('nani-g3-b-l11', '枯').words.map((w) => w.w)).toEqual(['枯木', '枯萎']);
+  });
+
+  it('換上的詞都有圖；咖啡廳、殺蟲劑、胸口用現成錄音', () => {
+    const pictures = JSON.parse(readFileSync('src/art/word-pictures.json', 'utf8')) as Record<string, string>;
+    for (const w of ['凶巴巴', '殺蟲劑', '炸開', '死結', '胸口', '葡萄', '枯萎', '咖啡廳']) expect(readFileSync(`public/art/${pictures[w]}.webp`).length, w).toBeGreaterThan(1000);
+    for (const [lesson, word] of [['hanlin-g6-b-l01', '咖啡廳'], ['hanlin-g5-b-l11', '殺蟲劑'], ['hanlin-g3-b-l08', '胸口'], ['nani-g6-b-l06', '葡萄']]) {
+      const index = JSON.parse(readFileSync(`public/voice/${lesson}/index.json`, 'utf8')) as { files: Record<string, string> };
+      expect(readFileSync(`public/voice/${index.files[word]}`).length, word).toBeGreaterThan(1000);
+    }
+  });
+});

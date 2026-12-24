@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
 import { RubyLine } from '../components/Ruby';
+import { otherReadingIn } from '../data/reading';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, stopSaying } from '../speech/say';
@@ -492,6 +493,8 @@ export function CharFlow({
   );
   const word = words[wordIdx];
   const sentence = sentences[sentIdx];
+  // 這個詞裡的音跟字卡不同（字卡 ㄅㄟˋ、「背書包」ㄅㄟ）：拼好後顯示注音並寫出來，不讓孩子把兩個音當成一個。
+  const wordReading = step === 'word' && word && currentSettings().zhuyin ? otherReadingIn(word.ruby, data.char, data.zhuyin) : null;
   // 看板 #980：換題/重進關卡重置注音隱藏（答錯浮現只維持到該題完成）。
   useEffect(() => { setZhuyinRevealed(false); }, [step, data.char, wordIdx]);
   useEffect(() => { setSentZhuyinRevealed(false); }, [step, data.char, sentIdx]);
@@ -628,7 +631,6 @@ export function CharFlow({
         onGuideSeen={onGuideSeen}
         isRepeat={recallIsRepeat}
         canReappear={recallCanReappear}
-        remindWhenBlank
         onResult={handleDictationResult}
         onNext={handleDictationNext}
         onBackToMap={onBackToMap}
@@ -650,7 +652,9 @@ export function CharFlow({
           </button>
         )}
         <h1 className={step === 'word' ? 'r4-word-heading' : 'map-title'}>
-          {step === 'word' ? <>拼詞 <span className="r4-word-hint">把字卡拖進空格</span></> : <>「{data.char}」{stepLabel}</>}
+          {step === 'word' ? <>拼詞 {wordDone && wordReading
+            ? <span className="r4-word-hint r4-word-reading" role="status" data-testid="word-reading">「{data.char}」在這裡念 {wordReading}</span>
+            : <span className="r4-word-hint">把字卡拖進空格</span>}</> : <>「{data.char}」{stepLabel}</>}
         </h1>
         {step === 'word' && prompt && (
           <button type="button" className="round-btn r3-word-replay" data-ui="icon-btn" data-testid="btn-prompt-replay" aria-label="點我聽" onClick={() => say(prompt)}>
@@ -696,6 +700,7 @@ export function CharFlow({
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);
+              if (wordReading) setZhuyinRevealed(true);
               sayFeedback('complete', word.w);
               setBurst(true);
               celebrate('correct');

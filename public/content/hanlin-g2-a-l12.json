@@ -372,7 +372,7 @@
   {
    "char": "曲",
    "kind": "write",
-   "zhuyin": "ㄑㄩ",
+   "zhuyin": "ㄑㄩˇ",
    "radical": "曰",
    "strokeCount": 6,
    "mainWord": [
@@ -387,7 +387,13 @@
    ],
    "textbookWords": [],
    "otherReadings": [
-    "ㄑㄩˇ"
+    [
+     "ㄑㄩ",
+     [
+      "彎曲",
+      "曲線"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -11230,8 +11236,8 @@
    "id": "hanlin-g2-a-l12:dictation-char:曲",
    "type": "dictation",
    "target": "曲",
-   "line": "這首歌曲的旋律很好聽。（曲ㄑㄩ）",
-   "zhuyin": "ㄑㄩ"
+   "line": "這首歌曲的旋律很好聽。（曲ㄑㄩˇ）",
+   "zhuyin": "ㄑㄩˇ"
   },
   {
    "id": "hanlin-g2-a-l12:dictation-char:項",

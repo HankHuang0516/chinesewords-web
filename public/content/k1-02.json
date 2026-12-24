@@ -1965,21 +1965,20 @@
   },
   {
    "char": "啊",
-   "zhuyin": "ㄚ",
+   "zhuyin": "˙ㄚ",
    "radical": "口",
    "strokeCount": 11,
    "mainWord": [
-    "啊哈",
-    "ㄚ.ㄏㄚ"
+    "好啊",
+    "ㄏㄠˇ.˙ㄚ"
    ],
    "moreWords": [],
    "textbookWords": [],
    "otherReadings": [
     [
-     "˙ㄚ",
+     "ㄚ",
      [
-      "好美啊",
-      "很好啊"
+      "啊哈"
      ]
     ]
    ],
@@ -2457,33 +2456,26 @@
   },
   {
    "char": "個",
-   "zhuyin": "ㄍㄜˋ",
+   "zhuyin": "˙ㄍㄜ",
    "radical": "人",
    "strokeCount": 10,
    "mainWord": [
     "一個",
     "ㄧ.˙ㄍㄜ"
    ],
-   "moreWords": [
+   "moreWords": [],
+   "textbookWords": [
+    "哪個"
+   ],
+   "otherReadings": [
     [
-     "個人",
-     "ㄍㄜˋ.ㄖㄣˊ"
-    ],
-    [
-     "個性",
-     "ㄍㄜˋ.ㄒㄧㄥˋ"
-    ],
-    [
-     "個體",
-     "ㄍㄜˋ.ㄊㄧˇ"
+     "ㄍㄜˋ",
+     [
+      "個人",
+      "個性"
+     ]
     ]
    ],
-   "textbookWords": [
-    "哪個",
-    "個人",
-    "個性"
-   ],
-   "otherReadings": [],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
