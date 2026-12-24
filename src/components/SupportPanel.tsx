@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SUPPORT_COPY, SUPPORT_LOGIN_HELP, SUPPORT_URL } from '../support/lesson-access';
+import { SUPPORT_COPY, SUPPORT_LOCKED_NOTE, SUPPORT_LOGIN_HELP, SUPPORT_URL } from '../support/lesson-access';
 import { payClick, paywallView } from '../support/events';
 import { Art } from '../art/Art';
 import { say, stopSaying } from '../speech/say';
@@ -7,7 +7,12 @@ import { ClayPanel } from './ClayPanel';
 
 const HOLD_MS = 2000;
 
-export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onConfirm: () => void }) {
+export function SupportPanel({ onClose, onConfirm, fromLockedLesson = false }: {
+  onClose: () => void;
+  onConfirm: () => void;
+  /** 從鎖住的課點進來：先說這一課為什麼打不開。別的入口不顯示。 */
+  fromLockedLesson?: boolean;
+}) {
   const [returned, setReturned] = useState(false);
   const [hinted, setHinted] = useState(false);
   const requested = useRef(false);
@@ -86,6 +91,7 @@ export function SupportPanel({ onClose, onConfirm }: { onClose: () => void; onCo
           </div>
         </> : <>
         <h2 id="support-title">給爸爸媽媽</h2>
+        {fromLockedLesson && <p className="support-locked-note" data-testid="support-locked-note">{SUPPORT_LOCKED_NOTE.map((line) => <span key={line}>{line}</span>)}</p>}
         <p data-testid="support-copy">{SUPPORT_COPY}</p>
         <p data-testid="support-login-help" id="support-login-help">{SUPPORT_LOGIN_HELP}</p>
         <p id="support-hold-help" role="status">{hinted ? "請爸爸媽媽長按兩秒" : "請爸爸媽媽長按 2 秒"}</p>

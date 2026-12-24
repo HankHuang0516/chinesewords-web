@@ -34,6 +34,8 @@
 .clay-support-dialog::backdrop { background: var(--ink-soft); }
 .clay-support-dialog .clay-panel { max-width: 100%; margin: 0; }
 .clay-support-dialog .clay-panel p[data-testid="support-copy"], .clay-support-dialog .clay-panel p[data-testid="support-login-help"] { text-align: start; }
+.clay-support-dialog .clay-panel .support-locked-note { margin-inline: 0; padding: var(--space-8); border-radius: var(--radius-tag); background: var(--card); color: var(--ink); font-weight: 800; }
+.clay-support-dialog .clay-panel .support-locked-note span { display: block; }
 .clay-support-dialog a {
   min-height: 56px;
   max-width: 100%;

@@ -6,6 +6,9 @@ export const SUPPORT_COPY = '感謝使用國小認字寫字！我們致力提供
 /** 手機沒登入臉書時，訂閱連結會停在粉專首頁（看板 #963）。給家長看的字，不念出來。 */
 export const SUPPORT_LOGIN_HELP = '請先登入臉書再按。會打開主辦粉專「兩隻小豬」，沒有走錯；沒看到訂閱畫面，登入後回這頁再按一次。';
 
+/** 從鎖住的課點進來才顯示（一句一行），放在 SUPPORT_COPY 前面；內容要跟 isLessonSupportLocked 的規則一樣。 */
+export const SUPPORT_LOCKED_NOTE = ['這一課要加入後才能玩。', '已經學過字的課都可以繼續玩。'];
+
 /** Local self-confirmation only. A future entitlement integration belongs here. */
 export function isSupporter(progress: Progress): boolean { return progress.supporterConfirmed === true; }
 

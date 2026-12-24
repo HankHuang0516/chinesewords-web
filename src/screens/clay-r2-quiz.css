@@ -103,10 +103,8 @@
   width: 100%;
 }
 #root .clay-r2-quiz-finished .big-message {
-  background-image: url('/art/ui/stage-skins/quiz-result-title-r2.webp'), url('/art/ui/stage-skins/quiz-panel.webp');
-  background-position: center, center;
-  background-size: 100% 100%, 100% 100%;
-  background-repeat: no-repeat, no-repeat;
+  /* 只有木牌這張圖：底色和第二張圖會從木牌的圓角外面露出來，變成四角白底。 */
+  background: transparent url('/art/ui/stage-skins/quiz-result-title-r2.webp') center / 100% 100% no-repeat;
   box-shadow: none;
   width: min(89vw, 520px);
   padding: var(--quiz-layout-1);
@@ -119,8 +117,12 @@
   font-size: var(--fs-char-96);
   gap: var(--space-4);
 }
-#root .clay-r2-quiz-finished .quiz-finished-hearts { padding: var(--space-4); }
-#root .clay-r2-quiz-finished .quiz-finished-hearts .hearts { font-size: var(--fs-char-64); }
+/* 愛心放在頒獎台的牌子裡：原本字級 64～72 只把愛心的基線往下推，圖就掉到牌子外面。
+   大小跟著牌子走（牌子寬的 12%），不靠字級。 */
+#root .clay-r2-quiz-finished .quiz-finished-hearts { padding: 0; }
+#root .clay-r2-quiz-finished .quiz-finished-hearts .hearts { width: 100%; justify-content: center; gap: 3%; }
+#root .clay-r2-quiz-finished .quiz-finished-hearts .hearts .heart { display: grid; width: 12%; height: auto; aspect-ratio: 1; }
+#root .clay-r2-quiz-finished .quiz-finished-hearts .hearts .heart .art-slot { width: 100%; height: 100%; }
 #root .clay-r2-quiz-finished .quiz-result-mascot { margin: 0; pointer-events: none; }
 #root .clay-r2-quiz-finished .quiz-result-mascot img {
   display: block;
@@ -308,3 +310,16 @@
 #root .clay-r2-quiz .quiz-sentence .ruby-zhuyin { transition: opacity 1.2s ease; }
 #root .clay-r2-quiz .quiz-sentence.zhuyin-hidden .ruby-zhuyin { opacity: 0; }
 #root .clay-r2-quiz .quiz-sentence.zhuyin-revealed .ruby-zhuyin { opacity: 1; }
+
+/* 手機標題牌夾在返回鈕和五顆愛心中間：360 寬時「驗」貼到右邊、320 寬會被切掉。
+   字置中，窄的手機字級降一級，最窄的只留字、不放氣球。 */
+@media (max-width: 640px) {
+  #root .clay-r2-quiz > .topbar .map-title { justify-content: center; }
+}
+@media (max-width: 380px) {
+  #root .clay-r2-quiz > .topbar .map-title { font-size: var(--fs-lg); }
+}
+@media (max-width: 340px) {
+  #root .clay-r2-quiz > .topbar .map-title { font-size: var(--fs-md); }
+  #root .clay-r2-quiz > .topbar .map-title .art-slot { display: none; }
+}
