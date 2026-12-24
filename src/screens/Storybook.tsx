@@ -12,8 +12,12 @@ import { Art, storyArtId } from '../art/Art';
 import { IconButton, PrimaryButton, SecondaryButton } from '../ui/components';
 import './clay-r2-complete.css';
 import './r3-story.css';
+import storyWordList from '../story/story-words.json';
 import { GestureGuide } from '../components/GestureGuide';
 import { downloadShareCard } from '../share/share-card';
+
+/** 故事裡的詞（scripts/gen-story-words.mjs 產生）：換行時不把一個詞拆成兩行。 */
+const storyWords: ReadonlySet<string> = new Set(storyWordList);
 
 // 故事圖：每頁一張插圖，id 由課號＋故事標題＋頁碼＋句子決定（見 docs/art/manifest.json）
 
@@ -111,7 +115,7 @@ export function Storybook({
             <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
           </div>
           <div className="story-words">
-            <RubyLine ruby={pages[page].ruby} size={48} keepPunctuation />
+            <RubyLine ruby={pages[page].ruby} size={48} keepPunctuation words={storyWords} />
           </div>
           <IconButton className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
             data-testid="btn-prev-page" disabled={page === 0} onClick={() => goPage(page - 1)}>
@@ -151,6 +155,7 @@ export function Storybook({
           kind="tap"
           caption="點下一頁，聽故事"
           toSelector='[data-testid="btn-next-page"]'
+          captionAbove='[data-testid="story-page"]'
           onSeen={onGuideSeen}
         />
       )}

@@ -216,12 +216,14 @@
 }
 
 /* 看板 #157：故事書改 tokens（docs/UI-SPEC.md 第 1、3、4 節）。 */
+/* 書的形狀在 story-paper.webp 裡；後面不再墊方形底板，四角才不會露出米白色塊。 */
 #root .clay-r3-story .story-body {
-  border-radius: var(--radius-card);
-  background: var(--panel);
-  box-shadow: var(--shadow-1);
+  background: none;
+  box-shadow: none;
   color: var(--ink);
 }
+#root .clay-r3-story .story-body::before,
+#root .clay-r3-story .story-body::after { filter: drop-shadow(var(--shadow-1)); }
 #root .clay-r3-story :is(.story-pic, .story-pic .art-placeholder) {
   border-radius: var(--radius-card);
   background: var(--card);
@@ -334,6 +336,58 @@
    their bottom clears the words; labels above them stay in picture margin. */
 @media (max-width: 640px) {
   #root .clay-r3-story .r3-story-turn { top: calc(50% - var(--story-turn) / 2 - 20px); }
+}
+
+/* 手機：書往上多露一點，插圖才不會頂到書的中縫；插圖直接貼在紙上，不再墊一塊白底。
+   文字欄左右各 24，三個字加標點（拍拍手。）在 360 寬放得進一行。 */
+@media (max-width: 640px) {
+  #root .clay-r3-story .story-body::before { inset: calc(var(--space-24) * -1) 50% 0 0; }
+  #root .clay-r3-story .story-body::after { inset: calc(var(--space-24) * -1) 0 0 50%; }
+  #root .clay-r3-story .story-body .story-pic { background: none; box-shadow: none; }
+  #root .clay-r3-story .story-words { padding-inline: var(--space-24); }
+}
+
+/* 平板、電腦：文字欄去掉多的左右內距，一行放得下四個字，照詞換行也不會比原本多行。 */
+@media (min-width: 641px) {
+  #root .clay-r3-story .story-words .ruby-line { padding-inline: 0 !important; }
+}
+
+/* 睡覺的小芽和籃子原本就是從背景那一格裁下來的（右邊是背景圖的邊，所以是直的）。
+   照背景圖的位置和比例放，蓋在背景的籃子上，才不會變成兩個籃子加一條切線。
+   --bg-px＝背景圖 1 像素現在多大（背景是整個畫面、cover、置中）。 */
+#root .clay-r3-story img.r3-story-sleeping {
+  --bg-px: max(calc(100vw / 1024), calc(100dvh / 768));
+  position: fixed;
+  bottom: auto;
+  /* 背景左右裁掉的部分（負數或 0），圖跟著裁掉同樣寬，不伸到畫面外面 */
+  --basket-cut: calc(50vw - 512 * var(--bg-px));
+  right: 0;
+  top: calc(50dvh + 14 * var(--bg-px));
+  width: calc(246 * var(--bg-px) + var(--basket-cut));
+  height: calc(288 * var(--bg-px));
+  max-width: none;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 0;
+}
+@media (max-width: 640px) {
+  #root .clay-r3-story img.r3-story-sleeping {
+    --bg-px: max(calc(100vw / 390), calc(100dvh / 844));
+    --basket-cut: calc(50vw - 195 * var(--bg-px));
+    top: calc(50dvh + 102 * var(--bg-px));
+    width: calc(101 * var(--bg-px) + var(--basket-cut));
+    height: calc(118 * var(--bg-px));
+  }
+}
+/* 直的平板看不到背景的籃子（在畫面右邊外面），小芽自己靠右下角。 */
+@media (min-width: 641px) and (max-aspect-ratio: 1/1) {
+  #root .clay-r3-story img.r3-story-sleeping {
+    right: 0;
+    top: auto;
+    bottom: 11%;
+    width: min(23vw, 248px);
+    height: auto;
+  }
 }
 
 #root .clay-r3-story .story-reading-area { display: contents; }

@@ -8,6 +8,9 @@
 .gesture-guide-leaving { opacity: 0; }
 /* 看板 #963：白紙默寫的示範都在空白寫字板裡面，要蓋在板子上才看得到。 */
 .gesture-guide-inside { z-index: 2; }
+/* 故事書第一頁：書會蓋住 z-index:-1 的提示，提到書上面；文案在書的上緣外，不壓翻頁鈕和故事字。 */
+.gesture-guide-above { z-index: 4; }
+.gesture-guide-above .gesture-hand-tap .gesture-finger { margin-top: 0; }
 .gesture-hand {
   width: 64px;
   position: fixed; transform: translate(-50%, -50%);

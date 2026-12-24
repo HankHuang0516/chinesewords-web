@@ -457,6 +457,8 @@ add('parent-restore-error', { seed: progress(), setup: async p => {
   await p.locator('input[type="file"]').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('not json') });
   await p.waitForTimeout(500);
 } });
+add('exam-review', { seed: progress(), setup: p => goto(p, '#/exam-review', 900) });
+add('exam-review-custom', { seed: progress(), setup: async p => { await goto(p, '#/exam-review', 900); await p.getByTestId('exam-kind-custom').click(); await p.waitForTimeout(300); } });
 add('ui-showcase', { seed: progress(), setup: p => goto(p, '#/ui-showcase') });
 // loading / error / not-found
 add('loading', { seed: progress(), route: async p => { await p.route('**/content/*.json', async r => { await new Promise(res => setTimeout(res, 8000)); r.continue().catch(() => {}); }); }, setup: async p => { await p.goto(BASE + '#/lesson/k1-01', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(900); } });

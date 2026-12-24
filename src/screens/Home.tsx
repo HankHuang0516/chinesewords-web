@@ -15,7 +15,8 @@ import { CompanionStage } from '../components/CompanionStage';
 import { storageKey } from '../support/qa-mode';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { searchLessons } from '../data/catalog';
-import { loadExamSession } from '../exam-review/review';
+import { bookCharCount, loadExamSession } from '../exam-review/review';
+import { saveGrade, savedGrade, savedVersionId, saveVersionId } from '../settings/book-choice';
 import './exam-review.css';
 
 const HOME_SKINS='art/ui/home-skins/';
@@ -58,18 +59,15 @@ export function Home({
   // 看板 #210：版本選擇（康軒／南一可選、翰林鎖定）。選擇記在 localStorage，
   // 課卡、年級計數、小鎮招牌都只算選中版本，進度以 lessonId 分冊不串。
   const [versionId, setVersionId] = useState<string>(() => {
-    try {
-      const saved = localStorage.getItem(storageKey('chinesewords-version'));
-      if (saved && index.versions.some((v) => v.id === saved && v.open)) return saved;
-    } catch { /* 存不到就用康軒 */ }
-    return 'k';
+    const saved = savedVersionId();
+    return saved && index.versions.some((v) => v.id === saved && v.open) ? saved : 'k';
   });
   const publisherOf = (l: LessonIndexEntry) => l.publisher ?? 'kangxuan';
   const versionPublisher: Record<string, string> = { k: 'kangxuan', n: 'nani', h: 'hanlin' };
   const inVersion = (l: LessonIndexEntry) => publisherOf(l) === versionPublisher[versionId];
   const selectVersion = (id: string) => {
     setVersionId(id);
-    try { localStorage.setItem(storageKey('chinesewords-version'), id); } catch { /* 略 */ }
+    saveVersionId(id);
   };
 
   // 看板 #222：搜尋（字／詞／課名→跳課）。語詞索引第一次搜尋才懶載入。
@@ -92,7 +90,8 @@ export function Home({
   const searchResults = searchQuery.trim() ? searchLessons(searchEntries, searchQuery).slice(0, 12) : [];
   // 看板 #222：年級卡選中態＋捲到該年級段。
   // 看板 #963：選的版本沒有這個年級時不偷偷換版，說清楚並讓人自己選要看哪一版。
-  const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
+  // 選過的年級會記住：家長頁和總複習的預設跟這裡一樣。
+  const [selectedGrade, setSelectedGrade] = useState<number | null>(savedGrade);
   const termSectionRefs = useRef(new Map<number, HTMLElement>());
   const pendingGradeScroll = useRef<number | null>(null);
   const lessonsOf = (grade: number) =>
@@ -103,6 +102,7 @@ export function Home({
     v.open && lessonsOf(missingGrade).some((l) => publisherOf(l) === versionPublisher[v.id]));
   const selectGrade = (grade: number) => {
     setSelectedGrade(grade);
+    saveGrade(grade);
     if (lessonsOf(grade).some(inVersion)) {
       termSectionRefs.current.get(grade)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -314,7 +314,7 @@ export function Home({
         {index.grades.map((g) => {
           const vLessons = g.terms.flatMap((tm) => tm.lessons.filter(inVersion));
           const vLessonCount = g.open ? vLessons.length : g.lessonCount;
-          const vCharCount = g.open ? vLessons.reduce((n, l) => n + [...l.chars].length, 0) : g.charCount;
+          const vCharCount = g.open ? (['上', '下'] as const).reduce((n, term) => n + bookCharCount(index, versionPublisher[versionId], g.grade, term), 0) : g.charCount;
           const missing = g.open && vLessonCount === 0;
           return (
           <button
@@ -365,7 +365,7 @@ export function Home({
       {(() => { const s = loadExamSession(); const resume = s && !s.finished; return (
         <button type="button" className="exam-banner" data-testid="exam-review-banner" style={{ '--exam-banner-skin': `url(${artMediaUrl('art/ui/stage-skins/stroke-title.webp')})`, '--exam-banner-play': `url(${artMediaUrl(`${HOME_SKINS}play.webp`)})` } as React.CSSProperties} onClick={() => onOpenExamReview?.()}>
           期中／期末總複習
-          <small>{resume ? `繼續上次進度：第 ${s.round} 輪 ${s.cursor}/${s.queue.length}` : '把範圍內的字全部白紙寫一輪'}</small>
+          <small>{resume ? `繼續上次進度：第 ${s.round} 輪 ${s.cursor}/${s.queue.length}` : '聽聲音，把考試範圍的字寫一遍'}</small>
         </button> ); })()}
 
       <div className="home-search">

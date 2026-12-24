@@ -28,9 +28,9 @@ const index: LessonIndex = {
 };
 
 describe('#952 總複習範圍切分（#908）', () => {
-  it('一年級上無期中考、期末第一冊全', () => {
+  it('一年級上無期中考、期末考整冊（含首課＝第 0 課）', () => {
     expect(defaultRange(1, '上', 'midterm')).toBeNull();
-    expect(defaultRange(1, '上', 'final')).toEqual({ from: 1, to: 12 });
+    expect(defaultRange(1, '上', 'final')).toEqual({ from: 0, to: 12 });
   });
   it('二到五與六上期中1-6期末7-12', () => {
     for (const g of [2, 3, 4, 5]) {
@@ -59,7 +59,7 @@ describe('#952 總複習範圍切分（#908）', () => {
     expect(fin.chars.map((c) => c.char)).toEqual(['山', '水', '風', '雨']);
     expect(fin.preparing).toBe(false);
   });
-  it('缺冊（無 ready 課）顯示資料準備中', () => {
+  it('缺冊（無 ready 課）標成沒有資料', () => {
     const scope = collectScope(index, 'kangxuan', 2, '上', { from: 1, to: 6 });
     expect(scope.chars).toEqual([]);
     expect(scope.preparing).toBe(true);

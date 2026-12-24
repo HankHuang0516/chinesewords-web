@@ -27,6 +27,7 @@ export function GestureGuide({
   tracePoints,
   ghostLabel,
   captionInside = false,
+  captionAbove,
   onSeen,
 }: {
   guideKey: string;
@@ -42,9 +43,11 @@ export function GestureGuide({
   ghostLabel?: string;
   /** 文案放在目標元件裡面靠下（空白的寫字板），不壓到上方的題目文字 */
   captionInside?: boolean;
+  /** 點按：文案放在這個元件（整本故事書）的正上方，手指放在按鈕和字牌下面、由下往上指 */
+  captionAbove?: string;
   onSeen: (guideKey: string) => void;
 }) {
-  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number; toTop: number; toBottom: number; toCenterX: number } | null>(null);
+  const [geo, setGeo] = useState<{ from: Pt; to: Pt; trace: Pt[]; fromBottom: number; toTop: number; toBottom: number; toCenterX: number; aboveTop: number | null } | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [tracePos, setTracePos] = useState<Pt | null>(null);
   const [gone, setGone] = useState(false);
@@ -96,7 +99,12 @@ export function GestureGuide({
         }
       }
       // 點按：手放在按鈕左側指著按鈕，不蓋住按鈕本身
-      if (kind === 'tap') {
+      const above = captionAbove ? document.querySelector(captionAbove)?.getBoundingClientRect() : undefined;
+      if (kind === 'tap' && above) {
+        const bottoms = [...toEl.children].map((el) => el.getBoundingClientRect().bottom);
+        to.y = Math.max(tr.bottom, ...bottoms) + 32;
+        from = to;
+      } else if (kind === 'tap') {
         to.x = Math.max(34, tr.left - 30);
       }
       const trace = (tracePoints ?? []).map((p) => ({
@@ -104,7 +112,7 @@ export function GestureGuide({
         y: tr.top + p.y * tr.height,
       }));
       if (trace.length > 0) from = trace[0];
-      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom, toTop: tr.top, toBottom: tr.bottom, toCenterX: tr.left + tr.width / 2 });
+      setGeo({ from, to: trace.length > 0 ? trace[trace.length - 1] : to, trace, fromBottom, toTop: tr.top, toBottom: tr.bottom, toCenterX: tr.left + tr.width / 2, aboveTop: above ? above.top : null });
     };
     raf = requestAnimationFrame(measure);
     const t = setTimeout(measure, 350);
@@ -116,7 +124,7 @@ export function GestureGuide({
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
     };
-  }, [fromSelector, toSelector, tracePoints]);
+  }, [fromSelector, toSelector, tracePoints, captionAbove]);
 
   // 描寫：手指沿第一筆實際軌跡走（JS 依弧長插值，節奏先慢後順、停一下再重播）
   useEffect(() => {
@@ -170,14 +178,18 @@ export function GestureGuide({
   // 拖曳弧線控制點：往上拱，軌跡自然不直線生硬
   const mid = { x: (geo.from.x + geo.to.x) / 2, y: (geo.from.y + geo.to.y) / 2 };
   // 文案不蓋題目/下一步：目標靠底（故事下一頁）放目標上方；拖曳/描寫放畫面下方空區；點按放目標下方
-  const captionY = captionInside
+  const captionY = geo.aboveTop !== null
+    ? Math.max(8, geo.aboveTop - 72)
+    : captionInside
     ? geo.toBottom - 80
     : kind === 'drag'
       ? Math.max(84, geo.toTop - 196)
       : kind === 'trace'
         ? Math.max(96, geo.toTop - 50)
         : Math.max(84, geo.toTop - 64);
-  const captionX = captionInside
+  const captionX = geo.aboveTop !== null
+    ? window.innerWidth / 2
+    : captionInside
     ? geo.toCenterX
     : kind === 'tap'
       ? Math.max(110, Math.min(window.innerWidth - 110, geo.to.x))
@@ -187,7 +199,7 @@ export function GestureGuide({
 
   return (
     <div
-      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
+      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${geo.aboveTop !== null ? ' gesture-guide-above' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
       data-testid="gesture-guide"
       data-guide-key={guideKey}
       data-guide-kind={kind}

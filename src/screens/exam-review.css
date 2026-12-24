@@ -1,89 +1,121 @@
-/* 看板 #952 期中／期末總複習 */
-.exam-banner {
-  display: block;
-  width: 100%;
-  margin: 14px 0 4px;
-  padding: 16px;
-  border-radius: 22px;
-  border: 3px solid #22223b;
-  background: #ffd43b;
-  box-shadow: 0 5px 0 #22223b;
-  font-size: 24px;
-  font-weight: 900;
-  color: #22223b;
-  cursor: pointer;
-}
-.exam-banner small { display: block; font-size: 15px; font-weight: 700; margin-top: 4px; }
+/* 看板 #952 期中／期末總複習。
+   黏土風格跟首頁同一套：標題和主要按鈕用「期中／期末總複習」那塊木牌，
+   選版本、年級的小鈕用首頁「課本」那組（選中＝綠底深框），只用 tokens。 */
 .exam-screen { align-items: center; }
 .exam-card, .exam-settings {
-  background: var(--panel, #fff);
-  border: 3px solid #22223b;
-  border-radius: 22px;
-  box-shadow: 0 4px 0 #22223b;
-  padding: 16px;
-  margin: 12px auto;
+  background: var(--panel);
+  border: var(--space-4) solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-16);
+  margin: var(--space-12) auto;
   width: min(94vw, 640px);
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  color: var(--ink);
 }
 .exam-card.center { text-align: center; }
-.exam-label { font-weight: 800; color: #4a4a6a; margin: 12px 0 6px; }
-.exam-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.exam-chips.center { justify-content: center; margin: 10px 0; }
-.exam-chip {
-  padding: 9px 14px; border-radius: 999px; border: 2.5px solid #22223b;
-  background: #fff; font-size: 16px; font-weight: 700; color: #22223b; cursor: pointer;
+
+/* 標題木牌（九宮格，四角不變形） */
+#root .exam-screen .topbar { width: min(100%, 640px); margin-inline: auto; box-sizing: border-box; }
+#root .exam-screen .map-title {
+  flex: 0 1 auto; margin: 0 auto; padding: 0 var(--space-4) !important;
+  border: 22px solid transparent; border-image: var(--exam-banner-skin) 30 34 fill / 22px 24px;
+  font-size: var(--fs-lg); line-height: 1.2; color: var(--primary-ink);
 }
-.exam-chip.on { background: #4361ee; color: #fff; }
-.exam-big {
-  display: block; width: 100%; box-sizing: border-box; overflow-wrap: anywhere; margin-top: 14px; padding: 16px;
-  border-radius: 20px; border: 3px solid #22223b; background: #ffd43b;
-  box-shadow: 0 5px 0 #22223b; font-size: 22px; font-weight: 900; color: #22223b; cursor: pointer;
+#root .exam-screen .topbar-spacer { flex: 0 1 var(--size-icon-btn); width: auto; min-width: 0; }
+@media (max-width: 640px) {
+  #root .exam-screen .topbar { gap: var(--space-8); }
+  #root .exam-screen .map-title { font-size: var(--fs-md); }
 }
-.exam-big small { display: block; font-size: 14px; font-weight: 700; margin-top: 3px; white-space: normal; overflow-wrap: anywhere; }
+#root .exam-screen .topbar .round-btn {
+  flex: none; width: var(--size-icon-btn); height: var(--size-icon-btn); padding: var(--space-4);
+}
+#root .exam-screen .topbar .round-btn .art-slot { width: 100%; height: 100%; object-fit: contain; }
+
+.exam-label { font-size: var(--fs-sm); font-weight: 800; color: var(--ink); margin: var(--space-12) 0 var(--space-8); }
+
+/* 選項小鈕 */
+.exam-chips { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.exam-chips.center { justify-content: center; margin: var(--space-12) 0; }
+.exam-chips-version, .exam-chips-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exam-chips-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.exam-settings .exam-chips { margin-bottom: var(--space-12); }
+@media (min-width: 641px) { .exam-chips-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#root :is(.exam-chip, .exam-custom-actions button, .exam-lesson-btn, .exam-stepper button) {
+  min-height: 56px; box-sizing: border-box; cursor: pointer;
+  border: 2px solid var(--line); border-radius: var(--radius-pill) !important;
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow-1) !important;
+  font-family: inherit; font-weight: 800; line-height: 1.4 !important;
+}
+#root .exam-chip { padding: var(--space-8) var(--space-12); font-size: var(--fs-xs); }
+#root .exam-chips-version .exam-chip, #root .exam-chips-grade .exam-chip { padding-inline: var(--space-4); }
+/* 選中：家長頁的 clay-parent.css 用 `.clay-parent *` 把所有字強制成深色，
+   原本「藍底白字」在那裡會變成藍底深字看不見。兩頁一律綠底深字，不靠白字。 */
+#root :is(.exam-chip, .exam-lesson-btn).on {
+  background: var(--grass); color: var(--ink); border-color: var(--ink);
+  box-shadow: var(--shadow-1), inset 0 0 0 2px var(--ink) !important;
+}
+
+/* 主要按鈕：木牌＋右邊播放鈕 */
+#root .exam-big {
+  position: relative; display: block; width: 100%; box-sizing: border-box; overflow-wrap: anywhere; white-space: normal; margin-top: var(--space-16);
+  /* 右邊留給播放鈕（44＋間距），長的說明換行也不會被蓋住 */
+  padding: 0 var(--space-32) 0 0; padding-inline-end: calc(var(--space-32) + var(--space-16)); cursor: pointer;
+  border: 24px solid transparent; border-image: var(--exam-banner-skin) 30 34 fill / 24px 26px;
+  background: none; box-shadow: none;
+  font-size: var(--fs-lg); font-weight: 900; line-height: 1.3; color: var(--primary-ink);
+}
+#root .exam-big::after {
+  content: ''; position: absolute; right: 0; top: 50%; width: 44px; height: 44px; transform: translateY(-50%);
+  background: var(--exam-banner-play) center / contain no-repeat;
+}
+#root .exam-big small { display: block; font-size: var(--fs-xs); font-weight: 700; margin-top: var(--space-4); white-space: normal; }
 .exam-big:disabled { opacity: .5; cursor: default; }
+
 .exam-row {
-  display: flex; justify-content: space-between; gap: 10px;
-  padding: 10px 0; border-bottom: 2px dashed #dee2e6; font-size: 17px;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-12);
+  padding: var(--space-12) 0; border-bottom: 2px dashed var(--line); font-size: var(--fs-sm);
 }
-.exam-note { font-size: 14px; color: #4a4a6a; line-height: 1.6; margin-top: 10px; }
+.exam-row b { flex: none; }
+.exam-note { font-size: var(--fs-xs); color: var(--ink); line-height: 1.6; margin-top: var(--space-12); }
 .exam-preparing {
-  margin-top: 14px; padding: 14px; border-radius: 16px;
-  background: #e9ecef; color: #495057; font-weight: 800; text-align: center;
+  margin-top: var(--space-16); padding: var(--space-16); border-radius: var(--radius-card);
+  background: var(--card); color: var(--ink); font-size: var(--fs-sm); font-weight: 800; text-align: center;
 }
 .exam-progress {
-  text-align: center; font-weight: 800; padding: 8px 12px;
-  background: var(--panel, #fff); border-radius: 999px; width: fit-content;
-  max-width: 94vw; margin: 10px auto 0; box-sizing: border-box;
+  text-align: center; font-weight: 800; padding: var(--space-8) var(--space-12);
+  background: var(--panel); border-radius: var(--radius-pill); width: fit-content;
+  max-width: 94vw; margin: var(--space-12) auto 0; box-sizing: border-box;
 }
-.exam-score { font-size: 60px; font-weight: 900; color: #f08c00; margin: 4px 0; }
-.exam-table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; }
-.exam-table td, .exam-table th { padding: 7px 4px; border-bottom: 2px dashed #dee2e6; text-align: center; }
+.exam-score { font-size: var(--fs-char-64); font-weight: 900; color: var(--ok); margin: var(--space-4) 0; }
+.exam-table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); margin-top: var(--space-8); }
+.exam-table td, .exam-table th { padding: var(--space-8) var(--space-4); border-bottom: 2px dashed var(--line); text-align: center; }
+
+/* 家長頁：考試範圍 */
 .exam-set-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 0; border-bottom: 2px dashed #dee2e6; font-size: 16px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);
+  padding: var(--space-12) 0; border-bottom: 2px dashed var(--line); font-size: var(--fs-xs); flex-wrap: wrap;
 }
-.exam-stepper { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .exam-set-row > * { min-width: 0; }
-.exam-stepper button {
-  width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border-radius: 12px; border: 2.5px solid #22223b;
-  background: #fff; font-size: 19px; font-weight: 800; cursor: pointer;
-}
-.exam-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-weight: 700; flex-wrap: wrap; min-width: 0; }
+#root .exam-settings .exam-set-row { border-radius: 0 !important; }
+.exam-steppers { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
+.exam-stepper { display: inline-flex; align-items: center; gap: var(--space-4); }
+.exam-stepper b { min-width: 3.6em; text-align: center; }
+#root .exam-stepper button { width: 56px; min-width: 56px; padding: 0; font-size: var(--fs-lg); border-radius: var(--radius-tag) !important; }
+#root .exam-stepper button:disabled { opacity: .4; cursor: default; }
+.exam-check { display: flex; gap: var(--space-8); align-items: center; margin-top: var(--space-12); font-weight: 700; flex-wrap: wrap; min-width: 0; }
 .exam-check input { width: 22px; height: 22px; }
-/* 首頁 flex order：年級列 order 2、搜尋 order 3，橫幅同 2 且 DOM 在年級列後 → 鑲嵌兩者之間 */
-#root .home.screen .exam-banner {
-  order: 2;
-  width: calc(100% - 32px);
-  margin: 10px 16px 2px;
-  align-self: center;
-}
+/* 首頁 flex order：年級列 order 2、搜尋 order 3，橫幅同 2 且 DOM 在年級列後 → 鑲嵌兩者之間。
+   樣子在 r3-home.css。 */
+#root .home.screen .exam-banner { order: 2; align-self: center; cursor: pointer; font-weight: 900; }
+.exam-banner small { display: block; font-weight: 700; margin-top: var(--space-4); }
 
 .r1-parent-scene .exam-settings { grid-column: 1 / -1; width: min(100%, 640px); justify-self: center; }
 
 /* 看板 #952 部署快檢：回首頁鈕 fixed 左上（x16-72、y16-72），家長頁捲動全程
-   考試設定區（標題／範圍列／資料準備中／年級鈕／勾選／說明）都不可進鈕下方：
+   考試設定區（標題／範圍列／年級鈕／勾選／說明）都不可進鈕下方：
    整區左 gutter 讓內容左緣 >= 78px（鈕右緣 72 + 6 安全餘裕），寬螢幕卡片置中後 gutter 自動縮回 16px。
    底部留白讓最後一排捲得離開鈕的高度帶。 */
 .parent-screen .exam-settings {
@@ -94,24 +126,17 @@
    不可被全域 h2 nowrap 撐出畫面（clay-parent-narrow／feedback-overflow 320px）。
    勾選文字已縮短為單行可放下（UI文字換行快檢），不改 label nowrap。 */
 #root .parent-screen .exam-settings h2 { white-space: normal; }
-/* 看板 #986 家長客製化挑課：按鈕最小 56px */
-.exam-chip { min-height: 56px; }
-.exam-custom-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
-.exam-custom-actions button {
-  min-width: 56px; min-height: 56px; padding: 10px 18px; border-radius: 999px;
-  border: 2.5px solid #22223b; background: #fff; font-size: 16px; font-weight: 800;
-  color: #22223b; cursor: pointer;
+/* 看板 #986 家長客製化挑課 */
+.exam-custom-actions { display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap; margin: var(--space-8) 0 var(--space-12); }
+#root .exam-custom-actions button { min-width: 56px; padding: var(--space-8) var(--space-16); font-size: var(--fs-xs); }
+.exam-custom-actions span { font-weight: 800; color: var(--ink); }
+.exam-lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: var(--space-8); }
+/* 選擇器要比上面那組共用樣式多一層，圓角才會是卡片、不是膠囊（膠囊會切到「第幾課」） */
+#root .exam-lesson-grid .exam-lesson-btn {
+  padding: var(--space-12); border-radius: var(--radius-card) !important; text-align: left;
+  display: flex; flex-direction: column; gap: var(--space-4); min-width: 0;
 }
-.exam-custom-actions span { font-weight: 800; color: #4a4a6a; }
-.exam-lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
-.exam-lesson-btn {
-  min-height: 56px; padding: 10px; border-radius: 16px; border: 2.5px solid #22223b;
-  background: #fff; color: #22223b; cursor: pointer; text-align: left;
-  display: flex; flex-direction: column; gap: 2px; min-width: 0;
-}
-.exam-lesson-btn b { font-size: 16px; }
-.exam-lesson-btn span { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-.exam-lesson-btn small { font-size: 13px; color: #4a4a6a; font-weight: 700; }
-.exam-lesson-btn.on { background: #4361ee; color: #fff; }
-.exam-lesson-btn.on small { color: #dbe4ff; }
-.exam-lesson-btn:disabled { opacity: .5; cursor: default; }
+.exam-lesson-btn b { font-size: var(--fs-xs); }
+#root .exam-lesson-btn span { font-size: var(--fs-xs); font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+.exam-lesson-btn small { font-size: var(--fs-xs); color: var(--ink); font-weight: 700; }
+#root .exam-lesson-btn:disabled { opacity: .5; cursor: default; }
