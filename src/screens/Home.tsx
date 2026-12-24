@@ -15,6 +15,8 @@ import { CompanionStage } from '../components/CompanionStage';
 import { storageKey } from '../support/qa-mode';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { searchLessons } from '../data/catalog';
+import { loadExamSession } from '../exam-review/review';
+import './exam-review.css';
 
 const HOME_SKINS='art/ui/home-skins/';
 
@@ -26,6 +28,7 @@ export function Home({
   onOpenSettings,
   onOpenParent,
   onOpenAbout,
+  onOpenExamReview,
   onConfirmSupport,
   forceSupportPanel = false,
   onDismissLockedLink,
@@ -37,6 +40,7 @@ export function Home({
   onOpenSettings: () => void;
   onOpenParent: () => void;
   onOpenAbout: () => void;
+  onOpenExamReview?: () => void;
   onConfirmSupport: () => void;
   forceSupportPanel?: boolean;
   onDismissLockedLink?: () => void;
@@ -316,6 +320,12 @@ export function Home({
           );
         })}
       </div>
+
+      {(() => { const s = loadExamSession(); const resume = s && !s.finished; return (
+        <button type="button" className="exam-banner" data-testid="exam-review-banner" onClick={() => onOpenExamReview?.()}>
+          🏆 期中／期末總複習
+          <small>{resume ? `繼續上次進度：第 ${s.round} 輪 ${s.cursor}/${s.queue.length}` : '把範圍內的字全部白紙寫一輪'}</small>
+        </button> ); })()}
 
       <div className="home-search">
         <label className="home-search-label" htmlFor="home-search-input">找課程</label>

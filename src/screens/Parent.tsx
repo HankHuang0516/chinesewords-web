@@ -8,6 +8,7 @@ import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { ParentFeedback } from '../components/ParentFeedback';
+import { ExamRangeSettings } from './ExamReview';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -124,6 +125,7 @@ export function Parent({
       <Art id="ui/stage-skins/parent-character-left" className="r1-parent-dad" decorative />
       <Art id="ui/stage-skins/parent-character-right" className="r1-parent-mom" decorative />
       <Art id="ui/stage-skins/map-mascot" className="r1-parent-sprout" decorative />
+      <ExamRangeSettings index={index} />
       <section className="parent-progress-board" aria-label="學習時間與進度備份">
         <h2 className="parent-app-name">國小認字寫字</h2>
         <p className="r1-parent-stars" aria-label={`測驗共 ${totalQuizStars(progress, index.grades.flatMap((g) => g.terms.flatMap((tm) => tm.lessons.map((l) => l.id))))} 顆星`}>
