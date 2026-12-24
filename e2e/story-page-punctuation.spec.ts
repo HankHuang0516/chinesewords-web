@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { unlockStoriesForTest } from './story-progress-fixture';
+import { turnToStoryPage, unlockStoriesForTest } from './story-progress-fixture';
 
 for (const [id, closing, opening] of [
   ['hanlin-g2-a-l01', '別怕。」', '雨很快停了'],
@@ -21,9 +21,8 @@ for (const [id, closing, opening] of [
     });
     await page.goto(`./#/lesson/${id}/story`);
     const story = page.getByTestId('story-page');
-    const next = page.getByTestId('btn-next-page');
     for (let i = 1; i <= 3; i++) {
-      await next.click();
+      await turnToStoryPage(page, i);
       await expect(story).toHaveAttribute('data-page', String(i));
       if (i < 2) continue;
       await expect.poll(() => story.locator('img').evaluateAll(images =>

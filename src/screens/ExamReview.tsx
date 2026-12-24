@@ -158,6 +158,9 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
 
   const persist = (s: ExamSession | null) => { setSession(s); saveExamSession(s); };
 
+  // 交卷當下就把分數存好（重新整理不會重寫），畫面先留在這一題給孩子看結果，按「下一個字」才換題。
+  const written = useRef<ExamSession | null>(null);
+
   const loadChars = async (s: ExamSession) => {
     setLoading(true);
     const lessonIds = [...new Set(Object.values(s.records).map((r) => r.lessonId))];
@@ -196,6 +199,8 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
 
   useEffect(() => {
     const onPop = () => {
+      // 看完結果沒按「下一個字」就返回：接著上次進度時要從下一個字開始，不能退回剛寫過的那題
+      if (written.current) { setSession(written.current); written.current = null; }
       setPhase(prev => (prev === 'select' ? prev : 'select'));
       // #986 返回選範圍：勾選保留（settings 已保存），捲動位置還原。
       requestAnimationFrame(() => window.scrollTo(0, selectScrollY.current));
@@ -216,6 +221,11 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
+  // 每一題都從最上面開始，看得到「第幾個字」，知道換題了
+  useEffect(() => {
+    if (phase === 'writing') window.scrollTo(0, 0);
+  }, [phase, session?.round, session?.cursor, loading]);
+
   const header = (title: string) => (
     <header className="topbar">
       <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回首頁"
@@ -235,8 +245,8 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     return (
       <div className="exam-wrap">
         <p className="exam-progress" data-testid="exam-progress" role="status">
-          {GRADE_NAMES[session.grade - 1]}年級{session.term}・{examLabel(session)}總複習
-          第 {session.round} 輪・進度 {session.cursor}/{session.queue.length}・已過 {doneCount}/{total}
+          <b>第 {session.round} 輪・第 {Math.min(session.cursor + 1, session.queue.length)} 個字，共 {session.queue.length} 個</b>
+          <span>{GRADE_NAMES[session.grade - 1]}年級{session.term}・{examLabel(session)}・全部 {total} 個字寫好了 {doneCount} 個</span>
         </p>
         {loading || !data ? (
           <main className="screen center-screen"><p role="status">載入中…</p></main>
@@ -249,18 +259,18 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             onGuideSeen={() => undefined}
             isRepeat={session.round > 1}
             canReappear
+            forExam
+            nextLabel={session.cursor + 1 >= session.queue.length ? '看結果' : '下一個字'}
             onResult={(score) => {
-              const s = applyScore(session, char, score);
-              persist(s);
-              // 最後一字交卷 cursor 已到 queue.length：直接進結算。
-              // 不轉的話 writing 畫面 queue[cursor] 為 undefined 顯示
-              // 「載入中…」、本元件被卸載 onNext 永不呼叫（看板 #952）。
-              if (s.cursor >= s.queue.length) setPhase('round-end');
+              written.current = applyScore(session, char, score);
+              saveExamSession(written.current);
             }}
             onNext={() => {
-              const s = loadExamSession() ?? session;
+              const s = written.current ?? session;
+              written.current = null;
+              setSession(s);
+              // 最後一個字：cursor 已到 queue.length，一起轉結算，不留在 writing 顯示「載入中…」（看板 #952）
               if (s.cursor >= s.queue.length) setPhase('round-end');
-              else setSession(s);
             }}
             onBackToMap={() => window.history.back()}
           />

@@ -28,7 +28,8 @@ const REMOVED_981 = [
 ];
 
 // #981 刪 43 支後實測 582（sentence 267/word 256/quiz 39/story 13/prompt 7）。
-const ORPHAN_BASELINE = 582;
+// 12/25 換詞、重錄後 580。
+const ORPHAN_BASELINE = 580;
 
 type Entry = { id: string; text: string; zhuyin: string; kind: string; lesson: string; file: string };
 
@@ -65,7 +66,10 @@ function sayableTexts(): Set<string> {
 it('#981 索引孤兒句列出且不新增，43 支舊錄音已移除', () => {
   const { entries } = loadVoiceManifest('.') as { entries: Entry[] };
   const sayable = sayableTexts();
-  const orphans = entries.filter(e => !sayable.has(e.text));
+  // 畫面自己念的提示（例如默寫沒寫字的提醒）不在課文裡：程式裡真的有這一句才算有用到
+  const screens = readdirSync('src', { recursive: true }).filter(f => /\.tsx?$/.test(String(f)))
+    .map(f => readFileSync(join('src', String(f)), 'utf8')).join('\n');
+  const orphans = entries.filter(e => !sayable.has(e.text) && !(e.kind === 'prompt' && screens.includes(`'${e.text}'`)));
   // 列出來（Mac 要求）：課文找不到的索引句逐支印出，供後續清理。
   console.log(`voice index orphans ${orphans.length}:\n` +
     orphans.map(e => `${e.id}\t${e.kind}\t${e.lesson}\t${e.text}`).join('\n'));

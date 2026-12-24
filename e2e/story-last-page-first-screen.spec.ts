@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { unlockStoriesForTest } from './story-progress-fixture';
+import { turnToLastPart, turnToStoryPage, unlockStoriesForTest } from './story-progress-fixture';
 
 for (const id of ['hanlin-g4-a-l01', 'hanlin-g4-b-l12']) {
   const lesson = JSON.parse(readFileSync(`public/content/${id}.json`, 'utf8'));
@@ -10,10 +10,10 @@ for (const id of ['hanlin-g4-a-l01', 'hanlin-g4-b-l12']) {
     await unlockStoriesForTest(page, id);
     await page.goto(`./#/lesson/${id}/story`);
     const story = page.getByTestId('story-page');
-    for (let i = 1; i < lesson.story.pages.length; i++) {
-      await page.getByTestId('btn-next-page').click();
-      await expect(story).toHaveAttribute('data-page', String(i));
-    }
+    await turnToStoryPage(page, lesson.story.pages.length - 1);
+    // 還沒看到最後一段，先不出現「完成」
+    if (Number(await story.getAttribute('data-parts')) > 1) await expect(page.getByTestId('btn-course-complete')).toHaveCount(0);
+    await turnToLastPart(page);
     const award = page.getByTestId('btn-course-complete');
     const map = page.getByTestId('btn-back-map');
     await page.evaluate(() => document.fonts.ready);

@@ -17,9 +17,9 @@ describe('board177 nowrap', () => {
     expect(css).toContain('.map-title');
   });
 
-  it('筆順頁標題手機獨立一列全寬單行（Hank 例）', () => {
+  it('筆順頁標題手機獨立一列單行，在按鈕正下方（Hank 例；12/25 起不再伸到按鈕底下）', () => {
     expect(css).toContain('main.flow-stroke');
-    expect(css).toContain('width: calc(100% - var(--space-32))');
+    expect(css).toMatch(/grid-area: 1 \/ 1 \/ auto \/ -1;[\s\S]*?margin: calc\(var\(--size-icon-btn\) \+ var\(--space-12\)\) 0 0;[\s\S]*?white-space: nowrap;/);
     expect(css).toContain('font-size: var(--fs-lg)');
   });
 
