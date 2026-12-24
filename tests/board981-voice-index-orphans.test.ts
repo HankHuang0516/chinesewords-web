@@ -1,0 +1,97 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, it } from 'vitest';
+import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
+
+// 看板 #981（Mac 範圍改小 b）：索引裡的句子在課文裡找不到就列出來。
+// 課文 sayable 全集＝每課 chars say/words/sentences、story、quizzes、
+// quizBank stem、dictation、examples，加「「X」學完了！」與「答對了！」模板。
+// 既有孤兒（多為舊例句/詞卡來源）以 baseline 鎖住，只准減少不准新增；
+// #981 刪掉的 43 支碎片詞/切壞拼句必須不在清單與索引裡。
+
+const REMOVED_981 = [
+  'hanlin-g3-a-l03-quiz-28', 'hanlin-g3-b-l04-quiz-35', 'hanlin-g3-b-l05-quiz-28',
+  'hanlin-g3-b-l06-quiz-32', 'hanlin-g3-b-l07-quiz-25', 'hanlin-g3-b-l08-quiz-29',
+  'hanlin-g3-b-l09-quiz-27', 'hanlin-g3-b-l11-quiz-30', 'hanlin-g3-b-l11-quiz-31',
+  'hanlin-g3-b-l12-quiz-29',
+  'nani-g3-a-l01-word-07', 'nani-g3-a-l02-word-04', 'nani-g3-a-l02-word-07',
+  'nani-g3-a-l02-word-16', 'nani-g3-a-l03-word-04', 'nani-g3-a-l04-word-13',
+  'nani-g3-a-l04-word-22', 'nani-g3-a-l04-word-27', 'nani-g3-a-l05-word-08',
+  'nani-g3-a-l06-word-18', 'nani-g3-a-l08-word-03', 'nani-g3-a-l10-word-11',
+  'nani-g3-a-l11-word-28', 'nani-g3-a-l12-word-11', 'nani-g3-a-l12-word-20',
+  'nani-g3-b-l02-word-17', 'nani-g3-b-l03-word-18', 'nani-g3-b-l03-word-21',
+  'nani-g3-b-l04-word-02', 'nani-g3-b-l04-word-04', 'nani-g3-b-l04-word-08',
+  'nani-g3-b-l07-word-10', 'nani-g3-b-l07-word-17', 'nani-g3-b-l08-word-09',
+  'nani-g3-b-l09-word-04', 'nani-g3-b-l09-word-12', 'nani-g3-b-l09-word-26',
+  'nani-g3-b-l10-word-18', 'nani-g3-b-l10-word-19', 'nani-g3-b-l11-word-02',
+  'nani-g3-b-l12-word-11', 'nani-g3-b-l12-word-14', 'nani-g3-b-l12-word-24',
+];
+
+// #981 刪 43 支後實測 582（sentence 267/word 256/quiz 39/story 13/prompt 7）。
+const ORPHAN_BASELINE = 582;
+
+type Entry = { id: string; text: string; zhuyin: string; kind: string; lesson: string; file: string };
+
+function sayableTexts(): Set<string> {
+  const sayable = new Set<string>();
+  const add = (text: unknown) => { if (typeof text === 'string' && text) sayable.add(text); };
+  const dir = join(process.cwd(), 'public/content');
+  for (const fn of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+    let data: unknown;
+    try { data = JSON.parse(readFileSync(join(dir, fn), 'utf8')); } catch { continue; }
+    for (const lesson of (Array.isArray(data) ? data : [data]) as any[]) {
+      if (!lesson || typeof lesson !== 'object' || !Array.isArray(lesson.chars)) continue;
+      for (const c of lesson.chars) {
+        add(c.say);
+        add(`「${c.char}」學完了！`);
+        for (const w of c.words ?? []) add(typeof w === 'string' ? w : w.w);
+        for (const s of c.sentences ?? []) add(typeof s === 'string' ? s : s.text);
+      }
+      for (const p of lesson.story?.pages ?? []) add(typeof p === 'string' ? p : p.text);
+      for (const q of lesson.quizzes ?? []) {
+        for (const item of q.items ?? []) {
+          add(item.sentence);
+          if (item.sentence) add(`答對了！${item.sentence}`);
+        }
+      }
+      for (const item of lesson.quizBank ?? []) add(item.stem);
+      for (const item of lesson.dictation ?? []) { add(item.line); add(item.text); }
+      for (const ex of lesson.examples ?? []) { add(ex.text); add(ex.sentence); }
+    }
+  }
+  return sayable;
+}
+
+it('#981 索引孤兒句列出且不新增，43 支舊錄音已移除', () => {
+  const { entries } = loadVoiceManifest('.') as { entries: Entry[] };
+  const sayable = sayableTexts();
+  const orphans = entries.filter(e => !sayable.has(e.text));
+  // 列出來（Mac 要求）：課文找不到的索引句逐支印出，供後續清理。
+  console.log(`voice index orphans ${orphans.length}:\n` +
+    orphans.map(e => `${e.id}\t${e.kind}\t${e.lesson}\t${e.text}`).join('\n'));
+  expect(orphans.length).toBeLessThanOrEqual(ORPHAN_BASELINE);
+
+  const ids = new Set(entries.map(e => e.id));
+  for (const id of REMOVED_981) expect(ids.has(id), `${id} 應已從清單移除`).toBe(false);
+
+  // 索引（public/voice/*/index.json）也不得再引用這 43 支音檔。
+  const voiceDir = join(process.cwd(), 'public/voice');
+  const removedFiles = new Set(REMOVED_981.map(id => `${id}.mp3`));
+  for (const scope of readdirSync(voiceDir)) {
+    let index: { files: Record<string, string>; warm: string[] };
+    try {
+      index = JSON.parse(readFileSync(join(voiceDir, scope, 'index.json'), 'utf8'));
+    } catch { continue; }
+    for (const file of [...Object.values(index.files), ...index.warm]) {
+      expect(removedFiles.has(file.split('/').pop() ?? ''), `${scope} 索引仍引用 ${file}`).toBe(false);
+    }
+  }
+});
+
+it('#981 a：了解標音 ㄌㄧㄠˇ ㄐㄧㄝˇ', () => {
+  const { entries } = loadVoiceManifest('.') as { entries: Entry[] };
+  const entry = entries.find(e => e.id === 'nani-g5-b-l09-sent-05');
+  expect(entry?.text).toBe('媽媽瀏覽新聞，了解天氣。');
+  expect(entry?.zhuyin).toContain('ㄌㄧㄠˇ ㄐㄧㄝˇ');
+  expect(entry?.zhuyin).not.toContain('˙ㄌㄜ ㄐㄧㄝˇ');
+});
