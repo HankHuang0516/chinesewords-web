@@ -52,3 +52,30 @@ test('全部課文：只差句尾標點的，一句都不能漏', async () => {
   expect(missed).toEqual([]);
   expect(rescued).toBeGreaterThan(900);
 });
+test('別課已經有老師錄音的字、詞、句，這一課也要接得到', () => {
+  // 12/25 以前有 693 處沒接上（翰林二上的 108 張字卡整批都是），明明有錄音卻用裝置的聲音念。
+  // 補法：在 docs/voice/manifest*.json 那一筆的 uses 加上這一課，再跑 node tools/check_voice.mjs --write-indexes。
+  const root = join(process.cwd(), 'public');
+  const read = (path: string) => JSON.parse(readFileSync(join(root, path), 'utf8'));
+  const bare = (text: string) => text.replace(/[。！？]+$/u, '');
+  const keys = (scope: string) => (existsSync(join(root, `voice/${scope}/index.json`)) ? Object.keys(read(`voice/${scope}/index.json`).files) : []).map(bare);
+  const lessons = readdirSync(join(root, 'content')).filter(name => /^(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(name)).map(name => name.slice(0, -5));
+  const common = keys('common');
+  const own = new Map(lessons.map(id => [id, new Set([...common, ...keys(id)])]));
+  const anywhere = new Set([...own.values()].flatMap(set => [...set]));
+  const unlinked: string[] = [];
+  for (const id of lessons) {
+    const lesson = read(`content/${id}.json`) as {
+      chars: { say: string; words: { w: string }[]; sentences: { text: string }[] }[];
+      quizzes?: { items?: { sentence?: string }[] }[];
+      story: { pages: { text: string }[] };
+    };
+    const spoken = [
+      ...lesson.chars.flatMap(c => [c.say, ...c.words.map(w => w.w), ...c.sentences.map(s => s.text)]),
+      ...(lesson.quizzes ?? []).flatMap(quiz => (quiz.items ?? []).map(item => item.sentence ?? '')),
+      ...lesson.story.pages.map(page => page.text),
+    ];
+    for (const text of new Set(spoken.map(bare).filter(Boolean))) if (!own.get(id)!.has(text) && anywhere.has(text)) unlinked.push(`${id} ${text}`);
+  }
+  expect(unlinked).toEqual([]);
+});
