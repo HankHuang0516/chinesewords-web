@@ -8,7 +8,7 @@ const symbols: string[] = lesson.groups[0];
 
 async function seed(page: Page) {
   const now = '2026-12-24T00:00:00.000Z';
-  await page.addInitScript((chars) => {
+  await page.addInitScript(([chars, now]) => {
     localStorage.setItem('bpmf-progress', JSON.stringify({
       version: 1,
       chars: { 'bpmf-01': Object.fromEntries(chars.map((c: string) => [c, {
@@ -17,7 +17,7 @@ async function seed(page: Page) {
       quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0,
     }));
     localStorage.setItem('bpmf-voice-note-seen', '1');
-  }, symbols);
+  }, [symbols, now] as const);
 }
 
 async function dragTileToSlot(page: Page, char: string) {
@@ -75,12 +75,14 @@ test('小測驗完成左再玩一次右下一關首屏，下一關進圖卡複�
   await page.getByTestId('btn-next-level').click();
   await expect(page).toHaveURL(/#\/lesson\/bpmf-01\/picquiz\/0/);
   const next = page.getByTestId('btn-picquiz-next');
-  for (const c of symbols) {
-    for (let kind = 0; kind < 2; kind++) {
+  for (let q = 0; q < symbols.length * 2; q++) {
+    // 題序經 questionSequence 重排，逐題點選項直到答對（答錯不扣心）
+    for (const c of symbols) {
       await page.getByTestId('picquiz-option').and(page.locator(`[data-char="${c}"]`)).click();
-      await expect(next).toBeEnabled();
-      await next.click();
+      if (await next.isEnabled()) break;
     }
+    await expect(next).toBeEnabled();
+    await next.click();
   }
   // 圖卡複習是本課最後一站：完成畫面右鈕明寫回地圖，不假裝有下一關
   await expect(page.getByTestId('picquiz-finished')).toBeVisible();

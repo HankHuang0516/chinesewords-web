@@ -56,6 +56,17 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
 
   if (!q) return null;
   const word = repWord(q.target.say);
+  const stars = mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1;
+  const retry = () => {
+    stopSaying();
+    window.scrollTo(0, 0);
+    setIdx(0);
+    setWrong([]);
+    setSolved(false);
+    setMistakes([]);
+    setBurst(false);
+    setFinished(false);
+  };
   if (finished) {
     return (
       <main className="screen flow-screen picture-quiz">
@@ -107,7 +118,6 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     }
   };
 
-  const stars = mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1;
   const next = () => {
     stopSaying();
     if (idx + 1 < questions.length) setIdx(idx + 1);
@@ -119,16 +129,6 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
       celebrate('finish');
       sayFeedback('complete', `圖卡複習做完了，得到 ${stars} 顆星！`);
     }
-  };
-  const retry = () => {
-    stopSaying();
-    window.scrollTo(0, 0);
-    setIdx(0);
-    setWrong([]);
-    setSolved(false);
-    setMistakes([]);
-    setBurst(false);
-    setFinished(false);
   };
 
   return (
