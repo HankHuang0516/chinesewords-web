@@ -55,7 +55,8 @@
   .clay-lesson-map .clay-map-kids { top:32.2%; left:12%; width:49%; }
   .clay-lesson-map .clay-map-mascot { bottom:2%; left:0; width:min(42%, 208px); }
   .clay-map-next { width:22%; right:3%; bottom:0.8%; }
-  .clay-lesson-map .station-wrap { left:clamp(37px,var(--map-mx),calc(100% - 37px)); top:var(--map-my); width:56px; height:56px; }
+  /* 看板 #980 部署快檢：最寬標籤「題庫挑戰」80px，中心距邊至少 42px 才不左溢（原 37px 左溢 1px） */
+  .clay-lesson-map .station-wrap { left:clamp(42px,var(--map-mx),calc(100% - 42px)); top:var(--map-my); width:56px; height:56px; }
   .clay-lesson-map .station-char,.clay-lesson-map .station-label { bottom:-4px; font-size:13px; padding:4px 6px; }
   /* 看板 #203：手機測驗星列縮 12px，390 寬不右溢 */
   .clay-lesson-map .station-quiz-stars .art-slot { width:12px; height:12px; }
