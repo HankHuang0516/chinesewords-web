@@ -162,10 +162,18 @@
   }
 }
 
-/* 看板 #963：題目圖蓋到畫框上緣。圖往下讓開框的厚度，電腦版圖縮一點，下面的字卡不被推走。 */
+/* 看板 #963：題目圖蓋到畫框上緣。圖往下讓開框的厚度，多出來的高度從圖縮回來，
+   下面的字卡和按鈕不被推走（手機整頁仍不用捲）。 */
 #root .clay-r2-quiz .quiz-sentence .r2-quiz-scene { padding-top: var(--space-32); }
-@media (max-width: 640px) and (max-height: 755px) {
+@media (max-width: 640px) {
   #root .clay-r2-quiz .quiz-sentence .r2-quiz-scene { padding-top: var(--space-24); }
+}
+@media (max-width: 640px) and (max-height: 705px) {
+  #root .clay-r2-quiz { --r2-picture: clamp(66px, calc(100dvh - 616px), 151px); }
+  #root .clay-r2-quiz .quiz-sentence .r2-quiz-scene { padding-top: var(--space-16); }
+}
+@media (max-width: 640px) and (min-height: 801px) {
+  #root .clay-r2-quiz .quiz-sentence[data-long-prompt='true'] { --r2-picture: clamp(140px, 20.5dvh, 180px); }
 }
 @media (min-width: 900px) and (min-height: 700px) {
   #root .clay-r2-quiz:not(.clay-r2-quiz-finished) { --r2-picture: clamp(180px, 26dvh, 222px); }
