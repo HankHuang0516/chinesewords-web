@@ -1,9 +1,11 @@
-# ㄅㄆㄇ AI 語音（看板 #54 B段）
+# ㄅㄆㄇ AI 語音（看板 #54 B段；看板 #983 改老師聲音）
 
-提示句/代表詞/回饋 detail 以 Qwen3-TTS-12Hz-0.6B-CustomVoice speaker Vivian（Apache-2.0）本機生成 125 段，
-MP3 單聲道 24kHz 64kbps、loudnorm -16 LUFS，以 .mp3.b64 存放（connector 不能推二進位），say.ts 解碼播放（判斷副檔名前先剝 ?v=）。
-注音符號本身維持教育部錄音（[[audio/bpmf/...]]）。回饋由圓圓固定聲音念（public/voice/companions/yuanyuan/01~06.mp3.b64，答錯03/答對02/完成05），detail 維持 Vivian。
-查不到錄音退回瀏覽器朗讀。
+- **代表詞、提示語、得幾顆星**：老師聲音（BreezyVoice-300M，Apache-2.0，參考音＝#42 林老師合成聲），跟國小認字寫字同一個聲音。12/24 起取代原本的 Qwen3-TTS Vivian：短詞念不清楚，「白鵝」離線聽寫成「答應我啊」（中樞 #461）。
+- **單獨念一個注音符號**（「答對了！鵝」這 37 句）：老師念「答對了！」＋停 0.6 秒＋教育部國語注音符號手冊錄音（`public/audio/bpmf/sym-*.mp3`，CC BY 4.0），不用合成聲念單一符號。
+- 每一個檔都轉成 mp3 後再離線聽寫、逐字比讀音才收；MP3 單聲道 24kHz 64kbps、-16 LUFS（±0.4）。
+- 「得到 0／1／2 顆星」三句還是舊聲音：「星」會念成「心」，重錄中。
+- 多數檔以 .mp3.b64 存放，say.ts 解碼播放（判斷副檔名前先剝 ?v=）。
+- 圓圓的回饋台詞維持圓圓固定聲音（public/voice/companions/yuanyuan/）。查不到錄音退回瀏覽器朗讀。
 
 | 檔 | 文字 |
 |---|---|
