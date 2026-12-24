@@ -21,6 +21,10 @@ import './r3-quiz.css';
 
 const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 
+// 看板 #982：按「下一關」離開後按返回，要回到完成畫面（上一動）而不是重開測驗。
+// 模組層暫存完成狀態；重做／回地圖時清掉，從地圖重新進測驗不受影響。
+let pendingReturn: { key: string; hearts: number } | null = null;
+
 export interface QuizResult {
   stars: number;
   /** itemIndex 是教材順序的位置，item 是題目內容（quizItemKey） */
@@ -34,6 +38,7 @@ export function Quiz({
   guidesSeen,
   onGuideSeen,
   onBack,
+  onNextStage,
   setInProgress,
   onFinish,
 }: {
@@ -42,15 +47,19 @@ export function Quiz({
   guidesSeen: Record<string, boolean>;
   onGuideSeen: (guideKey: string) => void;
   onBack: () => void;
+  /** 看板 #982：下一關（地圖下一站）；undefined＝沒有下一關／未解鎖，完成畫面右鈕改回地圖。 */
+  onNextStage?: () => void;
   setInProgress?: (value: boolean) => void;
   onFinish: (result: QuizResult) => void;
 }) {
   const quiz = lesson.quizzes[quizIndex];
+  const returnKey = `${lesson.id}/${quizIndex}`;
+  const restored = pendingReturn?.key === returnKey ? pendingReturn : null;
   const [itemIdx, setItemIdx] = useState(0);
-  const [hearts, setHearts] = useState(5);
-  const heartsRef = useRef(5);
+  const [hearts, setHearts] = useState(restored?.hearts ?? 5);
+  const heartsRef = useRef(restored?.hearts ?? 5);
   const [attempt, setAttempt] = useState(0);
-  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished' | 'exhausted'>('answer');
+  const [phase, setPhase] = useState<'answer' | 'correct' | 'finished' | 'exhausted'>(restored ? 'finished' : 'answer');
   const [wrongArtwork, setWrongArtwork] = useState(false);
   // 看板 #906：注音默認隱藏，選錯後才慢慢浮現（照 #850 拼詞頁）。
   const [zhuyinRevealed, setZhuyinRevealed] = useState(false);
@@ -67,7 +76,7 @@ export function Quiz({
   const item = items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
   const prompt = item ? item.ruby.map((r, i) => i === item.blank ? SPOKEN_PAUSE : r.c).join('') : '';
-  usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
+  usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' || phase === 'finished' ? '' : prompt);
   useEffect(() => () => setInProgress?.(false), []);
   useEffect(() => {
     if (phase === 'exhausted') {
@@ -131,6 +140,7 @@ export function Quiz({
   };
 
   const retry = () => {
+    pendingReturn = null;
     stopSaying();
     window.scrollTo(0, 0);
     heartsRef.current = 5;
@@ -182,7 +192,7 @@ export function Quiz({
     <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz clay-r2-quiz' : ''}${phase === 'finished' ? ' clay-r2-quiz-finished' : ''}`}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
-        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={onBack}>
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={() => { pendingReturn = null; onBack(); }}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         {phase !== "finished" && <>
@@ -276,18 +286,32 @@ export function Quiz({
             </div>
           </div>
           <div className="quiz-result-mascot"><Art id="ui/stage-skins/map-mascot" decorative /><Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative /></div>
+          {/* 看板 #982（Hank #458）：左邊重做、右邊主要位置下一關；
+              沒有下一關（最後一站／下一站未解鎖）右鈕明寫回地圖，不假裝有下一關。
+              回地圖入口保留左上返回鈕，不搶主要位置。 */}
           <div className="quiz-result-controls">
-          <button
-            type="button"
-            className="big-btn big-btn-primary next-btn" data-ui="next-btn"
-            data-testid="btn-back-map"
-            onClick={onBack}
-          >
-            <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
-          </button>
-            <button className="big-btn big-btn-primary next-btn" data-ui="next-btn" type="button" onClick={retry}>
+            <button className="big-btn big-btn-primary next-btn" data-ui="next-btn" type="button" data-testid="btn-replay" onClick={retry}>
               <Art id="ui/stage-skins/quiz-result-replay-r2" decorative /><span>再玩一次</span>
             </button>
+            {onNextStage ? (
+              <button
+                type="button"
+                className="big-btn big-btn-primary next-btn" data-ui="next-btn"
+                data-testid="btn-next-stage"
+                onClick={() => { pendingReturn = { key: returnKey, hearts }; onNextStage(); }}
+              >
+                <Art id="ui/stage-skins/practice-next" decorative /><span>下一關</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="big-btn big-btn-primary next-btn" data-ui="next-btn"
+                data-testid="btn-back-map"
+                onClick={() => { pendingReturn = null; onBack(); }}
+              >
+                <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
+              </button>
+            )}
           </div>
 
         </section>

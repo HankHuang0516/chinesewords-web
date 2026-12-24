@@ -29,7 +29,7 @@ import {
 } from './settings/settings';
 import { Home } from './screens/Home';
 import { ClayLoading, LockedGrade } from './screens/ClayEntry';
-import { LessonMap, quizUnlocked, storyUnlocked } from './screens/LessonMap';
+import { LessonMap, nextStationAfter, quizUnlocked, storyUnlocked, type Station } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
 import { QuizBank } from './screens/QuizBank';
@@ -106,6 +106,16 @@ function routeHash(route: Route): string {
   if (route.name === 'quiz-bank') return `#/lesson/${route.lessonId}/quiz-bank`;
   if (route.name === 'story') return `#/lesson/${route.lessonId}/story${route.complete ? '/complete' : ''}`;
   return `#/lesson/${route.lessonId}/char/${encodeURIComponent(route.char)}/${route.step}`;
+}
+
+/** 看板 #982：完成畫面「下一關」去向。生字站直接進；題庫／故事站未解鎖回 undefined（右鈕改回地圖，不假裝有下一關）。 */
+function nextStageRoute(lesson: Lesson, progress: Progress, next: Station | undefined): Route | undefined {
+  if (!next) return undefined;
+  if (next.kind === 'char') return { name: 'char', lessonId: lesson.id, char: next.char, step: 'stroke' };
+  if (next.kind === 'quiz') return quizUnlocked(lesson, progress, next.quizIndex)
+    ? { name: 'quiz', lessonId: lesson.id, quizIndex: next.quizIndex } : undefined;
+  if (!storyUnlocked(lesson, progress)) return undefined;
+  return next.kind === 'quizBank' ? { name: 'quiz-bank', lessonId: lesson.id } : { name: 'story', lessonId: lesson.id };
 }
 
 export default function App() {
@@ -387,6 +397,10 @@ export default function App() {
           quizIndex={route.quizIndex}
           setInProgress={(value) => { quizInProgress.current = value; }}
           onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
+          onNextStage={(() => {
+            const target = nextStageRoute(lesson, progress, nextStationAfter(lesson, { kind: 'quiz', quizIndex: route.quizIndex }));
+            return target ? () => go(target) : undefined;
+          })()}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
@@ -414,6 +428,10 @@ export default function App() {
           key={`${lesson.id}-quiz-bank`}
           lesson={lesson}
           onBack={() => goBack({ name: 'map', lessonId: lesson.id })}
+          onNextStage={(() => {
+            const target = nextStageRoute(lesson, progress, nextStationAfter(lesson, { kind: 'quizBank' }));
+            return target ? () => go(target) : undefined;
+          })()}
         />
       );
     } else if (route.name === 'story' && !storyUnlocked(lesson, progress)) {

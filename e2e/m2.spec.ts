@@ -89,7 +89,7 @@ test('小測驗：先答錯碎一顆心，再全答對拿星星', async ({ page 
   }
   // 剩 4 顆心 = 2 星
   await expect(page.locator('[data-testid="quiz-stars"]')).toHaveAttribute('data-stars', '2');
-  await page.locator('[data-testid="btn-back-map"]').click();
+  await page.getByRole('button', { name: '回地圖' }).click(); // 看板 #982
   await expect(quizStation).toHaveAttribute('data-state', 'done');
 });
 
@@ -178,7 +178,7 @@ test(`第 1 課第 ${groupIndex + 1} 組從頭玩到${groupIndex === lesson1.gro
     await expect(page.getByTestId('quiz-finished')).toBeVisible();
     await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars','3');
     await shot('result');
-    await page.getByTestId('btn-back-map').click();
+    await page.getByRole('button', { name: '回地圖' }).click(); // 看板 #982
     await expect(quizStation).toHaveAttribute('data-state', 'done');
   }
 

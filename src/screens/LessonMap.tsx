@@ -8,7 +8,7 @@ import { Art, ArtStars } from '../art/Art';
 import { CompanionStage } from '../components/CompanionStage';
 import { isQaMode } from '../support/qa-mode';
 
-type Station =
+export type Station =
   | { kind: 'char'; char: string }
   | { kind: 'quiz'; label: string; quizIndex: number }
   | { kind: 'quizBank'; label: string }
@@ -24,6 +24,18 @@ export function buildStations(lesson: Lesson): Station[] {
   if (lesson.quizBank?.length) stations.push({ kind: 'quizBank', label: '題庫挑戰' });
   stations.push({ kind: 'story', label: '故事書' });
   return stations;
+}
+
+/** 看板 #982：測驗／題庫完成後的「下一關」＝地圖站點順序的下一站；沒有下一站回 undefined。 */
+export function nextStationAfter(
+  lesson: Lesson,
+  from: { kind: 'quiz'; quizIndex: number } | { kind: 'quizBank' },
+): Station | undefined {
+  const stations = buildStations(lesson);
+  const at = stations.findIndex((st) =>
+    from.kind === 'quiz' ? st.kind === 'quiz' && st.quizIndex === from.quizIndex : st.kind === 'quizBank',
+  );
+  return at < 0 ? undefined : stations[at + 1];
 }
 
 /** 這一段的字都學完，測驗才解開。 */

@@ -68,7 +68,7 @@ test('測驗錯誤、答對及結算只換背景，仍依原規則扣心與計�
   }
   await expectArt(page, `bg/quiz-result-${size}`);
   await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars', '2');
-  await page.getByTestId('btn-back-map').click();
+  await page.getByRole('button', { name: '回地圖' }).click(); // 看板 #982：回地圖在左上返回鈕
   // Hank #120: map screens intentionally use the non-road home scene;
   // the requested map background is still recorded on the element.
   await expect(page.getByTestId('screen-bg')).toHaveAttribute('data-requested-bg-id', `bg/map-k1-01-${size}`);
