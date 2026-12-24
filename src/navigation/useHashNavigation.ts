@@ -18,15 +18,11 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const pendingFallback = useRef<{ index: number; hash: string } | null>(null);
   const previousHash = useRef('');
   const restore = useRef<number | null>(null);
-  const scrollRetry = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const clearScrollRetry = () => {
-    if (scrollRetry.current !== null) clearTimeout(scrollRetry.current);
-    scrollRetry.current = null;
-  };
+  const stopScrollRestore = useRef<(() => void) | null>(null);
   const sameSession = (entry?: Entry) => entry?.session === active.current.session;
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
-    clearScrollRetry();
+    stopScrollRestore.current?.();
     stopSaying();
     previousHash.current = active.current.hash;
     active.current = entry;
@@ -144,14 +140,35 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     const target = restore.current;
     restore.current = null;
     let tries = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let stopped = false;
+    const scrollIntents = ['wheel', 'touchstart', 'pointerdown'] as const;
+    const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+    const onKey = (event: KeyboardEvent) => { if (scrollKeys.has(event.key)) stop(); };
+    function stop() {
+      if (stopped) return;
+      stopped = true;
+      if (timer !== null) clearTimeout(timer);
+      timer = null;
+      scrollIntents.forEach(type => window.removeEventListener(type, stop, true));
+      window.removeEventListener('keydown', onKey, true);
+      if (stopScrollRestore.current === stop) stopScrollRestore.current = null;
+    }
     const attempt = () => {
-      scrollRetry.current = null;
+      if (stopped) return;
+      timer = null;
       window.scrollTo(0, target);
-      if (Math.abs(scrollY - target) > 1 && tries++ < 40) scrollRetry.current = setTimeout(attempt, 50);
+      if (Math.abs(scrollY - target) > 1 && tries++ < 40) timer = setTimeout(attempt, 50);
+      else stop();
     };
+    // A pending layout retry must yield to user input, route changes and
+    // unmount. Stop listening as soon as restoration finishes or expires.
+    const inputOptions = { capture: true, passive: true };
+    stopScrollRestore.current = stop;
+    scrollIntents.forEach(type => window.addEventListener(type, stop, inputOptions));
+    window.addEventListener('keydown', onKey, inputOptions);
     attempt();
-    // A later page or unmount must not inherit an earlier page's retry.
-    return clearScrollRetry;
+    return stop;
   }, [revision]);
 
   const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
