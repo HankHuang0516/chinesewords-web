@@ -28,7 +28,8 @@ export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> =
 };
 
 // QA 版（?qa=1）用 -qa 後綴 key 與正式設定隔離；正式模式 key 與舊版逐字相同。
-const KEY = storageKey('chinesewords-settings');
+export const SETTINGS_KEY = storageKey('chinesewords-settings');
+const KEY = SETTINGS_KEY;
 
 export function defaultSettings(): Settings {
   return { version: 1, zhuyin: true, voice: true, speed: 'mid', volume: 'loud', hand: 'right', strokeSpeed: 'mid' };
@@ -49,13 +50,29 @@ export function migrateSettings(raw: unknown): Settings {
   };
 }
 
-export function loadSettings(): Settings {
+export function readSettingsSnapshot(): Settings | null {
   try {
-    const s = localStorage.getItem(KEY);
-    return migrateSettings(s ? JSON.parse(s) : null);
-  } catch {
-    return defaultSettings();
-  }
+    const raw = localStorage.getItem(KEY);
+    if (raw === null) return defaultSettings();
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return migrateSettings(parsed);
+  } catch { return null; }
+}
+
+export function loadSettings(): Settings {
+  return readSettingsSnapshot() ?? defaultSettings();
+}
+
+export function updateSettingsPatch(patch: Partial<Omit<Settings, 'version'>>):
+  { saved: boolean; settings: Settings | null } {
+  const latest = readSettingsSnapshot();
+  if (!latest) return { saved: false, settings: null };
+  try {
+    const next = { ...latest, ...patch };
+    localStorage.setItem(KEY, JSON.stringify(next));
+    return { saved: true, settings: next };
+  } catch { return { saved: false, settings: latest }; }
 }
 
 export function saveSettings(s: Settings): void {

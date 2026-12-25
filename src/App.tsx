@@ -23,7 +23,9 @@ import { storageKey } from './support/qa-mode';
 import {
   SettingsContext,
   loadSettings,
-  saveSettings,
+  SETTINGS_KEY,
+  readSettingsSnapshot,
+  updateSettingsPatch,
   setCurrentSettings,
   type Settings as SettingsType,
 } from './settings/settings';
@@ -155,6 +157,7 @@ export default function App() {
     setCurrentSettings(s);
     return s;
   });
+  const [settingsError, setSettingsError] = useState(false);
   const [error, setError] = useState('');
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const pendingProgressRef = useRef<ProgressSnapshot | null>(null);
@@ -309,11 +312,30 @@ export default function App() {
     [updateProgress],
   );
 
-  const updateSettings = useCallback((s: SettingsType) => {
-    if (!s.voice) stopSaying();
-    setSettings(s);
-    setCurrentSettings(s);
-    saveSettings(s);
+  useEffect(() => {
+    const refreshSettings = (event: StorageEvent) => {
+      if (event.storageArea !== localStorage ||
+          (event.key !== null && event.key !== SETTINGS_KEY)) return;
+      const latest = readSettingsSnapshot();
+      if (latest) {
+        if (!latest.voice) stopSaying();
+        setSettings(latest);
+        setCurrentSettings(latest);
+        setSettingsError(false);
+      } else setSettingsError(true);
+    };
+    window.addEventListener('storage', refreshSettings);
+    return () => window.removeEventListener('storage', refreshSettings);
+  }, []);
+
+  const updateSettings = useCallback((patch: Partial<Omit<SettingsType, 'version'>>) => {
+    const result = updateSettingsPatch(patch);
+    if (result.settings) {
+      if (!result.settings.voice) stopSaying();
+      setSettings(result.settings);
+      setCurrentSettings(result.settings);
+    }
+    setSettingsError(!result.saved);
   }, []);
 
   let body: React.ReactNode;
@@ -381,6 +403,7 @@ export default function App() {
       <Settings
         settings={settings}
         onChange={updateSettings}
+        settingsError={settingsError}
         onBack={() => goBack({ name: 'home' })}
       />
     );

@@ -11,10 +11,12 @@ import { useDismissOutside } from '../components/dismiss-outside';
 export function Settings({
   settings,
   onChange,
+  settingsError,
   onBack,
 }: {
   settings: SettingsType;
-  onChange: (s: SettingsType) => void;
+  onChange: (patch: Partial<Omit<SettingsType, 'version'>>) => void;
+  settingsError?: boolean;
   onBack: () => void;
 }) {
   const [voiceOffNotice, setVoiceOffNotice] = useState(false);
@@ -40,7 +42,7 @@ export function Settings({
 
   const toggle = (key: 'zhuyin' | 'voice') => {
     if (key === 'voice') setVoiceOffNotice(false);
-    onChange({ ...settings, [key]: !settings[key] });
+    onChange({ [key]: !settings[key] });
   };
 
   return (
@@ -56,6 +58,7 @@ export function Settings({
       <Art id="ui/stage-skins/settings-girl" className="clay-settings-girl" decorative />
       <section className="settings-list r2-settings-list" aria-label="學習設定">
         <Art id="ui/stage-skins/settings-panel" className="clay-settings-panel" decorative />
+        {settingsError && <p role="status">設定暫時無法儲存或讀取，原有設定未變更。</p>}
         <div className="setting-row r2-speed-row">
           <span className="setting-label"><Art id="ui/stage-skins/r2-settings-megaphone" decorative />語音速度</span>
           <div className="setting-options" role="group" aria-label="語音速度">
@@ -74,7 +77,7 @@ export function Settings({
                 className={`option-btn${settings.speed === v ? ' option-on' : ''}`}
                 data-testid={`setting-speed-${v}`}
                 aria-pressed={settings.speed === v}
-                onClick={() => onChange({ ...settings, speed: v })}
+                onClick={() => onChange({ speed: v })}
               >
                 {label}
               </button>
@@ -103,7 +106,7 @@ export function Settings({
             {([['quiet', '小'], ['normal', '中'], ['loud', '大']] as [VoiceVolume, string][]).map(([v, label]) => (
               <button key={v} type="button" className={`option-btn${settings.volume === v ? ' option-on' : ''}`}
                 data-testid={`setting-volume-${v}`} aria-pressed={settings.volume === v}
-                onClick={() => onChange({ ...settings, volume: v })}>{label}</button>
+                onClick={() => onChange({ volume: v })}>{label}</button>
             ))}
           </div>
         </div>
@@ -139,7 +142,7 @@ export function Settings({
                 className={`option-btn${settings.strokeSpeed === v ? ' option-on' : ''}`}
                 data-testid={`setting-stroke-speed-${v}`}
                 aria-pressed={settings.strokeSpeed === v}
-                onClick={() => onChange({ ...settings, strokeSpeed: v })}
+                onClick={() => onChange({ strokeSpeed: v })}
               >
                 {label}
               </button>
@@ -162,7 +165,7 @@ export function Settings({
                 className={`option-btn${settings.hand === v ? ' option-on' : ''}`}
                 data-testid={`setting-hand-${v}`}
                 aria-pressed={settings.hand === v}
-                onClick={() => onChange({ ...settings, hand: v })}
+                onClick={() => onChange({ hand: v })}
               >
                 {label}
               </button>
