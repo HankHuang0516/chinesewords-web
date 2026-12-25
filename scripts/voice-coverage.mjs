@@ -77,7 +77,8 @@ export function classifyEntrances(rows, indexes, recorded, fallback) {
   return { detail, counts, total: Object.values(counts).reduce((a, b) => a + b, 0) };
 }
 
-export function enumerateEntrances(root) {
+/** hasCloze(課, 文字)：這一題有沒有「老師念整句、空格換成叮」的錄音；有就只算一處，沒有才照 App 的念法拆成前後兩段（看板 #1029） */
+export function enumerateEntrances(root, hasCloze = () => false) {
   const readJson = rel => JSON.parse(readFileSync(join(root, rel), 'utf8'));
   const index = readJson('public/content/index.json');
   const lessonIds = index.grades.flatMap(g => g.terms.flatMap(t => t.lessons))
@@ -103,6 +104,8 @@ export function enumerateEntrances(root) {
       for (const it of q.items) {
         add(lid, 'quiz-full', it.sentence);
         const chars = it.ruby.map(r => r.c);
+        const cloze = chars.map((c, i) => i === it.blank ? '□' : c).join('');
+        if (hasCloze(lid, cloze)) { add(lid, 'quiz-clue', cloze, it.sentence); continue; }
         add(lid, 'quiz-clue', chars.slice(0, it.blank).join(''), it.sentence);
         add(lid, 'quiz-clue', chars.slice(it.blank + 1).join(''), it.sentence);
       }
@@ -131,7 +134,8 @@ export function loadCoverage(root) {
     const path = join(root, 'public/voice', scope, 'index.json');
     if (existsSync(path)) indexes[scope] = JSON.parse(readFileSync(path, 'utf8')).files;
   }
-  const { rows, lessonIds } = enumerateEntrances(root);
+  const { rows, lessonIds } = enumerateEntrances(root,
+    (scope, text) => recordingVariants(text).some(v => indexes[scope]?.[v] || indexes.common?.[v]));
   const classified = classifyEntrances(rows, indexes, recorded, fallback);
   const teacherPath = join(root, 'docs/voice/teacher-files-20261225.txt');
   const teacherFiles = existsSync(teacherPath)

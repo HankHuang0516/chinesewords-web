@@ -38,6 +38,8 @@ export function hasTaiwanVoice(): boolean {
 }
 
 export const SPOKEN_PAUSE = '\u0000';
+/** 挖空題的錄音在語音清單裡用這個字代表空格（「這是你□手」）：老師念整句，空格的地方是一聲「叮」。 */
+export const BLANK_MARK = '□';
 let speechGap: ReturnType<typeof setTimeout> | undefined;
 
 const CLIP = /\[\[([^\]]+)\]\]/;
@@ -69,7 +71,7 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
 let playbackId = 0;
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string; scope?: string };
+type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[] };
 const textPart = (value: string, scope?: string): Part => ({ kind: 'text', value, scope });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
@@ -79,7 +81,9 @@ export function say(text: string, onDone?: () => void, onProgress?: (progress: n
     return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :
       clip ? { kind: 'clip', value: clip } : textPart(part);
   });
-  playParts(parts, onDone, undefined, onProgress);
+  // 看板 #1029：挖空的題目先找整句錄音；這一題沒有，才照舊把前後兩段分開念。
+  playParts(text.includes(SPOKEN_PAUSE)
+    ? [{ kind: 'cloze', value: text.split(SPOKEN_PAUSE).join(BLANK_MARK), pieces: parts }] : parts, onDone, undefined, onProgress);
 }
 
 function utter(text: string, onEnd: () => void, onProgress?: (progress: number) => void) {
@@ -139,6 +143,12 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       // A transient media failure only affects this attempt; explicit replay can recover.
       playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress, failed);
     };
+    if (part.kind === 'cloze') {
+      const pieces = () => { if (active()) { parts.splice(i, 0, ...(part.pieces ?? [])); next(); } };
+      void findRecording(part.value, part.scope).then(
+        recording => recording ? playRecording(recording, pieces) : pieces(), sharedMediaEnabled ? mediaFailure : pieces);
+      return;
+    }
     if (override) {
       // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
       playRecording({ url: override, key: override }, () => {
