@@ -8,6 +8,7 @@ import { Art, ArtStars } from '../art/Art';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { abilityAction } from '../components/YuanyuanFigure';
 import { storyStageFor } from '../companions/story';
+import { storyLineForAbility } from '../companions/lines';
 
 type Station =
   | { kind: 'char'; char: string }
@@ -140,7 +141,8 @@ export function LessonMap({
   const maxStars = 3 * stations.filter((st) => st.kind === 'quiz' || st.kind === 'picquiz').length;
   const stage = storyStageFor(lesson.lesson - 1);
   const lessonLearned = lesson.chars.every((c) => isLearned(progress, lesson.id, c.char));
-  const promptLine = useCompanionLine(lessonLearned ? 'story' : 'prompt');
+  const promptLine = useCompanionLine('prompt');
+  const mapLine = lessonLearned ? storyLineForAbility(stage.ability) : promptLine;
   const offsets = [0, 90, 130, 90, 0, -90, -130, -90];
   // 彎彎的小路：SVG 虛線經過每一站中心（站高 96、間距 20、上 padding 18）
   const rowH = 116;
@@ -172,7 +174,7 @@ export function LessonMap({
         <p>{lessonLearned ? stage.segment : stage.upcomingSegment}</p>
         <p>學會這一組，圓圓多一個本領：{stage.ability}</p>
       </section>
-      <CompanionBubble line={promptLine} testId="map-prompt"
+      <CompanionBubble line={mapLine} testId="map-prompt"
         action={lessonLearned ? abilityAction(stage.ability) : undefined} />
       {clay && <>
         <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />

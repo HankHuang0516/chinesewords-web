@@ -21,6 +21,16 @@ export interface QuizResult {
 }
 
 /** 小測驗：每段 5 題看圖填空、5 顆心、答錯碎心彈回、答對念整句。 */
+// 看板 #998 代表詞（現有 37 組，Mac 定案）：放錯念「這個是X的Y，再試試看」整句錄音。
+const REPRESENTATIVE: Record<string, string> = {
+  'ㄅ': '爸爸', 'ㄆ': '蘋果', 'ㄇ': '媽媽', 'ㄈ': '飛機', 'ㄉ': '大象', 'ㄊ': '兔子',
+  'ㄋ': '牛奶', 'ㄌ': '老師', 'ㄍ': '哥哥', 'ㄎ': '褲子', 'ㄏ': '喝水', 'ㄐ': '小雞',
+  'ㄑ': '氣球', 'ㄒ': '西瓜', 'ㄓ': '蜘蛛', 'ㄔ': '火車', 'ㄕ': '獅子', 'ㄖ': '日曆',
+  'ㄗ': '紫色', 'ㄘ': '草莓', 'ㄙ': '雨傘', 'ㄧ': '衣服', 'ㄨ': '烏龜', 'ㄩ': '魚',
+  'ㄚ': '鴨子', 'ㄛ': '波浪', 'ㄜ': '白鵝', 'ㄝ': '葉子', 'ㄞ': '愛心', 'ㄟ': '杯子',
+  'ㄠ': '小貓', 'ㄡ': '小狗', 'ㄢ': '蛋糕', 'ㄣ': '大門', 'ㄤ': '糖果', 'ㄥ': '電燈', 'ㄦ': '耳朵',
+};
+
 export function Quiz({
   lesson,
   quizIndex,
@@ -120,7 +130,9 @@ export function Quiz({
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
-      sayFeedback('wrong', listen ? '再聽一次，想一想' : '再看一看圖，想一想');
+      const word = REPRESENTATIVE[chose];
+      if (word) say(`這個是${word}的${chose}，再試試看`);
+      else sayFeedback('wrong', listen ? '再聽一次，想一想' : '再看一看圖，想一想');
     }
     return true;
   };
