@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { lineCatalog, type CompanionRole, type LineCategory } from '../speech/companions';
+import { companionBubbleLine, lineCategoryAudio, type CompanionRole, type LineCategory } from '../speech/companions';
 import { sayCompanion } from '../speech/say';
 import { loadProgress } from '../progress/progress';
 import './companion-stage.css';
@@ -117,10 +117,6 @@ export function CompanionFigure({ role, size, action = 'idle', growth }: {
     </span>);
 }
 
-const audioCategory: Record<LineCategory, number> = {
-  greeting: 0, prompt: 0, hint: 3, wrong1: 2, wrong2: 2, correct: 4, rest: 5, ending: 5, story: 4,
-};
-
 export function CompanionStage({ roles, category, testId = 'companion-stage' }: {
   roles: CompanionRole[]; category: LineCategory; testId?: string;
 }) {
@@ -128,13 +124,12 @@ export function CompanionStage({ roles, category, testId = 'companion-stage' }: 
   const [speaking, setSpeaking] = useState<CompanionRole | null>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const line = useMemo(() => {
-    const lines = lineCatalog[active]?.[category] ?? [];
-    return lines[new Date().getDate() % Math.max(1, lines.length)] ?? '';
-  }, [active, category]);
+  // 看板 #1063：泡泡只顯示有錄音的句子，顯示的字＝播的聲音同一句。
+  const bubble = useMemo(() => companionBubbleLine(active, category), [active, category]);
+  const line = bubble.text;
   const speak = (role: CompanionRole) => {
     setActive(role);
-    sayCompanion(role, audioCategory[category]);
+    sayCompanion(role, lineCategoryAudio[category]);
     setSpeaking(role);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setSpeaking(null), 2800);
@@ -154,6 +149,7 @@ export function CompanionStage({ roles, category, testId = 'companion-stage' }: 
         ))}
       </div>
       <button type="button" className="companion-bubble" data-testid="companion-bubble" data-role={active}
+        data-audio-file={bubble.file}
         aria-label={`聽${companionNames[active]}說：${line}`} onClick={() => speak(active)}>
         <span className="companion-bubble-text">{line}</span>
         <span className="companion-speaker" aria-hidden>聽</span>
