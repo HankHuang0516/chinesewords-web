@@ -8,7 +8,9 @@ const card = (id: string) => `[data-testid="lesson-card"][data-lesson="${id}"]`;
 async function fill(page: Page, text: string) {
   for (const c of text) {
     await page.locator(`[data-testid="tile"][data-char="${c}"]`).first().click();
-    await page.locator('[data-testid="slot"]:not([data-filled="true"])').first().click();
+    // 看板 #998：單空格點卡直接填入，不必再點空格。
+    const empty = page.locator('[data-testid="slot"]:not([data-filled="true"])').first();
+    if (await empty.count()) await empty.click({ timeout: 1000 }).catch(() => {});
   }
 }
 
