@@ -211,8 +211,8 @@ export function Home({
       <section className="story-progress" data-testid="story-progress" aria-label="圓圓的本領">
         <p data-testid="story-segment">{story.currentSegment}</p>
         <p>
-          圓圓學會 {story.completedGroups} 組
-          {story.nextAbility ? `，下一組學會「${story.nextAbility}」` : '，本領都學會了'}
+          圓圓會 {story.completedGroups} 個本領
+          {story.nextAbility ? `，下一個是「${story.nextAbility}」` : '，全部都學會了'}
         </p>
         <div className="story-abilities">
           {STORY_STAGES.map((stage, i) => (
