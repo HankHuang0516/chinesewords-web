@@ -19,7 +19,7 @@ const catalogs: Record<string, Record<string, string>> = {
     '樂（ㄌㄜˋ）': 'common/common-char-le4.mp3',
     '樂': 'common/common-char-le-bare.mp3',
   },
-  'k1-01': { '你，你好的你': 'k1-01/k1-l01-char-01.mp3' },
+  'k1-01': { '你，你好的你': 'k1-01/k1-l01-char-01.mp3', '我，我們的我': 'k1-01/k1-l01-char-02.mp3' },
 };
 
 const played: string[] = [];
@@ -266,6 +266,56 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('連續選錯競態：先查的先回來，第二次錯答不被丟棄（Dot 複審）', async () => {
+    // 索引查詢未完成時連點錯「你」再「我」，查詢完成後只能播第二次。
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      await gate;
+      const scope = /voice\/([^/]+)\/index\.json/.exec(url)?.[1] ?? 'common';
+      return new Response(JSON.stringify({ version: 'v', files: catalogs[scope] ?? {}, warm: [] }));
+    }));
+    const { sayWrongCard } = await import('../src/speech/say');
+    sayWrongCard('你，你好的你');
+    sayWrongCard('我，我們的我');
+    release();
+    await waitForPlayed(3);
+    expect(played).toEqual([
+      expect.stringContaining('common-wrong-this-is.mp3'),
+      expect.stringContaining('k1-l01-char-02.mp3'),
+      expect.stringContaining('common-wrong-retry-2.mp3'),
+    ]);
+  });
+
+  it('連續選錯競態：後查的先回來，先查的遲到不蓋掉第二次（Dot 複審）', async () => {
+    const { sayWrongCard } = await import('../src/speech/say');
+    // 第一次兩候選皆缺（查兩輪較慢），第二次一候選找到（先回來）。
+    sayWrongCard({ char: '樂', zhuyin: 'ㄩㄝˋ', say: '樂，音樂的樂', sayZhuyin: 'ㄩㄝˋ' });
+    sayWrongCard('你，你好的你');
+    await waitForPlayed(3);
+    expect(played).toEqual([
+      expect.stringContaining('common-wrong-this-is.mp3'),
+      expect.stringContaining('k1-l01-char-01.mp3'),
+      expect.stringContaining('common-wrong-retry-2.mp3'),
+    ]);
+  });
+
+  it('選錯查詢期間選對／離開 stopSaying：舊查詢回來不出聲（Dot 複審負控）', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      await gate;
+      const scope = /voice\/([^/]+)\/index\.json/.exec(url)?.[1] ?? 'common';
+      return new Response(JSON.stringify({ version: 'v', files: catalogs[scope] ?? {}, warm: [] }));
+    }));
+    const { sayWrongCard, stopSaying } = await import('../src/speech/say');
+    sayWrongCard('你，你好的你');
+    stopSaying();
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    expect(played).toEqual([]);
   });
 
   it('正常長音檔持續前進不被停滯 watchdog 截斷，再拿卡取消舊語音', async () => {

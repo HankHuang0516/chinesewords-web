@@ -348,8 +348,11 @@ export function sayWrongCard(target: string | WrongCardTarget): void {
   const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
   // 索引載不到退 TTS 時念的字：同讀音 say 或單字本身，不念不同讀音的 say。
   const ttsText = t.say && (!t.zhuyin || t.sayZhuyin === t.zhuyin) ? t.say : t.char;
-  // 先查字卡錄音在不在再開口；查詢期間小朋友再拿卡／選對／離開，
-  // stopSaying 會推進 playbackId，舊查詢回來就不再出聲。
+  // 先查字卡錄音在不在再開口。每次新錯答立即取消舊序列並建立獨立
+  // 查詢票（Dot 複審 QuizBank 連續選錯競態）：只讀 playbackId 不推進，
+  // 先查的先回來會播舊錯答、第二次被丟棄。查詢期間再拿卡／選對／
+  // 離開的 stopSaying 同樣推進 playbackId，舊查詢回來不再出聲。
+  stopSaying();
   const startedAt = playbackId;
   const play = (lookup: RecordingLookup, foundText?: string) => {
     if (playbackId !== startedAt) return;
