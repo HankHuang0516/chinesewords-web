@@ -12,18 +12,33 @@ export function rowsOf(boxes: readonly { top: number; bottom: number }[]): { top
   return rows;
 }
 
-/** 書頁放不下整頁文字時，一段放幾列就翻頁，不會切到半列。放得下就只有一段。 */
+/** 書頁放不下整頁文字時，一段放幾列就翻頁，不會切到半列。放得下就只有一段。
+ *  看板 #1003：最後一段只剩一列時書本空一大塊，從前一段挪一列過來重新分
+ *  （前一段至少留兩列），最後一段至少兩列。 */
 export function splitRows(rows: readonly { top: number; bottom: number }[], room: number): TextPart[] {
-  const parts: TextPart[] = [];
+  const spans: { start: number; end: number }[] = [];
   let start = 0;
   for (let i = 0; i < rows.length; i++) {
     if (i > start && rows[i].bottom - rows[start].top > room) {
-      parts.push({ top: rows[start].top, height: rows[i - 1].bottom - rows[start].top });
+      spans.push({ start, end: i - 1 });
       start = i;
     }
   }
-  if (rows.length) parts.push({ top: rows[start].top, height: rows[rows.length - 1].bottom - rows[start].top });
-  return parts.length ? parts : [{ top: 0, height: 0 }];
+  if (rows.length) spans.push({ start, end: rows.length - 1 });
+  if (!spans.length) return [{ top: 0, height: 0 }];
+  const last = spans[spans.length - 1];
+  const prev = spans[spans.length - 2];
+  if (prev && last.end - last.start === 0 && prev.end - prev.start >= 2) {
+    prev.end -= 1;
+    last.start -= 1;
+  }
+  return spans.map((s) => ({ top: rows[s.start].top, height: rows[s.end].bottom - rows[s.start].top }));
+}
+
+/** 故事標題顯示／朗讀文字：拿掉資料裡的注音大括號記號（如「書裡的{˙ㄉㄜ}朋友」→「書裡的朋友」）。
+ *  看板 #1003：只清顯示文字，圖編號仍用原標題算，不動。 */
+export function cleanStoryTitle(title: string): string {
+  return title.replace(/\{[^}]*\}/g, '');
 }
 
 /** 一頁超過這麼多字，書放大、字小一級（還是比內文大），剩下的用翻頁。一、二年級的短句不受影響。 */

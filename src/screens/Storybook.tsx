@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { StoryText } from '../components/StoryText';
-import { isLongStory, PHONE_STORY_CHARS, storyChars } from '../story/pages';
+import { cleanStoryTitle, isLongStory, PHONE_STORY_CHARS, storyChars } from '../story/pages';
 import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
@@ -122,7 +122,7 @@ export function Storybook({
         <IconButton className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
         </IconButton>
-        <h1 className="r3-story-visually-hidden">《{lesson.story.title}》</h1>
+        <h1 className="r3-story-visually-hidden">《{cleanStoryTitle(lesson.story.title)}》</h1>
         <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { stopSaying(); say(pages[page].text); }}>
           <Art id="ui/stage-skins/story-say" decorative />
         </IconButton>
@@ -131,7 +131,7 @@ export function Storybook({
       <div className="story-reading-area">
         <section className="story-body" data-testid="story-page" data-page={page} data-part={shownPart} data-parts={parts || undefined}>
           <div className="emoji-pic story-pic">
-            <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${lesson.story.title}》第${page + 1}頁：${pages[page].text}`} />
+            <Art key={page} missingText="插圖準備中" id={storyArtId(lesson.id, lesson.story.title, page, pages[page].text)} alt={`故事《${cleanStoryTitle(lesson.story.title)}》第${page + 1}頁：${pages[page].text}`} />
           </div>
           <StoryText key={page} ruby={pages[page].ruby} words={storyWords} part={shownPart} onParts={onParts} />
           <IconButton className="round-btn r3-story-turn r3-story-prev" aria-label="上一頁"
