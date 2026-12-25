@@ -7,23 +7,23 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2303＝老師錄音 289＋非老師錄音 1550＋裝置 TTS 464，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1433 條（見 board1029-missing-teacher-voice.json）。
+總處數 2292＝老師錄音 392＋非老師錄音 1470＋裝置 TTS 430，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1355 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
 
 | 類別 | 老師 | 非老師 | 裝置 TTS |
 |---|---:|---:|---:|
-| char | 43 | 229 | 0 |
+| char | 56 | 216 | 0 |
 | companion-role | 0 | 24 | 0 |
 | dictation-prompt | 4 | 0 | 0 |
 | interface | 14 | 1 | 1 |
-| quiz-clue | 40 | 30 | 454 |
-| quiz-full | 42 | 279 | 9 |
-| sentence | 50 | 440 | 0 |
-| story | 26 | 69 | 0 |
-| word | 66 | 478 | 0 |
+| quiz-clue | 62 | 30 | 421 |
+| quiz-full | 57 | 265 | 8 |
+| sentence | 70 | 420 | 0 |
+| story | 31 | 64 | 0 |
+| word | 94 | 450 | 0 |
 | wrong-card | 4 | 0 | 0 |
 
 ## 逐處清單（冊課／位置／台詞／音檔／判定）
@@ -199,7 +199,7 @@
 | k1-02 | sentence（了） | 我拍好了 | k1-02/k1-l02-sent-12.mp3 | teacher |
 | k1-02 | char（啊） | 好啊的啊 | k1-02/k1-l02-char-09.mp3 | teacher |
 | k1-02 | word（啊） | 好啊 | k1-02/k1-l02-word-15.mp3 | teacher |
-| k1-02 | word（啊） | 是你啊 | k1-02/k1-l02-sent-14.mp3 | teacher |
+| k1-02 | word（啊） | 是你啊 | k1-02/k1-l02-word-16.mp3 | teacher |
 | k1-02 | sentence（啊） | 好啊！ | k1-02/k1-l02-sent-13.mp3 | teacher |
 | k1-02 | sentence（啊） | 是你啊！ | k1-02/k1-l02-sent-14.mp3 | teacher |
 | k1-02 | char（多） | 多，好多的多 | k1-02/k1-l02-char-10.mp3 | teacher |
@@ -231,6 +231,7 @@
 | k1-02 | quiz-full | 分一分 | k1-02/k1-l02-word-09.mp3 | teacher |
 | k1-02 | quiz-clue（分一分） | □一分 | k1-02/k1-02-cloze-08.mp3 | teacher |
 | k1-02 | quiz-full | 這是我的 | k1-02/k1-l02-sent-08.mp3 | teacher |
+| k1-02 | quiz-clue（這是我的） | 這是□的 | k1-02/k1-02-cloze-09.mp3 | teacher |
 | k1-02 | quiz-full | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | teacher |
 | k1-02 | quiz-clue（好多啊！） | 好□啊！ | k1-02/k1-02-cloze-10.mp3 | teacher |
 | k1-02 | quiz-full | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | teacher |
@@ -246,87 +247,103 @@
 | k1-02 | story | 這是我的。 | k1-02/k1-l02-story-03.mp3 | teacher |
 | k1-02 | story | 我分你一個。 | k1-02/k1-l02-story-04.mp3 | teacher |
 | k1-02 | story | 你好！好啊！ | k1-02/k1-l02-story-05.mp3 | teacher |
-| k1-03 | char（秋） | 秋，秋千的秋 | k1-03/k1-l03-char-01.mp3 | non-teacher |
-| k1-03 | word（秋） | 秋千 | k1-03/k1-l03-word-01.mp3 | non-teacher |
-| k1-03 | word（秋） | 秋天 | k1-03/k1-l03-word-02.mp3 | non-teacher |
-| k1-03 | sentence（秋） | 這是秋千 | k1-03/k1-l03-sent-01.mp3 | non-teacher |
-| k1-03 | char（千） | 千，秋千的千 | k1-03/k1-l03-char-02.mp3 | non-teacher |
-| k1-03 | word（千） | 秋千 | k1-03/k1-l03-word-01.mp3 | non-teacher |
-| k1-03 | word（千） | 一千 | k1-03/k1-l03-word-03.mp3 | non-teacher |
-| k1-03 | sentence（千） | 這是誰的秋千？ | k1-03/k1-l03-sent-02.mp3 | non-teacher |
-| k1-03 | char（和） | 和，我和你的和 | k1-03/k1-l03-char-03.mp3 | non-teacher |
-| k1-03 | word（和） | 我和你 | k1-03/k1-l03-word-04.mp3 | non-teacher |
-| k1-03 | word（和） | 你和我 | k1-03/k1-l03-word-05.mp3 | non-teacher |
-| k1-03 | sentence（和） | 我和你 | k1-03/k1-l03-word-04.mp3 | non-teacher |
-| k1-03 | sentence（和） | 你和我分一分 | k1-03/k1-l03-sent-03.mp3 | non-teacher |
-| k1-03 | char（玩） | 玩，好玩的玩 | k1-03/k1-l03-char-04.mp3 | non-teacher |
-| k1-03 | word（玩） | 好玩 | k1-03/k1-l03-word-06.mp3 | non-teacher |
-| k1-03 | word（玩） | 玩秋千 | k1-03/k1-l03-word-07.mp3 | non-teacher |
-| k1-03 | sentence（玩） | 我和你玩秋千 | k1-03/k1-l03-sent-04.mp3 | non-teacher |
-| k1-03 | sentence（玩） | 秋千好好玩 | k1-03/k1-l03-sent-05.mp3 | non-teacher |
-| k1-03 | char（陪） | 陪，陪你的陪 | k1-03/k1-l03-char-05.mp3 | non-teacher |
-| k1-03 | word（陪） | 陪你 | k1-03/k1-l03-word-08.mp3 | non-teacher |
-| k1-03 | word（陪） | 陪我 | k1-03/k1-l03-word-09.mp3 | non-teacher |
-| k1-03 | sentence（陪） | 我陪你玩 | k1-03/k1-l03-sent-06.mp3 | non-teacher |
-| k1-03 | sentence（陪） | 誰陪我玩？ | k1-03/k1-l03-sent-07.mp3 | non-teacher |
-| k1-03 | char（高） | 高，好高的高 | k1-03/k1-l03-char-06.mp3 | non-teacher |
-| k1-03 | word（高） | 好高 | k1-03/k1-l03-word-10.mp3 | non-teacher |
-| k1-03 | word（高） | 高山 | k1-03/k1-l03-word-11.mp3 | non-teacher |
-| k1-03 | sentence（高） | 秋千好高啊！ | k1-03/k1-l03-sent-08.mp3 | non-teacher |
-| k1-03 | char（山） | 山，高山的山 | k1-03/k1-l03-char-07.mp3 | non-teacher |
-| k1-03 | word（山） | 高山 | k1-03/k1-l03-word-11.mp3 | non-teacher |
-| k1-03 | word（山） | 山上 | k1-03/k1-l03-word-12.mp3 | non-teacher |
-| k1-03 | sentence（山） | 這是高山 | k1-03/k1-l03-sent-09.mp3 | non-teacher |
-| k1-03 | sentence（山） | 我和你上山 | k1-03/k1-l03-sent-10.mp3 | non-teacher |
-| k1-03 | char（到） | 到，到了的到 | k1-03/k1-l03-char-08.mp3 | non-teacher |
-| k1-03 | word（到） | 到了 | k1-03/k1-l03-word-13.mp3 | non-teacher |
-| k1-03 | word（到） | 看到 | k1-03/k1-l03-word-14.mp3 | non-teacher |
-| k1-03 | sentence（到） | 到了！ | k1-03/k1-l03-sent-11.mp3 | non-teacher |
-| k1-03 | sentence（到） | 我到山上了 | k1-03/k1-l03-sent-12.mp3 | non-teacher |
-| k1-03 | char（大） | 大，大海的大 | k1-03/k1-l03-char-09.mp3 | non-teacher |
-| k1-03 | word（大） | 大海 | k1-03/k1-l03-word-15.mp3 | non-teacher |
-| k1-03 | word（大） | 好大 | k1-03/k1-l03-word-16.mp3 | non-teacher |
-| k1-03 | sentence（大） | 好大的山啊！ | k1-03/k1-l03-sent-13.mp3 | non-teacher |
-| k1-03 | char（海） | 海，大海的海 | k1-03/k1-l03-char-10.mp3 | non-teacher |
-| k1-03 | word（海） | 大海 | k1-03/k1-l03-word-15.mp3 | non-teacher |
-| k1-03 | word（海） | 海上 | k1-03/k1-l03-word-17.mp3 | non-teacher |
-| k1-03 | sentence（海） | 這是大海 | k1-03/k1-l03-sent-14.mp3 | non-teacher |
-| k1-03 | sentence（海） | 大海好大啊！ | k1-03/k1-l03-sent-15.mp3 | non-teacher |
-| k1-03 | char（朋） | 朋，朋友的朋 | k1-03/k1-l03-char-11.mp3 | non-teacher |
-| k1-03 | word（朋） | 朋友 | k1-03/k1-l03-word-18.mp3 | non-teacher |
-| k1-03 | word（朋） | 好朋友 | k1-03/k1-l03-word-19.mp3 | non-teacher |
-| k1-03 | sentence（朋） | 好朋友 | k1-03/k1-l03-word-19.mp3 | non-teacher |
-| k1-03 | char（友） | 友，朋友的友 | k1-03/k1-l03-char-12.mp3 | non-teacher |
-| k1-03 | word（友） | 朋友 | k1-03/k1-l03-word-18.mp3 | non-teacher |
-| k1-03 | word（友） | 好友 | k1-03/k1-l03-word-20.mp3 | non-teacher |
-| k1-03 | sentence（友） | 你是我的好朋友 | k1-03/k1-l03-sent-16.mp3 | non-teacher |
+| k1-03 | char（秋） | 秋，秋千的秋 | k1-03/k1-l03-char-01.mp3 | teacher |
+| k1-03 | word（秋） | 秋千 | k1-03/k1-l03-word-01.mp3 | teacher |
+| k1-03 | word（秋） | 秋天 | k1-03/k1-l03-word-02.mp3 | teacher |
+| k1-03 | sentence（秋） | 這是秋千 | k1-03/k1-l03-sent-01.mp3 | teacher |
+| k1-03 | char（千） | 千，秋千的千 | k1-03/k1-l03-char-02.mp3 | teacher |
+| k1-03 | word（千） | 秋千 | k1-03/k1-l03-word-01.mp3 | teacher |
+| k1-03 | word（千） | 一千 | k1-03/k1-l03-word-03.mp3 | teacher |
+| k1-03 | sentence（千） | 這是誰的秋千？ | k1-03/k1-l03-sent-02.mp3 | teacher |
+| k1-03 | char（和） | 和，我和你的和 | k1-03/k1-l03-char-03.mp3 | teacher |
+| k1-03 | word（和） | 我和你 | k1-03/k1-l03-word-04.mp3 | teacher |
+| k1-03 | word（和） | 你和我 | k1-03/k1-l03-word-05.mp3 | teacher |
+| k1-03 | sentence（和） | 我和你 | k1-03/k1-l03-word-04.mp3 | teacher |
+| k1-03 | sentence（和） | 你和我分一分 | k1-03/k1-l03-sent-03.mp3 | teacher |
+| k1-03 | char（玩） | 玩，好玩的玩 | k1-03/k1-l03-char-04.mp3 | teacher |
+| k1-03 | word（玩） | 好玩 | k1-03/k1-l03-word-06.mp3 | teacher |
+| k1-03 | word（玩） | 玩秋千 | k1-03/k1-l03-word-07.mp3 | teacher |
+| k1-03 | sentence（玩） | 我和你玩秋千 | k1-03/k1-l03-sent-04.mp3 | teacher |
+| k1-03 | sentence（玩） | 秋千好好玩 | k1-03/k1-l03-sent-05.mp3 | teacher |
+| k1-03 | char（陪） | 陪，陪你的陪 | k1-03/k1-l03-char-05.mp3 | teacher |
+| k1-03 | word（陪） | 陪你 | k1-03/k1-l03-word-08.mp3 | teacher |
+| k1-03 | word（陪） | 陪我 | k1-03/k1-l03-word-09.mp3 | teacher |
+| k1-03 | sentence（陪） | 我陪你玩 | k1-03/k1-l03-sent-06.mp3 | teacher |
+| k1-03 | sentence（陪） | 誰陪我玩？ | k1-03/k1-l03-sent-07.mp3 | teacher |
+| k1-03 | char（高） | 高，好高的高 | k1-03/k1-l03-char-06.mp3 | teacher |
+| k1-03 | word（高） | 好高 | k1-03/k1-l03-word-10.mp3 | teacher |
+| k1-03 | word（高） | 高山 | k1-03/k1-l03-word-11.mp3 | teacher |
+| k1-03 | sentence（高） | 秋千好高啊！ | k1-03/k1-l03-sent-08.mp3 | teacher |
+| k1-03 | char（山） | 山，高山的山 | k1-03/k1-l03-char-07.mp3 | teacher |
+| k1-03 | word（山） | 高山 | k1-03/k1-l03-word-11.mp3 | teacher |
+| k1-03 | word（山） | 山上 | k1-03/k1-l03-word-12.mp3 | teacher |
+| k1-03 | sentence（山） | 這是高山 | k1-03/k1-l03-sent-09.mp3 | teacher |
+| k1-03 | sentence（山） | 我和你上山 | k1-03/k1-l03-sent-10.mp3 | teacher |
+| k1-03 | char（到） | 到，到了的到 | k1-03/k1-l03-char-08.mp3 | teacher |
+| k1-03 | word（到） | 到了 | k1-03/k1-l03-word-13.mp3 | teacher |
+| k1-03 | word（到） | 看到 | k1-03/k1-l03-word-14.mp3 | teacher |
+| k1-03 | sentence（到） | 到了！ | k1-03/k1-l03-sent-11.mp3 | teacher |
+| k1-03 | sentence（到） | 我到山上了 | k1-03/k1-l03-sent-12.mp3 | teacher |
+| k1-03 | char（大） | 大，大海的大 | k1-03/k1-l03-char-09.mp3 | teacher |
+| k1-03 | word（大） | 大海 | k1-03/k1-l03-word-15.mp3 | teacher |
+| k1-03 | word（大） | 好大 | k1-03/k1-l03-word-16.mp3 | teacher |
+| k1-03 | sentence（大） | 好大的山啊！ | k1-03/k1-l03-sent-13.mp3 | teacher |
+| k1-03 | char（海） | 海，大海的海 | k1-03/k1-l03-char-10.mp3 | teacher |
+| k1-03 | word（海） | 大海 | k1-03/k1-l03-word-15.mp3 | teacher |
+| k1-03 | word（海） | 海上 | k1-03/k1-l03-word-17.mp3 | teacher |
+| k1-03 | sentence（海） | 這是大海 | k1-03/k1-l03-sent-14.mp3 | teacher |
+| k1-03 | sentence（海） | 大海好大啊！ | k1-03/k1-l03-sent-15.mp3 | teacher |
+| k1-03 | char（朋） | 朋，朋友的朋 | k1-03/k1-l03-char-11.mp3 | teacher |
+| k1-03 | word（朋） | 朋友 | k1-03/k1-l03-word-18.mp3 | teacher |
+| k1-03 | word（朋） | 好朋友 | k1-03/k1-l03-word-19.mp3 | teacher |
+| k1-03 | sentence（朋） | 好朋友 | k1-03/k1-l03-word-19.mp3 | teacher |
+| k1-03 | char（友） | 友，朋友的友 | k1-03/k1-l03-char-12.mp3 | teacher |
+| k1-03 | word（友） | 朋友 | k1-03/k1-l03-word-18.mp3 | teacher |
+| k1-03 | word（友） | 好友 | k1-03/k1-l03-word-20.mp3 | teacher |
+| k1-03 | sentence（友） | 你是我的好朋友 | k1-03/k1-l03-sent-16.mp3 | teacher |
 | k1-03 | char（們） | 我們的們 | k1-03/k1-l03-char-13.mp3 | teacher |
-| k1-03 | word（們） | 我們 | k1-03/k1-l03-word-21.mp3 | non-teacher |
-| k1-03 | word（們） | 你們 | k1-03/k1-l03-word-22.mp3 | non-teacher |
-| k1-03 | sentence（們） | 我們是好朋友 | k1-03/k1-l03-sent-17.mp3 | non-teacher |
-| k1-03 | char（起） | 起，一起的起 | k1-03/k1-l03-char-14.mp3 | non-teacher |
-| k1-03 | word（起） | 一起 | k1-03/k1-l03-word-23.mp3 | non-teacher |
-| k1-03 | word（起） | 起來 | k1-03/k1-l03-word-24.mp3 | non-teacher |
-| k1-03 | sentence（起） | 我們一起玩 | k1-03/k1-l03-sent-18.mp3 | non-teacher |
-| k1-03 | quiz-full | 秋千好好玩 | k1-03/k1-l03-sent-05.mp3 | non-teacher |
-| k1-03 | quiz-full | 秋千好好玩 | k1-03/k1-l03-sent-05.mp3 | non-teacher |
-| k1-03 | quiz-full | 誰陪我玩？ | k1-03/k1-l03-sent-07.mp3 | non-teacher |
-| k1-03 | quiz-full | 你和我 | k1-03/k1-l03-word-05.mp3 | non-teacher |
-| k1-03 | quiz-full | 秋千好高啊 | k1-03/k1-l03-sent-08.mp3 | non-teacher |
-| k1-03 | quiz-full | 這是高山 | k1-03/k1-l03-sent-09.mp3 | non-teacher |
-| k1-03 | quiz-full | 這是大海 | k1-03/k1-l03-sent-14.mp3 | non-teacher |
-| k1-03 | quiz-full | 我到山上了 | k1-03/k1-l03-sent-12.mp3 | non-teacher |
-| k1-03 | quiz-full | 好大的山啊！ | k1-03/k1-l03-sent-13.mp3 | non-teacher |
-| k1-03 | quiz-full | 好朋友 | k1-03/k1-l03-word-19.mp3 | non-teacher |
-| k1-03 | quiz-full | 好朋友 | k1-03/k1-l03-word-19.mp3 | non-teacher |
-| k1-03 | quiz-full | 我們是好朋友 | k1-03/k1-l03-sent-17.mp3 | non-teacher |
-| k1-03 | quiz-full | 我們一起玩 | k1-03/k1-l03-sent-18.mp3 | non-teacher |
-| k1-03 | quiz-full | 你是我的好朋友 | k1-03/k1-l03-sent-16.mp3 | non-teacher |
-| k1-03 | story | 這是誰的秋千？ | k1-03/k1-l03-sent-02.mp3 | non-teacher |
-| k1-03 | story | 我和你玩秋千。 | k1-03/k1-l03-story-01.mp3 | non-teacher |
-| k1-03 | story | 秋千好高啊！ | k1-03/k1-l03-sent-08.mp3 | non-teacher |
-| k1-03 | story | 我到山上了。大海好大啊！ | k1-03/k1-l03-story-02.mp3 | non-teacher |
-| k1-03 | story | 我們是好朋友，我們一起玩。 | k1-03/k1-l03-story-03.mp3 | non-teacher |
+| k1-03 | word（們） | 我們 | k1-03/k1-l03-word-21.mp3 | teacher |
+| k1-03 | word（們） | 你們 | k1-03/k1-l03-word-22.mp3 | teacher |
+| k1-03 | sentence（們） | 我們是好朋友 | k1-03/k1-l03-sent-17.mp3 | teacher |
+| k1-03 | char（起） | 起，一起的起 | k1-03/k1-l03-char-14.mp3 | teacher |
+| k1-03 | word（起） | 一起 | k1-03/k1-l03-word-23.mp3 | teacher |
+| k1-03 | word（起） | 起來 | k1-03/k1-l03-word-24.mp3 | teacher |
+| k1-03 | sentence（起） | 我們一起玩 | k1-03/k1-l03-sent-18.mp3 | teacher |
+| k1-03 | quiz-full | 秋千好好玩 | k1-03/k1-l03-sent-05.mp3 | teacher |
+| k1-03 | quiz-clue（秋千好好玩） | □千好好玩 | k1-03/k1-03-cloze-01.mp3 | teacher |
+| k1-03 | quiz-full | 秋千好好玩 | k1-03/k1-l03-sent-05.mp3 | teacher |
+| k1-03 | quiz-clue（秋千好好玩） | 秋千好好□ | k1-03/k1-03-cloze-02.mp3 | teacher |
+| k1-03 | quiz-full | 我陪你玩秋千 | k1-03/k1-03-quiz-1029-15.mp3 | teacher |
+| k1-03 | quiz-clue（我陪你玩秋千） | 我陪你玩秋□ | k1-03/k1-03-cloze-03.mp3 | teacher |
+| k1-03 | quiz-full | 誰陪我玩？ | k1-03/k1-l03-sent-07.mp3 | teacher |
+| k1-03 | quiz-clue（誰陪我玩？） | 誰□我玩？ | k1-03/k1-03-cloze-04.mp3 | teacher |
+| k1-03 | quiz-full | 你和我 | k1-03/k1-l03-word-05.mp3 | teacher |
+| k1-03 | quiz-clue（你和我） | 你□我 | k1-03/k1-03-cloze-05.mp3 | teacher |
+| k1-03 | quiz-full | 秋千好高啊 | k1-03/k1-l03-sent-08.mp3 | teacher |
+| k1-03 | quiz-clue（秋千好高啊） | 秋千好□啊 | k1-03/k1-03-cloze-06.mp3 | teacher |
+| k1-03 | quiz-full | 這是高山 | k1-03/k1-l03-sent-09.mp3 | teacher |
+| k1-03 | quiz-clue（這是高山） | 這是高□ | k1-03/k1-03-cloze-07.mp3 | teacher |
+| k1-03 | quiz-full | 這是大海 | k1-03/k1-l03-sent-14.mp3 | teacher |
+| k1-03 | quiz-clue（這是大海） | 這是大□ | k1-03/k1-03-cloze-08.mp3 | teacher |
+| k1-03 | quiz-full | 我到山上了 | k1-03/k1-l03-sent-12.mp3 | teacher |
+| k1-03 | quiz-clue（我到山上了） | 我□山上了 | k1-03/k1-03-cloze-09.mp3 | teacher |
+| k1-03 | quiz-full | 好大的山啊！ | k1-03/k1-l03-sent-13.mp3 | teacher |
+| k1-03 | quiz-clue（好大的山啊！） | 好□的山啊！ | k1-03/k1-03-cloze-10.mp3 | teacher |
+| k1-03 | quiz-full | 好朋友 | k1-03/k1-l03-word-19.mp3 | teacher |
+| k1-03 | quiz-clue（好朋友） | 好朋□ | k1-03/k1-03-cloze-11.mp3 | teacher |
+| k1-03 | quiz-full | 好朋友 | k1-03/k1-l03-word-19.mp3 | teacher |
+| k1-03 | quiz-clue（好朋友） | 好□友 | k1-03/k1-03-cloze-12.mp3 | teacher |
+| k1-03 | quiz-full | 我們是好朋友 | k1-03/k1-l03-sent-17.mp3 | teacher |
+| k1-03 | quiz-clue（我們是好朋友） | 我□是好朋友 | k1-03/k1-03-cloze-13.mp3 | teacher |
+| k1-03 | quiz-full | 我們一起玩 | k1-03/k1-l03-sent-18.mp3 | teacher |
+| k1-03 | quiz-clue（我們一起玩） | 我們一□玩 | k1-03/k1-03-cloze-14.mp3 | teacher |
+| k1-03 | quiz-full | 你是我的好朋友 | k1-03/k1-l03-sent-16.mp3 | teacher |
+| k1-03 | quiz-clue（你是我的好朋友） | 你是我的好□友 | k1-03/k1-03-cloze-15.mp3 | teacher |
+| k1-03 | story | 這是誰的秋千？ | k1-03/k1-l03-sent-02.mp3 | teacher |
+| k1-03 | story | 我和你玩秋千。 | k1-03/k1-l03-story-01.mp3 | teacher |
+| k1-03 | story | 秋千好高啊！ | k1-03/k1-l03-sent-08.mp3 | teacher |
+| k1-03 | story | 我到山上了。大海好大啊！ | k1-03/k1-l03-story-02.mp3 | teacher |
+| k1-03 | story | 我們是好朋友，我們一起玩。 | k1-03/k1-l03-story-03.mp3 | teacher |
 | k1-04 | char（子） | 個子的子 | k1-04/k1-l04-char-01.mp3 | non-teacher |
 | k1-04 | word（子） | 個子 | k1-04/k1-l04-word-01.mp3 | non-teacher |
 | k1-04 | word（子） | 大個子 | k1-04/k1-l04-word-02.mp3 | non-teacher |
@@ -465,6 +482,7 @@
 | k1-05 | sentence（又） | 又是你！ | k1-05/k1-l05-sent-18.mp3 | non-teacher |
 | k1-05 | sentence（又） | 我看了又看 | k1-05/k1-l05-sent-19.mp3 | non-teacher |
 | k1-05 | quiz-full | 我們比一比 | k1-05/k1-l05-sent-01.mp3 | non-teacher |
+| k1-05 | quiz-clue（我們比一比） | 我們 | k1-03/k1-l03-word-21.mp3 | teacher |
 | k1-05 | quiz-full | 開門 | k1-05/k1-l05-word-04.mp3 | non-teacher |
 | k1-05 | quiz-full | 門裡有人 | k1-05/k1-l05-sent-03.mp3 | non-teacher |
 | k1-05 | quiz-clue（門裡有人） | 有人 | k1-05/k1-l05-word-08.mp3 | non-teacher |
@@ -858,6 +876,7 @@
 | k1b-03 | quiz-clue（我就來了） | 來了 | k1b-03/k1b-l03-word-09.mp3 | non-teacher |
 | k1b-03 | quiz-full | 桌上有菜 | k1b-03/k1b-l03-sent-25.mp3 | non-teacher |
 | k1b-03 | quiz-full | 這是真的 | k1b-03/k1b-l03-sent-31.mp3 | non-teacher |
+| k1b-03 | quiz-clue（這是真的） | 這是□的 | k1-02/k1-02-cloze-09.mp3 | teacher |
 | k1b-03 | quiz-full | 菜好好吃 | k1b-03/k1b-l03-sent-23.mp3 | non-teacher |
 | k1b-03 | story | 媽媽的音樂會開始了。 | k1b-03/k1b-l03-story-01.mp3 | non-teacher |
 | k1b-03 | story | 媽媽唱歌，我聽音樂。 | k1b-03/k1b-l03-story-02.mp3 | non-teacher |
@@ -950,6 +969,7 @@
 | k1b-04 | quiz-full | 我家在這裡 | k1b-04/k1b-l04-sent-05.mp3 | non-teacher |
 | k1b-04 | quiz-full | 把鞋子脫了 | k1b-04/k1b-l04-sent-07.mp3 | non-teacher |
 | k1b-04 | quiz-full | 我們回家 | k1b-04/k1b-l04-sent-06.mp3 | non-teacher |
+| k1b-04 | quiz-clue（我們回家） | 我們 | k1-03/k1-l03-word-21.mp3 | teacher |
 | k1b-04 | quiz-full | 我把鞋脫了 | k1b-04/k1b-l04-sent-09.mp3 | non-teacher |
 | k1b-04 | quiz-full | 這是我爸爸 | k1b-04/k1b-l04-sent-11.mp3 | non-teacher |
 | k1b-04 | quiz-full | 我靠著爸爸 | k1b-04/k1b-l04-sent-13.mp3 | non-teacher |
@@ -1181,6 +1201,7 @@
 | k1b-06 | quiz-full | 奶奶您好 | k1b-06/k1b-l06-sent-28.mp3 | non-teacher |
 | k1b-06 | quiz-clue（奶奶您好） | 奶奶 | k1b-06/k1b-l06-word-01.mp3 | non-teacher |
 | k1b-06 | quiz-full | 我們都來了 | k1b-06/k1b-l06-sent-30.mp3 | non-teacher |
+| k1b-06 | quiz-clue（我們都來了） | 我們 | k1-03/k1-l03-word-21.mp3 | teacher |
 | k1b-06 | quiz-full | 奶奶好歡喜 | k1b-06/k1b-l06-sent-25.mp3 | non-teacher |
 | k1b-06 | story | 奶奶來了，我跟著奶奶。 | k1b-06/k1b-l06-story-01.mp3 | non-teacher |
 | k1b-06 | story | 我是奶奶的小跟班。 | k1b-06/k1b-l06-story-02.mp3 | non-teacher |
@@ -1391,6 +1412,7 @@
 | k1b-08 | quiz-full | 金魚來了 | k1b-08/k1b-l08-sent-28.mp3 | non-teacher |
 | k1b-08 | quiz-full | 魚游來游去 | k1b-08/k1b-l08-sent-30.mp3 | non-teacher |
 | k1b-08 | quiz-full | 水缸好大 | k1b-08/k1b-l08-sent-27.mp3 | non-teacher |
+| k1b-08 | quiz-clue（水缸好大） | 好大 | k1-03/k1-l03-word-16.mp3 | teacher |
 | k1b-08 | story | 下雨了，妹妹穿上雨鞋。 | k1b-08/k1b-l08-story-01.mp3 | non-teacher |
 | k1b-08 | story | 一雙雨鞋，雨滴落下來。 | k1b-08/k1b-l08-story-02.mp3 | teacher |
 | k1b-08 | story | 水滴像珍珠，落在水面。 | k1b-08/k1b-l08-story-03.mp3 | teacher |
@@ -1490,6 +1512,7 @@
 | k1b-09 | quiz-full | 我低頭看花 | k1b-09/k1b-l09-sent-17.mp3 | non-teacher |
 | k1b-09 | quiz-full | 我刷鞋子 | k1b-09/k1b-l09-sent-19.mp3 | non-teacher |
 | k1b-09 | quiz-full | 大樹好高 | k1b-09/k1b-l09-sent-21.mp3 | non-teacher |
+| k1b-09 | quiz-clue（大樹好高） | 好高 | k1-03/k1-l03-word-10.mp3 | teacher |
 | k1b-09 | quiz-full | 我看小馬 | k1b-09/k1b-l09-sent-16.mp3 | non-teacher |
 | k1b-09 | quiz-full | 葉子在樹上 | k1b-09/k1b-l09-sent-23.mp3 | non-teacher |
 | k1b-09 | quiz-full | 我認得他 | k1b-09/k1b-l09-sent-27.mp3 | non-teacher |
@@ -1837,8 +1860,6 @@
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | non-teacher |
 | common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
 | common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
-| k1-02 | quiz-clue（這是我的） | 這是 | — | tts |
-| k1-05 | quiz-clue（我們比一比） | 我們 | — | tts |
 | k1-05 | quiz-clue（這是什麼？） | 這是 | — | tts |
 | k1-05 | quiz-clue（青蛙王子） | 青蛙 | — | tts |
 | k1-06 | quiz-clue（你說什麼？） | 什麼？ | — | tts |
@@ -1853,9 +1874,7 @@
 | k1b-03 | quiz-clue（媽媽會唱歌） | 唱歌 | — | tts |
 | k1b-03 | quiz-clue（小鳥來了） | 小鳥 | — | tts |
 | k1b-03 | quiz-clue（一陣風來了） | 風來了 | — | tts |
-| k1b-03 | quiz-clue（這是真的） | 這是 | — | tts |
 | k1b-04 | quiz-clue（我家在這裡） | 在這裡 | — | tts |
-| k1b-04 | quiz-clue（我們回家） | 我們 | — | tts |
 | k1b-04 | quiz-clue（我看見小鳥） | 小鳥 | — | tts |
 | k1b-04 | quiz-clue（小船來了） | 來了 | — | tts |
 | k1b-04 | quiz-clue（這是港口） | 這是 | — | tts |
@@ -1864,16 +1883,13 @@
 | k1b-05 | quiz-clue（小鳥才來） | 小鳥 | — | tts |
 | k1b-05 | quiz-clue（外公來了） | 來了 | — | tts |
 | k1b-06 | quiz-clue（這是卡片） | 這是 | — | tts |
-| k1b-06 | quiz-clue（我們都來了） | 我們 | — | tts |
 | k1b-06 | quiz-clue（我們都來了） | 來了 | — | tts |
 | k1b-07 | quiz-clue（白鵝來了） | 來了 | — | tts |
 | k1b-08 | quiz-clue（珍珠在水裡） | 在水裡 | — | tts |
 | k1b-08 | quiz-clue（雨落下來） | 下來 | — | tts |
 | k1b-08 | quiz-clue（水面有花） | 有花 | — | tts |
-| k1b-08 | quiz-clue（水缸好大） | 好大 | — | tts |
 | k1b-09 | quiz-clue（小馬來了） | 來了 | — | tts |
 | k1b-09 | quiz-clue（我刷鞋子） | 鞋子 | — | tts |
-| k1b-09 | quiz-clue（大樹好高） | 好高 | — | tts |
 | k1b-09 | quiz-clue（媽媽送我來） | 媽媽 | — | tts |
 | k1b-10 | quiz-clue（風箏線好長） | 好長 | — | tts |
 | k1b-10 | quiz-clue（大風來了） | 來了 | — | tts |
@@ -1890,31 +1906,6 @@
 | k1b-12 | quiz-clue（我停下來） | 下來 | — | tts |
 | k1b-12 | quiz-clue（休息好了） | 好了 | — | tts |
 | k1b-12 | quiz-clue（魚兒游水） | 游水 | — | tts |
-| k1-02 | quiz-clue（這是我的） | 的 | — | tts |
-| k1-03 | quiz-clue（秋千好好玩） | 千好好玩 | — | tts |
-| k1-03 | quiz-clue（秋千好好玩） | 秋千好好 | — | tts |
-| k1-03 | quiz-clue（我陪你玩秋千） | 我陪你玩秋 | — | tts |
-| k1-03 | quiz-clue（誰陪我玩？） | 誰 | — | tts |
-| k1-03 | quiz-clue（誰陪我玩？） | 我玩？ | — | tts |
-| k1-03 | quiz-clue（你和我） | 你 | — | tts |
-| k1-03 | quiz-clue（你和我） | 我 | — | tts |
-| k1-03 | quiz-clue（秋千好高啊） | 秋千好 | — | tts |
-| k1-03 | quiz-clue（秋千好高啊） | 啊 | — | tts |
-| k1-03 | quiz-clue（這是高山） | 這是高 | — | tts |
-| k1-03 | quiz-clue（這是大海） | 這是大 | — | tts |
-| k1-03 | quiz-clue（我到山上了） | 我 | — | tts |
-| k1-03 | quiz-clue（我到山上了） | 山上了 | — | tts |
-| k1-03 | quiz-clue（好大的山啊！） | 好 | — | tts |
-| k1-03 | quiz-clue（好大的山啊！） | 的山啊！ | — | tts |
-| k1-03 | quiz-clue（好朋友） | 好朋 | — | tts |
-| k1-03 | quiz-clue（好朋友） | 好 | — | tts |
-| k1-03 | quiz-clue（好朋友） | 友 | — | tts |
-| k1-03 | quiz-clue（我們是好朋友） | 我 | — | tts |
-| k1-03 | quiz-clue（我們是好朋友） | 是好朋友 | — | tts |
-| k1-03 | quiz-clue（我們一起玩） | 我們一 | — | tts |
-| k1-03 | quiz-clue（我們一起玩） | 玩 | — | tts |
-| k1-03 | quiz-clue（你是我的好朋友） | 你是我的好 | — | tts |
-| k1-03 | quiz-clue（你是我的好朋友） | 友 | — | tts |
 | k1-04 | quiz-clue（他是大個子） | 他是大個 | — | tts |
 | k1-04 | quiz-clue（我是小個子） | 我是 | — | tts |
 | k1-04 | quiz-clue（下課了！） | 下 | — | tts |
@@ -2047,7 +2038,6 @@
 | k1b-03 | quiz-clue（我吃青菜） | 我吃青 | — | tts |
 | k1b-03 | quiz-clue（我就來了） | 我 | — | tts |
 | k1b-03 | quiz-clue（桌上有菜） | 上有菜 | — | tts |
-| k1b-03 | quiz-clue（這是真的） | 的 | — | tts |
 | k1b-03 | quiz-clue（菜好好吃） | 菜好 | — | tts |
 | k1b-03 | quiz-clue（菜好好吃） | 吃 | — | tts |
 | k1b-04 | quiz-clue（這是我的鞋子） | 子 | — | tts |
@@ -2292,7 +2282,6 @@
 | k1b-12 | quiz-clue（我們加油） | 我們加 | — | tts |
 | k1b-12 | quiz-clue（我幫媽媽） | 我幫媽 | — | tts |
 | common | interface | 測驗做完了，得到 0 顆星！ | — | tts |
-| k1-03 | quiz-full | 我陪你玩秋千 | — | tts |
 | k1-04 | quiz-full | 你看！好多人 | — | tts |
 | k1-04 | quiz-full | 好開心 | — | tts |
 | k1-05 | quiz-full | 晚上好 | — | tts |

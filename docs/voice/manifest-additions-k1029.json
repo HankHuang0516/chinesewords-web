@@ -411,5 +411,200 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "k1-03-quiz-1029-15",
+  "text": "我陪你玩秋千",
+  "zhuyin": "ㄨㄛˇ ㄆㄟˊ ㄋㄧˇ ㄨㄢˊ ㄑㄧㄡ ㄑㄧㄢ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-quiz-1029-15.mp3"
+ },
+ {
+  "id": "k1-02-cloze-09",
+  "text": "這是□的",
+  "zhuyin": "ㄓㄜˋ ㄕˋ □ ˙ㄉㄜ",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-03"
+   }
+  ]
+ },
+ {
+  "id": "k1-03-cloze-01",
+  "text": "□千好好玩",
+  "zhuyin": "□ ㄑㄧㄢ ㄏㄠˇ ㄏㄠˇ ㄨㄢˊ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-01.mp3"
+ },
+ {
+  "id": "k1-03-cloze-02",
+  "text": "秋千好好□",
+  "zhuyin": "ㄑㄧㄡ ㄑㄧㄢ ㄏㄠˇ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-02.mp3"
+ },
+ {
+  "id": "k1-03-cloze-03",
+  "text": "我陪你玩秋□",
+  "zhuyin": "ㄨㄛˇ ㄆㄟˊ ㄋㄧˇ ㄨㄢˊ ㄑㄧㄡ □",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-03.mp3"
+ },
+ {
+  "id": "k1-03-cloze-04",
+  "text": "誰□我玩？",
+  "zhuyin": "ㄕㄟˊ □ ㄨㄛˇ ㄨㄢˊ？",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-04.mp3"
+ },
+ {
+  "id": "k1-03-cloze-05",
+  "text": "你□我",
+  "zhuyin": "ㄋㄧˇ □ ㄨㄛˇ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-05.mp3"
+ },
+ {
+  "id": "k1-03-cloze-06",
+  "text": "秋千好□啊",
+  "zhuyin": "ㄑㄧㄡ ㄑㄧㄢ ㄏㄠˇ □ ˙ㄚ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-06.mp3"
+ },
+ {
+  "id": "k1-03-cloze-07",
+  "text": "這是高□",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄍㄠ □",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-07.mp3"
+ },
+ {
+  "id": "k1-03-cloze-08",
+  "text": "這是大□",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄉㄚˋ □",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-08.mp3"
+ },
+ {
+  "id": "k1-03-cloze-09",
+  "text": "我□山上了",
+  "zhuyin": "ㄨㄛˇ □ ㄕㄢ ㄕㄤˋ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-09.mp3"
+ },
+ {
+  "id": "k1-03-cloze-10",
+  "text": "好□的山啊！",
+  "zhuyin": "ㄏㄠˇ □ ˙ㄉㄜ ㄕㄢ ˙ㄚ！",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-10.mp3"
+ },
+ {
+  "id": "k1-03-cloze-11",
+  "text": "好朋□",
+  "zhuyin": "ㄏㄠˇ ㄆㄥˊ □",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-11.mp3"
+ },
+ {
+  "id": "k1-03-cloze-12",
+  "text": "好□友",
+  "zhuyin": "ㄏㄠˇ □ ㄧㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-12.mp3"
+ },
+ {
+  "id": "k1-03-cloze-13",
+  "text": "我□是好朋友",
+  "zhuyin": "ㄨㄛˇ □ ㄕˋ ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-13.mp3"
+ },
+ {
+  "id": "k1-03-cloze-14",
+  "text": "我們一□玩",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄧ □ ㄨㄢˊ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-14.mp3"
+ },
+ {
+  "id": "k1-03-cloze-15",
+  "text": "你是我的好□友",
+  "zhuyin": "ㄋㄧˇ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄏㄠˇ □ ㄧㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-03-cloze-15.mp3"
+ },
+ {
+  "id": "k1-l03-word-21",
+  "text": "我們",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ",
+  "kind": "word",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-l03-word-21.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1-05"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "k1b-04"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "k1b-06"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l03-word-16",
+  "text": "好大",
+  "zhuyin": "ㄏㄠˇ ㄉㄚˋ",
+  "kind": "word",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-l03-word-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l03-word-10",
+  "text": "好高",
+  "zhuyin": "ㄏㄠˇ ㄍㄠ",
+  "kind": "word",
+  "lesson": "k1-03",
+  "file": "public/voice/k1-03/k1-l03-word-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-09"
+   }
+  ],
+  "alias": true
  }
 ]
