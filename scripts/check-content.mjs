@@ -15,25 +15,7 @@ export const BENCHMARK = {
   storyPages: 5, // 現行 19 課全數 5 頁
 };
 
-// 12/25 南一四年級拿掉 113 題「同一句只換一個字、四個選項都說得通」的題目後，這 23 回剩 3～4 題。
-// 格式：課 → 第幾回（從 0 起）→ 題數。只准變短：題數變少會擋，補回 5 題以上沒從名單拿掉也會擋。
-export const SHORT_QUIZ_GROUPS = {
-  'nani-g4-a-l01': { 2: 3, 3: 4 },
-  'nani-g4-a-l02': { 0: 4, 1: 4, 3: 4 },
-  'nani-g4-a-l04': { 3: 4 },
-  'nani-g4-a-l05': { 3: 4 },
-  'nani-g4-a-l08': { 0: 4, 2: 4, 3: 4 },
-  'nani-g4-a-l09': { 2: 3 },
-  'nani-g4-a-l10': { 1: 4, 3: 4 },
-  'nani-g4-a-l11': { 2: 4, 3: 4 },
-  'nani-g4-a-l12': { 3: 4 },
-  'nani-g4-b-l02': { 3: 4 },
-  'nani-g4-b-l06': { 2: 4, 3: 4 },
-  'nani-g4-b-l07': { 3: 4 },
-  'nani-g4-b-l08': { 3: 4 },
-  'nani-g4-b-l10': { 2: 4 },
-  'nani-g4-b-l11': { 2: 4 },
-};
+// 看板 #1013：南一四年級補回每回至少 5 題，「只放行 23 回」名單已拿掉。
 
 const PUBLISHERS = ['kangxuan', 'nani', 'hanlin'];
 const BOOK_ID_RE = /^(kangxuan|nani|hanlin)-g([1-6])-([ab])$/;
@@ -209,12 +191,9 @@ export function validateContent(input) {
       err('quiz-group-count', `${lessonId} 測驗組數 ${(lesson.quizzes ?? []).length} 與 groups ${(lesson.groups ?? []).length} 不符`);
     }
     for (const [groupIndex, quiz] of (lesson.quizzes ?? []).entries()) {
-      const short = SHORT_QUIZ_GROUPS[lessonId]?.[groupIndex];
-      const floor = short ?? BENCHMARK.quizItemsPerGroup;
       const count = (quiz.items ?? []).length;
-      if (count < floor) err('missing-quiz-items', `${lessonId} 測驗題數 ${count} < 標桿 ${floor}`);
-      if (short && count >= BENCHMARK.quizItemsPerGroup) {
-        err('short-quiz-stale', `${lessonId} 第 ${groupIndex + 1} 回已有 ${count} 題，請從 SHORT_QUIZ_GROUPS 拿掉`);
+      if (count < BENCHMARK.quizItemsPerGroup) {
+        err('missing-quiz-items', `${lessonId} 測驗題數 ${count} < 標桿 ${BENCHMARK.quizItemsPerGroup}`);
       }
       for (const item of quiz.items ?? []) {
         stats.quizItems++;

@@ -303,15 +303,34 @@ export function nextRound(session: ExamSession): ExamSession {
   return { ...session, round: session.round + 1, queue, cursor: 0 };
 }
 
-export function loadExamSettings(): ExamSettings {
+export function examSettingsStorageKey(): string {
+  return storageKey(EXAM_SETTINGS_KEY);
+}
+
+/** Read failures are different from a genuinely missing settings record. */
+export function readExamSettingsSnapshot(): ExamSettings | null {
   try {
-    const raw = localStorage.getItem(storageKey(EXAM_SETTINGS_KEY));
-    if (raw) {
-      const j = JSON.parse(raw) as Partial<ExamSettings>;
-      return { ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {} };
-    }
-  } catch { /* 存不到用預設 */ }
-  return { ranges: {}, grade6Lesson9: false };
+    const raw = localStorage.getItem(examSettingsStorageKey());
+    if (raw === null) return { ranges: {}, grade6Lesson9: false };
+    const j = JSON.parse(raw) as Partial<ExamSettings>;
+    if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+    return { ...j, ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {} };
+  } catch { return null; }
+}
+
+export function loadExamSettings(): ExamSettings {
+  return readExamSettingsSnapshot() ?? { ranges: {}, grade6Lesson9: false };
+}
+
+/** Merge only the user's current edit into the latest readable record. */
+export function updateExamSettings(edit: (latest: ExamSettings) => ExamSettings): ExamSettings | null {
+  const latest = readExamSettingsSnapshot();
+  if (!latest) return null;
+  try {
+    const next = edit(latest);
+    localStorage.setItem(examSettingsStorageKey(), JSON.stringify(next));
+    return next;
+  } catch { return null; }
 }
 
 export function saveExamSettings(settings: ExamSettings): void {

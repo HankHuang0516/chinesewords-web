@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { SHORT_QUIZ_GROUPS } from '../scripts/check-content.mjs';
 import { lessonArtId } from '../src/art/Art';
 
 type Item = { sentence: string; blank: number; answer: string; options: string[]; art: string };
@@ -38,13 +37,12 @@ it('負控：三課共用同一句長題幹會被抓到', () => {
   expect(repeatedStems([make('a', '骨'), make('b', '粥'), make('c', '煮')])).toHaveLength(1);
 });
 
-it('南一四年級每一回至少 3 題，不足 5 題的回合只有名單上這些', () => {
-  const short: Record<string, Record<number, number>> = {};
-  for (const l of lessons) l.quizzes.forEach((q, i) => {
-    expect(q.items.length, `${l.id} 第 ${i + 1} 回`).toBeGreaterThanOrEqual(3);
-    if (q.items.length < 5) (short[l.id] ??= {})[i] = q.items.length;
-  });
-  expect(short).toEqual(SHORT_QUIZ_GROUPS);
+it('南一四年級每一回至少 5 題（看板 #1013 補齊，只放行名單已拿掉）', () => {
+  for (const l of lessons.filter((x) => x.id.startsWith('nani-g4-'))) {
+    l.quizzes.forEach((q, i) => {
+      expect(q.items.length, `${l.id} 第 ${i + 1} 回`).toBeGreaterThanOrEqual(5);
+    });
+  }
 });
 
 // 圖和句子的對應逐張打開看過才鎖。左右手看的是圖中女孩自己的左右手（她面向我們，舉畫面右邊那隻＝她的左手）。
