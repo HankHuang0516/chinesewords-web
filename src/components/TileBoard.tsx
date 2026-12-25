@@ -97,9 +97,11 @@ export function TileBoard({
   const [done, setDone] = useState(completed);
   const completionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const returningGeneration = useRef(0);
   useEffect(() => () => {
     if (completionTimer.current) clearTimeout(completionTimer.current);
     if (shakeTimer.current) clearTimeout(shakeTimer.current);
+    ++returningGeneration.current;
   }, []);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tileRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -107,7 +109,6 @@ export function TileBoard({
   const [returning, setReturning] = useState<{
     tileId: string; fromX: number; fromY: number; toX: number; toY: number; started: boolean;
   } | null>(null);
-  const returningRef = useRef<string | null>(null);
   const dragRef = useRef<DragState | null>(null);
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
@@ -141,7 +142,7 @@ export function TileBoard({
         const slotRect = slotRefs.current[slotIndex]?.getBoundingClientRect();
         const tileRect = tileRefs.current.get(tileId)?.getBoundingClientRect();
         if (slotRect && tileRect) {
-          returningRef.current = tileId;
+          const generation = ++returningGeneration.current;
           setReturning({
             tileId,
             fromX: slotRect.left + slotRect.width / 2,
@@ -151,10 +152,13 @@ export function TileBoard({
             started: false,
           });
           if (typeof requestAnimationFrame === 'function') {
-            requestAnimationFrame(() => requestAnimationFrame(() =>
-              setReturning((r) => (r ? { ...r, started: true } : r))));
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              if (returningGeneration.current === generation) {
+                setReturning((r) => (r ? { ...r, started: true } : r));
+              }
+            }));
           }
-          setTimeout(() => { if (returningRef.current === tileId) { returningRef.current = null; setReturning(null); } }, 950);
+          setTimeout(() => { if (returningGeneration.current === generation) setReturning(null); }, 950);
         }
         if (!onWrong?.(tile.item.c, slotIndex, tile.item.z)) sayFeedback('wrong');
       }
@@ -258,7 +262,7 @@ export function TileBoard({
               onPointerDown={(e) => {
                 if (!e.isPrimary || e.button !== 0 || dragRef.current) return;
                 e.preventDefault();
-                stopSaying(); returningRef.current = null; setReturning(null);
+                stopSaying(); ++returningGeneration.current; setReturning(null);
                 const next = {
                   pointerId: e.pointerId,
                   tileId: t.id,
