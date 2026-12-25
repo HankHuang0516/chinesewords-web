@@ -260,10 +260,33 @@ export function sayFeedback(kind: FeedbackKind, detail?: string): void {
 // 前後段錄音由 Mac 放 common 索引（索引字即下列文字）；中段用現有字卡錄音。
 const WRONG_RETRY_LINES = ['再試試看', '沒關係，再試一次', '加油，再想一想'];
 let wrongRetryIndex = 0;
+// 看板 #1060（Mac 定案）：字卡有錄音才念三段「這個是＋字卡錄音＋重試詞」；
+// 沒有單字錄音（拼句／拼詞／小測驗選到非本課字）就不念「這個是」，
+// 直接念重試詞，不留話沒講完的感覺，也不用裝置 TTS 冒充老師錄音。
+export function wrongCardParts(charSay: string, retry: string, hasCharRecording: boolean): Part[] {
+  if (!hasCharRecording) return [textPart(retry, undefined, true)];
+  return [
+    textPart('這個是', undefined, true),
+    { kind: 'pause', value: '' },
+    textPart(charSay, undefined, true),
+    { kind: 'pause', value: '' },
+    textPart(retry, undefined, true),
+  ];
+}
 export function sayWrongCard(charSay: string): void {
   if (!currentSettings().voice) return;
   const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
-  playParts([textPart('這個是', undefined, true), { kind: 'pause', value: '' }, textPart(charSay, undefined, true), { kind: 'pause', value: '' }, textPart(retry, undefined, true)]);
+  // 先查字卡錄音在不在再開口；查詢期間小朋友再拿卡／選對／離開，
+  // stopSaying 會推進 playbackId，舊查詢回來就不再出聲。
+  const startedAt = playbackId;
+  const play = (hasCharRecording: boolean) => {
+    if (playbackId !== startedAt) return;
+    playParts(wrongCardParts(charSay, retry, hasCharRecording));
+  };
+  void findRecording(charSay).then(
+    (recording) => play(Boolean(recording)),
+    (error) => { console.error(error); play(false); },
+  );
 }
 
 /** #1028 再聽一次只念該字，不重念前導。 */
