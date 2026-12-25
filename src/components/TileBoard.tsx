@@ -92,7 +92,9 @@ export function TileBoard({
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tileRefs = useRef(new Map<string, HTMLButtonElement>());
   const [returning, setReturning] = useState<{ tileId: string; fromX: number; fromY: number; toX: number; toY: number; started: boolean } | null>(null);
-  const returningRef = useRef<string | null>(null);
+  const returningRef = useRef<number | null>(null);
+  const returningGeneration = useRef(0);
+  useEffect(() => () => { returningRef.current = null; }, []);
   const dragRef = useRef<DragState | null>(null);
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
@@ -123,10 +125,11 @@ export function TileBoard({
         const slotRect = slotRefs.current[slotIndex]?.getBoundingClientRect();
         const tileRect = tileRefs.current.get(tileId)?.getBoundingClientRect();
         if (slotRect && tileRect) {
-          returningRef.current = tileId;
+          const generation = ++returningGeneration.current;
+          returningRef.current = generation;
           setReturning({ tileId, fromX: slotRect.left + slotRect.width / 2, fromY: slotRect.top + slotRect.height / 2, toX: tileRect.left + tileRect.width / 2, toY: tileRect.top + tileRect.height / 2, started: false });
-          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(() => setReturning((r) => (r ? { ...r, started: true } : r))));
-          setTimeout(() => { if (returningRef.current === tileId) { returningRef.current = null; setReturning(null); } }, 950);
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(() => { if (returningRef.current === generation) setReturning((r) => (r ? { ...r, started: true } : r)); }));
+          setTimeout(() => { if (returningRef.current === generation) { returningRef.current = null; setReturning(null); } }, 950);
         }
         if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong', '再試一次');
       }
