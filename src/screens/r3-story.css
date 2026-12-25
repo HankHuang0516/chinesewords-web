@@ -328,7 +328,9 @@
   #root .clay-r3-story .story-words .ruby-line { padding: 0 !important; }
   #root .clay-r3-story .r3-story-prev { left: calc(var(--space-16) * -1); }
   #root .clay-r3-story .r3-story-next { right: calc(var(--space-16) * -1); }
-  #root .clay-r3-story .story-page-no { bottom: calc(var(--space-12) * -1); }
+  /* 看板 #1003：360×640 長故事最後一列字底與頁碼頂重疊 1–2px
+     （story-long-pages covered: story-page-no 2 筆），頁碼再下移 8px。 */
+  #root .clay-r3-story .story-page-no { bottom: calc((var(--space-12) + 8px) * -1); }
   #root .clay-r3-story .r3-story-finish { min-height: 0; }
   #root .clay-r3-story .r3-story-sleeping { bottom: var(--space-8); }
 }
