@@ -5,7 +5,7 @@ import { RubyLine } from '../components/Ruby';
 import { otherReadingIn } from '../data/reading';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
-import { say, sayFeedback, stopSaying } from '../speech/say';
+import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
@@ -697,7 +697,7 @@ export function CharFlow({
             completed={wordDone}
             hintAfter={2}
             hideZhuyinLabel={!zhuyinRevealed}
-            onWrong={() => setZhuyinRevealed(true)}
+            onWrong={(chose) => { setZhuyinRevealed(true); sayWrongCard(lesson.chars.find((ch) => ch.char === chose)?.say ?? chose); return true; }}
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);
@@ -761,7 +761,7 @@ export function CharFlow({
                 tiles={sentTiles}
                 hintAfter={2}
                 hideZhuyinLabel={!sentZhuyinRevealed}
-                onWrong={() => setSentZhuyinRevealed(true)}
+                onWrong={(chose) => { setSentZhuyinRevealed(true); sayWrongCard(lesson.chars.find((ch) => ch.char === chose)?.say ?? chose); return true; }}
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');

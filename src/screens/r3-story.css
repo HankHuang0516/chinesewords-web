@@ -85,7 +85,9 @@
 #root .clay-r3-story .r3-story-turn:disabled { opacity: .72; cursor: default; }
 #root .clay-r3-story .story-page-no {
   position: absolute;
-  z-index: 2;
+  /* 看板 #1003 deploy-audit：長故事末頁頁碼與完成區同 z-index 2、後者
+     DOM 在後會蓋住頁碼字（text-covered 2 筆），頁碼疊序高一階。 */
+  z-index: 3;
   left: 50%;
   bottom: -14px;
   transform: translateX(-50%);
@@ -326,7 +328,9 @@
   #root .clay-r3-story .story-words .ruby-line { padding: 0 !important; }
   #root .clay-r3-story .r3-story-prev { left: calc(var(--space-16) * -1); }
   #root .clay-r3-story .r3-story-next { right: calc(var(--space-16) * -1); }
-  #root .clay-r3-story .story-page-no { bottom: calc(var(--space-12) * -1); }
+  /* 看板 #1003：360×640 長故事最後一列字底與頁碼頂重疊 1–2px
+     （story-long-pages covered: story-page-no 2 筆），頁碼再下移 8px。 */
+  #root .clay-r3-story .story-page-no { bottom: calc((var(--space-12) + 8px) * -1); }
   #root .clay-r3-story .r3-story-finish { min-height: 0; }
   #root .clay-r3-story .r3-story-sleeping { bottom: var(--space-8); }
 }

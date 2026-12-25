@@ -1,4 +1,6 @@
 import { storageKey } from '../support/qa-mode';
+import type { ExamSession } from '../exam-review/review';
+import { isExamSession } from '../exam-review/session-validation';
 
 // 進度存 localStorage 一個 JSON，帶 version 方便之後升級。
 export interface CharProgress {
@@ -30,12 +32,15 @@ export interface Progress {
   storyRead: Record<string, boolean>;
   totalSeconds: number;
   supporterConfirmed?: boolean;
+  // Undefined is a pre-migration save; null is an explicit cleared exam.
+  examSession?: ExamSession | null;
   // 首次手勢引導看過的關卡（看板 #179）：guideKey -> true；清除進度即重設
   guidesSeen: Record<string, boolean>;
 }
 
 // QA 版（?qa=1）用 -qa 後綴 key 與正式存檔隔離；正式模式 key 與舊版逐字相同。
 const KEY = storageKey('chinesewords-progress');
+const LEGACY_EXAM_KEY = storageKey('chinesewords-exam-review-session');
 
 export function emptyProgress(): Progress {
   return {
@@ -136,6 +141,7 @@ export function migrate(raw: unknown): Progress {
       totalSeconds: Number.isFinite(r.totalSeconds) ? Math.max(0, r.totalSeconds!) : 0,
       guidesSeen: migrateTrueMap(r.guidesSeen),
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
+      ...(r.examSession !== undefined ? { examSession: isExamSession(r.examSession) ? r.examSession : null } : {}),
     };
   }
   // 未來版本在這裡升級；不認得的就從頭開始，不讓小朋友卡住
@@ -157,7 +163,19 @@ export function readProgressSnapshot(fallback: Progress = emptyProgress()): Prog
   }
   try {
     // #599：已移除 key 表示已清除；不可回舊 fallback 讓舊進度復活。
-    return { raw, progress: raw === null ? emptyProgress() : migrate(JSON.parse(raw)) };
+    const progress = raw === null ? emptyProgress() : migrate(JSON.parse(raw));
+    // Older installs saved the exam separately. Import it only until the
+    // first successful single-envelope save, including explicit null.
+    if (progress.examSession === undefined) {
+      try {
+        const legacy = localStorage.getItem(LEGACY_EXAM_KEY);
+        if (legacy) {
+          const session: unknown = JSON.parse(legacy);
+          if (isExamSession(session)) progress.examSession = session;
+        }
+      } catch { /* a bad/unreadable legacy exam must not hide normal progress */ }
+    }
+    return { raw, progress };
   } catch {
     return { raw, progress: fallback };
   }
@@ -170,6 +188,11 @@ export function loadProgress(fallback: Progress = emptyProgress()): Progress {
 export function saveProgress(p: Progress): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
+    // Only retire the old key after the atomic envelope write succeeds.
+    // If removal is refused, the explicit field still overrides that key.
+    if (p.examSession !== undefined) {
+      try { localStorage.removeItem(LEGACY_EXAM_KEY); } catch { /* authoritative envelope already stored */ }
+    }
     return true;
   } catch {
     // 一般練習可保留記憶體狀態，明確的匯入則需確認寫入。

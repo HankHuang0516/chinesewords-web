@@ -6,7 +6,7 @@ import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
-import { SPOKEN_PAUSE, say, sayFeedback, stopSaying } from '../speech/say';
+import { SPOKEN_PAUSE, say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
@@ -30,6 +30,11 @@ export interface QuizResult {
   /** itemIndex 是教材順序的位置，item 是題目內容（quizItemKey） */
   mistakes: { itemIndex: number; item: string; chose: string }[];
 }
+
+/** 題目字數分四級，各種螢幕照這個決定字和圖要縮多少（樣式在 r3-quiz.css 最後）：
+ * s 一行、m 兩行；l、xl 用大字會排到三行以上，把「下一題」擠出畫面。最長的題目 23 個字。 */
+export const promptSize = (length: number) =>
+  length > 12 ? 'xl' : length > 10 ? 'l' : length > 6 ? 'm' : 's';
 
 /** 小測驗：每段 5 題看圖填空、5 顆心、答錯碎心彈回、答對念整句。 */
 export function Quiz({
@@ -134,7 +139,9 @@ export function Quiz({
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
-      sayFeedback('wrong');
+      // 看板 #998：邊念「這個是X，再試試看」邊動畫移回（TileBoard）。
+      const wrongSay = lesson.chars.find((ch) => ch.char === chose)?.say ?? chose;
+      sayWrongCard(wrongSay);
     }
     return true;
   };
@@ -218,7 +225,7 @@ export function Quiz({
             )}</span>}
             <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {items.length} 題</span>
           </p>
-          <div className={`quiz-sentence ${zhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
+          <div className={`quiz-sentence ${zhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length > 6} data-prompt-size={promptSize(item.ruby.length)} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
             <TileBoard
               key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}

@@ -6,8 +6,7 @@
 // （#263）/故事+聽寫（#276）覆蓋每課、全部 id 唯一。缺字/錯注音/重複 id
 // 一律失敗，抽樣不算通過。
 // 接線片：quizzes 已轉 app 格式（均衡分組每組>=5題、sentence/blank/options/ruby/art），
-// #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（428/428，壼/礫部件組合，
-// 壼/礫 無資料 null+strokeNote）；index/books 只加本年級、資產已齊 open/live。
+// #263 原題庫 790 題保留在 quizBank；glyph 照 hanzi-writer-data（428/428，礫部件組合+strokeNote）；index/books 只加本年級、資產已齊 open/live。
 // 用法：node scripts/check-nani-g5-content.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
