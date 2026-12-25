@@ -6,6 +6,17 @@
   gap: 16px;
   padding: 16px;
 }
+/* 標題原本沒有底，手機上深色字直接壓在背景的太陽上。底牌、字級跟小測驗的標題一樣，字的位置不動。 */
+#root .quiz-bank-screen > .topbar .map-title {
+  font-size: var(--fs-xl);
+  color: var(--primary-ink);
+  background: var(--panel);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  #root .quiz-bank-screen > .topbar .map-title { font-size: var(--fs-lg); }
+}
 .quiz-bank-screen .quiz-progress,
 .quiz-bank-stem {
   background: var(--panel);

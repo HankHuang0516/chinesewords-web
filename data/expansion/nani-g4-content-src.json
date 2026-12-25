@@ -363,22 +363,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l01-c03",
-       "sourceType": "char_dictation",
-       "target": "季",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著季",
-       "blank": 21,
-       "answer": "季",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著季",
-       "options": [
-        "漫",
-        "素",
-        "季",
-        "戶"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l01-c04",
        "sourceType": "char_recognize",
        "target": "素",
@@ -498,22 +482,6 @@
         "嫩",
         "戶",
         "漫"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l01-c06",
-       "sourceType": "char_dictation",
-       "target": "繁",
-       "sentence": "小組比賽認字時，輪到繁這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "繁",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到繁這一張，大家都安靜下來想",
-       "options": [
-        "嫩",
-        "墨",
-        "繁",
-        "姿"
        ]
       },
       {
@@ -639,22 +607,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l01-c09",
-       "sourceType": "char_dictation",
-       "target": "簇",
-       "sentence": "黑板上只剩下簇還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "簇",
-       "pic": "🌳",
-       "art": "生活情境：黑板上只剩下簇還沒被圈起來，小文趕快補上",
-       "options": [
-        "嫩",
-        "繁",
-        "簇",
-        "墨"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l01-c10",
        "sourceType": "char_recognize",
        "target": "週",
@@ -684,22 +636,6 @@
         "素",
         "嫩",
         "繁"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l01-c12",
-       "sourceType": "char_dictation",
-       "target": "穫",
-       "sentence": "我把穫和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "穫",
-       "pic": "👩",
-       "art": "生活情境：我把穫和它的注音一起念給媽媽聽",
-       "options": [
-        "簇",
-        "穫",
-        "週",
-        "淡"
        ]
       },
       {
@@ -757,22 +693,6 @@
         "季",
         "素",
         "嫩"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l01-c15",
-       "sourceType": "char_dictation",
-       "target": "伴",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著伴",
-       "blank": 21,
-       "answer": "伴",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著伴",
-       "options": [
-        "姿",
-        "伴",
-        "簇",
-        "週"
        ]
       },
       {
@@ -1180,22 +1100,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l02-c03",
-       "sourceType": "char_dictation",
-       "target": "骨",
-       "sentence": "妹妹指著招牌上的骨，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "骨",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的骨，開心地說她認得這個字",
-       "options": [
-        "煮",
-        "粥",
-        "骨",
-        "汽"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l02-c04",
        "sourceType": "char_recognize",
        "target": "粥",
@@ -1251,22 +1155,6 @@
         "燙",
         "汽",
         "煮"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l02-c06",
-       "sourceType": "char_dictation",
-       "target": "換",
-       "sentence": "爺爺把換寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "換",
-       "pic": "📄",
-       "art": "生活情境：爺爺把換寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "燙",
-        "即",
-        "換",
-        "菜"
        ]
       },
       {
@@ -1328,22 +1216,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l02-c09",
-       "sourceType": "char_dictation",
-       "target": "齒",
-       "sentence": "弟弟練習寫齒，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "齒",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫齒，雖然歪歪的，還是很得意",
-       "options": [
-        "燙",
-        "換",
-        "齒",
-        "即"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l02-c10",
        "sourceType": "char_recognize",
        "target": "餐",
@@ -1373,22 +1245,6 @@
         "粥",
         "燙",
         "換"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l02-c12",
-       "sourceType": "char_dictation",
-       "target": "餓",
-       "sentence": "小安在生字簿上慢慢寫餓，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "餓",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫餓，寫完還檢查了一次筆畫",
-       "options": [
-        "齒",
-        "餓",
-        "餐",
-        "矯"
        ]
       },
       {
@@ -1494,22 +1350,6 @@
         "骨",
         "粥",
         "燙"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l02-c15",
-       "sourceType": "char_dictation",
-       "target": "濃",
-       "sentence": "妹妹指著招牌上的濃，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "濃",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的濃，開心地說她認得這個字",
-       "options": [
-        "菜",
-        "濃",
-        "齒",
-        "餐"
        ]
       },
       {
@@ -1908,22 +1748,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l03-c03",
-       "sourceType": "char_dictation",
-       "target": "士",
-       "sentence": "寫士的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "士",
-       "pic": "✏️",
-       "art": "生活情境：寫士的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "式",
-        "拆",
-        "士",
-        "蓮"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l03-c04",
        "sourceType": "char_recognize",
        "target": "拆",
@@ -1995,22 +1819,6 @@
         "民",
         "蓮",
         "式"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l03-c06",
-       "sourceType": "char_dictation",
-       "target": "志",
-       "sentence": "我在字典裡找到志，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "志",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到志，把它的意思抄進筆記本",
-       "options": [
-        "民",
-        "酸",
-        "志",
-        "辣"
        ]
       },
       {
@@ -2088,22 +1896,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l03-c09",
-       "sourceType": "char_dictation",
-       "target": "存",
-       "sentence": "圖書館的海報上有一個大大的存，遠遠就看得見",
-       "blank": 13,
-       "answer": "存",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的存，遠遠就看得見",
-       "options": [
-        "民",
-        "志",
-        "存",
-        "酸"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l03-c10",
        "sourceType": "char_recognize",
        "target": "靠",
@@ -2133,22 +1925,6 @@
         "拆",
         "民",
         "志"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l03-c12",
-       "sourceType": "char_dictation",
-       "target": "態",
-       "sentence": "老師請大家用態造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "態",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用態造一個短句，阿哲想了想才舉手",
-       "options": [
-        "存",
-        "態",
-        "靠",
-        "獲"
        ]
       },
       {
@@ -2238,22 +2014,6 @@
         "士",
         "拆",
         "民"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l03-c15",
-       "sourceType": "char_dictation",
-       "target": "未",
-       "sentence": "寫未的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "未",
-       "pic": "✏️",
-       "art": "生活情境：寫未的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "辣",
-        "未",
-        "存",
-        "靠"
        ]
       },
       {
@@ -2666,22 +2426,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l04-c03",
-       "sourceType": "char_dictation",
-       "target": "針",
-       "sentence": "小組比賽認字時，輪到針這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "針",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到針這一張，大家都安靜下來想",
-       "options": [
-        "搧",
-        "縫",
-        "針",
-        "淺"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l04-c04",
        "sourceType": "char_recognize",
        "target": "縫",
@@ -2769,22 +2513,6 @@
         "嶼",
         "淺",
         "搧"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l04-c06",
-       "sourceType": "char_dictation",
-       "target": "峰",
-       "sentence": "黑板上只剩下峰還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "峰",
-       "pic": "⛰️",
-       "art": "生活情境：黑板上只剩下峰還沒被圈起來，小文趕快補上",
-       "options": [
-        "嶼",
-        "領",
-        "峰",
-        "拂"
        ]
       },
       {
@@ -2893,22 +2621,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l04-c09",
-       "sourceType": "char_dictation",
-       "target": "頑",
-       "sentence": "我把頑和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "頑",
-       "pic": "👩",
-       "art": "生活情境：我把頑和它的注音一起念給媽媽聽",
-       "options": [
-        "領",
-        "拂",
-        "頑",
-        "奏"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l04-c10",
        "sourceType": "char_recognize",
        "target": "奏",
@@ -2997,22 +2709,6 @@
       "翻"
      ],
      "items": [
-      {
-       "sourceId": "nani-g4-a-l04-c12",
-       "sourceType": "char_dictation",
-       "target": "溪",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著溪",
-       "blank": 21,
-       "answer": "溪",
-       "pic": "🏞️",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著溪",
-       "options": [
-        "曲",
-        "聆",
-        "翻",
-        "溪"
-       ]
-      },
       {
        "sourceId": "nani-g4-a-l04-c13",
        "sourceType": "char_recognize",
@@ -3458,22 +3154,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l05-c03",
-       "sourceType": "char_dictation",
-       "target": "挑",
-       "sentence": "爺爺把挑寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "挑",
-       "pic": "📄",
-       "art": "生活情境：爺爺把挑寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "舉",
-        "戰",
-        "挑",
-        "困"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l05-c04",
        "sourceType": "char_recognize",
        "target": "戰",
@@ -3561,22 +3241,6 @@
         "爭",
         "困",
         "舉"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l05-c06",
-       "sourceType": "char_dictation",
-       "target": "佩",
-       "sentence": "弟弟練習寫佩，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "佩",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫佩，雖然歪歪的，還是很得意",
-       "options": [
-        "爭",
-        "斤",
-        "佩",
-        "紀"
        ]
       },
       {
@@ -3702,22 +3366,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l05-c09",
-       "sourceType": "char_dictation",
-       "target": "震",
-       "sentence": "小安在生字簿上慢慢寫震，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "震",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫震，寫完還檢查了一次筆畫",
-       "options": [
-        "爭",
-        "佩",
-        "震",
-        "斤"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l05-c10",
        "sourceType": "char_recognize",
        "target": "竭",
@@ -3747,22 +3395,6 @@
         "戰",
         "爭",
         "佩"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l05-c12",
-       "sourceType": "char_dictation",
-       "target": "程",
-       "sentence": "妹妹指著招牌上的程，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "程",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的程，開心地說她認得這個字",
-       "options": [
-        "震",
-        "程",
-        "竭",
-        "棄"
        ]
       },
       {
@@ -3868,22 +3500,6 @@
         "挑",
         "戰",
         "爭"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l05-c15",
-       "sourceType": "char_dictation",
-       "target": "傲",
-       "sentence": "爺爺把傲寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "傲",
-       "pic": "📄",
-       "art": "生活情境：爺爺把傲寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "紀",
-        "傲",
-        "震",
-        "竭"
        ]
       },
       {
@@ -4289,22 +3905,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l06-c03",
-       "sourceType": "char_dictation",
-       "target": "洲",
-       "sentence": "我在字典裡找到洲，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "洲",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到洲，把它的意思抄進筆記本",
-       "options": [
-        "亞",
-        "跨",
-        "洲",
-        "尺"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l06-c04",
        "sourceType": "char_recognize",
        "target": "跨",
@@ -4392,22 +3992,6 @@
         "鋼",
         "尺",
         "亞"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l06-c06",
-       "sourceType": "char_dictation",
-       "target": "護",
-       "sentence": "圖書館的海報上有一個大大的護，遠遠就看得見",
-       "blank": 13,
-       "answer": "護",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的護，遠遠就看得見",
-       "options": [
-        "鋼",
-        "層",
-        "護",
-        "鈔"
        ]
       },
       {
@@ -4501,22 +4085,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l06-c09",
-       "sourceType": "char_dictation",
-       "target": "仍",
-       "sentence": "老師請大家用仍造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "仍",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用仍造一個短句，阿哲想了想才舉手",
-       "options": [
-        "鋼",
-        "護",
-        "仍",
-        "層"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l06-c10",
        "sourceType": "char_recognize",
        "target": "標",
@@ -4546,22 +4114,6 @@
         "跨",
         "鋼",
         "護"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l06-c12",
-       "sourceType": "char_dictation",
-       "target": "仰",
-       "sentence": "寫仰的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "仰",
-       "pic": "✏️",
-       "art": "生活情境：寫仰的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "仍",
-        "仰",
-        "標",
-        "融"
        ]
       },
       {
@@ -4683,22 +4235,6 @@
         "洲",
         "跨",
         "鋼"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l06-c15",
-       "sourceType": "char_dictation",
-       "target": "煙",
-       "sentence": "我在字典裡找到煙，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "煙",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到煙，把它的意思抄進筆記本",
-       "options": [
-        "鈔",
-        "煙",
-        "仍",
-        "標"
        ]
       },
       {
@@ -5135,22 +4671,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l07-c03",
-       "sourceType": "char_dictation",
-       "target": "陶",
-       "sentence": "黑板上只剩下陶還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "陶",
-       "pic": "🏺",
-       "art": "生活情境：黑板上只剩下陶還沒被圈起來，小文趕快補上",
-       "options": [
-        "晴",
-        "目",
-        "陶",
-        "育"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l07-c04",
        "sourceType": "char_recognize",
        "target": "目",
@@ -5273,22 +4793,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l07-c06",
-       "sourceType": "char_dictation",
-       "target": "返",
-       "sentence": "我把返和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "返",
-       "pic": "👩",
-       "art": "生活情境：我把返和它的注音一起念給媽媽聽",
-       "options": [
-        "芒",
-        "劇",
-        "返",
-        "斗"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l07-c07",
        "sourceType": "char_recognize",
        "target": "劇",
@@ -5395,22 +4899,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l07-c09",
-       "sourceType": "char_dictation",
-       "target": "索",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著索",
-       "blank": 21,
-       "answer": "索",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著索",
-       "options": [
-        "芒",
-        "返",
-        "索",
-        "劇"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l07-c10",
        "sourceType": "char_recognize",
        "target": "禁",
@@ -5440,22 +4928,6 @@
         "目",
         "芒",
         "返"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l07-c12",
-       "sourceType": "char_dictation",
-       "target": "念",
-       "sentence": "小組比賽認字時，輪到念這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "念",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到念這一張，大家都安靜下來想",
-       "options": [
-        "索",
-        "念",
-        "禁",
-        "渡"
        ]
       },
       {
@@ -5577,22 +5049,6 @@
         "陶",
         "目",
         "芒"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l07-c15",
-       "sourceType": "char_dictation",
-       "target": "值",
-       "sentence": "黑板上只剩下值還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "值",
-       "pic": "🏺",
-       "art": "生活情境：黑板上只剩下值還沒被圈起來，小文趕快補上",
-       "options": [
-        "斗",
-        "值",
-        "索",
-        "禁"
        ]
       },
       {
@@ -5983,22 +5439,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l08-c03",
-       "sourceType": "char_dictation",
-       "target": "嚇",
-       "sentence": "弟弟練習寫嚇，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "嚇",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫嚇，雖然歪歪的，還是很得意",
-       "options": [
-        "披",
-        "眶",
-        "嚇",
-        "陣"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l08-c04",
        "sourceType": "char_recognize",
        "target": "眶",
@@ -6053,22 +5493,6 @@
         "乘",
         "嚇",
         "眶"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l08-c06",
-       "sourceType": "char_dictation",
-       "target": "龐",
-       "sentence": "小安在生字簿上慢慢寫龐，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "龐",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫龐，寫完還檢查了一次筆畫",
-       "options": [
-        "陣",
-        "披",
-        "龐",
-        "嚇"
        ]
       },
       {
@@ -6161,22 +5585,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l08-c09",
-       "sourceType": "char_dictation",
-       "target": "辮",
-       "sentence": "妹妹指著招牌上的辮，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "辮",
-       "pic": "👧",
-       "art": "生活情境：妹妹指著招牌上的辮，開心地說她認得這個字",
-       "options": [
-        "披",
-        "嚇",
-        "眶",
-        "辮"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l08-c10",
        "sourceType": "char_recognize",
        "target": "踮",
@@ -6247,22 +5655,6 @@
         "散",
         "里",
         "挺"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l08-c12",
-       "sourceType": "char_dictation",
-       "target": "散",
-       "sentence": "爺爺把散寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "散",
-       "pic": "📄",
-       "art": "生活情境：爺爺把散寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "散",
-        "嚇",
-        "眶",
-        "乘"
        ]
       },
       {
@@ -6684,22 +6076,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l09-c03",
-       "sourceType": "char_dictation",
-       "target": "碎",
-       "sentence": "圖書館的海報上有一個大大的碎，遠遠就看得見",
-       "blank": 13,
-       "answer": "碎",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的碎，遠遠就看得見",
-       "options": [
-        "振",
-        "者",
-        "碎",
-        "促"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l09-c04",
        "sourceType": "char_recognize",
        "target": "者",
@@ -6822,22 +6198,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l09-c06",
-       "sourceType": "char_dictation",
-       "target": "褐",
-       "sentence": "老師請大家用褐造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "褐",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用褐造一個短句，阿哲想了想才舉手",
-       "options": [
-        "偶",
-        "巧",
-        "褐",
-        "塑"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l09-c07",
        "sourceType": "char_recognize",
        "target": "巧",
@@ -6928,22 +6288,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l09-c09",
-       "sourceType": "char_dictation",
-       "target": "凶",
-       "sentence": "寫凶的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "凶",
-       "pic": "✏️",
-       "art": "生活情境：寫凶的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "偶",
-        "褐",
-        "凶",
-        "巧"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l09-c10",
        "sourceType": "char_recognize",
        "target": "繞",
@@ -6973,22 +6317,6 @@
         "者",
         "偶",
         "褐"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l09-c12",
-       "sourceType": "char_dictation",
-       "target": "雷",
-       "sentence": "我在字典裡找到雷，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "雷",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到雷，把它的意思抄進筆記本",
-       "options": [
-        "凶",
-        "雷",
-        "繞",
-        "衝"
        ]
       },
       {
@@ -7046,22 +6374,6 @@
         "碎",
         "者",
         "偶"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l09-c15",
-       "sourceType": "char_dictation",
-       "target": "擾",
-       "sentence": "圖書館的海報上有一個大大的擾，遠遠就看得見",
-       "blank": 13,
-       "answer": "擾",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的擾，遠遠就看得見",
-       "options": [
-        "塑",
-        "擾",
-        "凶",
-        "繞"
        ]
       },
       {
@@ -7489,22 +6801,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l10-c03",
-       "sourceType": "char_dictation",
-       "target": "丈",
-       "sentence": "我把丈和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "丈",
-       "pic": "👩",
-       "art": "生活情境：我把丈和它的注音一起念給媽媽聽",
-       "options": [
-        "郎",
-        "哄",
-        "丈",
-        "妞"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l10-c04",
        "sourceType": "char_recognize",
        "target": "哄",
@@ -7595,22 +6891,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l10-c06",
-       "sourceType": "char_dictation",
-       "target": "羞",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著羞",
-       "blank": 21,
-       "answer": "羞",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著羞",
-       "options": [
-        "眾",
-        "強",
-        "羞",
-        "嫁"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l10-c07",
        "sourceType": "char_recognize",
        "target": "強",
@@ -7669,22 +6949,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l10-c09",
-       "sourceType": "char_dictation",
-       "target": "架",
-       "sentence": "小組比賽認字時，輪到架這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "架",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到架這一張，大家都安靜下來想",
-       "options": [
-        "眾",
-        "羞",
-        "架",
-        "強"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l10-c10",
        "sourceType": "char_recognize",
        "target": "初",
@@ -7714,22 +6978,6 @@
         "哄",
         "眾",
         "羞"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l10-c12",
-       "sourceType": "char_dictation",
-       "target": "既",
-       "sentence": "黑板上只剩下既還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "既",
-       "pic": "🐭",
-       "art": "生活情境：黑板上只剩下既還沒被圈起來，小文趕快補上",
-       "options": [
-        "架",
-        "既",
-        "初",
-        "丟"
        ]
       },
       {
@@ -7819,22 +7067,6 @@
         "丈",
         "哄",
         "眾"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l10-c15",
-       "sourceType": "char_dictation",
-       "target": "伍",
-       "sentence": "我把伍和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "伍",
-       "pic": "👩",
-       "art": "生活情境：我把伍和它的注音一起念給媽媽聽",
-       "options": [
-        "嫁",
-        "伍",
-        "架",
-        "初"
        ]
       },
       {
@@ -8245,22 +7477,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l11-c03",
-       "sourceType": "char_dictation",
-       "target": "陰",
-       "sentence": "小安在生字簿上慢慢寫陰，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "陰",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫陰，寫完還檢查了一次筆畫",
-       "options": [
-        "頰",
-        "血",
-        "陰",
-        "婆"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l11-c04",
        "sourceType": "char_recognize",
        "target": "血",
@@ -8380,22 +7596,6 @@
         "哀",
         "婆",
         "頰"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l11-c06",
-       "sourceType": "char_dictation",
-       "target": "嘗",
-       "sentence": "妹妹指著招牌上的嘗，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "嘗",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的嘗，開心地說她認得這個字",
-       "options": [
-        "哀",
-        "蓆",
-        "嘗",
-        "栗"
        ]
       },
       {
@@ -8521,22 +7721,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l11-c09",
-       "sourceType": "char_dictation",
-       "target": "橫",
-       "sentence": "爺爺把橫寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "橫",
-       "pic": "📄",
-       "art": "生活情境：爺爺把橫寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "哀",
-        "嘗",
-        "橫",
-        "蓆"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l11-c10",
        "sourceType": "char_recognize",
        "target": "蟹",
@@ -8566,22 +7750,6 @@
         "血",
         "哀",
         "嘗"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l11-c12",
-       "sourceType": "char_dictation",
-       "target": "漆",
-       "sentence": "弟弟練習寫漆，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "漆",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫漆，雖然歪歪的，還是很得意",
-       "options": [
-        "橫",
-        "漆",
-        "蟹",
-        "缸"
        ]
       },
       {
@@ -8655,22 +7823,6 @@
         "陰",
         "血",
         "哀"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l11-c15",
-       "sourceType": "char_dictation",
-       "target": "拚",
-       "sentence": "小安在生字簿上慢慢寫拚，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "拚",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫拚，寫完還檢查了一次筆畫",
-       "options": [
-        "栗",
-        "拚",
-        "橫",
-        "蟹"
        ]
       },
       {
@@ -9086,22 +8238,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l12-c03",
-       "sourceType": "char_dictation",
-       "target": "茫",
-       "sentence": "老師請大家用茫造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "茫",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用茫造一個短句，阿哲想了想才舉手",
-       "options": [
-        "妻",
-        "算",
-        "茫",
-        "貧"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l12-c04",
        "sourceType": "char_recognize",
        "target": "算",
@@ -9224,22 +8360,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-a-l12-c06",
-       "sourceType": "char_dictation",
-       "target": "繼",
-       "sentence": "寫繼的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "繼",
-       "pic": "✏️",
-       "art": "生活情境：寫繼的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "祈",
-        "續",
-        "繼",
-        "宜"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l12-c07",
        "sourceType": "char_recognize",
        "target": "續",
@@ -9346,22 +8466,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-a-l12-c09",
-       "sourceType": "char_dictation",
-       "target": "耐",
-       "sentence": "我在字典裡找到耐，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "耐",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到耐，把它的意思抄進筆記本",
-       "options": [
-        "祈",
-        "繼",
-        "耐",
-        "續"
-       ]
-      },
-      {
        "sourceId": "nani-g4-a-l12-c10",
        "sourceType": "char_recognize",
        "target": "離",
@@ -9391,22 +8495,6 @@
         "算",
         "祈",
         "繼"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l12-c12",
-       "sourceType": "char_dictation",
-       "target": "隱",
-       "sentence": "圖書館的海報上有一個大大的隱，遠遠就看得見",
-       "blank": 13,
-       "answer": "隱",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的隱，遠遠就看得見",
-       "options": [
-        "耐",
-        "隱",
-        "離",
-        "傍"
        ]
       },
       {
@@ -9512,22 +8600,6 @@
         "茫",
         "算",
         "祈"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-a-l12-c15",
-       "sourceType": "char_dictation",
-       "target": "漸",
-       "sentence": "老師請大家用漸造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "漸",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用漸造一個短句，阿哲想了想才舉手",
-       "options": [
-        "宜",
-        "漸",
-        "耐",
-        "離"
        ]
       },
       {
@@ -9938,22 +9010,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l01-c03",
-       "sourceType": "char_dictation",
-       "target": "祥",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著祥",
-       "blank": 21,
-       "answer": "祥",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著祥",
-       "options": [
-        "懷",
-        "儀",
-        "祥",
-        "慶"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l01-c04",
        "sourceType": "char_recognize",
        "target": "儀",
@@ -10041,22 +9097,6 @@
         "序",
         "慶",
         "懷"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l01-c06",
-       "sourceType": "char_dictation",
-       "target": "毫",
-       "sentence": "小組比賽認字時，輪到毫這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "毫",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到毫這一張，大家都安靜下來想",
-       "options": [
-        "序",
-        "挨",
-        "毫",
-        "吉"
        ]
       },
       {
@@ -10166,22 +9206,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l01-c09",
-       "sourceType": "char_dictation",
-       "target": "潮",
-       "sentence": "黑板上只剩下潮還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "潮",
-       "pic": "🏮",
-       "art": "生活情境：黑板上只剩下潮還沒被圈起來，小文趕快補上",
-       "options": [
-        "序",
-        "毫",
-        "潮",
-        "挨"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l01-c10",
        "sourceType": "char_recognize",
        "target": "炸",
@@ -10211,22 +9235,6 @@
         "儀",
         "序",
         "毫"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l01-c12",
-       "sourceType": "char_dictation",
-       "target": "爆",
-       "sentence": "我把爆和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "爆",
-       "pic": "👩",
-       "art": "生活情境：我把爆和它的注音一起念給媽媽聽",
-       "options": [
-        "潮",
-        "爆",
-        "炸",
-        "旺"
        ]
       },
       {
@@ -10316,22 +9324,6 @@
         "祥",
         "儀",
         "序"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l01-c15",
-       "sourceType": "char_dictation",
-       "target": "揚",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著揚",
-       "blank": 21,
-       "answer": "揚",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著揚",
-       "options": [
-        "吉",
-        "揚",
-        "潮",
-        "炸"
        ]
       },
       {
@@ -10750,22 +9742,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l02-c03",
-       "sourceType": "char_dictation",
-       "target": "谷",
-       "sentence": "妹妹指著招牌上的谷，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "谷",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的谷，開心地說她認得這個字",
-       "options": [
-        "拳",
-        "扮",
-        "谷",
-        "驗"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l02-c04",
        "sourceType": "char_recognize",
        "target": "扮",
@@ -10872,22 +9848,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l02-c06",
-       "sourceType": "char_dictation",
-       "target": "芳",
-       "sentence": "爺爺把芳寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "芳",
-       "pic": "📄",
-       "art": "生活情境：爺爺把芳寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "勢",
-        "則",
-        "芳",
-        "搭"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l02-c07",
        "sourceType": "char_recognize",
        "target": "則",
@@ -10978,22 +9938,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l02-c09",
-       "sourceType": "char_dictation",
-       "target": "配",
-       "sentence": "弟弟練習寫配，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "配",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫配，雖然歪歪的，還是很得意",
-       "options": [
-        "勢",
-        "芳",
-        "配",
-        "則"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l02-c10",
        "sourceType": "char_recognize",
        "target": "達",
@@ -11023,22 +9967,6 @@
         "扮",
         "勢",
         "芳"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l02-c12",
-       "sourceType": "char_dictation",
-       "target": "效",
-       "sentence": "小安在生字簿上慢慢寫效，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "效",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫效，寫完還檢查了一次筆畫",
-       "options": [
-        "配",
-        "效",
-        "達",
-        "製"
        ]
       },
       {
@@ -11144,22 +10072,6 @@
         "谷",
         "扮",
         "勢"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l02-c15",
-       "sourceType": "char_dictation",
-       "target": "需",
-       "sentence": "妹妹指著招牌上的需，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "需",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的需，開心地說她認得這個字",
-       "options": [
-        "搭",
-        "需",
-        "配",
-        "達"
        ]
       },
       {
@@ -11579,22 +10491,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l03-c03",
-       "sourceType": "char_dictation",
-       "target": "童",
-       "sentence": "寫童的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "童",
-       "pic": "✏️",
-       "art": "生活情境：寫童的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "褲",
-        "贏",
-        "童",
-        "甩"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l03-c04",
        "sourceType": "char_recognize",
        "target": "贏",
@@ -11682,22 +10578,6 @@
         "識",
         "甩",
         "褲"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l03-c06",
-       "sourceType": "char_dictation",
-       "target": "族",
-       "sentence": "我在字典裡找到族，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "族",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到族，把它的意思抄進筆記本",
-       "options": [
-        "識",
-        "尤",
-        "族",
-        "勵"
        ]
       },
       {
@@ -11807,22 +10687,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l03-c09",
-       "sourceType": "char_dictation",
-       "target": "飾",
-       "sentence": "圖書館的海報上有一個大大的飾，遠遠就看得見",
-       "blank": 13,
-       "answer": "飾",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的飾，遠遠就看得見",
-       "options": [
-        "識",
-        "族",
-        "飾",
-        "尤"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l03-c10",
        "sourceType": "char_recognize",
        "target": "甚",
@@ -11852,22 +10716,6 @@
         "贏",
         "識",
         "族"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l03-c12",
-       "sourceType": "char_dictation",
-       "target": "慮",
-       "sentence": "老師請大家用慮造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "慮",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用慮造一個短句，阿哲想了想才舉手",
-       "options": [
-        "飾",
-        "慮",
-        "甚",
-        "顧"
        ]
       },
       {
@@ -11973,22 +10821,6 @@
         "童",
         "贏",
         "識"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l03-c15",
-       "sourceType": "char_dictation",
-       "target": "豪",
-       "sentence": "寫豪的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "豪",
-       "pic": "✏️",
-       "art": "生活情境：寫豪的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "勵",
-        "豪",
-        "飾",
-        "甚"
        ]
       },
       {
@@ -12326,22 +11158,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l04-c03",
-       "sourceType": "char_dictation",
-       "target": "移",
-       "sentence": "小組比賽認字時，輪到移這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "移",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到移這一張，大家都安靜下來想",
-       "options": [
-        "蟻",
-        "蛻",
-        "移",
-        "蛹"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l04-c04",
        "sourceType": "char_recognize",
        "target": "蛻",
@@ -12429,22 +11245,6 @@
         "煉",
         "蛹",
         "蟻"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l04-c06",
-       "sourceType": "char_dictation",
-       "target": "絕",
-       "sentence": "黑板上只剩下絕還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "絕",
-       "pic": "🦋",
-       "art": "生活情境：黑板上只剩下絕還沒被圈起來，小文趕快補上",
-       "options": [
-        "煉",
-        "曉",
-        "絕",
-        "殼"
        ]
       },
       {
@@ -12552,22 +11352,6 @@
       "翩"
      ],
      "items": [
-      {
-       "sourceId": "nani-g4-b-l04-c09",
-       "sourceType": "char_dictation",
-       "target": "奮",
-       "sentence": "我把奮和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "奮",
-       "pic": "👩",
-       "art": "生活情境：我把奮和它的注音一起念給媽媽聽",
-       "options": [
-        "曉",
-        "殼",
-        "奮",
-        "晾"
-       ]
-      },
       {
        "sourceId": "nani-g4-b-l04-c10",
        "sourceType": "char_recognize",
@@ -13027,22 +11811,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l05-c03",
-       "sourceType": "char_dictation",
-       "target": "激",
-       "sentence": "爺爺把激寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "激",
-       "pic": "📄",
-       "art": "生活情境：爺爺把激寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "肢",
-        "蹦",
-        "激",
-        "健"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l05-c04",
        "sourceType": "char_recognize",
        "target": "蹦",
@@ -13149,22 +11917,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l05-c06",
-       "sourceType": "char_dictation",
-       "target": "扎",
-       "sentence": "弟弟練習寫扎，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "扎",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫扎，雖然歪歪的，還是很得意",
-       "options": [
-        "父",
-        "弓",
-        "扎",
-        "異"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l05-c07",
        "sourceType": "char_recognize",
        "target": "弓",
@@ -13253,22 +12005,6 @@
       "嘆"
      ],
      "items": [
-      {
-       "sourceId": "nani-g4-b-l05-c09",
-       "sourceType": "char_dictation",
-       "target": "喪",
-       "sentence": "小安在生字簿上慢慢寫喪，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "喪",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫喪，寫完還檢查了一次筆畫",
-       "options": [
-        "弓",
-        "異",
-        "喪",
-        "豚"
-       ]
-      },
       {
        "sourceId": "nani-g4-b-l05-c10",
        "sourceType": "char_recognize",
@@ -13374,22 +12110,6 @@
       "蹟"
      ],
      "items": [
-      {
-       "sourceId": "nani-g4-b-l05-c12",
-       "sourceType": "char_dictation",
-       "target": "執",
-       "sentence": "妹妹指著招牌上的執，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "執",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的執，開心地說她認得這個字",
-       "options": [
-        "嘆",
-        "限",
-        "蹟",
-        "執"
-       ]
-      },
       {
        "sourceId": "nani-g4-b-l05-c13",
        "sourceType": "char_recognize",
@@ -13844,22 +12564,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l06-c03",
-       "sourceType": "char_dictation",
-       "target": "付",
-       "sentence": "我在字典裡找到付，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "付",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到付，把它的意思抄進筆記本",
-       "options": [
-        "通",
-        "關",
-        "付",
-        "裂"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l06-c04",
        "sourceType": "char_recognize",
        "target": "關",
@@ -13947,22 +12651,6 @@
         "糊",
         "裂",
         "通"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l06-c06",
-       "sourceType": "char_dictation",
-       "target": "坦",
-       "sentence": "圖書館的海報上有一個大大的坦，遠遠就看得見",
-       "blank": 13,
-       "answer": "坦",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的坦，遠遠就看得見",
-       "options": [
-        "糊",
-        "危",
-        "坦",
-        "吊"
        ]
       },
       {
@@ -14088,22 +12776,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l06-c09",
-       "sourceType": "char_dictation",
-       "target": "壯",
-       "sentence": "老師請大家用壯造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "壯",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用壯造一個短句，阿哲想了想才舉手",
-       "options": [
-        "糊",
-        "坦",
-        "壯",
-        "危"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l06-c10",
        "sourceType": "char_recognize",
        "target": "膽",
@@ -14133,22 +12805,6 @@
         "關",
         "糊",
         "坦"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l06-c12",
-       "sourceType": "char_dictation",
-       "target": "軟",
-       "sentence": "寫軟的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "軟",
-       "pic": "✏️",
-       "art": "生活情境：寫軟的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "壯",
-        "軟",
-        "膽",
-        "腿"
        ]
       },
       {
@@ -14222,22 +12878,6 @@
         "付",
         "關",
         "糊"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l06-c15",
-       "sourceType": "char_dictation",
-       "target": "懼",
-       "sentence": "我在字典裡找到懼，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "懼",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到懼，把它的意思抄進筆記本",
-       "options": [
-        "吊",
-        "懼",
-        "壯",
-        "膽"
        ]
       },
       {
@@ -14635,22 +13275,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l07-c03",
-       "sourceType": "char_dictation",
-       "target": "束",
-       "sentence": "黑板上只剩下束還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "束",
-       "pic": "🌸",
-       "art": "生活情境：黑板上只剩下束還沒被圈起來，小文趕快補上",
-       "options": [
-        "絹",
-        "莖",
-        "束",
-        "瓣"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l07-c04",
        "sourceType": "char_recognize",
        "target": "莖",
@@ -14722,22 +13346,6 @@
         "政",
         "瓣",
         "絹"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l07-c06",
-       "sourceType": "char_dictation",
-       "target": "議",
-       "sentence": "我把議和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "議",
-       "pic": "👩",
-       "art": "生活情境：我把議和它的注音一起念給媽媽聽",
-       "options": [
-        "政",
-        "致",
-        "議",
-        "橙"
        ]
       },
       {
@@ -14831,22 +13439,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l07-c09",
-       "sourceType": "char_dictation",
-       "target": "昏",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著昏",
-       "blank": 21,
-       "answer": "昏",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著昏",
-       "options": [
-        "政",
-        "議",
-        "昏",
-        "致"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l07-c10",
        "sourceType": "char_recognize",
        "target": "凋",
@@ -14876,22 +13468,6 @@
         "莖",
         "政",
         "議"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l07-c12",
-       "sourceType": "char_dictation",
-       "target": "雅",
-       "sentence": "小組比賽認字時，輪到雅這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "雅",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到雅這一張，大家都安靜下來想",
-       "options": [
-        "昏",
-        "雅",
-        "凋",
-        "憂"
        ]
       },
       {
@@ -15013,22 +13589,6 @@
         "束",
         "莖",
         "政"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l07-c15",
-       "sourceType": "char_dictation",
-       "target": "誠",
-       "sentence": "黑板上只剩下誠還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "誠",
-       "pic": "🌸",
-       "art": "生活情境：黑板上只剩下誠還沒被圈起來，小文趕快補上",
-       "options": [
-        "橙",
-        "誠",
-        "昏",
-        "凋"
        ]
       },
       {
@@ -15444,22 +14004,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l08-c03",
-       "sourceType": "char_dictation",
-       "target": "慰",
-       "sentence": "弟弟練習寫慰，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "慰",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫慰，雖然歪歪的，還是很得意",
-       "options": [
-        "歲",
-        "制",
-        "慰",
-        "吵"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l08-c04",
        "sourceType": "char_recognize",
        "target": "制",
@@ -15547,22 +14091,6 @@
         "必",
         "吵",
         "歲"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l08-c06",
-       "sourceType": "char_dictation",
-       "target": "須",
-       "sentence": "小安在生字簿上慢慢寫須，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "須",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫須，寫完還檢查了一次筆畫",
-       "options": [
-        "必",
-        "煤",
-        "須",
-        "瑩"
        ]
       },
       {
@@ -15672,22 +14200,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l08-c09",
-       "sourceType": "char_dictation",
-       "target": "養",
-       "sentence": "妹妹指著招牌上的養，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "養",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的養，開心地說她認得這個字",
-       "options": [
-        "必",
-        "須",
-        "養",
-        "煤"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l08-c10",
        "sourceType": "char_recognize",
        "target": "替",
@@ -15717,22 +14229,6 @@
         "制",
         "必",
         "須"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l08-c12",
-       "sourceType": "char_dictation",
-       "target": "箱",
-       "sentence": "爺爺把箱寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "箱",
-       "pic": "📄",
-       "art": "生活情境：爺爺把箱寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "養",
-        "箱",
-        "替",
-        "疼"
        ]
       },
       {
@@ -15822,22 +14318,6 @@
         "慰",
         "制",
         "必"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l08-c15",
-       "sourceType": "char_dictation",
-       "target": "善",
-       "sentence": "弟弟練習寫善，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "善",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫善，雖然歪歪的，還是很得意",
-       "options": [
-        "瑩",
-        "善",
-        "養",
-        "替"
        ]
       },
       {
@@ -16256,22 +14736,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l09-c03",
-       "sourceType": "char_dictation",
-       "target": "澈",
-       "sentence": "圖書館的海報上有一個大大的澈，遠遠就看得見",
-       "blank": 13,
-       "answer": "澈",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的澈，遠遠就看得見",
-       "options": [
-        "拔",
-        "湛",
-        "澈",
-        "泊"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l09-c04",
        "sourceType": "char_recognize",
        "target": "湛",
@@ -16394,22 +14858,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l09-c06",
-       "sourceType": "char_dictation",
-       "target": "幻",
-       "sentence": "老師請大家用幻造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "幻",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用幻造一個短句，阿哲想了想才舉手",
-       "options": [
-        "夢",
-        "永",
-        "幻",
-        "登"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l09-c07",
        "sourceType": "char_recognize",
        "target": "永",
@@ -16484,22 +14932,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l09-c09",
-       "sourceType": "char_dictation",
-       "target": "踏",
-       "sentence": "寫踏的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "踏",
-       "pic": "✏️",
-       "art": "生活情境：寫踏的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "夢",
-        "幻",
-        "踏",
-        "永"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l09-c10",
        "sourceType": "char_recognize",
        "target": "填",
@@ -16529,22 +14961,6 @@
         "湛",
         "夢",
         "幻"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l09-c12",
-       "sourceType": "char_dictation",
-       "target": "折",
-       "sentence": "我在字典裡找到折，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "折",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到折，把它的意思抄進筆記本",
-       "options": [
-        "踏",
-        "折",
-        "填",
-        "喚"
        ]
       },
       {
@@ -16650,22 +15066,6 @@
         "澈",
         "湛",
         "夢"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l09-c15",
-       "sourceType": "char_dictation",
-       "target": "隔",
-       "sentence": "圖書館的海報上有一個大大的隔，遠遠就看得見",
-       "blank": 13,
-       "answer": "隔",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的隔，遠遠就看得見",
-       "options": [
-        "登",
-        "隔",
-        "踏",
-        "填"
        ]
       },
       {
@@ -17073,22 +15473,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l10-c03",
-       "sourceType": "char_dictation",
-       "target": "誕",
-       "sentence": "我把誕和它的注音一起念給媽媽聽",
-       "blank": 2,
-       "answer": "誕",
-       "pic": "👩",
-       "art": "生活情境：我把誕和它的注音一起念給媽媽聽",
-       "options": [
-        "燃",
-        "啟",
-        "誕",
-        "慧"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l10-c04",
        "sourceType": "char_recognize",
        "target": "啟",
@@ -17208,22 +15592,6 @@
         "境",
         "慧",
         "燃"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l10-c06",
-       "sourceType": "char_dictation",
-       "target": "考",
-       "sentence": "我在卡片角落畫了一個小框，裡面端端正正寫著考",
-       "blank": 21,
-       "answer": "考",
-       "pic": "🎨",
-       "art": "生活情境：我在卡片角落畫了一個小框，裡面端端正正寫著考",
-       "options": [
-        "境",
-        "材",
-        "考",
-        "攜"
        ]
       },
       {
@@ -17348,22 +15716,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l10-c09",
-       "sourceType": "char_dictation",
-       "target": "聯",
-       "sentence": "小組比賽認字時，輪到聯這一張，大家都安靜下來想",
-       "blank": 10,
-       "answer": "聯",
-       "pic": "🏠",
-       "art": "生活情境：小組比賽認字時，輪到聯這一張，大家都安靜下來想",
-       "options": [
-        "材",
-        "攜",
-        "聯",
-        "絡"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l10-c10",
        "sourceType": "char_recognize",
        "target": "絡",
@@ -17436,22 +15788,6 @@
       "鍵"
      ],
      "items": [
-      {
-       "sourceId": "nani-g4-b-l10-c12",
-       "sourceType": "char_dictation",
-       "target": "網",
-       "sentence": "黑板上只剩下網還沒被圈起來，小文趕快補上",
-       "blank": 6,
-       "answer": "網",
-       "pic": "💡",
-       "art": "生活情境：黑板上只剩下網還沒被圈起來，小文趕快補上",
-       "options": [
-        "彼",
-        "計",
-        "鍵",
-        "網"
-       ]
-      },
       {
        "sourceId": "nani-g4-b-l10-c13",
        "sourceType": "char_recognize",
@@ -17884,22 +16220,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l11-c03",
-       "sourceType": "char_dictation",
-       "target": "煎",
-       "sentence": "小安在生字簿上慢慢寫煎，寫完還檢查了一次筆畫",
-       "blank": 10,
-       "answer": "煎",
-       "pic": "✏️",
-       "art": "生活情境：小安在生字簿上慢慢寫煎，寫完還檢查了一次筆畫",
-       "options": [
-        "欄",
-        "廚",
-        "煎",
-        "譜"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l11-c04",
        "sourceType": "char_recognize",
        "target": "廚",
@@ -18003,22 +16323,6 @@
         "尋",
         "譜",
         "欄"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l11-c06",
-       "sourceType": "char_dictation",
-       "target": "靈",
-       "sentence": "妹妹指著招牌上的靈，開心地說她認得這個字",
-       "blank": 8,
-       "answer": "靈",
-       "pic": "❤️",
-       "art": "生活情境：妹妹指著招牌上的靈，開心地說她認得這個字",
-       "options": [
-        "尋",
-        "縮",
-        "靈",
-        "組"
        ]
       },
       {
@@ -18143,22 +16447,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l11-c09",
-       "sourceType": "char_dictation",
-       "target": "匠",
-       "sentence": "爺爺把匠寫在春聯紙上，字跡又大又清楚",
-       "blank": 3,
-       "answer": "匠",
-       "pic": "📄",
-       "art": "生活情境：爺爺把匠寫在春聯紙上，字跡又大又清楚",
-       "options": [
-        "縮",
-        "組",
-        "匠",
-        "蔭"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l11-c10",
        "sourceType": "char_recognize",
        "target": "蔭",
@@ -18231,22 +16519,6 @@
       "改"
      ],
      "items": [
-      {
-       "sourceId": "nani-g4-b-l11-c12",
-       "sourceType": "char_dictation",
-       "target": "構",
-       "sentence": "弟弟練習寫構，雖然歪歪的，還是很得意",
-       "blank": 5,
-       "answer": "構",
-       "pic": "✍️",
-       "art": "生活情境：弟弟練習寫構，雖然歪歪的，還是很得意",
-       "options": [
-        "悠",
-        "集",
-        "改",
-        "構"
-       ]
-      },
       {
        "sourceId": "nani-g4-b-l11-c13",
        "sourceType": "char_recognize",
@@ -18707,22 +16979,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l12-c03",
-       "sourceType": "char_dictation",
-       "target": "判",
-       "sentence": "老師請大家用判造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "判",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用判造一個短句，阿哲想了想才舉手",
-       "options": [
-        "衰",
-        "旱",
-        "判",
-        "巫"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l12-c04",
        "sourceType": "char_recognize",
        "target": "旱",
@@ -18861,22 +17117,6 @@
        ]
       },
       {
-       "sourceId": "nani-g4-b-l12-c06",
-       "sourceType": "char_dictation",
-       "target": "災",
-       "sentence": "寫災的時候，我先看清楚部件，再一筆一筆完成",
-       "blank": 1,
-       "answer": "災",
-       "pic": "✏️",
-       "art": "生活情境：寫災的時候，我先看清楚部件，再一筆一筆完成",
-       "options": [
-        "導",
-        "疊",
-        "災",
-        "陷"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l12-c07",
        "sourceType": "char_recognize",
        "target": "疊",
@@ -18967,22 +17207,6 @@
      ],
      "items": [
       {
-       "sourceId": "nani-g4-b-l12-c09",
-       "sourceType": "char_dictation",
-       "target": "弱",
-       "sentence": "我在字典裡找到弱，把它的意思抄進筆記本",
-       "blank": 7,
-       "answer": "弱",
-       "pic": "✏️",
-       "art": "生活情境：我在字典裡找到弱，把它的意思抄進筆記本",
-       "options": [
-        "導",
-        "災",
-        "弱",
-        "疊"
-       ]
-      },
-      {
        "sourceId": "nani-g4-b-l12-c10",
        "sourceType": "char_recognize",
        "target": "端",
@@ -19012,22 +17236,6 @@
         "旱",
         "導",
         "災"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l12-c12",
-       "sourceType": "char_dictation",
-       "target": "聚",
-       "sentence": "圖書館的海報上有一個大大的聚，遠遠就看得見",
-       "blank": 13,
-       "answer": "聚",
-       "pic": "📚",
-       "art": "生活情境：圖書館的海報上有一個大大的聚，遠遠就看得見",
-       "options": [
-        "弱",
-        "聚",
-        "端",
-        "魂"
        ]
       },
       {
@@ -19117,22 +17325,6 @@
         "判",
         "旱",
         "導"
-       ]
-      },
-      {
-       "sourceId": "nani-g4-b-l12-c15",
-       "sourceType": "char_dictation",
-       "target": "詳",
-       "sentence": "老師請大家用詳造一個短句，阿哲想了想才舉手",
-       "blank": 6,
-       "answer": "詳",
-       "pic": "🧑‍🏫",
-       "art": "生活情境：老師請大家用詳造一個短句，阿哲想了想才舉手",
-       "options": [
-        "陷",
-        "詳",
-        "弱",
-        "端"
        ]
       },
       {
