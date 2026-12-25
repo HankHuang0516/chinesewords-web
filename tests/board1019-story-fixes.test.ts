@@ -34,7 +34,9 @@ describe('看板 #1019 故事書畫面四件', () => {
 
   it('字少一段的手機故事圖放大、提示不蓋喇叭', () => {
     const css = readFileSync('src/screens/r3-story.css', 'utf8');
-    expect(css).toContain("[data-short]:has(.story-words[data-parts='1'])");
+    expect(css).toContain('[data-fit][data-short] .story-pic > img');
+    // 放大不能看段數把關：圖大→段數變2→圖縮→段數變1 會來回跳（cw#582 timeout）
+    expect(css).not.toContain(":has(.story-words[data-parts='1']) .story-pic");
     const guide = readFileSync('src/components/gesture-guide.css', 'utf8');
     expect(guide).toContain('.gesture-guide-above .gesture-caption');
     expect(guide).toMatch(/max-width:\s*400px/);

@@ -131,7 +131,7 @@ export function Storybook({
   return (
     <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story" data-last-page={lastPage || undefined} data-long={long || undefined}
       data-fit={lastPage || storyChars(pages[page].text) > PHONE_STORY_CHARS || undefined}
-      data-short={storyChars(pages[page].text) <= 16 || undefined}>
+      data-short={storyChars(pages[page].text) <= 12 || undefined}>
       <header className="topbar">
         <IconButton className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
