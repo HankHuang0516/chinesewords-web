@@ -38,6 +38,7 @@ import { ParentRecords } from './screens/ParentRecords';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { ExamReview } from './screens/ExamReview';
+import { saveExamSession } from './exam-review/review';
 import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
@@ -347,9 +348,19 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => goBack({ name: 'home' })}
-        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
+        onClearProgress={() => {
+          const cleared = updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true);
+          // 看板 #1007：清除全部進度要一併清總複習成績（獨立 key）。
+          if (cleared) saveExamSession(null);
+          return cleared;
+        }}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
-        onRestoreProgress={(p) => updateProgress(() => p, true)}
+        onRestoreProgress={(p) => {
+          const restored = updateProgress(() => p, true);
+          // 看板 #1007：匯入還原備份裡的總複習成績；舊備份沒有就清掉。
+          if (restored) saveExamSession(p.examReviewSession ?? null);
+          return restored;
+        }}
         getProgressForExport={getProgressForExport}
       />
     );

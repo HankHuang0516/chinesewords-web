@@ -1,4 +1,5 @@
 import { storageKey } from '../support/qa-mode';
+import { isExamSession, type ExamSession } from '../exam-review/review';
 
 // 進度存 localStorage 一個 JSON，帶 version 方便之後升級。
 export interface CharProgress {
@@ -32,6 +33,9 @@ export interface Progress {
   supporterConfirmed?: boolean;
   // 首次手勢引導看過的關卡（看板 #179）：guideKey -> true；清除進度即重設
   guidesSeen: Record<string, boolean>;
+  // 看板 #1007：總複習成績只在匯出/匯入備份檔裡帶（平常存獨立 key，
+  // saveProgress 不寫進進度 key，避免兩份不一致）；舊備份沒有這欄。
+  examReviewSession?: ExamSession | null;
 }
 
 // QA 版（?qa=1）用 -qa 後綴 key 與正式存檔隔離；正式模式 key 與舊版逐字相同。
@@ -136,6 +140,7 @@ export function migrate(raw: unknown): Progress {
       totalSeconds: Number.isFinite(r.totalSeconds) ? Math.max(0, r.totalSeconds!) : 0,
       guidesSeen: migrateTrueMap(r.guidesSeen),
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
+      ...(isExamSession(r.examReviewSession) ? { examReviewSession: r.examReviewSession } : {}),
     };
   }
   // 未來版本在這裡升級；不認得的就從頭開始，不讓小朋友卡住
@@ -169,7 +174,10 @@ export function loadProgress(fallback: Progress = emptyProgress()): Progress {
 
 export function saveProgress(p: Progress): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify(p));
+    // #1007：總複習成績存獨立 key，進度 key 不重複存一份（匯入後 state
+    // 帶著 examReviewSession 時也一樣剝掉）。
+    const { examReviewSession: _examReviewSession, ...rest } = p;
+    localStorage.setItem(KEY, JSON.stringify(rest));
     return true;
   } catch {
     // 一般練習可保留記憶體狀態，明確的匯入則需確認寫入。

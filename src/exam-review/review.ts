@@ -305,10 +305,43 @@ export function saveExamSettings(settings: ExamSettings): void {
   try { localStorage.setItem(storageKey(EXAM_SETTINGS_KEY), JSON.stringify(settings)); } catch { /* 略 */ }
 }
 
+/** 看板 #1007：備份檔裡的總複習成績形狀檢查（匯入用，壞形狀不收）。 */
+export function isExamSession(value: unknown): value is ExamSession {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const s = value as Partial<ExamSession>;
+  const score = (n: unknown) => n === null
+    || (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100);
+  return typeof s.publisher === 'string'
+    && Number.isSafeInteger(s.grade) && (s.grade as number) >= 1 && (s.grade as number) <= 6
+    && (s.term === '上' || s.term === '下')
+    && (s.exam === 'midterm' || s.exam === 'final' || s.exam === 'custom')
+    && Boolean(s.range) && Number.isSafeInteger(s.range?.from) && Number.isSafeInteger(s.range?.to)
+    && (s.lessons === undefined
+      || (Array.isArray(s.lessons) && s.lessons.every((n) => Number.isSafeInteger(n))))
+    && typeof s.seed === 'number' && Number.isFinite(s.seed)
+    && Number.isSafeInteger(s.round) && (s.round as number) >= 1
+    && Array.isArray(s.queue) && s.queue.every((c) => typeof c === 'string')
+    && Number.isSafeInteger(s.cursor) && (s.cursor as number) >= 0
+    && Boolean(s.records) && typeof s.records === 'object' && !Array.isArray(s.records)
+    && Object.values(s.records as Record<string, unknown>).every((r) => {
+      if (!r || typeof r !== 'object' || Array.isArray(r)) return false;
+      const rec = r as Partial<CharRecord>;
+      return typeof rec.char === 'string' && typeof rec.lessonId === 'string'
+        && score(rec.first) && score(rec.best)
+        && Number.isSafeInteger(rec.rewrites) && (rec.rewrites as number) >= 0
+        && typeof rec.done === 'boolean';
+    })
+    && typeof s.finished === 'boolean'
+    && typeof s.startedAt === 'string';
+}
+
 export function loadExamSession(): ExamSession | null {
   try {
     const raw = localStorage.getItem(storageKey(EXAM_SESSION_KEY));
-    if (raw) return JSON.parse(raw) as ExamSession;
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw);
+      return isExamSession(parsed) ? parsed : null;
+    }
   } catch { /* 壞檔當沒有 */ }
   return null;
 }
