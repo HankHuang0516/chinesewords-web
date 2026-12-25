@@ -55,10 +55,8 @@ export function storyLineForAbility(ability: string): CompanionLine {
 
 /**
  * 孩子還沒玩過時的第一句：還沒捏過圓圓，不說「你捏的我」。
- * 圓圓的聲音還沒錄這一句 → file 先留空（不出聲，也不拿別的聲音代念）；
- * 錄好後放 greeting-first.mp3.b64、補進 index.json、填上檔名就會出聲。
  */
-export const firstVisitLine: CompanionLine = { category: 'greeting', index: 0, text: '你好，我是圓圓！', file: '' };
+export const firstVisitLine: CompanionLine = { category: 'greeting', index: 0, text: '你好，我是圓圓！', file: 'greeting-first.mp3.b64' };
 
 export const allCompanionLines: CompanionLine[] = COMPANION_CATEGORIES.flatMap(
   (c) => companionLines[c],

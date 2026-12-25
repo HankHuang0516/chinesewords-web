@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   allCompanionLines,
@@ -40,7 +41,13 @@ describe('圓圓台詞（lines.md 9 分類）', () => {
 
   it('還沒玩過只自我介紹，不說「你捏的我」；學過、測驗過、讀過故事就算玩過', () => {
     expect(firstVisitLine.text).toBe('你好，我是圓圓！');
-    expect(firstVisitLine.file).toBe(''); // 還沒錄：不出聲。錄好後連同 index.json 一起改
+    // 圓圓的錄音：檔案在、index.json 有這一句
+    expect(firstVisitLine.file).toBe('greeting-first.mp3.b64');
+    const dir = 'public/voice/companions/yuanyuan';
+    expect(readFileSync(`${dir}/${firstVisitLine.file}`, 'utf8').length).toBeGreaterThan(10_000);
+    expect(JSON.parse(readFileSync(`${dir}/index.json`, 'utf8')).lines).toContainEqual({
+      slug: 'greeting-first', text: firstVisitLine.text, file: firstVisitLine.file,
+    });
     const p = emptyProgress();
     expect(hasNeverPlayed(p)).toBe(true);
     expect(hasNeverPlayed(markLearned(p, 'bpmf-01', 'ㄅ'))).toBe(false);
