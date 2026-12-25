@@ -432,7 +432,7 @@ export default function App() {
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: lesson.id.startsWith('bpmf') ? 'image' : 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenPicQuiz={(groupIndex) => go({ name: 'picquiz', lessonId: lesson.id, groupIndex })}
-          onOpenStory={() => go({ name: 'story', lessonId: lesson.id }, { replace })}
+          onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
           onNextLesson={nextLessonAfter(lesson.id)}
         />
       );
