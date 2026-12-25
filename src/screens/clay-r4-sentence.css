@@ -866,3 +866,22 @@
     transform-origin: left top;
   }
 }
+
+/* 看板 #1076：手機 16～18 字一排 6 張，字卡要 >=56x56。
+   原本棋盤寬 94vw、間距 8px，360 寬每張只有 49.7x54.4（390 寬 54.4）。
+   6x56=336，間距改 4px、棋盤用滿寬扣 4px：360 寬每張剛好 56，
+   旋轉後外框兩側各多約 1.5px，仍在畫面內、不出橫向捲動。
+   11～18 字高度下限一併補到 56（原本矮手機 54.4）。 */
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
+    height: clamp(56px, 8.5dvh, 68px) !important;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) .slots,
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) .tray {
+    width: calc(100vw - var(--space-4));
+    column-gap: var(--space-4);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
+    width: calc((100vw - var(--space-4) - 5 * var(--space-4)) / 6) !important;
+  }
+}

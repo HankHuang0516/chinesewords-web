@@ -536,3 +536,16 @@
  #root .clay-about .r1-about-mobile-cast img:first-child{width:200px!important;height:186px!important;max-height:none!important;margin-right:-99px;object-fit:contain!important;clip-path:inset(0 50.4% 0 0)!important}
  #root .clay-about .r1-about-mobile-cast img:last-child{object-fit:contain!important}
 }
+
+/* 看板 #1076：641～900 寬「資料來源連結（家長長按 2 秒開啟）」標題
+   原本 fs-lg，768 寬文字 448px 超出底框（443px）、右端壓到右側人物圖。
+   這段寬度標題降字級（手機本來就 fs-xs 單行，見 clay-nowrap.css），
+   文字收進底框、右端離開人物圖；1024 以上維持 fs-lg 不動。 */
+@media (min-width: 641px) and (max-width: 767px) {
+  #root .clay-about h2.about-hold-heading,
+  #root .clay-about h2.about-hold-heading * { font-size: var(--fs-xs) !important; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  #root .clay-about h2.about-hold-heading,
+  #root .clay-about h2.about-hold-heading * { font-size: var(--fs-sm) !important; }
+}
