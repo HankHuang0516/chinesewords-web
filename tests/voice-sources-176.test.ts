@@ -14,6 +14,10 @@ const BANNED_SHA256 = new Set([
   // dictation prompt-01/02 舊版：22050Hz、whisper 聽錯關鍵詞
   '2103201411317126a7ed1a395cfea7e5199c37f5ae44bbfdfd17a162930f4ff3',
   'f248a446c9a9e41060a6f2c7c28a58c1be210ff18919425696a24630bc0b9d73',
+  // #1058 aju/02 舊版：「換你試試看！」是上場邀請句、分類放錯，寫完交卷後
+  // 不該播。台詞已改「你寫得很認真！」，音檔待以 aju 固定聲音重生；
+  // 重生前本測試紅、擋合併，避免新台詞配舊音檔上線。
+  '9a2979565c9b6f83ec4395d2a798898dae8fb2d0a862cd4a24b8d034fa65cd63',
 ]);
 
 function decodeB64(path: string): Buffer {
@@ -69,7 +73,8 @@ describe('索引外語音來源完整性（#176）', () => {
 
   it('Hank 兩句觸發路徑存在', () => {
     const companions = readFileSync('src/speech/companions.ts', 'utf8');
-    expect(companions).toContain('換你試試看');
+    // #1058：「換你試試看」分類錯誤已移除（時機檢查見 board1058 測試）
+    expect(companions).not.toContain('換你試試看');
     const say = readFileSync('src/speech/say.ts', 'utf8');
     // clip 吃語速、dictation 有停頓與文字退回（#176 播放層修復）
     expect(say).toContain('fallbackText');
