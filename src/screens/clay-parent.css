@@ -47,6 +47,11 @@
 .clay-parent .parent-total,
 .clay-parent .parent-confirm { padding: 12px; }
 .clay-parent .parent-lesson-toggle {
+  background: #fff6e8;
+  border: 2px solid #d9b98a;
+  border-radius: 16px;
+  color: #3f2d23;
+  cursor: pointer;
   vertical-align: middle;
   margin-right: 8px;
   min-width: 56px;

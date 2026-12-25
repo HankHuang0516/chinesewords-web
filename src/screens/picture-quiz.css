@@ -28,7 +28,7 @@
 }
 .bpmf-rep { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 10px; }
 .bpmf-rep img { max-width: min(220px, 60vw); max-height: 26vh; object-fit: contain; }
-.bpmf-rep span { font-size: 28px; font-weight: 700; }
+.bpmf-rep span { font-size: 28px; font-weight: 700; background: #fffdf7; border-radius: 16px; padding: 6px 14px; max-width: 100%; box-sizing: border-box; text-align: center; overflow-wrap: anywhere; }
 /* 退回修：代表圖要大、返回鍵/喇叭套尺寸（art-slot 預設 16px） */
 .picture-quiz .picquiz-target .art-slot { width: min(320px, 70vw); height: auto; max-height: 36vh; object-fit: contain; }
 .picture-quiz .picquiz-option .art-slot { width: 90%; height: 90%; object-fit: contain; }
