@@ -113,6 +113,7 @@ export default function App() {
   }, []);
   const { route, go } = useHashNavigation(parseHash, routeHash, canLeave);
   const [index, setIndex] = useState<LessonIndex | null>(null);
+  const [indexAttempt, setIndexAttempt] = useState(0);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
   const [progress, setProgress] = useState<Progress>(loadProgress);
   const [settings, setSettings] = useState<SettingsType>(() => {
@@ -139,8 +140,17 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    loadIndex().then(setIndex).catch((e) => { console.error(e); setError('load-failed'); });
-  }, []);
+    if (index) return;
+    let active = true;
+    loadIndex().then((loaded) => {
+      if (active) setIndex(loaded);
+    }).catch((e) => {
+      if (!active) return;
+      console.error(e);
+      setError('load-failed');
+    });
+    return () => { active = false; };
+  }, [index, route, indexAttempt]);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
   const routeLocked = index !== null && lessonId !== null && isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, index));
@@ -150,17 +160,17 @@ export default function App() {
   const lessonLoaded = lessonId !== null && Boolean(lessons[lessonId]);
   useEffect(() => {
     if (!index || routeLocked || !lessonId || lessonLoaded) return;
-    // 舊課可完成快取，但只有目前仍在看的課才能顯示教材錯誤。
+    // 切頁後，舊請求不能覆蓋目前畫面；loadLesson 本身仍可完成快取。
     let active = true;
     loadLesson(lessonId)
-      .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
+      .then((l) => { if (active) setLessons((prev) => ({ ...prev, [l.id]: l })); })
       .catch((e) => {
         if (!active) return;
         console.error(e);
         setError('load-failed');
       });
     return () => { active = false; };
-  }, [index, lessonId, lessonLoaded, routeLocked]);
+  }, [index, lessonId, lessonLoaded, routeLocked, route]);
 
   // 看板 #431：first_complete 只送年級數字，不送課號。查不到課號就不送。
   const gradeOfLesson = (id: string): number | null => {
@@ -344,6 +354,7 @@ export default function App() {
             data-testid="btn-error-home"
             onClick={() => {
               setError('');
+              if (!index) setIndexAttempt((n) => n + 1);
               go({ name: 'home' });
             }}
           >
