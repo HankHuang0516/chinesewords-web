@@ -3,3 +3,7 @@
 - 範圍：docs/voice/manifest 分片中 lesson 為 k1-*（544 筆）、k1b-*（1364 筆）與 common 提示語（7 筆），共 1915 筆，與看板 #11 交件 1,915 條吻合。
 - 生成工具：Qwen3-TTS，Vivian 固定聲音（看板 #11）；後處理 MP3 單聲道 24kHz 64kbps、loudnorm -16 LUFS、頭尾靜音約 80ms、30ms fade、無 ID3，逐檔 ffprobe 驗證。
 - 對照：檔名即 manifest file，id 一一對應。
+
+## 看板 #1022 老師補錄（2026-12-25）
+
+新增 1 段：`k1-l05-story-04`。課文或測驗的句子改過字，補上對應的新錄音，條目在 `docs/voice/manifest-additions-redo1225.json`。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數和聲音相似度。
