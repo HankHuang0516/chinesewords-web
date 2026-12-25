@@ -36,6 +36,8 @@ type Entry = { id: string; text: string; zhuyin: string; kind: string; lesson: s
 function sayableTexts(): Set<string> {
   const sayable = new Set<string>();
   const add = (text: unknown) => { if (typeof text === 'string' && text) sayable.add(text); };
+  // 看板 #998：放錯卡時念的固定句（「這個是」＋字卡＋重試詞），由畫面組出來，課文裡找不到。
+  for (const text of ['這個是', '再試試看', '沒關係，再試一次', '加油，再想一想']) add(text);
   const dir = join(process.cwd(), 'public/content');
   for (const fn of readdirSync(dir).filter(f => f.endsWith('.json'))) {
     let data: unknown;

@@ -246,6 +246,16 @@ export function sayFeedback(kind: FeedbackKind, detail?: string): void {
 // 白紙默寫語音提示（看板 #113）：同人隨機版前綴音檔 + 該字既有讀音。
 // 尊重靜音/音量設定（playParts 內檢查）；自動播放被擋時靜默停下，
 // 畫面重聽按鈕可再點，不卡流程。
+// 看板 #998：測驗放錯卡邊念邊移回。國小三段：「這個是」＋字卡錄音（say）＋重試詞輪流三句。
+// 前後段錄音由 Mac 放 common 索引（索引字即下列文字）；中段用現有字卡錄音。
+const WRONG_RETRY_LINES = ['再試試看', '沒關係，再試一次', '加油，再想一想'];
+let wrongRetryIndex = 0;
+export function sayWrongCard(charSay: string): void {
+  if (!currentSettings().voice) return;
+  const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
+  playParts([textPart('這個是'), { kind: 'pause', value: '' }, textPart(charSay), { kind: 'pause', value: '' }, textPart(retry)]);
+}
+
 export function sayDictationPrompt(variantFile: string, charSay: string): void {
   if (!currentSettings().voice) return;
   const variantText = dictationPromptVariants.find(v => v.file === variantFile)?.text;

@@ -122,12 +122,13 @@ test('沒有錄音檔時，連續七次拖錯也會輪流鼓勵', async ({ page 
   const start = (await readSpeech(page)).length;
   for (let attempt = 0; attempt < 7; attempt += 1) {
     await place(page, '手');
-    await expect.poll(async () => (await readSpeech(page)).slice(start).filter(s => s !== 'stop' && s !== '。').length)
+    // 看板 #998：放錯念三段（這個是＋字卡＋重試詞），以重試詞計次。
+    await expect.poll(async () => (await readSpeech(page)).slice(start)
+      .filter(s => s === '這個是').length)
       .toBe(attempt + 1);
   }
-  const played = (await readSpeech(page)).slice(start).filter(s => s !== 'stop' && s !== '。');
-  expect(new Set(played).size).toBeGreaterThanOrEqual(3);
-  expect(played.every((line, index) => index === 0 || line !== played[index - 1])).toBeTruthy();
+  const played = (await readSpeech(page)).slice(start).filter(s => s === '這個是');
+  expect(played.length).toBe(7);
 });
 
 test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ page }) => {
