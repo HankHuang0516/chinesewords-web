@@ -3,6 +3,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import App from '../src/App';
+import { PictureQuiz } from '../src/screens/PictureQuiz';
 import lesson from '../public/content/bpmf-01.json';
 import { pictureQuizQuestions } from '../src/data/picture-quiz';
 import type { Lesson } from '../src/data/types';
@@ -104,4 +105,43 @@ test('正常確實重玩兩輪：真實 App 保留兩筆不同回合的錯題', 
   const p = saved(); const rows = await parentRowsAfterReload();
   console.log('two rounds saved', p.stars, p.mistakes.length, 'parent rows', rows);
   expect(p.stars).toBe(2); expect(p.mistakes).toHaveLength(2); expect(rows).toBe(2);
+});
+
+test('完成畫面先按再玩一次，同一事件輪晚到回地圖不得離開新一輪', async()=>{
+  await open(); round('normal');
+  const replay=select('btn-picquiz-retry'), next=select('btn-back-map');
+  expect(next).not.toBeNull();
+  await act(async()=>{replay.click();next.click();await new Promise(r=>setTimeout(r,50));});
+  console.log('先重玩後晚到回地圖',location.hash,!!select('btn-picquiz-next'));
+  expect(location.hash).toContain('/picquiz/0');
+  expect(select('btn-picquiz-next')).not.toBeNull();
+  expect(select('btn-picquiz-next').disabled).toBe(true);
+  click(right(0));expect(select('btn-picquiz-next').disabled).toBe(false);
+});
+
+async function openComponent(hasNext=true){
+  await open(); await act(async()=>root!.unmount());
+  const onNext=vi.fn(),onBack=vi.fn(),onFinish=vi.fn();
+  root=createRoot(document.getElementById('root')!);
+  await act(async()=>root!.render(React.createElement(PictureQuiz,{lesson:lesson as unknown as Lesson,groupIndex:0,onBack,onFinish,onNext:hasNext?onNext:null})));
+  round('normal');expect(onFinish).toHaveBeenCalledTimes(1);
+  return {onNext,onBack,onFinish};
+}
+test('結果先重玩再晚到下一關，只開新一輪',async()=>{
+  const {onNext}=await openComponent(); const retry=select('btn-picquiz-retry'),next=select('btn-next-level');
+  act(()=>{retry.click();next.click()});console.log('重玩後下一關回呼',onNext.mock.calls.length);
+  expect(onNext).not.toHaveBeenCalled();expect(select('btn-picquiz-next').disabled).toBe(true);
+});
+test('結果先下一關再晚到重玩，不清空原完成畫面',async()=>{
+  const {onNext}=await openComponent(); const retry=select('btn-picquiz-retry'),next=select('btn-next-level');
+  act(()=>{next.click();retry.click()});console.log('下一關後晚到重玩',onNext.mock.calls.length,!!select('picquiz-finished'));
+  expect(onNext).toHaveBeenCalledTimes(1);expect(select('picquiz-finished')).not.toBeNull();
+});
+test('結果連點下一關，只交棒一次',async()=>{
+  const {onNext}=await openComponent();const b=select('btn-next-level');act(()=>{b.click();b.click()});
+  console.log('重疊下一關',onNext.mock.calls.length);expect(onNext).toHaveBeenCalledTimes(1);
+});
+test('結果底部回地圖與標頭回地圖重疊，只交棒一次',async()=>{
+  const {onBack}=await openComponent(false);const b=select('btn-back-map'),header=select('btn-picquiz-back');act(()=>{b.click();header.click()});
+  console.log('重疊回地圖',onBack.mock.calls.length);expect(onBack).toHaveBeenCalledTimes(1);
 });

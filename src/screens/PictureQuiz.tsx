@@ -26,7 +26,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   const chars = useMemo(() => questions.filter(q => q.kind === 'pic-to-sym').map(q => q.target), [questions]);
   // React state is batched: two clicks in one turn may see the same old state.
   // Reserve the answer/advance synchronously so a round emits one result.
-  const phaseRef = useRef<'answer' | 'solved' | 'advancing' | 'finished'>('answer');
+  const phaseRef = useRef<'answer' | 'solved' | 'advancing' | 'finished' | 'leaving'>('answer');
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   // 還沒作答不說「沒關係」：先說帶題目的話，選錯後才換提示（看板 #963）
@@ -65,6 +65,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   const word = repWord(q.target.say);
   const stars = mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1;
   const retry = () => {
+    if (phaseRef.current !== 'finished') return;
     phaseRef.current = 'answer';
     stopSaying();
     window.scrollTo(0, 0);
@@ -75,11 +76,16 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     setBurst(false);
     setFinished(false);
   };
+  const leaveFinished = (leave: () => void) => {
+    if (phaseRef.current !== 'finished') return;
+    phaseRef.current = 'leaving';
+    leave();
+  };
   if (finished) {
     return (
       <main className="screen flow-screen picture-quiz">
         <header className="topbar">
-          <button type="button" className="round-btn" aria-label="回地圖" data-testid="btn-picquiz-back" onClick={onBack}>
+          <button type="button" className="round-btn" aria-label="回地圖" data-testid="btn-picquiz-back" onClick={() => leaveFinished(onBack)}>
             <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
           </button>
           <h1 className="map-title">圖卡複習</h1>
@@ -96,11 +102,11 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
               再玩一次
             </button>
             {onNext ? (
-              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={onNext}>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={() => leaveFinished(onNext)}>
                 下一關 <Art id="ui/stage-skins/quiz-next" alt="右箭頭" decorative />
               </button>
             ) : (
-              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={onBack}>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={() => leaveFinished(onBack)}>
                 回地圖 <Art id="ui/map" alt="地圖" decorative />
               </button>
             )}
