@@ -44,7 +44,9 @@ export function createCompanionFeedbackRotation() {
 }
 
 // 台詞全目錄（lines.md 規格，看板 #88）：分類輪替不連續重複同一句。
-// 語音：既有固定聲音 6 句先播對應類別，新台詞音檔生成後逐句替換（見 PR 說明）。
+// 看板 #1063：目錄裡的句子大多還沒有錄音，泡泡不可顯示目錄句——
+// 小朋友看著字、聽到別的話，會以為念錯字。泡泡只顯示有錄音的那句
+// （companionBubbleLine）；新台詞音檔生成後，才逐句開放顯示。
 export type LineCategory = 'greeting' | 'prompt' | 'hint' | 'wrong1' | 'wrong2' | 'correct' | 'rest' | 'ending' | 'story';
 export const lineCatalog: Record<string, Partial<Record<LineCategory, string[]>>> = {
   xiaocheng: {
@@ -104,4 +106,18 @@ export function createLineRotation() {
     next.set(key, i + 1);
     return lines[i % lines.length];
   };
+}
+
+/** 情境分類 → 固定錄音類別（01..06 的索引）。 */
+export const lineCategoryAudio: Record<LineCategory, number> = {
+  greeting: 0, prompt: 0, hint: 3, wrong1: 2, wrong2: 2, correct: 4, rest: 5, ending: 5, story: 4,
+};
+
+/**
+ * 看板 #1063：泡泡顯示的句子＝點下去播的那句錄音，永遠同一句。
+ * 每位角色只有 6 個錄音檔，台詞目錄約 160 句大多沒錄音；
+ * 顯示沒錄音的句子就會出現「字跟聲音不一樣」。
+ */
+export function companionBubbleLine(role: CompanionRole, category: LineCategory): CompanionLine {
+  return companionLine(role, lineCategoryAudio[category]);
 }
