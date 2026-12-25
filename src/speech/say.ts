@@ -69,8 +69,8 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
 let playbackId = 0;
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string };
-const textPart = (value: string): Part => ({ kind: 'text', value });
+type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string; scope?: string };
+const textPart = (value: string, scope?: string): Part => ({ kind: 'text', value, scope });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
 export function say(text: string, onDone?: () => void): void {
@@ -140,10 +140,10 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
     if (override) {
       // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
       playRecording({ url: override, key: override }, () => {
-        void findRecording(part.value).then(recording => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
+        void findRecording(part.value, part.scope).then(recording => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
       });
     } else {
-      void findRecording(part.value).then(recording => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
+      void findRecording(part.value, part.scope).then(recording => playRecording(recording, fallback), sharedMediaEnabled ? mediaFailure : fallback);
     }
   };
   next();
@@ -256,13 +256,14 @@ export function sayWrongCard(charSay: string): void {
   playParts([textPart('這個是'), { kind: 'pause', value: '' }, textPart(charSay), { kind: 'pause', value: '' }, textPart(retry)]);
 }
 
-export function sayDictationPrompt(variantFile: string, charSay: string): void {
+export function sayDictationPrompt(variantFile: string, charSay: string, scope?: string): void {
   if (!currentSettings().voice) return;
   const variantText = dictationPromptVariants.find(v => v.file === variantFile)?.text;
   playParts([
     { kind: 'clip', value: variantFile, fallbackText: variantText },
     { kind: 'pause', value: '' },
-    textPart(charSay),
+    // 總複習跨課：帶該字所屬課查錄音，不帶就只查 common 落裝置 TTS（#1022）。
+    textPart(charSay, scope),
   ]);
 }
 
