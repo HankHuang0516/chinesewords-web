@@ -3,7 +3,7 @@ import HanziWriter from 'hanzi-writer';
 import type { CharData } from '../data/types';
 import { Art } from '../art/Art';
 import { celebrate, centerOf } from '../fx/celebrate';
-import { say, sayDictationPrompt, sayFeedback } from '../speech/say';
+import { say, sayDictationChar, sayDictationPrompt, sayFeedback } from '../speech/say';
 import { dictationPromptVariants, examDictationPrompt, pickDictationPromptVariant } from '../dictation/prompt';
 import { passThreshold } from '../exam-review/review';
 import {
@@ -80,6 +80,8 @@ export function DictationRecall({
   const examPrompt = forExam ? examDictationPrompt(examRound, examCursor) : null;
   const playPrompt = () =>
     sayDictationPrompt(examPrompt ? examPrompt.file : dictationPromptVariants[promptVariant].file, data.say, voiceScope);
+  // #1028 再聽一次只念該字，不重念前導。
+  const playCharOnly = () => sayDictationChar(data.say, voiceScope);
   useEffect(() => {
     playPrompt();
     // 只在進場播一次；重聽走按鈕
@@ -140,7 +142,7 @@ export function DictationRecall({
     const scored = scoreDictation(data.hanziWriter.medians, strokes);
     setResult(scored);
     onResult(scored.score);
-    const band = dictationBand(scored.score);
+    const band = dictationBand(scored.score, forExam ? passThreshold(examRound) : 60);
     if (band === 'great') {
       celebrate('finish', centerOf(boardRef.current));
       sayFeedback('correct');
@@ -153,7 +155,7 @@ export function DictationRecall({
   };
 
   const showBlankReminder = blankReminders > 0 && !result && strokes.length === 0;
-  const band = result ? dictationBand(result.score) : null;
+  const band = result ? dictationBand(result.score, forExam ? passThreshold(examRound) : 60) : null;
   const promptText = result
     ? band === 'great'
       ? '太棒了！你記得這個字！'
@@ -272,7 +274,7 @@ export function DictationRecall({
               className="big-btn" data-ui="secondary-btn"
               data-testid="btn-dictation-replay"
               aria-label="再聽一次提示"
-              onClick={playPrompt}
+              onClick={playCharOnly}
             >
               再聽一次
             </button>
