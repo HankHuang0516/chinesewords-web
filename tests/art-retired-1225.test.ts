@@ -7,7 +7,7 @@ import { lessonArtId } from '../src/art/Art';
 // 不適合放進兒童教材、已經換掉的圖：用檔案內容比，改檔名放回來也擋得到。
 const RETIRED = new Set([
   'd4284ffd484e52855a563d97901000ad6696a18fb720285e9e4f16f9152a9303',
-  // 第二批 23 張：先借用別張圖或裁掉一角，等重畫
+  // 第二批 23 張：看板 #1005 重畫
   '32e261d7d672f8c35d13a53722154c013580ac5a0730d15273abfd6a151d43a2',
   'c65b211c9e833d06aa40a772869f58c42dcfc303dcad40a07d83607952786acc',
   '275111fdc8391dddc2c9c0ae544262b16996136a70426e0930cde9dfd2e1477c',
@@ -31,6 +31,10 @@ const RETIRED = new Set([
   '1adea33e6a54b4ed6886cd950054ae0bb50ffd584f62c3be96a1326c92051b07',
   'd7e52a1cc9d85b9ae4853e8f937237f2f94c37f52e5b819e8d772259f3848dc6',
   'bbbd2dd590ce34b4c3c2d56e5debf04bf0fbb429c095b2b2133496e1d0706a56',
+  // 第三批 3 張：看板 #1005 重畫
+  '05c6f6c0221fcbe14b9c1e793020a1c1a4c86aad1cee64dc0b1dcd0604011d68',
+  'c70c4aed16a5d4d80496ca28c28444d5b965c59e2c72ca2b5d9c2d7795e14e56',
+  '2d41b06ecf4fd6eebabc22b90896d6550c18ffe199b6980fb2c7acba61d7f038',
 ]);
 
 function walk(dir: string): string[] {
@@ -61,11 +65,8 @@ it('南一二上第 5 課「我有一百元」的例句和小測驗都有圖', (
   for (const art of arts) expect(existsSync(`public/art/${lessonArtId('nani-g2-a-l05', art)}.webp`)).toBe(true);
 });
 
-it('第二批 23 張換掉的位置都有圖，清單標成待重畫', () => {
+it('美術清單沒有還在等重畫的圖', () => {
   const manifest = JSON.parse(readFileSync('docs/art/manifest.json', 'utf8')) as
-    { entries: { id: string; path?: string; status?: string }[] };
-  const pending = manifest.entries.filter((e) => e.status?.startsWith('待重畫'));
-  // 重畫好就拿掉 status，數字只會變少
-  expect(pending.length).toBeLessThanOrEqual(23);
-  for (const e of pending) expect(existsSync(e.path!), e.id).toBe(true);
+    { entries: { id: string; status?: string }[] };
+  expect(manifest.entries.filter((e) => e.status).map((e) => e.id)).toEqual([]);
 });
