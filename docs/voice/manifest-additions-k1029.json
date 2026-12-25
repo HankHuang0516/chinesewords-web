@@ -606,5 +606,394 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "k1-04-quiz-1029-12",
+  "text": "好開心",
+  "zhuyin": "ㄏㄠˇ ㄎㄞ ㄒㄧㄣ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-quiz-1029-12.mp3"
+ },
+ {
+  "id": "k1-04-quiz-1029-13",
+  "text": "你看！好多人",
+  "zhuyin": "ㄋㄧˇ ㄎㄢˋ！ ㄏㄠˇ ㄉㄨㄛ ㄖㄣˊ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-quiz-1029-13.mp3"
+ },
+ {
+  "id": "k1-05-quiz-1029-18",
+  "text": "晚上好",
+  "zhuyin": "ㄨㄢˇ ㄕㄤˋ ㄏㄠˇ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-quiz-1029-18.mp3"
+ },
+ {
+  "id": "k1-04-cloze-02",
+  "text": "我是□個子",
+  "zhuyin": "ㄨㄛˇ ㄕˋ □ ㄍㄜˋ ˙ㄗ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-02.mp3"
+ },
+ {
+  "id": "k1-04-cloze-03",
+  "text": "下□了！",
+  "zhuyin": "ㄒㄧㄚˋ □ ˙ㄌㄜ！",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-03.mp3"
+ },
+ {
+  "id": "k1-04-cloze-04",
+  "text": "□個好朋友",
+  "zhuyin": "□ ˙ㄍㄜ ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-04.mp3"
+ },
+ {
+  "id": "k1-04-cloze-05",
+  "text": "兩個□一起玩",
+  "zhuyin": "ㄌㄧㄤˇ ˙ㄍㄜ □ ㄧ ㄑㄧˇ ㄨㄢˊ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-05.mp3"
+ },
+ {
+  "id": "k1-04-cloze-06",
+  "text": "我□你的手",
+  "zhuyin": "ㄨㄛˇ □ ㄋㄧˇ ˙ㄉㄜ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-06.mp3"
+ },
+ {
+  "id": "k1-04-cloze-07",
+  "text": "你□！好多人",
+  "zhuyin": "ㄋㄧˇ □！ ㄏㄠˇ ㄉㄨㄛ ㄖㄣˊ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-07.mp3"
+ },
+ {
+  "id": "k1-04-cloze-08",
+  "text": "我□你玩",
+  "zhuyin": "ㄨㄛˇ □ ㄋㄧˇ ㄨㄢˊ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-08.mp3"
+ },
+ {
+  "id": "k1-04-cloze-09",
+  "text": "一□、兩隻",
+  "zhuyin": "ㄧ □、 ㄌㄧㄤˇ ㄓ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-09.mp3"
+ },
+ {
+  "id": "k1-04-cloze-10",
+  "text": "我□看",
+  "zhuyin": "ㄨㄛˇ □ ㄎㄢˋ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-10.mp3"
+ },
+ {
+  "id": "k1-04-cloze-11",
+  "text": "□蛙",
+  "zhuyin": "□ ㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-11.mp3"
+ },
+ {
+  "id": "k1-04-cloze-12",
+  "text": "青□",
+  "zhuyin": "ㄑㄧㄥ □",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-12.mp3"
+ },
+ {
+  "id": "k1-04-cloze-13",
+  "text": "好□心",
+  "zhuyin": "ㄏㄠˇ □ ㄒㄧㄣ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-13.mp3"
+ },
+ {
+  "id": "k1-04-cloze-14",
+  "text": "開□",
+  "zhuyin": "ㄎㄞ □",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1-05"
+   }
+  ]
+ },
+ {
+  "id": "k1-04-cloze-15",
+  "text": "我看到兩隻□蛙",
+  "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄌㄧㄤˇ ㄓ □ ㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1-04",
+  "file": "public/voice/k1-04/k1-04-cloze-15.mp3"
+ },
+ {
+  "id": "k1-05-cloze-01",
+  "text": "我們□一比",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ □ ㄧ ㄅㄧˇ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-01.mp3"
+ },
+ {
+  "id": "k1-05-cloze-02",
+  "text": "門□有人",
+  "zhuyin": "ㄇㄣˊ □ ㄧㄡˇ ㄖㄣˊ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-02.mp3"
+ },
+ {
+  "id": "k1-05-cloze-03",
+  "text": "門外□人",
+  "zhuyin": "ㄇㄣˊ ㄨㄞˋ □ ㄖㄣˊ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-03.mp3"
+ },
+ {
+  "id": "k1-05-cloze-06",
+  "text": "這□是我的",
+  "zhuyin": "ㄓㄜˋ □ ㄕˋ ㄨㄛˇ ˙ㄉㄜ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-06.mp3"
+ },
+ {
+  "id": "k1-05-cloze-07",
+  "text": "有什麼不□？",
+  "zhuyin": "ㄧㄡˇ ㄕㄣˊ ˙ㄇㄜ ㄅㄨˋ □？",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-07.mp3"
+ },
+ {
+  "id": "k1-05-cloze-08",
+  "text": "□上好",
+  "zhuyin": "□ ㄕㄤˋ ㄏㄠˇ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-08.mp3"
+ },
+ {
+  "id": "k1-05-cloze-09",
+  "text": "青蛙□子",
+  "zhuyin": "ㄑㄧㄥ ㄨㄚ □ ㄗˇ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-09.mp3"
+ },
+ {
+  "id": "k1-05-cloze-10",
+  "text": "你是□人",
+  "zhuyin": "ㄋㄧˇ ㄕˋ □ ㄖㄣˊ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-10.mp3"
+ },
+ {
+  "id": "k1-05-cloze-11",
+  "text": "□是你！",
+  "zhuyin": "□ ㄕˋ ㄋㄧˇ！",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-11.mp3"
+ },
+ {
+  "id": "k1-05-cloze-12",
+  "text": "我看了□看",
+  "zhuyin": "ㄨㄛˇ ㄎㄢˋ ˙ㄌㄜ □ ㄎㄢˋ",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-12.mp3"
+ },
+ {
+  "id": "k1-06-cloze-01",
+  "text": "這是小□",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄒㄧㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-01.mp3"
+ },
+ {
+  "id": "k1-06-cloze-02",
+  "text": "小路好□",
+  "zhuyin": "ㄒㄧㄠˇ ㄌㄨˋ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-02.mp3"
+ },
+ {
+  "id": "k1-06-cloze-03",
+  "text": "□花",
+  "zhuyin": "□ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-03.mp3"
+ },
+ {
+  "id": "k1-06-cloze-04",
+  "text": "路上有白□",
+  "zhuyin": "ㄌㄨˋ ㄕㄤˋ ㄧㄡˇ ㄅㄞˊ □",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-04.mp3"
+ },
+ {
+  "id": "k1-06-cloze-05",
+  "text": "我們一起□",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄧ ㄑㄧˇ □",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-05.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-01"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "k1b-05"
+   }
+  ]
+ },
+ {
+  "id": "k1-06-cloze-06",
+  "text": "我□這裡",
+  "zhuyin": "ㄨㄛˇ □ ㄓㄜˋ ㄌㄧˇ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-06.mp3"
+ },
+ {
+  "id": "k1-06-cloze-07",
+  "text": "□上看",
+  "zhuyin": "□ ㄕㄤˋ ㄎㄢˋ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-07.mp3"
+ },
+ {
+  "id": "k1-06-cloze-08",
+  "text": "你□什麼？",
+  "zhuyin": "ㄋㄧˇ □ ㄕㄣˊ ˙ㄇㄜ？",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-08.mp3"
+ },
+ {
+  "id": "k1-06-cloze-09",
+  "text": "花□路上",
+  "zhuyin": "ㄏㄨㄚ □ ㄌㄨˋ ㄕㄤˋ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-09.mp3"
+ },
+ {
+  "id": "k1-06-cloze-10",
+  "text": "一□紅花",
+  "zhuyin": "ㄧ □ ㄏㄨㄥˊ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-10.mp3"
+ },
+ {
+  "id": "k1-06-cloze-11",
+  "text": "□這裡走",
+  "zhuyin": "□ ㄓㄜˋ ㄌㄧˇ ㄗㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-11.mp3"
+ },
+ {
+  "id": "k1-06-cloze-12",
+  "text": "□上有一朵花",
+  "zhuyin": "□ ㄕㄤˋ ㄧㄡˇ ㄧ ㄉㄨㄛˇ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-12.mp3"
+ },
+ {
+  "id": "k1-06-cloze-13",
+  "text": "□是什麼？",
+  "zhuyin": "□ ㄕˋ ㄕㄣˊ ˙ㄇㄜ？",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-13.mp3"
+ },
+ {
+  "id": "k1-l06-word-11",
+  "text": "在這裡",
+  "zhuyin": "ㄗㄞˋ ㄓㄜˋ ㄌㄧˇ",
+  "kind": "word",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-l06-word-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-01"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "k1b-04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l05-word-09",
+  "text": "有花",
+  "zhuyin": "ㄧㄡˇ ㄏㄨㄚ",
+  "kind": "word",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-l05-word-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-02"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "k1b-08"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l06-word-03",
+  "text": "好長",
+  "zhuyin": "ㄏㄠˇ ㄔㄤˊ",
+  "kind": "word",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-l06-word-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-10"
+   }
+  ],
+  "alias": true
  }
 ]
