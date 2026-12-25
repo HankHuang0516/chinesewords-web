@@ -187,7 +187,7 @@ export function Parent({
               </button>
               {`第 ${lesson.lesson} 關`}〈{lesson.title}〉
               <span className="parent-lesson-meta">
-                完成 {learned}／{lesson.chars.length} 個字
+                完成 {learned}／{lesson.chars.length} 個符號
                 {lesson.quizzes.map((_, qi) => {
                   const s = quizStarsOf(progress, lesson.id, qi);
                   return (
@@ -209,7 +209,7 @@ export function Parent({
             <table className="parent-table">
               <thead>
                 <tr>
-                  <th>字</th>
+                  <th>符號</th>
                   <th>描寫次數</th>
                   <th>錯幾筆</th>
                   <th>最後練習</th>
