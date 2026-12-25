@@ -4,7 +4,7 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { TileBoard } from '../src/components/TileBoard';
 
-vi.mock('../src/speech/say', () => ({ sayFeedback: vi.fn() }));
+vi.mock('../src/speech/say', () => ({ sayFeedback: vi.fn(), stopSaying: vi.fn() }));
 let dom: JSDOM | undefined;
 let root: Root | undefined;
 const slots = [{ c: '甲', z: null }];
@@ -14,7 +14,7 @@ const wrong = () => document.querySelector('[data-char="乙"]')!;
 const slot = () => document.querySelector('[data-testid="slot"]')!;
 const floating = () => document.querySelector<HTMLElement>('.tile-floating');
 const filled = () => slot().getAttribute('data-filled');
-const selected = () => document.querySelector('.tile-selected');
+
 async function open() {
   dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/', virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
   for (const key of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent']) vi.stubGlobal(key,key==='window'?dom.window:(dom.window as any)[key]);
@@ -68,11 +68,13 @@ test('正常主指標拖曳正確只完成一次',async()=>{
   const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointermove',140,140);expect(floating()?.style.left).toBe('140px');pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
 });
 test('正常輕點選字卡，再輕點空格可完成',async()=>{
-  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup');expect(selected()).not.toBeNull();pointer(slot(),'pointerdown',140,140);tick();expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
+  // 看板 #998：單空格輕點字卡直接放進去判對錯，不再先選再點空格。
+  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup');tick();expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
 });
 test('主要指標放錯仍回報一次錯誤',async()=>{
   const c=await open();pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('false');expect(c.onWrong).toHaveBeenCalledWith('乙',0);expect(c.onWrong).toHaveBeenCalledTimes(1);
 });
 test('選取字卡後，次要觸點不能填空格',async()=>{
-  const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup');pointer(slot(),'pointerdown',140,140,2,false);tick();expect(filled()).toBe('false');expect(c.onComplete).not.toHaveBeenCalled();
+  // 看板 #998 後單空格輕點即填入；次要觸點輕點字卡仍不可答題。
+  const c=await open();pointer(correct(),'pointerdown',10,10,2,false);pointer(window,'pointerup',10,10,2,false);tick();expect(filled()).toBe('false');expect(c.onComplete).not.toHaveBeenCalled();
 });

@@ -45,6 +45,14 @@ export const companionLines: Record<CompanionLineCategory, CompanionLine[]> = Ob
   ]),
 ) as Record<CompanionLineCategory, CompanionLine[]>;
 
+/** 看板 #998：學完這一關只說這一關的本領；沒對應台詞用「我多一個本領了！」。 */
+export function storyLineForAbility(ability: string): CompanionLine {
+  const byAbility: Record<string, number> = { '揮手': 1, '轉圈': 2, '開大門': 3 };
+  const idx = byAbility[ability];
+  if (idx) return companionLines.story[idx - 1];
+  return companionLines.correct.find((l) => l.text === '我多一個本領了！')!;
+}
+
 export const allCompanionLines: CompanionLine[] = COMPANION_CATEGORIES.flatMap(
   (c) => companionLines[c],
 );

@@ -1,0 +1,2 @@
+.tile-board .tile-returning { transition: left 900ms ease-in-out, top 900ms ease-in-out; z-index: 60; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .tile-board .tile-returning { transition: none; } }
