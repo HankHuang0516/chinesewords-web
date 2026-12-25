@@ -9,7 +9,7 @@ import { DictationRecall } from './DictationRecall';
 import {
   applyScore, bookLessons, collectCustomScope, collectScope, createSession, customKey,
   defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSettings, nextRound,
-  pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSettings,
+  pickableLessons, rangeKey, rangeLabel, roundSummary, examSettingsStorageKey, readExamSettingsSnapshot, updateExamSettings,
   type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
 import './exam-review.css';
@@ -35,12 +35,32 @@ const examLabel = (s: ExamSession) => (s.exam === 'custom'
   ? `家長客製化（${lessonsLabel(s.lessons ?? [])}）`
   : s.exam === 'midterm' ? '期中' : '期末');
 
-export function ExamRangeSettings({ index }: { index: LessonIndex }) {
+function useExamSettingsEditor() {
   const [settings, setSettings] = useState<ExamSettings>(loadExamSettings);
+  const [settingsError, setSettingsError] = useState(false);
+  useEffect(() => {
+    const refresh = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== examSettingsStorageKey()) return;
+      const latest = readExamSettingsSnapshot();
+      if (latest) { setSettings(latest); setSettingsError(false); }
+      else setSettingsError(true);
+    };
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, []);
+  const update = (edit: (latest: ExamSettings) => ExamSettings) => {
+    const next = updateExamSettings(edit);
+    if (next) { setSettings(next); setSettingsError(false); }
+    else setSettingsError(true);
+  };
+  return { settings, settingsError, update };
+}
+
+export function ExamRangeSettings({ index }: { index: LessonIndex }) {
+  const { settings, settingsError, update } = useExamSettingsEditor();
   const [publisher, setPublisher] = useState<string>(savedPublisher);
   const [grade, setGrade] = useState(() => savedGrade() ?? 1);
   const [term, setTerm] = useState<Term>('上');
-  const update = (next: ExamSettings) => { setSettings(next); saveExamSettings(next); };
   const book = bookLessons(index, publisher, grade, term).filter((l) => l.ready && l.file);
   const row = (exam: ExamKind, label: string) => {
     const wanted = effectiveRange(settings, publisher, grade, term, exam);
@@ -56,16 +76,21 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
     const scope = collectScope(index, publisher, grade, term, range);
     const first = book[0].lesson;
     const last = book[book.length - 1].lesson;
-    const setRange = (from: number, to: number) => update({
-      ...settings,
-      ranges: { ...settings.ranges, [rangeKey(publisher, grade, term, exam)]: { from, to } },
+    const shiftRange = (endpoint: 'from' | 'to', delta: number) => update((latest) => {
+      const wanted = effectiveRange(latest, publisher, grade, term, exam);
+      const current = wanted && fitRange(index, publisher, grade, term, wanted);
+      if (!current) return latest;
+      const next = endpoint === 'from'
+        ? { ...current, from: Math.max(first, Math.min(current.to, current.from + delta)) }
+        : { ...current, to: Math.max(current.from, Math.min(last, current.to + delta)) };
+      return { ...latest, ranges: { ...latest.ranges, [rangeKey(publisher, grade, term, exam)]: next } };
     });
     const stepper = (name: string, value: number, min: number, max: number, set: (n: number) => void) => (
       <span className="exam-stepper">
         <span>{name === '起始課' ? '從' : '到'}</span>
-        <button type="button" aria-label={`${label}${name}減一`} disabled={value <= min} onClick={() => set(value - 1)}>−</button>
+        <button type="button" aria-label={`${label}${name}減一`} disabled={value <= min} onClick={() => set(-1)}>−</button>
         <b>{lessonLabel(value)}</b>
-        <button type="button" aria-label={`${label}${name}加一`} disabled={value >= max} onClick={() => set(value + 1)}>＋</button>
+        <button type="button" aria-label={`${label}${name}加一`} disabled={value >= max} onClick={() => set(1)}>＋</button>
       </span>
     );
     return (
@@ -73,8 +98,8 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
         <span>{label}</span>
         <span data-testid={`exam-count-${exam}`}>{scope.chars.length} 字</span>
         <span className="exam-steppers">
-          {stepper('起始課', range.from, first, range.to, (n) => setRange(n, range.to))}
-          {stepper('結束課', range.to, range.from, last, (n) => setRange(range.from, n))}
+          {stepper('起始課', range.from, first, range.to, (delta) => shiftRange('from', delta))}
+          {stepper('結束課', range.to, range.from, last, (delta) => shiftRange('to', delta))}
         </span>
       </div>
     );
@@ -82,6 +107,7 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
   return (
     <section className="exam-settings" data-testid="exam-settings" aria-label="考試範圍設定">
       <h2>期中／期末考試範圍</h2>
+      {settingsError && <p role="status">設定暫時無法儲存或讀取，原有設定未變更。</p>}
       <div className="exam-chips exam-chips-version" role="group" aria-label="選版本">
         {PUBLISHERS.map((p) => (
           <button key={p.id} type="button" className={`exam-chip${publisher === p.id ? ' on' : ''}`}
@@ -104,7 +130,7 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
         <input type="checkbox" data-testid="exam-grade6-lesson9"
           aria-label="六年級下學期第九課納入期末考"
           checked={settings.grade6Lesson9}
-          onChange={(e) => update({ ...settings, grade6Lesson9: e.target.checked })} />
+          onChange={(e) => { const checked = e.target.checked; update((latest) => ({ ...latest, grade6Lesson9: checked })); }} />
         六下期末也考第九課
       </label>
       <p className="exam-note">
@@ -119,7 +145,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   readSession: () => ExamSession | null;
   saveSession: (expected: ExamSession | null, next: ExamSession | null) => boolean;
 }) {
-  const [settings, setSettings] = useState<ExamSettings>(loadExamSettings);
+  const { settings, settingsError, update } = useExamSettingsEditor();
   const [publisher, setPublisher] = useState<string>(savedPublisher);
   const [grade, setGrade] = useState(() => savedGrade() ?? 1);
   const [term, setTerm] = useState<Term>('上');
@@ -153,37 +179,31 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       .filter((n) => lessons.some((l) => l.lesson === n && l.ready)),
     [settings, publisher, grade, term, lessons],
   );
-  const setPicked = (next: number[]) => {
+  const setPicked = (edit: number[] | ((current: number[]) => number[])) => {
     if (pendingStart.current !== null) return;
-    const sorted = [...new Set(next)].sort((a, b) => a - b);
-    const updated = {
-      ...settings,
-      customLessons: { ...(settings.customLessons ?? {}), [customKey(publisher, grade, term)]: sorted },
-    };
-    setSettings(updated);
-    saveExamSettings(updated);
+    update((latest) => {
+      const key = customKey(publisher, grade, term);
+      const current = latest.customLessons?.[key] ?? [];
+      const next = typeof edit === 'function' ? edit(current) : edit;
+      const sorted = [...new Set(next)].sort((a, b) => a - b);
+      return { ...latest, customLessons: { ...(latest.customLessons ?? {}), [key]: sorted } };
+    });
   };
   const excluded = useMemo(
     () => new Set(settings.customExcludedChars?.[customKey(publisher, grade, term)] ?? []),
     [settings, publisher, grade, term],
   );
-  const setExcluded = (next: Set<string>) => {
+  const setExcluded = (edit: (current: Set<string>) => Set<string>) => {
     if (pendingStart.current !== null) return;
-    const updated = {
-      ...settings,
-      customExcludedChars: {
-        ...(settings.customExcludedChars ?? {}),
-        [customKey(publisher, grade, term)]: [...next],
-      },
-    };
-    setSettings(updated);
-    saveExamSettings(updated);
+    update((latest) => {
+      const key = customKey(publisher, grade, term);
+      const current = new Set(latest.customExcludedChars?.[key] ?? []);
+      return { ...latest, customExcludedChars: { ...(latest.customExcludedChars ?? {}), [key]: [...edit(current)] } };
+    });
   };
   const setZhuyinHint = (on: boolean) => {
     if (pendingStart.current !== null) return;
-    const updated = { ...settings, zhuyinHint: on };
-    setSettings(updated);
-    saveExamSettings(updated);
+    update((latest) => ({ ...latest, zhuyinHint: on }));
   };
   const rawScope = useMemo(
     () => (exam === 'custom'
@@ -451,6 +471,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     <main className="screen exam-screen" style={plankSkin()}>
       {header('總複習・選範圍')}
       <section className="exam-card" data-testid="exam-select">
+        {settingsError && <p role="status">設定暫時無法儲存或讀取，原有設定未變更。</p>}
         {changedElsewhere && <p role="status">學習進度已更新或暫時無法讀取，請選擇目前的進度。</p>}
         {resumable && (
           <button type="button" className="exam-big" data-testid="exam-resume" disabled={loading} onClick={() => void start(true)}>
@@ -524,9 +545,9 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                   <button key={l.lesson} type="button" disabled={loading || !l.ready}
                     className={`exam-lesson-btn${on ? ' on' : ''}`}
                     aria-pressed={on} data-testid={`exam-lesson-${l.lesson}`}
-                    onClick={() => setPicked(on
-                      ? picked.filter((n) => n !== l.lesson)
-                      : [...picked, l.lesson])}>
+                    onClick={() => setPicked((current) => on
+                      ? current.filter((n) => n !== l.lesson)
+                      : [...current, l.lesson])}>
                     <b>{lessonLabel(l.lesson)}</b>
                     <span>{l.title}</span>
                     <small>{l.ready ? `${l.charCount} 字` : '還沒有'}</small>
@@ -567,11 +588,10 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                             className={`exam-char-btn${on ? ' on' : ''}`}
                             data-testid={`exam-char-${c}`}
                             aria-label={`${c}${on ? '要考，點一下取消' : '已取消，點一下勾回來'}`}
-                            onClick={() => {
-                              const next = new Set(excluded);
-                              if (on) next.add(c); else next.delete(c);
-                              setExcluded(next);
-                            }}>
+                            onClick={() => setExcluded((current) => {
+                              if (on) current.add(c); else current.delete(c);
+                              return current;
+                            })}>
                             {c}{on && <span className="exam-char-check" aria-hidden />}
                           </button>
                         );
