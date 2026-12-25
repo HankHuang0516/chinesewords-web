@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { RubyChar } from '../data/types';
 import { useSettings } from '../settings/settings';
-import { rowsOf, splitRows, type TextPart } from '../story/pages';
+import { goodBreakAfter, rowsOf, splitRows, type TextPart } from '../story/pages';
+import { wordLengths } from '../story/segment.mjs';
 import { RubyLine } from './Ruby';
 
 /** 上下各多露 2px，注音的輕聲點、聲調不會被切到。 */
@@ -28,12 +29,24 @@ export function StoryText({ ruby, words, part, onParts }: {
       const style = getComputedStyle(box.current);
       const room = box.current.clientHeight - parseFloat(style.paddingTop || '0') - parseFloat(style.paddingBottom || '0') - EDGE * 2;
       const origin = flow.current.getBoundingClientRect().top;
-      const rows = rowsOf([...flow.current.querySelectorAll('.ruby')].map((el) => {
+      const boxes = [...flow.current.querySelectorAll('.ruby')].map((el, index) => {
         const r = el.getBoundingClientRect();
-        return { top: r.top - origin, bottom: r.bottom - origin };
-      }));
+        return { top: r.top - origin, bottom: r.bottom - origin, index };
+      });
+      const rows = rowsOf(boxes);
+      // 每列最後一個字：分段要停在標點後／詞尾（看板 #1025）
+      const chars = ruby.map((it) => it.c);
+      const wordEnds = new Set<number>();
+      let at = -1;
+      for (const n of wordLengths(chars, words)) { at += n; wordEnds.add(at); }
+      const goodChar = goodBreakAfter(chars, wordEnds);
+      const goodBreak = rows.map((row) => {
+        const inRow = boxes.filter((b) => b.top < (row.top + row.bottom) / 2 && b.bottom > row.top);
+        const lastBox = inRow[inRow.length - 1];
+        return lastBox ? goodChar[lastBox.index] : true;
+      });
       // 沒有高度限制的版面（手機短句，書跟著文字長高）只有一段
-      const next = splitRows(rows, box.current.dataset.fixed === 'true' && room > 0 ? room : Infinity);
+      const next = splitRows(rows, box.current.dataset.fixed === 'true' && room > 0 ? room : Infinity, goodBreak);
       setParts((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
       report.current(next.length);
     };
@@ -48,7 +61,7 @@ export function StoryText({ ruby, words, part, onParts }: {
     if (flow.current) observer?.observe(flow.current);
     void document.fonts?.ready.then(mark);
     return () => observer?.disconnect();
-  }, [ruby, zhuyin]);
+  }, [ruby, words, zhuyin]);
 
   const shown = parts[Math.min(part, parts.length - 1)];
   return (
