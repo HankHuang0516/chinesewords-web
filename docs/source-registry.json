@@ -2880,21 +2880,21 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1769
+   "manifestCount": 1754
   },
   {
    "kind": "voice",
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2300
+   "manifestCount": 2290
   },
   {
    "kind": "voice",
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1950
+   "manifestCount": 1943
   },
   {
    "kind": "voice",
@@ -2931,7 +2931,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2392
+   "manifestCount": 2385
   },
   {
    "kind": "voice",
@@ -2945,14 +2945,14 @@
    "book": "nani-g5",
    "sourceDoc": "docs/voice/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2206
+   "manifestCount": 2190
   },
   {
    "kind": "voice",
    "book": "nani-g6",
    "sourceDoc": "docs/voice/nani-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2049
+   "manifestCount": 2046
   }
  ],
  "provenance": {
@@ -3016,6 +3016,10 @@
    "nani-g5-a-l06-done-08",
    "nani-g5-a-l06-done-12",
    "nani-g5-a-l06-done-16",
+   "nani-g5-a-l06-story-01",
+   "nani-g5-a-l06-story-04",
+   "nani-g5-a-l06-story-06",
+   "nani-g5-a-l06-story-07",
    "nani-g5-a-l06-word-05",
    "nani-g5-a-l06-word-07",
    "nani-g5-a-l06-word-08",
@@ -3058,6 +3062,7 @@
    "nani-g5-a-l10-done-12",
    "nani-g5-a-l10-done-13",
    "nani-g5-a-l10-done-16",
+   "nani-g5-a-l10-story-10",
    "nani-g5-a-l10-word-02",
    "nani-g5-a-l10-word-04",
    "nani-g5-a-l10-word-08",
@@ -3131,6 +3136,9 @@
    "nani-g5-b-l04-done-10",
    "nani-g5-b-l04-done-15",
    "nani-g5-b-l04-done-17",
+   "nani-g5-b-l04-story-04",
+   "nani-g5-b-l04-story-05",
+   "nani-g5-b-l04-story-08",
    "nani-g5-b-l04-word-09",
    "nani-g5-b-l05-char-17",
    "nani-g5-b-l05-char-18",
@@ -3149,6 +3157,9 @@
    "nani-g5-b-l06-done-09",
    "nani-g5-b-l06-done-13",
    "nani-g5-b-l06-done-17",
+   "nani-g5-b-l06-story-04",
+   "nani-g5-b-l06-story-05",
+   "nani-g5-b-l06-story-06",
    "nani-g5-b-l06-word-02",
    "nani-g5-b-l06-word-07",
    "nani-g5-b-l06-word-12",
@@ -3179,6 +3190,8 @@
    "nani-g5-b-l10-done-08",
    "nani-g5-b-l10-done-12",
    "nani-g5-b-l10-done-15",
+   "nani-g5-b-l10-story-05",
+   "nani-g5-b-l10-story-08",
    "nani-g5-b-l10-word-04",
    "nani-g5-b-l10-word-05",
    "nani-g5-b-l10-word-07",
@@ -3193,6 +3206,7 @@
    "nani-g5-b-l11-done-14",
    "nani-g5-b-l11-done-15",
    "nani-g5-b-l11-done-17",
+   "nani-g5-b-l11-story-01",
    "nani-g5-b-l11-word-05",
    "nani-g5-b-l11-word-06",
    "nani-g5-b-l11-word-07",
@@ -3203,6 +3217,8 @@
    "nani-g5-b-l12-done-10",
    "nani-g5-b-l12-done-16",
    "nani-g5-b-l12-done-17",
+   "nani-g5-b-l12-story-04",
+   "nani-g5-b-l12-story-05",
    "nani-g5-b-l12-word-02"
   ]
  }
