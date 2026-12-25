@@ -6,7 +6,7 @@ import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
-import { SPOKEN_PAUSE, say, sayFeedback, stopSaying } from '../speech/say';
+import { SPOKEN_PAUSE, say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
@@ -134,7 +134,9 @@ export function Quiz({
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
-      sayFeedback('wrong');
+      // 看板 #998：邊念「這個是X，再試試看」邊動畫移回（TileBoard）。
+      const wrongSay = lesson.chars.find((ch) => ch.char === chose)?.say ?? chose;
+      sayWrongCard(wrongSay);
     }
     return true;
   };
