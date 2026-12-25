@@ -23,7 +23,8 @@ export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> =
   fast: { speed: 1.3, gap: 300 },
 };
 
-const KEY = 'bpmf-settings';
+export const SETTINGS_KEY = 'bpmf-settings';
+const KEY = SETTINGS_KEY;
 
 export function defaultSettings(): Settings {
   return { version: 1, zhuyin: true, voice: true, speed: 'mid', hand: 'right', strokeSpeed: 'mid' };
@@ -43,13 +44,31 @@ export function migrateSettings(raw: unknown): Settings {
   };
 }
 
-export function loadSettings(): Settings {
+/** Distinguish a missing record from inaccessible or malformed storage. */
+export function readSettingsSnapshot(): Settings | null {
   try {
-    const s = localStorage.getItem(KEY);
-    return migrateSettings(s ? JSON.parse(s) : null);
-  } catch {
-    return defaultSettings();
-  }
+    const raw = localStorage.getItem(KEY);
+    if (raw === null) return defaultSettings();
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return migrateSettings(parsed);
+  } catch { return null; }
+}
+
+export function loadSettings(): Settings {
+  return readSettingsSnapshot() ?? defaultSettings();
+}
+
+/** Only the selected preference changes; do not save an older whole record. */
+export function updateSettingsPatch(patch: Partial<Omit<Settings, 'version'>>):
+  { saved: boolean; settings: Settings | null } {
+  const latest = readSettingsSnapshot();
+  if (!latest) return { saved: false, settings: null };
+  try {
+    const next = { ...latest, ...patch };
+    localStorage.setItem(KEY, JSON.stringify(next));
+    return { saved: true, settings: next };
+  } catch { return { saved: false, settings: latest }; }
 }
 
 export function saveSettings(s: Settings): void {
