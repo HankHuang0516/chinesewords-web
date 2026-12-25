@@ -237,7 +237,7 @@ export function Quiz({
             {phase === 'correct' ? (
               <p className="quiz-correct-text" role="status"><YuanyuanFigure size={64} action="celebrate" /> 答對了！</p>
             ) : (
-              <p className="build-prompt">{listen ? '聽聲音，把對的符號拖進空格' : '看圖，把對的字拖進空格'} <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
+              <p className="build-prompt">{listen ? '聽聲音，點一下或拖進空格' : '看圖，點一下或拖進空格'} <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
             )}
             <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
               {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}
@@ -259,7 +259,7 @@ export function Quiz({
             </button>
             {onNext ? (
               <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={onNext}>
-                下一關 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative />
+                去看圖卡 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative />
               </button>
             ) : (
               <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={onBack}>
