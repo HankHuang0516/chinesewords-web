@@ -1,0 +1,153 @@
+[
+ {
+  "id": "k1-00-quiz-1029-10",
+  "text": "二個蘋果",
+  "zhuyin": "ㄦˋ ˙ㄍㄜ ㄆㄧㄥˊ ㄍㄨㄛˇ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-quiz-1029-10.mp3"
+ },
+ {
+  "id": "common-prompt-1029-01",
+  "text": "心用完了，沒關係！再挑戰一次",
+  "zhuyin": "ㄒㄧㄣ ㄩㄥˋ ㄨㄢˊ ˙ㄌㄜ， ㄇㄟˊ ㄍㄨㄢ ㄒㄧ！ ㄗㄞˋ ㄊㄧㄠˇ ㄓㄢˋ ㄧ ㄘˋ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-01.mp3"
+ },
+ {
+  "id": "common-prompt-1029-02",
+  "text": "先完成生字和小測驗喔",
+  "zhuyin": "ㄒㄧㄢ ㄨㄢˊ ㄔㄥˊ ㄕㄥ ㄗˋ ㄏㄢˋ ㄒㄧㄠˇ ㄘㄜˋ ㄧㄢˋ ㄛ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-02.mp3"
+ },
+ {
+  "id": "common-prompt-1029-03",
+  "text": "先學完前面的字喔",
+  "zhuyin": "ㄒㄧㄢ ㄒㄩㄝˊ ㄨㄢˊ ㄑㄧㄢˊ ㄇㄧㄢˋ ˙ㄉㄜ ㄗˋ ㄛ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-03.mp3"
+ },
+ {
+  "id": "common-prompt-1029-04",
+  "text": "先學完這一段的字喔",
+  "zhuyin": "ㄒㄧㄢ ㄒㄩㄝˊ ㄨㄢˊ ㄓㄜˋ ㄧ ㄉㄨㄢˋ ˙ㄉㄜ ㄗˋ ㄛ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-04.mp3"
+ },
+ {
+  "id": "common-prompt-1029-05",
+  "text": "這一課完成了，你好棒！",
+  "zhuyin": "ㄓㄜˋ ㄧ ㄎㄜˋ ㄨㄢˊ ㄔㄥˊ ˙ㄌㄜ， ㄋㄧˇ ㄏㄠˇ ㄅㄤˋ！",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-05.mp3"
+ },
+ {
+  "id": "common-prompt-1029-07",
+  "text": "請把手機轉直",
+  "zhuyin": "ㄑㄧㄥˇ ㄅㄚˇ ㄕㄡˇ ㄐㄧ ㄓㄨㄢˇ ㄓˊ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-07.mp3"
+ },
+ {
+  "id": "common-prompt-1029-08",
+  "text": "請爸爸媽媽長按兩秒",
+  "zhuyin": "ㄑㄧㄥˇ ㄅㄚˋ ˙ㄅㄚ ㄇㄚ ˙ㄇㄚ ㄔㄤˊ ㄢˋ ㄌㄧㄤˇ ㄇㄧㄠˇ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-08.mp3"
+ },
+ {
+  "id": "common-prompt-1029-09",
+  "text": "謝謝您的支持",
+  "zhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ ㄋㄧㄣˊ ˙ㄉㄜ ㄓ ㄔˊ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-09.mp3"
+ },
+ {
+  "id": "k1-00-cloze-01",
+  "text": "□個蘋果",
+  "zhuyin": "□ ˙ㄍㄜ ㄆㄧㄥˊ ㄍㄨㄛˇ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-01.mp3"
+ },
+ {
+  "id": "k1-00-cloze-02",
+  "text": "□隻小鳥",
+  "zhuyin": "□ ㄓ ㄒㄧㄠˇ ㄋㄧㄠˇ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-02.mp3"
+ },
+ {
+  "id": "k1-00-cloze-03",
+  "text": "□條魚",
+  "zhuyin": "□ ㄊㄧㄠˊ ㄩˊ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-03.mp3"
+ },
+ {
+  "id": "k1-00-cloze-04",
+  "text": "□根手指",
+  "zhuyin": "□ ㄍㄣ ㄕㄡˇ ㄓˇ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-04.mp3"
+ },
+ {
+  "id": "k1-00-cloze-05",
+  "text": "□朵花",
+  "zhuyin": "□ ㄉㄨㄛˇ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-05.mp3"
+ },
+ {
+  "id": "k1-00-cloze-06",
+  "text": "□顆星星",
+  "zhuyin": "□ ㄎㄜ ㄒㄧㄥ ˙ㄒㄧㄥ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-06.mp3"
+ },
+ {
+  "id": "k1-00-cloze-07",
+  "text": "□隻腳",
+  "zhuyin": "□ ㄓ ㄐㄧㄠˇ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-07.mp3"
+ },
+ {
+  "id": "k1-00-cloze-08",
+  "text": "□顆球",
+  "zhuyin": "□ ㄎㄜ ㄑㄧㄡˊ",
+  "kind": "quiz",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-00-cloze-08.mp3"
+ },
+ {
+  "id": "k1-l00-word-01",
+  "text": "一個",
+  "zhuyin": "ㄧˊ ˙ㄍㄜ",
+  "kind": "word",
+  "lesson": "k1-00",
+  "file": "public/voice/k1-00/k1-l00-word-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-11"
+   }
+  ],
+  "alias": true
+ }
+]
