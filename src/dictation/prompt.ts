@@ -22,3 +22,17 @@ export function pickDictationPromptVariant(random: () => number = Math.random): 
 export function resetDictationPromptVariant(): void {
   lastVariant = -1;
 }
+
+/**
+ * 總複習語音（#999 Hank 2026-12-25，老師錄音）：
+ * 第 1 輪第 1 題「在白紙上寫寫看」整輪只說一次，第 2 題起「下一題」；
+ * 第 2 輪起每輪開頭「再來練習剛剛可以寫得更好的部分」，之後「下一題」。
+ * 一般白紙默寫（不是總複習）照舊隨機挑版。
+ */
+export function examDictationPrompt(round: number, cursor: number): { text: string; file: string } {
+  if (cursor > 0) return { text: '下一題', file: 'voice/dictation/prompt-next.mp3.b64' };
+  if (round > 1) {
+    return { text: '再來練習剛剛可以寫得更好的部分', file: 'voice/dictation/prompt-round2.mp3.b64' };
+  }
+  return dictationPromptVariants[0];
+}
