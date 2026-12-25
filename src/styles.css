@@ -988,12 +988,13 @@ button {
 .toggle-on, .option-on { background: var(--grass); }
 .setting-options { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .voice-note {
-  background: #fff3bf; border-radius: 22px; padding: 14px 20px; font-size: 18px; line-height: 1.6;
+  background: #fff3bf; border-radius: 22px; padding: 10px 20px; font-size: 18px; line-height: 1.6;
 }
-.voice-note p { margin: 6px 0; }
+.voice-note p { margin: 2px 0; }
 .voice-help summary { display: inline-flex; align-items: center; min-height: 56px; font-weight: 800; text-decoration: underline; cursor: pointer; }
 .voice-help summary::after { content: '▾'; margin-left: 6px; }
 .voice-help[open] summary::after { content: '▴'; }
+.voice-help:not([open]) > :not(summary) { display: none; }
 .voice-help ul { margin: 0; padding-left: 22px; }
 .voice-help li { margin: 6px 0; }
 
