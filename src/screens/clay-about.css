@@ -220,7 +220,7 @@
  #root .clay-about .about-list{transform:translateY(153px)!important}
  #root .clay-about .about-box{padding-top:var(--space-32) !important}
  #root .clay-about .about-links{width:min(94%,410px);transform:translateY(153px);margin-top:var(--neg-4)}
- #root .clay-about .about-links>*{width:89%;margin-inline:aut}
+ #root .clay-about .about-links>*{width:89%;margin-inline:auto}
 }
 
 /* cw#68 re-review fix: on mobile the confirm button covered the last
@@ -527,3 +527,14 @@
    (mobile already hidden in #203); its box still crossed the copy.
    Hide the emblem so no decoration box covers about text. */
 #root .clay-about .r1-about-emblem{display:none!important}
+
+/* #1003: mobile source cards sat left of centre (the 89% children rule had
+   an invalid margin value, so auto centring never applied) and the confirm
+   button was a different width from the cards. Centre the children and give
+   confirm the same width as a source card; a soft floor-colour wash at the
+   bottom keeps the fixed background from reading as two hard bands. */
+@media (max-width:640px){
+ #root .clay-about .about-links>*{width:89%!important;margin-inline:auto!important}
+ #root .clay-about .r1-about-confirm{width:calc(min(94vw,410px)*0.89)!important;max-width:calc(100vw - 32px)!important}
+ #root .clay-about{background:linear-gradient(180deg,transparent 55%,rgba(214,164,110,.55) 100%)!important}
+}

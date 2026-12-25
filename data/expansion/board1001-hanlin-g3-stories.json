@@ -1,0 +1,797 @@
+{
+ "note": "看板 #1001 翰林三年級24課新故事清單：每課7頁，img為生圖描述，character為主角一致描述。工具 tools/board1001_apply_stories.py 套用到 content 與 public/content。",
+ "lessons": {
+  "hanlin-g3-a-l01": {
+   "character": "A 9-year-old Taiwanese girl with a short black bob haircut, wearing yellow overalls and red shoes.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a girl with a short black bob, yellow overalls and red shoes crouching on a park path, patiently watching a cute snail crawl slowly, soft green grass and flowers, no text, no words",
+     "text": "米米等待蝸牛，牠慢吞吞爬一寸。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same girl in yellow overalls running hurriedly along a school path with her backpack bouncing, looking rushed, morning sunlight, no text, no words",
+     "text": "上學時她忙碌飛奔，總覺得時間太短。"
+    },
+    {
+     "img": "Pastel claymation style scene: close-up of the girl's backpack with a small spring toy dog wobbling on top as she hurries, playful motion, no text, no words",
+     "text": "書包上的彈簧小狗搖晃，它好像在催她。"
+    },
+    {
+     "img": "Pastel claymation style scene: the girl in yellow overalls sitting sadly beside a gently flowing stream after school, watching the water move past smooth stones, no text, no words",
+     "text": "放學她悲傷地看流水，怕好時光走掉。"
+    },
+    {
+     "img": "Pastel claymation style scene: a kind grandfather with white hair sitting on a bench beside the girl by the stream, gently pointing at the flowing water, warm afternoon light, no text, no words",
+     "text": "爺爺說慢慢看，時間不會不見。"
+    },
+    {
+     "img": "Pastel claymation style scene: the girl in yellow overalls calmly finishing her homework at a small desk at home, a window showing a park outside, no text, no words",
+     "text": "她先做完功課，再去公園玩。"
+    },
+    {
+     "img": "Pastel claymation style scene: the girl in yellow overalls smiling happily in the park at sunset near the snail on a leaf, golden soft light, no text, no words",
+     "text": "她笑說快樂時光永遠留在心裡。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l02": {
+   "character": "A 9-year-old Taiwanese boy with short black hair, wearing a blue striped shirt and carrying a green backpack.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a boy with short black hair and a blue striped shirt standing at his front door looking surprised, his water bottle left behind on a table inside, no text, no words",
+     "text": "小宇常常忘記帶東西，昨天又忘了水壺。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy waking up sleepily in bed in the morning, a ringing alarm clock on the bedside table, soft sunrise light, no text, no words",
+     "text": "早上鬧鐘響了，他醒來還想睡。"
+    },
+    {
+     "img": "Pastel claymation style scene: a kind mother sticking a blank yellow sticky note onto a kitchen refrigerator while the boy watches, cozy kitchen, no text, no words",
+     "text": "媽媽在冰箱上貼了一張便利貼。"
+    },
+    {
+     "img": "Pastel claymation style scene: blank colorful sticky notes on a refrigerator door with a green backpack and a water bottle placed neatly beside it, ready to go, no text, no words",
+     "text": "紙條寫著：書包、水壺，而且要準時出門。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy happily arranging his backpack, water bottle and shoes in a neat row by the door, blank sticky notes on the wall, no text, no words",
+     "text": "小宇照順序排好東西，使用便利貼真有效。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy proudly sticking his own blank sticky note beside the front door, smiling with a pencil in hand, no text, no words",
+     "text": "原來小紙條很明顯，隔天他也自己寫一張貼門邊。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy with his green backpack and water bottle glancing at a blank sticky note by the door and smiling confidently as he leaves home, no text, no words",
+     "text": "出門前看一眼，他笑著說：「這次不會忘啦！」"
+    }
+   ]
+  },
+  "hanlin-g3-a-l03": {
+   "character": "A 9-year-old Taiwanese boy with round glasses, wearing an orange T-shirt, navy shorts and a teal backpack.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a boy with round glasses and an orange T-shirt waiting at a bus stop holding a bus ticket, a friendly bus approaching, no text, no words",
+     "text": "阿哲要搭公車上學，口袋有車票。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy searching in a hurry through a messy desk for a triangle ruler and a homework notebook, papers scattered, no text, no words",
+     "text": "他匆忙找三角板，作業本也不見了。"
+    },
+    {
+     "img": "Pastel claymation style scene: a mother calling out kindly from the kitchen doorway while the boy looks at his messy desk, morning light, no text, no words",
+     "text": "媽媽喊：「這情況該早點準備！」"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy calmly organizing pencils, an eraser and a ruler into a pencil case at his desk in the evening under a warm lamp, no text, no words",
+     "text": "晚上他整理文具，因此早上不慌。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy putting his neatly organized school supplies into his teal backpack, everything in its place, no text, no words",
+     "text": "他統統放進書包，找東西變容易。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy walking calmly to school early in the morning, stopping to admire colorful flowers by the path, no text, no words",
+     "text": "隔天提早五分鐘，還有多餘時間看花。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy smiling and stepping onto a bus with his teal backpack, relaxed and happy in bright morning sunshine, no text, no words",
+     "text": "他笑著上公車，今天真輕鬆。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l04": {
+   "character": "A 9-year-old Taiwanese boy apprentice with dark hair in a small topknot, wearing a beige shirt and a brown apron.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a young boy apprentice in a brown apron gathering firewood beside an old master cook with a white beard in a cozy canteen kitchen with a big soup pot, no text, no words",
+     "text": "阿松是小徒弟，跟師傅在食堂撿柴煮湯。"
+    },
+    {
+     "img": "Pastel claymation style scene: a wind chime swaying by a kitchen window while a big pot of water bubbles and boils vigorously over a wood fire, steam rising, no text, no words",
+     "text": "風鈴叮噹響，鍋水冒泡又沸騰。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy apprentice ladling hot soup and pouring it back into the boiling pot again and again, looking worried as steam billows, no text, no words",
+     "text": "他舀起熱湯揚來揚去，卻止不住沸騰。"
+    },
+    {
+     "img": "Pastel claymation style scene: the old master cook gently shaking his head and smiling at the boy beside the still-boiling pot, kind and patient, no text, no words",
+     "text": "師傅說：「這樣解決不了喔。」"
+    },
+    {
+     "img": "Pastel claymation style scene: the master carefully pulling burning firewood out from under a large cauldron with tongs, the flames shrinking, the boy watching closely, no text, no words",
+     "text": "師傅抽走釜底柴薪，火變小了。"
+    },
+    {
+     "img": "Pastel claymation style scene: the big pot now calm with only gentle wisps of steam, the boy and master looking relieved in the quiet kitchen, no text, no words",
+     "text": "鍋裡慢慢安靜，水不再跳舞。"
+    },
+    {
+     "img": "Pastel claymation style scene: the boy apprentice nodding with a bright smile of understanding, giving a thumbs-up beside the calm soup pot and the smiling master, no text, no words",
+     "text": "阿松懂了，先找原因最重要。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l05": {
+   "character": "A cheerful 8-year-old Taiwanese boy with short black hair, green overalls, a white T-shirt and yellow rain boots",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a cheerful 8-year-old Taiwanese boy with short black hair, green overalls, white T-shirt and yellow rain boots standing under a pear tree covered in white blossoms, soft spring light",
+     "text": "阿豆站在梨樹下，看雪白的梨花。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the same boy in green overalls and yellow rain boots listening to his mother beside a pear tree with white blossoms, dark rain clouds gathering above",
+     "text": "媽媽說，梨花淋雨就結不出甜梨。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: rain falling on white pear blossoms, wet petals clumping together into a soggy soft ball, the boy in green overalls and yellow rain boots looking worried",
+     "text": "雨點打來，花瓣黏成綿綿一團。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the boy in green overalls and yellow rain boots sadly imagining a spoiled brown pear with no juice, thought bubble above his head, rainy pear tree behind him",
+     "text": "他怕梨花腐爛，沒了甜甜的汁。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the boy in green overalls and yellow rain boots making a tiny umbrella from chopsticks and clear tape, clipping it tight with a small clothespin",
+     "text": "他用筷子撐起膠帶小傘，再夾緊。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the boy in green overalls and yellow rain boots tying a tiny chopstick-and-tape umbrella firmly onto a pear tree branch over white blossoms in the rain",
+     "text": "他把小傘綁在枝上，遮雨又固定。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: sunshine after rain, sparkling white pear blossoms under a tiny umbrella, the boy in green overalls and yellow rain boots smiling at the beautiful orchard view",
+     "text": "雨停了，梨花亮晶晶，景色真美。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l06": {
+   "character": "A cute smiling yellow pencil character with a pink eraser cap, tiny arms and legs, and a sharp dark graphite tip",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a cute smiling yellow pencil character with a pink eraser cap, tiny arms and legs and a sharp dark tip, waving beside a piece of light wood",
+     "text": "我是小鉛筆，筆桿是木頭做的。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the cute yellow pencil character with pink eraser cap pointing proudly at its black graphite core, a lump of dark graphite beside it",
+     "text": "我的芯是石墨製成的，黑黑的。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a friendly factory machine carving a long groove into a wooden pencil blank, the cute yellow pencil character with pink eraser cap watching",
+     "text": "工廠機器把木頭切出一道凹槽。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a black graphite stick being placed into a groove in wood while another wooden piece covers it like a sandwich, cute yellow pencil character watching",
+     "text": "石墨放入槽裡，另一片木頭蓋上。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: wooden pencil parts glued together and the cute smiling yellow pencil character with pink eraser cap popping out happily with confetti",
+     "text": "每一部分黏好，我就出生了。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the cute yellow pencil character with pink eraser cap looking sad with a broken tip, a child's hands sharpening it with a pencil sharpener",
+     "text": "有天我斷了，主人削一削就治好我。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the cute yellow pencil character with pink eraser cap jumping for joy over a blank notebook page with colorful doodle shapes, no letters or words",
+     "text": "我又能寫字畫畫，開心得跳起來。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l07": {
+   "character": "A curious 8-year-old Taiwanese girl with twin braids, a red scarf, a blue coat and brown boots",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a curious 8-year-old Taiwanese girl with twin braids, red scarf, blue coat and brown boots closing her eyes and breathing in deeply as swirly wind curls around her",
+     "text": "阿嵐閉眼深深吸氣，想知道風的味道。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the girl with twin braids, red scarf and blue coat sailing home on a small boat over a deep blue sea, salty sea breeze blowing her scarf",
+     "text": "她乘小船回航，海風鹹鹹的，海好蔚藍。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the girl with twin braids, red scarf and blue coat riding a wooden sled down a snowy slope, cool wind and snowflakes around her",
+     "text": "她乘雪橇滑下山坡，風涼涼的。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the girl with twin braids, red scarf and blue coat standing in a wide meadow of colorful flowers, smelling the flower-scented breeze with a happy smile",
+     "text": "原野花香飄來，她停下欣賞。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the girl with twin braids, red scarf and blue coat looking puzzled with swirls of sea, snow and flower scents circling around her head",
+     "text": "阿嵐糊塗了，風怎麼變來變去？"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the girl with twin braids, red scarf and blue coat telling her mother everything at a cozy kitchen table, small thought bubbles of sea, snow and flowers",
+     "text": "她不瞞媽媽，把聞到的都說了。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: mother smiling and hugging the girl with twin braids, red scarf and blue coat, gentle wind carrying tiny waves, snowflakes and flower petals past the window",
+     "text": "媽媽笑說，風帶來每個地方的味道。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l08": {
+   "character": "A cute small orange hermit crab with big round eyes and tiny claws, wearing a pale pink spiral shell",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a cute small orange hermit crab with big round eyes and tiny claws squeezed into a too-small pale pink spiral shell on a sandy beach",
+     "text": "寄居蟹小殼長大了，舊殼太小了。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the small orange hermit crab with big round eyes walking on the beach at dusk under a purple evening sky, still carrying its too-small pale pink shell",
+     "text": "夜幕來臨，他還沒找到新家。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the small orange hermit crab with big round eyes slipping inside a hard plastic cup on the sand, looking uncomfortable",
+     "text": "他鑽進杯子，杯子又硬又滑。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the small orange hermit crab with big round eyes trying to squeeze under a tiny bottle cap on the beach, cap far too small",
+     "text": "他試了瓶蓋，蓋子太小住不下。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the small orange hermit crab with big round eyes searching among scattered litter on the sand, no clean shell in sight, gentle waves behind",
+     "text": "沙灘垃圾好多，找不到乾淨的殼。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a kind volunteer child with a bag cleaning litter from the beach while the small orange hermit crab with big round eyes watches, sand becoming clean",
+     "text": "一位志工清走垃圾，沙灘變乾淨。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the small orange hermit crab with big round eyes happily settled in a roomy new spiral shell on a clean beach at sunrise, calm blue sea behind",
+     "text": "他住進新貝殼，心想人類應該愛護海。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l09": {
+   "character": "A 9-year-old Taiwanese boy with spiky black hair, wearing a teal hiking shirt, khaki shorts, a small orange backpack and blue sneakers.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene: a boy with spiky black hair, teal hiking shirt and small orange backpack following a friendly guide onto an old coastal trail, blue sea and green hills beside them, no text, no words",
+     "text": "阿寶跟著導遊走阿塱壹古道。"
+    },
+    {
+     "img": "Pastel clay style scene: the same boy in a teal hiking shirt and orange backpack taking a brave first step on a seaside path with a small group of hikers, morning sun, no text, no words",
+     "text": "他想挑戰自己，隨大家出發。"
+    },
+    {
+     "img": "Pastel clay style scene: the same boy walking on a wooden boardwalk along a rocky coast, no cars nearby, waves and cliffs in the background, no text, no words",
+     "text": "這裡交通不便，只能走棧道。"
+    },
+    {
+     "img": "Pastel clay style scene: the same boy in blue sneakers carefully stepping through shallow clear seawater along the shore, small splashes around his feet, no text, no words",
+     "text": "他沿著海岸走，踩過淺水。"
+    },
+    {
+     "img": "Pastel clay style scene: the same boy looking up at tall layers of stacked round stones like a small mountain blocking the coastal path, surprised expression, no text, no words",
+     "text": "石頭層層疊起，像小山一般。"
+    },
+    {
+     "img": "Pastel clay style scene: the same tired boy popping a pineapple candy into his mouth and walking on with new energy beside the sea, no text, no words",
+     "text": "他投一顆鳳梨糖給同伴，繼續走。"
+    },
+    {
+     "img": "Pastel clay style scene: the same boy in a teal hiking shirt and orange backpack waving happily at the end of the coastal trail, sunset over the ocean, no text, no words",
+     "text": "阿寶走完全程，笑著揮手。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l10": {
+   "character": "An 8-year-old Taiwanese girl with two braided pigtails tied with pink ribbons, wearing a coral-pink dress and white sandals.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene: a girl with two braided pigtails and pink ribbons in a coral-pink dress arriving happily at an outdoor wedding celebration with flowers, no text, no words",
+     "text": "小花參加姐姐的婚禮，好開心。"
+    },
+    {
+     "img": "Pastel clay style scene: the same girl watching a smiling groom in colorful festive clothing standing beside a tall decorated swing, no text, no words",
+     "text": "新郎穿漂亮服飾，站在秋千旁。"
+    },
+    {
+     "img": "Pastel clay style scene: the same girl beside her bride sister who looks nervous at a very tall swing while musicians play drums nearby, no text, no words",
+     "text": "鼓聲響起，姐姐怕秋千太高。"
+    },
+    {
+     "img": "Pastel clay style scene: the girl with braided pigtails in a coral-pink dress bravely sitting on the tall swing first to show her sister it is safe, no text, no words",
+     "text": "小花代替姐姐，先坐給她看。"
+    },
+    {
+     "img": "Pastel clay style scene: happy adults raising cups together in a toast at an outdoor wedding table while the little girl claps, no text, no words",
+     "text": "大人連杯敬酒，送上祝福。"
+    },
+    {
+     "img": "Pastel clay style scene: a kind grandmother gently telling a story to the girl with braided pigtails, wedding guests helping each other in the background, no text, no words",
+     "text": "奶奶說習俗藏著互助和珍惜。"
+    },
+    {
+     "img": "Pastel clay style scene: the bride sitting bravely and happily on the tall decorated swing, cheering guests and the little girl below, festive mood, no text, no words",
+     "text": "姐姐坐穩了，精神很好。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l11": {
+   "character": "A 9-year-old Taiwanese boy with round glasses and neat black hair, wearing a red sweater, dark blue pants and a small green cap.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene: a boy with round glasses, red sweater and green cap riding in a family car on New Year's Eve, warm lights in the windows, no text, no words",
+     "text": "除夕到了，我們去嬸嬸家。"
+    },
+    {
+     "img": "Pastel clay style scene: the same boy looking out of the car window at colorful fireworks bursting in the night sky over a lively street, no text, no words",
+     "text": "路上煙火一陣陣，好熱鬧。"
+    },
+    {
+     "img": "Pastel clay style scene: the family car stopped at the roadside at night, the father closing the door and checking the car while the boy with round glasses watches worriedly, no text, no words",
+     "text": "車子忽然停下，爸爸關好車門下去查看。"
+    },
+    {
+     "img": "Pastel clay style scene: a kind shopkeeper setting out chairs outside a small shop for the family to rest, the boy in a red sweater sitting down, no text, no words",
+     "text": "附近店家擺好椅子，請我們休息。"
+    },
+    {
+     "img": "Pastel clay style scene: the shopkeeper carrying a tray with cups of hot tea to the resting family, the boy with round glasses smiling with thanks, no text, no words",
+     "text": "店家用托盤送茶，說不怕打擾。"
+    },
+    {
+     "img": "Pastel clay style scene: a mechanic at a small repair shop checking the family car and replacing a part, the boy in a green cap watching curiously, no text, no words",
+     "text": "修車廠師傅檢查，換好零件。"
+    },
+    {
+     "img": "Pastel clay style scene: the repaired family car driving safely under fireworks toward a warm lit house, the boy waving happily from the window, no text, no words",
+     "text": "幸好修好了，我們一路平安。"
+    }
+   ]
+  },
+  "hanlin-g3-a-l12": {
+   "character": "An 8-year-old Taiwanese girl with a long black ponytail, wearing a lavender sweater, a denim skirt and yellow slippers.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene: a girl with a long black ponytail and lavender sweater sitting at a round reunion dinner table with one empty chair, family around her, no text, no words",
+     "text": "今年團圓飯，叔叔不在家。"
+    },
+    {
+     "img": "Pastel clay style scene: a tall apartment building far away at night with one warm lit window, snowy city lights below, no text, no words",
+     "text": "他住在遠方高樓，不能回來。"
+    },
+    {
+     "img": "Pastel clay style scene: the same girl and her family quietly looking at the empty seat at the reunion dinner table, gentle sad mood, no text, no words",
+     "text": "我們默默看著剩下的空位。"
+    },
+    {
+     "img": "Pastel clay style scene: the mother turning on a tablet video call on the dinner table, the camera light glowing, the girl with a ponytail leaning in excitedly, no text, no words",
+     "text": "媽媽打開視訊，鏡頭亮起來。"
+    },
+    {
+     "img": "Pastel clay style scene: a smiling uncle waving on a tablet screen while a little brother hugging a doll laughs at the dinner table, no text, no words",
+     "text": "叔叔透過螢幕逗弟弟，弟弟抱娃娃。"
+    },
+    {
+     "img": "Pastel clay style scene: a kind grandmother holding red envelopes and waving at the tablet screen, the girl in a lavender sweater smiling beside her, no text, no words",
+     "text": "奶奶握著壓歲錢，笑著揮手。"
+    },
+    {
+     "img": "Pastel clay style scene: the whole family eating reunion dinner together with the uncle smiling on the tablet at the table, warm and happy mood, no text, no words",
+     "text": "隔著螢幕吃飯，也很團圓。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l01": {
+   "character": "A 9-year-old Taiwanese boy with short spiky black hair and round cheeks, wearing green overalls and blue shoes.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a boy with short spiky black hair, green overalls and blue shoes practicing brush calligraphy at a clean white desk in a cozy village home, no text, no words",
+     "text": "村裡的小安愛練字，桌子總是潔白乾淨。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy in green overalls playfully sticking his calligraphy brush into a small hole in a pale clay wall, curious expression, no text, no words",
+     "text": "一天，他把毛筆插進牆壁的小洞裡。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy in green overalls pulling hard at a brush stuck fast in the wall, surprised face, feet braced, no text, no words",
+     "text": "筆牢牢卡住，他用力拔也拔不出來，嚇了一跳。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy in green overalls leaning back with all his strength pulling the stuck brush, cheeks puffed, the brush not moving, no text, no words",
+     "text": "他使勁往後拉，筆仍然不動。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy in green overalls sitting on the floor thinking hard with his chin in his hand, the stuck brush in the wall beside him, no text, no words",
+     "text": "他研究怎麼辦，不肯放棄，也不願被罰。"
+    },
+    {
+     "img": "Pastel claymation style scene: a kind father in a brown sweater kneeling beside the boy in green overalls, gently pointing at the stuck brush and showing a twisting motion, no text, no words",
+     "text": "父親說：「專心看，即刻大膽轉一轉。」"
+    },
+    {
+     "img": "Pastel claymation style scene: the same boy in green overalls happily holding the freed brush and writing again at his clean desk, father smiling behind him, warm light, no text, no words",
+     "text": "小安慢慢轉筆，筆出來了，他笑著繼續練字。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l02": {
+   "character": "A small orange fox cub with a cream-colored belly, big ears and a fluffy tail with a white tip.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a small orange fox cub with big ears stacking a clay mud tower in a sunny yard next to a big round water jar, no text, no words",
+     "text": "小狐狸阿橘想把泥塔堆得比水缸高。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same orange fox cub looking up at its almost-finished mud tower, a wooden plank fallen across the path blocking the way, no text, no words",
+     "text": "塔還差一點就好，一塊木板卻擋住路。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same orange fox cub with muddy paws, head down, carefully stacking clay layers higher and higher, no text, no words",
+     "text": "他不管手多髒，埋頭一層一層往上堆。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same orange fox cub placing one clay block sideways and one upright on the tower, checking both sides are level, no text, no words",
+     "text": "他橫放一塊、豎放一塊，兩邊一模一樣高。"
+    },
+    {
+     "img": "Pastel claymation style scene: a wise old owl teacher showing the orange fox cub how to tuck a small round pebble into the base of the mud tower, no text, no words",
+     "text": "老師示範祕訣，在塔底藏一顆小石子。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same orange fox cub practicing stacking clay blocks again and again, eyes shining with excitement, small towers around, no text, no words",
+     "text": "阿橘苦練好多次，心裡又感動又興奮。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same orange fox cub smiling shyly beside its tall steady mud tower while small animal friends clap, soft sunset light, no text, no words",
+     "text": "最後塔站穩了，大家讚美他，他微微笑。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l03": {
+   "character": "A 9-year-old Taiwanese girl with two braided pigtails tied with pink ribbons, wearing a pink dance dress and white ballet shoes.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a girl with braided pigtails and pink ribbons in a pink dance dress twirling lightly like a little bird on a small stage, no text, no words",
+     "text": "朵朵要表演，舞姿像小鳥一樣輕。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same girl in a pink dance dress sitting sadly on a cushion, holding her sore arm and wrist, a blanket over her legs, no text, no words",
+     "text": "一場病引發手臂疼痛，她的手腕抬不起來。"
+    },
+    {
+     "img": "Pastel claymation style scene: a kind doctor with a stethoscope talking gently to the girl in a pink dance dress, who looks determined with a brave smile, no text, no words",
+     "text": "醫生說要休息，她卻想挑戰自己，克服困難。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same girl in a pink dance dress kneeling on a soft blue mat, holding a colorful ring gently between her knees, no text, no words",
+     "text": "她跪在軟墊上，用雙膝夾住彩色圓環。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same girl in a pink dance dress moving her arms and legs slowly while kneeling on the soft mat, calm focused face, no text, no words",
+     "text": "她動動四肢，用膝骨輕敲軟墊也不喊疼。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same girl in a shorter pink dance dress spinning in a circle on her knees while a clay piano plays beside the stage, musical notes in the air, no text, no words",
+     "text": "琴聲響起，她截住彩帶，跪著轉圈。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same girl in a pink dance dress finishing her knee dance on stage with a joyful smile, audience of children clapping, warm stage lights, no text, no words",
+     "text": "表演那天，大家看見她勇敢又快樂的笑。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l04": {
+   "character": "A small white egret with a long slender neck, a yellow beak and thin black legs.",
+   "pages": [
+    {
+     "img": "Pastel claymation style scene: a small white egret with a yellow beak standing quietly at the edge of a wide calm river at dusk, gazing across the water, no text, no words",
+     "text": "傍晚，阿白站在淡水河邊，凝視廣大的河面。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same white egret by the river under a red and orange sunset sky, glowing reflections shimmering on the water, no text, no words",
+     "text": "暮色染紅天空，晚霞映在水上閃耀。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same white egret looking worried as soft fog rolls over the river and hides the distant mountains, no text, no words",
+     "text": "霧忽然來了，遠山茫茫，他看不清回家的路。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same white egret under a green pine tree, green moss along the edge of river stones dotted with silvery water drops, no text, no words",
+     "text": "松樹下，苔蘚沿石頭邊緣沾著銀色水珠。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same white egret watching golden city lights across the river bouncing and sparkling on the gentle waves, no text, no words",
+     "text": "城市的金燈在水裡歡快跳躍。"
+    },
+    {
+     "img": "Pastel claymation style scene: the same white egret standing bravely by the peaceful river in the soft fog, wings slightly open, calm gentle mood, no text, no words",
+     "text": "阿白勉勵自己別怕，對松樹說：「妳看，河水多柔媚安祥。」"
+    },
+    {
+     "img": "Pastel claymation style scene: the same white egret flying slowly along the golden light reflections on the river toward its cozy nest in a tree, peaceful night, no text, no words",
+     "text": "他跟著金色燈光慢慢飛，回到安泰平靜的家。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l05": {
+   "character": "A cheerful 9-year-old Taiwanese boy named Xiaoyu with short black hair, a green cap, a yellow T-shirt and blue shorts, often beside a kind elderly tea master in a straw hat.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: Xiaoyu, a boy in a green cap and yellow T-shirt, arriving in a misty mountain tea village with green tea fields and soft white clouds.",
+     "text": "小宇來到茶鄉鹿谷，山城飄著雲霧。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoyu in a green cap looking around a lush tea garden with a puzzled face, searching between rows of tea bushes.",
+     "text": "他參觀茶園，卻找不到師傅摘茶。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the mist clearing as Xiaoyu finds an elderly tea master in a straw hat spreading dark oolong tea leaves on bamboo trays in the sun.",
+     "text": "霧散後，他看見師傅在晒烏龍茶。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the tea master gently rolling tea leaves with his hands while Xiaoyu watches closely beside a wooden table.",
+     "text": "師傅講過程：揉葉、發酵都要等。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: dry curled tea leaves in a warm bamboo roasting basket with soft swirls of fragrant steam rising, Xiaoyu smiling nearby.",
+     "text": "茶葉烘焙後變乾燥，香氣跑出來。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoyu happily rolling tea leaves with both hands on a bamboo tray, eyes closed as he smells the sweet aroma.",
+     "text": "小宇嘆一聲好香，體驗親手揉茶。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoyu waving goodbye while holding a small bag of tea, with green tea hills and a warm sunset behind him.",
+     "text": "他帶一包茶回家，說鹿谷真好玩。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l06": {
+   "character": "A curious 9-year-old Taiwanese girl named Xiaoduo with two black braids, a coral-pink jacket, white shorts and a small blue backpack, traveling with her little brother.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: Xiaoduo, a girl with two braids and a coral-pink jacket, walking with her family into a dreamy landscape of pale gray moon-like hills.",
+     "text": "小朵跟家人去月世界之旅，像進仙境。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoduo holding a folded map against her chest, standing before smooth gray hills under a soft blue sky.",
+     "text": "她拜訪灰色山丘，懷裡抱著地圖。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: many rounded gray hills with wavy lines on their slopes, one hill shaped like a sleeping elephant, Xiaoduo pointing in wonder.",
+     "text": "許多山丘有紋路，像大象在睡覺。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoduo stopped in front of tall dense green grass blocking a narrow path, holding her map with a worried look.",
+     "text": "濃密草叢擋路，她找不到目的地。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a small mud pool bubbling and splashing softly while Xiaoduo's little brother jumps back in surprise with his mouth open.",
+     "text": "泥漿噴出泡泡，弟弟驚呼又打嗝。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoduo hopping cheerfully ahead through the grass, leading her family out onto a clear open path.",
+     "text": "小朵活蹦亂跳帶路，終於走出草叢。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoduo and her family gathered together smiling for a photo in front of the gray moon-like hills at golden hour.",
+     "text": "全家集合拍照，笑說月世界真奇妙。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l07": {
+   "character": "A sweet 9-year-old Taiwanese girl named Xiaoqing with a black ponytail, a mint-green apron over a white dress, cooking beside her kind grandmother with gray hair in a bun and round glasses.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a grandmother with gray hair in a bun washing fresh green cabbage leaves in a bowl in a cozy kitchen, Xiaoqing watching beside her.",
+     "text": "奶奶把高麗菜洗好，準備醃漬泡菜。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoqing in a mint-green apron tilting her head curiously at a bowl of cabbage soaking in salt water, grandmother smiling beside her.",
+     "text": "小晴疑惑地問：「菜泡鹽水，會產生什麼變化？」"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the grandmother sprinkling a small spoonful of salt over cabbage leaves while Xiaoqing watches carefully.",
+     "text": "奶奶說適量加鹽，泡菜才好吃。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the grandmother holding up one finger kindly as she talks, with a small dish of pickled cabbage on the kitchen table and Xiaoqing listening.",
+     "text": "「吃一點有益腸胃，也對健康好。」"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoqing and her grandmother packing cabbage into a clear glass jar together and sealing the lid on the kitchen counter.",
+     "text": "她們把菜裝進罐子，再封好蓋子，約好不騙人、不偷吃。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoqing looking sheepish beside the sealed jar while her grandmother gently raises a hand to stop her, tiny friendly bubbles inside the jar.",
+     "text": "小晴承認想偷吃，奶奶厲聲說：「還不能吃，好菌還在工作。」"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoqing happily tasting crunchy pickled cabbage with chopsticks at the table, grandmother smiling beside the open jar.",
+     "text": "她答應不貪吃，三天後泡菜酸酸脆脆，真好吃。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l08": {
+   "character": "A brave 9-year-old Taiwanese girl named Xiaoan with a black bob haircut, a red backpack and a light-blue school uniform, helped by a friendly crossing guard auntie in a bright orange vest holding a flag.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: Xiaoan, a girl with a black bob and red backpack, meeting a friendly crossing guard in an orange vest at a sunny street corner.",
+     "text": "小安在路口遇見行人的守護者。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the crossing guard auntie cheerfully waving a small flag with a warm glowing smile, Xiaoan smiling back at the crosswalk.",
+     "text": "阿姨活潑揮旗，笑容像溫暖光芒。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a few colorful clay cars moving too fast near a crosswalk while children wait on the sidewalk looking worried.",
+     "text": "某些車子太快，路口秩序亂了。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the crossing guard blowing a whistle and waving her flag to slow the cars, children waiting calmly behind her.",
+     "text": "阿姨或吹哨或揮旗，請大家別急。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the crossing guard speaking calmly and clearly to drivers and children, standing confidently in the middle of the crosswalk.",
+     "text": "她不疾不徐交談，笑容加倍溫暖。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoan walking proudly across the zebra crossing with her head up and chest out, the guard watching over her.",
+     "text": "小安抬頭挺胸，邁開步伐過馬路。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Xiaoan at home proudly wearing a homemade orange vest and holding a small flag, showing her new crossing-guard look to her family.",
+     "text": "回家她扮成守護者，展現新造型。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l09": {
+   "character": "Two cute wooden chopstick brothers with round smiling faces, the older wearing a red scarf and the younger wearing a blue scarf.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: two cute wooden chopstick brothers with round smiling faces, one in a red scarf and one in a blue scarf, sitting around a soup bowl and a set meal on a cozy kitchen counter.",
+     "text": "筷子兄弟住在廚房，天天圍著湯碗吃套餐。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the two chopstick brothers in red and blue scarves carrying a small bowl of cooked rice together toward a dining table in a warm kitchen.",
+     "text": "他們習慣兩兩一起，煮好飯就端上桌。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the older chopstick brother in a red scarf tumbling into a round kitchen trash bin while reaching for vegetables, with a surprised face.",
+     "text": "一天哥哥去取菜，不小心掉進垃圾桶。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the younger chopstick brother in a blue scarf lying flat and crying alone on an empty kitchen counter.",
+     "text": "弟弟比較孤單，扁扁地躺著哭。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the younger chopstick brother in a blue scarf lifting a big spoon like a ladder and climbing up the side of a trash bin.",
+     "text": "弟弟舉起湯匙當梯子，爬上垃圾桶找哥哥。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: both chopstick brothers in red and blue scarves laughing together beside the trash bin, with a spoon leaning nearby.",
+     "text": "哥哥爬出來，害怕全化成笑聲。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the two chopstick brothers gently tied together with a small string, happily eating side by side at a soup bowl.",
+     "text": "從此他們綁上小繩，免得再分開吃飯。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l10": {
+   "character": "A kind pilot girl with a brown cap and an orange scarf beside a small prince boy with golden hair and a teal cape.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a pilot girl with a brown cap and orange scarf and a small prince boy with golden hair and a teal cape looking at an endless sea under a dusky purple sky.",
+     "text": "夜幕下，飛行員和小王子瞧著一望無際的海。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a small green pet snake with a hungry face beside the prince boy in a teal cape, staring at an empty bowl on the beach.",
+     "text": "王子的寵物小蛇肚子餓，胃口大得嚇人。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the small green snake swallowing a framed picture of a cake while the pilot girl and the prince boy stare with wide shocked eyes.",
+     "text": "小蛇吞了一幅蛋糕圖，兩人目瞪口呆。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a gust of wind blowing the pilot girl's brown cap through the air onto the head of a friendly blue whale in the sea.",
+     "text": "風又吹走飛行員的帽子，落在鯨魚頭上。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the prince boy in a teal cape waving at the blue whale wearing the brown cap on its head near the shore.",
+     "text": "王子揮揮手說，既然帽子在那，就請鯨魚送回來。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the blue whale spraying gentle water to return the brown cap, while the prince boy feeds a real small cake to the happy green snake.",
+     "text": "鯨魚送回帽子，王子拿出真蛋糕餵小蛇。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the prince boy giving a big thumbs up and smiling, the pilot girl wearing her brown cap again, with the whale and the snake happy beside them at sunset.",
+     "text": "小王子豎起大拇指，笑著說今天真好玩。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l11": {
+   "character": "A cheerful boy named Abu with short black hair, a yellow T-shirt, blue shorts and a big paintbrush.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a kind monk inviting a cheerful boy with short black hair, a yellow T-shirt and a big paintbrush into a sunny temple courtyard.",
+     "text": "晴朗的早上，和尚邀請孫子阿布到佛寺畫龍。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Abu in a yellow T-shirt painting a dragon on a long cloth banner hanging from a wooden beam inside the temple.",
+     "text": "阿布把龍畫在長布上，掛上屋梁好神氣。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a lifelike pastel dragon painted on a long cloth banner with one blank eye spot, looking ready to fly, while Abu watches proudly.",
+     "text": "這條龍維妙維肖，逼真得像要飛起來。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Abu in a yellow T-shirt scratching his head with a worried face in front of the dragon banner missing one eye.",
+     "text": "可是龍少了一隻眼睛，阿布困擾得抓頭。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a brown eagle chasing a tiny bug flying through the temple, with a small dark speck landing on the painted dragon's face.",
+     "text": "老鷹追著小蟲飛過，鳥糞落在龍臉上。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Abu smiling as he paints a round eye around the small dark speck on the dragon banner with his big paintbrush.",
+     "text": "阿布相信這一點正好，順手畫成那隻眼睛。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the finished dragon banner fluttering in the breeze as if alive, with Abu and the monk smiling happily in the temple.",
+     "text": "一旦眼睛畫好，龍像活了，煩惱無影無蹤。"
+    }
+   ]
+  },
+  "hanlin-g3-b-l12": {
+   "character": "A curious girl named Mimi with curly black hair, a red bow, a green dress and white shoes.",
+   "pages": [
+    {
+     "img": "Pastel clay style scene, no text: a curious girl with curly black hair, a red bow and a green dress sitting bored in the middle of a sunny summer garden.",
+     "text": "夏天午後，米米覺得無聊，坐在花園中央。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Mimi in a green dress turning in surprise as her wristwatch rings, tumbling toward a round rabbit hole in the grass.",
+     "text": "咦，手錶響了，米米一轉身就跌進兔子洞。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a whimsical underground room where a hedgehog and a mouse play a card game with blank playing cards at a small table.",
+     "text": "洞裡很奇幻，刺蝟和老鼠正玩紙牌比賽。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: a red crane holding a wooden mallet beside a small bell, while an angry queen in a purple dress and crown gives an order.",
+     "text": "紅鶴拿槌子敲響比賽鐘，王后脾氣大地下令。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: two toy-like soldiers running in as Mimi in a green dress kindly offers everyone a small cake.",
+     "text": "士兵跑來，米米拿出小蛋糕請大家吃。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: the queen in a purple dress smiling while eating cake, with Mimi, the hedgehog, the mouse and the soldiers playing blank cards together.",
+     "text": "王后吃一口就笑了，改令大家一起玩牌。"
+    },
+    {
+     "img": "Pastel clay style scene, no text: Mimi in a green dress climbing out of the rabbit hole in the garden with a dreamy happy smile.",
+     "text": "米米爬出兔子洞回家，覺得像做了一場夢。"
+    }
+   ]
+  }
+ }
+}

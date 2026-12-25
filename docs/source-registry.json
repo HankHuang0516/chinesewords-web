@@ -597,7 +597,7 @@
     "hanlin-g5-b-l01/05edlff",
     "hanlin-g5-b-l01/05snbkr",
     "hanlin-g5-b-l01/09co4ii",
-    "hanlin-g5-b-l01/09z94r9",
+    "hanlin-g5-b-l01/180dqgb",
     "hanlin-g5-b-l01/0c1osuj",
     "hanlin-g5-b-l01/0cosxnm",
     "hanlin-g5-b-l01/0d1s6g2",
@@ -1814,9 +1814,9 @@
     "k1-00/cover",
     "k1-01/0033ubs",
     "k1-01/035zgni",
-    "k1-01/037m0kz",
+    "k1-01/0pt3a6r",
     "k1-01/06bd3cm",
-    "k1-01/08lyqzn",
+    "k1-01/1jm1jd5",
     "k1-01/0am7dwj",
     "k1-01/0ba7aed",
     "k1-01/0cife13",
@@ -1829,11 +1829,11 @@
     "k1-01/12dyxl8",
     "k1-01/12kfm67",
     "k1-01/15orjqb",
-    "k1-01/176267m",
+    "k1-01/0zcq6ta",
     "k1-01/1df7k7j",
     "k1-01/1dna4ql",
     "k1-01/1h2ktnx",
-    "k1-01/1j604qe",
+    "k1-01/0347bui",
     "k1-01/1jddl28",
     "k1-01/1otqcrc",
     "k1-01/1sao7f7",
@@ -2872,8 +2872,8 @@
    "book": "hanlin-g3",
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 2178,
-   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md"
+   "manifestCount": 2050,
+   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128"
   },
   {
    "kind": "voice",
@@ -2887,7 +2887,7 @@
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2301
+   "manifestCount": 2300
   },
   {
    "kind": "voice",
@@ -2931,21 +2931,21 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2399
+   "manifestCount": 2393
   },
   {
    "kind": "voice",
    "book": "nani-g4",
    "sourceDoc": "docs/voice/nani-g4-source.md",
    "status": "registered",
-   "manifestCount": 2470
+   "manifestCount": 2357
   },
   {
    "kind": "voice",
    "book": "nani-g5",
    "sourceDoc": "docs/voice/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2207
+   "manifestCount": 2206
   },
   {
    "kind": "voice",

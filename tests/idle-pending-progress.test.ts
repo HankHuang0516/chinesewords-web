@@ -4,6 +4,7 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import App from '../src/App';
 import type { Progress } from '../src/progress/progress';
+import { createSession } from '../src/exam-review/review';
 
 let tick: ((seconds: number) => void) | undefined;
 vi.mock('../src/data/load', () => ({
@@ -132,20 +133,21 @@ test('明確清除成功後，後續計時不能恢復之前待寫入的進度',
 });
 
 test('成功匯入與舊存檔相同的備份，也須丟掉先前未寫入進度', async () => {
-  const ctx = await open();
+  const same = { ...original, examSession: null };
+  const ctx = await open(same);
   await elapsed(60);
   ctx.allow();
   const input = document.querySelector('input[type=file]') as HTMLInputElement;
   expect(input).toBeTruthy();
-  Object.defineProperty(input, 'files', { configurable: true, value: [{ name: 'backup.json', size: 123, text: async () => JSON.stringify(original) }] });
+  Object.defineProperty(input, 'files', { configurable: true, value: [{ name: 'backup.json', size: 123, text: async () => JSON.stringify(same) }] });
   await act(async () => input.dispatchEvent(new dom!.window.Event('change', { bubbles: true })));
   await clickText('確認匯入');
   expect(content()).toContain('已匯入學習進度。');
-  expect(read()).toEqual(original);
+  expect(read()).toEqual(same);
   // The import must match the original persisted bytes, not merely equivalent data.
-  expect(localStorage.getItem(key)).toBe(JSON.stringify(original));
+  expect(localStorage.getItem(key)).toBe(JSON.stringify(same));
   await elapsed(60);
-  expect(read()).toEqual({...original,totalSeconds:180});
+  expect(read()).toEqual({...same,totalSeconds:180});
 });
 
 
@@ -223,4 +225,19 @@ test('存檔未變且拒寫清除後再拒讀，仍保留有效待存進度', as
   await elapsed(60);
   ctx.denyReads(false);
   expect(read()).toEqual({...original,totalSeconds:300});
+});
+
+test('有總複習時暫時拒讀先不覆寫，確認原檔不變後補存待計時間', async () => {
+  const examSession = createSession('kangxuan',1,'上','final',{from:0,to:0},
+    [{char:'一',lessonId:'k1-00',lesson:0}],42);
+  const seed = {...original,examSession};
+  const ctx = await open(seed);
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  expect(content()).toContain('3 分鐘');
+  ctx.denyReads(false);
+  expect(read()).toEqual(seed);
+  await elapsed(60);
+  expect(read()).toEqual({...seed,totalSeconds:240});
 });
