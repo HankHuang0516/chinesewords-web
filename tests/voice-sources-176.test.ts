@@ -62,6 +62,9 @@ describe('索引外語音來源完整性（#176）', () => {
   it('dictation 提示 2 版齊全（在白紙上寫寫看／想一想）', () => {
     checkClip('public/voice/dictation/prompt-01.mp3.b64');
     checkClip('public/voice/dictation/prompt-02.mp3.b64');
+    // 看板 #999：總複習第 2 題起「下一題」、第 2 輪起「再來練習剛剛可以寫得更好的部分」
+    checkClip('public/voice/dictation/prompt-next.mp3.b64');
+    checkClip('public/voice/dictation/prompt-round2.mp3.b64');
     const prompt = readFileSync('src/dictation/prompt.ts', 'utf8');
     expect(prompt).toContain('在白紙上寫寫看');
     expect(prompt).toContain('voice/dictation/prompt-01.mp3.b64');
