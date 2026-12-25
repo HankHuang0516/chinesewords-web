@@ -20,21 +20,21 @@
    "book": "hanlin-g3",
    "sourceDoc": "docs/art/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 932
+   "manifestCount": 964
   },
   {
    "kind": "art",
    "book": "hanlin-g4",
    "sourceDoc": "docs/art/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 580
+   "manifestCount": 593
   },
   {
    "kind": "art",
    "book": "hanlin-g6",
    "sourceDoc": "docs/art/hanlin-g6-source.md",
    "status": "partial",
-   "manifestCount": 1358,
+   "manifestCount": 1364,
    "pendingIds": [
     "hanlin-g6-a-l01/0150uoz",
     "hanlin-g6-a-l01/02c72u4",
@@ -1584,7 +1584,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/art/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 1488,
+   "manifestCount": 1495,
    "pendingIds": [
     "bg/map-nani-g3-a-l01-phone",
     "bg/map-nani-g3-a-l01-tablet",
@@ -1649,7 +1649,7 @@
    "book": "nani-g5",
    "sourceDoc": "docs/art/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 741,
+   "manifestCount": 757,
    "note": "看板 #218 AI 逐槽生成，工具名未查到"
   },
   {
@@ -1657,7 +1657,7 @@
    "book": "nani-g6",
    "sourceDoc": "docs/art/nani-g6-source.md",
    "status": "registered",
-   "manifestCount": 910
+   "manifestCount": 913
   },
   {
    "kind": "art",
@@ -1797,7 +1797,7 @@
    "book": "hanlin-g2",
    "sourceDoc": "docs/voice/hanlin-g2-source.md",
    "status": "registered",
-   "manifestCount": 2224,
+   "manifestCount": 2211,
    "note": "#1022 老師補錄 +1"
   },
   {
@@ -1813,14 +1813,14 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1767
+   "manifestCount": 1753
   },
   {
    "kind": "voice",
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1949
+   "manifestCount": 1943
   },
   {
    "kind": "voice",
@@ -1864,7 +1864,7 @@
    "book": "hanlin-g5",
    "sourceDoc": "docs/art/hanlin-g5-source.md",
    "status": "pending-generation",
-   "manifestCount": 1058,
+   "manifestCount": 1068,
    "pendingIds": [
     "bg/map-hanlin-g5-a-l01-phone",
     "bg/map-hanlin-g5-a-l01-tablet",
@@ -2932,7 +2932,7 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1754
+   "manifestCount": 1753
   },
   {
    "kind": "voice",
@@ -2954,7 +2954,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2390,
+   "manifestCount": 2392,
    "note": "#1022 老師補錄 +5"
   },
   {
