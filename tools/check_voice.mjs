@@ -113,6 +113,21 @@ for (const e of entries) {
     } catch { problems.push(`音檔無法解析：${id}`); }
   }
 }
+// 看板 #1029：同一句只差句尾標點時，索引 exact key 若指非老師錄音、
+// 標點版是老師錄音，runtime exact 先命中會播到非老師；產索引時改指老師檔。
+// 老師清單不在（舊分支）就跳過，不靜默改判定。
+const teacherListPath = 'docs/voice/teacher-files-20261225.txt';
+if (fs.existsSync(teacherListPath)) {
+  const teacherFiles = new Set(read(teacherListPath).split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#')));
+  for (const data of catalogs.values()) {
+    for (const [text, file] of Object.entries(data.files)) {
+      const bare = text.replace(/[。！？]+$/u, '');
+      if (bare !== text && teacherFiles.has(file) && data.files[bare] && !teacherFiles.has(data.files[bare])) {
+        data.files[bare] = file;
+      }
+    }
+  }
+}
 for (const [scope, data] of catalogs) {
   const index = `public/voice/${scope}/index.json`;
   const output = JSON.stringify(data) + '\n';
