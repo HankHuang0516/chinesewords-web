@@ -1958,7 +1958,7 @@
     "k1-05/0r35ved",
     "k1-05/0svewr7",
     "k1-05/0tl8zc5",
-    "k1-05/116u41g",
+    "k1-05/0eqmx88",
     "k1-05/11qjvkj",
     "k1-05/12yqyun",
     "k1-05/13oflsw",
@@ -2901,7 +2901,7 @@
    "book": "k1",
    "sourceDoc": "docs/voice/k1-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 543,
+   "manifestCount": 542,
    "note": "看板 #11 Qwen3-TTS Vivian，合計 1915"
   },
   {
@@ -2931,7 +2931,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2393
+   "manifestCount": 2392
   },
   {
    "kind": "voice",
@@ -2959,6 +2959,10 @@
   "file": "docs/voice/manifest-provenance.json",
   "note": "screen/source 出處表：id -> 畫面與教材出處。keys 9107，其中 8866 在 voice 合併宇宙內；241 個 nani-g5 舊 id 不在宇宙內（孤兒），逐筆列 orphanIds。宇宙內 16814 筆無 provenance key，屬出處表未全量登錄、不計未解釋（來源登錄以各冊 sourceDoc 宣告為準）。",
   "orphanIds": [
+   "k1-l05-char-07",
+   "k1-l05-story-04",
+   "nani-g4-a-l09-word-18",
+   "nani-g4-b-l01-word-19",
    "nani-g5-a-l01-char-15",
    "nani-g5-a-l01-done-01",
    "nani-g5-a-l01-done-03",
@@ -3199,10 +3203,7 @@
    "nani-g5-b-l12-done-10",
    "nani-g5-b-l12-done-16",
    "nani-g5-b-l12-done-17",
-   "nani-g5-b-l12-word-02",
-   "nani-g4-a-l09-word-18",
-   "nani-g4-b-l01-word-19",
-   "k1-l05-char-07"
+   "nani-g5-b-l12-word-02"
   ]
  }
 }

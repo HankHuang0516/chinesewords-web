@@ -154,3 +154,43 @@
 }
 .exam-wrap .dictation-screen .topbar .round-btn { padding: var(--space-4); }
 .exam-wrap .dictation-screen .topbar .round-btn .art-slot { width: 100%; height: 100%; object-fit: contain; }
+
+/* 看板 #999 家長客製化：注音提示開關＋挑要寫的字 */
+.exam-hint-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-12);
+  margin-top: var(--space-16); padding: var(--space-12) var(--space-16);
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-card);
+}
+.exam-hint-toggle b { display: block; font-size: var(--fs-sm); }
+.exam-hint-toggle small { display: block; font-size: var(--fs-xs); font-weight: 700; margin-top: var(--space-4); }
+#root .exam-hint-toggle .exam-chip { min-width: 84px; flex: none; }
+.exam-char-note { margin-top: 0; }
+.exam-char-lesson { font-size: var(--fs-xs); font-weight: 800; margin: var(--space-12) 0 var(--space-8); }
+.exam-char-grid { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+#root .exam-char-grid .exam-char-btn {
+  position: relative; min-width: 56px; min-height: 56px; padding: var(--space-8);
+  border: 2px solid var(--line); border-radius: var(--radius-tag) !important;
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow-1) !important;
+  font-family: inherit; font-size: var(--fs-md); font-weight: 800; cursor: pointer;
+}
+#root .exam-char-grid .exam-char-btn.on {
+  background: var(--grass); border-color: var(--ink);
+  box-shadow: var(--shadow-1), inset 0 0 0 2px var(--ink) !important;
+}
+#root .exam-char-grid .exam-char-btn:not(.on) { opacity: .55; }
+.exam-char-check {
+  position: absolute; top: 6px; right: 8px; width: 7px; height: 13px;
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg);
+}
+/* 注音提示條在白紙上方（#999 Hank：右側會擋寫字區）；右邊及格線字至少 16px、夠深 */
+.dictation-zhuyin-hint {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-8);
+  flex-wrap: wrap; width: fit-content; max-width: 94vw; box-sizing: border-box;
+  margin: 0 auto var(--space-8); padding: var(--space-8) var(--space-16);
+  background: var(--panel); border: 2px solid var(--line); border-radius: var(--radius-card);
+  color: var(--ink);
+}
+.dictation-zhuyin-label { font-size: 16px; font-weight: 800; }
+.dictation-zhuyin-hint b { font-size: var(--fs-lg); font-weight: 900; letter-spacing: 2px; }
+.dictation-zhuyin-pass { font-size: 16px; font-weight: 800; color: var(--ink); }
