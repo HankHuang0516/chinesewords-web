@@ -174,7 +174,7 @@ export function LessonMap({
       </header>
       <section className="story-progress" data-testid="map-story" aria-label="這一組的故事">
         <p>{lessonLearned ? stage.segment : stage.upcomingSegment}</p>
-        <p>{lessonLearned ? `這一組學會了，圓圓多一個本領：${stage.ability}` : `學會這一組，圓圓多一個本領：${stage.ability}`}</p>
+        <p>{lessonLearned ? `這一組學會了，圓圓多了一個本領：${stage.ability}` : `學會這一組，圓圓多一個本領：${stage.ability}`}</p>
       </section>
       <CompanionBubble line={mapLine} testId="map-prompt"
         action={lessonLearned ? abilityAction(stage.ability) : undefined} />
