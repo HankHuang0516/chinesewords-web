@@ -7,6 +7,7 @@ import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
+import { usePreloadWrongCards, wrongCardTarget } from '../speech/wrong-cards';
 import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
@@ -532,6 +533,8 @@ export function CharFlow({
     const items = sentence.ruby.filter((r) => r.z !== null || /[\u4e00-\u9fff]/.test(r.c));
     return makeTiles(items, `sent-${lesson.id}-${data.char}-${sentence.text}`, true);
   }, [sentence, lesson.id, data.char]);
+  usePreloadWrongCards(`${lesson.id}/${data.char}/${step}/${wordIdx}/${sentIdx}`,
+    (step === 'word' ? wordTiles : step === 'sentence' ? sentTiles : []).map((t) => wrongCardTarget(lesson.chars, t.item.c, t.item.z)));
   const sentSlots = useMemo(
     () =>
       sentence
@@ -697,7 +700,7 @@ export function CharFlow({
             completed={wordDone}
             hintAfter={2}
             hideZhuyinLabel={!zhuyinRevealed}
-            onWrong={(chose, _slot, zhuyin) => { const ch = lesson.chars.find((c) => c.char === chose); setZhuyinRevealed(true); sayWrongCard({ char: chose, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin }); return true; }}
+            onWrong={(chose, _slot, zhuyin) => { setZhuyinRevealed(true); sayWrongCard(wrongCardTarget(lesson.chars, chose, zhuyin)); return true; }}
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);
@@ -761,7 +764,7 @@ export function CharFlow({
                 tiles={sentTiles}
                 hintAfter={2}
                 hideZhuyinLabel={!sentZhuyinRevealed}
-                onWrong={(chose, _slot, zhuyin) => { const ch = lesson.chars.find((c) => c.char === chose); setSentZhuyinRevealed(true); sayWrongCard({ char: chose, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin }); return true; }}
+                onWrong={(chose, _slot, zhuyin) => { setSentZhuyinRevealed(true); sayWrongCard(wrongCardTarget(lesson.chars, chose, zhuyin)); return true; }}
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');

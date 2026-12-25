@@ -47,3 +47,12 @@ QuizBank 缺音逐入口對帳（Dot 複審，`node scripts/board1060-quizbank-m
 連續選錯競態（Dot 複審）：sayWrongCard 每次新錯答立即 stopSaying
 取消舊序列並建立獨立查詢票，舊查詢兩種回傳順序皆不出聲；QuizBank
 選對與離開（回地圖／下一關）同樣 stopSaying 取消查詢票。
+
+## 借用別課字卡與下載時機（Mac 12/26）
+
+- 索引：共用索引的「字（注音）」。讀音一樣的別課老師字卡登記在 `docs/voice/wrong-card-borrow.json`
+  （243 個字＋讀音），`node tools/check_voice.mjs --write-indexes` 會寫進共用索引，不另存音檔；
+  讀音對不上由 `scripts/voice-mapping-guard.mjs` 的 `wrongCardProblems` 擋。
+- 之後自己錄的單字：清單 `kind` 用 `card`、`lesson` 用 `common`、文字「字（注音）」。
+- 下載：上千支單字不排進預先下載；進到一題時 `usePreloadWrongCards` 先抓那一題選項的單字，
+  放錯不用等。開課 0 支、每題不超過選項數，由 `e2e/board1060-card-preload.spec.ts` 量。

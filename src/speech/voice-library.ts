@@ -160,6 +160,18 @@ export async function preloadNextVoice(text: string) {
     if (recording && scope === activeScope) warm(scope, [recording.url]);
   } catch (error) { logWarmError(error); }
 }
+/** 照順序找第一句有錄音的先抓下來；都沒有就不抓（看板 #1060 選錯字的單字）。 */
+export async function preloadFirstVoice(texts: readonly string[]) {
+  const scope = routeScope();
+  try {
+    for (const text of texts) {
+      const recording = await findRecording(text);
+      if (!recording) continue;
+      if (scope === activeScope) warm(scope, [recording.url]);
+      return;
+    }
+  } catch (error) { logWarmError(error); }
+}
 export async function hasVivianVoice() {
   try {
     const common = await index('common');

@@ -4,6 +4,7 @@ import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings'
 import type { FeedbackKind } from './feedback-manifest';
 import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
 import { findRecording, recordingLookupAny, type RecordingLookup } from './voice-library';
+import { wrongCardRecordingTexts, type WrongCardTarget } from './wrong-cards';
 import { dictationPromptVariants } from '../dictation/prompt';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
@@ -319,29 +320,7 @@ export function wrongCardParts(charSay: string, retry: string, lookup: Recording
     textPart(retry, undefined, noFallback, ttsOnly),
   ];
 }
-// 看板 #1060（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
-// 多音字（長／樂／的…）只看字會播到別的讀音。單字補錄索引 key 約定
-// 「字（注音）」（如「長（ㄔㄤˊ）」）；本課字卡 say 只有讀音與畫面注音
-// 相同時才可播。找不到同讀音錄音＝確定缺錄音，只念重試詞，
-// 不可以退回只看字（裸字 key／不同讀音 say 都不可播）。
-export interface WrongCardTarget {
-  char: string;
-  /** 畫面注音；null＝畫面無注音、讀音不明，不查任何錄音（當缺錄音）。 */
-  zhuyin?: string | null;
-  /** 本課字卡 say 文字與其讀音，讀音與畫面注音相同才列候選。 */
-  say?: string;
-  sayZhuyin?: string;
-}
-export function wrongCardRecordingTexts(target: WrongCardTarget): string[] {
-  if (target.zhuyin === null) return [];
-  if (target.zhuyin) {
-    return [
-      `${target.char}（${target.zhuyin}）`,
-      ...(target.say && target.sayZhuyin === target.zhuyin ? [target.say] : []),
-    ];
-  }
-  return [target.say ?? target.char];
-}
+export { wrongCardRecordingTexts, type WrongCardTarget };
 export function sayWrongCard(target: string | WrongCardTarget): void {
   if (!currentSettings().voice) return;
   const t: WrongCardTarget = typeof target === 'string' ? { char: target, say: target } : target;

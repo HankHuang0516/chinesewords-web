@@ -3,6 +3,7 @@ import type { Lesson } from '../data/types';
 import { quizBankChoices } from '../data/quiz-bank';
 import { questionSequence } from '../data/question-sequence';
 import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
+import { usePreloadWrongCards, wrongCardTarget, type WrongCardTarget } from '../speech/wrong-cards';
 import { Art, ScreenBg } from '../art/Art';
 import { MascotReaction } from '../components/MascotReaction';
 import './quiz-bank.css';
@@ -30,6 +31,11 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
     () => (item ? quizBankChoices(lesson, item) : []),
     [lesson, item],
   );
+  // 單字用題目上的注音（沒有就用本課的）找同讀音錄音；詞、句、注音選項用選項文字找。
+  const targetOf = (choice: string): WrongCardTarget => [...choice].length === 1
+    ? wrongCardTarget(lesson.chars, choice, item?.ruby?.find((r) => r.c === choice)?.z ?? lesson.chars.find((c) => c.char === choice)?.zhuyin)
+    : { char: choice };
+  usePreloadWrongCards(`${lesson.id}/bank/${item?.id}`, choices.filter((c) => [...c].length === 1).map(targetOf));
 
   if (!bank.length || !item) {
     return (
@@ -55,13 +61,7 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
       // 看板 #1060 Dot 退回：題庫挑戰選錯也要三段「這個是＋字卡錄音＋重試詞」，
       // 與小測驗／拼詞／拼句同一入口；單字用本課字卡 say，非單字選項用選項文字查錄音，
       // 缺錄音照 Mac 定案只念重試詞，不用裝置 TTS 冒充。
-      if ([...choice].length === 1) {
-        const ch = lesson.chars.find((c) => c.char === choice);
-        const zhuyin = item.ruby?.find((r) => r.c === choice)?.z ?? ch?.zhuyin ?? null;
-        sayWrongCard({ char: choice, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin });
-      } else {
-        sayWrongCard(choice);
-      }
+      sayWrongCard([...choice].length === 1 ? targetOf(choice) : choice);
     }
   };
 

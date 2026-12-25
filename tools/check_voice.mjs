@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import ts from 'typescript';
 import { VOICE_MANIFEST_SHARDS, loadVoiceManifest, voiceManifestAdditions } from '../scripts/voice-manifest.mjs';
-import { voiceMappingProblems } from '../scripts/voice-mapping-guard.mjs';
+import { voiceMappingProblems, wrongCardProblems } from '../scripts/voice-mapping-guard.mjs';
 import { parseMp3Frames } from './mp3-frames.mjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
@@ -19,7 +19,8 @@ const problems = [];
 const warn = message => console.warn('WARN', message);
 const version = createHash('sha256').update([...VOICE_MANIFEST_SHARDS, ...voiceManifestAdditions('.')].map(read).join('')).digest('hex').slice(0, 12);
 const scopePattern = /^(common|k1b?-\d{2}|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d{2})$/;
-const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt']);
+// card＝選錯字時念的單字（看板 #1060，文字寫成「字（注音）」）：上千支，選錯才用到，不排進預先下載。
+const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt', 'card']);
 const first = new Set(), names = new Set(), voiced = new Set();
 const catalogs = new Map();
 const totals = new Map();
@@ -55,7 +56,7 @@ for (const e of entries) {
     if (!scopePattern.test(scope)) { problems.push(`課程欄位錯誤：${id} ${scope}`); continue; }
     catalog(scope).files[text] = short;
     const uses = [ ...e.uses ?? [], { lesson, kind }];
-    if (scope === 'common' ? lesson === 'common' :
+    if (scope === 'common' ? lesson === 'common' && kind !== 'card' :
         uses.some(u => u.lesson === scope && ['char', 'char_done', 'word'].includes(u.kind))) {
       catalog(scope).warm.push(short);
     }
@@ -130,6 +131,13 @@ if (fs.existsSync(teacherListPath)) {
       }
     }
   }
+}
+// 看板 #1060：選錯字用「字（注音）」找錄音；別課老師字卡讀音一樣的直接借，不另存一份音檔。
+{
+  const { cards } = json('docs/voice/wrong-card-borrow.json');
+  problems.push(...wrongCardProblems(entries, cards));
+  const { files } = catalog('common');
+  for (const [text, file] of Object.entries(cards)) if (!(text in files)) files[text] = file;
 }
 // 看板 #1057：文字/注音與音檔對應守衛（同音檔不同注音、生字頭尾、
 // 已知錯音登記對帳）。錄音本身念錯結構抓不到，登記在
