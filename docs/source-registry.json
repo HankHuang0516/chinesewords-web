@@ -2865,7 +2865,8 @@
    "book": "hanlin-g2",
    "sourceDoc": "docs/voice/hanlin-g2-source.md",
    "status": "registered",
-   "manifestCount": 2224
+   "manifestCount": 2225,
+   "note": "#1022 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2887,7 +2888,8 @@
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2300
+   "manifestCount": 2301,
+   "note": "#1022 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2901,8 +2903,8 @@
    "book": "k1",
    "sourceDoc": "docs/voice/k1-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 542,
-   "note": "看板 #11 Qwen3-TTS Vivian，合計 1915"
+   "manifestCount": 543,
+   "note": "看板 #11 Qwen3-TTS Vivian，合計 1915；#1022 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2931,7 +2933,8 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2392
+   "manifestCount": 2397,
+   "note": "#1022 老師補錄 +5"
   },
   {
    "kind": "voice",
@@ -2945,7 +2948,8 @@
    "book": "nani-g5",
    "sourceDoc": "docs/voice/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2206
+   "manifestCount": 2207,
+   "note": "#1022 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2960,7 +2964,6 @@
   "note": "screen/source 出處表：id -> 畫面與教材出處。keys 9107，其中 8866 在 voice 合併宇宙內；241 個 nani-g5 舊 id 不在宇宙內（孤兒），逐筆列 orphanIds。宇宙內 16814 筆無 provenance key，屬出處表未全量登錄、不計未解釋（來源登錄以各冊 sourceDoc 宣告為準）。",
   "orphanIds": [
    "k1-l05-char-07",
-   "k1-l05-story-04",
    "nani-g4-a-l09-word-18",
    "nani-g4-b-l01-word-19",
    "nani-g5-a-l01-char-15",

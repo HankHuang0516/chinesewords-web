@@ -8,3 +8,7 @@
 ## 看板 #837 拼詞新詞發音（2026-12-23）
 
 新增 57 個：課文裡切碎、配錯字或重複的拼詞換成真的詞，換上的詞原本沒有錄音。詞與逐字注音見 `docs/words/board837-replacements.csv`，錄音清單見 `docs/words/board837-voice-list.csv`，條目在 `docs/voice/manifest-additions-board837.json`。聲音是 BreezyVoice（台灣口音），逐支離線辨識核對讀音。
+
+## 看板 #1022 老師補錄（2026-12-25）
+
+新增 5 段：`nani-g3-a-l11-quiz-1225`、`nani-g3-a-l05-quiz-1225`、`nani-g3-a-l06-quiz-1225`、`nani-g3-b-l11-quiz-1225`、`nani-g3-b-l12-story-03`。課文或測驗的句子改過字，補上對應的新錄音，條目在 `docs/voice/manifest-additions-redo1225.json`。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數和聲音相似度。
