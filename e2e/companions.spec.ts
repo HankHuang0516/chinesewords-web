@@ -85,7 +85,7 @@ test('圓圓問候台詞：點喇叭實際播放固定聲音（.mp3.b64?v= 解�
     .toEqual(expect.arrayContaining([expect.stringMatching(/^blob:/)]));
 });
 
-test('還沒玩過：圓圓先自我介紹、這句還沒錄所以不出聲；玩過之後才說別的', async ({ page }) => {
+test('還沒玩過：圓圓用自己的錄音先自我介紹；玩過之後才說別的', async ({ page }) => {
   await page.addInitScript(() => {
     const w = window as unknown as { __played: string[]; __spoken: string[] };
     w.__played = [];
@@ -103,11 +103,11 @@ test('還沒玩過：圓圓先自我介紹、這句還沒錄所以不出聲；�
   const bubble = page.getByTestId('home-greeting');
   await expect(bubble.locator('.companion-text')).toHaveText('你好，我是圓圓！');
   await bubble.getByTestId('companion-say').click();
-  await page.waitForTimeout(1200);
-  expect(await page.evaluate(() => {
-    const w = window as unknown as { __played: string[]; __spoken: string[] };
-    return [w.__played, w.__spoken];
-  })).toEqual([[], []]);
+  await expect
+    .poll(async () => page.evaluate(() => (window as unknown as { __played: string[] }).__played))
+    .toEqual(expect.arrayContaining([expect.stringMatching(/^blob:/)]));
+  // 播的是錄音，沒有用裝置聲音代念
+  expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual([]);
   await seedLearnedGroups(page, 1);
   await expect(bubble.locator('.companion-text')).not.toHaveText('你好，我是圓圓！');
 });
