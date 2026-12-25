@@ -90,8 +90,48 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     expect(wrongCardParts('的', '再試試看', false).every((p) => p.noFallback)).toBe(true);
   });
 
-  it('utter 有 watchdog，裝置 TTS onend 不觸發也會往下', () => {
+  it('utter watchdog 秒數照字數算，長句不被 3.5 秒截斷（Mac 21:33）', async () => {
+    const { utterWatchdogMs } = await import('../src/speech/say');
+    // 短句維持 3.5 秒下限；長句照字數拉長（rate 0.8、每字 700ms）。
+    expect(utterWatchdogMs('再試試看', 0.8)).toBe(3500);
+    expect(utterWatchdogMs('小朋友我們一起慢慢念把字卡放回格子裡面去', 0.8)).toBe(17500);
+    expect(utterWatchdogMs('小朋友我們一起慢慢念把字卡放回格子裡面去', 0.65)).toBeGreaterThan(17500);
     const src = readFileSync('src/speech/say.ts', 'utf8');
-    expect(src).toContain('setTimeout(done, 3500)');
+    expect(src).toContain('setTimeout(done, utterWatchdogMs(clean, u.rate))');
+    expect(src).not.toContain('setTimeout(done, 3500)');
+  });
+
+  it('長句走裝置 TTS：3.5 秒未念完不觸發 onDone，watchdog 到才往下', async () => {
+    const spoken: string[] = [];
+    class FakeUtterance {
+      lang = ''; rate = 1; volume = 1; voice: unknown = null;
+      onend: (() => void) | null = null; onerror: (() => void) | null = null;
+      onboundary: ((e: { charIndex: number }) => void) | null = null;
+      constructor(public text: string) {}
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+    vi.stubGlobal('window', {
+      speechSynthesis: {
+        getVoices: () => [{ lang: 'zh-TW', name: 'Mei-Jia' }],
+        // onend 永不觸發，模擬裝置 TTS 卡住。
+        speak: (u: FakeUtterance) => { spoken.push(u.text); },
+        cancel: () => {},
+      },
+    });
+    const { say } = await import('../src/speech/say');
+    vi.useFakeTimers();
+    try {
+      const onDone = vi.fn();
+      say('小朋友我們一起慢慢念把字卡放回格子裡面去', onDone);
+      // 讓 findRecording 的 fetch promise 先 resolve、進到 utter。
+      await vi.advanceTimersByTimeAsync(0);
+      expect(spoken).toEqual(['小朋友我們一起慢慢念把字卡放回格子裡面去']);
+      await vi.advanceTimersByTimeAsync(3500);
+      expect(onDone).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(14000);
+      expect(onDone).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

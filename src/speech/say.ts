@@ -82,6 +82,13 @@ export function say(text: string, onDone?: () => void, onProgress?: (progress: n
   playParts(parts, onDone, undefined, onProgress);
 }
 
+// 看板 #1060（Mac 21:33）：TTS watchdog 秒數照字數算，長句不能 3.5 秒就當念完、
+// 後段疊上去；短句維持 3.5 秒下限，onend 不觸發時仍能往下走不卡住。
+export function utterWatchdogMs(text: string, rate: number): number {
+  const chars = text.replace(/[，。！？、；：「」『』（）\s]/g, '').length;
+  return Math.max(3500, Math.ceil((chars * 700) / rate));
+}
+
 function utter(text: string, onEnd: () => void, onProgress?: (progress: number) => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
@@ -93,8 +100,8 @@ function utter(text: string, onEnd: () => void, onProgress?: (progress: number) 
   if (!v) { onEnd(); return; } u.voice = v;
   let finished = false;
   const done = () => { if (!finished) { finished = true; onEnd(); } };
-  // 看板 #1060：裝置 TTS onend 不觸發時不能卡住後段（選錯只念「這個是」就停）。
-  setTimeout(done, 3500);
+  // 看板 #1060：裝置 TTS onend 不觸發時不能卡住後段；秒數照字數算（見 utterWatchdogMs）。
+  setTimeout(done, utterWatchdogMs(clean, u.rate));
   u.onend = done;
   u.onerror = done;
   // 看板 #1019：TTS 沒有錄音時間軸，用念到的字位當進度。
