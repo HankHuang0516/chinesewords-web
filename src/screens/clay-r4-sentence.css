@@ -667,19 +667,15 @@
   #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="7"]) .r4-next-reveal:disabled {
     visibility: hidden;
   }
+  /* 提示已經錨定在格子上方（看板 #203），不再另外往上推，才不會蓋住標題 */
   #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board[data-count="7"]) .build-prompt {
-    transform: translate(-50%, calc(-7dvh - var(--space-16) - 24px));
+    transform: translateX(-50%);
   }
 }
 
 @media (max-width: 340px) {
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slots {
     width: 100%;
-  }
-}
-@media (max-width: 340px) and (max-height: 690px) {
-  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board[data-count="7"]) .build-prompt {
-    transform: translate(-50%, calc(-7dvh - var(--space-16) - 40px));
   }
 }
 
@@ -777,14 +773,14 @@
   min-height: 0;
 }
 @media (max-width: 760px) {
-  /* Phone: five per row (six for 17-18) keeps tiles ~65px at 360px;
+  /* Phone: five per row (six for 16-18) keeps tiles ~65px at 360px;
      the board shifts up into the stage-art area and the art shrinks
      so three slot rows + three tray rows fit above the next button.
      The disabled next arrow hides (as for seven slots on short
      phones) so it cannot cover the last tray row; it returns,
      enabled, once the sentence is complete. */
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"]) { --sentence-long-cols: 5; }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="17"],[data-count="18"]) { --sentence-long-cols: 6; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) { --sentence-long-cols: 5; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) { --sentence-long-cols: 6; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) {
     --sentence-board-shift-phone: -13dvh;
     margin-top: var(--sentence-board-shift-phone);
@@ -856,4 +852,17 @@
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="6"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"]) .tile > .ruby > .ruby-zhuyin { --sentence-card-zhuyin: max(12px, .375em); font-size: var(--sentence-card-zhuyin) !important; }
   /* 4 張以上的字卡排到左邊時，裝飾小芽照 6 張的做法縮到字卡下面，不蓋住第一、二張 */
   #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board:is([data-count="4"], [data-count="5"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"])) .r1-learning-mascot { width: 12vw; height: 11dvh; bottom: 1dvh; }
+}
+/* 手機 8～10 個字：圖原本蓋住「拼句」標題。只縮小、下移裝飾圖（transform），格子和字卡的位置不變。 */
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board:is([data-count="8"], [data-count="9"], [data-count="10"])) .practice-lesson-art {
+    transform: translateY(-3dvh) scale(.75);
+    transform-origin: left top;
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  #root .flow-sentence.clay-sentence.flow-screen .build-section:has(.tile-board[data-count="6"]) .practice-lesson-art {
+    transform: translateY(-9dvh) scale(.8);
+    transform-origin: left top;
+  }
 }

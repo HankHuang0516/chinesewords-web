@@ -424,9 +424,6 @@
    bottom-left kids not prone/complete, iPad window scenery
    covered by panel, girl shoes cropped to blue bars, title
    green leaves missing. CSS overlays only, boxes unchanged:
-   - topbar::after arch window (sky/clouds/snow mountain/hills)
-     above panel top edge, behind rainbow emblem (iPad only;
-     mobile window already visible)
    - topbar::before prone bodies sized/positioned (r14 left it
      unsized): horizontal torsos, bent-up legs, arms + hands
      under chins; kids clip relaxed to show shoulders/arms
@@ -439,7 +436,6 @@
 #root .clay-about .topbar::before{left:34px;top:516px;width:420px;height:200px;z-index:4;background:transparent;filter:drop-shadow(0 5px 4px rgba(90,45,5,.30))}
 #root .clay-about .r1-about-emblem::before{background:transparent;filter:drop-shadow(0 3px 2px rgba(20,60,140,.35))}
 @media (min-width:641px){
- #root .clay-about .topbar::after{content:"";position:absolute;left:300px;top:112px;width:424px;height:96px;pointer-events:none;z-index:1;border:8px solid #f2a93b;border-bottom:none;border-radius:var(--radius-pill);background:transparent;box-shadow:var(--shadow-1)}
  #root .clay-about .r1-about-kids{clip-path:inset(0 28% 30% 0)!important}
  #root .clay-about .r1-about-emblem::before{left:380px;top:550px;width:140px;height:40px}
 }

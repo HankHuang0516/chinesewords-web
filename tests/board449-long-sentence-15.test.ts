@@ -25,8 +25,8 @@ describe('看板 #449 長拼句 11-18 格換行', () => {
     expect(css).toContain('width: calc((min(94vw, 940px) - (var(--sentence-long-cols) - 1) * var(--space-8)) / var(--sentence-long-cols)) !important;');
   });
 
-  it('手機 11-16 格 5 欄、17-18 格 6 欄', () => {
-    expect(css).toContain('[data-count="15"],[data-count="16"]) { --sentence-long-cols: 5; }');
-    expect(css).toContain('[data-count="17"],[data-count="18"]) { --sentence-long-cols: 6; }');
+  it('手機 11-15 格 5 欄、16-18 格 6 欄（16 格排 5 欄會多出第 4 行，提示蓋到格子、最後一張掉出畫面）', () => {
+    expect(css).toContain('[data-count="14"],[data-count="15"]) { --sentence-long-cols: 5; }');
+    expect(css).toContain('[data-count="16"],[data-count="17"],[data-count="18"]) { --sentence-long-cols: 6; }');
   });
 });
