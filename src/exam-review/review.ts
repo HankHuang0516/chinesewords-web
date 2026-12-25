@@ -317,18 +317,3 @@ export function loadExamSettings(): ExamSettings {
 export function saveExamSettings(settings: ExamSettings): void {
   try { localStorage.setItem(storageKey(EXAM_SETTINGS_KEY), JSON.stringify(settings)); } catch { /* 略 */ }
 }
-
-export function loadExamSession(): ExamSession | null {
-  try {
-    const raw = localStorage.getItem(storageKey(EXAM_SESSION_KEY));
-    if (raw) return JSON.parse(raw) as ExamSession;
-  } catch { /* 壞檔當沒有 */ }
-  return null;
-}
-
-export function saveExamSession(session: ExamSession | null): void {
-  try {
-    if (session) localStorage.setItem(storageKey(EXAM_SESSION_KEY), JSON.stringify(session));
-    else localStorage.removeItem(storageKey(EXAM_SESSION_KEY));
-  } catch { /* 略 */ }
-}
