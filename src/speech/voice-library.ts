@@ -110,8 +110,10 @@ export function recordingTexts(text: string): string[] {
   const bare = text.replace(/[。！？]+$/u, '');
   return bare ? [...new Set([text, bare, `${bare}。`, `${bare}！`, `${bare}？`])] : [text];
 }
-export async function findRecording(text: string): Promise<Recording | null> {
-  const scope = routeScope();
+export async function findRecording(text: string, scopeOverride?: string): Promise<Recording | null> {
+  // 總複習（#/exam-review）跨課出題，路由推不出課別：呼叫端帶該字所屬課，
+  // 不然只查 common、字音全落裝置 TTS（看板 #1022，「的」「啊」被 TTS 念）。
+  const scope = scopeOverride ?? routeScope();
   const [common, lesson] = await Promise.all([index('common'), scope === 'common' ? null : index(scope)]);
   const has = (data: VoiceIndex | null, key: string) => Boolean(data && Object.prototype.hasOwnProperty.call(data.files, key));
   const match = recordingTexts(text).flatMap(key => [lesson, common].filter(data => has(data, key)).map(data => ({ data: data!, key })))[0];

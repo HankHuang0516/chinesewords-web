@@ -108,6 +108,30 @@
     font-size: var(--fs-char-48) !important;
   }
 }
+/* 看板 #1016：答對後空格內注音壓框線（標ㄅ切掉、朵三聲在框上）、
+   答錯注音浮現第一列壓木板上緣金邊（座ㄗ）。空格加寬 8px、格內字
+   整組縮放至注音含聲調距空格邊框內緣 >=6px；句子列上緣多留 8px，
+   第一列注音不貼木板金邊。 */
+#root main.clay-r2-quiz .quiz-sentence .slots {
+  padding-top: calc(var(--space-4) + 8px); /* 原 4px + 8px */
+}
+#root main.clay-r2-quiz .quiz-sentence .slots > .slot > .ruby {
+  zoom: .78;
+}
+@media (max-width: 480px) {
+  #root main.clay-r2-quiz .quiz-sentence .slots {
+    padding-top: 14px; /* 手機原 6px + 8px */
+    /* 上緣多留的 8px 從句子列下緣與題目圖上緣回收，412x730 不把
+       「下一題」擠出畫面（CI compact-learning／quiz-long-sentence） */
+    padding-bottom: 0;
+  }
+  #root main.clay-r2-quiz .quiz-sentence .r2-quiz-scene {
+    padding-top: var(--space-16); /* 手機原 24px，回收 8px */
+  }
+  #root main.clay-r2-quiz .quiz-sentence .slots > .slot {
+    width: calc(clamp(64px, 17vw, 76px) + 8px) !important;
+  }
+}
 @media (max-width: 480px) {
   #root main.clay-r2-quiz .quiz-sentence .slots {
     /* 看板 #192：句子字 char-48 後寬度吃滿，長句換行不縮字、不溢出 */
