@@ -1,4 +1,5 @@
 import { migrate, type Progress } from './progress';
+import { isExamSession } from '../exam-review/session-validation';
 
 export function serializeProgress(progress: Progress): string {
   return JSON.stringify(progress, null, 2);
@@ -14,6 +15,7 @@ function optionalValues(value: unknown, validate: (entry: unknown) => boolean): 
 export function deserializeProgress(data: string): Progress {
   const raw: unknown = JSON.parse(data);
   if (!record(raw) || raw.version !== 1
+    || (raw.examSession !== undefined && raw.examSession !== null && !isExamSession(raw.examSession))
     || (raw.supporterConfirmed !== undefined && typeof raw.supporterConfirmed !== 'boolean')
     || (raw.totalSeconds !== undefined && !count(raw.totalSeconds))
     || !optionalValues(raw.storyRead, (v) => typeof v === 'boolean')

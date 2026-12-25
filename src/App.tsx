@@ -7,7 +7,6 @@ import {
   addSeconds,
   dictationPending,
   emptyProgress,
-  loadProgress,
   readProgressSnapshot,
   type ProgressSnapshot,
   markGuideSeen,
@@ -20,6 +19,7 @@ import {
   type Progress,
 } from './progress/progress';
 import { trackForegroundTime } from './progress/foreground-time';
+import { storageKey } from './support/qa-mode';
 import {
   SettingsContext,
   loadSettings,
@@ -38,6 +38,7 @@ import { ParentRecords } from './screens/ParentRecords';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
 import { ExamReview } from './screens/ExamReview';
+import type { ExamSession } from './exam-review/review';
 import { preloadVoice } from './speech/voice-library';
 import { stopSaying, unlockSpeech } from './speech/say';
 import { useHashNavigation } from './navigation/useHashNavigation';
@@ -142,7 +143,13 @@ export default function App() {
   const goBackSealed = (target: Route) => go(target, { back: true, seal: true });
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
-  const [progress, setProgress] = useState<Progress>(loadProgress);
+  const lastReadRawRef = useRef<string | null | undefined>(undefined);
+  const externalProgressChangedRef = useRef(false);
+  const [progress, setProgress] = useState<Progress>(() => {
+    const snapshot = readProgressSnapshot();
+    lastReadRawRef.current = snapshot.raw;
+    return snapshot.progress;
+  });
   const [settings, setSettings] = useState<SettingsType>(() => {
     const s = loadSettings();
     setCurrentSettings(s);
@@ -153,6 +160,15 @@ export default function App() {
   const pendingProgressRef = useRef<ProgressSnapshot | null>(null);
   const progressRef = useRef(progress);
   progressRef.current = progress;
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (event.storageArea === localStorage && (event.key === storageKey('chinesewords-progress') || event.key === null)) {
+        externalProgressChangedRef.current = true;
+      }
+    };
+    window.addEventListener('storage', changed);
+    return () => window.removeEventListener('storage', changed);
+  }, []);
 
   useEffect(() => {
     setError('');
@@ -198,6 +214,10 @@ export default function App() {
   // work only while the backing storage has not changed.
   const readLatestProgress = useCallback(() => {
     const snapshot = readProgressSnapshot(progressRef.current);
+    if (snapshot.raw !== undefined) {
+      lastReadRawRef.current = snapshot.raw;
+      externalProgressChangedRef.current = false;
+    }
     const pending = pendingProgressRef.current;
     const currentPending = pending !== null &&
       (snapshot.raw === undefined || pending.raw === snapshot.raw) ? pending : null;
@@ -206,6 +226,7 @@ export default function App() {
 
   const getProgressForExport = useCallback(() => {
     const { snapshot, pending, current } = readLatestProgress();
+    if (snapshot.raw === undefined && externalProgressChangedRef.current) return null;
     // A successful export read may observe a newer import or a clear in
     // another tab. Remember that observation so a later read failure cannot
     // resurrect an invalid pending snapshot or the old on-screen progress.
@@ -218,15 +239,21 @@ export default function App() {
     return current;
   }, [readLatestProgress]);
 
-  const updateProgress = useCallback((fn: (p: Progress) => Progress, requirePersistence = false) => {
+  const updateProgress = useCallback((fn: (p: Progress, snapshot: ProgressSnapshot) => Progress | null, requirePersistence = false) => {
     const { snapshot, pending, current } = readLatestProgress();
-    const next = fn(current);
-    const saved = saveProgress(next);
+    const next = fn(current, snapshot);
+    if (next === null) return false;
+    // Never republish a cached exam from a refused read. Keep ordinary
+    // in-memory changes pending until we can check the preceding envelope.
+    const deferExamWrite = !requirePersistence && snapshot.raw === undefined
+      && (current.examSession !== undefined || externalProgressChangedRef.current);
+    const saved = !deferExamWrite && saveProgress(next);
     if (saved) {
+      lastReadRawRef.current = JSON.stringify(next);
       pendingProgressRef.current = null;
     } else if (!requirePersistence) {
       pendingProgressRef.current = {
-        raw: snapshot.raw === undefined && pending !== null ? pending.raw : snapshot.raw,
+        raw: snapshot.raw === undefined ? (pending !== null ? pending.raw : lastReadRawRef.current) : snapshot.raw,
         progress: next,
       };
     } else if (pending === null) {
@@ -244,6 +271,24 @@ export default function App() {
     setProgress(next);
     return saved;
   }, [readLatestProgress]);
+
+  const readExamSession = () => readLatestProgress().current.examSession ?? null;
+  const updateExamSession = (expected: ExamSession | null, next: ExamSession | null): boolean => {
+    const { snapshot, current } = readLatestProgress();
+    // Unknown storage cannot establish that the parent has not replaced it.
+    if (snapshot.raw === undefined) return false;
+    // A parent clear/import in another tab invalidates an old exam screen.
+    if (JSON.stringify(current.examSession ?? null) !== JSON.stringify(expected)) return false;
+    let accepted = false;
+    updateProgress((p, latest) => {
+      // The update reads again; validate THAT snapshot too, since another
+      // tab can have completed a parent operation after our first read.
+      if (latest.raw === undefined || JSON.stringify(p.examSession ?? null) !== JSON.stringify(expected)) return null;
+      accepted = true;
+      return { ...p, examSession: next };
+    });
+    return accepted;
+  };
 
   // 看板 #383：first_complete 只送年級數字，不送課號。查不到課號就不送。
   const gradeOfLesson = (id: string): number | null => {
@@ -330,7 +375,7 @@ export default function App() {
       />
     );
   } else if (route.name === 'exam-review') {
-    body = <ExamReview index={index} onBack={() => goBack({ name: 'home' })} />;
+    body = <ExamReview index={index} readSession={readExamSession} saveSession={updateExamSession} onBack={() => goBack({ name: 'home' })} />;
   } else if (route.name === 'settings') {
     body = (
       <Settings
@@ -347,9 +392,9 @@ export default function App() {
         index={index}
         progress={progress}
         onBack={() => goBack({ name: 'home' })}
-        onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
+        onClearProgress={() => updateProgress((p) => confirmSupporter({ ...emptyProgress(), examSession: null }, isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
-        onRestoreProgress={(p) => updateProgress(() => p, true)}
+        onRestoreProgress={(p) => updateProgress(() => ({ ...p, examSession: p.examSession ?? null }), true)}
         getProgressForExport={getProgressForExport}
       />
     );
