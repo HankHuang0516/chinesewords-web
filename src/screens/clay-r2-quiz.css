@@ -323,3 +323,27 @@
   #root .clay-r2-quiz > .topbar .map-title { font-size: var(--fs-md); }
   #root .clay-r2-quiz > .topbar .map-title .art-slot { display: none; }
 }
+
+/* 看板 #997 同類：窄手機選項擠第二排把下一題擠出首屏；
+   選項列不換行、卡片等分縮放，注音不裁切。 */
+@media (max-width: 480px) {
+  #root .clay-r2-quiz .tile-board .tray { flex-wrap: nowrap; gap: var(--space-8); }
+  #root .clay-r2-quiz .tile-board .tile {
+    flex: none;
+    width: min(var(--r2-tile), calc((100% - 24px) / 4));
+    height: min(var(--r2-tile), calc((100vw - 44px) / 4));
+    min-width: 0;
+    min-height: 64px;
+  }
+  #root .clay-r2-quiz .tile-board .tile { min-inline-size: 0 !important; }
+  /* tile 縮小後注音整組縮放，含聲調距圖框內緣仍 >=6px
+     （zoom .70 是配 80px tile；320 寬 tile 69px 時 gap 只剩 1.45px，
+     webkit 量到 0.56px，故分段固定 zoom、不靠 calc 除法）。 */
+  #root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .66; }
+}
+@media (max-width: 400px) {
+  #root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .58; }
+}
+@media (max-width: 340px) {
+  #root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .52; }
+}
