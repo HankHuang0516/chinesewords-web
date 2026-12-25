@@ -104,6 +104,16 @@
   .picture-quiz .flow-footer { padding-top: 4px; }
 }
 
+/* 看板 #997：更矮的手機（高 ≤600，如 320x568）圖卡複習下一步被擠出首屏；
+   縮插圖與選項卡（仍 ≥72px），按鈕維持 ≥56px。 */
+@media (max-width: 640px) and (max-height: 600px) {
+  .picture-quiz .picquiz-target .art-slot { height: clamp(64px, calc(100dvh - 496px), 104px); }
+  .picture-quiz .picquiz-word { font-size: 24px; }
+  .picture-quiz .picquiz-option { width: 80px; height: 80px; min-width: 80px; min-height: 80px; }
+  .picture-quiz .picquiz-option-symbol { font-size: 48px; }
+  .picture-quiz .flow-footer .next-btn { min-height: 60px; }
+}
+
 /* Tablet landscape has a wide row, but the large illustration and cards
    still need a shorter height budget than on large tablets. */
 @media (min-width: 641px) and (max-height: 820px) {

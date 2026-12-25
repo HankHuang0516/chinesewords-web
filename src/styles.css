@@ -1545,6 +1545,33 @@ html, body, #root, button, .screen {
     max-width: 100%;
     object-fit: contain;
   }
+  /* 看板 #997：小測驗注音選項最多 4 張，窄畫面不擠第二排把下一題／下一關
+     擠出首屏；卡片等分縮放（320 寬每張約 70px），注音字級不縮、不裁切。 */
+  .quiz-screen.flow-screen .tray { flex-wrap: nowrap; }
+  .quiz-screen.flow-screen .tray .tile {
+    flex: none;
+    width: min(80px, calc((100% - 15px) / 4));
+    min-width: 0;
+  }
+  #root .quiz-screen.flow-screen .tray .tile { min-inline-size: 0 !important; }
+}
+
+/* 看板 #997：矮手機（高 ≤680）小測驗與完成畫面首屏放得下：
+   縮插圖與間距，不縮按鈕（≥56px）與注音卡。 */
+@media (max-width: 480px) and (max-height: 680px) {
+  .quiz-screen.flow-screen .quiz-pic > img { height: clamp(52px, 12dvh, 96px); }
+  .quiz-screen.flow-screen .quiz-body { gap: 5px; }
+  .quiz-screen.flow-screen .quiz-finished { gap: 6px; }
+  .quiz-screen.flow-screen .quiz-finished .quiz-stars { font-size: 48px; }
+}
+@media (max-width: 480px) and (max-height: 600px) {
+  .quiz-screen.flow-screen .quiz-pic { padding-block: 2px; min-height: 0; }
+  .quiz-screen.flow-screen .quiz-pic > img { height: 48px; }
+  .quiz-screen.flow-screen .tray .tile { height: 64px; min-height: 64px; }
+  .quiz-screen.flow-screen .build-prompt { flex-wrap: nowrap; font-size: 14px; padding: 4px 8px; }
+  .quiz-screen.flow-screen .build-prompt .chip-btn { min-height: 44px; padding: 4px 8px; font-size: 15px; }
+  .quiz-screen.flow-screen .build-prompt .chip-btn .art-slot { width: 24px; height: 24px; }
+  .quiz-screen.flow-screen .quiz-correct { gap: 3px; }
 }
 
 /* 首頁最下面的更新時間：給家長和測試的人看這一版是不是最新的 */
