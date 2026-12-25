@@ -24,6 +24,10 @@ const DICTATION_TRACE = [
 const BLANK_REMINDER = '還沒寫字喔！先寫寫看，記得多少寫多少。';
 const WRITE_AGAIN = '沒關係，等一下我們再寫一次。';
 
+const clauses = (text: string) => text.split(/(?<=[，！])/).map((clause) => (
+  <span key={clause} className="dictation-clause">{clause}</span>
+));
+
 // 白紙默寫（#100）：框內無提示字、無注音、無筆畫數，不念答案。
 // 可自由默寫、交卷前可清除重寫。一筆都沒寫就按交卷，不打分數，
 // 提醒先寫寫看並再示範一次（看板 #963；總複習 12/25 起也一樣）。
@@ -192,11 +196,11 @@ export function DictationRecall({
         </span>
       </header>
 
-      <p className="dictation-prompt" role="status">
-        {promptText.split(/(?<=[，！])/).map((clause) => (
-          <span key={clause} className="dictation-clause">{clause}</span>
-        ))}
-      </p>
+      {/* 提示框照最長那句（沒寫就交卷的提醒）留高度：提醒出現、消失時，白紙不會上下跳 */}
+      <div className="dictation-prompt-slot">
+        <p className="dictation-prompt" role="status">{clauses(promptText)}</p>
+        <div className="dictation-prompt-room" aria-hidden="true">{clauses(BLANK_REMINDER)}</div>
+      </div>
 
       {forExam && zhuyinHint && (
         <div className="dictation-zhuyin-hint" data-testid="dictation-zhuyin-hint" role="status">

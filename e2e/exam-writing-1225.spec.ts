@@ -9,17 +9,17 @@ const lesson = JSON.parse(readFileSync('public/content/k1-00.json', 'utf8')) as 
 const queue = ['一', '二', '三'];
 const charOf = (c: string) => lesson.chars.find((x) => x.char === c)!;
 
-async function openWriting(page: Page) {
-  await page.addInitScript((q) => {
+async function openWriting(page: Page, zhuyinHint = false) {
+  await page.addInitScript(({ q, zhuyinHint }) => {
     localStorage.setItem('chinesewords-voice-note-seen', '1');
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', '1');
     localStorage.setItem('chinesewords-exam-review-session', JSON.stringify({
-      publisher: 'kangxuan', grade: 1, term: '上', exam: 'final', range: { from: 0, to: 6 }, seed: 1, round: 1, queue: q, cursor: 0,
+      publisher: 'kangxuan', grade: 1, term: '上', exam: 'final', range: { from: 0, to: 6 }, seed: 1, zhuyinHint, round: 1, queue: q, cursor: 0,
       records: Object.fromEntries(q.map((char) => [char, { char, lessonId: 'k1-00', first: null, best: null, rewrites: 0, done: false }])),
       finished: false, startedAt: '2026-12-25T00:00:00.000Z',
     }));
-  }, queue);
+  }, { q: queue, zhuyinHint });
   await page.goto('./#/exam-review');
   await page.getByTestId('exam-start').scrollIntoViewIfNeeded();   // 從選範圍頁的下面進去，才會重現「進度捲在畫面外」
   await page.getByTestId('exam-resume').evaluate((el: HTMLElement) => el.click());
@@ -92,3 +92,27 @@ test('很矮的視窗（分割畫面）寫字板不會縮到不能寫；換題�
   await expect(progress).toContainText('第 2 個字，共 3 個');
   await expect(progress).toBeInViewport({ ratio: 1 });
 });
+
+// 12/25：空白按交卷，提醒是兩行；一下筆變回一行，整張紙往上跳約 30px，孩子正在寫的時候紙會動
+for (const [width, height] of [[360, 640], [360, 740], [390, 844], [1280, 800]]) {
+  for (const hint of [false, true]) {
+    test(`總複習 ${width}×${height}${hint ? '（開注音提示）' : ''}：沒寫的提醒出現、下筆後消失，白紙都不動`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await openWriting(page, hint);
+      await expect(page.getByTestId('dictation-zhuyin-hint')).toHaveCount(hint ? 1 : 0);
+      const paper = () => page.getByTestId('dictation-board').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return [r.x, r.y + scrollY, r.width, r.height].map((v) => Math.round(v * 10) / 10);
+      });
+      await expect(page.getByTestId('btn-dictation-submit'), '一進來就看得到整顆交卷').toBeInViewport({ ratio: 1 });
+      const start = await paper();
+      await page.getByTestId('btn-dictation-submit').click();
+      await expect(page.locator('.dictation-prompt')).toHaveText('還沒寫字喔！先寫寫看，記得多少寫多少。');
+      expect(await paper(), '提醒出現').toEqual(start);
+      await expect(page.getByTestId('btn-dictation-submit')).toBeInViewport({ ratio: 1 });
+      await drawOnDictationBoard(page, charOf('一'));
+      await expect(page.locator('.dictation-prompt')).toHaveText('聽聲音，把字寫在白紙上。');
+      expect(await paper(), '下筆後').toEqual(start);
+    });
+  }
+}

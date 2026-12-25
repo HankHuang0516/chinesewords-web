@@ -15,12 +15,21 @@
   padding: var(--space-4) var(--space-16);
 }
 
-.dictation-prompt {
+.dictation-prompt-slot {
+  display: grid;
   margin: var(--dict-layout-1);
+}
+.dictation-prompt,
+.dictation-prompt-room {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: var(--space-4) var(--space-16);
   font-size: var(--fs-lg);
   font-weight: 800;
   text-align: center;
 }
+.dictation-prompt { place-self: center; }
+.dictation-prompt-room { visibility: hidden; }
 
 .dictation-board {
   position: relative;

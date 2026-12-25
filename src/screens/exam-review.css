@@ -199,6 +199,12 @@
   width: max(220px, min(92vw, 54dvh, calc(100dvh - 404px), 540px));
   height: max(220px, min(92vw, 54dvh, calc(100dvh - 404px), 540px));
 }
+/* 手機上提示框固定留兩行高（多 33px），矮的手機把白紙縮一點，交卷鈕才不會掉到畫面外 */
+@media (max-width: 480px) {
+  .exam-wrap .dictation-board { --exam-paper: max(220px, min(92vw, 54dvh, calc(100dvh - 360px))); width: var(--exam-paper); height: var(--exam-paper); }
+  .exam-wrap.has-zhuyin-hint .dictation-board { --exam-paper: max(220px, min(92vw, 54dvh, calc(100dvh - 432px))); width: var(--exam-paper); height: var(--exam-paper); }
+  .dictation-zhuyin-hint { margin-bottom: 0; }
+}
 #root .exam-chips.center .exam-chip {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
 }

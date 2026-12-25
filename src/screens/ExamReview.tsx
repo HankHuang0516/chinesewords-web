@@ -410,7 +410,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           {summary.rewrite.length > 0 && (
             <div className="exam-chips center">
               {summary.rewrite.map((c) => (
-                <span key={c} className="exam-chip">{c} {session.records[c].best ?? 0}</span>
+                <span key={c} className="exam-chip">{c}<span>{session.records[c].best ?? 0} 分</span></span>
               ))}
             </div>
           )}
