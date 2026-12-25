@@ -11,7 +11,8 @@ describe('board1057 voice mapping guard', () => {
   it('全量 manifest 對應檢查未解釋 0、已知錯音登記對得上', () => {
     const { entries } = loadVoiceManifest('.');
     const knownWrong = JSON.parse(readFileSync('docs/voice/known-wrong-recordings.json', 'utf8')).items;
-    expect(knownWrong.map((w: { id: string }) => w.id)).toEqual(['k1-l04-char-03']);
+    // #1057 已於 cw#611 同檔名重錄，known-wrong 登記已移除
+    expect(knownWrong).toEqual([]);
     expect(voiceMappingProblems(entries, { knownWrong })).toEqual([]);
   });
 
