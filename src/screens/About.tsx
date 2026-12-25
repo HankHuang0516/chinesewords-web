@@ -101,7 +101,7 @@ export function About({ onBack }: { onBack: () => void }) {
         </div>
       </header>
 
-      <Art id="ui/stage-skins/map-kids" className="r1-about-kids" decorative />
+      <Art id="ui/stage-skins/map-kids-full" className="r1-about-kids" decorative />
       <Art id="ui/stage-skins/settings-girl" className="r1-about-girl" decorative />
       <div className="r1-about-emblem" aria-hidden="true">
         <Art id="ui/rainbow" className="r1-about-rainbow" decorative />
@@ -117,10 +117,9 @@ export function About({ onBack }: { onBack: () => void }) {
           <p>進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
         </div>
       </section>
-      <Art id="ui/stage-skins/settings-girl" className="r1-about-listener" decorative />
       <div className="about-links">
         <div className="r1-about-mobile-cast" aria-hidden="true">
-          <Art id="ui/stage-skins/map-kids" decorative />
+          <Art id="ui/stage-skins/map-kids-full" decorative />
           <Art id="ui/stage-skins/settings-girl" decorative />
         </div>
         <h2 className="term-title about-hold-heading" ref={sources} tabIndex={-1}>資料來源連結（家長長按 <span className="about-hold-duration">2 秒</span>開啟）</h2>

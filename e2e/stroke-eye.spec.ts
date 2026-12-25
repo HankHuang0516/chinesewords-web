@@ -1,14 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-test('黏土筆順顯示正式 40px 眼睛圖，切換書寫後不顯示', async ({page}) => {
+test('播放筆順時只有按鈕下面的「筆順」，沒有第二塊「看筆順」；換寫字才出現提示', async ({page}) => {
   await page.goto('./#/lesson/k1-01/char/%E6%8B%8D/stroke');
-  const eye = page.locator('.stroke-hint img[data-art-id="ui/eye"]');
-  await expect(eye).toBeVisible();
-  await expect.poll(() => eye.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  expect((await eye.boundingBox())!.width).toBeGreaterThanOrEqual(39);
-  if (process.env.CLAY_FIELD_SHOTS && page.viewportSize()?.width === 1024) {
-    await page.screenshot({path:`${process.env.CLAY_FIELD_SHOTS}/stroke-1024.png`});
-  }
+  await expect(page.getByTestId('btn-replay')).toContainText('筆順');
+  const hint = page.locator('.stroke-hint');
+  await expect(hint).toBeHidden();
+  await expect(page.getByText('看筆順', { exact: true })).toHaveCount(0);
   await page.getByTestId('btn-rewrite').click();
-  await expect(eye).toHaveCount(0);
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('換你寫寫看');
 });

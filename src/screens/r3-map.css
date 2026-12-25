@@ -191,6 +191,8 @@
    （繼續學習已經移到右上，那一塊沒有站點）；站點多的長地圖手機放不下，不顯示。 */
 @media (min-width: 641px) {
   #root .clay-lesson-map .clay-map-kids { left: max(36%, 350px); }
+  /* 小朋友現在有腿、變高了：寬版縮一點，臉和腳才不會碰到站點 */
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-kids { width: min(23%, 220px); }
 }
 @media (max-width: 640px) {
   #root .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-kids { top: auto; left: auto; right: 2%; bottom: 7%; width: 36%; }
