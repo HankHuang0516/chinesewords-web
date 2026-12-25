@@ -14,7 +14,7 @@ const wrong = () => document.querySelector('[data-char="乙"]')!;
 const slot = () => document.querySelector('[data-testid="slot"]')!;
 const floating = () => document.querySelector<HTMLElement>('.tile-floating');
 const filled = () => slot().getAttribute('data-filled');
-const selected = () => document.querySelector('.tile-selected');
+
 async function open() {
   dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/', virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
   for (const key of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent']) vi.stubGlobal(key,key==='window'?dom.window:(dom.window as any)[key]);

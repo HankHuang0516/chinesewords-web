@@ -92,7 +92,7 @@ export function TileBoard({
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tileRefs = useRef(new Map<string, HTMLButtonElement>());
   const [returning, setReturning] = useState<{ tileId: string; fromX: number; fromY: number; toX: number; toY: number; started: boolean } | null>(null);
-  const returningRef = useRef(false);
+  const returningRef = useRef<string | null>(null);
   const dragRef = useRef<DragState | null>(null);
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
@@ -103,7 +103,7 @@ export function TileBoard({
 
   const tryPlace = useCallback(
     (tileId: string, slotIndex: number) => {
-      if (done || returningRef.current || slotIndex < 0 || placed[slotIndex]) return;
+      if (done || slotIndex < 0 || placed[slotIndex]) return;
       const tile = tileById.get(tileId);
       if (!tile) return;
       if (tile.item.c === slots[slotIndex].c) {
@@ -123,10 +123,10 @@ export function TileBoard({
         const slotRect = slotRefs.current[slotIndex]?.getBoundingClientRect();
         const tileRect = tileRefs.current.get(tileId)?.getBoundingClientRect();
         if (slotRect && tileRect) {
-          returningRef.current = true;
+          returningRef.current = tileId;
           setReturning({ tileId, fromX: slotRect.left + slotRect.width / 2, fromY: slotRect.top + slotRect.height / 2, toX: tileRect.left + tileRect.width / 2, toY: tileRect.top + tileRect.height / 2, started: false });
           if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(() => setReturning((r) => (r ? { ...r, started: true } : r))));
-          setTimeout(() => { returningRef.current = false; setReturning(null); }, 950);
+          setTimeout(() => { if (returningRef.current === tileId) { returningRef.current = null; setReturning(null); } }, 950);
         }
         if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong', '再試一次');
       }
@@ -230,9 +230,9 @@ export function TileBoard({
               style={{ transform: `rotate(${t.rotate}deg)` }}
               aria-label={`字卡 ${t.item.c}`}
               onPointerDown={(e) => {
-                if (!e.isPrimary || e.button !== 0 || dragRef.current || returningRef.current) return;
+                if (!e.isPrimary || e.button !== 0 || dragRef.current) return;
                 e.preventDefault();
-                stopSaying();
+                stopSaying(); returningRef.current = null; setReturning(null);
                 const next = {
                   pointerId: e.pointerId,
                   tileId: t.id,
