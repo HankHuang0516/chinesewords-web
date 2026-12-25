@@ -1,13 +1,15 @@
 import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
-import { learnedCount, type Progress } from '../progress/progress';
+import { hasNeverPlayed, learnedCount, type Progress } from '../progress/progress';
 import { hasTaiwanVoice, say } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 import { SupportPanel } from '../components/SupportPanel';
 import { isLessonSupportLocked, totalQuizStars } from '../support/lesson-access';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { abilityAction } from '../components/YuanyuanFigure';
+import { VoiceHelp } from '../components/VoiceHelp';
+import { firstVisitLine } from '../companions/lines';
 import { storyProgress, STORY_STAGES } from '../companions/story';
 import { readyLessons } from '../data/types';
 
@@ -41,7 +43,8 @@ export function Home({
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdPointer = useRef<number | null>(null);
   const [showVoiceNote, setShowVoiceNote] = useState(() => voiceNoteDecision ?? false);
-  const greeting = useCompanionLine('greeting');
+  const nextGreeting = useCompanionLine('greeting');
+  const greeting = hasNeverPlayed(progress) ? firstVisitLine : nextGreeting;
   const story = storyProgress(progress, readyLessons(index));
 
   // 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳（WEB-PLAN 第 10 節）
@@ -158,7 +161,7 @@ export function Home({
       <header className="topbar">
         <picture className="home-mascot" aria-hidden="true">
           <source media="(max-width: 640px)" srcSet={artMediaUrl(`${HOME_SKINS}mascot-phone.webp`)} />
-          <img src={artMediaUrl(`${HOME_SKINS}mascot-tablet.webp`)} alt="" />
+          <img src={artMediaUrl('art/ui/stage-skins/map-mascot.webp')} alt="" />
         </picture>
         <h1 className="app-title"><span>幼稚園ㄅㄆㄇ</span></h1>
         <div className="topbar-actions">
@@ -191,13 +194,10 @@ export function Home({
       {showVoiceNote && (
         <div className="voice-note home-voice-note" data-testid="voice-first-note" role="note"
           onClick={(event) => {
-            if (!(event.target as Element).closest('button')) dismissVoiceNote();
+            if (!(event.target as Element).closest('button, details')) dismissVoiceNote();
           }}>
-          <p><Art id="ui/speaker" alt="喇叭" decorative /> 這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
-          <p>
-            iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。Android
-            可在系統文字轉語音設定安裝中文（台灣）語音。
-          </p>
+          <p><Art id="ui/speaker" alt="喇叭" decorative /> 沒有台灣國語聲音，可能念不準</p>
+          <VoiceHelp />
           <button type="button" className="chip-btn" data-testid="voice-note-dismiss" onClick={dismissVoiceNote}>
             知道了
           </button>

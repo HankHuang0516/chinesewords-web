@@ -1,3 +1,4 @@
+import { VoiceHelp } from '../components/VoiceHelp';
 import { useEffect, useState } from 'react';
 import type { StrokeSpeed, Hand, Settings as SettingsType, VoiceSpeed } from '../settings/settings';
 import { hasTaiwanVoice, say } from '../speech/say';
@@ -151,10 +152,8 @@ export function Settings({
 
         {twVoice === false && (
           <div className="voice-note" data-testid="voice-note">
-            <p>這台裝置還沒有台灣國語聲音，念出來可能不標準。</p>
-            <p>
-              iPad 安裝方法：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 →「中文（台灣）美佳」。
-            </p>
+            <p>沒有台灣國語聲音，可能念不準</p>
+            <VoiceHelp />
           </div>
         )}
       </section>

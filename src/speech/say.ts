@@ -273,7 +273,7 @@ export function companionLineUrl(line: CompanionLine): string {
 }
 
 export function sayCompanionLine(line: CompanionLine, detail?: string): void {
-  if (!currentSettings().voice) return;
+  if (!currentSettings().voice || !line.file) return;   // 還沒錄的句子不出聲，也不用裝置聲音代念
   let url: string;
   try { url = companionLineUrl(line); }
   catch (error) { console.error(error); return; }

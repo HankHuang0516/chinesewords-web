@@ -179,7 +179,7 @@ export function LessonMap({
       <CompanionBubble line={mapLine} testId="map-prompt"
         action={lessonLearned ? abilityAction(stage.ability) : undefined} />
       {clay && <>
-        <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />
+        <Art id="ui/stage-skins/map-kids-full" className="clay-map-kids" decorative />
         <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />
         {(canContinue || onNextLesson) && <button className="clay-map-next" type="button" aria-label={canContinue ? '繼續這一課' : '下一關'} onClick={canContinue ? resume : onNextLesson!}>
           <Art id="ui/stage-skins/map-next" decorative />

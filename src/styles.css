@@ -988,9 +988,15 @@ button {
 .toggle-on, .option-on { background: var(--grass); }
 .setting-options { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .voice-note {
-  background: #fff3bf; border-radius: 22px; padding: 14px 20px; font-size: 18px; line-height: 1.6;
+  background: #fff3bf; border-radius: 22px; padding: 10px 20px; font-size: 18px; line-height: 1.6;
 }
-.voice-note p { margin: 6px 0; }
+.voice-note p { margin: 2px 0; }
+.voice-help summary { display: inline-flex; align-items: center; min-height: 56px; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.voice-help summary::after { content: '▾'; margin-left: 6px; }
+.voice-help[open] summary::after { content: '▴'; }
+.voice-help:not([open]) > :not(summary) { display: none; }
+.voice-help ul { margin: 0; padding-left: 22px; }
+.voice-help li { margin: 6px 0; }
 
 /* 家長頁 */
 .parent-total { font-size: 24px; font-weight: 800; text-align: center; }
@@ -1212,14 +1218,15 @@ html, body, #root, button, .screen {
   max-width: 1100px;
   padding: 0 7px 28px;
 }
+/* 小芽在招牌後面探頭（跟手機一樣）：招牌往下讓 76px，身體下半由招牌擋住，不會飄在天空或樹上 */
 .home .topbar {
   position: relative;
-  min-height: clamp(114px,13.2vw,140px);
+  min-height: calc(76px + clamp(114px,13.2vw,140px));
 }
 .home .app-title {
   position: absolute;
   left: 31.9%;
-  top: 4px;
+  top: 80px;
   width: 37.1%;
   height: clamp(104px,11.8vw,126px);
   padding: 0;
@@ -1236,9 +1243,9 @@ html, body, #root, button, .screen {
 }
 .home .home-mascot {
   position: absolute;
-  left: 7.8%;
-  top: 0;
-  width: 19.9%;
+  left: calc(50.45% - 58px);
+  top: 4px;
+  width: 116px;
   pointer-events: none;
 }
 .home .home-mascot img { display: block; width: 100%; }
@@ -1249,7 +1256,6 @@ html, body, #root, button, .screen {
   gap: 6px;
 }
 .hand-left .home .topbar-actions { left: 7px; right: auto; }
-.hand-left .home .home-mascot { left: auto; right: 7.8%; }
 .home .round-btn { min-width: 56px; min-height: 56px; width: 56px; height: 56px; }
 .home .grade-row {
   margin: 0 4.6% 5px;
