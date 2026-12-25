@@ -25,6 +25,9 @@ const OUT_OF_HEARTS = '心用完了，沒關係！再挑戰一次';
 // 模組層暫存完成狀態；重做／回地圖時清掉，從地圖重新進測驗不受影響。
 let pendingReturn: { key: string; hearts: number } | null = null;
 
+// 地圖主動開始一輪，不是返回上一次完成。
+export function clearQuizReturn() { pendingReturn = null; }
+
 export interface QuizResult {
   stars: number;
   /** itemIndex 是教材順序的位置，item 是題目內容（quizItemKey） */

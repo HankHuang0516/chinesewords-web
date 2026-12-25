@@ -202,8 +202,8 @@ export function scoreDictation(medians: number[][][], userStrokes: Pt[][]): Dict
 
 export type DictationBand = 'great' | 'ok' | 'again';
 
-export function dictationBand(score: number): DictationBand {
+export function dictationBand(score: number, passScore = 60): DictationBand {
   if (score >= 80) return 'great';
-  if (score >= 60) return 'ok';
+  if (score >= passScore) return 'ok';
   return 'again';
 }

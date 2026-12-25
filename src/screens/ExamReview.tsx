@@ -154,6 +154,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     [settings, publisher, grade, term, lessons],
   );
   const setPicked = (next: number[]) => {
+    if (pendingStart.current !== null) return;
     const sorted = [...new Set(next)].sort((a, b) => a - b);
     const updated = {
       ...settings,
@@ -167,6 +168,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     [settings, publisher, grade, term],
   );
   const setExcluded = (next: Set<string>) => {
+    if (pendingStart.current !== null) return;
     const updated = {
       ...settings,
       customExcludedChars: {
@@ -178,6 +180,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     saveExamSettings(updated);
   };
   const setZhuyinHint = (on: boolean) => {
+    if (pendingStart.current !== null) return;
     const updated = { ...settings, zhuyinHint: on };
     setSettings(updated);
     saveExamSettings(updated);
@@ -329,7 +332,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     const doneCount = Object.values(session.records).filter((r) => r.done).length;
     const total = Object.keys(session.records).length;
     return (
-      <div className="exam-wrap">
+      <div className={`exam-wrap${session.zhuyinHint ? ' has-zhuyin-hint' : ''}`}>
         <p className="exam-progress" data-testid="exam-progress" role="status">
           <b>第 {session.round} 輪・第 {Math.min(session.cursor + 1, session.queue.length)} 個字，共 {session.queue.length} 個</b>
           <span>{GRADE_NAMES[session.grade - 1]}年級{session.term}・{examLabel(session)}・全部 {total} 個字寫好了 {doneCount} 個</span>
@@ -377,10 +380,10 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         {header(finished ? '全部寫完了！' : `第 ${summary.round} 輪完成！`)}
         <section className="exam-card center" data-testid="exam-round-end">
           <p className="exam-score">{summary.average}</p>
-          <p>平均匹配度（最高分計）</p>
+          <p>平均分數（每個字取最高分）</p>
           <div className="exam-row"><span>高分過（80 分以上噴彩帶）</span><b>{summary.confetti} 字</b></div>
           <div className="exam-row"><span>算過（{passThreshold(summary.round)}–79 分）</span><b>{summary.pass} 字</b></div>
-          <div className="exam-row"><span>下一輪重寫（{passThreshold(summary.round)} 分以下）</span><b>{summary.rewrite.length} 字</b></div>
+          <div className="exam-row"><span>下一輪重寫（不到 {passThreshold(summary.round)} 分）</span><b>{summary.rewrite.length} 字</b></div>
           {!finished && (
             <p className="exam-note">第 {summary.round + 1} 輪 {passThreshold(summary.round + 1)} 分以上就過。</p>
           )}
@@ -462,7 +465,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         <div className="exam-chips exam-chips-version" role="group" aria-label="選版本">
           {PUBLISHERS.map((p) => (
             <button key={p.id} type="button" className={`exam-chip${publisher === p.id ? ' on' : ''}`}
-              aria-pressed={publisher === p.id} disabled={loading} onClick={() => setPublisher(p.id)}>{p.name}</button>
+              aria-pressed={publisher === p.id} disabled={loading} onClick={() => { if (pendingStart.current === null) setPublisher(p.id); }}>{p.name}</button>
           ))}
         </div>
         <p className="exam-label">年級／學期</p>
@@ -473,6 +476,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
               aria-pressed={grade === g && term === t}
               disabled={loading}
               onClick={() => {
+                if (pendingStart.current !== null) return;
                 setGrade(g); setTerm(t);
                 if (exam !== 'custom' && !defaultRange(g, t, exam)) setExam('final');
               }}>
@@ -487,14 +491,14 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             const r = actualRange(e);
             return (
               <button key={e} type="button" className={`exam-chip${exam === e ? ' on' : ''}`}
-                aria-pressed={exam === e} disabled={loading} data-testid={`exam-kind-${e}`} onClick={() => setExam(e)}>
+                aria-pressed={exam === e} disabled={loading} data-testid={`exam-kind-${e}`} onClick={() => { if (pendingStart.current === null) setExam(e); }}>
                 {e === 'midterm' ? '期中' : '期末'}{r && `（${rangeLabel(r)}）`}
               </button>
             );
           })}
           <button type="button" className={`exam-chip${exam === 'custom' ? ' on' : ''}`}
             aria-pressed={exam === 'custom'} disabled={loading} data-testid="exam-kind-custom"
-            onClick={() => setExam('custom')}>
+            onClick={() => { if (pendingStart.current === null) setExam('custom'); }}>
             家長客製化／自己挑課
           </button>
         </div>
@@ -543,7 +547,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                     <small>寫字時，白紙上方顯示注音（預設關）</small>
                   </div>
                   <button type="button" className={`exam-chip${settings.zhuyinHint ? ' on' : ''}`}
-                    aria-pressed={Boolean(settings.zhuyinHint)} data-testid="exam-zhuyin-hint"
+                    aria-pressed={Boolean(settings.zhuyinHint)} disabled={loading} data-testid="exam-zhuyin-hint"
                     onClick={() => setZhuyinHint(!settings.zhuyinHint)}>
                     {settings.zhuyinHint ? '開' : '關'}
                   </button>
@@ -559,7 +563,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                       {l.chars.map((c) => {
                         const on = !excluded.has(c);
                         return (
-                          <button key={c} type="button" aria-pressed={on}
+                          <button key={c} type="button" aria-pressed={on} disabled={loading}
                             className={`exam-char-btn${on ? ' on' : ''}`}
                             data-testid={`exam-char-${c}`}
                             aria-label={`${c}${on ? '要考，點一下取消' : '已取消，點一下勾回來'}`}
