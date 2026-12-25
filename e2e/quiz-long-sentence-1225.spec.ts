@@ -39,7 +39,7 @@ for (const n of [10, 12, 19, longest]) {
       const picture = page.locator('img.quiz-lesson-picture');
       await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
       const m = await page.locator('.quiz-sentence .slots').evaluate((el) => {
-        const boxes = [...el.children].map((c) => c.getBoundingClientRect());
+        const boxes = [...el.children].filter((c) => c.tagName !== 'BR').map((c) => c.getBoundingClientRect());
         return {
           count: boxes.length,
           left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)),
