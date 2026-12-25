@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { pictureQuizQuestions, repWord, unambiguousOthers } from '../data/picture-quiz';
 import { Art, ArtStars, lessonArtId } from '../art/Art';
@@ -24,6 +24,9 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
 }) {
   const questions = useMemo(() => pictureQuizQuestions(lesson, groupIndex), [lesson, groupIndex]);
   const chars = useMemo(() => questions.filter(q => q.kind === 'pic-to-sym').map(q => q.target), [questions]);
+  // React state is batched: two clicks in one turn may see the same old state.
+  // Reserve the answer/advance synchronously so a round emits one result.
+  const phaseRef = useRef<'answer' | 'solved' | 'advancing' | 'finished'>('answer');
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   // 還沒作答不說「沒關係」：先說帶題目的話，選錯後才換提示（看板 #963）
@@ -49,6 +52,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
 
   useEffect(() => {
     if (!q) return;
+    phaseRef.current = 'answer';
     setWrong([]);
     setSolved(false);
     say(q.kind === 'sym-to-pic'
@@ -61,6 +65,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   const word = repWord(q.target.say);
   const stars = mistakes.length === 0 ? 3 : mistakes.length <= 2 ? 2 : 1;
   const retry = () => {
+    phaseRef.current = 'answer';
     stopSaying();
     window.scrollTo(0, 0);
     setIdx(0);
@@ -108,8 +113,9 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   }
 
   const pick = (c: string) => {
-    if (solved) return;
+    if (phaseRef.current !== 'answer') return;
     if (c === q.target.char) {
+      phaseRef.current = 'solved';
       setSolved(true);
       setBurst(true);
       celebrate('correct');
@@ -122,6 +128,8 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   };
 
   const next = () => {
+    if (phaseRef.current !== 'solved') return;
+    phaseRef.current = idx + 1 < questions.length ? 'advancing' : 'finished';
     stopSaying();
     if (idx + 1 < questions.length) setIdx(idx + 1);
     else {
