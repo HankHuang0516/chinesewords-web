@@ -15,7 +15,7 @@ import { CompanionStage } from '../components/CompanionStage';
 import { storageKey } from '../support/qa-mode';
 import { useDismissOutside } from '../components/dismiss-outside';
 import { searchLessons } from '../data/catalog';
-import { bookCharCount, loadExamSession } from '../exam-review/review';
+import { bookCharCount } from '../exam-review/review';
 import { saveGrade, savedGrade, savedVersionId, saveVersionId } from '../settings/book-choice';
 import './exam-review.css';
 
@@ -362,7 +362,7 @@ export function Home({
         </section>
       )}
 
-      {(() => { const s = loadExamSession(); const resume = s && !s.finished; return (
+      {(() => { const s = progress.examSession; const resume = s && !s.finished; return (
         <button type="button" className="exam-banner" data-testid="exam-review-banner" style={{ '--exam-banner-skin': `url(${artMediaUrl('art/ui/stage-skins/stroke-title.webp')})`, '--exam-banner-play': `url(${artMediaUrl(`${HOME_SKINS}play.webp`)})` } as React.CSSProperties} onClick={() => onOpenExamReview?.()}>
           期中／期末總複習
           <small>{resume ? `繼續上次進度：第 ${s.round} 輪 ${s.cursor}/${s.queue.length}` : '聽聲音，把考試範圍的字寫一遍'}</small>

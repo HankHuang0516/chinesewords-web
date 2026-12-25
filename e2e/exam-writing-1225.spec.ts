@@ -25,7 +25,7 @@ async function openWriting(page: Page) {
   await page.getByTestId('exam-resume').evaluate((el: HTMLElement) => el.click());
   await expect(page.getByTestId('dictation-board')).toBeVisible();
 }
-const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('chinesewords-exam-review-session')!) as { cursor: number; records: Record<string, { first: number | null }> });
+const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('chinesewords-progress')!).examSession as { cursor: number; records: Record<string, { first: number | null }> });
 
 for (const [width, height] of [[360, 640], [390, 844], [1280, 800]]) {
   test(`總複習 ${width}×${height}：沒寫就交卷留在同一題並提醒，連按也不扣分`, async ({ page }) => {
