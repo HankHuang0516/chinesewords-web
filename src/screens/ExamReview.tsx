@@ -314,6 +314,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             isRepeat={session.round > 1}
             canReappear
             forExam
+            voiceScope={session.records[char]?.lessonId}
             examRound={session.round}
             examCursor={session.cursor}
             zhuyinHint={session.zhuyinHint ? data.zhuyin : undefined}

@@ -36,6 +36,7 @@ export function DictationRecall({
   isRepeat,
   canReappear,
   forExam = false,
+  voiceScope,
   examRound = 1,
   examCursor = 0,
   zhuyinHint,
@@ -54,6 +55,8 @@ export function DictationRecall({
   canReappear: boolean;
   /** 總複習：字不是剛剛學的，寫不好的排到下一輪，不是隔一關 */
   forExam?: boolean;
+  /** 總複習跨課出題：該字所屬課的語音索引 scope（#1022，不帶字音落裝置 TTS）。 */
+  voiceScope?: string;
   /** #999 總複習第幾輪／第幾題（語音台詞與及格線文字用）。 */
   examRound?: number;
   examCursor?: number;
@@ -76,7 +79,7 @@ export function DictationRecall({
   // #999 總複習照輪次／題號播老師錄音，一般默寫照舊隨機挑版。
   const examPrompt = forExam ? examDictationPrompt(examRound, examCursor) : null;
   const playPrompt = () =>
-    sayDictationPrompt(examPrompt ? examPrompt.file : dictationPromptVariants[promptVariant].file, data.say);
+    sayDictationPrompt(examPrompt ? examPrompt.file : dictationPromptVariants[promptVariant].file, data.say, voiceScope);
   useEffect(() => {
     playPrompt();
     // 只在進場播一次；重聽走按鈕
