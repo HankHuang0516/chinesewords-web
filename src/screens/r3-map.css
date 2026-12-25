@@ -224,3 +224,19 @@
   #root .clay-lesson-map :is(.station-char, .station-label) { top: 74%; line-height: 1 !important; }
   #root .clay-lesson-map .station-char { padding: 3px 10px !important; }
 }
+
+/* 平板、電腦：木牌照課名的字數放寬，在返回鈕和星星中間放不下才把字縮小（原本牌子固定 38% 寬，長課名超出牌子、碰到星星）。
+   --title-em：「第 N 課〈課名〉」大約幾個字寬，由 LessonMap 給。 */
+@media (min-width: 641px) {
+  #root .clay-lesson-map h1.map-title {
+    --map-w: min(100vw, 1100px);
+    --title-from: 88px; /* 返回鈕右邊 */
+    --title-to: calc(var(--map-w) * .976 - min(var(--map-w) * .3, 286px) - 8px); /* 星星左邊 */
+    --title-font: clamp(13.5px, calc((var(--title-to) - var(--title-from) - 40px) / (var(--title-em) * 1.12)), 34px);
+    --title-w: max(calc(var(--map-w) * .38), calc(var(--title-font) * var(--title-em) * 1.12 + 40px));
+    left: clamp(var(--title-from), calc(var(--map-w) * .48 - var(--title-w) / 2), max(var(--title-from), calc(var(--title-to) - var(--title-w))));
+    width: var(--title-w);
+    font-size: var(--title-font) !important;
+    white-space: nowrap;
+  }
+}
