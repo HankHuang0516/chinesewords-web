@@ -140,6 +140,19 @@ export async function recordingLookup(text: string, scopeOverride?: string): Pro
   if (file) return 'found';
   return indexesLoaded ? 'missing' : 'unavailable';
 }
+// 看板 #1060（Mac 04:10）：多音字照「字＋畫面注音」找錄音，候選 key 逐一查，
+// 回傳實際找到的 key 供中段播放；候選全無且索引都載到＝確定缺錄音（missing），
+// 不可退回只看字（裸字 key 可能是別的讀音）。
+export async function recordingLookupAny(texts: string[]):
+  Promise<{ lookup: RecordingLookup; text?: string }> {
+  let unavailable = false;
+  for (const text of texts) {
+    const { file, indexesLoaded } = await lookupRecording(text);
+    if (file) return { lookup: 'found', text };
+    if (!indexesLoaded) unavailable = true;
+  }
+  return { lookup: unavailable ? 'unavailable' : 'missing' };
+}
 export async function preloadNextVoice(text: string) {
   const scope = routeScope();
   try {

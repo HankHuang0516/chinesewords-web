@@ -5,12 +5,19 @@
 中段 MP3 play 後停滯（無 ended/error、進度 4 秒無前進）限時跳下一段，
 正常長音檔進度持續前進不截斷，再拿卡 stopSaying 取消舊語音。
 
+多音字（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
+單字補錄索引 key 約定「字（注音）」（如「長（ㄔㄤˊ）」「長（ㄓㄤˇ）」，
+Mac 補錄批次照此 key 上 common 索引）；本課字卡 say 只有讀音與畫面
+注音相同時才可播。找不到同讀音錄音＝確定缺錄音，只念重試詞，
+不可以退回只看字（裸字 key／不同讀音 say 都不可播）；畫面無注音、
+讀音不明時同樣當缺錄音。索引載不到仍退裝置 TTS 三段。
+
 | 入口 | 選錯觸發 | 三段適用 | 現況 |
 |---|---|---|---|
-| 小測驗 Quiz（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接 |
-| CharFlow 拼詞（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接 |
-| CharFlow 拼句（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接 |
-| 題庫挑戰 QuizBank | 點錯選項（單字／詞／句／注音） | 適用 | 本次補 sayWrongCard（單字用本課字卡 say，其餘用選項文字查錄音，缺錄音只念重試詞） |
+| 小測驗 Quiz（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接（TileBoard 帶字卡注音） |
+| CharFlow 拼詞（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接（TileBoard 帶字卡注音） |
+| CharFlow 拼句（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接（TileBoard 帶字卡注音） |
+| 題庫挑戰 QuizBank | 點錯選項（單字／詞／句／注音） | 適用 | sayWrongCard 已接（單字用題目 ruby／本課字注音＋同讀音 say，其餘用選項文字查錄音，缺錄音只念重試詞） |
 | TileBoard 預設（onWrong 未提供） | 拖錯 | 適用但目前無此用法 | 三處使用皆有 onWrong；預設 sayFeedback('wrong') 保留給未來非選字拖放 |
 | CharFlow 筆順練習 onMistake | 筆畫寫錯 | 不適用（非選字，無錯字卡可念） | sayFeedback('wrong')＋紅色筆順引導，維持 |
 | DictationRecall 聽寫回想／ExamReview 總複習 | 寫字評分 | 不適用（非選字） | 鼓勵與重現提示，維持 |

@@ -54,7 +54,13 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
       // 看板 #1060 Dot 退回：題庫挑戰選錯也要三段「這個是＋字卡錄音＋重試詞」，
       // 與小測驗／拼詞／拼句同一入口；單字用本課字卡 say，非單字選項用選項文字查錄音，
       // 缺錄音照 Mac 定案只念重試詞，不用裝置 TTS 冒充。
-      sayWrongCard(lesson.chars.find((ch) => ch.char === choice)?.say ?? choice);
+      if ([...choice].length === 1) {
+        const ch = lesson.chars.find((c) => c.char === choice);
+        const zhuyin = item.ruby?.find((r) => r.c === choice)?.z ?? ch?.zhuyin ?? null;
+        sayWrongCard({ char: choice, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin });
+      } else {
+        sayWrongCard(choice);
+      }
     }
   };
 

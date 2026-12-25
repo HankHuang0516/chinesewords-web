@@ -697,7 +697,7 @@ export function CharFlow({
             completed={wordDone}
             hintAfter={2}
             hideZhuyinLabel={!zhuyinRevealed}
-            onWrong={(chose) => { setZhuyinRevealed(true); sayWrongCard(lesson.chars.find((ch) => ch.char === chose)?.say ?? chose); return true; }}
+            onWrong={(chose, _slot, zhuyin) => { const ch = lesson.chars.find((c) => c.char === chose); setZhuyinRevealed(true); sayWrongCard({ char: chose, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin }); return true; }}
             tiles={wordTiles}
             onComplete={() => {
               setWordDone(true);
@@ -761,7 +761,7 @@ export function CharFlow({
                 tiles={sentTiles}
                 hintAfter={2}
                 hideZhuyinLabel={!sentZhuyinRevealed}
-                onWrong={(chose) => { setSentZhuyinRevealed(true); sayWrongCard(lesson.chars.find((ch) => ch.char === chose)?.say ?? chose); return true; }}
+                onWrong={(chose, _slot, zhuyin) => { const ch = lesson.chars.find((c) => c.char === chose); setSentZhuyinRevealed(true); sayWrongCard({ char: chose, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin }); return true; }}
                 slotSize={76}
                 onComplete={() => {
                   setSentPhase('done');
