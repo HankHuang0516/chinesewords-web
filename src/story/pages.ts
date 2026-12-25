@@ -17,13 +17,17 @@ export function rowsOf(boxes: readonly { top: number; bottom: number }[]): { top
  *  兩段平均重新分（5/1→3/3、3/1→2/2），挪列後最後一段仍要放得進書頁。
  *  窗高維持本段高度：拉高窗置中會讓上一／下一段的列露進窗內（cw#567
  *  story-long-pages 紅燈：字重複、被切），不要那樣修。 */
-export function splitRows(rows: readonly { top: number; bottom: number }[], room: number): TextPart[] {
+export function splitRows(rows: readonly { top: number; bottom: number }[], room: number, goodBreak?: readonly boolean[]): TextPart[] {
   const spans: { start: number; end: number }[] = [];
   let start = 0;
   for (let i = 0; i < rows.length; i++) {
     if (i > start && rows[i].bottom - rows[start].top > room) {
-      spans.push({ start, end: i - 1 });
-      start = i;
+      // 看板 #1025：分段優先停在標點後／詞尾，不切詞中間；往回找最近的好切點。
+      let end = i - 1;
+      if (goodBreak) while (end > start && !goodBreak[end]) end -= 1;
+      spans.push({ start, end });
+      start = end + 1;
+      i = start - 1;
     }
   }
   if (rows.length) spans.push({ start, end: rows.length - 1 });
@@ -32,6 +36,7 @@ export function splitRows(rows: readonly { top: number; bottom: number }[], room
   const prev = spans[spans.length - 2];
   // 最後兩段列數差超過一列就逐列挪到接近平均；挪完最後一段超過書頁高度就停。
   while (prev && (prev.end - prev.start) - (last.end - last.start) > 1
+    && (!goodBreak || goodBreak[prev.end - 1])
     && rows[last.end].bottom - rows[last.start - 1].top <= room) {
     prev.end -= 1;
     last.start -= 1;
@@ -51,3 +56,10 @@ export const LONG_STORY_CHARS = 24;
 export const PHONE_STORY_CHARS = 9;
 export const storyChars = (text: string): number => (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
 export const isLongStory = (text: string): boolean => storyChars(text) > LONG_STORY_CHARS;
+
+const PUNCT = new Set([...'，。！？、；：「」『』（）…—·']);
+
+/** 每個字後面能不能分段：標點後、或詞尾（下一字不是標點）才可以。 */
+export function goodBreakAfter(chars: readonly string[], wordEnds: ReadonlySet<number>): boolean[] {
+  return chars.map((c, i) => PUNCT.has(c) || (wordEnds.has(i) && !PUNCT.has(chars[i + 1] ?? '')));
+}

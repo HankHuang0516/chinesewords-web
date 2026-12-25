@@ -267,7 +267,7 @@ export function Quiz({
               </div>
             ) : (
               <p className="build-prompt" role="status">
-                看圖，把對的字拖進空格
+                點對的字，或拖進空格
               </p>
             )}
             <div className="quiz-actions">
@@ -327,7 +327,7 @@ export function Quiz({
         <GestureGuide
           guideKey={`quiz:${lesson.id}:${quizIndex}`}
           kind="drag"
-          caption="看圖，把對的字拖進空格"
+          caption="點對的字，或拖進空格"
           fromSelector=".tray"
           toSelector='[data-testid="slot"]'
           ghostLabel="？"
