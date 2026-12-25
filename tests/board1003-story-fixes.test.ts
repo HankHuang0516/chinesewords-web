@@ -35,10 +35,29 @@ describe('看板 #1003 故事頁小修', () => {
     expect(css).not.toContain('margin-inline:aut}');
   });
 
-  it('末段太短時窗高固定用最長一段、短段置中', () => {
+  it('最後兩段平均重新分，長故事末段不只剩一列', () => {
+    // 一段最多 5 列、共 11 列：原本 5/5/1，修後 5/3/3
+    expect(splitRows(row(11), 290).map((p) => p.height)).toEqual([290, 170, 170]);
+    // 一段最多 3 列、共 10 列：原本 3/3/3/1，修後 3/3/2/2
+    expect(splitRows(row(10), 175).map((p) => p.height)).toEqual([170, 170, 110, 110]);
+    // 挪列後最後一段會超過書頁高度就不挪（列高不一的極端情況）
+    const tall = [{ top: 0, bottom: 50 }, { top: 60, bottom: 110 }, { top: 120, bottom: 170 }, { top: 180, bottom: 400 }];
+    expect(splitRows(tall, 175)).toEqual([{ top: 0, height: 170 }, { top: 180, height: 220 }]);
+  });
+
+  it('窗高維持本段高度，不拉高置中露出上一／下一段的列', () => {
     const src = readFileSync('src/components/StoryText.tsx', 'utf8');
-    expect(src).toContain('Math.max(...parts.map((p) => p.height))');
-    expect(src).toContain('centerOffset');
+    expect(src).toContain('height: shown.height + EDGE * 2');
+    expect(src).not.toContain('centerOffset');
+    expect(src).not.toContain('clipPath');
+  });
+
+  it('頁碼疊序高於完成區，不被蓋字（deploy-audit text-covered）', () => {
+    const css = readFileSync('src/screens/r3-story.css', 'utf8');
+    const pageNo = css.match(/#root \.clay-r3-story \.story-page-no \{[^}]*\}/)?.[0] ?? '';
+    const finish = css.match(/#root \.clay-r3-story \.r3-story-finish \{[^}]*\}/)?.[0] ?? '';
+    const z = (s: string) => Number(s.match(/z-index:\s*(\d+)/)?.[1] ?? 0);
+    expect(z(pageNo)).toBeGreaterThan(z(finish));
   });
 
   it('Storybook 顯示清過的標題、圖編號仍用原標題', () => {

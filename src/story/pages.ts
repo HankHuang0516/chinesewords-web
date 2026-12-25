@@ -13,8 +13,10 @@ export function rowsOf(boxes: readonly { top: number; bottom: number }[]): { top
 }
 
 /** 書頁放不下整頁文字時，一段放幾列就翻頁，不會切到半列。放得下就只有一段。
- *  看板 #1003：最後一段只剩一列時書本空一大塊，從前一段挪一列過來重新分
- *  （前一段至少留兩列），最後一段至少兩列。 */
+ *  看板 #1003：最後一段太短（只剩一列「唱歌。」）時書本空一大塊，把最後
+ *  兩段平均重新分（5/1→3/3、3/1→2/2），挪列後最後一段仍要放得進書頁。
+ *  窗高維持本段高度：拉高窗置中會讓上一／下一段的列露進窗內（cw#567
+ *  story-long-pages 紅燈：字重複、被切），不要那樣修。 */
 export function splitRows(rows: readonly { top: number; bottom: number }[], room: number): TextPart[] {
   const spans: { start: number; end: number }[] = [];
   let start = 0;
@@ -28,7 +30,9 @@ export function splitRows(rows: readonly { top: number; bottom: number }[], room
   if (!spans.length) return [{ top: 0, height: 0 }];
   const last = spans[spans.length - 1];
   const prev = spans[spans.length - 2];
-  if (prev && last.end - last.start === 0 && prev.end - prev.start >= 2) {
+  // 最後兩段列數差超過一列就逐列挪到接近平均；挪完最後一段超過書頁高度就停。
+  while (prev && (prev.end - prev.start) - (last.end - last.start) > 1
+    && rows[last.end].bottom - rows[last.start - 1].top <= room) {
     prev.end -= 1;
     last.start -= 1;
   }

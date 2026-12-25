@@ -51,18 +51,10 @@ export function StoryText({ ruby, words, part, onParts }: {
   }, [ruby, zhuyin]);
 
   const shown = parts[Math.min(part, parts.length - 1)];
-  // 看板 #1003：最後一段太短時窗高跟著縮，書本空一大塊。窗高固定用最長一段，
-  // 短段文字在窗內置中，翻段時書頁不跳動。
-  const windowHeight = parts.length > 1 ? Math.max(...parts.map((p) => p.height)) : 0;
-  const centerOffset = shown && parts.length > 1 ? (windowHeight - shown.height) / 2 : 0;
   return (
     <div className="story-words" ref={box} data-parts={parts.length || undefined}>
-      <div className="story-window" style={shown && parts.length > 1 ? { height: windowHeight + EDGE * 2 } : undefined}>
-        <div className="story-flow" ref={flow} style={shown && parts.length > 1 ? {
-          transform: `translateY(${EDGE + centerOffset - shown.top}px)`,
-          // 置中後上一段的列會露進窗頂，裁掉 shown.top 之前的列
-          clipPath: centerOffset > 0 ? `inset(${Math.max(0, shown.top - EDGE)}px 0 0 0)` : undefined,
-        } : undefined}>
+      <div className="story-window" style={shown && parts.length > 1 ? { height: shown.height + EDGE * 2 } : undefined}>
+        <div className="story-flow" ref={flow} style={shown && parts.length > 1 ? { transform: `translateY(${EDGE - shown.top}px)` } : undefined}>
           <RubyLine ruby={ruby} size={48} keepPunctuation words={words} />
         </div>
       </div>

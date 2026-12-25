@@ -85,7 +85,9 @@
 #root .clay-r3-story .r3-story-turn:disabled { opacity: .72; cursor: default; }
 #root .clay-r3-story .story-page-no {
   position: absolute;
-  z-index: 2;
+  /* 看板 #1003 deploy-audit：長故事末頁頁碼與完成區同 z-index 2、後者
+     DOM 在後會蓋住頁碼字（text-covered 2 筆），頁碼疊序高一階。 */
+  z-index: 3;
   left: 50%;
   bottom: -14px;
   transform: translateX(-50%);
