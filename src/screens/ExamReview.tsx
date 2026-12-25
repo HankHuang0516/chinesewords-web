@@ -8,8 +8,8 @@ import { GRADE_NAMES } from './ClayEntry';
 import { DictationRecall } from './DictationRecall';
 import {
   applyScore, bookLessons, collectCustomScope, collectScope, createSession, customKey,
-  defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSession, loadExamSettings, nextRound,
-  passThreshold, pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSession, saveExamSettings,
+  defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSettings, nextRound,
+  passThreshold, pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSettings,
   type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
 import './exam-review.css';
@@ -113,7 +113,11 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
   );
 }
 
-export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () => void }) {
+export function ExamReview({ index, onBack, readSession, saveSession }: {
+  index: LessonIndex; onBack: () => void;
+  readSession: () => ExamSession | null;
+  saveSession: (expected: ExamSession | null, next: ExamSession | null) => boolean;
+}) {
   const [settings, setSettings] = useState<ExamSettings>(loadExamSettings);
   const [publisher, setPublisher] = useState<string>(savedPublisher);
   const [grade, setGrade] = useState(() => savedGrade() ?? 1);
@@ -121,7 +125,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
   const [exam, setExam] = useState<ExamMode>('final');
   const selectScrollY = useRef(0);
   const [phase, setPhase] = useState<Phase>('select');
-  const [session, setSession] = useState<ExamSession | null>(() => loadExamSession());
+  const [session, setSession] = useState<ExamSession | null>(readSession);
   const [charData, setCharData] = useState<Record<string, CharData>>({});
   const [loading, setLoading] = useState(false);
 
@@ -192,7 +196,20 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
       .filter((l) => l.chars.length > 0);
   }, [index, publisher, grade, term, picked]);
 
-  const persist = (s: ExamSession | null) => { setSession(s); saveExamSession(s); };
+  const [changedElsewhere, setChangedElsewhere] = useState(false);
+  const save = (s: ExamSession | null) => {
+    if (saveSession(session, s)) { setChangedElsewhere(false); return true; }
+    written.current = null;
+    setSession(readSession());
+    setPhase('select');
+    setChangedElsewhere(true);
+    return false;
+  };
+  const persist = (s: ExamSession | null) => {
+    if (!save(s)) return false;
+    setSession(s);
+    return true;
+  };
 
   // 交卷當下就把分數存好（重新整理不會重寫），畫面先留在這一題給孩子看結果，按「下一個字」才換題。
   const written = useRef<ExamSession | null>(null);
@@ -225,7 +242,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
       }
     }
     selectScrollY.current = window.scrollY;
-    persist(s);
+    if (!persist(s)) return;
     await loadChars(s);
     // 看板 #979：開始寫加一筆瀏覽紀錄，返回先回選範圍（保留選擇），
     // 再返回才回上一層，不跳級回首頁。
@@ -301,8 +318,8 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             zhuyinHint={session.zhuyinHint ? data.zhuyin : undefined}
             nextLabel={session.cursor + 1 >= session.queue.length ? '看結果' : '下一個字'}
             onResult={(score) => {
-              written.current = applyScore(session, char, score);
-              saveExamSession(written.current);
+              const scored = applyScore(session, char, score);
+              if (save(scored)) written.current = scored;
             }}
             onNext={() => {
               const s = written.current ?? session;
@@ -342,12 +359,12 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
           )}
           {finished ? (
             <button type="button" className="exam-big" data-testid="exam-to-report"
-              onClick={() => { persist({ ...session, finished: true }); setPhase('report'); }}>
+              onClick={() => { if (persist({ ...session, finished: true })) setPhase('report'); }}>
               看成績單
             </button>
           ) : (
             <button type="button" className="exam-big" data-testid="exam-next-round"
-              onClick={() => { const s = nextRound(session); persist(s); setPhase('writing'); }}>
+              onClick={() => { const s = nextRound(session); if (persist(s)) setPhase('writing'); }}>
               開始第 {summary.round + 1} 輪
               <small>只重寫這 {summary.rewrite.length} 個字，寫完才算完成</small>
             </button>
@@ -397,6 +414,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     <main className="screen exam-screen" style={plankSkin()}>
       {header('總複習・選範圍')}
       <section className="exam-card" data-testid="exam-select">
+        {changedElsewhere && <p role="status">學習進度已更新或暫時無法讀取，請選擇目前的進度。</p>}
         {resumable && (
           <button type="button" className="exam-big" data-testid="exam-resume" onClick={() => void start(true)}>
             繼續上次進度
