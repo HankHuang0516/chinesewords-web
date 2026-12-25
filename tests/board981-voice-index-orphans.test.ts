@@ -28,8 +28,8 @@ const REMOVED_981 = [
 ];
 
 // #981 刪 43 支後實測 582（sentence 267/word 256/quiz 39/story 13/prompt 7）。
-// 12/25 換詞、重錄後 580。
-const ORPHAN_BASELINE = 580;
+// 12/25 換詞、重錄後 580；挖空題改用 □ 比對後 570。
+const ORPHAN_BASELINE = 570;
 
 type Entry = { id: string; text: string; zhuyin: string; kind: string; lesson: string; file: string };
 
@@ -55,6 +55,10 @@ function sayableTexts(): Set<string> {
         for (const item of q.items ?? []) {
           add(item.sentence);
           if (item.sentence) add(`答對了！${item.sentence}`);
+          // 挖空題念題目：空格念「叮」，清單上寫成 □（看板 #1029）
+          if (Array.isArray(item.ruby) && Number.isInteger(item.blank)) {
+            add(item.ruby.map((r: { c: string }, i: number) => (i === item.blank ? '□' : r.c)).join(''));
+          }
         }
       }
       for (const item of lesson.quizBank ?? []) add(item.stem);

@@ -269,3 +269,13 @@
 .r3-word-stage .ruby-zhuyin{transition:opacity 1.2s ease}
 .r3-word-stage.zhuyin-hidden .ruby-zhuyin{opacity:0}
 .r3-word-stage.zhuyin-revealed .ruby-zhuyin{opacity:1}
+
+/* 12/25 拼詞字卡：手機注音 12px（17.2px × zoom .70）；直的平板原本放大 1.3 倍會壓到卡片的框，照卡片大小縮。 */
+@media (max-width: 760px) {
+  #root .flow-word.clay-word .r3-word-stage .tile > .ruby { font-size: 45px !important; }
+  #root .flow-word.clay-word .r3-word-stage .tile > .ruby > .ruby-zhuyin { font-size: 17.2px !important; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  #root .flow-word.clay-word .r3-word-stage .tile > .ruby { zoom: 1; }
+  #root .flow-word.clay-word .r3-word-stage[data-long='true'] .tile > .ruby { zoom: .8; }
+}

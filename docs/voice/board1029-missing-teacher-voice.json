@@ -1,7 +1,7 @@
 {
  "board": 1029,
  "note": "康軒一年級交 Mac 用老師模型補錄逐句清單；陪伴角色固定聲音不列；quiz-clue 為挖空提示片段，念法等 Mac 樣本定案。補錄同名覆蓋或接線後重跑 scripts/kangxuan-g1-voice.mjs --write 更新。",
- "total": 1540,
+ "total": 1355,
  "lines": [
   {
    "text": "人，大人的人",
@@ -52,70 +52,6 @@
    "occurrences": 1
   },
   {
-   "text": "上，上下的上",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "下，一下的下",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-09.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "也，也是的也",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-07.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "千，秋千的千",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "口，港口的口",
    "kinds": [
     "char"
@@ -132,22 +68,6 @@
    "occurrences": 1
   },
   {
-   "text": "大，大海的大",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-09.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "小，小個子的小",
    "kinds": [
     "char"
@@ -160,22 +80,6 @@
    ],
    "files": [
     "k1-04/k1-l04-char-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "山，高山的山",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-07.mp3"
    ],
    "occurrences": 1
   },
@@ -293,22 +197,6 @@
    "occurrences": 1
   },
   {
-   "text": "分，分一分的分",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "化，變化的化",
    "kinds": [
     "char"
@@ -341,22 +229,6 @@
    "occurrences": 1
   },
   {
-   "text": "友，朋友的友",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-12.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "太，太陽的太",
    "kinds": [
     "char"
@@ -369,22 +241,6 @@
    ],
    "files": [
     "k1b-09/k1b-l09-char-03.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "手，拍手的手",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-02.mp3"
    ],
    "occurrences": 1
   },
@@ -485,22 +341,6 @@
    "occurrences": 1
   },
   {
-   "text": "他，他們的他",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "出，出來的出",
    "kinds": [
     "char"
@@ -581,22 +421,6 @@
    "occurrences": 1
   },
   {
-   "text": "右，右手的右",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-04.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "外，門外的外",
    "kinds": [
     "char"
@@ -641,22 +465,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-char-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "左，左手的左",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-03.mp3"
    ],
    "occurrences": 1
   },
@@ -885,22 +693,6 @@
    "occurrences": 1
   },
   {
-   "text": "多，好多的多",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-10.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "她，她們的她",
    "kinds": [
     "char"
@@ -913,22 +705,6 @@
    ],
    "files": [
     "k1b-06/k1b-l06-char-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "好，你好的好",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-07.mp3"
    ],
    "occurrences": 1
   },
@@ -1093,22 +869,6 @@
    "occurrences": 1
   },
   {
-   "text": "你，你我的你",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "完，完了的完",
    "kinds": [
     "char"
@@ -1169,22 +929,6 @@
    ],
    "files": [
     "k1b-02/k1b-l02-char-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "我，我的的我",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-05.mp3"
    ],
    "occurrences": 1
   },
@@ -1397,22 +1141,6 @@
    "occurrences": 1
   },
   {
-   "text": "到，到了的到",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "刷，刷鞋的刷",
    "kinds": [
     "char"
@@ -1441,22 +1169,6 @@
    ],
    "files": [
     "k1b-04/k1b-l04-char-14.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "和，我和你的和",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-03.mp3"
    ],
    "occurrences": 1
   },
@@ -1509,24 +1221,6 @@
    "occurrences": 1
   },
   {
-   "text": "拍，拍手的拍",
-   "kinds": [
-    "char",
-    "interface"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "common",
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-char-01.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "於，於是的於",
    "kinds": [
     "char"
@@ -1539,22 +1233,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-char-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "朋，朋友的朋",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-11.mp3"
    ],
    "occurrences": 1
   },
@@ -1587,22 +1265,6 @@
    ],
    "files": [
     "k1b-04/k1b-l04-char-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "玩，好玩的玩",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-04.mp3"
    ],
    "occurrences": 1
   },
@@ -1831,22 +1493,6 @@
    "occurrences": 1
   },
   {
-   "text": "是，是你的是",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "洗，洗手的洗",
    "kinds": [
     "char"
@@ -1891,22 +1537,6 @@
    ],
    "files": [
     "k1-04/k1-l04-char-07.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "秋，秋千的秋",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-01.mp3"
    ],
    "occurrences": 1
   },
@@ -2167,22 +1797,6 @@
    "occurrences": 1
   },
   {
-   "text": "海，大海的海",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-10.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "珠，珍珠的珠",
    "kinds": [
     "char"
@@ -2311,22 +1925,6 @@
    "occurrences": 1
   },
   {
-   "text": "起，一起的起",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-14.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "送，送給的送",
    "kinds": [
     "char"
@@ -2435,22 +2033,6 @@
    ],
    "files": [
     "k1b-09/k1b-l09-char-09.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "高，好高的高",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-06.mp3"
    ],
    "occurrences": 1
   },
@@ -2743,22 +2325,6 @@
    "occurrences": 1
   },
   {
-   "text": "這，這個的這",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-01.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "都，都來的都",
    "kinds": [
     "char"
@@ -2771,22 +2337,6 @@
    ],
    "files": [
     "k1b-06/k1b-l06-char-16.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "陪，陪你的陪",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-char-05.mp3"
    ],
    "occurrences": 1
   },
@@ -3607,22 +3157,6 @@
    "occurrences": 1
   },
   {
-   "text": "誰，是誰的誰",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-char-03.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "趣，有趣的趣",
    "kinds": [
     "char"
@@ -3957,20 +3491,6 @@
    "occurrences": 1
   },
   {
-   "text": "，右手下",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "、兩隻",
    "kinds": [
     "quiz-clue"
@@ -3983,20 +3503,6 @@
    ],
    "files": [],
    "occurrences": 1
-  },
-  {
-   "text": "！",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 2
   },
   {
    "text": "！好多人",
@@ -4021,12 +3527,11 @@
     "tts"
    ],
    "scopes": [
-    "k1-02",
     "k1-05",
     "k1b-02"
    ],
    "files": [],
-   "occurrences": 4
+   "occurrences": 3
   },
   {
    "text": "一",
@@ -4047,20 +3552,6 @@
    ],
    "files": [],
    "occurrences": 9
-  },
-  {
-   "text": "一分",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
   },
   {
    "text": "一比",
@@ -4205,7 +3696,6 @@
     "tts"
    ],
    "scopes": [
-    "k1-02",
     "k1b-01",
     "k1b-03",
     "k1b-04",
@@ -4216,7 +3706,7 @@
     "k1b-11"
    ],
    "files": [],
-   "occurrences": 15
+   "occurrences": 14
   },
   {
    "text": "了！",
@@ -4388,34 +3878,6 @@
    ],
    "files": [],
    "occurrences": 2
-  },
-  {
-   "text": "也拍手",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "千好好玩",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
   },
   {
    "text": "口",
@@ -4622,20 +4084,6 @@
    "occurrences": 1
   },
   {
-   "text": "山上了",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "己走",
    "kinds": [
     "quiz-clue"
@@ -4690,20 +4138,6 @@
    ],
    "files": [],
    "occurrences": 1
-  },
-  {
-   "text": "友",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 2
   },
   {
    "text": "天",
@@ -4820,26 +4254,10 @@
     "tts"
    ],
    "scopes": [
-    "k1-01",
-    "k1-02",
     "k1b-09"
    ],
    "files": [],
-   "occurrences": 3
-  },
-  {
-   "text": "手拍一下",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 2
+   "occurrences": 1
   },
   {
    "text": "手洗",
@@ -4945,20 +4363,6 @@
    "occurrences": 1
   },
   {
-   "text": "他",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "他是",
    "kinds": [
     "quiz-clue"
@@ -4967,11 +4371,10 @@
     "tts"
    ],
    "scopes": [
-    "k1-02",
     "k1b-09"
    ],
    "files": [],
-   "occurrences": 2
+   "occurrences": 1
   },
   {
    "text": "他是大個",
@@ -5131,51 +4534,6 @@
    ],
    "scopes": [
     "k1b-05"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "左手",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-03.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
-   "text": "左手上，右手",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "左手拍",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
    ],
    "files": [],
    "occurrences": 1
@@ -5392,13 +4750,11 @@
     "tts"
    ],
    "scopes": [
-    "k1-02",
-    "k1-03",
     "k1-04",
     "k1b-06"
    ],
    "files": [],
-   "occurrences": 5
+   "occurrences": 2
   },
   {
    "text": "好了",
@@ -5420,42 +4776,6 @@
    "occurrences": 2
   },
   {
-   "text": "好大",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-03",
-    "k1b-08"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-16.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "好多",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-17.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "好快樂",
    "kinds": [
     "quiz-clue"
@@ -5469,20 +4789,6 @@
    ],
    "files": [],
    "occurrences": 2
-  },
-  {
-   "text": "好朋",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
   },
   {
    "text": "好長",
@@ -5500,25 +4806,6 @@
    ],
    "files": [
     "k1-06/k1-l06-word-03.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "好高",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-03",
-    "k1b-09"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-10.mp3"
    ],
    "occurrences": 2
   },
@@ -5624,7 +4911,6 @@
     "tts"
    ],
    "scopes": [
-    "k1-03",
     "k1-04",
     "k1-06",
     "k1b-02",
@@ -5634,7 +4920,7 @@
     "k1b-12"
    ],
    "files": [],
-   "occurrences": 10
+   "occurrences": 9
   },
   {
    "text": "你生日快樂",
@@ -5646,39 +4932,6 @@
    ],
    "scopes": [
     "k1b-11"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "你好",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-02",
-    "k1b-11"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-11.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "你拍手，",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
    ],
    "files": [],
    "occurrences": 1
@@ -5735,20 +4988,6 @@
    ],
    "scopes": [
     "k1-05"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "你是我的好",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
    ],
    "files": [],
    "occurrences": 1
@@ -5829,7 +5068,6 @@
     "tts"
    ],
    "scopes": [
-    "k1-03",
     "k1-04",
     "k1-06",
     "k1b-01",
@@ -5846,7 +5084,7 @@
     "k1b-12"
    ],
    "files": [],
-   "occurrences": 47
+   "occurrences": 44
   },
   {
    "text": "我上",
@@ -5858,34 +5096,6 @@
    ],
    "scopes": [
     "k1b-11"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "我分",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "我分你一",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
    ],
    "files": [],
    "occurrences": 1
@@ -6088,20 +5298,6 @@
    "occurrences": 1
   },
   {
-   "text": "我拍好",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "我放風",
    "kinds": [
     "quiz-clue"
@@ -6111,20 +5307,6 @@
    ],
    "scopes": [
     "k1b-10"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "我玩？",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
    ],
    "files": [],
    "occurrences": 1
@@ -6291,41 +5473,6 @@
    "occurrences": 1
   },
   {
-   "text": "我們",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-03",
-    "k1-05",
-    "k1b-04",
-    "k1b-06"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-21.mp3"
-   ],
-   "occurrences": 4
-  },
-  {
-   "text": "我們一",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "我們一起",
    "kinds": [
     "quiz-clue"
@@ -6477,20 +5624,6 @@
    ],
    "scopes": [
     "k1b-04"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "我陪你玩秋",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
    ],
    "files": [],
    "occurrences": 1
@@ -6814,71 +5947,6 @@
    "occurrences": 1
   },
   {
-   "text": "拍一",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "拍手",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-01.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
-   "text": "拍拍",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "拍拍手",
-   "kinds": [
-    "quiz-clue",
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-01",
-    "k1-02"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-01.mp3"
-   ],
-   "occurrences": 4
-  },
-  {
    "text": "油加油",
    "kinds": [
     "quiz-clue"
@@ -6902,63 +5970,6 @@
    ],
    "scopes": [
     "k1b-04"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "玩",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "的",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02",
-    "k1b-03"
-   ],
-   "files": [],
-   "occurrences": 2
-  },
-  {
-   "text": "的山啊！",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "的手？",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
    ],
    "files": [],
    "occurrences": 1
@@ -7246,65 +6257,6 @@
    "occurrences": 1
   },
   {
-   "text": "是好朋友",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "是你",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-03.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "是你！",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-05"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "是你的手",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "是我的",
    "kinds": [
     "quiz-clue"
@@ -7328,20 +6280,6 @@
    ],
    "scopes": [
     "k1b-05"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "是誰的？",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
    ],
    "files": [],
    "occurrences": 1
@@ -7392,34 +6330,6 @@
    ],
    "files": [],
    "occurrences": 3
-  },
-  {
-   "text": "秋千好",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "秋千好好",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
   },
   {
    "text": "紅花",
@@ -7847,34 +6757,6 @@
    "occurrences": 4
   },
   {
-   "text": "啊",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "啊！",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "彩虹好漂",
    "kinds": [
     "quiz-clue"
@@ -7981,13 +6863,12 @@
     "tts"
    ],
    "scopes": [
-    "k1-02",
     "k1-05",
     "k1b-05",
     "k1b-11"
    ],
    "files": [],
-   "occurrences": 5
+   "occurrences": 3
   },
   {
    "text": "這一",
@@ -8043,29 +6924,13 @@
     "tts"
    ],
    "scopes": [
-    "k1-02",
     "k1-05",
     "k1b-02",
-    "k1b-03",
     "k1b-04",
     "k1b-06"
    ],
    "files": [],
-   "occurrences": 8
-  },
-  {
-   "text": "這是大",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
+   "occurrences": 5
   },
   {
    "text": "這是小",
@@ -8124,20 +6989,6 @@
    "occurrences": 1
   },
   {
-   "text": "這是你",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "這是我",
    "kinds": [
     "quiz-clue"
@@ -8150,61 +7001,6 @@
    ],
    "files": [],
    "occurrences": 1
-  },
-  {
-   "text": "這是我的",
-   "kinds": [
-    "quiz-clue",
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-02",
-    "k1b-04"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-08.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
-   "text": "這是高",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "這裡",
-   "kinds": [
-    "quiz-clue",
-    "word"
-   ],
-   "judges": [
-    "non-teacher",
-    "tts"
-   ],
-   "scopes": [
-    "k1-02",
-    "k1-05",
-    "k1-06",
-    "k1b-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-02.mp3"
-   ],
-   "occurrences": 4
   },
   {
    "text": "這裡走",
@@ -8905,36 +7701,6 @@
    "occurrences": 1
   },
   {
-   "text": "誰",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "誰的？",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "鞋",
    "kinds": [
     "quiz-clue"
@@ -9539,24 +8305,6 @@
    "occurrences": 2
   },
   {
-   "text": "分一分",
-   "kinds": [
-    "quiz-full",
-    "sentence",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-09.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
    "text": "天上有白雲",
    "kinds": [
     "quiz-full",
@@ -9778,23 +8526,6 @@
    "occurrences": 2
   },
   {
-   "text": "他也拍手",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-07.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "他是大個子",
    "kinds": [
     "quiz-full",
@@ -9825,23 +8556,6 @@
    ],
    "files": [
     "k1b-09/k1b-l09-sent-07.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "他是誰？",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-04.mp3"
    ],
    "occurrences": 2
   },
@@ -9893,23 +8607,6 @@
    ],
    "files": [
     "k1b-06/k1b-l06-sent-22.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "右手拍一下",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-03.mp3"
    ],
    "occurrences": 2
   },
@@ -10011,40 +8708,6 @@
    ],
    "files": [],
    "occurrences": 1
-  },
-  {
-   "text": "左手拍一下",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-02.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "左手拍右手",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-04.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "生日快樂",
@@ -10217,58 +8880,6 @@
    "occurrences": 2
   },
   {
-   "text": "好大的山啊！",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-13.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "好多啊！",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-15.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
-   "text": "好朋友",
-   "kinds": [
-    "quiz-full",
-    "sentence",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-19.mp3"
-   ],
-   "occurrences": 4
-  },
-  {
    "text": "好開心",
    "kinds": [
     "quiz-full"
@@ -10369,57 +8980,6 @@
    "occurrences": 2
   },
   {
-   "text": "你和我",
-   "kinds": [
-    "quiz-full",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-05.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "你拍手，他也拍手",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-08.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "你拍拍手",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-05.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "你是主人",
    "kinds": [
     "quiz-full",
@@ -10433,23 +8993,6 @@
    ],
    "files": [
     "k1-05/k1-l05-sent-17.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "你是我的好朋友",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-16.mp3"
    ],
    "occurrences": 2
   },
@@ -10568,37 +9111,6 @@
     "k1b-11/k1b-l11-sent-17.mp3"
    ],
    "occurrences": 2
-  },
-  {
-   "text": "我分好了",
-   "kinds": [
-    "quiz-full"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "我分你一個",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-10.mp3"
-   ],
-   "occurrences": 3
   },
   {
    "text": "我比身高",
@@ -11009,23 +9521,6 @@
    "occurrences": 2
   },
   {
-   "text": "我到山上了",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-12.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "我刷鞋子",
    "kinds": [
     "quiz-full",
@@ -11073,40 +9568,6 @@
    ],
    "files": [
     "k1-04/k1-l04-sent-06.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "我拍好了",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-12.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "我拍拍手",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-09.mp3"
    ],
    "occurrences": 2
   },
@@ -11468,23 +9929,6 @@
    "occurrences": 2
   },
   {
-   "text": "我們一起玩",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-18.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "我們一起做",
    "kinds": [
     "quiz-full",
@@ -11617,23 +10061,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-sent-32.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "我們是好朋友",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-17.mp3"
    ],
    "occurrences": 2
   },
@@ -11840,20 +10267,6 @@
     "k1b-04/k1b-l04-sent-28.mp3"
    ],
    "occurrences": 2
-  },
-  {
-   "text": "我陪你玩秋千",
-   "kinds": [
-    "quiz-full"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [],
-   "occurrences": 1
   },
   {
    "text": "我喜歡奶奶",
@@ -12332,23 +10745,6 @@
    "occurrences": 2
   },
   {
-   "text": "拍一下",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-10.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "拍完了",
    "kinds": [
     "quiz-full"
@@ -12581,23 +10977,6 @@
    "occurrences": 2
   },
   {
-   "text": "是你啊！",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-14.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "珍珠白白的",
    "kinds": [
     "quiz-full",
@@ -12647,39 +11026,6 @@
     "k1b-12/k1b-l12-sent-11.mp3"
    ],
    "occurrences": 2
-  },
-  {
-   "text": "秋千好好玩",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-05.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
-   "text": "秋千好高啊",
-   "kinds": [
-    "quiz-full"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-08.mp3"
-   ],
-   "occurrences": 1
   },
   {
    "text": "音樂好好聽",
@@ -13136,23 +11482,6 @@
    "occurrences": 2
   },
   {
-   "text": "這是大海",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-14.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "這是小鳥的歌",
    "kinds": [
     "quiz-full",
@@ -13238,23 +11567,6 @@
    "occurrences": 2
   },
   {
-   "text": "這是你的手",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-06.mp3"
-   ],
-   "occurrences": 3
-  },
-  {
    "text": "這是我爸爸",
    "kinds": [
     "quiz-full",
@@ -13306,23 +11618,6 @@
    "occurrences": 2
   },
   {
-   "text": "這是高山",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-09.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "這是港口",
    "kinds": [
     "quiz-full",
@@ -13353,54 +11648,6 @@
    ],
    "files": [
     "k1b-04/k1b-l04-sent-29.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "這是誰的？",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-07.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "這是誰的手？",
-   "kinds": [
-    "quiz-full"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "這個是誰的？",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-17.mp3"
    ],
    "occurrences": 2
   },
@@ -13997,23 +12244,6 @@
    "occurrences": 2
   },
   {
-   "text": "誰陪我玩？",
-   "kinds": [
-    "quiz-full",
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-07.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "鞋子像小船",
    "kinds": [
     "quiz-full",
@@ -14178,22 +12408,6 @@
    "occurrences": 1
   },
   {
-   "text": "大海好大啊！",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-15.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "小心！",
    "kinds": [
     "sentence"
@@ -14304,23 +12518,6 @@
     "k1b-11/k1b-l11-sent-06.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "分好了",
-   "kinds": [
-    "sentence",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-14.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "天上有雲朵",
@@ -14451,22 +12648,6 @@
    "occurrences": 1
   },
   {
-   "text": "他拍拍手",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "加上一朵花",
    "kinds": [
     "sentence"
@@ -14511,22 +12692,6 @@
    ],
    "files": [
     "k1b-06/k1b-l06-sent-29.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "右手上，左手下",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-sent-11.mp3"
    ],
    "occurrences": 1
   },
@@ -14725,22 +12890,6 @@
    "occurrences": 2
   },
   {
-   "text": "好啊！",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-13.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "收好卡片",
    "kinds": [
     "sentence"
@@ -14785,38 +12934,6 @@
    ],
    "files": [
     "k1b-07/k1b-l07-sent-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你好！",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-11.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你和我分一分",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-03.mp3"
    ],
    "occurrences": 1
   },
@@ -15029,22 +13146,6 @@
    "occurrences": 1
   },
   {
-   "text": "我多分你一個",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-16.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "我好快樂",
    "kinds": [
     "sentence"
@@ -15078,39 +13179,6 @@
    "occurrences": 1
   },
   {
-   "text": "我和你",
-   "kinds": [
-    "sentence",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-04.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "我和你上山",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-10.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "我和你玩，好開心",
    "kinds": [
     "sentence"
@@ -15123,22 +13191,6 @@
    ],
    "files": [
     "k1-04/k1-l04-sent-17.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "我和你玩秋千",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-04.mp3"
    ],
    "occurrences": 1
   },
@@ -15447,22 +13499,6 @@
    "occurrences": 1
   },
   {
-   "text": "我陪你玩",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "我想你了",
    "kinds": [
     "sentence"
@@ -15703,22 +13739,6 @@
    "occurrences": 1
   },
   {
-   "text": "到了！",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-11.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "妹妹玩遊戲",
    "kinds": [
     "sentence"
@@ -15733,23 +13753,6 @@
     "k1b-08/k1b-l08-sent-14.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "拍一拍",
-   "kinds": [
-    "sentence",
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-02.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "於是它長大了",
@@ -16006,23 +14009,6 @@
     "k1b-09/k1b-l09-sent-12.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "秋千好高啊！",
-   "kinds": [
-    "sentence",
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-08.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "穿上雨鞋",
@@ -16330,22 +14316,6 @@
    "occurrences": 1
   },
   {
-   "text": "這一個",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-01.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "這才好玩",
    "kinds": [
     "sentence"
@@ -16406,38 +14376,6 @@
    ],
    "files": [
     "k1b-10/k1b-l10-sent-26.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "這是右手",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-03.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "這是左手",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-02.mp3"
    ],
    "occurrences": 1
   },
@@ -16506,22 +14444,6 @@
    "occurrences": 1
   },
   {
-   "text": "這是秋千",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-01.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "這是桌子",
    "kinds": [
     "sentence"
@@ -16552,39 +14474,6 @@
     "k1b-02/k1b-l02-sent-22.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "這是誰？",
-   "kinds": [
-    "sentence"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-sent-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "這是誰的秋千？",
-   "kinds": [
-    "sentence",
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-sent-02.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "這就是媽媽",
@@ -17211,38 +15100,6 @@
    "occurrences": 1
   },
   {
-   "text": "左手拍一下，右手拍一下。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-story-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "好多啊！這是誰的？",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-story-01.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "有什麼不同？我看了又看。",
    "kinds": [
     "story"
@@ -17255,38 +15112,6 @@
    ],
    "files": [
     "k1-05/k1-l05-story-03.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你好！好啊！",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-story-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你拍拍手，他也拍拍手。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-story-03.mp3"
    ],
    "occurrences": 1
   },
@@ -17339,22 +15164,6 @@
    "occurrences": 1
   },
   {
-   "text": "我分你一個。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-story-04.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "我回家了，把鞋子脫了。",
    "kinds": [
     "story"
@@ -17399,38 +15208,6 @@
    ],
    "files": [
     "k1b-04/k1b-l04-story-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "我到山上了。大海好大啊！",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-story-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "我和你玩秋千。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-story-01.mp3"
    ],
    "occurrences": 1
   },
@@ -17527,22 +15304,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-story-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "我們是好朋友，我們一起玩。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-story-03.mp3"
    ],
    "occurrences": 1
   },
@@ -17771,38 +15532,6 @@
    "occurrences": 1
   },
   {
-   "text": "拍一拍，拍拍手！",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-story-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "拍拍手。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-story-01.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "於是它長大了。",
    "kinds": [
     "story"
@@ -17911,38 +15640,6 @@
    ],
    "files": [
     "k1b-10/k1b-l10-story-01.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "這是你的。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-story-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "這是我的。",
-   "kinds": [
-    "story"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-story-03.mp3"
    ],
    "occurrences": 1
   },
@@ -18155,38 +15852,6 @@
    "occurrences": 1
   },
   {
-   "text": "一下",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-15.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "一千",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-03.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "一片",
    "kinds": [
     "word"
@@ -18279,22 +15944,6 @@
    ],
    "files": [
     "k1b-04/k1b-l04-word-07.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "一起",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-23.mp3"
    ],
    "occurrences": 1
   },
@@ -18411,22 +16060,6 @@
    "occurrences": 1
   },
   {
-   "text": "上下",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-13.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "上課",
    "kinds": [
     "word"
@@ -18489,39 +16122,6 @@
     "k1-04/k1-l04-word-06.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "也拍",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-12.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "也是",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01",
-    "k1-02"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-11.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "大人",
@@ -18650,22 +16250,6 @@
     "k1-04/k1-l04-word-02.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "大海",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-15.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "大神",
@@ -18940,22 +16524,6 @@
    "occurrences": 1
   },
   {
-   "text": "山上",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-12.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "才好",
    "kinds": [
     "word"
@@ -19096,22 +16664,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-word-26.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "分你",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-10.mp3"
    ],
    "occurrences": 1
   },
@@ -19272,22 +16824,6 @@
    ],
    "files": [
     "k1b-10/k1b-l10-word-28.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "手上",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-14.mp3"
    ],
    "occurrences": 1
   },
@@ -19484,54 +17020,6 @@
    "occurrences": 1
   },
   {
-   "text": "他拍",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-10.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "他的",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-07.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "他們",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-09.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "出來",
    "kinds": [
     "word"
@@ -19628,22 +17116,6 @@
    "occurrences": 1
   },
   {
-   "text": "右手",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-05.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "外公",
    "kinds": [
     "word"
@@ -19704,38 +17176,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-word-09.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "左右",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "左邊",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-04.mp3"
    ],
    "occurrences": 1
   },
@@ -20093,22 +17533,6 @@
    "occurrences": 1
   },
   {
-   "text": "多一個",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-18.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "多謝",
    "kinds": [
     "word"
@@ -20173,22 +17597,6 @@
    "occurrences": 1
   },
   {
-   "text": "好友",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-20.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "好吃",
    "kinds": [
     "word"
@@ -20237,38 +17645,6 @@
    "occurrences": 1
   },
   {
-   "text": "好玩",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "好的",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-12.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "好看",
    "kinds": [
     "word"
@@ -20297,22 +17673,6 @@
    ],
    "files": [
     "k1b-02/k1b-l02-word-28.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "好啊",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-15.mp3"
    ],
    "occurrences": 1
   },
@@ -20637,23 +17997,6 @@
    "occurrences": 1
   },
   {
-   "text": "你我",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01",
-    "k1-02"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-07.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "你呢",
    "kinds": [
     "word"
@@ -20666,54 +18009,6 @@
    ],
    "files": [
     "k1b-02/k1b-l02-word-29.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你拍",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-01"
-   ],
-   "files": [
-    "k1-01/k1-l01-word-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你的",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-06.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "你們",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-22.mp3"
    ],
    "occurrences": 1
   },
@@ -20794,22 +18089,6 @@
    ],
    "files": [
     "k1b-02/k1b-l02-word-16.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "我的",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-08.mp3"
    ],
    "occurrences": 1
   },
@@ -21198,22 +18477,6 @@
    "occurrences": 1
   },
   {
-   "text": "到了",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-13.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "刷子",
    "kinds": [
     "word"
@@ -21374,22 +18637,6 @@
    "occurrences": 1
   },
   {
-   "text": "朋友",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-18.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "油亮",
    "kinds": [
     "word"
@@ -21418,22 +18665,6 @@
    ],
    "files": [
     "k1b-04/k1b-l04-word-10.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "玩秋千",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-07.mp3"
    ],
    "occurrences": 1
   },
@@ -21822,22 +19053,6 @@
    "occurrences": 1
   },
   {
-   "text": "是你啊",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-16.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "是嗎",
    "kinds": [
     "word"
@@ -21850,22 +19065,6 @@
    ],
    "files": [
     "k1b-11/k1b-l11-word-14.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "是誰",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-04.mp3"
    ],
    "occurrences": 1
   },
@@ -21950,22 +19149,6 @@
    "occurrences": 1
   },
   {
-   "text": "看到",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-14.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "看看",
    "kinds": [
     "word"
@@ -22010,38 +19193,6 @@
    ],
    "files": [
     "k1b-02/k1b-l02-word-11.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "秋千",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-01.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
-   "text": "秋天",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-02.mp3"
    ],
    "occurrences": 1
   },
@@ -22286,22 +19437,6 @@
    "occurrences": 1
   },
   {
-   "text": "海上",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-17.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "消息",
    "kinds": [
     "word"
@@ -22495,22 +19630,6 @@
    "occurrences": 1
   },
   {
-   "text": "起來",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-24.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
    "text": "送來",
    "kinds": [
     "word"
@@ -22573,22 +19692,6 @@
     "k1b-09/k1b-l09-word-10.mp3"
    ],
    "occurrences": 1
-  },
-  {
-   "text": "高山",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-11.mp3"
-   ],
-   "occurrences": 2
   },
   {
    "text": "乾淨",
@@ -23056,22 +20159,6 @@
    "occurrences": 1
   },
   {
-   "text": "這個",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-01.mp3"
-   ],
-   "occurrences": 2
-  },
-  {
    "text": "都來",
    "kinds": [
     "word"
@@ -23116,38 +20203,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-word-28.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "陪你",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-08.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "陪我",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-03"
-   ],
-   "files": [
-    "k1-03/k1-l03-word-09.mp3"
    ],
    "occurrences": 1
   },
@@ -24189,22 +21244,6 @@
    ],
    "files": [
     "k1b-05/k1b-l05-word-17.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "誰的",
-   "kinds": [
-    "word"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-02"
-   ],
-   "files": [
-    "k1-02/k1-l02-word-05.mp3"
    ],
    "occurrences": 1
   },

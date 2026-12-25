@@ -133,6 +133,8 @@
 #root .clay-lesson-map .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .clay-lesson-map .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-lesson-map .companion-bubble{min-width:220px !important}
+/* 看板 #1063：泡泡改顯示錄音句「嘿！今天玩找字！」後變寬，768 寬壓到地圖小朋友的臉；窄版縮字級與最小寬 */
+@media (max-width:900px){#root .clay-lesson-map .companion-bubble{min-width:0 !important}#root .clay-lesson-map .companion-bubble,#root .clay-lesson-map .companion-bubble-text{font-size:20px !important}}
 
 /* 看板 #155 快檢：陪伴列回到文件流，不再絕對定位蓋住課名 */
 #root .clay-lesson-map .map-companions{position:relative !important;top:auto !important;left:auto !important;display:flex;justify-content:center;margin-top:var(--space-8) !important;margin-bottom:var(--space-8) !important;margin-inline:auto !important}
@@ -201,3 +203,40 @@
 
 /* 從故事書回地圖會捲到那一站：留一點邊，不要貼著畫面下緣（貼齊時差不到 1px 就算沒看到整顆） */
 #root .clay-lesson-map .station { scroll-margin-block: var(--space-24); }
+
+/* 12/25 字牌和「小測驗」牌放在圓鈕下緣，不蓋住打勾、播放和鎖頭（跟ㄅㄆㄇ地圖同一種放法）。
+   站點的位置、順序都不動。 */
+#root .clay-lesson-map .station-char, #root .clay-lesson-map .station-label { top: calc(100% - 8px); bottom: auto; line-height: 1.1 !important; }
+#root .clay-lesson-map .station-char { padding: 5px 10px !important; }
+/* 站點少的短地圖在手機上兩排靠得近：牌子收扁一點，不碰到下一排的圓鈕 */
+@media (max-width: 640px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-char { top: calc(100% - 10px); padding: 3px 10px !important; }
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-label { top: calc(100% - 10px); }
+}
+@media (max-width: 640px) and (max-height: 755px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) :is(.station-char, .station-label) { top: calc(100% - 16px); padding-block: 0 !important; line-height: 1 !important; }
+}
+@media (max-width: 640px) and (max-height: 755px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-kids { width: 29%; bottom: 6%; }
+}
+/* 平板、電腦兩排也近，下一站的圓鈕上面還有小星星、旁邊有小芽：牌子收扁、往上靠一點（只蓋圓鈕最下面四分之一） */
+@media (min-width: 641px) {
+  #root .clay-lesson-map :is(.station-char, .station-label) { top: 74%; line-height: 1 !important; }
+  #root .clay-lesson-map .station-char { padding: 3px 10px !important; }
+}
+
+/* 平板、電腦：木牌照課名的字數放寬，在返回鈕和星星中間放不下才把字縮小（原本牌子固定 38% 寬，長課名超出牌子、碰到星星）。
+   --title-em：「第 N 課〈課名〉」大約幾個字寬，由 LessonMap 給。 */
+@media (min-width: 641px) {
+  #root .clay-lesson-map h1.map-title {
+    --map-w: min(100vw, 1100px);
+    --title-from: 88px; /* 返回鈕右邊 */
+    --title-to: calc(var(--map-w) * .976 - min(var(--map-w) * .3, 286px) - 8px); /* 星星左邊 */
+    --title-font: clamp(13.5px, calc((var(--title-to) - var(--title-from) - 40px) / (var(--title-em) * 1.12)), 34px);
+    --title-w: max(calc(var(--map-w) * .38), calc(var(--title-font) * var(--title-em) * 1.12 + 40px));
+    left: clamp(var(--title-from), calc(var(--map-w) * .48 - var(--title-w) / 2), max(var(--title-from), calc(var(--title-to) - var(--title-w))));
+    width: var(--title-w);
+    font-size: var(--title-font) !important;
+    white-space: nowrap;
+  }
+}
