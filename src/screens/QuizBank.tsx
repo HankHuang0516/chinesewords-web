@@ -10,6 +10,9 @@ import './quiz-bank.css';
 // 看板 #982：按「下一關」離開後按返回，回到完成畫面；重做／回地圖清掉。
 let pendingReturnKey: string | null = null;
 
+// 地圖主動開始一輪，不是返回上一次完成。
+export function clearQuizBankReturn() { pendingReturnKey = null; }
+
 /** 看板 #637：題庫挑戰。quizBank 全部題目逐題作答，不計星、不動小測驗進度。 */
 export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBack: () => void; onNextStage?: () => void }) {
   // #905：題庫同一輪 exact 同題只留一筆、同題幹重排不相鄰。
