@@ -178,7 +178,11 @@
   box-shadow: var(--shadow-1), inset 0 0 0 2px var(--ink) !important;
 }
 #root .exam-char-grid .exam-char-btn:not(.on) { opacity: .55; }
-.exam-char-btn span { position: absolute; top: 2px; right: 6px; font-size: var(--fs-xs); }
+.exam-char-check {
+  position: absolute; top: 6px; right: 8px; width: 7px; height: 13px;
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg);
+}
 /* 注音提示條在白紙上方（#999 Hank：右側會擋寫字區）；右邊及格線字至少 16px、夠深 */
 .dictation-zhuyin-hint {
   display: flex; align-items: center; justify-content: center; gap: var(--space-8);

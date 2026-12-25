@@ -534,7 +534,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                               if (on) next.add(c); else next.delete(c);
                               setExcluded(next);
                             }}>
-                            {c}{on && <span aria-hidden>✓</span>}
+                            {c}{on && <span className="exam-char-check" aria-hidden />}
                           </button>
                         );
                       })}
