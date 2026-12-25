@@ -69,8 +69,8 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
 let playbackId = 0;
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string; scope?: string };
-const textPart = (value: string, scope?: string): Part => ({ kind: 'text', value, scope });
+type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string; scope?: string; noFallback?: boolean };
+const textPart = (value: string, scope?: string, noFallback = false): Part => ({ kind: 'text', value, scope, noFallback });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
 export function say(text: string, onDone?: () => void, onProgress?: (progress: number) => void): void {
@@ -93,6 +93,8 @@ function utter(text: string, onEnd: () => void, onProgress?: (progress: number) 
   if (!v) { onEnd(); return; } u.voice = v;
   let finished = false;
   const done = () => { if (!finished) { finished = true; onEnd(); } };
+  // 看板 #1060：裝置 TTS onend 不觸發時不能卡住後段（選錯只念「這個是」就停）。
+  setTimeout(done, 3500);
   u.onend = done;
   u.onerror = done;
   // 看板 #1019：TTS 沒有錄音時間軸，用念到的字位當進度。
@@ -129,7 +131,7 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       } catch (error) { mediaFailure(error); }
       return;
     }
-    const fallback = () => { if (active()) utter(part.value, next, onProgress); };
+    const fallback = () => { if (!active()) return; if (part.noFallback) next(); else utter(part.value, next, onProgress); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
@@ -261,7 +263,7 @@ let wrongRetryIndex = 0;
 export function sayWrongCard(charSay: string): void {
   if (!currentSettings().voice) return;
   const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
-  playParts([textPart('這個是'), { kind: 'pause', value: '' }, textPart(charSay), { kind: 'pause', value: '' }, textPart(retry)]);
+  playParts([textPart('這個是', undefined, true), { kind: 'pause', value: '' }, textPart(charSay, undefined, true), { kind: 'pause', value: '' }, textPart(retry, undefined, true)]);
 }
 
 /** #1028 再聽一次只念該字，不重念前導。 */
