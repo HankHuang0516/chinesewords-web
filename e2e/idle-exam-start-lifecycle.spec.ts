@@ -33,6 +33,14 @@ async function openDelayedExam(page: Page, doubleClickSync = false) {
   return release;
 }
 
+// 總複習進度跟學習進度存在一起；還沒搬過的舊存檔才在自己的 key
+async function savedExam(page:Page) {
+  return page.evaluate(()=>{
+    const progress=JSON.parse(localStorage.getItem('chinesewords-progress-qa')??'null');
+    return progress?.examSession??JSON.parse(localStorage.getItem('chinesewords-exam-review-session-qa')??'null');
+  });
+}
+
 async function writingPushes(page:Page) {
   return page.evaluate(()=>((window as any).qaExamHistory as {kind:string;hash:string}[]));
 }
@@ -114,7 +122,7 @@ test('總複習教材404，保留選範圍、不進無法作答的載入畫面',
   expect(await page.evaluate(()=>(window as any).qaMissingWrites)).toEqual([]);
   await expect(page.getByTestId('exam-select')).toBeVisible();
   await expect(page.getByTestId('exam-load-error')).toBeVisible();
-  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('chinesewords-exam-review-session-qa')!));
+  const saved=await savedExam(page);
   console.log('retained previous exam',saved.seed,saved.lessons);
   expect(saved).toEqual(prior);
   if(process.env.QA_SHOTS) {
@@ -127,7 +135,7 @@ test('總複習教材404，保留選範圍、不進無法作答的載入畫面',
   await page.unroute('**/content/k1-01.json');
   await page.getByTestId('exam-start').click();
   await expect(page.getByTestId('dictation-board')).toBeVisible();
-  const recovered=await page.evaluate(()=>JSON.parse(localStorage.getItem('chinesewords-exam-review-session-qa')!));
+  const recovered=await savedExam(page);
   expect(recovered.lessons).toEqual([1]);
   console.log('recovered exam',recovered.lessons);
   await page.getByTestId('btn-dictation-back').click();
