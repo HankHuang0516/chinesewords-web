@@ -27,7 +27,7 @@ describe('board1029 kangxuan g1 voice audit', () => {
       { text: '左手上，右手下。', file: 'public/voice/k1-01/k1-l01-story-04.mp3' },
       { text: '左手上，右手下', file: 'public/voice/k1-01/k1-l01-sent-09.mp3' },
     ];
-    const wrong = [{ scope: 'k1-01', kind: 'sentence', text: '左手上，右手下', cls: 'A', file: 'k1-01/k1-l01-sent-09.mp3' }];
+    const wrong = [{ scope: 'k1-01', kind: 'sentence', text: '左手上，右手下', cls: 'A', file: 'k1-01/k1-l01-sent-09.mp3', judge: '' }];
     wrong[0].judge = judgeRow(wrong[0], teacherFiles);
     expect(wrong[0].judge).toBe('non-teacher');
     expect(findWireable(wrong, entries, teacherFiles)).toHaveLength(1);
@@ -36,7 +36,7 @@ describe('board1029 kangxuan g1 voice audit', () => {
     expect(fixed[0].judge).toBe('teacher');
     expect(findWireable(fixed, entries, teacherFiles)).toEqual([]);
     // 索引拿掉（落裝置 TTS）同樣抓得到
-    const unwired = [{ scope: 'k1-01', kind: 'sentence', text: '左手上，右手下', cls: 'C' }];
+    const unwired = [{ scope: 'k1-01', kind: 'sentence', text: '左手上，右手下', cls: 'C', judge: '' }];
     unwired[0].judge = judgeRow(unwired[0], teacherFiles);
     expect(unwired[0].judge).toBe('tts');
     expect(findWireable(unwired, entries, teacherFiles)).toHaveLength(1);
