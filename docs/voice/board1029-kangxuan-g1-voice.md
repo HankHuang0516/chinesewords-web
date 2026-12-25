@@ -7,83 +7,94 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2316＝老師錄音 52＋非老師錄音 1741＋裝置 TTS 523，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1613 條（見 board1029-missing-teacher-voice.json）。
+總處數 2316＝老師錄音 141＋非老師錄音 1673＋裝置 TTS 502，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1540 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
 
 | 類別 | 老師 | 非老師 | 裝置 TTS |
 |---|---:|---:|---:|
-| char | 15 | 257 | 0 |
+| char | 27 | 245 | 0 |
 | companion-role | 0 | 24 | 0 |
-| dictation-prompt | 0 | 4 | 0 |
-| interface | 2 | 5 | 9 |
-| quiz-clue | 0 | 36 | 501 |
-| quiz-full | 6 | 312 | 12 |
-| sentence | 8 | 482 | 0 |
-| story | 11 | 83 | 1 |
-| word | 6 | 538 | 0 |
+| dictation-prompt | 4 | 0 | 0 |
+| interface | 13 | 2 | 1 |
+| quiz-clue | 11 | 36 | 490 |
+| quiz-full | 19 | 300 | 11 |
+| sentence | 19 | 471 | 0 |
+| story | 17 | 78 | 0 |
+| word | 27 | 517 | 0 |
 | wrong-card | 4 | 0 | 0 |
 
 ## 逐處清單（冊課／位置／台詞／音檔／判定）
 
 | 冊課 | 位置 | 台詞 | 音檔 | 判定 |
 |---|---|---|---|---|
-| k1-00 | char（一） | 一，一個的一 | k1-00/k1-l00-char-01.mp3 | non-teacher |
-| k1-00 | word（一） | 一個 | k1-00/k1-l00-word-01.mp3 | non-teacher |
-| k1-00 | word（一） | 十一 | k1-00/k1-l00-word-02.mp3 | non-teacher |
-| k1-00 | sentence（一） | 一個蘋果 | k1-00/k1-l00-sent-01.mp3 | non-teacher |
-| k1-00 | char（二） | 二，十二的二 | k1-00/k1-l00-char-02.mp3 | non-teacher |
-| k1-00 | word（二） | 十二 | k1-00/k1-l00-word-03.mp3 | non-teacher |
-| k1-00 | word（二） | 二十 | k1-00/k1-l00-word-04.mp3 | non-teacher |
-| k1-00 | sentence（二） | 一二一二 | k1-00/k1-l00-sent-02.mp3 | non-teacher |
-| k1-00 | char（三） | 三，三個的三 | k1-00/k1-l00-char-03.mp3 | non-teacher |
-| k1-00 | word（三） | 三個 | k1-00/k1-l00-word-05.mp3 | non-teacher |
-| k1-00 | word（三） | 十三 | k1-00/k1-l00-word-06.mp3 | non-teacher |
-| k1-00 | sentence（三） | 三隻小鳥 | k1-00/k1-l00-sent-03.mp3 | non-teacher |
-| k1-00 | char（四） | 四，四個的四 | k1-00/k1-l00-char-04.mp3 | non-teacher |
-| k1-00 | word（四） | 四個 | k1-00/k1-l00-word-07.mp3 | non-teacher |
-| k1-00 | word（四） | 十四 | k1-00/k1-l00-word-08.mp3 | non-teacher |
-| k1-00 | sentence（四） | 四條魚 | k1-00/k1-l00-sent-04.mp3 | non-teacher |
-| k1-00 | char（五） | 五，五個的五 | k1-00/k1-l00-char-05.mp3 | non-teacher |
-| k1-00 | word（五） | 五個 | k1-00/k1-l00-word-09.mp3 | non-teacher |
-| k1-00 | word（五） | 十五 | k1-00/k1-l00-word-10.mp3 | non-teacher |
-| k1-00 | sentence（五） | 五根手指 | k1-00/k1-l00-sent-05.mp3 | non-teacher |
-| k1-00 | char（六） | 六，六個的六 | k1-00/k1-l00-char-06.mp3 | non-teacher |
-| k1-00 | word（六） | 六個 | k1-00/k1-l00-word-11.mp3 | non-teacher |
-| k1-00 | word（六） | 十六 | k1-00/k1-l00-word-12.mp3 | non-teacher |
-| k1-00 | sentence（六） | 六朵花 | k1-00/k1-l00-sent-06.mp3 | non-teacher |
-| k1-00 | char（七） | 七，七個的七 | k1-00/k1-l00-char-07.mp3 | non-teacher |
-| k1-00 | word（七） | 七個 | k1-00/k1-l00-word-13.mp3 | non-teacher |
-| k1-00 | word（七） | 十七 | k1-00/k1-l00-word-14.mp3 | non-teacher |
-| k1-00 | sentence（七） | 七顆星星 | k1-00/k1-l00-sent-07.mp3 | non-teacher |
-| k1-00 | char（八） | 八，八個的八 | k1-00/k1-l00-char-08.mp3 | non-teacher |
-| k1-00 | word（八） | 八個 | k1-00/k1-l00-word-15.mp3 | non-teacher |
-| k1-00 | word（八） | 十八 | k1-00/k1-l00-word-16.mp3 | non-teacher |
-| k1-00 | sentence（八） | 八隻腳 | k1-00/k1-l00-sent-08.mp3 | non-teacher |
-| k1-00 | char（九） | 九，九個的九 | k1-00/k1-l00-char-09.mp3 | non-teacher |
-| k1-00 | word（九） | 九個 | k1-00/k1-l00-word-17.mp3 | non-teacher |
-| k1-00 | word（九） | 十九 | k1-00/k1-l00-word-18.mp3 | non-teacher |
-| k1-00 | sentence（九） | 九顆球 | k1-00/k1-l00-sent-09.mp3 | non-teacher |
+| k1-00 | char（一） | 一，一個的一 | k1-00/k1-l00-char-01.mp3 | teacher |
+| k1-00 | word（一） | 一個 | k1-00/k1-l00-word-01.mp3 | teacher |
+| k1-00 | word（一） | 十一 | k1-00/k1-l00-word-02.mp3 | teacher |
+| k1-00 | sentence（一） | 一個蘋果 | k1-00/k1-l00-sent-01.mp3 | teacher |
+| k1-00 | char（二） | 二，十二的二 | k1-00/k1-l00-char-02.mp3 | teacher |
+| k1-00 | word（二） | 十二 | k1-00/k1-l00-word-03.mp3 | teacher |
+| k1-00 | word（二） | 二十 | k1-00/k1-l00-word-04.mp3 | teacher |
+| k1-00 | sentence（二） | 一二一二 | k1-00/k1-l00-sent-02.mp3 | teacher |
+| k1-00 | char（三） | 三，三個的三 | k1-00/k1-l00-char-03.mp3 | teacher |
+| k1-00 | word（三） | 三個 | k1-00/k1-l00-word-05.mp3 | teacher |
+| k1-00 | word（三） | 十三 | k1-00/k1-l00-word-06.mp3 | teacher |
+| k1-00 | sentence（三） | 三隻小鳥 | k1-00/k1-l00-sent-03.mp3 | teacher |
+| k1-00 | char（四） | 四，四個的四 | k1-00/k1-l00-char-04.mp3 | teacher |
+| k1-00 | word（四） | 四個 | k1-00/k1-l00-word-07.mp3 | teacher |
+| k1-00 | word（四） | 十四 | k1-00/k1-l00-word-08.mp3 | teacher |
+| k1-00 | sentence（四） | 四條魚 | k1-00/k1-l00-sent-04.mp3 | teacher |
+| k1-00 | char（五） | 五，五個的五 | k1-00/k1-l00-char-05.mp3 | teacher |
+| k1-00 | word（五） | 五個 | k1-00/k1-l00-word-09.mp3 | teacher |
+| k1-00 | word（五） | 十五 | k1-00/k1-l00-word-10.mp3 | teacher |
+| k1-00 | sentence（五） | 五根手指 | k1-00/k1-l00-sent-05.mp3 | teacher |
+| k1-00 | char（六） | 六，六個的六 | k1-00/k1-l00-char-06.mp3 | teacher |
+| k1-00 | word（六） | 六個 | k1-00/k1-l00-word-11.mp3 | teacher |
+| k1-00 | word（六） | 十六 | k1-00/k1-l00-word-12.mp3 | teacher |
+| k1-00 | sentence（六） | 六朵花 | k1-00/k1-l00-sent-06.mp3 | teacher |
+| k1-00 | char（七） | 七，七個的七 | k1-00/k1-l00-char-07.mp3 | teacher |
+| k1-00 | word（七） | 七個 | k1-00/k1-l00-word-13.mp3 | teacher |
+| k1-00 | word（七） | 十七 | k1-00/k1-l00-word-14.mp3 | teacher |
+| k1-00 | sentence（七） | 七顆星星 | k1-00/k1-l00-sent-07.mp3 | teacher |
+| k1-00 | char（八） | 八，八個的八 | k1-00/k1-l00-char-08.mp3 | teacher |
+| k1-00 | word（八） | 八個 | k1-00/k1-l00-word-15.mp3 | teacher |
+| k1-00 | word（八） | 十八 | k1-00/k1-l00-word-16.mp3 | teacher |
+| k1-00 | sentence（八） | 八隻腳 | k1-00/k1-l00-sent-08.mp3 | teacher |
+| k1-00 | char（九） | 九，九個的九 | k1-00/k1-l00-char-09.mp3 | teacher |
+| k1-00 | word（九） | 九個 | k1-00/k1-l00-word-17.mp3 | teacher |
+| k1-00 | word（九） | 十九 | k1-00/k1-l00-word-18.mp3 | teacher |
+| k1-00 | sentence（九） | 九顆球 | k1-00/k1-l00-sent-09.mp3 | teacher |
 | k1-00 | char（十） | 十，十個的十 | k1-00/k1-l00-char-10.mp3 | non-teacher |
-| k1-00 | word（十） | 十個 | k1-00/k1-l00-word-19.mp3 | non-teacher |
-| k1-00 | word（十） | 十一 | k1-00/k1-l00-word-02.mp3 | non-teacher |
-| k1-00 | sentence（十） | 十根手指 | k1-00/k1-l00-sent-10.mp3 | non-teacher |
-| k1-00 | quiz-full | 三隻小鳥 | k1-00/k1-l00-sent-03.mp3 | non-teacher |
-| k1-00 | quiz-full | 四條魚 | k1-00/k1-l00-sent-04.mp3 | non-teacher |
-| k1-00 | quiz-full | 五根手指 | k1-00/k1-l00-sent-05.mp3 | non-teacher |
-| k1-00 | quiz-full | 一個蘋果 | k1-00/k1-l00-sent-01.mp3 | non-teacher |
-| k1-00 | quiz-full | 六朵花 | k1-00/k1-l00-sent-06.mp3 | non-teacher |
-| k1-00 | quiz-full | 七顆星星 | k1-00/k1-l00-sent-07.mp3 | non-teacher |
-| k1-00 | quiz-full | 八隻腳 | k1-00/k1-l00-sent-08.mp3 | non-teacher |
-| k1-00 | quiz-full | 九顆球 | k1-00/k1-l00-sent-09.mp3 | non-teacher |
-| k1-00 | quiz-full | 十根手指 | k1-00/k1-l00-sent-10.mp3 | non-teacher |
-| k1-00 | story | 一、二、三，數一數。 | k1-00/k1-l00-story-01.mp3 | non-teacher |
-| k1-00 | story | 三隻小鳥，四條魚。 | k1-00/k1-l00-story-02.mp3 | non-teacher |
-| k1-00 | story | 五根手指，六朵花。 | k1-00/k1-l00-story-03.mp3 | non-teacher |
-| k1-00 | story | 七顆星星，八隻腳。 | k1-00/k1-l00-story-04.mp3 | non-teacher |
-| k1-00 | story | 九顆球，十根手指，數到十！ | k1-00/k1-l00-story-05.mp3 | non-teacher |
+| k1-00 | word（十） | 十個 | k1-00/k1-l00-word-19.mp3 | teacher |
+| k1-00 | word（十） | 十一 | k1-00/k1-l00-word-02.mp3 | teacher |
+| k1-00 | sentence（十） | 十根手指 | k1-00/k1-l00-sent-10.mp3 | teacher |
+| k1-00 | quiz-full | 二個蘋果 | k1-00/k1-00-quiz-1029-10.mp3 | teacher |
+| k1-00 | quiz-clue（二個蘋果） | □個蘋果 | k1-00/k1-00-cloze-01.mp3 | teacher |
+| k1-00 | quiz-full | 三隻小鳥 | k1-00/k1-l00-sent-03.mp3 | teacher |
+| k1-00 | quiz-clue（三隻小鳥） | □隻小鳥 | k1-00/k1-00-cloze-02.mp3 | teacher |
+| k1-00 | quiz-full | 四條魚 | k1-00/k1-l00-sent-04.mp3 | teacher |
+| k1-00 | quiz-clue（四條魚） | □條魚 | k1-00/k1-00-cloze-03.mp3 | teacher |
+| k1-00 | quiz-full | 五根手指 | k1-00/k1-l00-sent-05.mp3 | teacher |
+| k1-00 | quiz-clue（五根手指） | □根手指 | k1-00/k1-00-cloze-04.mp3 | teacher |
+| k1-00 | quiz-full | 一個蘋果 | k1-00/k1-l00-sent-01.mp3 | teacher |
+| k1-00 | quiz-clue（一個蘋果） | □個蘋果 | k1-00/k1-00-cloze-01.mp3 | teacher |
+| k1-00 | quiz-full | 六朵花 | k1-00/k1-l00-sent-06.mp3 | teacher |
+| k1-00 | quiz-clue（六朵花） | □朵花 | k1-00/k1-00-cloze-05.mp3 | teacher |
+| k1-00 | quiz-full | 七顆星星 | k1-00/k1-l00-sent-07.mp3 | teacher |
+| k1-00 | quiz-clue（七顆星星） | □顆星星 | k1-00/k1-00-cloze-06.mp3 | teacher |
+| k1-00 | quiz-full | 八隻腳 | k1-00/k1-l00-sent-08.mp3 | teacher |
+| k1-00 | quiz-clue（八隻腳） | □隻腳 | k1-00/k1-00-cloze-07.mp3 | teacher |
+| k1-00 | quiz-full | 九顆球 | k1-00/k1-l00-sent-09.mp3 | teacher |
+| k1-00 | quiz-clue（九顆球） | □顆球 | k1-00/k1-00-cloze-08.mp3 | teacher |
+| k1-00 | quiz-full | 十根手指 | k1-00/k1-l00-sent-10.mp3 | teacher |
+| k1-00 | quiz-clue（十根手指） | □根手指 | k1-00/k1-00-cloze-04.mp3 | teacher |
+| k1-00 | story | 一、二、三，數一數。 | k1-00/k1-l00-story-01.mp3 | teacher |
+| k1-00 | story | 三隻小鳥，四條魚。 | k1-00/k1-l00-story-02.mp3 | teacher |
+| k1-00 | story | 五根手指，六朵花。 | k1-00/k1-l00-story-03.mp3 | teacher |
+| k1-00 | story | 七顆星星，八隻腳。 | k1-00/k1-l00-story-04.mp3 | teacher |
+| k1-00 | story | 九顆球，十根手指，數到十！ | k1-00/k1-l00-story-05.mp3 | teacher |
 | k1-01 | char（拍） | 拍，拍手的拍 | k1-01/k1-l01-char-01.mp3 | non-teacher |
 | k1-01 | word（拍） | 拍手 | k1-01/k1-l01-word-01.mp3 | non-teacher |
 | k1-01 | word（拍） | 拍一拍 | k1-01/k1-l01-word-02.mp3 | non-teacher |
@@ -179,7 +190,7 @@
 | k1-02 | word（了） | 分好了 | k1-02/k1-l02-word-14.mp3 | non-teacher |
 | k1-02 | sentence（了） | 分好了 | k1-02/k1-l02-word-14.mp3 | non-teacher |
 | k1-02 | sentence（了） | 我拍好了 | k1-02/k1-l02-sent-12.mp3 | non-teacher |
-| k1-02 | char（啊） | 好啊的啊 | k1-02/k1-l02-char-09.mp3 | non-teacher |
+| k1-02 | char（啊） | 好啊的啊 | k1-02/k1-l02-char-09.mp3 | teacher |
 | k1-02 | word（啊） | 好啊 | k1-02/k1-l02-word-15.mp3 | non-teacher |
 | k1-02 | word（啊） | 是你啊 | k1-02/k1-l02-word-16.mp3 | non-teacher |
 | k1-02 | sentence（啊） | 好啊！ | k1-02/k1-l02-sent-13.mp3 | non-teacher |
@@ -190,7 +201,7 @@
 | k1-02 | sentence（多） | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | non-teacher |
 | k1-02 | sentence（多） | 我多分你一個 | k1-02/k1-l02-sent-16.mp3 | non-teacher |
 | k1-02 | char（個） | 個子的個 | k1-02/k1-l02-char-11.mp3 | teacher |
-| k1-02 | word（個） | 一個 | k1-00/k1-l00-word-01.mp3 | non-teacher |
+| k1-02 | word（個） | 一個 | k1-00/k1-l00-word-01.mp3 | teacher |
 | k1-02 | word（個） | 這個 | k1-02/k1-l02-word-01.mp3 | non-teacher |
 | k1-02 | sentence（個） | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | non-teacher |
 | k1-02 | sentence（個） | 這個是誰的？ | k1-02/k1-l02-sent-17.mp3 | non-teacher |
@@ -304,7 +315,7 @@
 | k1-04 | word（小） | 小個子 | k1-04/k1-l04-word-03.mp3 | non-teacher |
 | k1-04 | word（小） | 大小 | k1-04/k1-l04-word-04.mp3 | non-teacher |
 | k1-04 | sentence（小） | 我是小個子 | k1-04/k1-l04-sent-02.mp3 | non-teacher |
-| k1-04 | char（課） | 課，上課的課 | k1-04/k1-l04-char-03.mp3 | non-teacher |
+| k1-04 | char（課） | 課，上課的課 | k1-04/k1-l04-char-03.mp3 | teacher |
 | k1-04 | word（課） | 上課 | k1-04/k1-l04-word-05.mp3 | non-teacher |
 | k1-04 | word（課） | 下課 | k1-04/k1-l04-word-06.mp3 | non-teacher |
 | k1-04 | sentence（課） | 下課了！ | k1-04/k1-l04-sent-03.mp3 | non-teacher |
@@ -445,7 +456,7 @@
 | k1-05 | quiz-full | 這是什麼？ | k1-05/k1-l05-sent-07.mp3 | non-teacher |
 | k1-05 | quiz-full | 這不是我的 | k1-05/k1-l05-sent-09.mp3 | non-teacher |
 | k1-05 | quiz-full | 有什麼不同？ | k1-05/k1-l05-sent-11.mp3 | non-teacher |
-| k1-05 | quiz-full | 早上好 | nani-g1-b-l09/nani-g1-b-l09-sent-03.mp3 | non-teacher |
+| k1-05 | quiz-full | 早上好 | nani-g1-b-l09/nani-g1-b-l09-sent-03.mp3 | teacher |
 | k1-05 | quiz-full | 青蛙王子 | k1-05/k1-l05-sent-16.mp3 | teacher |
 | k1-05 | quiz-full | 你是主人 | k1-05/k1-l05-sent-17.mp3 | non-teacher |
 | k1-05 | quiz-full | 又是你！ | k1-05/k1-l05-sent-18.mp3 | non-teacher |
@@ -453,6 +464,7 @@
 | k1-05 | story | 我們比一比。 | k1-05/k1-l05-story-01.mp3 | non-teacher |
 | k1-05 | story | 門裡有什麼？門外有什麼？ | k1-05/k1-l05-story-02.mp3 | teacher |
 | k1-05 | story | 有什麼不同？我看了又看。 | k1-05/k1-l05-story-03.mp3 | non-teacher |
+| k1-05 | story | 早安！晚安！ | k1-05/k1-l05-story-04.mp3 | teacher |
 | k1-05 | story | 我是青蛙王子。又是你！ | k1-05/k1-l05-story-05.mp3 | non-teacher |
 | k1-06 | char（路） | 路，小路的路 | k1-06/k1-l06-char-01.mp3 | teacher |
 | k1-06 | word（路） | 小路 | k1-06/k1-l06-word-01.mp3 | non-teacher |
@@ -604,7 +616,7 @@
 | k1b-01 | quiz-full | 草裡有小蟲 | k1b-01/k1b-l01-sent-13.mp3 | non-teacher |
 | k1b-01 | quiz-full | 小鳥在天上 | k1b-01/k1b-l01-sent-15.mp3 | non-teacher |
 | k1b-01 | quiz-full | 小草在這裡 | k1b-01/k1b-l01-sent-17.mp3 | non-teacher |
-| k1b-01 | quiz-full | 三隻小鳥 | k1-00/k1-l00-sent-03.mp3 | non-teacher |
+| k1b-01 | quiz-full | 三隻小鳥 | k1-00/k1-l00-sent-03.mp3 | teacher |
 | k1b-01 | quiz-full | 我看完了 | k1b-01/k1b-l01-sent-21.mp3 | non-teacher |
 | k1b-01 | quiz-full | 再見！ | k1b-01/k1b-l01-sent-23.mp3 | non-teacher |
 | k1b-01 | quiz-full | 我們一起去 | k1b-01/k1b-l01-sent-26.mp3 | non-teacher |
@@ -1607,7 +1619,7 @@
 | k1b-11 | word（道） | 道路 | k1b-11/k1b-l11-word-12.mp3 | non-teacher |
 | k1b-11 | sentence（道） | 我知道了 | k1b-11/k1b-l11-sent-13.mp3 | non-teacher |
 | k1b-11 | sentence（道） | 道路好長 | k1b-11/k1b-l11-sent-14.mp3 | non-teacher |
-| k1b-11 | char（嗎） | 好嗎的嗎 | k1b-11/k1b-l11-char-08.mp3 | non-teacher |
+| k1b-11 | char（嗎） | 好嗎的嗎 | k1b-11/k1b-l11-char-08.mp3 | teacher |
 | k1b-11 | word（嗎） | 好嗎 | k1b-11/k1b-l11-word-13.mp3 | non-teacher |
 | k1b-11 | word（嗎） | 是嗎 | k1b-11/k1b-l11-word-14.mp3 | non-teacher |
 | k1b-11 | sentence（嗎） | 你好嗎 | k1b-11/k1b-l11-sent-15.mp3 | non-teacher |
@@ -1669,6 +1681,7 @@
 | k1b-11 | quiz-full | 我們是學生 | k1b-11/k1b-l11-sent-18.mp3 | non-teacher |
 | k1b-11 | quiz-full | 祝福你 | k1b-11/k1b-l11-sent-25.mp3 | non-teacher |
 | k1b-11 | quiz-full | 第一個 | k1b-11/k1b-l11-sent-27.mp3 | non-teacher |
+| k1b-11 | quiz-clue（第一個） | 一個 | k1-00/k1-l00-word-01.mp3 | teacher |
 | k1b-11 | quiz-full | 這一次 | k1b-11/k1b-l11-sent-29.mp3 | non-teacher |
 | k1b-11 | quiz-full | 謝謝你 | k1b-11/k1b-l11-sent-31.mp3 | non-teacher |
 | k1b-11 | quiz-full | 我有福 | k1b-11/k1b-l11-sent-26.mp3 | non-teacher |
@@ -1690,7 +1703,7 @@
 | k1b-12 | char（前） | 前，前面的前 | k1b-12/k1b-l12-char-03.mp3 | non-teacher |
 | k1b-12 | word（前） | 前面 | k1b-12/k1b-l12-word-05.mp3 | non-teacher |
 | k1b-12 | word（前） | 向前 | k1-06/k1-l06-word-14.mp3 | non-teacher |
-| k1b-12 | sentence（前） | 我向前走 | k1b-12/k1b-l12-sent-05.mp3 | non-teacher |
+| k1b-12 | sentence（前） | 我向前走 | k1b-12/k1b-l12-sent-05.mp3 | teacher |
 | k1b-12 | sentence（前） | 前面有花 | k1b-12/k1b-l12-sent-06.mp3 | non-teacher |
 | k1b-12 | char（點） | 點，一點的點 | k1b-12/k1b-l12-char-04.mp3 | non-teacher |
 | k1b-12 | word（點） | 一點 | k1b-12/k1b-l12-word-06.mp3 | non-teacher |
@@ -1759,7 +1772,7 @@
 | k1b-12 | sentence（慢） | 慢一點好 | k1b-12/k1b-l12-sent-31.mp3 | non-teacher |
 | k1b-12 | quiz-full | 我想一想 | k1b-12/k1b-l12-sent-01.mp3 | non-teacher |
 | k1b-12 | quiz-full | 大燈亮了 | k1b-12/k1b-l12-sent-03.mp3 | non-teacher |
-| k1b-12 | quiz-full | 我向前走 | k1b-12/k1b-l12-sent-05.mp3 | non-teacher |
+| k1b-12 | quiz-full | 我向前走 | k1b-12/k1b-l12-sent-05.mp3 | teacher |
 | k1b-12 | quiz-full | 一點一點 | k1b-12/k1b-l12-sent-07.mp3 | non-teacher |
 | k1b-12 | quiz-clue（一點一點） | 一點 | k1b-12/k1b-l12-word-06.mp3 | non-teacher |
 | k1b-12 | quiz-full | 燈光好亮 | k1b-12/k1b-l12-sent-04.mp3 | non-teacher |
@@ -1784,13 +1797,21 @@
 | k1b-12 | story | 小黑停下來，休息一下。 | k1b-12/k1b-l12-story-03.mp3 | non-teacher |
 | k1b-12 | story | 我幫小黑加油。 | k1b-12/k1b-l12-story-04.mp3 | non-teacher |
 | k1b-12 | story | 我們慢慢走回家。 | k1b-12/k1b-l12-story-05.mp3 | non-teacher |
-| common | interface | 長按兩秒 | common/common-prompt-03.mp3 | non-teacher |
+| common | interface | 請把手機轉直 | common/common-prompt-1029-07.mp3 | teacher |
+| common | interface | 請爸爸媽媽長按兩秒 | common/common-prompt-1029-08.mp3 | teacher |
+| common | interface | 長按兩秒 | common/common-prompt-03.mp3 | teacher |
+| common | interface | 謝謝您的支持 | common/common-prompt-1029-09.mp3 | teacher |
+| common | interface | 先學完這一段的字喔 | common/common-prompt-1029-04.mp3 | teacher |
+| common | interface | 先完成生字和小測驗喔 | common/common-prompt-1029-02.mp3 | teacher |
+| common | interface | 先學完前面的字喔 | common/common-prompt-1029-03.mp3 | teacher |
 | common | interface | 拍，拍手的拍 | k1-01/k1-l01-char-01.mp3 | non-teacher |
+| common | interface | 心用完了，沒關係！再挑戰一次 | common/common-prompt-1029-01.mp3 | teacher |
+| common | interface | 這一課完成了，你好棒！ | common/common-prompt-1029-05.mp3 | teacher |
 | common | interface | 還沒寫字喔！先寫寫看，記得多少寫多少。 | common/common-prompt-dictation-blank.mp3 | teacher |
 | common | interface | 沒關係，等一下我們再寫一次。 | common/common-prompt-dictation-again.mp3 | teacher |
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | non-teacher |
-| common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | non-teacher |
-| common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | non-teacher |
+| common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
+| common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
 | k1-02 | quiz-clue（這是誰的手？） | 這是 | — | tts |
 | k1-02 | quiz-clue（我拍拍手） | 拍拍手 | — | tts |
 | k1-02 | quiz-clue（這是我的） | 這是 | — | tts |
@@ -1847,21 +1868,10 @@
 | k1b-11 | quiz-clue（你好嗎） | 你好 | — | tts |
 | k1b-11 | quiz-clue（這時我唱歌） | 我唱歌 | — | tts |
 | k1b-11 | quiz-clue（一張卡片） | 卡片 | — | tts |
-| k1b-11 | quiz-clue（第一個） | 一個 | — | tts |
 | k1b-12 | quiz-clue（一半給你） | 給你 | — | tts |
 | k1b-12 | quiz-clue（我停下來） | 下來 | — | tts |
 | k1b-12 | quiz-clue（休息好了） | 好了 | — | tts |
 | k1b-12 | quiz-clue（魚兒游水） | 游水 | — | tts |
-| k1-00 | quiz-clue（二個蘋果） | 個蘋果 | — | tts |
-| k1-00 | quiz-clue（三隻小鳥） | 隻小鳥 | — | tts |
-| k1-00 | quiz-clue（四條魚） | 條魚 | — | tts |
-| k1-00 | quiz-clue（五根手指） | 根手指 | — | tts |
-| k1-00 | quiz-clue（一個蘋果） | 個蘋果 | — | tts |
-| k1-00 | quiz-clue（六朵花） | 朵花 | — | tts |
-| k1-00 | quiz-clue（七顆星星） | 顆星星 | — | tts |
-| k1-00 | quiz-clue（八隻腳） | 隻腳 | — | tts |
-| k1-00 | quiz-clue（九顆球） | 顆球 | — | tts |
-| k1-00 | quiz-clue（十根手指） | 根手指 | — | tts |
 | k1-01 | quiz-clue（拍拍手） | 拍拍 | — | tts |
 | k1-01 | quiz-clue（左手拍一下） | 手拍一下 | — | tts |
 | k1-01 | quiz-clue（右手拍一下） | 手拍一下 | — | tts |
@@ -2292,32 +2302,22 @@
 | k1b-12 | quiz-clue（加油加油） | 油加油 | — | tts |
 | k1b-12 | quiz-clue（我們加油） | 我們加 | — | tts |
 | k1b-12 | quiz-clue（我幫媽媽） | 我幫媽 | — | tts |
-| common | interface | 請把手機轉直 | — | tts |
-| common | interface | 請爸爸媽媽長按兩秒 | — | tts |
-| common | interface | 謝謝您的支持 | — | tts |
-| common | interface | 先學完這一段的字喔 | — | tts |
-| common | interface | 先完成生字和小測驗喔 | — | tts |
-| common | interface | 先學完前面的字喔 | — | tts |
-| common | interface | 心用完了，沒關係！再挑戰一次 | — | tts |
-| common | interface | 這一課完成了，你好棒！ | — | tts |
 | common | interface | 測驗做完了，得到 0 顆星！ | — | tts |
-| k1-00 | quiz-full | 二個蘋果 | — | tts |
 | k1-02 | quiz-full | 這是誰的手？ | — | tts |
 | k1-02 | quiz-full | 我分好了 | — | tts |
 | k1-03 | quiz-full | 我陪你玩秋千 | — | tts |
 | k1-04 | quiz-full | 你看！好多人 | — | tts |
 | k1-04 | quiz-full | 好開心 | — | tts |
 | k1-05 | quiz-full | 晚上好 | — | tts |
-| k1-05 | story | 早安！晚安！ | — | tts |
 | k1b-01 | quiz-full | 第一個是我 | — | tts |
 | k1b-01 | quiz-full | 拍完了 | — | tts |
 | k1b-05 | quiz-full | 它需要水 | — | tts |
 | k1b-07 | quiz-full | 雲更漂亮 | — | tts |
 | k1b-09 | quiz-full | 花很多 | — | tts |
-| common | dictation-prompt | 在白紙上寫寫看 | dictation/prompt-01.mp3.b64 | non-teacher |
-| common | dictation-prompt | 想一想，慢慢寫寫看 | dictation/prompt-02.mp3.b64 | non-teacher |
-| common | dictation-prompt | 下一題 | dictation/prompt-next.mp3.b64 | non-teacher |
-| common | dictation-prompt | 再來練習剛剛可以寫得更好的部分 | dictation/prompt-round2.mp3.b64 | non-teacher |
+| common | dictation-prompt | 在白紙上寫寫看 | dictation/prompt-01.mp3.b64 | teacher |
+| common | dictation-prompt | 想一想，慢慢寫寫看 | dictation/prompt-02.mp3.b64 | teacher |
+| common | dictation-prompt | 下一題 | dictation/prompt-next.mp3.b64 | teacher |
+| common | dictation-prompt | 再來練習剛剛可以寫得更好的部分 | dictation/prompt-round2.mp3.b64 | teacher |
 | common | wrong-card | 這個是 | common/common-prompt-wrong-this-is.mp3 | teacher |
 | common | wrong-card | 再試試看 | common/common-prompt-wrong-retry-1.mp3 | teacher |
 | common | wrong-card | 沒關係，再試一次 | common/common-prompt-wrong-retry-2.mp3 | teacher |

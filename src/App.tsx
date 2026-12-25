@@ -159,6 +159,10 @@ export default function App() {
   });
   const [settingsError, setSettingsError] = useState(false);
   const [error, setError] = useState('');
+  // 看板 #1056（issue #177）：404 後回首頁／換同課的頁，error 清除之外
+  // 還要重跑載入 effect，否則 index 未載入或同課 lessonId 不變時
+  // effect 不重跑，畫面停在載入中。
+  const [loadRetry, setLoadRetry] = useState(0);
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const pendingProgressRef = useRef<ProgressSnapshot | null>(null);
   const progressRef = useRef(progress);
@@ -174,8 +178,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    setError('');
+    if (error) {
+      setError('');
+      setLoadRetry((n) => n + 1);
+    }
     if (route.name === 'home' && location.hash && location.hash !== '#/') go({ name: 'home' }, { replace: true });
+    // error 只讀換頁當下的值；列入依賴會在 404 當下立刻清除重試成迴圈。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route]);
 
   useEffect(() => {
@@ -189,8 +198,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    loadIndex().then(setIndex).catch((e) => { console.error(e); setError('load-failed'); });
-  }, []);
+    if (index) return;
+    let stale = false;
+    loadIndex()
+      .then((loaded) => { if (!stale) setIndex(loaded); })
+      .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
+    return () => { stale = true; };
+  }, [index, loadRetry]);
 
   const lessonId = 'lessonId' in route ? route.lessonId : null;
   // Use the same known-lesson star total as Home; keep old backup data intact.
@@ -211,7 +225,7 @@ export default function App() {
       .then((l) => setLessons((prev) => ({ ...prev, [l.id]: l })))
       .catch((e) => { if (!stale) { console.error(e); setError('load-failed'); } });
     return () => { stale = true; };
-  }, [accessibleLessonId, lessons]);
+  }, [accessibleLessonId, lessons, loadRetry]);
 
   // Saving and exporting must use the same current view. Preserve unsaved
   // work only while the backing storage has not changed.
@@ -353,6 +367,7 @@ export default function App() {
             data-testid="btn-error-home"
             onClick={() => {
               setError('');
+              setLoadRetry((n) => n + 1);
               go({ name: 'home' });
             }}
           >
