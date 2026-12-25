@@ -73,6 +73,8 @@ export function DictationRecall({
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const drawingRef = useRef<{ pointerId: number; points: Pt[] } | null>(null);
+  // Reserve the per-question transition before React commits the next render.
+  const phaseRef = useRef<'writing' | 'result' | 'advancing'>('writing');
   const [strokes, setStrokes] = useState<Pt[][]>([]);
   const [current, setCurrent] = useState<Pt[]>([]);
   const [result, setResult] = useState<DictationScore | null>(null);
@@ -106,7 +108,7 @@ export function DictationRecall({
   };
 
   const startStroke = (e: React.PointerEvent) => {
-    if (result || !e.isPrimary || e.button !== 0 || drawingRef.current) return;
+    if (phaseRef.current !== 'writing' || !e.isPrimary || e.button !== 0 || drawingRef.current) return;
     e.preventDefault();
     boardRef.current?.setPointerCapture(e.pointerId);
     const p = toBoard(e);
@@ -136,7 +138,7 @@ export function DictationRecall({
   };
 
   const submit = () => {
-    if (result) return;
+    if (phaseRef.current !== 'writing') return;
     discardStroke();
     if (strokes.length === 0) {
       setBlankReminders((n) => n + 1);
@@ -144,6 +146,7 @@ export function DictationRecall({
       return;
     }
     const scored = scoreDictation(data.hanziWriter.medians, strokes);
+    phaseRef.current = 'result';
     setResult(scored);
     onResult(scored.score);
     const band = dictationBand(scored.score, forExam ? passThreshold(examRound) : 60);
@@ -287,7 +290,7 @@ export function DictationRecall({
               className="big-btn" data-ui="secondary-btn"
               data-testid="btn-dictation-clear"
               disabled={strokes.length === 0}
-              onClick={() => { discardStroke(); setStrokes([]); }}
+              onClick={() => { if (phaseRef.current !== 'writing') return; discardStroke(); setStrokes([]); }}
             >
               清除重寫
             </button>
@@ -314,7 +317,11 @@ export function DictationRecall({
               type="button"
               className="big-btn big-btn-primary" data-ui="primary-btn"
               data-testid="btn-dictation-next"
-              onClick={onNext}
+              onClick={() => {
+                if (phaseRef.current !== 'result') return;
+                phaseRef.current = 'advancing';
+                onNext();
+              }}
             >
               {nextLabel}
             </button>
