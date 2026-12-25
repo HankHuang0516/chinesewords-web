@@ -1,15 +1,27 @@
 /** 故事文字的一段：從哪裡開始（相對文字最上面）、多高。 */
-export interface TextPart { top: number; height: number }
+export interface TextPart { top: number; height: number; chars?: number }
 
 /** 把量到的字排成一列一列：上緣差不到半個字高就是同一列。 */
-export function rowsOf(boxes: readonly { top: number; bottom: number }[]): { top: number; bottom: number }[] {
-  const rows: { top: number; bottom: number }[] = [];
+export function rowsOf<T extends { top: number; bottom: number; chars?: number }>(
+  boxes: readonly T[],
+): { top: number; bottom: number; chars?: number }[] {
+  const rows: { top: number; bottom: number; chars?: number }[] = [];
   for (const box of [...boxes].sort((a, b) => a.top - b.top)) {
     const row = rows[rows.length - 1];
-    if (row && box.top < (row.top + row.bottom) / 2) row.bottom = Math.max(row.bottom, box.bottom);
-    else rows.push({ ...box });
+    if (row && box.top < (row.top + row.bottom) / 2) {
+      row.bottom = Math.max(row.bottom, box.bottom);
+      if (box.chars !== undefined) row.chars = (row.chars ?? 0) + box.chars;
+    } else rows.push({ top: box.top, bottom: box.bottom, ...(box.chars !== undefined ? { chars: box.chars } : {}) });
   }
   return rows;
+}
+
+/** 錄音進度（0..1）落在第幾段：starts 是每段起始字數佔整頁的比例。
+ *  看板 #1019：照錄音進度自動換段，孩子手動翻過就不再自動換（Storybook 把關）。 */
+export function partForProgress(starts: readonly number[], progress: number): number {
+  let part = 0;
+  for (let i = 1; i < starts.length; i++) if (progress >= starts[i]) part = i;
+  return part;
 }
 
 /** 書頁放不下整頁文字時，一段放幾列就翻頁，不會切到半列。放得下就只有一段。
@@ -41,7 +53,14 @@ export function splitRows(rows: readonly { top: number; bottom: number }[], room
     prev.end -= 1;
     last.start -= 1;
   }
-  return spans.map((s) => ({ top: rows[s.start].top, height: rows[s.end].bottom - rows[s.start].top }));
+  // 看板 #1019：列上可能帶字數（rowsOf 累計），算每段字數給錄音進度換段用。
+  const counted = rows as readonly { top: number; bottom: number; chars?: number }[];
+  return spans.map((s) => ({
+    top: rows[s.start].top,
+    height: rows[s.end].bottom - rows[s.start].top,
+    ...(counted.some((r) => r.chars !== undefined)
+      ? { chars: counted.slice(s.start, s.end + 1).reduce((n, r) => n + (r.chars ?? 0), 0) } : {}),
+  }));
 }
 
 /** 故事標題顯示／朗讀文字：拿掉資料裡的注音大括號記號（如「書裡的{˙ㄉㄜ}朋友」→「書裡的朋友」）。
