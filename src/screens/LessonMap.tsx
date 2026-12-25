@@ -221,7 +221,7 @@ export function LessonMap({
         </div></div> : <span className="topbar-spacer" />}
       </header>
       {clay && <>
-        <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />
+        <Art id="ui/stage-skins/map-kids-full" className="clay-map-kids" decorative />
         <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />
         {canContinue && <button className="clay-map-next" type="button" aria-label="繼續這一課" onClick={resume}>
           <Art id="ui/stage-skins/map-next" decorative />

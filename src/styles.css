@@ -1723,12 +1723,9 @@ html, body, #root, button, .screen {
   background: #fff5df;
   box-shadow: 0 3px 0 #89592566;
 }
-.clay-stroke .stroke-hint .stroke-step-eye {
-  width: 40px;
-  height: 34px;
-  object-fit: contain;
-  flex: 0 0 40px;
-}
+/* 高度跟原本那塊一樣（眼睛圖 44px），下面的按鈕留在原位 */
+.clay-stroke .stroke-hint.stroke-hint-idle { visibility: hidden; }
+.clay-stroke .stroke-hint.stroke-hint-idle::before { content: ''; height: 44px; }
 
 /* Enlarge the approved pair without spending space from the drag targets. */
 .flow-sentence.flow-screen .practice-lesson-art {
@@ -1946,7 +1943,6 @@ html, body, #root, button, .screen {
 @media (max-height: 699px) {
   .flow-word.flow-screen .practice-lesson-art { height: clamp(76px, 14dvh, 112px); }
 }
-.clay-stroke .stroke-hint .stroke-step-eye { width: 49px; height: 44px; flex-basis: 49px; }
 
 /* These are earned quiz stars, not the character-completion tally. */
 .home .lesson-star-count { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font-size:clamp(16px,2.5vw,18px); }

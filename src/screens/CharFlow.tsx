@@ -372,8 +372,8 @@ function CharStroke({
         </button>
       </div>
       <div className="r2-stroke-message">
-        <p className="stroke-hint flow-mascot-inline" role="status">
-          {phase === 'animating' && <>看筆順 <Art id="ui/eye" className="stroke-step-eye" decorative /></>}
+        {/* 播放筆順時不再多一塊「看筆順」：播放鈕下面已經寫「筆順」。留住位置，按鈕不跳動。 */}
+        <p className={`stroke-hint flow-mascot-inline${phase === 'animating' ? ' stroke-hint-idle' : ''}`} role="status">
           {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>

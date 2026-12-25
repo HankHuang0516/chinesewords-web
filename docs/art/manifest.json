@@ -1,8 +1,8 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15002,
+ "total": 15003,
  "counts": {
-  "介面圖示": 91,
+  "介面圖示": 92,
   "課卡圖示": 292,
   "生字句子圖": 5566,
   "測驗圖": 2429,
@@ -538,6 +538,18 @@
    "maxBytes": 30720,
    "screens": [
     "課程地圖"
+   ]
+  },
+  {
+   "id": "ui/stage-skins/map-kids-full",
+   "path": "public/art/ui/stage-skins/map-kids-full.webp",
+   "kind": "介面圖示",
+   "lesson": null,
+   "art": "拍拍手的兩位小朋友（全身，站在草地上）",
+   "maxBytes": 61440,
+   "screens": [
+    "課程地圖",
+    "關於"
    ]
   },
   {

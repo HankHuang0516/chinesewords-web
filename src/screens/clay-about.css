@@ -176,17 +176,14 @@
 /* #69 next 5 (r6): about panel to target height, confirm button and
    listening girl at target anchors; #root + !important beats
    clay-round-one which loads after this file in the bundle. */
-#root .clay-about .r1-about-listener{position:absolute;z-index:1;pointer-events:none;object-fit:cover;object-position:top}
 #root .clay-about .r1-about-confirm{position:absolute;z-index:6;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font-size:var(--fs-xl);font-weight:700;box-shadow:0 4px 0 #d96a1e;cursor:pointer}
 @media (min-width:641px){
  #root .clay-about .about-box{min-height:500px!important}
  #root .clay-about .r1-about-confirm{left:375px;top:488px;width:247px;height:83px}
- #root .clay-about .r1-about-listener{left:220px;top:553px;width:192px;height:203px}
 }
 @media (max-width:640px){
  #root .clay-about .about-box{min-height:255px!important}
  #root .clay-about .r1-about-confirm{left:110px;top:534px;width:144px;height:60px;font-size:var(--fs-md)}
- #root .clay-about .r1-about-listener{left:111px;top:634px;width:122px;height:136px}
 }
 @media (min-width:641px){
  #root .clay-about .about-list{transform:translateY(-78px)!important}
@@ -208,7 +205,6 @@
    section box is the explanation panel itself; links keep their place
    and paint above the listening girl. Extra top padding keeps the
    build line clear of the rainbow emblem bbox. */
-#root .clay-about .r1-about-listener{z-index:0}
 #root .clay-about .about-list{margin-top:0!important}
 #root .clay-about .about-links{position:relative;z-index:2;margin-top:0;margin-bottom:0;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-8)}
 @media (min-width:641px){
@@ -272,7 +268,6 @@
 }
 #root .clay-about .r1-about-confirm{box-shadow:0 6px 0 #d96a1e,inset 0 3px 0 #ffd9a8!important;border-bottom:4px solid #e07b2a!important}
 
-#root .clay-about .r1-about-listener{z-index:3!important}
 
 /* #112 deploy quick-check fix (cw-audit --quick 4 findings on /about):
    1) 360px: r8 pinned the tool buttons at left:206px, so the second
@@ -316,7 +311,6 @@
  #root .clay-about .r1-about-tools{left:758px!important;width:244px!important}
  #root .clay-about .r1-about-tools .round-btn{width:116px!important;height:116px!important}
  #root .clay-about .topbar>.round-btn{width:122px!important;height:122px!important;transform:translate(1px,-9px)!important}
- #root .clay-about .r1-about-listener{left:238px!important}
  #root .clay-about .r1-about-kids{clip-path:inset(0 28% 0 0)!important}
 }
 @media (max-width:640px){
@@ -324,7 +318,6 @@
  #root .clay-about .r1-about-tools .round-btn{width:84px!important;height:84px!important}
  #root .clay-about .r1-about-mobile-cast img:first-child{clip-path:inset(0 22% 0 0)!important;transform:translate(-29px,-20px)!important}
  #root .clay-about .r1-about-mobile-cast img:last-child{width:150px!important;height:216px!important;max-height:none!important;object-fit:cover!important;object-position:top center!important;transform:translate(42px,-83px)!important}
- #root .clay-about .r1-about-listener{left:123px!important}
 }
 @media (max-width:375px){
  #root .clay-about .r1-about-mobile-cast img:last-child{transform:translate(24px,-83px)!important}
@@ -415,14 +408,12 @@
  #root .clay-about .r1-about-emblem::after{left:432px;top:386px;width:62px;height:82px}
  #root .clay-about .r1-about-emblem::before{left:386px;top:560px;width:128px;height:20px}
  #root .clay-about .r1-about-kids{clip-path:inset(0 28% 38% 0)!important}
- #root .clay-about .r1-about-listener{clip-path:inset(0 0 34% 0)!important}
  #root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:transparent}
 }
 @media (max-width:640px){
  #root .clay-about .r1-about-emblem::after{left:168px;top:276px;width:40px;height:54px}
  #root .clay-about .r1-about-emblem::before{left:152px;top:382px;width:92px;height:16px}
  #root .clay-about .r1-about-mobile-cast img:first-child{clip-path:inset(0 22% 30% 0)!important}
- #root .clay-about .r1-about-listener{clip-path:inset(0 0 30% 0)!important}
  #root .clay-about .topbar::before{content:"";position:absolute;pointer-events:none;z-index:1;background:transparent}
 }
 @media (max-width:375px){
@@ -450,7 +441,6 @@
 @media (min-width:641px){
  #root .clay-about .topbar::after{content:"";position:absolute;left:300px;top:112px;width:424px;height:96px;pointer-events:none;z-index:1;border:8px solid #f2a93b;border-bottom:none;border-radius:var(--radius-pill);background:transparent;box-shadow:var(--shadow-1)}
  #root .clay-about .r1-about-kids{clip-path:inset(0 28% 30% 0)!important}
- #root .clay-about .r1-about-listener{clip-path:inset(0 0 26% 0)!important}
  #root .clay-about .r1-about-emblem::before{left:380px;top:550px;width:140px;height:40px}
 }
 @media (max-width:640px){
@@ -459,7 +449,6 @@
  #root .clay-about .map-title::after{right:-26px}
  #root .clay-about .topbar::before{left:2px;top:618px;width:300px;height:143px}
  #root .clay-about .r1-about-mobile-cast img:first-child{clip-path:inset(0 22% 22% 0)!important}
- #root .clay-about .r1-about-listener{clip-path:inset(0 0 22% 0)!important}
  #root .clay-about .r1-about-emblem::before{left:148px;top:372px;width:100px;height:29px}
 }
 @media (max-width:375px){
@@ -502,7 +491,7 @@
 #root .clay-about .about-list{transform:none !important;position:relative;z-index:2}
 #root .clay-about .about-links{transform:none !important;position:relative;z-index:2}
 #root .clay-about .r1-about-mobile-cast{transform:none !important}
-#root .clay-about .r1-about-girl,#root .clay-about .r1-about-listener{z-index:0 !important}
+#root .clay-about .r1-about-girl{z-index:0 !important}
 #root .clay-about .r1-about-confirm{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:min(280px,calc(100vw - 32px)) !important;display:block;margin-top:var(--space-16) !important;margin-bottom:var(--space-16) !important;margin-inline:auto !important;z-index:3}
 #root .clay-about .r1-about-emblem{z-index:0 !important}
 #root .clay-about .about-box{position:relative;z-index:2}
@@ -516,7 +505,6 @@
    heading box (top 729); lift her so the box ends above the heading. */
 @media (max-width:640px){
  #root .clay-about .r1-about-emblem{display:none!important}
- #root .clay-about .r1-about-listener{top:588px!important}
 }
 @media (max-width:640px){
  /* cast girl box top 390 crossed last paragraph box bottom 408 (real font) */
@@ -537,4 +525,17 @@
  #root .clay-about .about-links>*{width:89%!important;margin-inline:auto!important}
  #root .clay-about .r1-about-confirm{width:calc(min(94vw,410px)*0.89)!important;max-width:calc(100vw - 32px)!important}
  #root .clay-about{background:linear-gradient(180deg,transparent 55%,rgba(214,164,110,.55) 100%)!important}
+}
+
+/* 小朋友要有腳：左邊只露男孩（全身），右邊是女孩，各站各的，不再平平切掉。 */
+@media (min-width:641px){
+ #root .clay-about .r1-about-kids{left:max(4px,calc(13% - 90px))!important;top:478px!important;width:322px!important;height:300px!important;object-fit:contain!important;clip-path:inset(0 50.4% 0 0)!important}
+}
+@media (min-width:641px) and (orientation:portrait){
+ #root .clay-about .r1-about-kids{top:610px!important}
+ #root .clay-about .r1-about-girl{top:576px!important}
+}
+@media (max-width:640px){
+ #root .clay-about .r1-about-mobile-cast img:first-child{width:200px!important;height:186px!important;max-height:none!important;margin-right:-99px;object-fit:contain!important;clip-path:inset(0 50.4% 0 0)!important}
+ #root .clay-about .r1-about-mobile-cast img:last-child{object-fit:contain!important}
 }
