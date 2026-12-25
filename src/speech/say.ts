@@ -3,7 +3,7 @@ import { isSharedRecording, mediaUrl, sharedMediaEnabled } from '../media/shared
 import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
 import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
-import { findRecording } from './voice-library';
+import { findRecording, recordingLookup, type RecordingLookup } from './voice-library';
 import { dictationPromptVariants } from '../dictation/prompt';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
@@ -71,8 +71,8 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
 let playbackId = 0;
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[] };
-const textPart = (value: string, scope?: string): Part => ({ kind: 'text', value, scope });
+type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[]; noFallback?: boolean };
+const textPart = (value: string, scope?: string, noFallback = false): Part => ({ kind: 'text', value, scope, noFallback });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
 export function say(text: string, onDone?: () => void, onProgress?: (progress: number) => void): void {
@@ -86,6 +86,13 @@ export function say(text: string, onDone?: () => void, onProgress?: (progress: n
     ? [{ kind: 'cloze', value: text.split(SPOKEN_PAUSE).join(BLANK_MARK), pieces: parts }] : parts, onDone, undefined, onProgress);
 }
 
+// 看板 #1060（Mac 21:33）：TTS watchdog 秒數照字數算，長句不能 3.5 秒就當念完、
+// 後段疊上去；短句維持 3.5 秒下限，onend 不觸發時仍能往下走不卡住。
+export function utterWatchdogMs(text: string, rate: number): number {
+  const chars = text.replace(/[，。！？、；：「」『』（）\s]/g, '').length;
+  return Math.max(3500, Math.ceil((chars * 700) / rate));
+}
+
 function utter(text: string, onEnd: () => void, onProgress?: (progress: number) => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
@@ -97,6 +104,8 @@ function utter(text: string, onEnd: () => void, onProgress?: (progress: number) 
   if (!v) { onEnd(); return; } u.voice = v;
   let finished = false;
   const done = () => { if (!finished) { finished = true; onEnd(); } };
+  // 看板 #1060：裝置 TTS onend 不觸發時不能卡住後段；秒數照字數算（見 utterWatchdogMs）。
+  setTimeout(done, utterWatchdogMs(clean, u.rate));
   u.onend = done;
   u.onerror = done;
   // 看板 #1019：TTS 沒有錄音時間軸，用念到的字位當進度。
@@ -133,7 +142,7 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       } catch (error) { mediaFailure(error); }
       return;
     }
-    const fallback = () => { if (active()) utter(part.value, next, onProgress); };
+    const fallback = () => { if (!active()) return; if (part.noFallback) next(); else utter(part.value, next, onProgress); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
@@ -268,10 +277,36 @@ export function sayFeedback(kind: FeedbackKind, detail?: string): void {
 // 前後段錄音由 Mac 放 common 索引（索引字即下列文字）；中段用現有字卡錄音。
 const WRONG_RETRY_LINES = ['再試試看', '沒關係，再試一次', '加油，再想一想'];
 let wrongRetryIndex = 0;
+// 看板 #1060（Mac 定案）：字卡有錄音才念三段「這個是＋字卡錄音＋重試詞」；
+// 確定沒有單字錄音（拼句／拼詞／小測驗選到非本課字）就不念「這個是」，
+// 直接念重試詞，不留話沒講完的感覺，也不用裝置 TTS 冒充老師錄音。
+// 索引載不到（不知道有沒有錄音）照舊三段退裝置 TTS 鼓勵，不靜默
+// （e2e learning-feedback「沒有錄音檔時連續拖錯也會輪流鼓勵」守這條）。
+export function wrongCardParts(charSay: string, retry: string, lookup: RecordingLookup): Part[] {
+  if (lookup === 'missing') return [textPart(retry, undefined, true)];
+  const noFallback = lookup === 'found';
+  return [
+    textPart('這個是', undefined, noFallback),
+    { kind: 'pause', value: '' },
+    textPart(charSay, undefined, noFallback),
+    { kind: 'pause', value: '' },
+    textPart(retry, undefined, noFallback),
+  ];
+}
 export function sayWrongCard(charSay: string): void {
   if (!currentSettings().voice) return;
   const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
-  playParts([textPart('這個是'), { kind: 'pause', value: '' }, textPart(charSay), { kind: 'pause', value: '' }, textPart(retry)]);
+  // 先查字卡錄音在不在再開口；查詢期間小朋友再拿卡／選對／離開，
+  // stopSaying 會推進 playbackId，舊查詢回來就不再出聲。
+  const startedAt = playbackId;
+  const play = (lookup: RecordingLookup) => {
+    if (playbackId !== startedAt) return;
+    playParts(wrongCardParts(charSay, retry, lookup));
+  };
+  void recordingLookup(charSay).then(
+    play,
+    (error) => { console.error(error); play('unavailable'); },
+  );
 }
 
 /** #1028 再聽一次只念該字，不重念前導。 */
