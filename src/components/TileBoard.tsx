@@ -125,7 +125,7 @@ export function TileBoard({
         if (slotRect && tileRect) {
           returningRef.current = true;
           setReturning({ tileId, fromX: slotRect.left + slotRect.width / 2, fromY: slotRect.top + slotRect.height / 2, toX: tileRect.left + tileRect.width / 2, toY: tileRect.top + tileRect.height / 2, started: false });
-          requestAnimationFrame(() => requestAnimationFrame(() => setReturning((r) => (r ? { ...r, started: true } : r))));
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(() => setReturning((r) => (r ? { ...r, started: true } : r))));
           setTimeout(() => { returningRef.current = false; setReturning(null); }, 950);
         }
         if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong', '再試一次');

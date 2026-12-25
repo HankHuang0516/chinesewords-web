@@ -22,5 +22,5 @@ describe('看板 #983 ㄅㄆㄇ 老師聲音', () => {
     for (const k of words) expect(seconds(bytes(index.files[k])), k).toBeGreaterThan(0.6);
     for (const k of symbols) expect(seconds(bytes(index.files[k])), k).toBeGreaterThan(1.6);
   });
-  it('換了檔就換版本，回頭客才不會聽到舊的', () => expect(index.version).toBe('bpmf-1225'));
+  it('換了檔就換版本，回頭客才不會聽到舊的', () => expect(index.version).toBe('bpmf-1225b'));
 });
