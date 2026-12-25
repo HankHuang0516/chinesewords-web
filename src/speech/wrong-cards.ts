@@ -27,12 +27,37 @@ export function wrongCardRecordingTexts(target: WrongCardTarget): string[] {
   return [target.say ?? target.char];
 }
 
+interface WrongCardChar {
+  char: string;
+  zhuyin: string;
+  say?: string;
+  words?: readonly { w: string; ruby: readonly { c: string; z: string | null }[] }[];
+  otherReadings?: readonly unknown[];
+}
+
+/**
+ * say 的實際讀音：由 say 裡含的詞在 words 的 ruby 判定（首現讀音），
+ * 不可以直接等於字卡 zhuyin——k1-06 長字卡ㄓㄤˇ、say「長，好長的長」
+ * 實際讀ㄔㄤˊ，照字卡注音判會在牌面ㄓㄤˇ時播錯讀音（muse-15 退回）。
+ * say 詞不在 words 查不到讀音時：多音字（otherReadings 非空）回 undefined
+ * 不播 say；非多音字才用字卡 zhuyin。
+ */
+function sayReading(own: WrongCardChar): string | undefined {
+  if (!own.say) return undefined;
+  for (const word of own.words ?? []) {
+    if (!own.say.includes(word.w)) continue;
+    const reading = word.ruby.find((r) => r.c === own.char && r.z)?.z;
+    if (reading) return reading;
+  }
+  return own.otherReadings?.length ? undefined : own.zhuyin;
+}
+
 /** 放錯時念的、進題時先抓的，同一個算法，兩邊不會抓到不同的錄音。 */
 export function wrongCardTarget(
-  chars: readonly { char: string; zhuyin: string; say?: string }[], char: string, zhuyin: string | null | undefined,
+  chars: readonly WrongCardChar[], char: string, zhuyin: string | null | undefined,
 ): WrongCardTarget {
   const own = chars.find((c) => c.char === char);
-  return { char, zhuyin: zhuyin ?? null, say: own?.say, sayZhuyin: own?.zhuyin };
+  return { char, zhuyin: zhuyin ?? null, say: own?.say, sayZhuyin: own ? sayReading(own) : undefined };
 }
 
 /**

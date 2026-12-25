@@ -46,3 +46,21 @@ it('進題先抓的跟放錯時念的是同一支：都照畫面注音找', () =
   expect(wrongCardRecordingTexts(wrongCardTarget(chars, '長', 'ㄓㄤˇ'))).toEqual(['長（ㄓㄤˇ）', '長，長大的長']);
   expect(wrongCardRecordingTexts(wrongCardTarget(chars, '短', null))).toEqual([]);
 });
+
+it('say 實際讀音與字卡注音不同：不播 say（k1-06 長ㄓㄤˇ／好長ㄔㄤˊ，muse-15 退回）', () => {
+  const lesson = JSON.parse(readFileSync('public/content/k1-06.json', 'utf8')) as { chars: Parameters<typeof wrongCardTarget>[0] };
+  // 牌面ㄓㄤˇ：say「長，好長的長」實際讀ㄔㄤˊ，不得列候選，只找同讀音 key。
+  expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, '長', 'ㄓㄤˇ'))).toEqual(['長（ㄓㄤˇ）']);
+  // 牌面ㄔㄤˊ：say 讀音相符，可播。
+  expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, '長', 'ㄔㄤˊ')))
+    .toEqual(['長（ㄔㄤˊ）', '長，好長的長']);
+});
+
+it('多音字 say 讀音查不到（say 詞不在 words）：不播 say，不退回字卡注音', () => {
+  const chars = [{
+    char: '化', zhuyin: 'ㄏㄨㄚˋ', say: '化，慢化的化',
+    words: [{ w: '變化', ruby: [{ c: '變', z: 'ㄅㄧㄢˋ' }, { c: '化', z: 'ㄏㄨㄚˋ' }] }],
+    otherReadings: [['ㄏㄨㄚ', ['化緣']]] as [string, string[]][],
+  }];
+  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '化', 'ㄏㄨㄚˋ'))).toEqual(['化（ㄏㄨㄚˋ）']);
+});
