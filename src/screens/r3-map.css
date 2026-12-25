@@ -133,6 +133,8 @@
 #root .clay-lesson-map .topbar>.round-btn{margin:0 !important;z-index:20 !important}
 #root .clay-lesson-map .topbar>.round-btn{position:fixed !important;top:var(--space-16) !important;left:var(--space-16) !important}
 #root .clay-lesson-map .companion-bubble{min-width:220px !important}
+/* 看板 #1063：泡泡改顯示錄音句「嘿！今天玩找字！」後變寬，768 寬壓到地圖小朋友的臉；窄版縮字級與最小寬 */
+@media (max-width:900px){#root .clay-lesson-map .companion-bubble{min-width:0 !important}#root .clay-lesson-map .companion-bubble,#root .clay-lesson-map .companion-bubble-text{font-size:20px !important}}
 
 /* 看板 #155 快檢：陪伴列回到文件流，不再絕對定位蓋住課名 */
 #root .clay-lesson-map .map-companions{position:relative !important;top:auto !important;left:auto !important;display:flex;justify-content:center;margin-top:var(--space-8) !important;margin-bottom:var(--space-8) !important;margin-inline:auto !important}
