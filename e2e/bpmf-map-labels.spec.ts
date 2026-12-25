@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const ids = Array.from({ length: 10 }, (_, i) => `bpmf-${String(i + 1).padStart(2, '0')}`);
 
-for (const [width, height] of [[360, 640], [360, 800], [390, 844], [412, 730], [768, 1024], [1280, 800]]) {
+for (const [width, height] of [[320, 568], [568, 320], [360, 640], [360, 800], [390, 844], [412, 730], [768, 1024], [1280, 800]]) {
   test(`地圖 ${width}×${height}：注音看得清楚、不蓋住圖示和別站；星星格數＝這一關最多幾顆`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.addInitScript(() => localStorage.setItem('bpmf-voice-note-seen', '1'));
