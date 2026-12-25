@@ -14,7 +14,7 @@ describe('#980 拼句注音默認隱藏、答錯浮現', () => {
   it('拼句 show+build 默認隱藏、答錯 1.2s 淡入浮現', () => {
     expect(flow).toContain('sentZhuyinRevealed');
     expect(flow).toContain('r4-sentence-stage');
-    expect(flow).toMatch(/onWrong=\{\(\) => setSentZhuyinRevealed\(true\)\}/);
+    expect(flow).toContain('setSentZhuyinRevealed(true); sayWrongCard');
     expect(css).toContain('transition: opacity 1.2s ease');
     expect(css).toMatch(/\.r4-sentence-stage\.zhuyin-hidden \.ruby-zhuyin \{ opacity: 0; \}/);
     expect(css).toMatch(/\.r4-sentence-stage\.zhuyin-revealed \.ruby-zhuyin \{ opacity: 1; \}/);

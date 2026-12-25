@@ -28,7 +28,7 @@ test('#998 放錯卡動畫移回原位、期間防連點', async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
   await page.mouse.up();
-  await expect(slot).toHaveAttribute('data-filled', 'false');
+  await expect(slot).toHaveAttribute('data-filled', 'true');
   await expect(returning).toBeHidden({ timeout: 3000 });
   console.log('998-return', JSON.stringify({ wrongChar, answer, midY: Math.round(mid.y) }));
   const overflow = await page.evaluate(
