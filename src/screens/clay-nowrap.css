@@ -142,9 +142,10 @@
     padding-inline: var(--space-4);
   }
   #root main.clay-r2-quiz .quiz-sentence .slots > .ruby .ruby-zhuyin {
+    /* 注音欄寬要含聲調：以前固定 16px，聲調會掛到隔壁的字或空格上 */
     min-width: 0;
-    margin-left: 0;
-    width: var(--fs-xs);
+    margin-left: var(--zhuyin-gap);
+    width: max-content;
     flex: none;
   }
   /* 看板 #192：句子注音字同字卡用大字表 char-48（A/C），不縮到表外；
