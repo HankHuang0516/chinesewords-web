@@ -1,0 +1,50 @@
+import { useEffect } from 'react';
+import { currentSettings } from '../settings/settings';
+import { preloadFirstVoice } from './voice-library';
+
+// 看板 #1060（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
+// 多音字（長／樂／的…）只看字會播到別的讀音。單字補錄索引 key 約定
+// 「字（注音）」（如「長（ㄔㄤˊ）」）；本課字卡 say 只有讀音與畫面注音
+// 相同時才可播。找不到同讀音錄音＝確定缺錄音，只念重試詞，
+// 不可以退回只看字（裸字 key／不同讀音 say 都不可播）。
+export interface WrongCardTarget {
+  char: string;
+  /** 畫面注音；null＝畫面無注音、讀音不明，不查任何錄音（當缺錄音）。 */
+  zhuyin?: string | null;
+  /** 本課字卡 say 文字與其讀音，讀音與畫面注音相同才列候選。 */
+  say?: string;
+  sayZhuyin?: string;
+}
+
+export function wrongCardRecordingTexts(target: WrongCardTarget): string[] {
+  if (target.zhuyin === null) return [];
+  if (target.zhuyin) {
+    return [
+      `${target.char}（${target.zhuyin}）`,
+      ...(target.say && target.sayZhuyin === target.zhuyin ? [target.say] : []),
+    ];
+  }
+  return [target.say ?? target.char];
+}
+
+/** 放錯時念的、進題時先抓的，同一個算法，兩邊不會抓到不同的錄音。 */
+export function wrongCardTarget(
+  chars: readonly { char: string; zhuyin: string; say?: string }[], char: string, zhuyin: string | null | undefined,
+): WrongCardTarget {
+  const own = chars.find((c) => c.char === char);
+  return { char, zhuyin: zhuyin ?? null, say: own?.say, sayZhuyin: own?.zhuyin };
+}
+
+/**
+ * 進到一題時，先抓這一題幾個選項的單字錄音，放錯才不用等（看板 #1060）。
+ * 上千支單字只在這裡抓，開課時一支都不抓。key 換了才算換題，重畫不重抓。
+ */
+export function usePreloadWrongCards(key: string, targets: readonly WrongCardTarget[]): void {
+  useEffect(() => {
+    if (!currentSettings().voice) return;
+    for (const texts of new Set(targets.map((t) => JSON.stringify(wrongCardRecordingTexts(t))))) {
+      void preloadFirstVoice(JSON.parse(texts) as string[]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- targets 跟著 key 走
+  }, [key]);
+}

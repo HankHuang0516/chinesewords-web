@@ -9,6 +9,7 @@ import { StarBurst } from '../components/Stars';
 import { starsForHearts } from '../progress/progress';
 import { SPOKEN_PAUSE, say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
+import { usePreloadWrongCards, wrongCardTarget } from '../speech/wrong-cards';
 import { MascotReaction } from '../components/MascotReaction';
 import { playCelebrationSound } from '../fx/celebration-sound';
 import { celebrate, centerOf } from '../fx/celebrate';
@@ -108,6 +109,7 @@ export function Quiz({
       rotate: 0,
     }));
   }, [item, lesson, quizIndex, itemIdx]);
+  usePreloadWrongCards(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, tiles.map((t) => wrongCardTarget(lesson.chars, t.item.c, t.item.z)));
 
   if (!quiz || !item) {
     return (
@@ -157,8 +159,7 @@ export function Quiz({
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
       // 看板 #998：邊念「這個是X，再試試看」邊動畫移回（TileBoard）。
-      const ch = lesson.chars.find((c) => c.char === chose);
-      sayWrongCard({ char: chose, zhuyin: zhuyin ?? null, say: ch?.say, sayZhuyin: ch?.zhuyin });
+      sayWrongCard(wrongCardTarget(lesson.chars, chose, zhuyin));
     }
     return true;
   };
