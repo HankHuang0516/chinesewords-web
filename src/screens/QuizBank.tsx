@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { quizBankChoices } from '../data/quiz-bank';
 import { questionSequence } from '../data/question-sequence';
-import { say, sayFeedback, stopSaying } from '../speech/say';
+import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { Art, ScreenBg } from '../art/Art';
 import { MascotReaction } from '../components/MascotReaction';
 import './quiz-bank.css';
@@ -51,7 +51,10 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
       sayFeedback('correct');
     } else {
       setWrong(choice);
-      sayFeedback('wrong');
+      // 看板 #1060 Dot 退回：題庫挑戰選錯也要三段「這個是＋字卡錄音＋重試詞」，
+      // 與小測驗／拼詞／拼句同一入口；單字用本課字卡 say，非單字選項用選項文字查錄音，
+      // 缺錄音照 Mac 定案只念重試詞，不用裝置 TTS 冒充。
+      sayWrongCard(lesson.chars.find((ch) => ch.char === choice)?.say ?? choice);
     }
   };
 

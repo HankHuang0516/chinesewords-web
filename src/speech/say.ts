@@ -203,18 +203,39 @@ function resolveRecordingUrl(url: string): Promise<string> {
   return promise;
 }
 
+// 看板 #1060 Dot 退回：MP3 已觸發 play 但媒體載入卡住、無 ended/error 時，
+// 序列不能停在中段（只念「這個是」＋中段嘗試、重試詞不播）。
+// 以「播放進度停滯」判卡住：currentTime 持續前進的正常長音檔永不截斷；
+// 連續 4 秒無進度（含 .b64 解碼 fetch 卡住、metadata 未到）才跳下一段。
+export const MEDIA_STALL_MS = 4000;
+
 function playFile(url: string, rate: number, active: () => boolean, next: () => void, onProgress: ((progress: number) => void) | undefined, fallback: () => void) {
   if (typeof Audio === 'undefined') { fallback(); return; }
   const audio = audioElement ??= new Audio();
   let finished = false;
+  let stallTimer: ReturnType<typeof setInterval> | undefined;
   const settle = (action?: () => void) => {
     if (!active() || finished) return;
     finished = true;
+    clearInterval(stallTimer);
     audio.onended = null;
     audio.onerror = null;
     audio.ontimeupdate = null;
     action?.();
   };
+  let lastTime = -1;
+  let lastAdvanceAt = Date.now();
+  stallTimer = setInterval(() => {
+    if (!active() || finished) { clearInterval(stallTimer); return; }
+    if (audio.currentTime !== lastTime) {
+      lastTime = audio.currentTime;
+      lastAdvanceAt = Date.now();
+    } else if (Date.now() - lastAdvanceAt >= MEDIA_STALL_MS) {
+      // 停滯限時恢復：停掉卡住的媒體，往下播下一段（選錯三段即重試詞）。
+      try { audio.pause(); } catch { /* 已停 */ }
+      settle(next);
+    }
+  }, 500);
   void resolveRecordingUrl(url).then(resolved => {
     if (!active() || finished) return;
     audio.onended = () => settle(next);
