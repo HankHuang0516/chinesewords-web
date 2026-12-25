@@ -14,7 +14,7 @@ export interface StoryStage {
 // 10 組關卡、10 個本領：揮手→跳→轉圈→拍手（story.md 明列前段），
 // 之後抱抱、搖一搖、唱歌、跳舞、開大門、謝謝揮手（story.md 後段唱歌跳舞、打開大門）。
 // segment 只在該組已學會時顯示；還沒學會（首頁下一組、LessonMap 未學）一律用
-// upcomingSegment 的「想學」未完成敘述，避免與「下一組學會…」自相矛盾。
+// upcomingSegment 的「想學」未完成敘述，避免與「下一個是…」自相矛盾。
 export const STORY_STAGES: Omit<StoryStage, 'lessonIndex'>[] = [
   { ability: '揮手', segment: '圓圓剛捏好，學會揮手打招呼。', upcomingSegment: '圓圓剛捏好，想學揮手打招呼。' },
   { ability: '跳', segment: '圓圓學會跳一下，好開心。', upcomingSegment: '圓圓想學跳一下，跳完好開心。' },

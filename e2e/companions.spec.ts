@@ -38,11 +38,11 @@ async function seedLearnedGroups(page: Page, groups: number) {
 
 test('主線：逐組完成多一個本領，重開保留', async ({ page }, info) => {
   await seedLearnedGroups(page, 0);
-  await expect(page.getByTestId('story-progress')).toContainText('學會 0 組');
+  await expect(page.getByTestId('story-progress')).toContainText('圓圓會 0 個本領');
   await expect(page.locator('[data-testid="story-ability"][data-unlocked="true"]')).toHaveCount(0);
 
   await seedLearnedGroups(page, 3);
-  await expect(page.getByTestId('story-progress')).toContainText('學會 3 組');
+  await expect(page.getByTestId('story-progress')).toContainText('圓圓會 3 個本領');
   const unlocked = page.locator('[data-testid="story-ability"][data-unlocked="true"]');
   await expect(unlocked).toHaveCount(3);
   await expect(unlocked.nth(0)).toHaveText('揮手');
