@@ -256,6 +256,12 @@ export function sayWrongCard(charSay: string): void {
   playParts([textPart('這個是'), { kind: 'pause', value: '' }, textPart(charSay), { kind: 'pause', value: '' }, textPart(retry)]);
 }
 
+/** #1028 再聽一次只念該字，不重念前導。 */
+export function sayDictationChar(charSay: string, scope?: string): void {
+  if (!currentSettings().voice) return;
+  playParts([textPart(charSay, scope)]);
+}
+
 export function sayDictationPrompt(variantFile: string, charSay: string, scope?: string): void {
   if (!currentSettings().voice) return;
   const variantText = dictationPromptVariants.find(v => v.file === variantFile)?.text;
