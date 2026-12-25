@@ -11913,11 +11913,11 @@
    ]
   },
   {
-   "id": "hanlin-g4-b-l10/1g9kxel",
-   "path": "public/art/hanlin-g4-b-l10/1g9kxel.webp",
+   "id": "hanlin-g4-b-l10/1ebdcjh",
+   "path": "public/art/hanlin-g4-b-l10/1ebdcjh.webp",
    "kind": "故事圖",
    "lesson": "hanlin-g4-b-l10",
-   "art": "故事《芭蕉扇的故事》第2頁：悟空變成小蟲鑽進茶杯，想出妙計，終於拿到扇子。他搧了三下，火焰熄火，涼風吹來，大家鬆了一口氣。",
+   "art": "故事《芭蕉扇的故事》第2頁：悟空第一次拿到假扇，搧了火勢更旺；第二次騙到真扇又被騙回；第三次牛魔王被降伏，鐵扇公主獻出真扇，他連搧四十九下，火焰熄滅，涼風吹來。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -97469,11 +97469,11 @@
    ]
   },
   {
-   "id": "hanlin-g6-a-l03/0w3dcmx",
-   "path": "public/art/hanlin-g6-a-l03/0w3dcmx.webp",
+   "id": "hanlin-g6-a-l03/1fcm9o8",
+   "path": "public/art/hanlin-g6-a-l03/1fcm9o8.webp",
    "kind": "故事圖",
    "lesson": "hanlin-g6-a-l03",
-   "art": "故事《杏樹下的課》第5頁：阿公說，讀書亦是如此，急不得。夕陽下，杏花落在書頁上，阿慧覺得那些古老的字，好像也活了起來。",
+   "art": "故事《杏樹下的課》第2頁：阿公年輕時是國文老師，說話鏗鏘有力，講起孔子授徒的故事，眼睛都亮了。他翻開舊書，唸起阿祖寫的家訓，家訓曰：「勤學者，智日增矣；怠惰者，悔隨之焉。」",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -122651,17 +122651,6 @@
    ]
   },
   {
-   "id": "hanlin-g6-a-l03/1fcm9o8",
-   "path": "public/art/hanlin-g6-a-l03/1fcm9o8.webp",
-   "kind": "故事圖",
-   "lesson": "hanlin-g6-a-l03",
-   "art": "故事《杏樹下的課》第2頁：阿公年輕時是國文老師，說話鏗鏘有力，講起孔子授徒的故事，眼睛都亮了。他翻開舊書，唸起阿祖寫的家訓，家訓曰：「勤學者，智日增矣；怠惰者，悔隨之焉。」",
-   "maxBytes": 122880,
-   "screens": [
-    "故事書"
-   ]
-  },
-  {
    "id": "hanlin-g6-a-l03/0cnw04p",
    "path": "public/art/hanlin-g6-a-l03/0cnw04p.webp",
    "kind": "故事圖",
@@ -122678,6 +122667,17 @@
    "kind": "故事圖",
    "lesson": "hanlin-g6-a-l03",
    "art": "故事《杏樹下的課》第4頁：阿公笑著撫慰她：「知道錯在哪裡，就是進步的開始。」他說，語言要精鍊，做人要誠實，這些道理看似簡單，卻要花一輩子練習。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l03/0w3dcmx",
+   "path": "public/art/hanlin-g6-a-l03/0w3dcmx.webp",
+   "kind": "故事圖",
+   "lesson": "hanlin-g6-a-l03",
+   "art": "故事《杏樹下的課》第5頁：阿公說，讀書亦是如此，急不得。夕陽下，杏花落在書頁上，阿慧覺得那些古老的字，好像也活了起來。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
