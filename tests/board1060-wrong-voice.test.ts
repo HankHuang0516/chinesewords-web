@@ -78,6 +78,35 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     expect(played).toEqual([expect.stringContaining('common-wrong-retry-1.mp3')]);
   });
 
+  it('索引載不到（production 404）：三段真退裝置 TTS，不靜默（muse-15 退回）', async () => {
+    // 正式站 shared-media 開啟時索引 404 會 throw；舊版 playParts 把
+    // findRecording 的 reject 走 mediaFailure 直接跳段，三段全靜默。
+    vi.stubEnv('VITE_CW_SHARED_MEDIA', 'production');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));
+    const spoken: string[] = [];
+    class FakeUtterance {
+      lang = ''; rate = 1; volume = 1; voice: unknown = null;
+      onend: (() => void) | null = null; onerror: (() => void) | null = null;
+      onboundary: ((e: { charIndex: number }) => void) | null = null;
+      constructor(public text: string) {}
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+    vi.stubGlobal('window', {
+      speechSynthesis: {
+        getVoices: () => [{ lang: 'zh-TW', name: 'Mei-Jia' }],
+        speak: (u: FakeUtterance) => { spoken.push(u.text); queueMicrotask(() => u.onend?.()); },
+        cancel: () => {},
+      },
+    });
+    const { sayWrongCard } = await import('../src/speech/say');
+    sayWrongCard('你，你好的你');
+    for (let i = 0; i < 60 && spoken.length < 3; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    expect(spoken).toEqual(['這個是', '你 你好的你', '再試試看']);
+    expect(played).toEqual([]);
+  });
+
   it('wrongCardParts 三種情況的段落組成', async () => {
     const { wrongCardParts } = await import('../src/speech/say');
     expect(wrongCardParts('你，你好的你', '再試試看', 'found').map((p) => p.value))
@@ -93,6 +122,10 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     expect(unavailable.map((p) => p.value))
       .toEqual(['這個是', '', '手，拍手的手', '', '再試試看']);
     expect(unavailable.filter((p) => p.kind === 'text').every((p) => !p.noFallback)).toBe(true);
+    // unavailable 段落直接走 TTS（ttsOnly），不經 findRecording reject 跳段。
+    expect(unavailable.filter((p) => p.kind === 'text').every((p) => p.ttsOnly)).toBe(true);
+    expect(wrongCardParts('你，你好的你', '再試試看', 'found')
+      .filter((p) => p.kind === 'text').every((p) => !p.ttsOnly)).toBe(true);
   });
 
   it('recordingLookup 分 found／missing／unavailable', async () => {

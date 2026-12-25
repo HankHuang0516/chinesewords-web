@@ -71,8 +71,8 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
 let playbackId = 0;
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[]; noFallback?: boolean };
-const textPart = (value: string, scope?: string, noFallback = false): Part => ({ kind: 'text', value, scope, noFallback });
+type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[]; noFallback?: boolean; ttsOnly?: boolean };
+const textPart = (value: string, scope?: string, noFallback = false, ttsOnly = false): Part => ({ kind: 'text', value, scope, noFallback, ttsOnly });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
 export function say(text: string, onDone?: () => void, onProgress?: (progress: number) => void): void {
@@ -143,6 +143,10 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       return;
     }
     const fallback = () => { if (!active()) return; if (part.noFallback) next(); else utter(part.value, next, onProgress); };
+    // 看板 #1060 退回：索引載不到（unavailable）已確定查不到錄音，
+    // 直接退裝置 TTS，不再走 findRecording——production 索引 404 會
+    // reject，舊路徑走 mediaFailure 只跳段，三段全靜默。
+    if (part.ttsOnly) { utter(part.value, next, onProgress); return; }
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
@@ -285,12 +289,13 @@ let wrongRetryIndex = 0;
 export function wrongCardParts(charSay: string, retry: string, lookup: RecordingLookup): Part[] {
   if (lookup === 'missing') return [textPart(retry, undefined, true)];
   const noFallback = lookup === 'found';
+  const ttsOnly = lookup === 'unavailable';
   return [
-    textPart('這個是', undefined, noFallback),
+    textPart('這個是', undefined, noFallback, ttsOnly),
     { kind: 'pause', value: '' },
-    textPart(charSay, undefined, noFallback),
+    textPart(charSay, undefined, noFallback, ttsOnly),
     { kind: 'pause', value: '' },
-    textPart(retry, undefined, noFallback),
+    textPart(retry, undefined, noFallback, ttsOnly),
   ];
 }
 export function sayWrongCard(charSay: string): void {
