@@ -5,7 +5,6 @@ export const BENCHMARK: {
   quizOptions: number;
   storyPages: number;
 };
-export const SHORT_QUIZ_GROUPS: Record<string, Record<number, number>>;
 export function validateContent(input: {
   index: unknown;
   lessons: Record<string, unknown>;
