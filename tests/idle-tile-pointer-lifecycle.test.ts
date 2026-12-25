@@ -75,3 +75,34 @@ test('主要指標放錯仍回報一次錯誤',async()=>{
 test('選取字卡後，次要觸點不能填空格',async()=>{
   const c=await open();pointer(correct(),'pointerdown',10,10,2,false);pointer(window,'pointerup',10,10,2,false);tick();expect(filled()).toBe('false');expect(c.onComplete).not.toHaveBeenCalled();
 });
+
+test('同一張錯卡再次放錯：上一輪返回計時不可提前隱藏新動畫', async()=>{
+  const c=await open();
+  pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);
+  expect(document.querySelector('[data-testid="tile-returning"]')).not.toBeNull();
+  act(()=>vi.advanceTimersByTime(500));
+  pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);
+  expect(c.onWrong).toHaveBeenCalledTimes(2);
+  act(()=>vi.advanceTimersByTime(450));
+  const returning=!!document.querySelector('[data-testid="tile-returning"]');
+  console.log('舊950ms到期後、新動畫才450ms，仍顯示',returning);
+  expect(returning).toBe(true);
+  act(()=>vi.advanceTimersByTime(500));
+  expect(document.querySelector('[data-testid="tile-returning"]')).toBeNull();
+});
+
+test('同一張錯卡再放錯：舊動畫幀不得提早啟動第二輪', async()=>{
+  await open();
+  const frames: FrameRequestCallback[]=[];
+  vi.stubGlobal('requestAnimationFrame',(cb:FrameRequestCallback)=>frames.push(cb));
+  const frame=()=>act(()=>frames.shift()!(0));
+  pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);
+  frame(); // first return's second frame has been queued, not run
+  pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);
+  expect(floating()?.style.left).toBe('140px');
+  frame(); // stale second frame from the first return
+  console.log('舊動畫幀後新卡起點',floating()?.style.left);
+  expect(floating()?.style.left).toBe('140px');
+  frame(); frame(); // second return's own frames
+  expect(floating()?.style.left).toBe('0px');
+});
