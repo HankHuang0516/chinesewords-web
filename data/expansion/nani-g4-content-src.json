@@ -4408,8 +4408,8 @@
        "sourceId": "nani-g4-a-l06-s02",
        "sourceType": "sentence_fill",
        "target": "地標",
-       "sentence": "燈塔是漁港邊醒目的地標",
-       "blank": 10,
+       "sentence": "地標旁邊有許多遊客拍照",
+       "blank": 1,
        "answer": "標",
        "pic": "🎆",
        "art": "生活情境：這座塔是城市的地標",
@@ -7204,7 +7204,7 @@
        "pic": "🐭",
        "art": "生活情境：眾人",
        "options": [
-        "妞",
+        "架",
         "眾",
         "妞",
         "郎"
