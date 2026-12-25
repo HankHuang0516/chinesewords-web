@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import ts from 'typescript';
 import { VOICE_MANIFEST_SHARDS, loadVoiceManifest, voiceManifestAdditions } from '../scripts/voice-manifest.mjs';
+import { voiceMappingProblems } from '../scripts/voice-mapping-guard.mjs';
 import { parseMp3Frames } from './mp3-frames.mjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
@@ -39,6 +40,7 @@ let decodedFrames = 0;
 let decodedMaxDuration = 0;
 let longStoryFiles = 0;
 const decodedNames = new Set();
+const audioHashes = new Map();
 for (const e of entries) {
   const { id, file, text, zhuyin, kind, lesson } = e;
   if (first.has(id) || names.has(file) || voiced.has(text)) problems.push(`重複：${id} ${file}`);
@@ -85,6 +87,7 @@ for (const e of entries) {
   if (!offlineTree && !decodedNames.has(file)) {
     decodedNames.add(file);
     const buf = audioBuf ?? fs.readFileSync(file);
+    audioHashes.set(file, createHash('sha256').update(buf).digest('hex'));
     const parsed = parseMp3Frames(buf);
     // 「無法解析」只判能不能播：frame 全走完且時長 > 0。聲道/取樣率/
     // 時長上限是規格檢查，維持下方 ffprobe probe 的「音檔規格不符」，
@@ -127,6 +130,14 @@ if (fs.existsSync(teacherListPath)) {
       }
     }
   }
+}
+// 看板 #1057：文字/注音與音檔對應守衛（同音檔不同注音、生字頭尾、
+// 已知錯音登記對帳）。錄音本身念錯結構抓不到，登記在
+// docs/voice/known-wrong-recordings.json 等老師重錄。
+{
+  const knownWrong = json('docs/voice/known-wrong-recordings.json').items;
+  problems.push(...voiceMappingProblems(entries, { hashes: audioHashes, knownWrong }));
+  console.log(`對應守衛：${entries.length} 筆；已知錯音待重錄 ${knownWrong.length} 筆。`);
 }
 for (const [scope, data] of catalogs) {
   const index = `public/voice/${scope}/index.json`;
