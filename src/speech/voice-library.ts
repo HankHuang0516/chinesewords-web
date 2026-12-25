@@ -110,18 +110,33 @@ export function recordingTexts(text: string): string[] {
   const bare = text.replace(/[。！？]+$/u, '');
   return bare ? [...new Set([text, bare, `${bare}。`, `${bare}！`, `${bare}？`])] : [text];
 }
-export async function findRecording(text: string, scopeOverride?: string): Promise<Recording | null> {
+async function lookupRecording(text: string, scopeOverride?: string):
+  Promise<{ recording: Recording | null; file: string | null; indexesLoaded: boolean }> {
   // 總複習（#/exam-review）跨課出題，路由推不出課別：呼叫端帶該字所屬課，
   // 不然只查 common、字音全落裝置 TTS（看板 #1022，「的」「啊」被 TTS 念）。
   const scope = scopeOverride ?? routeScope();
   const [common, lesson] = await Promise.all([index('common'), scope === 'common' ? null : index(scope)]);
   const has = (data: VoiceIndex | null, key: string) => Boolean(data && Object.prototype.hasOwnProperty.call(data.files, key));
   const match = recordingTexts(text).flatMap(key => [lesson, common].filter(data => has(data, key)).map(data => ({ data: data!, key })))[0];
-  if (!match) return null;
+  // 索引都載到了才算「確定沒有錄音」；索引載不到是不知道，不能當缺錄音。
+  const indexesLoaded = common !== null && (scope === 'common' || lesson !== null);
+  if (!match) return { recording: null, file: null, indexesLoaded };
   const { data: selected, key } = match;
   const file = selected.files[key];
-  if (productionSharedMedia) await loadRecordingMedia([`voice/${file}`]);
-  return { url: url(file, selected.version), key: file };
+  return { recording: { url: url(file, selected.version), key: file }, file, indexesLoaded };
+}
+export async function findRecording(text: string, scopeOverride?: string): Promise<Recording | null> {
+  const { recording, file } = await lookupRecording(text, scopeOverride);
+  if (recording && file && productionSharedMedia) await loadRecordingMedia([`voice/${file}`]);
+  return recording;
+}
+// 看板 #1060：選錯語音要分「確定沒錄音」與「索引載不到不知道」——
+// 前者不念「這個是」直接念重試詞，後者照舊退裝置 TTS 鼓勵，不靜默。
+export type RecordingLookup = 'found' | 'missing' | 'unavailable';
+export async function recordingLookup(text: string, scopeOverride?: string): Promise<RecordingLookup> {
+  const { recording, indexesLoaded } = await lookupRecording(text, scopeOverride);
+  if (recording) return 'found';
+  return indexesLoaded ? 'missing' : 'unavailable';
 }
 export async function preloadNextVoice(text: string) {
   const scope = routeScope();

@@ -3,7 +3,7 @@ import { isSharedRecording, mediaUrl, sharedMediaEnabled } from '../media/shared
 import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
 import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
-import { findRecording } from './voice-library';
+import { findRecording, recordingLookup, type RecordingLookup } from './voice-library';
 import { dictationPromptVariants } from '../dictation/prompt';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
@@ -38,6 +38,8 @@ export function hasTaiwanVoice(): boolean {
 }
 
 export const SPOKEN_PAUSE = '\u0000';
+/** 挖空題的錄音在語音清單裡用這個字代表空格（「這是你□手」）：老師念整句，空格的地方是一聲「叮」。 */
+export const BLANK_MARK = '□';
 let speechGap: ReturnType<typeof setTimeout> | undefined;
 
 const CLIP = /\[\[([^\]]+)\]\]/;
@@ -69,7 +71,7 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
 let playbackId = 0;
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
-type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: string; scope?: string; noFallback?: boolean };
+type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[]; noFallback?: boolean };
 const textPart = (value: string, scope?: string, noFallback = false): Part => ({ kind: 'text', value, scope, noFallback });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
@@ -79,7 +81,9 @@ export function say(text: string, onDone?: () => void, onProgress?: (progress: n
     return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :
       clip ? { kind: 'clip', value: clip } : textPart(part);
   });
-  playParts(parts, onDone, undefined, onProgress);
+  // 看板 #1029：挖空的題目先找整句錄音；這一題沒有，才照舊把前後兩段分開念。
+  playParts(text.includes(SPOKEN_PAUSE)
+    ? [{ kind: 'cloze', value: text.split(SPOKEN_PAUSE).join(BLANK_MARK), pieces: parts }] : parts, onDone, undefined, onProgress);
 }
 
 // 看板 #1060（Mac 21:33）：TTS watchdog 秒數照字數算，長句不能 3.5 秒就當念完、
@@ -148,6 +152,12 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       // A transient media failure only affects this attempt; explicit replay can recover.
       playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress, failed);
     };
+    if (part.kind === 'cloze') {
+      const pieces = () => { if (active()) { parts.splice(i, 0, ...(part.pieces ?? [])); next(); } };
+      void findRecording(part.value, part.scope).then(
+        recording => recording ? playRecording(recording, pieces) : pieces(), sharedMediaEnabled ? mediaFailure : pieces);
+      return;
+    }
     if (override) {
       // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
       playRecording({ url: override, key: override }, () => {
@@ -268,16 +278,19 @@ export function sayFeedback(kind: FeedbackKind, detail?: string): void {
 const WRONG_RETRY_LINES = ['再試試看', '沒關係，再試一次', '加油，再想一想'];
 let wrongRetryIndex = 0;
 // 看板 #1060（Mac 定案）：字卡有錄音才念三段「這個是＋字卡錄音＋重試詞」；
-// 沒有單字錄音（拼句／拼詞／小測驗選到非本課字）就不念「這個是」，
+// 確定沒有單字錄音（拼句／拼詞／小測驗選到非本課字）就不念「這個是」，
 // 直接念重試詞，不留話沒講完的感覺，也不用裝置 TTS 冒充老師錄音。
-export function wrongCardParts(charSay: string, retry: string, hasCharRecording: boolean): Part[] {
-  if (!hasCharRecording) return [textPart(retry, undefined, true)];
+// 索引載不到（不知道有沒有錄音）照舊三段退裝置 TTS 鼓勵，不靜默
+// （e2e learning-feedback「沒有錄音檔時連續拖錯也會輪流鼓勵」守這條）。
+export function wrongCardParts(charSay: string, retry: string, lookup: RecordingLookup): Part[] {
+  if (lookup === 'missing') return [textPart(retry, undefined, true)];
+  const noFallback = lookup === 'found';
   return [
-    textPart('這個是', undefined, true),
+    textPart('這個是', undefined, noFallback),
     { kind: 'pause', value: '' },
-    textPart(charSay, undefined, true),
+    textPart(charSay, undefined, noFallback),
     { kind: 'pause', value: '' },
-    textPart(retry, undefined, true),
+    textPart(retry, undefined, noFallback),
   ];
 }
 export function sayWrongCard(charSay: string): void {
@@ -286,13 +299,13 @@ export function sayWrongCard(charSay: string): void {
   // 先查字卡錄音在不在再開口；查詢期間小朋友再拿卡／選對／離開，
   // stopSaying 會推進 playbackId，舊查詢回來就不再出聲。
   const startedAt = playbackId;
-  const play = (hasCharRecording: boolean) => {
+  const play = (lookup: RecordingLookup) => {
     if (playbackId !== startedAt) return;
-    playParts(wrongCardParts(charSay, retry, hasCharRecording));
+    playParts(wrongCardParts(charSay, retry, lookup));
   };
-  void findRecording(charSay).then(
-    (recording) => play(Boolean(recording)),
-    (error) => { console.error(error); play(false); },
+  void recordingLookup(charSay).then(
+    play,
+    (error) => { console.error(error); play('unavailable'); },
   );
 }
 

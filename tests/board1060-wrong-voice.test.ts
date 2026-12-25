@@ -78,16 +78,31 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     expect(played).toEqual([expect.stringContaining('common-wrong-retry-1.mp3')]);
   });
 
-  it('wrongCardParts 兩種情況的段落組成', async () => {
+  it('wrongCardParts 三種情況的段落組成', async () => {
     const { wrongCardParts } = await import('../src/speech/say');
-    expect(wrongCardParts('你，你好的你', '再試試看', true).map((p) => p.value))
+    expect(wrongCardParts('你，你好的你', '再試試看', 'found').map((p) => p.value))
       .toEqual(['這個是', '', '你，你好的你', '', '再試試看']);
-    expect(wrongCardParts('的', '再試試看', false).map((p) => p.value))
+    expect(wrongCardParts('的', '再試試看', 'missing').map((p) => p.value))
       .toEqual(['再試試看']);
-    // 三段皆 noFallback：缺錄音不退裝置 TTS。
-    expect(wrongCardParts('你，你好的你', '再試試看', true)
+    // 有錄音／確定缺錄音皆 noFallback：不退裝置 TTS 冒充。
+    expect(wrongCardParts('你，你好的你', '再試試看', 'found')
       .filter((p) => p.kind === 'text').every((p) => p.noFallback)).toBe(true);
-    expect(wrongCardParts('的', '再試試看', false).every((p) => p.noFallback)).toBe(true);
+    expect(wrongCardParts('的', '再試試看', 'missing').every((p) => p.noFallback)).toBe(true);
+    // 索引載不到（不知道）：照舊三段可退裝置 TTS 鼓勵，不靜默。
+    const unavailable = wrongCardParts('手，拍手的手', '再試試看', 'unavailable');
+    expect(unavailable.map((p) => p.value))
+      .toEqual(['這個是', '', '手，拍手的手', '', '再試試看']);
+    expect(unavailable.filter((p) => p.kind === 'text').every((p) => !p.noFallback)).toBe(true);
+  });
+
+  it('recordingLookup 分 found／missing／unavailable', async () => {
+    const { recordingLookup } = await import('../src/speech/voice-library');
+    expect(await recordingLookup('你，你好的你')).toBe('found');
+    expect(await recordingLookup('的')).toBe('missing');
+    vi.resetModules();
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));
+    const fresh = await import('../src/speech/voice-library');
+    expect(await fresh.recordingLookup('手，拍手的手')).toBe('unavailable');
   });
 
   it('utter watchdog 秒數照字數算，長句不被 3.5 秒截斷（Mac 21:33）', async () => {
