@@ -1,0 +1,34 @@
+[
+ {
+  "id": "common-prompt-wrong-this-is",
+  "text": "這個是",
+  "zhuyin": "ㄓㄜˋ ˙ㄍㄜ ㄕˋ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-wrong-this-is.mp3"
+ },
+ {
+  "id": "common-prompt-wrong-retry-1",
+  "text": "再試試看",
+  "zhuyin": "ㄗㄞˋ ㄕˋ ㄕˋ ㄎㄢˋ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-wrong-retry-1.mp3"
+ },
+ {
+  "id": "common-prompt-wrong-retry-2",
+  "text": "沒關係，再試一次",
+  "zhuyin": "ㄇㄟˊ ㄍㄨㄢ ㄒㄧ， ㄗㄞˋ ㄕˋ ㄧˊ ㄘˋ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-wrong-retry-2.mp3"
+ },
+ {
+  "id": "common-prompt-wrong-retry-3",
+  "text": "加油，再想一想",
+  "zhuyin": "ㄐㄧㄚ ㄧㄡˊ， ㄗㄞˋ ㄒㄧㄤˇ ㄧˋ ㄒㄧㄤˇ",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-wrong-retry-3.mp3"
+ }
+]

@@ -14,7 +14,7 @@ async function place(page: Page, char: string) {
   await page.mouse.up();
 }
 
-test('測驗答錯播陪伴角色安慰錄音（03 類別），不是瀏覽器朗讀', async ({ page }) => {
+test('測驗答錯播放錯卡老師錄音（這個是…再試試看），不是瀏覽器朗讀', async ({ page }) => {
   const companionRequests: string[] = [];
   page.on('request', req => {
     if (req.url().includes('/voice/companions/')) companionRequests.push(new URL(req.url()).pathname);
@@ -26,8 +26,7 @@ test('測驗答錯播陪伴角色安慰錄音（03 類別），不是瀏覽器�
   const wrong = (await page.getByTestId('tile')
     .and(page.locator(`:not([data-char="${right}"])`)).first().getAttribute('data-char'))!;
   const requested = page.waitForRequest(req =>
-    /\/voice\/companions\/(xiaocheng|aju|xiaoya|teacher)\/03\.mp3\.b64$/.test(new URL(req.url()).pathname));
+    /common-prompt-wrong-(this-is|retry-\d)\.mp3$/.test(new URL(req.url()).pathname));
   await place(page, wrong);
   await requested;
-  expect(companionRequests.some(path => path.endsWith('/03.mp3.b64'))).toBe(true);
 });

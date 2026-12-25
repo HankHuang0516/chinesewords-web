@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { RubyChar } from '../data/types';
 import { Ruby } from './Ruby';
-import { sayFeedback } from '../speech/say';
+import { sayFeedback, stopSaying } from '../speech/say';
 import './tile-feedback.css';
 
 export interface Tile {
@@ -102,6 +102,12 @@ export function TileBoard({
     if (shakeTimer.current) clearTimeout(shakeTimer.current);
   }, []);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tileRefs = useRef(new Map<string, HTMLButtonElement>());
+  // 看板 #998：放錯的卡邊念邊慢慢移回原位；動畫期間鎖輸入防連點錯亂。
+  const [returning, setReturning] = useState<{
+    tileId: string; fromX: number; fromY: number; toX: number; toY: number; started: boolean;
+  } | null>(null);
+  const returningRef = useRef<string | null>(null);
   const dragRef = useRef<DragState | null>(null);
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
@@ -132,6 +138,24 @@ export function TileBoard({
         shakeTimer.current = setTimeout(() => setShake(null), 450);
         setMistakes((m) => m.map((v, i) => (i === slotIndex ? v + 1 : v)));
         if ((mistakes[slotIndex] ?? 0) + 1 >= hintAfter) setHintIndex(slotIndex);
+        const slotRect = slotRefs.current[slotIndex]?.getBoundingClientRect();
+        const tileRect = tileRefs.current.get(tileId)?.getBoundingClientRect();
+        if (slotRect && tileRect) {
+          returningRef.current = tileId;
+          setReturning({
+            tileId,
+            fromX: slotRect.left + slotRect.width / 2,
+            fromY: slotRect.top + slotRect.height / 2,
+            toX: tileRect.left + tileRect.width / 2,
+            toY: tileRect.top + tileRect.height / 2,
+            started: false,
+          });
+          if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => requestAnimationFrame(() =>
+              setReturning((r) => (r ? { ...r, started: true } : r))));
+          }
+          setTimeout(() => { if (returningRef.current === tileId) { returningRef.current = null; setReturning(null); } }, 950);
+        }
         if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong');
       }
     },
@@ -154,7 +178,9 @@ export function TileBoard({
       setDrag(null);
       const dist = Math.hypot(e.clientX - d.startX, e.clientY - d.startY);
       if (dist < 8) {
-        // 輕點：選起來，再點格子放
+        // 看板 #998（Mac）：只有一個空格時點字卡直接放進去、馬上判對錯，
+        // 不識字的小朋友不用先選再點格子；多空格維持選起來再點格子。
+        if (slots.length === 1 && !placed[0]) { tryPlace(d.tileId, 0); return; }
         setSelected((s) => (s === d.tileId ? null : d.tileId));
         return;
       }
@@ -223,6 +249,7 @@ export function TileBoard({
               }${selected === t.id ? ' tile-selected' : ''}${
                 drag?.tileId === t.id ? ' tile-dragging-source' : ''
               }`}
+              ref={(el) => { if (el) tileRefs.current.set(t.id, el); else tileRefs.current.delete(t.id); }}
               data-testid="tile"
               data-char={t.item.c}
               data-hint={suggestedTile === t.id ? 'true' : undefined}
@@ -231,6 +258,7 @@ export function TileBoard({
               onPointerDown={(e) => {
                 if (!e.isPrimary || e.button !== 0 || dragRef.current) return;
                 e.preventDefault();
+                stopSaying(); returningRef.current = null; setReturning(null);
                 const next = {
                   pointerId: e.pointerId,
                   tileId: t.id,
@@ -248,6 +276,20 @@ export function TileBoard({
           ),
         )}
       </div>
+      {returning && tileById.get(returning.tileId) && (
+        <div
+          className="tile tile-floating tile-returning"
+          data-testid="tile-returning"
+          data-char={tileById.get(returning.tileId)!.item.c}
+          style={{
+            left: returning.started ? returning.toX : returning.fromX,
+            top: returning.started ? returning.toY : returning.fromY,
+          }}
+          aria-hidden
+        >
+          <Ruby item={tileById.get(returning.tileId)!.item} size={44} hideZhuyinLabel={hideZhuyinLabel} />
+        </div>
+      )}
       {drag && dragTile && (
         <div
           className="tile tile-floating"
