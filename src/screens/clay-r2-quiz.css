@@ -323,3 +323,17 @@
   #root .clay-r2-quiz > .topbar .map-title { font-size: var(--fs-md); }
   #root .clay-r2-quiz > .topbar .map-title .art-slot { display: none; }
 }
+
+/* 看板 #997 同類：窄手機選項擠第二排把下一題擠出首屏；
+   選項列不換行、卡片等分縮放，注音不裁切。 */
+@media (max-width: 480px) {
+  #root .clay-r2-quiz .tile-board .tray { flex-wrap: nowrap; gap: var(--space-8); }
+  #root .clay-r2-quiz .tile-board .tile {
+    flex: none;
+    width: min(var(--r2-tile), calc((100% - 24px) / 4));
+    height: min(var(--r2-tile), calc((100vw - 44px) / 4));
+    min-width: 0;
+    min-height: 64px;
+  }
+  #root .clay-r2-quiz .tile-board .tile { min-inline-size: 0 !important; }
+}
