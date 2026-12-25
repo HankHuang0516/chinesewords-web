@@ -73,3 +73,28 @@ test('新名稱單行顯示在首頁標題牌，也用於頁籤、描述、關�
   await page.goto('./#/parent');
   await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 });
+
+// 12/25：手機上對話擠在三個角色右邊，「你來了，我們慢慢開始。」斷成四行 → 放到角色下面、整排寬
+for (const width of [360, 390]) {
+  test(`首頁角色的對話 ${width}：在角色下面，每位角色說的話最多兩行，角色都還點得到`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
+    await page.goto('./#/');
+    const stage = page.getByTestId('home-companions');
+    await stage.scrollIntoViewIfNeeded();
+    const figures = stage.getByTestId('companion-btn');
+    await expect(figures).toHaveCount(3);
+    for (const figure of await figures.all()) {
+      await figure.click();
+      const [bubble, person, outer] = [await stage.getByTestId('companion-bubble').boundingBox(), await figure.boundingBox(), await stage.boundingBox()];
+      expect(bubble!.y).toBeGreaterThanOrEqual(person!.y + person!.height);
+      expect(bubble!.width).toBeGreaterThan(outer!.width * 0.85);
+      expect(person!.width).toBeGreaterThanOrEqual(56);
+      const lines = await stage.locator('.companion-bubble-text').evaluate((el) => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      });
+      expect(lines).toBeLessThanOrEqual(2);
+    }
+  });
+}
