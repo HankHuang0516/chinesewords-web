@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Lesson } from '../data/types';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import type { Lesson, RubyChar } from '../data/types';
 import { Ruby } from '../components/Ruby';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
+import { promptBreaks, promptLines, promptRowSizes, promptWideLines } from '../components/promptRows';
 import { ClayPanel } from '../components/ClayPanel';
 import { Hearts } from '../components/Hearts';
 import { StarBurst } from '../components/Stars';
@@ -122,6 +123,17 @@ export function Quiz({
   // Use the same blank as the visible tiles and the spoken prompt. Some
   // generated art descriptions quote the stem verbatim; mask that quote, too.
   const writtenPrompt = item.ruby.map((r, i) => i === item.blank ? '空格' : r.c).join('');
+  // 句子換行的地方先算好：手機照 promptLines，平板、電腦照 promptWideLines；兩種 <br> 由 r3-quiz.css 擇一顯示
+  const phoneBreaks = promptBreaks(item.ruby, item.blank, promptLines(item.ruby.length));
+  const wideBreaks = promptBreaks(item.ruby, item.blank, promptWideLines(item.ruby.length));
+  const rowSizes = promptRowSizes(item.ruby, item.blank, phoneBreaks);
+  const lineBreak = (at: number) => <>
+    {phoneBreaks.includes(at) && <br className="prompt-br-phone" />}
+    {wideBreaks.includes(at) && <br className="prompt-br-wide" />}
+  </>;
+  const promptChar = (r: RubyChar, at: number) => (
+    <Fragment key={at}>{lineBreak(at)}<Ruby item={r} size={56} hideZhuyinLabel={!zhuyinRevealed} /></Fragment>
+  );
   const withoutFinalPunctuation = (text: string) => text.replace(/[。！？!?]+$/u, '');
   const quotedStem = withoutFinalPunctuation(item.sentence);
   const pictureDescription = quotedStem
@@ -230,7 +242,8 @@ export function Quiz({
             )}</span>}
             <span className="quiz-question-count">第 {itemIdx + 1} 題／共 {items.length} 題</span>
           </p>
-          <div className={`quiz-sentence ${zhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length >= 6} data-prompt-size={promptSize(item.ruby.length)} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
+          <div className={`quiz-sentence ${zhuyinRevealed ? 'zhuyin-revealed' : 'zhuyin-hidden'}${phase === 'correct' ? ' r2-quiz-correct' : ''}`} data-long-prompt={item.ruby.length >= 6} data-prompt-size={promptSize(item.ruby.length)} data-lines={promptLines(item.ruby.length)}
+            style={{ '--row-count': item.ruby.length - 1, '--row-blank': rowSizes.withBlank, '--row-plain': rowSizes.others } as CSSProperties} role="group" aria-label={phase === 'correct' ? `句子：${item.sentence}` : `句子：${writtenPrompt}，空格要填哪個字`}>
             <TileBoard
               key={`quiz-${attempt}-${itemIdx}`}
               slots={[item.ruby[item.blank]]}
@@ -239,12 +252,8 @@ export function Quiz({
               onWrong={handleWrong}
               onComplete={handleCorrect}
               hideZhuyinLabel={!zhuyinRevealed}
-              beforeSlots={item.ruby
-                .slice(0, item.blank)
-                .map((r, i) => <Ruby key={`b${i}`} item={r} size={56} hideZhuyinLabel={!zhuyinRevealed} />)}
-              afterSlots={item.ruby
-                .slice(item.blank + 1)
-                .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} hideZhuyinLabel={!zhuyinRevealed} />)}
+              beforeSlots={<>{item.ruby.slice(0, item.blank).map((r, i) => promptChar(r, i))}{lineBreak(item.blank)}</>}
+              afterSlots={item.ruby.slice(item.blank + 1).map((r, i) => promptChar(r, item.blank + 1 + i))}
               middle={
                 phase === 'correct'
                   ? <div className="quiz-picture-celebration" data-testid="quiz-celebration-board">
@@ -297,7 +306,7 @@ export function Quiz({
               <div className="quiz-finished-hearts"><Hearts left={hearts} /></div>
             </div>
           </div>
-          <div className="quiz-result-mascot"><Art id="ui/stage-skins/map-mascot" decorative /><Art id="ui/stage-skins/map-kids" className="r1-result-kids" decorative /></div>
+          <div className="quiz-result-mascot"><Art id="ui/stage-skins/map-mascot" decorative /><Art id="ui/stage-skins/map-kids-full" className="r1-result-kids" decorative /></div>
           {/* 看板 #982（Hank #458）：左邊重做、右邊主要位置下一關；
               沒有下一關（最後一站／下一站未解鎖）右鈕明寫回地圖，不假裝有下一關。
               回地圖入口保留左上返回鈕，不搶主要位置。 */}

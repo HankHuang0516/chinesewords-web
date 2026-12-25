@@ -215,3 +215,58 @@
 @media (min-width: 900px) and (min-height: 700px) {
   #root main.clay-r2-quiz .quiz-sentence[data-prompt-size='xl'] { --r2-picture: clamp(128px, calc(26dvh - 56px), 176px); }
 }
+
+/* 12/25 選錯後浮出的注音：每個字的「字＋注音＋聲調」都有自己的寬度，聲調不碰隔壁的字，也不被空格框蓋住。
+   手機照最寬的那一行有幾個字算字的大小（--row-blank 有空格的行、--row-plain 沒有空格的行）；注音不小於 12px。
+   --w 是一個字分到的寬度（字＋注音＋聲調＋留白）；注音＋聲調約是注音字級的 1.52 倍再加 1px。 */
+@media (max-width: 480px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines] .slots { max-width: 95%; }
+  #root main.clay-r2-quiz .quiz-sentence[data-lines] {
+    --cap: 48px;
+    --w: min(calc((79.7vw - 48px) / var(--row-blank)), calc((96.7vw - 40px) / var(--row-plain)));
+    --c: clamp(20px, min(var(--w) - 22.5px, (var(--w) - 4px) / 1.52), var(--cap));
+  }
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='2'] { --cap: 34px; }
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='3'] { --cap: 28px; }
+  #root main.clay-r2-quiz .quiz-sentence[data-prompt-size][data-lines] .slots > .ruby { font-size: var(--c) !important; zoom: 1; }
+  #root main.clay-r2-quiz .quiz-sentence[data-prompt-size][data-lines] .slots > .ruby > .ruby-zhuyin { font-size: max(12px, var(--c) * .34) !important; }
+  /* 兩行的句子：最後一行不壓在木板的下緣；高度從裝飾小芽讓出來 */
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='2'] { --r3-mascot-height: clamp(34px, 6dvh, 50px); }
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='2'] .slots { padding-bottom: 12px; }
+  /* 選項：注音 12px，字跟著卡片的寬度走，整組離框 6px 以上 */
+  #root main.clay-r2-quiz .tile-board .tile > .ruby { font-size: clamp(20px, calc(14vw - 24px), 32px) !important; zoom: 1; }
+  #root main.clay-r2-quiz .tile-board .tile > .ruby > .ruby-zhuyin { font-size: 12px !important; margin-left: var(--zhuyin-gap); min-width: 0; }
+}
+/* 三行的題目在矮的手機上，裝飾小芽縮一點，「下一題」留在畫面裡 */
+@media (max-width: 480px) and (max-height: 735px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='3'] { --r3-mascot-height: 30px; }
+}
+@media (max-width: 480px) and (max-height: 705px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='3'] { --r2-picture: clamp(48px, calc(100dvh - 626px), 90px); }
+}
+/* 平板、電腦的長句：注音 12px（19px × zoom .64） */
+@media (min-width: 481px) {
+  #root main.clay-r2-quiz .quiz-sentence:is([data-prompt-size='l'], [data-prompt-size='xl']) .slots > .ruby > .ruby-zhuyin { font-size: 19px !important; }
+}
+/* 電腦、橫的平板：9、10 個字的句子原本比木板寬，字小一點就放得進去；8 個字以內還是 48px */
+@media (min-width: 900px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines][data-prompt-size='m'] .slots > .ruby { font-size: min(48px, calc((650px / var(--row-count) - 8px) / 1.58)) !important; }
+  #root main.clay-r2-quiz .quiz-sentence[data-lines][data-prompt-size='m'] .slots > .ruby > .ruby-zhuyin { font-size: .375em !important; }
+}
+/* 直的平板：選項的注音原本壓到卡片的框 */
+@media (min-width: 481px) and (max-width: 899px) {
+  #root main.clay-r2-quiz .tile-board .tile > .ruby { font-size: 40px !important; zoom: 1; }
+  #root main.clay-r2-quiz .tile-board .tile > .ruby > .ruby-zhuyin { font-size: 15px !important; margin-left: var(--zhuyin-gap); min-width: 0; }
+}
+/* 要換行的句子：在算好的地方換行（promptRows.ts），標點不跑到行首、最後一行不會只剩一個字 */
+.quiz-sentence .slots > br { display: none; }
+@media (max-width: 480px) {
+  #root main.clay-r2-quiz .quiz-sentence:is([data-lines='2'], [data-lines='3']) .slots { display: block; text-align: center; white-space: nowrap; line-height: 0; }
+  #root main.clay-r2-quiz .quiz-sentence .slots > .prompt-br-phone { display: inline; }
+}
+@media (min-width: 481px) {
+  #root main.clay-r2-quiz .quiz-sentence:is([data-prompt-size='l'], [data-prompt-size='xl']) .slots { display: block; text-align: center; white-space: nowrap; line-height: 0; }
+  #root main.clay-r2-quiz .quiz-sentence .slots > .prompt-br-wide { display: inline; }
+}
+#root main.clay-r2-quiz .quiz-sentence[data-lines] .slots > :is(.ruby, .slot) { display: inline-flex; vertical-align: middle; }
+#root main.clay-r2-quiz .quiz-sentence[data-lines] .slots > .ruby ~ :is(.ruby, .slot) { margin-inline-start: var(--ruby-gap); }

@@ -201,3 +201,24 @@
 
 /* 從故事書回地圖會捲到那一站：留一點邊，不要貼著畫面下緣（貼齊時差不到 1px 就算沒看到整顆） */
 #root .clay-lesson-map .station { scroll-margin-block: var(--space-24); }
+
+/* 12/25 字牌和「小測驗」牌放在圓鈕下緣，不蓋住打勾、播放和鎖頭（跟ㄅㄆㄇ地圖同一種放法）。
+   站點的位置、順序都不動。 */
+#root .clay-lesson-map .station-char, #root .clay-lesson-map .station-label { top: calc(100% - 8px); bottom: auto; line-height: 1.1 !important; }
+#root .clay-lesson-map .station-char { padding: 5px 10px !important; }
+/* 站點少的短地圖在手機上兩排靠得近：牌子收扁一點，不碰到下一排的圓鈕 */
+@media (max-width: 640px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-char { top: calc(100% - 10px); padding: 3px 10px !important; }
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .station-label { top: calc(100% - 10px); }
+}
+@media (max-width: 640px) and (max-height: 755px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) :is(.station-char, .station-label) { top: calc(100% - 16px); padding-block: 0 !important; line-height: 1 !important; }
+}
+@media (max-width: 640px) and (max-height: 755px) {
+  #root .clay-lesson-map:not(.clay-lesson-map-dense) .clay-map-kids { width: 29%; bottom: 6%; }
+}
+/* 平板、電腦兩排也近，下一站的圓鈕上面還有小星星、旁邊有小芽：牌子收扁、往上靠一點（只蓋圓鈕最下面四分之一） */
+@media (min-width: 641px) {
+  #root .clay-lesson-map :is(.station-char, .station-label) { top: 74%; line-height: 1 !important; }
+  #root .clay-lesson-map .station-char { padding: 3px 10px !important; }
+}
