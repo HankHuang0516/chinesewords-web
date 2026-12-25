@@ -7518,24 +7518,24 @@
   {
    "char": "蝦",
    "kind": "recognize",
-   "zhuyin": "ㄒㄧㄚ",
+   "zhuyin": "ㄏㄚˊ",
    "radical": "虫",
    "strokeCount": 15,
    "mainWord": [
     "蝦蟆",
     "ㄏㄚˊ.ㄇㄚˊ"
    ],
-   "moreWords": [
-    [
-     "蝦子",
-     "ㄒㄧㄚ.˙ㄗ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "蝦蟆"
    ],
    "otherReadings": [
-    "ㄏㄚˊ"
+    [
+     "ㄒㄧㄚ",
+     [
+      "蝦子"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {

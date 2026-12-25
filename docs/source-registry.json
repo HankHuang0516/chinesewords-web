@@ -1790,7 +1790,8 @@
    "book": "hanlin-g1",
    "sourceDoc": "docs/voice/hanlin-g1-source.md",
    "status": "registered",
-   "manifestCount": 1154
+   "manifestCount": 1153,
+   "note": "#1060 字卡換念的詞 -1"
   },
   {
    "kind": "voice",
@@ -1805,15 +1806,16 @@
    "book": "hanlin-g3",
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 2046,
-   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128"
+   "manifestCount": 2047,
+   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1751
+   "manifestCount": 1752,
+   "note": "#1060 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -1850,7 +1852,8 @@
    "book": "nani-g2",
    "sourceDoc": "docs/voice/nani-g2-source.md",
    "status": "registered",
-   "manifestCount": 1939
+   "manifestCount": 1938,
+   "note": "#1060 字卡換念的詞 -1"
   },
   {
    "kind": "voice",
@@ -2932,7 +2935,8 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1751
+   "manifestCount": 1752,
+   "note": "#1060 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2954,8 +2958,8 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2391,
-   "note": "#1022 老師補錄 +5"
+   "manifestCount": 2392,
+   "note": "#1022 老師補錄 +5；#1060 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2977,6 +2981,7 @@
   "file": "docs/voice/manifest-provenance.json",
   "note": "screen/source 出處表：id -> 畫面與教材出處。keys 9107，其中 8866 在 voice 合併宇宙內；241 個 nani-g5 舊 id 不在宇宙內（孤兒），逐筆列 orphanIds。宇宙內 16814 筆無 provenance key，屬出處表未全量登錄、不計未解釋（來源登錄以各冊 sourceDoc 宣告為準）。",
   "orphanIds": [
+   "hanlin-g1-b-l06-char-02",
    "k1-l05-char-07",
    "nani-g4-a-l01-quiz-06",
    "nani-g4-a-l01-quiz-08",
