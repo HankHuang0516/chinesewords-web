@@ -4,7 +4,8 @@ import type { CharData } from '../data/types';
 import { Art } from '../art/Art';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { say, sayDictationPrompt, sayFeedback } from '../speech/say';
-import { dictationPromptVariants, pickDictationPromptVariant } from '../dictation/prompt';
+import { dictationPromptVariants, examDictationPrompt, pickDictationPromptVariant } from '../dictation/prompt';
+import { passThreshold } from '../exam-review/review';
 import {
   dictationBand,
   scoreDictation,
@@ -35,6 +36,9 @@ export function DictationRecall({
   isRepeat,
   canReappear,
   forExam = false,
+  examRound = 1,
+  examCursor = 0,
+  zhuyinHint,
   nextLabel = '下一關',
   onResult,
   onNext,
@@ -50,6 +54,11 @@ export function DictationRecall({
   canReappear: boolean;
   /** 總複習：字不是剛剛學的，寫不好的排到下一輪，不是隔一關 */
   forExam?: boolean;
+  /** #999 總複習第幾輪／第幾題（語音台詞與及格線文字用）。 */
+  examRound?: number;
+  examCursor?: number;
+  /** #999 家長開了注音提示才有值：白紙上方顯示該字注音。 */
+  zhuyinHint?: string;
   nextLabel?: string;
   onResult: (score: number) => void;
   onNext: () => void;
@@ -64,8 +73,10 @@ export function DictationRecall({
   // 語音提示（#113）：進默寫隨機挑一版自動播（含當下字讀音，畫面不顯示答案）；
   // 重現默寫重新掛載也會再隨機、盡量不與上次同一版。
   const [promptVariant] = useState(() => pickDictationPromptVariant());
+  // #999 總複習照輪次／題號播老師錄音，一般默寫照舊隨機挑版。
+  const examPrompt = forExam ? examDictationPrompt(examRound, examCursor) : null;
   const playPrompt = () =>
-    sayDictationPrompt(dictationPromptVariants[promptVariant].file, data.say);
+    sayDictationPrompt(examPrompt ? examPrompt.file : dictationPromptVariants[promptVariant].file, data.say);
   useEffect(() => {
     playPrompt();
     // 只在進場播一次；重聽走按鈕
@@ -182,6 +193,13 @@ export function DictationRecall({
         ))}
       </p>
 
+      {forExam && zhuyinHint && (
+        <div className="dictation-zhuyin-hint" data-testid="dictation-zhuyin-hint" role="status">
+          <span className="dictation-zhuyin-label">注音</span>
+          <b>{zhuyinHint}</b>
+          <span className="dictation-zhuyin-pass">第 {examRound} 輪 {passThreshold(examRound)} 分以上就過</span>
+        </div>
+      )}
       <div
         ref={boardRef}
         className="dictation-board"
