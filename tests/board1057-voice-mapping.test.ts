@@ -5,7 +5,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { voiceMappingProblems } from '../scripts/voice-mapping-guard.mjs';
-// @ts-expect-error 純 JS 腳本，無型別宣告
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 
 describe('board1057 voice mapping guard', () => {
