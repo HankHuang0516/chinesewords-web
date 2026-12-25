@@ -149,5 +149,267 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "k1-02-quiz-1029-14",
+  "text": "我分好了",
+  "zhuyin": "ㄨㄛˇ ㄈㄣ ㄏㄠˇ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-quiz-1029-14.mp3"
+ },
+ {
+  "id": "k1-02-quiz-1029-20",
+  "text": "這是誰的手？",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄟˊ ˙ㄉㄜ ㄕㄡˇ？",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-quiz-1029-20.mp3"
+ },
+ {
+  "id": "k1-01-cloze-01",
+  "text": "拍拍□",
+  "zhuyin": "ㄆㄞ ㄆㄞ □",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-01.mp3"
+ },
+ {
+  "id": "k1-01-cloze-02",
+  "text": "□手拍一下",
+  "zhuyin": "□ ㄕㄡˇ ㄆㄞ ㄧ ㄒㄧㄚˋ",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-02.mp3"
+ },
+ {
+  "id": "k1-01-cloze-03",
+  "text": "□拍拍手",
+  "zhuyin": "□ ㄆㄞ ㄆㄞ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1-02"
+   }
+  ]
+ },
+ {
+  "id": "k1-01-cloze-04",
+  "text": "左手拍□手",
+  "zhuyin": "ㄗㄨㄛˇ ㄕㄡˇ ㄆㄞ □ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-04.mp3"
+ },
+ {
+  "id": "k1-01-cloze-05",
+  "text": "你拍手，□也拍手",
+  "zhuyin": "ㄋㄧˇ ㄆㄞ ㄕㄡˇ， □ ㄧㄝˇ ㄆㄞ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-05.mp3"
+ },
+ {
+  "id": "k1-01-cloze-06",
+  "text": "他□拍手",
+  "zhuyin": "ㄊㄚ □ ㄆㄞ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-06.mp3"
+ },
+ {
+  "id": "k1-01-cloze-07",
+  "text": "左手□，右手下",
+  "zhuyin": "ㄗㄨㄛˇ ㄕㄡˇ □， ㄧㄡˋ ㄕㄡˇ ㄒㄧㄚˋ",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-07.mp3"
+ },
+ {
+  "id": "k1-01-cloze-08",
+  "text": "左手上，右手□",
+  "zhuyin": "ㄗㄨㄛˇ ㄕㄡˇ ㄕㄤˋ， ㄧㄡˋ ㄕㄡˇ □",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-08.mp3"
+ },
+ {
+  "id": "k1-01-cloze-09",
+  "text": "拍一□",
+  "zhuyin": "ㄆㄞ ㄧ □",
+  "kind": "quiz",
+  "lesson": "k1-01",
+  "file": "public/voice/k1-01/k1-01-cloze-09.mp3"
+ },
+ {
+  "id": "k1-02-cloze-01",
+  "text": "這□誰的？",
+  "zhuyin": "ㄓㄜˋ □ ㄕㄟˊ ˙ㄉㄜ？",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-01.mp3"
+ },
+ {
+  "id": "k1-02-cloze-02",
+  "text": "這是□的手？",
+  "zhuyin": "ㄓㄜˋ ㄕˋ □ ˙ㄉㄜ ㄕㄡˇ？",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-02.mp3"
+ },
+ {
+  "id": "k1-02-cloze-03",
+  "text": "這是你□手",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄋㄧˇ □ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-03.mp3"
+ },
+ {
+  "id": "k1-02-cloze-04",
+  "text": "□是你的手",
+  "zhuyin": "□ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-04.mp3"
+ },
+ {
+  "id": "k1-02-cloze-05",
+  "text": "他是□？",
+  "zhuyin": "ㄊㄚ ㄕˋ □？",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-05.mp3"
+ },
+ {
+  "id": "k1-02-cloze-06",
+  "text": "我分□了",
+  "zhuyin": "ㄨㄛˇ ㄈㄣ □ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-06.mp3"
+ },
+ {
+  "id": "k1-02-cloze-07",
+  "text": "我拍好□",
+  "zhuyin": "ㄨㄛˇ ㄆㄞ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-07.mp3"
+ },
+ {
+  "id": "k1-02-cloze-08",
+  "text": "□一分",
+  "zhuyin": "□ ㄧ ㄈㄣ",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-08.mp3"
+ },
+ {
+  "id": "k1-02-cloze-10",
+  "text": "好□啊！",
+  "zhuyin": "ㄏㄠˇ □ ˙ㄚ！",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-10.mp3"
+ },
+ {
+  "id": "k1-02-cloze-11",
+  "text": "好多□！",
+  "zhuyin": "ㄏㄠˇ ㄉㄨㄛ □！",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-11.mp3"
+ },
+ {
+  "id": "k1-02-cloze-12",
+  "text": "我分你一□",
+  "zhuyin": "ㄨㄛˇ ㄈㄣ ㄋㄧˇ ㄧ □",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-12.mp3"
+ },
+ {
+  "id": "k1-02-cloze-13",
+  "text": "這□是誰的？",
+  "zhuyin": "ㄓㄜˋ □ ㄕˋ ㄕㄟˊ ˙ㄉㄜ？",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-13.mp3"
+ },
+ {
+  "id": "k1-02-cloze-14",
+  "text": "是你□！",
+  "zhuyin": "ㄕˋ ㄋㄧˇ □！",
+  "kind": "quiz",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-02-cloze-14.mp3"
+ },
+ {
+  "id": "k1-l02-word-02",
+  "text": "這裡",
+  "zhuyin": "ㄓㄜˋ ㄌㄧˇ",
+  "kind": "word",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-l02-word-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1-06"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "k1b-02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l02-sent-08",
+  "text": "這是我的",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄨㄛˇ ˙ㄉㄜ",
+  "kind": "sentence",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-l02-sent-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l02-word-11",
+  "text": "你好",
+  "zhuyin": "ㄋㄧˇ ㄏㄠˇ",
+  "kind": "word",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-l02-word-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-11"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1-l02-word-03",
+  "text": "是你",
+  "zhuyin": "ㄕˋ ㄋㄧˇ",
+  "kind": "word",
+  "lesson": "k1-02",
+  "file": "public/voice/k1-02/k1-l02-word-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1-05"
+   }
+  ],
+  "alias": true
  }
 ]

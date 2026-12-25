@@ -7,23 +7,23 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2316＝老師錄音 141＋非老師錄音 1673＋裝置 TTS 502，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1540 條（見 board1029-missing-teacher-voice.json）。
+總處數 2303＝老師錄音 289＋非老師錄音 1550＋裝置 TTS 464，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1433 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
 
 | 類別 | 老師 | 非老師 | 裝置 TTS |
 |---|---:|---:|---:|
-| char | 27 | 245 | 0 |
+| char | 43 | 229 | 0 |
 | companion-role | 0 | 24 | 0 |
 | dictation-prompt | 4 | 0 | 0 |
-| interface | 13 | 2 | 1 |
-| quiz-clue | 11 | 36 | 490 |
-| quiz-full | 19 | 300 | 11 |
-| sentence | 19 | 471 | 0 |
-| story | 17 | 78 | 0 |
-| word | 27 | 517 | 0 |
+| interface | 14 | 1 | 1 |
+| quiz-clue | 40 | 30 | 454 |
+| quiz-full | 42 | 279 | 9 |
+| sentence | 50 | 440 | 0 |
+| story | 26 | 69 | 0 |
+| word | 66 | 478 | 0 |
 | wrong-card | 4 | 0 | 0 |
 
 ## 逐處清單（冊課／位置／台詞／音檔／判定）
@@ -95,137 +95,157 @@
 | k1-00 | story | 五根手指，六朵花。 | k1-00/k1-l00-story-03.mp3 | teacher |
 | k1-00 | story | 七顆星星，八隻腳。 | k1-00/k1-l00-story-04.mp3 | teacher |
 | k1-00 | story | 九顆球，十根手指，數到十！ | k1-00/k1-l00-story-05.mp3 | teacher |
-| k1-01 | char（拍） | 拍，拍手的拍 | k1-01/k1-l01-char-01.mp3 | non-teacher |
-| k1-01 | word（拍） | 拍手 | k1-01/k1-l01-word-01.mp3 | non-teacher |
-| k1-01 | word（拍） | 拍一拍 | k1-01/k1-l01-word-02.mp3 | non-teacher |
-| k1-01 | sentence（拍） | 拍一拍 | k1-01/k1-l01-word-02.mp3 | non-teacher |
-| k1-01 | char（手） | 手，拍手的手 | k1-01/k1-l01-char-02.mp3 | non-teacher |
-| k1-01 | word（手） | 拍手 | k1-01/k1-l01-word-01.mp3 | non-teacher |
-| k1-01 | word（手） | 左手 | k1-01/k1-l01-word-03.mp3 | non-teacher |
-| k1-01 | sentence（手） | 拍拍手 | k1-01/k1-l01-sent-01.mp3 | non-teacher |
-| k1-01 | char（左） | 左，左手的左 | k1-01/k1-l01-char-03.mp3 | non-teacher |
-| k1-01 | word（左） | 左手 | k1-01/k1-l01-word-03.mp3 | non-teacher |
-| k1-01 | word（左） | 左邊 | k1-01/k1-l01-word-04.mp3 | non-teacher |
-| k1-01 | sentence（左） | 左手拍一下 | k1-01/k1-l01-sent-02.mp3 | non-teacher |
-| k1-01 | char（右） | 右，右手的右 | k1-01/k1-l01-char-04.mp3 | non-teacher |
-| k1-01 | word（右） | 右手 | k1-01/k1-l01-word-05.mp3 | non-teacher |
-| k1-01 | word（右） | 左右 | k1-01/k1-l01-word-06.mp3 | non-teacher |
-| k1-01 | sentence（右） | 右手拍一下 | k1-01/k1-l01-sent-03.mp3 | non-teacher |
-| k1-01 | sentence（右） | 左手拍右手 | k1-01/k1-l01-sent-04.mp3 | non-teacher |
-| k1-01 | char（你） | 你，你我的你 | k1-01/k1-l01-char-05.mp3 | non-teacher |
-| k1-01 | word（你） | 你我 | k1-01/k1-l01-word-07.mp3 | non-teacher |
-| k1-01 | word（你） | 你拍 | k1-01/k1-l01-word-08.mp3 | non-teacher |
-| k1-01 | sentence（你） | 你拍拍手 | k1-01/k1-l01-sent-05.mp3 | non-teacher |
-| k1-01 | char（他） | 他，他們的他 | k1-01/k1-l01-char-06.mp3 | non-teacher |
-| k1-01 | word（他） | 他們 | k1-01/k1-l01-word-09.mp3 | non-teacher |
-| k1-01 | word（他） | 他拍 | k1-01/k1-l01-word-10.mp3 | non-teacher |
-| k1-01 | sentence（他） | 他拍拍手 | k1-01/k1-l01-sent-06.mp3 | non-teacher |
-| k1-01 | char（也） | 也，也是的也 | k1-01/k1-l01-char-07.mp3 | non-teacher |
-| k1-01 | word（也） | 也是 | k1-01/k1-l01-word-11.mp3 | non-teacher |
-| k1-01 | word（也） | 也拍 | k1-01/k1-l01-word-12.mp3 | non-teacher |
-| k1-01 | sentence（也） | 他也拍手 | k1-01/k1-l01-sent-07.mp3 | non-teacher |
-| k1-01 | sentence（也） | 你拍手，他也拍手 | k1-01/k1-l01-sent-08.mp3 | non-teacher |
-| k1-01 | char（上） | 上，上下的上 | k1-01/k1-l01-char-08.mp3 | non-teacher |
-| k1-01 | word（上） | 上下 | k1-01/k1-l01-word-13.mp3 | non-teacher |
-| k1-01 | word（上） | 手上 | k1-01/k1-l01-word-14.mp3 | non-teacher |
+| k1-01 | char（拍） | 拍，拍手的拍 | k1-01/k1-l01-char-01.mp3 | teacher |
+| k1-01 | word（拍） | 拍手 | k1-01/k1-l01-word-01.mp3 | teacher |
+| k1-01 | word（拍） | 拍一拍 | k1-01/k1-l01-word-02.mp3 | teacher |
+| k1-01 | sentence（拍） | 拍一拍 | k1-01/k1-l01-word-02.mp3 | teacher |
+| k1-01 | char（手） | 手，拍手的手 | k1-01/k1-l01-char-02.mp3 | teacher |
+| k1-01 | word（手） | 拍手 | k1-01/k1-l01-word-01.mp3 | teacher |
+| k1-01 | word（手） | 左手 | k1-01/k1-l01-word-03.mp3 | teacher |
+| k1-01 | sentence（手） | 拍拍手 | k1-01/k1-l01-sent-01.mp3 | teacher |
+| k1-01 | char（左） | 左，左手的左 | k1-01/k1-l01-char-03.mp3 | teacher |
+| k1-01 | word（左） | 左手 | k1-01/k1-l01-word-03.mp3 | teacher |
+| k1-01 | word（左） | 左邊 | k1-01/k1-l01-word-04.mp3 | teacher |
+| k1-01 | sentence（左） | 左手拍一下 | k1-01/k1-l01-sent-02.mp3 | teacher |
+| k1-01 | char（右） | 右，右手的右 | k1-01/k1-l01-char-04.mp3 | teacher |
+| k1-01 | word（右） | 右手 | k1-01/k1-l01-word-05.mp3 | teacher |
+| k1-01 | word（右） | 左右 | k1-01/k1-l01-word-06.mp3 | teacher |
+| k1-01 | sentence（右） | 右手拍一下 | k1-01/k1-l01-sent-03.mp3 | teacher |
+| k1-01 | sentence（右） | 左手拍右手 | k1-01/k1-l01-sent-04.mp3 | teacher |
+| k1-01 | char（你） | 你，你我的你 | k1-01/k1-l01-char-05.mp3 | teacher |
+| k1-01 | word（你） | 你我 | k1-01/k1-l01-word-07.mp3 | teacher |
+| k1-01 | word（你） | 你拍 | k1-01/k1-l01-word-08.mp3 | teacher |
+| k1-01 | sentence（你） | 你拍拍手 | k1-01/k1-l01-sent-05.mp3 | teacher |
+| k1-01 | char（他） | 他，他們的他 | k1-01/k1-l01-char-06.mp3 | teacher |
+| k1-01 | word（他） | 他們 | k1-01/k1-l01-word-09.mp3 | teacher |
+| k1-01 | word（他） | 他拍 | k1-01/k1-l01-word-10.mp3 | teacher |
+| k1-01 | sentence（他） | 他拍拍手 | k1-01/k1-l01-sent-06.mp3 | teacher |
+| k1-01 | char（也） | 也，也是的也 | k1-01/k1-l01-char-07.mp3 | teacher |
+| k1-01 | word（也） | 也是 | k1-01/k1-l01-word-11.mp3 | teacher |
+| k1-01 | word（也） | 也拍 | k1-01/k1-l01-word-12.mp3 | teacher |
+| k1-01 | sentence（也） | 他也拍手 | k1-01/k1-l01-sent-07.mp3 | teacher |
+| k1-01 | sentence（也） | 你拍手，他也拍手 | k1-01/k1-l01-sent-08.mp3 | teacher |
+| k1-01 | char（上） | 上，上下的上 | k1-01/k1-l01-char-08.mp3 | teacher |
+| k1-01 | word（上） | 上下 | k1-01/k1-l01-word-13.mp3 | teacher |
+| k1-01 | word（上） | 手上 | k1-01/k1-l01-word-14.mp3 | teacher |
 | k1-01 | sentence（上） | 左手上，右手下 | k1-01/k1-l01-story-04.mp3 | teacher |
-| k1-01 | char（下） | 下，一下的下 | k1-01/k1-l01-char-09.mp3 | non-teacher |
-| k1-01 | word（下） | 一下 | k1-01/k1-l01-word-15.mp3 | non-teacher |
-| k1-01 | word（下） | 上下 | k1-01/k1-l01-word-13.mp3 | non-teacher |
-| k1-01 | sentence（下） | 拍一下 | k1-01/k1-l01-sent-10.mp3 | non-teacher |
-| k1-01 | sentence（下） | 右手上，左手下 | k1-01/k1-l01-sent-11.mp3 | non-teacher |
-| k1-01 | quiz-full | 拍拍手 | k1-01/k1-l01-sent-01.mp3 | non-teacher |
-| k1-01 | quiz-full | 左手拍一下 | k1-01/k1-l01-sent-02.mp3 | non-teacher |
-| k1-01 | quiz-full | 右手拍一下 | k1-01/k1-l01-sent-03.mp3 | non-teacher |
-| k1-01 | quiz-full | 你拍拍手 | k1-01/k1-l01-sent-05.mp3 | non-teacher |
-| k1-01 | quiz-clue（你拍拍手） | 拍拍手 | k1-01/k1-l01-sent-01.mp3 | non-teacher |
-| k1-01 | quiz-full | 左手拍右手 | k1-01/k1-l01-sent-04.mp3 | non-teacher |
-| k1-01 | quiz-full | 你拍手，他也拍手 | k1-01/k1-l01-sent-08.mp3 | non-teacher |
-| k1-01 | quiz-full | 他也拍手 | k1-01/k1-l01-sent-07.mp3 | non-teacher |
-| k1-01 | quiz-clue（他也拍手） | 拍手 | k1-01/k1-l01-word-01.mp3 | non-teacher |
+| k1-01 | char（下） | 下，一下的下 | k1-01/k1-l01-char-09.mp3 | teacher |
+| k1-01 | word（下） | 一下 | k1-01/k1-l01-word-15.mp3 | teacher |
+| k1-01 | word（下） | 上下 | k1-01/k1-l01-word-13.mp3 | teacher |
+| k1-01 | sentence（下） | 拍一下 | k1-01/k1-l01-sent-10.mp3 | teacher |
+| k1-01 | sentence（下） | 右手上，左手下 | k1-01/k1-l01-sent-11.mp3 | teacher |
+| k1-01 | quiz-full | 拍拍手 | k1-01/k1-l01-sent-01.mp3 | teacher |
+| k1-01 | quiz-clue（拍拍手） | 拍拍□ | k1-01/k1-01-cloze-01.mp3 | teacher |
+| k1-01 | quiz-full | 左手拍一下 | k1-01/k1-l01-sent-02.mp3 | teacher |
+| k1-01 | quiz-clue（左手拍一下） | □手拍一下 | k1-01/k1-01-cloze-02.mp3 | teacher |
+| k1-01 | quiz-full | 右手拍一下 | k1-01/k1-l01-sent-03.mp3 | teacher |
+| k1-01 | quiz-clue（右手拍一下） | □手拍一下 | k1-01/k1-01-cloze-02.mp3 | teacher |
+| k1-01 | quiz-full | 你拍拍手 | k1-01/k1-l01-sent-05.mp3 | teacher |
+| k1-01 | quiz-clue（你拍拍手） | □拍拍手 | k1-01/k1-01-cloze-03.mp3 | teacher |
+| k1-01 | quiz-full | 左手拍右手 | k1-01/k1-l01-sent-04.mp3 | teacher |
+| k1-01 | quiz-clue（左手拍右手） | 左手拍□手 | k1-01/k1-01-cloze-04.mp3 | teacher |
+| k1-01 | quiz-full | 你拍手，他也拍手 | k1-01/k1-l01-sent-08.mp3 | teacher |
+| k1-01 | quiz-clue（你拍手，他也拍手） | 你拍手，□也拍手 | k1-01/k1-01-cloze-05.mp3 | teacher |
+| k1-01 | quiz-full | 他也拍手 | k1-01/k1-l01-sent-07.mp3 | teacher |
+| k1-01 | quiz-clue（他也拍手） | 他□拍手 | k1-01/k1-01-cloze-06.mp3 | teacher |
 | k1-01 | quiz-full | 左手上，右手下 | k1-01/k1-l01-story-04.mp3 | teacher |
-| k1-01 | quiz-clue（左手上，右手下） | 左手 | k1-01/k1-l01-word-03.mp3 | non-teacher |
+| k1-01 | quiz-clue（左手上，右手下） | 左手□，右手下 | k1-01/k1-01-cloze-07.mp3 | teacher |
 | k1-01 | quiz-full | 左手上，右手下 | k1-01/k1-l01-story-04.mp3 | teacher |
-| k1-01 | quiz-full | 拍一下 | k1-01/k1-l01-sent-10.mp3 | non-teacher |
-| k1-01 | story | 拍拍手。 | k1-01/k1-l01-story-01.mp3 | non-teacher |
-| k1-01 | story | 左手拍一下，右手拍一下。 | k1-01/k1-l01-story-02.mp3 | non-teacher |
-| k1-01 | story | 你拍拍手，他也拍拍手。 | k1-01/k1-l01-story-03.mp3 | non-teacher |
+| k1-01 | quiz-clue（左手上，右手下） | 左手上，右手□ | k1-01/k1-01-cloze-08.mp3 | teacher |
+| k1-01 | quiz-full | 拍一下 | k1-01/k1-l01-sent-10.mp3 | teacher |
+| k1-01 | quiz-clue（拍一下） | 拍一□ | k1-01/k1-01-cloze-09.mp3 | teacher |
+| k1-01 | story | 拍拍手。 | k1-01/k1-l01-story-01.mp3 | teacher |
+| k1-01 | story | 左手拍一下，右手拍一下。 | k1-01/k1-l01-story-02.mp3 | teacher |
+| k1-01 | story | 你拍拍手，他也拍拍手。 | k1-01/k1-l01-story-03.mp3 | teacher |
 | k1-01 | story | 左手上，右手下。 | k1-01/k1-l01-story-04.mp3 | teacher |
-| k1-01 | story | 拍一拍，拍拍手！ | k1-01/k1-l01-story-05.mp3 | non-teacher |
-| k1-02 | char（這） | 這，這個的這 | k1-02/k1-l02-char-01.mp3 | non-teacher |
-| k1-02 | word（這） | 這個 | k1-02/k1-l02-word-01.mp3 | non-teacher |
-| k1-02 | word（這） | 這裡 | k1-02/k1-l02-word-02.mp3 | non-teacher |
-| k1-02 | sentence（這） | 這一個 | k1-02/k1-l02-sent-01.mp3 | non-teacher |
-| k1-02 | char（是） | 是，是你的是 | k1-02/k1-l02-char-02.mp3 | non-teacher |
-| k1-02 | word（是） | 是你 | k1-02/k1-l02-word-03.mp3 | non-teacher |
-| k1-02 | word（是） | 也是 | k1-01/k1-l01-word-11.mp3 | non-teacher |
-| k1-02 | sentence（是） | 這是左手 | k1-02/k1-l02-sent-02.mp3 | non-teacher |
-| k1-02 | sentence（是） | 這是右手 | k1-02/k1-l02-sent-03.mp3 | non-teacher |
-| k1-02 | char（誰） | 誰，是誰的誰 | k1-02/k1-l02-char-03.mp3 | non-teacher |
-| k1-02 | word（誰） | 是誰 | k1-02/k1-l02-word-04.mp3 | non-teacher |
-| k1-02 | word（誰） | 誰的 | k1-02/k1-l02-word-05.mp3 | non-teacher |
-| k1-02 | sentence（誰） | 他是誰？ | k1-02/k1-l02-sent-04.mp3 | non-teacher |
-| k1-02 | sentence（誰） | 這是誰？ | k1-02/k1-l02-sent-05.mp3 | non-teacher |
+| k1-01 | story | 拍一拍，拍拍手！ | k1-01/k1-l01-story-05.mp3 | teacher |
+| k1-02 | char（這） | 這，這個的這 | k1-02/k1-l02-char-01.mp3 | teacher |
+| k1-02 | word（這） | 這個 | k1-02/k1-l02-word-01.mp3 | teacher |
+| k1-02 | word（這） | 這裡 | k1-02/k1-l02-word-02.mp3 | teacher |
+| k1-02 | sentence（這） | 這一個 | k1-02/k1-l02-sent-01.mp3 | teacher |
+| k1-02 | char（是） | 是，是你的是 | k1-02/k1-l02-char-02.mp3 | teacher |
+| k1-02 | word（是） | 是你 | k1-02/k1-l02-word-03.mp3 | teacher |
+| k1-02 | word（是） | 也是 | k1-01/k1-l01-word-11.mp3 | teacher |
+| k1-02 | sentence（是） | 這是左手 | k1-02/k1-l02-sent-02.mp3 | teacher |
+| k1-02 | sentence（是） | 這是右手 | k1-02/k1-l02-sent-03.mp3 | teacher |
+| k1-02 | char（誰） | 誰，是誰的誰 | k1-02/k1-l02-char-03.mp3 | teacher |
+| k1-02 | word（誰） | 是誰 | k1-02/k1-l02-word-04.mp3 | teacher |
+| k1-02 | word（誰） | 誰的 | k1-02/k1-l02-word-05.mp3 | teacher |
+| k1-02 | sentence（誰） | 他是誰？ | k1-02/k1-l02-sent-04.mp3 | teacher |
+| k1-02 | sentence（誰） | 這是誰？ | k1-02/k1-l02-sent-05.mp3 | teacher |
 | k1-02 | char（的） | 你的的的 | k1-02/k1-l02-char-04.mp3 | teacher |
-| k1-02 | word（的） | 你的 | k1-02/k1-l02-word-06.mp3 | non-teacher |
-| k1-02 | word（的） | 他的 | k1-02/k1-l02-word-07.mp3 | non-teacher |
-| k1-02 | sentence（的） | 這是你的手 | k1-02/k1-l02-sent-06.mp3 | non-teacher |
-| k1-02 | sentence（的） | 這是誰的？ | k1-02/k1-l02-sent-07.mp3 | non-teacher |
-| k1-02 | char（我） | 我，我的的我 | k1-02/k1-l02-char-05.mp3 | non-teacher |
-| k1-02 | word（我） | 我的 | k1-02/k1-l02-word-08.mp3 | non-teacher |
-| k1-02 | word（我） | 你我 | k1-01/k1-l01-word-07.mp3 | non-teacher |
-| k1-02 | sentence（我） | 這是我的 | k1-02/k1-l02-sent-08.mp3 | non-teacher |
-| k1-02 | sentence（我） | 我拍拍手 | k1-02/k1-l02-sent-09.mp3 | non-teacher |
-| k1-02 | char（分） | 分，分一分的分 | k1-02/k1-l02-char-06.mp3 | non-teacher |
-| k1-02 | word（分） | 分一分 | k1-02/k1-l02-word-09.mp3 | non-teacher |
-| k1-02 | word（分） | 分你 | k1-02/k1-l02-word-10.mp3 | non-teacher |
-| k1-02 | sentence（分） | 分一分 | k1-02/k1-l02-word-09.mp3 | non-teacher |
-| k1-02 | sentence（分） | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | non-teacher |
-| k1-02 | char（好） | 好，你好的好 | k1-02/k1-l02-char-07.mp3 | non-teacher |
-| k1-02 | word（好） | 你好 | k1-02/k1-l02-word-11.mp3 | non-teacher |
-| k1-02 | word（好） | 好的 | k1-02/k1-l02-word-12.mp3 | non-teacher |
-| k1-02 | sentence（好） | 你好！ | k1-02/k1-l02-sent-11.mp3 | non-teacher |
+| k1-02 | word（的） | 你的 | k1-02/k1-l02-word-06.mp3 | teacher |
+| k1-02 | word（的） | 他的 | k1-02/k1-l02-word-07.mp3 | teacher |
+| k1-02 | sentence（的） | 這是你的手 | k1-02/k1-l02-sent-06.mp3 | teacher |
+| k1-02 | sentence（的） | 這是誰的？ | k1-02/k1-l02-sent-07.mp3 | teacher |
+| k1-02 | char（我） | 我，我的的我 | k1-02/k1-l02-char-05.mp3 | teacher |
+| k1-02 | word（我） | 我的 | k1-02/k1-l02-word-08.mp3 | teacher |
+| k1-02 | word（我） | 你我 | k1-01/k1-l01-word-07.mp3 | teacher |
+| k1-02 | sentence（我） | 這是我的 | k1-02/k1-l02-sent-08.mp3 | teacher |
+| k1-02 | sentence（我） | 我拍拍手 | k1-02/k1-l02-sent-09.mp3 | teacher |
+| k1-02 | char（分） | 分，分一分的分 | k1-02/k1-l02-char-06.mp3 | teacher |
+| k1-02 | word（分） | 分一分 | k1-02/k1-l02-word-09.mp3 | teacher |
+| k1-02 | word（分） | 分你 | k1-02/k1-l02-word-10.mp3 | teacher |
+| k1-02 | sentence（分） | 分一分 | k1-02/k1-l02-word-09.mp3 | teacher |
+| k1-02 | sentence（分） | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | teacher |
+| k1-02 | char（好） | 好，你好的好 | k1-02/k1-l02-char-07.mp3 | teacher |
+| k1-02 | word（好） | 你好 | k1-02/k1-l02-word-11.mp3 | teacher |
+| k1-02 | word（好） | 好的 | k1-02/k1-l02-word-12.mp3 | teacher |
+| k1-02 | sentence（好） | 你好！ | k1-02/k1-l02-sent-11.mp3 | teacher |
 | k1-02 | char（了） | 好了的了 | k1-02/k1-l02-char-08.mp3 | teacher |
 | k1-02 | word（了） | 好了 | k1-02/k1-l02-word-13.mp3 | non-teacher |
-| k1-02 | word（了） | 分好了 | k1-02/k1-l02-word-14.mp3 | non-teacher |
-| k1-02 | sentence（了） | 分好了 | k1-02/k1-l02-word-14.mp3 | non-teacher |
-| k1-02 | sentence（了） | 我拍好了 | k1-02/k1-l02-sent-12.mp3 | non-teacher |
+| k1-02 | word（了） | 分好了 | k1-02/k1-l02-word-14.mp3 | teacher |
+| k1-02 | sentence（了） | 分好了 | k1-02/k1-l02-word-14.mp3 | teacher |
+| k1-02 | sentence（了） | 我拍好了 | k1-02/k1-l02-sent-12.mp3 | teacher |
 | k1-02 | char（啊） | 好啊的啊 | k1-02/k1-l02-char-09.mp3 | teacher |
-| k1-02 | word（啊） | 好啊 | k1-02/k1-l02-word-15.mp3 | non-teacher |
-| k1-02 | word（啊） | 是你啊 | k1-02/k1-l02-word-16.mp3 | non-teacher |
-| k1-02 | sentence（啊） | 好啊！ | k1-02/k1-l02-sent-13.mp3 | non-teacher |
-| k1-02 | sentence（啊） | 是你啊！ | k1-02/k1-l02-sent-14.mp3 | non-teacher |
-| k1-02 | char（多） | 多，好多的多 | k1-02/k1-l02-char-10.mp3 | non-teacher |
-| k1-02 | word（多） | 好多 | k1-02/k1-l02-word-17.mp3 | non-teacher |
-| k1-02 | word（多） | 多一個 | k1-02/k1-l02-word-18.mp3 | non-teacher |
-| k1-02 | sentence（多） | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | non-teacher |
-| k1-02 | sentence（多） | 我多分你一個 | k1-02/k1-l02-sent-16.mp3 | non-teacher |
+| k1-02 | word（啊） | 好啊 | k1-02/k1-l02-word-15.mp3 | teacher |
+| k1-02 | word（啊） | 是你啊 | k1-02/k1-l02-sent-14.mp3 | teacher |
+| k1-02 | sentence（啊） | 好啊！ | k1-02/k1-l02-sent-13.mp3 | teacher |
+| k1-02 | sentence（啊） | 是你啊！ | k1-02/k1-l02-sent-14.mp3 | teacher |
+| k1-02 | char（多） | 多，好多的多 | k1-02/k1-l02-char-10.mp3 | teacher |
+| k1-02 | word（多） | 好多 | k1-02/k1-l02-word-17.mp3 | teacher |
+| k1-02 | word（多） | 多一個 | k1-02/k1-l02-word-18.mp3 | teacher |
+| k1-02 | sentence（多） | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | teacher |
+| k1-02 | sentence（多） | 我多分你一個 | k1-02/k1-l02-sent-16.mp3 | teacher |
 | k1-02 | char（個） | 個子的個 | k1-02/k1-l02-char-11.mp3 | teacher |
 | k1-02 | word（個） | 一個 | k1-00/k1-l00-word-01.mp3 | teacher |
-| k1-02 | word（個） | 這個 | k1-02/k1-l02-word-01.mp3 | non-teacher |
-| k1-02 | sentence（個） | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | non-teacher |
-| k1-02 | sentence（個） | 這個是誰的？ | k1-02/k1-l02-sent-17.mp3 | non-teacher |
-| k1-02 | quiz-full | 這是誰的？ | k1-02/k1-l02-sent-07.mp3 | non-teacher |
-| k1-02 | quiz-clue（這是誰的？） | 誰的？ | k1-02/k1-l02-word-05.mp3 | non-teacher |
-| k1-02 | quiz-full | 這是你的手 | k1-02/k1-l02-sent-06.mp3 | non-teacher |
-| k1-02 | quiz-full | 這是你的手 | k1-02/k1-l02-sent-06.mp3 | non-teacher |
-| k1-02 | quiz-full | 他是誰？ | k1-02/k1-l02-sent-04.mp3 | non-teacher |
-| k1-02 | quiz-full | 我拍拍手 | k1-02/k1-l02-sent-09.mp3 | non-teacher |
-| k1-02 | quiz-full | 我拍好了 | k1-02/k1-l02-sent-12.mp3 | non-teacher |
-| k1-02 | quiz-full | 分一分 | k1-02/k1-l02-word-09.mp3 | non-teacher |
-| k1-02 | quiz-full | 這是我的 | k1-02/k1-l02-sent-08.mp3 | non-teacher |
-| k1-02 | quiz-full | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | non-teacher |
-| k1-02 | quiz-full | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | non-teacher |
-| k1-02 | quiz-clue（好多啊！） | 好多 | k1-02/k1-l02-word-17.mp3 | non-teacher |
-| k1-02 | quiz-full | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | non-teacher |
-| k1-02 | quiz-full | 這個是誰的？ | k1-02/k1-l02-sent-17.mp3 | non-teacher |
-| k1-02 | quiz-full | 是你啊！ | k1-02/k1-l02-sent-14.mp3 | non-teacher |
-| k1-02 | quiz-clue（是你啊！） | 是你 | k1-02/k1-l02-word-03.mp3 | non-teacher |
-| k1-02 | story | 好多啊！這是誰的？ | k1-02/k1-l02-story-01.mp3 | non-teacher |
-| k1-02 | story | 這是你的。 | k1-02/k1-l02-story-02.mp3 | non-teacher |
-| k1-02 | story | 這是我的。 | k1-02/k1-l02-story-03.mp3 | non-teacher |
-| k1-02 | story | 我分你一個。 | k1-02/k1-l02-story-04.mp3 | non-teacher |
-| k1-02 | story | 你好！好啊！ | k1-02/k1-l02-story-05.mp3 | non-teacher |
+| k1-02 | word（個） | 這個 | k1-02/k1-l02-word-01.mp3 | teacher |
+| k1-02 | sentence（個） | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | teacher |
+| k1-02 | sentence（個） | 這個是誰的？ | k1-02/k1-l02-sent-17.mp3 | teacher |
+| k1-02 | quiz-full | 這是誰的？ | k1-02/k1-l02-sent-07.mp3 | teacher |
+| k1-02 | quiz-clue（這是誰的？） | 這□誰的？ | k1-02/k1-02-cloze-01.mp3 | teacher |
+| k1-02 | quiz-full | 這是誰的手？ | k1-02/k1-02-quiz-1029-20.mp3 | teacher |
+| k1-02 | quiz-clue（這是誰的手？） | 這是□的手？ | k1-02/k1-02-cloze-02.mp3 | teacher |
+| k1-02 | quiz-full | 這是你的手 | k1-02/k1-l02-sent-06.mp3 | teacher |
+| k1-02 | quiz-clue（這是你的手） | 這是你□手 | k1-02/k1-02-cloze-03.mp3 | teacher |
+| k1-02 | quiz-full | 這是你的手 | k1-02/k1-l02-sent-06.mp3 | teacher |
+| k1-02 | quiz-clue（這是你的手） | □是你的手 | k1-02/k1-02-cloze-04.mp3 | teacher |
+| k1-02 | quiz-full | 他是誰？ | k1-02/k1-l02-sent-04.mp3 | teacher |
+| k1-02 | quiz-clue（他是誰？） | 他是□？ | k1-02/k1-02-cloze-05.mp3 | teacher |
+| k1-02 | quiz-full | 我拍拍手 | k1-02/k1-l02-sent-09.mp3 | teacher |
+| k1-02 | quiz-clue（我拍拍手） | □拍拍手 | k1-01/k1-01-cloze-03.mp3 | teacher |
+| k1-02 | quiz-full | 我分好了 | k1-02/k1-02-quiz-1029-14.mp3 | teacher |
+| k1-02 | quiz-clue（我分好了） | 我分□了 | k1-02/k1-02-cloze-06.mp3 | teacher |
+| k1-02 | quiz-full | 我拍好了 | k1-02/k1-l02-sent-12.mp3 | teacher |
+| k1-02 | quiz-clue（我拍好了） | 我拍好□ | k1-02/k1-02-cloze-07.mp3 | teacher |
+| k1-02 | quiz-full | 分一分 | k1-02/k1-l02-word-09.mp3 | teacher |
+| k1-02 | quiz-clue（分一分） | □一分 | k1-02/k1-02-cloze-08.mp3 | teacher |
+| k1-02 | quiz-full | 這是我的 | k1-02/k1-l02-sent-08.mp3 | teacher |
+| k1-02 | quiz-full | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | teacher |
+| k1-02 | quiz-clue（好多啊！） | 好□啊！ | k1-02/k1-02-cloze-10.mp3 | teacher |
+| k1-02 | quiz-full | 好多啊！ | k1-02/k1-l02-sent-15.mp3 | teacher |
+| k1-02 | quiz-clue（好多啊！） | 好多□！ | k1-02/k1-02-cloze-11.mp3 | teacher |
+| k1-02 | quiz-full | 我分你一個 | k1-02/k1-l02-sent-10.mp3 | teacher |
+| k1-02 | quiz-clue（我分你一個） | 我分你一□ | k1-02/k1-02-cloze-12.mp3 | teacher |
+| k1-02 | quiz-full | 這個是誰的？ | k1-02/k1-l02-sent-17.mp3 | teacher |
+| k1-02 | quiz-clue（這個是誰的？） | 這□是誰的？ | k1-02/k1-02-cloze-13.mp3 | teacher |
+| k1-02 | quiz-full | 是你啊！ | k1-02/k1-l02-sent-14.mp3 | teacher |
+| k1-02 | quiz-clue（是你啊！） | 是你□！ | k1-02/k1-02-cloze-14.mp3 | teacher |
+| k1-02 | story | 好多啊！這是誰的？ | k1-02/k1-l02-story-01.mp3 | teacher |
+| k1-02 | story | 這是你的。 | k1-02/k1-l02-story-02.mp3 | teacher |
+| k1-02 | story | 這是我的。 | k1-02/k1-l02-story-03.mp3 | teacher |
+| k1-02 | story | 我分你一個。 | k1-02/k1-l02-story-04.mp3 | teacher |
+| k1-02 | story | 你好！好啊！ | k1-02/k1-l02-story-05.mp3 | teacher |
 | k1-03 | char（秋） | 秋，秋千的秋 | k1-03/k1-l03-char-01.mp3 | non-teacher |
 | k1-03 | word（秋） | 秋千 | k1-03/k1-l03-word-01.mp3 | non-teacher |
 | k1-03 | word（秋） | 秋天 | k1-03/k1-l03-word-02.mp3 | non-teacher |
@@ -392,7 +412,7 @@
 | k1-05 | word（門） | 開門 | k1-05/k1-l05-word-04.mp3 | non-teacher |
 | k1-05 | sentence（門） | 開門！ | k1-05/k1-l05-sent-02.mp3 | non-teacher |
 | k1-05 | char（裡） | 裡，這裡的裡 | k1-05/k1-l05-char-03.mp3 | non-teacher |
-| k1-05 | word（裡） | 這裡 | k1-02/k1-l02-word-02.mp3 | non-teacher |
+| k1-05 | word（裡） | 這裡 | k1-02/k1-l02-word-02.mp3 | teacher |
 | k1-05 | word（裡） | 門裡 | k1-05/k1-l05-word-05.mp3 | non-teacher |
 | k1-05 | sentence（裡） | 門裡有人 | k1-05/k1-l05-sent-03.mp3 | non-teacher |
 | k1-05 | char（外） | 外，門外的外 | k1-05/k1-l05-char-04.mp3 | non-teacher |
@@ -460,6 +480,7 @@
 | k1-05 | quiz-full | 青蛙王子 | k1-05/k1-l05-sent-16.mp3 | teacher |
 | k1-05 | quiz-full | 你是主人 | k1-05/k1-l05-sent-17.mp3 | non-teacher |
 | k1-05 | quiz-full | 又是你！ | k1-05/k1-l05-sent-18.mp3 | non-teacher |
+| k1-05 | quiz-clue（又是你！） | 是你！ | k1-02/k1-l02-word-03.mp3 | teacher |
 | k1-05 | quiz-full | 我看了又看 | k1-05/k1-l05-sent-19.mp3 | non-teacher |
 | k1-05 | story | 我們比一比。 | k1-05/k1-l05-story-01.mp3 | non-teacher |
 | k1-05 | story | 門裡有什麼？門外有什麼？ | k1-05/k1-l05-story-02.mp3 | teacher |
@@ -528,6 +549,7 @@
 | k1-06 | quiz-full | 路上有白花 | k1-06/k1-l06-sent-04.mp3 | non-teacher |
 | k1-06 | quiz-full | 我們一起走 | k1-06/k1-l06-sent-06.mp3 | non-teacher |
 | k1-06 | quiz-full | 我在這裡 | k1-06/k1-l06-sent-07.mp3 | non-teacher |
+| k1-06 | quiz-clue（我在這裡） | 這裡 | k1-02/k1-l02-word-02.mp3 | teacher |
 | k1-06 | quiz-full | 向上看 | k1-06/k1-l06-sent-09.mp3 | non-teacher |
 | k1-06 | quiz-full | 你說什麼？ | k1-06/k1-l06-sent-10.mp3 | non-teacher |
 | k1-06 | quiz-full | 花在路上 | k1-06/k1-l06-sent-08.mp3 | non-teacher |
@@ -709,6 +731,7 @@
 | k1b-02 | quiz-full | 我聽小鳥唱歌 | k1b-02/k1b-l02-sent-03.mp3 | non-teacher |
 | k1b-02 | quiz-clue（我聽小鳥唱歌） | 小鳥唱歌 | k1b-02/k1b-l02-sent-09.mp3 | non-teacher |
 | k1b-02 | quiz-full | 這裡沒有花 | k1b-02/k1b-l02-sent-06.mp3 | non-teacher |
+| k1b-02 | quiz-clue（這裡沒有花） | 這裡 | k1-02/k1-l02-word-02.mp3 | teacher |
 | k1b-02 | quiz-full | 我正在看花 | k1b-02/k1b-l02-sent-07.mp3 | non-teacher |
 | k1b-02 | quiz-full | 你聽一聽 | k1b-02/k1b-l02-sent-04.mp3 | non-teacher |
 | k1b-02 | quiz-full | 小鳥唱歌 | k1b-02/k1b-l02-sent-09.mp3 | non-teacher |
@@ -922,6 +945,7 @@
 | k1b-04 | sentence（暖） | 家裡好溫暖 | k1b-04/k1b-l04-sent-31.mp3 | non-teacher |
 | k1b-04 | sentence（暖） | 媽媽的手好暖 | k1b-04/k1b-l04-sent-32.mp3 | non-teacher |
 | k1b-04 | quiz-full | 這是我的鞋子 | k1b-04/k1b-l04-sent-01.mp3 | non-teacher |
+| k1b-04 | quiz-clue（這是我的鞋子） | 這是我的 | k1-02/k1-l02-sent-08.mp3 | teacher |
 | k1b-04 | quiz-full | 我回家了 | k1b-04/k1b-l04-sent-03.mp3 | non-teacher |
 | k1b-04 | quiz-full | 我家在這裡 | k1b-04/k1b-l04-sent-05.mp3 | non-teacher |
 | k1b-04 | quiz-full | 把鞋子脫了 | k1b-04/k1b-l04-sent-07.mp3 | non-teacher |
@@ -1673,6 +1697,7 @@
 | k1b-11 | quiz-full | 我知道 | k1b-11/k1b-l11-sent-11.mp3 | non-teacher |
 | k1b-11 | quiz-full | 我知道了 | k1b-11/k1b-l11-sent-13.mp3 | non-teacher |
 | k1b-11 | quiz-full | 你好嗎 | k1b-11/k1b-l11-sent-15.mp3 | non-teacher |
+| k1b-11 | quiz-clue（你好嗎） | 你好 | k1-02/k1-l02-word-11.mp3 | teacher |
 | k1b-11 | quiz-full | 這時我唱歌 | k1b-11/k1b-l11-sent-10.mp3 | non-teacher |
 | k1b-11 | quiz-full | 我上學去 | k1b-11/k1b-l11-sent-17.mp3 | non-teacher |
 | k1b-11 | quiz-full | 我收到卡片 | k1b-11/k1b-l11-sent-19.mp3 | non-teacher |
@@ -1804,7 +1829,7 @@
 | common | interface | 先學完這一段的字喔 | common/common-prompt-1029-04.mp3 | teacher |
 | common | interface | 先完成生字和小測驗喔 | common/common-prompt-1029-02.mp3 | teacher |
 | common | interface | 先學完前面的字喔 | common/common-prompt-1029-03.mp3 | teacher |
-| common | interface | 拍，拍手的拍 | k1-01/k1-l01-char-01.mp3 | non-teacher |
+| common | interface | 拍，拍手的拍 | k1-01/k1-l01-char-01.mp3 | teacher |
 | common | interface | 心用完了，沒關係！再挑戰一次 | common/common-prompt-1029-01.mp3 | teacher |
 | common | interface | 這一課完成了，你好棒！ | common/common-prompt-1029-05.mp3 | teacher |
 | common | interface | 還沒寫字喔！先寫寫看，記得多少寫多少。 | common/common-prompt-dictation-blank.mp3 | teacher |
@@ -1812,18 +1837,13 @@
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | non-teacher |
 | common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
 | common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
-| k1-02 | quiz-clue（這是誰的手？） | 這是 | — | tts |
-| k1-02 | quiz-clue（我拍拍手） | 拍拍手 | — | tts |
 | k1-02 | quiz-clue（這是我的） | 這是 | — | tts |
 | k1-05 | quiz-clue（我們比一比） | 我們 | — | tts |
 | k1-05 | quiz-clue（這是什麼？） | 這是 | — | tts |
 | k1-05 | quiz-clue（青蛙王子） | 青蛙 | — | tts |
-| k1-05 | quiz-clue（又是你！） | 是你！ | — | tts |
-| k1-06 | quiz-clue（我在這裡） | 這裡 | — | tts |
 | k1-06 | quiz-clue（你說什麼？） | 什麼？ | — | tts |
 | k1-06 | quiz-clue（花在路上） | 路上 | — | tts |
 | k1b-01 | quiz-clue（小草在這裡） | 在這裡 | — | tts |
-| k1b-02 | quiz-clue（這裡沒有花） | 這裡 | — | tts |
 | k1b-02 | quiz-clue（這裡沒有花） | 有花 | — | tts |
 | k1b-02 | quiz-clue（小鳥唱歌） | 小鳥 | — | tts |
 | k1b-02 | quiz-clue（這是輕快的歌） | 這是 | — | tts |
@@ -1834,7 +1854,6 @@
 | k1b-03 | quiz-clue（小鳥來了） | 小鳥 | — | tts |
 | k1b-03 | quiz-clue（一陣風來了） | 風來了 | — | tts |
 | k1b-03 | quiz-clue（這是真的） | 這是 | — | tts |
-| k1b-04 | quiz-clue（這是我的鞋子） | 這是我的 | — | tts |
 | k1b-04 | quiz-clue（我家在這裡） | 在這裡 | — | tts |
 | k1b-04 | quiz-clue（我們回家） | 我們 | — | tts |
 | k1b-04 | quiz-clue（我看見小鳥） | 小鳥 | — | tts |
@@ -1865,43 +1884,13 @@
 | k1b-10 | quiz-clue（弟弟跑來了） | 來了 | — | tts |
 | k1b-11 | quiz-clue（生日快樂） | 快樂 | — | tts |
 | k1b-11 | quiz-clue（唱歌時好快樂） | 唱歌 | — | tts |
-| k1b-11 | quiz-clue（你好嗎） | 你好 | — | tts |
 | k1b-11 | quiz-clue（這時我唱歌） | 我唱歌 | — | tts |
 | k1b-11 | quiz-clue（一張卡片） | 卡片 | — | tts |
 | k1b-12 | quiz-clue（一半給你） | 給你 | — | tts |
 | k1b-12 | quiz-clue（我停下來） | 下來 | — | tts |
 | k1b-12 | quiz-clue（休息好了） | 好了 | — | tts |
 | k1b-12 | quiz-clue（魚兒游水） | 游水 | — | tts |
-| k1-01 | quiz-clue（拍拍手） | 拍拍 | — | tts |
-| k1-01 | quiz-clue（左手拍一下） | 手拍一下 | — | tts |
-| k1-01 | quiz-clue（右手拍一下） | 手拍一下 | — | tts |
-| k1-01 | quiz-clue（左手拍右手） | 左手拍 | — | tts |
-| k1-01 | quiz-clue（左手拍右手） | 手 | — | tts |
-| k1-01 | quiz-clue（你拍手，他也拍手） | 你拍手， | — | tts |
-| k1-01 | quiz-clue（你拍手，他也拍手） | 也拍手 | — | tts |
-| k1-01 | quiz-clue（他也拍手） | 他 | — | tts |
-| k1-01 | quiz-clue（左手上，右手下） | ，右手下 | — | tts |
-| k1-01 | quiz-clue（左手上，右手下） | 左手上，右手 | — | tts |
-| k1-01 | quiz-clue（拍一下） | 拍一 | — | tts |
-| k1-02 | quiz-clue（這是誰的？） | 這 | — | tts |
-| k1-02 | quiz-clue（這是誰的手？） | 的手？ | — | tts |
-| k1-02 | quiz-clue（這是你的手） | 這是你 | — | tts |
-| k1-02 | quiz-clue（這是你的手） | 手 | — | tts |
-| k1-02 | quiz-clue（這是你的手） | 是你的手 | — | tts |
-| k1-02 | quiz-clue（他是誰？） | 他是 | — | tts |
-| k1-02 | quiz-clue（他是誰？） | ？ | — | tts |
-| k1-02 | quiz-clue（我分好了） | 我分 | — | tts |
-| k1-02 | quiz-clue（我分好了） | 了 | — | tts |
-| k1-02 | quiz-clue（我拍好了） | 我拍好 | — | tts |
-| k1-02 | quiz-clue（分一分） | 一分 | — | tts |
 | k1-02 | quiz-clue（這是我的） | 的 | — | tts |
-| k1-02 | quiz-clue（好多啊！） | 好 | — | tts |
-| k1-02 | quiz-clue（好多啊！） | 啊！ | — | tts |
-| k1-02 | quiz-clue（好多啊！） | ！ | — | tts |
-| k1-02 | quiz-clue（我分你一個） | 我分你一 | — | tts |
-| k1-02 | quiz-clue（這個是誰的？） | 這 | — | tts |
-| k1-02 | quiz-clue（這個是誰的？） | 是誰的？ | — | tts |
-| k1-02 | quiz-clue（是你啊！） | ！ | — | tts |
 | k1-03 | quiz-clue（秋千好好玩） | 千好好玩 | — | tts |
 | k1-03 | quiz-clue（秋千好好玩） | 秋千好好 | — | tts |
 | k1-03 | quiz-clue（我陪你玩秋千） | 我陪你玩秋 | — | tts |
@@ -2303,8 +2292,6 @@
 | k1b-12 | quiz-clue（我們加油） | 我們加 | — | tts |
 | k1b-12 | quiz-clue（我幫媽媽） | 我幫媽 | — | tts |
 | common | interface | 測驗做完了，得到 0 顆星！ | — | tts |
-| k1-02 | quiz-full | 這是誰的手？ | — | tts |
-| k1-02 | quiz-full | 我分好了 | — | tts |
 | k1-03 | quiz-full | 我陪你玩秋千 | — | tts |
 | k1-04 | quiz-full | 你看！好多人 | — | tts |
 | k1-04 | quiz-full | 好開心 | — | tts |
