@@ -12,3 +12,7 @@
 ## 看板 #1022 老師補錄（2026-12-25）
 
 新增 5 段：`nani-g3-a-l11-quiz-1225`、`nani-g3-a-l05-quiz-1225`、`nani-g3-a-l06-quiz-1225`、`nani-g3-b-l11-quiz-1225`、`nani-g3-b-l12-story-03`。課文或測驗的句子改過字，補上對應的新錄音，條目在 `docs/voice/manifest-additions-redo1225.json`。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數和聲音相似度。
+
+## 看板 #1029 老師補錄（2026-12-25）
+
+康軒一年級全面換成老師錄音（k1-00）。共 1 段（同名換聲音，文字沒變）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。

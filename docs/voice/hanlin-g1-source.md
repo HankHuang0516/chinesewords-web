@@ -5,3 +5,7 @@
 - 後處理照 docs/voice/PLAN.md：ffmpeg 頭尾靜音修至約 80ms、loudnorm I=-16 LUFS TP=-1 dBTP、尾 30ms fade-out、mp3 單聲道 24kHz 64kbps；逐檔 ffprobe 驗 codec/取樣率/聲道/時長/單檔 ≤200KB。
 - 對照：檔名即 manifest file（public/voice/<lessonId>/<id>.mp3），id 一一對應。.b64 為傳輸編碼，assets.decode 還原正式 mp3。
 - 全批：1154 筆（hanlin-g1-a-l01..l07、hanlin-g1-b-l01..l12；char 171 / word 262 / sentence 263 / char_done 81 / quiz 286 / story 91）。
+
+## 看板 #1029 老師補錄（2026-12-25）
+
+康軒一年級全面換成老師錄音（k1-00）。共 27 段（同名換聲音，文字沒變）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
