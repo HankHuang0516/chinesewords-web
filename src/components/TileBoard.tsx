@@ -150,8 +150,10 @@ export function TileBoard({
             toY: tileRect.top + tileRect.height / 2,
             started: false,
           });
-          requestAnimationFrame(() => requestAnimationFrame(() =>
-            setReturning((r) => (r ? { ...r, started: true } : r))));
+          if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => requestAnimationFrame(() =>
+              setReturning((r) => (r ? { ...r, started: true } : r))));
+          }
           setTimeout(() => { returningRef.current = false; setReturning(null); }, 950);
         }
         if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong');
