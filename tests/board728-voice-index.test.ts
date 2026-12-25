@@ -33,7 +33,7 @@ describe('看板 #728 錯調12筆語音接線', () => {
     }
   });
 
-  it('圓圓十筆 .mp3.b64 解碼為 MP3，版本 v=106', () => {
+  it('圓圓十筆 .mp3.b64 解碼為 MP3，版本 v=107', () => {
     const slugs = [
       'correct-01', 'correct-05', 'ending-03', 'greeting-01', 'greeting-02',
       'rest-01', 'rest-03', 'wrong1-05', 'wrong2-03', 'wrong2-05',
@@ -54,8 +54,8 @@ describe('看板 #728 錯調12筆語音接線', () => {
         'utf8',
       ),
     ) as { version: string };
-    expect(yu.version).toBe('106');
+    expect(yu.version).toBe('107');
     const say = readFileSync(join(process.cwd(), 'src/speech/say.ts'), 'utf8');
-    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=106');
+    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=107');
   });
 });

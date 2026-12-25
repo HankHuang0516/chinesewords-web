@@ -30,7 +30,7 @@ describe('看板 #742 錯調3筆語音接線', () => {
     expect(decoded!.length).toBeGreaterThan(5000);
   });
 
-  it('圓圓 ending-02/hint-05 .mp3.b64 解碼為 MP3，版本 v=106', () => {
+  it('圓圓 ending-02/hint-05 .mp3.b64 解碼為 MP3，版本 v=107', () => {
     for (const slug of ['ending-02', 'hint-05']) {
       const file = join(
         process.cwd(),
@@ -47,8 +47,8 @@ describe('看板 #742 錯調3筆語音接線', () => {
         'utf8',
       ),
     ) as { version: string };
-    expect(yu.version).toBe('106');
+    expect(yu.version).toBe('107');
     const say = readFileSync(join(process.cwd(), 'src/speech/say.ts'), 'utf8');
-    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=106');
+    expect(say).toContain('voice/companions/yuanyuan/${line.file}?v=107');
   });
 });
