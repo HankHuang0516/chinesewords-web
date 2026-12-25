@@ -14,8 +14,8 @@ describe('#1016 小測驗注音不壓框＋提示文案', () => {
   });
 
   it('空格加寬、格內字整組縮放、句子上緣多留 8px', () => {
-    expect(css).toMatch(/\.quiz-sentence \.slots > \.slot > \.ruby \{\s*zoom: \.88;/);
-    expect(css).toContain('width: calc(clamp(64px, 17vw, 76px) + 16px) !important;');
+    expect(css).toMatch(/\.quiz-sentence \.slots > \.slot > \.ruby \{\s*zoom: \.78;/);
+    expect(css).toContain('width: calc(clamp(64px, 17vw, 76px) + 8px) !important;');
     expect(css).toContain('padding-top: calc(var(--space-4) + 8px);');
     expect(css).toContain('padding-top: 14px;');
   });
