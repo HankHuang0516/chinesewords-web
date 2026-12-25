@@ -9,10 +9,11 @@ import { DictationRecall } from './DictationRecall';
 import {
   applyScore, bookLessons, collectCustomScope, collectScope, createSession, customKey,
   defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSettings, nextRound,
-  passThreshold, pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSettings,
+  pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSettings,
   type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
 import './exam-review.css';
+import { passThreshold } from '../exam-review/review';
 
 // 看板 #952：期中／期末考總複習。入口在首頁年級列下方整寬橫幅（Hank 回 A 定案）。
 const PUBLISHERS = [
