@@ -1,6 +1,6 @@
 // 看板 #637：quizBank 接上 runtime。24 冊逐冊對帳：
-// 小測驗 6072 + 題庫 3498 = runtime 可達 9570；公式基準 7879，
-// 修前差 -1807，接上後 +1691（題庫含注音/聽寫/拼詞/拼句等公式外題型），未解釋 0。
+// 小測驗 5959 + 題庫 3498 = runtime 可達 9457；公式基準 7879，
+// 修前差 -1807，接上後 +1578（12/25 南一四年級拿掉 113 題沒辦法作答的）（題庫含注音/聽寫/拼詞/拼句等公式外題型），未解釋 0。
 // 看板 #222 退回修復：10 冊逐冊補 702 題達 #304 逐冊基準。
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ const EXPECTED: Record<string, [number, number]> = {
   'nani-g1-a': [130, 1], 'nani-g1-b': [275, 13],
   'nani-g2-a': [245, 117], 'nani-g2-b': [240, 147],
   'nani-g3-a': [313, 14], 'nani-g3-b': [286, 19],
-  'nani-g4-a': [323, 0], 'nani-g4-b': [331, 0],
+  'nani-g4-a': [265, 0], 'nani-g4-b': [276, 0],
   'nani-g5-a': [216, 397], 'nani-g5-b': [212, 393],
   'nani-g6-a': [215, 175], 'nani-g6-b': [155, 129],
 };
@@ -51,7 +51,7 @@ export function bankErrors(lesson: Lesson): string[] {
 }
 
 describe('board637 quizBank runtime', () => {
-  it('24 冊逐冊對帳：6072 + 3498 = 9570，未解釋 0', () => {
+  it('24 冊逐冊對帳：5959 + 3498 = 9457，未解釋 0', () => {
     const books: Record<string, [number, number]> = {};
     for (const lesson of loadLessons()) {
       const book = lesson.id.replace(/-l\d+$/, '');
@@ -62,16 +62,16 @@ describe('board637 quizBank runtime', () => {
     expect(books).toEqual(EXPECTED);
     const runtime = Object.values(books).reduce((n, [q]) => n + q, 0);
     const bank = Object.values(books).reduce((n, [, b]) => n + b, 0);
-    expect(runtime).toBe(6072);
+    expect(runtime).toBe(5959);
     expect(bank).toBe(3498);
-    expect(runtime + bank).toBe(9570);
-    expect(runtime - 7879).toBe(-1807);
+    expect(runtime + bank).toBe(9457);
+    expect(runtime - 7879).toBe(-1920);
   });
 
   it('3498 題全部可作答：4 選項、不重複、答案在選項內', () => {
     const lessons = loadLessons();
     expect(lessons.flatMap(bankErrors)).toEqual([]);
-    expect(lessons.reduce((n, l) => n + runtimeQuizCount(l), 0)).toBe(9570);
+    expect(lessons.reduce((n, l) => n + runtimeQuizCount(l), 0)).toBe(9457);
   });
 
   it('有 quizBank 的課有題庫挑戰站點，無題庫的課沒有', () => {
