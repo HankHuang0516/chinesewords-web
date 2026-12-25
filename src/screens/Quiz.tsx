@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isClayLesson } from '../appInfo';
 import type { Lesson } from '../data/types';
 import { Ruby } from '../components/Ruby';
@@ -57,6 +57,18 @@ export function Quiz({
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
   const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
+  const demoStart = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const demoEnd = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelDemoTimers = useCallback(() => {
+    if (demoStart.current !== null) clearTimeout(demoStart.current);
+    if (demoEnd.current !== null) clearTimeout(demoEnd.current);
+    demoStart.current = null;
+    demoEnd.current = null;
+  }, []);
+  const dismissDemo = () => {
+    cancelDemoTimers();
+    setDemo(null);
+  };
 
   const item = quiz?.items[itemIdx];
   // Pause at the blank without telling the child which tile to pick.
@@ -87,7 +99,8 @@ export function Quiz({
   // 第一題手指示範：假字卡從字卡區滑到空格再消失，不洩漏答案
   useEffect(() => {
     if (itemIdx !== 0 || phase !== 'answer') return;
-    const t = setTimeout(() => {
+    demoStart.current = setTimeout(() => {
+      demoStart.current = null;
       const slot = document.querySelector('[data-testid="slot"]')?.getBoundingClientRect();
       const tray = document.querySelector('.tray')?.getBoundingClientRect();
       if (!slot || !tray) return;
@@ -99,10 +112,13 @@ export function Quiz({
         dx: slot.left + slot.width / 2 - x,
         dy: slot.top + slot.height / 2 - y,
       });
-      setTimeout(() => setDemo(null), 1700);
+      demoEnd.current = setTimeout(() => {
+        demoEnd.current = null;
+        setDemo(null);
+      }, 1700);
     }, 450);
-    return () => clearTimeout(t);
-  }, [itemIdx, phase]);
+    return cancelDemoTimers;
+  }, [itemIdx, phase, cancelDemoTimers]);
 
   if (!quiz || !item) {
     return (
@@ -125,7 +141,7 @@ export function Quiz({
     const remaining = --heartsRef.current;
     setHearts(remaining);
     if (remaining === 0) {
-      setDemo(null);
+      dismissDemo();
       setPhase('exhausted');
       finishedRef.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
@@ -143,7 +159,7 @@ export function Quiz({
     heartsRef.current = 5;
     mistakesRef.current = [];
     finishedRef.current = false;
-    setDemo(null);
+    dismissDemo();
     setBurst(false);
     setWrongArtwork(false);
     setItemIdx(0);
@@ -181,7 +197,7 @@ export function Quiz({
   };
 
   return (
-    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz' : ''}`} onPointerDown={() => setDemo(null)}>
+    <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz' : ''}`} onPointerDown={dismissDemo}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
         <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
