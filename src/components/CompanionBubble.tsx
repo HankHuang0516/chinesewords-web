@@ -54,7 +54,7 @@ export function CompanionBubble({
         onClick={speak}
       >
         <YuanyuanFigure size={64}
-          action={speaking ? 'talking' : action ?? actionForLineCategory(line.category)} />
+          action={speaking ? (line.file ? 'talking' : 'celebrate') : action ?? actionForLineCategory(line.category)} />
       </button>
       <p className="companion-text">{line.text}</p>
       <button

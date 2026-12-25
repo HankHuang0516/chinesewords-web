@@ -16,7 +16,7 @@ export interface CompanionLine {
   category: CompanionLineCategory;
   index: number; // 分類內 1 起
   text: string;
-  file: string; // 音檔檔名（不含路徑）
+  file: string; // 音檔檔名（不含路徑）；空字串＝還沒有圓圓的錄音，只顯示字、不出聲
 }
 
 const RAW: Record<CompanionLineCategory, string[]> = {
@@ -52,6 +52,13 @@ export function storyLineForAbility(ability: string): CompanionLine {
   if (idx) return companionLines.story[idx - 1];
   return companionLines.correct.find((l) => l.text === '我多一個本領了！')!;
 }
+
+/**
+ * 孩子還沒玩過時的第一句：還沒捏過圓圓，不說「你捏的我」。
+ * 圓圓的聲音還沒錄這一句 → file 先留空（不出聲，也不拿別的聲音代念）；
+ * 錄好後放 greeting-first.mp3.b64、補進 index.json、填上檔名就會出聲。
+ */
+export const firstVisitLine: CompanionLine = { category: 'greeting', index: 0, text: '你好，我是圓圓！', file: '' };
 
 export const allCompanionLines: CompanionLine[] = COMPANION_CATEGORIES.flatMap(
   (c) => companionLines[c],

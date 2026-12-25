@@ -85,6 +85,47 @@ test('圓圓問候台詞：點喇叭實際播放固定聲音（.mp3.b64?v= 解�
     .toEqual(expect.arrayContaining([expect.stringMatching(/^blob:/)]));
 });
 
+test('還沒玩過：圓圓先自我介紹、這句還沒錄所以不出聲；玩過之後才說別的', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __played: string[]; __spoken: string[] };
+    w.__played = [];
+    w.__spoken = [];
+    const origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.startsWith('blob:')) w.__played.push(this.src);
+      return origPlay.call(this).catch(() => undefined);
+    };
+    if (window.speechSynthesis) {
+      window.speechSynthesis.speak = (u) => { if (u.text !== '。') w.__spoken.push(u.text); };
+    }
+  });
+  await seedLearnedGroups(page, 0);
+  const bubble = page.getByTestId('home-greeting');
+  await expect(bubble.locator('.companion-text')).toHaveText('你好，我是圓圓！');
+  await bubble.getByTestId('companion-say').click();
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => {
+    const w = window as unknown as { __played: string[]; __spoken: string[] };
+    return [w.__played, w.__spoken];
+  })).toEqual([[], []]);
+  await seedLearnedGroups(page, 1);
+  await expect(bubble.locator('.companion-text')).not.toHaveText('你好，我是圓圓！');
+});
+
+test('小芽在招牌後面探頭：頭露出來、身體下緣被招牌擋住、不碰右上按鈕', async ({ page }) => {
+  await seedLearnedGroups(page, 0);
+  for (const width of [360, 390, 641, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    const [sprout, sign, actions] = [await box('.home-mascot img'), await box('.app-title'), await box('.home .topbar-actions')];
+    expect(sprout.y + sprout.height, `${width} 身體下緣`).toBeGreaterThan(sign.y);
+    expect(sprout.y + sprout.height, `${width} 身體下緣`).toBeLessThan(sign.y + sign.height);
+    expect(sprout.x, `${width} 左`).toBeGreaterThan(sign.x);
+    expect(sprout.x + sprout.width, `${width} 右`).toBeLessThan(sign.x + sign.width);
+    if (width > 640) expect(sprout.x + sprout.width, `${width} 按鈕`).toBeLessThanOrEqual(actions.x);
+  }
+});
+
 test('休息提醒：可控時鐘實際遊玩 12 分鐘觸發、只一次、不擋畫面', async ({ page }, info) => {
   await page.clock.install({ time: new Date('2026-12-16T10:00:00') });
   await seedLearnedGroups(page, 0);

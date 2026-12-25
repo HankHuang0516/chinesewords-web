@@ -3,6 +3,7 @@ import {
   allCompanionLines,
   companionLines,
   createLineRotation,
+  firstVisitLine,
   COMPANION_CATEGORIES,
 } from '../src/companions/lines';
 import { storyProgress, STORY_STAGES } from '../src/companions/story';
@@ -13,7 +14,7 @@ import {
   REST_AFTER_MS,
   IDLE_AFTER_MS,
 } from '../src/companions/rest';
-import { emptyProgress, migrate, type Progress } from '../src/progress/progress';
+import { emptyProgress, hasNeverPlayed, markLearned, migrate, type Progress } from '../src/progress/progress';
 import { isLessonSupportLocked } from '../src/support/lesson-access';
 import type { LessonIndexEntry } from '../src/data/types';
 
@@ -35,6 +36,16 @@ describe('圓圓台詞（lines.md 9 分類）', () => {
       // 角色不念注音本身：台詞不含注音符號
       expect(line.text).not.toMatch(/[ㄅ-ㄩ]/);
     }
+  });
+
+  it('還沒玩過只自我介紹，不說「你捏的我」；學過、測驗過、讀過故事就算玩過', () => {
+    expect(firstVisitLine.text).toBe('你好，我是圓圓！');
+    expect(firstVisitLine.file).toBe(''); // 還沒錄：不出聲。錄好後連同 index.json 一起改
+    const p = emptyProgress();
+    expect(hasNeverPlayed(p)).toBe(true);
+    expect(hasNeverPlayed(markLearned(p, 'bpmf-01', 'ㄅ'))).toBe(false);
+    expect(hasNeverPlayed({ ...p, quizStars: { 'bpmf-01': [1] } })).toBe(false);
+    expect(hasNeverPlayed({ ...p, storyRead: { 'bpmf-01': true } })).toBe(false);
   });
 
   it('音檔檔名唯一且照分類序號', () => {

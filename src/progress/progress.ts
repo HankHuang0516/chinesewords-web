@@ -115,6 +115,11 @@ export function isLearned(p: Progress, lessonId: string, char: string): boolean 
   return Boolean(p.chars[lessonId]?.[char]?.learnedAt);
 }
 
+/** 還沒玩過：沒學過注音、沒做過測驗（答錯也算做過）、沒讀過故事。 */
+export function hasNeverPlayed(p: Progress): boolean {
+  return [p.chars, p.quizStars, p.storyRead, p.quizMistakes].every((saved) => Object.keys(saved).length === 0);
+}
+
 export function learnedCount(p: Progress, lessonId: string): number {
   return Object.values(p.chars[lessonId] ?? {}).filter((c) => c.learnedAt).length;
 }
