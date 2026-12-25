@@ -18,6 +18,10 @@ export interface ExamSettings {
   grade6Lesson9: boolean;
   /** #986 家長客製化勾選：key = `${publisher}|${grade}|${term}`，值為課次陣列。 */
   customLessons?: Record<string, number[]>;
+  /** #999 注音提示開關（預設關，家長開了白紙上方才顯示注音）。 */
+  zhuyinHint?: boolean;
+  /** #999 挑要寫的字：key 同 customLessons，值為家長取消打勾的字（保留取消）。 */
+  customExcludedChars?: Record<string, string[]>;
 }
 
 export function customKey(publisher: string, grade: number, term: Term): string {
@@ -168,11 +172,18 @@ export function collectCustomScope(
   return { chars, lessonIds: lessons.map((l) => l.id), preparing: chars.length === 0 };
 }
 
-/** 門檻（Hank #421 定案）：>=80 噴彩帶、60-79 算過、<60 重寫。 */
+/**
+ * 及格線（#999 Hank 2026-12-25）：每一輪降 5 分——第 1 輪 60、第 2 輪 55、
+ * 第 3 輪 50，依此往下降、最低留在 0 分以上；80 分噴彩帶不變。
+ */
+export function passThreshold(round: number): number {
+  return Math.max(5, 60 - 5 * (Math.max(1, round) - 1));
+}
+
 export type ScoreBand = 'confetti' | 'pass' | 'rewrite';
-export function scoreBand(score: number): ScoreBand {
+export function scoreBand(score: number, round = 1): ScoreBand {
   if (score >= 80) return 'confetti';
-  if (score >= 60) return 'pass';
+  if (score >= passThreshold(round)) return 'pass';
   return 'rewrite';
 }
 
@@ -208,6 +219,8 @@ export interface ExamSession {
   range: ExamRange;
   /** #986 客製化勾選的課次（exam==='custom' 時有值，成績單顯示用）。 */
   lessons?: number[];
+  /** #999 這場有沒有開注音提示（開始時照家長設定）。 */
+  zhuyinHint?: boolean;
   seed: number;
   round: number;
   /** 本輪佇列（字序），cursor 為目前位置。 */
@@ -220,14 +233,14 @@ export interface ExamSession {
 
 export function createSession(
   publisher: string, grade: number, term: Term, exam: ExamMode,
-  range: ExamRange, chars: ReviewChar[], seed = Date.now(), lessons?: number[],
+  range: ExamRange, chars: ReviewChar[], seed = Date.now(), lessons?: number[], zhuyinHint = false,
 ): ExamSession {
   const records: Record<string, CharRecord> = {};
   for (const c of chars) {
     records[c.char] = { char: c.char, lessonId: c.lessonId, first: null, best: null, rewrites: 0, done: false };
   }
   return {
-    publisher, grade, term, exam, range, lessons, seed, round: 1,
+    publisher, grade, term, exam, range, lessons, zhuyinHint, seed, round: 1,
     queue: shuffled(chars.map((c) => c.char), seed),
     cursor: 0, records, finished: chars.length === 0,
     startedAt: new Date().toISOString(),
@@ -256,7 +269,7 @@ export function applyScore(session: ExamSession, char: string, score: number): E
         first: rec.first ?? score,
         best: Math.max(rec.best ?? 0, score),
         rewrites: rec.first === null ? rec.rewrites : rec.rewrites + 1,
-        done: score >= 60,
+        done: score >= passThreshold(session.round),
       },
     },
     cursor: session.cursor + 1,
@@ -271,7 +284,7 @@ export function roundSummary(session: ExamSession): RoundSummary {
     round: session.round,
     total: recs.length,
     confetti: recs.filter((r) => (r.best ?? 0) >= 80).length,
-    pass: recs.filter((r) => (r.best ?? 0) >= 60 && (r.best ?? 0) < 80).length,
+    pass: recs.filter((r) => (r.best ?? 0) >= passThreshold(session.round) && (r.best ?? 0) < 80).length,
     rewrite: recs.filter((r) => !r.done).map((r) => r.char),
     average: scored.length
       ? Math.round(scored.reduce((n, r) => n + (r.best ?? 0), 0) / scored.length)
@@ -295,7 +308,7 @@ export function loadExamSettings(): ExamSettings {
     const raw = localStorage.getItem(storageKey(EXAM_SETTINGS_KEY));
     if (raw) {
       const j = JSON.parse(raw) as Partial<ExamSettings>;
-      return { ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {} };
+      return { ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {} };
     }
   } catch { /* 存不到用預設 */ }
   return { ranges: {}, grade6Lesson9: false };

@@ -9,7 +9,7 @@ import { DictationRecall } from './DictationRecall';
 import {
   applyScore, bookLessons, collectCustomScope, collectScope, createSession, customKey,
   defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSession, loadExamSettings, nextRound,
-  pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSession, saveExamSettings,
+  passThreshold, pickableLessons, rangeKey, rangeLabel, roundSummary, saveExamSession, saveExamSettings,
   type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
 import './exam-review.css';
@@ -149,12 +149,48 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
     setSettings(updated);
     saveExamSettings(updated);
   };
-  const scope = useMemo(
+  const excluded = useMemo(
+    () => new Set(settings.customExcludedChars?.[customKey(publisher, grade, term)] ?? []),
+    [settings, publisher, grade, term],
+  );
+  const setExcluded = (next: Set<string>) => {
+    const updated = {
+      ...settings,
+      customExcludedChars: {
+        ...(settings.customExcludedChars ?? {}),
+        [customKey(publisher, grade, term)]: [...next],
+      },
+    };
+    setSettings(updated);
+    saveExamSettings(updated);
+  };
+  const setZhuyinHint = (on: boolean) => {
+    const updated = { ...settings, zhuyinHint: on };
+    setSettings(updated);
+    saveExamSettings(updated);
+  };
+  const rawScope = useMemo(
     () => (exam === 'custom'
       ? collectCustomScope(index, publisher, grade, term, picked)
       : range ? collectScope(index, publisher, grade, term, range) : null),
     [index, publisher, grade, term, exam, picked, range?.from, range?.to], // eslint-disable-line react-hooks/exhaustive-deps
   );
+  // #999 挑要寫的字：家長取消打勾的字不考（只影響客製化）。
+  const scope = useMemo(() => {
+    if (!rawScope || exam !== 'custom' || excluded.size === 0) return rawScope;
+    const chars = rawScope.chars.filter((c) => !excluded.has(c.char));
+    return { ...rawScope, chars, preparing: rawScope.preparing };
+  }, [rawScope, exam, excluded]);
+  const pickedLessonChars = useMemo(() => {
+    const seen = new Set<string>();
+    return bookLessons(index, publisher, grade, term)
+      .filter((l) => picked.includes(l.lesson) && l.ready && l.file)
+      .map((l) => ({
+        lesson: l.lesson, title: l.title,
+        chars: [...l.chars].filter((c) => !seen.has(c) && (seen.add(c), true)),
+      }))
+      .filter((l) => l.chars.length > 0);
+  }, [index, publisher, grade, term, picked]);
 
   const persist = (s: ExamSession | null) => { setSession(s); saveExamSession(s); };
 
@@ -182,10 +218,10 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
         if (picked.length === 0) return;
         s = createSession(publisher, grade, term, 'custom',
           { from: Math.min(...picked), to: Math.max(...picked) }, scope.chars,
-          Date.now(), picked);
+          Date.now(), picked, Boolean(settings.zhuyinHint));
       } else {
         if (!range) return;
-        s = createSession(publisher, grade, term, exam, range, scope.chars);
+        s = createSession(publisher, grade, term, exam, range, scope.chars, Date.now(), undefined, Boolean(settings.zhuyinHint));
       }
     }
     selectScrollY.current = window.scrollY;
@@ -260,6 +296,9 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             isRepeat={session.round > 1}
             canReappear
             forExam
+            examRound={session.round}
+            examCursor={session.cursor}
+            zhuyinHint={session.zhuyinHint ? data.zhuyin : undefined}
             nextLabel={session.cursor + 1 >= session.queue.length ? '看結果' : '下一個字'}
             onResult={(score) => {
               written.current = applyScore(session, char, score);
@@ -289,8 +328,11 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
           <p className="exam-score">{summary.average}</p>
           <p>平均匹配度（最高分計）</p>
           <div className="exam-row"><span>高分過（80 分以上噴彩帶）</span><b>{summary.confetti} 字</b></div>
-          <div className="exam-row"><span>算過（60–79 分）</span><b>{summary.pass} 字</b></div>
-          <div className="exam-row"><span>下一輪重寫（60 分以下）</span><b>{summary.rewrite.length} 字</b></div>
+          <div className="exam-row"><span>算過（{passThreshold(summary.round)}–79 分）</span><b>{summary.pass} 字</b></div>
+          <div className="exam-row"><span>下一輪重寫（{passThreshold(summary.round)} 分以下）</span><b>{summary.rewrite.length} 字</b></div>
+          {!finished && (
+            <p className="exam-note">第 {summary.round + 1} 輪 {passThreshold(summary.round + 1)} 分以上就過。</p>
+          )}
           {summary.rewrite.length > 0 && (
             <div className="exam-chips center">
               {summary.rewrite.map((c) => (
@@ -331,6 +373,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
           <div className="exam-row"><span>一次過</span><b>{recs.filter((r) => r.done && r.rewrites === 0).length} 字</b></div>
           <div className="exam-row"><span>重寫後過</span><b>{recs.filter((r) => r.done && r.rewrites > 0).length} 字</b></div>
           <div className="exam-row"><span>高分（80 分以上）</span><b>{recs.filter((r) => (r.best ?? 0) >= 80).length} 字</b></div>
+          <p className="exam-note">及格線每一輪降 5 分：第 1 輪 60 分{session.round > 1 ? `、第 ${session.round} 輪 ${passThreshold(session.round)} 分` : ''}以上算過。</p>
           <table className="exam-table">
             <thead><tr><th>字</th><th>首次</th><th>最高</th><th>重寫</th><th>結果</th></tr></thead>
             <tbody>
@@ -439,6 +482,53 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
                 請至少勾 1 課才能開始。
               </p>
             )}
+            {picked.length > 0 && (
+              <>
+                <div className="exam-hint-toggle">
+                  <div>
+                    <b>注音提示</b>
+                    <small>寫字時，白紙上方顯示注音（預設關）</small>
+                  </div>
+                  <button type="button" className={`exam-chip${settings.zhuyinHint ? ' on' : ''}`}
+                    aria-pressed={Boolean(settings.zhuyinHint)} data-testid="exam-zhuyin-hint"
+                    onClick={() => setZhuyinHint(!settings.zhuyinHint)}>
+                    {settings.zhuyinHint ? '開' : '關'}
+                  </button>
+                </div>
+                <p className="exam-label">挑要寫的字</p>
+                <p className="exam-note exam-char-note" role="status" data-testid="exam-char-summary">
+                  預設全部打勾，點一下取消就不考那個字（已取消 {[...excluded].filter((c) => (rawScope?.chars ?? []).some((x) => x.char === c)).length} 字・要考 {scope?.chars.length ?? 0} 字）
+                </p>
+                {pickedLessonChars.map((l) => (
+                  <div key={l.lesson}>
+                    <p className="exam-char-lesson">{lessonLabel(l.lesson)} {l.title}</p>
+                    <div className="exam-char-grid" role="group" aria-label={`${lessonLabel(l.lesson)}挑字`}>
+                      {l.chars.map((c) => {
+                        const on = !excluded.has(c);
+                        return (
+                          <button key={c} type="button" aria-pressed={on}
+                            className={`exam-char-btn${on ? ' on' : ''}`}
+                            data-testid={`exam-char-${c}`}
+                            aria-label={`${c}${on ? '要考，點一下取消' : '已取消，點一下勾回來'}`}
+                            onClick={() => {
+                              const next = new Set(excluded);
+                              if (on) next.add(c); else next.delete(c);
+                              setExcluded(next);
+                            }}>
+                            {c}{on && <span aria-hidden>✓</span>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+                {(scope?.chars.length ?? 0) === 0 && (
+                  <p className="exam-preparing" data-testid="exam-char-hint" role="status">
+                    請至少勾 1 個字才能開始。
+                  </p>
+                )}
+              </>
+            )}
           </div>
         )}
         {lessons.length === 0 || scope?.preparing || (exam !== 'custom' && !range) ? (
@@ -454,7 +544,7 @@ export function ExamReview({ index, onBack }: { index: LessonIndex; onBack: () =
             </button>
           </>
         )}
-        <p className="exam-note">考試範圍可以在家長頁改，也可以自己挑課。80 分以上會噴彩帶，60 分以上算過，沒過的字下一輪再寫一次。</p>
+        <p className="exam-note">考試範圍可以在家長頁改，也可以自己挑課。80 分以上會噴彩帶，第 1 輪 60 分以上算過，沒過的字下一輪再寫一次，及格線每一輪降 5 分（第 2 輪 55 分以上就過）。</p>
       </section>
     </main>
   );
