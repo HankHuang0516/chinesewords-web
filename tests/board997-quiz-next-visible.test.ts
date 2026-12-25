@@ -6,5 +6,6 @@ describe('看板 #997 國小測驗選項不擠第二排', () => {
     const css = read('../src/screens/clay-r2-quiz.css');
     expect(css).toContain('#root .clay-r2-quiz .tile-board .tray { flex-wrap: nowrap;');
     expect(css).toContain('width: min(var(--r2-tile), calc((100% - 24px) / 4));');
+    expect(css).toContain('#root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .52; }');
   });
 });

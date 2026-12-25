@@ -336,4 +336,14 @@
     min-height: 64px;
   }
   #root .clay-r2-quiz .tile-board .tile { min-inline-size: 0 !important; }
+  /* tile 縮小後注音整組縮放，含聲調距圖框內緣仍 >=6px
+     （zoom .70 是配 80px tile；320 寬 tile 69px 時 gap 只剩 1.45px，
+     webkit 量到 0.56px，故分段固定 zoom、不靠 calc 除法）。 */
+  #root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .66; }
+}
+@media (max-width: 400px) {
+  #root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .58; }
+}
+@media (max-width: 340px) {
+  #root .clay-r2-quiz .tile-board .tile > .ruby { zoom: .52; }
 }
