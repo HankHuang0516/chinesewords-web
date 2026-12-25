@@ -43,3 +43,11 @@
 ## 看板 #1029 老師補錄（康軒一下）（2026-12-25）
 
 康軒一年級全面換成老師錄音（k1b-04、k1b-05、k1b-06）。共 290 段（新增 54 段，條目在 `docs/voice/manifest-additions-k1029.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #1029 老師補錄（共用提示）（2026-12-25）
+
+康軒一年級全面換成老師錄音（k1b-07、k1b-08、k1b-09、common、k1-00、k1-01、k1-02、k1-03、k1-04、k1-05、k1-06、k1b-01、k1b-02、k1b-03、k1b-04、k1b-05、k1b-06）。共 2 段（新增 1 段，條目在 `docs/voice/manifest-additions-k1029.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #1029 老師補錄（康軒一下）（2026-12-25）
+
+康軒一年級全面換成老師錄音（k1b-07、k1b-08、k1b-09、common、k1-00、k1-01、k1-02、k1-03、k1-04、k1-05、k1-06、k1b-01、k1b-02、k1b-03、k1b-04、k1b-05、k1b-06）。共 288 段（新增 57 段，條目在 `docs/voice/manifest-additions-k1029.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。

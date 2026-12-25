@@ -29,7 +29,7 @@ const REMOVED_981 = [
 
 // #981 刪 43 支後實測 582（sentence 267/word 256/quiz 39/story 13/prompt 7）。
 // 12/25 換詞、重錄後 580；挖空題改用 □ 比對後 570。
-const ORPHAN_BASELINE = 570;
+const ORPHAN_BASELINE = 567;
 
 type Entry = { id: string; text: string; zhuyin: string; kind: string; lesson: string; file: string };
 
@@ -75,6 +75,8 @@ it('#981 索引孤兒句列出且不新增，43 支舊錄音已移除', () => {
   // 畫面自己念的提示（例如默寫沒寫字的提醒）不在課文裡：程式裡真的有這一句才算有用到
   const screens = readdirSync('src', { recursive: true }).filter(f => /\.tsx?$/.test(String(f)))
     .map(f => readFileSync(join('src', String(f)), 'utf8')).join('\n');
+  // 小測驗做完念的「得到幾顆星」是程式把星數（0～3）放進句子裡，不是漏用
+  if (screens.includes('`測驗做完了，得到 ${stars} 顆星！`')) for (const n of [0, 1, 2, 3]) sayable.add(`測驗做完了，得到 ${n} 顆星！`);
   const orphans = entries.filter(e => !sayable.has(e.text) && !(e.kind === 'prompt' && screens.includes(`'${e.text}'`)));
   // 列出來（Mac 要求）：課文找不到的索引句逐支印出，供後續清理。
   console.log(`voice index orphans ${orphans.length}:\n` +

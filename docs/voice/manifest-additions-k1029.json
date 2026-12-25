@@ -2082,5 +2082,499 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "common-prompt-1029-06",
+  "text": "測驗做完了，得到 0 顆星！",
+  "zhuyin": "ㄘㄜˋ ㄧㄢˋ ㄗㄨㄛˋ ㄨㄢˊ ˙ㄌㄜ， ㄉㄜˊ ㄉㄠˋ ㄌㄧㄥˊ ㄎㄜ ㄒㄧㄥ！",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-1029-06.mp3"
+ },
+ {
+  "id": "k1b-07-quiz-1029-21",
+  "text": "雲更漂亮",
+  "zhuyin": "ㄩㄣˊ ㄍㄥˋ ㄆㄧㄠˋ ㄌㄧㄤˋ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-quiz-1029-21.mp3"
+ },
+ {
+  "id": "k1b-09-quiz-1029-17",
+  "text": "花很多",
+  "zhuyin": "ㄏㄨㄚ ㄏㄣˇ ㄉㄨㄛ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-quiz-1029-17.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-01",
+  "text": "我□夢了",
+  "zhuyin": "ㄨㄛˇ □ ㄇㄥˋ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-01.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-02",
+  "text": "□裡有雲",
+  "zhuyin": "□ ㄌㄧˇ ㄧㄡˇ ㄩㄣˊ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-02.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-03",
+  "text": "我□在草上",
+  "zhuyin": "ㄨㄛˇ □ ㄗㄞˋ ㄘㄠˇ ㄕㄤˋ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-03.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-04",
+  "text": "這是好□",
+  "zhuyin": "ㄓㄜˋ ㄕˋ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-04.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-05",
+  "text": "我在□夢",
+  "zhuyin": "ㄨㄛˇ ㄗㄞˋ □ ㄇㄥˋ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-05.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-06",
+  "text": "我□己走",
+  "zhuyin": "ㄨㄛˇ □ ㄐㄧˇ ㄗㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-06.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-07",
+  "text": "自□來",
+  "zhuyin": "ㄗˋ □ ㄌㄞˊ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-07.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-08",
+  "text": "雲□大了",
+  "zhuyin": "ㄩㄣˊ □ ㄉㄚˋ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-08.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-09",
+  "text": "雲變□鵝",
+  "zhuyin": "ㄩㄣˊ ㄅㄧㄢˋ □ ㄜˊ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-09.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-10",
+  "text": "我完□了",
+  "zhuyin": "ㄨㄛˇ ㄨㄢˊ □ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-10.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-11",
+  "text": "雲像□花",
+  "zhuyin": "ㄩㄣˊ ㄒㄧㄤˋ □ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-11.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-12",
+  "text": "我吃棉花□",
+  "zhuyin": "ㄨㄛˇ ㄔ ㄇㄧㄢˊ ㄏㄨㄚ □",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-12.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-13",
+  "text": "天□了",
+  "zhuyin": "ㄊㄧㄢ □ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-13.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-14",
+  "text": "白□來了",
+  "zhuyin": "ㄅㄞˊ □ ㄌㄞˊ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-14.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-15",
+  "text": "□花白白的",
+  "zhuyin": "□ ㄏㄨㄚ ㄅㄞˊ ㄅㄞˊ ˙ㄉㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-15.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-16",
+  "text": "我□到花",
+  "zhuyin": "ㄨㄛˇ □ ㄉㄠˋ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-16.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-18",
+  "text": "陽光好□",
+  "zhuyin": "ㄧㄤˊ ㄍㄨㄤ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-18.mp3"
+ },
+ {
+  "id": "k1b-07-cloze-19",
+  "text": "雲更□亮",
+  "zhuyin": "ㄩㄣˊ ㄍㄥˋ □ ㄌㄧㄤˋ",
+  "kind": "quiz",
+  "lesson": "k1b-07",
+  "file": "public/voice/k1b-07/k1b-07-cloze-19.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-01",
+  "text": "□妹來了",
+  "zhuyin": "□ ˙ㄇㄟ ㄌㄞˊ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-01.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-02",
+  "text": "下□了",
+  "zhuyin": "ㄒㄧㄚˋ □ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-02.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-03",
+  "text": "一□雨鞋",
+  "zhuyin": "ㄧ □ ㄩˇ ㄒㄧㄝˊ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-03.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-05",
+  "text": "妹妹穿□鞋",
+  "zhuyin": "ㄇㄟˋ ˙ㄇㄟ ㄔㄨㄢ □ ㄒㄧㄝˊ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-05.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-06",
+  "text": "雨□落下來",
+  "zhuyin": "ㄩˇ □ ㄌㄨㄛˋ ㄒㄧㄚˋ ㄌㄞˊ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-06.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-07",
+  "text": "我們玩□戲",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄨㄢˊ □ ㄒㄧˋ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-07.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-08",
+  "text": "遊戲好好□",
+  "zhuyin": "ㄧㄡˊ ㄒㄧˋ ㄏㄠˇ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-08.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-09",
+  "text": "一□珍珠",
+  "zhuyin": "ㄧ □ ㄓㄣ ㄓㄨ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-09.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-10",
+  "text": "兩□水滴",
+  "zhuyin": "ㄌㄧㄤˇ □ ㄕㄨㄟˇ ㄉㄧ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-10.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-11",
+  "text": "□珠白白的",
+  "zhuyin": "□ ㄓㄨ ㄅㄞˊ ㄅㄞˊ ˙ㄉㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-11.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-12",
+  "text": "珍□在水裡",
+  "zhuyin": "ㄓㄣ □ ㄗㄞˋ ㄕㄨㄟˇ ㄌㄧˇ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-12.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-13",
+  "text": "雨□下來",
+  "zhuyin": "ㄩˇ □ ㄒㄧㄚˋ ㄌㄞˊ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-13.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-14",
+  "text": "水□有花",
+  "zhuyin": "ㄕㄨㄟˇ □ ㄧㄡˇ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-14.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-15",
+  "text": "裡□有魚",
+  "zhuyin": "ㄌㄧˇ □ ㄧㄡˇ ㄩˊ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-15.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-17",
+  "text": "魚□裡有魚",
+  "zhuyin": "ㄩˊ □ ㄌㄧˇ ㄧㄡˇ ㄩˊ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-17.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-18",
+  "text": "□魚來了",
+  "zhuyin": "□ ㄩˊ ㄌㄞˊ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-18.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-19",
+  "text": "魚□來游去",
+  "zhuyin": "ㄩˊ □ ㄌㄞˊ ㄧㄡˊ ㄑㄩˋ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-19.mp3"
+ },
+ {
+  "id": "k1b-08-cloze-20",
+  "text": "水□好大",
+  "zhuyin": "ㄕㄨㄟˇ □ ㄏㄠˇ ㄉㄚˋ",
+  "kind": "quiz",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-08-cloze-20.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-01",
+  "text": "天上有□虹",
+  "zhuyin": "ㄊㄧㄢ ㄕㄤˋ ㄧㄡˇ □ ㄏㄨㄥˊ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-01.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-02",
+  "text": "我看彩□",
+  "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄘㄞˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-02.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-03",
+  "text": "□陽出來了",
+  "zhuyin": "□ ㄧㄤˊ ㄔㄨ ㄌㄞˊ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-03.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-04",
+  "text": "他是□王",
+  "zhuyin": "ㄊㄚ ㄕˋ □ ㄨㄤˊ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-04.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-05",
+  "text": "彩虹好漂□",
+  "zhuyin": "ㄘㄞˇ ㄏㄨㄥˊ ㄏㄠˇ ㄆㄧㄠˋ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-05.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-06",
+  "text": "我們掃□",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄙㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-06.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-07",
+  "text": "掃除好□",
+  "zhuyin": "ㄙㄠˇ ㄔㄨˊ ㄏㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-07.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-08",
+  "text": "我□手",
+  "zhuyin": "ㄨㄛˇ □ ㄕㄡˇ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-08.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-09",
+  "text": "手洗□了",
+  "zhuyin": "ㄕㄡˇ ㄒㄧˇ □ ˙ㄌㄜ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-09.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-10",
+  "text": "我洗□",
+  "zhuyin": "ㄨㄛˇ ㄒㄧˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-10.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-11",
+  "text": "我□頭看花",
+  "zhuyin": "ㄨㄛˇ □ ㄊㄡˊ ㄎㄢˋ ㄏㄨㄚ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-11.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-12",
+  "text": "我□鞋子",
+  "zhuyin": "ㄨㄛˇ □ ㄒㄧㄝˊ ˙ㄗ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-12.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-13",
+  "text": "大□好高",
+  "zhuyin": "ㄉㄚˋ □ ㄏㄠˇ ㄍㄠ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-13.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-14",
+  "text": "我看小□",
+  "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄒㄧㄠˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-14.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-15",
+  "text": "□子在樹上",
+  "zhuyin": "□ ˙ㄗ ㄗㄞˋ ㄕㄨˋ ㄕㄤˋ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-15.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-16",
+  "text": "花□多",
+  "zhuyin": "ㄏㄨㄚ □ ㄉㄨㄛ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-16.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-17",
+  "text": "我□得他",
+  "zhuyin": "ㄨㄛˇ □ ˙ㄉㄜ ㄊㄚ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-17.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-18",
+  "text": "媽媽□我來",
+  "zhuyin": "ㄇㄚ ˙ㄇㄚ □ ㄨㄛˇ ㄌㄞˊ",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-18.mp3"
+ },
+ {
+  "id": "k1b-09-cloze-19",
+  "text": "送給你一朵□",
+  "zhuyin": "ㄙㄨㄥˋ ㄍㄟˇ ㄋㄧˇ ㄧ ㄉㄨㄛˇ □",
+  "kind": "quiz",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-09-cloze-19.mp3"
+ },
+ {
+  "id": "k1b-l09-sent-26",
+  "text": "我很好",
+  "zhuyin": "ㄨㄛˇ ㄏㄣˇ ㄏㄠˇ",
+  "kind": "sentence",
+  "lesson": "k1b-09",
+  "file": "public/voice/k1b-09/k1b-l09-sent-26.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-10"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "k1b-l08-word-01",
+  "text": "妹妹",
+  "zhuyin": "ㄇㄟˋ ˙ㄇㄟ",
+  "kind": "word",
+  "lesson": "k1b-08",
+  "file": "public/voice/k1b-08/k1b-l08-word-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "k1b-10"
+   }
+  ],
+  "alias": true
  }
 ]
