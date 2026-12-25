@@ -48,13 +48,20 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
       phaseRef.current = 'correct';
       setWrong(null);
       setPhase('correct');
+      stopSaying(); // 選對立即取消選錯查詢票，舊查詢回來不出聲（Dot 複審）
       sayFeedback('correct');
     } else {
       setWrong(choice);
       // 看板 #1060 Dot 退回：題庫挑戰選錯也要三段「這個是＋字卡錄音＋重試詞」，
       // 與小測驗／拼詞／拼句同一入口；單字用本課字卡 say，非單字選項用選項文字查錄音，
       // 缺錄音照 Mac 定案只念重試詞，不用裝置 TTS 冒充。
-      sayWrongCard(lesson.chars.find((ch) => ch.char === choice)?.say ?? choice);
+      if ([...choice].length === 1) {
+        const ch = lesson.chars.find((c) => c.char === choice);
+        const zhuyin = item.ruby?.find((r) => r.c === choice)?.z ?? ch?.zhuyin ?? null;
+        sayWrongCard({ char: choice, zhuyin, say: ch?.say, sayZhuyin: ch?.zhuyin });
+      } else {
+        sayWrongCard(choice);
+      }
     }
   };
 
@@ -76,7 +83,7 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
     <main className="screen flow-screen quiz-screen quiz-bank-screen">
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : 'quiz'} />
       <header className="topbar">
-        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={() => { pendingReturnKey = null; onBack(); }}>
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={() => { pendingReturnKey = null; stopSaying(); onBack(); }}>
           <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
         </button>
         <h1 className="map-title">題庫挑戰</h1>
@@ -101,7 +108,7 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
               <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-next-stage" onClick={() => {
                 if (phaseRef.current !== 'finished') return;
                 phaseRef.current = 'leaving';
-                pendingReturnKey = lesson.id; onNextStage();
+                pendingReturnKey = lesson.id; stopSaying(); onNextStage();
               }}>
                 <Art id="ui/stage-skins/practice-next" decorative /><span>下一關</span>
               </button>
@@ -109,7 +116,7 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
               <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-back-map" onClick={() => {
                 if (phaseRef.current !== 'finished') return;
                 phaseRef.current = 'leaving';
-                pendingReturnKey = null; onBack();
+                pendingReturnKey = null; stopSaying(); onBack();
               }}>
                 <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
               </button>

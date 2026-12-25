@@ -13,8 +13,13 @@ const catalogs: Record<string, Record<string, string>> = {
     '再試試看': 'common/common-wrong-retry-1.mp3',
     '沒關係，再試一次': 'common/common-wrong-retry-2.mp3',
     '加油，再想一想': 'common/common-wrong-retry-3.mp3',
+    // Mac 04:10 多音字：單字錄音以「字（注音）」為索引 key，讀音不同是不同錄音。
+    '長（ㄔㄤˊ）': 'common/common-char-chang2.mp3',
+    '長（ㄓㄤˇ）': 'common/common-char-zhang3.mp3',
+    '樂（ㄌㄜˋ）': 'common/common-char-le4.mp3',
+    '樂': 'common/common-char-le-bare.mp3',
   },
-  'k1-01': { '你，你好的你': 'k1-01/k1-l01-char-01.mp3' },
+  'k1-01': { '你，你好的你': 'k1-01/k1-l01-char-01.mp3', '我，我們的我': 'k1-01/k1-l01-char-02.mp3' },
 };
 
 const played: string[] = [];
@@ -91,6 +96,48 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     sayWrongCard('的');
     await waitForPlayed(1);
     expect(played).toEqual([expect.stringContaining('common-wrong-retry-1.mp3')]);
+  });
+
+  it('多音字照畫面注音找錄音：同字兩讀音各播對（Mac 04:10）', async () => {
+    const { sayWrongCard } = await import('../src/speech/say');
+    sayWrongCard({ char: '長', zhuyin: 'ㄔㄤˊ' });
+    await waitForPlayed(3);
+    expect(played).toEqual([
+      expect.stringContaining('common-wrong-this-is.mp3'),
+      expect.stringContaining('common-char-chang2.mp3'),
+      expect.stringContaining('common-wrong-retry-1.mp3'),
+    ]);
+    played.length = 0;
+    sayWrongCard({ char: '長', zhuyin: 'ㄓㄤˇ' });
+    await waitForPlayed(3);
+    expect(played[1]).toContain('common-char-zhang3.mp3');
+    expect(played).toHaveLength(3);
+  });
+
+  it('多音字只有一種讀音有錄音：另一讀音當缺錄音只念重試詞，不退回只看字', async () => {
+    const { sayWrongCard } = await import('../src/speech/say');
+    // 索引有「樂（ㄌㄜˋ）」與裸字「樂」，但畫面是ㄩㄝˋ：兩者都不可播。
+    sayWrongCard({ char: '樂', zhuyin: 'ㄩㄝˋ', say: '樂，音樂的樂', sayZhuyin: 'ㄩㄝˋ' });
+    await waitForPlayed(1);
+    expect(played).toEqual([expect.stringContaining('common-wrong-retry-1.mp3')]);
+  });
+
+  it('本課字卡 say 讀音與畫面注音不同：不播 say，改找同讀音錄音', async () => {
+    const { sayWrongCard } = await import('../src/speech/say');
+    sayWrongCard({ char: '樂', zhuyin: 'ㄌㄜˋ', say: '樂，音樂的樂', sayZhuyin: 'ㄩㄝˋ' });
+    await waitForPlayed(3);
+    expect(played[1]).toContain('common-char-le4.mp3');
+    expect(played).toHaveLength(3);
+  });
+
+  it('wrongCardRecordingTexts 候選只含同讀音 key，畫面無注音不查錄音', async () => {
+    const { wrongCardRecordingTexts } = await import('../src/speech/say');
+    expect(wrongCardRecordingTexts({ char: '長', zhuyin: 'ㄔㄤˊ', say: '長，長大的長', sayZhuyin: 'ㄓㄤˇ' }))
+      .toEqual(['長（ㄔㄤˊ）']);
+    expect(wrongCardRecordingTexts({ char: '長', zhuyin: 'ㄓㄤˇ', say: '長，長大的長', sayZhuyin: 'ㄓㄤˇ' }))
+      .toEqual(['長（ㄓㄤˇ）', '長，長大的長']);
+    expect(wrongCardRecordingTexts({ char: '長', zhuyin: null, say: '長，長大的長', sayZhuyin: 'ㄓㄤˇ' }))
+      .toEqual([]);
   });
 
   it('索引載不到（production 404）：三段真退裝置 TTS，不靜默（muse-15 退回）', async () => {
@@ -219,6 +266,56 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('連續選錯競態：先查的先回來，第二次錯答不被丟棄（Dot 複審）', async () => {
+    // 索引查詢未完成時連點錯「你」再「我」，查詢完成後只能播第二次。
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      await gate;
+      const scope = /voice\/([^/]+)\/index\.json/.exec(url)?.[1] ?? 'common';
+      return new Response(JSON.stringify({ version: 'v', files: catalogs[scope] ?? {}, warm: [] }));
+    }));
+    const { sayWrongCard } = await import('../src/speech/say');
+    sayWrongCard('你，你好的你');
+    sayWrongCard('我，我們的我');
+    release();
+    await waitForPlayed(3);
+    expect(played).toEqual([
+      expect.stringContaining('common-wrong-this-is.mp3'),
+      expect.stringContaining('k1-l01-char-02.mp3'),
+      expect.stringContaining('common-wrong-retry-2.mp3'),
+    ]);
+  });
+
+  it('連續選錯競態：後查的先回來，先查的遲到不蓋掉第二次（Dot 複審）', async () => {
+    const { sayWrongCard } = await import('../src/speech/say');
+    // 第一次兩候選皆缺（查兩輪較慢），第二次一候選找到（先回來）。
+    sayWrongCard({ char: '樂', zhuyin: 'ㄩㄝˋ', say: '樂，音樂的樂', sayZhuyin: 'ㄩㄝˋ' });
+    sayWrongCard('你，你好的你');
+    await waitForPlayed(3);
+    expect(played).toEqual([
+      expect.stringContaining('common-wrong-this-is.mp3'),
+      expect.stringContaining('k1-l01-char-01.mp3'),
+      expect.stringContaining('common-wrong-retry-2.mp3'),
+    ]);
+  });
+
+  it('選錯查詢期間選對／離開 stopSaying：舊查詢回來不出聲（Dot 複審負控）', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      await gate;
+      const scope = /voice\/([^/]+)\/index\.json/.exec(url)?.[1] ?? 'common';
+      return new Response(JSON.stringify({ version: 'v', files: catalogs[scope] ?? {}, warm: [] }));
+    }));
+    const { sayWrongCard, stopSaying } = await import('../src/speech/say');
+    sayWrongCard('你，你好的你');
+    stopSaying();
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    expect(played).toEqual([]);
   });
 
   it('正常長音檔持續前進不被停滯 watchdog 截斷，再拿卡取消舊語音', async () => {

@@ -3,7 +3,7 @@ import { isSharedRecording, mediaUrl, sharedMediaEnabled } from '../media/shared
 import { SPEED_RATE, VOICE_VOLUME, currentSettings } from '../settings/settings';
 import type { FeedbackKind } from './feedback-manifest';
 import { companionLine, createCompanionFeedbackRotation, type CompanionRole } from './companions';
-import { findRecording, recordingLookup, type RecordingLookup } from './voice-library';
+import { findRecording, recordingLookupAny, type RecordingLookup } from './voice-library';
 import { dictationPromptVariants } from '../dictation/prompt';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
@@ -319,18 +319,47 @@ export function wrongCardParts(charSay: string, retry: string, lookup: Recording
     textPart(retry, undefined, noFallback, ttsOnly),
   ];
 }
-export function sayWrongCard(charSay: string): void {
+// 看板 #1060（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
+// 多音字（長／樂／的…）只看字會播到別的讀音。單字補錄索引 key 約定
+// 「字（注音）」（如「長（ㄔㄤˊ）」）；本課字卡 say 只有讀音與畫面注音
+// 相同時才可播。找不到同讀音錄音＝確定缺錄音，只念重試詞，
+// 不可以退回只看字（裸字 key／不同讀音 say 都不可播）。
+export interface WrongCardTarget {
+  char: string;
+  /** 畫面注音；null＝畫面無注音、讀音不明，不查任何錄音（當缺錄音）。 */
+  zhuyin?: string | null;
+  /** 本課字卡 say 文字與其讀音，讀音與畫面注音相同才列候選。 */
+  say?: string;
+  sayZhuyin?: string;
+}
+export function wrongCardRecordingTexts(target: WrongCardTarget): string[] {
+  if (target.zhuyin === null) return [];
+  if (target.zhuyin) {
+    return [
+      `${target.char}（${target.zhuyin}）`,
+      ...(target.say && target.sayZhuyin === target.zhuyin ? [target.say] : []),
+    ];
+  }
+  return [target.say ?? target.char];
+}
+export function sayWrongCard(target: string | WrongCardTarget): void {
   if (!currentSettings().voice) return;
+  const t: WrongCardTarget = typeof target === 'string' ? { char: target, say: target } : target;
   const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
-  // 先查字卡錄音在不在再開口；查詢期間小朋友再拿卡／選對／離開，
-  // stopSaying 會推進 playbackId，舊查詢回來就不再出聲。
+  // 索引載不到退 TTS 時念的字：同讀音 say 或單字本身，不念不同讀音的 say。
+  const ttsText = t.say && (!t.zhuyin || t.sayZhuyin === t.zhuyin) ? t.say : t.char;
+  // 先查字卡錄音在不在再開口。每次新錯答立即取消舊序列並建立獨立
+  // 查詢票（Dot 複審 QuizBank 連續選錯競態）：只讀 playbackId 不推進，
+  // 先查的先回來會播舊錯答、第二次被丟棄。查詢期間再拿卡／選對／
+  // 離開的 stopSaying 同樣推進 playbackId，舊查詢回來不再出聲。
+  stopSaying();
   const startedAt = playbackId;
-  const play = (lookup: RecordingLookup) => {
+  const play = (lookup: RecordingLookup, foundText?: string) => {
     if (playbackId !== startedAt) return;
-    playParts(wrongCardParts(charSay, retry, lookup));
+    playParts(wrongCardParts(lookup === 'found' && foundText ? foundText : ttsText, retry, lookup));
   };
-  void recordingLookup(charSay).then(
-    play,
+  void recordingLookupAny(wrongCardRecordingTexts(t)).then(
+    ({ lookup, text }) => play(lookup, text),
     (error) => { console.error(error); play('unavailable'); },
   );
 }

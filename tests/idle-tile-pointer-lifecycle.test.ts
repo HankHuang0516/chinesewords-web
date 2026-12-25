@@ -70,7 +70,7 @@ test('正常輕點選字卡，再輕點空格可完成',async()=>{
   const c=await open();pointer(correct(),'pointerdown');pointer(window,'pointerup');tick();expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
 });
 test('主要指標放錯仍回報一次錯誤',async()=>{
-  const c=await open();pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('false');expect(c.onWrong).toHaveBeenCalledWith('乙',0);expect(c.onWrong).toHaveBeenCalledTimes(1);
+  const c=await open();pointer(wrong(),'pointerdown');pointer(window,'pointerup',140,140);tick();expect(filled()).toBe('false');expect(c.onWrong).toHaveBeenCalledWith('乙',0,null);expect(c.onWrong).toHaveBeenCalledTimes(1);
 });
 test('選取字卡後，次要觸點不能填空格',async()=>{
   const c=await open();pointer(correct(),'pointerdown',10,10,2,false);pointer(window,'pointerup',10,10,2,false);tick();expect(filled()).toBe('false');expect(c.onComplete).not.toHaveBeenCalled();

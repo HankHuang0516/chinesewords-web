@@ -68,7 +68,7 @@ export function TileBoard({
   completed?: boolean;
   onComplete: () => void;
   /** 放錯時通知外面（測驗碎心、記錯題用）；回傳 true 表示外面已處理念話 */
-  onWrong?: (tileChar: string, slotIndex: number) => boolean | void;
+  onWrong?: (tileChar: string, slotIndex: number, tileZhuyin: string | null) => boolean | void;
   /** 同一空格錯幾次後，該空格的正確字卡發光。 */
   hintAfter?: number;
   slotSize?: number;
@@ -156,7 +156,7 @@ export function TileBoard({
           }
           setTimeout(() => { if (returningRef.current === tileId) { returningRef.current = null; setReturning(null); } }, 950);
         }
-        if (!onWrong?.(tile.item.c, slotIndex)) sayFeedback('wrong');
+        if (!onWrong?.(tile.item.c, slotIndex, tile.item.z)) sayFeedback('wrong');
       }
     },
     [done, placed, slots, tileById, onComplete, onWrong, mistakes, hintAfter],

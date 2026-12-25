@@ -5,12 +5,19 @@
 中段 MP3 play 後停滯（無 ended/error、進度 4 秒無前進）限時跳下一段，
 正常長音檔進度持續前進不截斷，再拿卡 stopSaying 取消舊語音。
 
+多音字（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
+單字補錄索引 key 約定「字（注音）」（如「長（ㄔㄤˊ）」「長（ㄓㄤˇ）」，
+Mac 補錄批次照此 key 上 common 索引）；本課字卡 say 只有讀音與畫面
+注音相同時才可播。找不到同讀音錄音＝確定缺錄音，只念重試詞，
+不可以退回只看字（裸字 key／不同讀音 say 都不可播）；畫面無注音、
+讀音不明時同樣當缺錄音。索引載不到仍退裝置 TTS 三段。
+
 | 入口 | 選錯觸發 | 三段適用 | 現況 |
 |---|---|---|---|
-| 小測驗 Quiz（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接 |
-| CharFlow 拼詞（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接 |
-| CharFlow 拼句（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接 |
-| 題庫挑戰 QuizBank | 點錯選項（單字／詞／句／注音） | 適用 | 本次補 sayWrongCard（單字用本課字卡 say，其餘用選項文字查錄音，缺錄音只念重試詞） |
+| 小測驗 Quiz（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接（TileBoard 帶字卡注音） |
+| CharFlow 拼詞（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接（TileBoard 帶字卡注音） |
+| CharFlow 拼句（TileBoard onWrong） | 拖錯字卡 | 適用 | sayWrongCard 已接（TileBoard 帶字卡注音） |
+| 題庫挑戰 QuizBank | 點錯選項（單字／詞／句／注音） | 適用 | sayWrongCard 已接（單字用題目 ruby／本課字注音＋同讀音 say，其餘用選項文字查錄音，缺錄音只念重試詞） |
 | TileBoard 預設（onWrong 未提供） | 拖錯 | 適用但目前無此用法 | 三處使用皆有 onWrong；預設 sayFeedback('wrong') 保留給未來非選字拖放 |
 | CharFlow 筆順練習 onMistake | 筆畫寫錯 | 不適用（非選字，無錯字卡可念） | sayFeedback('wrong')＋紅色筆順引導，維持 |
 | DictationRecall 聽寫回想／ExamReview 總複習 | 寫字評分 | 不適用（非選字） | 鼓勵與重現提示，維持 |
@@ -26,3 +33,17 @@
 ＋需補錄 2,039 字/28,119 次＝2,268 字/45,810 次，未解釋 0。
 跨課候選（229 字）須人工確認能否替用，不得直接當通過；
 需補錄清單交 Mac 老師模型補錄（只 Mac 錄），程式先上線不等錄音。
+
+QuizBank 缺音逐入口對帳（Dot 複審，`node scripts/board1060-quizbank-missing.mjs`
+重產 `board1060-quizbank-missing.csv`）：93 課／2,796 題，runtime 選項
+11,184＝有錄音 8,219＋缺錄音 2,965，未解釋 0。分類（詞＝2–7 字、
+句＝8 字以上）：單字選項 4,912＝有錄音 4,832＋缺 80（distinct 64 字，
+64 字全在上列 2,268 缺音聯集內、聯集外 0，處置照 disposition 表）；
+詞 3,928＝3,270＋缺 658（distinct 465）；句 552＝117＋缺 435
+（distinct 435）；注音 1,792＝0＋缺 1,792（distinct 596，注音選項無
+對應錄音 key，選錯只念重試詞）。詞／句／注音缺錄音同 Mac 定案只念
+重試詞、不用 TTS 冒充，補錄由 Mac 分批平行處理、不等錄音上線程式。
+
+連續選錯競態（Dot 複審）：sayWrongCard 每次新錯答立即 stopSaying
+取消舊序列並建立獨立查詢票，舊查詢兩種回傳順序皆不出聲；QuizBank
+選對與離開（回地圖／下一關）同樣 stopSaying 取消查詢票。

@@ -15,8 +15,8 @@ vi.mock('../src/components/MascotReaction', () => ({ MascotReaction: () => null 
 const lesson = {
   id: 'k1-01',
   chars: [
-    { char: '山', say: '山，高山' },
-    { char: '水', say: '水，喝水' },
+    { char: '山', zhuyin: 'ㄕㄢ', say: '山，高山' },
+    { char: '水', zhuyin: 'ㄕㄨㄟˇ', say: '水，喝水' },
   ],
   quizBank: [{ id: 'q1', type: '認字選擇', stem: '選出讀ㄕㄨㄟˇ的字', options: ['山', '水'], answer: '水' }],
 } as unknown as Lesson;
@@ -48,6 +48,6 @@ test('QuizBank 單字選錯走三段 sayWrongCard，不走一般鼓勵音', asyn
   const wrong = [...document.querySelectorAll<HTMLButtonElement>('[data-testid="quiz-bank-choice"]')]
     .find((b) => b.textContent === '山')!;
   act(() => wrong.click());
-  expect(vi.mocked(sayWrongCard).mock.calls).toEqual([['山，高山']]);
+  expect(vi.mocked(sayWrongCard).mock.calls).toEqual([[{ char: '山', zhuyin: 'ㄕㄢ', say: '山，高山', sayZhuyin: 'ㄕㄢ' }]]);
   expect(vi.mocked(sayFeedback)).not.toHaveBeenCalled();
 });

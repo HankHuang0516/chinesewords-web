@@ -143,7 +143,7 @@ export function Quiz({
   const stars = starsForHearts(hearts);
   const clay = true;
 
-  const handleWrong = (chose: string) => {
+  const handleWrong = (chose: string, _slotIndex?: number, zhuyin?: string | null) => {
     if (heartsRef.current <= 0) return true;
     setZhuyinRevealed(true);
     setWrongArtwork(true);
@@ -157,8 +157,8 @@ export function Quiz({
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
       // 看板 #998：邊念「這個是X，再試試看」邊動畫移回（TileBoard）。
-      const wrongSay = lesson.chars.find((ch) => ch.char === chose)?.say ?? chose;
-      sayWrongCard(wrongSay);
+      const ch = lesson.chars.find((c) => c.char === chose);
+      sayWrongCard({ char: chose, zhuyin: zhuyin ?? null, say: ch?.say, sayZhuyin: ch?.zhuyin });
     }
     return true;
   };
