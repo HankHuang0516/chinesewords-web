@@ -995,5 +995,21 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "k1-05-cloze-04",
+  "text": "這是□麼？",
+  "zhuyin": "ㄓㄜˋ ㄕˋ □ ˙ㄇㄜ？",
+  "kind": "quiz",
+  "lesson": "k1-05",
+  "file": "public/voice/k1-05/k1-05-cloze-04.mp3"
+ },
+ {
+  "id": "k1-06-cloze-14",
+  "text": "花在□裡",
+  "zhuyin": "ㄏㄨㄚ ㄗㄞˋ □ ㄌㄧˇ",
+  "kind": "quiz",
+  "lesson": "k1-06",
+  "file": "public/voice/k1-06/k1-06-cloze-14.mp3"
  }
 ]

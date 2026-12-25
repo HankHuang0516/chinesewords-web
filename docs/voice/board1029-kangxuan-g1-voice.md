@@ -7,19 +7,19 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2269＝老師錄音 658＋非老師錄音 1246＋裝置 TTS 365，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1155 條（見 board1029-missing-teacher-voice.json）。
+總處數 2267＝老師錄音 661＋非老師錄音 1245＋裝置 TTS 361，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1152 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
 
 | 類別 | 老師 | 非老師 | 裝置 TTS |
 |---|---:|---:|---:|
-| char | 91 | 181 | 0 |
+| char | 92 | 180 | 0 |
 | companion-role | 0 | 24 | 0 |
 | dictation-prompt | 4 | 0 | 0 |
 | interface | 14 | 1 | 1 |
-| quiz-clue | 107 | 24 | 359 |
+| quiz-clue | 109 | 24 | 355 |
 | quiz-full | 99 | 226 | 5 |
 | sentence | 120 | 370 | 0 |
 | story | 42 | 53 | 0 |
@@ -434,7 +434,7 @@
 | k1-04 | story | 大個子拉小個子。我們一起找。 | k1-04/k1-l04-story-03.mp3 | teacher |
 | k1-04 | story | 你看！我看到兩隻青蛙。 | k1-04/k1-l04-story-04.mp3 | teacher |
 | k1-04 | story | 小心！下課了，好開心！ | k1-04/k1-l04-story-05.mp3 | teacher |
-| k1-05 | char（比） | 比，比一比的比 | k1-05/k1-l05-char-01.mp3 | non-teacher |
+| k1-05 | char（比） | 比，比一比的比 | k1-05/k1-l05-char-01.mp3 | teacher |
 | k1-05 | word（比） | 比一比 | k1-05/k1-l05-word-01.mp3 | teacher |
 | k1-05 | word（比） | 比大小 | k1-05/k1-l05-word-02.mp3 | teacher |
 | k1-05 | sentence（比） | 我們比一比 | k1-05/k1-l05-sent-01.mp3 | teacher |
@@ -506,6 +506,7 @@
 | k1-05 | quiz-full | 門外有人 | k1-05/k1-l05-sent-05.mp3 | teacher |
 | k1-05 | quiz-clue（門外有人） | 門外□人 | k1-05/k1-05-cloze-03.mp3 | teacher |
 | k1-05 | quiz-full | 這是什麼？ | k1-05/k1-l05-sent-07.mp3 | teacher |
+| k1-05 | quiz-clue（這是什麼？） | 這是□麼？ | k1-05/k1-05-cloze-04.mp3 | teacher |
 | k1-05 | quiz-full | 這是什麼？ | k1-05/k1-l05-sent-07.mp3 | teacher |
 | k1-05 | quiz-full | 這不是我的 | k1-05/k1-l05-sent-09.mp3 | teacher |
 | k1-05 | quiz-clue（這不是我的） | 這□是我的 | k1-05/k1-05-cloze-06.mp3 | teacher |
@@ -612,6 +613,7 @@
 | k1-06 | quiz-full | 那是什麼？ | k1-06/k1-l06-sent-14.mp3 | teacher |
 | k1-06 | quiz-clue（那是什麼？） | □是什麼？ | k1-06/k1-06-cloze-13.mp3 | teacher |
 | k1-06 | quiz-full | 花在那裡 | k1-06/k1-l06-sent-15.mp3 | teacher |
+| k1-06 | quiz-clue（花在那裡） | 花在□裡 | k1-06/k1-06-cloze-14.mp3 | teacher |
 | k1-06 | story | 這是小路，小路好長。 | k1-06/k1-l06-story-01.mp3 | teacher |
 | k1-06 | story | 路上有紅花，也有白花。 | k1-06/k1-l06-story-02.mp3 | teacher |
 | k1-06 | story | 我們一起走，從這裡走到那裡。 | k1-06/k1-l06-story-03.mp3 | teacher |
@@ -1902,7 +1904,6 @@
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | non-teacher |
 | common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
 | common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
-| k1-05 | quiz-clue（這是什麼？） | 這是 | — | tts |
 | k1b-02 | quiz-clue（小鳥唱歌） | 小鳥 | — | tts |
 | k1b-02 | quiz-clue（這是輕快的歌） | 這是 | — | tts |
 | k1b-02 | quiz-clue（你快一點） | 一點 | — | tts |
@@ -1941,11 +1942,8 @@
 | k1b-12 | quiz-clue（休息好了） | 好了 | — | tts |
 | k1b-12 | quiz-clue（魚兒游水） | 游水 | — | tts |
 | k1-04 | quiz-clue（他是大個子） | 他是大個 | — | tts |
-| k1-05 | quiz-clue（這是什麼？） | 麼？ | — | tts |
 | k1-05 | quiz-clue（這是什麼？） | 這是什 | — | tts |
 | k1-05 | quiz-clue（這是什麼？） | ？ | — | tts |
-| k1-06 | quiz-clue（花在那裡） | 花在 | — | tts |
-| k1-06 | quiz-clue（花在那裡） | 裡 | — | tts |
 | k1b-01 | quiz-clue（我要去看海） | 我 | — | tts |
 | k1b-01 | quiz-clue（我要去看海） | 去看海 | — | tts |
 | k1b-01 | quiz-clue（天空有白雲） | 天 | — | tts |

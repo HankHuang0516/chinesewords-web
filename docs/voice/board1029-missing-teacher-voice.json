@@ -1,7 +1,7 @@
 {
  "board": 1029,
  "note": "康軒一年級交 Mac 用老師模型補錄逐句清單；陪伴角色固定聲音不列；quiz-clue 為挖空提示片段，念法等 Mac 樣本定案。補錄同名覆蓋或接線後重跑 scripts/kangxuan-g1-voice.mjs --write 更新。",
- "total": 1155,
+ "total": 1152,
  "lines": [
   {
    "text": "十，十個的十",
@@ -176,22 +176,6 @@
    ],
    "files": [
     "k1b-11/k1b-l11-char-02.mp3"
-   ],
-   "occurrences": 1
-  },
-  {
-   "text": "比，比一比的比",
-   "kinds": [
-    "char"
-   ],
-   "judges": [
-    "non-teacher"
-   ],
-   "scopes": [
-    "k1-05"
-   ],
-   "files": [
-    "k1-05/k1-l05-char-01.mp3"
    ],
    "occurrences": 1
   },
@@ -5088,20 +5072,6 @@
    "occurrences": 1
   },
   {
-   "text": "花在",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-06"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
    "text": "花在你",
    "kinds": [
     "quiz-clue"
@@ -5846,13 +5816,12 @@
     "tts"
    ],
    "scopes": [
-    "k1-05",
     "k1b-02",
     "k1b-04",
     "k1b-06"
    ],
    "files": [],
-   "occurrences": 5
+   "occurrences": 4
   },
   {
    "text": "這是小鳥的",
@@ -6328,11 +6297,10 @@
     "tts"
    ],
    "scopes": [
-    "k1-06",
     "k1b-08"
    ],
    "files": [],
-   "occurrences": 2
+   "occurrences": 1
   },
   {
    "text": "裡有花",
@@ -6494,20 +6462,6 @@
     "k1b-05/k1b-l05-word-01.mp3"
    ],
    "occurrences": 2
-  },
-  {
-   "text": "麼？",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1-05"
-   ],
-   "files": [],
-   "occurrences": 1
   },
   {
    "text": "麼了？",
