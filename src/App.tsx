@@ -31,8 +31,8 @@ import { Home } from './screens/Home';
 import { ClayLoading, LockedGrade } from './screens/ClayEntry';
 import { LessonMap, nextStationAfter, quizUnlocked, storyUnlocked, type Station } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
-import { Quiz } from './screens/Quiz';
-import { QuizBank } from './screens/QuizBank';
+import { Quiz, clearQuizReturn } from './screens/Quiz';
+import { QuizBank, clearQuizBankReturn } from './screens/QuizBank';
 import { Storybook } from './screens/Storybook';
 import { ParentRecords } from './screens/ParentRecords';
 import { Settings } from './screens/Settings';
@@ -415,8 +415,8 @@ export default function App() {
             ? goBack({ name: 'story', lessonId: completionLessonId, complete: true })
             : goBack({ name: 'home' })}
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: 'stroke' })}
-          onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
-          onOpenQuizBank={() => go({ name: 'quiz-bank', lessonId: lesson.id })}
+          onOpenQuiz={(quizIndex) => { clearQuizReturn(); go({ name: 'quiz', lessonId: lesson.id, quizIndex }); }}
+          onOpenQuizBank={() => { clearQuizBankReturn(); go({ name: 'quiz-bank', lessonId: lesson.id }); }}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
         />
       );

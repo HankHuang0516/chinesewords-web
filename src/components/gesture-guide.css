@@ -63,3 +63,10 @@
 @media (prefers-reduced-motion: reduce) {
   .gesture-hand, .gesture-caption { animation: none; }
 }
+
+/* 看板 #1019：360 寬「點下一頁，聽故事」提示寬 206px 置中會蓋到右上
+   喇叭 11px（左邊還有返回鈕，不能只往左移）；窄手機縮內距與字級，
+   寬約 182px，左右都讓開 56px 圓鈕。 */
+@media (max-width: 400px) {
+  .gesture-guide-above .gesture-caption { padding: 8px 10px; font-size: var(--fs-sm); }
+}

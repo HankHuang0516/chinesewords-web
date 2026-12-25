@@ -73,16 +73,16 @@ type Part = { kind: 'text' | 'clip' | 'pause'; value: string; fallbackText?: str
 const textPart = (value: string, scope?: string): Part => ({ kind: 'text', value, scope });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
-export function say(text: string, onDone?: () => void): void {
+export function say(text: string, onDone?: () => void, onProgress?: (progress: number) => void): void {
   const parts: Part[] = text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()).map(part => {
     const clip = CLIP.exec(part)?.[1];
     return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :
       clip ? { kind: 'clip', value: clip } : textPart(part);
   });
-  playParts(parts, onDone);
+  playParts(parts, onDone, undefined, onProgress);
 }
 
-function utter(text: string, onEnd: () => void) {
+function utter(text: string, onEnd: () => void, onProgress?: (progress: number) => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
   const u = new SpeechSynthesisUtterance(clean);
@@ -95,10 +95,12 @@ function utter(text: string, onEnd: () => void) {
   const done = () => { if (!finished) { finished = true; onEnd(); } };
   u.onend = done;
   u.onerror = done;
+  // 看板 #1019：TTS 沒有錄音時間軸，用念到的字位當進度。
+  u.onboundary = (e) => { if (clean.length) onProgress?.(Math.min(1, e.charIndex / clean.length)); };
   window.speechSynthesis.speak(u);
 }
 
-function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined) {
+function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined, onProgress?: (progress: number) => void) {
   if (!currentSettings().voice) return;
   stopSaying();
   const id = playbackId;
@@ -118,16 +120,16 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       // clip 與錄音段同吃語速設定（#176：白紙提示原固定全速，與後接字音不一致）；
       // 載入失敗退回念提示文字（zh-TW TTS，無國語聲音不播），不靜默跳過。
       const clipFallback = part.fallbackText
-        ? () => { if (active()) utter(part.fallbackText as string, next); }
+        ? () => { if (active()) utter(part.fallbackText as string, next, onProgress); }
         : next;
       try {
         const url = mediaUrl(part.value);
-        playFile(url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next,
+        playFile(url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress,
           isSharedRecording(url) ? () => mediaFailure(new Error(`Shared recording unavailable: ${url}`)) : clipFallback);
       } catch (error) { mediaFailure(error); }
       return;
     }
-    const fallback = () => { if (active()) utter(part.value, next); };
+    const fallback = () => { if (active()) utter(part.value, next, onProgress); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
@@ -135,7 +137,7 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
         ? () => mediaFailure(new Error(`Shared recording unavailable: ${recording.url}`)) : onFail;
       if (!recording) { failed(); return; }
       // A transient media failure only affects this attempt; explicit replay can recover.
-      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, failed);
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress, failed);
     };
     if (override) {
       // 角色錄音失敗：先退回 Vivian 查表，再退回瀏覽器朗讀。
@@ -178,7 +180,7 @@ function resolveRecordingUrl(url: string): Promise<string> {
   return promise;
 }
 
-function playFile(url: string, rate: number, active: () => boolean, next: () => void, fallback: () => void) {
+function playFile(url: string, rate: number, active: () => boolean, next: () => void, onProgress: ((progress: number) => void) | undefined, fallback: () => void) {
   if (typeof Audio === 'undefined') { fallback(); return; }
   const audio = audioElement ??= new Audio();
   let finished = false;
@@ -187,12 +189,17 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
     finished = true;
     audio.onended = null;
     audio.onerror = null;
+    audio.ontimeupdate = null;
     action?.();
   };
   void resolveRecordingUrl(url).then(resolved => {
     if (!active() || finished) return;
     audio.onended = () => settle(next);
     audio.onerror = () => settle(fallback);
+    // 看板 #1019：錄音進度給故事書自動換段用。
+    audio.ontimeupdate = () => {
+      if (active() && audio.duration > 0) onProgress?.(Math.min(1, audio.currentTime / audio.duration));
+    };
     const volume = VOICE_VOLUME[currentSettings().volume];
     if (recordingGain) recordingGain.gain.value = volume;
     audio.volume = recordingGain ? 1 : volume;
@@ -213,6 +220,7 @@ export function stopSaying(): void {
   if (audioElement) {
     audioElement.onerror = null;
     audioElement.onended = null;
+    audioElement.ontimeupdate = null;
     audioElement.pause();
     audioElement.currentTime = 0;
   }
@@ -254,6 +262,12 @@ export function sayWrongCard(charSay: string): void {
   if (!currentSettings().voice) return;
   const retry = WRONG_RETRY_LINES[wrongRetryIndex++ % WRONG_RETRY_LINES.length];
   playParts([textPart('這個是'), { kind: 'pause', value: '' }, textPart(charSay), { kind: 'pause', value: '' }, textPart(retry)]);
+}
+
+/** #1028 再聽一次只念該字，不重念前導。 */
+export function sayDictationChar(charSay: string, scope?: string): void {
+  if (!currentSettings().voice) return;
+  playParts([textPart(charSay, scope)]);
 }
 
 export function sayDictationPrompt(variantFile: string, charSay: string, scope?: string): void {
