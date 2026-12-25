@@ -1144,23 +1144,25 @@
   {
    "char": "鋪",
    "kind": "write",
-   "zhuyin": "ㄆㄨ",
+   "zhuyin": "ㄆㄨˋ",
    "radical": "金",
    "strokeCount": 15,
    "mainWord": [
     "床鋪",
     "ㄔㄨㄤˊ.ㄆㄨˋ"
    ],
-   "moreWords": [
-    [
-     "鋪好",
-     "ㄆㄨ.ㄏㄠˇ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "床鋪"
    ],
-   "otherReadings": [],
+   "otherReadings": [
+    [
+     "ㄆㄨ",
+     [
+      "鋪好"
+     ]
+    ]
+   ],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -6811,8 +6813,8 @@
    "id": "nani-g2-b-l12:dictation-char:鋪",
    "type": "dictation",
    "target": "鋪",
-   "line": "床鋪整齊。（鋪ㄆㄨ）",
-   "zhuyin": "ㄆㄨ"
+   "line": "床鋪整齊。（鋪ㄆㄨˋ）",
+   "zhuyin": "ㄆㄨˋ"
   },
   {
    "id": "nani-g2-b-l12:dictation-char:錯",

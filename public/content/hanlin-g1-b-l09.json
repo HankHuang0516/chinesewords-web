@@ -2299,18 +2299,25 @@
   {
    "char": "覺",
    "kind": "write",
-   "zhuyin": "ㄐㄧㄠˋ",
+   "zhuyin": "ㄐㄩㄝˊ",
    "radical": "見",
    "strokeCount": 20,
    "mainWord": [
-    "睡覺",
-    "ㄕㄨㄟˋ.ㄐㄧㄠˋ"
+    "覺得",
+    "ㄐㄩㄝˊ.˙ㄉㄜ"
    ],
    "moreWords": [],
    "textbookWords": [
     "覺得"
    ],
-   "otherReadings": [],
+   "otherReadings": [
+    [
+     "ㄐㄧㄠˋ",
+     [
+      "睡覺"
+     ]
+    ]
+   ],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -2675,18 +2682,26 @@
   {
    "char": "得",
    "kind": "write",
-   "zhuyin": "ㄉㄜˊ",
+   "zhuyin": "˙ㄉㄜ",
    "radical": "彳",
    "strokeCount": 11,
    "mainWord": [
-    "得獎",
-    "ㄉㄜˊ.ㄐㄧㄤˇ"
+    "覺得",
+    "ㄐㄩㄝˊ.˙ㄉㄜ"
    ],
    "moreWords": [],
    "textbookWords": [
     "覺得"
    ],
-   "otherReadings": [],
+   "otherReadings": [
+    [
+     "ㄉㄜˊ",
+     [
+      "得到",
+      "得獎"
+     ]
+    ]
+   ],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -2913,7 +2928,7 @@
      ]
     }
    ],
-   "say": "得，覺得的得"
+   "say": "覺得的得"
   },
   {
    "char": "溫",
@@ -5663,15 +5678,15 @@
    "id": "hanlin-g1-b-l09:dictation-char:覺",
    "type": "dictation",
    "target": "覺",
-   "line": "我覺得溫暖。（覺ㄐㄧㄠˋ）",
-   "zhuyin": "ㄐㄧㄠˋ"
+   "line": "我覺得溫暖。（覺ㄐㄩㄝˊ）",
+   "zhuyin": "ㄐㄩㄝˊ"
   },
   {
    "id": "hanlin-g1-b-l09:dictation-char:得",
    "type": "dictation",
    "target": "得",
-   "line": "他得到幫助。（得ㄉㄜˊ）",
-   "zhuyin": "ㄉㄜˊ"
+   "line": "我覺得溫暖。（得˙ㄉㄜ）",
+   "zhuyin": "˙ㄉㄜ"
   },
   {
    "id": "hanlin-g1-b-l09:dictation-char:溫",

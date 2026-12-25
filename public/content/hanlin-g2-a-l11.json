@@ -6582,24 +6582,24 @@
   {
    "char": "仔",
    "kind": "recognize",
-   "zhuyin": "ㄗㄞˇ",
+   "zhuyin": "ㄗˇ",
    "radical": "人",
    "strokeCount": 5,
    "mainWord": [
     "仔細",
     "ㄗˇ.ㄒㄧˋ"
    ],
-   "moreWords": [
-    [
-     "牛仔",
-     "ㄋㄧㄡˊ.ㄗㄞˇ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "仔細"
    ],
    "otherReadings": [
-    "ㄗˇ"
+    [
+     "ㄗㄞˇ",
+     [
+      "牛仔"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {

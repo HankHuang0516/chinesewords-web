@@ -3299,28 +3299,23 @@
   {
    "char": "切",
    "kind": "write",
-   "zhuyin": "ㄑㄧㄝ",
+   "zhuyin": "ㄑㄧㄝˋ",
    "radical": "刀",
    "strokeCount": 4,
    "mainWord": [
-    "切菜",
-    "ㄑㄧㄝ.ㄘㄞˋ"
+    "一切",
+    "ㄧ.ㄑㄧㄝˋ"
    ],
-   "moreWords": [
-    [
-     "切線",
-     "ㄑㄧㄝ.ㄒㄧㄢˋ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "一切"
    ],
    "otherReadings": [
     [
-     "ㄑㄧㄝˋ",
+     "ㄑㄧㄝ",
      [
-      "切身",
-      "密切"
+      "切開",
+      "切菜"
      ]
     ]
    ],
@@ -5908,8 +5903,8 @@
    "id": "nani-g2-b-l10:dictation-char:切",
    "type": "dictation",
    "target": "切",
-   "line": "一切變金色。（切ㄑㄧㄝ）",
-   "zhuyin": "ㄑㄧㄝ"
+   "line": "一切變金色。（切ㄑㄧㄝˋ）",
+   "zhuyin": "ㄑㄧㄝˋ"
   },
   {
    "id": "nani-g2-b-l10:dictation-char:狀",

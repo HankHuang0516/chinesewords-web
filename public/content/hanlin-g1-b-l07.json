@@ -2980,34 +2980,24 @@
   {
    "char": "背",
    "kind": "write",
-   "zhuyin": "ㄅㄟˋ",
+   "zhuyin": "ㄅㄟ",
    "radical": "肉",
    "strokeCount": 9,
    "mainWord": [
-    "手背",
-    "ㄕㄡˇ.ㄅㄟˋ"
+    "背書包",
+    "ㄅㄟ.ㄕㄨ.ㄅㄠ"
    ],
-   "moreWords": [
-    [
-     "刀背",
-     "ㄉㄠ.ㄅㄟˋ"
-    ],
-    [
-     "背面",
-     "ㄅㄟˋ.ㄇㄧㄢˋ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
-    "手背",
-    "背痛",
     "虎背熊腰"
    ],
    "otherReadings": [
     [
-     "ㄅㄟ",
+     "ㄅㄟˋ",
      [
-      "背書包",
-      "背小孩"
+      "背後",
+      "手背",
+      "背痛"
      ]
     ]
    ],
@@ -5409,8 +5399,8 @@
    "id": "hanlin-g1-b-l07:dictation-char:背",
    "type": "dictation",
    "target": "背",
-   "line": "我背書包。（背ㄅㄟˋ）",
-   "zhuyin": "ㄅㄟˋ"
+   "line": "我背書包。（背ㄅㄟ）",
+   "zhuyin": "ㄅㄟ"
   },
   {
    "id": "hanlin-g1-b-l07:dictation-char:書",

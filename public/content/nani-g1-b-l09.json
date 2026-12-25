@@ -3074,36 +3074,23 @@
   {
    "char": "當",
    "kind": "write",
-   "zhuyin": "ㄉㄤ",
+   "zhuyin": "ㄉㄤˋ",
    "radical": "田",
    "strokeCount": 13,
    "mainWord": [
-    "便當盒",
-    "ㄅㄧㄢˋ.ㄉㄤ.ㄏㄜˊ"
+    "當成",
+    "ㄉㄤˋ.ㄔㄥˊ"
    ],
-   "moreWords": [
-    [
-     "當家",
-     "ㄉㄤ.ㄐㄧㄚ"
-    ],
-    [
-     "當政",
-     "ㄉㄤ.ㄓㄥˋ"
-    ],
-    [
-     "當權",
-     "ㄉㄤ.ㄑㄩㄢˊ"
-    ]
-   ],
+   "moreWords": [],
    "textbookWords": [
     "當成"
    ],
    "otherReadings": [
     [
-     "ㄉㄤˋ",
+     "ㄉㄤ",
      [
-      "當真",
-      "當作"
+      "當然",
+      "便當盒"
      ]
     ]
    ],
@@ -6010,8 +5997,8 @@
    "id": "nani-g1-b-l09:dictation-char:當",
    "type": "dictation",
    "target": "當",
-   "line": "她把草當成寶貝。（當ㄉㄤ）",
-   "zhuyin": "ㄉㄤ"
+   "line": "她把草當成寶貝。（當ㄉㄤˋ）",
+   "zhuyin": "ㄉㄤˋ"
   },
   {
    "id": "nani-g1-b-l09:dictation-char:成",
