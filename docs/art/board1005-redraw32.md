@@ -37,3 +37,14 @@
 | public/art/nani-g4-b-l03/1n9y8uv.webp | 生活情境：丁字褲 | 45864/61440 | f42050c0aaaf |
 | public/art/nani-g5-b-l08/0rfmxwy.webp | 畫面呈現：洞穴裡黑漆漆的，什麼都看不清 | 19602/61440 | 4536afd49138 |
 | public/art/nani-g6-a-l03/1v6ej0l.webp | 《客至》例句圖：鋪陳讓人感動。 | 42590/61440 | a65eb8121170 |
+
+## 補畫 4 張（2026-12-25 Mac 追加，指令 #4710）
+
+512x512，逐張親看無旗、題圖相符。
+
+| 路徑 | 題目 | bytes/maxBytes | sha256 前12 |
+|---|---|---|---|
+| public/art/nani-g6-a-l03/1v6ej0l.webp | 《客至》例句圖：鋪陳讓人感動（補畫，夜景版改用「夜裡很孤寂」） | 56532/61440 | e83a05dc5d2e |
+| public/art/nani-g5-b-l03/0fbshmx.webp | 士兵駐守在邊境，保護家園（不畫旗） | 56222/61440 | 4dc9d659eb7e |
+| public/art/nani-g5-b-l12/04e9u1z.webp | 號令一下，士兵立刻行動（不畫旗） | 56870/61440 | 5e93ae962cc0 |
+| public/art/nani-g3-a-l12/0ssp3m4.webp | 士兵準備攻打敵人的城堡（城堡不畫旗） | 52632/122880 | a76d37ad304f |
