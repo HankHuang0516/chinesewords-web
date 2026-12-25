@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { quizBankChoices } from '../data/quiz-bank';
 import { questionSequence } from '../data/question-sequence';
@@ -22,6 +22,8 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
   );
   const [itemIdx, setItemIdx] = useState(0);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'finished'>(pendingReturnKey === lesson.id ? 'finished' : 'answer');
+  // Block a second action before React has committed the new question/result.
+  const phaseRef = useRef<'answer' | 'correct' | 'finished' | 'leaving'>(phase);
   const [wrong, setWrong] = useState<string | null>(null);
   const item = bank[itemIdx];
   const choices = useMemo(
@@ -41,8 +43,9 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
   }
 
   const choose = (choice: string) => {
-    if (phase !== 'answer') return;
+    if (phaseRef.current !== 'answer') return;
     if (choice === item.answer) {
+      phaseRef.current = 'correct';
       setWrong(null);
       setPhase('correct');
       sayFeedback('correct');
@@ -53,7 +56,8 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
   };
 
   const next = () => {
-    if (phase !== 'correct') return;
+    if (phaseRef.current !== 'correct') return;
+    phaseRef.current = itemIdx + 1 < bank.length ? 'answer' : 'finished';
     stopSaying();
     window.scrollTo(0, 0);
     if (itemIdx + 1 < bank.length) {
@@ -83,15 +87,27 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
               沒有下一關／未解鎖時右鈕明寫回地圖。 */}
           <div className="quiz-result-controls">
             <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-replay"
-              onClick={() => { pendingReturnKey = null; stopSaying(); window.scrollTo(0, 0); setWrong(null); setItemIdx(0); setPhase('answer'); }}>
+              onClick={() => {
+                if (phaseRef.current !== 'finished') return;
+                phaseRef.current = 'answer';
+                pendingReturnKey = null; stopSaying(); window.scrollTo(0, 0); setWrong(null); setItemIdx(0); setPhase('answer');
+              }}>
               <Art id="ui/stage-skins/quiz-result-replay-r2" decorative /><span>再玩一次</span>
             </button>
             {onNextStage ? (
-              <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-next-stage" onClick={() => { pendingReturnKey = lesson.id; onNextStage(); }}>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-next-stage" onClick={() => {
+                if (phaseRef.current !== 'finished') return;
+                phaseRef.current = 'leaving';
+                pendingReturnKey = lesson.id; onNextStage();
+              }}>
                 <Art id="ui/stage-skins/practice-next" decorative /><span>下一關</span>
               </button>
             ) : (
-              <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-back-map" onClick={() => { pendingReturnKey = null; onBack(); }}>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-ui="next-btn" data-testid="btn-bank-back-map" onClick={() => {
+                if (phaseRef.current !== 'finished') return;
+                phaseRef.current = 'leaving';
+                pendingReturnKey = null; onBack();
+              }}>
                 <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
               </button>
             )}
