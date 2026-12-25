@@ -194,3 +194,11 @@
 .dictation-zhuyin-label { font-size: 16px; font-weight: 800; }
 .dictation-zhuyin-hint b { font-size: var(--fs-lg); font-weight: 900; letter-spacing: 2px; }
 .dictation-zhuyin-pass { font-size: 16px; font-weight: 800; color: var(--ink); }
+
+.exam-wrap.has-zhuyin-hint .dictation-board {
+  width: max(220px, min(92vw, 54dvh, calc(100dvh - 404px), 540px));
+  height: max(220px, min(92vw, 54dvh, calc(100dvh - 404px), 540px));
+}
+#root .exam-chips.center .exam-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+}

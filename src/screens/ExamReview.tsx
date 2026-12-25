@@ -297,7 +297,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     const doneCount = Object.values(session.records).filter((r) => r.done).length;
     const total = Object.keys(session.records).length;
     return (
-      <div className="exam-wrap">
+      <div className={`exam-wrap${session.zhuyinHint ? ' has-zhuyin-hint' : ''}`}>
         <p className="exam-progress" data-testid="exam-progress" role="status">
           <b>第 {session.round} 輪・第 {Math.min(session.cursor + 1, session.queue.length)} 個字，共 {session.queue.length} 個</b>
           <span>{GRADE_NAMES[session.grade - 1]}年級{session.term}・{examLabel(session)}・全部 {total} 個字寫好了 {doneCount} 個</span>
@@ -345,10 +345,10 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         {header(finished ? '全部寫完了！' : `第 ${summary.round} 輪完成！`)}
         <section className="exam-card center" data-testid="exam-round-end">
           <p className="exam-score">{summary.average}</p>
-          <p>平均匹配度（最高分計）</p>
+          <p>平均分數（每個字取最高分）</p>
           <div className="exam-row"><span>高分過（80 分以上噴彩帶）</span><b>{summary.confetti} 字</b></div>
           <div className="exam-row"><span>算過（{passThreshold(summary.round)}–79 分）</span><b>{summary.pass} 字</b></div>
-          <div className="exam-row"><span>下一輪重寫（{passThreshold(summary.round)} 分以下）</span><b>{summary.rewrite.length} 字</b></div>
+          <div className="exam-row"><span>下一輪重寫（不到 {passThreshold(summary.round)} 分）</span><b>{summary.rewrite.length} 字</b></div>
           {!finished && (
             <p className="exam-note">第 {summary.round + 1} 輪 {passThreshold(summary.round + 1)} 分以上就過。</p>
           )}
