@@ -247,7 +247,7 @@ export function Quiz({
       ) : (
         <section className="quiz-body quiz-finished" data-testid="quiz-finished">
           <YuanyuanFigure size={104} action="celebrate" />
-          <p className="big-message">測驗做完了！</p>
+          <p className="big-message">這一關完成了！</p>
           <div className="quiz-stars" data-testid="quiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
             <ArtStars count={stars} empty={3 - stars} />
           </div>

@@ -29,6 +29,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   // 還沒作答不說「沒關係」：先說帶題目的話，選錯後才換提示（看板 #963）
   const promptLine = useCompanionLine('prompt');
   const hintLine = useCompanionLine('hint');
+  const correctLine = useCompanionLine('correct');
   const [solved, setSolved] = useState(false);
   const [mistakes, setMistakes] = useState<{ itemIndex: number; chose: string }[]>([]);
   const [burst, setBurst] = useState(false);
@@ -81,7 +82,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
         </header>
         <section className="quiz-body quiz-finished" data-testid="picquiz-finished">
           <YuanyuanFigure size={104} action="celebrate" />
-          <p className="big-message">圖卡複習做完了！</p>
+          <p className="big-message">這一關完成了！</p>
           <div className="quiz-stars" data-testid="picquiz-stars" data-stars={stars} aria-label={`得到 ${stars} 顆星`}>
             <ArtStars count={stars} empty={3 - stars} />
           </div>
@@ -152,7 +153,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
         </button>
       </p>
 
-      <CompanionBubble line={wrong.length > 0 ? hintLine : promptLine} testId="picquiz-hint"
+      <CompanionBubble line={solved ? correctLine : wrong.length > 0 ? hintLine : promptLine} testId="picquiz-hint"
         action={solved ? 'celebrate' : wrong.length > 0 ? 'encourage' : undefined} />
       {q.kind === 'pic-to-sym' ? (
         <div className="picquiz-target" data-testid="picquiz-target">
