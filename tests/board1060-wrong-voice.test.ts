@@ -18,6 +18,9 @@ const catalogs: Record<string, Record<string, string>> = {
 };
 
 const played: string[] = [];
+let stallSrc = '';
+let longSrc = '';
+const audioInstances: FakeAudio[] = [];
 
 class FakeAudio {
   src = '';
@@ -29,8 +32,17 @@ class FakeAudio {
   onended: (() => void) | null = null;
   onerror: (() => void) | null = null;
   ontimeupdate: (() => void) | null = null;
+  constructor() { audioInstances.push(this); }
   play(): Promise<void> {
     played.push(this.src);
+    if (stallSrc && this.src.includes(stallSrc)) return Promise.resolve(); // play 後無 ended/error，媒體卡住
+    if (longSrc && this.src.includes(longSrc)) {
+      this.duration = 30;
+      const timer = setInterval(() => { this.currentTime += 0.5; this.ontimeupdate?.(); }, 500);
+      const ended = this.onended;
+      this.onended = () => { clearInterval(timer); ended?.(); };
+      return Promise.resolve();
+    }
     queueMicrotask(() => this.onended?.());
     return Promise.resolve();
   }
@@ -48,6 +60,9 @@ async function waitForPlayed(count: number): Promise<void> {
 beforeEach(() => {
   vi.resetModules();
   played.length = 0;
+  stallSrc = '';
+  longSrc = '';
+  audioInstances.length = 0;
   vi.stubEnv('VITE_CW_SHARED_MEDIA', '0');
   vi.stubGlobal('window', {});
   vi.stubGlobal('location', { hostname: 'localhost', search: '', hash: '#/lesson/k1-01' });
@@ -178,6 +193,49 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
       expect(onDone).not.toHaveBeenCalled();
       await vi.advanceTimersByTimeAsync(14000);
       expect(onDone).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('中段 MP3 play 後無 ended/error 停滯：限時恢復往下播重試詞（Dot 退回）', async () => {
+    stallSrc = 'k1-l01-char-01.mp3';
+    const { sayWrongCard } = await import('../src/speech/say');
+    vi.useFakeTimers();
+    try {
+      sayWrongCard('你，你好的你');
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(played).toEqual([
+        expect.stringContaining('common-wrong-this-is.mp3'),
+        expect.stringContaining('k1-l01-char-01.mp3'),
+      ]);
+      // 中段卡住不前進：限時（4 秒無進度）後必須往下播重試詞，不等 30 秒。
+      await vi.advanceTimersByTimeAsync(6000);
+      expect(played).toEqual([
+        expect.stringContaining('common-wrong-this-is.mp3'),
+        expect.stringContaining('k1-l01-char-01.mp3'),
+        expect.stringContaining('common-wrong-retry-1.mp3'),
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('正常長音檔持續前進不被停滯 watchdog 截斷，再拿卡取消舊語音', async () => {
+    longSrc = 'k1-l01-char-01.mp3';
+    const { sayWrongCard, stopSaying } = await import('../src/speech/say');
+    vi.useFakeTimers();
+    try {
+      sayWrongCard('你，你好的你');
+      await vi.advanceTimersByTimeAsync(10000);
+      // 30 秒長音檔 currentTime 持續前進，10 秒後仍在中段、重試詞未播。
+      expect(played).toHaveLength(2);
+      expect(audioInstances[0].currentTime).toBeGreaterThan(5);
+      // 再拿卡取消：舊序列不再往下播重試詞。
+      stopSaying();
+      audioInstances[0].onended?.();
+      await vi.advanceTimersByTimeAsync(6000);
+      expect(played).toHaveLength(2);
     } finally {
       vi.useRealTimers();
     }

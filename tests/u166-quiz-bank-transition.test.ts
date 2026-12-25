@@ -8,7 +8,7 @@ import type { Lesson } from '../src/data/types';
 import fixture from '../public/content/hanlin-g4-b-l01.json';
 import { sayFeedback, stopSaying } from '../src/speech/say';
 
-vi.mock('../src/speech/say',()=>({say:vi.fn(),sayFeedback:vi.fn(),stopSaying:vi.fn()}));
+vi.mock('../src/speech/say',()=>({say:vi.fn(),sayFeedback:vi.fn(),sayWrongCard:vi.fn(),stopSaying:vi.fn()}));
 vi.mock('../src/art/Art',()=>({Art:()=>null,ScreenBg:()=>null}));
 vi.mock('../src/components/MascotReaction',()=>({MascotReaction:()=>null}));
 
