@@ -7,9 +7,8 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { findWireable, judgeRow, kangxuanG1Audit } from '../scripts/kangxuan-g1-voice.mjs';
 
-// 上限（補錄上線後調低）：老師 391＋非老師 1471＋TTS 430。
-// #1066「早上好」改「早安」：原老師錄音句移除、新句走既有非老師詞音，待老師重錄後調低。
-const NON_TEACHER_BASELINE = 1471;
+// 上限（補錄上線後調低）：老師 392＋非老師 1470＋TTS 430。
+const NON_TEACHER_BASELINE = 1470;
 const TTS_BASELINE = 430;
 
 describe('board1029 kangxuan g1 voice audit', () => {
