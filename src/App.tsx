@@ -21,7 +21,9 @@ import { useHashNavigation } from './navigation/useHashNavigation';
 import {
   SettingsContext,
   loadSettings,
-  saveSettings,
+  SETTINGS_KEY,
+  readSettingsSnapshot,
+  updateSettingsPatch,
   setCurrentSettings,
   type Settings as SettingsType,
 } from './settings/settings';
@@ -120,6 +122,7 @@ export default function App() {
     setCurrentSettings(s);
     return s;
   });
+  const [settingsError, setSettingsError] = useState(false);
   const [error, setError] = useState('');
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const pendingProgressRef = useRef<ProgressSnapshot | null>(null);
@@ -285,10 +288,27 @@ export default function App() {
     };
   }, [route.name, updateProgress]);
 
-  const updateSettings = useCallback((s: SettingsType) => {
-    setSettings(s);
-    setCurrentSettings(s);
-    saveSettings(s);
+  useEffect(() => {
+    const refreshSettings = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== SETTINGS_KEY) return;
+      const latest = readSettingsSnapshot();
+      if (latest) {
+        setSettings(latest);
+        setCurrentSettings(latest);
+        setSettingsError(false);
+      } else setSettingsError(true);
+    };
+    window.addEventListener('storage', refreshSettings);
+    return () => window.removeEventListener('storage', refreshSettings);
+  }, []);
+
+  const updateSettings = useCallback((patch: Partial<Omit<SettingsType, 'version'>>) => {
+    const result = updateSettingsPatch(patch);
+    if (result.settings) {
+      setSettings(result.settings);
+      setCurrentSettings(result.settings);
+    }
+    setSettingsError(!result.saved);
   }, []);
 
   // 看板 #985：測驗完成「下一關」＝地圖站點順序（buildStations）的下一站；
@@ -390,6 +410,7 @@ export default function App() {
       <Settings
         settings={settings}
         onChange={updateSettings}
+        settingsError={settingsError}
         onBack={() => go({ name: 'home' }, { back: true })}
       />
     );

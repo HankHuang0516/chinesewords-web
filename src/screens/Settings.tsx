@@ -8,10 +8,12 @@ import './clay-settings.css';
 export function Settings({
   settings,
   onChange,
+  settingsError,
   onBack,
 }: {
   settings: SettingsType;
-  onChange: (s: SettingsType) => void;
+  onChange: (patch: Partial<Omit<SettingsType, 'version'>>) => void;
+  settingsError?: boolean;
   onBack: () => void;
 }) {
   const [twVoice, setTwVoice] = useState<boolean | null>(null);
@@ -26,7 +28,7 @@ export function Settings({
     };
   }, []);
 
-  const toggle = (key: 'zhuyin' | 'voice') => onChange({ ...settings, [key]: !settings[key] });
+  const toggle = (key: 'zhuyin' | 'voice') => onChange({ [key]: !settings[key] });
 
   return (
     <main className="screen settings-screen clay-settings">
@@ -40,6 +42,7 @@ export function Settings({
 
       <Art id="ui/stage-skins/settings-girl" className="clay-settings-girl" decorative />
       <section className="settings-list">
+        {settingsError && <p role="status">設定暫時無法儲存或讀取，原有設定未變更。</p>}
         <div className="setting-row">
           <span className="setting-label">注音顯示</span>
           <button
@@ -84,7 +87,7 @@ export function Settings({
                 className={`option-btn${settings.speed === v ? ' option-on' : ''}`}
                 data-testid={`setting-speed-${v}`}
                 aria-pressed={settings.speed === v}
-                onClick={() => onChange({ ...settings, speed: v })}
+                onClick={() => onChange({ speed: v })}
               >
                 {label}
               </button>
@@ -108,7 +111,7 @@ export function Settings({
                 className={`option-btn${settings.strokeSpeed === v ? ' option-on' : ''}`}
                 data-testid={`setting-stroke-speed-${v}`}
                 aria-pressed={settings.strokeSpeed === v}
-                onClick={() => onChange({ ...settings, strokeSpeed: v })}
+                onClick={() => onChange({ strokeSpeed: v })}
               >
                 {label}
               </button>
@@ -131,7 +134,7 @@ export function Settings({
                 className={`option-btn${settings.hand === v ? ' option-on' : ''}`}
                 data-testid={`setting-hand-${v}`}
                 aria-pressed={settings.hand === v}
-                onClick={() => onChange({ ...settings, hand: v })}
+                onClick={() => onChange({ hand: v })}
               >
                 {label}
               </button>
