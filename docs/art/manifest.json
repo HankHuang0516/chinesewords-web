@@ -53671,11 +53671,11 @@
    ]
   },
   {
-   "id": "nani-g5-b-l01/0vtvtd0",
-   "path": "public/art/nani-g5-b-l01/0vtvtd0.webp",
+   "id": "nani-g5-b-l01/1kxj7gh",
+   "path": "public/art/nani-g5-b-l01/1kxj7gh.webp",
    "kind": "生字句子圖",
    "lesson": "nani-g5-b-l01",
-   "art": "畫面呈現：老師講解「壼政」這個古詞的意思",
+   "art": "畫面呈現：阿嬤用茶壺泡了一壺菊花茶",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句",
@@ -53862,11 +53862,11 @@
    ]
   },
   {
-   "id": "nani-g5-b-l01/0ysswp8",
-   "path": "public/art/nani-g5-b-l01/0ysswp8.webp",
+   "id": "nani-g5-b-l01/12s2686",
+   "path": "public/art/nani-g5-b-l01/12s2686.webp",
    "kind": "故事圖",
    "lesson": "nani-g5-b-l01",
-   "art": "故事《穿越時空的味道的故事》第2頁：小華放學後最喜歡待在客廳閱讀食譜，食譜的最後一頁寫著「壼政」兩個字，阿嬤說這是古時候掌管飲食的官職，專門負責皇帝的三餐。",
+   "art": "故事《穿越時空的味道的故事》第2頁：小華放學後最喜歡待在客廳閱讀食譜。食譜的最後一頁畫著一個大茶壺，阿嬤說，曾祖母每天都用那壺菊花茶招待客人。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -143979,17 +143979,6 @@
    ]
   },
   {
-   "id": "word/0unw1yl",
-   "path": "public/art/word/0unw1yl.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「壼範」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/1e5dqve",
    "path": "public/art/word/1e5dqve.webp",
    "kind": "拼詞圖",
@@ -144732,17 +144721,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「啞劇」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/0k0myz2",
-   "path": "public/art/word/0k0myz2.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「內壼」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -167667,6 +167645,28 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「時刻」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/15gl2q1",
+   "path": "public/art/word/15gl2q1.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「茶壺」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/189cp23",
+   "path": "public/art/word/189cp23.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「水壺」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"

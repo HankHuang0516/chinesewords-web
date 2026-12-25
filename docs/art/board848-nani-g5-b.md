@@ -10,10 +10,10 @@
 | 詞 | 狀態 | 圖 id / 依據 | 格 |
 |---|---|---|---|
 | 入場券 | 沿用例句圖 | nani-g5-b-l01/08ci6ke（畫面呈現：我們提前買好電影的入場券） | - |
-| 內壼 | 新生成 | word/0k0myz2 | grid1.webp#1 |
+| 水壺 | 新生成 | word/189cp23 | #1008 生字更正後新圖 |
 | 咖啡廳 | 新生成 | word/0ojxk8h | grid1.webp#2 |
 | 回眸 | 沿用例句圖 | nani-g5-b-l01/1i184wv（畫面呈現：她回眸一笑，讓大家都愣住了） | - |
-| 壼範 | 新生成 | word/0unw1yl | grid1.webp#3 |
+| 茶壺 | 新生成 | word/15gl2q1 | #1008 生字更正後新圖 |
 | 彩券 | 新生成 | word/1u5nstw | grid1.webp#4 |
 | 戀愛 | 新生成 | word/1sshzyk | grid1.webp#5 |
 | 抽籤 | 新生成 | word/0g1t7c4 | grid1.webp#6 |
