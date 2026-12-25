@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { StoryText } from '../components/StoryText';
-import { cleanStoryTitle, isLongStory, PHONE_STORY_CHARS, storyChars } from '../story/pages';
+import { cleanStoryTitle, isLongStory, partForProgress, PHONE_STORY_CHARS, storyChars } from '../story/pages';
 import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
@@ -53,9 +53,20 @@ export function Storybook({
   const [shareImg, setShareImg] = useState('');
   // 這一頁的文字分幾段、看到第幾段；量好之前 count 是 0，不能先當成最後一段
   const [part, setPart] = useState(0);
-  const [measured, setMeasured] = useState({ page: -1, count: 0 });
+  const [measured, setMeasured] = useState({ page: -1, count: 0, starts: [] as number[] });
   const parts = measured.page === page ? measured.count : 0;
-  const onParts = useCallback((count: number) => setMeasured((m) => (m.page === page && m.count === count ? m : { page, count })), [page]);
+  const onParts = useCallback((count: number, starts: number[]) =>
+    setMeasured((m) => (m.page === page && m.count === count && m.starts.join() === starts.join() ? m : { page, count, starts })), [page]);
+  // 看板 #1019：錄音念到下一段的字就自動換段；孩子自己按過翻頁就停止自動換，
+  // 換頁或按喇叭重聽才重新跟著錄音走。
+  const manualPart = useRef(false);
+  const startsRef = useRef<number[]>([]);
+  startsRef.current = measured.page === page ? measured.starts : [];
+  const followRecording = useCallback((progress: number) => {
+    if (manualPart.current) return;
+    const target = partForProgress(startsRef.current, progress);
+    setPart((cur) => (target > cur ? target : cur));
+  }, []);
   const shownPart = parts ? Math.min(part, parts - 1) : 0;
   const lastPage = page === pages.length - 1;
   /** 整本看到最後一段了 */
@@ -66,7 +77,8 @@ export function Storybook({
   useEffect(() => {
     if (completedView) return stopSaying;
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
-    say(pages[page].text, lastPage ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined);
+    manualPart.current = false;
+    say(pages[page].text, lastPage ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     return stopSaying;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -81,12 +93,13 @@ export function Storybook({
   }, [isLast, completedView]);
 
   const goPage = (n: number, atEnd = false) => {
+    manualPart.current = true;
     stopSaying();
     setPage(Math.max(0, Math.min(pages.length - 1, n)));
     setPart(atEnd ? Number.MAX_SAFE_INTEGER : 0);
   };
-  const next = () => (shownPart + 1 < parts ? setPart(shownPart + 1) : goPage(page + 1));
-  const prev = () => (shownPart > 0 ? setPart(shownPart - 1) : goPage(page - 1, true));
+  const next = () => { manualPart.current = true; return shownPart + 1 < parts ? setPart(shownPart + 1) : goPage(page + 1); };
+  const prev = () => { manualPart.current = true; return shownPart > 0 ? setPart(shownPart - 1) : goPage(page - 1, true); };
 
   if (completedView) return (
     <main className="screen course-finished clay-r2-complete" data-testid="course-finished">
@@ -117,13 +130,14 @@ export function Storybook({
   );
   return (
     <main className="screen flow-screen story-screen clay-practice clay-story clay-r3-story" data-last-page={lastPage || undefined} data-long={long || undefined}
-      data-fit={lastPage || storyChars(pages[page].text) > PHONE_STORY_CHARS || undefined}>
+      data-fit={lastPage || storyChars(pages[page].text) > PHONE_STORY_CHARS || undefined}
+      data-short={storyChars(pages[page].text) <= 16 || undefined}>
       <header className="topbar">
         <IconButton className="round-btn" aria-label="回地圖" onClick={onBack}>
           <Art id="ui/stage-skins/back" decorative />
         </IconButton>
         <h1 className="r3-story-visually-hidden">《{cleanStoryTitle(lesson.story.title)}》</h1>
-        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { stopSaying(); say(pages[page].text); }}>
+        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, undefined, followRecording); }}>
           <Art id="ui/stage-skins/story-say" decorative />
         </IconButton>
       </header>

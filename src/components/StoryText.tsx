@@ -13,7 +13,7 @@ export function StoryText({ ruby, words, part, onParts }: {
   words: ReadonlySet<string>;
   part: number;
   /** 量好這一頁分成幾段 */
-  onParts: (count: number) => void;
+  onParts: (count: number, starts: number[]) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const flow = useRef<HTMLDivElement>(null);
@@ -30,12 +30,14 @@ export function StoryText({ ruby, words, part, onParts }: {
       const origin = flow.current.getBoundingClientRect().top;
       const rows = rowsOf([...flow.current.querySelectorAll('.ruby')].map((el) => {
         const r = el.getBoundingClientRect();
-        return { top: r.top - origin, bottom: r.bottom - origin };
+        return { top: r.top - origin, bottom: r.bottom - origin, chars: 1 };
       }));
       // 沒有高度限制的版面（手機短句，書跟著文字長高）只有一段
       const next = splitRows(rows, box.current.dataset.fixed === 'true' && room > 0 ? room : Infinity);
       setParts((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
-      report.current(next.length);
+      const total = next.reduce((n, p) => n + (p.chars ?? 0), 0) || 1;
+      let seen = 0;
+      report.current(next.length, next.map((p) => { const at = seen / total; seen += p.chars ?? 0; return at; }));
     };
     // 書的高度是不是固定的，由 CSS 決定（--story-fixed）
     const mark = () => {

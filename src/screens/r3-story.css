@@ -474,3 +474,10 @@
 @media (max-width: 640px) and (max-height: 700px) {
   #root .clay-r3-story[data-fit] .story-pic > img { height: 16dvh; }
 }
+
+/* 看板 #1019：字少、只有一段的手機故事頁，矮手機圖只剩 102px、下面空
+   一大塊；圖放大到 27dvh（360×640 約 173px）。字數上限在 Storybook
+   data-short（<=16 字）把關，放大後仍是一段、不會在一段/兩段間跳。 */
+@media (max-width: 640px) and (max-height: 700px) {
+  #root .clay-r3-story[data-fit][data-short]:has(.story-words[data-parts='1']) .story-pic > img { height: 27dvh; }
+}
