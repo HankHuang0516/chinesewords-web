@@ -99,6 +99,7 @@ export function LessonMap({
   onOpenQuiz,
   onOpenPicQuiz,
   onOpenStory,
+  onNextLesson,
 }: {
   lesson: Lesson;
   progress: Progress;
@@ -107,6 +108,7 @@ export function LessonMap({
   onOpenQuiz: (quizIndex: number) => void;
   onOpenPicQuiz: (groupIndex: number) => void;
   onOpenStory: () => void;
+  onNextLesson?: (() => void) | null;
 }) {
   const stations = buildStations(lesson);
   const firstUnlearned = lesson.chars.find((c) => !isLearned(progress, lesson.id, c.char))?.char;
@@ -179,7 +181,7 @@ export function LessonMap({
       {clay && <>
         <Art id="ui/stage-skins/map-kids" className="clay-map-kids" decorative />
         <Art id="ui/stage-skins/map-mascot" className="clay-map-mascot" decorative />
-        {canContinue && <button className="clay-map-next" type="button" aria-label="繼續這一課" onClick={resume}>
+        {(canContinue || onNextLesson) && <button className="clay-map-next" type="button" aria-label={canContinue ? '繼續這一課' : '下一關'} onClick={canContinue ? resume : onNextLesson!}>
           <Art id="ui/stage-skins/map-next" decorative />
         </button>}
       </>}

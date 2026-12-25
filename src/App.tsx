@@ -321,6 +321,15 @@ export default function App() {
       : null;
   };
 
+  // 看板 #1002：下一課（全部完成時播放鈕/下一關帶去下一課地圖）。
+  const nextLessonAfter = (lessonId: string): (() => void) | null => {
+    if (!index) return null;
+    const all = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons)).filter((l) => l.ready);
+    const at = all.findIndex((l) => l.id === lessonId);
+    const next = at >= 0 ? all[at + 1] : undefined;
+    return next ? () => go({ name: 'map', lessonId: next.id }) : null;
+  };
+
   let body: React.ReactNode;
   if (error) {
     body = (
@@ -423,6 +432,7 @@ export default function App() {
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenPicQuiz={(groupIndex) => go({ name: 'picquiz', lessonId: lesson.id, groupIndex })}
           onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
+          onNextLesson={nextLessonAfter(lesson.id)}
         />
       );
     } else if (route.name === 'quiz' && !quizUnlocked(lesson, progress, route.quizIndex)) {
@@ -441,7 +451,7 @@ export default function App() {
           lesson={lesson}
           quizIndex={route.quizIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
-          onNext={nextStationAfter(lesson, 'quiz', route.quizIndex)}
+          onNext={nextStationAfter(lesson, 'quiz', route.quizIndex) ?? nextLessonAfter(lesson.id)}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
@@ -467,7 +477,7 @@ export default function App() {
           lesson={lesson}
           groupIndex={route.groupIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true })}
-          onNext={nextStationAfter(lesson, 'picquiz', route.groupIndex)}
+          onNext={nextStationAfter(lesson, 'picquiz', route.groupIndex) ?? nextLessonAfter(lesson.id)}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
