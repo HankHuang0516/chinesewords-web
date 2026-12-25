@@ -297,6 +297,7 @@ export default function App() {
     lesson: Lesson,
     kind: 'quiz' | 'picquiz',
     index: number,
+    replace = false,
   ): (() => void) | null => {
     const stations = buildStations(lesson);
     const at = stations.findIndex((st) =>
@@ -307,27 +308,27 @@ export default function App() {
     const next = at >= 0 ? stations[at + 1] : undefined;
     if (!next) return null;
     if (next.kind === 'char')
-      return () => go({ name: 'char', lessonId: lesson.id, char: next.char, step: lesson.id.startsWith('bpmf') ? 'image' : 'stroke' });
+      return () => go({ name: 'char', lessonId: lesson.id, char: next.char, step: lesson.id.startsWith('bpmf') ? 'image' : 'stroke' }, { replace });
     if (next.kind === 'quiz')
       return quizUnlocked(lesson, progress, next.quizIndex)
-        ? () => go({ name: 'quiz', lessonId: lesson.id, quizIndex: next.quizIndex })
+        ? () => go({ name: 'quiz', lessonId: lesson.id, quizIndex: next.quizIndex }, { replace })
         : null;
     if (next.kind === 'picquiz')
       return quizUnlocked(lesson, progress, next.groupIndex)
-        ? () => go({ name: 'picquiz', lessonId: lesson.id, groupIndex: next.groupIndex })
+        ? () => go({ name: 'picquiz', lessonId: lesson.id, groupIndex: next.groupIndex }, { replace })
         : null;
     return storyUnlocked(lesson, progress)
-      ? () => go({ name: 'story', lessonId: lesson.id })
+      ? () => go({ name: 'story', lessonId: lesson.id }, { replace })
       : null;
   };
 
   // 看板 #1002：下一課（全部完成時播放鈕/下一關帶去下一課地圖）。
-  const nextLessonAfter = (lessonId: string): (() => void) | null => {
+  const nextLessonAfter = (lessonId: string, replace = false): (() => void) | null => {
     if (!index) return null;
     const all = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons)).filter((l) => l.ready);
     const at = all.findIndex((l) => l.id === lessonId);
     const next = at >= 0 ? all[at + 1] : undefined;
-    return next ? () => go({ name: 'map', lessonId: next.id }) : null;
+    return next ? () => go({ name: 'map', lessonId: next.id }, { replace }) : null;
   };
 
   let body: React.ReactNode;
@@ -431,7 +432,7 @@ export default function App() {
           onOpenChar={(char) => go({ name: 'char', lessonId: lesson.id, char, step: lesson.id.startsWith('bpmf') ? 'image' : 'stroke' })}
           onOpenQuiz={(quizIndex) => go({ name: 'quiz', lessonId: lesson.id, quizIndex })}
           onOpenPicQuiz={(groupIndex) => go({ name: 'picquiz', lessonId: lesson.id, groupIndex })}
-          onOpenStory={() => go({ name: 'story', lessonId: lesson.id })}
+          onOpenStory={() => go({ name: 'story', lessonId: lesson.id }, { replace })}
           onNextLesson={nextLessonAfter(lesson.id)}
         />
       );
@@ -451,7 +452,7 @@ export default function App() {
           lesson={lesson}
           quizIndex={route.quizIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true })}
-          onNext={nextStationAfter(lesson, 'quiz', route.quizIndex) ?? nextLessonAfter(lesson.id)}
+          onNext={nextStationAfter(lesson, 'quiz', route.quizIndex, true) ?? nextLessonAfter(lesson.id, true)}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
@@ -477,7 +478,7 @@ export default function App() {
           lesson={lesson}
           groupIndex={route.groupIndex}
           onBack={() => go({ name: 'map', lessonId: lesson.id }, { back: true, seal: true })}
-          onNext={nextStationAfter(lesson, 'picquiz', route.groupIndex) ?? nextLessonAfter(lesson.id)}
+          onNext={nextStationAfter(lesson, 'picquiz', route.groupIndex, true) ?? nextLessonAfter(lesson.id, true)}
           onFinish={(result) => {
             const grade = gradeOfLesson(lesson.id);
             if (grade !== null) maybeFirstComplete(grade);
