@@ -33,7 +33,8 @@ export function Parent({
   onRestoreProgress: (p: Progress) => boolean;
   getProgressForExport: () => Progress;
 }) {
-  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [lessons, setLessons] = useState<Record<string, Lesson>>({});
+  const [unavailable, setUnavailable] = useState<Record<string, boolean>>({});
   const [confirmClear, setConfirmClear] = useState(false);
   const [clearStatus, setClearStatus] = useState('');
   const [backupStatus, setBackupStatus] = useState('');
@@ -93,11 +94,17 @@ export function Parent({
 
   useEffect(() => {
     let alive = true;
-    Promise.all(readyLessons(index).map((l) => loadLesson(l.id)))
-      .then((ls) => {
-        if (alive) setLessons(ls);
-      })
-      .catch(() => {});
+    setLessons({});
+    setUnavailable({});
+    for (const entry of readyLessons(index)) {
+      loadLesson(entry.id)
+        .then((lesson) => {
+          if (alive) setLessons((prev) => ({ ...prev, [entry.id]: lesson }));
+        })
+        .catch(() => {
+          if (alive) setUnavailable((prev) => ({ ...prev, [entry.id]: true }));
+        });
+    }
     return () => {
       alive = false;
     };
@@ -156,7 +163,15 @@ export function Parent({
         <ParentFeedback app="bpmf" appName="幼稚園ㄅㄆㄇ" />
       </section>
 
-      {lessons.map((lesson) => {
+      {readyLessons(index).map((entry) => {
+        const lesson = lessons[entry.id];
+        if (!lesson) {
+          return (
+            <section key={entry.id} className="parent-lesson" data-testid="parent-lesson-status">
+              <p>{`第 ${entry.lesson} 關教材${unavailable[entry.id] ? '暫無法載入' : '載入中'}`}</p>
+            </section>
+          );
+        }
         const learned = learnedCount(progress, lesson.id);
         const mistakes = progress.quizMistakes.filter((m) => m.lessonId === lesson.id);
         const pictureScores = lesson.groups.map((_, groupIndex) =>
