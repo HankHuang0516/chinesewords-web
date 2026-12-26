@@ -45,10 +45,28 @@ describe('筆順照教育部', () => {
     expect(cards.filter((c) => standard.has(c.char) && !sameOrder(c.medians, standard.get(c.char)!)).map((c) => `${c.id} ${c.char}`)).toEqual([]);
   });
 
-  it('筆數一樣、字形不同的（蔬、吶）換成標準那一份', () => {
+  it('筆數一樣、字形不同的（蔬、吶、篇、電…）換成標準那一份', () => {
     const { copy_same_count: chars } = json('data/stroke-fixes.json') as { copy_same_count: string };
-    expect(chars).toBe('吶蔬');
+    expect(chars).toBe('吶蔬篇扁啟淚閱電雲霧霞零雷需靈');
     for (const ch of chars) expect(cards.filter((c) => c.char === ch).every((c) => g0v(c.medians)), ch).toBe(true);
+  });
+
+  it('字形照標準：戶第一筆是撇、兌上半是八、內裡面是入、雨的左下和右上兩點往外撇', () => {
+    const go = (m: number[][]) => [Math.sign(m[m.length - 1][0] - m[0][0]), Math.sign(m[m.length - 1][1] - m[0][1])].join();
+    const [leftDown, rightDown, rightUp] = ['-1,-1', '1,-1', '1,1'];
+    const wrong: string[] = [];
+    const each = (at: Record<string, number>, ok: (m: Medians, k: number) => boolean) => {
+      for (const [char, k] of Object.entries(at)) {
+        const list = cards.filter((c) => c.char === char);
+        if (!list.length) wrong.push(`沒有 ${char}`);
+        for (const c of list) if (!ok(c.medians, k - 1)) wrong.push(`${c.id} ${char}`);
+      }
+    };
+    each({ 戶: 1, 妒: 4, 扇: 1, 搧: 4, 翩: 1, 顧: 1, 偏: 3, 編: 7, 篇: 7, 扁: 1, 啟: 1, 淚: 4, 房: 1, 肩: 1, 騙: 11, 遍: 1, 所: 1 }, (m, k) => go(m[k]) === leftDown);
+    each({ 閱: 9, 銳: 9, 蛻: 7, 脫: 5, 說: 8, 悅: 4 }, (m, k) => go(m[k]) === leftDown && go(m[k + 1]) === rightDown);
+    each({ 內: 3, 納: 9, 吶: 6 }, (m, k) => go(m[k]) === leftDown && go(m[k + 1]) === rightDown && m[k + 1][0][1] > m[k][0][1] + 150);
+    each({ 雨: 6, 雪: 6, 雲: 6, 電: 6, 雷: 6, 零: 6, 霧: 6, 靈: 6, 霞: 6, 需: 6, 震: 6, 霜: 6, 霄: 6, 露: 6, 懦: 9, 蕾: 10 }, (m, k) => go(m[k]) === rightUp && go(m[k + 1]) === leftDown);
+    expect(wrong).toEqual([]);
   });
 
   it('幾個最常見的：忄 第二筆是長豎、馬第一筆是豎、艹 第三筆是橫、匕的第一筆由左到右', () => {
