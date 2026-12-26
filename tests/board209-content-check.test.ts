@@ -85,7 +85,7 @@ describe('看板 #209 全數內容檢查', () => {
     ['故事頁數低於標桿', 'missing-story-pages', (i) => { i.lessons['k1-01'].story.pages.pop(); }],
     ['故事一頁停在逗號', 'story-page-cut', (i) => { const p = i.lessons['k1-01'].story.pages[0]; p.text = `${p.text.replace(/[。！？」]+$/u, '')}，`; }],
     ['故事一段話的引號拆成兩頁', 'story-page-cut', (i) => { i.lessons['k1-01'].story.pages[0].text = '媽媽說：「你好。'; }],
-    ['故事半句已經改好、名單沒拿掉', 'story-cut-pending-stale', (i) => { for (const p of i.lessons['nani-g4-b-l07'].story.pages) p.text = '好。'; }],
+    ['故事半句已經改好、名單沒拿掉', 'story-cut-pending-stale', (i) => { for (const p of i.lessons['nani-g4-a-l01'].story.pages) p.text = '好。'; }],
     ['語音缺漏', 'missing-voice', (i) => {
       const say = i.lessons['k1-01'].chars[0].say;
       i.voiceManifest.entries = i.voiceManifest.entries.filter((e: AnyRecord) => e.text !== say);

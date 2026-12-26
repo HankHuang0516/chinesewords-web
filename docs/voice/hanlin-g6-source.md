@@ -23,3 +23,7 @@
 ## 看板 巡檢 老師補錄（2026-12-25）
 
 不適合小孩的詞換掉後補錄，老師錄音共 1 段（新增 1 段，條目在 `docs/voice/manifest-additions-unfitrec1226.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #1060 老師補錄（2026-12-25）
+
+「和」照畫面念 ㄏㄢˋ，共 8 段（同檔換文字 8 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
