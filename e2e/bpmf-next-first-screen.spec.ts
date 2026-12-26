@@ -2,12 +2,14 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 // 看板 #778：下一步類按鈕首屏完整可見、底距 >= 16、高度 >= 56。
-// CI 專案只跑 390x844 / 1024x768，這裡逐一 setViewportSize 覆蓋驗收四尺寸，
-// 含曾連續退回的 1280x800。
+// CI 專案只跑 390x844 / 1024x768，這裡逐一 setViewportSize 覆蓋共用設計手冊與驗收六尺寸，
+// 含曾連續退回的 1280x800，及手機指定可視高度 390x700、412x730。
 const SIZES = [
   { width: 360, height: 640 },
   { width: 390, height: 844 },
   { width: 360, height: 740 },
+  { width: 390, height: 700 },
+  { width: 412, height: 730 },
   { width: 1280, height: 800 },
 ] as const;
 
@@ -62,7 +64,7 @@ async function expectFirstScreen(page: Page, selector: string, size: (typeof SIZ
   return bottom;
 }
 
-test('下一步類按鈕四尺寸首屏完整可見（360x640/390x844/360x740/1280x800）', async ({ page }) => {
+test('下一步類按鈕六尺寸首屏完整可見（360x640/390x844/360x740/390x700/412x730/1280x800）', async ({ page }) => {
   await page.goto('./?qa=1#/');
   for (const size of SIZES) {
     await page.setViewportSize(size);
