@@ -1,6 +1,6 @@
 // SEO 部署前檢查（看板 #86）：缺 title/description/canonical/OG/Twitter/JSON-LD/lang 或 sitemap 沒收 canonical 就擋（exit 1）。
 // 用法：node scripts/check-seo.mjs [--root <dir>]；cw-deploy.sh / bpmf-deploy.sh 快檢與 npm test 都應跑它。
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 const argRoot = process.argv.indexOf('--root');
 const root = argRoot >= 0 ? process.argv[argRoot + 1] : process.cwd();
@@ -45,19 +45,24 @@ else {
 for (const w of warn) console.log('WARN', w);
 if (fail.length) { for (const f of fail) console.error('FAIL', f); process.exit(1); }
 console.log(`SEO check OK: title="${title}" canonical=${canonical} desc=${desc.length}字 warn=${warn.length}`);
-// 看板 #385：一年級逐課 SEO 頁與 sitemap 全數對帳（附加檢查，失敗 exit 1）。
+// 看板 #385：逐課 SEO 頁與 sitemap 全數對帳（附加檢查，失敗 exit 1）。
+// 12/26 巡檢：六個年級都要有頁；說法要跟 src/support/lesson-access.ts 的鎖課規則一樣；生字要分開、有注音和詞語；主畫面圖示開啟固定網址。
 {
   const seoFail = [];
   try {
     const index = JSON.parse(readFileSync(join(root, 'public/content/index.json'), 'utf8'));
-    const grade = index.grades.find((g) => g.grade === 1);
-    const lessons = grade ? grade.terms.flatMap((t) => t.lessons.filter((l) => l.ready)) : [];
+    const lessons = index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons.filter((l) => l.ready).map((l) => ({ ...l, grade: g.grade }))));
+    const stars = (readFileSync(join(root, 'src/support/lesson-access.ts'), 'utf8').match(/SUPPORT_STAR_THRESHOLD = (\d+)/) || [])[1];
+    if (!stars) seoFail.push('lesson-access.ts 找不到 SUPPORT_STAR_THRESHOLD，沒辦法核對搜尋頁的說法');
     const sm = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const expected = [canonical, ...lessons.map((l) => `${canonical}seo/${l.id}.html`)];
     if (locs.length !== expected.length) seoFail.push(`sitemap 筆數 ${locs.length} != 預期 ${expected.length}`);
     for (const u of expected) if (!locs.includes(u)) seoFail.push(`sitemap 缺 ${u}`);
     for (const u of locs) if (!expected.includes(u)) seoFail.push(`sitemap 多出未對帳 ${u}`);
+    const files = readdirSync(join(root, 'public/seo')).filter((f) => f.endsWith('.html'));
+    for (const f of files) if (!lessons.some((l) => `${l.id}.html` === f)) seoFail.push(`多出沒有對應課程的 SEO 頁 ${f}`);
+    const titles = new Map(), stale = [];
     for (const lesson of lessons) {
       const p = join(root, 'public/seo', `${lesson.id}.html`);
       if (!existsSync(p)) { seoFail.push(`缺 SEO 頁 ${lesson.id}.html`); continue; }
@@ -65,12 +70,38 @@ console.log(`SEO check OK: title="${title}" canonical=${canonical} desc=${desc.l
       const url = `${canonical}seo/${lesson.id}.html`;
       if (!page.includes(`<link rel="canonical" href="${url}" />`)) seoFail.push(`${lesson.id} canonical 不符`);
       if (!page.includes(`href="${canonical}#/lesson/${lesson.id}"`)) seoFail.push(`${lesson.id} 進課連結不符`);
-      if (!/<title>[^<]+<\/title>/.test(page)) seoFail.push(`${lesson.id} 缺 title`);
-      if (!/name="description"/.test(page)) seoFail.push(`${lesson.id} 缺 description`);
+      const pageTitle = (page.match(/<title>([^<]+)<\/title>/) || [])[1];
+      if (!pageTitle) seoFail.push(`${lesson.id} 缺 title`);
+      else if (titles.has(pageTitle)) seoFail.push(`${lesson.id} 的 title 跟 ${titles.get(pageTitle)} 一樣`);
+      else titles.set(pageTitle, lesson.id);
+      const pageDesc = (page.match(/name="description" content="([^"]+)"/) || [])[1] || '';
+      if (!pageDesc) seoFail.push(`${lesson.id} 缺 description`);
+      // 鎖課規則：小測驗集滿 N 顆星後，沒學過的課要加入才能玩 → 不可以只說免費；也不寫金額
+      const text = page.replace(/<style>[\s\S]*?<\/style>/, '');
+      for (const bad of ['免費線上玩', '完全免費', '全部免費', '永久免費']) if (text.includes(bad)) seoFail.push(`${lesson.id} 寫了「${bad}」，但集滿 ${stars} 顆星後會鎖課`);
+      if (/\d+\s*元/.test(text)) seoFail.push(`${lesson.id} 寫了金額`);
+      if (/免費/.test(pageDesc) && !(pageDesc.includes(`${stars} 顆星`) && pageDesc.includes('加入'))) seoFail.push(`${lesson.id} description 說免費卻沒說 ${stars} 顆星後要加入`);
+      if (!text.replace(/<head>[\s\S]*?<\/head>/, '').includes(`${stars} 顆星`)) seoFail.push(`${lesson.id} 內文沒說 ${stars} 顆星後要加入`);
+      const chars = [...lesson.chars];
+      if (chars.length > 1 && page.includes(lesson.chars)) seoFail.push(`${lesson.id} 生字黏在一起`);
+      if (!page.includes(chars.join('、'))) seoFail.push(`${lesson.id} 生字跟課程資料不同`);
+      // 注音、詞語跟課程資料不同只提醒，不擋內容修正；重跑 npm run gen:seo 就會更新
+      const data = JSON.parse(readFileSync(join(root, 'public', lesson.file), 'utf8'));
+      const rows = [...page.matchAll(/<tr><th scope="row">([^<]+)<\/th><td class="zy">([^<]+)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)];
+      if (rows.length !== chars.length) seoFail.push(`${lesson.id} 生字表 ${rows.length} 列，課程有 ${chars.length} 字`);
+      else if (data.chars.some((c, i) => rows[i][1] !== c.char || rows[i][2] !== c.zhuyin || c.words.some((w) => !rows[i][3].includes(w.w)))) stale.push(lesson.id);
     }
+    if (stale.length) console.log(`WARN ${stale.length} 課的 SEO 頁注音或詞語跟課程資料不同，請跑 npm run gen:seo：${stale.slice(0, 5).join(' ')}`);
     const robotsPath = join(root, 'public/robots.txt');
     if (!existsSync(robotsPath)) seoFail.push('缺 public/robots.txt');
     else if (!readFileSync(robotsPath, 'utf8').includes(`Sitemap: ${canonical}sitemap.xml`)) seoFail.push('robots.txt 缺 sitemap 行');
+    if (JSON.parse(ld).offers) seoFail.push('JSON-LD 標了價格 0，但集滿星星後會鎖課，不要標');
+    // 加到主畫面：manifest 跟著版本放在 b/<版本>/，start_url／scope 一定要寫固定網址，不然開到舊版資料夾
+    const home = new URL(canonical).pathname;
+    const manifest = JSON.parse(readFileSync(join(root, 'public/manifest.webmanifest'), 'utf8'));
+    if (manifest.display !== 'standalone') seoFail.push('manifest 缺 display standalone');
+    if (manifest.start_url !== home) seoFail.push(`manifest start_url 要是 ${home}`);
+    if (manifest.scope !== home) seoFail.push(`manifest scope 要是 ${home}`);
     if (seoFail.length === 0) console.log(`SEO lesson pages OK: ${lessons.length} pages, sitemap ${locs.length} urls, unexplained=0`);
   } catch (e) { seoFail.push(`SEO 逐課檢查例外：${e.message}`); }
   if (seoFail.length) { for (const f of seoFail) console.error('FAIL', f); process.exit(1); }
