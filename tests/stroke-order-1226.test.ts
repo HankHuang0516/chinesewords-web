@@ -45,6 +45,12 @@ describe('筆順照教育部', () => {
     expect(cards.filter((c) => standard.has(c.char) && !sameOrder(c.medians, standard.get(c.char)!)).map((c) => `${c.id} ${c.char}`)).toEqual([]);
   });
 
+  it('筆數一樣、字形不同的（蔬、吶）換成標準那一份', () => {
+    const { copy_same_count: chars } = json('data/stroke-fixes.json') as { copy_same_count: string };
+    expect(chars).toBe('吶蔬');
+    for (const ch of chars) expect(cards.filter((c) => c.char === ch).every((c) => g0v(c.medians)), ch).toBe(true);
+  });
+
   it('幾個最常見的：忄 第二筆是長豎、馬第一筆是豎、艹 第三筆是橫、匕的第一筆由左到右', () => {
     for (const ch of '情性怪快忙懂') expect(height(first(ch)[1]), ch).toBeGreaterThan(400);
     for (const ch of '馬騎駛驗') expect(height(first(ch)[0]), ch).toBeGreaterThan(width(first(ch)[0]));

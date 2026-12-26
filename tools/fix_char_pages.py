@@ -3,7 +3,7 @@
 由 tools/fix_ruby.py 呼叫（套用、--check 都會跑到），也可以單獨跑：
   python3 tools/fix_char_pages.py [根目錄] [--check]
 
-- data/stroke-fixes.json：每個字的標準筆畫數（counts）、要換的筆順（copy 抄別課、patched 本專案補的）、
+- data/stroke-fixes.json：每個字的標準筆畫數（counts）、要換的筆順（copy 抄別課，copy_same_count 是筆數一樣但字形不同也要抄的；patched 本專案補的）、
   要改的描寫中線（median_fixes）。
   筆數已經相符的筆順不動。套完一定是「幾畫＝筆順筆數」，同一個字全站一樣。
 - data/stroke-order.json：筆順的先後和方向照教育部標準（tools/stroke_order.py）。
@@ -36,7 +36,7 @@ def fix_strokes(c, spec, counts, copies):
     ch = c['char']; want = counts.get(ch)
     if want is None: return f'{ch} 不在 data/stroke-fixes.json 的 counts，先查《簡編本》筆畫數補上'
     hw = c.get('hanziWriter') or {}
-    if len(hw.get('strokes') or []) != want or ch in spec['patched']:
+    if len(hw.get('strokes') or []) != want or ch in spec['patched'] or ch in spec['copy_same_count']:
         new = spec['patched'].get(ch) or copies.get(ch)
         if not new or len(new['strokes']) != want: return f'{ch} 標準 {want} 畫，筆順 {len(hw.get("strokes") or [])} 筆，沒有可換的筆順'
         c['hanziWriter'] = {**hw, 'strokes': new['strokes'], 'medians': new['medians']}
