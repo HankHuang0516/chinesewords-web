@@ -88,8 +88,8 @@ describe('board571 stroke leniency', () => {
     }
     expect(chars).toBe(414);
     expect(strokes).toBe(4903);
-    // 實測 396/4903（8.08%，2026-12-26 筆順資料換來源後重數；之前 313，24 課課檔 medians 全數；先前 312/4890 為嗝補筆順前計數，嗝 13 筆含 1 符合筆）；上限 10% 擋住日後誤改成全域放寬
-    expect(qualifying).toBe(396);
+    // 實測 416/4903（8.48%，2026-12-27 字形照標準修過後重數；12-26 換來源後 396，再之前 313，24 課課檔 medians 全數；先前 312/4890 為嗝補筆順前計數，嗝 13 筆含 1 符合筆）；上限 10% 擋住日後誤改成全域放寬
+    expect(qualifying).toBe(416);
     expect(qualifying / strokes).toBeLessThan(0.1);
   });
 

@@ -7,6 +7,7 @@
   要改的描寫中線（median_fixes）。
   筆數已經相符的筆順不動。套完一定是「幾畫＝筆順筆數」，同一個字全站一樣。
 - data/stroke-order.json：筆順的先後和方向照教育部標準（tools/stroke_order.py）。
+- data/stroke-shapes.json：字形照標準要改的那幾筆（次的提、化不穿出去、真是「十」頭……），排好先後再換上。
 - data/stroke-frozen.json：g0v 筆順現在用在哪些課的哪些字，只減不增；新的字只有 g0v 的會列出來，不自動採用。
 - data/other-readings.json：沒有例詞的讀音補例詞或拿掉。
 只動 strokeCount／hanziWriter／strokeCheck／strokeNote／otherReadings；--check 有任何一處不一樣就列出來。
@@ -32,6 +33,14 @@ def fix_order(c, spec, order, g0v, refs):
     new = stroke_order.standard(c['char'], hw, order, g0v, refs)
     if isinstance(new, str): return new
     if new[1] != hw['medians']: c['hanziWriter'] = {**hw, 'strokes': new[0], 'medians': new[1]}
+
+def fix_shape(c, shapes):
+    """字形照標準的那幾筆，直接換成 data/stroke-shapes.json 裡的（先後排好之後才換，筆號才對得上）。"""
+    new = shapes.get(c['char']); hw = c.get('hanziWriter')
+    if not new or not hw: return
+    strokes, medians = list(hw['strokes']), list(hw['medians'])
+    for k, (outline, median) in new.items(): strokes[int(k) - 1], medians[int(k) - 1] = outline, median
+    if (strokes, medians) != (hw['strokes'], hw['medians']): c['hanziWriter'] = {**hw, 'strokes': strokes, 'medians': medians}
 
 def fix_strokes(c, spec, counts, copies):
     ch = c['char']; want = counts.get(ch)
@@ -64,6 +73,7 @@ def fix_other(c, spec):
 def run(root='.', check=False):
     strokes, others = _load(root, 'data/stroke-fixes.json'), _load(root, 'data/other-readings.json')
     order = _load(root, 'data/stroke-order.json'); frozen = _load(root, 'data/stroke-frozen.json')
+    shapes = (_load(root, 'data/stroke-shapes.json') or {'chars': {}})['chars']
     if not strokes or not others: return []   # 測試用的小資料夾沒有這兩份清單
     content = os.path.join(root, 'public/content')
     counts = {ch: int(k) for k, chars in strokes['counts'].items() for ch in chars}
@@ -87,7 +97,7 @@ def run(root='.', check=False):
         before = json.dumps(lesson, ensure_ascii=False); todo = []
         for c in lesson['chars']:
             was = json.dumps(c, ensure_ascii=False)
-            todo += [f'{name} {p}' for p in (fix_strokes(c, strokes, counts, copies), order and fix_order(c, strokes, order, g0v, refs), fix_other(c, others)) if p]
+            todo += [f'{name} {p}' for p in (fix_strokes(c, strokes, counts, copies), order and fix_order(c, strokes, order, g0v, refs), fix_shape(c, shapes), fix_other(c, others)) if p]
             if check and json.dumps(c, ensure_ascii=False) != was: todo.append(f"{name} {c['char']} 幾畫／筆順／另一個讀音跟定稿不一樣")
         extra = [c['char'] for c in lesson['chars'] if stroke_order.from_g0v((c.get('hanziWriter') or {}).get('medians') or [[[1, 0]]]) and c['char'] not in frozen['cards'].get(lesson['id'], '')] if frozen else []
         if extra: todo.append(f"{name} {'、'.join(extra)} 用了 g0v 的筆順，不再增加：先用 hanzi-writer-data，沒有就自己補（tools/build_stroke_fixes.py）")

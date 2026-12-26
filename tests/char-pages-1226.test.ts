@@ -22,7 +22,14 @@ describe('幾畫＝筆順筆數', () => {
   });
 
   it('同一個字補的筆順，每一課都是同一份；清單跟課檔一致', () => {
-    for (const { id, c } of cards) if (c.char in fixes.patched) expect({ strokes: c.hanziWriter.strokes, medians: c.hanziWriter.medians }, `${id} ${c.char}`).toEqual(fixes.patched[c.char]);
+    // 補的筆順再加上 12-27 照標準字形改過的那幾筆
+    const shapes = JSON.parse(readFileSync('data/stroke-shapes.json', 'utf8')).chars as Record<string, Record<string, [string, number[][]]>>;
+    const want = (char: string) => {
+      const { strokes, medians } = structuredClone(fixes.patched[char]) as { strokes: string[]; medians: number[][][] };
+      for (const [n, [outline, median]] of Object.entries(shapes[char] ?? {})) { strokes[+n - 1] = outline; medians[+n - 1] = median; }
+      return { strokes, medians };
+    };
+    for (const { id, c } of cards) if (c.char in fixes.patched) expect({ strokes: c.hanziWriter.strokes, medians: c.hanziWriter.medians }, `${id} ${c.char}`).toEqual(want(c.char));
     expect(execFileSync('python3', ['tools/fix_char_pages.py', '.', '--check'], { encoding: 'utf8' })).toContain('PASS');
     expect(readFileSync('tools/fix_ruby.py', 'utf8')).toContain('fix_char_pages.run(');
   });
