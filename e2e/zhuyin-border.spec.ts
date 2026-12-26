@@ -31,6 +31,9 @@ for (const width of [320, 360, 390, 1280]) {
     ]) {
       await page.goto('./#/' + route);
       await expect(page.locator('.tile .ruby').first()).toBeVisible();
+      // 還沒寫對之前注音藏著、字放正中間；要量的是注音浮出來之後的位置
+      await page.addStyleTag({ content: '.tile-board .ruby { transition: none !important; }' });
+      await page.evaluate(() => document.querySelectorAll('.zhuyin-hidden').forEach(el => el.classList.remove('zhuyin-hidden')));
       const gaps = await tileGaps(page);
       expect(gaps.length, route).toBeGreaterThan(0);
       failures.push(...gaps.filter(g => g.gap < 6 || g.leftGap < 6).map(g => ({ route, ...g })));

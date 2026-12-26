@@ -581,7 +581,7 @@
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-demo { grid-area: 1 / 1; }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-writing-easel { display: contents; }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-writing-easel > .writer-box { grid-area: 1 / 2 / 2 / 4; }
-  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-writing-easel > .r2-stroke-action { grid-area: 2 / 2; align-self: start; margin-inline: var(--space-16); }
+  .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-writing-easel > .r2-stroke-action { grid-area: 2 / 2; align-self: start; --stroke-write-btn: 48px; margin-inline: var(--stroke-write-btn) var(--space-16); }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .r2-stroke-message { grid-area: 2 / 1; align-self: start; }
   .clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .stroke-side { grid-area: 2 / 3; align-self: start; width: 100%; }
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) .writer-box,
@@ -609,7 +609,7 @@
 }
 @media (min-width: 761px) and (orientation: portrait) {
   .flow-stroke.flow-screen.clay-stroke .r2-dual-stroke:not(.r2-writing-focus) {
-    --stroke-demo: min(30vw, 20dvh);
+    --stroke-demo: min(30vw, 17.5dvh);
     --stroke-write: min(58vw, 41dvh);
     grid-template-columns: minmax(0, var(--stroke-write));
     grid-template-rows: auto;
