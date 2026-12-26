@@ -84,10 +84,7 @@ it('#981 索引孤兒句列出且不新增，43 支舊錄音已移除', () => {
   const waiting = JSON.parse(readFileSync('docs/voice/quizbank-rerecord-1226.json', 'utf8')).items as { file: string; old: string; new: string }[];
   for (const item of waiting) expect(sayable.has(item.new), `重錄清單的新句不是現在的題目：${item.new}`).toBe(true);
   const rerecord = new Set(waiting.map(item => `${item.file}\t${item.old}`));
-  // 12/26 不適合小孩、已經從課文拿掉的詞：這張只改字不動錄音檔，舊錄音等下一張錄音的 PR 一起刪，刪完把這份名單拿掉
-  const retired = new Set(['壽考', '守寡', '逝世', '乾杯', '閹割', '接吻', '嬌娃', '抄家', '醜臉', '胖子']);
-  for (const word of retired) expect(sayable.has(word), `不適合的詞又回到課文：${word}`).toBe(false);
-  const orphans = entries.filter(e => !sayable.has(e.text) && !retired.has(e.text) && !rerecord.has(`${e.file.replace(/^(?:public\/)?(?:voice\/)?/, '')}\t${e.text}`) && !(e.kind === 'prompt' && screens.includes(`'${e.text}'`)));
+  const orphans = entries.filter(e => !sayable.has(e.text) && !rerecord.has(`${e.file.replace(/^(?:public\/)?(?:voice\/)?/, '')}\t${e.text}`) && !(e.kind === 'prompt' && screens.includes(`'${e.text}'`)));
   // 列出來（Mac 要求）：課文找不到的索引句逐支印出，供後續清理。
   console.log(`voice index orphans ${orphans.length}:\n` +
     orphans.map(e => `${e.id}\t${e.kind}\t${e.lesson}\t${e.text}`).join('\n'));

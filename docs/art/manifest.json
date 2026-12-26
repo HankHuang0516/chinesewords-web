@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15004,
+ "total": 15001,
  "counts": {
   "介面圖示": 92,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1817,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 4017
+  "拼詞圖": 4014
  },
  "entries": [
   {
@@ -126589,17 +126589,6 @@
    ]
   },
   {
-   "id": "word/0arcxgz",
-   "path": "public/art/word/0arcxgz.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「醜人」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/0arn6as",
    "path": "public/art/word/0arn6as.webp",
    "kind": "拼詞圖",
@@ -127282,17 +127271,6 @@
    ]
   },
   {
-   "id": "word/0j8f46c",
-   "path": "public/art/word/0j8f46c.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「難胞」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/0jz1m9l",
    "path": "public/art/word/0jz1m9l.webp",
    "kind": "拼詞圖",
@@ -127518,17 +127496,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「拿走」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/0m92wsa",
-   "path": "public/art/word/0m92wsa.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「太監」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -128002,17 +127969,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「鐵鏽」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/0r5lo8m",
-   "path": "public/art/word/0r5lo8m.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「小姨子」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -139316,17 +139272,6 @@
    ]
   },
   {
-   "id": "word/0bmdtgh",
-   "path": "public/art/word/0bmdtgh.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「刀疤」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/0bqo2np",
    "path": "public/art/word/0bqo2np.webp",
    "kind": "拼詞圖",
@@ -140080,17 +140025,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「鐵棍」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/0n4eea5",
-   "path": "public/art/word/0n4eea5.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「惹火」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -141675,17 +141609,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「拮抗」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/17gqyep",
-   "path": "public/art/word/17gqyep.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「誌哀」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -143617,17 +143540,6 @@
    ]
   },
   {
-   "id": "word/1wzzs8x",
-   "path": "public/art/word/1wzzs8x.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「亂搞」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/1x3uw0h",
    "path": "public/art/word/1x3uw0h.webp",
    "kind": "拼詞圖",
@@ -144920,17 +144832,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「鋒利」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/1u5nstw",
-   "path": "public/art/word/1u5nstw.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「彩券」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -146801,17 +146702,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「烈火」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/0c69df5",
-   "path": "public/art/word/0c69df5.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「挑逗」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -160205,17 +160095,6 @@
    ]
   },
   {
-   "id": "word/0ur9kpq",
-   "path": "public/art/word/0ur9kpq.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「人蛇」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/0us7cgt",
    "path": "public/art/word/0us7cgt.webp",
    "kind": "拼詞圖",
@@ -163609,17 +163488,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「黏土」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/1dnh5w9",
-   "path": "public/art/word/1dnh5w9.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「禿頭」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"
@@ -168650,6 +168518,105 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "word/0rwbbnf",
+   "path": "public/art/word/0rwbbnf.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「小蛇」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/12rbo91",
+   "path": "public/art/word/12rbo91.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「逗笑」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1ymgsqs",
+   "path": "public/art/word/1ymgsqs.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「日誌」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1fz7k3d",
+   "path": "public/art/word/1fz7k3d.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「搞亂」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1l0rtuj",
+   "path": "public/art/word/1l0rtuj.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「惹哭」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/11fu85x",
+   "path": "public/art/word/11fu85x.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「禿鷹」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/149w1au",
+   "path": "public/art/word/149w1au.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「傷疤」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0qkh8mn",
+   "path": "public/art/word/0qkh8mn.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「同胞」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/0gvsnhn",
+   "path": "public/art/word/0gvsnhn.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「禮券」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
    ]
   }
  ]

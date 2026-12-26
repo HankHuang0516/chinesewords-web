@@ -112,7 +112,7 @@ def run(root='.', check=False):
     def look(w):
         z = own.get(w) or concised.get(w) or wd.get(w)
         return z[0] if isinstance(z, list) else z
-    gone = {r['old'] for r in spec['words']} - {'枯死'}   # 「死」那張卡還用枯死（老樹枯死了）
+    gone = {r['old'] for r in spec['words'] if len(r['old']) > 1} - {'枯死'}   # 「死」那張卡還用枯死（老樹枯死了）
     ids = sorted({r['lesson'] for k in ('readings', 'words', 'sentences') for r in spec[k]})
     problems = []
     content = os.path.join(root, 'public/content')
