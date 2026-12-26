@@ -309,3 +309,6 @@
   display: flex; pointer-events: none;
 }
 .clay-lesson-map .station-quiz-stars .art-slot { width: 18px; height: 18px; min-width: 0; padding: 0; }
+
+/* 側邊橘色滑桿（看板 #178）佔右邊 13px：「繼續學習」往左讓開 */
+#root .clay-lesson-map .clay-map-next { right: max(3%, var(--space-24)); }
