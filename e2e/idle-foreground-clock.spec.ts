@@ -39,7 +39,6 @@ test('整段在背景不計時；連續在前景才增加 10 秒', async ({ page
 });
 
 test('切回前景不倒算前一段在背景的時間', async ({ page }) => {
-  test.skip(true, 'https://github.com/HankHuang0516/qa-playbook/issues/34');
   await startClock(page);
   await visible(page, false);
   await page.clock.runFor(9_500);
