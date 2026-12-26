@@ -15,12 +15,12 @@ test('未作答的測驗句，無障礙名稱用空格取代待填字', async ({
   const snapshot=await stem.ariaSnapshot();
   const label=await stem.getAttribute('aria-label');
   console.log(info.project.name, 'aria-label:',label,'snapshot lines:',snapshot.split('\n').slice(0,4).join(' | '));
-  expect.soft(snapshot).not.toContain('校門口待了');
-  expect.soft(label).not.toContain('校門口待了');
-  expect.soft(label).toMatch(/校門口[＿_空白格 ]+了/);
-  await expect(stem.getByRole('img', {name:/生活情境：放學後我在校門口空格了五分鐘/})).toBeVisible();
+  expect.soft(snapshot).not.toContain('校門口等待');
+  expect.soft(label).not.toContain('校門口等待');
+  expect.soft(label).toMatch(/校門口等[＿_空白格 ]+媽媽/);
+  await expect(stem.getByRole('img', {name:/生活情境：放學後我在校門口等空格媽媽/})).toBeVisible();
   await page.locator('[data-testid="tile"][data-char="待"]').click();
   await stem.getByTestId('slot').click();
-  await expect(stem).toHaveAttribute('aria-label', '句子：放學後我在校門口待了五分鐘。');
+  await expect(stem).toHaveAttribute('aria-label', '句子：放學後我在校門口等待媽媽。');
   await expect(page.getByTestId('btn-next')).toBeEnabled();
 });
