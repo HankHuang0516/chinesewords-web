@@ -7,6 +7,7 @@ import { findRecording, recordingLookupAny, type RecordingLookup } from './voice
 import { wrongCardRecordingTexts, type WrongCardTarget } from './wrong-cards';
 import { dictationPromptVariants } from '../dictation/prompt';
 import { BLANK_MARK } from './quiz-bank-speech';
+import { ROTATE_NOTICE, phoneSideways } from '../support/phone-sideways';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -123,6 +124,8 @@ function utter(text: string, onEnd: () => void, onProgress?: (progress: number) 
 
 function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined, onProgress?: (progress: number) => void) {
   if (!currentSettings().voice) return;
+  // 手機橫放時畫面被提示蓋住，只念「請把手機轉直」，課文和題目不要蓋過去。
+  if (phoneSideways() && parts[0]?.value !== ROTATE_NOTICE) return;
   stopSaying();
   const id = playbackId;
   const active = () => playbackId === id && currentSettings().voice;

@@ -8,7 +8,8 @@
 }
 .orientation-notice::backdrop { background: #382b21ba; }
 .orientation-notice .clay-panel { max-width: 100%; margin: 0; }
-.orientation-mascot {
+/* 要比 styles.css 的 .art-slot 優先，不然小芽苗會縮成一行字高。 */
+.orientation-notice .orientation-mascot {
   display: block;
   width: min(112px, 24dvh);
   height: min(112px, 24dvh);
