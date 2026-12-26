@@ -13,7 +13,17 @@ let root: Root | undefined;
 let nav: ReturnType<typeof useHashNavigation<string>>;
 let clock = 0;   // 每一下的時間由測試指定，不靠機器快慢
 const text = () => document.querySelector('main')!.textContent;
-const settle = () => act(() => new Promise<void>(resolve => { setTimeout(resolve, 30); }));
+// jsdom history traversal is asynchronous (including the app's corrective
+// go/back calls). Fixed wall-clock sleeps can expire before a queued event.
+// Wait for each requested traversal, not for an expected route/hash result.
+let pendingTraversals = 0;
+const settle = () => act(async () => {
+  const until = Date.now() + 1000;
+  while (pendingTraversals > 0 && Date.now() < until) {
+    await new Promise<void>(resolve => { setTimeout(resolve, 1); });
+  }
+  expect(pendingTraversals, 'history traversal did not finish').toBe(0);
+});
 
 function Screen() {
   nav = useHashNavigation(() => location.hash || HOME, (hash: string) => hash, () => true);
@@ -26,9 +36,22 @@ function Screen() {
     }));
 }
 
-async function openStep() {
+async function openStep(traversalDelay = 0) {
   dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/#/', virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
   const win = dom.window as unknown as Window & typeof globalThis;
+  pendingTraversals = 0;
+  // Register before the hook. Its popstate handler may enqueue another
+  // traversal during the same event (sealed-entry passthrough or undo).
+  win.addEventListener('popstate', () => { pendingTraversals--; });
+  const go = win.history.go.bind(win.history);
+  const back = win.history.back.bind(win.history);
+  const traverse = (operation: () => void) => {
+    pendingTraversals++;
+    if (traversalDelay) win.setTimeout(operation, traversalDelay);
+    else operation();
+  };
+  win.history.go = (delta) => traverse(() => go(delta));
+  win.history.back = () => traverse(back);
   for (const key of ['document', 'navigator', 'history', 'location', 'HTMLElement', 'Element', 'Event', 'PopStateEvent'] as const) vi.stubGlobal(key, win[key]);
   vi.stubGlobal('window', win);
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -93,6 +116,18 @@ describe('課內頁連按兩下返回', () => {
       expect(location.hash).toBe(HOME);
     });
   }
+  test('歷史事件延遲 75 毫秒：連按留在地圖、刻意返回仍可回首頁', async () => {
+    await openStep(75);
+    await back('畫面返回鈕', 1000);
+    expect(text()).toBe(MAP);
+    expect(location.hash).toBe(MAP);
+    await back('瀏覽器或左緣滑返回', 1100);
+    expect(text()).toBe(MAP);
+    expect(location.hash).toBe(MAP);
+    await back('畫面返回鈕', 1350);
+    expect(text()).toBe(HOME);
+    expect(location.hash).toBe(HOME);
+  });
   test('一直連按：從第一下算起滿 0.3 秒就放行，不會越擋越久', async () => {
     await openStep();
     await back('畫面返回鈕', 1000);
