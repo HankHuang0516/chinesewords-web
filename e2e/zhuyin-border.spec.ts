@@ -90,7 +90,13 @@ test('320×568：十關地圖的陪伴泡泡不蓋住關卡，第一站點中央
           const r = button.getBoundingClientRect();
           return { width: r.width, height: r.height, hit: hit(button) };
         }),
-        blocked: stations.filter(s => !hit(s)).map(s => s.textContent),
+        // A station beyond the current viewport is not an occluded station.
+        // Check visible centers here, then scroll and check every station below.
+        blocked: stations.filter(s => {
+          const r = s.getBoundingClientRect();
+          const x = r.x + r.width / 2, y = r.y + r.height / 2;
+          return x >= 0 && x < innerWidth && y >= 0 && y < innerHeight && !hit(s);
+        }).map(s => s.textContent),
       };
     });
     expect(layout.storyGap, lesson).toBeGreaterThanOrEqual(6);
@@ -100,7 +106,22 @@ test('320×568：十關地圖的陪伴泡泡不蓋住關卡，第一站點中央
       { width: 56, height: 56, hit: true },
     ]);
     expect(layout.blocked, lesson).toEqual([]);
+    // Actual scroll intent ends the app's bounded return-scroll restoration.
+    // Otherwise programmatic scrollIntoView alone can race its pending timer.
+    await page.mouse.move(160, 280);
+    await page.mouse.wheel(0, 120);
+    const allStations = page.locator('.clay-lesson-map .station');
+    for (const target of await allStations.all()) {
+      await target.scrollIntoViewIfNeeded();
+      expect(await target.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        const x = r.x + r.width / 2, y = r.y + r.height / 2;
+        return x >= 0 && x < innerWidth && y >= 0 && y < innerHeight
+          && el.contains(document.elementFromPoint(x, y));
+      }), lesson + ' ' + await target.getAttribute('aria-label')).toBe(true);
+    }
     if (number === 1) {
+      await station.scrollIntoViewIfNeeded();
       const rect = (await station.boundingBox())!;
       await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2);
       await expect(page).toHaveURL(new RegExp(`#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/image$`));
