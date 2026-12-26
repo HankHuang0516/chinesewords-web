@@ -17,6 +17,7 @@ import { Art, ScreenBg, ArtStars, lessonArtId } from '../art/Art';
 import { PrimaryButton, SecondaryButton } from '../ui/components';
 import { GestureGuide } from '../components/GestureGuide';
 import { quizItemKey, quizPlayOrder } from '../progress/quiz-mistakes';
+import { quizPictureText } from './quiz-picture-text';
 
 import './clay-r2-quiz.css';
 import './r3-quiz.css';
@@ -124,8 +125,7 @@ export function Quiz({
     );
   }
 
-  // Use the same blank as the visible tiles and the spoken prompt. Some
-  // generated art descriptions quote the stem verbatim; mask that quote, too.
+  // Use the same blank as the visible tiles and the spoken prompt.
   const writtenPrompt = item.ruby.map((r, i) => i === item.blank ? '空格' : r.c).join('');
   // 句子換行的地方先算好：手機照 promptLines，平板、電腦照 promptWideLines；兩種 <br> 由 r3-quiz.css 擇一顯示
   const phoneBreaks = promptBreaks(item.ruby, item.blank, promptLines(item.ruby.length));
@@ -138,12 +138,6 @@ export function Quiz({
   const promptChar = (r: RubyChar, at: number) => (
     <Fragment key={at}>{lineBreak(at)}<Ruby item={r} size={56} hideZhuyinLabel={!zhuyinRevealed} /></Fragment>
   );
-  const withoutFinalPunctuation = (text: string) => text.replace(/[。！？!?]+$/u, '');
-  const quotedStem = withoutFinalPunctuation(item.sentence);
-  const pictureDescription = quotedStem
-    ? item.art.split(quotedStem).join(withoutFinalPunctuation(writtenPrompt))
-    : item.art;
-
   const stars = starsForHearts(hearts);
   const clay = true;
 
@@ -274,7 +268,7 @@ export function Quiz({
                       <Art id="ui/stage-skins/quiz-cheer-board" decorative />
                     </div>
                   : <><div className="r2-quiz-scene"><div className="emoji-pic quiz-pic" data-testid="quiz-pic">
-                      <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={pictureDescription} />
+                      <Art className="quiz-lesson-picture" missingText={clay ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, item.art)} alt={quizPictureText(item)} />
 
                     </div></div>
                     <div className="r3-quiz-mascot-mobile"><Art id="ui/stage-skins/map-mascot" decorative /></div></>
