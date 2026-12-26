@@ -27,6 +27,18 @@ jobs:
       - run: npm ci --no-audit --no-fund
       # 12/22 看板 #829：npm test 用 && 串，第一個失敗就停，同一張 PR 連紅四輪、一輪只看到一種 → 每一步都跑完，一次列出全部失敗；build 也照跑
       - run: node scripts/run-all-checks.mjs
+      # 12/26：南一三年級 1,450 張圖有九成邊緣帶到隔壁格的一條，白線檢查抓不到、也沒有人發現。
+      #   先用樣本確認檢查本身有效，再看這支 PR 新增或換掉的圖（全站 15,000 張太久，已經看過的不重看）。
+      - name: 圖片邊緣有沒有帶到別張圖
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: |
+          python3 -m venv /tmp/art-check
+          /tmp/art-check/bin/pip install -q numpy==1.26.4 pillow==12.0.0
+          /tmp/art-check/bin/python tools/art_edges.py --selftest
+          git fetch -q --depth=2 origin "$GITHUB_SHA"
+          git diff --name-only --diff-filter=AMR HEAD^1 HEAD -- 'public/art/*.webp' 'public/art/*.webp.b64' > /tmp/art-changed.txt
+          echo "這支 PR 動到 $(wc -l < /tmp/art-changed.txt) 張圖"
+          if [ -s /tmp/art-changed.txt ]; then xargs -a /tmp/art-changed.txt /tmp/art-check/bin/python tools/art_edges.py --strips; fi
       - if: ${{ !cancelled() }}
         run: npm run build
   e2e:

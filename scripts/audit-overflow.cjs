@@ -25,7 +25,9 @@ if (require.main === module) {
   if (!BASE || !BASE.endsWith('/') || !OUT) { console.error('用法：node scripts/audit-overflow.cjs <網址/，結尾要是 /、不帶參數> <輸出資料夾> [--quick]'); process.exit(2); }
   fs.mkdirSync(OUT, { recursive: true });
 }
-const VIEWPORTS = [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768]];
+const VIEWPORTS = [['p360short', 360, 640], ['p360', 360, 740], ['p390', 390, 844], ['p412', 412, 915], ['ipad', 1024, 768], ['p390big', 390, 844]];
+// 12/26：手機系統字放大 135%。字大了多換一行沒關係，只抓被切掉、超出畫面
+const BIG_TEXT = 'p390big', BIG_KINDS = ['整頁可左右捲', '超出螢幕左右', '被容器左右裁掉', '被容器上下裁掉', 'UI文字被裁切'];
 
 function auditInPage() {
   const vw = innerWidth, vh = innerHeight, out = [];
@@ -163,7 +165,7 @@ if (require.main === module) (async () => {
   const lessons = {}; for (const id of [...new Set(lessonIds)]) { try { lessons[id] = await get(`content/${id}.json`); } catch { } }
   const ids = Object.keys(lessons).slice(0, QUICK ? 2 : 999);
   async function auditViewport([vn, w, h]) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: vn !== 'ipad' });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: vn !== 'ipad', isMobile: vn === BIG_TEXT });
     // 本機預覽沒有後端，使用次數的回報一定 404；在這裡接住，其他 404 照樣算錯（看板 #808）
     await ctx.route('**/api/aihankapps/kids-events/**', r => r.fulfill({ status: 204, body: '' }));
     const page = await ctx.newPage();
@@ -185,7 +187,8 @@ if (require.main === module) (async () => {
     page.on('pageerror', (e) => consoleErrs.add(vn + ' PE ' + String(e).slice(0, 120)));
     const check = async (label) => {
       await page.waitForTimeout(75);
-      const f = await page.evaluate(auditInPage); screens++;
+      if (vn === BIG_TEXT) { await page.addStyleTag({ content: 'html, body { -webkit-text-size-adjust: 135% !important; text-size-adjust: 135% !important; }' }); await page.waitForTimeout(300); }
+      const f = (await page.evaluate(auditInPage)).filter((x) => vn !== BIG_TEXT || BIG_KINDS.includes(x.kind)); screens++;
       if (f.length) {
         if (process.env.AUDIT_DEBUG) console.log(vn, label, JSON.stringify(f));
         const shot = `${vn}-${screens}-${label.replace(/[^\w一-鿿-]+/g, '_')}.png`;
@@ -214,6 +217,7 @@ if (require.main === module) (async () => {
       await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(200); return true;
     };
     for (const hsh of ['/', '/settings', '/about', '/parent']) { await goto(hsh); await check('頁面 ' + hsh); }
+    if (vn === BIG_TEXT) { await ctx.close(); return; }
 
     // Load isolated, synthetic 40-star progress and visit the support panel.
     await page.evaluate(() => sessionStorage.setItem('overflow-audit-progress', JSON.stringify({
