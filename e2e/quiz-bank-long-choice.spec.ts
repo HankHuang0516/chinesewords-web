@@ -32,7 +32,7 @@ test('題庫的長選項：字都在按鈕裡，按鈕都在畫面裡', async ({
         // 每一段（<wbr> 隔開）裡面只能在標點後面換行，詞才不會被切成兩行
         const top = (n: Node, i: number) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return Math.round(r.getBoundingClientRect().top); };
         const torn = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE)
-          .filter((n) => [...n.textContent!].some((c, i, all) => i > 0 && !/[，、；：。！？]/.test(all[i - 1]) && Math.abs(top(n, i) - top(n, i - 1)) > 4))
+          .filter((n) => [...n.textContent!].some((_, i, all) => i > 0 && !/[，、；：。！？]/.test(all[i - 1]) && Math.abs(top(n, i) - top(n, i - 1)) > 4))
           .map((n) => n.textContent);
         return { said: el.textContent, torn, parts: el.querySelectorAll('wbr').length + 1, inset: Math.min(text.left - box.left, box.right - text.right), above: text.top - box.top, below: box.bottom - text.bottom, left: box.left, right: box.right };
       }));
