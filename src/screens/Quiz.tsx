@@ -56,6 +56,8 @@ export function Quiz({
   const [burst, setBurst] = useState(false);
   const mistakesRef = useRef<{ itemIndex: number; chose: string }[]>([]);
   const finishedRef = useRef(false);
+  // Result controls can overlap before React removes the old buttons.
+  const resultActionOpen = useRef(false);
   const [demo, setDemo] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
   const demoStart = useRef<ReturnType<typeof setTimeout> | null>(null);
   const demoEnd = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -144,6 +146,7 @@ export function Quiz({
       dismissDemo();
       setPhase('exhausted');
       finishedRef.current = true;
+      resultActionOpen.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
       const word = REPRESENTATIVE[chose];
@@ -154,6 +157,8 @@ export function Quiz({
   };
 
   const retry = () => {
+    if (!resultActionOpen.current) return;
+    resultActionOpen.current = false;
     stopSaying();
     window.scrollTo(0, 0);
     heartsRef.current = 5;
@@ -166,6 +171,12 @@ export function Quiz({
     setHearts(5);
     setAttempt((n) => n + 1);
     setPhase('answer');
+  };
+
+  const leaveResult = (leave: () => void) => {
+    if (!resultActionOpen.current) return;
+    resultActionOpen.current = false;
+    leave();
   };
 
   const handleCorrect = () => {
@@ -191,6 +202,7 @@ export function Quiz({
       sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星星！`);
       if (!finishedRef.current) {
         finishedRef.current = true;
+        resultActionOpen.current = true;
         onFinish({ stars, mistakes: mistakesRef.current });
       }
     }
@@ -200,7 +212,7 @@ export function Quiz({
     <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz' : ''}`} onPointerDown={dismissDemo}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
-        <button type="button" className="round-btn" aria-label="回地圖" onClick={onBack}>
+        <button type="button" className="round-btn" aria-label="回地圖" onClick={phase === 'finished' || phase === 'exhausted' ? () => leaveResult(onBack) : onBack}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         <h1 className="map-title"><Art id="ui/balloon" alt="氣球" decorative /> 小測驗</h1>
@@ -213,7 +225,7 @@ export function Quiz({
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
             <button ref={retryRef} type="button" className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</button>
-            <button type="button" className="big-btn" onClick={onBack}>回地圖</button>
+            <button type="button" className="big-btn" onClick={() => leaveResult(onBack)}>回地圖</button>
           </div>
         </ClayPanel>
       ) : phase !== 'finished' ? (
@@ -274,11 +286,11 @@ export function Quiz({
               再玩一次
             </button>
             {onNext ? (
-              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={onNext}>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next-level" onClick={() => leaveResult(onNext)}>
                 去看圖卡 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative />
               </button>
             ) : (
-              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={onBack}>
+              <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-back-map" onClick={() => leaveResult(onBack)}>
                 回地圖 <Art id="ui/map" alt="地圖" decorative />
               </button>
             )}
