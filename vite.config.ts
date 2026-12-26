@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -18,21 +18,6 @@ const optionalUi = ['party', 'book', 'puzzle', 'eye', 'finger-up', 'home'].filte
 const buildParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
   .formatToParts(new Date()).map((part) => [part.type, part.value]));
 const buildTime = `${buildParts.month}/${buildParts.day} ${buildParts.hour}:${buildParts.minute}`;
-
-
-// 看板 #198：og.png 放打包結果最外層（vite base 底下），og:image 指 %BASE_URL%og.png 展開版本路徑 /AiHankApps/<app>/b/<版本>/og.png。
-let ogOutDir = 'dist';
-const ogStablePlugin = {
-  name: 'og-stable',
-  apply: 'build' as const,
-  configResolved(config: { build: { outDir: string } }) { ogOutDir = config.build.outDir; },
-  closeBundle() {
-    copyFileSync(
-      fileURLToPath(new URL('./public/icons/pwa-512.png', import.meta.url)),
-      `${ogOutDir}/og.png`,
-    );
-  },
-};
 
 // 看板 #431：預覽伺服器沒有 kids-events 後端（正式站 EClaw #5934 才有）。
 // App 啟動送 app_open 會拿 404，瀏覽器記一筆「Failed to load resource」
@@ -85,7 +70,7 @@ const sharedMediaMarker: Plugin = {
 
 export default defineConfig({
   define: { __FEEDBACK_FILES__: JSON.stringify(feedbackFiles), __OPTIONAL_UI__: JSON.stringify(optionalUi), __BUILD_TIME__: JSON.stringify(buildTime) },
-  plugins: [react(), ogStablePlugin, kidsEventsPreviewStub, sharedMediaMarker],
+  plugins: [react(), kidsEventsPreviewStub, sharedMediaMarker],
   base: '/AiHankApps/bpmf/',
   test: {
     include: ['tests/**/*.test.ts'],
