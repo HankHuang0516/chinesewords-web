@@ -1,5 +1,6 @@
 // 2026-12-26 逐字對教育部筆順學習網：236 個字的先後或方向是大陸寫法（忄、艹、馬、戈、戶、母…），整類改掉。
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -101,5 +102,28 @@ describe('筆順照教育部', () => {
       expect(run([take(school, false)]).stdout).toContain('還沒對過教育部的先後');
     } finally { rmSync(root, { recursive: true, force: true }); }
     expect(execFileSync('python3', ['tools/fix_char_pages.py', '.', '--check'], { encoding: 'utf8' })).toContain('PASS');
+  });
+
+  it('新的字不再用 g0v 的筆順：只有它有的會列出來擋下', () => {
+    const root = mkdtempSync(join(tmpdir(), 'stroke-source-'));
+    try {
+      mkdirSync(join(root, 'data')); mkdirSync(join(root, 'public/content'), { recursive: true });
+      for (const f of ['stroke-fixes.json', 'stroke-order.json', 'other-readings.json', 'stroke-frozen.json']) copyFileSync(`data/${f}`, join(root, 'data', f));
+      const card = (standard: boolean) => lessons.flatMap((l) => l.chars).find((c) => g0v(c.hanziWriter.medians as Medians) === standard)!;
+      const run = (chars: unknown[]) => {
+        writeFileSync(join(root, 'public/content/x-01.json'), JSON.stringify({ id: 'x-01', chars }));
+        return spawnSync('python3', ['tools/fix_char_pages.py', root, '--check'], { encoding: 'utf8' });
+      };
+      const blocked = run([card(true)]);
+      expect(blocked.status).toBe(1);
+      expect(blocked.stdout).toContain(`${card(true).char} 用了 g0v 的筆順，不再增加`);
+      expect(run([card(false)]).stdout).not.toContain('g0v');
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+
+  it('筆順資料的授權全文跟網站一起發布，內容不能改', () => {
+    const text = readFileSync('public/licenses/ARPHICPL.TXT', 'utf8');
+    expect(createHash('sha256').update(text).digest('hex')).toBe('5590533436c70f10f2f524ee61456238c290175c6662fbe1c700b5f038a6d328');
+    expect(readFileSync('NOTICE.md', 'utf8')).toContain('public/licenses/ARPHICPL.TXT');
   });
 });
