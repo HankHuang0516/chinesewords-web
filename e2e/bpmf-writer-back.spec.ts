@@ -1,5 +1,6 @@
 import { imageToStroke, strokeToMap } from './bpmf-image-flow';
 import { expect, test } from '@playwright/test';
+import { BACK_BURST_MS } from '../src/navigation/back-burst';
 
 const lesson = 'bpmf-10';
 
@@ -24,6 +25,8 @@ test('退出筆順後按一次上一頁回首頁，前進不重開筆順', async
   await imageToStroke(page);
   await strokeToMap(page);
   await expect(page.getByTestId('station').first()).toHaveAttribute('data-state', 'current');
+  // 這裡測的是刻意再退一次；0.3 秒內的第二下會當成連按留在地圖。
+  await page.waitForTimeout(BACK_BURST_MS + 50);
   await page.goBack();
   await expect(page).toHaveURL(/\/AiHankApps\/bpmf\/#\/$/);
   await expect(page.getByTestId('lesson-card').first()).toBeVisible();

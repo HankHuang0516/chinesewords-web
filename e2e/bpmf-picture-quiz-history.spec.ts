@@ -1,3 +1,4 @@
+import { BACK_BURST_MS } from '../src/navigation/back-burst';
 import { expect, test } from '@playwright/test';
 
 test('320px 圖卡複習中途返回後不被歷史重開，也不寫入成績', async ({ page }) => {
@@ -44,6 +45,8 @@ test('320px 圖卡複習中途返回後不被歷史重開，也不寫入成績',
   await page.getByTestId('btn-picquiz-back').tap();
   await checkMap();
   await checkScore();
+  // 刻意再退一次；0.3 秒內的第二下會當成連按，留在地圖。
+  await page.waitForTimeout(BACK_BURST_MS + 50);
   await page.goBack();
   await expect(page).toHaveURL(/#\/$/);
   await page.goForward();
