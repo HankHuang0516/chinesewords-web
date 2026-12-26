@@ -39,7 +39,20 @@
   {"lesson": "hanlin-g3-a-l12", "char": "娃", "old": "嬌娃", "new": "洋娃娃", "zhuyin": "ㄧㄤˊ.ㄨㄚˊ.˙ㄨㄚ"},
   {"lesson": "nani-g6-a-l12", "char": "抄", "old": "抄家", "new": "抄錄", "zhuyin": "ㄔㄠ.ㄌㄨˋ"},
   {"lesson": "hanlin-g2-b-l10", "char": "醜", "old": "醜臉", "new": "醜陋", "zhuyin": "ㄔㄡˇ.ㄌㄡˋ"},
-  {"lesson": "nani-g6-b-l05", "char": "胖", "old": "胖子", "new": "胖胖", "zhuyin": "ㄆㄤˋ.ㄆㄤˋ"}
+  {"lesson": "nani-g6-b-l05", "char": "胖", "old": "胖子", "new": "胖胖", "zhuyin": "ㄆㄤˋ.ㄆㄤˋ"},
+  {"lesson": "hanlin-g3-b-l10", "char": "蛇", "old": "人蛇", "new": "小蛇", "zhuyin": "ㄒㄧㄠˇ.ㄕㄜˊ"},
+  {"lesson": "hanlin-g3-a-l12", "char": "逗", "old": "挑逗", "new": "逗笑", "zhuyin": "ㄉㄡˋ.ㄒㄧㄠˋ"},
+  {"lesson": "nani-g6-a-l06", "char": "誌", "old": "誌哀", "new": "日誌", "zhuyin": "ㄖˋ.ㄓˋ"},
+  {"lesson": "nani-g6-a-l04", "char": "搞", "old": "亂搞", "new": "搞亂", "zhuyin": "ㄍㄠˇ.ㄌㄨㄢˋ"},
+  {"lesson": "nani-g6-a-l04", "char": "惹", "old": "惹火", "new": "惹哭", "zhuyin": "ㄖㄜˇ.ㄎㄨ"},
+  {"lesson": "hanlin-g5-b-l07", "char": "禿", "old": "禿頭", "new": "禿鷹", "zhuyin": "ㄊㄨ.ㄧㄥ"},
+  {"lesson": "nani-g6-b-l01", "char": "疤", "old": "刀疤", "new": "傷疤", "zhuyin": "ㄕㄤ.ㄅㄚ"},
+  {"lesson": "hanlin-g6-a-l02", "char": "胞", "old": "難胞", "new": "同胞", "zhuyin": "ㄊㄨㄥˊ.ㄅㄠ"},
+  {"lesson": "hanlin-g6-a-l06", "char": "醜", "old": "醜人", "new": "醜陋", "zhuyin": "ㄔㄡˇ.ㄌㄡˋ"},
+  {"lesson": "hanlin-g6-a-l07", "char": "姨", "old": "小姨子", "new": "姨媽", "zhuyin": "ㄧˊ.ㄇㄚ"},
+  {"lesson": "hanlin-g6-a-l12", "char": "監", "old": "太監", "new": "監察", "zhuyin": "ㄐㄧㄢ.ㄔㄚˊ"},
+  {"lesson": "hanlin-g3-b-l02", "char": "埋", "old": "埋葬", "new": "埋藏", "zhuyin": "ㄇㄞˊ.ㄘㄤˊ"},
+  {"lesson": "nani-g5-b-l01", "char": "券", "old": "彩券", "new": "禮券", "zhuyin": "ㄌㄧˇ.ㄑㄩㄢˋ"}
  ],
  "sentences": [
   {"lesson": "hanlin-g4-b-l09", "char": "劃", "old": "他在紙上劃了一條直線", "new": "流星劃破夜空", "zhuyin": "ㄌㄧㄡˊ.ㄒㄧㄥ.ㄏㄨㄚˊ.ㄆㄛˋ.ㄧㄝˋ.ㄎㄨㄥ", "answer": {"old": "ㄏㄨㄚˋ", "new": "ㄏㄨㄚˊ"}}
@@ -81,7 +94,9 @@
   {"lesson": "nani-g3-b-l04", "char": "思", "old": "思，意思的思", "new": "思，思考的思"},
   {"lesson": "hanlin-g1-b-l09", "char": "得", "old": "得，覺得的得", "new": "覺得的得"},
   {"lesson": "hanlin-g2-b-l12", "char": "娘", "old": "娘，姑娘的娘", "new": "娘，娘親的娘"},
-  {"lesson": "nani-g1-b-l10", "char": "西", "old": "西，東西的西", "new": "西，西邊的西"}
+  {"lesson": "nani-g1-b-l10", "char": "西", "old": "西，東西的西", "new": "西，西邊的西"},
+  {"lesson": "hanlin-g3-b-l10", "char": "蛇", "old": "蛇，人蛇的蛇", "new": "蛇，毒蛇的蛇"},
+  {"lesson": "nani-g6-a-l04", "char": "搞", "old": "搞，亂搞的搞", "new": "搞，搞亂的搞"}
  ],
  "unfit": [
   {"old": "先考", "new": "參考", "zhuyin": "ㄘㄢ.ㄎㄠˇ"},
@@ -94,8 +109,8 @@
   {"old": "頭七"},
   {"old": "黃湯", "new": "湯匙", "zhuyin": "ㄊㄤ.ㄔˊ"},
   {"old": "兔脣"},
-  {"old": "挑逗", "recording": true},
-  {"old": "誌哀", "recording": true},
+  {"old": "挑逗"},
+  {"old": "誌哀"},
   {"old": "胡搞"},
   {"old": "寡婦"},
   {"old": "醜八怪"},
@@ -137,6 +152,13 @@
   {"old": "罪惡滔天"},
   {"old": "米酒", "only": ["hanlin-g3-a-l10", "k1b-06"]},
   {"old": "敬酒", "only": ["nani-g1-b-l08"]},
-  {"old": "連杯酒", "only": ["nani-g1-b-l10"]}
+  {"old": "連杯酒", "only": ["nani-g1-b-l10"]},
+  {"old": "人蛇"},
+  {"old": "亂搞"},
+  {"old": "惹火"},
+  {"old": "禿頭"},
+  {"old": "刀疤"},
+  {"old": "醜人"},
+  {"old": "小姨子"}
  ]
 }

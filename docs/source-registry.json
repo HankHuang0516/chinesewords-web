@@ -1664,7 +1664,7 @@
    "book": "site",
    "sourceDoc": "docs/art/site-source.md",
    "status": "partial",
-   "manifestCount": 4128,
+   "manifestCount": 4125,
    "unknownIds": [
     "bg/complete-phone",
     "bg/complete-tablet",
@@ -1798,7 +1798,7 @@
    "book": "hanlin-g2",
    "sourceDoc": "docs/voice/hanlin-g2-source.md",
    "status": "registered",
-   "manifestCount": 2208,
+   "manifestCount": 2207,
    "note": "#1022 老師補錄 +1"
   },
   {
@@ -1806,7 +1806,7 @@
    "book": "hanlin-g3",
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 2047,
+   "manifestCount": 2046,
    "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1"
   },
   {
@@ -1814,7 +1814,7 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1752,
+   "manifestCount": 1751,
    "note": "#1060 老師補錄 +1"
   },
   {
@@ -1822,7 +1822,8 @@
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1942
+   "manifestCount": 1938,
+   "note": "巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -1852,7 +1853,7 @@
    "book": "nani-g2",
    "sourceDoc": "docs/voice/nani-g2-source.md",
    "status": "registered",
-   "manifestCount": 1938,
+   "manifestCount": 1937,
    "note": "#1060 字卡換念的詞 -1"
   },
   {
@@ -2935,7 +2936,7 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1752,
+   "manifestCount": 1751,
    "note": "#1060 老師補錄 +1"
   },
   {
@@ -2951,7 +2952,8 @@
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1942
+   "manifestCount": 1938,
+   "note": "巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2966,7 +2968,7 @@
    "book": "nani-g5",
    "sourceDoc": "docs/voice/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2189,
+   "manifestCount": 2188,
    "note": "#1022 老師補錄 +1；看板 #1082 舊句 -1（新句老師重錄後補回）；#1060 老師補錄 +1"
   },
   {
@@ -2974,7 +2976,7 @@
    "book": "nani-g6",
    "sourceDoc": "docs/voice/nani-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2046
+   "manifestCount": 2043
   }
  ],
  "provenance": {
