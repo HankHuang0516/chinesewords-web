@@ -14,7 +14,7 @@
 python3 -I tools/build_lessons.py .
 ```
 
-教材原稿在 `tools/content_src.py`（詞語、例句、測驗、故事書）。字庫（生字、注音、部首、筆畫、筆順）在 `data/k1-lessons.json`，由 `tools/extract_k1.py` 從 kids-chinese 抽出。
+教材原稿在 `tools/content_src.py`（詞語、例句、測驗、故事書）。字庫（生字、注音、部首、筆畫數）在 `data/k1-lessons.json`，由 `tools/extract_k1.py` 從 kids-chinese 抽出；筆順在 `public/content/` 的課檔裡，來源與授權見 `NOTICE.md`。
 
 ## 開發（M1）
 
