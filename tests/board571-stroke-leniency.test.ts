@@ -104,7 +104,7 @@ describe('board571 stroke leniency', () => {
       'hanlin-g3-b-l05:參': [['ㄕㄣ', ['參星', '高麗人參']], ['ㄘㄣ', ['參差不齊']], ['ㄙㄢ', ['參拾']]],
       'hanlin-g3-b-l05:乾': [['ㄑㄧㄢˊ', ['乾隆']]],
       'hanlin-g3-b-l10:無': [['ㄇㄛˊ', ['南無']]],
-      'hanlin-g3-b-l11:佛': [['ㄈㄨˊ', ['彷彿']]],
+      'hanlin-g3-b-l11:佛': [['ㄈㄨˊ', ['仿佛']]],
     };
     // muse-2 清單逐列：冒/結/應/參(A10)/查/骨/參(B5)/乾/無/佛 共 10 個課字。
     for (const [key, readings] of Object.entries(expected)) {
