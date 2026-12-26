@@ -46,6 +46,15 @@ describe('幾畫＝筆順筆數', () => {
   });
 });
 
+describe('部首', () => {
+  it('同一個字，每一課的部首都一樣；每是毋部、化是匕部（《國語辭典簡編本》）', () => {
+    const radicals = new Map<string, Set<string>>();
+    for (const { c } of cards) radicals.set(c.char, (radicals.get(c.char) ?? new Set()).add(c.radical));
+    expect([...radicals].filter(([, r]) => r.size > 1).map(([ch, r]) => `${ch} ${[...r].join('／')}`)).toEqual([]);
+    expect([radicals.get('每'), radicals.get('化')]).toEqual([new Set(['毋']), new Set(['匕'])]);
+  });
+});
+
 describe('另一個讀音', () => {
   it('都有例詞、例詞裡有那個字；小學用不到的拿掉了，課文有用到的留著', () => {
     const missing = cards.flatMap(({ id, c }) => c.otherReadings.filter(([, words]) => !words?.length).map(([z]) => `${id} ${c.char} ${z}`));
