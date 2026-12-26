@@ -340,6 +340,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fix_cards
 card_problems = fix_cards.run(root, CHECK)
 problems += card_problems; files_changed += 0 if CHECK else len(card_problems)
+# 生字頁的幾畫、筆順、另一個讀音（data/stroke-fixes.json、data/other-readings.json）
+import fix_char_pages
+page_problems = fix_char_pages.run(root, CHECK)
+problems += page_problems; files_changed += 0 if CHECK else len(page_problems)
 
 if CHECK:
     if problems:

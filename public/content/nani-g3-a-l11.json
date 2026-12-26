@@ -575,7 +575,12 @@
     "石虎"
    ],
    "otherReadings": [
-    "ㄏㄨ"
+    [
+     "ㄏㄨ",
+     [
+      "馬虎"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -3516,7 +3521,7 @@
    "kind": "write",
    "zhuyin": "ㄗㄨˇ",
    "radical": "示",
-   "strokeCount": 10,
+   "strokeCount": 9,
    "mainWord": [
     "祖先",
     "ㄗㄨˇ.ㄒㄧㄢ"
@@ -3773,8 +3778,7 @@
      ]
     ]
    },
-   "strokeCheck": false,
-   "strokeNote": "筆順 9 筆，字典 10 畫",
+   "strokeCheck": true,
    "words": [
     {
      "w": "祖先",
@@ -5189,7 +5193,12 @@
     "占為己有"
    ],
    "otherReadings": [
-    "ㄓㄢ"
+    [
+     "ㄓㄢ",
+     [
+      "占卜"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {

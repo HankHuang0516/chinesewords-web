@@ -60,8 +60,18 @@
     "自從"
    ],
    "otherReadings": [
-    "ㄘㄨㄥ",
-    "ㄗㄨㄥˋ"
+    [
+     "ㄘㄨㄥ",
+     [
+      "從容"
+     ]
+    ],
+    [
+     "ㄗㄨㄥˋ",
+     [
+      "隨從"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -5582,7 +5592,12 @@
    ],
    "textbookWords": [],
    "otherReadings": [
-    "ㄅㄧˋ"
+    [
+     "ㄅㄧˋ",
+     [
+      "比鄰"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -5836,7 +5851,13 @@
     "學校"
    ],
    "otherReadings": [
-    "ㄐㄧㄠˋ"
+    [
+     "ㄐㄧㄠˋ",
+     [
+      "校對",
+      "校正"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -6493,7 +6514,7 @@
    "kind": "write",
    "zhuyin": "ㄓㄨˋ",
    "radical": "示",
-   "strokeCount": 10,
+   "strokeCount": 9,
    "mainWord": [
     "祝福",
     "ㄓㄨˋ.ㄈㄨˊ"
@@ -6777,7 +6798,6 @@
     ]
    },
    "strokeCheck": true,
-   "strokeNote": "字典總筆畫10，筆順軌跡9筆（hanzi-writer-data）",
    "words": [
     {
      "w": "祝福",
@@ -7334,7 +7354,7 @@
    "kind": "recognize",
    "zhuyin": "ㄌㄧˇ",
    "radical": "示",
-   "strokeCount": 18,
+   "strokeCount": 17,
    "mainWord": [
     "禮貌",
     "ㄌㄧˇ.ㄇㄠˋ"
@@ -7744,7 +7764,6 @@
     ]
    },
    "strokeCheck": true,
-   "strokeNote": "字典總筆畫18，筆順軌跡17筆（hanzi-writer-data）",
    "words": [
     {
      "w": "禮貌",

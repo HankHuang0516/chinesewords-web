@@ -1,10 +1,10 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15003,
+ "total": 15004,
  "counts": {
   "介面圖示": 92,
   "課卡圖示": 292,
-  "生字句子圖": 5566,
+  "生字句子圖": 5567,
   "測驗圖": 2429,
   "故事圖": 1817,
   "背景圖": 520,
@@ -41917,11 +41917,11 @@
    ]
   },
   {
-   "id": "nani-g3-a-l03/0384gba",
-   "path": "public/art/nani-g3-a-l03/0384gba.webp",
+   "id": "nani-g3-a-l03/1bvn18y",
+   "path": "public/art/nani-g3-a-l03/1bvn18y.webp",
    "kind": "測驗圖",
    "lesson": "nani-g3-a-l03",
-   "art": "生活情境：奶奶總是笑咪咪的迎接我",
+   "art": "生活情境：奶奶總是笑咪咪地迎接我",
    "maxBytes": 122880,
    "screens": [
     "小測驗"
@@ -61521,6 +61521,18 @@
    ]
   },
   {
+   "id": "hanlin-g2-a-l12/0c83o4i",
+   "path": "public/art/hanlin-g2-a-l12/0c83o4i.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l12",
+   "art": "生活情境：這條小路曲折難走",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
    "id": "hanlin-g2-a-l12/0gp4fka",
    "path": "public/art/hanlin-g2-a-l12/0gp4fka.webp",
    "kind": "生字句子圖",
@@ -61528,8 +61540,7 @@
    "art": "生活情境：這首歌曲的旋律很好聽",
    "maxBytes": 61440,
    "screens": [
-    "生字頁拼句",
-    "小測驗"
+    "拼詞"
    ]
   },
   {
@@ -116307,11 +116318,11 @@
    ]
   },
   {
-   "id": "hanlin-g6-a-l06/0dpn3eu",
-   "path": "public/art/hanlin-g6-a-l06/0dpn3eu.webp",
+   "id": "hanlin-g6-a-l06/0l2hftc",
+   "path": "public/art/hanlin-g6-a-l06/0l2hftc.webp",
    "kind": "生字句子圖",
    "lesson": "hanlin-g6-a-l06",
-   "art": "別再揄弄同學了玩笑要適可而止",
+   "art": "別再揶揄同學了玩笑要適可而止",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句"

@@ -6,6 +6,7 @@ import { companionLine, createCompanionFeedbackRotation, type CompanionRole } fr
 import { findRecording, recordingLookupAny, type RecordingLookup } from './voice-library';
 import { wrongCardRecordingTexts, type WrongCardTarget } from './wrong-cards';
 import { dictationPromptVariants } from '../dictation/prompt';
+import { BLANK_MARK } from './quiz-bank-speech';
 let voice: SpeechSynthesisVoice | null = null;
 let voicePicked = false;
 
@@ -39,8 +40,7 @@ export function hasTaiwanVoice(): boolean {
 }
 
 export const SPOKEN_PAUSE = '\u0000';
-/** 挖空題的錄音在語音清單裡用這個字代表空格（「這是你□手」）：老師念整句，空格的地方是一聲「叮」。 */
-export const BLANK_MARK = '□';
+export { BLANK_MARK };
 let speechGap: ReturnType<typeof setTimeout> | undefined;
 
 const CLIP = /\[\[([^\]]+)\]\]/;
@@ -76,7 +76,9 @@ type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallback
 const textPart = (value: string, scope?: string, noFallback = false, ttsOnly = false): Part => ({ kind: 'text', value, scope, noFallback, ttsOnly });
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
-export function say(text: string, onDone?: () => void, onProgress?: (progress: number) => void): void {
+export function say(line: string, onDone?: () => void, onProgress?: (progress: number) => void): void {
+  // 題庫挑戰的空格寫成 □，跟小測驗的空格同一種念法；不換的話裝置語音會把 □ 念成別的東西。
+  const text = line.split(BLANK_MARK).join(SPOKEN_PAUSE);
   const parts: Part[] = text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()).map(part => {
     const clip = CLIP.exec(part)?.[1];
     return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :

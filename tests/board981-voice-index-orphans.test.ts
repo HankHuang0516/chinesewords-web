@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
+import { quizBankSpeech } from '../src/speech/quiz-bank-speech';
 
 // 看板 #981（Mac 範圍改小 b）：索引裡的句子在課文裡找不到就列出來。
 // 課文 sayable 全集＝每課 chars say/words/sentences、story、quizzes、
@@ -63,7 +64,7 @@ function sayableTexts(): Set<string> {
           }
         }
       }
-      for (const item of lesson.quizBank ?? []) add(item.stem);
+      for (const item of lesson.quizBank ?? []) add(quizBankSpeech(item)); // 「點我聽」念的那一句，不是原題目
       for (const item of lesson.dictation ?? []) { add(item.line); add(item.text); }
       for (const ex of lesson.examples ?? []) { add(ex.text); add(ex.sentence); }
     }
@@ -79,7 +80,7 @@ it('#981 索引孤兒句列出且不新增，43 支舊錄音已移除', () => {
     .map(f => readFileSync(join('src', String(f)), 'utf8')).join('\n');
   // 小測驗做完念的「得到幾顆星」是程式把星數（0～3）放進句子裡，不是漏用
   if (screens.includes('`測驗做完了，得到 ${stars} 顆星！`')) for (const n of [0, 1, 2, 3]) sayable.add(`測驗做完了，得到 ${n} 顆星！`);
-  // 題庫 12/26 改字、還沒重錄的舊句：逐支列在清單裡，新句要真的是現在的題目才算（重錄後把那一列刪掉）
+  // 12/26 改字、還沒重錄的舊句（題庫、字卡、例句）：逐支列在清單裡，新句要真的是現在的題目才算（重錄後把那一列刪掉）
   const waiting = JSON.parse(readFileSync('docs/voice/quizbank-rerecord-1226.json', 'utf8')).items as { file: string; old: string; new: string }[];
   for (const item of waiting) expect(sayable.has(item.new), `重錄清單的新句不是現在的題目：${item.new}`).toBe(true);
   const rerecord = new Set(waiting.map(item => `${item.file}\t${item.old}`));

@@ -1,6 +1,6 @@
 // 美術守門：src 出現任何 emoji 就失敗；manifest 路徑缺檔也失敗。
-// 開發期 --allow-missing 只檢查 emoji；正式發版不加旗標，全檔齊全才通過。
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+// 開發期 --allow-missing 只檢查 emoji 和檔案打不打得開；正式發版不加旗標，全檔齊全才通過。
+import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +26,18 @@ for (const file of walk(join(root, 'src'))) {
       failed = true;
     }
   });
+}
+
+// 圖和聲音的檔名對、內容卻是 base64 文字時，瀏覽器解不開（cw#652、#653 合併後 28 張故事圖顯示「插圖準備中」）。
+const BASE64_TEXT = /^(?:data:[\w/+.-]+;base64,)?[A-Za-z0-9+/\r\n]{24,}={0,2}\s*$/;
+for (const file of walk(join(root, 'public'))) {
+  if (!/\.(?:webp|png|jpe?g|gif|mp3|wav|ogg|m4a|woff2?)$/i.test(file)) continue;
+  const fd = openSync(file, 'r'), head = Buffer.alloc(64), n = readSync(fd, head, 0, 64, 0);
+  closeSync(fd);
+  if (n < 12 || BASE64_TEXT.test(head.toString('latin1', 0, n))) {
+    console.error(`檔案打不開（內容是文字或空的，不是圖或聲音）${file.slice(root.length + 1)}`);
+    failed = true;
+  }
 }
 
 if (!allowMissing) {
@@ -59,4 +71,4 @@ if (!allowMissing) {
 }
 
 if (failed) process.exit(1);
-console.log(allowMissing ? 'check:art 通過（--allow-missing：只檢查 emoji）' : 'check:art 通過（emoji 無殘留、美術全檔齊全）');
+console.log(allowMissing ? 'check:art 通過（--allow-missing：emoji 無殘留、圖和聲音都打得開）' : 'check:art 通過（emoji 無殘留、美術全檔齊全）');
