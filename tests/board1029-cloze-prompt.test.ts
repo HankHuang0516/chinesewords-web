@@ -1,4 +1,5 @@
 // 看板 #1029：挖空的題目先播「老師念整句、空格換成一聲叮」的錄音；沒有、或播不出來，才照舊把前後兩段分開念。
+import { readFileSync } from 'node:fs';
 import { afterEach, expect, test, vi } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { enumerateEntrances } from '../scripts/voice-coverage.mjs';
@@ -59,6 +60,25 @@ test('沒有整句挖空錄音：照舊前段、停一下、後段', async () =>
   expect(ctx.played).toEqual(['k1-02/a.mp3', 'k1-02/b.mp3']);
   ctx.end();
   expect(done).toHaveBeenCalledTimes(1);
+});
+
+test('沒有整句挖空錄音：空格的地方播一聲「叮」，前後兩段照念', async () => {
+  const ctx = await setup({ 這是你: 'k1-02/a.mp3', 手: 'k1-02/b.mp3', '□': 'common/ding.mp3' });
+  const done = vi.fn();
+  ctx.say(prompt, done);
+  await flush();
+  ctx.end();
+  await flush();
+  ctx.end();
+  await flush();
+  expect(ctx.played).toEqual(['k1-02/a.mp3', 'common/ding.mp3', 'k1-02/b.mp3']);
+  ctx.end();
+  expect(done).toHaveBeenCalledTimes(1);
+});
+
+test('「叮」在共用錄音裡：每一課都查得到', () => {
+  const { files } = JSON.parse(readFileSync('public/voice/common/index.json', 'utf8')) as { files: Record<string, string> };
+  expect(files['□']).toBe('common/common-prompt-cloze-ding.mp3');
 });
 
 // 12/26：題庫挑戰的題目直接寫 □（選注音的題目把被問的字換成 □），跟上面同一種念法

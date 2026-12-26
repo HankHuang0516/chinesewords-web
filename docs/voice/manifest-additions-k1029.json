@@ -3128,5 +3128,14 @@
   "kind": "word",
   "lesson": "k1-05",
   "file": "public/voice/k1-05/k1-l05-word-27.mp3"
+ },
+ {
+  "id": "common-prompt-cloze-ding",
+  "text": "□",
+  "zhuyin": "□",
+  "kind": "prompt",
+  "lesson": "common",
+  "file": "public/voice/common/common-prompt-cloze-ding.mp3",
+  "note": "提示音「叮」，不是人聲：還沒有整句挖空錄音的題目，空格播這一聲"
  }
 ]
