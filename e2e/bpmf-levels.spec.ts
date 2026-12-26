@@ -1,6 +1,8 @@
 import { imageToStroke } from './bpmf-image-flow';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import type { Lesson } from '../src/data/types';
+import { pictureTarget, returnPictureResult } from './bpmf-picture-target';
 
 const levels = ['ㄅㄆㄇ','ㄧㄚㄊㄉ','ㄨㄠㄝㄌ','ㄏㄩㄢㄈ','ㄋㄐㄓㄘ','ㄜㄟㄒㄔ','ㄕㄗㄤㄍ','ㄛㄞㄡㄑ','ㄖㄥㄎㄙ','ㄣㄦ'];
 type Point = [number, number];
@@ -125,7 +127,7 @@ test('看板 #188 第1關圖卡複習星計入地圖右上總數', async({page})
 });
 
 const level = 'bpmf-01';
-const lesson: { quizzes: { afterChars: string[]; items: { answer: string }[] }[] } =
+const lesson: Lesson =
   JSON.parse(readFileSync(new URL('../public/content/bpmf-01.json', import.meta.url), 'utf8'));
 const chars: string[] = lesson.quizzes[0].afterChars;
 
@@ -149,10 +151,18 @@ test('實際作答得六星，換關後重載仍保留在原關', async ({page,b
   await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars','3');
   await page.goto('./#/lesson/'+level);
   await page.getByTestId('picquiz-station').first().click();
-  for (const ch of chars) for (let kind=0;kind<2;kind++) {
-    await page.locator(`[data-testid=picquiz-option][data-char="${ch}"]`).click();
-    await page.getByTestId('btn-picquiz-next').click();
+  const seen = new Set<string>();
+  const next = page.getByTestId('btn-picquiz-next');
+  for(let n=0; n<lesson.groups[0].length*2; n++){
+    const target = await pictureTarget(page,lesson);
+    expect(seen.has(target.key)).toBe(false); seen.add(target.key);
+    await expect(next).toBeDisabled();
+    await page.locator(`[data-testid=picquiz-option][data-char="${target.char}"]`).click();
+    await expect(next).toBeEnabled();
+    await next.click();
   }
+  expect(seen.size).toBe(lesson.groups[0].length*2);
+  await returnPictureResult(page,level,3);
   const mapScore=page.locator('.clay-map-stars');
   await expect(page.getByTestId('picquiz-station')).toHaveAttribute('data-state','done');
   await expect(mapScore).toHaveAttribute('aria-label','本課已得 6 顆星');

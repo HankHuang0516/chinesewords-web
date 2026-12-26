@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Lesson } from '../src/data/types';
+import { pictureTarget } from './bpmf-picture-target';
 
 const lesson = JSON.parse(readFileSync('public/content/bpmf-07.json', 'utf8')) as Lesson;
 const sizes = [[360, 640], [392, 680], [412, 730], [1024, 768]] as const;
@@ -54,13 +55,20 @@ for (const [width, height] of sizes) {
     const art = page.getByTestId('picquiz-target').locator('img');
     await expect.poll(() => art.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const next = page.getByTestId('btn-picquiz-next');
-    for (const question of ['看圖找符號', '聽音選圖']) {
+    const seen = new Set<string>();
+    for (let n=0; n<lesson.groups[0].length*2; n++) {
+      const target = await pictureTarget(page, lesson);
+      expect(seen.has(target.key)).toBe(false); seen.add(target.key);
+      const question = target.kind + ' ' + target.char;
       await expect(next).toBeDisabled();
       await expectControlsInViewport(page, `${question}未作答`);
-      await page.locator(`[data-testid=picquiz-option][data-char="${lesson.chars[0].char}"]`).click();
+      await page.locator(`[data-testid=picquiz-option][data-char="${target.char}"]`).click();
       await expect(next).toBeEnabled();
       await expectControlsInViewport(page, `${question}答對`);
       await next.click();
     }
+    expect(seen.size).toBe(lesson.groups[0].length*2);
+    await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+    await expect(page.getByTestId('picquiz-stars')).toHaveAttribute('aria-label','得到 3 顆星');
   });
 }
