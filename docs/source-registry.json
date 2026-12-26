@@ -1664,7 +1664,7 @@
    "book": "site",
    "sourceDoc": "docs/art/site-source.md",
    "status": "partial",
-   "manifestCount": 4123,
+   "manifestCount": 4143,
    "unknownIds": [
     "bg/complete-phone",
     "bg/complete-tablet",
@@ -1790,8 +1790,8 @@
    "book": "hanlin-g1",
    "sourceDoc": "docs/voice/hanlin-g1-source.md",
    "status": "registered",
-   "manifestCount": 1148,
-   "note": "#1060 字卡換念的詞 -1；拼句換句 老師補錄 +1"
+   "manifestCount": 1147,
+   "note": "#1060 字卡換念的詞 -1；拼句換句 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -1807,23 +1807,23 @@
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
    "manifestCount": 2046,
-   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1；生字念法 老師補錄 +2"
+   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1；生字念法 老師補錄 +2；巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1751,
-   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1"
+   "manifestCount": 1752,
+   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1989,
-   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51"
+   "manifestCount": 1964,
+   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51；巡檢 老師補錄 +5"
   },
   {
    "kind": "voice",
@@ -2937,24 +2937,24 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1751,
-   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1"
+   "manifestCount": 1752,
+   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2291,
-   "note": "#1022 老師補錄 +1；拼句換句 老師補錄 +1"
+   "manifestCount": 2292,
+   "note": "#1022 老師補錄 +1；拼句換句 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1989,
-   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51"
+   "manifestCount": 1964,
+   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51；巡檢 老師補錄 +5"
   },
   {
    "kind": "voice",
@@ -3458,7 +3458,9 @@
    "hanlin-g1-b-l09-quiz-13",
    "nani-g1-b-l05-quiz-21",
    "nani-g4-b-l01-quiz-17",
-   "nani-g4-b-l08-quiz-23"
+   "nani-g4-b-l08-quiz-23",
+   "hanlin-g1-a-l07-word-07",
+   "hanlin-g1-b-l07-word-18"
   ]
  }
 }

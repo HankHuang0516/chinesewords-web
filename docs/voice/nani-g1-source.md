@@ -33,3 +33,7 @@
 ## 看板 拼句換句 老師補錄（2026-12-25）
 
 拼句念這課教的音，共 3 段（新增 1 段，條目在 `docs/voice/manifest-additions-sentfix1226.json`；同檔換文字 1 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 巡檢 老師補錄（2026-12-25）
+
+詞語例子是字自己、切壞的拼詞，換掉後補錄，老師錄音共 1 段（同名換聲音，文字沒變）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。

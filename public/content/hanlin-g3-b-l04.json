@@ -832,8 +832,8 @@
    "radical": "女",
    "strokeCount": 8,
    "mainWord": [
-    "妳",
-    "ㄋㄧˇ"
+    "妳的",
+    "ㄋㄧˇ.˙ㄉㄜ"
    ],
    "moreWords": [],
    "textbookWords": [],
@@ -1105,11 +1105,15 @@
    "strokeNote": null,
    "words": [
     {
-     "w": "妳",
+     "w": "妳的",
      "ruby": [
       {
        "c": "妳",
        "z": "ㄋㄧˇ"
+      },
+      {
+       "c": "的",
+       "z": "˙ㄉㄜ"
       }
      ]
     },
