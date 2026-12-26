@@ -499,9 +499,7 @@
    "textbookWords": [
     "國王"
    ],
-   "otherReadings": [
-    "ㄨㄤˋ"
-   ],
+   "otherReadings": [],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -5719,7 +5717,13 @@
     "方法"
    ],
    "otherReadings": [
-    "ㄈㄚˊ"
+    [
+     "ㄈㄚˊ",
+     [
+      "法子",
+      "沒法子"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -6036,7 +6040,13 @@
     "分享"
    ],
    "otherReadings": [
-    "ㄈㄣˋ"
+    [
+     "ㄈㄣˋ",
+     [
+      "身分",
+      "糖分"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -6906,7 +6916,7 @@
    "kind": "recognize",
    "zhuyin": "ㄒㄧㄡˋ",
    "radical": "衣",
-   "strokeCount": 11,
+   "strokeCount": 10,
    "mainWord": [
     "袖子",
     "ㄒㄧㄡˋ.˙ㄗ"
@@ -7179,7 +7189,6 @@
     ]
    },
    "strokeCheck": true,
-   "strokeNote": "字典總筆畫11，筆順軌跡10筆（hanzi-writer-data）",
    "words": [
     {
      "w": "袖子",

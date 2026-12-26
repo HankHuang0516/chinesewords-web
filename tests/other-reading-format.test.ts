@@ -25,12 +25,13 @@ describe('另一個讀音', () => {
         expect(() => words.join('、'), `${f} ${c.char}`).not.toThrow();
         // 例詞那一格不能放注音（翰林六年級曾經顯示成「ㄏㄨㄤˋ：ㄏㄨㄤˇ」），也不能跟本音重複
         expect(words.filter((w) => /^[˙ㄅ-ㄩˊˇˋ]+$/.test(w)), `${f} ${c.char}`).toEqual([]);
-        if (!words.length) expect(z, `${f} ${c.char}`).not.toBe(c.zhuyin);
+        // 只有音、沒有詞，小朋友點開不知道怎麼用（2026-12-26 巡檢：226 個）
+        expect(words.length, `${f} ${c.char} ${z}`).toBeGreaterThan(0);
         expect(z, `${f} ${c.char}`).toMatch(/^˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/);
       }
     }
     expect(files.length).toBe(292);
-    expect(entries).toBeGreaterThan(400);
+    expect(entries).toBeGreaterThan(300);
   });
 
   it('進課時就轉好（畫面拿到的不會是單獨一個音）', async () => {
@@ -41,6 +42,6 @@ describe('另一個讀音', () => {
         : new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
     }));
     const lesson = await loadLesson('hanlin-g2-a-l01');
-    expect(lesson.chars.find((c) => c.char === '難')!.otherReadings).toEqual([['ㄋㄢˋ', []]]);
+    expect(lesson.chars.find((c) => c.char === '難')!.otherReadings).toEqual([['ㄋㄢˋ', ['災難', '難民']]]);
   });
 });
