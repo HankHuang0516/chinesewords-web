@@ -29,7 +29,7 @@ const LINKS: { label: string; url: string; note: string }[] = [
   },
   {
     label: '筆順資料授權全文',
-    url: new URL(`${import.meta.env.BASE_URL}licenses/ARPHICPL.TXT`, window.location.href).href,
+    url: `${import.meta.env.BASE_URL}licenses/ARPHICPL.TXT`,
     note: '文鼎科技 Arphic Public License',
   },
 ];
