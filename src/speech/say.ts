@@ -85,7 +85,8 @@ export function say(line: string, onDone?: () => void, onProgress?: (progress: n
   const text = line.split(BLANK_MARK).join(SPOKEN_PAUSE);
   const parts: Part[] = text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()).map(part => {
     const clip = CLIP.exec(part)?.[1];
-    return part === SPOKEN_PAUSE ? { kind: 'pause', value: '' } :
+    // 還沒有整句挖空錄音的題目：空格一樣播一聲「叮」（common 的 □），載不到才停一下。
+    return part === SPOKEN_PAUSE ? { kind: 'cloze', value: BLANK_MARK, pieces: [{ kind: 'pause', value: '' }] } :
       clip ? { kind: 'clip', value: clip } : textPart(part);
   });
   // 看板 #1029：挖空的題目先找整句錄音；這一題沒有，才照舊把前後兩段分開念。
