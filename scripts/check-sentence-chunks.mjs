@@ -16,7 +16,7 @@ const root = process.cwd();
 const lexicon = loadLexicon(root);
 const dir = join(root, 'public/content');
 const files = readdirSync(dir)
-  .filter((f) => /^(hanlin-g3|hanlin-g5|hanlin-g6|nani-g5)-.*\.json$/.test(f))
+  .filter((f) => /^(hanlin-g3|hanlin-g4|hanlin-g5|hanlin-g6|nani-g5)-.*\.json$/.test(f))
   .sort();
 
 let total = 0;

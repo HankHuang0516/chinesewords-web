@@ -6,13 +6,13 @@ import { applyCurated, collectOrderingItems, itemSentence, loadCurated, orderSen
 // 看板 #830：詞庫檢查說「切斷 0 題」，實際還有約 40 題切在詞中間（團／結合作、層／巒疊翠）——檢查和產生用同一份詞庫，等於自己驗自己。
 // 改用逐句人工定稿 data/sentence-chunks.json；另外 57 題的題目本來就照正確順序排好，等於直接給答案。
 const curated = loadCurated();
-const items = readdirSync('public/content').filter((f) => /^(hanlin-g3|hanlin-g5|hanlin-g6|nani-g5)-.*\.json$/.test(f))
+const items = readdirSync('public/content').filter((f) => /^(hanlin-g3|hanlin-g4|hanlin-g5|hanlin-g6|nani-g5)-.*\.json$/.test(f))
   .flatMap((f) => collectOrderingItems(JSON.parse(readFileSync(`public/content/${f}`, 'utf8')), f).map((x) => x.item as { stem: string; answer: string; options: string[] }));
 const core = (s: string) => s.replace(/[。！？]$/, '');
 
 describe('board830 排句題照人工定稿', () => {
   it('每一題都照定稿，檢查會過', () => {
-    expect(items.length).toBe(138);   // 162 題扣掉翰林五 24 題（#834 改成填空式）
+    expect(items.length).toBe(186);   // 162 題扣掉翰林五 24 題（#834 改成填空式），12/26 加翰林四 48 題
     expect(execFileSync('node', ['scripts/check-sentence-chunks.mjs'], { encoding: 'utf8' })).toContain('not following a reviewed cut: 0');
   }, 30000);
 

@@ -12,6 +12,7 @@
 //        .setting-desc 設定說明、.companion-bubble-text 陪伴台詞氣泡（句子台詞）、.lesson-chars 課程生字清單（逐字排列字表）、
 //        （about-/parent-/support- 前綴不整包豁免：課名與面板/關於標題是 UI 標題，捲動全頁都要量）
 //        ruby/rt 注音（直排在字右邊）、.ruby-line 句子注音列（逐字 ruby 排列）、
+//        .quiz-bank-choice 題庫選項（拼句的選項是一整句，最長 18 字）、
 //        textarea/input 輸入內容、.dictation-* 默寫句子（句子本身可多行排列字卡外文字）。
 //   有問題的畫面會存截圖；結束碼 1＝有問題。--quick 只跑前兩課（部署前的快檢）。
 //   AUDIT_VP=p360,p390 只跑指定螢幕（分批跑避逾時用，不放寬檢查）。
@@ -96,7 +97,7 @@ function auditInPage() {
   // 長文例外只豁免說明文字本身（段落/故事/連結註記/設定說明/台詞/生字清單/注音/默寫），
   // 不整包豁免 about-/parent-/support- 前綴：家長頁課名、關於頁標題、福利社面板標題
   // 都是 UI 標題，捲動下方也要量到、不得換行（#177 muse-9 退回根因）。
-  const LONG_FORM = 'p, .story-text, .about-link-note, .setting-desc, .companion-bubble-text, .lesson-chars, ruby, rt, .ruby-line, textarea, input, [class*="dictation-"]';
+  const LONG_FORM = 'p, .story-text, .about-link-note, .setting-desc, .companion-bubble-text, .lesson-chars, ruby, rt, .ruby-line, textarea, input, [class*="dictation-"], .quiz-bank-choice';
   const lineTopsOf = (el) => {
     const tops = [];
     for (const n of el.childNodes) {

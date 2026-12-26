@@ -24,6 +24,22 @@ export function quizBankChoices(lesson: Lesson, item: QuizBankItem): string[] {
   return options;
 }
 
+/** 拼句的選項照題目給的詞段拆開，換行時只在詞段之間換，不把詞切成兩行；其他題型整個選項一段。 */
+export function choicePieces(stem: string, choice: string): string[] {
+  const body = /「([^」]*／[^」]*)」/.exec(stem)?.[1] ?? /：([^：]*／.*)$/.exec(stem)?.[1];
+  if (!body) return [choice];
+  const pieces = body.split('／').map((p) => p.trim().replace(/[，、；：。！？]$/, '')).filter(Boolean).sort((a, b) => b.length - a.length);
+  const out: string[] = [];
+  for (let rest = choice; rest;) {
+    const piece = pieces.find((p) => rest.startsWith(p));
+    if (!piece) return [choice];
+    const mark = /^[，、；：。！？]*/.exec(rest.slice(piece.length))![0];
+    out.push(piece + mark);
+    rest = rest.slice(piece.length + mark.length);
+  }
+  return out;
+}
+
 /** runtime 可達題數：小測驗 + 題庫挑戰（#637 對帳口徑）。 */
 export function runtimeQuizCount(lesson: Lesson): number {
   return lesson.quizzes.reduce((n, q) => n + q.items.length, 0) + (lesson.quizBank?.length ?? 0);

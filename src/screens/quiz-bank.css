@@ -43,11 +43,27 @@
   font-size: var(--fs-md);
   overflow-wrap: anywhere;
 }
+/* 拼句的選項是一整句（最長 18 字），手機一行放不下：可以換行，按鈕跟著長高（全站按鈕不換行 #177 的長文例外）。 */
+#root .quiz-bank-screen .quiz-bank-choice {
+  min-width: 0;
+  height: auto;
+  white-space: normal;
+  line-height: 1.4;
+  text-wrap: balance;
+  word-break: keep-all;   /* 只在詞段之間（<wbr>）換行 */
+}
 .quiz-bank-choice-wrong {
   outline: 4px solid var(--warn);
 }
 .quiz-bank-choice-correct {
   outline: 4px solid var(--ok);
+}
+/* 答題提示原本沒有底：寬螢幕時字直接壓在紅色舞台上看不清。底牌跟題幹同一套。 */
+.quiz-bank-screen .quiz-correct .build-prompt {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 8px 16px;
+  box-shadow: var(--shadow-1);
 }
 .quiz-bank-count {
   font-size: var(--fs-md);
@@ -64,4 +80,11 @@
   .quiz-bank-stem { font-size: var(--fs-md); line-height: 1.5; padding: 8px 12px; }
   .quiz-bank-choices { gap: 8px; }
   .quiz-bank-choice { min-height: 56px; }
+}
+
+/* 選項排兩行時，下一題還是要在畫面裡、不用捲（全站按鈕內距是 !important，這裡才要跟著寫） */
+@media (max-width: 480px) and (max-height: 780px) {
+  .quiz-bank-choices { gap: 8px; }
+  #root .quiz-bank-screen .quiz-bank-choice { padding-block: 5px !important; line-height: 1.2; }
+  .quiz-bank-screen .quiz-correct .build-prompt { padding: 2px 12px; }
 }
