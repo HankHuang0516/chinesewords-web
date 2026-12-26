@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Lesson } from '../src/data/types';
 import type { Progress } from '../src/progress/progress';
+import { pictureTarget, returnPictureResult } from './bpmf-picture-target';
 
 function loadLesson(id: string): Lesson {
   return JSON.parse(readFileSync(new URL(`../public/content/${id}.json`, import.meta.url), 'utf8'));
@@ -73,15 +74,21 @@ test('實際答題由 39 升到 42 星，舊課仍可續玩、新課上鎖，低
   const group = lesson.groups[0];
   const run = async (mistake: boolean) => {
     await quiz.tap();
-    if (mistake) {
-      await options.and(page.locator(`[data-char]:not([data-char="${group[0]}"])`)).first().tap();
+    const seen = new Set<string>();
+    for (let n=0; n<group.length*2; n++) {
+      const target = await pictureTarget(page, lesson);
+      expect(seen.has(target.key)).toBe(false); seen.add(target.key);
       await expect(next).toBeDisabled();
-    }
-    for (const char of group) for (let kind = 0; kind < 2; kind++) {
-      await options.and(page.locator(`[data-char="${char}"]`)).tap();
+      if(mistake && n===0){
+        await options.and(page.locator(`[data-char]:not([data-char="${target.char}"])`)).first().tap();
+        await expect(next).toBeDisabled();
+      }
+      await options.and(page.locator(`[data-char="${target.char}"]`)).tap();
       await expect(next).toBeEnabled();
       await next.tap();
     }
+    expect(seen.size).toBe(group.length*2);
+    await returnPictureResult(page,lesson.id,mistake?2:3);
     await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label', '本課已得 6 顆星');
   };
 
