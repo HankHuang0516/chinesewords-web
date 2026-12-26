@@ -45,7 +45,7 @@ async function startIncompleteRestore(){
 afterEach(async()=>{
   if(root)await act(async()=>root!.unmount());
   root=undefined;dom?.window.close();dom=undefined;vi.clearAllTimers();vi.useRealTimers();
-  delete (globalThis as any).scrollY;vi.unstubAllGlobals();
+  delete (globalThis as any).scrollY;vi.restoreAllMocks();vi.unstubAllGlobals();
 });
 test('返回頁面尚未長高時，舊捲動重試不可把下一頁拉到底',async()=>{
   await startIncompleteRestore();maxScroll=1400;go('#/settings');expect(scroll).toBe(0);
@@ -90,4 +90,53 @@ test('非捲動鍵不中斷同頁延遲恢復',async()=>{
   await startIncompleteRestore();
   act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydown',{key:'Tab'})));
   maxScroll=1500;tick(50);expect(scroll).toBe(800);
+});
+
+test('快速連點同一返回只送一次 traversal',async()=>{
+  await open();go('#/lesson/k1-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>{nav.go('#/',{back:true});nav.go('#/',{back:true});});
+  expect(spy).toHaveBeenCalledTimes(1);expect(spy).toHaveBeenCalledWith(-1);
+});
+test('落地後下一次正常返回不受鎖影響',async()=>{
+  await open();const home=history.state;go('#/lesson/k1-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>nav.go('#/',{back:true}));backTo('#/',home);go('#/lesson/k1-02');
+  act(()=>nav.go('#/',{back:true}));expect(spy).toHaveBeenCalledTimes(2);
+});
+test('瀏覽器未回報 traversal 時可超時恢復',async()=>{
+  await open();go('#/lesson/k1-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>{nav.go('#/',{back:true});nav.go('#/',{back:true});});
+  expect(spy).toHaveBeenCalledTimes(1);tick(1100);act(()=>nav.go('#/',{back:true}));
+  expect(spy).toHaveBeenCalledTimes(2);
+});
+test('backOne 與指定返回共用防重入',async()=>{
+  await open();go('#/lesson/k1-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  const nativeBack=vi.spyOn(history,'back').mockImplementation(()=>{});
+  act(()=>{nav.backOne('#/');nav.backOne('#/');nav.go('#/',{back:true});});
+  expect(spy.mock.calls.length+nativeBack.mock.calls.length).toBe(1);
+});
+
+test('封閉歷史的同頁落地仍解除返回鎖並允許下一次操作',async()=>{
+  await open();go('#/map');const map=history.state;go('#/stroke');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>nav.go('#/map',{back:true,seal:true}));backTo('#/map',map);
+  expect(history.state.chinesewordsNav.index).toBe(2);
+  act(()=>{nav.go('#/settings',{back:true,seal:true});nav.go('#/settings',{back:true,seal:true});});
+  // A sealed pair is retargeted from its older, same-hash entry.
+  act(()=>{history.replaceState(map,'','#/map');window.dispatchEvent(new PopStateEvent('popstate',{state:map}));});
+  expect(document.querySelector('main')!.textContent).toBe('#/settings');
+  expect(spy).toHaveBeenCalledTimes(2);
+  go('#/about');
+});
+
+test('history.go 丟例外時同一按鈕可再送合法返回',async()=>{
+  await open();const home=history.state;go('#/map');
+  const spy=vi.spyOn(history,'go').mockImplementationOnce(()=>{throw new Error('traversal failed');}).mockImplementation(()=>{});
+  act(()=>nav.go('#/',{back:true,seal:true}));
+  act(()=>nav.go('#/',{back:true}));
+  expect(spy).toHaveBeenCalledTimes(2);backTo('#/',home);
+  go('#/settings');
 });
