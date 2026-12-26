@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Lesson } from '../src/data/types';
 import { emptyProgress, markLearned } from '../src/progress/progress';
+import { BACK_BURST_MS } from '../src/navigation/back-burst';
 
 type SupportBackClick = { label: string; at: number; hash: string; trusted: boolean };
 declare global { interface Window { supportBackClicks: SupportBackClick[] } }
@@ -72,15 +73,15 @@ test(`正常完成測驗跨過 40 星門檻：${burst ? '連點不跳過地圖�
       ['回地圖', '#/lesson/k1-01/quiz/0', true],
       ['回首頁', '#/lesson/k1-01', true],
     ]);
-    expect(clicks[1].at - clicks[0].at).toBeLessThan(180);
+    expect(clicks[1].at - clicks[0].at).toBeLessThan(BACK_BURST_MS);
     await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
   } else {
     await mapBack.click();
     await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
   }
   // The star-limit scenario intends two separate navigations, not a
-  // same-location burst. Allow the 180ms burst window to expire.
-  await page.waitForTimeout(350);
+  // same-location burst. Allow the burst window to expire.
+  await page.waitForTimeout(BACK_BURST_MS + 50);
   await homeBack.click();
   await expect(page).toHaveURL(/#\/$/);
 
