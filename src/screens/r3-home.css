@@ -349,3 +349,5 @@
 /* 320 寬或系統字放大：「把考試範圍的字寫一遍」一行放不下，折成兩行，不要伸到播放鈕下面 */
 #root .home.screen .exam-banner small { white-space: normal; text-wrap: balance; }
 @media (max-width: 360px) { #root .home.screen .exam-banner { width: 100%; } }
+/* 卡片窄了 4px，360 寬「0/14」會自己掉到下一行、有的卡又不會；星星和數字靠近一點，整排都在同一行 */
+@media (max-width: 380px) { #root .home.screen .lesson-card-stats { column-gap: var(--home-gap-sm); } #root .home.screen .lesson-card-bottom { column-gap: 0; } }
