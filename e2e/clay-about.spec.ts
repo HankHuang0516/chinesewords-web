@@ -17,7 +17,7 @@ test('關於頁能載入核准背景、標題牌和來源，回首頁不改流�
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(screen.locator('.about-box')).toContainText('國小認字寫字');
   const links = screen.getByTestId('about-link');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(5);
   await expect(screen.locator(".art-placeholder")).toHaveCount(0);
   for (const link of await links.all()) {
     const box = (await link.boundingBox())!;
