@@ -78,6 +78,8 @@ export function Quiz({
   const [burst, setBurst] = useState(false);
   const mistakesRef = useRef<QuizResult['mistakes']>([]);
   const finishedRef = useRef(false);
+  // A restored result can be acted on, but old result handlers cannot run twice.
+  const resultActionOpen = useRef(Boolean(restored));
 
   // #905：同一輪 exact 同題（同句同空格同答案）只留一筆；同句不同空格重排不相鄰，
   // 重做一輪第一題也不同於上一輪最後一題（arrangeNoAdjacent 的 wrap 處理）。
@@ -156,6 +158,7 @@ export function Quiz({
     if (remaining === 0) {
       setPhase('exhausted');
       finishedRef.current = true;
+      resultActionOpen.current = true;
       onFinish({ stars: 0, mistakes: mistakesRef.current });
     } else {
       // 看板 #998：邊念「這個是X，再試試看」邊動畫移回（TileBoard）。
@@ -165,6 +168,8 @@ export function Quiz({
   };
 
   const retry = () => {
+    if (!resultActionOpen.current) return;
+    resultActionOpen.current = false;
     pendingReturn = null;
     stopSaying();
     window.scrollTo(0, 0);
@@ -180,6 +185,13 @@ export function Quiz({
     setAttempt((n) => n + 1);
     setPhase('answer');
   };
+
+  const leaveResult = (leave: () => void) => {
+    if (!resultActionOpen.current) return;
+    resultActionOpen.current = false;
+    leave();
+  };
+  const backToMap = () => { pendingReturn = null; onBack(); };
 
   const handleCorrect = () => {
     if (heartsRef.current <= 0) return;
@@ -208,6 +220,7 @@ export function Quiz({
       sayFeedback('complete', `測驗做完了，得到 ${stars} 顆星！`);
       if (!finishedRef.current) {
         finishedRef.current = true;
+        resultActionOpen.current = true;
         onFinish({ stars, mistakes: mistakesRef.current });
       }
     }
@@ -217,7 +230,7 @@ export function Quiz({
     <main className={`screen flow-screen quiz-screen${clay ? ' clay-practice clay-quiz clay-r2-quiz' : ''}${phase === 'finished' ? ' clay-r2-quiz-finished' : ''}`}>
       <ScreenBg screen={phase === 'finished' ? 'quiz-result' : phase === 'correct' ? 'quiz-correct' : wrongArtwork ? 'quiz-wrong' : 'quiz'} />
       <header className="topbar">
-        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={() => { pendingReturn = null; onBack(); }}>
+        <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回地圖" onClick={phase === 'finished' || phase === 'exhausted' ? () => leaveResult(backToMap) : backToMap}>
           <Art id={clay ? "ui/stage-skins/back" : "ui/arrow-left"} alt="左箭頭" decorative />
         </button>
         {phase !== "finished" && <>
@@ -227,12 +240,12 @@ export function Quiz({
       </header>
 
       {phase === 'exhausted' ? (
-        <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted" onDismissOutside={onBack}>
+        <ClayPanel titleId="quiz-exhausted-title" testId="quiz-exhausted" onDismissOutside={() => leaveResult(backToMap)}>
           <div className="quiz-comfort-mascot"><MascotReaction reaction="comfort" /></div>
           <h2 id="quiz-exhausted-title" role="status">{OUT_OF_HEARTS}</h2>
           <div className="clay-panel-actions">
             <PrimaryButton autoFocus className="big-btn big-btn-primary" onClick={retry}>再挑戰一次</PrimaryButton>
-            <SecondaryButton className="big-btn" onClick={onBack}>回地圖</SecondaryButton>
+            <SecondaryButton className="big-btn" onClick={() => leaveResult(backToMap)}>回地圖</SecondaryButton>
           </div>
         </ClayPanel>
       ) : phase !== 'finished' ? (
@@ -320,7 +333,7 @@ export function Quiz({
                 type="button"
                 className="big-btn big-btn-primary next-btn" data-ui="next-btn"
                 data-testid="btn-next-stage"
-                onClick={() => { pendingReturn = { key: returnKey, hearts }; onNextStage(); }}
+                onClick={() => leaveResult(() => { pendingReturn = { key: returnKey, hearts }; onNextStage(); })}
               >
                 <Art id="ui/stage-skins/practice-next" decorative /><span>下一關</span>
               </button>
@@ -329,7 +342,7 @@ export function Quiz({
                 type="button"
                 className="big-btn big-btn-primary next-btn" data-ui="next-btn"
                 data-testid="btn-back-map"
-                onClick={() => { pendingReturn = null; onBack(); }}
+                onClick={() => leaveResult(backToMap)}
               >
                 <Art id="ui/stage-skins/back" decorative /><span>回地圖</span>
               </button>
