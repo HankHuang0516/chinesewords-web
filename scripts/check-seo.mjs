@@ -42,6 +42,17 @@ else {
   if (!lm) warn.push('sitemap 缺 lastmod');
   else if (Date.now() - Date.parse(lm) > 90 * 864e5) warn.push(`sitemap lastmod ${lm} 超過 90 天未更新`);
 }
+// 12/26 巡檢：集滿 40 顆星後沒學過的關會鎖（src/support/lesson-access.ts），不可以標價格 0 或只說免費
+if (ld && JSON.parse(ld).offers) fail.push('JSON-LD 標了價格 0，但集滿星星後會鎖關，不要標');
+for (const bad of ['免費線上玩', '完全免費', '全部免費', '永久免費']) if (html.includes(bad)) fail.push(`寫了「${bad}」，但集滿星星後會鎖關`);
+// 加到主畫面：manifest 跟著版本放在 b/<版本>/，start_url／scope 一定要寫固定網址，不然開到舊版資料夾
+if (canonical) {
+  const home = new URL(canonical).pathname;
+  const manifest = JSON.parse(readFileSync(join(root, 'public/manifest.webmanifest'), 'utf8'));
+  if (manifest.display !== 'standalone') fail.push('manifest 缺 display standalone');
+  if (manifest.start_url !== home) fail.push(`manifest start_url 要是 ${home}`);
+  if (manifest.scope !== home) fail.push(`manifest scope 要是 ${home}`);
+}
 for (const w of warn) console.log('WARN', w);
 if (fail.length) { for (const f of fail) console.error('FAIL', f); process.exit(1); }
 console.log(`SEO check OK: title="${title}" canonical=${canonical} desc=${desc.length}字 warn=${warn.length}`);
