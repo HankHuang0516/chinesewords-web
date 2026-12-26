@@ -27,12 +27,17 @@ for (const [width, height] of SIZES) {
         const frame = box(line);
         let left = Infinity;
         const heads: string[] = [];
-        for (const item of line.children) {
-          if (box(item).left < left) heads.push(item.querySelector('.ruby-char')!.textContent!);
-          left = box(item).left;
+        let lastRow = 0;
+        for (const char of line.querySelectorAll('.ruby-char')) {
+          if (box(char).left < left) { heads.push(char.textContent!); lastRow = 0; }
+          if (!/[，。！？、]/.test(char.textContent!)) lastRow += 1;
+          left = box(char).left;
         }
         const chars = [...line.querySelectorAll('.ruby-char')].map(box);
-        const caption = box(document.querySelector('.gesture-caption')!);
+        // 最長的句子在 360 寬沒有空位時提示收起來，不硬塞
+        const guide = document.querySelector<HTMLElement>('.gesture-caption')!;
+        const shown = getComputedStyle(guide).visibility !== 'hidden';
+        const caption = box(guide);
         const mascot = box(document.querySelector('.r1-learning-mascot')!);
         const button = box(document.querySelector('[data-testid="btn-scatter"]')!);
         return {
@@ -40,14 +45,20 @@ for (const [width, height] of SIZES) {
           vertical: Math.min(...chars.map((c) => Math.min(c.top - frame.top, frame.bottom - c.bottom))),
           heads,
           mascot: over(mascot, frame) || over(mascot, button),
-          caption: over(caption, frame) || over(caption, button) || over(caption, mascot) || caption.top < button.bottom,
+          shown,
+          lastRow: heads.length > 1 ? lastRow : 99,
+          layer: Number(getComputedStyle(guide.closest('.gesture-guide')!).zIndex),
+          caption: shown && (over(caption, frame) || over(caption, button) || over(caption, mascot) || caption.top < button.bottom),
           title: Math.min(box(document.querySelector('.map-title')!).left, innerWidth - box(document.querySelector('.map-title')!).right),
-          edge: Math.min(caption.left, innerWidth - caption.right, frame.left, innerWidth - frame.right, innerHeight - caption.bottom),
+          edge: Math.min(frame.left, innerWidth - frame.right, ...(shown ? [caption.left, innerWidth - caption.right, innerHeight - caption.bottom] : [])),
         };
       });
       expect(show.inset, `${lesson}「${char}」字離框左右`).toBeGreaterThanOrEqual(20);
       expect(show.vertical, `${lesson}「${char}」字離框上下`).toBeGreaterThanOrEqual(12);
       expect(show.heads.filter((c) => /[，。！？、]/.test(c)), '行首不可以是標點').toEqual([]);
+      expect(show.lastRow, `${lesson}「${char}」最後一行不可以只有一個字`).toBeGreaterThanOrEqual(2);
+      expect(show.layer, '提示要在手機背景上面').toBeGreaterThanOrEqual(1);
+      expect(show.shown || width === 360, '「點開始拼」看得到').toBe(true);
       expect(show.mascot, '小芽蓋住句子框或按鈕').toBe(false);
       expect(show.caption, '「點開始拼」要在按鈕下面、沒被蓋住').toBe(false);
       expect(show.edge).toBeGreaterThanOrEqual(0);

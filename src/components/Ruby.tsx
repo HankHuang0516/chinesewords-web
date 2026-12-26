@@ -59,6 +59,19 @@ export function Ruby({
   );
 }
 
+/** 標點跟著前一個字、開引號跟著後一個字，換行時不會落單。 */
+export function rubyGroups(ruby: RubyChar[], keepPunctuation: boolean): RubyChar[][] {
+  const groups: RubyChar[][] = [];
+  const trailing = /^[，。！？、；：）」』》…—]+$/;
+  const opening = /^[（「『《]+$/;
+  for (const item of ruby) {
+    const last = groups[groups.length - 1];
+    if (keepPunctuation && last && (trailing.test(item.c) || last.every(it => opening.test(it.c)))) last.push(item);
+    else groups.push([item]);
+  }
+  return groups;
+}
+
 export function RubyLine({
   ruby,
   size = 56,
@@ -78,14 +91,7 @@ export function RubyLine({
   /** 給詞表就以詞換行：「什麼」「右手」不拆成兩行（整個詞放不下一行時才在詞裡換）。 */
   words?: ReadonlySet<string>;
 }) {
-  const groups: RubyChar[][] = [];
-  const trailing = /^[，。！？、；：）」』》…—]+$/;
-  const opening = /^[（「『《]+$/;
-  for (const item of ruby) {
-    const last = groups[groups.length - 1];
-    if (keepPunctuation && last && (trailing.test(item.c) || last.every(it => opening.test(it.c)))) last.push(item);
-    else groups.push([item]);
-  }
+  const groups = rubyGroups(ruby, keepPunctuation);
   const draw = (item: RubyChar, key: number) => (
     <Ruby key={key} item={item} size={size} color={highlight && item.c === highlight ? '#b62331' : undefined}
       showZhuyin={showZhuyin} hideZhuyinLabel={hideZhuyinLabel} />

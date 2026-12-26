@@ -50,8 +50,14 @@ function findGuideSpot(kind: 'tap' | 'drag', target: DOMRect, tray: DOMRect | un
     // 文案放按鈕正下方，手在按鈕左邊指著
     const top = target.bottom + 16;
     const x = top + size.h <= window.innerHeight - EDGE ? freeColumn(center, top, top + size.h, size.w, busy) : null;
-    const hand = { x: Math.max(EDGE + 26, target.left - 30), y: target.top + target.height / 2 };
-    return { from: hand, to: hand, caption: x === null ? null : { x, y: top } };
+    if (target.left >= EDGE + HAND.w) {
+      const hand = { x: target.left - 30, y: target.top + target.height / 2 };
+      return { from: hand, to: hand, caption: x === null ? null : { x, y: top } };
+    }
+    // 手機按鈕左邊放不下手：手改到按鈕下面、文案左邊，由下往上指
+    const under = x === null ? null : { x: x - size.w / 2 - 28, y: top + size.h / 2 };
+    const clear = under && under.x - 24 >= EDGE && !busy.some((r) => r.left < under.x + 24 && r.right > under.x - 24 && r.top < under.y + 32 && r.bottom > under.y - 32);
+    return { from: clear ? under : null, to: clear ? under : null, caption: x === null ? null : { x, y: top } };
   }
   const slots = [...document.querySelectorAll('.slots .slot')].map((el) => el.getBoundingClientRect());
   const slotTop = Math.min(...slots.map((r) => r.top));
@@ -275,7 +281,7 @@ export function GestureGuide({
 
   return (
     <div
-      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${geo.aboveTop !== null ? ' gesture-guide-above' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
+      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${geo.aboveTop !== null ? ' gesture-guide-above' : ''}${geo.spot ? ' gesture-guide-free' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
       data-testid="gesture-guide"
       data-guide-key={guideKey}
       data-guide-kind={kind}

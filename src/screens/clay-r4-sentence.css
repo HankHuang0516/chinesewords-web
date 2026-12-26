@@ -909,9 +909,9 @@
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line {
     --sentence-frame-pad: var(--space-24) calc(var(--space-24) + var(--space-4));
   }
-  /* 一排還是 5 個字：390 寬 39px、360 寬 35px */
+  /* 一排還是 5 個字：390 寬 37px、360 寬 34px */
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby {
-    --sentence-line-char: min(42px, calc((100vw - 60px) / 8.5));
+    --sentence-line-char: min(42px, calc((100vw - 56px) / 8.9));
     font-size: var(--sentence-line-char) !important;
   }
   /* 長句子時插圖往上移，標題要在插圖上面 */
@@ -993,6 +993,10 @@
 @media (max-width: 760px) and (max-height: 780px) {
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.sentence-done)) .r1-learning-mascot { width: 14vw; height: 7dvh; bottom: 1dvh; }
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.tile-board[data-count="7"])) .r4-next-reveal:disabled { visibility: hidden; }
+  /* 拼完：插圖卡縮小，最長的句子也不碰到「下一步」 */
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 12dvh; }
 }
 @media (max-width: 380px) {
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrow: 44px; font-size: var(--sentence-ruby-narrow) !important; }

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
-import { RubyLine } from '../components/Ruby';
+import { SentenceLine } from '../components/SentenceLine';
+import storyWordList from '../story/story-words.json';
 import { otherReadingIn } from '../data/reading';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
@@ -453,6 +454,8 @@ export function CharFlow({
   dictationPending: boolean;
   onDictationResult: (score: number, pending: boolean) => void;
 }) {
+  /** 換行不拆開的詞：故事詞表＋這一課的語詞 */
+  const sentenceWords = useMemo(() => new Set([...storyWordList, ...lesson.chars.flatMap((c) => c.words.map((w) => w.w))]), [lesson]);
   const [strokeDone, setStrokeDone] = useState(false);
   const [wordDone, setWordDone] = useState(false);
   const [zhuyinRevealed, setZhuyinRevealed] = useState(false);
@@ -732,7 +735,7 @@ export function CharFlow({
           {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
-              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} hideZhuyinLabel={!sentZhuyinRevealed} keepPunctuation />
+              <SentenceLine ruby={sentence.ruby} words={sentenceWords} size={64} highlight={data.char} hideZhuyinLabel={!sentZhuyinRevealed} />
               <div className="sentence-actions">
                 <PrimaryButton
                   className="big-btn big-btn-primary"
@@ -793,7 +796,7 @@ export function CharFlow({
               <div className="emoji-pic" data-testid="emoji-pic">
                 <Art missingText={clayPractice ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
               </div>
-              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} keepPunctuation />
+              <SentenceLine ruby={sentence.ruby} words={sentenceWords} size={64} highlight={data.char} />
             </div>
           )}
           {burst && <StarBurst onDone={() => setBurst(false)} />}

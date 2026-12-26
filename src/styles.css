@@ -1674,6 +1674,7 @@ html, body, #root, button, .screen {
 .ruby-group { display: inline-flex; align-items: center; white-space: nowrap; }
 .ruby-group > .ruby + .ruby { margin-inline-start: var(--ruby-gap); }
 /* 一個詞放一起換行；詞比一行還寬時才在詞裡面換。 */
+.ruby-row { flex: 0 0 100%; display: flex; justify-content: center; align-items: center; gap: inherit; }
 .ruby-word { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: inherit; max-width: 100%; }
 .hand-left :is(.flow-word, .flow-sentence).flow-screen .flow-footer,
 .hand-left :is(.flow-word, .flow-sentence).flow-screen .flow-prompt-audio {
