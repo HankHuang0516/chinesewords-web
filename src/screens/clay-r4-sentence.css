@@ -895,6 +895,8 @@
   background: none;
   row-gap: var(--space-8);
 }
+/* 聲調那一欄固定半個字寬：有的手機聲調符號跟國字一樣寬，每個字多 8px，一行 5 個字就放不下、又把詞拆開 */
+#root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby-zhuyin:has(.ruby-tone) { grid-template-columns: max-content .5em; }
 /* 金框用九宮格畫：四角和框的粗細固定。原本整張圖拉高，三行的句子框也跟著變厚，字和注音就壓在框上。 */
 #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line::before {
   --sentence-frame: url('/art/ui/stage-skins/sentence-title.webp') 42 fill / 40px stretch;
