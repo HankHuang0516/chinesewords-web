@@ -62,7 +62,7 @@ for(const [name, choose] of [
  ['取消課次',()=>el('exam-lesson-1')],
  ['改考試範圍',()=>el('exam-kind-final')],
  ['改版本',()=>[...document.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim()==='南一版')!],
- ['改年級',()=>[...document.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim()==='二年級上')!],
+ ['改年級',()=>[...document.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim().startsWith('二年級上'))!],
 ] as const)test(`開始同一事件輪已鎖住${name}`,async()=>{
  await open();const target=choose(),start=el('exam-start');const initial=target.getAttribute('aria-pressed');
  act(()=>{start.click();target.click()});
