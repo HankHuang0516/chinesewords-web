@@ -255,8 +255,7 @@ if __name__ == '__main__':
     made = {ch: json.loads(json.dumps(build(ch, SP[ch]))) for ch in sorted(SP)}
     if '--check' in sys.argv: bad += [ch for ch in made if made[ch] != spec['patched'].get(ch)] + [ch for ch in spec['patched'] if ch not in made]
     elif not bad:
-        fixes = '[\n' + ',\n'.join('  ' + json.dumps(f, ensure_ascii=False, separators=(',', ':')) for f in spec['median_fixes']) + '\n ]'
-        head = json.dumps({**{k: v for k, v in spec.items() if k != 'patched'}, 'median_fixes': '@@'}, ensure_ascii=False, indent=1)[:-2].replace('"@@"', fixes)
+        head = json.dumps({k: v for k, v in spec.items() if k != 'patched'}, ensure_ascii=False, indent=1)[:-2]
         rows = [f'  "{ch}": ' + json.dumps(h, ensure_ascii=False, separators=(',', ':')) for ch, h in made.items()]
         open(SPEC, 'w', encoding='utf-8').write(head + ',\n "patched": {\n' + ',\n'.join(rows) + '\n }\n}\n')
     print('FAIL ' + ''.join(bad) if bad else f'PASS 補筆順 {len(made)} 字')
