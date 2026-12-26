@@ -39,7 +39,6 @@ async function open(lesson:Lesson,bank:boolean){
  root=createRoot(document.getElementById('root')!);await act(async()=>root!.render(React.createElement(App)));
  await waitUntil(()=>!!el(bank?'quiz-bank-station':'quiz-station'));
 }
-async function back(){const before=location.hash;await act(async()=>{history.back();await new Promise(r=>setTimeout(r,30));});await waitUntil(()=>location.hash!==before);}
 function pointer(target:EventTarget,type:string,x:number,y:number){const e=new dom!.window.MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button:0});Object.defineProperties(e,{pointerId:{value:1},isPrimary:{value:true},pointerType:{value:'touch'}});act(()=>target.dispatchEvent(e));}
 async function finishQuiz(){
  for(let i=0;i<12&&!el('quiz-finished');i++){
@@ -95,7 +94,7 @@ test('實際 App 小測驗重玩與晚到下一關，只開新一輪且三星不
 test('小測驗先下一關再晚到重玩，返回還是原結果',async()=>{
  const c=await quizComponent();await finishQuiz();const a=must('btn-replay'),b=must('btn-next-stage');act(()=>{b.click();a.click()});
  console.log('next retry',c.onNextStage.mock.calls.length,!!el('quiz-finished'));expect(c.onNextStage).toHaveBeenCalledTimes(1);expect(el('quiz-finished')).not.toBeNull();
- await remountQuiz(c.onBack,c.onFinish,c.onNextStage);expect(el('quiz-finished')).not.toBeNull();expect(c.onFinish).toHaveBeenCalledTimes(1);await click(must('btn-replay'));expect(el('quiz-progress')?.textContent).toContain('第 1 題');
+ await remountQuiz(c.onBack,c.onFinish,c.onNextStage);expect(el('quiz-finished')).not.toBeNull();expect(c.onFinish).toHaveBeenCalledTimes(1);await click(must('btn-replay'));expect(must('quiz-progress').textContent).toContain('第 1 題');
 });
 test('小測驗完成連點下一關只交棒一次',async()=>{
  const c=await quizComponent();await finishQuiz();const b=must('btn-next-stage');act(()=>{b.click();b.click()});console.log('double next',c.onNextStage.mock.calls.length);expect(c.onNextStage).toHaveBeenCalledTimes(1);
