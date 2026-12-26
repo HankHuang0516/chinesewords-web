@@ -5,9 +5,10 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { OrientationNotice } from '../src/components/OrientationNotice';
+import { ROTATE_NOTICE } from '../src/support/phone-sideways';
 import { say, sayFeedback, stopSaying } from '../src/speech/say';
 
-const NOTICE = '請把手機轉直';
+const NOTICE = ROTATE_NOTICE;
 let dom: JSDOM | undefined;
 let root: Root | undefined;
 let sideways = true;
@@ -46,6 +47,7 @@ test('瀏覽器把提示關掉時，還橫著就再打開；轉直了就不再�
   const notice = document.querySelector<HTMLDialogElement>('[data-testid="orientation-notice"]')!;
   const browserClose = () => act(async () => { notice.open = false; notice.dispatchEvent(new Event('close')); });
   expect(notice.open).toBe(true);
+  expect(notice.querySelector('h2')!.textContent).toBe(NOTICE);
   await browserClose();
   expect(notice.open).toBe(true);
   sideways = false;
