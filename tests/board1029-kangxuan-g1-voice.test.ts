@@ -7,10 +7,10 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { findWireable, judgeRow, kangxuanG1Audit } from '../scripts/kangxuan-g1-voice.mjs';
 
-// 上限（補錄上線後調低）：老師 2060＋非老師 42＋TTS 15。
+// 上限（補錄上線後調低）：老師 2085＋非老師 24＋TTS 0。
 // #1066「早上好/晚上好」改「早安/晚安」新句待老師重錄，TTS 259→262，重錄後調低。
-const NON_TEACHER_BASELINE = 42;
-const TTS_BASELINE = 15;
+const NON_TEACHER_BASELINE = 24;
+const TTS_BASELINE = 0;
 
 describe('board1029 kangxuan g1 voice audit', () => {
   it('逐處對帳未解釋 0、非老師/TTS 不超過 baseline、可接線 0', () => {
@@ -19,7 +19,7 @@ describe('board1029 kangxuan g1 voice audit', () => {
     expect(counts['non-teacher']).toBeLessThanOrEqual(NON_TEACHER_BASELINE);
     expect(counts.tts).toBeLessThanOrEqual(TTS_BASELINE);
     expect(wireable).toEqual([]);
-    expect(missingList.length).toBeGreaterThan(0);
+    expect(missingList).toEqual([]);      // 12/26 全部補齊，之後不准再出現缺老師錄音的台詞
   });
 
   it('負控：舊錯資料（改指非老師檔）會被抓到可接線、非老師數增加', () => {

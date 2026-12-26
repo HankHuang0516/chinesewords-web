@@ -7,23 +7,23 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2117＝老師錄音 2060＋非老師錄音 42＋裝置 TTS 15，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 22 條（見 board1029-missing-teacher-voice.json）。
+總處數 2109＝老師錄音 2085＋非老師錄音 24＋裝置 TTS 0，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 0 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
 
 | 類別 | 老師 | 非老師 | 裝置 TTS |
 |---|---:|---:|---:|
-| char | 271 | 1 | 0 |
+| char | 272 | 0 | 0 |
 | companion-role | 0 | 24 | 0 |
 | dictation-prompt | 4 | 0 | 0 |
 | interface | 16 | 0 | 0 |
-| quiz-clue | 323 | 1 | 14 |
-| quiz-full | 324 | 5 | 1 |
-| sentence | 481 | 9 | 0 |
+| quiz-clue | 330 | 0 | 0 |
+| quiz-full | 330 | 0 | 0 |
+| sentence | 490 | 0 | 0 |
 | story | 95 | 0 | 0 |
-| word | 542 | 2 | 0 |
+| word | 544 | 0 | 0 |
 | wrong-card | 4 | 0 | 0 |
 
 ## 逐處清單（冊課／位置／台詞／音檔／判定）
@@ -515,6 +515,9 @@
 | k1-05 | quiz-full | 有什麼不同？ | k1-05/k1-l05-sent-11.mp3 | teacher |
 | k1-05 | quiz-clue（有什麼不同？） | 有什麼不□？ | k1-05/k1-05-cloze-07.mp3 | teacher |
 | k1-05 | quiz-full | 早安 | k1-05/k1-l05-word-18.mp3 | teacher |
+| k1-05 | quiz-clue（早安） | □安 | k1-05/k1-05-cloze-08.mp3 | teacher |
+| k1-05 | quiz-full | 晚安 | k1-05/k1-l05-word-27.mp3 | teacher |
+| k1-05 | quiz-clue（晚安） | □安 | k1-05/k1-05-cloze-08.mp3 | teacher |
 | k1-05 | quiz-full | 青蛙王子 | k1-05/k1-l05-sent-16.mp3 | teacher |
 | k1-05 | quiz-clue（青蛙王子） | 青蛙□子 | k1-05/k1-05-cloze-09.mp3 | teacher |
 | k1-05 | quiz-full | 你是主人 | k1-05/k1-l05-sent-17.mp3 | teacher |
@@ -1059,6 +1062,7 @@
 | k1b-04 | quiz-full | 我們回家 | k1b-04/k1b-l04-sent-06.mp3 | teacher |
 | k1b-04 | quiz-clue（我們回家） | 我們□家 | k1b-04/k1b-04-cloze-05.mp3 | teacher |
 | k1b-04 | quiz-full | 我把鞋脫了 | k1b-04/k1b-l04-sent-09.mp3 | teacher |
+| k1b-04 | quiz-clue（我把鞋脫了） | 我把鞋□了 | k1b-04/k1b-04-cloze-06.mp3 | teacher |
 | k1b-04 | quiz-full | 這是我爸爸 | k1b-04/k1b-l04-sent-11.mp3 | teacher |
 | k1b-04 | quiz-clue（這是我爸爸） | 這是我□爸 | k1b-04/k1b-04-cloze-07.mp3 | teacher |
 | k1b-04 | quiz-full | 我靠著爸爸 | k1b-04/k1b-l04-sent-13.mp3 | teacher |
@@ -1104,8 +1108,8 @@
 | k1b-05 | sentence（問） | 我問爸爸 | k1b-05/k1b-l05-sent-04.mp3 | teacher |
 | k1b-05 | char（怎） | 怎，怎麼的怎 | k1b-05/k1b-l05-char-03.mp3 | teacher |
 | k1b-05 | word（怎） | 怎麼 | k1b-05/k1b-l05-word-05.mp3 | teacher |
-| k1b-05 | word（怎） | 怎麼了 | k1b-05/k1b-l05-word-06.mp3 | non-teacher |
-| k1b-05 | sentence（怎） | 這怎麼了？ | k1b-05/k1b-l05-sent-05.mp3 | non-teacher |
+| k1b-05 | word（怎） | 怎麼了 | k1b-05/k1b-l05-word-06.mp3 | teacher |
+| k1b-05 | sentence（怎） | 這怎麼了？ | k1b-05/k1b-l05-sent-05.mp3 | teacher |
 | k1b-05 | sentence（怎） | 你怎麼來了？ | k1b-05/k1b-l05-sent-06.mp3 | teacher |
 | k1b-05 | char（做） | 做，做什麼的做 | k1b-05/k1b-l05-char-04.mp3 | teacher |
 | k1b-05 | word（做） | 做什麼 | k1-05/k1-l05-word-11.mp3 | teacher |
@@ -1176,7 +1180,7 @@
 | k1b-05 | quiz-clue（我種下種子） | 我□下種子 | k1b-05/k1b-05-cloze-01.mp3 | teacher |
 | k1b-05 | quiz-full | 我問媽媽 | k1b-05/k1b-l05-sent-03.mp3 | teacher |
 | k1b-05 | quiz-clue（我問媽媽） | 我□媽媽 | k1b-05/k1b-05-cloze-02.mp3 | teacher |
-| k1b-05 | quiz-full | 這怎麼了？ | k1b-05/k1b-l05-sent-05.mp3 | non-teacher |
+| k1b-05 | quiz-full | 這怎麼了？ | k1b-05/k1b-l05-sent-05.mp3 | teacher |
 | k1b-05 | quiz-clue（這怎麼了？） | 這□麼了？ | k1b-05/k1b-05-cloze-03.mp3 | teacher |
 | k1b-05 | quiz-full | 我們一起做 | k1b-05/k1b-l05-sent-08.mp3 | teacher |
 | k1b-05 | quiz-clue（我們一起做） | 我們一起□ | k1-06/k1-06-cloze-05.mp3 | teacher |
@@ -1211,7 +1215,7 @@
 | k1b-05 | quiz-full | 我們是同伴 | k1b-05/k1b-l05-sent-32.mp3 | teacher |
 | k1b-05 | quiz-clue（我們是同伴） | 我們是同□ | k1b-05/k1b-05-cloze-17.mp3 | teacher |
 | k1b-05 | quiz-full | 外公來了 | k1b-05/k1b-l05-sent-27.mp3 | teacher |
-| k1b-05 | quiz-clue（外公來了） | 來了 | k1b-03/k1b-l03-word-09.mp3 | teacher |
+| k1b-05 | quiz-clue（外公來了） | 外□來了 | k1b-05/k1b-05-cloze-18.mp3 | teacher |
 | k1b-05 | story | 我種下小小的種子。 | k1b-05/k1b-l05-story-01.mp3 | teacher |
 | k1b-05 | story | 種子需要水，我澆水。 | k1b-05/k1b-l05-story-02.mp3 | teacher |
 | k1b-05 | story | 陽光好暖，院子裡有花。 | k1b-05/k1b-l05-story-03.mp3 | teacher |
@@ -1252,7 +1256,7 @@
 | k1b-06 | word（酒） | 玩家家酒 | k1b-06/k1b-l06-word-13.mp3 | teacher |
 | k1b-06 | sentence（酒） | 我們玩家家酒 | k1b-06/k1b-l06-sent-13.mp3 | teacher |
 | k1b-06 | sentence（酒） | 家家酒好好玩 | k1b-06/k1b-l06-sent-14.mp3 | teacher |
-| k1b-06 | char（拿） | 拿，拿來的拿 | k1b-06/k1b-l06-char-08.mp3 | non-teacher |
+| k1b-06 | char（拿） | 拿，拿來的拿 | k1b-06/k1b-l06-char-08.mp3 | teacher |
 | k1b-06 | word（拿） | 拿來 | k1b-06/k1b-l06-word-14.mp3 | teacher |
 | k1b-06 | word（拿） | 拿走 | k1b-06/k1b-l06-word-15.mp3 | teacher |
 | k1b-06 | sentence（拿） | 我拿卡片 | k1b-06/k1b-l06-sent-15.mp3 | teacher |
@@ -1261,7 +1265,7 @@
 | k1b-06 | word（卡） | 卡片 | k1b-06/k1b-l06-word-16.mp3 | teacher |
 | k1b-06 | word（卡） | 寫卡片 | k1b-06/k1b-l06-word-17.mp3 | teacher |
 | k1b-06 | sentence（卡） | 這是卡片 | k1b-06/k1b-l06-sent-17.mp3 | teacher |
-| k1b-06 | sentence（卡） | 我寫卡片 | k1b-06/k1b-l06-sent-18.mp3 | non-teacher |
+| k1b-06 | sentence（卡） | 我寫卡片 | k1b-06/k1b-l06-sent-18.mp3 | teacher |
 | k1b-06 | char（片） | 片，卡片的片 | k1b-06/k1b-l06-char-10.mp3 | teacher |
 | k1b-06 | word（片） | 卡片 | k1b-06/k1b-l06-word-16.mp3 | teacher |
 | k1b-06 | word（片） | 一片 | k1b-06/k1b-l06-word-18.mp3 | teacher |
@@ -1275,7 +1279,7 @@
 | k1b-06 | char（寫） | 寫，寫卡片的寫 | k1b-06/k1b-l06-char-12.mp3 | teacher |
 | k1b-06 | word（寫） | 寫卡片 | k1b-06/k1b-l06-word-17.mp3 | teacher |
 | k1b-06 | word（寫） | 寫給 | k1b-06/k1b-l06-word-21.mp3 | teacher |
-| k1b-06 | sentence（寫） | 我寫卡片 | k1b-06/k1b-l06-sent-18.mp3 | non-teacher |
+| k1b-06 | sentence（寫） | 我寫卡片 | k1b-06/k1b-l06-sent-18.mp3 | teacher |
 | k1b-06 | sentence（寫） | 我寫給奶奶 | k1b-06/k1b-l06-sent-23.mp3 | teacher |
 | k1b-06 | char（喜） | 喜，喜歡的喜 | k1b-06/k1b-l06-char-13.mp3 | teacher |
 | k1b-06 | word（喜） | 喜歡 | k1b-06/k1b-l06-word-22.mp3 | teacher |
@@ -1300,6 +1304,7 @@
 | k1b-06 | quiz-full | 奶奶來了 | k1b-06/k1b-l06-sent-01.mp3 | teacher |
 | k1b-06 | quiz-clue（奶奶來了） | □奶來了 | k1b-06/k1b-06-cloze-01.mp3 | teacher |
 | k1b-06 | quiz-full | 我跟著奶奶 | k1b-06/k1b-l06-sent-03.mp3 | teacher |
+| k1b-06 | quiz-clue（我跟著奶奶） | 我□著奶奶 | k1b-06/k1b-06-cloze-02.mp3 | teacher |
 | k1b-06 | quiz-full | 我是小跟班 | k1b-06/k1b-l06-sent-04.mp3 | teacher |
 | k1b-06 | quiz-clue（我是小跟班） | 我是小跟□ | k1b-06/k1b-06-cloze-03.mp3 | teacher |
 | k1b-06 | quiz-full | 我在床上 | k1b-06/k1b-l06-sent-07.mp3 | teacher |
@@ -1322,7 +1327,7 @@
 | k1b-06 | quiz-clue（卡片在桌上） | 卡□在桌上 | k1b-06/k1b-06-cloze-12.mp3 | teacher |
 | k1b-06 | quiz-full | 我給你花 | k1b-06/k1b-l06-sent-21.mp3 | teacher |
 | k1b-06 | quiz-clue（我給你花） | 我□你花 | k1b-06/k1b-06-cloze-13.mp3 | teacher |
-| k1b-06 | quiz-full | 我寫卡片 | k1b-06/k1b-l06-sent-18.mp3 | non-teacher |
+| k1b-06 | quiz-full | 我寫卡片 | k1b-06/k1b-l06-sent-18.mp3 | teacher |
 | k1b-06 | quiz-clue（我寫卡片） | 我□卡片 | k1b-06/k1b-06-cloze-09.mp3 | teacher |
 | k1b-06 | quiz-full | 卡片給奶奶 | k1b-06/k1b-l06-sent-22.mp3 | teacher |
 | k1b-06 | quiz-clue（卡片給奶奶） | 卡片□奶奶 | k1b-06/k1b-06-cloze-14.mp3 | teacher |
@@ -1333,8 +1338,7 @@
 | k1b-06 | quiz-full | 奶奶您好 | k1b-06/k1b-l06-sent-28.mp3 | teacher |
 | k1b-06 | quiz-clue（奶奶您好） | 奶奶□好 | k1b-06/k1b-06-cloze-17.mp3 | teacher |
 | k1b-06 | quiz-full | 我們都來了 | k1b-06/k1b-l06-sent-30.mp3 | teacher |
-| k1b-06 | quiz-clue（我們都來了） | 我們 | k1-03/k1-l03-word-21.mp3 | teacher |
-| k1b-06 | quiz-clue（我們都來了） | 來了 | k1b-03/k1b-l03-word-09.mp3 | teacher |
+| k1b-06 | quiz-clue（我們都來了） | 我們□來了 | k1b-06/k1b-06-cloze-18.mp3 | teacher |
 | k1b-06 | quiz-full | 奶奶好歡喜 | k1b-06/k1b-l06-sent-25.mp3 | teacher |
 | k1b-06 | quiz-clue（奶奶好歡喜） | 奶奶好歡□ | k1b-06/k1b-06-cloze-19.mp3 | teacher |
 | k1b-06 | story | 奶奶來了，我跟著奶奶。 | k1b-06/k1b-l06-story-01.mp3 | teacher |
@@ -1452,6 +1456,7 @@
 | k1b-07 | quiz-full | 雲更大了 | k1b-07/k1b-l07-sent-24.mp3 | teacher |
 | k1b-07 | quiz-clue（雲更大了） | 雲□大了 | k1b-07/k1b-07-cloze-08.mp3 | teacher |
 | k1b-07 | quiz-full | 花好漂亮 | k1b-07/k1b-l07-sent-26.mp3 | teacher |
+| k1b-07 | quiz-clue（花好漂亮） | 花好□亮 | k1b-07/k1b-07-cloze-17.mp3 | teacher |
 | k1b-07 | quiz-full | 陽光好亮 | k1b-07/k1b-l07-sent-29.mp3 | teacher |
 | k1b-07 | quiz-clue（陽光好亮） | 陽光好□ | k1b-07/k1b-07-cloze-18.mp3 | teacher |
 | k1b-07 | quiz-full | 雲更漂亮 | k1b-07/k1b-07-quiz-1029-21.mp3 | teacher |
@@ -1524,8 +1529,8 @@
 | k1b-08 | char（魚） | 魚，金魚的魚 | k1b-08/k1b-l08-char-13.mp3 | teacher |
 | k1b-08 | word（魚） | 金魚 | k1b-08/k1b-l08-word-23.mp3 | teacher |
 | k1b-08 | word（魚） | 魚缸 | k1b-08/k1b-l08-word-24.mp3 | teacher |
-| k1b-08 | sentence（魚） | 金魚游水 | k1b-08/k1b-l08-sent-24.mp3 | non-teacher |
-| k1b-08 | sentence（魚） | 魚在缸裡 | k1b-08/k1b-l08-sent-25.mp3 | non-teacher |
+| k1b-08 | sentence（魚） | 金魚游水 | k1b-08/k1b-l08-sent-24.mp3 | teacher |
+| k1b-08 | sentence（魚） | 魚在缸裡 | k1b-08/k1b-l08-sent-25.mp3 | teacher |
 | k1b-08 | char（缸） | 缸，魚缸的缸 | k1b-08/k1b-l08-char-14.mp3 | teacher |
 | k1b-08 | word（缸） | 魚缸 | k1b-08/k1b-l08-word-24.mp3 | teacher |
 | k1b-08 | word（缸） | 水缸 | k1b-08/k1b-l08-word-25.mp3 | teacher |
@@ -1537,9 +1542,9 @@
 | k1b-08 | sentence（金） | 金魚來了 | k1b-08/k1b-l08-sent-28.mp3 | teacher |
 | k1b-08 | sentence（金） | 金光在水面 | k1b-08/k1b-l08-sent-29.mp3 | teacher |
 | k1b-08 | char（游） | 游，游水的游 | k1b-08/k1b-l08-char-16.mp3 | teacher |
-| k1b-08 | word（游） | 游水 | k1b-08/k1b-l08-word-27.mp3 | non-teacher |
+| k1b-08 | word（游） | 游水 | k1b-08/k1b-l08-word-27.mp3 | teacher |
 | k1b-08 | word（游） | 游來 | k1b-08/k1b-l08-word-28.mp3 | teacher |
-| k1b-08 | sentence（游） | 金魚游水 | k1b-08/k1b-l08-sent-24.mp3 | non-teacher |
+| k1b-08 | sentence（游） | 金魚游水 | k1b-08/k1b-l08-sent-24.mp3 | teacher |
 | k1b-08 | sentence（游） | 魚游來游去 | k1b-08/k1b-l08-sent-30.mp3 | teacher |
 | k1b-08 | quiz-full | 妹妹來了 | k1b-08/k1b-l08-sent-01.mp3 | teacher |
 | k1b-08 | quiz-clue（妹妹來了） | □妹來了 | k1b-08/k1b-08-cloze-01.mp3 | teacher |
@@ -1548,7 +1553,7 @@
 | k1b-08 | quiz-full | 一雙雨鞋 | k1b-08/k1b-l08-sent-05.mp3 | teacher |
 | k1b-08 | quiz-clue（一雙雨鞋） | 一□雨鞋 | k1b-08/k1b-08-cloze-03.mp3 | teacher |
 | k1b-08 | quiz-full | 我穿雨鞋 | k1b-08/k1b-l08-sent-07.mp3 | teacher |
-| k1b-08 | quiz-clue（我穿雨鞋） | 雨鞋 | k1b-08/k1b-l08-word-03.mp3 | teacher |
+| k1b-08 | quiz-clue（我穿雨鞋） | 我□雨鞋 | k1b-08/k1b-08-cloze-04.mp3 | teacher |
 | k1b-08 | quiz-full | 妹妹穿雨鞋 | k1b-08/k1b-l08-sent-04.mp3 | teacher |
 | k1b-08 | quiz-clue（妹妹穿雨鞋） | 妹妹穿□鞋 | k1b-08/k1b-08-cloze-05.mp3 | teacher |
 | k1b-08 | quiz-full | 雨滴落下來 | k1b-08/k1b-l08-sent-09.mp3 | teacher |
@@ -1571,8 +1576,8 @@
 | k1b-08 | quiz-clue（水面有花） | 水□有花 | k1b-08/k1b-08-cloze-14.mp3 | teacher |
 | k1b-08 | quiz-full | 裡面有魚 | k1b-08/k1b-l08-sent-23.mp3 | teacher |
 | k1b-08 | quiz-clue（裡面有魚） | 裡□有魚 | k1b-08/k1b-08-cloze-15.mp3 | teacher |
-| k1b-08 | quiz-full | 金魚游水 | k1b-08/k1b-l08-sent-24.mp3 | non-teacher |
-| k1b-08 | quiz-clue（金魚游水） | 游水 | k1b-08/k1b-l08-word-27.mp3 | non-teacher |
+| k1b-08 | quiz-full | 金魚游水 | k1b-08/k1b-l08-sent-24.mp3 | teacher |
+| k1b-08 | quiz-clue（金魚游水） | 金□游水 | k1b-08/k1b-08-cloze-16.mp3 | teacher |
 | k1b-08 | quiz-full | 魚缸裡有魚 | k1b-08/k1b-l08-sent-26.mp3 | teacher |
 | k1b-08 | quiz-clue（魚缸裡有魚） | 魚□裡有魚 | k1b-08/k1b-08-cloze-17.mp3 | teacher |
 | k1b-08 | quiz-full | 金魚來了 | k1b-08/k1b-l08-sent-28.mp3 | teacher |
@@ -1749,7 +1754,7 @@
 | k1b-10 | char（神） | 神，神奇的神 | k1b-10/k1b-l10-char-08.mp3 | teacher |
 | k1b-10 | word（神） | 神奇 | k1b-10/k1b-l10-word-13.mp3 | teacher |
 | k1b-10 | word（神） | 大神 | k1b-10/k1b-l10-word-14.mp3 | teacher |
-| k1b-10 | sentence（神） | 風箏好神奇 | k1b-10/k1b-l10-sent-13.mp3 | non-teacher |
+| k1b-10 | sentence（神） | 風箏好神奇 | k1b-10/k1b-l10-sent-13.mp3 | teacher |
 | k1b-10 | sentence（神） | 神奇的雲 | k1b-10/k1b-l10-sent-14.mp3 | teacher |
 | k1b-10 | char（奇） | 奇，神奇的奇 | k1b-10/k1b-l10-char-09.mp3 | teacher |
 | k1b-10 | word（奇） | 神奇 | k1b-10/k1b-l10-word-13.mp3 | teacher |
@@ -1765,7 +1770,7 @@
 | k1b-10 | word（跳） | 跳高 | k1b-10/k1b-l10-word-18.mp3 | teacher |
 | k1b-10 | word（跳） | 跳一跳 | k1b-10/k1b-l10-word-19.mp3 | teacher |
 | k1b-10 | sentence（跳） | 我跳一跳 | k1b-10/k1b-l10-sent-19.mp3 | teacher |
-| k1b-10 | sentence（跳） | 跳得好高 | k1b-10/k1b-l10-sent-20.mp3 | non-teacher |
+| k1b-10 | sentence（跳） | 跳得好高 | k1b-10/k1b-l10-sent-20.mp3 | teacher |
 | k1b-10 | char（笑） | 笑，笑了的笑 | k1b-10/k1b-l10-char-12.mp3 | teacher |
 | k1b-10 | word（笑） | 笑了 | k1b-10/k1b-l10-word-20.mp3 | teacher |
 | k1b-10 | word（笑） | 大笑 | k1b-10/k1b-l10-word-21.mp3 | teacher |
@@ -1807,7 +1812,7 @@
 | k1b-10 | quiz-clue（我放風箏） | 我放風□ | k1b-10/k1b-10-cloze-07.mp3 | teacher |
 | k1b-10 | quiz-full | 太陽升起 | k1b-10/k1b-l10-sent-12.mp3 | teacher |
 | k1b-10 | quiz-clue（太陽升起） | 太陽□起 | k1b-10/k1b-10-cloze-08.mp3 | teacher |
-| k1b-10 | quiz-full | 風箏好神奇 | k1b-10/k1b-l10-sent-13.mp3 | non-teacher |
+| k1b-10 | quiz-full | 風箏好神奇 | k1b-10/k1b-l10-sent-13.mp3 | teacher |
 | k1b-10 | quiz-clue（風箏好神奇） | 風箏好□奇 | k1b-10/k1b-10-cloze-09.mp3 | teacher |
 | k1b-10 | quiz-full | 風箏在天上 | k1b-10/k1b-l10-sent-11.mp3 | teacher |
 | k1b-10 | quiz-clue（風箏在天上） | 風箏在天□ | k1b-10/k1b-10-cloze-10.mp3 | teacher |
@@ -1931,6 +1936,7 @@
 | k1b-11 | quiz-full | 我知道 | k1b-11/k1b-l11-sent-11.mp3 | teacher |
 | k1b-11 | quiz-clue（我知道） | 我□道 | k1b-11/k1b-11-cloze-07.mp3 | teacher |
 | k1b-11 | quiz-full | 我知道了 | k1b-11/k1b-l11-sent-13.mp3 | teacher |
+| k1b-11 | quiz-clue（我知道了） | 我知□了 | k1b-11/k1b-11-cloze-08.mp3 | teacher |
 | k1b-11 | quiz-full | 你好嗎 | k1b-11/k1b-l11-sent-15.mp3 | teacher |
 | k1b-11 | quiz-clue（你好嗎） | 你好□ | k1b-11/k1b-11-cloze-09.mp3 | teacher |
 | k1b-11 | quiz-full | 這時我唱歌 | k1b-11/k1b-l11-sent-10.mp3 | teacher |
@@ -2013,7 +2019,7 @@
 | k1b-12 | char（兒） | 兒，兒子的兒 | k1b-12/k1b-l12-char-11.mp3 | teacher |
 | k1b-12 | word（兒） | 兒子 | k1b-12/k1b-l12-word-17.mp3 | teacher |
 | k1b-12 | word（兒） | 魚兒 | k1b-12/k1b-l12-word-18.mp3 | teacher |
-| k1b-12 | sentence（兒） | 魚兒游水 | k1b-12/k1b-l12-sent-21.mp3 | non-teacher |
+| k1b-12 | sentence（兒） | 魚兒游水 | k1b-12/k1b-l12-sent-21.mp3 | teacher |
 | k1b-12 | sentence（兒） | 兒子來了 | k1b-12/k1b-l12-sent-22.mp3 | teacher |
 | k1b-12 | char（吧） | 好吧的吧 | k1b-12/k1b-l12-char-12.mp3 | teacher |
 | k1b-12 | word（吧） | 好吧 | k1b-12/k1b-l12-word-19.mp3 | teacher |
@@ -2061,9 +2067,10 @@
 | k1b-12 | quiz-full | 水清清的 | k1b-12/k1b-l12-sent-12.mp3 | teacher |
 | k1b-12 | quiz-clue（水清清的） | 水清清□ | k1b-12/k1b-12-cloze-10.mp3 | teacher |
 | k1b-12 | quiz-full | 休息一下 | k1b-12/k1b-l12-sent-17.mp3 | teacher |
+| k1b-12 | quiz-clue（休息一下） | □息一下 | k1b-12/k1b-12-cloze-11.mp3 | teacher |
 | k1b-12 | quiz-full | 休息好了 | k1b-12/k1b-l12-sent-19.mp3 | teacher |
 | k1b-12 | quiz-clue（休息好了） | 休□好了 | k1b-12/k1b-12-cloze-12.mp3 | teacher |
-| k1b-12 | quiz-full | 魚兒游水 | k1b-12/k1b-l12-sent-21.mp3 | non-teacher |
+| k1b-12 | quiz-full | 魚兒游水 | k1b-12/k1b-l12-sent-21.mp3 | teacher |
 | k1b-12 | quiz-clue（魚兒游水） | 魚□游水 | k1b-12/k1b-12-cloze-13.mp3 | teacher |
 | k1b-12 | quiz-full | 我們走吧 | k1b-12/k1b-l12-sent-23.mp3 | teacher |
 | k1b-12 | quiz-clue（我們走吧） | 我們走□ | k1b-12/k1b-12-cloze-14.mp3 | teacher |
@@ -2100,21 +2107,6 @@
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | teacher |
 | common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
 | common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
-| k1-05 | quiz-clue（早安） | 安 | — | tts |
-| k1-05 | quiz-clue（晚安） | 安 | — | tts |
-| k1b-04 | quiz-clue（我把鞋脫了） | 我把鞋 | — | tts |
-| k1b-04 | quiz-clue（我把鞋脫了） | 了 | — | tts |
-| k1b-05 | quiz-clue（外公來了） | 外 | — | tts |
-| k1b-06 | quiz-clue（我跟著奶奶） | 我 | — | tts |
-| k1b-06 | quiz-clue（我跟著奶奶） | 著奶奶 | — | tts |
-| k1b-07 | quiz-clue（花好漂亮） | 花好 | — | tts |
-| k1b-07 | quiz-clue（花好漂亮） | 亮 | — | tts |
-| k1b-08 | quiz-clue（我穿雨鞋） | 我 | — | tts |
-| k1b-08 | quiz-clue（金魚游水） | 金 | — | tts |
-| k1b-11 | quiz-clue（我知道了） | 我知 | — | tts |
-| k1b-11 | quiz-clue（我知道了） | 了 | — | tts |
-| k1b-12 | quiz-clue（休息一下） | 息一下 | — | tts |
-| k1-05 | quiz-full | 晚安 | — | tts |
 | common | dictation-prompt | 在白紙上寫寫看 | dictation/prompt-01.mp3.b64 | teacher |
 | common | dictation-prompt | 想一想，慢慢寫寫看 | dictation/prompt-02.mp3.b64 | teacher |
 | common | dictation-prompt | 下一題 | dictation/prompt-next.mp3.b64 | teacher |
