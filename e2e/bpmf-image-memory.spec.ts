@@ -1,3 +1,4 @@
+import { BACK_BURST_MS } from '../src/navigation/back-burst';
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -49,6 +50,8 @@ test('返回首頁 scrollY 精確還原 600', async ({ page }) => {
   expect(decodeURIComponent(new URL(page.url()).hash).endsWith('/char/' + symbol + '/image')).toBe(true);
   await page.goBack();
   await expect(page).toHaveURL(/#\/lesson\/bpmf-\d+$/);
+  // 刻意再退一次；0.3 秒內的第二下會當成連按，留在地圖。
+  await page.waitForTimeout(BACK_BURST_MS + 50);
   await page.goBack();
   await expect(page).toHaveURL(/#\/?$/);
   // 保留延遲語音提示出現後的驗證，避免只檢查初次還原。
