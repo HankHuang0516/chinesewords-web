@@ -66,5 +66,6 @@ QuizBank 缺音逐入口對帳（Dot 複審，`node scripts/board1060-quizbank-m
   （243 個字＋讀音），`node tools/check_voice.mjs --write-indexes` 會寫進共用索引，不另存音檔；
   讀音對不上由 `scripts/voice-mapping-guard.mjs` 的 `wrongCardProblems` 擋。
 - 之後自己錄的單字：清單 `kind` 用 `card`、`lesson` 用 `common`、文字「字（注音）」。
+- 同音字共用一支（12/26）：文字只寫「（注音）」，例如「（ㄉㄥ）」，「燈」「登」都播這一支。查的順序是「字（注音）」→ 本課字卡 →「（注音）」；都沒有才照舊只念重試詞。第一批 142 個讀音剪自老師字卡的第一個字，清單在 `docs/voice/manifest-additions-card1060.json`。
 - 下載：上千支單字不排進預先下載；進到一題時 `usePreloadWrongCards` 先抓那一題選項的單字，
   放錯不用等。開課 0 支、每題不超過選項數，由 `e2e/board1060-card-preload.spec.ts` 量。

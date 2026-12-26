@@ -5,7 +5,7 @@ import type { Lesson } from '../src/data/types';
 
 // 看板 #1060：選錯字的單字錄音上千支。開課一支都不抓；進到一題先抓那題的選項，放錯就不用等。
 const common = JSON.parse(readFileSync('public/voice/common/index.json', 'utf8')) as { files: Record<string, string>; warm: string[] };
-const cards = new Map(Object.entries(common.files).filter(([key]) => /^[\u4e00-\u9fff]（.+）$/.test(key)).map(([key, file]) => [file, key]));
+const cards = new Map(Object.entries(common.files).filter(([key]) => /^[\u4e00-\u9fff]?（.+）$/.test(key)).map(([key, file]) => [file, key]));
 const LESSON = 'hanlin-g3-b-l10';
 const lesson = JSON.parse(readFileSync(`public/content/${LESSON}.json`, 'utf8')) as Lesson;
 
@@ -46,8 +46,10 @@ for (const [name, path] of [
     await expect(tiles.first()).toBeVisible();
     await settle(page);
     const options = await tiles.evaluateAll((els) => els.map((el) => el.getAttribute('data-char') ?? el.textContent!.trim()));
+    // 同音字共用的錄音只寫注音「（ㄉㄥ）」，不寫字：對這一課各字的注音。
+    const readings = new Set(JSON.stringify(lesson).match(/"z(?:huyin)?":"[^"]+"/g)!.map((m) => `（${m.split('"')[3]}）`));
     expect(got.size).toBeLessThanOrEqual(options.length);
-    expect([...got].filter((key) => !options.includes(key[0])), '抓到不是這一題的字').toEqual([]);
+    expect([...got].filter((key) => key.startsWith('（') ? !readings.has(key) : !options.includes(key[0])), '抓到不是這一題的字').toEqual([]);
     if (name === '拼句') expect(got.size, '拼句的常用字大多有借到錄音').toBeGreaterThan(0);
     console.log(`${name}：選項 ${options.join('')}（${options.length} 張），抓了 ${got.size} 支 ${[...got].join('、')}`);
   });

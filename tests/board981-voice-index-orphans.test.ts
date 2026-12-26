@@ -44,6 +44,8 @@ function sayableTexts(): Set<string> {
     try { data = JSON.parse(readFileSync(join(dir, fn), 'utf8')); } catch { continue; }
     for (const lesson of (Array.isArray(data) ? data : [data]) as any[]) {
       if (!lesson || typeof lesson !== 'object' || !Array.isArray(lesson.chars)) continue;
+      // 看板 #1060：選錯字時照畫面注音念「（ㄉㄥ）」，這個注音要真的在課文裡出現過。
+      for (const [, z] of JSON.stringify(lesson).matchAll(/"(?:z|zhuyin)":"([^"]+)"/g)) add(`（${z}）`);
       for (const c of lesson.chars) {
         add(c.say);
         add(`「${c.char}」學完了！`);

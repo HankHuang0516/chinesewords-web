@@ -9,9 +9,6 @@ const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const han = (t: string) => [...t].filter((c) => /[\u4e00-\u9fff]/.test(c));
 const heReadings = (chars: string[], readings: (string | null)[]) => readings.filter((_, i) => chars[i] === '和');
 
-// 還沒重錄的一句（翰林四下第 5 課故事），輪到四年級時換掉，換好就從這裡拿掉。
-const PENDING = ['hanlin-g4-b-l05/hanlin-g4-b-l05-story-05.mp3'];
-
 function screenReadings(): Map<string, string> {
   const out = new Map<string, string>();
   const walk = (node: unknown): void => {
@@ -44,9 +41,7 @@ it('老師錄音的「和」，清單讀音跟畫面一樣', () => {
     .filter((e) => !e.alias && e.text.includes('和') && teacher.has(e.file.replace('public/voice/', '')));
   const screen = screenReadings();
   expect(entries.length).toBeGreaterThanOrEqual(25);
-  const pending = (e: Entry) => PENDING.includes(e.file.replace('public/voice/', ''));
-  expect(wrong(entries.filter((e) => !pending(e)), screen)).toEqual([]);
-  expect(wrong(entries.filter(pending), screen)).toHaveLength(PENDING.length);
+  expect(wrong(entries, screen)).toEqual([]);
   const sample = entries.find((e) => e.text === '我和你玩')!;
   expect(wrong([{ ...sample, zhuyin: sample.zhuyin.replace('ㄏㄢˋ', 'ㄏㄜˊ') }], screen)).toHaveLength(1);
 });
