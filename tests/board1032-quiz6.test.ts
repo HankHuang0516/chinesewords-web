@@ -16,7 +16,7 @@ describe('board1032 quiz 6-char prompt size', () => {
     const src = readFileSync(new URL('../src/screens/Quiz.tsx', import.meta.url), 'utf8');
     expect(src).toContain('data-long-prompt={item.ruby.length >= 6}');
   });
-  it('全站 6 格題盤點：71 處、去重 68 題，全部走 m', () => {
+  it('全站 6 格題盤點：72 處、去重 69 題，全部走 m', () => {
     const dir = new URL('../public/content/', import.meta.url);
     let total = 0;
     const uniq = new Set<string>();
@@ -33,7 +33,7 @@ describe('board1032 quiz 6-char prompt size', () => {
         }
       }
     }
-    expect(total).toBe(71);
-    expect(uniq.size).toBe(68);
+    expect(total).toBe(72);
+    expect(uniq.size).toBe(69);
   });
 });

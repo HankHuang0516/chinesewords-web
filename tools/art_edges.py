@@ -26,7 +26,7 @@ from PIL import Image
 
 WHITE, FULL, NEAR, WIDE = 236, .92, .06, .05
 # 白線本來就是畫的一部分
-ALLOW = {'nani-g2-a-l11/1urgrq1': '八格連環圖，白線是分格'}
+ALLOW = {'nani-g2-a-l11/0y03i94': '八格連環圖，白線是分格'}
 
 def load(path):
     raw = open(path, 'rb').read()

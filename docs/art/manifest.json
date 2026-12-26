@@ -6308,18 +6308,6 @@
    ]
   },
   {
-   "id": "hanlin-g1-b-l09/1whmjto",
-   "path": "public/art/hanlin-g1-b-l09/1whmjto.webp",
-   "kind": "生字句子圖",
-   "lesson": "hanlin-g1-b-l09",
-   "art": "朋友伸手幫助他",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句",
-    "小測驗"
-   ]
-  },
-  {
    "id": "hanlin-g1-b-l09/1o1hf0g",
    "path": "public/art/hanlin-g1-b-l09/1o1hf0g.webp",
    "kind": "生字句子圖",
@@ -6391,11 +6379,11 @@
    ]
   },
   {
-   "id": "hanlin-g1-b-l09/1nltvn3",
-   "path": "public/art/hanlin-g1-b-l09/1nltvn3.webp",
+   "id": "hanlin-g1-b-l09/1um4z8j",
+   "path": "public/art/hanlin-g1-b-l09/1um4z8j.webp",
    "kind": "測驗圖",
    "lesson": "hanlin-g1-b-l09",
-   "art": "小朋友安心睡覺",
+   "art": "小朋友躺在床上睡得很舒服",
    "maxBytes": 61440,
    "screens": [
     "小測驗"
@@ -23420,18 +23408,6 @@
    ]
   },
   {
-   "id": "nani-g1-b-l03/1dyut92",
-   "path": "public/art/nani-g1-b-l03/1dyut92.webp",
-   "kind": "生字句子圖",
-   "lesson": "nani-g1-b-l03",
-   "art": "男孩跳起來笑",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句",
-    "小測驗"
-   ]
-  },
-  {
    "id": "nani-g1-b-l03/0ocn6yg",
    "path": "public/art/nani-g1-b-l03/0ocn6yg.webp",
    "kind": "生字句子圖",
@@ -24244,6 +24220,18 @@
    "kind": "生字句子圖",
    "lesson": "nani-g1-b-l05",
    "art": "女孩把球還給男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g1-b-l05/14txx1y",
+   "path": "public/art/nani-g1-b-l05/14txx1y.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g1-b-l05",
+   "art": "女孩和男孩一起玩球",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句",
@@ -29375,17 +29363,6 @@
    ]
   },
   {
-   "id": "nani-g4-a-l05/0qnwyxq",
-   "path": "public/art/nani-g4-a-l05/0qnwyxq.webp",
-   "kind": "生字句子圖",
-   "lesson": "nani-g4-a-l05",
-   "art": "生活情境：她挑了一本喜歡的故事書",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句"
-   ]
-  },
-  {
    "id": "nani-g4-a-l05/0p7o9z7",
    "path": "public/art/nani-g4-a-l05/0p7o9z7.webp",
    "kind": "生字句子圖",
@@ -33223,18 +33200,6 @@
    ]
   },
   {
-   "id": "nani-g4-b-l01/03tps87",
-   "path": "public/art/nani-g4-b-l01/03tps87.webp",
-   "kind": "生字句子圖",
-   "lesson": "nani-g4-b-l01",
-   "art": "生活情境：油鍋裡的薯條炸得金黃",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句",
-    "小測驗"
-   ]
-  },
-  {
    "id": "nani-g4-b-l01/0uyextz",
    "path": "public/art/nani-g4-b-l01/0uyextz.webp",
    "kind": "生字句子圖",
@@ -36467,18 +36432,6 @@
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句"
-   ]
-  },
-  {
-   "id": "nani-g4-b-l08/04uldz3",
-   "path": "public/art/nani-g4-b-l08/04uldz3.webp",
-   "kind": "生字句子圖",
-   "lesson": "nani-g4-b-l08",
-   "art": "生活情境：她把種子撒在泥土裡",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句",
-    "小測驗"
    ]
   },
   {
@@ -40294,6 +40247,17 @@
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
+   ]
+  },
+  {
+   "id": "hanlin-g1-b-l09/1t2f249",
+   "path": "public/art/hanlin-g1-b-l09/1t2f249.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g1-b-l09",
+   "art": "小朋友跑得很快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
    ]
   },
   {
@@ -46393,6 +46357,19 @@
    ]
   },
   {
+   "id": "nani-g3-b-l04/0rfrowz",
+   "path": "public/art/nani-g3-b-l04/0rfrowz.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g3-b-l04",
+   "art": "生活情境：古代的差人騎馬替官府送信件",
+   "maxBytes": 122880,
+   "screens": [
+    "生字例句",
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
    "id": "nani-g3-b-l04/0c4sdsf",
    "path": "public/art/nani-g3-b-l04/0c4sdsf.webp",
    "kind": "生字句子圖",
@@ -51753,11 +51730,11 @@
    ]
   },
   {
-   "id": "nani-g5-a-l07/07tqyvj",
-   "path": "public/art/nani-g5-a-l07/07tqyvj.webp",
+   "id": "nani-g5-a-l07/05746nt",
+   "path": "public/art/nani-g5-a-l07/05746nt.webp",
    "kind": "生字句子圖",
    "lesson": "nani-g5-a-l07",
-   "art": "畫面呈現：貓咪伸出爪子，輕輕抓著毛線球",
+   "art": "畫面呈現：貓咪伸出爪子，抓著地上的毛線球",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句",
@@ -55866,6 +55843,18 @@
    "kind": "生字句子圖",
    "lesson": "nani-g5-b-l08",
    "art": "畫面呈現：吃飯時慢慢咀嚼，對腸胃較好",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "nani-g5-b-l08/0d6z7e6",
+   "path": "public/art/nani-g5-b-l08/0d6z7e6.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g5-b-l08",
+   "art": "畫面呈現：吃飯要細嚼慢嚥，對腸胃較好",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句",
@@ -66793,6 +66782,18 @@
    ]
   },
   {
+   "id": "nani-g2-a-l05/0mde7ar",
+   "path": "public/art/nani-g2-a-l05/0mde7ar.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g2-a-l05",
+   "art": "小朋友在花園裡種下種子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
    "id": "nani-g2-a-l05/1bctzww",
    "path": "public/art/nani-g2-a-l05/1bctzww.webp",
    "kind": "生字句子圖",
@@ -68507,11 +68508,11 @@
    ]
   },
   {
-   "id": "nani-g2-a-l11/1urgrq1",
-   "path": "public/art/nani-g2-a-l11/1urgrq1.webp",
+   "id": "nani-g2-a-l11/0y03i94",
+   "path": "public/art/nani-g2-a-l11/0y03i94.webp",
    "kind": "生字句子圖",
    "lesson": "nani-g2-a-l11",
-   "art": "用米粉做湯圓",
+   "art": "用糯米粉做湯圓",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句",
@@ -92159,11 +92160,11 @@
    ]
   },
   {
-   "id": "hanlin-g5-b-l03/0twpqg8",
-   "path": "public/art/hanlin-g5-b-l03/0twpqg8.webp",
+   "id": "hanlin-g5-b-l03/0pdhs9v",
+   "path": "public/art/hanlin-g5-b-l03/0pdhs9v.webp",
    "kind": "測驗圖",
    "lesson": "hanlin-g5-b-l03",
-   "art": "3D黏土風、兒童友善插圖：宇宙飛船飛向太空站，圓潤造型、柔和光線、明亮色彩",
+   "art": "宇宙船飛向太空站",
    "maxBytes": 61440,
    "screens": [
     "小測驗"
@@ -105763,6 +105764,17 @@
    ]
   },
   {
+   "id": "hanlin-g3-a-l01/1siwj5w",
+   "path": "public/art/hanlin-g3-a-l01/1siwj5w.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g3-a-l01",
+   "art": "生活情境：放學後我在校門口等待媽媽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
    "id": "hanlin-g3-a-l01/1sqa606",
    "path": "public/art/hanlin-g3-a-l01/1sqa606.webp",
    "kind": "生字句子圖",
@@ -110911,6 +110923,17 @@
    ]
   },
   {
+   "id": "hanlin-g3-b-l03/0x8zsdr",
+   "path": "public/art/hanlin-g3-b-l03/0x8zsdr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g3-b-l03",
+   "art": "生活情境：喝牛奶能讓骨骼更強壯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
    "id": "hanlin-g3-b-l03/0kpibor",
    "path": "public/art/hanlin-g3-b-l03/0kpibor.webp",
    "kind": "生字句子圖",
@@ -115865,6 +115888,17 @@
    ]
   },
   {
+   "id": "hanlin-g6-a-l04/0xxim8x",
+   "path": "public/art/hanlin-g6-a-l04/0xxim8x.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l04",
+   "art": "傳統建築的屋簷向上翹起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
    "id": "hanlin-g6-a-l04/02zf9z1",
    "path": "public/art/hanlin-g6-a-l04/02zf9z1.webp",
    "kind": "生字句子圖",
@@ -116968,6 +117002,17 @@
    "kind": "生字句子圖",
    "lesson": "hanlin-g6-a-l08",
    "art": "他撇開煩惱專心準備考試",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句"
+   ]
+  },
+  {
+   "id": "hanlin-g6-a-l08/1twcevt",
+   "path": "public/art/hanlin-g6-a-l08/1twcevt.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g6-a-l08",
+   "art": "他坐在書桌前認真練字",
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句"
@@ -120545,17 +120590,6 @@
    ]
   },
   {
-   "id": "hanlin-g6-b-l07/1hpyy0r",
-   "path": "public/art/hanlin-g6-b-l07/1hpyy0r.webp",
-   "kind": "生字句子圖",
-   "lesson": "hanlin-g6-b-l07",
-   "art": "湯匙舀起熱湯香氣撲鼻",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句"
-   ]
-  },
-  {
    "id": "hanlin-g6-b-l07/0sbrpwa",
    "path": "public/art/hanlin-g6-b-l07/0sbrpwa.webp",
    "kind": "生字句子圖",
@@ -122186,6 +122220,18 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "nani-g3-a-l03/0nl58al",
+   "path": "public/art/nani-g3-a-l03/0nl58al.webp",
+   "kind": "生字句子圖",
+   "lesson": "nani-g3-a-l03",
+   "art": "生活情境：今天有特別的表演",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
    ]
   },
   {
