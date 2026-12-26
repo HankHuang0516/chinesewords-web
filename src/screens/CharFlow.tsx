@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData, Lesson, RubyChar } from '../data/types';
 import { SentenceLine } from '../components/SentenceLine';
-import storyWordList from '../story/story-words.json';
+import sentenceWordList from '../story/sentence-words.json';
 import { otherReadingIn } from '../data/reading';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
@@ -455,7 +455,7 @@ export function CharFlow({
   onDictationResult: (score: number, pending: boolean) => void;
 }) {
   /** 換行不拆開的詞：故事詞表＋這一課的語詞 */
-  const sentenceWords = useMemo(() => new Set([...storyWordList, ...lesson.chars.flatMap((c) => c.words.map((w) => w.w))]), [lesson]);
+  const sentenceWords = useMemo(() => new Set([...sentenceWordList, ...lesson.chars.flatMap((c) => c.words.map((w) => w.w))]), [lesson]);
   const [strokeDone, setStrokeDone] = useState(false);
   const [wordDone, setWordDone] = useState(false);
   const [zhuyinRevealed, setZhuyinRevealed] = useState(false);

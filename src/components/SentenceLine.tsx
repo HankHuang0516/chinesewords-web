@@ -13,7 +13,7 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
   hideZhuyinLabel?: boolean;
 }) {
   const line = useRef<HTMLSpanElement>(null);
-  const [rows, setRows] = useState<number[]>([]);
+  const [rows, setRows] = useState<{ count: number; hang: number }[]>([]);
   const groups = rubyGroups(ruby, true);
 
   useLayoutEffect(() => {
@@ -29,9 +29,17 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
     const measure = () => {
       const style = getComputedStyle(el);
       const room = el.getBoundingClientRect().width - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
-      const parts = [...el.querySelectorAll<HTMLElement>('[data-part]')].map((part) => part.getBoundingClientRect().width);
-      const next = room > 0 ? balanceRows(parts, parseFloat(style.columnGap) || 0, room, wordAt.map((word, i) => word === wordAt[i + 1])) : [];
-      setRows((prev) => (prev.join() === next.join() ? prev : next));
+      const parts = [...el.querySelectorAll<HTMLElement>('[data-part]')];
+      // 行尾的「，。」小小的在格子中間，右邊的空白伸到框的留白裡，一行多放得下一個字
+      const hang = parts.map((part) => {
+        const last = part.lastElementChild;
+        if (!last || !/^[，。、；：]$/.test(last.getAttribute('aria-label') ?? '')) return 0;
+        return Math.max(0, last.getBoundingClientRect().width - parseFloat(getComputedStyle(last).fontSize) * 0.4);
+      });
+      const counts = room > 0 ? balanceRows(parts.map((part) => part.getBoundingClientRect().width), parseFloat(style.columnGap) || 0, room, wordAt.map((word, i) => word === wordAt[i + 1]), hang) : [];
+      let end = 0;
+      const next = counts.map((count) => ({ count, hang: hang[(end += count) - 1] }));
+      setRows((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
     };
     measure();
     void document.fonts?.ready.then(measure);
@@ -48,11 +56,11 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
       ))}
     </span>
   ));
-  if (rows.length === 0 || rows.reduce((a, b) => a + b, 0) !== drawn.length) return <span ref={line} className="ruby-line">{drawn}</span>;
+  if (rows.length === 0 || rows.reduce((sum, row) => sum + row.count, 0) !== drawn.length) return <span ref={line} className="ruby-line">{drawn}</span>;
   let from = 0;
   return (
     <span ref={line} className="ruby-line">
-      {rows.map((count, i) => <span key={`row-${i}`} className="ruby-row">{drawn.slice(from, (from += count))}</span>)}
+      {rows.map(({ count, hang }, i) => <span key={`row-${i}`} className="ruby-row" style={hang ? { flexBasis: `calc(100% + ${hang}px)`, marginInlineEnd: -hang } : undefined}>{drawn.slice(from, (from += count))}</span>)}
     </span>
   );
 }
