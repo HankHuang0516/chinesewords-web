@@ -71,6 +71,9 @@ describe('看板 #209 全數內容檢查', () => {
       i.index.grades[0].terms[0].lessons.push({ ...i.index.grades[0].terms[0].lessons[0] });
     }],
     ['缺字（groups 蓋不住）', 'groups-mismatch', (i) => { i.lessons['k1-01'].chars.pop(); }],
+    ['念法只念單字、沒帶詞', 'say-word-not-in-table', (i) => { i.lessons['nani-g5-a-l01'].chars.find((c: AnyRecord) => c.char === '灘').say = '灘，灘'; }],
+    ['念法的詞是課文切壞的', 'say-word-not-in-table', (i) => { i.lessons['nani-g3-a-l05'].chars.find((c: AnyRecord) => c.char === '轉').say = '轉，口轉的轉'; }],
+    ['同一冊兩個字念起來一樣', 'say-same-sound', (i) => { i.lessons['hanlin-g5-b-l08'].chars.find((c: AnyRecord) => c.char === '婦').say = '婦，主婦的婦'; }],
     ['缺注音', 'missing-zhuyin', (i) => { i.lessons['k1-01'].chars[0].zhuyin = ''; }],
     ['缺部首', 'missing-radical', (i) => { i.lessons['k1-01'].chars[0].radical = ''; }],
     ['缺筆順', 'missing-stroke-order', (i) => { i.lessons['k1-01'].chars[0].hanziWriter.strokes = []; }],

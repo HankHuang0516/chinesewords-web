@@ -1223,21 +1223,6 @@
   "alias": true
  },
  {
-  "id": "hanlin-g4-b-l04-char-01",
-  "text": "艘，糧艘的艘",
-  "zhuyin": "ㄙㄠ， ㄌㄧㄤˊ ㄙㄠ ˙ㄉㄜ ㄙㄠ",
-  "kind": "char",
-  "lesson": "hanlin-g4-b-l04",
-  "file": "public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-char-01.mp3",
-  "uses": [
-   {
-    "kind": "char",
-    "lesson": "nani-g6-a-l09"
-   }
-  ],
-  "alias": true
- },
- {
   "id": "hanlin-g4-b-l04-done-01",
   "text": "「艘」學完了！",
   "zhuyin": "「 ㄙㄠ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",

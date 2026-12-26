@@ -1814,7 +1814,7 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1752,
+   "manifestCount": 1751,
    "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1"
   },
   {
@@ -2937,7 +2937,7 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1752,
+   "manifestCount": 1751,
    "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1"
   },
   {
@@ -2961,7 +2961,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2393,
+   "manifestCount": 2370,
    "note": "#1022 老師補錄 +5；#1060 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
@@ -2969,7 +2969,7 @@
    "book": "nani-g5",
    "sourceDoc": "docs/voice/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2190,
+   "manifestCount": 2158,
    "note": "#1022 老師補錄 +1；看板 #1082 舊句 -1（新句老師重錄後補回）；#1060 老師補錄 +1；巡檢 老師補錄 +2"
   },
   {
@@ -2977,7 +2977,8 @@
    "book": "nani-g6",
    "sourceDoc": "docs/voice/nani-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2043
+   "manifestCount": 2044,
+   "note": "生字念法 老師補錄 +1"
   }
  ],
  "provenance": {
@@ -3418,7 +3419,39 @@
    "hanlin-g1-a-l01-char-02",
    "hanlin-g1-a-l01-word-05",
    "hanlin-g1-a-l01-word-06",
-   "nani-g1-b-l12-quiz-18"
+   "nani-g1-b-l12-quiz-18",
+   "nani-g5-a-l06-char-08",
+   "nani-g5-b-l11-char-11",
+   "nani-g5-b-l05-char-03",
+   "nani-g5-b-l12-char-06",
+   "nani-g5-a-l07-char-04",
+   "nani-g5-a-l10-char-02",
+   "nani-g5-a-l12-char-01",
+   "nani-g5-a-l12-char-02",
+   "nani-g5-a-l12-char-08",
+   "nani-g5-b-l03-char-05",
+   "nani-g5-b-l04-char-14",
+   "nani-g5-a-l08-char-03",
+   "nani-g5-a-l11-char-02",
+   "nani-g5-b-l01-char-15",
+   "nani-g5-b-l10-char-15",
+   "nani-g5-a-l01-char-01",
+   "nani-g5-a-l11-char-06",
+   "nani-g5-b-l06-char-09",
+   "nani-g5-a-l07-char-14",
+   "nani-g5-a-l04-char-06",
+   "nani-g5-b-l02-char-09",
+   "nani-g5-a-l08-char-06",
+   "nani-g5-a-l01-char-12",
+   "nani-g5-b-l04-char-08",
+   "nani-g5-a-l12-char-06",
+   "nani-g5-a-l07-char-13",
+   "nani-g5-b-l03-char-03",
+   "nani-g5-a-l07-char-15",
+   "nani-g5-b-l01-char-16",
+   "nani-g5-b-l02-char-04",
+   "nani-g5-b-l10-char-18",
+   "nani-g5-a-l01-char-11"
   ]
  }
 }
