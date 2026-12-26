@@ -1,0 +1,758 @@
+[
+ {
+  "id": "hanlin-g4-b-l04-char-r002",
+  "text": "艘，一艘船的艘",
+  "zhuyin": "ㄙㄠ， ㄧ ㄙㄠ ㄔㄨㄢˊ ˙ㄉㄜ ㄙㄠ",
+  "kind": "char",
+  "lesson": "hanlin-g4-b-l04",
+  "file": "public/voice/hanlin-g4-b-l04/hanlin-g4-b-l04-char-r002.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g4-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l01-char-r004",
+  "text": "蛹，蠶蛹的蛹",
+  "zhuyin": "ㄩㄥˇ， ㄘㄢˊ ㄩㄥˇ ˙ㄉㄜ ㄩㄥˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-char-r004.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l01"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l01-char-r005",
+  "text": "翼，鳥翼的翼",
+  "zhuyin": "ㄧˋ， ㄋㄧㄠˇ ㄧˋ ˙ㄉㄜ ㄧˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l01",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-char-r005.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l01"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l02-char-r006",
+  "text": "稚，稚子的稚",
+  "zhuyin": "ㄓˋ， ㄓˋ ㄗˇ ˙ㄉㄜ ㄓˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-r006.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l02"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l02-char-r008",
+  "text": "寬，寬廣的寬",
+  "zhuyin": "ㄎㄨㄢ， ㄎㄨㄢ ㄍㄨㄤˇ ˙ㄉㄜ ㄎㄨㄢ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l02",
+  "file": "public/voice/hanlin-g6-a-l02/hanlin-g6-a-l02-char-r008.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l02"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l03-char-r010",
+  "text": "矣，垂垂老矣的矣",
+  "zhuyin": "ㄧˇ， ㄔㄨㄟˊ ㄔㄨㄟˊ ㄌㄠˇ ㄧˇ ˙ㄉㄜ ㄧˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-char-r010.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l03"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l03-char-r012",
+  "text": "焉，心不在焉的焉",
+  "zhuyin": "ㄧㄢ， ㄒㄧㄣ ㄅㄨˋ ㄗㄞˋ ㄧㄢ ˙ㄉㄜ ㄧㄢ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l03",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-char-r012.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l03"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-char-r015",
+  "text": "蚊，蚊帳的蚊",
+  "zhuyin": "ㄨㄣˊ， ㄨㄣˊ ㄓㄤˋ ˙ㄉㄜ ㄨㄣˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-char-r015.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-char-r020",
+  "text": "奈，無可奈何的奈",
+  "zhuyin": "ㄋㄞˋ， ㄨˊ ㄎㄜˇ ㄋㄞˋ ㄏㄜˊ ˙ㄉㄜ ㄋㄞˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-char-r020.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-char-r022",
+  "text": "鵰，大鵰的鵰",
+  "zhuyin": "ㄉㄧㄠ， ㄉㄚˋ ㄉㄧㄠ ˙ㄉㄜ ㄉㄧㄠ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-char-r022.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-char-r023",
+  "text": "翹，翹首的翹",
+  "zhuyin": "ㄑㄧㄠˊ， ㄑㄧㄠˊ ㄕㄡˇ ˙ㄉㄜ ㄑㄧㄠˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-char-r023.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l05-char-r024",
+  "text": "仁，仁愛的仁",
+  "zhuyin": "ㄖㄣˊ， ㄖㄣˊ ㄞˋ ˙ㄉㄜ ㄖㄣˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-char-r024.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l05-char-r025",
+  "text": "酥，鳳梨酥的酥",
+  "zhuyin": "ㄙㄨ， ㄈㄥˋ ㄌㄧˊ ㄙㄨ ˙ㄉㄜ ㄙㄨ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l05",
+  "file": "public/voice/hanlin-g6-a-l05/hanlin-g6-a-l05-char-r025.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l06-char-r026",
+  "text": "醜，醜陋的醜",
+  "zhuyin": "ㄔㄡˇ， ㄔㄡˇ ㄌㄡˋ ˙ㄉㄜ ㄔㄡˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l06",
+  "file": "public/voice/hanlin-g6-a-l06/hanlin-g6-a-l06-char-r026.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l06"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l07-char-r027",
+  "text": "眨，眨眼的眨",
+  "zhuyin": "ㄓㄚˇ， ㄓㄚˇ ㄧㄢˇ ˙ㄉㄜ ㄓㄚˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l07",
+  "file": "public/voice/hanlin-g6-a-l07/hanlin-g6-a-l07-char-r027.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l07"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l08-char-r028",
+  "text": "撇，撇嘴的撇",
+  "zhuyin": "ㄆㄧㄝˇ， ㄆㄧㄝˇ ㄗㄨㄟˇ ˙ㄉㄜ ㄆㄧㄝˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l08",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-char-r028.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l08"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l08-char-r030",
+  "text": "脹，頭昏腦脹的脹",
+  "zhuyin": "ㄓㄤˋ， ㄊㄡˊ ㄏㄨㄣ ㄋㄠˇ ㄓㄤˋ ˙ㄉㄜ ㄓㄤˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l08",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-char-r030.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l08"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l08-char-r031",
+  "text": "筋，拉筋的筋",
+  "zhuyin": "ㄐㄧㄣ， ㄌㄚ ㄐㄧㄣ ˙ㄉㄜ ㄐㄧㄣ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l08",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-char-r031.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l08"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l09-char-r033",
+  "text": "份，股份的份",
+  "zhuyin": "ㄈㄣˋ， ㄍㄨˇ ㄈㄣˋ ˙ㄉㄜ ㄈㄣˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-char-r033.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l09"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l09-char-r035",
+  "text": "吊，懸吊的吊",
+  "zhuyin": "ㄉㄧㄠˋ， ㄒㄩㄢˊ ㄉㄧㄠˋ ˙ㄉㄜ ㄉㄧㄠˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l09",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-char-r035.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l09"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l10-char-r036",
+  "text": "莊，村莊的莊",
+  "zhuyin": "ㄓㄨㄤ， ㄘㄨㄣ ㄓㄨㄤ ˙ㄉㄜ ㄓㄨㄤ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-r036.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l10"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l10-char-r038",
+  "text": "斜，傾斜的斜",
+  "zhuyin": "ㄒㄧㄝˊ， ㄑㄧㄥ ㄒㄧㄝˊ ˙ㄉㄜ ㄒㄧㄝˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-r038.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l10"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l10-char-r039",
+  "text": "軒，軒窗的軒",
+  "zhuyin": "ㄒㄩㄢ， ㄒㄩㄢ ㄔㄨㄤ ˙ㄉㄜ ㄒㄩㄢ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-r039.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l10"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l10-char-r040",
+  "text": "桑，桑樹的桑",
+  "zhuyin": "ㄙㄤ， ㄙㄤ ㄕㄨˋ ˙ㄉㄜ ㄙㄤ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-r040.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l10"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l10-char-r041",
+  "text": "訂，訂正的訂",
+  "zhuyin": "ㄉㄧㄥˋ， ㄉㄧㄥˋ ㄓㄥˋ ˙ㄉㄜ ㄉㄧㄥˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l10",
+  "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-char-r041.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l10"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-r042",
+  "text": "羹，肉羹的羹",
+  "zhuyin": "ㄍㄥ， ㄖㄡˋ ㄍㄥ ˙ㄉㄜ ㄍㄥ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-r042.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l11"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-r043",
+  "text": "稠，稠密的稠",
+  "zhuyin": "ㄔㄡˊ， ㄔㄡˊ ㄇㄧˋ ˙ㄉㄜ ㄔㄡˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-r043.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l11"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-r044",
+  "text": "鍋，電鍋的鍋",
+  "zhuyin": "ㄍㄨㄛ， ㄉㄧㄢˋ ㄍㄨㄛ ˙ㄉㄜ ㄍㄨㄛ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-r044.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l11"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-r048",
+  "text": "醬，沾醬的醬",
+  "zhuyin": "ㄐㄧㄤˋ， ㄓㄢ ㄐㄧㄤˋ ˙ㄉㄜ ㄐㄧㄤˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-r048.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l11"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-r050",
+  "text": "餃，水餃的餃",
+  "zhuyin": "ㄐㄧㄠˇ， ㄕㄨㄟˇ ㄐㄧㄠˇ ˙ㄉㄜ ㄐㄧㄠˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-r050.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l11"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-char-r052",
+  "text": "菇，香菇的菇",
+  "zhuyin": "ㄍㄨ， ㄒㄧㄤ ㄍㄨ ˙ㄉㄜ ㄍㄨ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l11",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-char-r052.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l11"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l12-char-r055",
+  "text": "攤，攤開的攤",
+  "zhuyin": "ㄊㄢ， ㄊㄢ ㄎㄞ ˙ㄉㄜ ㄊㄢ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-char-r055.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l12"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l12-char-r056",
+  "text": "憑，文憑的憑",
+  "zhuyin": "ㄆㄧㄥˊ， ㄨㄣˊ ㄆㄧㄥˊ ˙ㄉㄜ ㄆㄧㄥˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-char-r056.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l12"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l12-char-r058",
+  "text": "粗，粗大的粗",
+  "zhuyin": "ㄘㄨ， ㄘㄨ ㄉㄚˋ ˙ㄉㄜ ㄘㄨ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-char-r058.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-a-l12"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-r061",
+  "text": "倚，倚靠的倚",
+  "zhuyin": "ㄧˇ， ㄧˇ ㄎㄠˋ ˙ㄉㄜ ㄧˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-r061.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l01"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-r062",
+  "text": "贈，捐贈的贈",
+  "zhuyin": "ㄗㄥˋ， ㄐㄩㄢ ㄗㄥˋ ˙ㄉㄜ ㄗㄥˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-r062.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l01"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-r063",
+  "text": "豔，豔麗的豔",
+  "zhuyin": "ㄧㄢˋ， ㄧㄢˋ ㄌㄧˋ ˙ㄉㄜ ㄧㄢˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-r063.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l01"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l02-char-r064",
+  "text": "馱，馱馬的馱",
+  "zhuyin": "ㄊㄨㄛˊ， ㄊㄨㄛˊ ㄇㄚˇ ˙ㄉㄜ ㄊㄨㄛˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l02",
+  "file": "public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-char-r064.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l02"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l02-char-r065",
+  "text": "梁，梁柱的梁",
+  "zhuyin": "ㄌㄧㄤˊ， ㄌㄧㄤˊ ㄓㄨˋ ˙ㄉㄜ ㄌㄧㄤˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l02",
+  "file": "public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-char-r065.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l02"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-char-r069",
+  "text": "嗯一聲的嗯",
+  "zhuyin": "˙ㄣ ㄧˋ ㄕㄥ ˙ㄉㄜ ˙ㄣ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l03",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-char-r069.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l03"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-r070",
+  "text": "戎，戎裝的戎",
+  "zhuyin": "ㄖㄨㄥˊ， ㄖㄨㄥˊ ㄓㄨㄤ ˙ㄉㄜ ㄖㄨㄥˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-r070.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-r071",
+  "text": "李，李子的李",
+  "zhuyin": "ㄌㄧˇ， ㄌㄧˇ ˙ㄗ ˙ㄉㄜ ㄌㄧˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-r071.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-r072",
+  "text": "劉，劉備的劉",
+  "zhuyin": "ㄌㄧㄡˊ， ㄌㄧㄡˊ ㄅㄟˋ ˙ㄉㄜ ㄌㄧㄡˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-r072.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-r074",
+  "text": "濬，疏濬的濬",
+  "zhuyin": "ㄐㄩㄣˋ， ㄕㄨ ㄐㄩㄣˋ ˙ㄉㄜ ㄐㄩㄣˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-r074.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-r075",
+  "text": "纍，果實纍纍的纍",
+  "zhuyin": "ㄌㄟˊ， ㄍㄨㄛˇ ㄕˊ ㄌㄟˊ ㄌㄟˊ ˙ㄉㄜ ㄌㄟˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-r075.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-r076",
+  "text": "敘，敘述的敘",
+  "zhuyin": "ㄒㄩˋ， ㄒㄩˋ ㄕㄨˋ ˙ㄉㄜ ㄒㄩˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l04",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-r076.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l04"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l05-char-r077",
+  "text": "巷，巷子的巷",
+  "zhuyin": "ㄒㄧㄤˋ， ㄒㄧㄤˋ ˙ㄗ ˙ㄉㄜ ㄒㄧㄤˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l05",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-char-r077.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l05-char-r079",
+  "text": "鋁，鋁罐的鋁",
+  "zhuyin": "ㄌㄩˇ， ㄌㄩˇ ㄍㄨㄢˋ ˙ㄉㄜ ㄌㄩˇ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l05",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-char-r079.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l05-char-r080",
+  "text": "鈴，電鈴的鈴",
+  "zhuyin": "ㄌㄧㄥˊ， ㄉㄧㄢˋ ㄌㄧㄥˊ ˙ㄉㄜ ㄌㄧㄥˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l05",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-char-r080.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l05-char-r081",
+  "text": "恬，恬淡的恬",
+  "zhuyin": "ㄊㄧㄢˊ， ㄊㄧㄢˊ ㄉㄢˋ ˙ㄉㄜ ㄊㄧㄢˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l05",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-char-r081.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l06-char-r082",
+  "text": "兼，兼差的兼",
+  "zhuyin": "ㄐㄧㄢ， ㄐㄧㄢ ㄔㄞ ˙ㄉㄜ ㄐㄧㄢ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-char-r082.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l06"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l08-char-r083",
+  "text": "豬，毛豬的豬",
+  "zhuyin": "ㄓㄨ， ㄇㄠˊ ㄓㄨ ˙ㄉㄜ ㄓㄨ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l08",
+  "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-char-r083.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g6-b-l08"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l01-char-r226",
+  "text": "它，它是玩具的它",
+  "zhuyin": "ㄊㄚ， ㄊㄚ ㄕˋ ㄨㄢˊ ㄐㄩˋ ˙ㄉㄜ ㄊㄚ",
+  "kind": "char",
+  "lesson": "hanlin-g3-a-l01",
+  "file": "public/voice/hanlin-g3-a-l01/hanlin-g3-a-l01-char-r226.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g3-a-l01"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l01-char-r227",
+  "text": "牠，牠是小狗的牠",
+  "zhuyin": "ㄊㄚ， ㄊㄚ ㄕˋ ㄒㄧㄠˇ ㄍㄡˇ ˙ㄉㄜ ㄊㄚ",
+  "kind": "char",
+  "lesson": "hanlin-g3-a-l01",
+  "file": "public/voice/hanlin-g3-a-l01/hanlin-g3-a-l01-char-r227.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "hanlin-g3-a-l01"
+   }
+  ]
+ }
+]

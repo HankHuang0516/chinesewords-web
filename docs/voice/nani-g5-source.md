@@ -38,3 +38,7 @@
 ## 看板 巡檢 老師補錄（2026-12-25）
 
 故事半句換頁修正，老師錄音共 8 段（新增 2 段，條目在 `docs/voice/manifest-additions-read1226.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 生字念法 老師補錄（2026-12-25）
+
+總複習默寫要聽得出是哪個字，生字念法都帶詞，共 6 段（同名換聲音，文字沒變）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
