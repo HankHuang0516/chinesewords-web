@@ -149,3 +149,15 @@ for (const [width, height] of [[390, 844], [820, 1180], [1280, 800]] as const) {
     expect(edge.shape, '插圖沒有被拉扁').toBeLessThan(0.03);
   });
 }
+
+test('拼詞：四張字卡一定排一排、不拉長', async ({ page }) => {
+  await open(page, `hanlin-g2-a-l01/char/${encodeURIComponent('候')}/word`);
+  await expect(page.getByTestId('tile')).toHaveCount(4);
+  for (const [width, height] of [[390, 844], [768, 1024], [820, 1180], [1180, 820]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    const cards = await page.getByTestId('tile').evaluateAll((tiles) => tiles.map((e) => { const t = e as HTMLElement; return { top: t.offsetTop, ratio: t.offsetHeight / t.offsetWidth }; }));
+    expect(Math.max(...cards.map((c) => c.top)) - Math.min(...cards.map((c) => c.top)), `${width} 一排`).toBeLessThan(4);
+    expect(Math.max(...cards.map((c) => c.ratio)), `${width} 高寬比`).toBeLessThan(1.25);
+  }
+});

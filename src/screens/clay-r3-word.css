@@ -216,7 +216,11 @@
 @media (min-width: 761px) {
   #root .flow-word.clay-word .r3-word-stage .tray .tile {
     width: clamp(80px, 13.9vw, 144px);
+    height: clamp(80px, min(20.8dvh, 16.2vw), 166px); /* 直的平板：高度跟著寬度，字卡不拉長 */
   }
+  /* 四張以內一定排一排，差幾 px 就一起縮窄，不把最後一張擠到下一行 */
+  #root .flow-word.clay-word .r3-word-stage[data-long='false'] .tray { flex-wrap: nowrap; }
+  #root .flow-word.clay-word .r3-word-stage[data-long='false'] .tray .tile { flex-shrink: 1; }
   #root .flow-word.clay-word .r3-word-stage > .practice-lesson-art:not(.practice-counting-art) {
     height: 21dvh;
     object-position: 50% 50%;
