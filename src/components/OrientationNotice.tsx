@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Art } from '../art/Art';
 import { say, stopSaying } from '../speech/say';
-import { SIDEWAYS_QUERY, phoneSideways } from '../support/phone-sideways';
+import { SIDEWAYS_QUERY, phoneSideways, PORTRAIT_READY } from '../support/phone-sideways';
 import { ClayPanel } from './ClayPanel';
 import './orientation-notice.css';
 
@@ -25,7 +25,12 @@ export function OrientationNotice() {
     el.showModal();
     stopSaying();
     const signal = setTimeout(() => say(copy), 90);
-    return () => { clearTimeout(signal); stopSaying(); el.close(); };
+    return () => {
+      clearTimeout(signal);
+      stopSaying();
+      el.close();
+      if (!phoneSideways()) window.dispatchEvent(new Event(PORTRAIT_READY));
+    };
   }, [sideways]);
   if (!sideways) return null;
   return (
