@@ -1,6 +1,8 @@
 import type { Lesson } from './types';
 import { questionSequence } from './question-sequence';
 import imageMemoryRows from './bpmf-image-memory.json';
+import alike from './bpmf-alike.json';
+import { seededShuffle } from '../components/TileBoard';
 
 /** 與既有圖卡複習的進度索引一致；匯入的舊備份仍可讀。 */
 export const PICTURE_QUIZ_FIRST_INDEX = 10;
@@ -28,6 +30,35 @@ export function optionConflicts(targetSymbol: string, targetWord: string, otherS
 export function unambiguousOthers<T extends { char: string; say: string }>(chars: T[], target: T): T[] {
   return chars.filter((c) => c.char !== target.char
     && !optionConflicts(target.char, repWord(target.say), c.char, repWord(c.say)));
+}
+
+/** 符號的例詞；圖卡複習會補別關的符號，所以不只查這一關。 */
+export const symbolWord = (char: string): string => rows.find((row) => row.symbol === char)?.word ?? '';
+
+export type PictureChoice = { char: string; word: string; level: string };
+const PICTURE_CHOICES = 3;
+const soundAlike = (a: string, b: string) => alike.sound.some((g) => g.includes(a) && g.includes(b));
+const lookAlike = (a: string, b: string) => alike.look.some((g) => g.includes(a) && g.includes(b));
+
+/**
+ * 一題的 3 個選項：先用這一組的符號，不夠才從前面學過的關卡補。
+ * 補的不能是第二個合理答案，也不能跟答案念起來像、畫面像。
+ */
+export function pictureQuizOptions(lesson: Lesson, groupIndex: number, idx: number): PictureChoice[] {
+  const questions = pictureQuizQuestions(lesson, groupIndex);
+  const target = questions[idx]?.target;
+  if (!target) return [];
+  const seed = `${lesson.id}-${groupIndex}-${idx}`;
+  const own = questions.filter((q) => q.kind === 'pic-to-sym').map((q) => q.target);
+  const toChoice = (c: { char: string; say: string }): PictureChoice => ({ char: c.char, word: repWord(c.say), level: lesson.id });
+  const answer = toChoice(target);
+  const others = seededShuffle(unambiguousOthers(own, target), `picquiz-others-${seed}`).slice(0, PICTURE_CHOICES - 1).map(toChoice);
+  const learned = rows.filter((row) => row.level < lesson.id
+    && !optionConflicts(answer.char, answer.word, row.symbol, row.word)
+    && !soundAlike(answer.char, row.symbol) && !lookAlike(answer.word, row.word));
+  const fill = seededShuffle(learned, `picquiz-fill-${seed}`).slice(0, PICTURE_CHOICES - 1 - others.length)
+    .map((row) => ({ char: row.symbol, word: row.word, level: row.level }));
+  return seededShuffle([answer, ...others, ...fill], `picquiz-${seed}`);
 }
 
 export function pictureQuizQuestions(lesson: Lesson, groupIndex: number) {

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { artHash } from '../src/art/Art';
+import { artHash, lessonArtId } from '../src/art/Art';
+import { optionConflicts, pictureQuizOptions, pictureQuizQuestions } from '../src/data/picture-quiz';
 
 const names = ['ㄅㄆㄇ','ㄧㄚㄊㄉ','ㄨㄠㄝㄌ','ㄏㄩㄢㄈ','ㄋㄐㄓㄘ','ㄜㄟㄒㄔ','ㄕㄗㄤㄍ','ㄛㄞㄡㄑ','ㄖㄥㄎㄙ','ㄣㄦ'];
 const expectedStrokeCounts = [[2,2,2,2],[1,2,4,2],[2,1,2,3],[3,2,3,2],[2,3,2,1],[4,1,2,2],[1,2]];
@@ -18,8 +19,8 @@ describe('幼稚園ㄅㄆㄇ關卡', () => {
     expect(new Set(names.join('')).size).toBe(37);
   });
 
+  const alike = ['ㄅㄆㄇㄈㄛㄡㄨ','ㄉㄊㄋㄌㄍㄎㄏㄜ','ㄐㄑㄒㄧㄩ','ㄓㄔㄕㄖㄗㄘㄙ','ㄞㄟㄝ','ㄠㄡㄛㄨ','ㄚㄢㄤㄣㄥ','ㄣㄥㄦㄜ','ㄈㄏ','ㄖㄌㄦ','ㄣㄋ','ㄐㄑㄒㄓㄔㄕㄗㄘㄙ'];
   it('小測驗每題 4 個選項：不夠的從前面學過的關卡補，補的不跟答案念起來像', () => {
-    const alike = ['ㄅㄆㄇㄈㄛㄡㄨ','ㄉㄊㄋㄌㄍㄎㄏㄜ','ㄐㄑㄒㄧㄩ','ㄓㄔㄕㄖㄗㄘㄙ','ㄞㄟㄝ','ㄠㄡㄛㄨ','ㄚㄢㄤㄣㄥ','ㄣㄥㄦㄜ','ㄈㄏ','ㄖㄌㄦ','ㄣㄋ','ㄐㄑㄒㄓㄔㄕㄗㄘㄙ'];
     const zhuyin = new Map(JSON.parse(readFileSync(new URL('../src/data/bpmf-image-memory.json', import.meta.url), 'utf8'))
       .map((r: { word: string; wordZhuyin: string[] }) => [r.word, r.wordZhuyin.join('')]));
     names.forEach((own, i) => {
@@ -37,6 +38,30 @@ describe('幼稚園ㄅㄆㄇ關卡', () => {
           expect(alike.some((g) => g.includes(c) && g.includes(item.answer)), at).toBe(false);
         }
       });
+    });
+  });
+
+  it('圖卡複習每題 3 個選項：不夠的從前面學過的關卡補，補的不跟答案念起來像、畫面像，圖都在', () => {
+    const people = ['爸爸', '媽媽', '老師', '哥哥', '喝水', '耳朵'];
+    names.forEach((own, i) => {
+      const lesson = read(`content/bpmf-${String(i + 1).padStart(2, '0')}.json`);
+      const learned = names.slice(0, i).join('');
+      lesson.groups.forEach((_: string[], g: number) => pictureQuizQuestions(lesson, g).forEach((q, n) => {
+        const options = pictureQuizOptions(lesson, g, n);
+        const word = q.target.say.replace(/\[\[[^\]]*\]\]/g, '');
+        const at = `第 ${i + 1} 關第 ${n + 1} 題 ${q.target.char}${word}：${options.map((o) => o.char + o.word).join('、')}`;
+        expect(new Set(options.map((o) => o.char)).size, at).toBe(3);
+        expect(options.map((o) => o.char), at).toContain(q.target.char);
+        for (const o of options) {
+          expect(existsSync(new URL(`../public/art/${lessonArtId(o.level, o.word)}.webp`, import.meta.url)), at).toBe(true);
+          if (o.char === q.target.char) continue;
+          expect(optionConflicts(q.target.char, word, o.char, o.word), at).toBe(false);
+          if (own.includes(o.char)) continue;
+          expect(learned, at).toContain(o.char);
+          expect(alike.some((s) => s.includes(o.char) && s.includes(q.target.char)), at).toBe(false);
+          expect(people.includes(o.word) && people.includes(word), at).toBe(false);
+        }
+      }));
     });
   });
 

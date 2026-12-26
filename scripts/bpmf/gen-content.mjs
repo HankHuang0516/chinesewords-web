@@ -125,7 +125,7 @@ const wordZhuyin = new Map(JSON.parse(readFileSync(new URL('../../src/data/bpmf-
 // 小測驗每題 4 個選項：這一關不夠就從前面學過的關卡補（第 1 關只學過 3 個，沒有可以補的）。
 // 補的符號不能出現在例詞注音裡，也不能跟答案念起來像（同一組裡的都算像）。
 const QUIZ_OPTIONS = 4;
-const SOUND_ALIKE = ['ㄅㄆㄇㄈㄛㄡㄨ', 'ㄉㄊㄋㄌㄍㄎㄏㄜ', 'ㄐㄑㄒㄧㄩ', 'ㄓㄔㄕㄖㄗㄘㄙ', 'ㄞㄟㄝ', 'ㄠㄡㄛㄨ', 'ㄚㄢㄤㄣㄥ', 'ㄣㄥㄦㄜ', 'ㄈㄏ', 'ㄖㄌㄦ', 'ㄣㄋ', 'ㄐㄑㄒㄓㄔㄕㄗㄘㄙ'];
+const { sound: SOUND_ALIKE } = JSON.parse(readFileSync(new URL('../../src/data/bpmf-alike.json', import.meta.url), 'utf8'));
 const soundAlike = (a, b) => SOUND_ALIKE.some((g) => g.includes(a) && g.includes(b));
 function addLearned(options, sym, learned, turn) {
   const pool = learned.filter((c) => !options.includes(c) && !soundAlike(c, sym.char) && !wordZhuyin.get(sym.word)?.includes(c));
