@@ -36,3 +36,7 @@
 | 南一 5 年級上（115 學年度第九冊）/下（114 學年度第十冊，115 下官方清單查證時未上架）逐課課名、書寫字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/nani-g5-source.json`）；國家教育研究院審定本清冊輔助確認（第九冊國審字第112007號再版、第十冊國審字第112037號再版） | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
 | 南一五年級筆順（strokes/medians，427/428 字） | npm `hanzi-writer-data@2.0.1`（Make Me a Hanzi 衍生資料，jsDelivr CDN 逐字取得） | Arphic Public License（套件內 ARPHICPL.TXT）；礫 該資料源無此字（404），課檔 hanziWriter 由部件 glyph 組合＋strokeNote；字典筆畫與筆順筆數不同 52 字皆有 strokeNote |
 | 南一五年級例句、測驗、故事、聽寫 | 本專案原創（看板 #251/#263/#276 清單） | 不抄課本課文 |
+
+## 罕用字小字型（`public/fonts/kai-patch.woff`）
+
+只有一個字「𪹚」（南一四下第 1 課課名），裝置內建楷體沒有這個字。外框用課檔現有的筆順資料拼成：「爆」的火字旁加「膀」的旁，來源同上方 Make Me a Hanzi／hanzi-writer-data 筆順資料，授權為 Arphic Public License。做法見 `tools/build_kai_patch.py`。

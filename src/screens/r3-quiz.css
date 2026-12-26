@@ -270,3 +270,22 @@
 }
 #root main.clay-r2-quiz .quiz-sentence[data-lines] .slots > :is(.ruby, .slot) { display: inline-flex; vertical-align: middle; }
 #root main.clay-r2-quiz .quiz-sentence[data-lines] .slots > .ruby ~ :is(.ruby, .slot) { margin-inline-start: var(--ruby-gap); }
+/* 12/26 兩三行的題目（手機）：題板是一張圖整張拉高，三行時金框粗到 34px，最後一行壓在下框、第一行貼上框。
+   框改成固定粗細（跟電腦版一行的題板一樣），上下多留白；字不縮，三行多出來的高度從題目圖讓出來。 */
+@media (max-width: 480px) {
+  #root main.clay-r2-quiz .quiz-sentence:is([data-lines='2'], [data-lines='3']) .slots {
+    padding-block: 14px 22px;
+    border: 0 solid transparent;
+    background: none;
+    border-image: url('/art/ui/stage-skins/quiz-panel.webp') 16 45 17 45 fill / 22px 40px 24px 40px stretch;
+  }
+}
+@media (max-width: 480px) and (max-height: 800px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='3'] { --r2-picture: clamp(86px, calc(100dvh - 640px), 145px); }
+}
+@media (max-width: 480px) and (max-height: 705px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='3'] { --r2-picture: clamp(44px, calc(100dvh - 634px), 90px); --r3-mascot-height: 26px; }
+}
+@media (max-width: 480px) and (max-height: 660px) {
+  #root main.clay-r2-quiz .quiz-sentence[data-lines='3'] .slots { padding-block: 12px 20px; }
+}

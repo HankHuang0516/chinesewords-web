@@ -1,3 +1,11 @@
+/* 裝置內建楷體沒有的罕用字（目前只有〈𪹚龍慶元宵〉的𪹚）；做法見 tools/build_kai_patch.py */
+@font-face {
+  font-family: "CW Kai Patch";
+  src: url("/fonts/kai-patch.woff") format("woff");
+  font-display: swap;
+  unicode-range: U+2AE5A;
+}
+
 :root {
   --sky: #aee3ff;
   --grass: #8ce99a;
@@ -5,7 +13,7 @@
   --accent: #4361ee;
   --star: #ffd43b;
   --card: #ffffff;
-  --kai: "TW-Kai", "BiauKai", "Kaiti TC", "STKaiti", serif;
+  --kai: "TW-Kai", "BiauKai", "Kaiti TC", "STKaiti", "CW Kai Patch", serif;
 }
 
 * {
