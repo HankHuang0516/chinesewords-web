@@ -13,6 +13,7 @@ import { Art, lessonArtId } from '../art/Art';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { ClayWrite } from './ClayWrite';
+import { useSingleTouchActivation } from '../components/useSingleTouchActivation';
 import './writing-space.css';
 import './picture-quiz.css';
 import './image-memory.css';
@@ -369,6 +370,8 @@ export function CharFlow({
   };
 
   const clay = step === 'stroke' && isClayLesson(lesson.id);
+  const recoverTouchNext = clay && lesson.id.startsWith('bpmf');
+  const touchNext = useSingleTouchActivation(recoverTouchNext && canAdvance, next);
   const clayPractice = step !== 'stroke' && isClayLesson(lesson.id);
   const stepLabel = step === 'image' ? '圖像記憶' : step === 'stroke' ? '看筆順、寫一寫' : step === 'word' ? '拼詞' : '拼句';
 
@@ -502,7 +505,7 @@ export function CharFlow({
           className="big-btn big-btn-primary next-btn"
           data-testid="btn-next"
           disabled={!canAdvance}
-          onClick={next}
+          {...(recoverTouchNext ? touchNext : { onClick: next })}
         >
           <span>下一步</span> <Art id={clay ? "ui/stage-skins/stroke-next" : clayPractice ? "ui/stage-skins/practice-next" : "ui/arrow-right"} alt="右箭頭" decorative />
         </button>
