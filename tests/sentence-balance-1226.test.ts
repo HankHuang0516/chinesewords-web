@@ -62,4 +62,13 @@ describe('拼句換行', () => {
     expect(balanceRows([1, 1, 1, 1, 1.6, 1, 1, 1, 1, 1, 1, 1, 1], 0, 5, [true, false, false, true, false, false, false, true, true, false, false, true, false], [0, 0, 0, 0, 0.1 + 0.5, 0, 0, 0, 0, 0, 0, 0, 0])).toEqual([5, 5, 3]);
     expect(balanceRows([1, 1, 1], 0, 9, [false, false, false])).toEqual([3]);
   });
+
+  it('只差字距就放得下時收字距，不拆詞（360 寬「隊伍排得／整整齊齊的。」）', () => {
+    const [widths, joined, hang] = [[59.4, 59.4, 59.4, 51.4, 59.4, 59.4, 59.4, 59.4, 86.8], [true, false, true, false, true, true, true, false, false], [0, 0, 0, 0, 0, 0, 0, 0, 20]];
+    expect(balanceRows(widths, 1.92, 304, joined, hang, 5, 6)).toEqual([4, 5]);
+    // 有的手機字寬會進位成整數，一樣放得下
+    expect(balanceRows(widths.map(Math.ceil), 1.92, 304, joined, hang, 5, 6)).toEqual([4, 5]);
+    // 差太多就照原本的排法
+    expect(balanceRows(widths, 1.92, 280, joined, hang, 5, 6)).toEqual(balanceRows(widths, 0, 280, joined, hang));
+  });
 });

@@ -5,9 +5,10 @@ type Plan = { split: number; score: number; from: number };
  * widths：每一塊（一個字，後面跟著的標點算同一塊）的寬度；joined[i]：第 i 塊和下一塊是同一個詞。
  * hang[i]：這一塊排在行尾時，尾巴的標點可以伸出去多少（標點的字小小的在格子中間，右邊是空的）。
  * most：最多幾行。行數用最少的；那樣會拆到詞、而多一行就不用拆時，多用一行。
+ * spare：怎麼排都會拆到詞時，字距收成 0、左右再借 spare 試一次（差幾 px 就不必拆詞）；還是會拆就照原本的排。
  * 回傳每一行有幾塊。
  */
-export function balanceRows(widths: number[], gap: number, room: number, joined: boolean[], hang: number[] = [], most = 5): number[] {
+export function balanceRows(widths: number[], gap: number, room: number, joined: boolean[], hang: number[] = [], most = 5, spare = 0): number[] {
   const n = widths.length;
   if (n === 0) return [];
   const sums = [0];
@@ -41,6 +42,11 @@ export function balanceRows(widths: number[], gap: number, room: number, joined:
     const more = add();
     const fits = more && more.from === n - 1 ? withoutLonely(table[rows]) : more;
     if (fits && fits.split === 0) { plan = fits; rows += 1; }
+  }
+  if (plan.split > 0 && gap > 0) {
+    const tight = balanceRows(widths, 0, room + spare, joined, hang, most);
+    let end = 0;
+    if (tight.slice(0, -1).every((count) => !joined[(end += count) - 1])) return tight;
   }
   const counts: number[] = [n - plan.from];
   for (let end = plan.from, k = rows - 1; end > 0; k--) {

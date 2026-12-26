@@ -4,6 +4,9 @@ import { balanceRows } from '../story/balance';
 import { wordLengths } from '../story/segment.mjs';
 import { Ruby, rubyGroups } from './Ruby';
 
+/** 差幾 px 就要拆詞時，一行可以多伸出去的寬度（左右各一半，框的留白 28px 裡） */
+const SPARE = 6;
+
 /** 拼句的整句：標點跟著前一個字，每行差不多長，詞不拆開。 */
 export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = false }: {
   ruby: RubyChar[];
@@ -13,7 +16,7 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
   hideZhuyinLabel?: boolean;
 }) {
   const line = useRef<HTMLSpanElement>(null);
-  const [rows, setRows] = useState<{ count: number; hang: number }[]>([]);
+  const [rows, setRows] = useState<{ count: number; hang: number; tight: boolean }[]>([]);
   const groups = rubyGroups(ruby, true);
 
   useLayoutEffect(() => {
@@ -36,9 +39,14 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
         if (!last || !/^[，。、；：]$/.test(last.getAttribute('aria-label') ?? '')) return 0;
         return Math.max(0, last.getBoundingClientRect().width - parseFloat(getComputedStyle(last).fontSize) * 0.4);
       });
-      const counts = room > 0 ? balanceRows(parts.map((part) => part.getBoundingClientRect().width), parseFloat(style.columnGap) || 0, room, wordAt.map((word, i) => word === wordAt[i + 1]), hang) : [];
+      const widths = parts.map((part) => part.getBoundingClientRect().width);
+      const gap = parseFloat(style.columnGap) || 0;
+      const counts = room > 0 ? balanceRows(widths, gap, room, wordAt.map((word, i) => word === wordAt[i + 1]), hang, 5, SPARE) : [];
       let end = 0;
-      const next = counts.map((count) => ({ count, hang: hang[(end += count) - 1] }));
+      const next = counts.map((count) => {
+        const width = widths.slice(end, (end += count)).reduce((sum, w) => sum + w, gap * (count - 1)) - hang[end - 1];
+        return { count, hang: hang[end - 1], tight: count > 1 && width > room + 0.5 };
+      });
       setRows((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
     };
     measure();
@@ -60,7 +68,7 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
   let from = 0;
   return (
     <span ref={line} className="ruby-line">
-      {rows.map(({ count, hang }, i) => <span key={`row-${i}`} className="ruby-row" style={hang ? { flexBasis: `calc(100% + ${hang}px)`, marginInlineEnd: -hang } : undefined}>{drawn.slice(from, (from += count))}</span>)}
+      {rows.map(({ count, hang, tight }, i) => <span key={`row-${i}`} className="ruby-row" style={{ ...(hang ? { flexBasis: `calc(100% + ${hang}px)`, marginInlineEnd: -hang } : {}), ...(tight ? { columnGap: 0 } : {}) }}>{drawn.slice(from, (from += count))}</span>)}
     </span>
   );
 }
