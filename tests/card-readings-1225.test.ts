@@ -16,6 +16,8 @@ describe('字卡的音和例詞的音（12/25）', () => {
     ['hanlin-g1-b-l01', '還', 'ㄏㄞˊ'], ['hanlin-g1-b-l02', '樂', 'ㄌㄜˋ'], ['hanlin-g1-b-l08', '啊', '˙ㄚ'], ['hanlin-g2-a-l12', '曲', 'ㄑㄩˇ'],
     ['nani-g2-a-l08', '嚇', 'ㄒㄧㄚˋ'], ['nani-g2-b-l05', '晃', 'ㄏㄨㄤˋ'], ['nani-g2-b-l08', '興', 'ㄒㄧㄥˋ'], ['hanlin-g4-b-l09', '劃', 'ㄏㄨㄚˊ'],
     ['hanlin-g6-b-l01', '剌', 'ㄌㄚˋ'],
+    // 12/26 主音照課本詞：我和你、水草下的呱呱（青蛙叫聲）、種田
+    ['hanlin-g1-a-l01', '和', 'ㄏㄢˋ'], ['hanlin-g2-a-l04', '呱', 'ㄍㄨㄚ'], ['nani-g1-b-l12', '種', 'ㄓㄨㄥˋ'],
   ])('%s「%s」念 %s，原本的音在「另一個讀音」', (id, char, zhuyin) => {
     const c = card(id, char);
     expect(c.zhuyin).toBe(zhuyin);

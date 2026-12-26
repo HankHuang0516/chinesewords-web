@@ -46,12 +46,12 @@
   {
    "char": "呱",
    "kind": "write",
-   "zhuyin": "ㄍㄨ",
+   "zhuyin": "ㄍㄨㄚ",
    "radical": "口",
    "strokeCount": 8,
    "mainWord": [
     "呱呱",
-    "ㄍㄨ.ㄍㄨ"
+    "ㄍㄨㄚ.ㄍㄨㄚ"
    ],
    "moreWords": [
     [
@@ -64,7 +64,12 @@
     "頂呱呱"
    ],
    "otherReadings": [
-    "ㄍㄨㄚ"
+    [
+     "ㄍㄨ",
+     [
+      "呱呱墜地"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -309,11 +314,11 @@
      "ruby": [
       {
        "c": "呱",
-       "z": "ㄍㄨ"
+       "z": "ㄍㄨㄚ"
       },
       {
        "c": "呱",
-       "z": "ㄍㄨ"
+       "z": "ㄍㄨㄚ"
       }
      ]
     },
@@ -11451,8 +11456,8 @@
    "id": "hanlin-g2-a-l04:dictation-char:呱",
    "type": "dictation",
    "target": "呱",
-   "line": "小寶寶呱呱墜地，哭得大聲。（呱ㄍㄨ）",
-   "zhuyin": "ㄍㄨ"
+   "line": "小寶寶呱呱墜地，哭得大聲。（呱ㄍㄨㄚ）",
+   "zhuyin": "ㄍㄨㄚ"
   },
   {
    "id": "hanlin-g2-a-l04:dictation-char:聞",
@@ -11578,7 +11583,7 @@
    "type": "dictation",
    "target": "呱呱",
    "line": "青蛙呱呱地叫著。（語詞：呱呱）",
-   "zhuyin": "ㄍㄨ ㄍㄨ"
+   "zhuyin": "ㄍㄨㄚ ㄍㄨㄚ"
   },
   {
    "id": "hanlin-g2-a-l04:dictation-word:蝦蟆",
@@ -11634,7 +11639,7 @@
    "type": "dictation",
    "target": "頂呱呱",
    "line": "你的表現真是頂呱呱。（語詞：頂呱呱）",
-   "zhuyin": "ㄉㄧㄥˇ ㄍㄨ ㄍㄨ"
+   "zhuyin": "ㄉㄧㄥˇ ㄍㄨㄚ ㄍㄨㄚ"
   }
  ]
 }

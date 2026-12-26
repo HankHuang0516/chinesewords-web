@@ -5,7 +5,7 @@
 
 - readings：字卡的音改成例詞的音。mainWord／moreWords／textbookWords 裡跟新的音不合的詞拿掉
   （它們放在「另一個讀音」），代表詞沒了就用第一個拼詞；聽寫註記的音一起改。
-- words：拼詞換詞，代表詞、延伸詞、課本詞裡的同一個詞一起換；別張卡延伸詞裡的舊詞也拿掉。
+- words：拼詞換詞（有寫 only 的只換那一張卡），代表詞、延伸詞、課本詞裡的同一個詞一起換；別張卡延伸詞裡的舊詞也拿掉。
 - sentences：例句、同一題測驗、題庫題幹與答案、聽寫一起換。
 - says：字卡念的那一句（say），全部課裡同一個字、同一句的都換；有寫 lesson 的只換那一課。
 只動清單上寫的那幾張；--check 有任何一處不一樣就列出來。
@@ -26,14 +26,17 @@ def fix_reading(c, row, dictation, look):
     first = c['words'][0]
     pair = [first['w'], '.'.join(r['z'] or '' for r in first['ruby'])]
     moved = {w for _, ws in row['other'] for w in ws}
+    own = {w['w']: '.'.join(r['z'] or '' for r in w['ruby']) for w in c['words']}   # 這張卡自己的拼詞怎麼標
     # 詞的注音以查到的字典為準（舊資料把「哪個」標成 ㄍㄜˋ）
     fresh = lambda p: [p[0], look(p[0]) or (p[1] if len(p) > 1 else '')]
     c['zhuyin'] = want
     c['otherReadings'] = [[z, list(ws)] for z, ws in row['other']]
     main = c.get('mainWord')
     c['mainWord'] = fresh(main) if main and main[0] not in moved and ok(*fresh(main)) else pair
+    for w in c['words']:
+        if w['w'] == row.get('main'): c['mainWord'] = [w['w'], '.'.join(r['z'] or '' for r in w['ruby'])]
     c['moreWords'] = [fresh(p) for p in c.get('moreWords') or [] if p[0] not in moved and ok(*fresh(p))]
-    c['textbookWords'] = [w for w in c.get('textbookWords') or [] if w not in moved and ok(w, look(w))]
+    c['textbookWords'] = [w for w in c.get('textbookWords') or [] if w not in moved and ok(w, own.get(w) or look(w))]
     for d in dictation:
         if d.get('target') != ch: continue
         for z, _ in row['other']:
@@ -53,6 +56,8 @@ def fix_word(lesson, row):
             seen = {(c.get('mainWord') or [None])[0]}
             c['moreWords'] = [m for m in more if not (m[0] in seen or seen.add(m[0]))]
             c['textbookWords'] = [row['new'] if w == row['old'] else w for w in c.get('textbookWords') or []]
+    for d in lesson.get('dictation') or []:   # 詞的聽寫註記一起改（呱呱 ㄍㄨ ㄍㄨ -> ㄍㄨㄚ ㄍㄨㄚ）
+        if row.get('only') and d.get('target') == row['new'] and d.get('zhuyin'): d['zhuyin'] = ' '.join(zs)
 
 def fix_sentence(lesson, row):
     ch, old, new = row['char'], row['old'], row['new']
@@ -93,7 +98,7 @@ def run(root='.', check=False):
     def look(w):
         z = own.get(w) or concised.get(w) or wd.get(w)
         return z[0] if isinstance(z, list) else z
-    gone = {r['old'] for r in spec['words']} - {'枯死'}   # 「死」那張卡還用枯死（老樹枯死了）
+    gone = {r['old'] for r in spec['words'] if not r.get('only')} - {'枯死'}   # 「死」那張卡還用枯死（老樹枯死了）
     ids = sorted({r['lesson'] for k in ('readings', 'words', 'sentences') for r in spec[k]})
     problems = []
     content = os.path.join(root, 'public/content')
