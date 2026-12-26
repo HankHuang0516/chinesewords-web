@@ -895,6 +895,8 @@
   background: none;
   row-gap: var(--space-8);
 }
+/* 聲調那一欄固定半個字寬：有的手機聲調符號跟國字一樣寬，每個字多 8px，一行 5 個字就放不下、又把詞拆開 */
+#root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby-zhuyin:has(.ruby-tone) { grid-template-columns: max-content .5em; }
 /* 金框用九宮格畫：四角和框的粗細固定。原本整張圖拉高，三行的句子框也跟著變厚，字和注音就壓在框上。 */
 #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line::before {
   --sentence-frame: url('/art/ui/stage-skins/sentence-title.webp') 42 fill / 40px stretch;
@@ -909,11 +911,13 @@
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line {
     --sentence-frame-pad: var(--space-24) calc(var(--space-24) + var(--space-4));
   }
-  /* 一排還是 5 個字：390 寬 37px、360 寬 34px */
+  /* 一排還是 5 個字：390 寬 36.7px、360 寬 33.4px。有的手機會把字寬進位成整數，要留得下那幾 px，詞才不會被拆開 */
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby {
-    --sentence-line-char: min(42px, calc((100vw - 56px) / 8.9));
+    --sentence-line-char: min(42px, calc((100vw - 56px) / 9.1));
     font-size: var(--sentence-line-char) !important;
   }
+  /* 折成五行的句子行距小一點，「開始拼」不碰到「下一步」和小芽 */
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line:has(.ruby-row:nth-child(5)) { row-gap: var(--space-4); }
   /* 長句子時插圖往上移，標題要在插圖上面 */
   #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title { position: relative; inset: auto; z-index: 2; }
   /* 句子長的時候「開始拼」會往下，小芽縮小、往下讓開 */
@@ -995,8 +999,11 @@
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.tile-board[data-count="7"])) .r4-next-reveal:disabled { visibility: hidden; }
   /* 拼完：插圖卡縮小，最長的句子也不碰到「下一步」 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
-  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); display: grid; place-items: center; }
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 10dvh; }
+  /* 折成五行的句子：插圖再小一點，「下一步」不用捲就看得到 */
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done:has(.ruby-row:nth-child(5)) .emoji-pic > img { height: 6dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done):has(.ruby-row:nth-child(5)) { gap: var(--space-4); }
   #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .flow-footer .r1-orange-next.next-btn { --next-art: 48px; bottom: var(--space-4); }
   /* 最矮的手機放不下時往下捲，不要疊在句子上 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { --sentence-done-room: 92px; padding-bottom: var(--sentence-done-room); }
@@ -1013,4 +1020,13 @@
   /* 三個注音加聲調最高，矮手機的格子再縮一點才不碰邊 */
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-short: 40px; font-size: var(--sentence-ruby-short) !important; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby > .ruby-zhuyin { --sentence-zhuyin-short: 15px; font-size: var(--sentence-zhuyin-short) !important; }
+}
+/* 12/26：平板、電腦的白格子原本貼在一起連成一大塊，看不出有幾格；中間留 8px，整排寬度不變 */
+@media (min-width: 761px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board .slots { gap: var(--space-8); }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 4 * var(--space-8)) / 5)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 6 * var(--space-8)) / 7)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 7 * var(--space-8)) / 8)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 8 * var(--space-8)) / 9)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 9 * var(--space-8)) / 10)) !important; }
 }

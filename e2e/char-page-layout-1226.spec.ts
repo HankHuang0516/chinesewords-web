@@ -33,7 +33,12 @@ for (const [width, height] of SIZES) {
           if (!/[，。！？、]/.test(char.textContent!)) lastRow += 1;
           left = box(char).left;
         }
-        const chars = [...line.querySelectorAll('.ruby-char')].map(box);
+        // 「，。」小小的在格子中間，量看得到的那一塊
+        const chars = [...line.querySelectorAll('.ruby-char')].map((e) => {
+          const r = box(e);
+          const blank = /^[，。、；：]$/.test(e.textContent!) ? r.width * 0.4 : 0;
+          return { left: r.left + blank, right: r.right - blank, top: r.top, bottom: r.bottom };
+        });
         // 最長的句子在 360 寬沒有空位時提示收起來，不硬塞
         const guide = document.querySelector<HTMLElement>('.gesture-caption')!;
         const shown = getComputedStyle(guide).visibility !== 'hidden';
@@ -44,6 +49,7 @@ for (const [width, height] of SIZES) {
           inset: Math.min(...chars.map((c) => Math.min(c.left - frame.left, frame.right - c.right))),
           vertical: Math.min(...chars.map((c) => Math.min(c.top - frame.top, frame.bottom - c.bottom))),
           heads,
+          rows: [...line.querySelectorAll('.ruby-row')].map((row) => [...row.querySelectorAll('.ruby-char')].map((c) => c.textContent).join('')),
           mascot: over(mascot, frame) || over(mascot, button),
           shown,
           lastRow: heads.length > 1 ? lastRow : 99,
@@ -57,6 +63,7 @@ for (const [width, height] of SIZES) {
       expect(show.vertical, `${lesson}「${char}」字離框上下`).toBeGreaterThanOrEqual(12);
       expect(show.heads.filter((c) => /[，。！？、]/.test(c)), '行首不可以是標點').toEqual([]);
       expect(show.lastRow, `${lesson}「${char}」最後一行不可以只有一個字`).toBeGreaterThanOrEqual(2);
+      if (char === '候') expect(show.rows, '詞不拆成兩行').toEqual(width === 360 ? ['放學的', '時候，我在', '校門口', '等媽媽'] : width === 390 ? ['放學的時候，', '我在校門口', '等媽媽'] : ['放學的時候，', '我在校門口等媽媽']);
       expect(show.layer, '提示要在手機背景上面').toBeGreaterThanOrEqual(1);
       expect(show.shown || width === 360, '「點開始拼」看得到').toBe(true);
       expect(show.mascot, '小芽蓋住句子框或按鈕').toBe(false);
@@ -73,14 +80,18 @@ for (const [width, height] of SIZES) {
         const cards = [...document.querySelectorAll('.slot, .tile')];
         const mascot = box(document.querySelector('.r1-learning-mascot')!);
         const middle = (r: DOMRect) => (r.left + r.right) / 2;
+        const slots = [...document.querySelectorAll('.slot')].map(box);
+        const gap = Math.min(...slots.slice(1).map((r, i) => (Math.abs(r.top - slots[i].top) < 2 ? r.left - slots[i].right : Infinity)));
         const rects = cards.map(box);
         return {
+          gap,
           off: Math.max(...[...document.querySelectorAll('.tile')].map((t) => Math.abs(middle(box(t.querySelector('.ruby-char')!)) - middle(box(t))))),
           outside: Math.max(...rects.map((r) => Math.max(-r.left, r.right - innerWidth, r.bottom - innerHeight))),
           mascot: rects.some((r) => over(mascot, r)),
           center: Math.abs((Math.min(...rects.map((r) => r.left)) + Math.max(...rects.map((r) => r.right))) / 2 - innerWidth / 2),
         };
       });
+      if (width > 760) expect(build.gap, '白格子要看得出一格一格').toBeGreaterThanOrEqual(6);
       expect(build.off, '注音沒顯示時字在卡片正中間').toBeLessThanOrEqual(2);
       expect(build.outside, '字卡不超出畫面').toBeLessThanOrEqual(0.5);
       expect(build.mascot, '小芽蓋住字卡').toBe(false);

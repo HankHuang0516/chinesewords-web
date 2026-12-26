@@ -7,6 +7,8 @@
   （它們放在「另一個讀音」），代表詞沒了就用第一個拼詞；聽寫註記的音一起改。
 - words：拼詞換詞，代表詞、延伸詞、課本詞裡的同一個詞一起換；別張卡延伸詞裡的舊詞也拿掉。
 - sentences：例句、同一題測驗、題庫題幹與答案、聽寫一起換。
+- unfit：不適合小孩的詞，從代表詞、延伸詞、課本詞拿掉（有寫 new 就換成那個詞）；拼詞裡還有就列出來，
+  因為拼詞要有錄音和圖，要用 words 換（recording＝正在等錄音，先不報）。有寫 only 的只管那幾課。
 - says：字卡念的那一句（say），全部課裡同一個字、同一句的都換；有寫 lesson 的只換那一課。
 只動清單上寫的那幾張；--check 有任何一處不一樣就列出來。
 """
@@ -53,6 +55,23 @@ def fix_word(lesson, row):
             seen = {(c.get('mainWord') or [None])[0]}
             c['moreWords'] = [m for m in more if not (m[0] in seen or seen.add(m[0]))]
             c['textbookWords'] = [row['new'] if w == row['old'] else w for w in c.get('textbookWords') or []]
+
+def fix_unfit(c, rows):
+    bad = {r['old']: r for r in rows}
+    main = c.get('mainWord')
+    if main and main[0] in bad:
+        first = c['words'][0]
+        c['mainWord'] = [first['w'], '.'.join(r['z'] or '' for r in first['ruby'])]
+    have = {(c.get('mainWord') or [None])[0]} | {w['w'] for w in c['words']}
+    keep = []
+    for m in c.get('moreWords') or []:
+        r = bad.get(m[0])
+        if not r: keep.append(m)
+        elif r.get('new') and r['new'] not in have | {k[0] for k in keep}: keep.append([r['new'], r['zhuyin']])
+    # 換上來的代表詞本來就在延伸詞裡：不要同一張卡出現兩次
+    c['moreWords'] = [m for m in keep if not (main and main[0] in bad and m[0] == c['mainWord'][0])]
+    c['textbookWords'] = [w for w in c.get('textbookWords') or [] if w not in bad]
+    return [w['w'] for w in c['words'] if w['w'] in bad and not bad[w['w']].get('recording')]
 
 def fix_sentence(lesson, row):
     ch, old, new = row['char'], row['old'], row['new']
@@ -110,6 +129,9 @@ def run(root='.', check=False):
             for c in lesson['chars']:
                 if c['char'] == r['char']: fix_reading(c, r, lesson.get('dictation') or [], look)
         for c in lesson['chars']:
+            rows = [r for r in spec.get('unfit', []) if lesson['id'] in r.get('only', [lesson['id']])]
+            for w in fix_unfit(c, rows) if rows else []:
+                problems.append(f"{name} 「{c['char']}」的拼詞「{w}」不適合小孩，要用 words 換")
             for r in spec.get('says', []):
                 if c['char'] == r['char'] and c.get('say') == r['old'] and r.get('lesson', lesson['id']) == lesson['id']: c['say'] = r['new']
             if any(m[0] in gone for m in c.get('moreWords') or []): c['moreWords'] = [m for m in c['moreWords'] if m[0] not in gone]
