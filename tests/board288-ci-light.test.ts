@@ -79,6 +79,19 @@ describe('board288 CI 變輕', () => {
     expect(cancel('push')).toBe(false);
   });
 
+  it('只換現成圖片的 PR 不跑五片瀏覽器測試，其他一律照跑', () => {
+    expect(workflow).toContain("if: needs.changes.outputs.e2e != 'false'");
+    const line = workflow.split('\n').find((l) => l.includes('e2e=false"')) ?? '';
+    expect(line).toContain('-eq "$TOTAL"');
+    const rule = new RegExp(line.match(/grep -qvE '([^']+)'/)![1]);
+    const skip = (files: string[]) => files.every((f) => rule.test(f));
+    expect(skip(['modified public/art/word/a.webp', 'modified public/art/x/b.png'])).toBe(true);
+    expect(skip(['modified public/art/word/a.webp', 'added public/art/x/b.webp'])).toBe(false);
+    expect(skip(['removed public/art/word/a.webp'])).toBe(false);
+    expect(skip(['modified public/art/word/a.webp', 'modified src/App.tsx'])).toBe(false);
+    expect(skip(['modified public/art/word/a.webp.b64'])).toBe(false);
+  });
+
   it('本機完整快檢指令保留', () => {
     expect(pkg.scripts['test:full']).toContain('npm test');
     expect(pkg.scripts['test:full']).toContain('AUDIT_DEPLOY_FORCE=1');
