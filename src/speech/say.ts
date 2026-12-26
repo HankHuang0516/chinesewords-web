@@ -71,6 +71,9 @@ function prepareRecordingGain(audio: HTMLAudioElement): void {
   } catch { /* Keep normal media playback if Web Audio is unavailable. */ }
 }
 let playbackId = 0;
+let saying = false;
+/** 老師（或角色）正在說話，或正要開始說 */
+export function isSaying(): boolean { return saying && currentSettings().voice; }
 const nextCompanionFeedback = createCompanionFeedbackRotation();
 
 type Part = { kind: 'text' | 'clip' | 'pause' | 'cloze'; value: string; fallbackText?: string; scope?: string; pieces?: Part[]; noFallback?: boolean; ttsOnly?: boolean };
@@ -127,13 +130,14 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
   // 手機橫放時畫面被提示蓋住，只念「請把手機轉直」，課文和題目不要蓋過去。
   if (phoneSideways() && parts[0]?.value !== ROTATE_NOTICE) return;
   stopSaying();
+  saying = true;
   const id = playbackId;
   const active = () => playbackId === id && currentSettings().voice;
   let i = 0;
   const next = () => {
     if (!active()) return;
     const part = parts[i++];
-    if (!part) { onDone?.(); return; }
+    if (!part) { saying = false; onDone?.(); return; }
     if (part.kind === 'pause') { speechGap = setTimeout(next, 300); return; }
     const mediaFailure = (error: unknown) => {
       if (!active()) return;
@@ -264,13 +268,14 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
     audio.preservesPitch = true;
     void audio.play().catch((error: unknown) => {
       // A gesture restriction is not a missing file. Replay remains available.
-      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
+      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? () => { saying = false; } : fallback);
     });
   }, () => settle(fallback));
 }
 
 export function stopSaying(): void {
   playbackId++;
+  saying = false;
   clearTimeout(speechGap);
   speechGap = undefined;
   if (audioElement) {

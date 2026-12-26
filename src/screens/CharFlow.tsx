@@ -718,7 +718,7 @@ export function CharFlow({
               guideKey={`word:${lesson.id}:${data.char}`}
               kind="drag"
               caption="把字卡拖進格子"
-              fromSelector=".tray"
+              fromSelector=".tray .tile"
               toSelector='[data-testid="slot"][data-index="0"]'
               ghostLabel="？"
               avoid
@@ -783,7 +783,7 @@ export function CharFlow({
                   kind="drag"
                   caption=""   /* 畫面上已經有同一句提示 */
                   avoid
-                  fromSelector=".tray"
+                  fromSelector=".tray .tile"
                   toSelector='[data-testid="slot"][data-index="0"]'
                   ghostLabel="？"
                   onSeen={onGuideSeen}
