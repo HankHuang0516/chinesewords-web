@@ -29,7 +29,11 @@ jobs:
       - run: node scripts/run-all-checks.mjs
       - if: ${{ !cancelled() }}
         run: npm run build
+  # 12/26：只換圖片的 PR 也跑五片瀏覽器測試，十幾支排在一起要等一小時以上
+  #   → 只動 public/art/ 裡現成圖片的 PR 不跑這五片（圖片由 test 的 check-art 檢查）；新增、刪除、改別的檔一律照跑，合併後長期分支也照跑
   e2e:
+    needs: changes
+    if: needs.changes.outputs.e2e != 'false'
     name: e2e (${{ matrix.project }} shard ${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -93,6 +97,7 @@ jobs:
       pull-requests: read
     outputs:
       audit: ${{ steps.files.outputs.audit }}
+      e2e: ${{ steps.files.outputs.e2e }}
     steps:
       - id: files
         env:
@@ -102,6 +107,10 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then echo "audit=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
           if grep -qE '^(src/|scripts/(audit-|run-overflow-|run-overlap-|run-shared-media-|cw-shared-media-|deploy-audit)|\.github/workflows/|index\.html$|package(-lock)?\.json$|vite\.config\.ts$)' files.txt; then echo "audit=true" >> "$GITHUB_OUTPUT"; else echo "audit=false" >> "$GITHUB_OUTPUT"; fi
+          # 只有確定全是換圖才寫 e2e=false；判斷不出來（GitHub 只列前 3000 個檔）就照跑
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[]|.status+" "+.filename' > status.txt
+          TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .changed_files)
+          if [ -s status.txt ] && [ "$(wc -l < status.txt)" -eq "$TOTAL" ] && ! grep -qvE '^modified public/art/[^ ]+\.(webp|png|jpg)$' status.txt; then echo "e2e=false" >> "$GITHUB_OUTPUT"; fi
   # 12/23 看板 #862：其他檢查都用一般打包，正式版（共用圖音）的行為不一樣；cw#470 十三個檢查全綠，合併後部署才發現拼詞頁整頁當掉
   #   → 照部署的做法打包，再跑一次快檢；有任何頁面錯誤或圖沒載到就紅
   shared-media:
