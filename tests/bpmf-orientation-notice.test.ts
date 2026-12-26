@@ -115,6 +115,17 @@ describe('手機橫放提示', () => {
     expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
   });
 
+  it('瀏覽器把提示關掉時，還橫著就再打開', async () => {
+    await open('#/', [844, 390]);
+    const notice = find('orientation-notice') as HTMLDialogElement;
+    await act(async () => { notice.open = false; notice.dispatchEvent(new Event('close')); });
+    expect(notice.open).toBe(true);
+  });
+
+  it('CI 的部署稽核會實際轉橫每一頁（真的瀏覽器）', () => {
+    expect(readFileSync(join(process.cwd(), 'scripts/audit-overflow.cjs'), 'utf8')).toContain('await auditRotateAndTitles();');
+  });
+
   it('提示用老師錄音：跟國小認字寫字同一個檔', () => {
     const { files } = JSON.parse(readFileSync(join(process.cwd(), 'public/voice/bpmf/index.json'), 'utf8')) as { files: Record<string, string> };
     expect(files[NOTICE]).toBeTruthy();
