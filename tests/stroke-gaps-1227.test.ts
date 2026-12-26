@@ -1,6 +1,6 @@
 // 補間隔（2026-12-27）：該碰到的筆畫補到剛好碰到。守五件事：
 // 一、本來相連的不可以被拆開、補好的不可以退回去（取樣）；二、寫字判定：照寫沒有多擋，寫錯沒有多放過（取樣）；
-// 三、調過的每一筆，中線起點和終點都在外形裡；四、中線兩端要走到筆畫的頭尾、走在筆畫中間；五、短橫不可以為了去碰旁邊而被拉斜（取樣）。
+// 三、調過的每一筆，中線起點、轉角、終點都在外形裡；四、中線兩端要走到筆畫的頭尾、走在筆畫中間；五、短橫不可以為了去碰旁邊而被拉斜（取樣）。
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
@@ -120,13 +120,13 @@ describe('補間隔', () => {
   it('該碰到的都碰到：點碰到橫、框裡的橫兩邊碰到框', () => {
     expect(Object.entries(sample.joined).flatMap(([char, [, now]]) => apart(byChar.get(char)!.strokes, now).map((p) => `${char} ${p}`))).toEqual([]);
   });
-  it('調過的每一筆，中線的起點和終點都在外形裡（示範的小手才不會停在筆畫外面）', () => {
+  it('調過的每一筆，中線的起點、轉角、終點都在外形裡（示範的小手才不會停在筆畫外面，照看到的字形寫也不會被擋）', () => {
     // 原本正常的筆畫，99.9% 的端點離外形不到 5.6（整個字高 1024），門檻取 6
     const outside = (poly: Point[], p: Point) => (inside(poly, p) ? 0 : Math.min(...poly.map((a, i) => toSegment(p, a, poly[(i + 1) % poly.length]))));
     const shapes = json('data/stroke-shapes.json').chars as Record<string, Record<string, [string, Point[]]>>;
     const off = Object.entries(shapes).flatMap(([char, list]) => Object.entries(list).flatMap(([n, [outline, median]]) => {
       const poly = polygon(outline);
-      const far = Math.max(outside(poly, median[0]), outside(poly, median[median.length - 1]));
+      const far = Math.max(...median.map((p) => outside(poly, p)));
       return far > 6 ? [`${char} 第 ${n} 筆 ${far.toFixed(0)}`] : [];
     }));
     expect(off).toEqual([]);

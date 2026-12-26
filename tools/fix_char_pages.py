@@ -3,8 +3,7 @@
 由 tools/fix_ruby.py 呼叫（套用、--check 都會跑到），也可以單獨跑：
   python3 tools/fix_char_pages.py [根目錄] [--check]
 
-- data/stroke-fixes.json：每個字的標準筆畫數（counts）、要換的筆順（copy 抄別課，copy_same_count 是筆數一樣但字形不同也要抄的；patched 本專案補的）、
-  要改的描寫中線（median_fixes）。
+- data/stroke-fixes.json：每個字的標準筆畫數（counts）、要換的筆順（copy 抄別課，copy_same_count 是筆數一樣但字形不同也要抄的；patched 本專案補的）。
   筆數已經相符的筆順不動。套完一定是「幾畫＝筆順筆數」，同一個字全站一樣。
 - data/stroke-order.json：筆順的先後和方向照教育部標準（tools/stroke_order.py）。
 - data/stroke-shapes.json：字形照標準要改的那幾筆（次的提、化不穿出去、真是「十」頭……），排好先後再換上。
@@ -51,9 +50,6 @@ def fix_strokes(c, spec, counts, copies):
         if not new or len(new['strokes']) != want: return f'{ch} 標準 {want} 畫，筆順 {len(hw.get("strokes") or [])} 筆，沒有可換的筆順'
         c['hanziWriter'] = {**hw, 'strokes': new['strokes'], 'medians': new['medians']}
         if ch in spec['patched']: c['strokeNote'] = PATCHED_NOTE
-    for f in spec['median_fixes']:
-        if f['char'] == ch:
-            c['hanziWriter']['medians'] = [f['new'] if i == f['stroke'] - 1 and m == f['old'] else m for i, m in enumerate(c['hanziWriter']['medians'])]
     if c['strokeCount'] != want: c['strokeCount'] = want
     if not c.get('strokeCheck'): c['strokeCheck'] = True
     if ch not in spec['patched'] and _stale(c.get('strokeNote'), want): del c['strokeNote']
