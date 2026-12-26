@@ -10,6 +10,8 @@
 .gesture-guide-inside { z-index: 2; }
 /* 故事書第一頁：書會蓋住 z-index:-1 的提示，提到書上面；文案在書的上緣外，不壓翻頁鈕和故事字。 */
 .gesture-guide-above { z-index: 4; }
+/* 拼詞、拼句：位置已經避開所有字卡、插圖和按鈕。手機頁面自己有背景，z-index:-1 會整個藏在背景後面。 */
+.gesture-guide-free { z-index: 2; }
 .gesture-guide-above .gesture-hand-tap .gesture-finger { margin-top: 0; }
 .gesture-hand {
   width: 64px;

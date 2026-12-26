@@ -8,16 +8,18 @@ for (const [width, height] of [[360, 640], [360, 800], [390, 844], [412, 730]]) 
     await page.addInitScript(() => localStorage.setItem('chinesewords-voice-note-seen', '1'));
     await page.goto(`./#/lesson/k1-02/char/${encodeURIComponent('的')}/stroke`);
     await page.getByTestId('btn-rewrite').click();
-    const caption = page.locator('.gesture-caption');
-    await expect(caption).toHaveText('跟著手指，寫第一筆');
-    await expect.poll(() => caption.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    // 12/26：提示改寫在字框下面，不蓋住要描的字、不出畫面
+    const caption = page.locator('.stroke-hint');
+    await expect(caption).toContainText('跟著手指，寫第一筆');
     const gap = await page.evaluate(() => {
       const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-      const [title, writer, cap] = [box('.flow-stroke .map-title'), box('[data-testid="writer-box"]'), box('.gesture-caption')];
-      return { titleToWriter: writer.top - title.bottom, inside: Math.min(cap.top - writer.top, writer.bottom - cap.bottom, cap.left - writer.left, writer.right - cap.right) };
+      const [title, writer, cap] = [box('.flow-stroke .map-title'), box('[data-testid="writer-box"]'), box('.stroke-hint')];
+      return { titleToWriter: writer.top - title.bottom, below: cap.top - writer.bottom, side: Math.min(cap.left, innerWidth - cap.right), bottom: innerHeight - cap.bottom };
     });
     expect(gap.titleToWriter).toBeGreaterThanOrEqual(0);
-    expect(gap.inside).toBeGreaterThanOrEqual(6);
+    expect(gap.below).toBeGreaterThanOrEqual(0);
+    expect(gap.side).toBeGreaterThanOrEqual(8);
+    expect(gap.bottom).toBeGreaterThanOrEqual(0);
   });
 }
 

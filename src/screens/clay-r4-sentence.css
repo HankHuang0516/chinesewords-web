@@ -506,7 +506,6 @@
    slots/tiles stay >=72px from 761px up. Phone 4+2 and #122 seven-slot
    rules are untouched. */
 @media (min-width: 761px) {
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] { transform: translateX(max(0px, calc((100vw - 980px) / 2))); }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .slot { width: min(15.5vw, calc(66vw / 6), calc(820px / 6)) !important; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="6"] .tile { width: min(14.2vw, calc((66vw - 5 * 0.6vw) / 6), calc((820px - 5 * 0.6vw) / 6)) !important; }
   #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board[data-count="6"]) .r1-learning-mascot {
@@ -848,8 +847,8 @@
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] { --sentence-card: calc(min(94vw, 940px) / 8); }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] { --sentence-card: calc(min(94vw, 940px) / 9); }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] { --sentence-card: calc(min(94vw, 940px) / 10); }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="6"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"]) .tile > .ruby { --sentence-card-ruby: min(48px, calc((var(--sentence-card) - 26px) / 1.57)); font-size: var(--sentence-card-ruby) !important; }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="6"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"]) .tile > .ruby > .ruby-zhuyin { --sentence-card-zhuyin: max(12px, .375em); font-size: var(--sentence-card-zhuyin) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="6"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"]) :is(.slot, .tile) > .ruby { --sentence-card-ruby: min(48px, calc((var(--sentence-card) - 26px) / 1.57)); font-size: var(--sentence-card-ruby) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="6"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"]) :is(.slot, .tile) > .ruby > .ruby-zhuyin { --sentence-card-zhuyin: max(12px, .375em); font-size: var(--sentence-card-zhuyin) !important; }
   /* 4 張以上的字卡排到左邊時，裝飾小芽照 6 張的做法縮到字卡下面，不蓋住第一、二張 */
   #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board:is([data-count="4"], [data-count="5"], [data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"])) .r1-learning-mascot { width: 12vw; height: 11dvh; bottom: 1dvh; }
 }
@@ -884,4 +883,134 @@
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
     width: calc((100vw - var(--space-4) - 5 * var(--space-4)) / 6) !important;
   }
+}
+
+/* 12/26 句子框：字離金框、離圓角都留空（原本第一個字壓在框上）。框跟著字的長度，整塊置中。 */
+#root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line {
+  --sentence-frame-pad: var(--space-24) calc(var(--space-32) + var(--space-8));
+  padding: var(--sentence-frame-pad) !important;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  background: none;
+  row-gap: var(--space-8);
+}
+/* 金框用九宮格畫：四角和框的粗細固定。原本整張圖拉高，三行的句子框也跟著變厚，字和注音就壓在框上。 */
+#root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line::before {
+  --sentence-frame: url('/art/ui/stage-skins/sentence-title.webp') 42 fill / 40px stretch;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-image: var(--sentence-frame);
+}
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line {
+    --sentence-frame-pad: var(--space-24) calc(var(--space-24) + var(--space-4));
+  }
+  /* 一排還是 5 個字：390 寬 37px、360 寬 34px */
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby {
+    --sentence-line-char: min(42px, calc((100vw - 56px) / 8.9));
+    font-size: var(--sentence-line-char) !important;
+  }
+  /* 長句子時插圖往上移，標題要在插圖上面 */
+  #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title { position: relative; inset: auto; z-index: 2; }
+  /* 句子長的時候「開始拼」會往下，小芽縮小、往下讓開 */
+  #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.sentence-done)) .r1-learning-mascot {
+    width: 24vw;
+    height: 11dvh;
+    bottom: 3dvh;
+  }
+}
+@media (min-width: 761px) {
+  /* 整排格子、字卡、句子框對齊畫面中間（原本最寬 980px 靠左，1180、1280 右邊空一塊） */
+  #root .flow-sentence.clay-sentence.flow-screen .build-section { max-width: none; }
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line { max-width: min(94vw, 1060px); }
+  /* 「把字卡拖回格子裡」寫在標題牌裡，不蓋住插圖的小朋友 */
+  #root .flow-sentence.clay-sentence.flow-screen:has(.build-prompt) > .topbar .map-title {
+    --sentence-title-room: 0 0 var(--space-32);
+    padding: var(--sentence-title-room);
+    box-sizing: border-box;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .build-prompt {
+    position: fixed;
+    top: calc(max(17.2dvh, 100px) - 44px);
+    box-shadow: none;
+    background: none;
+    padding-block: 0;
+  }
+  /* 小芽縮到左下角，不蓋句子框、不蓋第一張字卡 */
+  #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.sentence-done)) .r1-learning-mascot {
+    width: 14vw;
+    height: 17dvh;
+    bottom: 2dvh;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"])) .r1-learning-mascot {
+    width: 12vw;
+    height: 11dvh;
+    bottom: 1dvh;
+  }
+}
+/* 直放平板：字卡原本高 245px、寬 73px，轉個角度就超出左右兩邊；高度改成跟寬度相稱 */
+@media (min-width: 761px) and (orientation: portrait) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board .slot { height: min(17.5dvh, 17vw) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board .tile { height: min(20.8dvh, 17vw) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="7"], [data-count="8"], [data-count="9"], [data-count="10"]) .tray { gap: var(--space-8); }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .tile { width: calc((94vw - 6 * var(--space-8)) / 7) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .tile { width: calc((94vw - 7 * var(--space-8)) / 8) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .tile { width: calc((94vw - 8 * var(--space-8)) / 9) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .tile { width: calc((94vw - 9 * var(--space-8)) / 10) !important; }
+}
+/* 手機：格子裡的字和字卡一樣大，注音浮出來時字和注音都在格子裡面（原本格子裡放大版的字，左邊筆畫凸出綠框） */
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count] .slot > .ruby { zoom: .7; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count] .slot > .ruby > .ruby-zhuyin { --sentence-tile-zhuyin: 17.2px; font-size: var(--sentence-tile-zhuyin) !important; }
+}
+@media (min-width: 761px) {
+  /* 11～18 個字：字和注音照卡片寬度縮（卡片夠寬時維持 48px），注音浮出來不碰卡片邊 */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) > .ruby {
+    --sentence-card: calc((min(94vw, 940px) - (var(--sentence-long-cols) - 1) * var(--space-8)) / var(--sentence-long-cols));
+    --sentence-card-ruby: min(48px, calc((var(--sentence-card) - 18px) / 1.57));
+    font-size: var(--sentence-card-ruby) !important;
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) > .ruby > .ruby-zhuyin {
+    --sentence-card-zhuyin: max(12px, .33em);
+    font-size: var(--sentence-card-zhuyin) !important;
+  }
+}
+@media (max-width: 760px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) > .ruby { --sentence-ruby-longest: 44px; font-size: var(--sentence-ruby-longest) !important; }
+  /* 大字卡下面的小芽、拼完長句子下面的小芽，都往下讓開 */
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board:is([data-count="1"], [data-count="2"], [data-count="3"], [data-count="4"], [data-count="5"])) .r1-learning-mascot { width: 24vw; height: 11dvh; bottom: 3dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .r1-learning-mascot { height: 10dvh; bottom: 2dvh; }
+}
+@media (min-width: 761px) and (orientation: landscape) {
+  /* 7 張字卡把間距算進去，最後一張不碰到「下一步」 */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .tile { width: calc((min(94vw, 940px) - 6 * var(--space-12)) / 7) !important; }
+}
+/* 窄或矮的手機（360×740）：長句子的「開始拼」會到畫面下面，小芽再縮小，還不能按的「下一步」先收起來 */
+@media (max-width: 760px) and (max-height: 780px) {
+  #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.sentence-done)) .r1-learning-mascot { width: 14vw; height: 7dvh; bottom: 1dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.tile-board[data-count="7"])) .r4-next-reveal:disabled { visibility: hidden; }
+  /* 拼完：插圖卡縮小，最長的句子也不碰到「下一步」 */
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 10dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .flow-footer .r1-orange-next.next-btn { --next-art: 48px; bottom: var(--space-4); }
+  /* 最矮的手機放不下時往下捲，不要疊在句子上 */
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done { --sentence-done-room: 92px; padding-bottom: var(--sentence-done-room); }
+}
+@media (max-width: 380px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrow: 44px; font-size: var(--sentence-ruby-narrow) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrowest: 38px; font-size: var(--sentence-ruby-narrowest) !important; }
+}
+/* iPad 橫放 1024×768：「下一步」的字放到箭頭左邊、貼近下緣，不壓到最後一排字卡 */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) {
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board) .flow-footer .r1-orange-next.next-btn { flex-direction: row-reverse; justify-content: flex-start; bottom: var(--space-4); }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  /* 三個注音加聲調最高，矮手機的格子再縮一點才不碰邊 */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-short: 40px; font-size: var(--sentence-ruby-short) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby > .ruby-zhuyin { --sentence-zhuyin-short: 15px; font-size: var(--sentence-zhuyin-short) !important; }
 }
