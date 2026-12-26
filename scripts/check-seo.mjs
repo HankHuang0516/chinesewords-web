@@ -24,15 +24,12 @@ else { try { const j = JSON.parse(ld); if (j.url !== canonical) fail.push('JSON-
        catch { fail.push('JSON-LD 不是合法 JSON'); } }
 const ogImage = get(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
 const twImage = get(/<meta[^>]+name="twitter:image"[^>]+content="([^"]+)"/i);
-// 看板 #198：og:image 用打包版本路徑 https://eclawbot.com%BASE_URL%og.png（展開 /AiHankApps/<app>/b/<版本>/og.png），og.png 由 vite 打包複製到 dist 最外層（vite base 底下）；無版本前綴穩定網址會被部署打包檢查擋（exit 7），寫死舊版號也擋。
-const ogOk = (u) => u === 'https://eclawbot.com%BASE_URL%og.png';
-if (!ogImage) fail.push('缺 og:image');
-else if (!ogOk(ogImage)) fail.push(`og:image 必須是版本路徑 https://eclawbot.com%BASE_URL%og.png（打包展開版號前綴）：${ogImage}`);
-if (!twImage) fail.push('缺 twitter:image');
-else if (!ogOk(twImage)) fail.push(`twitter:image 必須與 og:image 相同版號圖：${twImage}`);
+// 分享圖要固定網址：放在 EClaw 的 AiHankApps/og/，部署不會動；b/<版本>/ 只留最近兩版，指過去的話分享過的連結會沒圖。換圖就換檔名（圖片快取 7 天）。
+const OG_IMAGE = 'https://eclawbot.com/AiHankApps/og/chinesewords-20261226.jpg';
+if (ogImage !== OG_IMAGE) fail.push(`og:image 要是 ${OG_IMAGE}：${ogImage || '沒有'}`);
+if (twImage !== OG_IMAGE) fail.push(`twitter:image 要跟 og:image 同一張：${twImage || '沒有'}`);
+if (!html.includes('property="og:image:width" content="1200"') || !html.includes('property="og:image:height" content="630"')) fail.push('缺 og:image:width 1200／og:image:height 630');
 if (!/<noscript>[\s\S]*?<h1>/.test(html)) warn.push('缺 noscript 內容（SPA 無 JS 時搜尋引擎只看到空 root）');
-const viteCfg = existsSync(join(root,'vite.config.ts')) ? readFileSync(join(root,'vite.config.ts'),'utf8') : '';
-if (!viteCfg.includes('ogStablePlugin') && viteCfg.includes('/og.png') || !viteCfg.includes('public/icons/pwa-512.png')) fail.push('vite 打包未複製 public/icons/pwa-512.png 到 dist/og.png（版號 og:image 會 404）');
 const smPath = join(root, 'public/sitemap.xml');
 if (!existsSync(smPath)) fail.push('缺 public/sitemap.xml');
 else {
@@ -82,6 +79,14 @@ console.log(`SEO check OK: title="${title}" canonical=${canonical} desc=${desc.l
       if (/\d+\s*元/.test(text)) seoFail.push(`${lesson.id} 寫了金額`);
       if (/免費/.test(pageDesc) && !(pageDesc.includes(`${stars} 顆星`) && pageDesc.includes('加入'))) seoFail.push(`${lesson.id} description 說免費卻沒說 ${stars} 顆星後要加入`);
       if (!text.replace(/<head>[\s\S]*?<\/head>/, '').includes(`${stars} 顆星`)) seoFail.push(`${lesson.id} 內文沒說 ${stars} 顆星後要加入`);
+      // 從 Google 進來要先看到遊戲畫面，貼到聊天室要有分享圖；寬高寫死才不會跳版
+      const at = page.indexOf('<img ');
+      const img = at < 0 ? '' : page.slice(at, page.indexOf('>', at));
+      if (!img) seoFail.push(`${lesson.id} 沒有遊戲畫面`);
+      else if (at > page.indexOf('class="btn"')) seoFail.push(`${lesson.id} 遊戲畫面要在「開始玩這一課」上面`);
+      else if (!/ alt="[^"]{8,}"/.test(img) || !/ width="\d+" height="\d+"/.test(img)) seoFail.push(`${lesson.id} 遊戲畫面缺替代文字或寬高`);
+      for (const need of [`property="og:image" content="${OG_IMAGE}"`, 'property="og:image:width" content="1200"', 'property="og:image:height" content="630"', `name="twitter:image" content="${OG_IMAGE}"`, 'name="twitter:card" content="summary_large_image"']) if (!page.includes(need)) seoFail.push(`${lesson.id} 缺 ${need}`);
+      for (const [u] of page.matchAll(/https:[^"\s]+\.(?:jpg|png|webp)/g)) if (!u.startsWith('https://eclawbot.com/AiHankApps/og/')) seoFail.push(`${lesson.id} 的圖不在固定位置 og/：${u}`);
       const chars = [...lesson.chars];
       if (chars.length > 1 && page.includes(lesson.chars)) seoFail.push(`${lesson.id} 生字黏在一起`);
       if (!page.includes(chars.join('、'))) seoFail.push(`${lesson.id} 生字跟課程資料不同`);

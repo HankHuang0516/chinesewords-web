@@ -13,6 +13,10 @@ const root = arg('--root', process.cwd());
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
 const date = arg('--date', today);
 export const SITE = 'https://eclawbot.com/AiHankApps/chinesewords/';
+// 圖放在 EClaw 的 AiHankApps/og/：部署不會動，網址不跟版本變。換圖要換檔名（圖片快取 7 天）
+const OG = 'https://eclawbot.com/AiHankApps/og/';
+const SHARE_IMAGE = `${OG}chinesewords-20261226.jpg`;
+const PLAY_IMAGE = `${OG}chinesewords-play-20261226.jpg`;
 // 版本、年級、課次的說法跟 App 一樣（Parent.tsx、Home.tsx 的 GRADE_NAMES 和「首課」）
 const PUBLISHER = { kangxuan: '康軒版', nani: '南一版', hanlin: '翰林版' };
 const GRADE_NAMES = ['一', '二', '三', '四', '五', '六'];
@@ -50,7 +54,7 @@ export function seoPage(lesson, data, { stars, prev, next }) {
   const ld = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'LearningResource', name: title,
     url: canonical, description: desc, inLanguage: 'zh-Hant-TW',
-    educationalLevel: `${GRADE_NAMES[lesson.grade - 1]}年級`, learningResourceType: '認字練習',
+    educationalLevel: `${GRADE_NAMES[lesson.grade - 1]}年級`, learningResourceType: '認字練習', image: SHARE_IMAGE,
   }).replace(/</g, '\\u003c');
   const rows = data.chars.map((c) => `<tr><th scope="row">${esc(c.char)}</th><td class="zy">${esc(c.zhuyin)}</td><td>${c.words.map((w, i) => `<span class="w">${esc(w.w)}<small>（${zhuyin(w)}）</small>${i < c.words.length - 1 ? '、' : ''}</span>`).join('')}</td></tr>`).join('\n');
   const link = (label, l) => (l ? `<a href="${SITE}seo/${l.id}.html">${label}：${esc(bookName(l))}${lessonName(l)}「${esc(l.title)}」</a>` : '');
@@ -68,11 +72,16 @@ export function seoPage(lesson, data, { stars, prev, next }) {
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:url" content="${canonical}" />
 <meta property="og:locale" content="zh_TW" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="${SHARE_IMAGE}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="國小認字寫字的遊戲畫面：課程地圖、看筆順寫字、拖字卡拼詞" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="${SHARE_IMAGE}" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(desc)}" />
 <script type="application/ld+json">${ld}</script>
-<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;margin:0;background:#fff7e0;color:#333}main{max-width:720px;margin:auto;padding:24px 20px 48px;line-height:1.8}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin:32px 0 8px}.chars{font-size:26px}a.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:#ff8a3d;color:#fff;font-size:20px;font-weight:700;text-decoration:none}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f3e3b8;vertical-align:middle}tr:last-child>*{border-bottom:0}thead th{font-size:16px;background:#ffedb8}tbody th{font-size:30px;line-height:1.3;font-weight:700}.zy,thead th{white-space:nowrap}.w{display:inline-block;word-break:keep-all}.w small{color:#666;font-size:14px}nav{margin-top:16px}nav a{display:block;padding:10px 0;color:#8a4b00}</style>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;margin:0;background:#fff7e0;color:#333}main{max-width:720px;margin:auto;padding:24px 20px 48px;line-height:1.8}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin:32px 0 8px}.chars{font-size:26px}.play{display:block;width:100%;max-width:560px;height:auto;border-radius:16px}a.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:#ff8a3d;color:#fff;font-size:20px;font-weight:700;text-decoration:none}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f3e3b8;vertical-align:middle}tr:last-child>*{border-bottom:0}thead th{font-size:16px;background:#ffedb8}tbody th{font-size:30px;line-height:1.3;font-weight:700}.zy,thead th{white-space:nowrap}.w{display:inline-block;word-break:keep-all}.w small{color:#666;font-size:14px}nav{margin-top:16px}nav a{display:block;padding:10px 0;color:#8a4b00}</style>
 </head>
 <body>
 <main>
@@ -80,6 +89,7 @@ export function seoPage(lesson, data, { stars, prev, next }) {
 <h1>${lessonName(lesson)}「${esc(lesson.title)}」生字練習</h1>
 <p>這一課練習的生字有 ${chars.length} 個：</p>
 <p class="chars">${esc(chars.join('、'))}</p>
+<p><img class="play" src="${PLAY_IMAGE}" alt="遊戲畫面：看「拍」的筆順照著寫，再把字卡拖進格子拼成詞" width="960" height="504" /></p>
 <p><a class="btn" href="${appUrl}">開始玩這一課</a></p>
 <p>小朋友可以自己看每個字的筆順、照著寫、拼詞拼句，再玩小測驗和故事書。進度只存在這台裝置，沒有廣告。</p>
 <p>可以免費開始玩。小測驗一共集滿 ${stars} 顆星後，沒學過的課要加入才能玩，已經學過字的課都可以繼續玩。</p>
