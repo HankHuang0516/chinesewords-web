@@ -1221,11 +1221,19 @@ html, body, #root, button, .screen {
   display: grid;
   place-items: center;
   container-type: inline-size;
-  background: var(--home-title-tablet) center / 100% 100% no-repeat;
   font: 800 32px/1.15 var(--kai);
   text-align: center;
 }
+/* 寬版招牌圖兩邊各有一朵完整的花，比木牌寬：往外多畫一點，木牌的位置、大小和字都不變 */
+.home .app-title::before {
+  content: '';
+  position: absolute;
+  inset: -3.33% -6.05% -3.33% -9.21%;
+  background: var(--home-title-tablet) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
 .home .app-title > span {
+  position: relative;
   font-size: min(46px, 11.5cqi);
   white-space: nowrap;
 }
@@ -1347,8 +1355,8 @@ html, body, #root, button, .screen {
     left: 16.8%;
     width: 66.4%;
     height: 77px;
-    background-image: var(--home-title-phone);
   }
+  .home .app-title::before { inset: 0; background-image: var(--home-title-phone); }
   .home .home-mascot, .hand-left .home .home-mascot { left: 31.2%; right: auto; top: 2px; width: 35.5%; max-width: 140px; }
   .home .topbar-actions { right: 3px; top: 6px; }
   .hand-left .home .topbar-actions { left: 3px; right: auto; }
