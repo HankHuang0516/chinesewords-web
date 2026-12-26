@@ -1,64 +1,8 @@
 {
  "board": 1029,
  "note": "康軒一年級交 Mac 用老師模型補錄逐句清單；陪伴角色固定聲音不列；quiz-clue 為挖空提示片段，念法等 Mac 樣本定案。補錄同名覆蓋或接線後重跑 scripts/kangxuan-g1-voice.mjs --write 更新。",
- "total": 5,
+ "total": 1,
  "lines": [
-  {
-   "text": "了",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1b-11"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "外",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1b-05"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "我知",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1b-11"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
-  {
-   "text": "息一下",
-   "kinds": [
-    "quiz-clue"
-   ],
-   "judges": [
-    "tts"
-   ],
-   "scopes": [
-    "k1b-12"
-   ],
-   "files": [],
-   "occurrences": 1
-  },
   {
    "text": "晚安",
    "kinds": [

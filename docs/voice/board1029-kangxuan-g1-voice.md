@@ -7,8 +7,8 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2111＝老師錄音 2082＋非老師錄音 24＋裝置 TTS 5，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 5 條（見 board1029-missing-teacher-voice.json）。
+總處數 2109＝老師錄音 2084＋非老師錄音 24＋裝置 TTS 1，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
@@ -19,7 +19,7 @@
 | companion-role | 0 | 24 | 0 |
 | dictation-prompt | 4 | 0 | 0 |
 | interface | 16 | 0 | 0 |
-| quiz-clue | 328 | 0 | 4 |
+| quiz-clue | 330 | 0 | 0 |
 | quiz-full | 329 | 0 | 1 |
 | sentence | 490 | 0 | 0 |
 | story | 95 | 0 | 0 |
@@ -1214,7 +1214,7 @@
 | k1b-05 | quiz-full | 我們是同伴 | k1b-05/k1b-l05-sent-32.mp3 | teacher |
 | k1b-05 | quiz-clue（我們是同伴） | 我們是同□ | k1b-05/k1b-05-cloze-17.mp3 | teacher |
 | k1b-05 | quiz-full | 外公來了 | k1b-05/k1b-l05-sent-27.mp3 | teacher |
-| k1b-05 | quiz-clue（外公來了） | 來了 | k1b-03/k1b-l03-word-09.mp3 | teacher |
+| k1b-05 | quiz-clue（外公來了） | 外□來了 | k1b-05/k1b-05-cloze-18.mp3 | teacher |
 | k1b-05 | story | 我種下小小的種子。 | k1b-05/k1b-l05-story-01.mp3 | teacher |
 | k1b-05 | story | 種子需要水，我澆水。 | k1b-05/k1b-l05-story-02.mp3 | teacher |
 | k1b-05 | story | 陽光好暖，院子裡有花。 | k1b-05/k1b-l05-story-03.mp3 | teacher |
@@ -1935,6 +1935,7 @@
 | k1b-11 | quiz-full | 我知道 | k1b-11/k1b-l11-sent-11.mp3 | teacher |
 | k1b-11 | quiz-clue（我知道） | 我□道 | k1b-11/k1b-11-cloze-07.mp3 | teacher |
 | k1b-11 | quiz-full | 我知道了 | k1b-11/k1b-l11-sent-13.mp3 | teacher |
+| k1b-11 | quiz-clue（我知道了） | 我知□了 | k1b-11/k1b-11-cloze-08.mp3 | teacher |
 | k1b-11 | quiz-full | 你好嗎 | k1b-11/k1b-l11-sent-15.mp3 | teacher |
 | k1b-11 | quiz-clue（你好嗎） | 你好□ | k1b-11/k1b-11-cloze-09.mp3 | teacher |
 | k1b-11 | quiz-full | 這時我唱歌 | k1b-11/k1b-l11-sent-10.mp3 | teacher |
@@ -2065,6 +2066,7 @@
 | k1b-12 | quiz-full | 水清清的 | k1b-12/k1b-l12-sent-12.mp3 | teacher |
 | k1b-12 | quiz-clue（水清清的） | 水清清□ | k1b-12/k1b-12-cloze-10.mp3 | teacher |
 | k1b-12 | quiz-full | 休息一下 | k1b-12/k1b-l12-sent-17.mp3 | teacher |
+| k1b-12 | quiz-clue（休息一下） | □息一下 | k1b-12/k1b-12-cloze-11.mp3 | teacher |
 | k1b-12 | quiz-full | 休息好了 | k1b-12/k1b-l12-sent-19.mp3 | teacher |
 | k1b-12 | quiz-clue（休息好了） | 休□好了 | k1b-12/k1b-12-cloze-12.mp3 | teacher |
 | k1b-12 | quiz-full | 魚兒游水 | k1b-12/k1b-l12-sent-21.mp3 | teacher |
@@ -2104,10 +2106,6 @@
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | teacher |
 | common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
 | common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
-| k1b-05 | quiz-clue（外公來了） | 外 | — | tts |
-| k1b-11 | quiz-clue（我知道了） | 我知 | — | tts |
-| k1b-11 | quiz-clue（我知道了） | 了 | — | tts |
-| k1b-12 | quiz-clue（休息一下） | 息一下 | — | tts |
 | k1-05 | quiz-full | 晚安 | — | tts |
 | common | dictation-prompt | 在白紙上寫寫看 | dictation/prompt-01.mp3.b64 | teacher |
 | common | dictation-prompt | 想一想，慢慢寫寫看 | dictation/prompt-02.mp3.b64 | teacher |
