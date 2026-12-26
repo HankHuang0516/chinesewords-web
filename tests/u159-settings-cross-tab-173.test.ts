@@ -4,6 +4,12 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import App from '../src/App';
 import { currentSettings, defaultSettings } from '../src/settings/settings';
+import { stopSaying } from '../src/speech/say';
+
+vi.mock('../src/speech/say', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/speech/say')>();
+  return { ...actual, stopSaying: vi.fn() };
+});
 
 vi.mock('../src/data/load', () => ({ loadIndex: async () => ({ grades: [], versions: [] }), loadLesson: async () => { throw new Error('not needed'); } }));
 vi.mock('../src/progress/foreground-time', () => ({ trackForegroundTime: () => () => {} }));
@@ -83,3 +89,27 @@ test('寫入拒絕不假稱成功，恢復後可正常操作',async()=>{
  expect(read()).toMatchObject({hand:'left',voice:false});
 });
 
+
+test('跨分頁關語音立即停止既有語音',async()=>{
+  await open();vi.mocked(stopSaying).mockClear();
+  await external({voice:false});
+  expect(currentSettings().voice).toBe(false);
+  expect(stopSaying).toHaveBeenCalledTimes(1);
+});
+test('本頁關語音會停，重新開啟不無故停聲',async()=>{
+  await open();vi.mocked(stopSaying).mockClear();
+  await click('setting-voice');expect(currentSettings().voice).toBe(false);
+  expect(stopSaying).toHaveBeenCalledTimes(1);
+  vi.mocked(stopSaying).mockClear();await click('setting-voice');
+  expect(currentSettings().voice).toBe(true);expect(stopSaying).not.toHaveBeenCalled();
+});
+test('跨分頁改其他設定且語音仍開，不中止播放',async()=>{
+  await open();vi.mocked(stopSaying).mockClear();
+  await external({voice:true,hand:'left'});
+  expect(currentSettings().voice).toBe(true);expect(stopSaying).not.toHaveBeenCalled();
+});
+test('本頁改慣用手且語音開，不中止播放',async()=>{
+  await open();vi.mocked(stopSaying).mockClear();
+  await click('setting-hand-left');expect(currentSettings().voice).toBe(true);
+  expect(stopSaying).not.toHaveBeenCalled();
+});

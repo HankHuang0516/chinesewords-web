@@ -25,6 +25,7 @@ import {
   readSettingsSnapshot,
   updateSettingsPatch,
   setCurrentSettings,
+  currentSettings,
   type Settings as SettingsType,
 } from './settings/settings';
 import { Home } from './screens/Home';
@@ -36,7 +37,7 @@ import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
 import { Settings } from './screens/Settings';
 import { About } from './screens/About';
-import { unlockSpeech, sayCompanionLine } from './speech/say';
+import { unlockSpeech, sayCompanionLine, stopSaying } from './speech/say';
 import {
   createPlayClock,
   tickPlayClock,
@@ -304,6 +305,9 @@ export default function App() {
       if (event.key !== null && event.key !== SETTINGS_KEY) return;
       const latest = readSettingsSnapshot();
       if (latest) {
+        // Voice-off is also a playback command: stop an active or pending
+        // recording in this tab, even on screens without usePromptSpeech.
+        if (!latest.voice && currentSettings().voice) stopSaying();
         setSettings(latest);
         setCurrentSettings(latest);
         setSettingsError(false);
@@ -316,6 +320,7 @@ export default function App() {
   const updateSettings = useCallback((patch: Partial<Omit<SettingsType, 'version'>>) => {
     const result = updateSettingsPatch(patch);
     if (result.settings) {
+      if (!result.settings.voice && currentSettings().voice) stopSaying();
       setSettings(result.settings);
       setCurrentSettings(result.settings);
     }
