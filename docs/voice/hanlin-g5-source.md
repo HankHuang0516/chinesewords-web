@@ -13,3 +13,7 @@
 ## 看板 #1022 老師補錄（2026-12-25）
 
 新增 1 段：`hanlin-g5-b-l01-sent-1225`。課文或測驗的句子改過字，補上對應的新錄音，條目在 `docs/voice/manifest-additions-redo1225.json`。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數和聲音相似度。
+
+## 看板 #1060 老師補錄（2026-12-25）
+
+「和」照畫面念 ㄏㄢˋ，共 32 段（同檔換文字 28 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
