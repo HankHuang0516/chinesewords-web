@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 type ProbeWindow = typeof window & { activeTestAudio: HTMLMediaElement | null; testPlayCount: number };
@@ -25,7 +27,7 @@ for (const mode of ['home-off', 'picture-off', 'orientation-off', 'picture-hand-
     });
     const other = await context.newPage();
     await other.setViewportSize({ width: 390, height: 844 });
-    await other.goto('./#/settings');
+    await other.goto('./?qa=1#/settings');
     await expect(other.getByTestId('setting-voice')).toHaveAttribute('aria-pressed', 'true');
     await page.setViewportSize(mode === 'orientation-off' ? {width: 844, height: 390} : {width: 390, height: 844});
     await page.goto(mode.startsWith('picture') ? './#/lesson/bpmf-01/picquiz/0' : './#/');
@@ -70,7 +72,12 @@ test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復�
   await context.addInitScript(() => {
     localStorage.setItem('bpmf-voice-note-seen', '1');
     if (!localStorage.getItem('bpmf-settings')) localStorage.setItem('bpmf-settings', JSON.stringify({ version: 1, voice: true, speed: 'slow' }));
-    const probe = { played: [] as string[], decoded: [] as string[], changes: [] as boolean[] };
+    const probe = { played: [] as string[], ended: [] as string[], decoded: [] as string[], changes: [] as boolean[], audibleTts: [] as string[] };
+    const tracked = new WeakSet<HTMLMediaElement>();
+    if (window.speechSynthesis) {
+      const speak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+      window.speechSynthesis.speak = (u) => { if (u.volume > 0) probe.audibleTts.push(u.text); return speak(u); };
+    }
     Object.assign(window, { coldVoiceProbe: probe });
     window.addEventListener('storage', event => {
       if (event.key === 'bpmf-settings' && event.newValue) probe.changes.push(JSON.parse(event.newValue).voice);
@@ -79,6 +86,10 @@ test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復�
     HTMLMediaElement.prototype.play = function () {
       this.muted = true;
       probe.played.push(this.src);
+      if (!tracked.has(this)) {
+        tracked.add(this);
+        this.addEventListener('ended', () => probe.ended.push(this.currentSrc));
+      }
       return play.call(this);
     };
     const create = URL.createObjectURL;
@@ -89,16 +100,17 @@ test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復�
     };
   });
   const other = await context.newPage();
-  const state = () => page.evaluate(() => (window as unknown as { coldVoiceProbe: { played: string[]; decoded: string[]; changes: boolean[] } }).coldVoiceProbe);
+  const state = () => page.evaluate(() => (window as unknown as { coldVoiceProbe: { played: string[]; ended: string[]; decoded: string[]; changes: boolean[]; audibleTts: string[] } }).coldVoiceProbe);
   let requested!: () => void;
   let release!: () => void;
   const waiting = new Promise<void>(resolve => { requested = resolve; });
   const held = new Promise<void>(resolve => { release = resolve; });
-  const isWord = (url: URL) => url.pathname.endsWith('/voice/bpmf/bpmf-0001.mp3.b64');
+  const hash = createHash('sha256').update(readFileSync('public/voice/bpmf/bpmf-0001.mp3.b64')).digest('hex');
+  const isWord = (url: URL) => url.pathname.endsWith('/voice/bpmf/bpmf-0001.mp3.b64') || url.pathname.endsWith('/media/' + hash + '.mp3.b64');
   await page.route(isWord, async route => { requested(); await held; await route.continue(); });
   try {
-    await other.goto('./#/settings');
-    await page.goto('./#/lesson/bpmf-01/char/%E3%84%85/stroke');
+    await other.goto('./?qa=1#/settings');
+    await page.goto('./?qa=1#/lesson/bpmf-01/char/%E3%84%85/stroke');
     await page.getByTestId('btn-say').click();
     await waiting;
     await other.getByTestId('setting-voice').click();
@@ -112,13 +124,21 @@ test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復�
     release();
     expect((await response).ok()).toBe(true);
     await expect.poll(async () => (await state()).decoded.length).toBe(1);
-    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    // Turning voice on must not start a new automatic reading of the same prompt.
+    // The symbol clip can precede the word, so two animation frames are not enough.
+    await page.waitForTimeout(4500);
     const [decoded] = (await state()).decoded;
+    console.log('after release', JSON.stringify({ playedDecoded: (await state()).played.filter(url => url === decoded).length, endedDecoded: (await state()).ended.filter(url => url === decoded).length, changes: (await state()).changes, audibleTts: (await state()).audibleTts }));
     expect((await state()).played).not.toContain(decoded);
+    expect((await state()).ended).not.toContain(decoded);
+    expect((await state()).audibleTts).toEqual([]);
 
     // The cancelled fetch was valid. Only a fresh tap may play it.
     await page.getByTestId('btn-say').click();
-    await expect.poll(async () => (await state()).played.filter(url => url === decoded).length, { timeout: 10000 }).toBe(1);
+    await expect.poll(async () => (await state()).ended.filter(url => url === decoded).length, { timeout: 10000 }).toBe(1);
+    expect((await state()).played.filter(url => url === decoded)).toHaveLength(1);
+    expect((await state()).audibleTts).toEqual([]);
+    console.log('manual replay', JSON.stringify({ playedDecoded: (await state()).played.filter(url => url === decoded).length, endedDecoded: (await state()).ended.filter(url => url === decoded).length, audibleTts: (await state()).audibleTts }));
   } finally {
     release();
     await other.close();
