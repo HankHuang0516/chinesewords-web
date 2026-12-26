@@ -29,7 +29,7 @@ function intent(type:string,key?:string){
   act(()=>document.querySelector('main')!.dispatchEvent(type==='keydown'?new KeyboardEvent(type,{key,bubbles:true}):new Event(type,{bubbles:true,cancelable:true})));
 }
 function userScroll(y:number){scroll=y;act(()=>window.dispatchEvent(new Event('scroll')));}
-afterEach(async()=>{if(root)await act(async()=>root!.unmount());root=undefined;dom?.window.close();dom=undefined;vi.clearAllTimers();vi.useRealTimers();vi.unstubAllGlobals();});
+afterEach(async()=>{if(root)await act(async()=>root!.unmount());root=undefined;dom?.window.close();dom=undefined;vi.clearAllTimers();vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals();});
 for(const [type,key] of [['wheel',undefined],['touchstart',undefined],['pointerdown',undefined],['keydown','PageUp']] as const){
   test(`${type}${key?':'+key:''} 使用者接手捲動後不再跳回`,async()=>{
     await returning();intent(type,key);scrollTo.mockClear();userScroll(300);tick(700);expect(scroll).toBe(300);expect(scrollTo).not.toHaveBeenCalled();
@@ -56,4 +56,31 @@ test('下一頁導航已提交但尚未渲染，也不執行舊頁的排程',asy
 test('接手捲動後瀏覽器前進再返回，也保留新捲動位置',async()=>{
   const {home,map}=await returning();intent('wheel');userScroll(320);
   back('#/lesson/bpmf-06',map);tick(600);back('#/',home);tick(600);expect(scroll).toBe(320);
+});
+
+test('快速連點同一返回只送一次 traversal',async()=>{
+  await open();go('#/lesson/bpmf-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>{nav.go('#/',{back:true});nav.go('#/',{back:true});});
+  expect(spy).toHaveBeenCalledTimes(1);expect(spy).toHaveBeenCalledWith(-1);
+});
+test('落地後下一次正常返回不受鎖影響',async()=>{
+  await open();const home=history.state;go('#/lesson/bpmf-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>nav.go('#/',{back:true}));back('#/',home);go('#/lesson/bpmf-02');
+  act(()=>nav.go('#/',{back:true}));expect(spy).toHaveBeenCalledTimes(2);
+});
+test('瀏覽器未回報 traversal 時可超時恢復',async()=>{
+  await open();go('#/lesson/bpmf-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  act(()=>{nav.go('#/',{back:true});nav.go('#/',{back:true});});
+  expect(spy).toHaveBeenCalledTimes(1);tick(1100);act(()=>nav.go('#/',{back:true}));
+  expect(spy).toHaveBeenCalledTimes(2);
+});
+test('backOne 與指定返回共用防重入',async()=>{
+  await open();go('#/lesson/bpmf-01');
+  const spy=vi.spyOn(history,'go').mockImplementation(()=>{});
+  const nativeBack=vi.spyOn(history,'back').mockImplementation(()=>{});
+  act(()=>{nav.backOne('#/');nav.backOne('#/');nav.go('#/',{back:true});});
+  expect(spy.mock.calls.length+nativeBack.mock.calls.length).toBe(1);
 });

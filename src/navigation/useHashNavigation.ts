@@ -11,10 +11,31 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const stack = useRef(new Map<number, string>());
   const positions = useRef(new Map<number, number>());
   const reversing = useRef(false);
+  // Traversals are asynchronous. Until the browser reports the landing,
+  // repeated in-app clicks must not traverse from the same stale index.
+  const pendingTraversal = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearTraversal = () => {
+    if (pendingTraversal.current !== null) clearTimeout(pendingTraversal.current);
+    pendingTraversal.current = null;
+  };
   const resetOnRestore = useRef<number | null>(null);
   // 看板 #122 (#32): after an in-app back that closes a learning screen,
   // seal the forward entries so browser back/forward cannot reopen it.
   const pendingSeal = useRef<{ index: number; hash: string } | null>(null);
+  const startTraversal = (delta: number) => {
+    pendingTraversal.current = setTimeout(() => {
+      pendingTraversal.current = null;
+      pendingSeal.current = null;
+      resetOnRestore.current = null;
+    }, 1000);
+    try {
+      history.go(delta);
+    } catch {
+      clearTraversal();
+      pendingSeal.current = null;
+      resetOnRestore.current = null;
+    }
+  };
   const previousHash = useRef('');
   const restore = useRef<number | null>(null);
   const restoring = useRef(false);
@@ -60,8 +81,10 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         if (entry && entry.index < from.index) { history.back(); }
         return;
       }
+      clearTraversal();
       if (!canLeave()) {
         pendingSeal.current = null;
+        resetOnRestore.current = null;
         if (sameSession(entry) && entry!.index !== from.index) {
           reversing.current = true;
           history.go(from.index - entry!.index);
@@ -89,6 +112,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         }
       } else {
         pendingSeal.current = null;
+        resetOnRestore.current = null;
         // Direct hash edits and deep links were not pushed by the app.
         const fresh = { ...from, hash, index: from.index + 1 };
         write(fresh, true);
@@ -100,6 +124,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
     return () => {
+      clearTraversal();
       history.scrollRestoration = oldRestoration;
       window.removeEventListener('scroll', savePosition);
       window.removeEventListener('popstate', sync);
@@ -146,14 +171,14 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const go = (target: Route, options: { back?: boolean; replace?: boolean; resetScroll?: boolean; seal?: boolean } = {}) => {
     const hash = hashFor(target);
     const from = active.current;
-    if (hash === from.hash || reversing.current) return;
+    if (hash === from.hash || reversing.current || pendingTraversal.current !== null) return;
     positions.current.set(from.index, scrollY);
     if (options.back) {
       for (let i = from.index - 1; i >= 0; i -= 1) {
         if (stack.current.get(i) === hash) {
           if (options.resetScroll) resetOnRestore.current = i;
           pendingSeal.current = options.seal ? { index: i, hash } : null;
-          history.go(i - from.index);
+          startTraversal(i - from.index);
           return;
         }
       }
@@ -175,7 +200,8 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
 
   const priorEntry = stack.current.get(active.current.index - 1);
   const backOne = (fallback: Route) => {
-    if (priorEntry && priorEntry !== active.current.hash && !reversing.current) history.back();
+    if (pendingTraversal.current !== null || reversing.current) return;
+    if (priorEntry && priorEntry !== active.current.hash) startTraversal(-1);
     else go(fallback, { back: true });
   };
   return { route, go, backOne, priorEntry, previousHash: previousHash.current };
