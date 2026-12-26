@@ -7,11 +7,12 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { classifyEntrances, countTeacherVoice, loadCoverage, parseTeacherFiles } from '../scripts/voice-coverage.mjs';
 
-// 2026-12-25 Mac 聲紋盤查 baseline：清單 940 檔；A distinct 檔不是老師 16572、
-// occurrence 不是老師 25926。重錄成老師聲音並更新清單後數字下降；
-// 上限只能往下調，不准往上放寬。
-const NOT_TEACHER_FILES_BASELINE = 16572;
-const NOT_TEACHER_OCC_BASELINE = 25926;
+// baseline 只准變少：2026-12-25 清單 940 檔、distinct 不是老師 16572、
+// occurrence 不是老師 25926。2026-12-27 故事第一批上正式站（4596b5a4d）後
+// 清單 2989 檔，下調至 distinct 14729、occurrence 22526。
+// 重錄成老師聲音並更新清單後數字下降；上限只能往下調，不准往上放寬。
+const NOT_TEACHER_FILES_BASELINE = 14729;
+const NOT_TEACHER_OCC_BASELINE = 22526;
 
 describe('board996 voice coverage', () => {
   it('全站入口對帳：未解釋 0、B 不超過基準 795（等 Mac 老師清單）', () => {
