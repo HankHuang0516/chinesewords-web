@@ -4,6 +4,9 @@
   python3 tools/art_edges.py public/art/word            檢查這些檔或資料夾，有白線就列出來、exit 1
   python3 tools/art_edges.py public/art/word --frames   找自帶白框的圖（切格後剩半圈），3 張以上 exit 1，要重畫
   python3 tools/art_edges.py public/art/word --fix      裁掉白線（和帶到隔壁格的那一條），縮放回原尺寸再存回去
+  python3 tools/art_edges.py public/art --strips        找邊緣帶到「一條別張圖」的（沒有白線的那種），有就 exit 1
+  python3 tools/art_edges.py <檔…> --strips --fix       裁掉那一條；只給已經看過、確定是殘邊的檔，一邊超過 4% 的不裁、列出來
+  python3 tools/art_edges.py --selftest                 用樣本確認：白線檢查抓不到的殘邊，--strips 抓得到
 
 起因（2026-12-23）：一次生 5×5＝25 格的大圖，格線不是剛好等分，照長寬除以 5 切會切到隔線，
 圖的邊緣留一條白線、有的還帶到上一格的一小條。那時站上 10,931 張有 1,131 張這樣，沒有人發現，因為檢查只看檔案在不在。
@@ -12,8 +15,12 @@
   （12/23 下午：原本只認 2.5% 以內，#878 和翰林五下第 5 課共 11 張的白條寬 13～14 行，沒抓到；放寬後 14,948 張只多抓到這些，沒有誤抓）
 白框＝圖自己畫了一圈白色外框，切格後剩半圈、歪一邊（看板 #856 一冊 87 張有 40 張左右這樣，結案了才發現）。
   直線檢查抓不到圓角和偏移；裁掉會傷到主體，要請寫的人重畫「滿版、不要外框」。雪景、白桌面偶爾會被誤認，所以只列兩邊以上的，給人看。
+一條別張圖＝切格切歪、格子之間又沒有白線，邊緣是隔壁那張圖的一條（12/26：南一三年級 1,450 張有 1,265 張，白線檢查一張都沒抓到）。
+  認法：靠邊 4.5% 以內有一條橫貫整邊、又直又利的接縫。門框、櫃子、黑板邊、連環圖分格也長這樣，程式分不出來，
+  所以 --strips 只列出來給人看、不會自己裁（--list、--fix 也不裁）。看過是畫面內容的，把「檔名: sha1 前 12 碼」加進
+  tools/art-strips-seen.json（--strips --seen 會印出要加的內容）；圖一換，那一筆就失效，要重看。
 """
-import base64, glob, io, json, os, sys
+import base64, glob, hashlib, io, json, os, sys
 import numpy as np
 from PIL import Image
 
@@ -60,6 +67,100 @@ def _band(a, n):
                 at[x] = y
     p = at[at >= 0]
     return len(p) >= n * .5 and (np.abs(p - np.median(p)) <= 6).sum() >= n * .5
+
+def _seams(m, near=.045):
+    """靠上邊的接縫：[(第幾行, 橫貫比例, 銳利比例, 裁到第幾行)]，由外到內。
+    橫貫＝那一行上下顏色跳動的比例；銳利＝沿著邊走，跳得最大的位置剛好都在這一行的比例（草地、樹葉到處都在跳，不會剛好對齊）。"""
+    n = m.shape[0]
+    lim = max(6, int(n * near))
+    s = m[:lim + 40].astype(np.int16)
+    g = np.abs(s[2:] - s[:-2]).max(axis=2)
+    f = (g > 14).mean(axis=1)
+    base, out = float(np.median(f[:lim + 12])), []
+    white = (s.min(axis=2) >= 225).mean(axis=1)
+    for i in range(lim):
+        if f[i] < .5 or f[i] < f[max(0, i - 3):i + 4].max() or (out and i - out[-1][0] < 4):
+            continue
+        a = max(0, i - 7)
+        sharp = float(((np.abs(g[a:i + 8].argmax(axis=0) + a - i) <= 1) & (g[i] > 14)).mean())
+        e = i + 1
+        while e < i + 6 and f[e] > max(.35, base + .15):
+            e += 1
+        e += 1
+        while e < lim + 30 and white[e] > .5:            # 殘邊和圖中間還夾一條白的，一起裁
+            e += 1
+        out.append((i, float(f[i]), sharp, e + 1))
+    return out
+
+def strips(im, loose=False):
+    """邊緣帶到別張圖的一條：{邊: 要裁幾行}。loose 只給已經確定有殘邊的圖用。"""
+    if 'A' in im.getbands() or min(im.size) < 128:
+        return {}
+    a = np.asarray(im.convert('RGB'))
+    t, out = a.transpose(1, 0, 2), {}
+    for name, m in (('上', a), ('下', a[::-1]), ('左', t), ('右', t[::-1])):
+        for q, full, sharp, cut in _seams(m):
+            if (full >= .5 and sharp >= .5) if loose else (q >= 2 and full >= .65 and sharp >= .7):
+                out[name] = cut
+                break
+    return out
+
+def cut_strips(im, found):
+    """裁掉殘邊，維持原比例（沒有殘邊的那幾邊平均分擔），縮放回原尺寸。"""
+    im, (W, H) = im.convert('RGB'), im.size
+    l, t = found.get('左', 0), found.get('上', 0)
+    r, b = W - found.get('右', 0), H - found.get('下', 0)
+    k = min((r - l) / W, (b - t) / H)
+    cw, ch = round(W * k), round(H * k)
+    x = r - cw if '左' in found and '右' not in found else l if '右' in found and '左' not in found else l + (r - l - cw) // 2
+    y = b - ch if '上' in found and '下' not in found else t if '下' in found and '上' not in found else t + (b - t - ch) // 2
+    return im.crop((x, y, x + cw, y + ch)).resize((W, H), Image.LANCZOS)
+
+SEEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art-strips-seen.json')
+
+def sha(path):
+    raw = open(path, 'rb').read()                    # .b64 用解開後的內容算，解碼成圖檔後那一筆才還有效
+    return hashlib.sha1(base64.b64decode(raw) if path.endswith('.b64') else raw).hexdigest()[:12]
+
+def key(path):
+    p = path.replace(os.sep, '/')
+    return (p.split('public/art/', 1)[1] if 'public/art/' in p else p).replace('.webp.b64', '').replace('.webp', '')
+
+def strip_check(paths, fix=False):
+    """回傳 (看了幾張, 還有殘邊的 [(檔, {邊: 行})], 超過 4% 沒裁的)。看過的（檔名＋內容都一樣）不列。"""
+    seen = json.load(open(SEEN, encoding='utf-8')) if os.path.exists(SEEN) else {}
+    n, bad, big = 0, [], []
+    for f in paths:
+        n += 1
+        im = load(f)
+        found = strips(im, loose=fix)
+        if not found or (not fix and seen.get(key(f)) == sha(f)):
+            continue
+        if fix:
+            W, H = im.size
+            if any(c > (H if k in '上下' else W) * .04 for k, c in found.items()):
+                big.append((f, found))
+                continue
+            save(cut_strips(im, found), f, os.path.getsize(f) * (3 / 4 if f.endswith('.b64') else 1) * 1.05)
+            found = strips(load(f))
+        if found:
+            bad.append((f, found))
+    return n, bad, big
+
+def selftest():
+    """樣本在 tests/fixtures/art-strips/：strip-* 有殘邊、clean-* 是同一張裁好的。"""
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tests', 'fixtures', 'art-strips')
+    fs, wrong = sorted(glob.glob(os.path.join(d, '*.webp'))), []
+    for f in fs:
+        im, want = load(f), os.path.basename(f).startswith('strip-')
+        if edges(im):
+            wrong.append(f'{os.path.basename(f)}：白線檢查就抓到了，不能當樣本')
+        if bool(strips(im)) != want:
+            wrong.append(f"{os.path.basename(f)}：應該{'抓到' if want else '沒事'}，結果相反")
+        if want and strips(cut_strips(im, strips(im, loose=True))):
+            wrong.append(f'{os.path.basename(f)}：裁完還有殘邊')
+    print('\n'.join('  ' + w for w in wrong) + ('\n' if wrong else '') + f"{'FAIL' if wrong or len(fs) < 4 else 'PASS'} 殘邊檢查自測：{len(fs)} 個樣本")
+    return 1 if wrong or len(fs) < 4 else 0
 
 def framed(im, n=128):
     """自帶白框的邊（上下左右）；兩邊以上才算數，一邊多半是雪地、白桌面。"""
@@ -139,6 +240,8 @@ if __name__ == '__main__':
     if '--list' in sys.argv:
         listed(sys.argv[sys.argv.index('--list') + 1])
         sys.exit(0)
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__)
@@ -149,6 +252,17 @@ if __name__ == '__main__':
             print(f"  {f}：{'、'.join(s)}")
         print(f"{'FAIL' if len(hit) >= 3 else 'PASS'} 自帶白框：{len(hit)} 張（兩邊以上；3 張以上才算 FAIL，雪景、白桌面偶爾會誤認，請看圖）")
         sys.exit(1 if len(hit) >= 3 else 0)
+    if '--strips' in sys.argv:
+        n, hit, big = strip_check(files(args), '--fix' in sys.argv)
+        if '--seen' in sys.argv:
+            print(json.dumps({key(f): sha(f) for f, _ in hit}, ensure_ascii=False, indent=0))
+            sys.exit(0)
+        for tag, group in (('', hit), ('超過 4%，沒有裁，', big)):
+            for f, found in group[:60]:
+                print(f"  {f}：{tag}" + '、'.join(f'{k}緣 {c} 行' for k, c in found.items()))
+        print(f"{'FAIL' if hit or big else 'PASS'} 邊緣帶到一條別張圖：{n} 張，要看的 {len(hit) + len(big)} 張"
+              + ('（打開看：是殘邊就加 --fix 裁掉；是門框、櫃子這種畫面內容，用 --seen 記進 tools/art-strips-seen.json）' if hit else ''))
+        sys.exit(1 if hit or big else 0)
     n, bad = 0, []
     for f in files(args):
         n += 1
