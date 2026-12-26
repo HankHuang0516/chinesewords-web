@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { quizBankSpeech } from '../src/speech/quiz-bank-speech.ts';
 import { loadVoiceManifest } from './voice-manifest.mjs';
 
 export function recordingVariants(text) {
@@ -110,7 +111,7 @@ export function enumerateEntrances(root, hasCloze = () => false) {
         add(lid, 'quiz-clue', chars.slice(it.blank + 1).join(''), it.sentence);
       }
     }
-    for (const it of [...(les.quizBank ?? []), ...(supplement[lid] ?? [])]) add(lid, 'quizbank', it.stem);
+    for (const it of [...(les.quizBank ?? []), ...(supplement[lid] ?? [])]) add(lid, 'quizbank', quizBankSpeech(it));
     for (const pg of les.story.pages) add(lid, 'story', pg.text);
   }
   // 介面語音（src 固定句，scope=common）

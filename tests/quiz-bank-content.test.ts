@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { loadQuizBankInput, quizBankOptions, validateQuizBank } from '../scripts/check-quiz-bank.mjs';
 import { choicePieces, quizBankChoices } from '../src/data/quiz-bank';
+import { quizBankSpeech } from '../src/speech/quiz-bank-speech';
 import type { Lesson } from '../src/data/types';
 
 type Item = NonNullable<Lesson['quizBank']>[number];
@@ -53,6 +54,24 @@ describe('題庫挑戰內容', () => {
   ])('舊題目會被抓到：%s', (_name, id, old, code) => {
     expect(codesWith(id, {})).toEqual([]);
     expect(codesWith(id, old as Partial<Item>)).toContain(code);
+  });
+
+  it('舊的念法（直接念題目）：448 題選注音會念出被問的字，另外 5 題例句裡又出現同一個字', () => {
+    const { errors } = validateQuizBank({ ...input, speechOf: (item: Item) => item.stem });
+    const list = errors as { code: string; id: string }[];
+    expect(list.filter((e) => e.code === 'speech-answer')).toHaveLength(453);
+    expect(list.filter((e) => e.code === 'speech-blank').length).toBeGreaterThan(400);
+    // 只看字串、不看題型就換掉：聽寫、聽音選字會聽不到要找的讀音
+    const blind = validateQuizBank({ ...input, speechOf: (item: Item) => quizBankSpeech(item).replace(/讀(作?)[ㄅ-ㄩˊˇˋ˙]+/u, '讀$1□') });
+    expect((blind.errors as { code: string }[]).filter((e) => e.code === 'speech-reading').length).toBeGreaterThan(500);
+  });
+
+  it('同一課問兩次一樣的題目會被抓到', () => {
+    const lesson = input.lessons.find((l) => l.id === 'nani-g6-b-l09')!;
+    const first = lesson.quizBank!.find((q) => q.id.endsWith('-001'))!;
+    const quizBank = lesson.quizBank!.map((q) => (q.id.endsWith('-009') ? { ...first, id: q.id } : q));
+    const { errors } = validateQuizBank({ ...input, lessons: [{ ...lesson, quizBank }] });
+    expect((errors as { code: string }[]).map((e) => e.code)).toEqual(['duplicate']);
   });
 
   it('拼句的選項都拆得成題目給的三段（畫面只在詞段之間換行），其他題型不拆', () => {

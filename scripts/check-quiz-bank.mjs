@@ -10,16 +10,23 @@
 //   7. 逐題讀過、確認「也算對」的選項不能再放回去
 //   8. 拼句：選項是整句（不是 A-B-C 代號）、每段從詞的邊界切、題目裡的擺法不能照題號固定
 //   9. 選項最長 18 字（畫面在 360 寬量過放得下的長度，見 e2e/quiz-bank-long-choice.spec.ts）
+//  10. 「點我聽」念的那一句（quizBankSpeech）：選注音的題目不可以念出被問的那個字，也不可以念出答案的注音；
+//      聽寫、聽音選字要照樣念得出讀音；不可以留「＿」（裝置語音會念成底線）
+//  11. 同一課不能有兩題問同一件事（題目跟答案都一樣；畫面會藏掉重複的，題數就變少）
+//  12. 「在本課的讀音」要跟這一課字卡的音一樣（「曲項向天歌」的曲：題目 ㄑㄩ、字卡 ㄑㄩˇ）
 // 用法：node scripts/check-quiz-bank.mjs [--content <資料夾>]
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { quizBankSpeech } from '../src/speech/quiz-bank-speech.ts';
 
 const ZHUYIN = /^˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/u;
 const NOTE = /見課文|台詞|請寫出|（寫出|待補|TODO|undefined|null/u;
 const BLANK = /[□＿]/u;
 /** 題目前面的說明，不是句子（「選出正確的字」裡的「正」不算洩漏答案）。 */
 const LEAD = /^(?:聽寫：)?(?:聽一聽，|請)?[選找]出(?:讀作?[ㄅ-ㄩˊˇˋ˙]+的字|正確的)[^：。]*(?:：|。例句：|。$)/u;
+
+const norm = (z) => z.replace('·', '˙');
 
 export function bodyOf(item) {
   return item.stem.replace(LEAD, '').replace(/（(?:空格讀音|選出正確)[^）]*）/gu, '');
@@ -87,12 +94,13 @@ export function cutInsideWord(text, cut, words) {
   return '';
 }
 
-export function validateQuizBank({ lessons, choicesOf, words, charReadings, reviewed, alsoCorrect, cutWords, cutReviewed }) {
+export function validateQuizBank({ lessons, choicesOf, words, charReadings, reviewed, alsoCorrect, cutWords, cutReviewed, speechOf = quizBankSpeech }) {
   const errors = [];
   const stats = { items: 0, zhuyinItems: 0, readingByWord: 0, readingSingle: 0, readingReviewed: 0 };
   const orders = {}; // 每冊、課裡第幾個拼句 → 各種擺法幾題
   for (const lesson of lessons) {
     let nth = 0;
+    const asked = new Map();
     for (const item of lesson.quizBank ?? []) {
       stats.items++;
       const err = (code, text) => errors.push({ code, id: item.id, message: `${item.id} ${text}：${item.stem}` });
@@ -106,6 +114,18 @@ export function validateQuizBank({ lessons, choicesOf, words, charReadings, revi
         if (zhuyin !== choices.length) err('zhuyin-options', `注音題的選項不是注音（${choices.join('、')}）`);
         if (item.ruby && item.ruby[item.blank]?.z !== item.answer) err('zhuyin-ruby', '答案跟句子標的注音不同');
       } else if (zhuyin) err('zhuyin-options', '不是注音題卻有注音選項');
+
+      const speech = speechOf(item);
+      if (speech.includes('＿')) err('speech-blank', '朗讀文字留著底線');
+      if (item.type === '注音選擇') {
+        if (!item.target) err('speech-answer', '選注音的題目沒寫問的是哪個字');
+        else if (speech.includes(item.target) || speech.includes(item.answer)) err('speech-answer', `點我聽會把答案念出來「${speech}」`);
+        else if (!speech.includes('□')) err('speech-answer', '朗讀文字沒有空格，聽不出問哪個字');
+      } else if ((item.stem.match(/[ㄅ-ㄩˊˇˋ˙]+/gu) ?? []).some((z) => !speech.includes(z))) err('speech-reading', `要聽的讀音沒有念出來「${speech}」`);
+
+      const question = `${item.stem}｜${item.answer}`;
+      if (asked.has(question)) err('duplicate', `跟 ${asked.get(question)} 是同一題`);
+      asked.set(question, item.id);
 
       if (NOTE.test(item.stem)) err('note', '題目裡留著備註或「寫出」');
 
@@ -142,6 +162,13 @@ export function validateQuizBank({ lessons, choicesOf, words, charReadings, revi
       }
 
       for (const c of alsoCorrect[item.id] ?? []) if (choices.includes(c)) err('also-correct', `「${c}」也算對`);
+
+      const asksCard = /^「(.)」在本課的讀音/u.exec(item.stem);
+      if (asksCard) {
+        const card = (lesson.chars ?? []).find((c) => c.char === asksCard[1]);
+        if (!card) err('card-reading', '這一課沒有這張字卡');
+        else if (norm(card.zhuyin) !== norm(item.answer)) err('card-reading', `字卡念 ${card.zhuyin}，題目答案 ${item.answer}`);
+      }
 
       const said = statedReading(item);
       if (!said) continue;

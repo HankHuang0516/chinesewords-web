@@ -2,6 +2,7 @@ import { Fragment, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { choicePieces, quizBankChoices } from '../data/quiz-bank';
 import { questionSequence } from '../data/question-sequence';
+import { quizBankSpeech } from '../speech/quiz-bank-speech';
 import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePreloadWrongCards, wrongCardTarget, type WrongCardTarget } from '../speech/wrong-cards';
 import { Art, ScreenBg } from '../art/Art';
@@ -160,7 +161,7 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
               <p className="build-prompt" role="status">選出正確的答案</p>
             )}
             <div className="quiz-actions">
-              <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-bank-say" onClick={() => say(item.stem)}>
+              <button type="button" className="chip-btn" data-ui="chip" data-testid="btn-bank-say" onClick={() => say(quizBankSpeech(item))}>
                 <Art id="ui/speaker" decorative /> 點我聽
               </button>
               <button

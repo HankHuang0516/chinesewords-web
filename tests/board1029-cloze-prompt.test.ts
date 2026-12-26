@@ -61,6 +61,21 @@ test('沒有整句挖空錄音：照舊前段、停一下、後段', async () =>
   expect(done).toHaveBeenCalledTimes(1);
 });
 
+// 12/26：題庫挑戰的題目直接寫 □（選注音的題目把被問的字換成 □），跟上面同一種念法
+test('題庫的 □ 也當空格：有整句錄音播整句，沒有就分段念，不會把 □ 念出來', async () => {
+  const line = '「□」在本課例句「他緊張得一直吞□，說不出話來。」中的讀音是哪一個？';
+  const ctx = await setup({ [line]: 'k1-02/bank.mp3' });
+  ctx.say(line);
+  await flush();
+  expect(ctx.played).toEqual(['k1-02/bank.mp3']);
+  expect(ctx.speak).not.toHaveBeenCalled();
+  const bare = await setup({});
+  bare.say(line);
+  await flush(700);
+  const spoken = bare.speak.mock.calls.map(([u]) => (u as unknown as { text: string }).text);
+  expect(spoken).toEqual(['在本課例句 他緊張得一直吞', '說不出話來  中的讀音是哪一個']);
+});
+
 test('整句挖空錄音播不出來：退回前後兩段，不會整題沒聲音', async () => {
   const ctx = await setup({ '這是你□手': 'k1-02/cloze.mp3', 這是你: 'k1-02/a.mp3', 手: 'k1-02/b.mp3' });
   ctx.broken.add('k1-02/cloze.mp3');
