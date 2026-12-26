@@ -32,10 +32,12 @@ test('題庫的長選項：字都在按鈕裡，按鈕都在畫面裡', async ({
         return { said: el.textContent, inset: Math.min(text.left - box.left, box.right - text.right), above: text.top - box.top, below: box.bottom - text.bottom, left: box.left, right: box.right };
       }));
       expect(boxes).toHaveLength(4);
+      const next = (await page.getByTestId('btn-bank-next').boundingBox())!;
+      expect(next.y + next.height, `${item.id} ${width}x${height} 下一題要在畫面裡`).toBeLessThanOrEqual(height);
       for (const b of boxes) {
         const at = `${item.id} ${width} 寬「${b.said}」`;
         expect(b.inset, `${at} 字離按鈕左右`).toBeGreaterThanOrEqual(8);
-        expect(Math.min(b.above, b.below), `${at} 字離按鈕上下`).toBeGreaterThanOrEqual(4);
+        expect(Math.min(b.above, b.below), `${at} 字離按鈕上下`).toBeGreaterThanOrEqual(5);
         expect(b.left, `${at} 左邊`).toBeGreaterThanOrEqual(0);
         expect(b.right, `${at} 右邊`).toBeLessThanOrEqual(width);
       }
