@@ -29,3 +29,16 @@
 @media (prefers-reduced-motion: reduce) {
   .tile-board .tile-returning { transition: none; }
 }
+
+/* 12/26 注音藏著的時候，字要在卡片正中間（原本替看不見的注音留了位子，字偏左 7～19px）。
+   注音浮出來時，字慢慢讓到左邊，位置跟以前一樣。 */
+.tile-board :is(.tile, .slot) > .ruby:has(> .ruby-zhuyin) {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  flex-shrink: 0;
+  transition: grid-template-columns .5s ease;
+}
+.zhuyin-hidden .tile-board :is(.tile, .slot) > .ruby:has(> .ruby-zhuyin) { grid-template-columns: auto minmax(0, 0fr); }
+@media (prefers-reduced-motion: reduce) {
+  .tile-board :is(.tile, .slot) > .ruby:has(> .ruby-zhuyin) { transition: none; }
+}
