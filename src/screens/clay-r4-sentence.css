@@ -868,8 +868,8 @@
 
 /* 看板 #1076：手機 16～18 字一排 6 張，字卡要 >=56x56。
    原本棋盤寬 94vw、間距 8px，360 寬每張只有 49.7x54.4（390 寬 54.4）。
-   6x56=336，間距改 4px、棋盤用滿寬扣 4px：360 寬每張剛好 56，
-   旋轉後外框兩側各多約 1.5px，仍在畫面內、不出橫向捲動。
+   6x56=336。12/26：原本間距 4px、棋盤用滿寬，最左、最右貼到螢幕邊；左右改成各留 8px。
+   372 寬以下放不下 4px 間距：能按的範圍照樣 56，間距縮小，白卡左右各畫窄 2px，看起來仍是一格一格。
    11～18 字高度下限一併補到 56（原本矮手機 54.4）。 */
 @media (max-width: 760px) {
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"],[data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
@@ -877,11 +877,25 @@
   }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) .slots,
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) .tray {
-    width: calc(100vw - var(--space-4));
+    width: calc(100vw - 2 * var(--space-8));
     column-gap: var(--space-4);
   }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
-    width: calc((100vw - var(--space-4) - 5 * var(--space-4)) / 6) !important;
+    width: calc((100vw - 2 * var(--space-8) - 5 * var(--space-4)) / 6) !important;
+  }
+}
+@media (max-width: 372px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slots, .tray) {
+    --sentence-card-hit: min(56px, calc((100vw - 2 * var(--space-8)) / 6));
+    --sentence-card-gap: calc((100vw - 2 * var(--space-8) - 6 * var(--sentence-card-hit)) / 5);
+    column-gap: var(--sentence-card-gap);
+  }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) {
+    width: var(--sentence-card-hit) !important;
+    border: 0 solid transparent;
+    border-inline-width: 2px;
+    background-clip: padding-box;
+    box-shadow: none;
   }
 }
 
@@ -993,20 +1007,31 @@
   /* 7 張字卡把間距算進去，最後一張不碰到「下一步」 */
   #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .tile { width: calc((min(94vw, 940px) - 6 * var(--space-12)) / 7) !important; }
 }
+/* 12/26 拼完的插圖：原本只有白框的一半大，改成貼近白框（四邊留 8px），白框不比原本高 */
+#root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { padding: var(--space-8); display: grid; place-items: center; }
+#root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { width: auto; height: clamp(90px, 17dvh, 176px); border-radius: var(--radius-tag); }
 /* 窄或矮的手機（360×740）：長句子的「開始拼」會到畫面下面，小芽再縮小，還不能按的「下一步」先收起來 */
 @media (max-width: 760px) and (max-height: 780px) {
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.sentence-done)) .r1-learning-mascot { width: 14vw; height: 7dvh; bottom: 1dvh; }
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.tile-board[data-count="7"])) .r4-next-reveal:disabled { visibility: hidden; }
   /* 拼完：插圖卡縮小，最長的句子也不碰到「下一步」 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
-  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); display: grid; place-items: center; }
-  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 10dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 15dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done:has(.ruby-row:nth-child(4)) .emoji-pic > img { height: 12dvh; }
   /* 折成五行的句子：插圖再小一點，「下一步」不用捲就看得到 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done:has(.ruby-row:nth-child(5)) .emoji-pic > img { height: 6dvh; }
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done):has(.ruby-row:nth-child(5)) { gap: var(--space-4); }
   #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .flow-footer .r1-orange-next.next-btn { --next-art: 48px; bottom: var(--space-4); }
   /* 最矮的手機放不下時往下捲，不要疊在句子上 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { --sentence-done-room: 92px; padding-bottom: var(--sentence-done-room); }
+}
+/* 最矮的手機（375×667）：插圖和行距再小一點，拼完不用往下捲 */
+@media (max-width: 760px) and (max-height: 700px) {
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 11.5dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done:has(.ruby-row:nth-child(4)) .emoji-pic > img { height: 7dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done:has(.ruby-row:nth-child(5)) .emoji-pic > img { height: 6dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done):has(.ruby-row:nth-child(4)) { gap: var(--space-4); }
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done):has(.ruby-row:nth-child(4)) > .ruby-line { row-gap: var(--space-4); }
 }
 @media (max-width: 380px) {
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrow: 44px; font-size: var(--sentence-ruby-narrow) !important; }

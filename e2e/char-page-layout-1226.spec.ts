@@ -85,6 +85,8 @@ for (const [width, height] of SIZES) {
         const rects = cards.map(box);
         return {
           gap,
+          side: Math.min(...slots.map((r) => Math.min(r.left, innerWidth - r.right))),
+          hit: Math.min(...cards.map((e) => (e as HTMLElement).offsetWidth)),
           off: Math.max(...[...document.querySelectorAll('.tile')].map((t) => Math.abs(middle(box(t.querySelector('.ruby-char')!)) - middle(box(t))))),
           outside: Math.max(...rects.map((r) => Math.max(-r.left, r.right - innerWidth, r.bottom - innerHeight))),
           mascot: rects.some((r) => over(mascot, r)),
@@ -92,6 +94,10 @@ for (const [width, height] of SIZES) {
         };
       });
       if (width > 760) expect(build.gap, '白格子要看得出一格一格').toBeGreaterThanOrEqual(6);
+      if (char === '窘') {
+        expect(build.side, '最左、最右的格子離螢幕邊').toBeGreaterThanOrEqual(7.9);
+        expect(build.hit, '字卡能按的寬度').toBeGreaterThanOrEqual(56);
+      }
       expect(build.off, '注音沒顯示時字在卡片正中間').toBeLessThanOrEqual(2);
       expect(build.outside, '字卡不超出畫面').toBeLessThanOrEqual(0.5);
       expect(build.mascot, '小芽蓋住字卡').toBe(false);
@@ -116,5 +122,30 @@ for (const [width, height] of SIZES) {
     expect(seen.side).toBeGreaterThanOrEqual(8);
     expect(seen.next, '「下一步」不用捲動').toBeGreaterThanOrEqual(0);
     expect(seen.scroll).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const [width, height] of [[390, 844], [820, 1180], [1280, 800]] as const) {
+  test(`拼完 ${width}×${height}：插圖貼近白框，四邊一樣`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, `hanlin-g2-a-l01/char/${encodeURIComponent('候')}/sentence`);
+    await page.getByTestId('btn-scatter').click();
+    const slots = page.getByTestId('slot');
+    await expect(slots.first()).toBeVisible();
+    const answer = await slots.evaluateAll((list) => list.map((slot) => slot.getAttribute('data-expected')!));
+    for (const [i, char] of answer.entries()) {
+      await page.locator(`[data-testid="tile"][data-char="${char}"]`).first().click();
+      await slots.nth(i).click();
+    }
+    const picture = page.locator('[data-testid="emoji-pic"] img');
+    await expect(picture).toBeVisible();
+    const edge = await picture.evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      const [a, b] = [img.parentElement!.getBoundingClientRect(), img.getBoundingClientRect()];
+      return { sides: [b.left - a.left, a.right - b.right, b.top - a.top, a.bottom - b.bottom], shape: Math.abs(b.width / b.height - img.naturalWidth / img.naturalHeight) };
+    });
+    // 白框自己的邊 5px＋留白 8px
+    for (const side of edge.sides) { expect(side).toBeGreaterThanOrEqual(8); expect(side).toBeLessThanOrEqual(17); }
+    expect(edge.shape, '插圖沒有被拉扁').toBeLessThan(0.03);
   });
 }

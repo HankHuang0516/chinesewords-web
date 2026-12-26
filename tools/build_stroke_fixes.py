@@ -1,4 +1,4 @@
-"""補筆順（87 字）的做法：把 hanzi-writer-data 的筆畫照教育部標準字體切開、搬動、重排。
+"""補筆順（87 字）和改字形（18 字）的做法：把 hanzi-writer-data 的筆畫照教育部標準字體切開、搬動、重排。
 
 輸入是修改前課檔裡的 hanzi-writer-data 筆順（git a3b9959，Make Me a Hanzi／Arphic Public License），
 輸出寫回 data/stroke-fixes.json 的 patched；套到課檔是 tools/fix_char_pages.py 的事。
@@ -227,6 +227,27 @@ SP['嘩']=[R(1,5),7,6,8,10,one(a),one(b),11,one(place(q('嘩',13),(354,262),(907
 r=q('葬',8)[1]; SP['葬']=[('c',1),R(4,7),one(heng((598,508),(742,556),1)),R(9,12)]
 low=lambda k:(lambda st,m:xf(st,m,lambda p:(p[0],-45+(p[1]+45)*.8)))(*q('蓆',k))
 SP['蓆']=[('s',cao('慕',1)),one(low(4)),one(place(low(5),(262,556),(790,596))),R0(6),R0(7),R0(8),R0(9),R0(10),R0(11),R0(12),R0(13)]
+
+# ---- 筆數一樣、字形要照標準（12/26）：戶第一筆是撇、兌上半是八、內裡面是入、雨的左下和右上兩點往外撇 ----
+def reshape(ch,new,order=()):   # order：原資料先後跟教育部不同的那一段，照教育部排
+    seq=list(range(1,len(SRC[ch][1]['strokes'])+1))
+    if order: i=min(order)-1; seq[i:i+len(order)]=order
+    SP[ch]=[one(new[k]) if k in new else k for k in seq]
+def hu(ch,k):   # k 是戶的那一點；撇從點的右端高處，寫到長撇的起筆上面
+    dot,top,left=sk(ch,k)[1],sk(ch,k+1)[1],sk(ch,k+3)[1]; W=max(p[0] for p in top)-left[0][0]
+    y=left[0][1]+W*.13; reshape(ch,{k:place(q('所',1),(left[0][0]+W*.76,max(dot[0][1],y+W*.36)),(left[0][0]+W*.2,y),.85)},[k,k+3,k+1,k+2])
+def ru(P,Q):   # 入的長捺：起筆有小彎、收筆平。先把「貧」的捺轉 15 度，再照起訖點縮放
+    c,s=math.cos(math.radians(-15)),math.sin(math.radians(-15)); st,m=xf(*q('貧',2),lambda p:(p[0]*c-p[1]*s,p[0]*s+p[1]*c)); a,b=m[0],m[-1]
+    return xf(st,m,lambda p:tuple(P[i]+(p[i]-a[i])*(Q[i]-P[i])/(b[i]-a[i]) for i in (0,1)))
+def yu(ch,k):   # k 是雨的左下那一點，k+1 是右上
+    a,b=sk(ch,k)[1],sk(ch,k+1)[1]
+    reshape(ch,{k:place(TI,(a[0][0]-6,a[-1][1]-4),(a[-1][0]+16,a[0][1]+6),.65),k+1:place(PIE,(b[-1][0]+2,b[0][1]+12),(b[0][0]-6,b[-1][1]-10),.6)},[1,3,2] if ch=='懦' else ())
+for ch,k in {'戶':1,'妒':4,'扇':1,'搧':4,'翩':1,'顧':1,'偏':3,'編':7}.items(): hu(ch,k)
+for ch,k in {'雪':6,'露':6,'懦':9,'震':6,'霄':6,'霜':6}.items(): yu(ch,k)
+reshape('銳',{9:place(q('谷',1),(585,800),(458,632),.9),10:place(q('谷',2),(664,812),(800,664),.95)})
+reshape('蛻',{7:place(q('谷',1),(580,796),(450,632),.9),8:place(q('谷',2),(664,808),(806,656),.95)})
+reshape('內',{3:place(q('滿',13),(494,535),(306,258)),4:ru((424,800),(728,270))})
+reshape('納',{9:place(q('滿',13),(650,520),(532,288),.9),10:ru((594,768),(826,296))})
 
 if __name__ == '__main__':
     spec = json.load(open(SPEC, encoding='utf-8')); count = {ch: int(k) for k, v in spec['counts'].items() for ch in v}

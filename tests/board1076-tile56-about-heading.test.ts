@@ -14,11 +14,12 @@ describe('看板 #1076 拼句字卡 56px 與關於頁標題', () => {
     expect(sentence).not.toContain('height: clamp(52px, 8.5dvh, 68px) !important;\n  }\n}\n\n/* 看板 #1076');
   });
 
-  it('手機 16-18 字一排 6 張用滿寬小間距，360 寬每張剛好 56', () => {
-    // (360 - 4 - 5*4) / 6 = 56
-    expect((360 - 4 - 5 * 4) / 6).toBe(56);
-    expect(sentence).toContain('width: calc(100vw - var(--space-4));');
-    expect(sentence).toContain('width: calc((100vw - var(--space-4) - 5 * var(--space-4)) / 6) !important;');
+  it('手機 16-18 字一排 6 張，左右各留 8px；360 寬能按的範圍還是 56', () => {
+    // 360 - 8*2 = 344，放得下 6 張 56，剩 8px 分給 5 個間距
+    expect(6 * 56).toBeLessThanOrEqual(360 - 8 * 2);
+    expect(sentence).toContain('width: calc(100vw - 2 * var(--space-8));');
+    expect(sentence).toContain('width: calc((100vw - 2 * var(--space-8) - 5 * var(--space-4)) / 6) !important;');
+    expect(sentence).toContain('--sentence-card-hit: min(56px, calc((100vw - 2 * var(--space-8)) / 6));');
   });
 
   it('641-900 寬關於頁標題降字級，文字不超出底框、不壓人物圖', () => {
