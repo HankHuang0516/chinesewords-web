@@ -46,3 +46,13 @@
 「幾畫」跟筆順筆數對不上的 214 個字裡，有 86 個字全站都沒有筆數相符的筆順（另外「椏」的原資料是整個「木」跟整個「亞」疊在一起，也重做），用 hanzi-writer-data 2.0.1（Make Me a Hanzi 衍生資料）的筆畫切開、搬動、重排而成，授權為 Arphic Public License，允許修改。做法見 `tools/build_stroke_fixes.py`。筆畫數以教育部《國語辭典簡編本》為準（dict_concised_2014_20260929，創用CC 姓名標示-禁止改作 3.0 臺灣，只列數字）；教育部「常用國字標準字體筆順學習網」只用眼睛逐字對照筆數和順序，沒有下載或使用它的筆順資料。另外 105 個字改用本專案別課已有的筆順，來源與授權同該課。「另一個讀音」的例詞是《簡編本》的詞條或釋義例詞（`data/other-readings.json`）。
 
 筆順的先後與方向（`data/stroke-order.json`，2026-12-26）：只把 hanzi-writer-data 的筆畫換位置或反過來寫，沒有加入別的資料；先後同樣是用眼睛對照教育部「常用國字標準字體筆順學習網」。
+
+## hanzi-writer-data 筆順（2026-12-26 補齊）
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | npm [`hanzi-writer-data@2.0.1`](https://github.com/chanind/hanzi-writer-data)，衍生自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)；原始字形是文鼎科技（Arphic Technology）1999 年釋出的字型 |
+| 授權 | Arphic Public License，Copyright (C) 1999 Arphic Technology Co., Ltd.。全文照原檔附在 [`public/licenses/ARPHICPL.TXT`](public/licenses/ARPHICPL.TXT)，會跟網站一起發布 |
+| 用在哪 | `public/content/` 的課檔（`hanziWriter` 欄位）：康軒一下；翰林二上、二下、三上、三下、四下、五上、五下、六下；南一三上到六下。同一課可能混用別的來源，g0v 的部分列在 `data/stroke-frozen.json`，其餘都是這一份 |
+| 我們改了什麼 | 2026-12-26：105 個字的筆畫切開、搬動、重排（`data/stroke-fixes.json` 的 `patched`，課檔裡有 `strokeNote`）；另有字調整筆畫先後和方向（`data/stroke-order.json`）。做法是 `tools/build_stroke_fixes.py`、`tools/stroke_order.py` |
+| 改過的資料怎麼拿 | 都在本程式庫的 `public/content/` 和 `data/`，照同一份 Arphic Public License 提供 |

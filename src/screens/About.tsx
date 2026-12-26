@@ -18,6 +18,16 @@ const LINKS: { label: string; url: string; note: string }[] = [
     note: '筆順中線與外框資料來源',
   },
   {
+    label: 'Hanzi Writer Data',
+    url: 'https://github.com/chanind/hanzi-writer-data',
+    note: '筆順中線與外框資料來源（Arphic 公眾授權）',
+  },
+  {
+    label: 'Make Me a Hanzi',
+    url: 'https://github.com/skishore/makemeahanzi',
+    note: 'Hanzi Writer Data 的原始專案',
+  },
+  {
     label: 'Hanzi Writer',
     url: 'https://github.com/chanind/hanzi-writer',
     note: '筆順動畫與描寫判定（MIT 授權）',
