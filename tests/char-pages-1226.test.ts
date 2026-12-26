@@ -38,7 +38,7 @@ describe('幾畫＝筆順筆數', () => {
 
   it('換過筆順的字，照著寫一遍，聽寫一樣拿得到高分', () => {
     const changed = cards.filter(({ c }) => c.char in fixes.patched || c.char in fixes.copy);
-    expect(new Set(changed.map(({ c }) => c.char)).size).toBe(189);
+    expect(new Set(changed.map(({ c }) => c.char)).size).toBe(192);
     for (const { id, c } of changed) {
       const drawn = c.hanziWriter.medians.map((stroke) => stroke.map(medianToBoard));
       expect(scoreDictation(c.hanziWriter.medians, drawn).score, `${id} ${c.char}`).toBeGreaterThanOrEqual(95);
