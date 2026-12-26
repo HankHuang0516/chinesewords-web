@@ -995,7 +995,7 @@
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.tile-board[data-count="7"])) .r4-next-reveal:disabled { visibility: hidden; }
   /* 拼完：插圖卡縮小，最長的句子也不碰到「下一步」 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
-  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); display: grid; place-items: center; }
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 10dvh; }
   #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .flow-footer .r1-orange-next.next-btn { --next-art: 48px; bottom: var(--space-4); }
   /* 最矮的手機放不下時往下捲，不要疊在句子上 */
@@ -1013,4 +1013,13 @@
   /* 三個注音加聲調最高，矮手機的格子再縮一點才不碰邊 */
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-short: 40px; font-size: var(--sentence-ruby-short) !important; }
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby > .ruby-zhuyin { --sentence-zhuyin-short: 15px; font-size: var(--sentence-zhuyin-short) !important; }
+}
+/* 12/26：平板、電腦的白格子原本貼在一起連成一大塊，看不出有幾格；中間留 8px，整排寬度不變 */
+@media (min-width: 761px) {
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board .slots { gap: var(--space-8); }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="5"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 4 * var(--space-8)) / 5)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="7"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 6 * var(--space-8)) / 7)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="8"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 7 * var(--space-8)) / 8)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="9"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 8 * var(--space-8)) / 9)) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board[data-count="10"] .slot { width: min(15.5vw, calc((min(94vw, 940px) - 9 * var(--space-8)) / 10)) !important; }
 }
