@@ -341,8 +341,7 @@ function CharStroke({
             <GestureGuide
               guideKey={guideKey}
               kind="trace"
-              caption="跟著手指，寫第一筆"
-              captionInside={window.innerWidth <= 760}   /* 手機寫字格上面就是標題，放上面會被標題蓋住 */
+              caption=""   /* 「跟著手指，寫第一筆」寫在字框下面的提示列，不蓋住要描的字 */
               toSelector='[data-testid="writer-box"]'
               tracePoints={(data.hanziWriter.medians[0] ?? []).map(([x, y]) => {
                 const edge = surfaceSize || 300;
@@ -375,7 +374,7 @@ function CharStroke({
       <div className="r2-stroke-message">
         {/* 播放筆順時不再多一塊「看筆順」：播放鈕下面已經寫「筆順」。留住位置，按鈕不跳動。 */}
         <p className={`stroke-hint flow-mascot-inline${phase === 'animating' ? ' stroke-hint-idle' : ''}`} role="status">
-          {phase === 'quiz' && <>換你寫寫看 <Art id="ui/pencil" alt="鉛筆" decorative /></>}
+          {phase === 'quiz' && <>{guideSeen ? '換你寫寫看' : '跟著手指，寫第一筆'} <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>
@@ -719,6 +718,7 @@ export function CharFlow({
               fromSelector=".tray"
               toSelector='[data-testid="slot"][data-index="0"]'
               ghostLabel="？"
+              avoid
               onSeen={onGuideSeen}
             />
           )}
@@ -732,7 +732,7 @@ export function CharFlow({
           {clayPractice && sentPhase !== 'done' && <Art id="ui/stage-skins/sentence-art" decorative className="practice-lesson-art" />}
           {sentPhase === 'show' && (
             <div className="sentence-show">
-              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} hideZhuyinLabel={!sentZhuyinRevealed} />
+              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} hideZhuyinLabel={!sentZhuyinRevealed} keepPunctuation />
               <div className="sentence-actions">
                 <PrimaryButton
                   className="big-btn big-btn-primary"
@@ -748,6 +748,7 @@ export function CharFlow({
                   kind="tap"
                   caption="點開始拼"
                   toSelector='[data-testid="btn-scatter"]'
+                  avoid
                   onSeen={onGuideSeen}
                 />
               )}
@@ -777,7 +778,8 @@ export function CharFlow({
                 <GestureGuide
                   guideKey={`sentence-build:${lesson.id}:${data.char}`}
                   kind="drag"
-                  caption="把字卡拖回格子裡"
+                  caption=""   /* 畫面上已經有同一句提示 */
+                  avoid
                   fromSelector=".tray"
                   toSelector='[data-testid="slot"][data-index="0"]'
                   ghostLabel="？"
@@ -791,7 +793,7 @@ export function CharFlow({
               <div className="emoji-pic" data-testid="emoji-pic">
                 <Art missingText={clayPractice ? "插圖準備中" : undefined} id={lessonArtId(lesson.id, sentence.art)} alt={sentence.art} />
               </div>
-              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} />
+              <RubyLine ruby={sentence.ruby} size={64} highlight={data.char} keepPunctuation />
             </div>
           )}
           {burst && <StarBurst onDone={() => setBurst(false)} />}

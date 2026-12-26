@@ -32,7 +32,9 @@ describe('看板 #127 六字平板遮擋', () => {
     expect(block).toMatch(/data-count="6"\] \.tile \{ width: min\(14\.2vw, calc\(\(66vw - 5 \* 0\.6vw\) \/ 6\), calc\(\(820px - 5 \* 0\.6vw\) \/ 6\)/);
     expect(block).toMatch(/r1-learning-mascot \{\s*width: 12vw;/);
     expect(block).toContain('--r1-next-size: 10vw;');
-    expect(block).toMatch(/data-count="6"\] \{ transform: translateX\(max\(0px, calc\(\(100vw - 980px\) \/ 2\)\)\); \}/);
+    // 12/26：整個區塊改成對齊畫面中間，六字不用再另外往右推
+    expect(block).not.toContain('100vw - 980px');
+    expect(block).toMatch(/\.build-section \{ max-width: none; \}/);
     // Board spans 66vw centered: left edge 17vw clears mascot box
     // (0.8vw + 12vw) plus rotated-tile widening, right edge 83vw clears
     // next (100 - 1 - 10 = 89vw). 820px cap keeps 1280px clear too.
