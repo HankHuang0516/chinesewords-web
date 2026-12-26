@@ -27,3 +27,7 @@
 ## 看板 #1060 老師補錄（2026-12-25）
 
 「和」照畫面念 ㄏㄢˋ，共 8 段（同檔換文字 8 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 生字念法 老師補錄（2026-12-25）
+
+總複習默寫要聽得出是哪個字，生字念法都帶詞，共 51 段（新增 51 段，條目在 `docs/voice/manifest-additions-say1226.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
