@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { loadQuizBankInput, quizBankOptions, validateQuizBank } from '../scripts/check-quiz-bank.mjs';
-import { quizBankChoices } from '../src/data/quiz-bank';
+import { choicePieces, quizBankChoices } from '../src/data/quiz-bank';
 import type { Lesson } from '../src/data/types';
 
 type Item = NonNullable<Lesson['quizBank']>[number];
@@ -53,6 +53,14 @@ describe('題庫挑戰內容', () => {
   ])('舊題目會被抓到：%s', (_name, id, old, code) => {
     expect(codesWith(id, {})).toEqual([]);
     expect(codesWith(id, old as Partial<Item>)).toContain(code);
+  });
+
+  it('拼句的選項都拆得成題目給的三段（畫面只在詞段之間換行），其他題型不拆', () => {
+    for (const lesson of input.lessons) for (const item of lesson.quizBank ?? []) for (const option of item.options ?? []) {
+      const pieces = choicePieces(item.stem, option);
+      expect(pieces.join('')).toBe(option);
+      expect(pieces.length, `${item.id} ${option}`).toBe(item.type === '拼句' && item.stem.includes('／') && [...item.answer].length > 4 ? 3 : 1);
+    }
   });
 
   it('拼句的擺法不能照題號固定（舊四年級：第 1 題永遠 C-A-B）', () => {

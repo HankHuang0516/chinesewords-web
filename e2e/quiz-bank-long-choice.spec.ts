@@ -29,13 +29,20 @@ test('題庫的長選項：字都在按鈕裡，按鈕都在畫面裡', async ({
         const range = document.createRange();
         range.selectNodeContents(el);
         const text = range.getBoundingClientRect(), box = el.getBoundingClientRect();
-        return { said: el.textContent, inset: Math.min(text.left - box.left, box.right - text.right), above: text.top - box.top, below: box.bottom - text.bottom, left: box.left, right: box.right };
+        // 每一段（<wbr> 隔開）自己要在同一行，詞才不會被切成兩行
+        const torn = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).filter((n) => {
+          const r = document.createRange(); r.selectNodeContents(n);
+          return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
+        }).map((n) => n.textContent);
+        return { said: el.textContent, torn, parts: el.querySelectorAll('wbr').length + 1, inset: Math.min(text.left - box.left, box.right - text.right), above: text.top - box.top, below: box.bottom - text.bottom, left: box.left, right: box.right };
       }));
       expect(boxes).toHaveLength(4);
       const next = (await page.getByTestId('btn-bank-next').boundingBox())!;
       expect(next.y + next.height, `${item.id} ${width}x${height} 下一題要在畫面裡`).toBeLessThanOrEqual(height);
       for (const b of boxes) {
         const at = `${item.id} ${width} 寬「${b.said}」`;
+        expect(b.torn, `${at} 詞被切成兩行`).toEqual([]);
+        if (item.stem.includes('／')) expect(b.parts, `${at} 詞段`).toBe(3);
         expect(b.inset, `${at} 字離按鈕左右`).toBeGreaterThanOrEqual(8);
         expect(Math.min(b.above, b.below), `${at} 字離按鈕上下`).toBeGreaterThanOrEqual(5);
         expect(b.left, `${at} 左邊`).toBeGreaterThanOrEqual(0);

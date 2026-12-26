@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
-import { quizBankChoices } from '../data/quiz-bank';
+import { choicePieces, quizBankChoices } from '../data/quiz-bank';
 import { questionSequence } from '../data/question-sequence';
 import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePreloadWrongCards, wrongCardTarget, type WrongCardTarget } from '../speech/wrong-cards';
@@ -142,7 +142,7 @@ export function QuizBank({ lesson, onBack, onNextStage }: { lesson: Lesson; onBa
                 disabled={phase === 'correct'}
                 onClick={() => choose(choice)}
               >
-                {choice}
+                {choicePieces(item.stem, choice).map((piece, i) => <Fragment key={i}>{i > 0 && <wbr />}{piece}</Fragment>)}
               </button>
             ))}
           </div>

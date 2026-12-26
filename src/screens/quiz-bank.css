@@ -50,6 +50,7 @@
   white-space: normal;
   line-height: 1.4;
   text-wrap: balance;
+  word-break: keep-all;   /* 只在詞段之間（<wbr>）換行 */
 }
 .quiz-bank-choice-wrong {
   outline: 4px solid var(--warn);
