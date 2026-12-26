@@ -20,7 +20,7 @@ const LINKS: { label: string; url: string; note: string }[] = [
   {
     label: 'Hanzi Writer Data',
     url: 'https://github.com/chanind/hanzi-writer-data',
-    note: '筆順中線與外框資料來源（Arphic 公眾授權）',
+    note: '筆順資料來源（Arphic 授權）',
   },
   {
     label: 'Make Me a Hanzi',
