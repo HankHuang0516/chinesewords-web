@@ -4,8 +4,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import ts from 'typescript';
-import { VOICE_MANIFEST_SHARDS, loadVoiceManifest, voiceManifestAdditions } from '../scripts/voice-manifest.mjs';
+import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 import { voiceMappingProblems, wrongCardProblems } from '../scripts/voice-mapping-guard.mjs';
+import { voiceIndexVersion } from '../scripts/voice-index-version.mjs';
 import { parseMp3Frames } from './mp3-frames.mjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
@@ -17,7 +18,6 @@ const fallback = json('docs/voice/allowed-fallback.json');
 const allowed = new Set(fallback.texts);
 const problems = [];
 const warn = message => console.warn('WARN', message);
-const version = createHash('sha256').update([...VOICE_MANIFEST_SHARDS, ...voiceManifestAdditions('.')].map(read).join('')).digest('hex').slice(0, 12);
 const scopePattern = /^(common|k1b?-\d{2}|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d{2})$/;
 // card＝選錯字時念的單字（看板 #1060，文字寫成「字（注音）」）：上千支，選錯才用到，不排進預先下載。
 const kinds = new Set(['char', 'char_done', 'word', 'sentence', 'quiz', 'story', 'prompt', 'card']);
@@ -25,7 +25,7 @@ const first = new Set(), names = new Set(), voiced = new Set();
 const catalogs = new Map();
 const totals = new Map();
 const catalog = scope => {
-  if (!catalogs.has(scope)) catalogs.set(scope, { version, files: Object.create(null), warm: [] });
+  if (!catalogs.has(scope)) catalogs.set(scope, { version: '', files: Object.create(null), warm: [] });
   return catalogs.get(scope);
 };
 const offlineArg = process.argv.find(x => x.startsWith('--tree-inventory='));
@@ -147,8 +147,20 @@ if (fs.existsSync(teacherListPath)) {
   problems.push(...voiceMappingProblems(entries, { hashes: audioHashes, knownWrong }));
   console.log(`對應守衛：${entries.length} 筆；已知錯音待重錄 ${knownWrong.length} 筆。`);
 }
+// 每一課的版本號只看這一課用到的錄音：文字對到哪個檔、檔案本身的內容。
+// 別課換錄音時，這一課的網址不變，手機不必重新下載；同檔名換錄音時一定會變。
+const audioHash = short => {
+  const file = `public/voice/${short}`;
+  if (!audioHashes.has(file)) {
+    audioHashes.set(file, fs.existsSync(file) ? createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+      : fs.existsSync(`${file}.b64`) ? createHash('sha256').update(Buffer.from(read(`${file}.b64`), 'base64')).digest('hex') : 'missing');
+  }
+  return audioHashes.get(file);
+};
 for (const [scope, data] of catalogs) {
   const index = `public/voice/${scope}/index.json`;
+  // --tree-inventory 只有檔名和大小，算不出音檔內容，版本號照現有的，只比其他欄位。
+  data.version = offlineTree ? (fs.existsSync(index) ? json(index).version : '') : voiceIndexVersion(data, audioHash);
   const output = JSON.stringify(data) + '\n';
   if (writing) { fs.mkdirSync(path.dirname(index), { recursive: true }); fs.writeFileSync(index, output); }
   else if (!fs.existsSync(index) || read(index) !== output) problems.push(`索引需重產：${index}`);
