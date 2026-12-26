@@ -555,3 +555,10 @@
   #root .clay-about h2.about-hold-heading,
   #root .clay-about .about-link-btn .about-link-note { white-space: normal; overflow-wrap: anywhere; }
 }
+/* 「2 秒」跟旁邊的字一樣大；兩側留白收一點，360 寬一般字級維持一行 */
+@media (max-width: 640px) {
+  #root .clay-about h2.about-hold-heading .about-hold-duration { font-size: inherit !important; }
+}
+@media (max-width: 380px) {
+  #root .clay-about h2.about-hold-heading { padding-inline: var(--space-8) !important; }
+}
