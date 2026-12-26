@@ -63,3 +63,64 @@ for (const mode of ['home-off', 'picture-off', 'orientation-off', 'picture-hand-
     await other.close();
   });
 }
+
+// A recording may still be decoding when another tab turns voice off.
+// Turning it back on must not resurrect an already-cancelled prompt.
+test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復播', async ({ context, page }) => {
+  await context.addInitScript(() => {
+    localStorage.setItem('bpmf-voice-note-seen', '1');
+    if (!localStorage.getItem('bpmf-settings')) localStorage.setItem('bpmf-settings', JSON.stringify({ version: 1, voice: true, speed: 'slow' }));
+    const probe = { played: [] as string[], decoded: [] as string[], changes: [] as boolean[] };
+    Object.assign(window, { coldVoiceProbe: probe });
+    window.addEventListener('storage', event => {
+      if (event.key === 'bpmf-settings' && event.newValue) probe.changes.push(JSON.parse(event.newValue).voice);
+    });
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      this.muted = true;
+      probe.played.push(this.src);
+      return play.call(this);
+    };
+    const create = URL.createObjectURL;
+    URL.createObjectURL = function (blob) {
+      const url = create.call(URL, blob);
+      if (blob instanceof Blob && blob.type === 'audio/mpeg') probe.decoded.push(url);
+      return url;
+    };
+  });
+  const other = await context.newPage();
+  const state = () => page.evaluate(() => (window as unknown as { coldVoiceProbe: { played: string[]; decoded: string[]; changes: boolean[] } }).coldVoiceProbe);
+  let requested!: () => void;
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => { requested = resolve; });
+  const held = new Promise<void>(resolve => { release = resolve; });
+  const isWord = (url: URL) => url.pathname.endsWith('/voice/bpmf/bpmf-0001.mp3.b64');
+  await page.route(isWord, async route => { requested(); await held; await route.continue(); });
+  try {
+    await other.goto('./#/settings');
+    await page.goto('./#/lesson/bpmf-01/char/%E3%84%85/stroke');
+    await page.getByTestId('btn-say').click();
+    await waiting;
+    await other.getByTestId('setting-voice').click();
+    await expect(other.getByTestId('setting-voice')).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(async () => (await state()).changes).toEqual([false]);
+    await other.getByTestId('setting-voice').click();
+    await expect(other.getByTestId('setting-voice')).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await state()).changes).toEqual([false, true]);
+
+    const response = page.waitForResponse(r => isWord(new URL(r.url())));
+    release();
+    expect((await response).ok()).toBe(true);
+    await expect.poll(async () => (await state()).decoded.length).toBe(1);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const [decoded] = (await state()).decoded;
+    expect((await state()).played).not.toContain(decoded);
+
+    // The cancelled fetch was valid. Only a fresh tap may play it.
+    await page.getByTestId('btn-say').click();
+    await expect.poll(async () => (await state()).played.filter(url => url === decoded).length, { timeout: 10000 }).toBe(1);
+  } finally {
+    release();
+    await other.close();
+  }
+});
