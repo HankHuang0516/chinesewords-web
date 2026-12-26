@@ -73,7 +73,7 @@ describe('改過的筆畫', () => {
     const replaced = json('tests/fixtures/stroke-replaced.json') as Record<string, string>;   // 只存原來每一筆的指紋，不存座標
     const print = (m: Median) => createHash('sha256').update(JSON.stringify(m)).digest('hex').slice(0, 8);
     const same = Object.entries(replaced).flatMap(([char, old]) => (byChar.get(char) ?? []).flatMap((c) => c.medians.flatMap((m, i) => (old.split(' ').includes(print(m)) ? [`${c.id} ${char} 第 ${i + 1} 筆`] : []))));
-    expect(Object.keys(replaced).length).toBe(461);
+    expect(Object.keys(replaced).length).toBe(616);
     expect(same).toEqual([]);
   });
 });
