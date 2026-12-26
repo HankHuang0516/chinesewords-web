@@ -56,6 +56,28 @@ function useExamSettingsEditor() {
   return { settings, settingsError, update };
 }
 
+/** 年級學期鈕：這個版本沒有的那一冊寫「這版還沒有」（跟首頁年級鈕一樣），照樣按得下去。 */
+function GradeTermChips({ index, publisher, grade, term, disabled, onPick }: {
+  index: LessonIndex; publisher: string; grade: number; term: Term; disabled?: boolean;
+  onPick: (grade: number, term: Term) => void;
+}) {
+  return (
+    <div className="exam-chips exam-chips-grade" role="group" aria-label="選年級學期">
+      {[1, 2, 3, 4, 5, 6].map((g) => (['上', '下'] as Term[]).map((t) => {
+        const on = grade === g && term === t;
+        const missing = !bookLessons(index, publisher, g, t).some((l) => l.ready && l.file);
+        return (
+          <button key={`${g}${t}`} type="button"
+            className={`exam-chip${on ? ' on' : ''}${missing ? ' exam-chip-missing' : ''}`}
+            aria-pressed={on} disabled={disabled} onClick={() => onPick(g, t)}>
+            {GRADE_NAMES[g - 1]}年級{t}{missing && <> <small>這版還沒有</small></>}
+          </button>
+        );
+      }))}
+    </div>
+  );
+}
+
 export function ExamRangeSettings({ index }: { index: LessonIndex }) {
   const { settings, settingsError, update } = useExamSettingsEditor();
   const [publisher, setPublisher] = useState<string>(savedPublisher);
@@ -114,16 +136,8 @@ export function ExamRangeSettings({ index }: { index: LessonIndex }) {
             aria-pressed={publisher === p.id} onClick={() => setPublisher(p.id)}>{p.name}</button>
         ))}
       </div>
-      <div className="exam-chips exam-chips-grade" role="group" aria-label="選年級學期">
-        {[1, 2, 3, 4, 5, 6].map((g) => (['上', '下'] as Term[]).map((t) => (
-          <button key={`${g}${t}`} type="button"
-            className={`exam-chip${grade === g && term === t ? ' on' : ''}`}
-            aria-pressed={grade === g && term === t}
-            onClick={() => { setGrade(g); setTerm(t); }}>
-            {GRADE_NAMES[g - 1]}年級{t}
-          </button>
-        )))}
-      </div>
+      <GradeTermChips index={index} publisher={publisher} grade={grade} term={term}
+        onPick={(g, t) => { setGrade(g); setTerm(t); }} />
       {row('midterm', '期中範圍')}
       {row('final', '期末範圍')}
       <label className="exam-check">
@@ -490,21 +504,12 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           ))}
         </div>
         <p className="exam-label">年級／學期</p>
-        <div className="exam-chips exam-chips-grade" role="group" aria-label="選年級學期">
-          {[1, 2, 3, 4, 5, 6].map((g) => (['上', '下'] as Term[]).map((t) => (
-            <button key={`${g}${t}`} type="button"
-              className={`exam-chip${grade === g && term === t ? ' on' : ''}`}
-              aria-pressed={grade === g && term === t}
-              disabled={loading}
-              onClick={() => {
-                if (pendingStart.current !== null) return;
-                setGrade(g); setTerm(t);
-                if (exam !== 'custom' && !defaultRange(g, t, exam)) setExam('final');
-              }}>
-              {GRADE_NAMES[g - 1]}年級{t}
-            </button>
-          )))}
-        </div>
+        <GradeTermChips index={index} publisher={publisher} grade={grade} term={term} disabled={loading}
+          onPick={(g, t) => {
+            if (pendingStart.current !== null) return;
+            setGrade(g); setTerm(t);
+            if (exam !== 'custom' && !defaultRange(g, t, exam)) setExam('final');
+          }} />
         <p className="exam-label">考試範圍{grade === 1 && term === '上' ? '（一上沒有期中考）' : ''}</p>
         <div className="exam-chips" role="group" aria-label="選考試範圍">
           {(['midterm', 'final'] as ExamKind[]).map((e) => {

@@ -51,6 +51,10 @@
 }
 #root .exam-chip { padding: var(--space-8) var(--space-12); font-size: var(--fs-xs); }
 #root .exam-chips-version .exam-chip, #root .exam-chips-grade .exam-chip { padding-inline: var(--space-4); }
+/* 這版沒有的那一冊：第二行寫「這版還沒有」，底色淡一點，照樣按得下去 */
+#root .exam-chip.exam-chip-missing { padding-block: var(--space-4); line-height: 1.3 !important; }
+#root .exam-chip.exam-chip-missing:not(.on) { background: var(--panel); }
+#root .exam-chip.exam-chip-missing small { display: block; font-size: inherit; font-weight: 700; }
 /* 選中：家長頁的 clay-parent.css 用 `.clay-parent *` 把所有字強制成深色，
    原本「藍底白字」在那裡會變成藍底深字看不見。兩頁一律綠底深字，不靠白字。 */
 #root :is(.exam-chip, .exam-lesson-btn).on {

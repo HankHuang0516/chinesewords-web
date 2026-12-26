@@ -56,7 +56,7 @@ test('總複習等待教材時連點開始，寫字歷史只新增一筆', async
   console.log('start locked during load',locked);
   if(locked) {
     await expect(page.getByTestId('exam-lesson-1')).toBeDisabled();
-    await expect(page.getByRole('button',{name:'二年級上',exact:true})).toBeDisabled();
+    await expect(page.getByRole('button',{name:/^二年級上/})).toBeDisabled();
     await expect(page.getByRole('button',{name:'南一版',exact:true})).toBeDisabled();
     await expect(page.getByTestId('exam-custom-clear')).toBeDisabled();
     await expect(page.getByTestId('exam-kind-final')).toBeDisabled();
