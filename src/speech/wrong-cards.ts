@@ -6,7 +6,8 @@ import sayReadingExceptions from './say-reading-exceptions.json';
 // 看板 #1060（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
 // 多音字（長／樂／的…）只看字會播到別的讀音。單字補錄索引 key 約定
 // 「字（注音）」（如「長（ㄔㄤˊ）」）；本課字卡 say 只有讀音與畫面注音
-// 相同時才可播。找不到同讀音錄音＝確定缺錄音，只念重試詞，
+// 相同時才可播。都沒有時，同音字共用一支：索引 key 只寫「（注音）」
+// （「燈」「登」都播「（ㄉㄥ）」），字是照注音找的，不會播到別的讀音。找不到同讀音錄音＝確定缺錄音，只念重試詞，
 // 不可以退回只看字（裸字 key／不同讀音 say 都不可播）。
 export interface WrongCardTarget {
   char: string;
@@ -23,6 +24,7 @@ export function wrongCardRecordingTexts(target: WrongCardTarget): string[] {
     return [
       `${target.char}（${target.zhuyin}）`,
       ...(target.say && target.sayZhuyin === target.zhuyin ? [target.say] : []),
+      `（${target.zhuyin}）`,
     ];
   }
   return [target.say ?? target.char];

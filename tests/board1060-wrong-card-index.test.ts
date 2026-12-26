@@ -14,13 +14,25 @@ const { entries } = loadVoiceManifest('.');
 const { cards } = JSON.parse(readFileSync('docs/voice/wrong-card-borrow.json', 'utf8')) as { cards: Record<string, string> };
 const common = JSON.parse(readFileSync('public/voice/common/index.json', 'utf8')) as { files: Record<string, string>; warm: string[] };
 const teacher = new Set(readFileSync('docs/voice/teacher-files-20261225.txt', 'utf8').split('\n').map(s => s.trim()));
-const isCard = (key: string) => /^[\u4e00-\u9fff]（.+）$/.test(key);
+const isCard = (key: string) => /^[\u4e00-\u9fff]?（.+）$/.test(key);
 
 it('借用的字卡：讀音對得上、都是老師錄音、都登記在共用索引', () => {
   expect(Object.keys(cards).length).toBeGreaterThan(200);
   expect(wrongCardProblems(entries, cards)).toEqual([]);
   for (const [key, file] of Object.entries(cards)) {
     expect(common.files[key], key).toBeTruthy();
+    expect(teacher.has(file), file).toBe(true);
+  }
+});
+
+it('同音字共用的單字：檔案在、是老師錄音、注音寫對、都登記在共用索引', () => {
+  const shared = (entries as { kind: string; text: string; zhuyin: string; file: string }[]).filter((e) => e.kind === 'card' && e.text.startsWith('（'));
+  expect(shared.length).toBeGreaterThanOrEqual(142);
+  expect(new Set(shared.map((e) => e.zhuyin)).size).toBe(shared.length);
+  for (const e of shared) {
+    const file = e.file.slice('public/voice/'.length);
+    expect(e.text).toBe(`（${e.zhuyin}）`);
+    expect(common.files[e.text], e.text).toBe(file);
     expect(teacher.has(file), file).toBe(true);
   }
 });
@@ -41,22 +53,24 @@ it('負控：讀音不同、不是字卡、標音寫錯都會被抓到', () => {
   const card = { id: 'common-card-9577-1', kind: 'card', text: '長（ㄔㄤˊ）', zhuyin: 'ㄔㄤˊ', lesson: 'common', file: 'public/voice/common/common-card-9577-1.mp3' };
   expect(wrongCardProblems([card], {})).toEqual([]);
   expect(wrongCardProblems([{ ...card, zhuyin: 'ㄓㄤˇ' }], {})).toHaveLength(1);
+  expect(wrongCardProblems([{ ...card, text: '（ㄔㄤˊ）' }], {})).toEqual([]);
+  expect(wrongCardProblems([{ ...card, text: '（ㄔㄤ）' }], {})).toHaveLength(1);
 });
 
 it('進題先抓的跟放錯時念的是同一支：都照畫面注音找', () => {
   const chars = [{ char: '長', zhuyin: 'ㄓㄤˇ', say: '長，長大的長' }];
-  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '長', 'ㄔㄤˊ'))).toEqual(['長（ㄔㄤˊ）']);
-  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '長', 'ㄓㄤˇ'))).toEqual(['長（ㄓㄤˇ）', '長，長大的長']);
+  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '長', 'ㄔㄤˊ'))).toEqual(['長（ㄔㄤˊ）', '（ㄔㄤˊ）']);
+  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '長', 'ㄓㄤˇ'))).toEqual(['長（ㄓㄤˇ）', '長，長大的長', '（ㄓㄤˇ）']);
   expect(wrongCardRecordingTexts(wrongCardTarget(chars, '短', null))).toEqual([]);
 });
 
 it('say 實際讀音與字卡注音不同：不播 say（k1-06 長ㄓㄤˇ／好長ㄔㄤˊ，muse-15 退回）', () => {
   const lesson = JSON.parse(readFileSync('public/content/k1-06.json', 'utf8')) as { chars: Parameters<typeof wrongCardTarget>[0] };
   // 牌面ㄓㄤˇ：say「長，好長的長」實際讀ㄔㄤˊ，不得列候選，只找同讀音 key。
-  expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, '長', 'ㄓㄤˇ'))).toEqual(['長（ㄓㄤˇ）']);
+  expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, '長', 'ㄓㄤˇ'))).toEqual(['長（ㄓㄤˇ）', '（ㄓㄤˇ）']);
   // 牌面ㄔㄤˊ：say 讀音相符，可播。
   expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, '長', 'ㄔㄤˊ')))
-    .toEqual(['長（ㄔㄤˊ）', '長，好長的長']);
+    .toEqual(['長（ㄔㄤˊ）', '長，好長的長', '（ㄔㄤˊ）']);
 });
 
 it('多音字 say 讀音查不到（say 詞不在 words）：不播 say，不退回字卡注音', () => {
@@ -65,7 +79,7 @@ it('多音字 say 讀音查不到（say 詞不在 words）：不播 say，不退
     words: [{ w: '變化', ruby: [{ c: '變', z: 'ㄅㄧㄢˋ' }, { c: '化', z: 'ㄏㄨㄚˋ' }] }],
     otherReadings: [['ㄏㄨㄚ', ['化緣']]] as [string, string[]][],
   }];
-  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '化', 'ㄏㄨㄚˋ'))).toEqual(['化（ㄏㄨㄚˋ）']);
+  expect(wrongCardRecordingTexts(wrongCardTarget(chars, '化', 'ㄏㄨㄚˋ'))).toEqual(['化（ㄏㄨㄚˋ）', '（ㄏㄨㄚˋ）']);
 });
 
 it('牌面讀音與錄音首尾標音衝突：不播 say（Dot 複審四筆負控）', () => {
@@ -83,9 +97,9 @@ it('牌面讀音與錄音首尾標音衝突：不播 say（Dot 複審四筆負�
   for (const [lessonId, char, tileZhuyin, say, recordingZhuyin] of cases) {
     const lesson = JSON.parse(readFileSync(`public/content/${lessonId}.json`, 'utf8')) as { chars: Parameters<typeof wrongCardTarget>[0] };
     expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, char, tileZhuyin)), `${lessonId} ${char}${tileZhuyin}`)
-      .toEqual([`${char}（${tileZhuyin}）`]);
+      .toEqual([`${char}（${tileZhuyin}）`, `（${tileZhuyin}）`]);
     expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, char, recordingZhuyin)), `${lessonId} ${char}${recordingZhuyin}`)
-      .toEqual([`${char}（${recordingZhuyin}）`, say]);
+      .toEqual([`${char}（${recordingZhuyin}）`, say, `（${recordingZhuyin}）`]);
   }
 });
 

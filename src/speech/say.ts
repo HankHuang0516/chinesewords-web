@@ -94,6 +94,11 @@ export function utterWatchdogMs(text: string, rate: number): number {
   return Math.max(3500, Math.ceil((chars * 700) / rate));
 }
 
+/** 至少有一個字、注音或數字才值得念；只有標點（「。」「……」「——」）一律不出聲。 */
+export function isSpeakable(text: string): boolean {
+  return /[\p{L}\p{N}]/u.test(text);
+}
+
 function utter(text: string, onEnd: () => void, onProgress?: (progress: number) => void) {
   const clean = text.replace(/[，。！？、；：「」『』（）]/g, ' ').trim();
   if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { onEnd(); return; }
@@ -143,6 +148,7 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       } catch (error) { mediaFailure(error); }
       return;
     }
+    if (part.kind === 'text' && !isSpeakable(part.value)) { next(); return; }
     const fallback = () => { if (!active()) return; if (part.noFallback) next(); else utter(part.value, next, onProgress); };
     // 看板 #1060 退回：索引載不到（unavailable）已確定查不到錄音，
     // 直接退裝置 TTS，不再走 findRecording——production 索引 404 會
