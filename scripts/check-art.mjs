@@ -29,7 +29,7 @@ for (const file of walk(join(root, 'src'))) {
 }
 
 // 圖和聲音的檔名對、內容卻是 base64 文字時，瀏覽器解不開（cw#652、#653 合併後 28 張故事圖顯示「插圖準備中」）。
-const BASE64_TEXT = /^(?:data:[\w/+.-]+;base64,)?[A-Za-z0-9+/\r\n]{48,}={0,2}\s*$/;
+const BASE64_TEXT = /^(?:data:[\w/+.-]+;base64,)?[A-Za-z0-9+/\r\n]{24,}={0,2}\s*$/;
 for (const file of walk(join(root, 'public'))) {
   if (!/\.(?:webp|png|jpe?g|gif|mp3|wav|ogg|m4a|woff2?)$/i.test(file)) continue;
   const fd = openSync(file, 'r'), head = Buffer.alloc(64), n = readSync(fd, head, 0, 64, 0);
