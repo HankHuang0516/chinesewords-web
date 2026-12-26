@@ -3,7 +3,11 @@ import { expect, test } from '@playwright/test';
 import type { Lesson } from '../src/data/types';
 import { emptyProgress, markLearned } from '../src/progress/progress';
 
-test('正常完成測驗跨過 40 星門檻：返回地圖與首頁後只鎖住未開始的課，重開仍一致', async ({ page }) => {
+type SupportBackClick = { label: string; at: number; hash: string; trusted: boolean };
+declare global { interface Window { supportBackClicks: SupportBackClick[] } }
+
+for (const burst of [false, true]) {
+test(`正常完成測驗跨過 40 星門檻：${burst ? '連點不跳過地圖，再刻意回首頁' : '刻意逐步返回地圖與首頁'}後只鎖住未開始的課，重開仍一致`, async ({ page }) => {
   const id = 'k1-01';
   const lesson = JSON.parse(readFileSync(`public/content/${id}.json`, 'utf8')) as Lesson;
   let progress = emptyProgress();
@@ -37,9 +41,48 @@ test('正常完成測驗跨過 40 星門檻：返回地圖與首頁後只鎖住�
     await page.getByTestId('btn-next').click();
   }
   await expect(page.getByTestId('quiz-stars')).toHaveAttribute('data-stars', '3');
-  await page.getByRole('button', { name: '回地圖' }).click(); // 看板 #982
-  await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
-  await page.getByRole('button', { name: '回首頁', exact: true }).click();
+  const mapBack = page.getByRole('button', { name: '回地圖' }); // 看板 #982
+  const homeBack = page.getByRole('button', { name: '回首頁', exact: true });
+  if (burst) {
+    // Capture from the page before either real click, including a blocked one.
+    await page.evaluate(() => {
+      window.supportBackClicks = [];
+      window.addEventListener('click', event => {
+        const b = event.target instanceof Element ? event.target.closest('button') : null;
+        if (b) window.supportBackClicks.push({
+          label: (b.getAttribute('aria-label') || b.textContent || '').trim(),
+          at: event.timeStamp, hash: location.hash, trusted: event.isTrusted,
+        });
+      }, true);
+    });
+    // A fast second physical click is not a deliberate second navigation.
+    const rect = (await mapBack.boundingBox())!;
+    const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
+    await page.mouse.click(x, y);
+    // Wait only for the actual map button to land, not an arbitrary delay
+    // that can accidentally turn a burst into a deliberate second click.
+    await page.waitForFunction(() => location.hash === '#/lesson/k1-01' &&
+      document.querySelector('button[aria-label="回首頁"]'));
+    await page.mouse.click(x, y);
+    await page.waitForTimeout(500);
+    const clicks = await page.evaluate(() => window.supportBackClicks);
+    console.log('completed quiz burst clicks:', clicks);
+    expect(clicks).toHaveLength(2);
+    expect(clicks.map(c => [c.label, c.hash, c.trusted])).toEqual([
+      ['回地圖', '#/lesson/k1-01/quiz/0', true],
+      ['回首頁', '#/lesson/k1-01', true],
+    ]);
+    expect(clicks[1].at - clicks[0].at).toBeLessThan(180);
+    await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
+  } else {
+    await mapBack.click();
+    await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
+  }
+  // The star-limit scenario intends two separate navigations, not a
+  // same-location burst. Allow the 180ms burst window to expire.
+  await page.waitForTimeout(350);
+  await homeBack.click();
+  await expect(page).toHaveURL(/#\/$/);
 
   for (const reload of [false, true]) {
     if (reload) await page.reload();
@@ -48,3 +91,4 @@ test('正常完成測驗跨過 40 星門檻：返回地圖與首頁後只鎖住�
     await expect(played).toHaveAttribute('data-support-locked', 'false');
   }
 });
+}
