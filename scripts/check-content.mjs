@@ -20,6 +20,26 @@ export const BENCHMARK = {
 const PUBLISHERS = ['kangxuan', 'nani', 'hanlin'];
 const BOOK_ID_RE = /^(kangxuan|nani|hanlin)-g([1-6])-([ab])$/;
 
+/**
+ * 故事一頁要把話講完：不能停在逗號、冒號、分號，也不能把一段「」拆到兩頁
+ * （孩子念到「隔天，」就停住等翻頁）。這幾本文字和老師錄音要一起換，換好就從名單拿掉；
+ * 名單上的書如果已經沒有半句，檢查也會失敗，不會一直留著。
+ */
+export const STORY_CUT_PENDING = new Set([
+  'hanlin-g2-a-l01', 'hanlin-g2-a-l02', 'hanlin-g2-a-l03', 'hanlin-g2-a-l04',
+  'hanlin-g2-a-l05', 'hanlin-g2-b-l10', 'hanlin-g2-b-l11', 'nani-g3-a-l06',
+  'nani-g4-a-l01', 'nani-g4-a-l02', 'nani-g4-a-l03', 'nani-g4-a-l04',
+  'nani-g4-a-l05', 'nani-g4-a-l06', 'nani-g4-a-l07', 'nani-g4-a-l08',
+  'nani-g4-a-l09', 'nani-g4-a-l10', 'nani-g4-a-l11', 'nani-g4-a-l12',
+  'nani-g4-b-l01', 'nani-g4-b-l05', 'nani-g4-b-l06', 'nani-g4-b-l07',
+  'nani-g4-b-l09', 'nani-g4-b-l10', 'nani-g4-b-l12',
+]);
+
+export function storyPageCut(text) {
+  const s = (text ?? '').trim();
+  return !/[。！？…」』]$/u.test(s) || s.split('「').length !== s.split('」').length;
+}
+
 function rubyText(ruby) {
   return (ruby ?? []).map((r) => r.c).join('');
 }
@@ -238,6 +258,13 @@ export function validateContent(input) {
     for (const page of pages) {
       if (rubyText(page.ruby) !== page.text) err('story-ruby-mismatch', `${lessonId} 故事 ruby 不符：${page.text}`);
       checkVoice(lessonId, 'story', page.text);
+    }
+    const cutPages = pages.flatMap((page, i) => (storyPageCut(page.text) ? [i + 1] : []));
+    if (cutPages.length && !STORY_CUT_PENDING.has(lessonId)) {
+      err('story-page-cut', `${lessonId} 故事第 ${cutPages.join('、')} 頁話沒講完就換頁`);
+    }
+    if (!cutPages.length && STORY_CUT_PENDING.has(lessonId)) {
+      err('story-cut-pending-stale', `${lessonId} 故事已經沒有半句，請從 STORY_CUT_PENDING 拿掉`);
     }
     const storyArt = (artManifest?.entries ?? []).filter((e) => e.lesson === lessonId && e.kind === '故事圖');
     if (storyArt.length < pages.length) {
