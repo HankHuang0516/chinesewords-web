@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './gesture-guide.css';
 import { Art } from '../art/Art';
+import { CarryHint } from './CarryHint';
 
 /**
  * 首次手勢引導（看板 #179）：不阻塞步驟的動畫帶做第一步。
@@ -26,7 +27,7 @@ interface GuideSpot {
 
 /** 手和文案不能碰到的東西（畫面上看得到的） */
 const BUSY = '.practice-lesson-art, .r1-learning-mascot, .r3-word-mascot, .map-title, .r4-word-heading, .build-prompt, .ruby-line, .slot, .tile, main button';
-const HAND = { w: 64, h: 92 };
+const HAND_W = 64;
 const EDGE = 8;
 
 /** 在 [top, bottom] 這一段裡，從 near 往兩邊找一塊沒有東西的地方，回傳中心 x。 */
@@ -41,7 +42,8 @@ function freeColumn(near: number, top: number, bottom: number, width: number, bu
   return null;
 }
 
-function findGuideSpot(kind: 'tap' | 'drag', target: DOMRect, tray: DOMRect | undefined, size: { w: number; h: number }): GuideSpot {
+/** 拖曳只找文案的位置，手由 CarryHint 示範 */
+function findGuideSpot(kind: 'tap' | 'drag', target: DOMRect, size: { w: number; h: number }): GuideSpot {
   const busy = [...document.querySelectorAll(BUSY)]
     .filter((el) => getComputedStyle(el).visibility !== 'hidden')
     .map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
@@ -50,7 +52,7 @@ function findGuideSpot(kind: 'tap' | 'drag', target: DOMRect, tray: DOMRect | un
     // 文案放按鈕正下方，手在按鈕左邊指著
     const top = target.bottom + 16;
     const x = top + size.h <= window.innerHeight - EDGE ? freeColumn(center, top, top + size.h, size.w, busy) : null;
-    if (target.left >= EDGE + HAND.w) {
+    if (target.left >= EDGE + HAND_W) {
       const hand = { x: target.left - 30, y: target.top + target.height / 2 };
       return { from: hand, to: hand, caption: x === null ? null : { x, y: top } };
     }
@@ -61,31 +63,12 @@ function findGuideSpot(kind: 'tap' | 'drag', target: DOMRect, tray: DOMRect | un
   }
   const slots = [...document.querySelectorAll('.slots .slot')].map((el) => el.getBoundingClientRect());
   const slotTop = Math.min(...slots.map((r) => r.top));
-  const slotBottom = Math.max(...slots.map((r) => r.bottom));
   const slotCenter = (Math.min(...slots.map((r) => r.left)) + Math.max(...slots.map((r) => r.right))) / 2;
-  // 先試格子和字卡中間（由下往上拖進格子），再試格子上方（由上往下）
-  const bands = [
-    ...(tray ? [{ top: slotBottom + 6, bottom: tray.top - 6, up: true }] : []),
-    { top: slotTop - 170, bottom: slotTop - 6, up: false },
-  ];
-  let from: Pt | null = null;
-  let to: Pt | null = null;
-  const taken = [...busy];
-  for (const band of bands) {
-    if (band.bottom - band.top < HAND.h + 24 || band.top < 0) continue;
-    const x = freeColumn(center, band.top, band.bottom, HAND.w, busy);
-    if (x === null) continue;
-    const low = { x, y: band.bottom - HAND.h / 2 };
-    const high = { x, y: band.top + HAND.h / 2 };
-    [from, to] = band.up ? [low, high] : [high, low];
-    taken.push(new DOMRect(x - HAND.w / 2, band.top, HAND.w, band.bottom - band.top));
-    break;
-  }
   for (const top of [slotTop - size.h - 14, slotTop - size.h - 60, slotTop - 170 - size.h]) {
-    const x = size.w > 0 && top >= EDGE ? freeColumn(slotCenter, top - 4, top + size.h + 4, size.w, taken) : null;
-    if (x !== null) return { from, to, caption: { x, y: top } };
+    const x = size.w > 0 && top >= EDGE ? freeColumn(slotCenter, top - 4, top + size.h + 4, size.w, busy) : null;
+    if (x !== null) return { from: null, to: null, caption: { x, y: top } };
   }
-  return { from, to, caption: null };
+  return { from: null, to: null, caption: null };
 }
 
 export function GestureGuide({
@@ -117,7 +100,7 @@ export function GestureGuide({
   captionInside?: boolean;
   /** 點按：文案放在這個元件（整本故事書）的正上方，手指放在按鈕和字牌下面、由下往上指 */
   captionAbove?: string;
-  /** 拼詞、拼句：手和文案只放在空的地方，不被插圖、格子、小芽蓋住；沒有空位就不放 */
+  /** 拼詞、拼句：文案和點按的手只放在空的地方，沒有空位就不放；拖曳由 CarryHint 從 fromSelector 示範到 toSelector */
   avoid?: boolean;
   onSeen: (guideKey: string) => void;
 }) {
@@ -151,7 +134,7 @@ export function GestureGuide({
       if (avoid) {
         // 文案寬度照實際畫出來的量（還沒畫出來時先估）
         const size = { w: captionRef.current?.offsetWidth ?? caption.length * 24 + 46, h: captionRef.current?.offsetHeight ?? 56 };
-        const spot = findGuideSpot(kind === 'tap' ? 'tap' : 'drag', tr, fromSelector ? document.querySelector(fromSelector)?.getBoundingClientRect() : undefined, size);
+        const spot = findGuideSpot(kind === 'tap' ? 'tap' : 'drag', tr, size);
         setGeo({ from: spot.from ?? { x: 0, y: 0 }, to: spot.to ?? { x: 0, y: 0 }, trace: [], fromBottom: 0, toTop: tr.top, toBottom: tr.bottom, toCenterX: tr.left + tr.width / 2, aboveTop: null, spot });
         return;
       }
@@ -163,7 +146,8 @@ export function GestureGuide({
         if (fr) {
           from = { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 };
           fromBottom = fr.bottom;
-          // Hank #133 快檢：引導圖不得蓋住字卡/文字/按鈕。
+          // 小測驗的拖曳示範會一直重播，所以留在空白處，不停在字卡、文字和按鈕上。
+          // 拼詞、拼句改由 CarryHint 示範：半透明、短暫經過第一張卡、播兩次收掉、不擋按。
           // 拖曳動畫改在空格與字卡區之間的空帶內上下示範，不壓到兩端元件。
           if (kind === 'drag' && fr.top > tr.bottom + 150) {
             from = { x: to.x, y: fr.top - 52 };
@@ -255,6 +239,7 @@ export function GestureGuide({
 
   if (gone || !geo) return null;
 
+  const carries = avoid && kind === 'drag' && fromSelector !== undefined;
   const dx = geo.to.x - geo.from.x;
   const dy = geo.to.y - geo.from.y;
   // 拖曳弧線控制點：往上拱，軌跡自然不直線生硬
@@ -281,12 +266,13 @@ export function GestureGuide({
 
   return (
     <div
-      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${geo.aboveTop !== null ? ' gesture-guide-above' : ''}${geo.spot ? ' gesture-guide-free' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
+      className={`gesture-guide${captionInside ? ' gesture-guide-inside' : ''}${geo.aboveTop !== null ? ' gesture-guide-above' : ''}${geo.spot ? ' gesture-guide-free' : ''}${carries ? ' gesture-guide-carry' : ''}${leaving ? ' gesture-guide-leaving' : ''}`}
       data-testid="gesture-guide"
       data-guide-key={guideKey}
       data-guide-kind={kind}
       aria-hidden
     >
+      {carries && <CarryHint card={fromSelector} slot={toSelector} label={ghostLabel ?? '？'} />}
       {(!geo.spot || geo.spot.from) && <div
         className={`gesture-hand gesture-hand-${kind}${reduced ? ' gesture-hand-static' : ''}`}
         style={
