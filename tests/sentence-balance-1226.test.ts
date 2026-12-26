@@ -24,11 +24,13 @@ describe('拼句換行', () => {
     }
   });
 
-  it('兩行差不多長，詞不拆開；以詞換行會多一行時才拆', () => {
+  it('兩行差不多長，詞不拆開；以詞換行會多一行、或最後一行只剩一個字時才拆', () => {
     expect(balanceRows(Array(13).fill(1), 0, 12, Array(13).fill(false))).toEqual([6, 7]);
     const joined = [true, false, true, false, true, false];
     expect(balanceRows([1, 1, 1, 1, 1, 1], 0, 4, joined)).toEqual([2, 4]);
     expect(balanceRows([1, 1, 1, 1], 0, 2, [false, true, false, false])).toEqual([2, 2]);
+    // 「自由自在玩」一行放四個字：不要剩「玩」一個字在最後一行
+    expect(balanceRows([1, 1, 1, 1, 1], 0, 4, [true, true, true, false, false])).toEqual([2, 3]);
     expect(balanceRows([1, 1, 1], 0, 9, [false, false, false])).toEqual([3]);
   });
 });

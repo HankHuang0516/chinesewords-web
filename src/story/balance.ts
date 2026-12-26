@@ -1,7 +1,7 @@
 /**
  * 一句話要換行時，行數不變，每一行盡量一樣長，最後一行不會只剩一個字。
  * widths：每一塊（一個字，後面跟著的標點算同一塊）的寬度；joined[i]：第 i 塊和下一塊是同一個詞，盡量不拆開。
- * 回傳每一行有幾塊。以詞換行會多出一行時，才在詞裡換。
+ * 回傳每一行有幾塊。以詞換行會多出一行、或最後一行只剩一個字時，才在詞裡換。
  */
 export function balanceRows(widths: number[], gap: number, room: number, joined: boolean[]): number[] {
   const n = widths.length;
@@ -29,7 +29,8 @@ export function balanceRows(widths: number[], gap: number, room: number, joined:
   };
   const free = best(true);
   const words = best(false);
-  const use = words[n].rows <= free[n].rows ? words : free;
+  const lonely = (rows: typeof words) => rows[n].rows > 1 && rows[n].from === n - 1;
+  const use = words[n].rows > free[n].rows || (lonely(words) && !lonely(free)) ? free : words;
   const rows: number[] = [];
   for (let end = n; end > 0; end = use[end].from) rows.unshift(end - use[end].from);
   return rows;

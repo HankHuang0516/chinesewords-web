@@ -28,7 +28,7 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
     });
     const measure = () => {
       const style = getComputedStyle(el);
-      const room = el.clientWidth - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
+      const room = el.getBoundingClientRect().width - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
       const parts = [...el.querySelectorAll<HTMLElement>('[data-part]')].map((part) => part.getBoundingClientRect().width);
       const next = room > 0 ? balanceRows(parts, parseFloat(style.columnGap) || 0, room, wordAt.map((word, i) => word === wordAt[i + 1])) : [];
       setRows((prev) => (prev.join() === next.join() ? prev : next));
@@ -48,7 +48,7 @@ export function SentenceLine({ ruby, words, size, highlight, hideZhuyinLabel = f
       ))}
     </span>
   ));
-  if (rows.length < 2 || rows.reduce((a, b) => a + b, 0) !== drawn.length) return <span ref={line} className="ruby-line">{drawn}</span>;
+  if (rows.length === 0 || rows.reduce((a, b) => a + b, 0) !== drawn.length) return <span ref={line} className="ruby-line">{drawn}</span>;
   let from = 0;
   return (
     <span ref={line} className="ruby-line">

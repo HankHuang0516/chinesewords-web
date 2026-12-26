@@ -996,9 +996,21 @@
   /* 拼完：插圖卡縮小，最長的句子也不碰到「下一步」 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); }
-  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 12dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 10dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .flow-footer .r1-orange-next.next-btn { --next-art: 48px; bottom: var(--space-4); }
+  /* 最矮的手機放不下時往下捲，不要疊在句子上 */
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done { --sentence-done-room: 92px; padding-bottom: var(--sentence-done-room); }
 }
 @media (max-width: 380px) {
   #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrow: 44px; font-size: var(--sentence-ruby-narrow) !important; }
-  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrowest: 40px; font-size: var(--sentence-ruby-narrowest) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="16"],[data-count="17"],[data-count="18"]) :is(.slot, .tile) > .ruby { --sentence-ruby-narrowest: 38px; font-size: var(--sentence-ruby-narrowest) !important; }
+}
+/* iPad 橫放 1024×768：「下一步」的字放到箭頭左邊、貼近下緣，不壓到最後一排字卡 */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) {
+  #root .flow-sentence.clay-sentence.flow-screen:has(.tile-board) .flow-footer .r1-orange-next.next-btn { flex-direction: row-reverse; justify-content: flex-start; bottom: var(--space-4); }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  /* 三個注音加聲調最高，矮手機的格子再縮一點才不碰邊 */
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby { --sentence-ruby-short: 40px; font-size: var(--sentence-ruby-short) !important; }
+  #root .flow-sentence.clay-sentence.flow-screen .tile-board:is([data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"],[data-count="15"]) :is(.slot, .tile) > .ruby > .ruby-zhuyin { --sentence-zhuyin-short: 15px; font-size: var(--sentence-zhuyin-short) !important; }
 }
