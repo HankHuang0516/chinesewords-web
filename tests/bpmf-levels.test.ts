@@ -18,6 +18,28 @@ describe('幼稚園ㄅㄆㄇ關卡', () => {
     expect(new Set(names.join('')).size).toBe(37);
   });
 
+  it('小測驗每題 4 個選項：不夠的從前面學過的關卡補，補的不跟答案念起來像', () => {
+    const alike = ['ㄅㄆㄇㄈㄛㄡㄨ','ㄉㄊㄋㄌㄍㄎㄏㄜ','ㄐㄑㄒㄧㄩ','ㄓㄔㄕㄖㄗㄘㄙ','ㄞㄟㄝ','ㄠㄡㄛㄨ','ㄚㄢㄤㄣㄥ','ㄣㄥㄦㄜ','ㄈㄏ','ㄖㄌㄦ','ㄣㄋ','ㄐㄑㄒㄓㄔㄕㄗㄘㄙ'];
+    const zhuyin = new Map(JSON.parse(readFileSync(new URL('../src/data/bpmf-image-memory.json', import.meta.url), 'utf8'))
+      .map((r: { word: string; wordZhuyin: string[] }) => [r.word, r.wordZhuyin.join('')]));
+    names.forEach((own, i) => {
+      const learned = names.slice(0, i).join('');
+      const items = read(`content/bpmf-${String(i + 1).padStart(2, '0')}.json`).quizzes[0].items;
+      items.forEach((item: { answer: string; options: string[]; art: string }, n: number) => {
+        const at = `第 ${i + 1} 關第 ${n + 1} 題 ${item.answer}：${item.options.join('')}`;
+        // 第 1 關只學過 3 個符號，前面沒有可以補的
+        expect(new Set(item.options).size, at).toBe(i === 0 ? 3 : 4);
+        expect(item.options, at).toContain(item.answer);
+        for (const c of item.options.filter((o) => o !== item.answer)) {
+          expect(zhuyin.get(item.art), at).not.toContain(c);
+          if (own.includes(c)) continue;
+          expect(learned, at).toContain(c);
+          expect(alike.some((g) => g.includes(c) && g.includes(item.answer)), at).toBe(false);
+        }
+      });
+    });
+  });
+
   for (let level = 4; level <= 10; level++) {
     const id = `bpmf-${String(level).padStart(2, '0')}`;
     it(`第 ${level} 關的符號、筆順、讀音、封面和題圖可用`, () => {
