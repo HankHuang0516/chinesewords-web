@@ -911,11 +911,13 @@
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line {
     --sentence-frame-pad: var(--space-24) calc(var(--space-24) + var(--space-4));
   }
-  /* 一排還是 5 個字：390 寬 37px、360 寬 34px */
+  /* 一排還是 5 個字：390 寬 36.7px、360 寬 33.4px。有的手機會把字寬進位成整數，要留得下那幾 px，詞才不會被拆開 */
   #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) .ruby {
-    --sentence-line-char: min(42px, calc((100vw - 56px) / 8.9));
+    --sentence-line-char: min(42px, calc((100vw - 56px) / 9.1));
     font-size: var(--sentence-line-char) !important;
   }
+  /* 折成五行的句子行距小一點，「開始拼」不碰到「下一步」和小芽 */
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done) > .ruby-line:has(.ruby-row:nth-child(5)) { row-gap: var(--space-4); }
   /* 長句子時插圖往上移，標題要在插圖上面 */
   #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title { position: relative; inset: auto; z-index: 2; }
   /* 句子長的時候「開始拼」會往下，小芽縮小、往下讓開 */
