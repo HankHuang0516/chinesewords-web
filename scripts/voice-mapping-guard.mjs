@@ -41,12 +41,14 @@ export function voiceMappingProblems(entries, { hashes = new Map(), knownWrong =
 // 自己錄的（kind card）：括號裡的注音要跟標音一樣。
 // 借別課字卡的（docs/voice/wrong-card-borrow.json）：那支錄音要真的在清單裡、是「X，…的X」，頭尾兩個字的標音都要是括號裡那個，
 // 不然多音字會播到別的讀音（長大的長、長短的長）。
+// 只寫「（注音）」的：同音字共用的單字錄音，注音一樣就能播。
+const READING = /^（(˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?)）$/;
 const CARD = /^([\u4e00-\u9fff])（(˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?)）$/;
 export function wrongCardProblems(entries, cards) {
   const problems = [];
   for (const e of entries.filter((x) => x.kind === 'card')) {
-    const m = CARD.exec(e.text ?? '');
-    if (!m || m[2] !== e.zhuyin || e.lesson !== 'common') problems.push(`選錯單字標音不符：${e.id} ${e.text}`);
+    const zhuyin = READING.exec(e.text ?? '')?.[1] ?? CARD.exec(e.text ?? '')?.[2];
+    if (!zhuyin || zhuyin !== e.zhuyin || e.lesson !== 'common') problems.push(`選錯單字標音不符：${e.id} ${e.text}`);
   }
   const byFile = new Map(entries.filter((e) => !e.alias).map((e) => [e.file, e]));
   for (const [text, file] of Object.entries(cards)) {

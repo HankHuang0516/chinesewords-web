@@ -18,6 +18,7 @@ const catalogs: Record<string, Record<string, string>> = {
     '長（ㄓㄤˇ）': 'common/common-char-zhang3.mp3',
     '樂（ㄌㄜˋ）': 'common/common-char-le4.mp3',
     '樂': 'common/common-char-le-bare.mp3',
+    '（ㄉㄥ）': 'common/common-card-deng1.mp3',
   },
   'k1-01': { '你，你好的你': 'k1-01/k1-l01-char-01.mp3', '我，我們的我': 'k1-01/k1-l01-char-02.mp3' },
 };
@@ -130,12 +131,30 @@ describe('看板 #1060 選錯語音（Mac 定案）', () => {
     expect(played).toHaveLength(3);
   });
 
+  it('同音字共用一支：燈、登都播ㄉㄥ；本課有自己的字卡錄音時先播自己的', async () => {
+    const { sayWrongCard } = await import('../src/speech/say');
+    for (const char of ['燈', '登']) {
+      played.length = 0;
+      sayWrongCard({ char, zhuyin: 'ㄉㄥ' });
+      await waitForPlayed(3);
+      expect(played[1], char).toContain('common-card-deng1.mp3');
+    }
+    played.length = 0;
+    sayWrongCard({ char: '等', zhuyin: 'ㄉㄥˇ' });
+    await waitForPlayed(1);
+    expect(played, '聲調不同就不能借，只念重試詞').toEqual([expect.stringMatching(/common-wrong-retry-\d\.mp3/)]);
+    played.length = 0;
+    sayWrongCard({ char: '樂', zhuyin: 'ㄌㄜˋ' });
+    await waitForPlayed(3);
+    expect(played[1]).toContain('common-char-le4.mp3');
+  });
+
   it('wrongCardRecordingTexts 候選只含同讀音 key，畫面無注音不查錄音', async () => {
     const { wrongCardRecordingTexts } = await import('../src/speech/say');
     expect(wrongCardRecordingTexts({ char: '長', zhuyin: 'ㄔㄤˊ', say: '長，長大的長', sayZhuyin: 'ㄓㄤˇ' }))
-      .toEqual(['長（ㄔㄤˊ）']);
+      .toEqual(['長（ㄔㄤˊ）', '（ㄔㄤˊ）']);
     expect(wrongCardRecordingTexts({ char: '長', zhuyin: 'ㄓㄤˇ', say: '長，長大的長', sayZhuyin: 'ㄓㄤˇ' }))
-      .toEqual(['長（ㄓㄤˇ）', '長，長大的長']);
+      .toEqual(['長（ㄓㄤˇ）', '長，長大的長', '（ㄓㄤˇ）']);
     expect(wrongCardRecordingTexts({ char: '長', zhuyin: null, say: '長，長大的長', sayZhuyin: 'ㄓㄤˇ' }))
       .toEqual([]);
   });
