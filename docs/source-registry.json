@@ -34,7 +34,7 @@
    "book": "hanlin-g6",
    "sourceDoc": "docs/art/hanlin-g6-source.md",
    "status": "partial",
-   "manifestCount": 1364,
+   "manifestCount": 1363,
    "pendingIds": [
     "hanlin-g6-a-l01/0150uoz",
     "hanlin-g6-a-l01/02c72u4",
@@ -1570,7 +1570,7 @@
    "book": "nani-g1",
    "sourceDoc": "docs/art/nani-g1-source.md",
    "status": "registered",
-   "manifestCount": 650
+   "manifestCount": 649
   },
   {
    "kind": "art",
@@ -1584,7 +1584,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/art/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 1495,
+   "manifestCount": 1496,
    "pendingIds": [
     "bg/map-nani-g3-a-l01-phone",
     "bg/map-nani-g3-a-l01-tablet",
@@ -1642,7 +1642,7 @@
    "book": "nani-g4",
    "sourceDoc": "docs/art/nani-g4-source.md",
    "status": "registered",
-   "manifestCount": 1077
+   "manifestCount": 1074
   },
   {
    "kind": "art",
@@ -1790,8 +1790,8 @@
    "book": "hanlin-g1",
    "sourceDoc": "docs/voice/hanlin-g1-source.md",
    "status": "registered",
-   "manifestCount": 1150,
-   "note": "#1060 字卡換念的詞 -1"
+   "manifestCount": 1148,
+   "note": "#1060 字卡換念的詞 -1；拼句換句 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -1806,7 +1806,7 @@
    "book": "hanlin-g3",
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 2047,
+   "manifestCount": 2046,
    "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1；生字念法 老師補錄 +2"
   },
   {
@@ -1847,22 +1847,22 @@
    "sourceDoc": "docs/voice/nani-g1-source.md",
    "status": "registered",
    "manifestCount": 1437,
-   "note": "和呱種主音 老師補錄 +1"
+   "note": "和呱種主音 老師補錄 +1；拼句換句 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "nani-g2",
    "sourceDoc": "docs/voice/nani-g2-source.md",
    "status": "registered",
-   "manifestCount": 1937,
-   "note": "#1060 字卡換念的詞 -1"
+   "manifestCount": 1936,
+   "note": "#1060 字卡換念的詞 -1；拼句換句 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "nani-g4",
    "sourceDoc": "docs/voice/nani-g4-source.md",
    "status": "registered",
-   "manifestCount": 2185
+   "manifestCount": 2182
   },
   {
    "kind": "art",
@@ -2945,8 +2945,8 @@
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2290,
-   "note": "#1022 老師補錄 +1"
+   "manifestCount": 2291,
+   "note": "#1022 老師補錄 +1；拼句換句 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2961,7 +2961,7 @@
    "book": "nani-g3",
    "sourceDoc": "docs/voice/nani-g3-source.md",
    "status": "registered",
-   "manifestCount": 2370,
+   "manifestCount": 2367,
    "note": "#1022 老師補錄 +5；#1060 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
@@ -3451,7 +3451,14 @@
    "nani-g5-b-l01-char-16",
    "nani-g5-b-l02-char-04",
    "nani-g5-b-l10-char-18",
-   "nani-g5-a-l01-char-11"
+   "nani-g5-a-l01-char-11",
+   "hanlin-g1-b-l09-sent-12",
+   "nani-g4-a-l05-sent-03",
+   "hanlin-g1-b-l09-quiz-12",
+   "hanlin-g1-b-l09-quiz-13",
+   "nani-g1-b-l05-quiz-21",
+   "nani-g4-b-l01-quiz-17",
+   "nani-g4-b-l08-quiz-23"
   ]
  }
 }

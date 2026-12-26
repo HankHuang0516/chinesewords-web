@@ -1,0 +1,58 @@
+[
+ {
+  "id": "hanlin-g1-b-l09-sent-r01",
+  "text": "我覺得舒服",
+  "zhuyin": "ㄨㄛˇ ㄐㄩㄝˊ ˙ㄉㄜ ㄕㄨ ㄈㄨˊ",
+  "kind": "sentence",
+  "lesson": "hanlin-g1-b-l09",
+  "file": "public/voice/hanlin-g1-b-l09/hanlin-g1-b-l09-sent-r01.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "hanlin-g1-b-l09"
+   }
+  ]
+ },
+ {
+  "id": "nani-g1-b-l03-sent-r09",
+  "text": "我愛聽音樂",
+  "zhuyin": "ㄨㄛˇ ㄞˋ ㄊㄧㄥ ㄧㄣ ㄩㄝˋ",
+  "kind": "sentence",
+  "lesson": "nani-g1-b-l03",
+  "file": "public/voice/nani-g1-b-l03/nani-g1-b-l03-sent-r09.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "nani-g1-b-l03"
+   }
+  ]
+ },
+ {
+  "id": "nani-g2-a-l05-sent-r13",
+  "text": "我買了花的種子",
+  "zhuyin": "ㄨㄛˇ ㄇㄞˇ ˙ㄌㄜ ㄏㄨㄚ ˙ㄉㄜ ㄓㄨㄥˇ ㄗˇ",
+  "kind": "sentence",
+  "lesson": "nani-g2-a-l05",
+  "file": "public/voice/nani-g2-a-l05/nani-g2-a-l05-sent-r13.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "nani-g2-a-l05"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l03-sent-r25",
+  "text": "宇宙船飛向太空站",
+  "zhuyin": "ㄩˇ ㄓㄡˋ ㄔㄨㄢˊ ㄈㄟ ㄒㄧㄤˋ ㄊㄞˋ ㄎㄨㄥ ㄓㄢˋ",
+  "kind": "sentence",
+  "lesson": "hanlin-g5-b-l03",
+  "file": "public/voice/hanlin-g5-b-l03/hanlin-g5-b-l03-sent-r25.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "hanlin-g5-b-l03"
+   }
+  ]
+ }
+]
