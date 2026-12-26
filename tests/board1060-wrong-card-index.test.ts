@@ -5,6 +5,9 @@ import { expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { wrongCardProblems } from '../scripts/voice-mapping-guard.mjs';
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
+// @ts-expect-error 純 JS 腳本，無型別宣告
+import { manifestSayReading, sayReadingAudit } from '../scripts/board1060-say-readings.mjs';
+import sayExceptions from '../src/speech/say-reading-exceptions.json';
 import { wrongCardRecordingTexts, wrongCardTarget } from '../src/speech/wrong-cards';
 
 const { entries } = loadVoiceManifest('.');
@@ -63,4 +66,46 @@ it('多音字 say 讀音查不到（say 詞不在 words）：不播 say，不退
     otherReadings: [['ㄏㄨㄚ', ['化緣']]] as [string, string[]][],
   }];
   expect(wrongCardRecordingTexts(wrongCardTarget(chars, '化', 'ㄏㄨㄚˋ'))).toEqual(['化（ㄏㄨㄚˋ）']);
+});
+
+it('牌面讀音與錄音首尾標音衝突：不播 say（Dot 複審四筆負控）', () => {
+  // say 判定不能只看例詞 ruby：錄音 manifest 首尾單字標音與牌面不同時，
+  // 播 say 就是錯讀音，只找同讀音「字（注音）」key，找不到只播重試詞。
+  const cases = [
+    // [課, 字, 牌面注音（衝突，不播 say）, say, 錄音首尾標音（相符可播）]
+    // cw#634 已把標音／say／錄音改到同音：牌面另一讀音不播 say，
+    // say 讀音牌面才播。修前（3a32666e）蝦ㄏㄚˊ仍列衝突 say，本案失敗。
+    ['hanlin-g2-a-l04', '蝦', 'ㄒㄧㄚ', '蝦，蝦蟆的蝦', 'ㄏㄚˊ'],
+    ['hanlin-g1-b-l09', '覺', 'ㄐㄧㄠˋ', '覺，覺得的覺', 'ㄐㄩㄝˊ'],
+    ['nani-g2-a-l05', '種', 'ㄓㄨㄥˋ', '種，種子的種', 'ㄓㄨㄥˇ'],
+    ['nani-g2-b-l10', '切', 'ㄑㄧㄝ', '切，一切的切', 'ㄑㄧㄝˋ'],
+  ] as const;
+  for (const [lessonId, char, tileZhuyin, say, recordingZhuyin] of cases) {
+    const lesson = JSON.parse(readFileSync(`public/content/${lessonId}.json`, 'utf8')) as { chars: Parameters<typeof wrongCardTarget>[0] };
+    expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, char, tileZhuyin)), `${lessonId} ${char}${tileZhuyin}`)
+      .toEqual([`${char}（${tileZhuyin}）`]);
+    expect(wrongCardRecordingTexts(wrongCardTarget(lesson.chars, char, recordingZhuyin)), `${lessonId} ${char}${recordingZhuyin}`)
+      .toEqual([`${char}（${recordingZhuyin}）`, say]);
+  }
+});
+
+it('manifest 首尾標音判定：例詞讀音不同照首尾，首尾不一致無法確認', () => {
+  // Dot 四筆修前 manifest：首尾標音與例詞 ruby 不同，判定照首尾。
+  expect(manifestSayReading('蝦', '蝦，蝦蟆的蝦', 'ㄒㄧㄚ， ㄏㄚˊ ˙ㄇㄚ ˙ㄉㄜ ㄒㄧㄚ')).toBe('ㄒㄧㄚ');
+  expect(manifestSayReading('覺', '覺，覺得的覺', 'ㄐㄧㄠˋ， ㄐㄩㄝˊ ˙ㄉㄜ ˙ㄉㄜ ㄐㄧㄠˋ')).toBe('ㄐㄧㄠˋ');
+  expect(manifestSayReading('種', '種，種花的種', 'ㄓㄨㄥˇ， ㄓㄨㄥˋ ㄏㄨㄚ ˙ㄉㄜ ㄓㄨㄥˇ')).toBe('ㄓㄨㄥˇ');
+  expect(manifestSayReading('切', '切，一切的切', 'ㄑㄧㄝ， ㄧ ㄑㄧㄝˋ ˙ㄉㄜ ㄑㄧㄝ')).toBe('ㄑㄧㄝ');
+  expect(manifestSayReading('蝦', '蝦，蝦蟆的蝦', 'ㄏㄚˊ， ㄏㄚˊ ˙ㄇㄚ ˙ㄉㄜ ㄒㄧㄚ')).toBeUndefined();
+});
+
+it('say 讀音全量對帳：manifest 首尾標音逐筆排除衝突，未解釋 0', () => {
+  const audit = sayReadingAudit('.') as {
+    total: number; agree: number;
+    conflicts: unknown[]; unknown: unknown[];
+    exceptions: Record<string, string | null>;
+  };
+  expect(audit.total).toBe(audit.agree + audit.conflicts.length + audit.unknown.length);
+  expect(audit.total).toBeGreaterThan(4000);
+  // runtime 例外表必須與全量掃描一致，資料更新沒重產就紅。
+  expect(sayExceptions).toEqual(audit.exceptions);
 });

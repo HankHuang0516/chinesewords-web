@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { currentSettings } from '../settings/settings';
 import { preloadFirstVoice } from './voice-library';
+import sayReadingExceptions from './say-reading-exceptions.json';
 
 // 看板 #1060（Mac 04:10）：選錯用「字＋這一題畫面上的注音」找錄音，
 // 多音字（長／樂／的…）只看字會播到別的讀音。單字補錄索引 key 約定
@@ -36,14 +37,22 @@ interface WrongCardChar {
 }
 
 /**
- * say 的實際讀音：由 say 裡含的詞在 words 的 ruby 判定（首現讀音），
+ * say 的實際讀音：先以錄音來源 manifest 完整注音首尾標音為準
+ * （say-reading-exceptions.json，由 scripts/board1060-say-readings.mjs
+ * 全量掃描重產，守衛測試對帳）。例詞 ruby 推定與首尾標音衝突時
+ * 照首尾標音——翰林二上「蝦，蝦蟆的蝦」例詞讀ㄏㄚˊ、錄音首尾標ㄒㄧㄚ，
+ * 牌面ㄏㄚˊ播這支是錯讀音（Dot 複審退修）；例外表 null＝無法確認不播。
+ * 不在例外表者由 say 裡含的詞在 words 的 ruby 判定（首現讀音），
  * 不可以直接等於字卡 zhuyin——k1-06 長字卡ㄓㄤˇ、say「長，好長的長」
  * 實際讀ㄔㄤˊ，照字卡注音判會在牌面ㄓㄤˇ時播錯讀音（muse-15 退回）。
  * say 詞不在 words 查不到讀音時：多音字（otherReadings 非空）回 undefined
  * 不播 say；非多音字才用字卡 zhuyin。
  */
+const SAY_READING_EXCEPTIONS: Record<string, string | null> = sayReadingExceptions;
+
 function sayReading(own: WrongCardChar): string | undefined {
   if (!own.say) return undefined;
+  if (own.say in SAY_READING_EXCEPTIONS) return SAY_READING_EXCEPTIONS[own.say] ?? undefined;
   for (const word of own.words ?? []) {
     if (!own.say.includes(word.w)) continue;
     const reading = word.ruby.find((r) => r.c === own.char && r.z)?.z;
