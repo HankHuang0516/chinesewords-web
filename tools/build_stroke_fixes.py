@@ -105,8 +105,9 @@ def xf(st,m,fn):
     return ' '.join(fmt([[fn(p) for p in s] for s in sub]) for sub in parse(st)), [[round(v) for v in fn(p)] for p in m]
 
 # ---- 修改前的 hanzi-writer-data 筆順 ----
-def g0v(h):   # kids-chinese（g0v）的中線座標都落在 4 的倍數格上，那一份不拿來切
-    return all(p[0] % 4 == 0 and (900 - p[1]) % 4 == 0 for m in h['medians'] for p in m)
+def g0v(h):   # kids-chinese（g0v）的中線座標落在 4 的倍數格上，那一份不拿來切
+    grid = [p[0] % 4 == 0 and (900 - p[1]) % 4 == 0 for m in h['medians'] for p in m]
+    return sum(grid) * 2 > len(grid)   # 有的字後來改過一兩筆，過半就算
 SRC = {}
 _git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True, check=True).stdout
 for name in _git('ls-tree', '--name-only', BASE, 'public/content/').split():
@@ -255,8 +256,7 @@ if __name__ == '__main__':
     made = {ch: json.loads(json.dumps(build(ch, SP[ch]))) for ch in sorted(SP)}
     if '--check' in sys.argv: bad += [ch for ch in made if made[ch] != spec['patched'].get(ch)] + [ch for ch in spec['patched'] if ch not in made]
     elif not bad:
-        fixes = '[\n' + ',\n'.join('  ' + json.dumps(f, ensure_ascii=False, separators=(',', ':')) for f in spec['median_fixes']) + '\n ]'
-        head = json.dumps({**{k: v for k, v in spec.items() if k != 'patched'}, 'median_fixes': '@@'}, ensure_ascii=False, indent=1)[:-2].replace('"@@"', fixes)
+        head = json.dumps({k: v for k, v in spec.items() if k != 'patched'}, ensure_ascii=False, indent=1)[:-2]
         rows = [f'  "{ch}": ' + json.dumps(h, ensure_ascii=False, separators=(',', ':')) for ch, h in made.items()]
         open(SPEC, 'w', encoding='utf-8').write(head + ',\n "patched": {\n' + ',\n'.join(rows) + '\n }\n}\n')
     print('FAIL ' + ''.join(bad) if bad else f'PASS 補筆順 {len(made)} 字')

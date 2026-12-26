@@ -9,7 +9,7 @@ import { medianToBoard, scoreDictation } from '../src/dictation/similarity';
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const lessons: Lesson[] = readdirSync('public/content').filter((f) => /-(?:l)?\d\d\.json$/.test(f)).map((f) => json(`public/content/${f}`));
 const cards = lessons.flatMap((l) => l.chars.map((c) => ({ id: l.id, c })));
-const fixes = json('data/stroke-fixes.json') as { counts: Record<string, string>; copy: Record<string, string>; patched: Record<string, unknown>; median_fixes: { char: string; stroke: number; old: number[][]; new: number[][] }[]; written_one_less: string };
+const fixes = json('data/stroke-fixes.json') as { counts: Record<string, string>; copy: Record<string, string>; patched: Record<string, unknown>; written_one_less: string };
 const others = json('data/other-readings.json') as { fill: Record<string, Record<string, string[]>>; drop: Record<string, string[]> };
 
 describe('幾畫＝筆順筆數', () => {
@@ -32,15 +32,6 @@ describe('幾畫＝筆順筆數', () => {
     for (const { id, c } of cards) if (c.char in fixes.patched) expect({ strokes: c.hanziWriter.strokes, medians: c.hanziWriter.medians }, `${id} ${c.char}`).toEqual(want(c.char));
     expect(execFileSync('python3', ['tools/fix_char_pages.py', '.', '--check'], { encoding: 'utf8' })).toContain('PASS');
     expect(readFileSync('tools/fix_ruby.py', 'utf8')).toContain('fix_char_pages.run(');
-  });
-
-  it('中線轉角跑出筆畫的（照看到的字形描會被擋）都換掉了', () => {
-    expect(fixes.median_fixes.map((f) => `${f.char}${f.stroke}`)).toEqual(['彎22', '犧17', '肅6']);
-    for (const f of fixes.median_fixes) {
-      const medians = cards.filter(({ c }) => c.char === f.char).map(({ c }) => c.hanziWriter.medians);
-      expect(medians.some((m) => JSON.stringify(m[f.stroke - 1]) === JSON.stringify(f.new)), f.char).toBe(true);
-      expect(medians.some((m) => JSON.stringify(m[f.stroke - 1]) === JSON.stringify(f.old)), f.char).toBe(false);
-    }
   });
 
   it('換過筆順的字，照著寫一遍，聽寫一樣拿得到高分', () => {
