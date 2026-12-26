@@ -20,7 +20,11 @@
   display:flex; align-items:center; justify-content:center;
   margin:0; padding: 12px 18px; color:#552e14;
 }
-.clay-lesson-map .map-title { position:absolute; left:29%; top:1%; width:38%; height:16%; }
+/* 關名最長 11 個字寬（第 2 關〈認識ㄧㄚㄊㄉ〉），字跟著木牌縮，不把最後一個注音折到第二行。 */
+.clay-lesson-map .map-title {
+  position:absolute; left:29%; top:1%; width:38%; height:16%;
+  white-space:nowrap; font-size:clamp(16px, calc((38vw - 50px) / 11), 28px);
+}
 /* 陪伴故事＋台詞：地圖全絕對定位，一般流會被 topbar/裝飾圖蓋字（kids-audit 36 筆）。
    改浮層置於標題下方、站點上方，z-index 高於 topbar(4) 與裝飾圖，寬度避開回首頁鈕。 */
 .clay-lesson-map .story-progress,

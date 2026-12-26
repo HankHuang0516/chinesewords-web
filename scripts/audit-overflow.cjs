@@ -337,6 +337,62 @@ function auditInPage() {
     }
     await ctx.close();
   }
+  // 手機橫放提示（2026-12-26）：每一種頁面橫放都要蓋「請把手機轉直」，返回／Esc 關不掉、底下按不到，
+  // 轉直後還在同一頁；平板和電腦不出現。順便看地圖關名在各種寬度都是一行、放得進木牌、不碰返回鈕。
+  async function auditRotateAndTitles() {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true });
+    const page = await ctx.newPage();
+    const id = ids[0], first = encodeURIComponent(lessons[id].chars[0].char);
+    const learned = Object.fromEntries(lessons[id].chars.map((c) => [c.char, { learnedAt: '2026-01-01T00:00:00Z', writeCount: 1, mistakes: 0, lastPracticedAt: '2026-01-01T00:00:00Z' }]));
+    await page.addInitScript((p) => { localStorage.setItem('bpmf-progress', p); localStorage.setItem('bpmf-voice-note-seen', '1'); },
+      JSON.stringify({ version: 1, chars: { [id]: learned }, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 }));
+    const bad = (screen, kind, what) => findings.push({ vp: 'rotate', screen, kind, what, over: 0 });
+    const notice = page.getByTestId('orientation-notice');
+    const open = async (hash) => { await page.goto('about:blank'); await page.goto(BASE + '#' + hash, { waitUntil: 'load' }); await page.locator('.app-shell button').first().waitFor(); };
+    for (const hash of ['/', '/settings', '/about', '/parent', `/lesson/${id}`, `/lesson/${id}/char/${first}/image`, `/lesson/${id}/char/${first}/stroke`, `/lesson/${id}/picquiz/0`, `/lesson/${id}/quiz/0`]) {
+      const name = '橫放 ' + decodeURIComponent(hash); screens++;
+      await page.setViewportSize({ width: 390, height: 844 }); await open(hash);
+      const url = page.url();
+      if (await notice.count()) bad(name, '橫放提示', '直拿就出現');
+      await page.setViewportSize({ width: 844, height: 390 });
+      if (!await notice.waitFor({ timeout: 3000 }).then(() => true, () => false)) { bad(name, '橫放提示', '沒有出現'); continue; }
+      for (let i = 0; i < 3; i++) await page.keyboard.press('Escape');
+      await page.waitForTimeout(150);
+      if (!await notice.isVisible()) bad(name, '橫放提示', '連按返回／Esc 就關掉了');
+      else if ((await notice.locator('img').boundingBox()).height < 60) bad(name, '橫放提示', '小芽苗縮太小');
+      const reachable = await page.locator('.app-shell button').evaluateAll((all) => all.filter((b) => {
+        const r = b.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return top && b.contains(top);
+      }).length);
+      if (reachable) bad(name, '橫放提示', `底下還有 ${reachable} 個按鈕按得到`);
+      for (const [w, h] of [[390, 844], [820, 1180], [1180, 820], [1280, 800]]) {
+        await page.setViewportSize({ width: w, height: h });
+        if (!await notice.waitFor({ state: 'detached', timeout: 3000 }).then(() => true, () => false)) bad(name, '橫放提示', `${w}×${h} 還在`);
+      }
+      if (page.url() !== url) bad(name, '橫放提示', '轉直後換頁了');
+    }
+    for (const lessonId of ids) {
+      await open(`/lesson/${lessonId}`);
+      for (const [w, h] of [[360, 640], [390, 844], [768, 1024], [820, 1180], [1024, 768], [1280, 800]]) {
+        await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(60); screens++;
+        const problem = await page.locator('.map-title').evaluate((title) => {
+          const range = document.createRange(); range.selectNodeContents(title);
+          const text = range.getBoundingClientRect(), box = title.getBoundingClientRect(), back = document.querySelector('.topbar .round-btn').getBoundingClientRect();
+          const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+          if (lines > 1) return `折成 ${lines} 行`;
+          if (text.left < box.left + 10 || text.right > box.right - 10) return '字超出木牌';
+          // 返回鈕是圓的、木牌四角也是圓的（約 24px），照圓角量，至少留 4px。
+          const r = Math.min(24, box.height / 2), cx = back.x + back.width / 2, cy = back.y + back.height / 2;
+          const nearX = Math.min(Math.max(cx, box.left + r), box.right - r), nearY = Math.min(Math.max(cy, box.top + r), box.bottom - r);
+          if (Math.hypot(cx - nearX, cy - nearY) - r - back.width / 2 < 4) return '木牌碰到返回鈕';
+          return '';
+        });
+        if (problem) bad(`${lessonId} 地圖 ${w}×${h}`, '關名', problem);
+      }
+    }
+    await ctx.close();
+  }
+  if (!QUICK && !SELFTEST_BLOCKER) await auditRotateAndTitles();
   // 看板 #558：五尺寸同時平行會讓瀏覽器 target crash（exit 3、無擋點筆數），
   // 部署快檢因此跑不完。改同時最多 2 個尺寸：尺寸、畫面與判定全不減，
   // 同一 --quick 實測 440 畫面／7076 次互擋檢查／0 筆跑完。
