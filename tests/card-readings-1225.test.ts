@@ -13,7 +13,7 @@ const card = (id: string, char: string) => lessons.find((l) => l.id === id)!.cha
 describe('字卡的音和例詞的音（12/25）', () => {
   it.each([
     ['k1-02', '啊', '˙ㄚ'], ['hanlin-g1-b-l01', '呀', '˙ㄧㄚ'],
-    ['hanlin-g1-b-l01', '還', 'ㄏㄞˊ'], ['hanlin-g1-b-l02', '樂', 'ㄌㄜˋ'], ['hanlin-g1-b-l08', '啊', '˙ㄚ'], ['hanlin-g2-a-l12', '曲', 'ㄑㄩˇ'],
+    ['hanlin-g1-b-l01', '還', 'ㄏㄞˊ'], ['hanlin-g1-b-l02', '樂', 'ㄌㄜˋ'], ['hanlin-g1-b-l08', '啊', '˙ㄚ'], ['hanlin-g2-a-l12', '曲', 'ㄑㄩ'],
     ['nani-g2-a-l08', '嚇', 'ㄒㄧㄚˋ'], ['nani-g2-b-l05', '晃', 'ㄏㄨㄤˋ'], ['nani-g2-b-l08', '興', 'ㄒㄧㄥˋ'], ['hanlin-g4-b-l09', '劃', 'ㄏㄨㄚˊ'],
     ['hanlin-g6-b-l01', '剌', 'ㄌㄚˋ'],
   ])('%s「%s」念 %s，原本的音在「另一個讀音」', (id, char, zhuyin) => {
@@ -111,12 +111,12 @@ describe('字卡念的句子和新錄音（12/25）', () => {
 
   it('輕聲字先念詞再念字：舊句子在課文和錄音清單都沒有了，新句子每一課都有老師錄音', () => {
     const olds = new Set(all.map((x) => x.old));
-    expect(olds.size).toBe(26);
+    expect(olds.size).toBe(25);
     expect(lessons.flatMap((l) => l.chars.filter((c) => olds.has(c.say)).map((c) => `${l.id} ${c.say}`))).toEqual([]);
     expect(entries.filter((e) => olds.has(e.text)).map((e) => e.text)).toEqual([]);
     const news = new Map(all.map((x) => [x.new, x.char]));
     const cards = lessons.flatMap((l) => l.chars.filter((c) => news.get(c.say) === c.char).map((c) => ({ id: l.id, say: c.say })));
-    expect(cards).toHaveLength(45);
+    expect(cards).toHaveLength(44); // 12/26：「曲」照課文〈詠鵝〉改念 ㄑㄩ，不再用「歌曲的曲」
     for (const { id, say } of cards) expect(readFileSync(`public/voice/${recording(id, say)}`).length, `${id} ${say}`).toBeGreaterThan(1000);
   });
 
@@ -128,7 +128,6 @@ describe('字卡念的句子和新錄音（12/25）', () => {
   it('重錄的字，清單標的是現在的音；「劃破夜空」例句和測驗是同一段聲音', () => {
     const zhuyin = (text: string) => entries.find((e) => e.text === text)?.zhuyin;
     expect([zhuyin('劃破'), zhuyin('劃火柴'), zhuyin('劃破的劃')]).toEqual(['ㄏㄨㄚˊ ㄆㄛˋ', 'ㄏㄨㄚˊ ㄏㄨㄛˇ ㄔㄞˊ', 'ㄏㄨㄚˊ ㄆㄛˋ ˙ㄉㄜ ㄏㄨㄚˊ']);
-    expect(zhuyin('這首歌曲的旋律很好聽')).toContain('ㄍㄜ ㄑㄩˇ');
     expect(zhuyin('剌，大剌剌的剌')).toBe('ㄌㄚˋ， ㄉㄚˋ ㄌㄚˋ ㄌㄚˋ ˙ㄉㄜ ㄌㄚˋ');
     const [sentence, quiz] = ['流星劃破夜空。', '流星劃破夜空'].map((t) => readFileSync(`public/voice/${recording('hanlin-g4-b-l09', t)}`));
     expect(sentence.equals(quiz)).toBe(true);
