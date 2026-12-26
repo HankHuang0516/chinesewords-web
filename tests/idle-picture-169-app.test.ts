@@ -21,7 +21,7 @@ vi.mock('../src/art/Art', () => ({ Art: () => null, ArtStars: () => null, Screen
 vi.mock('../src/components/ParentFeedback', () => ({ ParentFeedback: () => null }));
 vi.mock('../src/components/YuanyuanFigure', () => ({ YuanyuanFigure: () => null, abilityAction: () => 'idle' }));
 vi.mock('../src/components/CompanionBubble', () => ({ CompanionBubble: () => null, useCompanionLine: () => ({}), nextCompanionLine: () => ({}) }));
-vi.mock('../src/speech/say', () => ({ say: vi.fn(), sayFeedback: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(), sayCompanionLine: vi.fn(), hasTaiwanVoice: () => true }));
+vi.mock('../src/speech/say', () => ({ say: vi.fn(), preparePromptSpeech: vi.fn().mockResolvedValue(undefined), sayFeedback: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(), sayCompanionLine: vi.fn(), hasTaiwanVoice: () => true }));
 vi.mock('../src/fx/celebrate', () => ({ celebrate: vi.fn() }));
 vi.mock('../src/support/events', () => ({ maybeFirstComplete: vi.fn(), paySuccess: vi.fn() }));
 vi.mock('../src/progress/foreground-time', () => ({ trackForegroundTime: () => () => {} }));

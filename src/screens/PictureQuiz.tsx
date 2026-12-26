@@ -4,7 +4,7 @@ import { pictureQuizOptions, pictureQuizQuestions, repWord } from '../data/pictu
 import { Art, ArtStars, lessonArtId } from '../art/Art';
 import { YuanyuanFigure } from '../components/YuanyuanFigure';
 import { whenPortraitReady } from '../support/phone-sideways';
-import { say, sayFeedback, stopSaying } from '../speech/say';
+import { preparePromptSpeech, say, sayFeedback, stopSaying } from '../speech/say';
 import { currentSettings } from '../settings/settings';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { StarBurst } from '../components/Stars';
@@ -27,6 +27,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   // React state is batched: two clicks in one turn may see the same old state.
   // Reserve the answer/advance synchronously so a round emits one result.
   const phaseRef = useRef<'answer' | 'solved' | 'advancing' | 'finished' | 'leaving'>('answer');
+  const cancelPrompt = useRef<() => void>(() => {});
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   // 還沒作答不說「沒關係」：先說帶題目的話，選錯後才換提示（看板 #963）
@@ -48,12 +49,19 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     phaseRef.current = 'answer';
     setWrong([]);
     setSolved(false);
-    return whenPortraitReady(() => {
+    const text = q.kind === 'sym-to-pic'
+      ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
+      : repWord(q.target.say);
+    // A cold word recording can still be downloading when the phone turns
+    // upright. Don't hand it off until ready, or another rotation could cancel
+    // the audio before the first word ever starts.
+    const preparation = currentSettings().voice ? preparePromptSpeech(text) : undefined;
+    const cancel = whenPortraitReady(() => {
       if (phaseRef.current !== 'answer' || !currentSettings().voice) return;
-      say(q.kind === 'sym-to-pic'
-        ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
-        : repWord(q.target.say));
-    });
+      say(text);
+    }, preparation);
+    cancelPrompt.current = cancel;
+    return cancel;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx]);
 
@@ -116,6 +124,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
 
   const pick = (c: string) => {
     if (phaseRef.current !== 'answer') return;
+    cancelPrompt.current();
     if (c === q.target.char) {
       phaseRef.current = 'solved';
       setSolved(true);
@@ -156,9 +165,9 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
 
       <p className="build-prompt">
         {q.kind === 'pic-to-sym' ? `這是${word}，哪一個是${word}的符號？` : `聽一聽，哪一張圖是這個符號的圖？`}
-        <button type="button" className="chip-btn" data-testid="btn-picquiz-replay" onClick={() => say(q.kind === 'sym-to-pic'
+        <button type="button" className="chip-btn" data-testid="btn-picquiz-replay" onClick={() => { cancelPrompt.current(); say(q.kind === 'sym-to-pic'
           ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
-          : repWord(q.target.say))}>
+          : repWord(q.target.say)); }}>
           <Art id="ui/speaker" decorative /> 點我聽
         </button>
       </p>

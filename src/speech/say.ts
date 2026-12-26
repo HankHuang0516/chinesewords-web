@@ -98,13 +98,32 @@ async function findRecording(text: string): Promise<{ url: string; key: string }
 type Part = { kind: 'text' | 'clip'; value: string };
 
 /** 念一段話。[[audio/xxx.mp3]] 播教育部注音錄音，其餘文字先查 AI 錄音、查不到退回瀏覽器朗讀，照順序接著播。 */
-export function say(text: string, onUnavailable?: () => void): void {
-  if (!currentSettings().voice) return;
-  const parts: Part[] = text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim()).map((part) => {
+function speechParts(text: string): Part[] {
+  return text.split(/(\[\[[^\]]+\]\])/).filter((part) => part.trim()).map((part) => {
     const clip = CLIP.exec(part)?.[1];
     return clip ? { kind: 'clip', value: clip } : { kind: 'text', value: part };
   });
-  playParts(parts, undefined, onUnavailable);
+}
+
+export function say(text: string, onUnavailable?: () => void): void {
+  if (!currentSettings().voice) return;
+  playParts(speechParts(text), undefined, onUnavailable);
+}
+
+/** Fetch/decode the indexed word recordings while the orientation notice
+ * speaks (and while a quiz symbol plays). Uses the existing shared-media
+ * resolver and promise cache; never creates a player or interrupts speech.
+ * Failed prefetches remain retryable through the ordinary playback path. */
+export async function preparePromptSpeech(text: string): Promise<void> {
+  if (!currentSettings().voice) return;
+  await Promise.all(speechParts(text).filter(part => part.kind === 'text').map(async part => {
+    try {
+      const recording = await findRecording(part.value);
+      if (recording) await resolveRecordingUrl(recording.url);
+    } catch {
+      // Playback owns reporting/fallback; preparation must not poison a retry.
+    }
+  }));
 }
 
 function utter(text: string, onEnd: () => void, onUnavailable?: () => void) {

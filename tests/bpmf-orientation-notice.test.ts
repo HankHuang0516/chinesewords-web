@@ -7,7 +7,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import App from '../src/App';
-import { say, stopSaying } from '../src/speech/say';
+import { preparePromptSpeech, say, stopSaying } from '../src/speech/say';
 
 vi.mock('../src/data/load', async () => {
   const { default: index } = await import('../public/content/index.json');
@@ -19,7 +19,7 @@ vi.mock('../src/data/load', async () => {
   };
 });
 vi.mock('../src/speech/say', () => ({
-  say: vi.fn(), sayFeedback: vi.fn(), sayRestLine: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(),
+  say: vi.fn(), preparePromptSpeech: vi.fn().mockResolvedValue(undefined), sayFeedback: vi.fn(), sayRestLine: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(),
   sayCompanionLine: vi.fn(), hasTaiwanVoice: () => true,
 }));
 vi.mock('../src/art/Art', () => ({ Art: () => null, ArtStars: () => null, ScreenBg: () => null, lessonArtId: () => '' }));
@@ -71,7 +71,7 @@ afterEach(async () => {
   if (root) await act(async () => root!.unmount());
   dom?.window.close();
   root = undefined; dom = undefined;
-  listeners.clear(); vi.mocked(say).mockReset(); vi.clearAllMocks(); vi.unstubAllGlobals();
+  listeners.clear(); vi.mocked(say).mockReset(); vi.mocked(preparePromptSpeech).mockReset().mockResolvedValue(undefined); vi.clearAllMocks(); vi.unstubAllGlobals();
 });
 
 const pages = ['#/', '#/settings', '#/about', '#/parent', '#/lesson/bpmf-01', `#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/image`,
@@ -176,4 +176,55 @@ describe('橫放時保留尚未播放的當前題目', () => {
       expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
     });
   }
+});
+
+
+describe('冷載圖卡仍需一次有效的轉直交棒（#1112）', () => {
+  function holdPreparation() {
+    let finish!: () => void;
+    vi.mocked(preparePromptSpeech).mockImplementationOnce(() => new Promise<void>(done => { finish = done; }));
+    return () => finish();
+  }
+
+  it('詞彙準備未完成時重新轉橫，不消耗待播；再轉直只播一次', async () => {
+    const finish = holdPreparation();
+    await open('#/lesson/bpmf-01/picquiz/0', [640, 360]);
+    await turn([360, 640]);
+    expect(vi.mocked(say).mock.calls.map(([line]) => line)).not.toContain('爸爸');
+    await turn([640, 360]);
+    await act(async () => finish());
+    expect(vi.mocked(say).mock.calls.map(([line]) => line)).not.toContain('爸爸');
+    await turn([360, 640]);
+    expect(vi.mocked(say).mock.calls.filter(([line]) => line === '爸爸')).toHaveLength(1);
+    await turn([640, 360]);
+    await turn([360, 640]);
+    expect(vi.mocked(say).mock.calls.filter(([line]) => line === '爸爸')).toHaveLength(1);
+  });
+
+  it('圖卡已作答時取消待播，冷載完成也不蓋過答題回饋', async () => {
+    const finish = holdPreparation();
+    await open('#/lesson/bpmf-01/picquiz/0', [640, 360]);
+    await turn([360, 640]);
+    await act(async () => document.querySelector<HTMLElement>('[data-testid="picquiz-option"]:not([data-char="ㄅ"])')!.click());
+    await act(async () => finish());
+    expect(vi.mocked(say).mock.calls.map(([line]) => line)).not.toContain('爸爸');
+  });
+
+  it('手動再聽先接管待播，冷載結束不另外自動重播', async () => {
+    const finish = holdPreparation();
+    await open('#/lesson/bpmf-01/picquiz/0', [640, 360]);
+    await turn([360, 640]);
+    await act(async () => find('btn-picquiz-replay')!.click());
+    await act(async () => finish());
+    expect(vi.mocked(say).mock.calls.filter(([line]) => line === '爸爸')).toHaveLength(1);
+  });
+
+  it('詞彙準備未完成離開，完成後不得播舊題', async () => {
+    const finish = holdPreparation();
+    await open('#/lesson/bpmf-01/picquiz/0', [640, 360]);
+    await turn([360, 640]);
+    await act(async () => { history.replaceState(history.state, '', '#/'); window.dispatchEvent(new Event('hashchange')); });
+    await act(async () => finish());
+    expect(vi.mocked(say).mock.calls.map(([line]) => line)).not.toContain('爸爸');
+  });
 });
