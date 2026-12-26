@@ -7,7 +7,7 @@
 data/stroke-order.json：
 - like：部件跟哪個字的第幾筆到第幾筆一樣寫（ref 那個字自己要在 checked 裡），chars 裡每個字從第 at 筆開始。
 - left_to_right／right_to_left：這一筆由左寫到右（匕、反的第一筆）／由右寫到左。數字是排好之後的第幾筆。
-- checked：已經逐字對過教育部筆順的字；沒對過的新字會被擋下來。
+- checked：核對過先後的字（怎麼核對的，寫在 stroke-order.json）；沒核對過的新字會被擋下來。
 同一個字別課有 g0v 那一份時，直接照那一份的先後，不用列。
 """
 import math
