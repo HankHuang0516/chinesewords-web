@@ -122,6 +122,22 @@ const bySym = new Map([...SYMBOLS, ...laterSymbols].map((s) => [s.char, s]));
 // #770：例詞完整注音（鴨子ㄧㄚ ˙ㄗ），測驗選項不得含出現在例詞注音裡的非答案符號
 // （如鴨子題的ㄧ、大象題的ㄧ/ㄚ），否則是第二個合理答案。
 const wordZhuyin = new Map(JSON.parse(readFileSync(new URL('../../src/data/bpmf-image-memory.json', import.meta.url), 'utf8')).map((r) => [r.word, r.wordZhuyin.join('')]));
+// 小測驗每題 4 個選項：這一關不夠就從前面學過的關卡補（第 1 關只學過 3 個，沒有可以補的）。
+// 補的符號不能出現在例詞注音裡，也不能跟答案念起來像（同一組裡的都算像）。
+const QUIZ_OPTIONS = 4;
+const { sound: SOUND_ALIKE } = JSON.parse(readFileSync(new URL('../../src/data/bpmf-alike.json', import.meta.url), 'utf8'));
+const soundAlike = (a, b) => SOUND_ALIKE.some((g) => g.includes(a) && g.includes(b));
+function addLearned(options, sym, learned, turn) {
+  const pool = learned.filter((c) => !options.includes(c) && !soundAlike(c, sym.char) && !wordZhuyin.get(sym.word)?.includes(c));
+  const rotated = pool.map((_, i) => pool[(i * 5 + turn * 3) % pool.length]).filter((c, i, all) => all.indexOf(c) === i);
+  const out = [...options], candidates = [...new Set([...rotated, ...pool])];
+  // 補的兩個彼此也盡量不像；前面學過的太少（第 2 關）才放寬
+  for (const strict of [true, false]) for (const c of candidates) {
+    if (out.length >= QUIZ_OPTIONS) return out;
+    if (!out.includes(c) && !(strict && out.slice(options.length).some((x) => soundAlike(x, c)))) out.push(c);
+  }
+  return out;
+}
 const QUIZ_ORDER = { 2: [0, 1, 0, 1, 0], 3: [0, 2, 1, 2, 0], 4: [0, 2, 1, 3, 2, 0] };
 mkdirSync('public/content', { recursive: true });
 const indexLessons = [];
@@ -134,7 +150,8 @@ for (const L of LESSONS) {
     otherReadings: [], gloss: [], mainWord: null, moreWords: [], textbookWords: [],
   }));
   const opts = syms.map((s) => s.char);
-  const items = QUIZ_ORDER[syms.length].map((i, n) => { const s = syms[i]; const o = opts.filter((c) => c === s.char || !wordZhuyin.get(s.word)?.includes(c)); for (let k = 0; k < n; k++) o.push(o.shift());
+  const learned = LESSONS.filter((x) => x.lesson < L.lesson).flatMap((x) => [...x.chars]);
+  const items = QUIZ_ORDER[syms.length].map((i, n) => { const s = syms[i]; const o = addLearned(opts.filter((c) => c === s.char || !wordZhuyin.get(s.word)?.includes(c)), s, learned, n); for (let k = 0; k < n; k++) o.push(o.shift());
     return { sentence: s.read, say: `[[audio/bpmf/sym-${s.key}.mp3]]${s.word}`, blank: 0, answer: s.char, options: o, pic: '', art: s.word, ruby: [{ c: s.char, z: null }] }; });
   const title = `認識${L.chars}`, theme = `${opts.join('、')}：${syms.map((s) => s.word).join('、')}`;
   const lesson = { id: L.id, version: '注音', grade: 1, term: '上', lesson: L.lesson, title, theme, groups: [opts], chars,

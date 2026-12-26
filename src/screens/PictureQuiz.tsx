@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
-import { pictureQuizQuestions, repWord, unambiguousOthers } from '../data/picture-quiz';
+import { pictureQuizOptions, pictureQuizQuestions, repWord } from '../data/picture-quiz';
 import { Art, ArtStars, lessonArtId } from '../art/Art';
 import { YuanyuanFigure } from '../components/YuanyuanFigure';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
-import { seededShuffle } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
 import { celebrate } from '../fx/celebrate';
 import './picture-quiz.css';
 
 /**
  * 圖卡複習（看板 #53）：看圖找符號、符號找圖交替出題。
- * 選項只出已學過（本組）的符號，答錯不扣心、正確的發光。
+ * 選項只出已學過的符號：先用本組的，不夠 3 個才從前面關卡補。答錯不扣心、正確的發光。
  */
 export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   lesson: Lesson;
@@ -23,7 +22,6 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   onNext?: (() => void) | null;
 }) {
   const questions = useMemo(() => pictureQuizQuestions(lesson, groupIndex), [lesson, groupIndex]);
-  const chars = useMemo(() => questions.filter(q => q.kind === 'pic-to-sym').map(q => q.target), [questions]);
   // React state is batched: two clicks in one turn may see the same old state.
   // Reserve the answer/advance synchronously so a round emits one result.
   const phaseRef = useRef<'answer' | 'solved' | 'advancing' | 'finished' | 'leaving'>('answer');
@@ -39,15 +37,8 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   const [finished, setFinished] = useState(false);
   const q = questions[idx];
   const options = useMemo(
-    () => {
-      if (!q) return [];
-      // #770：排除完整注音含目標符號／符號在目標例詞裡的干擾選項（如目標ㄚ時的大象ㄉㄚˋ、ㄧ）。
-      const others = seededShuffle(unambiguousOthers(chars, q.target),
-        `picquiz-others-${lesson.id}-${groupIndex}-${idx}`).slice(0, 2);
-      return seededShuffle([q.target, ...others], `picquiz-${lesson.id}-${groupIndex}-${idx}`);
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lesson.id, groupIndex, idx],
+    () => pictureQuizOptions(lesson, groupIndex, idx),
+    [lesson, groupIndex, idx],
   );
 
   useEffect(() => {
@@ -191,12 +182,12 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
               className={`picquiz-option${state}`}
               data-testid="picquiz-option"
               data-char={c.char}
-              aria-label={q.kind === 'pic-to-sym' ? c.char : repWord(c.say)}
+              aria-label={q.kind === 'pic-to-sym' ? c.char : c.word}
               onClick={() => pick(c.char)}
             >
               {q.kind === 'pic-to-sym'
                 ? <span className="picquiz-option-symbol">{c.char}</span>
-                : <Art id={lessonArtId(lesson.id, repWord(c.say))} alt={repWord(c.say)} />}
+                : <Art id={lessonArtId(c.level, c.word)} alt={c.word} />}
             </button>
           );
         })}

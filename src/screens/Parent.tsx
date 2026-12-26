@@ -3,7 +3,7 @@ import { deserializeProgress, serializeProgress } from '../progress/backup';
 import { useEffect, useRef, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
-import { PICTURE_QUIZ_FIRST_INDEX, pictureQuizQuestions, repWord } from '../data/picture-quiz';
+import { PICTURE_QUIZ_FIRST_INDEX, pictureQuizQuestions, repWord, symbolWord } from '../data/picture-quiz';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
@@ -255,8 +255,7 @@ export function Parent({
                       if (!item) return null;
                       const toSymbol = item.kind === 'pic-to-sym';
                       const word = repWord(item.target.say);
-                      const chosen = lesson.chars.find(char => char.char === m.chose);
-                      const choice = toSymbol || !chosen ? m.chose : repWord(chosen.say);
+                      const choice = toSymbol ? m.chose : symbolWord(m.chose) || m.chose;
                       const answer = toSymbol ? item.target.char : word;
                       const prompt = toSymbol ? `「${word}」找符號` : `「${item.target.char}」找圖片`;
                       return (
