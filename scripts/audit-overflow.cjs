@@ -17,6 +17,12 @@
 //   有問題的畫面會存截圖；結束碼 1＝有問題。--quick 只跑前兩課（部署前的快檢）。
 //   AUDIT_VP=p360,p390 只跑指定螢幕（分批跑避逾時用，不放寬檢查）。
 const path = require('path'), fs = require('fs'), os = require('os');
+// 跟 src/art/Art.tsx 的 artHash 同一種算法：圖片說明 → 圖檔名
+const artHash = (text) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36).padStart(7, '0');
+};
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(path.dirname(fs.realpathSync(path.join(os.homedir(), '.local/share/aihankapps-report-runner/pw/package.json'))), 'node_modules/playwright')); }
 const CHANNEL = process.env.AUDIT_CHANNEL === 'none' ? undefined : process.env.AUDIT_CHANNEL;
 const BASE = process.argv[2], OUT = process.argv[3], QUICK = process.argv.includes('--quick');
@@ -248,18 +254,12 @@ if (require.main === module) (async () => {
       const candidates = lesson.quizzes[qi].items.filter((x) =>
         x.ruby.map((r, i) => (i === x.blank ? '空格' : r.c)).join('') === written);
       if (candidates.length <= 1) return candidates[0] ?? null;
-      // 空格句相同、只差答案字時，先用題圖 alt（art 描述，句幹已遮空格）消歧，
+      // 空格句相同、只差答案字時，先看畫面放的是哪一張題圖，
       // 如「空格手拍一下」左手／右手兩題選項集合也相同、只有圖不同。
-      const picAlt = await page.locator('[data-testid="quiz-pic"] [data-art-id]').first()
-        .evaluate((el) => el.getAttribute('alt') ?? el.getAttribute('aria-label')).catch(() => null);
-      if (picAlt) {
-        const byAlt = candidates.find((x) => {
-          const stem = x.sentence.replace(/[。！？!?]+$/u, '');
-          const desc = stem ? x.art.split(stem).join(written.replace(/[。！？!?]+$/u, '')) : x.art;
-          return desc === picAlt;
-        });
-        if (byAlt) return byAlt;
-      }
+      // 圖片說明在作答前會把答案字遮成「空格」，左手、右手念起來一樣，不能拿來認題。
+      const artId = await page.locator('[data-testid="quiz-pic"] [data-art-id]').first().getAttribute('data-art-id').catch(() => null);
+      const byArt = candidates.filter((x) => `${lesson.id}/${artHash(x.art)}` === artId);
+      if (byArt.length === 1) return byArt[0];
       // 再用畫面字卡集合消歧（如「空格個蘋果」二／一）。
       const tiles = await page.getByTestId('tile').evaluateAll((els) => els.map((el) => el.dataset.char).sort().join(''));
       return candidates.find((x) => [...x.options].sort().join('') === tiles) ?? candidates[0];
