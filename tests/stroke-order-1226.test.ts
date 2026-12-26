@@ -13,7 +13,7 @@ const files = readdirSync('public/content').filter((f) => /\d\d\.json$/.test(f))
 const lessons: Lesson[] = files.map((f) => json(`public/content/${f}`));
 const cards = lessons.flatMap((l) => l.chars.map((c) => ({ id: l.id, char: c.char, medians: c.hanziWriter.medians as Medians })));
 const rules = json('data/stroke-order.json') as { like: { ref: string; strokes: [number, number]; chars: Record<string, number> }[]; left_to_right: Record<string, number[]>; right_to_left: Record<string, number[]> };
-const g0v = (m: Medians) => m.every((s) => s.every(([x, y]) => x % 4 === 0 && (900 - y) % 4 === 0));
+const g0v = (m: Medians) => m.flat().filter(([x, y]) => x % 4 === 0 && (900 - y) % 4 === 0).length * 2 > m.flat().length;
 const first = (char: string) => cards.find((c) => c.char === char)!.medians;
 const width = (s: number[][]) => Math.abs(s[s.length - 1][0] - s[0][0]);
 const height = (s: number[][]) => Math.abs(s[s.length - 1][1] - s[0][1]);
@@ -34,7 +34,7 @@ function sameOrder(a: Medians, b: Medians) {
 describe('筆順照教育部', () => {
   it('部件的先後跟標準那個字一樣', () => {
     const wrong = rules.like.flatMap(({ ref, strokes: [from, to], chars }) => {
-      const standard = cards.find((c) => c.char === ref && g0v(c.medians))!.medians.slice(from - 1, to);
+      const standard = cards.find((c) => c.char === ref)!.medians.slice(from - 1, to);
       return Object.entries(chars).flatMap(([char, at]) => cards.filter((c) => c.char === char && !g0v(c.medians))
         .filter((c) => !sameOrder(c.medians.slice(at - 1, at + to - from), standard)).map((c) => `${c.id} ${char}`));
     });

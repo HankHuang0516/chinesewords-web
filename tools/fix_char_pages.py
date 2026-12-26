@@ -26,10 +26,10 @@ def _load(root, name):
     path = os.path.join(root, name)
     return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else None
 
-def fix_order(c, spec, order, g0v):
+def fix_order(c, spec, order, g0v, refs):
     hw = c.get('hanziWriter')
     if not hw or c['char'] in spec['patched']: return
-    new = stroke_order.standard(c['char'], hw, order, g0v)
+    new = stroke_order.standard(c['char'], hw, order, g0v, refs)
     if isinstance(new, str): return new
     if new[1] != hw['medians']: c['hanziWriter'] = {**hw, 'strokes': new[0], 'medians': new[1]}
 
@@ -76,17 +76,18 @@ def run(root='.', check=False):
     for ch, src in strokes['copy'].items():
         for c in lessons.get(src + '.json', ('', {'chars': []}))[1]['chars']:
             if c['char'] == ch: copies[ch] = c['hanziWriter']
-    g0v = {}
+    g0v, refs = {}, {}
     for _, lesson in lessons.values():
         for c in lesson['chars']:
             m = (c.get('hanziWriter') or {}).get('medians')
-            if m and len(m) == counts.get(c['char']) and stroke_order.from_g0v(m): g0v.setdefault(c['char'], m)
+            if m and len(m) == counts.get(c['char']): (g0v if stroke_order.from_g0v(m) else refs).setdefault(c['char'], m)
+    refs.update(g0v)
     problems = []
     for name, (raw, lesson) in lessons.items():
         before = json.dumps(lesson, ensure_ascii=False); todo = []
         for c in lesson['chars']:
             was = json.dumps(c, ensure_ascii=False)
-            todo += [f'{name} {p}' for p in (fix_strokes(c, strokes, counts, copies), order and fix_order(c, strokes, order, g0v), fix_other(c, others)) if p]
+            todo += [f'{name} {p}' for p in (fix_strokes(c, strokes, counts, copies), order and fix_order(c, strokes, order, g0v, refs), fix_other(c, others)) if p]
             if check and json.dumps(c, ensure_ascii=False) != was: todo.append(f"{name} {c['char']} 幾畫／筆順／另一個讀音跟定稿不一樣")
         extra = [c['char'] for c in lesson['chars'] if stroke_order.from_g0v((c.get('hanziWriter') or {}).get('medians') or [[[1, 0]]]) and c['char'] not in frozen['cards'].get(lesson['id'], '')] if frozen else []
         if extra: todo.append(f"{name} {'、'.join(extra)} 用了 g0v 的筆順，不再增加：先用 hanzi-writer-data，沒有就自己補（tools/build_stroke_fixes.py）")
