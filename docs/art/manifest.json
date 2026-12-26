@@ -9,7 +9,7 @@
   "故事圖": 1817,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 4014
+  "拼詞圖": 4012
  },
  "entries": [
   {
@@ -27294,18 +27294,6 @@
    "maxBytes": 61440,
    "screens": [
     "生字頁拼句"
-   ]
-  },
-  {
-   "id": "nani-g1-b-l12/143rcye",
-   "path": "public/art/nani-g1-b-l12/143rcye.webp",
-   "kind": "生字句子圖",
-   "lesson": "nani-g1-b-l12",
-   "art": "種子發芽長大",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句",
-    "小測驗"
    ]
   },
   {
@@ -59192,18 +59180,6 @@
    ]
   },
   {
-   "id": "hanlin-g2-a-l04/1ezi3jz",
-   "path": "public/art/hanlin-g2-a-l04/1ezi3jz.webp",
-   "kind": "生字句子圖",
-   "lesson": "hanlin-g2-a-l04",
-   "art": "生活情境：小寶寶呱呱墜地，哭得大聲",
-   "maxBytes": 61440,
-   "screens": [
-    "生字頁拼句",
-    "小測驗"
-   ]
-  },
-  {
    "id": "hanlin-g2-a-l04/1kxjxa6",
    "path": "public/art/hanlin-g2-a-l04/1kxjxa6.webp",
    "kind": "生字句子圖",
@@ -59496,6 +59472,19 @@
    "maxBytes": 122880,
    "screens": [
     "故事書"
+   ]
+  },
+  {
+   "id": "hanlin-g2-a-l04/1ewaiyr",
+   "path": "public/art/hanlin-g2-a-l04/1ewaiyr.webp",
+   "kind": "生字句子圖",
+   "lesson": "hanlin-g2-a-l04",
+   "art": "生活情境：青蛙在池塘邊呱呱叫",
+   "maxBytes": 122880,
+   "screens": [
+    "生字頁拼句",
+    "小測驗",
+    "拼詞"
    ]
   },
   {
@@ -123762,17 +123751,6 @@
    ]
   },
   {
-   "id": "word/0xatb2q",
-   "path": "public/art/word/0xatb2q.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「溫和」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/10wrgut",
    "path": "public/art/word/10wrgut.webp",
    "kind": "拼詞圖",
@@ -123910,17 +123888,6 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「空中」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
-   "id": "word/1h7d5ia",
-   "path": "public/art/word/1h7d5ia.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「和好」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"

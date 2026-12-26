@@ -47,3 +47,56 @@ describe('故事書頁面標點與素材', () => {
     }
   });
 });
+
+// 來源檔（data/expansion）畫面看不到，但重做教材時會拿來用：故事要跟正式內容一字不差，標點也不可以疊在一起。
+describe('來源檔的故事與標點（12/27）', () => {
+  type Source = { id?: string; text?: string; title?: string; pages?: (string | { text: string })[]; story?: Source };
+  const files = readdirSync('data/expansion', { recursive: true }).map(String).filter(f => f.endsWith('.json'))
+    .map(f => [f, json<unknown>(`data/expansion/${f}`)] as const);
+  const strings = (v: unknown): string[] => typeof v === 'string' ? [v]
+    : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
+  const doubled = /[，、；：。][，、；：。]/u;
+  // 上下引號要成對、同一種不可以套在自己裡面
+  const quotes = (s: string) => {
+    let open = 0;
+    for (const c of s) {
+      if (c === '「') open += 1;
+      if (c === '」') open -= 1;
+      if (open < 0 || open > 1) return false;
+    }
+    return open === 0;
+  };
+
+  it('標點檢查抓得到「，。」「，，」和少一個下引號', () => {
+    expect(doubled.test('我吃了麵包因為肚子餓，。')).toBe(true);
+    expect(doubled.test('我還帶了，另外，，一把雨傘。')).toBe(true);
+    expect(quotes('牠說：「別擔心，牠又說：「如果想一想，就能證明。」')).toBe(false);
+    expect(quotes('牠說：「別擔心。」牠又說：「想一想。」')).toBe(true);
+  });
+
+  it('全部來源檔沒有疊在一起的標點', () => {
+    expect(files.length).toBeGreaterThan(20);
+    expect(files.flatMap(([f, d]) => strings(d).filter(s => doubled.test(s)).map(s => `${f}：${s}`))).toEqual([]);
+  });
+
+  it('來源檔的故事跟正式內容一樣，引號成對', () => {
+    const wrong: string[] = [];
+    let checked = 0;
+    for (const [f, data] of files) {
+      const { lessons, ...own } = data as Source & { lessons?: Source[] | Record<string, Source> };
+      const list: [string, Source][] = Array.isArray(lessons) ? lessons.map(l => [l.id ?? '', l]) : Object.entries(lessons ?? {});
+      if (own.id) list.push([own.id, own]);
+      for (const [id, l] of list) {
+        const story = l.story ?? l;
+        if (!story.pages && (!l.story || story.text === undefined)) continue;
+        const pages = json<{ story: { pages: StoryPage[] } }>(`public/content/${id}.json`).story.pages.map(p => p.text);
+        const same = story.pages ? JSON.stringify(story.pages.map(p => typeof p === 'string' ? p : p.text)) === JSON.stringify(pages)
+          : story.text === pages.join('');
+        if (!same || !quotes(pages.join(''))) wrong.push(`${f} ${id}`);
+        checked += 1;
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(checked).toBeGreaterThan(110);
+  });
+});
