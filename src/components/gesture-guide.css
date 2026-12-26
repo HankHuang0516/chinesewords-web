@@ -37,6 +37,40 @@
   80% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.08); opacity: 1; }
   92%, 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; }
 }
+/* 示範拖曳：從第一張字卡走到第一個格子，停一下、放開、消失，不留在格子上（CarryHint，長度 3.6s 要一樣） */
+.gesture-guide-carry { z-index: 4; }
+.gesture-hand-carry {
+  width: var(--carry-card);
+  transform: translate(-50%, calc(var(--carry-card) / -2));
+  transform-origin: 0 0; /* 縮放以卡片正中間為準 */
+  opacity: 0;
+  animation: gesture-carry 3.6s ease-in-out both;
+}
+.gesture-hand-carry .gesture-ghost-card { width: var(--carry-card); height: var(--carry-card); margin-bottom: calc(var(--carry-card) * -.22); }
+.gesture-hand-carry .gesture-ghost-label { font-size: calc(var(--carry-card) * .55); }
+.gesture-guide .gesture-hand-carry .gesture-finger { width: calc(var(--carry-card) * .8); }
+.gesture-hand-carry .gesture-finger { animation: gesture-let-go 3.6s ease-in-out both; }
+@keyframes gesture-carry {
+  0% { translate: 0 0; scale: 1.08; opacity: 0; }
+  10% { translate: 0 0; scale: 1.08; opacity: .82; }
+  18% { translate: 0 0; scale: .96; opacity: .82; }
+  58% { translate: var(--dx) var(--dy); scale: 1.04; opacity: .82; }
+  64%, 82% { translate: var(--dx) var(--dy); scale: .96; opacity: .82; }
+  94%, 100% { translate: var(--dx) var(--dy); scale: .96; opacity: 0; }
+}
+@keyframes gesture-let-go {
+  0%, 80% { translate: 0 0; }
+  92%, 100% { translate: 0 22px; }
+}
+/* 減少動態：不滑動，先出現在字卡、再出現在格子 */
+@keyframes gesture-carry-still {
+  0% { translate: 0 0; opacity: 0; }
+  8%, 38% { translate: 0 0; opacity: .82; }
+  46% { translate: 0 0; opacity: 0; }
+  47% { translate: var(--dx) var(--dy); opacity: 0; }
+  55%, 84% { translate: var(--dx) var(--dy); opacity: .82; }
+  94%, 100% { translate: var(--dx) var(--dy); opacity: 0; }
+}
 .gesture-hand-tap { animation: gesture-tap 2.2s ease-in-out infinite; }
 @keyframes gesture-tap {
   0%, 100% { transform: translate(-50%, -38%) scale(1); opacity: 0; }
@@ -64,6 +98,8 @@
 .gesture-hand-static { animation: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .gesture-hand, .gesture-caption { animation: none; }
+  .gesture-hand-carry { animation: gesture-carry-still 3.6s linear both; }
+  .gesture-hand-carry .gesture-finger { animation: none; }
 }
 
 /* 看板 #1019：360 寬「點下一頁，聽故事」提示寬 206px 置中會蓋到右上
