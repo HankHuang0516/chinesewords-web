@@ -997,6 +997,9 @@
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { gap: var(--space-8); padding-top: 0; }
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic { --sentence-done-pad: var(--space-8) var(--space-16); padding: var(--sentence-done-pad); display: grid; place-items: center; }
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done .emoji-pic > img { height: 10dvh; }
+  /* 折成五行的句子：插圖再小一點，「下一步」不用捲就看得到 */
+  #root .flow-sentence.clay-sentence.flow-screen .sentence-done:has(.ruby-row:nth-child(5)) .emoji-pic > img { height: 6dvh; }
+  #root .flow-sentence.clay-sentence.flow-screen :is(.sentence-show, .sentence-done):has(.ruby-row:nth-child(5)) { gap: var(--space-4); }
   #root .flow-sentence.clay-sentence.flow-screen:has(.sentence-done) .flow-footer .r1-orange-next.next-btn { --next-art: 48px; bottom: var(--space-4); }
   /* 最矮的手機放不下時往下捲，不要疊在句子上 */
   #root .flow-sentence.clay-sentence.flow-screen .sentence-done { --sentence-done-room: 92px; padding-bottom: var(--sentence-done-room); }
