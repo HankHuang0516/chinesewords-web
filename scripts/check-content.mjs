@@ -24,6 +24,11 @@ function rubyText(ruby) {
   return (ruby ?? []).map((r) => r.c).join('');
 }
 
+const STANDARD_STROKES = new Map(Object.entries(JSON.parse(
+  readFileSync(new URL('../data/stroke-fixes.json', import.meta.url), 'utf8')).counts)
+  .flatMap(([count, chars]) => [...chars].map((ch) => [ch, Number(count)])));
+const otherReadingPairs = (list) => (list ?? []).map((o) => (Array.isArray(o) ? [o[0], o[1] ?? []] : [o, []]));
+
 /**
  * 純函式檢查（測試以故意缺漏 fixture 呼叫，證明會失敗）。
  * input: { index, lessons: {lessonId: lesson}, books, voiceManifest,
@@ -159,8 +164,15 @@ export function validateContent(input) {
       if (strokes.length !== medians.length) {
         err('stroke-median-mismatch', `${lessonId} ${c.char} 筆順 ${strokes.length} 與 medians ${medians.length} 不符`);
       }
-      if (c.strokeCount !== strokes.length && !c.strokeNote) {
-        err('stroke-count-mismatch', `${lessonId} ${c.char} 字典筆畫 ${c.strokeCount} 與筆順 ${strokes.length} 不符且無 strokeNote`);
+      // 畫面寫「幾畫」、動畫就要寫幾筆，沒有例外；同一個字每一課都要一樣（標準表 data/stroke-fixes.json）
+      if (c.strokeCount !== strokes.length) {
+        err('stroke-count-mismatch', `${lessonId} ${c.char} 寫 ${c.strokeCount} 畫，筆順卻有 ${strokes.length} 筆`);
+      }
+      const standard = STANDARD_STROKES.get(c.char);
+      if (standard === undefined) err('stroke-count-unknown', `${lessonId} ${c.char} 不在 data/stroke-fixes.json 的 counts，先查《簡編本》筆畫數補上`);
+      else if (c.strokeCount !== standard) err('stroke-count-not-standard', `${lessonId} ${c.char} 寫 ${c.strokeCount} 畫，標準是 ${standard} 畫`);
+      for (const [reading, words] of otherReadingPairs(c.otherReadings)) {
+        if (!words.length) err('other-reading-without-word', `${lessonId} ${c.char} 另一個讀音 ${reading} 沒有例詞（data/other-readings.json 補例詞或拿掉）`);
       }
       if ((c.words ?? []).length < BENCHMARK.wordsPerChar) {
         err('missing-words', `${lessonId} ${c.char} 詞彙 ${(c.words ?? []).length} < 標桿 ${BENCHMARK.wordsPerChar}`);

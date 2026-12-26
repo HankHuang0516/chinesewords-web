@@ -12,6 +12,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const DROPPED_READINGS = JSON.parse(readFileSync(new URL('../data/other-readings.json', import.meta.url), 'utf8')).drop;
+
 export function validateHanlinG5Content({ source, lessons }) {
   const errors = [];
   const err = (m) => errors.push(m);
@@ -55,9 +57,11 @@ export function validateHanlinG5Content({ source, lessons }) {
       if (c.zhuyin !== L.zhuyin[c.char]) {
         err(`${L.id} ${c.char} 注音 ${c.zhuyin} != 來源 ${L.zhuyin[c.char]}`);
       }
-      const expectOther = (L.otherReadings[c.char] ?? []).map((r) => [r, []]);
-      if (JSON.stringify(c.otherReadings ?? []) !== JSON.stringify(expectOther)) {
-        err(`${L.id} ${c.char} 多音字 ${JSON.stringify(c.otherReadings)} != 來源 ${JSON.stringify(expectOther)}`);
+      // 只比讀音：例詞另外補（data/other-readings.json 的 fill），小學用不到的讀音拿掉了（同檔 drop）
+      const expectOther = (L.otherReadings[c.char] ?? []).filter((r) => !DROPPED_READINGS[c.char]?.includes(r));
+      const actualOther = (c.otherReadings ?? []).map((o) => o[0]);
+      if (JSON.stringify(actualOther) !== JSON.stringify(expectOther)) {
+        err(`${L.id} ${c.char} 多音字 ${JSON.stringify(actualOther)} != 來源 ${JSON.stringify(expectOther)}`);
       }
       if (!c.radical || !(c.strokeCount > 0)) err(`${L.id} ${c.char} 部首/筆畫缺`);
       const strokes = c.hanziWriter?.strokes ?? [];

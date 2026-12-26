@@ -56,19 +56,14 @@ describe('教材資料（ready 的課）', () => {
     });
   });
 
-  it('筆順 path 數 = hanziWriter.strokes 長度 = medians 數', () => {
+  it('幾畫 = hanziWriter.strokes 長度 = medians 數', () => {
     for (const lesson of lessons) {
       for (const c of lesson.chars) {
         expect(c.hanziWriter.medians.length, `${lesson.id} ${c.char}`).toBe(
           c.hanziWriter.strokes.length,
         );
-        // strokeCount 是字典筆畫；「裡」等字字典多一畫，資料有 strokeNote 說明
-        if (c.strokeCount !== c.hanziWriter.strokes.length) {
-          expect(
-            (c as { strokeNote?: string }).strokeNote,
-            `${lesson.id} ${c.char} 應有 strokeNote`,
-          ).toBeTruthy();
-        }
+        // 畫面寫的「幾畫」就是要寫的筆數，不再有例外（標準表 data/stroke-fixes.json）
+        expect(c.strokeCount, `${lesson.id} ${c.char}`).toBe(c.hanziWriter.strokes.length);
       }
     }
   });

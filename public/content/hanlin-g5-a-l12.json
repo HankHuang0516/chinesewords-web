@@ -39,7 +39,7 @@
    "kind": "write",
    "zhuyin": "ㄑㄩㄣˊ",
    "radical": "衣",
-   "strokeCount": 13,
+   "strokeCount": 12,
    "mainWord": [
     "連身裙",
     "ㄌㄧㄢˊ.ㄕㄣ.ㄑㄩㄣˊ"
@@ -369,8 +369,7 @@
      ]
     ]
    },
-   "strokeCheck": false,
-   "strokeNote": "筆順 12 筆，字典 13 畫",
+   "strokeCheck": true,
    "words": [
     {
      "w": "連身裙",
@@ -2941,7 +2940,9 @@
    "otherReadings": [
     [
      "ㄔㄤˊ",
-     []
+     [
+      "霓裳"
+     ]
     ]
    ],
    "gloss": [],
@@ -4213,12 +4214,7 @@
    "textbookWords": [
     "妻子"
    ],
-   "otherReadings": [
-    [
-     "ㄑㄧˋ",
-     []
-    ]
-   ],
+   "otherReadings": [],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
