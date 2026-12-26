@@ -86,13 +86,13 @@ describe('筆順照教育部', () => {
     const root = mkdtempSync(join(tmpdir(), 'stroke-order-'));
     try {
       mkdirSync(join(root, 'data')); mkdirSync(join(root, 'public/content'), { recursive: true });
-      for (const f of ['stroke-fixes.json', 'stroke-order.json', 'other-readings.json']) copyFileSync(`data/${f}`, join(root, 'data', f));
+      for (const f of ['stroke-fixes.json', 'stroke-order.json', 'stroke-shapes.json', 'other-readings.json']) copyFileSync(`data/${f}`, join(root, 'data', f));
       const take = (char: string, standard: boolean) => lessons.flatMap((l) => l.chars).find((c) => c.char === char && g0v(c.hanziWriter.medians as Medians) === standard)!;
       const run = (chars: unknown[]) => {
         writeFileSync(join(root, 'public/content/x-01.json'), JSON.stringify({ id: 'x-01', chars }));
         return spawnSync('python3', ['tools/fix_char_pages.py', root, '--check'], { encoding: 'utf8' });
       };
-      const [qing, xing] = [take('情', true), structuredClone(take('性', false))];
+      const [qing, xing] = [take('情', false), structuredClone(take('性', false))];
       expect(run([qing, xing]).status).toBe(0);
       for (const list of [xing.hanziWriter.strokes, xing.hanziWriter.medians] as unknown[][]) [list[1], list[2]] = [list[2], list[1]];
       expect(run([qing, xing]).stdout).toContain('性 幾畫／筆順');
@@ -108,7 +108,7 @@ describe('筆順照教育部', () => {
     const root = mkdtempSync(join(tmpdir(), 'stroke-source-'));
     try {
       mkdirSync(join(root, 'data')); mkdirSync(join(root, 'public/content'), { recursive: true });
-      for (const f of ['stroke-fixes.json', 'stroke-order.json', 'other-readings.json', 'stroke-frozen.json']) copyFileSync(`data/${f}`, join(root, 'data', f));
+      for (const f of ['stroke-fixes.json', 'stroke-order.json', 'stroke-shapes.json', 'other-readings.json', 'stroke-frozen.json']) copyFileSync(`data/${f}`, join(root, 'data', f));
       const card = (standard: boolean) => lessons.flatMap((l) => l.chars).find((c) => g0v(c.hanziWriter.medians as Medians) === standard)!;
       const run = (chars: unknown[]) => {
         writeFileSync(join(root, 'public/content/x-01.json'), JSON.stringify({ id: 'x-01', chars }));
