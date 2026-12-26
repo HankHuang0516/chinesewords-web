@@ -19,7 +19,7 @@ describe('board1029 kangxuan g1 voice audit', () => {
     expect(counts['non-teacher']).toBeLessThanOrEqual(NON_TEACHER_BASELINE);
     expect(counts.tts).toBeLessThanOrEqual(TTS_BASELINE);
     expect(wireable).toEqual([]);
-    expect(missingList.length).toBeGreaterThan(0);
+    expect(missingList).toEqual([]);      // 12/26 全部補齊，之後不准再出現缺老師錄音的台詞
   });
 
   it('負控：舊錯資料（改指非老師檔）會被抓到可接線、非老師數增加', () => {
