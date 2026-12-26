@@ -146,7 +146,8 @@ export function GestureGuide({
         if (fr) {
           from = { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 };
           fromBottom = fr.bottom;
-          // Hank #133 快檢：引導圖不得蓋住字卡/文字/按鈕。
+          // 小測驗的拖曳示範會一直重播，所以留在空白處，不停在字卡、文字和按鈕上。
+          // 拼詞、拼句改由 CarryHint 示範：半透明、短暫經過第一張卡、播兩次收掉、不擋按。
           // 拖曳動畫改在空格與字卡區之間的空帶內上下示範，不壓到兩端元件。
           if (kind === 'drag' && fr.top > tr.bottom + 150) {
             from = { x: to.x, y: fr.top - 52 };

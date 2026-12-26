@@ -1,6 +1,7 @@
 /* 首次手勢引導（看板 #179）：不阻塞 overlay，任一操作即淡出。
    降層級（快檢退修）：z-index:-1 在 app-shell 內容層之下，
-   引導圖/文案只在空區可見，永遠不蓋字卡、文字與按鈕。 */
+   引導圖/文案只在空區可見。例外：拼詞、拼句的拖曳示範（.gesture-hand-carry）
+   半透明、短暫經過第一張卡和第一格，播兩次收掉、不擋按。 */
 .gesture-guide {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   transition: opacity .28s ease;
