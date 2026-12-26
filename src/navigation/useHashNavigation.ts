@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { stopSaying } from '../speech/say';
+import { isBackBurst, type BackPress } from './back-burst';
 
 type Entry = { hash: string; index: number; session: string };
 const currentHash = () => location.hash || '#/';
@@ -88,11 +89,21 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         positions.current.set(active.current.index, scrollY);
       }
     };
-    const sync = () => {
+    // 同一次連按的第一下；畫面返回鈕、瀏覽器返回、左緣滑返回共用。
+    let firstBack: BackPress | null = null;
+    // 封存的同頁紀錄會自動多退一格；時間仍算孩子按的那一下。
+    let passThroughAt: number | null = null;
+    let undoTimer: ReturnType<typeof setTimeout> | null = null;
+    const clearUndo = () => {
+      if (undoTimer !== null) clearTimeout(undoTimer);
+      undoTimer = null;
+    };
+    const sync = (event?: Event) => {
       const from = active.current;
       const hash = currentHash();
       const entry = read();
       if (reversing.current && hash === from.hash) {
+        clearUndo();
         reversing.current = false;
         return;
       }
@@ -113,11 +124,32 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
       if (hash === from.hash) {
         // #126: sealed duplicate entry — browser back landed on the
         // original same-hash entry; pass through so one back reaches home.
-        if (sameSession(entry) && entry!.index < from.index) { history.back(); }
+        if (sameSession(entry) && entry!.index < from.index) { passThroughAt ??= event?.timeStamp ?? null; history.back(); }
         else if (sameSession(entry) && entry!.index > from.index) active.current = entry!;
         return;
       }
+      // 畫面按鈕在 click 就判斷過；這裡只看瀏覽器返回和左緣滑返回。
+      const browserBack = pendingTraversal.current === null && sameSession(entry) && entry!.index < from.index;
       clearTraversal();
+      if (browserBack && event) {
+        const press: BackPress = { hash: from.hash, at: passThroughAt ?? event.timeStamp };
+        if (isBackBurst(firstBack, press)) {
+          passThroughAt = null;
+          // 瀏覽器已經退了，把歷史推回地圖；畫面一直停在地圖。
+          reversing.current = true;
+          undoTimer = setTimeout(() => {
+            // 推不回去時改成跟著網址走，不可以讓後面的返回都失效。
+            undoTimer = null;
+            reversing.current = false;
+            firstBack = null;
+            sync();
+          }, 1000);
+          history.go(from.index - entry!.index);
+          return;
+        }
+        firstBack = press;
+      }
+      passThroughAt = null;
       if (!canLeave()) {
         pendingSeal.current = null;
         resetOnRestore.current = null;
@@ -148,28 +180,23 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         apply(fresh, 'new');
       }
     };
-    // A second physical click can land on the map's own back button after
-    // the first return has already completed. Suppress that co-located burst
-    // without delaying normal traversal through the learning steps.
-    let lastBack: { hash: string; at: number; x: number; y: number } | null = null;
+    // 第二下按到地圖自己的「回首頁」時，第一下已經回到地圖了，只能在這裡擋。
+    // 課內一步一步返回不受影響。
     const backLabels = new Set(['回首頁', '回上一步', '回地圖', '返回', '返回上一步', '回選範圍']);
     const guardBackBurst = (event: MouseEvent) => {
       const button = event.target instanceof window.Element ? event.target.closest('button') : null;
       const label = (button?.getAttribute('aria-label') || button?.textContent || '').trim();
       if (!event.isTrusted || event.detail === 0 || !button || !backLabels.has(label)) {
-        lastBack = null;
+        firstBack = null;
         return;
       }
-      const next = { hash: active.current.hash, at: event.timeStamp, x: event.clientX, y: event.clientY };
-      const mapExit = label === '回首頁' && /^#\/lesson\/[a-z0-9]+(?:-[a-z0-9]+)+$/.test(next.hash);
-      if (mapExit && lastBack && lastBack.hash.startsWith(next.hash + '/') &&
-          next.at - lastBack.at < 180 && Math.hypot(next.x - lastBack.x, next.y - lastBack.y) <= 16) {
-        lastBack.at = next.at;
+      const press: BackPress = { hash: active.current.hash, at: event.timeStamp, point: { x: event.clientX, y: event.clientY } };
+      if (label === '回首頁' && isBackBurst(firstBack, press)) {
         event.preventDefault();
         event.stopPropagation();
         return;
       }
-      lastBack = next;
+      firstBack = press;
     };
     window.addEventListener('click', guardBackBurst, true);
     window.addEventListener('scroll', savePosition, { passive: true });
@@ -177,6 +204,7 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
     window.addEventListener('hashchange', sync);
     return () => {
       clearTraversal();
+      clearUndo();
       history.scrollRestoration = oldRestoration;
       window.removeEventListener('click', guardBackBurst, true);
       window.removeEventListener('scroll', savePosition);

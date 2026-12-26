@@ -1,3 +1,4 @@
+import { BACK_BURST_MS } from '../src/navigation/back-burst';
 import { expect, test, type Page } from '@playwright/test';
 
 async function enterStroke(page: Page) {
@@ -24,6 +25,8 @@ test('筆順用畫面返回地圖後，瀏覽器上一頁不重開剛退出的�
   await enterStroke(page);
   await page.getByTestId('btn-flow-back').click();
   await expect(page.getByTestId('station').first()).toBeVisible();
+  // 刻意再退一次；0.3 秒內的第二下會當成連按，留在地圖。
+  await page.waitForTimeout(BACK_BURST_MS + 50);
   await page.goBack();
   await expect.poll(()=>new URL(page.url()).hash,{timeout:2500}).toBe('#/');
   await expect(page.getByTestId('lesson-card').first()).toBeVisible();

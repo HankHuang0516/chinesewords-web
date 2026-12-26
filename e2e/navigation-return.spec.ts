@@ -1,3 +1,4 @@
+import { BACK_BURST_MS } from '../src/navigation/back-burst';
 import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -41,6 +42,8 @@ test('課程與關於返回首頁，保留原本位置，並且不多推一筆�
   await expect(page).toHaveURL(/\/stroke$/);
   await page.getByTestId('btn-flow-back').click();
   await expect(page).toHaveURL(/#\/lesson\/k1-01$/);
+  // 刻意再退一次；0.3 秒內的第二下會當成連按，留在地圖。
+  await page.waitForTimeout(BACK_BURST_MS + 50);
   await page.goBack();
   await expect(page).toHaveURL(/#\/$/);
 });
