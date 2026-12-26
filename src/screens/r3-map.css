@@ -142,6 +142,14 @@
 @media (max-width:640px){#root .clay-lesson-map .map-companions{top:176px !important}#root .clay-lesson-map:not(.clay-lesson-map-dense) .map-companions{top:max(176px,calc(20.6% + 52px)) !important}} /* 看板 #203：216 壓到南一首站（夥伴名被站圖蓋），上移避開站列；非 dense 高螢幕星列 top 20.6% 下移，夥伴列跟著避開星列不蓋泡泡字（dense 星列固定 135px，夥伴列維持 176 不壓 scroll cue） */
 @media (max-width:640px){#root .clay-lesson-map .clay-map-stars .art-slot{width:23px !important;height:23px !important;min-width:0 !important;max-width:23px !important}} /* 看板 #203 快檢 p412s：星圖實際 61px 蓋夥伴泡泡字，手機明確限 23px（原設計值） */
 @media (max-width:640px){#root .clay-lesson-map .map-scroll-row{position:relative;z-index:7;margin-top:124px !important}}
+/* 12/26：320 寬或系統字放大時，夥伴的話折成三行，被「往下還有故事書」蓋住；泡泡放寬到側邊滑桿前，折一到兩行就放得下 */
+@media (max-width:640px){
+  #root .clay-lesson-map .map-companions{right:calc(var(--space-16) + var(--space-4)) !important}
+  #root .clay-lesson-map .map-companions .companion-stage{width:100%;box-sizing:border-box}
+  #root .clay-lesson-map .map-companions .companion-bubble{max-width:none;flex:1}
+  #root .clay-lesson-map .map-companions .companion-bubble-text{flex:1;line-height:1.5 !important;text-wrap:balance}
+  #root .clay-lesson-map .map-scroll-cue{width:auto !important;max-width:none;padding-inline:var(--space-16) !important}
+}
 #root .clay-lesson-map .map-companions{z-index:1 !important}
 #root .clay-lesson-map .topbar>.round-btn{z-index:10 !important}
 
@@ -178,7 +186,8 @@
    原本圖和字上下疊，播放鈕只剩 24px；改成一顆橫的膠囊鈕，播放圖 48px 在左、字在右。 */
 @media (max-width: 640px) {
   #root .clay-lesson-map .clay-map-next {
-    inset: var(--space-8) var(--space-8) auto auto !important;
+    /* 右邊留 20px 給側邊橘色滑桿 */
+    inset: var(--space-8) calc(var(--space-16) + var(--space-4)) auto auto !important;
     width: auto !important; height: var(--size-btn-h) !important;
     flex-direction: row !important; align-items: center !important; justify-content: center !important;
     gap: var(--space-4) !important; padding: 0 var(--space-12) 0 var(--space-4) !important;
