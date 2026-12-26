@@ -33,8 +33,18 @@ async function answerCurrent(page:Page, tap=false) {
 async function saved(page:Page) {
   return page.evaluate(({lesson,quiz})=>{
     const p=JSON.parse(localStorage.getItem('bpmf-progress')||'{}');
-    return {stars:p.quizStars?.[lesson]?.[quiz]??0, misses:(p.quizMistakes??[]).filter((m:{lessonId:string;quizIndex:number})=>m.lessonId===lesson&&m.quizIndex===quiz).length};
+    return {stars:p.quizStars?.[lesson]?.[quiz]??0, normalStars:p.quizStars?.[lesson]?.[0]??0, misses:(p.quizMistakes??[]).filter((m:{lessonId:string;quizIndex:number})=>m.lessonId===lesson&&m.quizIndex===quiz).length};
   },{lesson,quiz});
+}
+// #1002：第1課有下一課；計分回歸要回本課地圖，用標頭返回，不等只在整套最後一課出現的底部返回。
+async function returnCompleted(page:Page,resultStars:number,tap=false) {
+  await expect(page.getByTestId('picquiz-finished')).toBeVisible();
+  await expect(page.getByTestId('picquiz-stars')).toHaveAttribute('aria-label', `得到 ${resultStars} 顆星`);
+  await expect(page.getByTestId('btn-next-level')).toHaveText(/下一關/);
+  await expect(page.getByTestId('btn-back-map')).toHaveCount(0);
+  const back=page.getByTestId('btn-picquiz-back');
+  if(tap) await back.tap(); else await back.click();
+  await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
 }
 test('圖卡複習較低分的重玩保留原有三星，仍記錄本輪錯題',async({page,baseURL},info)=>{
   await seed(page,baseURL);
@@ -51,13 +61,11 @@ test('圖卡複習較低分的重玩保留原有三星，仍記錄本輪錯題',
     await expect(next).toBeEnabled();
     await next.click();
   }
-  // 看板 #985：完成先停完成畫面（最後一站右鈕明寫回地圖），按了才回地圖。
-  await expect(page.getByTestId('picquiz-finished')).toBeVisible();
-  await page.getByTestId('btn-back-map').click();
+  await returnCompleted(page,2);
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
   await page.reload();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
-  expect(await saved(page)).toEqual({stars:3,misses:1});
+  expect(await saved(page)).toEqual({stars:3,normalStars:3,misses:1});
 });
 test('圖卡重玩半途返回不扣星也不存錯題，下一輪從第 1 題開始',async({page,baseURL})=>{
   await seed(page,baseURL);
@@ -70,7 +78,7 @@ test('圖卡重玩半途返回不扣星也不存錯題，下一輪從第 1 題�
   await page.getByTestId('btn-picquiz-back').click();
   await expect(page.locator('.clay-map-stars')).toHaveAttribute('aria-label','本課已得 6 顆星');
   await page.reload();
-  expect(await saved(page)).toEqual({stars:3,misses:0});
+  expect(await saved(page)).toEqual({stars:3,normalStars:3,misses:0});
   await page.getByTestId('picquiz-station').first().click();
   await expect(page.locator('.picture-quiz .flow-dots')).toHaveText('1 / 6');
 });
@@ -97,12 +105,11 @@ for (const [wrongAttempts, expectedStars] of [[2, 2], [3, 1]] as const) {
         await next.tap();
       }
     }
-    await expect(page.getByTestId('picquiz-finished')).toBeVisible();
-    await page.getByTestId('btn-back-map').tap();
+    await returnCompleted(page,expectedStars,true);
     const mapStars = page.locator('.clay-map-stars');
     await expect(mapStars).toHaveAttribute('aria-label', `本課已得 ${expectedStars + 3} 顆星`);
     await page.reload();
     await expect(mapStars).toHaveAttribute('aria-label', `本課已得 ${expectedStars + 3} 顆星`);
-    expect(await saved(page)).toEqual({ stars: expectedStars, misses: wrongAttempts });
+    expect(await saved(page)).toEqual({ stars: expectedStars, normalStars:3, misses: wrongAttempts });
   });
 }
