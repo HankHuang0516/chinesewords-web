@@ -71,7 +71,7 @@ afterEach(async () => {
   if (root) await act(async () => root!.unmount());
   dom?.window.close();
   root = undefined; dom = undefined;
-  listeners.clear(); vi.clearAllMocks(); vi.unstubAllGlobals();
+  listeners.clear(); vi.mocked(say).mockReset(); vi.clearAllMocks(); vi.unstubAllGlobals();
 });
 
 const pages = ['#/', '#/settings', '#/about', '#/parent', '#/lesson/bpmf-01', `#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/image`,
@@ -132,4 +132,48 @@ describe('手機橫放提示', () => {
     expect(createHash('sha256').update(readFileSync(join(process.cwd(), 'public/voice', files[NOTICE]))).digest('hex'))
       .toBe('c0370fcdfbe653c92b9b426cb405997f0374ca510b2f60b64f49c12e2b840b46');
   });
+});
+
+describe('橫放時保留尚未播放的當前題目', () => {
+  const cases = [
+    ['#/lesson/bpmf-01/quiz/0', '[[audio/bpmf/sym-b.mp3]]爸爸'],
+    ['#/lesson/bpmf-01/picquiz/0', '爸爸'],
+  ] as const;
+  for (const [hash, prompt] of cases) {
+    it(`轉直後才補播一次 ${hash}，再次橫直不重播已交棒的題目`, async () => {
+      await open(hash, [844, 390]);
+      await act(async () => { await new Promise(done => setTimeout(done, 120)); });
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+      vi.mocked(say).mockImplementationOnce(line => {
+        expect(line).toBe(prompt);
+        expect(document.querySelector('dialog.orientation-notice[open]')).toBeNull();
+      });
+      await turn([390, 844]);
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE, prompt]);
+      await turn([844, 390]);
+      await act(async () => { await new Promise(done => setTimeout(done, 120)); });
+      await turn([390, 844]);
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE, prompt, NOTICE]);
+    });
+
+    it(`轉直前離開題目不得補播舊題 ${hash}`, async () => {
+      await open(hash, [844, 390]);
+      await act(async () => { await new Promise(done => setTimeout(done, 120)); });
+      await act(async () => { history.replaceState(history.state, '', '#/'); window.dispatchEvent(new Event('hashchange')); });
+      expect(location.hash).toBe('#/');
+      await turn([390, 844]);
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+    });
+
+    it(`轉直前語音已關閉不得補播 ${hash}`, async () => {
+      await open(hash, [844, 390]);
+      await act(async () => { await new Promise(done => setTimeout(done, 120)); });
+      await act(async () => {
+        localStorage.setItem('bpmf-settings', JSON.stringify({ version: 1, voice: false }));
+        window.dispatchEvent(new dom!.window.StorageEvent('storage', { key: 'bpmf-settings' }));
+      });
+      await turn([390, 844]);
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+    });
+  }
 });

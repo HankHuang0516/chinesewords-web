@@ -3,8 +3,9 @@ import type { Lesson } from '../data/types';
 import { pictureQuizOptions, pictureQuizQuestions, repWord } from '../data/picture-quiz';
 import { Art, ArtStars, lessonArtId } from '../art/Art';
 import { YuanyuanFigure } from '../components/YuanyuanFigure';
-import { phoneSideways } from '../support/phone-sideways';
+import { whenPortraitReady } from '../support/phone-sideways';
 import { say, sayFeedback, stopSaying } from '../speech/say';
+import { currentSettings } from '../settings/settings';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { StarBurst } from '../components/Stars';
 import { celebrate } from '../fx/celebrate';
@@ -47,10 +48,12 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     phaseRef.current = 'answer';
     setWrong([]);
     setSolved(false);
-    if (phoneSideways()) return;
-    say(q.kind === 'sym-to-pic'
-      ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
-      : repWord(q.target.say));
+    return whenPortraitReady(() => {
+      if (phaseRef.current !== 'answer' || !currentSettings().voice) return;
+      say(q.kind === 'sym-to-pic'
+        ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
+        : repWord(q.target.say));
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx]);
 
