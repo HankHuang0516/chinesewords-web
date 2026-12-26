@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15008,
+ "total": 15017,
  "counts": {
   "介面圖示": 92,
   "課卡圖示": 292,
@@ -9,7 +9,7 @@
   "故事圖": 1817,
   "背景圖": 520,
   "語詞句子圖": 270,
-  "拼詞圖": 4026
+  "拼詞圖": 4027
  },
  "entries": [
   {
@@ -29285,55 +29285,55 @@
    ]
   },
   {
-   "id": "nani-g4-a-l04/04uttyj",
-   "path": "public/art/nani-g4-a-l04/04uttyj.webp",
+   "id": "nani-g4-a-l04/01whwm9",
+   "path": "public/art/nani-g4-a-l04/01whwm9.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l04",
-   "art": "故事《山谷裡的小笛手》第1頁：住在島嶼東邊的小宇，跟著爺爺爬上高高的山峰。清晨的風輕輕吹拂，",
+   "art": "故事《山谷裡的小笛手》第1頁：住在島嶼東邊的小宇，跟著爺爺爬上高高的山峰。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l04/1gqw2tm",
-   "path": "public/art/nani-g4-a-l04/1gqw2tm.webp",
+   "id": "nani-g4-a-l04/1c6vyig",
+   "path": "public/art/nani-g4-a-l04/1c6vyig.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l04",
-   "art": "故事《山谷裡的小笛手》第2頁：溪水淺淺地流過石頭，頑皮的小鳥在枝頭跳來跳去。",
+   "art": "故事《山谷裡的小笛手》第2頁：清晨的風輕輕吹拂，溪水淺淺地流過石頭，頑皮的小鳥在枝頭跳來跳去。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l04/16s5ggv",
-   "path": "public/art/nani-g4-a-l04/16s5ggv.webp",
+   "id": "nani-g4-a-l04/18j7uhd",
+   "path": "public/art/nani-g4-a-l04/18j7uhd.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l04",
-   "art": "故事《山谷裡的小笛手》第3頁：爺爺拿出竹笛，吹奏一首自己寫的樂曲，",
+   "art": "故事《山谷裡的小笛手》第3頁：爺爺拿出竹笛，吹奏一首自己寫的樂曲。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l04/1q33ub2",
-   "path": "public/art/nani-g4-a-l04/1q33ub2.webp",
+   "id": "nani-g4-a-l04/06j0pan",
+   "path": "public/art/nani-g4-a-l04/06j0pan.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l04",
-   "art": "故事《山谷裡的小笛手》第4頁：小宇閉上眼睛聆聽，彷彿聽見整座山在唱歌。休息時，爺爺用針線縫好小宇破掉的背包，",
+   "art": "故事《山谷裡的小笛手》第4頁：小宇閉上眼睛聆聽，彷彿聽見整座山在唱歌。休息時，爺爺用針線縫好小宇破掉的背包，又拿扇子搧風。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l04/0t8whem",
-   "path": "public/art/nani-g4-a-l04/0t8whem.webp",
+   "id": "nani-g4-a-l04/1js0dut",
+   "path": "public/art/nani-g4-a-l04/1js0dut.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l04",
-   "art": "故事《山谷裡的小笛手》第5頁：又拿扇子搧風。回家後，小宇把樂曲翻唱給同學聽，大家都說，他領受了大自然送的禮物。",
+   "art": "故事《山谷裡的小笛手》第5頁：回家後，小宇把樂曲翻唱給同學聽，大家都說，他領受了大自然送的禮物。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -30774,55 +30774,55 @@
    ]
   },
   {
-   "id": "nani-g4-a-l07/0fj9gkp",
-   "path": "public/art/nani-g4-a-l07/0fj9gkp.webp",
+   "id": "nani-g4-a-l07/0ife293",
+   "path": "public/art/nani-g4-a-l07/0ife293.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l07",
-   "art": "故事《老街的藝術課》第1頁：晴朗的星期六，學校舉辦戶外教育，小安跟著老師到老街參觀陶器展。櫥窗裡的杯子在陽光下閃著光芒，",
+   "art": "故事《老街的藝術課》第1頁：晴朗的星期六，學校舉辦戶外教育，小安跟著老師到老街參觀陶器展。櫥窗裡的杯子在陽光下閃著光芒。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l07/1g26bx2",
-   "path": "public/art/nani-g4-a-l07/1g26bx2.webp",
+   "id": "nani-g4-a-l07/13bwyma",
+   "path": "public/art/nani-g4-a-l07/13bwyma.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l07",
-   "art": "故事《老街的藝術課》第2頁：他目不轉睛地看師傅捏麵人，又聽導覽員說傳統工藝的故事。午後大家走進劇場，",
+   "art": "故事《老街的藝術課》第2頁：他目不轉睛地看師傅捏麵人，又聽導覽員說傳統工藝的故事。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l07/1iapucl",
-   "path": "public/art/nani-g4-a-l07/1iapucl.webp",
+   "id": "nani-g4-a-l07/1r3nopd",
+   "path": "public/art/nani-g4-a-l07/1r3nopd.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l07",
-   "art": "故事《老街的藝術課》第3頁：台上的演員翻跟斗、走鋼索，動作俐落得讓人不禁拍手。",
+   "art": "故事《老街的藝術課》第3頁：午後大家走進劇場，台上的演員翻跟斗、走鋼索，動作俐落得讓人不禁拍手。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l07/1y10bg3",
-   "path": "public/art/nani-g4-a-l07/1y10bg3.webp",
+   "id": "nani-g4-a-l07/02k9725",
+   "path": "public/art/nani-g4-a-l07/02k9725.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l07",
-   "art": "故事《老街的藝術課》第4頁：散場後，小安在渡船頭買了一個小陶笛當紀念品，",
+   "art": "故事《老街的藝術課》第4頁：散場後，小安在渡船頭買了一個小陶笛當紀念品。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
    ]
   },
   {
-   "id": "nani-g4-a-l07/0xizvmg",
-   "path": "public/art/nani-g4-a-l07/0xizvmg.webp",
+   "id": "nani-g4-a-l07/03i6dju",
+   "path": "public/art/nani-g4-a-l07/03i6dju.webp",
    "kind": "故事圖",
    "lesson": "nani-g4-a-l07",
-   "art": "故事《老街的藝術課》第5頁：覺得這趟旅程十分值得。夕陽西下，他還流連忘返，捨不得離開這條充滿藝術氣息的老街。",
+   "art": "故事《老街的藝術課》第5頁：他覺得這趟旅程十分值得。夕陽西下，他還流連忘返，捨不得離開這條充滿藝術氣息的老街。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -54198,11 +54198,11 @@
    ]
   },
   {
-   "id": "nani-g5-b-l02/1w41c6m",
-   "path": "public/art/nani-g5-b-l02/1w41c6m.webp",
+   "id": "nani-g5-b-l02/066rts5",
+   "path": "public/art/nani-g5-b-l02/066rts5.webp",
    "kind": "故事圖",
    "lesson": "nani-g5-b-l02",
-   "art": "故事《在黑暗中乘著音樂飛翔的故事》第7頁：演出結束後，觀眾起立鼓掌，有人喊著他的名字。",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第7頁：演出結束後，觀眾起立鼓掌，有人喊著他的名字。謝幕時，掌聲轟隆隆地響起來，有人說，這位鋼琴家是今年比賽的冠軍，他的琴聲值得細細鑑賞。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -54231,11 +54231,11 @@
    ]
   },
   {
-   "id": "nani-g5-b-l02/0rr1mwm",
-   "path": "public/art/nani-g5-b-l02/0rr1mwm.webp",
+   "id": "nani-g5-b-l02/1fa13lk",
+   "path": "public/art/nani-g5-b-l02/1fa13lk.webp",
    "kind": "故事圖",
    "lesson": "nani-g5-b-l02",
-   "art": "故事《在黑暗中乘著音樂飛翔的故事》第1頁：音樂會開始前，觀眾找到自己的席位，台上的燈光逆光打下來；謝幕時，掌聲轟隆隆地響起來，有人說，這位鋼琴家是今年比賽的冠軍，值得細細鑑賞。",
+   "art": "故事《在黑暗中乘著音樂飛翔的故事》第1頁：音樂會開始前，觀眾找到自己的席位，台上的燈光逆光打下來。",
    "maxBytes": 122880,
    "screens": [
     "故事書"
@@ -128604,17 +128604,6 @@
    ]
   },
   {
-   "id": "word/108mvvq",
-   "path": "public/art/word/108mvvq.webp",
-   "kind": "拼詞圖",
-   "lesson": null,
-   "art": "拼詞「撇」",
-   "maxBytes": 61440,
-   "screens": [
-    "拼詞"
-   ]
-  },
-  {
    "id": "word/109fdwf",
    "path": "public/art/word/109fdwf.webp",
    "kind": "拼詞圖",
@@ -168781,6 +168770,28 @@
    "kind": "拼詞圖",
    "lesson": null,
    "art": "拼詞「嗯了一聲」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/1e7098v",
+   "path": "public/art/word/1e7098v.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「翹首盼望」",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞"
+   ]
+  },
+  {
+   "id": "word/04gh4co",
+   "path": "public/art/word/04gh4co.webp",
+   "kind": "拼詞圖",
+   "lesson": null,
+   "art": "拼詞「一撇」",
    "maxBytes": 61440,
    "screens": [
     "拼詞"

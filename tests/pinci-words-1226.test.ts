@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 
 // 拼詞只有一個字，畫面就只有一格，小孩沒有詞可以拼（12/26 查到 84 張）
 // 換上去的詞還在錄音的卡先放行，錄好換掉就從這裡拿掉；「袪」要先確認課本是衣字旁還是示字旁（祛寒）
-const waiting = new Set(['hanlin-g6-a-l04 藉', 'hanlin-g6-a-l04 翹', 'hanlin-g6-a-l08 撇', 'hanlin-g6-a-l08 咧', 'hanlin-g6-a-l10 桑', 'hanlin-g6-a-l11 袪', 'hanlin-g6-a-l11 塞', 'hanlin-g6-b-l03 號']);
+const waiting = new Set(['hanlin-g6-a-l08 咧', 'hanlin-g6-a-l10 桑', 'hanlin-g6-a-l11 袪', 'hanlin-g6-a-l11 塞']);
 
 it('每一課的拼詞都至少兩個字', () => {
   const dir = 'public/content';
