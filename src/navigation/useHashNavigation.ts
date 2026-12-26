@@ -120,12 +120,39 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         apply(fresh, 'new');
       }
     };
+    // A second physical click may arrive just after the first return has
+    // already landed and the next screen exposes its own back button at the
+    // same coordinates. Treat a short, co-located click burst as one return.
+    let lastBack: { hash: string; at: number; x: number; y: number } | null = null;
+    const backLabels = new Set(['回首頁', '回上一步', '回地圖', '返回', '返回上一步', '回選範圍']);
+    const guardBackBurst = (event: MouseEvent) => {
+      const button = event.target instanceof window.Element ? event.target.closest('button') : null;
+      const label = (button?.getAttribute('aria-label') || button?.textContent || '').trim();
+      if (!event.isTrusted || event.detail === 0 || !button || !backLabels.has(label)) {
+        lastBack = null;
+        return;
+      }
+      const next = { hash: active.current.hash, at: event.timeStamp, x: event.clientX, y: event.clientY };
+      // Preserve consecutive legitimate learning steps (stroke → image →
+      // map). Only prevent overshooting the map into the home screen.
+      const mapExit = label === '回首頁' && /^#\/lesson\/bpmf-\d+$/.test(next.hash);
+      if (mapExit && lastBack && lastBack.hash.startsWith(next.hash + '/') &&
+          next.at - lastBack.at < 180 && Math.hypot(next.x - lastBack.x, next.y - lastBack.y) <= 16) {
+        lastBack.at = next.at;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      lastBack = next;
+    };
+    window.addEventListener('click', guardBackBurst, true);
     window.addEventListener('scroll', savePosition, { passive: true });
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
     return () => {
       clearTraversal();
       history.scrollRestoration = oldRestoration;
+      window.removeEventListener('click', guardBackBurst, true);
       window.removeEventListener('scroll', savePosition);
       window.removeEventListener('popstate', sync);
       window.removeEventListener('hashchange', sync);
