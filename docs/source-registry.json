@@ -1570,7 +1570,7 @@
    "book": "nani-g1",
    "sourceDoc": "docs/art/nani-g1-source.md",
    "status": "registered",
-   "manifestCount": 651
+   "manifestCount": 650
   },
   {
    "kind": "art",
@@ -1664,7 +1664,7 @@
    "book": "site",
    "sourceDoc": "docs/art/site-source.md",
    "status": "partial",
-   "manifestCount": 4125,
+   "manifestCount": 4123,
    "unknownIds": [
     "bg/complete-phone",
     "bg/complete-tablet",
@@ -1790,7 +1790,7 @@
    "book": "hanlin-g1",
    "sourceDoc": "docs/voice/hanlin-g1-source.md",
    "status": "registered",
-   "manifestCount": 1153,
+   "manifestCount": 1150,
    "note": "#1060 字卡換念的詞 -1"
   },
   {
@@ -1798,7 +1798,7 @@
    "book": "hanlin-g2",
    "sourceDoc": "docs/voice/hanlin-g2-source.md",
    "status": "registered",
-   "manifestCount": 2208,
+   "manifestCount": 2207,
    "note": "#1022 老師補錄 +1；巡檢 老師補錄 +1"
   },
   {
@@ -1846,7 +1846,8 @@
    "book": "nani-g1",
    "sourceDoc": "docs/voice/nani-g1-source.md",
    "status": "registered",
-   "manifestCount": 1437
+   "manifestCount": 1437,
+   "note": "和呱種主音 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -3413,7 +3414,11 @@
    "nani-g5-b-l12-done-17",
    "nani-g5-b-l12-story-04",
    "nani-g5-b-l12-story-05",
-   "nani-g5-b-l12-word-02"
+   "nani-g5-b-l12-word-02",
+   "hanlin-g1-a-l01-char-02",
+   "hanlin-g1-a-l01-word-05",
+   "hanlin-g1-a-l01-word-06",
+   "nani-g1-b-l12-quiz-18"
   ]
  }
 }
