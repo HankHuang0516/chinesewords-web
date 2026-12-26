@@ -76,6 +76,37 @@ describe('改過的筆畫', () => {
     expect(Object.keys(replaced).length).toBe(616);
     expect(same).toEqual([]);
   });
+  it('沒有任何一筆是舊筆畫平移、縮放（寬高分開也算）、旋轉來的', () => {
+    // 指紋 11 位元組一筆：外框結構的雜湊 3 ＋ 節點離中心的距離 8（先除掉位置、寬高、角度）；只能比對，還原不出線條。
+    const bytes = Buffer.from(readFileSync('tests/fixtures/stroke-old-prints.txt', 'utf8'), 'base64');
+    const olds = new Map<string, number[][]>();
+    for (let i = 0; i < bytes.length; i += 11) {
+      const kind = bytes.subarray(i, i + 3).toString('hex');
+      olds.set(kind, [...(olds.get(kind) ?? []), [...bytes.subarray(i + 3, i + 11)]]);
+    }
+    const near = (outline: string) => {
+      const kind = createHash('sha256').update(outline.replace(/[^A-Z]/g, '')).digest('hex').slice(0, 6);
+      const v = (outline.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+      const pts = v.flatMap((x, i) => (i % 2 ? [] : [[x, v[i + 1]]]));
+      const mean = (f: (p: number[]) => number) => pts.reduce((sum, p) => sum + f(p), 0) / pts.length;
+      const [cx, cy] = [mean((p) => p[0]), mean((p) => p[1])];
+      const [a, b, c] = [mean((p) => (p[0] - cx) ** 2), mean((p) => (p[1] - cy) ** 2), mean((p) => (p[0] - cx) * (p[1] - cy))];
+      const far = ([x, y]: number[]) => Math.sqrt(Math.max(0, (b * (x - cx) ** 2 - 2 * c * (x - cx) * (y - cy) + a * (y - cy) ** 2) / (a * b - c * c)));
+      const mine = Array.from({ length: 8 }, (_, k) => Math.round(far(pts[Math.floor((k * pts.length) / 8)]) * 64));
+      return Math.min(999, ...(olds.get(kind) ?? []).map((o) => Math.max(...o.map((q, k) => Math.abs(q - mine[k])))));
+    };
+    const frozen = json('data/stroke-frozen.json').cards as Record<string, string>;
+    // 量過：舊筆畫隨便縮放旋轉都在 5 以內，新來源的筆畫最近的也有 10。
+    const seen = new Map<string, number>();
+    const hit = cards.filter((c) => !frozen[c.id]?.includes(c.char)).flatMap((c) => c.strokes.flatMap((s, i) => {
+      if (!seen.has(s)) seen.set(s, near(s));
+      return seen.get(s)! <= 7 ? [`${c.id} ${c.char} 第 ${i + 1} 筆`] : [];
+    }));
+    expect(bytes.length / 11).toBeGreaterThan(20000);
+    expect(hit).toEqual([]);
+    const old = cards.filter((c) => frozen[c.id]?.includes(c.char)).flatMap((c) => c.strokes.map((s) => near(s)));
+    expect(old.filter((d) => d > 7).length, '還沒換的字應該認得出來').toBe(0);
+  });
 });
 
 it('逐字核對的紀錄：看過的字都在課本裡，更正過的 8 個字有寫清楚', () => {
