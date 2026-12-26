@@ -308,8 +308,9 @@
    圖框變高的份量加在卡片高度，字區大小不變。 */
 #root .home.screen .lesson-emoji { aspect-ratio: 2; }
 #root .home.screen .lesson-emoji .art-slot { object-fit: cover; object-position: center 40%; }
-@media (max-width: 640px) { #root .home.screen .lesson-card { height: 240px !important; } }
-@media (min-width: 768px) { #root .home.screen .lesson-card { height: 312px !important; } }
+/* 12/26：手機系統字放大時，固定高度會切掉「0/10」和播放鈕；改成最矮這麼高，字多就跟著長高 */
+@media (max-width: 640px) { #root .home.screen .lesson-card { height: auto !important; min-height: 240px !important; } }
+@media (min-width: 768px) { #root .home.screen .lesson-card { height: auto !important; min-height: 312px !important; } }
 /* 長課名在手機、直式平板佔兩欄：圖框用固定高度，字區才放得下、圖也不會變細長條。 */
 @media (max-width: 960px) {
   #root .home.screen .lesson-card-wide-title .lesson-emoji { aspect-ratio: auto; height: 184px; }
@@ -342,3 +343,9 @@
    白底改畫在框的裡面，形狀照框的比例走；卡片本身透明，圓角和陰影不變。 */
 #root .home.screen .lesson-card { background-color: transparent !important; }
 #root .home.screen .lesson-card::before { content: ''; position: absolute; inset: 0; background: var(--card); clip-path: inset(1.5% round 9% / 12%); pointer-events: none; }
+
+/* 側邊橘色滑桿（看板 #178）佔右邊 13px：內容讓開，不壓到右排課程卡的框 */
+#root .home.screen { padding-inline-end: calc(var(--space-16) + var(--space-4)); }
+/* 320 寬或系統字放大：「把考試範圍的字寫一遍」一行放不下，折成兩行，不要伸到播放鈕下面 */
+#root .home.screen .exam-banner small { white-space: normal; text-wrap: balance; }
+@media (max-width: 360px) { #root .home.screen .exam-banner { width: 100%; } }
