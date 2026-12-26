@@ -10,7 +10,7 @@ vi.mock('../src/art/Art',()=>({Art:()=>null,ArtStars:()=>null,ScreenBg:()=>null,
 vi.mock('../src/components/YuanyuanFigure',()=>({YuanyuanFigure:()=>null}));
 vi.mock('../src/components/Stars',()=>({StarBurst:()=>null}));
 vi.mock('../src/speech/say',()=>({say:vi.fn(),sayFeedback:vi.fn(),sayRestLine:vi.fn(),stopSaying:vi.fn()}));
-vi.mock('../src/speech/usePromptSpeech',()=>({usePromptSpeech:()=>{}}));
+vi.mock('../src/speech/usePromptSpeech',()=>({usePromptSpeech:()=>()=>{}}));
 vi.mock('../src/fx/celebrate',()=>({celebrate:vi.fn(),centerOf:()=>undefined}));
 let dom:JSDOM|undefined,root:Root|undefined;
 const q=(id:string)=>document.querySelector<HTMLElement>(`[data-testid="${id}"]`);

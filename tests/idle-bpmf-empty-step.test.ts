@@ -15,7 +15,7 @@ vi.mock('../src/data/load', () => ({
 vi.mock('../src/progress/foreground-time', () => ({ trackForegroundTime: () => () => {} }));
 vi.mock('../src/art/Art', () => ({ Art: () => null, ArtStars: () => null, ScreenBg: () => null, lessonArtId: () => '' }));
 vi.mock('../src/components/ParentFeedback', () => ({ ParentFeedback: () => null }));
-vi.mock('../src/speech/usePromptSpeech', () => ({ usePromptSpeech: () => {} }));
+vi.mock('../src/speech/usePromptSpeech', () => ({ usePromptSpeech: () => () => {} }));
 vi.mock('../src/speech/say', async (original) => ({ ...await original<object>(), say: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(), sayCompanionLine: vi.fn() }));
 vi.mock('../src/support/events', async (original) => ({ ...await original<object>(), maybeFirstComplete: vi.fn() }));
 

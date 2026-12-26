@@ -76,7 +76,7 @@ export function Quiz({
   // Pause at the blank without telling the child which tile to pick.
   const listen = Boolean(item?.say); // 注音關卡：聽音選符號，沒有句子
   const prompt = item ? item.say ?? item.ruby.map((r, i) => i === item.blank ? '，空格，' : r.c).join('') : '';
-  usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt);
+  const cancelPendingPrompt = usePromptSpeech(`${lesson.id}/${quizIndex}/${attempt}/${itemIdx}`, phase === 'exhausted' ? '' : prompt, true);
   useEffect(() => {
     if (phase === 'exhausted') {
       retryRef.current?.focus({ preventScroll: true });
@@ -138,6 +138,7 @@ export function Quiz({
 
   const handleWrong = (chose: string) => {
     if (heartsRef.current <= 0) return true;
+    cancelPendingPrompt();
     setWrongArtwork(true);
     mistakesRef.current = [...mistakesRef.current, { itemIndex: itemIdx, chose }];
     const remaining = --heartsRef.current;
@@ -181,6 +182,7 @@ export function Quiz({
 
   const handleCorrect = () => {
     if (heartsRef.current <= 0) return;
+    cancelPendingPrompt();
     setWrongArtwork(false);
     setPhase('correct');
     setBurst(true);
@@ -251,7 +253,7 @@ export function Quiz({
                 .slice(item.blank + 1)
                 .map((r, i) => <Ruby key={`a${i}`} item={r} size={56} />)}
               middle={listen && !item.art ? (
-                <button type="button" className="big-btn quiz-listen" data-testid="quiz-listen" onClick={() => say(prompt)}>
+                <button type="button" className="big-btn quiz-listen" data-testid="quiz-listen" onClick={() => { cancelPendingPrompt(); say(prompt); }}>
                   <Art id="ui/speaker" decorative /> 再聽一次
                 </button>
               ) : (
@@ -265,7 +267,7 @@ export function Quiz({
             {phase === 'correct' ? (
               <p className="quiz-correct-text" role="status"><YuanyuanFigure size={64} action="celebrate" /> 答對了！</p>
             ) : (
-              <p className="build-prompt">{listen ? '聽聲音，點一下或拖進空格' : '看圖，點一下或拖進空格'} <button type="button" className="chip-btn" onClick={() => say(prompt)}><Art id="ui/speaker" decorative /> 點我聽</button></p>
+              <p className="build-prompt">{listen ? '聽聲音，點一下或拖進空格' : '看圖，點一下或拖進空格'} <button type="button" className="chip-btn" onClick={() => { cancelPendingPrompt(); say(prompt); }}><Art id="ui/speaker" decorative /> 點我聽</button></p>
             )}
             <button type="button" className="big-btn big-btn-primary next-btn" data-testid="btn-next" disabled={phase !== 'correct'} onClick={next}>
               {itemIdx + 1 < quiz.items.length ? (<>下一題 <Art id={clay ? "ui/stage-skins/quiz-next" : "ui/arrow-right"} alt="右箭頭" decorative /></>) : (<>看星星 <Art id="ui/star" alt="金色星星" decorative /></>)}

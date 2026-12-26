@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 vi.mock('../src/progress/foreground-time', () => ({ trackForegroundTime: () => () => {} }));
 vi.mock('../src/art/Art', () => ({ Art: () => null, ArtStars: () => null, ScreenBg: () => null, lessonArtId: () => 'fixture' }));
 vi.mock('../src/components/ParentFeedback', () => ({ ParentFeedback: () => null }));
-vi.mock('../src/speech/say', () => ({ say: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(), sayCompanionLine: vi.fn(), sayFeedback: vi.fn() }));
+vi.mock('../src/speech/say', () => ({ say: vi.fn(), preparePromptSpeech: vi.fn().mockResolvedValue(undefined), stopSaying: vi.fn(), unlockSpeech: vi.fn(), sayCompanionLine: vi.fn(), sayFeedback: vi.fn() }));
 vi.mock('../src/support/events', () => ({ maybeFirstComplete: vi.fn(), paySuccess: vi.fn() }));
 let dom: JSDOM | undefined;
 let root: Root | undefined;

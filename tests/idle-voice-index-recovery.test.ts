@@ -90,3 +90,35 @@ test.each([true, false])('有效索引只下載一次，兩次點聽均播固定
     [shared ? hashUrl : base + 'voice/bpmf/sample.mp3?v=fixture']));
   expect(ctx.speak).not.toHaveBeenCalled();
 });
+
+
+test('預載詞彙只取一次索引與 base64，不播放；真正播放重用解碼結果', async () => {
+  const ctx = await setup(false);
+  const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:qa-word');
+  ctx.requests.mockImplementation(async (url: string) =>
+    url.endsWith('index.json') ? json({version:'fixture',files:{爸爸:'bpmf/sample.mp3.b64'}}) : new Response('YQ=='));
+  await ctx.preparePromptSpeech('[[audio/bpmf/sym-b.mp3]]爸爸');
+  expect(ctx.requests).toHaveBeenCalledTimes(2);
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(ctx.play).not.toHaveBeenCalled();
+  ctx.say('爸爸');
+  await flush();
+  expect(ctx.requests).toHaveBeenCalledTimes(2);
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(ctx.play).toHaveBeenCalledWith('blob:qa-word');
+});
+
+test('預載 HTTP 503 不播、也不污染下一次正常播放', async () => {
+  const ctx = await setup(false);
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:qa-word');
+  const voiceIndex = json({version:'fixture',files:{爸爸:'bpmf/sample.mp3.b64'}});
+  ctx.requests.mockResolvedValueOnce(voiceIndex)
+    .mockResolvedValueOnce(new Response('',{status:503}))
+    .mockResolvedValueOnce(new Response('YQ=='));
+  await ctx.preparePromptSpeech('爸爸');
+  expect(ctx.play).not.toHaveBeenCalled();
+  ctx.say('爸爸');
+  await flush();
+  expect(ctx.requests).toHaveBeenCalledTimes(3);
+  expect(ctx.play).toHaveBeenCalledWith('blob:qa-word');
+});
