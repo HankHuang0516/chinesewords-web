@@ -1264,8 +1264,8 @@
   },
   {
     "id": "hanlin-g6-a-l11-wordy-12",
-    "text": "蔽塞",
-    "zhuyin": "ㄅㄧˋ ㄙㄜˋ",
+    "text": "遮蔽",
+    "zhuyin": "ㄓㄜ ㄅㄧˋ",
     "kind": "word",
     "lesson": "hanlin-g6-a-l11",
     "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-wordy-12.mp3",
@@ -1473,12 +1473,17 @@
   },
   {
     "id": "hanlin-g6-b-l02-wordy-01",
-    "text": "疆埸",
-    "zhuyin": "ㄐㄧㄤ ㄧˋ",
+    "text": "疆界",
+    "zhuyin": "ㄐㄧㄤ ㄐㄧㄝˋ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l02",
     "file": "public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-wordy-01.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l02"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l02-wordy-02",
@@ -1545,12 +1550,17 @@
   },
   {
     "id": "hanlin-g6-b-l02-wordy-10",
-    "text": "怖慄",
-    "zhuyin": "ㄅㄨˋ ㄌㄧˋ",
+    "text": "好恐怖",
+    "zhuyin": "ㄏㄠˇ ㄎㄨㄥˇ ㄅㄨˋ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l02",
     "file": "public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-wordy-10.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l02"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l02-wordy-11",
@@ -1563,12 +1573,17 @@
   },
   {
     "id": "hanlin-g6-b-l02-wordy-12",
-    "text": "啞啞",
-    "zhuyin": "ㄧㄚ ㄧㄚ",
+    "text": "沙啞",
+    "zhuyin": "ㄕㄚ ㄧㄚˇ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l02",
     "file": "public/voice/hanlin-g6-b-l02/hanlin-g6-b-l02-wordy-12.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l02"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l02-wordy-13",
@@ -1634,15 +1649,6 @@
     "uses": []
   },
   {
-    "id": "hanlin-g6-b-l03-wordy-04",
-    "text": "濺濺",
-    "zhuyin": "ㄐㄧㄢ ㄐㄧㄢ",
-    "kind": "word",
-    "lesson": "hanlin-g6-b-l03",
-    "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-wordy-04.mp3",
-    "uses": []
-  },
-  {
     "id": "hanlin-g6-b-l03-wordy-05",
     "text": "受屈",
     "zhuyin": "ㄕㄡˋ ㄑㄩ",
@@ -1658,15 +1664,6 @@
     "kind": "word",
     "lesson": "hanlin-g6-b-l03",
     "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-wordy-06.mp3",
-    "uses": []
-  },
-  {
-    "id": "hanlin-g6-b-l03-wordy-07",
-    "text": "閼氏",
-    "zhuyin": "ㄧㄢ ㄓ",
-    "kind": "word",
-    "lesson": "hanlin-g6-b-l03",
-    "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-wordy-07.mp3",
     "uses": []
   },
   {
@@ -1761,12 +1758,17 @@
   },
   {
     "id": "hanlin-g6-b-l04-wordy-07",
-    "text": "濬深",
-    "zhuyin": "ㄐㄩㄣˋ ㄕㄣ",
+    "text": "疏濬河道",
+    "zhuyin": "ㄕㄨ ㄐㄩㄣˋ ㄏㄜˊ ㄉㄠˋ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l04",
     "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-wordy-07.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l04"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l04-wordy-09",
@@ -1796,15 +1798,6 @@
     "uses": []
   },
   {
-    "id": "hanlin-g6-b-l05-wordy-01",
-    "text": "菟葵",
-    "zhuyin": "ㄊㄨˋ ㄎㄨㄟˊ",
-    "kind": "word",
-    "lesson": "hanlin-g6-b-l05",
-    "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-wordy-01.mp3",
-    "uses": []
-  },
-  {
     "id": "hanlin-g6-b-l05-wordy-02",
     "text": "綠意盎然",
     "zhuyin": "ㄌㄩˋ ㄧˋ ㄤˋ ㄖㄢˊ",
@@ -1820,15 +1813,6 @@
     "kind": "word",
     "lesson": "hanlin-g6-b-l05",
     "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-wordy-03.mp3",
-    "uses": []
-  },
-  {
-    "id": "hanlin-g6-b-l05-wordy-04",
-    "text": "充耳琇瑩",
-    "zhuyin": "ㄔㄨㄥ ㄦˇ ㄒㄧㄡˋ ㄧㄥˊ",
-    "kind": "word",
-    "lesson": "hanlin-g6-b-l05",
-    "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-wordy-04.mp3",
     "uses": []
   },
   {
@@ -1904,15 +1888,6 @@
     "uses": []
   },
   {
-    "id": "hanlin-g6-b-l06-wordy-04",
-    "text": "窘促",
-    "zhuyin": "ㄐㄩㄥˇ ㄘㄨˋ",
-    "kind": "word",
-    "lesson": "hanlin-g6-b-l06",
-    "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-wordy-04.mp3",
-    "uses": []
-  },
-  {
     "id": "hanlin-g6-b-l06-wordy-05",
     "text": "貧困",
     "zhuyin": "ㄆㄧㄣˊ ㄎㄨㄣˋ",
@@ -1968,12 +1943,17 @@
   },
   {
     "id": "hanlin-g6-b-l06-wordy-12",
-    "text": "濟濟",
-    "zhuyin": "ㄐㄧˇ ㄐㄧˇ",
+    "text": "救濟",
+    "zhuyin": "ㄐㄧㄡˋ ㄐㄧˋ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l06",
     "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-wordy-12.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l06"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l06-wordy-14",
@@ -1995,21 +1975,31 @@
   },
   {
     "id": "hanlin-g6-b-l07-wordy-02",
-    "text": "衷曲",
-    "zhuyin": "ㄓㄨㄥ ㄑㄩ",
+    "text": "衷心",
+    "zhuyin": "ㄓㄨㄥ ㄒㄧㄣ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l07",
     "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-wordy-02.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l07"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l07-wordy-03",
-    "text": "獃滯",
-    "zhuyin": "ㄉㄞ ㄓˋ",
+    "text": "滯留",
+    "zhuyin": "ㄓˋ ㄌㄧㄡˊ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l07",
     "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-wordy-03.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l07"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l07-wordy-04",
@@ -2040,12 +2030,17 @@
   },
   {
     "id": "hanlin-g6-b-l07-wordy-07",
-    "text": "畛域",
-    "zhuyin": "ㄓㄣˇ ㄩˋ",
+    "text": "海域",
+    "zhuyin": "ㄏㄞˇ ㄩˋ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l07",
     "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-wordy-07.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l07"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l08-wordy-01",
@@ -2054,15 +2049,6 @@
     "kind": "word",
     "lesson": "hanlin-g6-b-l08",
     "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-wordy-01.mp3",
-    "uses": []
-  },
-  {
-    "id": "hanlin-g6-b-l08-wordy-02",
-    "text": "校稿",
-    "zhuyin": "ㄐㄧㄠˋ ㄍㄠˇ",
-    "kind": "word",
-    "lesson": "hanlin-g6-b-l08",
-    "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-wordy-02.mp3",
     "uses": []
   },
   {
@@ -2076,12 +2062,17 @@
   },
   {
     "id": "hanlin-g6-b-l08-wordy-04",
-    "text": "蘭茁其芽",
-    "zhuyin": "ㄌㄢˊ ㄓㄨㄛˊ ㄑㄧˊ ㄧㄚˊ",
+    "text": "茁壯成長",
+    "zhuyin": "ㄓㄨㄛˊ ㄓㄨㄤˋ ㄔㄥˊ ㄓㄤˇ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l08",
     "file": "public/voice/hanlin-g6-b-l08/hanlin-g6-b-l08-wordy-04.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l08"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l09-wordy-01",
@@ -2094,12 +2085,17 @@
   },
   {
     "id": "hanlin-g6-b-l09-wordy-02",
-    "text": "拙著",
-    "zhuyin": "ㄓㄨㄛˊ ㄓㄨˋ",
+    "text": "笨拙",
+    "zhuyin": "ㄅㄣˋ ㄓㄨㄛˊ",
     "kind": "word",
     "lesson": "hanlin-g6-b-l09",
     "file": "public/voice/hanlin-g6-b-l09/hanlin-g6-b-l09-wordy-02.mp3",
-    "uses": []
+    "uses": [
+      {
+        "kind": "word",
+        "lesson": "hanlin-g6-b-l09"
+      }
+    ]
   },
   {
     "id": "hanlin-g6-b-l09-wordy-03",

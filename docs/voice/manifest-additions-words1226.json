@@ -29,7 +29,13 @@
   "zhuyin": "ㄏㄨㄛˋ ㄕㄥˋ",
   "kind": "word",
   "lesson": "hanlin-g5-b-l09",
-  "file": "public/voice/hanlin-g5-b-l09/hanlin-g5-b-l09-wordz-01.mp3"
+  "file": "public/voice/hanlin-g5-b-l09/hanlin-g5-b-l09-wordz-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g4-a-l03"
+   }
+  ]
  },
  {
   "id": "hanlin-g6-a-l02-wordz-02",
@@ -61,7 +67,13 @@
   "zhuyin": "ㄉㄨˇ ㄙㄜˋ",
   "kind": "word",
   "lesson": "hanlin-g6-a-l11",
-  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-wordz-01.mp3"
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-wordz-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "nani-g5-b-l08"
+   }
+  ]
  },
  {
   "id": "hanlin-g6-a-l10-wordz-01",
@@ -70,5 +82,13 @@
   "kind": "word",
   "lesson": "hanlin-g6-a-l10",
   "file": "public/voice/hanlin-g6-a-l10/hanlin-g6-a-l10-wordz-01.mp3"
+ },
+ {
+  "id": "hanlin-g6-b-l06-wordz-01",
+  "text": "斤斤計較",
+  "zhuyin": "ㄐㄧㄣ ㄐㄧㄣ ㄐㄧˋ ㄐㄧㄠˋ",
+  "kind": "word",
+  "lesson": "hanlin-g6-b-l06",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-wordz-01.mp3"
  }
 ]
