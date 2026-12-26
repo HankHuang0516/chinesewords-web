@@ -1,0 +1,124 @@
+// 手機橫放時每一頁都要蓋「請把手機轉直」（國小認字寫字有、ㄅㄆㄇ 以前沒有，2026-12-26）。
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { JSDOM, VirtualConsole } from 'jsdom';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import App from '../src/App';
+import { say, stopSaying } from '../src/speech/say';
+
+vi.mock('../src/data/load', async () => {
+  const { default: index } = await import('../public/content/index.json');
+  const { default: first } = await import('../public/content/bpmf-01.json');
+  const grade = index.grades[0], term = grade.terms[0];
+  return {
+    loadIndex: async () => ({ ...index, grades: [{ ...grade, terms: [{ ...term, lessons: [term.lessons[0]] }] }] }),
+    loadLesson: async () => first,
+  };
+});
+vi.mock('../src/speech/say', () => ({
+  say: vi.fn(), sayFeedback: vi.fn(), sayRestLine: vi.fn(), stopSaying: vi.fn(), unlockSpeech: vi.fn(),
+  sayCompanionLine: vi.fn(), hasTaiwanVoice: () => true,
+}));
+vi.mock('../src/art/Art', () => ({ Art: () => null, ArtStars: () => null, ScreenBg: () => null, lessonArtId: () => '' }));
+vi.mock('../src/components/ParentFeedback', () => ({ ParentFeedback: () => null }));
+vi.mock('../src/components/YuanyuanFigure', () => ({ YuanyuanFigure: () => null, abilityAction: () => 'idle' }));
+vi.mock('../src/components/CompanionBubble', () => ({ CompanionBubble: () => null, useCompanionLine: () => ({}), nextCompanionLine: () => ({}) }));
+vi.mock('../src/fx/celebrate', () => ({ celebrate: vi.fn() }));
+vi.mock('../src/support/events', () => ({ maybeFirstComplete: vi.fn(), paySuccess: vi.fn(), appOpen: vi.fn() }));
+vi.mock('../src/progress/foreground-time', () => ({ trackForegroundTime: () => () => {} }));
+
+const NOTICE = '請把手機轉直';
+let dom: JSDOM | undefined;
+let root: Root | undefined;
+let size = [390, 844];
+const listeners = new Set<() => void>();
+const matches = (query: string) => {
+  const [w, h] = size;
+  const maxH = /max-height: (\d+)px/.exec(query), maxW = /max-width: (\d+)px/.exec(query);
+  return (!query.includes('landscape') || w > h) && (!maxH || h <= Number(maxH[1])) && (!maxW || w <= Number(maxW[1])) && !query.includes('reduced-motion');
+};
+const turn = async (next: number[]) => { size = next; await act(async () => { listeners.forEach((fn) => fn()); }); };
+const find = (id: string) => document.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+
+async function open(hash: string, start: number[]) {
+  size = start;
+  dom = new JSDOM('<div id="root"></div>', { url: `https://example.test/${hash}`, virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
+  const win = dom.window as any;
+  win.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  win.HTMLDialogElement.prototype.close = function () { this.open = false; };
+  win.matchMedia = (query: string) => ({
+    get matches() { return matches(query); },
+    addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+    removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+  });
+  win.scrollTo = () => {};
+  for (const key of ['window', 'document', 'navigator', 'location', 'history', 'localStorage', 'HTMLElement', 'Element', 'Event', 'MouseEvent', 'scrollY', 'scrollTo'])
+    vi.stubGlobal(key, key === 'window' ? win : win[key]);
+  vi.stubGlobal('requestAnimationFrame', win.requestAnimationFrame.bind(win));
+  vi.stubGlobal('cancelAnimationFrame', win.cancelAnimationFrame.bind(win));
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  localStorage.setItem('bpmf-progress', JSON.stringify({
+    version: 1, totalSeconds: 0, quizStars: {}, quizMistakes: [], storyRead: {},
+    chars: { 'bpmf-01': Object.fromEntries(['ㄅ', 'ㄆ', 'ㄇ'].map((c) => [c, { learnedAt: '2026-01-01T00:00:00Z', writeCount: 1, mistakes: 0 }])) },
+  }));
+  root = createRoot(document.getElementById('root')!);
+  await act(async () => root!.render(React.createElement(App)));
+}
+afterEach(async () => {
+  if (root) await act(async () => root!.unmount());
+  dom?.window.close();
+  root = undefined; dom = undefined;
+  listeners.clear(); vi.clearAllMocks(); vi.unstubAllGlobals();
+});
+
+const pages = ['#/', '#/settings', '#/about', '#/parent', '#/lesson/bpmf-01', `#/lesson/bpmf-01/char/${encodeURIComponent('ㄅ')}/image`,
+  '#/lesson/bpmf-01/quiz/0', '#/lesson/bpmf-01/picquiz/0', '#/lesson/bpmf-01/story'];
+
+describe('手機橫放提示', () => {
+  it.each(pages)('844×390 有提示，轉直就消失：%s', async (hash) => {
+    await open(hash, [844, 390]);
+    expect(find('orientation-notice')?.querySelector('h2')?.textContent).toBe(NOTICE);
+    expect((find('orientation-notice') as HTMLDialogElement).open).toBe(true);
+    await turn([390, 844]);
+    expect(find('orientation-notice')).toBeNull();
+    expect(location.hash).toBe(hash);
+  });
+
+  it('手機直拿、平板直拿橫放、電腦都不出現', async () => {
+    await open('#/', [390, 844]);
+    for (const other of [[820, 1180], [1180, 820], [1280, 800], [1024, 768]]) {
+      await turn(other);
+      expect(find('orientation-notice'), other.join('×')).toBeNull();
+    }
+  });
+
+  it('答到第 2 題轉橫再轉直，還在第 2 題；轉橫會念提示', async () => {
+    await open('#/lesson/bpmf-01/picquiz/0', [390, 844]);
+    await act(async () => document.querySelector<HTMLElement>('[data-testid="picquiz-option"]')!.click());
+    for (const option of document.querySelectorAll<HTMLElement>('[data-testid="picquiz-option"]')) await act(async () => option.click());
+    await act(async () => find('btn-picquiz-next')!.click());
+    const before = document.querySelector('.app-shell')!.innerHTML;
+    await turn([844, 390]);
+    expect(stopSaying).toHaveBeenCalled();
+    await act(async () => { await new Promise((done) => setTimeout(done, 120)); });
+    expect(say).toHaveBeenLastCalledWith(NOTICE);
+    await turn([390, 844]);
+    expect(document.querySelector('.app-shell')!.innerHTML).toBe(before);
+  });
+
+  it.each(pages)('橫著打開時只念提示，不被課文提示蓋過：%s', async (hash) => {
+    await open(hash, [844, 390]);
+    await act(async () => { await new Promise((done) => setTimeout(done, 120)); });
+    expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+  });
+
+  it('提示用老師錄音：跟國小認字寫字同一個檔', () => {
+    const { files } = JSON.parse(readFileSync(join(process.cwd(), 'public/voice/bpmf/index.json'), 'utf8')) as { files: Record<string, string> };
+    expect(files[NOTICE]).toBeTruthy();
+    expect(createHash('sha256').update(readFileSync(join(process.cwd(), 'public/voice', files[NOTICE]))).digest('hex'))
+      .toBe('c0370fcdfbe653c92b9b426cb405997f0374ca510b2f60b64f49c12e2b840b46');
+  });
+});

@@ -46,6 +46,7 @@ import {
 } from './companions/rest';
 import { nextCompanionLine } from './components/CompanionBubble';
 import { ClayPanel } from './components/ClayPanel';
+import { OrientationNotice } from './components/OrientationNotice';
 import { YuanyuanFigure } from './components/YuanyuanFigure';
 import type { CompanionLine } from './companions/lines';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
@@ -624,6 +625,7 @@ export default function App() {
           </button>
         </div>
       )}
+      <OrientationNotice />
     </SettingsContext.Provider>
   );
 }

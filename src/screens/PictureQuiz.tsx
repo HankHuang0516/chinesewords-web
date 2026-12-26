@@ -3,6 +3,7 @@ import type { Lesson } from '../data/types';
 import { pictureQuizOptions, pictureQuizQuestions, repWord } from '../data/picture-quiz';
 import { Art, ArtStars, lessonArtId } from '../art/Art';
 import { YuanyuanFigure } from '../components/YuanyuanFigure';
+import { phoneSideways } from '../support/phone-sideways';
 import { say, sayFeedback, stopSaying } from '../speech/say';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { StarBurst } from '../components/Stars';
@@ -46,6 +47,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     phaseRef.current = 'answer';
     setWrong([]);
     setSolved(false);
+    if (phoneSideways()) return;
     say(q.kind === 'sym-to-pic'
       ? (q.target.say.match(/\[\[[^\]]*\]\]/)?.[0] ?? q.target.char)
       : repWord(q.target.say));
