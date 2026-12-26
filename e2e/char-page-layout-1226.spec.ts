@@ -41,6 +41,7 @@ for (const [width, height] of SIZES) {
           heads,
           mascot: over(mascot, frame) || over(mascot, button),
           caption: over(caption, frame) || over(caption, button) || over(caption, mascot) || caption.top < button.bottom,
+          title: Math.min(box(document.querySelector('.map-title')!).left, innerWidth - box(document.querySelector('.map-title')!).right),
           edge: Math.min(caption.left, innerWidth - caption.right, frame.left, innerWidth - frame.right, innerHeight - caption.bottom),
         };
       });
@@ -50,6 +51,7 @@ for (const [width, height] of SIZES) {
       expect(show.mascot, '小芽蓋住句子框或按鈕').toBe(false);
       expect(show.caption, '「點開始拼」要在按鈕下面、沒被蓋住').toBe(false);
       expect(show.edge).toBeGreaterThanOrEqual(0);
+      expect(show.title, '標題不出畫面').toBeGreaterThanOrEqual(0);
 
       await page.getByTestId('btn-scatter').click();
       await expect(page.getByTestId('slot').first()).toBeVisible();

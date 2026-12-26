@@ -915,7 +915,7 @@
     font-size: var(--sentence-line-char) !important;
   }
   /* 長句子時插圖往上移，標題要在插圖上面 */
-  #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title { position: relative; z-index: 2; }
+  #root .flow-sentence.clay-sentence.flow-screen > .topbar .map-title { position: relative; inset: auto; z-index: 2; }
   /* 句子長的時候「開始拼」會往下，小芽縮小、往下讓開 */
   #root .flow-sentence.clay-sentence.flow-screen:is(:has(.sentence-show), :has(.sentence-done)) .r1-learning-mascot {
     width: 24vw;
