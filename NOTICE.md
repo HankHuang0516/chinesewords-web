@@ -54,5 +54,5 @@
 | 來源 | npm [`hanzi-writer-data@2.0.1`](https://github.com/chanind/hanzi-writer-data)，衍生自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)；原始字形是文鼎科技（Arphic Technology）1999 年釋出的字型 |
 | 授權 | Arphic Public License，Copyright (C) 1999 Arphic Technology Co., Ltd.。全文照原檔附在 [`public/licenses/ARPHICPL.TXT`](public/licenses/ARPHICPL.TXT)，會跟網站一起發布 |
 | 用在哪 | `public/content/` 的課檔（`hanziWriter` 欄位）：全部課次都有用到。同一課可能混用別的來源，g0v 的部分列在 `data/stroke-frozen.json`，其餘都是這一份 |
-| 我們改了什麼 | 2026-12-26：105 個字的筆畫切開、搬動、重排（`data/stroke-fixes.json` 的 `patched`，課檔裡有 `strokeNote`）；另有字調整筆畫先後和方向（`data/stroke-order.json`）。做法是 `tools/build_stroke_fixes.py`、`tools/stroke_order.py`。2026-12-27：644 個字裡的 1,216 筆照教育部標準字形平移、旋轉、縮放、截短，或換成這份資料裡別的字的同一種筆畫，每一筆改完的樣子列在 `data/stroke-shapes.json`，由 `tools/fix_char_pages.py` 套用 |
+| 我們改了什麼 | 2026-12-26：105 個字的筆畫切開、搬動、重排（`data/stroke-fixes.json` 的 `patched`，課檔裡有 `strokeNote`）；另有字調整筆畫先後和方向（`data/stroke-order.json`）。做法是 `tools/build_stroke_fixes.py`、`tools/stroke_order.py`。2026-12-27：644 個字裡的 1,216 筆照教育部標準字形平移、旋轉、縮放、截短，或換成這份資料裡別的字的同一種筆畫，每一筆改完的樣子列在 `data/stroke-shapes.json`，由 `tools/fix_char_pages.py` 套用；同一天再把 1,341 個字裡該相碰卻留了間隔的 2,523 筆補到剛好碰到（點往下移、橫和直拉長），也列在同一個檔 |
 | 改過的資料怎麼拿 | 都在本程式庫的 `public/content/` 和 `data/`，照同一份 Arphic Public License 提供 |
