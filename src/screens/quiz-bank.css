@@ -43,6 +43,14 @@
   font-size: var(--fs-md);
   overflow-wrap: anywhere;
 }
+/* 拼句的選項是一整句（最長 18 字），手機一行放不下：可以換行，按鈕跟著長高（全站按鈕不換行 #177 的長文例外）。 */
+#root .quiz-bank-screen .quiz-bank-choice {
+  min-width: 0;
+  height: auto;
+  white-space: normal;
+  line-height: 1.4;
+  text-wrap: balance;
+}
 .quiz-bank-choice-wrong {
   outline: 4px solid var(--warn);
 }

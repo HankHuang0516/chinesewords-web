@@ -46,8 +46,21 @@ describe('題庫挑戰內容', () => {
     ['四選一叫孩子寫出', 'h3-l01-c03', { stem: '聽寫：請寫出讀ㄅㄧˋ的字。例句：小貓靠著□邊慢慢走過。' }, 'note'],
     ['沒有例句又有同音字', 'nani-g2-a-l06-bank222-004', { options: ['撿', '減', '膠', '圾'] }, 'two-answers'],
     ['空格數跟答案不一樣長', 'hanlin-g4-a06-w01', { stem: '選出正確的語詞填入空格（首字「圖」）：□□裡很安靜，大家專心看書。' }, 'blank-length'],
+    ['拼句從詞中間切開', 'hanlin-g4-a01-s1', { stem: '把詞語排成正確的句子：島，岸邊有／許多椰子樹／船慢慢靠近小' }, 'sentence-cut'],
+    ['拼句選項是代號', 'hanlin-g4-a01-s1', { stem: '拼句：把下面三段排成一句話。A「島，岸邊有」B「許多椰子樹」C「船慢慢靠近小」', options: ['A-B-C', 'C-A-B', 'A-C-B', 'B-A-C'], answer: 'C-A-B' }, 'sentence-options'],
+    ['拼句換個說法也通', 'h6-u04-s2', { options: ['大自然的奧妙，值得我們用一生去探索。', '值得我們用一生去探索大自然的奧妙。', '大自然的奧妙，用一生去探索值得我們。', '用一生去探索值得我們大自然的奧妙。'] }, 'also-correct'],
+    ['選項太長', 'h6-u04-s2', { options: ['大自然的奧妙，值得我們用一生去探索。', '值得我們大自然的奧妙，用一生去探索。', '大自然的奧妙，用一生去探索值得我們。', '用一生去探索大自然的奧妙，這件事情值得我們。'] }, 'option-length'],
   ])('舊題目會被抓到：%s', (_name, id, old, code) => {
     expect(codesWith(id, {})).toEqual([]);
     expect(codesWith(id, old as Partial<Item>)).toContain(code);
+  });
+
+  it('拼句的擺法不能照題號固定（舊四年級：第 1 題永遠 C-A-B）', () => {
+    const lessons = input.lessons.filter((l) => l.id.startsWith('hanlin-g4-a-')).map((l) => ({
+      ...l,
+      quizBank: l.quizBank!.filter((q) => q.id.endsWith('-s1')).map((q) => ({ ...q, stem: '把詞語排成正確的句子：丙／甲／乙', options: ['甲乙丙。', '甲丙乙。', '乙甲丙。', '丙乙甲。'], answer: '甲乙丙。' })),
+    }));
+    const { errors } = validateQuizBank({ ...input, lessons });
+    expect((errors as { code: string }[]).map((e) => e.code)).toEqual(['sentence-order-fixed']);
   });
 });

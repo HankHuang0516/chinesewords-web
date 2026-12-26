@@ -8,6 +8,8 @@
 //      查不到詞的多音字要列在 quiz-bank-reviewed.json（逐句看過才加）
 //   6. 沒有例句可以判斷時，選項不能有兩個字都念那個音
 //   7. 逐題讀過、確認「也算對」的選項不能再放回去
+//   8. 拼句：選項是整句（不是 A-B-C 代號）、每段從詞的邊界切、題目裡的擺法不能照題號固定
+//   9. 選項最長 18 字（畫面在 360 寬量過放得下的長度，見 e2e/quiz-bank-long-choice.spec.ts）
 // 用法：node scripts/check-quiz-bank.mjs [--content <資料夾>]
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -59,10 +61,38 @@ export function dictionaryReadings(text, at, words) {
   return [];
 }
 
-export function validateQuizBank({ lessons, choicesOf, words, charReadings, reviewed, alsoCorrect }) {
+/** 拼句題目裡的幾段、放回答案後的順序（例：'312'＝第一段其實是第三段）；對不起來回 null。 */
+export function sentencePieces(item) {
+  const m = /：([^：]*／[^：]*)$/u.exec(item.stem);
+  if (!m) return null;
+  const pieces = m[1].split('／').map((p) => p.replace(/[，。]$/u, ''));
+  const plain = item.answer.replace(/。$/u, '');
+  const at = pieces.map((p) => plain.indexOf(p));
+  if (at.some((n) => n < 0) || !sameLetters(pieces.join(''), plain)) return null;
+  const sorted = [...at].sort((a, b) => a - b);
+  return { order: at.map((n) => sorted.indexOf(n) + 1).join(''), cuts: sorted.slice(1).map((n) => [...plain.slice(0, n)].length), plain };
+}
+const letters = (text) => [...text.replace(/[，。]/gu, '')].sort().join('');
+const sameLetters = (a, b) => letters(a) === letters(b);
+
+/** 照最長的詞一路切下去，回傳切口落在哪個詞中間；沒切到詞回 ''。 */
+export function cutInsideWord(text, cut, words) {
+  const chars = [...text];
+  for (let i = 0; i < chars.length;) {
+    let n = Math.min(6, chars.length - i);
+    while (n > 1 && !words[chars.slice(i, i + n).join('')]) n--;
+    if (cut > i && cut < i + n) return chars.slice(i, i + n).join('');
+    i += n;
+  }
+  return '';
+}
+
+export function validateQuizBank({ lessons, choicesOf, words, charReadings, reviewed, alsoCorrect, cutWords, cutReviewed }) {
   const errors = [];
   const stats = { items: 0, zhuyinItems: 0, readingByWord: 0, readingSingle: 0, readingReviewed: 0 };
+  const orders = {}; // 每冊、課裡第幾個拼句 → 各種擺法幾題
   for (const lesson of lessons) {
+    let nth = 0;
     for (const item of lesson.quizBank ?? []) {
       stats.items++;
       const err = (code, text) => errors.push({ code, id: item.id, message: `${item.id} ${text}：${item.stem}` });
@@ -94,6 +124,23 @@ export function validateQuizBank({ lessons, choicesOf, words, charReadings, revi
         err('sentence', `完整句「${item.sentence}」裡沒有答案`);
       }
 
+      for (const c of choices) if ([...c].length > 18) err('option-length', `選項 ${[...c].length} 個字，超過量過的 18 個字「${c}」`);
+
+      if (item.type === '拼句' && !BLANK.test(item.stem)) {
+        const cut = sentencePieces(item);
+        if (!cut) err('sentence-pieces', '題目的幾段排不回答案');
+        else {
+          if (cut.order === '123') err('sentence-order', '題目已經照順序排好');
+          for (const n of cut.cuts) {
+            const word = cutInsideWord(cut.plain, n, cutWords);
+            if (word && !cutReviewed.includes(`${item.id}｜${word}`)) err('sentence-cut', `從「${word}」中間切開`);
+          }
+          const key = `${lesson.id.replace(/-l\d+$/u, '')} 每課第 ${++nth} 題`;
+          (orders[key] ??= []).push(cut.order);
+        }
+        for (const c of choices) if (!sameLetters(c, item.answer) || /^[A-Z-]+$/u.test(c)) err('sentence-options', `選項不是整句「${c}」`);
+      }
+
       for (const c of alsoCorrect[item.id] ?? []) if (choices.includes(c)) err('also-correct', `「${c}」也算對`);
 
       const said = statedReading(item);
@@ -111,6 +158,10 @@ export function validateQuizBank({ lessons, choicesOf, words, charReadings, revi
       else if (reviewed[item.id] === `${said.text}｜${said.char}｜${said.zhuyin}`) stats.readingReviewed++;
       else err('reading-unreviewed', `「${said.char}」${said.zhuyin} 辭典沒有詞可查，要人看過這句再加進清單（${said.text}｜${said.char}｜${said.zhuyin}）`);
     }
+  }
+  for (const [key, list] of Object.entries(orders)) {
+    const most = Math.max(...list.map((o) => list.filter((x) => x === o).length));
+    if (list.length >= 5 && most / list.length > 0.7) errors.push({ code: 'sentence-order-fixed', id: key, message: `${key} 拼句 ${list.length} 題有 ${most} 題擺法一樣` });
   }
   return { errors, stats };
 }
@@ -139,11 +190,15 @@ export function loadQuizBankInput(root, content = join(root, 'public/content')) 
     return { ...lesson, quizBank: [...(lesson.quizBank ?? []), ...(extra[lesson.id] ?? [])] };
   });
   const dict = json(join(root, 'data/zhuyin-dict.json'));
+  const words = { ...dict.WD, ...json(join(root, 'data/ruby-concised.json')).words };
+  // 切詞另外加上各課教的詞（「小島」辭典子集沒有收）
+  const cutWords = { ...words };
+  for (const l of lessons) for (const c of l.chars ?? []) for (const w of c.words ?? []) cutWords[typeof w === 'string' ? w : w.w] ??= true;
   const review = json(join(root, 'scripts/quiz-bank-reviewed.json'));
   return {
     lessons, choicesOf: quizBankOptions,
-    words: { ...dict.WD, ...json(join(root, 'data/ruby-concised.json')).words },
-    charReadings: dict.ZYT, reviewed: review.readings, alsoCorrect: review.alsoCorrect,
+    words, cutWords,
+    charReadings: dict.ZYT, reviewed: review.readings, alsoCorrect: review.alsoCorrect, cutReviewed: review.cutReviewed,
   };
 }
 
