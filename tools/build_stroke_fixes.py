@@ -1,4 +1,4 @@
-"""補筆順（86 字）的做法：把 hanzi-writer-data 的筆畫照教育部標準字體切開、搬動、重排。
+"""補筆順（87 字）的做法：把 hanzi-writer-data 的筆畫照教育部標準字體切開、搬動、重排。
 
 輸入是修改前課檔裡的 hanzi-writer-data 筆順（git a3b9959，Make Me a Hanzi／Arphic Public License），
 輸出寫回 data/stroke-fixes.json 的 patched；套到課檔是 tools/fix_char_pages.py 的事。
@@ -206,7 +206,9 @@ SP['毒']=[R(1,6),one(place(PIES,(520,438),(396,14),.8)),8]
 SP['梳']=[R(1,4),6,one(stretch(q('梳',7),45,215)),R(8,11)]
 SP['澈']=[R(1,3),5,one(stretch(q('澈',6),50,170)),R(7,15)]
 SP['育']=[2,one(stretch(q('育',3),62,165)),R(4,8)]
-SP['繡']=[R(1,12),one(join(q('繡',13),q('繡',14))),R(15,19)]
+SP['繡']=[R(1,11),one(join(q('繡',13),q('繡',14))),15,12,R(16,19)]
+# 椏的原資料是整個「木」跟整個「亞」疊在一起：木字旁用「桂」的，亞縮到右邊
+SP['椏']=[('s',[q('桂',k) for k in range(1,5)]),('s',[xf(*q('椏',k),lambda p:(p[0]*.62+372,p[1]*.94+40)) for k in range(5,13)])]
 a,b=cutx(q('搜',9),634); SP['搜']=[R(1,6),one(a),7,8,one(b),R(10,12)]
 s=q('嶼',9); a,b=split_stroke(*s,frac(s[1],3)); b=(b[0]+' '+place(PIE,(706,300),(640,338),.7)[0],b[1]+[[650,332]])
 SP['嶼']=[R(1,3),8,one(a),one(b),10,R(4,7),R(11,16)]
