@@ -5,15 +5,17 @@
 這裡只把 hanzi-writer-data 那一份的筆畫「換位置、必要時反過來寫」，字形不變，也不多抄別的資料。
 
 data/stroke-order.json：
-- like：部件跟哪個字的第幾筆到第幾筆一樣寫（ref 一定有 g0v 那一份），chars 裡每個字從第 at 筆開始。
+- like：部件跟哪個字的第幾筆到第幾筆一樣寫（ref 那個字自己要在 checked 裡），chars 裡每個字從第 at 筆開始。
 - left_to_right／right_to_left：這一筆由左寫到右（匕、反的第一筆）／由右寫到左。數字是排好之後的第幾筆。
-- checked：已經逐字對過教育部筆順的字；沒對過的新字會被擋下來。
+- checked：核對過先後的字（怎麼核對的，寫在 stroke-order.json）；沒核對過的新字會被擋下來。
 同一個字別課有 g0v 那一份時，直接照那一份的先後，不用列。
 """
 import math
 
 def from_g0v(medians):
-    return all(x % 4 == 0 and (900 - y) % 4 == 0 for m in medians for x, y in m)
+    # 看比例：有幾個字之前調過一兩筆，不能要求每一點都落在格子上（別的來源最多兩成）
+    p = [q for m in medians for q in m]
+    return sum(x % 4 == 0 and (900 - y) % 4 == 0 for x, y in p) * 2 > len(p)
 
 def _resample(m, k=8):
     run = [0]
@@ -62,7 +64,7 @@ def match(medians, ref):
     back = [i for i, t in zip(order, b) if opposite(a[i], t)]
     return order, back, max(min(gap(a[i], t), gap(a[i], t[::-1])) for i, t in zip(order, b))
 
-def standard(ch, hw, spec, g0v):
+def standard(ch, hw, spec, g0v, refs):
     """回傳照標準排好的 (strokes, medians)，或一句說明哪裡不行。"""
     medians = hw['medians']; n = len(medians); order = list(range(n)); back = set()
     if from_g0v(medians): return hw['strokes'], medians
@@ -74,7 +76,7 @@ def standard(ch, hw, spec, g0v):
     for rule in spec['like']:
         at = rule['chars'].get(ch)
         if not at: continue
-        a, b = rule['strokes']; size = b - a + 1; ref = g0v.get(rule['ref'])
+        a, b = rule['strokes']; size = b - a + 1; ref = refs.get(rule['ref'])
         if not ref: return f"{rule['ref']} 沒有可以當標準的筆順"
         part, _, far = match(medians[at - 1:at - 1 + size], ref[a - 1:b])
         if far > .4: return f"{ch} 第 {at} 筆起不像「{rule['ref']}」的第 {a}～{b} 筆"
