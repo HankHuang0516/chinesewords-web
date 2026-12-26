@@ -7,8 +7,8 @@
 陪伴角色回饋是角色固定聲音（既有裁示保留），計入非老師錄音並另列小計，
 不列入補錄清單。挖空提示片段念法等 Mac 樣本定案（#996），清單中另標 kind。
 
-總處數 2109＝老師錄音 2084＋非老師錄音 24＋裝置 TTS 1，未解釋 0。
-已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 1 條（見 board1029-missing-teacher-voice.json）。
+總處數 2109＝老師錄音 2085＋非老師錄音 24＋裝置 TTS 0，未解釋 0。
+已有老師錄音沒接上 0 處；交 Mac 補錄唯一台詞 0 條（見 board1029-missing-teacher-voice.json）。
 **未全老師配音**：補錄上線前不宣稱已全老師配音。
 
 ## 逐類小計
@@ -20,7 +20,7 @@
 | dictation-prompt | 4 | 0 | 0 |
 | interface | 16 | 0 | 0 |
 | quiz-clue | 330 | 0 | 0 |
-| quiz-full | 329 | 0 | 1 |
+| quiz-full | 330 | 0 | 0 |
 | sentence | 490 | 0 | 0 |
 | story | 95 | 0 | 0 |
 | word | 544 | 0 | 0 |
@@ -516,6 +516,7 @@
 | k1-05 | quiz-clue（有什麼不同？） | 有什麼不□？ | k1-05/k1-05-cloze-07.mp3 | teacher |
 | k1-05 | quiz-full | 早安 | k1-05/k1-l05-word-18.mp3 | teacher |
 | k1-05 | quiz-clue（早安） | □安 | k1-05/k1-05-cloze-08.mp3 | teacher |
+| k1-05 | quiz-full | 晚安 | k1-05/k1-l05-word-27.mp3 | teacher |
 | k1-05 | quiz-clue（晚安） | □安 | k1-05/k1-05-cloze-08.mp3 | teacher |
 | k1-05 | quiz-full | 青蛙王子 | k1-05/k1-l05-sent-16.mp3 | teacher |
 | k1-05 | quiz-clue（青蛙王子） | 青蛙□子 | k1-05/k1-05-cloze-09.mp3 | teacher |
@@ -2106,7 +2107,6 @@
 | common | interface | 測驗做完了，得到 1 顆星！ | common/common-prompt-05.mp3 | teacher |
 | common | interface | 測驗做完了，得到 2 顆星！ | common/common-prompt-06.mp3 | teacher |
 | common | interface | 測驗做完了，得到 3 顆星！ | common/common-prompt-07.mp3 | teacher |
-| k1-05 | quiz-full | 晚安 | — | tts |
 | common | dictation-prompt | 在白紙上寫寫看 | dictation/prompt-01.mp3.b64 | teacher |
 | common | dictation-prompt | 想一想，慢慢寫寫看 | dictation/prompt-02.mp3.b64 | teacher |
 | common | dictation-prompt | 下一題 | dictation/prompt-next.mp3.b64 | teacher |
