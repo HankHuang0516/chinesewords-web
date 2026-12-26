@@ -34,6 +34,31 @@ export function storyPageCut(text) {
   return !/[。！？…」』]$/u.test(s) || s.split('「').length !== s.split('」').length;
 }
 
+/**
+ * 生字念法（say）是「總複習」白紙默寫唯一的線索：一定要帶一個有這個字的詞，而且詞要在這個字的詞表裡，
+ * 不可以是課文切壞的字（「口轉的轉」「們將的將」）。真的沒有詞可以分辨的人工列在這裡。
+ */
+export const SAY_EXCEPTIONS = new Set([
+  '個子的個',
+  '它，它是玩具的它',
+  '牠，牠是小狗的牠',
+  '妳，妳是女生的妳',
+  '咦，咦的咦',
+  // 老師錄音還沒過關，先照舊；補錄好就從這裡拿掉
+  '咧', '郭', '袪', '塞', '蒂', '塞，塞', '似，似', '臨，臨', '酒，米酒的酒',
+]);
+
+export function sayWord(c) {
+  const table = [
+    ...(c.words ?? []).map((w) => [w.w, w.ruby.map((r) => r.z).join('.')]),
+    ...[c.mainWord, ...(c.moreWords ?? [])].filter(Array.isArray),
+    ...(c.textbookWords ?? []).map((w) => (Array.isArray(w) ? w : [w])),
+  ].filter(([w]) => w?.length > 1 && w.includes(c.char));
+  const body = new RegExp(`^${c.char}，(.+)的${c.char}$`).exec(c.say ?? '')?.[1];
+  const found = table.filter(([w]) => (body ? body === w : c.say?.includes(w)));
+  return found.find(([, z]) => z) ?? found[0];
+}
+
 function rubyText(ruby) {
   return (ruby ?? []).map((r) => r.c).join('');
 }
@@ -158,6 +183,7 @@ export function validateContent(input) {
 
   /* ---- 逐課逐字 ---- */
   const stats = { lessons: 0, chars: 0, words: 0, sentences: 0, quizItems: 0, storyPages: 0 };
+  const sayByReading = new Map();
   for (const [lessonId, lesson] of Object.entries(lessons)) {
     stats.lessons++;
     const chars = lesson.chars ?? [];
@@ -208,6 +234,17 @@ export function validateContent(input) {
       }
       if (!c.say || !c.say.includes(c.char)) err('missing-say', `${lessonId} ${c.char} 缺 say 或未含本字`);
       checkVoice(lessonId, 'char', c.say);
+      if (c.say && !SAY_EXCEPTIONS.has(c.say)) {
+        const word = sayWord(c);
+        if (!word) err('say-word-not-in-table', `${lessonId} ${c.char} 念法「${c.say}」沒有帶這個字詞表裡的詞`);
+        else if (word[1]) {
+          // 同一冊會一起考：讀音一樣的兩個字，帶的詞念起來也一樣就分不出來（主婦／囑咐）
+          const key = `${lessonId.replace(/-l?\d+$/, '')} ${word[1]} ${word[1].split('.')[word[0].indexOf(c.char)]}`;
+          const other = sayByReading.get(key);
+          if (other && other.char !== c.char) err('say-same-sound', `${lessonId} ${c.char}「${word[0]}」和 ${other.lessonId} ${other.char}「${other.word}」念起來一樣`);
+          else sayByReading.set(key, { lessonId, char: c.char, word: word[0] });
+        }
+      }
     }
     const grouped = (lesson.groups ?? []).flat();
     if ([...grouped].sort().join('') !== chars.map((c) => c.char).sort().join('')) {

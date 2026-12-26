@@ -374,6 +374,10 @@
    {
     "kind": "char",
     "lesson": "hanlin-g6-a-l11"
+   },
+   {
+    "kind": "char",
+    "lesson": "nani-g5-a-l08"
    }
   ]
  },
@@ -430,6 +434,10 @@
    {
     "kind": "char",
     "lesson": "hanlin-g6-a-l11"
+   },
+   {
+    "kind": "char",
+    "lesson": "nani-g3-b-l11"
    }
   ]
  },
@@ -752,6 +760,20 @@
    {
     "kind": "char",
     "lesson": "hanlin-g3-a-l01"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l09-char-r223",
+  "text": "艘，一艘的艘",
+  "zhuyin": "ㄙㄠ， ㄧ ㄙㄠ ˙ㄉㄜ ㄙㄠ",
+  "kind": "char",
+  "lesson": "nani-g6-a-l09",
+  "file": "public/voice/nani-g6-a-l09/nani-g6-a-l09-char-r223.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "nani-g6-a-l09"
    }
   ]
  }
