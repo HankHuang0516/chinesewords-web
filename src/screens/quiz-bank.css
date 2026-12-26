@@ -49,6 +49,13 @@
 .quiz-bank-choice-correct {
   outline: 4px solid var(--ok);
 }
+/* 答題提示原本沒有底：寬螢幕時字直接壓在紅色舞台上看不清。底牌跟題幹同一套。 */
+.quiz-bank-screen .quiz-correct .build-prompt {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 8px 16px;
+  box-shadow: var(--shadow-1);
+}
 .quiz-bank-count {
   font-size: var(--fs-md);
 }
