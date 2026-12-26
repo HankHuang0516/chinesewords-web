@@ -1,0 +1,87 @@
+// 2026-12-26 逐字對教育部筆順學習網：236 個字的先後或方向是大陸寫法（忄、艹、馬、戈、戶、母…），整類改掉。
+import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { Lesson } from '../src/data/types';
+
+type Medians = number[][][];
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+const files = readdirSync('public/content').filter((f) => /\d\d\.json$/.test(f));
+const lessons: Lesson[] = files.map((f) => json(`public/content/${f}`));
+const cards = lessons.flatMap((l) => l.chars.map((c) => ({ id: l.id, char: c.char, medians: c.hanziWriter.medians as Medians })));
+const rules = json('data/stroke-order.json') as { like: { ref: string; strokes: [number, number]; chars: Record<string, number> }[]; left_to_right: Record<string, number[]>; right_to_left: Record<string, number[]> };
+const g0v = (m: Medians) => m.every((s) => s.every(([x, y]) => x % 4 === 0 && (900 - y) % 4 === 0));
+const first = (char: string) => cards.find((c) => c.char === char)!.medians;
+const width = (s: number[][]) => Math.abs(s[s.length - 1][0] - s[0][0]);
+const height = (s: number[][]) => Math.abs(s[s.length - 1][1] - s[0][1]);
+
+/** 每一筆的中點（框成一樣大）最像對方的第幾筆：先後一樣時，換任兩筆都只會更不像。 */
+function sameOrder(a: Medians, b: Medians) {
+  const unit = (m: Medians) => {
+    const [xs, ys] = [0, 1].map((k) => m.flat().map((p) => p[k]));
+    const [x, y, w, h] = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs) || 1, Math.max(...ys) - Math.min(...ys) || 1];
+    return m.map((s) => [...Array(5).keys()].flatMap((k) => { const p = s[Math.round((k / 4) * (s.length - 1))]; return [(p[0] - x) / w, (p[1] - y) / h]; }));
+  };
+  const [p, q] = [unit(a), unit(b)];
+  const far = (i: number, j: number) => Math.min(...[q[j], [8, 9, 6, 7, 4, 5, 2, 3, 0, 1].map((k) => q[j][k])].map((t) => Math.hypot(...t.map((v, k) => v - p[i][k]))));
+  for (let i = 0; i < p.length; i++) for (let j = 0; j < i; j++) if (far(i, i) + far(j, j) > far(i, j) + far(j, i) + 0.35) return false;
+  return true;
+}
+
+describe('筆順照教育部', () => {
+  it('部件的先後跟標準那個字一樣', () => {
+    const wrong = rules.like.flatMap(({ ref, strokes: [from, to], chars }) => {
+      const standard = cards.find((c) => c.char === ref && g0v(c.medians))!.medians.slice(from - 1, to);
+      return Object.entries(chars).flatMap(([char, at]) => cards.filter((c) => c.char === char && !g0v(c.medians))
+        .filter((c) => !sameOrder(c.medians.slice(at - 1, at + to - from), standard)).map((c) => `${c.id} ${char}`));
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it('同一個字在不同課，先後一樣', () => {
+    const standard = new Map(cards.filter((c) => g0v(c.medians)).map((c) => [c.char, c.medians]));
+    expect(cards.filter((c) => standard.has(c.char) && !sameOrder(c.medians, standard.get(c.char)!)).map((c) => `${c.id} ${c.char}`)).toEqual([]);
+  });
+
+  it('筆數一樣、字形不同的（蔬、吶）換成標準那一份', () => {
+    const { copy_same_count: chars } = json('data/stroke-fixes.json') as { copy_same_count: string };
+    expect(chars).toBe('吶蔬');
+    for (const ch of chars) expect(cards.filter((c) => c.char === ch).every((c) => g0v(c.medians)), ch).toBe(true);
+  });
+
+  it('幾個最常見的：忄 第二筆是長豎、馬第一筆是豎、艹 第三筆是橫、匕的第一筆由左到右', () => {
+    for (const ch of '情性怪快忙懂') expect(height(first(ch)[1]), ch).toBeGreaterThan(400);
+    for (const ch of '馬騎駛驗') expect(height(first(ch)[0]), ch).toBeGreaterThan(width(first(ch)[0]));
+    for (const ch of '花草藥藝蘿') expect(width(first(ch)[2]), ch).toBeGreaterThan(height(first(ch)[2]));
+    for (const [name, sign] of [['left_to_right', 1], ['right_to_left', -1]] as const) {
+      for (const [char, strokes] of Object.entries(rules[name])) for (const c of cards.filter((x) => x.char === char)) for (const k of strokes) {
+        const s = c.medians[k - 1];
+        expect((s[s.length - 1][0] - s[0][0]) * sign, `${c.id} ${char} 第 ${k} 筆`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('舊的寫法（性：點、點、豎）會被擋；沒對過筆順的新字也會被擋', () => {
+    const root = mkdtempSync(join(tmpdir(), 'stroke-order-'));
+    try {
+      mkdirSync(join(root, 'data')); mkdirSync(join(root, 'public/content'), { recursive: true });
+      for (const f of ['stroke-fixes.json', 'stroke-order.json', 'other-readings.json']) copyFileSync(`data/${f}`, join(root, 'data', f));
+      const take = (char: string, standard: boolean) => lessons.flatMap((l) => l.chars).find((c) => c.char === char && g0v(c.hanziWriter.medians as Medians) === standard)!;
+      const run = (chars: unknown[]) => {
+        writeFileSync(join(root, 'public/content/x-01.json'), JSON.stringify({ id: 'x-01', chars }));
+        return spawnSync('python3', ['tools/fix_char_pages.py', root, '--check'], { encoding: 'utf8' });
+      };
+      const [qing, xing] = [take('情', true), structuredClone(take('性', false))];
+      expect(run([qing, xing]).status).toBe(0);
+      for (const list of [xing.hanziWriter.strokes, xing.hanziWriter.medians] as unknown[][]) [list[1], list[2]] = [list[2], list[1]];
+      expect(run([qing, xing]).stdout).toContain('性 幾畫／筆順');
+      const order = json('data/stroke-order.json');
+      const school = [...(order.checked as string)].find((ch) => ch !== '性' && !rules.like.some((r) => ch in r.chars))!;
+      writeFileSync(join(root, 'data/stroke-order.json'), JSON.stringify({ ...order, checked: order.checked.replace(school, '') }));
+      expect(run([take(school, false)]).stdout).toContain('還沒對過教育部的先後');
+    } finally { rmSync(root, { recursive: true, force: true }); }
+    expect(execFileSync('python3', ['tools/fix_char_pages.py', '.', '--check'], { encoding: 'utf8' })).toContain('PASS');
+  });
+});
