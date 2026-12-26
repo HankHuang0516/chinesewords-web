@@ -148,12 +148,37 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
         apply(fresh, 'new');
       }
     };
+    // A second physical click can land on the map's own back button after
+    // the first return has already completed. Suppress that co-located burst
+    // without delaying normal traversal through the learning steps.
+    let lastBack: { hash: string; at: number; x: number; y: number } | null = null;
+    const backLabels = new Set(['回首頁', '回上一步', '回地圖', '返回', '返回上一步', '回選範圍']);
+    const guardBackBurst = (event: MouseEvent) => {
+      const button = event.target instanceof window.Element ? event.target.closest('button') : null;
+      const label = (button?.getAttribute('aria-label') || button?.textContent || '').trim();
+      if (!event.isTrusted || event.detail === 0 || !button || !backLabels.has(label)) {
+        lastBack = null;
+        return;
+      }
+      const next = { hash: active.current.hash, at: event.timeStamp, x: event.clientX, y: event.clientY };
+      const mapExit = label === '回首頁' && /^#\/lesson\/[a-z0-9]+(?:-[a-z0-9]+)+$/.test(next.hash);
+      if (mapExit && lastBack && lastBack.hash.startsWith(next.hash + '/') &&
+          next.at - lastBack.at < 180 && Math.hypot(next.x - lastBack.x, next.y - lastBack.y) <= 16) {
+        lastBack.at = next.at;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      lastBack = next;
+    };
+    window.addEventListener('click', guardBackBurst, true);
     window.addEventListener('scroll', savePosition, { passive: true });
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
     return () => {
       clearTraversal();
       history.scrollRestoration = oldRestoration;
+      window.removeEventListener('click', guardBackBurst, true);
       window.removeEventListener('scroll', savePosition);
       window.removeEventListener('popstate', sync);
       window.removeEventListener('hashchange', sync);
