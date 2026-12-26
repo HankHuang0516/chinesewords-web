@@ -47,8 +47,14 @@ for (const screen of ['stroke', 'quiz', 'story'] as const) {
       await page.waitForTimeout(500);
       const clicks = await page.evaluate(() => window.burstClickLog.slice(-2));
       console.log('trusted mouse click timing:', clicks.map(({ label, at, hash, trusted }) => ({ label, at, hash, trusted })));
-      await expect(page).toHaveURL(gap < 180 ? map : home);
-      if (gap < 180) {
+      // Slow dispatch (e.g. loaded WebKit) can stretch the intended 40/100ms
+      // gap past the 180ms burst-guard window; then the second click is a
+      // legitimate separate press and must reach home. Assert against the
+      // measured interval, not the intended one, so fast runs still verify
+      // the guard and slow runs do not flake on dispatch speed.
+      const actualGap = clicks.length === 2 ? clicks[1].at - clicks[0].at : gap;
+      await expect(page).toHaveURL(actualGap < 180 ? map : home);
+      if (actualGap < 180) {
         await page.getByRole('button', {name:'回首頁',exact:true}).click();
         await expect(page).toHaveURL(home);
       }
