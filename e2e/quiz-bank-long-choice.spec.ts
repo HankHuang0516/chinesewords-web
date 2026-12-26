@@ -23,7 +23,7 @@ test('題庫的長選項：字都在按鈕裡，按鈕都在畫面裡', async ({
     await page.goto(`./#/lesson/${lesson.id}/quiz-bank`);
     await page.reload();
     await expect(page.getByTestId('quiz-bank-stem')).toHaveText(item.stem);
-    for (const [width, height] of [[360, 640], [390, 844], [768, 1024]]) {
+    for (const [width, height] of [[360, 640], [360, 740], [390, 844], [768, 1024]]) {
       await page.setViewportSize({ width, height });
       const boxes = await page.getByTestId('quiz-bank-choice').evaluateAll((els) => els.map((el) => {
         const range = document.createRange();
@@ -39,6 +39,8 @@ test('題庫的長選項：字都在按鈕裡，按鈕都在畫面裡', async ({
       expect(boxes).toHaveLength(4);
       const next = (await page.getByTestId('btn-bank-next').boundingBox())!;
       expect(next.y + next.height, `${item.id} ${width}x${height} 下一題要在畫面裡`).toBeLessThanOrEqual(height);
+      const over = await page.evaluate(() => { const e = document.scrollingElement!; return e.scrollHeight - e.clientHeight; });
+      if (width < 768) expect(over, `${item.id} ${width}x${height} 不用捲`).toBeLessThanOrEqual(1);
       for (const b of boxes) {
         const at = `${item.id} ${width} 寬「${b.said}」`;
         expect(b.torn, `${at} 詞被切成兩行`).toEqual([]);
