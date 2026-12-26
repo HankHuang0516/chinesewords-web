@@ -63,3 +63,11 @@
 ## 看板 #1060 老師補錄（康軒一下）（2026-12-25）
 
 「和」照畫面念 ㄏㄢˋ，共 2 段（同檔換文字 2 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #1029 老師補錄（康軒一下）（2026-12-25）
+
+康軒一年級最後補錄。共 16 段（新增 6 段，條目在 `docs/voice/manifest-additions-k1029.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #1029 老師補錄（康軒一上）（2026-12-25）
+
+康軒一年級最後補錄。共 1 段（新增 1 段，條目在 `docs/voice/manifest-additions-k1029.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
