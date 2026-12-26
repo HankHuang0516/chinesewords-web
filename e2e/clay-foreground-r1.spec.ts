@@ -60,7 +60,7 @@ test('家長頁保留紀錄與備份，逐字紀錄改用卡片', async ({ page 
 test('關於頁資料來源與說明圓鈕可定位，原連結仍長按', async ({ page }) => {
   await page.goto('./#/about');
   await page.getByRole('button', { name: '使用說明' }).click();
-  await expect(page.getByText('教材另作例句', { exact: false })).toBeFocused();
+  await expect(page.getByText('例句、測驗和故事是另外寫的', { exact: false })).toBeFocused();
   await page.getByRole('button', { name: '資料來源', exact: true }).click();
   await expect(page.getByRole('heading', { name: /資料來源連結/ })).toBeFocused();
   await expect(page.getByTestId('about-link').first()).toHaveAccessibleName(/長按 2 秒/);

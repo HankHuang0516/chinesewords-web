@@ -123,7 +123,7 @@ export function About({ onBack }: { onBack: () => void }) {
               {builtAt ? <><strong>本版更新：</strong>{builtAt.endsWith(' +0800') ? `${builtAt.slice(0, -6)}（台灣時間）` : builtAt}</> : '目前無法讀取本版更新時間'}
             </p>
           )}
-          <p ref={help} tabIndex={-1}><strong>國小認字寫字</strong>：聽讀、寫字、拼詞，一步一步學。教材另作例句、測驗與故事。</p>
+          <p ref={help} tabIndex={-1}><strong>國小認字寫字</strong>：聽讀、寫字、拼詞，一步一步學。例句、測驗和故事是另外寫的，不是課本原文。</p>
           <p>進度只存在這台裝置。我們不放廣告、不用 cookie、不收集個人資料；網站主機會做不含個人資料的流量統計。</p>
         </div>
       </section>

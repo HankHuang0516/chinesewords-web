@@ -26,13 +26,7 @@ const BOOK_ID_RE = /^(kangxuan|nani|hanlin)-g([1-6])-([ab])$/;
  * 名單上的書如果已經沒有半句，檢查也會失敗，不會一直留著。
  */
 export const STORY_CUT_PENDING = new Set([
-  'hanlin-g2-a-l01', 'hanlin-g2-a-l02', 'hanlin-g2-a-l03', 'hanlin-g2-a-l04',
-  'hanlin-g2-a-l05', 'hanlin-g2-b-l10', 'hanlin-g2-b-l11', 'nani-g3-a-l06',
-  'nani-g4-a-l01', 'nani-g4-a-l02', 'nani-g4-a-l03', 'nani-g4-a-l04',
-  'nani-g4-a-l05', 'nani-g4-a-l06', 'nani-g4-a-l07', 'nani-g4-a-l08',
-  'nani-g4-a-l09', 'nani-g4-a-l10', 'nani-g4-a-l11', 'nani-g4-a-l12',
-  'nani-g4-b-l01', 'nani-g4-b-l05', 'nani-g4-b-l06', 'nani-g4-b-l07',
-  'nani-g4-b-l09', 'nani-g4-b-l10', 'nani-g4-b-l12',
+  'nani-g4-a-l01', 'nani-g4-a-l04', 'nani-g4-a-l07',
 ]);
 
 export function storyPageCut(text) {
