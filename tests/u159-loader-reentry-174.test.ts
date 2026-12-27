@@ -15,7 +15,7 @@ const index = JSON.parse(readFileSync(new URL('../public/content/index.json', im
 const lesson = JSON.parse(readFileSync(new URL('../public/content/bpmf-01.json', import.meta.url), 'utf8'));
 const main = () => document.querySelector('main')?.textContent ?? '';
 const btn = (id:string) => document.querySelector<HTMLButtonElement>(`[data-testid="${id}"]`);
-async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=false) {
+async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=false, wrongLessonResponse?: { value: unknown }) {
  dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/'+hash, virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
  for (const k of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame','scrollY']) vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
@@ -23,7 +23,7 @@ async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=
  vi.resetModules();
  const i=vi.fn(async()=> new Response(indexFails?'':JSON.stringify(index),{status:indexFails?404:200}));
  let finish: ((r: Response) => void) | undefined;
- const l=vi.fn(async()=> { if (deferLesson) { deferLesson=false; return new Promise<Response>(resolve => {finish=resolve;}); } return new Response(lessonFails?'':JSON.stringify(lesson),{status:lessonFails?404:200}); });
+ const l=vi.fn(async()=> { if (wrongLessonResponse) { const v=wrongLessonResponse.value; wrongLessonResponse=undefined; return new Response(JSON.stringify(v),{status:200}); } if (deferLesson) { deferLesson=false; return new Promise<Response>(resolve => {finish=resolve;}); } return new Response(lessonFails?'':JSON.stringify(lesson),{status:lessonFails?404:200}); });
  vi.stubGlobal('fetch',vi.fn((u:string)=>u.endsWith('/index.json')?i():u.endsWith('/bpmf-01.json')?l():Promise.reject(new Error('unexpected fixture URL '+u))));
  const {default:App}=await import('../src/App');
  root=createRoot(document.getElementById('root')!);
@@ -105,6 +105,20 @@ test('離開載入中的舊課後才收到404，不得蓋掉首頁；再次進�
  await act(async()=>io.finishDeferred404());
  console.log('late lesson 404 after leaving',main().slice(0,100));
  expect(btn('lesson-card')).toBeTruthy();
+ await click('lesson-card');
+ expect(io.l.mock.calls.length).toBe(2);
+ expect(btn('station')).toBeTruthy();
+});
+
+
+test.each([
+ ['另一課', JSON.parse(readFileSync(new URL('../public/content/bpmf-02.json', import.meta.url), 'utf8'))],
+ ['null', null],
+])('教材200卻回傳%s，顯示錯誤且返回後可重新進課', async (_name, value) => {
+ const io=await open('#/lesson/bpmf-01',false,false,false,{value});
+ console.log('wrong response screen',main().slice(0,100),'requests',io.l.mock.calls.length);
+ expect(main()).toContain('這一課還沒準備好');
+ await click('btn-error-home');
  await click('lesson-card');
  expect(io.l.mock.calls.length).toBe(2);
  expect(btn('station')).toBeTruthy();

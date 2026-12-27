@@ -36,12 +36,15 @@ export async function fetchJsonWithRetry<T>(
   }
 }
 
-function fetchJson<T>(url: string): Promise<T> {
+function fetchJson<T>(url: string, validate?: (value: T) => void): Promise<T> {
   let p = cache.get(url) as Promise<T> | undefined;
   if (!p) {
-    p = fetchJsonWithRetry<T>(url);
+    p = fetchJsonWithRetry<T>(url).then((value) => {
+      validate?.(value);
+      return value;
+    });
     cache.set(url, p);
-    // 失敗（404）不要留在 cache，下次進來重新試
+    // 404 或不符教材身分的回應不要留在 cache，下次進來重新試
     p.catch(() => cache.delete(url));
   }
   return p;
@@ -56,5 +59,9 @@ export function loadIndex(): Promise<LessonIndex> {
 }
 
 export function loadLesson(id: string): Promise<Lesson> {
-  return fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`);
+  return fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`, (lesson) => {
+    // A successful HTTP response may still contain an unrelated lesson
+    // or null. Never cache it under the requested lesson ID.
+    if (!lesson || lesson.id !== id) throw new Error('LESSON_RESPONSE_MISMATCH');
+  });
 }
