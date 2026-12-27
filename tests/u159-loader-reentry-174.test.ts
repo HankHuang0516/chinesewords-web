@@ -15,13 +15,13 @@ const index = JSON.parse(readFileSync(new URL('../public/content/index.json', im
 const lesson = JSON.parse(readFileSync(new URL('../public/content/bpmf-01.json', import.meta.url), 'utf8'));
 const main = () => document.querySelector('main')?.textContent ?? '';
 const btn = (id:string) => document.querySelector<HTMLButtonElement>(`[data-testid="${id}"]`);
-async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=false, wrongLessonResponse?: { value: unknown }) {
+async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=false, wrongLessonResponse?: { value: unknown }, wrongIndexResponse?: { value: unknown }) {
  dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/'+hash, virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
  for (const k of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame','scrollY']) vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
  vi.spyOn(console,'error').mockImplementation(()=>{});
  vi.resetModules();
- const i=vi.fn(async()=> new Response(indexFails?'':JSON.stringify(index),{status:indexFails?404:200}));
+ const i=vi.fn(async()=> { if (wrongIndexResponse) { const value=wrongIndexResponse.value; wrongIndexResponse=undefined; return new Response(JSON.stringify(value),{status:200}); } return new Response(indexFails?'':JSON.stringify(index),{status:indexFails?404:200}); });
  let finish: ((r: Response) => void) | undefined;
  const l=vi.fn(async()=> { if (wrongLessonResponse) { const v=wrongLessonResponse.value; wrongLessonResponse=undefined; return new Response(JSON.stringify(v),{status:200}); } if (deferLesson) { deferLesson=false; return new Promise<Response>(resolve => {finish=resolve;}); } return new Response(lessonFails?'':JSON.stringify(lesson),{status:lessonFails?404:200}); });
  vi.stubGlobal('fetch',vi.fn((u:string)=>u.endsWith('/index.json')?i():u.endsWith('/bpmf-01.json')?l():Promise.reject(new Error('unexpected fixture URL '+u))));
@@ -122,4 +122,13 @@ test.each([
  await click('lesson-card');
  expect(io.l.mock.calls.length).toBe(2);
  expect(btn('station')).toBeTruthy();
+});
+
+test('索引HTTP200回傳null，顯示錯誤且回首頁重新載入',async()=>{
+ const io=await open('#/',false,false,false,undefined,{value:null});
+ console.log('null index screen',main().slice(0,100),'requests',io.i.mock.calls.length);
+ expect(main()).toContain('這一課還沒準備好');
+ await click('btn-error-home');
+ expect(io.i.mock.calls.length).toBe(2);
+ expect(btn('lesson-card')).toBeTruthy();
 });
