@@ -86,6 +86,13 @@ export function loadLesson(id: string): Promise<Lesson> {
       throw new Error('LESSON_RESPONSE_INVALID');
     if (!Array.isArray(lesson.chars) || lesson.chars.some(char => !char || typeof char !== 'object'))
       throw new Error('LESSON_RESPONSE_INVALID');
+    // The map resumes from the first unlearned card in chars, while its
+    // visible stations and quiz unlocks come from groups. Both must describe
+    // the same ordered symbols; otherwise a child can have no playable station.
+    const stations = lesson.groups.flat();
+    if (lesson.groups.some(group => group.length === 0)) throw new Error('LESSON_RESPONSE_INVALID');
+    if (stations.length !== lesson.chars.length || stations.some((symbol, i) => symbol !== lesson.chars[i].char))
+      throw new Error('LESSON_RESPONSE_INVALID');
     // CharFlow reads both arrays even on the image-memory step. Empty
     // arrays are valid; absent or non-array data must not enter the cache.
     for (const char of lesson.chars) {
