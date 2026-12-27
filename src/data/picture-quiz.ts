@@ -1,4 +1,5 @@
 import type { Lesson } from './types';
+import type { PictureQuestionSnapshot, QuizMistakeInput } from '../progress/progress';
 import { questionSequence } from './question-sequence';
 import imageMemoryRows from './bpmf-image-memory.json';
 import alike from './bpmf-alike.json';
@@ -61,15 +62,44 @@ export function pictureQuizOptions(lesson: Lesson, groupIndex: number, idx: numb
   return seededShuffle([answer, ...others, ...fill], `picquiz-${seed}`);
 }
 
-export function pictureQuizQuestions(lesson: Lesson, groupIndex: number) {
+// Before #905 the two kinds were emitted next to each other for each symbol.
+function legacyPictureQuizQuestions(lesson: Lesson, groupIndex: number) {
   const chars = (lesson.groups[groupIndex] ?? [])
     .map(char => lesson.chars.find(item => item.char === char))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
-  const questions = chars.flatMap(target => [
+  return chars.flatMap(target => [
     { kind: 'pic-to-sym' as const, target },
     { kind: 'sym-to-pic' as const, target },
   ]);
+}
+
+export function pictureQuizQuestions(lesson: Lesson, groupIndex: number) {
+  const questions = legacyPictureQuizQuestions(lesson, groupIndex);
   // #905：同一符號兩種題型不得相鄰（修前每符號連出兩次同例詞）；
   // 以符號為 prompt 重排，exact 以題型+符號去重。只剩 1 符號時兩題型相鄰為具名例外。
   return questionSequence(questions, (q) => `${q.kind}|${q.target.char}`, (q) => q.target.char);
+}
+
+
+/** Old backups have only an index. Never infer which order was used from a date:
+ * a browser may still be running an older release. Show details only if both
+ * known orders identify the same question, or a new record has its snapshot. */
+export function pictureMistakeQuestion(lesson: Lesson, groupIndex: number, mistake: QuizMistakeInput): PictureQuestionSnapshot | undefined {
+  const saved = mistake.pictureQuestion;
+  if (saved !== undefined) {
+    if (saved && (saved.kind === 'pic-to-sym' || saved.kind === 'sym-to-pic')
+      && typeof saved.targetSymbol === 'string' && saved.targetSymbol.trim()
+      && typeof saved.targetWord === 'string' && saved.targetWord.trim()
+      && typeof saved.choseLabel === 'string' && saved.choseLabel.trim()
+      && saved.targetSymbol !== mistake.chose) return saved;
+    return undefined;
+  }
+  const current = pictureQuizQuestions(lesson, groupIndex)[mistake.itemIndex];
+  const old = legacyPictureQuizQuestions(lesson, groupIndex)[mistake.itemIndex];
+  if (!current || !old || current.kind !== old.kind || current.target.char !== old.target.char
+    || current.target.char === mistake.chose) return undefined;
+  return {
+    kind: current.kind, targetSymbol: current.target.char, targetWord: repWord(current.target.say),
+    choseLabel: current.kind === 'pic-to-sym' ? mistake.chose : symbolWord(mistake.chose) || mistake.chose,
+  };
 }
