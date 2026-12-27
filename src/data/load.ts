@@ -119,6 +119,10 @@ export function loadLesson(id: string): Promise<Lesson> {
         if (!Array.isArray(median) || median.length < 2) throw new Error('LESSON_RESPONSE_INVALID');
         if (median.some(point => !Array.isArray(point) || point.length !== 2 || point.some(n => !Number.isFinite(n))))
           throw new Error('LESSON_RESPONSE_INVALID');
+        // A zero-length median cannot advance the clay writing projection.
+        // Adjacent duplicate points are OK if the complete stroke has direction.
+        if (!median.some(([x, y]) => x !== median[0][0] || y !== median[0][1]))
+          throw new Error('LESSON_RESPONSE_INVALID');
       }
     }
     if (!Array.isArray(lesson.quizzes)) throw new Error('LESSON_RESPONSE_INVALID');
