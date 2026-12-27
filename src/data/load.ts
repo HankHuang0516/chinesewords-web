@@ -37,12 +37,15 @@ export async function fetchJsonWithRetry<T>(
   }
 }
 
-function fetchJson<T>(url: string): Promise<T> {
+function fetchJson<T>(url: string, validate?: (value: T) => void): Promise<T> {
   let p = cache.get(url) as Promise<T> | undefined;
   if (!p) {
-    p = fetchJsonWithRetry<T>(url);
+    p = fetchJsonWithRetry<T>(url).then((value) => {
+      validate?.(value);
+      return value;
+    });
     cache.set(url, p);
-    // 失敗（404）不要留在 cache，下次進來重新試
+    // 404 或不符教材身分的回應不要留在 cache，下次進來重新試
     p.catch(() => cache.delete(url));
   }
   return p;
@@ -84,7 +87,11 @@ export function loadLesson(id: string): Promise<Lesson> {
   const supplement = Promise.all(['quiz-bank-222-a.json', 'quiz-bank-222-b.json'].map(
     (f) => fetchJson<Record<string, QuizBankItem[]>>(`${CONTENT_BASE}${f}`).catch(() => ({} as Record<string, QuizBankItem[]>)),
   )).then((parts) => parts.flatMap((part) => part[id] ?? []));
-  const p = Promise.all([fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`), supplement, loadLessonMedia(id)]).then(([lesson, extra]) => ({
+  const rawLesson = fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`, (lesson) => {
+    // Verify identity before the raw HTTP promise can become a cache hit.
+    if (!lesson || lesson.id !== id) throw new Error('LESSON_RESPONSE_MISMATCH');
+  });
+  const p = Promise.all([rawLesson, supplement, loadLessonMedia(id)]).then(([lesson, extra]) => ({
     ...lesson,
     quizBank: [...(lesson.quizBank ?? []), ...extra],
     chars: lesson.chars.map(char => ({ ...char, otherReadings: otherReadingPairs(char.otherReadings), words: char.words.map(fix), sentences: char.sentences.map(fix) })),
