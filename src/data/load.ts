@@ -150,6 +150,13 @@ export function loadLesson(id: string): Promise<Lesson> {
     // The writing screen reads the stroke algorithms' geometry directly.
     // Reject truncated geometry before caching; retain authoring data exactly.
     for (const char of lesson.chars) {
+      // Word flow uses w for the spoken prompt and distractors, and ruby
+      // for actual answer slots. They must refer to the same nonempty word.
+      for (const word of char.words) {
+        if (typeof word.w !== 'string' || !word.w.trim()) throw new Error('LESSON_RESPONSE_INVALID');
+        if (!Array.isArray(word.ruby) || word.ruby.map(r => r.c).join('') !== word.w)
+          throw new Error('LESSON_RESPONSE_INVALID');
+      }
       const writer = char.hanziWriter;
       if (!writer || typeof writer !== 'object') throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(writer.strokes)) throw new Error('LESSON_RESPONSE_INVALID');
