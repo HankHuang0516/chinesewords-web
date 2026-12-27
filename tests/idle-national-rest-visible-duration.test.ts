@@ -22,7 +22,6 @@ async function open(time='2026-12-27T10:00:00',already=false){
  root=createRoot(document.getElementById('root')!);await act(async()=>root!.render(React.createElement(RestReminder)));
 }
 async function play(s:number){while(s>0){interact();const n=Math.min(60,s);await tick(n*1000);s-=n;}}
-async function otherTab(notify=true){localStorage.setItem(marker,date());if(notify)await act(async()=>window.dispatchEvent(new dom!.window.StorageEvent('storage',{key:marker,newValue:date(),storageArea:localStorage})));}
 afterEach(async()=>{if(root)await act(async()=>root!.unmount());dom?.window.close();root=undefined;dom=undefined;vi.clearAllTimers();vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 
