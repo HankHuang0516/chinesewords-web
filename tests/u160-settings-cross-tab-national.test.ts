@@ -97,3 +97,47 @@ test('設定寫入遭拒，不假稱選項已保存，恢復後再操作可存',
  expect(document.body.textContent).toContain('原有設定未變更');
  await click('setting-hand-left');expect(read()).toMatchObject({voice:false,volume:'quiet',hand:'left'});
 });
+
+test('國小恢復可見，在遲到 storage 前同步關語音及音量',async()=>{
+ await open();vi.mocked(speechModule.stopSaying).mockClear();
+ Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+ await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
+ await remote({voice:false,volume:'quiet'},false);
+ Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+ await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
+ expect(settingsModule.currentSettings()).toMatchObject({voice:false,volume:'quiet'});
+ expect(get('setting-voice').getAttribute('aria-pressed')).toBe('false');
+ expect(get('setting-volume-quiet').getAttribute('aria-pressed')).toBe('true');
+ expect(speechModule.stopSaying).toHaveBeenCalledTimes(1);
+});
+test('國小 pageshow 恢復，語音關閉不等 storage 通知',async()=>{
+ await open();vi.mocked(speechModule.stopSaying).mockClear();
+ await remote({voice:false,strokeSpeed:'slow'},false);
+ await act(async()=>window.dispatchEvent(new dom!.window.PageTransitionEvent('pageshow',{persisted:true})));
+ expect(settingsModule.currentSettings()).toMatchObject({voice:false,strokeSpeed:'slow'});
+ expect(get('setting-voice').getAttribute('aria-pressed')).toBe('false');
+ expect(get('setting-stroke-speed-slow').getAttribute('aria-pressed')).toBe('true');
+ expect(speechModule.stopSaying).toHaveBeenCalledTimes(1);
+});
+test('國小恢復可見時只讀最新慣用手，不回寫或中止開啟的語音',async()=>{
+ await open();vi.mocked(speechModule.stopSaying).mockClear();
+ await remote({hand:'left'},false);
+ const writes=vi.spyOn(dom!.window.Storage.prototype,'setItem');
+ await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
+ expect(settingsModule.currentSettings()).toMatchObject({voice:true,hand:'left'});
+ expect(get('setting-hand-left').getAttribute('aria-pressed')).toBe('true');
+ expect(speechModule.stopSaying).not.toHaveBeenCalled();
+ expect(writes).not.toHaveBeenCalled();
+});
+test('國小 QA pageshow 僅重新讀取 QA 設定，不串入正式紀錄',async()=>{
+ await open(true);
+ await remote({voice:true,volume:'quiet'},false);
+ await remote({voice:false,volume:'normal'},false,key);
+ const writes=vi.spyOn(dom!.window.Storage.prototype,'setItem');
+ await act(async()=>window.dispatchEvent(new dom!.window.PageTransitionEvent('pageshow',{persisted:true})));
+ expect(settingsModule.currentSettings()).toMatchObject({voice:true,volume:'quiet'});
+ expect(get('setting-voice').getAttribute('aria-pressed')).toBe('true');
+ expect(get('setting-volume-quiet').getAttribute('aria-pressed')).toBe('true');
+ expect(read(key)).toMatchObject({voice:false,volume:'normal'});
+ expect(writes).not.toHaveBeenCalled();
+});
