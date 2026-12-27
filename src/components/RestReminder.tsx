@@ -9,19 +9,30 @@ export const REST_AFTER_SECONDS = 12 * 60;
 export function RestReminder() {
   const [show, setShow] = useState(false);
   const seconds = useRef(0);
+  const shownOn = useRef<string | null>(null);
   const lastActive = useRef(Date.now());
   useEffect(() => {
-    const today = new Date().toDateString();
-    try { if (localStorage.getItem(storageKey('chinesewords-rest-shown')) === today) return; } catch { /* 繼續 */ }
     const active = () => { lastActive.current = Date.now(); };
     const events = ['pointerdown', 'keydown', 'touchstart'] as const;
     events.forEach((e) => window.addEventListener(e, active, { passive: true }));
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
       if (Date.now() - lastActive.current > 90_000) return;
+      // The page can stay open overnight, and another tab may already have
+      // reminded today. Check the current day and latest marker, not only at mount.
+      const today = new Date().toDateString();
+      if (shownOn.current === today) return;
+      try {
+        if (localStorage.getItem(storageKey('chinesewords-rest-shown')) === today) {
+          shownOn.current = today;
+          seconds.current = 0;
+          return;
+        }
+      } catch { /* 同頁記憶仍可用 */ }
       seconds.current += 1;
       if (seconds.current >= REST_AFTER_SECONDS) {
-        window.clearInterval(timer);
+        shownOn.current = today;
+        seconds.current = 0;
         try { localStorage.setItem(storageKey('chinesewords-rest-shown'), today); } catch { /* 本次仍顯示 */ }
         setShow(true);
       }
