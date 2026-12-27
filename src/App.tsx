@@ -270,7 +270,7 @@ export default function App() {
 
   // 休息提醒：實際遊玩 12 分鐘（前景＋有互動）後，圓圓溫和說今天到這裡。
   // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
-  const playClockRef = useRef<PlayClock>(createPlayClock(Date.now()));
+  const playClockRef = useRef<PlayClock>(createPlayClock(performance.now()));
   const playClockVisibleRef = useRef(document.visibilityState === 'visible');
   const [restLine, setRestLine] = useState<CompanionLine | null>(null);
   // 看板 #204：休息提醒是對話視窗類 overlay，點視窗外或非按鈕區即消失，
@@ -302,8 +302,11 @@ export default function App() {
       playClockRef.current = { ...playClockRef.current, activeMs: 0 };
       restPendingRef.current = false;
     };
-    const advance = (now: number, visible: boolean, interacted = false) => {
-      const today = localDateKey(new Date(now));
+    const advance = (wallNow: number, visible: boolean, interacted = false) => {
+      // Elapsed play time must not jump on a system clock correction; only
+      // the calendar-day marker follows the wall clock.
+      const now = performance.now();
+      const today = localDateKey(new Date(wallNow));
       const previousDay = restClockDayRef.current;
       if (previousDay !== today) {
         const marker = readLatestProgress().current.restRemindedOn;

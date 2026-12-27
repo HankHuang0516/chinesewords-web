@@ -20,7 +20,7 @@ const banner=()=>document.querySelector('[data-testid="rest-banner"]');
 const step=async(ms:number)=>act(async()=>{vi.advanceTimersByTime(ms);});
 const key=()=>act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydown',{key:'a'})));
 async function open(hash='#/settings',time='2026-12-27T10:00:00'){
- vi.useFakeTimers();vi.setSystemTime(new Date(time));
+ vi.useFakeTimers({toFake:["Date","performance","setTimeout","clearTimeout","setInterval","clearInterval"]});vi.setSystemTime(new Date(time));
  dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/'+hash,virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
  for(const k of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent','StorageEvent','scrollY'])vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);vi.stubGlobal('requestAnimationFrame',(fn:FrameRequestCallback)=>setTimeout(()=>fn(16),16));
