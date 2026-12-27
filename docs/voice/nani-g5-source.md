@@ -70,3 +70,7 @@
 ## 看板 生字念法 老師補錄（2026-12-25）
 
 總複習默寫要聽得出是哪個字，生字念法都帶詞，共 1 段（同檔換文字 1 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #809 老師補錄（2026-12-25）
+
+原本沒有錄音的故事頁，老師錄音共 8 段（新增 8 段，條目在 `docs/voice/manifest-additions-story242.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
