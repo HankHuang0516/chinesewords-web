@@ -103,9 +103,14 @@ export function loadLesson(id: string): Promise<Lesson> {
   const supplement = Promise.all(['quiz-bank-222-a.json', 'quiz-bank-222-b.json'].map(
     (f) => fetchJson<Record<string, QuizBankItem[]>>(`${CONTENT_BASE}${f}`).catch(() => ({} as Record<string, QuizBankItem[]>)),
   )).then((parts) => parts.flatMap((part) => part[id] ?? []));
-  const rawLesson = fetchJson<Lesson>(`${CONTENT_BASE}${id}.json`, (lesson) => {
+  const lessonUrl = `${CONTENT_BASE}${id}.json`;
+  const rawLesson = fetchJson<Lesson>(lessonUrl, (lesson) => {
     // Verify identity before the raw HTTP promise can become a cache hit.
     if (!lesson || lesson.id !== id) throw new Error('LESSON_RESPONSE_MISMATCH');
+    // The map consumes these fields directly, outside normalization.
+    if (typeof lesson.title !== 'string') throw new Error('LESSON_RESPONSE_INVALID');
+    if (!Array.isArray(lesson.groups) || lesson.groups.some(group => !Array.isArray(group) || group.some(char => typeof char !== 'string')))
+      throw new Error('LESSON_RESPONSE_INVALID');
   });
   const p = Promise.all([rawLesson, supplement, loadLessonMedia(id)]).then(([lesson, extra]) => ({
     ...lesson,
@@ -115,6 +120,11 @@ export function loadLesson(id: string): Promise<Lesson> {
     story: { ...lesson.story, pages: lesson.story.pages.map(fix) },
   }));
   lessons.set(id, p);
-  p.catch(() => lessons.delete(id));
+  p.catch(() => {
+    lessons.delete(id);
+    // Normalization may fail even when the HTTP promise fulfilled. Evict
+    // that raw response too, so the next visit can fetch corrected content.
+    if (cache.get(lessonUrl) === rawLesson) cache.delete(lessonUrl);
+  });
   return p;
 }
