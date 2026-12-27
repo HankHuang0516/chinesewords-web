@@ -22,6 +22,11 @@ async function partTexts(page: Page, lesson: string, index: number): Promise<str
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.waitForTimeout(300);
   const story = page.getByTestId('story-page');
+  // 錄音進度會自動換段，先退回第 0 段再逐段讀
+  for (let i = 0; i < 10 && Number(await story.getAttribute('data-part')) > 0; i++) {
+    await page.getByTestId('btn-prev-page').click();
+  }
+  await expect(story).toHaveAttribute('data-part', '0');
   const parts = Number(await story.getAttribute('data-parts'));
   const texts: string[] = [];
   for (let part = 0; part < parts; part++) {
