@@ -133,10 +133,14 @@ export function loadLesson(id: string): Promise<Lesson> {
       }
     }
     if (!Array.isArray(lesson.quizzes)) throw new Error('LESSON_RESPONSE_INVALID');
+    // The map creates one quiz station per group. Every station must have
+    // a playable quiz, and no unseen quiz may block the story unlock.
+    if (lesson.quizzes.length !== lesson.groups.length) throw new Error('LESSON_RESPONSE_INVALID');
     // A quiz can be structurally incomplete even when the top-level array
     // exists. Do not cache content that would crash or cannot be answered.
     for (const quiz of lesson.quizzes) {
       if (!quiz || !Array.isArray(quiz.items)) throw new Error('LESSON_RESPONSE_INVALID');
+      if (quiz.items.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
       for (const item of quiz.items) {
         if (!item) throw new Error('LESSON_RESPONSE_INVALID');
         if (!Array.isArray(item.ruby) || item.ruby.some(ruby => !ruby || typeof ruby.c !== 'string'))
@@ -145,6 +149,10 @@ export function loadLesson(id: string): Promise<Lesson> {
           throw new Error('LESSON_RESPONSE_INVALID');
         if (typeof item.answer !== 'string' || !item.options.includes(item.answer))
           throw new Error('LESSON_RESPONSE_INVALID');
+        // TileBoard renders and grades the ruby at blank, not answer alone.
+        if (!Number.isInteger(item.blank) || item.blank < 0 || item.blank >= item.ruby.length)
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (item.ruby[item.blank]?.c !== item.answer) throw new Error('LESSON_RESPONSE_INVALID');
       }
     }
   });
