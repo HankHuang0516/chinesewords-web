@@ -21,7 +21,7 @@ export interface Progress {
   restRemindedOn?: string;
 }
 
-const KEY = 'bpmf-progress';
+export const PROGRESS_KEY = 'bpmf-progress';
 
 export function emptyProgress(): Progress {
   return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
@@ -86,7 +86,7 @@ export interface ProgressSnapshot {
 export function readProgressSnapshot(fallback: Progress = emptyProgress()): ProgressSnapshot {
   let raw: string | null;
   try {
-    raw = localStorage.getItem(KEY);
+    raw = localStorage.getItem(PROGRESS_KEY);
   } catch {
     return { raw: undefined, progress: fallback };
   }
@@ -103,7 +103,7 @@ export function loadProgress(fallback: Progress = emptyProgress()): Progress {
 
 export function saveProgress(p: Progress): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify(p));
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
     return true;
   } catch {
     // 日常練習仍可繼續；明確的家長操作需要知道寫入結果。
