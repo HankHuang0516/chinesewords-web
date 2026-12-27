@@ -17,7 +17,7 @@ for (const input of files) {
   try {
     if (!file.endsWith('.mp3') || !statSync(file).isFile()) throw new Error('expected a local MP3 file');
     const result = spawnSync('ffmpeg', [
-      '-hide_banner', '-nostats', '-i', file, '-af',
+      '-xerror', '-hide_banner', '-nostats', '-i', file, '-af',
       'loudnorm=I=-16:TP=-1:LRA=11:print_format=json',
       '-f', 'null', '-',
     ], { encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
