@@ -132,3 +132,14 @@ test('索引HTTP200回傳null，顯示錯誤且回首頁重新載入',async()=>{
  expect(io.i.mock.calls.length).toBe(2);
  expect(btn('lesson-card')).toBeTruthy();
 });
+
+test('正確id但缺groups的教材顯示錯誤且返回後重新進課', async () => {
+ const broken = { ...lesson };
+ delete broken.groups;
+ const io=await open('#/lesson/bpmf-01',false,false,false,{value:broken});
+ expect(main()).toContain('這一課還沒準備好');
+ await click('btn-error-home');
+ await click('lesson-card');
+ expect(io.l.mock.calls.length).toBe(2);
+ expect(btn('station')).toBeTruthy();
+});

@@ -79,5 +79,13 @@ export function loadLesson(id: string): Promise<Lesson> {
     // A successful HTTP response may still contain an unrelated lesson
     // or null. Never cache it under the requested lesson ID.
     if (!lesson || lesson.id !== id) throw new Error('LESSON_RESPONSE_MISMATCH');
+    // The lesson map traverses these fields immediately. Reject a malformed
+    // same-ID response before it can render or enter the shared cache.
+    if (typeof lesson.title !== 'string') throw new Error('LESSON_RESPONSE_INVALID');
+    if (!Array.isArray(lesson.groups) || lesson.groups.some(group => !Array.isArray(group) || group.some(char => typeof char !== 'string')))
+      throw new Error('LESSON_RESPONSE_INVALID');
+    if (!Array.isArray(lesson.chars) || lesson.chars.some(char => !char || typeof char !== 'object'))
+      throw new Error('LESSON_RESPONSE_INVALID');
+    if (!Array.isArray(lesson.quizzes)) throw new Error('LESSON_RESPONSE_INVALID');
   });
 }
