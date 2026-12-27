@@ -162,3 +162,15 @@ test.each([
  expect(btn('quiz-progress')).toBeTruthy();
  expect(document.querySelector('[data-testid="tile"][data-char="ㄅ"]')).not.toBeNull();
 });
+
+test.each(['words','sentences'])('圖像記憶的生字卡缺%s，顯示教材錯誤且重進後可繼續', async (field) => {
+ const broken=structuredClone(lesson);
+ delete broken.chars[0][field];
+ const io=await open('#/lesson/bpmf-01/char/%E3%84%85/image',false,false,false,{value:broken});
+ expect(main()).toContain('這一課還沒準備好');
+ await click('btn-error-home');
+ await route('#/lesson/bpmf-01/char/%E3%84%85/image');
+ expect(io.l.mock.calls.length).toBe(2);
+ expect(btn('image-memory')).toBeTruthy();
+ expect(btn('btn-next')).toBeTruthy();
+});
