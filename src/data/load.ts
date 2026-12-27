@@ -157,6 +157,16 @@ export function loadLesson(id: string): Promise<Lesson> {
         if (!Array.isArray(word.ruby) || word.ruby.map(r => r.c).join('') !== word.w)
           throw new Error('LESSON_RESPONSE_INVALID');
       }
+      // The sentence prompt, displayed ruby and draggable slots must agree.
+      // The practice UI skips punctuation; a sentence without any playable
+      // slots cannot complete even when its text and ruby otherwise match.
+      for (const sentence of char.sentences) {
+        if (typeof sentence.text !== 'string' || !sentence.text.trim()) throw new Error('LESSON_RESPONSE_INVALID');
+        if (!Array.isArray(sentence.ruby) || sentence.ruby.map(r => r.c).join('') !== sentence.text)
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (!sentence.ruby.some(r => r.z !== null || /[\u4e00-\u9fff]/.test(r.c)))
+          throw new Error('LESSON_RESPONSE_INVALID');
+      }
       const writer = char.hanziWriter;
       if (!writer || typeof writer !== 'object') throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(writer.strokes)) throw new Error('LESSON_RESPONSE_INVALID');
