@@ -9,9 +9,9 @@ export const IDLE_AFTER_MS = 60 * 1000;
 export interface PlayClock {
   /** 累計實際遊玩毫秒 */
   activeMs: number;
-  /** 上次 tick 時間（ms epoch），null 表示尚未開始/已暫停 */
+  /** 上次 tick 時間（單調時鐘 ms），null 表示尚未開始/已暫停 */
   lastTickAt: number | null;
-  /** 上次互動時間（ms epoch） */
+  /** 上次互動時間（單調時鐘 ms） */
   lastInteractionAt: number;
 }
 

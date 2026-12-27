@@ -17,7 +17,7 @@ const key=()=>act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydow
 const state=async(v:boolean,event='visibilitychange')=>act(async()=>{visible=v;(event==='visibilitychange'?document:window).dispatchEvent(new dom!.window.Event(event));});
 const jump=async(ms:number)=>act(async()=>{vi.setSystemTime(Date.now()+ms);});
 async function open(){
- vi.useFakeTimers();vi.setSystemTime(new Date('2026-12-27T10:00:00'));
+ vi.useFakeTimers({toFake:["Date","performance","setTimeout","clearTimeout","setInterval","clearInterval"]});vi.setSystemTime(new Date('2026-12-27T10:00:00'));
  dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/#/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
  for(const k of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent'])vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
@@ -55,4 +55,15 @@ test('切換前未滿一次tick的有效前景時間仍應結算',async()=>{
  await step(4000);await state(true);expect(banner()).toBeNull();
  // 715 + 3 sec before hiding + 3 sec after resuming = 721 sec.
  await step(3000);expect(banner()).not.toBeNull();
+});
+
+test('前景系統時間往前校正60秒，不得當成實際遊玩',async()=>{
+ await open();await play(710);key();expect(banner()).toBeNull();
+ await jump(60000);await step(5000);expect(banner()).toBeNull();
+ await play(5);expect(banner()).not.toBeNull();
+});
+test('前景系統時間往後校正一小時，閒置仍需在60秒截止',async()=>{
+ await open();await play(650);key();await jump(-3600000);
+ await step(90000);expect(banner()).toBeNull();
+ await play(10);expect(banner()).not.toBeNull();
 });
