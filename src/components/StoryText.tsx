@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { RubyChar } from '../data/types';
 import { useSettings } from '../settings/settings';
-import { goodBreakAfter, rowsOf, splitRows, type TextPart } from '../story/pages';
+import { goodBreakAfter, punctBreakAfter, rowsOf, splitRows, type TextPart } from '../story/pages';
 import { wordLengths } from '../story/segment.mjs';
 import { RubyLine } from './Ruby';
 
@@ -39,14 +39,16 @@ export function StoryText({ ruby, words, part, onParts }: {
       const wordEnds = new Set<number>();
       let at = -1;
       for (const n of wordLengths(chars, words)) { at += n; wordEnds.add(at); }
-      const goodChar = goodBreakAfter(chars, wordEnds);
-      const goodBreak = rows.map((row) => {
+      const goodChar = goodBreakAfter(chars, wordEnds, words);
+      const punctChar = punctBreakAfter(chars);
+      const rowLast = rows.map((row) => {
         const inRow = boxes.filter((b) => b.top < (row.top + row.bottom) / 2 && b.bottom > row.top);
-        const lastBox = inRow[inRow.length - 1];
-        return lastBox ? goodChar[lastBox.index] : true;
+        return inRow[inRow.length - 1];
       });
+      const goodBreak = rowLast.map((lastBox) => (lastBox ? goodChar[lastBox.index] : true));
+      const punctBreak = rowLast.map((lastBox) => (lastBox ? punctChar[lastBox.index] : false));
       // 沒有高度限制的版面（手機短句，書跟著文字長高）只有一段
-      const next = splitRows(rows, box.current.dataset.fixed === 'true' && room > 0 ? room : Infinity, goodBreak);
+      const next = splitRows(rows, box.current.dataset.fixed === 'true' && room > 0 ? room : Infinity, goodBreak, punctBreak);
       setParts((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
       // 看板 #1019：每段字數，算起始比例給錄音進度自動換段。
       next.forEach((part) => {
