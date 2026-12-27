@@ -7,6 +7,8 @@ root = sys.argv[1]
 spec = importlib.util.spec_from_file_location('content_src', os.path.join(root, 'tools/content_src.py'))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 base = json.load(open(os.path.join(root, 'data/k1-lessons.json'), encoding='utf-8'))
+if any('hanziWriter' not in c for L in base['lessons'] for c in L['chars']):
+    raise SystemExit('字庫不含筆順，這個分支不產生國小課檔；國小的課在 art/b-impl 產生')
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 # 我們自己補的詞（教育部國語辭典讀法），跟網站字典衝突時以這裡為準
