@@ -20,6 +20,8 @@ import { saveGrade, savedGrade, savedVersionId, saveVersionId } from '../setting
 import './exam-review.css';
 
 const HOME_SKINS='art/ui/home-skins/';
+// Keep the dismissal for this page session even when localStorage rejects it.
+let voiceNoteDismissed = false;
 
 export function Home({
   index,
@@ -130,8 +132,10 @@ export function Home({
     if (seen) return;
     let alive = true;
     const check = async () => {
+      if (voiceNoteDismissed) return;
       const recorded = await hasVivianVoice();
-      if (alive) setShowVoiceNote(!recorded && !hasTaiwanVoice());
+      // The index may have been in flight while the reader dismissed the note.
+      if (alive && !voiceNoteDismissed) setShowVoiceNote(!recorded && !hasTaiwanVoice());
     };
     const t = setTimeout(check, 800);
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
@@ -143,6 +147,7 @@ export function Home({
   }, []);
 
   const dismissVoiceNote = () => {
+    voiceNoteDismissed = true;
     setShowVoiceNote(false);
     try {
       localStorage.setItem(storageKey('chinesewords-voice-note-seen'), '1');
