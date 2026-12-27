@@ -10,6 +10,7 @@ export function RestReminder() {
   const [show, setShow] = useState(false);
   const seconds = useRef(0);
   const shownOn = useRef<string | null>(null);
+  const clockDay = useRef(new Date().toDateString());
   const lastActive = useRef(Date.now());
   useEffect(() => {
     const active = () => { lastActive.current = Date.now(); };
@@ -23,12 +24,21 @@ export function RestReminder() {
       const today = new Date().toDateString();
       if (shownOn.current === today) return;
       try {
-        if (localStorage.getItem(storageKey('chinesewords-rest-shown')) === today) {
+        const marker = localStorage.getItem(storageKey('chinesewords-rest-shown'));
+        // A hidden/suspended tab might not have observed yesterday's marker
+        // until today. Don't reuse the time from an already-consumed round.
+        // If yesterday was not reminded, preserve its real active seconds.
+        if (clockDay.current !== today && marker === clockDay.current) {
+          seconds.current = 0;
+        }
+        if (marker === today) {
           shownOn.current = today;
+          clockDay.current = today;
           seconds.current = 0;
           return;
         }
       } catch { /* 同頁記憶仍可用 */ }
+      clockDay.current = today;
       seconds.current += 1;
       if (seconds.current >= REST_AFTER_SECONDS) {
         shownOn.current = today;
