@@ -6,7 +6,7 @@ import { Art, ArtStars, lessonArtId } from '../art/Art';
 import { YuanyuanFigure } from '../components/YuanyuanFigure';
 import { whenPortraitReady } from '../support/phone-sideways';
 import { preparePromptSpeech, say, sayFeedback, stopSaying } from '../speech/say';
-import { currentSettings } from '../settings/settings';
+import { currentSettings, useSettings } from '../settings/settings';
 import { CompanionBubble, useCompanionLine } from '../components/CompanionBubble';
 import { StarBurst } from '../components/Stars';
 import { celebrate } from '../fx/celebrate';
@@ -29,6 +29,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   // Reserve the answer/advance synchronously so a round emits one result.
   const phaseRef = useRef<'answer' | 'solved' | 'advancing' | 'finished' | 'leaving'>('answer');
   const cancelPrompt = useRef<() => void>(() => {});
+  const { voice } = useSettings();
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   // 還沒作答不說「沒關係」：先說帶題目的話，選錯後才換提示（看板 #963）
@@ -56,7 +57,10 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     // A cold word recording can still be downloading when the phone turns
     // upright. Don't hand it off until ready, or another rotation could cancel
     // the audio before the first word ever starts.
-    const preparation = currentSettings().voice ? preparePromptSpeech(text) : undefined;
+    // A silent entry must not register an automatic prompt for a later
+    // voice-on or portrait transition. Only the next question or replay may read.
+    if (!currentSettings().voice) { cancelPrompt.current = () => {}; return; }
+    const preparation = preparePromptSpeech(text);
     const cancel = whenPortraitReady(() => {
       if (phaseRef.current !== 'answer' || !currentSettings().voice) return;
       say(text);
@@ -65,6 +69,12 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
     return cancel;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx]);
+
+  useEffect(() => {
+    // stopSaying() also runs at the App level, but it cannot cancel a
+    // portrait handoff that hasn't called say() yet.
+    if (!voice) cancelPrompt.current();
+  }, [voice]);
 
   if (!q) return null;
   const word = repWord(q.target.say);

@@ -228,3 +228,52 @@ describe('冷載圖卡仍需一次有效的轉直交棒（#1112）', () => {
     expect(vi.mocked(say).mock.calls.map(([line]) => line)).not.toContain('爸爸');
   });
 });
+
+describe('圖卡待轉直語音取消生命週期', () => {
+  async function voice(enabled: boolean) {
+    await act(async () => {
+      localStorage.setItem('bpmf-settings', JSON.stringify({version:1, voice:enabled}));
+      window.dispatchEvent(new dom!.window.StorageEvent('storage', {key:'bpmf-settings'}));
+    });
+  }
+  async function openPicture() {
+    await open('#/lesson/bpmf-01/picquiz/0', [640, 360]);
+  }
+  function heard() { return vi.mocked(say).mock.calls.filter(([line]) => line === '爸爸').length; }
+
+  it('圖卡橫放等待轉直時，跨頁關語音再開不能補播同題；手動仍可聽', async () => {
+    await openPicture();
+    await voice(false);
+    await voice(true);
+    await turn([360, 640]);
+    expect(heard()).toBe(0);
+    await act(async () => find('btn-picquiz-replay')!.click());
+    expect(heard()).toBe(1);
+  });
+
+  it('圖卡已轉直但冷錄音未完成，關語音再開不能自動補播', async () => {
+    let complete!: () => void;
+    vi.mocked(preparePromptSpeech).mockImplementationOnce(() => new Promise<void>(resolve => {complete=resolve;}));
+    await openPicture();
+    await turn([360, 640]);
+    await voice(false);
+    await voice(true);
+    await act(async () => complete());
+    expect(heard()).toBe(0);
+    await act(async () => find('btn-picquiz-replay')!.click());
+    expect(heard()).toBe(1);
+  });
+
+  it('圖卡在語音關閉時開題，待轉直期間開啟語音不自動播同題', async () => {
+    await open('#/settings', [640,360]);
+    await voice(false);
+    await act(async () => { history.replaceState(history.state,'','#/lesson/bpmf-01/picquiz/0'); window.dispatchEvent(new Event('hashchange')); });
+    expect(find('btn-picquiz-replay')).not.toBeNull();
+    await voice(true);
+    await turn([360,640]);
+    expect(heard()).toBe(0);
+    expect(preparePromptSpeech).not.toHaveBeenCalled();
+    await act(async () => find('btn-picquiz-replay')!.click());
+    expect(heard()).toBe(1);
+  });
+});
