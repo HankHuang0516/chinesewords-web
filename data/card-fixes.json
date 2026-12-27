@@ -218,7 +218,11 @@
   {"lesson": "nani-g6-a-l12", "char": "据", "old": "拮据度日", "new": "手頭拮据", "zhuyin": "ㄕㄡˇ.ㄊㄡˊ.ㄐㄧㄝˊ.ㄐㄩ"},
   {"lesson": "nani-g6-a-l12", "char": "憊", "old": "憊色", "new": "疲憊不堪", "zhuyin": "ㄆㄧˊ.ㄅㄟˋ.ㄅㄨˋ.ㄎㄢ"},
   {"lesson": "nani-g6-b-l02", "char": "奄", "old": "奄奄待斃", "new": "氣息奄奄", "zhuyin": "ㄑㄧˋ.ㄒㄧˊ.ㄧㄢ.ㄧㄢ"},
-  {"lesson": "hanlin-g6-b-l03", "char": "嗯", "old": "嗯", "new": "嗯了一聲", "zhuyin": "˙ㄣ.˙ㄌㄜ.ㄧ.ㄕㄥ"}
+  {"lesson": "hanlin-g6-b-l03", "char": "嗯", "old": "嗯", "new": "嗯了一聲", "zhuyin": "˙ㄣ.˙ㄌㄜ.ㄧ.ㄕㄥ"},
+  {"lesson": "hanlin-g6-a-l04", "char": "藉", "old": "藉", "new": "藉口", "zhuyin": "ㄐㄧㄝˋ.ㄎㄡˇ"},
+  {"lesson": "hanlin-g6-a-l04", "char": "翹", "old": "翹", "new": "翹首盼望", "zhuyin": "ㄑㄧㄠˊ.ㄕㄡˇ.ㄆㄢˋ.ㄨㄤˋ"},
+  {"lesson": "hanlin-g6-a-l08", "char": "撇", "old": "撇", "new": "一撇", "zhuyin": "ㄧ.ㄆㄧㄝˇ"},
+  {"lesson": "hanlin-g6-b-l03", "char": "號", "old": "號", "new": "號碼", "zhuyin": "ㄏㄠˋ.ㄇㄚˇ"}
  ],
  "sentences": [
   {"lesson": "hanlin-g4-b-l09", "char": "劃", "old": "他在紙上劃了一條直線", "new": "流星劃破夜空", "zhuyin": "ㄌㄧㄡˊ.ㄒㄧㄥ.ㄏㄨㄚˊ.ㄆㄛˋ.ㄧㄝˋ.ㄎㄨㄥ", "answer": {"old": "ㄏㄨㄚˋ", "new": "ㄏㄨㄚˊ"}}
@@ -265,7 +269,11 @@
   {"lesson": "nani-g6-a-l04", "char": "搞", "old": "搞，亂搞的搞", "new": "搞，搞亂的搞"},
   {"lesson": "hanlin-g1-a-l01", "char": "和", "old": "和，和好的和", "new": "和，我和你的和"},
   {"lesson": "nani-g1-b-l12", "char": "種", "old": "種，種子的種", "new": "種，種田的種"},
-  {"lesson": "k1b-05", "char": "才", "old": "才，才來的才", "new": "才，剛才的才"}
+  {"lesson": "k1b-05", "char": "才", "old": "才，才來的才", "new": "才，剛才的才"},
+  {"lesson": "hanlin-g6-a-l04", "char": "藉", "old": "藉，藉由的藉", "new": "藉，藉口的藉"},
+  {"lesson": "hanlin-g6-a-l04", "char": "翹", "old": "翹，翹首的翹", "new": "翹，翹首盼望的翹"},
+  {"lesson": "hanlin-g6-a-l08", "char": "撇", "old": "撇，撇嘴的撇", "new": "撇，一撇的撇"},
+  {"lesson": "hanlin-g6-b-l03", "char": "號", "old": "號，號令的號", "new": "號，號碼的號"}
  ],
  "unfit": [
   {"old": "先考", "new": "參考", "zhuyin": "ㄘㄢ.ㄎㄠˇ"},

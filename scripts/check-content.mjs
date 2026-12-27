@@ -26,7 +26,7 @@ const BOOK_ID_RE = /^(kangxuan|nani|hanlin)-g([1-6])-([ab])$/;
  * 名單上的書如果已經沒有半句，檢查也會失敗，不會一直留著。
  */
 export const STORY_CUT_PENDING = new Set([
-  'nani-g4-a-l01', 'nani-g4-a-l04', 'nani-g4-a-l07',
+  'nani-g4-a-l01',
 ]);
 
 export function storyPageCut(text) {
@@ -45,7 +45,7 @@ export const SAY_EXCEPTIONS = new Set([
   '妳，妳是女生的妳',
   '咦，咦的咦',
   // 老師錄音還沒過關，先照舊；補錄好就從這裡拿掉
-  '咧', '郭', '袪', '塞', '蒂', '塞，塞', '似，似', '臨，臨', '酒，米酒的酒',
+  '咧', '袪', '塞', '蒂', '塞，塞', '臨，臨',
 ]);
 
 export function sayWord(c) {

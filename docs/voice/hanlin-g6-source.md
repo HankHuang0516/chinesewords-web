@@ -47,3 +47,15 @@
 ## 看板 巡檢 老師補錄（2026-12-25）
 
 詞語例子是字自己、切壞的拼詞，換掉後補錄，老師錄音共 30 段（新增 1 段，條目在 `docs/voice/manifest-additions-words1226.json`；同檔換文字 27 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 巡檢 老師補錄（2026-12-25）
+
+收尾：之前沒過關、補錄後過關的，老師錄音共 1 段（同檔換文字 1 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 巡檢 老師補錄（2026-12-25）
+
+詞語例子是字自己、切壞的拼詞，換掉後補錄，老師錄音共 6 段（新增 2 段，條目在 `docs/voice/manifest-additions-words1226.json`；同檔換文字 4 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 生字念法 老師補錄（2026-12-25）
+
+總複習默寫要聽得出是哪個字，生字念法都帶詞，共 1 段（同檔換文字 1 段）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
