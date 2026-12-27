@@ -70,8 +70,32 @@ test('返回首頁 scrollY 精確還原 600', async ({ page }) => {
   expect(await page.evaluate(() => scrollY)).toBe(600);
 });
 
-// 看板 #735 退修：拼詞站拼讀提示出現後 opacity 淡出（ㄅ words 空也顯示），淡出後不擋操作
-test('拼詞站拼讀提示淡出', async ({ page }) => {
+// The current BPMF lessons have no word/sentence exercises. A deep link
+// must not allow an empty exercise to count as learned.
+for (const step of ['word', 'sentence'] as const) {
+  test(`空練習 ${step} 不可記成已學，能回地圖`, async ({ page }) => {
+    await page.goto('./?qa=1#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/' + step);
+    const unavailable = page.getByTestId('char-step-unavailable');
+    await expect(unavailable).toBeVisible();
+    await expect(unavailable).toContainText('這個符號沒有這個練習');
+    await expect(page.getByTestId('btn-next')).toHaveCount(0);
+    await unavailable.getByRole('button', { name: '回地圖' }).click();
+    await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
+    expect(await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('bpmf-progress') || '{}');
+      return saved.chars?.['bpmf-01']?.['ㄅ']?.learnedAt;
+    })).toBeUndefined();
+  });
+}
+
+// #735: preserve the fade/interaction check using valid test-only content,
+// rather than relying on an empty practice screen that is now forbidden.
+test('拼詞站拼讀提示淡出（合法測試詞）', async ({ page }) => {
+  const lesson = JSON.parse(readFileSync('public/content/bpmf-01.json', 'utf8'));
+  lesson.chars.find((item: { char: string }) => item.char === 'ㄅ').words = [
+    { w: '爸爸', ruby: [{ c: '爸', z: 'ㄅㄚˋ' }, { c: '爸', z: 'ㄅㄚ˙' }] },
+  ];
+  await page.route('**/content/bpmf-01.json', route => route.fulfill({ json: lesson }));
   await page.goto('./?qa=1#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/word');
   const hint = page.getByTestId('blend-hint');
   await expect(hint).toBeVisible();
@@ -81,6 +105,19 @@ test('拼詞站拼讀提示淡出', async ({ page }) => {
   await page.waitForTimeout(4600);
   expect(await opacity()).toBeLessThan(0.05);
   expect(await hint.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
+  for (let i = 0; i < 2; i++) {
+    const tile = page.locator('[data-testid="tile"][data-char="爸"]').first();
+    const slot = page.getByTestId('slot').nth(i);
+    await tile.scrollIntoViewIfNeeded();
+    const from = await tile.boundingBox(), to = await slot.boundingBox();
+    if (!from || !to) throw new Error('找不到測試字卡或空格');
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+    await page.mouse.up();
+    await expect(slot).toHaveAttribute('data-filled', 'true');
+  }
   await expect(page.getByTestId('btn-next')).toBeEnabled();
 });
 
