@@ -378,8 +378,7 @@ export default function App() {
   }, [route.name, updateProgress, readLatestProgress]);
 
   useEffect(() => {
-    const refreshSettings = (event: StorageEvent) => {
-      if (event.key !== null && event.key !== SETTINGS_KEY) return;
+    const synchronizeSettings = () => {
       const latest = readSettingsSnapshot();
       if (latest) {
         // Voice-off is also a playback command: stop an active or pending
@@ -390,8 +389,23 @@ export default function App() {
         setSettingsError(false);
       } else setSettingsError(true);
     };
+    const refreshSettings = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== SETTINGS_KEY) return;
+      synchronizeSettings();
+    };
+    // A suspended tab can become visible before its queued storage event.
+    // Read the authoritative preferences on resume, without writing them.
+    const onResume = () => {
+      if (document.visibilityState === 'visible') synchronizeSettings();
+    };
     window.addEventListener('storage', refreshSettings);
-    return () => window.removeEventListener('storage', refreshSettings);
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('pageshow', onResume);
+    return () => {
+      window.removeEventListener('storage', refreshSettings);
+      document.removeEventListener('visibilitychange', onResume);
+      window.removeEventListener('pageshow', onResume);
+    };
   }, []);
 
   const updateSettings = useCallback((patch: Partial<Omit<SettingsType, 'version'>>) => {
