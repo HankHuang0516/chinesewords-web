@@ -147,6 +147,27 @@ export function loadLesson(id: string): Promise<Lesson> {
       throw new Error('LESSON_RESPONSE_INVALID');
     if (!Array.isArray(lesson.groups) || lesson.groups.some(group => !Array.isArray(group) || group.some(char => typeof char !== 'string')))
       throw new Error('LESSON_RESPONSE_INVALID');
+    // The writing screen reads the stroke algorithms' geometry directly.
+    // Reject truncated geometry before caching; retain authoring data exactly.
+    for (const char of lesson.chars) {
+      const writer = char.hanziWriter;
+      if (!writer || typeof writer !== 'object') throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(writer.strokes)) throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(writer.medians)) throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Number.isInteger(char.strokeCount) || char.strokeCount < 1)
+        throw new Error('LESSON_RESPONSE_INVALID');
+      if (writer.strokes.length !== char.strokeCount || writer.medians.length !== char.strokeCount)
+        throw new Error('LESSON_RESPONSE_INVALID');
+      if (writer.strokes.some(stroke => typeof stroke !== 'string' || !stroke.trim()))
+        throw new Error('LESSON_RESPONSE_INVALID');
+      for (const median of writer.medians) {
+        if (!Array.isArray(median) || median.length < 2) throw new Error('LESSON_RESPONSE_INVALID');
+        if (median.some(point => !Array.isArray(point) || point.length !== 2 || point.some(n => !Number.isFinite(n))))
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (!median.some(([x, y]) => x !== median[0][0] || y !== median[0][1]))
+          throw new Error('LESSON_RESPONSE_INVALID');
+      }
+    }
     // Quiz uses ruby[blank] for the actual slot and answer for the saved
     // mistake identity. The options must contain that same correct character.
     // Reject malformed successful responses before caching; empty quiz lists
