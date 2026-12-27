@@ -91,6 +91,17 @@ export function loadLesson(id: string): Promise<Lesson> {
     for (const char of lesson.chars) {
       if (!Array.isArray(char.words)) throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.sentences)) throw new Error('LESSON_RESPONSE_INVALID');
+      // The stroke screen uses the representative spoken text immediately
+      // and expands alternate readings as [reading, words] pairs. Keep
+      // legitimate empty lists, but reject incomplete successful responses.
+      if (typeof char.say !== 'string' || !char.say.trim()) throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(char.otherReadings)) throw new Error('LESSON_RESPONSE_INVALID');
+      for (const entry of char.otherReadings) {
+        if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== 'string')
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (!Array.isArray(entry[1]) || entry[1].some(word => typeof word !== 'string'))
+          throw new Error('LESSON_RESPONSE_INVALID');
+      }
       // Both HanziWriter and the clay-writing surface need the same complete
       // stroke geometry. A truncated successful response must not lock the
       // learner in an animation or become a cached unusable lesson.
