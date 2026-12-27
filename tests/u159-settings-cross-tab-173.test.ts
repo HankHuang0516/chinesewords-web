@@ -113,3 +113,40 @@ test('本頁改慣用手且語音開，不中止播放',async()=>{
   await click('setting-hand-left');expect(currentSettings().voice).toBe(true);
   expect(stopSaying).not.toHaveBeenCalled();
 });
+
+test('恢復可見時即讀取另一頁已關語音的最新設定，不等遲到 storage 事件',async()=>{
+  await open();
+  vi.mocked(stopSaying).mockClear();
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
+  await external({voice:false,strokeSpeed:'slow'},false);
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+  await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
+  expect(currentSettings()).toMatchObject({voice:false,strokeSpeed:'slow'});
+  expect(get('setting-voice').getAttribute('aria-pressed')).toBe('false');
+  expect(get('setting-stroke-speed-slow').getAttribute('aria-pressed')).toBe('true');
+  expect(stopSaying).toHaveBeenCalledTimes(1);
+});
+test('pageshow 恢復時補同步設定，後到 storage 不重複中止',async()=>{
+  await open();
+  vi.mocked(stopSaying).mockClear();
+  await external({voice:false,hand:'left'},false);
+  await act(async()=>window.dispatchEvent(new dom!.window.PageTransitionEvent('pageshow',{persisted:true})));
+  expect(currentSettings()).toMatchObject({voice:false,hand:'left'});
+  expect(get('setting-voice').getAttribute('aria-pressed')).toBe('false');
+  expect(get('setting-hand-left').getAttribute('aria-pressed')).toBe('true');
+  expect(stopSaying).toHaveBeenCalledTimes(1);
+  await external({voice:false,hand:'left'});
+  expect(stopSaying).toHaveBeenCalledTimes(1);
+});
+test('恢復可見但語音仍開，不中斷播放，也不回寫跨頁偏好',async()=>{
+  await open();
+  vi.mocked(stopSaying).mockClear();
+  await external({voice:true,hand:'left'},false);
+  const writes=vi.spyOn(dom!.window.Storage.prototype,'setItem');
+  await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
+  expect(currentSettings()).toMatchObject({voice:true,hand:'left'});
+  expect(get('setting-hand-left').getAttribute('aria-pressed')).toBe('true');
+  expect(stopSaying).not.toHaveBeenCalled();
+  expect(writes).not.toHaveBeenCalled();
+});
