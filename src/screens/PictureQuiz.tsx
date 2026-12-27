@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
+import type { QuizMistakeInput } from '../progress/progress';
 import { pictureQuizOptions, pictureQuizQuestions, repWord } from '../data/picture-quiz';
 import { Art, ArtStars, lessonArtId } from '../art/Art';
 import { YuanyuanFigure } from '../components/YuanyuanFigure';
@@ -19,7 +20,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   lesson: Lesson;
   groupIndex: number;
   onBack: () => void;
-  onFinish: (result: { stars: number; mistakes: { itemIndex: number; chose: string }[] }) => void;
+  onFinish: (result: { stars: number; mistakes: QuizMistakeInput[] }) => void;
   /** 下一站（地圖站點順序）；null＝最後一站或未解鎖，右鈕明寫回地圖。 */
   onNext?: (() => void) | null;
 }) {
@@ -35,7 +36,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
   const hintLine = useCompanionLine('hint');
   const correctLine = useCompanionLine('correct');
   const [solved, setSolved] = useState(false);
-  const [mistakes, setMistakes] = useState<{ itemIndex: number; chose: string }[]>([]);
+  const [mistakes, setMistakes] = useState<QuizMistakeInput[]>([]);
   const [burst, setBurst] = useState(false);
   const [finished, setFinished] = useState(false);
   const q = questions[idx];
@@ -132,7 +133,12 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
       celebrate('correct');
       sayFeedback('correct', `答對了！${word}的${q.target.char}`);
     } else {
-      setMistakes((m) => [...m, { itemIndex: idx, chose: c }]);
+      const choseLabel = q.kind === 'pic-to-sym' ? c : options.find(option => option.char === c)?.word ?? c;
+      setMistakes((m) => [...m, {
+        itemIndex: idx,
+        chose: c,
+        pictureQuestion: { kind: q.kind, targetSymbol: q.target.char, targetWord: word, choseLabel },
+      }]);
       setWrong((w) => (w.includes(c) ? w : [...w, c]));
       sayFeedback('wrong', '再看一看，想一想');
     }

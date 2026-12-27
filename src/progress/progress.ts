@@ -6,13 +6,27 @@ export interface CharProgress {
   lastPracticedAt: string;
 }
 
+export interface PictureQuestionSnapshot {
+  kind: 'pic-to-sym' | 'sym-to-pic';
+  targetSymbol: string;
+  targetWord: string;
+  choseLabel: string;
+}
+
+export interface QuizMistakeInput {
+  itemIndex: number;
+  chose: string;
+  // Store what the learner actually saw, independent of a later question order.
+  pictureQuestion?: PictureQuestionSnapshot;
+}
+
 export interface Progress {
   version: 1;
   // lessonId -> char -> CharProgress
   chars: Record<string, Record<string, CharProgress>>;
   // 之後 M2 用：測驗星星與錯題，先留欄位
   quizStars: Record<string, number[]>;
-  quizMistakes: { lessonId: string; quizIndex: number; itemIndex: number; chose: string; at: string }[];
+  quizMistakes: (QuizMistakeInput & { lessonId: string; quizIndex: number; at: string })[];
   // 故事書讀完的課：lessonId -> true
   storyRead: Record<string, boolean>;
   totalSeconds: number;
@@ -173,7 +187,7 @@ export function recordQuiz(
   lessonId: string,
   quizIndex: number,
   stars: number,
-  mistakes: { itemIndex: number; chose: string }[],
+  mistakes: QuizMistakeInput[],
 ): Progress {
   const now = new Date().toISOString();
   const prev = [...(p.quizStars[lessonId] ?? [])];
@@ -183,7 +197,7 @@ export function recordQuiz(
     quizStars: stars > 0 ? { ...p.quizStars, [lessonId]: prev } : p.quizStars,
     quizMistakes: [
       ...p.quizMistakes,
-      ...mistakes.map((m) => ({ lessonId, quizIndex, itemIndex: m.itemIndex, chose: m.chose, at: now })),
+      ...mistakes.map((m) => ({ ...m, lessonId, quizIndex, at: now })),
     ],
   };
 }

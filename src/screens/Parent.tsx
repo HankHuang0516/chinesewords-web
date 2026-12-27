@@ -3,7 +3,7 @@ import { deserializeProgress, serializeProgress } from '../progress/backup';
 import { useEffect, useRef, useState } from 'react';
 import { readyLessons, type Lesson, type LessonIndex } from '../data/types';
 import { loadLesson } from '../data/load';
-import { PICTURE_QUIZ_FIRST_INDEX, pictureQuizQuestions, repWord, symbolWord } from '../data/picture-quiz';
+import { PICTURE_QUIZ_FIRST_INDEX, pictureMistakeQuestion, repWord } from '../data/picture-quiz';
 import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
@@ -251,13 +251,17 @@ export function Parent({
                   {mistakes.map((m, i) => {
                     if (m.quizIndex >= PICTURE_QUIZ_FIRST_INDEX) {
                       const groupIndex = m.quizIndex - PICTURE_QUIZ_FIRST_INDEX;
-                      const item = pictureQuizQuestions(lesson, groupIndex)[m.itemIndex];
-                      if (!item) return null;
+                      const item = pictureMistakeQuestion(lesson, groupIndex, m);
+                      if (!item) return (
+                        <li key={i} data-testid="parent-mistake">
+                          圖卡複習 {groupIndex + 1}：舊紀錄無法確認原題，選擇符號「{m.chose}」
+                        </li>
+                      );
                       const toSymbol = item.kind === 'pic-to-sym';
-                      const word = repWord(item.target.say);
-                      const choice = toSymbol ? m.chose : symbolWord(m.chose) || m.chose;
-                      const answer = toSymbol ? item.target.char : word;
-                      const prompt = toSymbol ? `「${word}」找符號` : `「${item.target.char}」找圖片`;
+                      const word = item.targetWord;
+                      const choice = item.choseLabel;
+                      const answer = toSymbol ? item.targetSymbol : word;
+                      const prompt = toSymbol ? `「${word}」找符號` : `「${item.targetSymbol}」找圖片`;
                       return (
                         <li key={i} data-testid="parent-mistake">
                           <span data-testid="parent-picture-mistake">
