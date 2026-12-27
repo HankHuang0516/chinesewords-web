@@ -271,6 +271,7 @@ export default function App() {
   // 休息提醒：實際遊玩 12 分鐘（前景＋有互動）後，圓圓溫和說今天到這裡。
   // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
   const playClockRef = useRef<PlayClock>(createPlayClock(Date.now()));
+  const playClockVisibleRef = useRef(document.visibilityState === 'visible');
   const [restLine, setRestLine] = useState<CompanionLine | null>(null);
   // 看板 #204：休息提醒是對話視窗類 overlay，點視窗外或非按鈕區即消失，
   // 且那一下不誤觸底下操作（capture 攔下），消失後底下照常可操作。
@@ -293,16 +294,29 @@ export default function App() {
   }, [restLine]);
   const restPendingRef = useRef(false);
   useEffect(() => {
+    // Settle the interval using the OLD visibility state at each transition.
+    // A suspended page may not run any interval callbacks before it resumes.
+    const setPlayClockVisible = (visible: boolean) => {
+      const previous = playClockVisibleRef.current;
+      if (previous === visible) return;
+      playClockRef.current = tickPlayClock(playClockRef.current, Date.now(), previous);
+      playClockVisibleRef.current = visible;
+    };
+    const syncVisibility = () => setPlayClockVisible(document.visibilityState === 'visible');
+    const hidePage = () => setPlayClockVisible(false);
     const interact = () => {
       playClockRef.current = tickPlayClock(
-        playClockRef.current, Date.now(), document.visibilityState === 'visible', true,
+        playClockRef.current, Date.now(), playClockVisibleRef.current, true,
       );
     };
     window.addEventListener('pointerdown', interact, true);
     window.addEventListener('keydown', interact, true);
+    document.addEventListener('visibilitychange', syncVisibility);
+    window.addEventListener('pagehide', hidePage);
+    window.addEventListener('pageshow', syncVisibility);
     const t = setInterval(() => {
       playClockRef.current = tickPlayClock(
-        playClockRef.current, Date.now(), document.visibilityState === 'visible',
+        playClockRef.current, Date.now(), playClockVisibleRef.current,
       );
       const today = localDateKey(new Date());
       if (shouldRemindRest(playClockRef.current, progressRef.current.restRemindedOn, today)) {
@@ -319,6 +333,9 @@ export default function App() {
     return () => {
       window.removeEventListener('pointerdown', interact, true);
       window.removeEventListener('keydown', interact, true);
+      document.removeEventListener('visibilitychange', syncVisibility);
+      window.removeEventListener('pagehide', hidePage);
+      window.removeEventListener('pageshow', syncVisibility);
       clearInterval(t);
     };
   }, [route.name, updateProgress]);
