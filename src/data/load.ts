@@ -100,9 +100,36 @@ export function loadLesson(id: string): Promise<Lesson> {
   if (cached) return cached;
   const fix = <T extends { ruby: RubyChar[] }>(item: T): T => ({ ...item, ruby: classifierReading(item.ruby) });
   // 看板 #222：逐冊補題 702 題存 supplement 分片，進課時併入 quizBank。
-  const supplement = Promise.all(['quiz-bank-222-a.json', 'quiz-bank-222-b.json'].map(
-    (f) => fetchJson<Record<string, QuizBankItem[]>>(`${CONTENT_BASE}${f}`).catch(() => ({} as Record<string, QuizBankItem[]>)),
-  )).then((parts) => parts.flatMap((part) => part[id] ?? []));
+  const supplement = Promise.all(['quiz-bank-222-a.json', 'quiz-bank-222-b.json'].map(async (f) => {
+    const url = `${CONTENT_BASE}${f}`;
+    const raw = fetchJson<Record<string, QuizBankItem[]>>(url, (part) => {
+      if (!part || typeof part !== 'object' || Array.isArray(part))
+        throw new Error('QUIZ_SUPPLEMENT_INVALID');
+    });
+    let part: Record<string, QuizBankItem[]>;
+    try {
+      part = await raw;
+    } catch (error) {
+      // The supplement is optional when absent (404), not when a successful
+      // response is corrupt. Let the existing error/re-entry path recover it.
+      if (error instanceof HttpError && error.status === 404) return [];
+      throw error;
+    }
+    if (!Object.prototype.hasOwnProperty.call(part, id)) return [];
+    const items = part[id];
+    if (!Array.isArray(items) || items.some(item => !item || typeof item.id !== 'string' ||
+        typeof item.stem !== 'string' || typeof item.type !== 'string' ||
+        typeof item.answer !== 'string' || !Array.isArray(item.options) ||
+        item.options.some(option => typeof option !== 'string') ||
+        (item.options.length > 0 && !item.options.includes(item.answer)) ||
+        (item.ruby !== undefined && (!Array.isArray(item.ruby) || item.ruby.some(r => !r || typeof r.c !== 'string'))))) {
+      // Only reject the requested lesson's invalid rows. Other lessons can
+      // still use valid rows, and a stale rejection must not evict a new fetch.
+      if (cache.get(url) === raw) cache.delete(url);
+      throw new Error('QUIZ_SUPPLEMENT_INVALID');
+    }
+    return items;
+  })).then((parts) => parts.flat());
   const lessonUrl = `${CONTENT_BASE}${id}.json`;
   const rawLesson = fetchJson<Lesson>(lessonUrl, (lesson) => {
     // Verify identity before the raw HTTP promise can become a cache hit.
