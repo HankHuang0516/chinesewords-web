@@ -41,3 +41,17 @@ test('閒置跨過90秒分界，只計到分界，重新互動不補算閒置',a
 test('正常前景滿720秒一次提示，日期正確',async()=>{
  await open();await play(719);expect(notice()).toBeNull();await play(1);expect(notice()).not.toBeNull();expect(localStorage.getItem(marker)).toBe(date());
 });
+
+
+test('pagehide 後遲到 visible 不恢復休息時計，pageshow 才算有效前景',async()=>{
+ await open();await play(719);interact();await change(false,'pagehide',false);
+ await change(true);await tick(10000);expect(notice()).toBeNull();expect(localStorage.getItem(marker)).toBeNull();
+ await change(true,'pageshow');interact();await tick(1000);expect(notice()).not.toBeNull();expect(localStorage.getItem(marker)).toBe(date());
+});
+test('pagehide 後 hidden→visible 事件不消耗今日提醒，hidden pageshow 仍暫停',async()=>{
+ await open();await play(719);interact();await change(false,'pagehide',false);
+ await change(false);await tick(2000);await change(true);await tick(5000);
+ expect(notice()).toBeNull();expect(localStorage.getItem(marker)).toBeNull();
+ await change(false,'pageshow');await tick(10000);expect(notice()).toBeNull();
+ await change(true);interact();await tick(1000);expect(notice()).not.toBeNull();expect(localStorage.getItem(marker)).toBe(date());
+});

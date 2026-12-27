@@ -17,6 +17,9 @@ export function RestReminder() {
     let lastTick = performance.now();
     let lastActive = lastTick;
     let visible = document.visibilityState === 'visible';
+    // A late visible event cannot resume a page that has been hidden
+    // until its pageshow arrives.
+    let pageHidden = false;
     const settle = (now: number) => {
       const today = new Date().toDateString();
       let marker: string | null = null;
@@ -46,13 +49,14 @@ export function RestReminder() {
       settle(performance.now());
       visible = next;
     };
-    const visibility = () => setVisible(document.visibilityState === 'visible');
-    const hide = () => setVisible(false);
+    const visibility = () => setVisible(!pageHidden && document.visibilityState === 'visible');
+    const hide = () => { pageHidden = true; setVisible(false); };
+    const showPage = () => { pageHidden = false; visibility(); };
     const events = ['pointerdown', 'keydown', 'touchstart'] as const;
     events.forEach((e) => window.addEventListener(e, active, { passive: true }));
     document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pagehide', hide);
-    window.addEventListener('pageshow', visibility);
+    window.addEventListener('pageshow', showPage);
     const timer = window.setInterval(() => {
       // Don't credit a segment if the visibility event hasn't arrived yet.
       if (document.visibilityState !== 'visible') {
@@ -73,7 +77,7 @@ export function RestReminder() {
       events.forEach((e) => window.removeEventListener(e, active));
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('pagehide', hide);
-      window.removeEventListener('pageshow', visibility);
+      window.removeEventListener('pageshow', showPage);
     };
   }, []);
   if (!show) return null;
