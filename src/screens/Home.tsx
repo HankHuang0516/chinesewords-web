@@ -55,8 +55,16 @@ export function Home({
     } catch {
       seen = false;
     }
-    if (seen) { voiceNoteDecision = false; return; }
+    if (seen) {
+      voiceNoteDecision = false;
+      // A different tab may have recorded dismissal since the last mount.
+      setShowVoiceNote(false);
+      return;
+    }
     const check = () => {
+      // A queued timer or voiceschanged event may run after dismissal.
+      // The in-memory decision also covers a session with denied storage.
+      if (voiceNoteDecision === false) return;
       if (!hasTaiwanVoice()) { voiceNoteDecision = true; setShowVoiceNote(true); }
     };
     const t = setTimeout(check, 800);
