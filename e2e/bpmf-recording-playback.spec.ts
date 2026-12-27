@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { imageToStroke, strokeToMap } from './bpmf-image-flow';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -49,7 +51,11 @@ async function installProbe(page: Page) {
 const probe = (page: Page) => page.evaluate(() => (window as ProbeWindow).qaMedia);
 const stroke = (lesson: string, symbol: string) =>
   './#/lesson/' + lesson + '/char/' + encodeURIComponent(symbol) + '/stroke';
-const matchesAsset = (file: string) => (url: URL) => url.pathname.endsWith('/voice/bpmf/' + file);
+const matchesAsset = (file: string) => {
+  const hash = createHash('sha256').update(readFileSync('public/voice/bpmf/' + file)).digest('hex');
+  const extension = file.endsWith('.mp3.b64') ? '.mp3.b64' : '.mp3';
+  return (url: URL) => url.pathname.endsWith('/voice/bpmf/' + file) || url.pathname.endsWith('/media/' + hash + extension);
+};
 
 for (const { lesson, symbol, symbolFile, file, wrapped } of [
   { lesson: 'bpmf-01', symbol: 'ㄅ', symbolFile: 'sym-b.mp3', file: 'bpmf-0001.mp3.b64', wrapped: true },
@@ -68,6 +74,7 @@ for (const { lesson, symbol, symbolFile, file, wrapped } of [
     await expect.poll(async () => (await probe(page)).ended.some(isWord),
       { message: 'The indexed example recording finishes', timeout: 8_000 }).toBe(true);
     const { events, errors, spoken } = await probe(page);
+    console.log('recorded sequence', JSON.stringify(events.filter(e => isMOE(e.url) || isWord(e.url)).map(e => ({ kind: e.kind, url: isMOE(e.url) ? 'symbol' : 'word' }))));
     const relevant = events.flatMap(({ kind, url }) =>
       isMOE(url) ? [kind + ':symbol'] : isWord(url) ? [kind + ':word'] : []);
     // Opening the stroke screen may already request the symbol; the click
@@ -102,10 +109,13 @@ test('BPMF 回地圖：延遲的例詞錄音不能在離開筆順後開始播放
     release();
     expect((await response).ok()).toBeTruthy();
     await expect.poll(async () => (await probe(page)).decoded.length).toBe(1);
-    // By the time the frame runs, the decoded URL's playback callback has settled.
-    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+    // Allow the complete preceding symbol and word to have played if a stale
+    // callback survived. One animation frame cannot prove no late playback.
+    await page.waitForTimeout(4500);
     const [decoded] = (await probe(page)).decoded;
+    console.log('after leaving', JSON.stringify({ played: (await probe(page)).played.filter(url => url === decoded).length, ended: (await probe(page)).ended.filter(url => url === decoded).length }));
     expect((await probe(page)).played).not.toContain(decoded);
+    expect((await probe(page)).ended).not.toContain(decoded);
     // The bytes were valid: reopening and replaying uses the very same decoded recording.
     await page.getByTestId('station').first().click();
     await imageToStroke(page);
