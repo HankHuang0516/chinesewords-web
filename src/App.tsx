@@ -324,6 +324,10 @@ export default function App() {
       }
       if (restPendingRef.current && (route.name === 'home' || route.name === 'map')) {
         restPendingRef.current = false;
+        // Another tab may have shown today's reminder while this page was
+        // waiting for the child to return to the map (or its storage event
+        // may not have arrived yet). Re-read before actually showing it.
+        if (readLatestProgress().current.restRemindedOn === today) return;
         const line = nextCompanionLine('ending');
         setRestLine(line);
         updateProgress((p) => ({ ...p, restRemindedOn: today }));
@@ -338,7 +342,7 @@ export default function App() {
       window.removeEventListener('pageshow', syncVisibility);
       clearInterval(t);
     };
-  }, [route.name, updateProgress]);
+  }, [route.name, updateProgress, readLatestProgress]);
 
   useEffect(() => {
     const refreshSettings = (event: StorageEvent) => {
