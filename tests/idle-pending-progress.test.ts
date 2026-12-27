@@ -220,3 +220,75 @@ test('存檔未變且拒寫清除後再拒讀，仍保留有效待存進度', as
   ctx.denyReads(false);
   expect(read()).toEqual({...original,totalSeconds:300});
 });
+
+// qa-playbook #205: accepting another tab's saved progress updates only the
+// on-screen snapshot, without a new write or reviving rejected local changes.
+async function storageNotice(changedKey: string | null = key) {
+  await act(async () => window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+    key: changedKey, storageArea: localStorage,
+  })));
+}
+test('外頁匯入的 storage 通知立即更新畫面，且拒讀時仍沿用新備份', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  expect(content()).toContain('3 分鐘');
+  ctx.otherTabImport();
+  ctx.allow();
+  vi.mocked(dom!.window.Storage.prototype.setItem).mockClear();
+  await storageNotice();
+  expect(dom!.window.Storage.prototype.setItem).not.toHaveBeenCalled();
+  expect(content()).toContain('5 分鐘');
+  expect(read()).toEqual(imported);
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+test('外頁清空 localStorage 的通知立即清除記憶體進度，拒讀也不復活', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  localStorage.removeItem(key);
+  await storageNotice(null);
+  expect(content()).toContain('0 分鐘');
+  expect(localStorage.getItem(key)).toBeNull();
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toMatchObject({chars:{},quizStars:{},totalSeconds:60});
+});
+test('進度通知時若原存檔未變或讀取拒絕，保留待存學習時間', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  await storageNotice();
+  expect(content()).toContain('3 分鐘');
+  ctx.denyReads(true);
+  await storageNotice();
+  expect(content()).toContain('3 分鐘');
+  ctx.denyReads(false);
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:240});
+});
+test('外頁備份變動但暫時未收到事件：恢復前景才更新、不寫存檔', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  await storageNotice('qa-unrelated');
+  expect(content()).toContain('2 分鐘');
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  await act(async()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));
+  expect(content()).toContain('2 分鐘');
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+  await act(async()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));
+  expect(content()).toContain('5 分鐘');
+  expect(read()).toEqual(imported);
+});
+test('從上一頁快取恢復 pageshow：未收到事件也讀最新進度', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+  await act(async()=>window.dispatchEvent(new dom!.window.Event('pageshow')));
+  expect(content()).toContain('5 分鐘');
+  expect(read()).toEqual(imported);
+});
