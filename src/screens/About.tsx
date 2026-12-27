@@ -1,5 +1,5 @@
 import { artMediaUrl } from '../media/shared-media';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { say } from '../speech/say';
 import { Art } from '../art/Art';
 import './clay-about.css';
@@ -24,31 +24,61 @@ export function About({ onBack }: { onBack: () => void }) {
   const [toast, setToast] = useState('');
   const [holdingUrl, setHoldingUrl] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const fired = useRef(false);
+  const heldPointer = useRef<number | null>(null);
 
   useLayoutEffect(() => {
     // The home list and this page share a document; don't carry the list's scroll offset.
     window.scrollTo(0, 0);
   }, []);
 
-  const startHold = (url: string) => {
-    fired.current = false;
+  const cancelHold = () => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+    heldPointer.current = null;
+    setHoldingUrl('');
+  };
+
+  // A hold cannot survive leaving the page, losing focus, or going to
+  // the background. No delayed callback may open a source link after that.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible') cancelHold();
+    };
+    window.addEventListener('pagehide', cancelHold);
+    window.addEventListener('blur', cancelHold);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', cancelHold);
+      window.removeEventListener('blur', cancelHold);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (timer.current !== null) clearTimeout(timer.current);
+      timer.current = null;
+      heldPointer.current = null;
+    };
+  }, []);
+
+  const startHold = (event: PointerEvent<HTMLButtonElement>, url: string) => {
+    if (!event.isPrimary || event.button !== 0 || timer.current !== null ||
+        document.visibilityState !== 'visible') return;
+    heldPointer.current = event.pointerId;
     setHoldingUrl(url);
     timer.current = setTimeout(() => {
-      fired.current = true;
+      timer.current = null;
+      heldPointer.current = null;
       setHoldingUrl('');
       window.open(url, '_blank', 'noopener,noreferrer');
     }, 2000);
   };
-  const endHold = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-    setHoldingUrl('');
-    if (!fired.current) {
-      setToast('外部連結要請家長長按 2 秒喔');
-      say('長按兩秒');
-      setTimeout(() => setToast(''), 2200);
-    }
+  const cancelPointer = (event: PointerEvent<HTMLButtonElement>) => {
+    if (heldPointer.current === event.pointerId) cancelHold();
+  };
+  const endHold = (event: PointerEvent<HTMLButtonElement>) => {
+    if (!event.isPrimary || event.button !== 0 ||
+        heldPointer.current !== event.pointerId || timer.current === null) return;
+    cancelHold();
+    setToast('外部連結要請家長長按 2 秒喔');
+    say('長按兩秒');
+    setTimeout(() => setToast(''), 2200);
   };
 
   return (
@@ -86,12 +116,11 @@ export function About({ onBack }: { onBack: () => void }) {
             data-testid="about-link"
             data-url={l.url}
             aria-label={`${l.label}，家長長按 2 秒開啟`}
-            onPointerDown={() => startHold(l.url)}
+            onPointerDown={(event) => startHold(event, l.url)}
             onPointerUp={endHold}
-            onPointerLeave={() => {
-              if (timer.current) clearTimeout(timer.current);
-              setHoldingUrl('');
-            }}
+            onPointerLeave={cancelPointer}
+            onPointerCancel={cancelPointer}
+            onLostPointerCapture={cancelPointer}
             onContextMenu={(e) => e.preventDefault()}
           >
             <span className="about-link-label"><Art id="ui/arrow-right" decorative /> {l.label}</span>
