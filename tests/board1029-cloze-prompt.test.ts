@@ -7,12 +7,13 @@ import { enumerateEntrances } from '../scripts/voice-coverage.mjs';
 const prompt = '這是你\u0000手';
 const flush = (ms = 10) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
-async function setup(files: Record<string, string>) {
+async function setup(files: Record<string, string>, indexDelay = 0) {
   vi.resetModules();
   vi.stubEnv('BASE_URL', '/x/');
   vi.stubEnv('VITE_CW_SHARED_MEDIA', '0');
   vi.stubGlobal('location', { hostname: 'localhost', hash: '#/lesson/k1-02/quiz' });
   vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    if (indexDelay) await new Promise<void>(resolve => setTimeout(resolve, indexDelay));
     const scope = /voice\/([^/]+)\/index\.json/.exec(url)![1];
     return new Response(JSON.stringify({ version: 'v', files: scope === 'k1-02' ? files : {}, warm: [] }));
   }));
@@ -31,7 +32,7 @@ async function setup(files: Record<string, string>) {
   const { say, stopSaying } = await import('../src/speech/say');
   return { say, stopSaying, speak, played, broken, end: () => current.onended?.() };
 }
-afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
 
 test('有整句挖空錄音：只播那一段，不拆開、不用裝置的聲音', async () => {
   const ctx = await setup({ '這是你□手': 'k1-02/cloze.mp3', 這是你: 'k1-02/a.mp3', 手: 'k1-02/b.mp3' });
@@ -82,18 +83,39 @@ test('「叮」在共用錄音裡：每一課都查得到', () => {
 });
 
 // 12/26：題庫挑戰的題目直接寫 □（選注音的題目把被問的字換成 □），跟上面同一種念法
-test('題庫的 □ 也當空格：有整句錄音播整句，沒有就分段念，不會把 □ 念出來', async () => {
+test.each([250, 900])('題庫的 □ 也當空格：整句或分段，索引延遲 %ims 時不漏念、不念 □', async (indexDelay) => {
+  vi.useFakeTimers();
   const line = '「□」在本課例句「他緊張得一直吞□，說不出話來。」中的讀音是哪一個？';
   const ctx = await setup({ [line]: 'k1-02/bank.mp3' });
-  ctx.say(line);
-  await flush();
+  const recordedDone = vi.fn();
+  ctx.say(line, recordedDone);
+  await vi.advanceTimersByTimeAsync(0);
   expect(ctx.played).toEqual(['k1-02/bank.mp3']);
   expect(ctx.speak).not.toHaveBeenCalled();
-  const bare = await setup({});
-  bare.say(line);
-  await flush(700);
-  const spoken = bare.speak.mock.calls.map(([u]) => (u as unknown as { text: string }).text);
-  expect(spoken).toEqual(['在本課例句 他緊張得一直吞', '說不出話來  中的讀音是哪一個']);
+  expect(recordedDone).not.toHaveBeenCalled();
+  ctx.end();
+  expect(recordedDone).toHaveBeenCalledTimes(1);
+
+  // 250ms 可使舊 700ms 等待漏第二段；900ms 更慢。用虛擬時間控制兩個空格各 300ms 的停頓。
+  const bare = await setup({}, indexDelay);
+  const done = vi.fn();
+  const spoken = () => bare.speak.mock.calls.map(([u]) => (u as unknown as { text: string }).text);
+  bare.say(line, done);
+  await vi.advanceTimersByTimeAsync(indexDelay - 1);
+  expect(spoken()).toEqual([]);
+  expect(done).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  await vi.advanceTimersByTimeAsync(299);
+  expect(spoken()).toEqual([]);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(spoken()).toEqual(['在本課例句 他緊張得一直吞']);
+  expect(done).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(299);
+  expect(spoken()).toHaveLength(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(spoken()).toEqual(['在本課例句 他緊張得一直吞', '說不出話來  中的讀音是哪一個']);
+  expect(bare.played).toEqual([]);
+  expect(done).toHaveBeenCalledTimes(1);
 });
 
 test('整句挖空錄音播不出來：退回前後兩段，不會整題沒聲音', async () => {
