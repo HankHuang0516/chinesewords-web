@@ -15,10 +15,14 @@ const index = JSON.parse(readFileSync(new URL('../public/content/index.json', im
 const lesson = JSON.parse(readFileSync(new URL('../public/content/bpmf-01.json', import.meta.url), 'utf8'));
 const main = () => document.querySelector('main')?.textContent ?? '';
 const btn = (id:string) => document.querySelector<HTMLButtonElement>(`[data-testid="${id}"]`);
-async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=false, wrongLessonResponse?: { value: unknown }, wrongIndexResponse?: { value: unknown }) {
+async function open(hash:string,indexFails=false,lessonFails=false, deferLesson=false, wrongLessonResponse?: { value: unknown }, wrongIndexResponse?: { value: unknown }, unlockQuiz = false) {
  dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/'+hash, virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
  for (const k of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame','scrollY']) vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
+ if (unlockQuiz) {
+   const learned = Object.fromEntries(lesson.groups[0].map((c: string) => [c, { learnedAt: '2026-01-01', writeCount: 1, mistakes: 0, lastPracticedAt: '2026-01-01' }]));
+   localStorage.setItem('bpmf-progress', JSON.stringify({version:1, chars:{'bpmf-01':learned}, quizStars:{}, quizMistakes:[], storyRead:{}, totalSeconds:0}));
+ }
  vi.spyOn(console,'error').mockImplementation(()=>{});
  vi.resetModules();
  const i=vi.fn(async()=> { if (wrongIndexResponse) { const value=wrongIndexResponse.value; wrongIndexResponse=undefined; return new Response(JSON.stringify(value),{status:200}); } return new Response(indexFails?'':JSON.stringify(index),{status:indexFails?404:200}); });
@@ -142,4 +146,19 @@ test('正確id但缺groups的教材顯示錯誤且返回後重新進課', async 
  await click('lesson-card');
  expect(io.l.mock.calls.length).toBe(2);
  expect(btn('station')).toBeTruthy();
+});
+
+test.each([
+ ['缺items', (d:any)=>{delete d.quizzes[0].items;}],
+ ['缺ruby', (d:any)=>{delete d.quizzes[0].items[0].ruby;}],
+ ['沒有正解選項', (d:any)=>{d.quizzes[0].items[0].options=d.quizzes[0].items[0].options.filter((c:string)=>c!==d.quizzes[0].items[0].answer);}],
+])('小測驗教材回傳%s時，顯示教材錯誤，重進可正常作答', async (_name, damage)=>{
+ const broken=structuredClone(lesson); damage(broken);
+ const io=await open('#/lesson/bpmf-01/quiz/0',false,false,false,{value:broken},undefined,true);
+ expect(main()).toContain('這一課還沒準備好');
+ await click('btn-error-home');
+ await route('#/lesson/bpmf-01/quiz/0');
+ expect(io.l.mock.calls.length).toBe(2);
+ expect(btn('quiz-progress')).toBeTruthy();
+ expect(document.querySelector('[data-testid="tile"][data-char="ㄅ"]')).not.toBeNull();
 });
