@@ -91,6 +91,24 @@ export function loadLesson(id: string): Promise<Lesson> {
     for (const char of lesson.chars) {
       if (!Array.isArray(char.words)) throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.sentences)) throw new Error('LESSON_RESPONSE_INVALID');
+      // Both HanziWriter and the clay-writing surface need the same complete
+      // stroke geometry. A truncated successful response must not lock the
+      // learner in an animation or become a cached unusable lesson.
+      const writer = char.hanziWriter;
+      if (!writer || typeof writer !== 'object') throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(writer.strokes)) throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(writer.medians)) throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Number.isInteger(char.strokeCount) || char.strokeCount < 1)
+        throw new Error('LESSON_RESPONSE_INVALID');
+      if (writer.strokes.length !== char.strokeCount || writer.medians.length !== char.strokeCount)
+        throw new Error('LESSON_RESPONSE_INVALID');
+      if (writer.strokes.some(stroke => typeof stroke !== 'string' || !stroke.trim()))
+        throw new Error('LESSON_RESPONSE_INVALID');
+      for (const median of writer.medians) {
+        if (!Array.isArray(median) || median.length < 2) throw new Error('LESSON_RESPONSE_INVALID');
+        if (median.some(point => !Array.isArray(point) || point.length !== 2 || point.some(n => !Number.isFinite(n))))
+          throw new Error('LESSON_RESPONSE_INVALID');
+      }
     }
     if (!Array.isArray(lesson.quizzes)) throw new Error('LESSON_RESPONSE_INVALID');
     // A quiz can be structurally incomplete even when the top-level array
