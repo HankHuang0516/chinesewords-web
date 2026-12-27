@@ -1782,8 +1782,8 @@
    "book": "common",
    "sourceDoc": "docs/voice/k1-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 165,
-   "note": "看板 #11 Qwen3-TTS Vivian，合計 1915；#998 放錯提示 +4；#1029 老師補錄 +8；#1029 老師補錄 +1；#1060 選錯字單字（剪自老師字卡，同音字共用）+142"
+   "manifestCount": 318,
+   "note": "看板 #11 Qwen3-TTS Vivian，合計 1915；#998 放錯提示 +4；#1029 老師補錄 +8；#1029 老師補錄 +1；#1060 選錯字單字（剪自老師字卡，同音字共用）+142；#1060 老師補錄 +153"
   },
   {
    "kind": "voice",
@@ -1798,32 +1798,32 @@
    "book": "hanlin-g2",
    "sourceDoc": "docs/voice/hanlin-g2-source.md",
    "status": "registered",
-   "manifestCount": 2218,
-   "note": "#1022 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +10；#809 老師補錄 +1；#809 老師補錄 +1"
+   "manifestCount": 2219,
+   "note": "#1022 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +10；#809 老師補錄 +1；#809 老師補錄 +1；#809 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g3",
    "sourceDoc": "docs/voice/hanlin-g3-source.md",
    "status": "registered",
-   "manifestCount": 2187,
-   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1；生字念法 老師補錄 +2；巡檢 老師補錄 +1；#809 老師補錄 +121；#809 老師補錄 +9；#809 老師補錄 +11"
+   "manifestCount": 2193,
+   "note": "manifest 現版條目 0；另有 hanlin-g3-board509-source.md；#1001 舊故事 -128；#1060 老師補錄 +1；生字念法 老師補錄 +2；巡檢 老師補錄 +1；#809 老師補錄 +121；#809 老師補錄 +9；#809 老師補錄 +11；#809 老師補錄 +6"
   },
   {
    "kind": "voice",
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1765,
-   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +7；#809 老師補錄 +1；#809 老師補錄 +5"
+   "manifestCount": 1766,
+   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +7；#809 老師補錄 +1；#809 老師補錄 +5；#809 老師補錄 +1"
   },
   {
    "kind": "voice",
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1955,
-   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51；巡檢 老師補錄 +5；巡檢 老師補錄 +1；巡檢 老師補錄 +2；#809 老師補錄 +2；#809 老師補錄 +2"
+   "manifestCount": 1957,
+   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51；巡檢 老師補錄 +5；巡檢 老師補錄 +1；巡檢 老師補錄 +2；#809 老師補錄 +2；#809 老師補錄 +2；#809 老師補錄 +2"
   },
   {
    "kind": "voice",
@@ -2937,8 +2937,8 @@
    "book": "hanlin-g4",
    "sourceDoc": "docs/voice/hanlin-g4-source.md",
    "status": "registered",
-   "manifestCount": 1765,
-   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +7；#809 老師補錄 +1；#809 老師補錄 +5"
+   "manifestCount": 1766,
+   "note": "#1060 老師補錄 +1；生字念法 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +7；#809 老師補錄 +1；#809 老師補錄 +5；#809 老師補錄 +1"
   },
   {
    "kind": "voice",
@@ -2953,8 +2953,8 @@
    "book": "hanlin-g6",
    "sourceDoc": "docs/voice/hanlin-g6-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 1955,
-   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51；巡檢 老師補錄 +5；巡檢 老師補錄 +1；巡檢 老師補錄 +2；#809 老師補錄 +2；#809 老師補錄 +2"
+   "manifestCount": 1957,
+   "note": "巡檢 老師補錄 +1；生字念法 老師補錄 +51；巡檢 老師補錄 +5；巡檢 老師補錄 +1；巡檢 老師補錄 +2；#809 老師補錄 +2；#809 老師補錄 +2；#809 老師補錄 +2"
   },
   {
    "kind": "voice",
@@ -2969,8 +2969,8 @@
    "book": "nani-g5",
    "sourceDoc": "docs/voice/nani-g5-source.md",
    "status": "registered-card-evidence",
-   "manifestCount": 2169,
-   "note": "#1022 老師補錄 +1；看板 #1082 舊句 -1（新句老師重錄後補回）；#1060 老師補錄 +1；巡檢 老師補錄 +2；#809 老師補錄 +8；#809 老師補錄 +1；#809 老師補錄 +2"
+   "manifestCount": 2171,
+   "note": "#1022 老師補錄 +1；看板 #1082 舊句 -1（新句老師重錄後補回）；#1060 老師補錄 +1；巡檢 老師補錄 +2；#809 老師補錄 +8；#809 老師補錄 +1；#809 老師補錄 +2；#809 老師補錄 +2"
   },
   {
    "kind": "voice",
@@ -3215,8 +3215,6 @@
    "nani-g5-a-l06-done-12",
    "nani-g5-a-l06-done-16",
    "nani-g5-a-l06-story-01",
-   "nani-g5-a-l06-story-06",
-   "nani-g5-a-l06-story-07",
    "nani-g5-a-l06-word-05",
    "nani-g5-a-l06-word-07",
    "nani-g5-a-l06-word-08",
