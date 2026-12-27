@@ -55,7 +55,23 @@ function fetchJson<T>(url: string, validate?: (value: T) => void): Promise<T> {
 const CONTENT_BASE = `${import.meta.env.BASE_URL}content/`;
 
 export function loadIndex(): Promise<LessonIndex> {
-  return fetchJson<LessonIndex>(`${CONTENT_BASE}index.json`);
+  return fetchJson<LessonIndex>(`${CONTENT_BASE}index.json`, (index) => {
+    // The home/map screens traverse these arrays immediately. A successful
+    // HTTP response with missing structure must not poison the shared cache.
+    if (!index) throw new Error('INDEX_RESPONSE_INVALID');
+    if (!Array.isArray(index.versions)) throw new Error('INDEX_RESPONSE_INVALID');
+    if (!Array.isArray(index.grades)) throw new Error('INDEX_RESPONSE_INVALID');
+    if (index.versions.some((version) => !version || typeof version !== 'object'))
+      throw new Error('INDEX_RESPONSE_INVALID');
+    for (const grade of index.grades) {
+      if (!grade || !Array.isArray(grade.terms)) throw new Error('INDEX_RESPONSE_INVALID');
+      for (const term of grade.terms) {
+        if (!term || !Array.isArray(term.lessons)) throw new Error('INDEX_RESPONSE_INVALID');
+        if (term.lessons.some((lesson) => !lesson || typeof lesson !== 'object'))
+          throw new Error('INDEX_RESPONSE_INVALID');
+      }
+    }
+  });
 }
 
 export function loadLesson(id: string): Promise<Lesson> {
