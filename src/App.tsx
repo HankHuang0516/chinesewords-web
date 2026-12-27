@@ -8,6 +8,7 @@ import {
   emptyProgress,
   loadProgress,
   readProgressSnapshot,
+  PROGRESS_KEY,
   type ProgressSnapshot,
   markLearned,
   markStoryRead,
@@ -198,7 +199,7 @@ export default function App() {
     return { snapshot, pending: currentPending, current: currentPending?.progress ?? snapshot.progress };
   }, []);
 
-  const getProgressForExport = useCallback(() => {
+  const synchronizeProgress = useCallback(() => {
     const { snapshot, pending, current } = readLatestProgress();
     // A successful export read may observe a newer import or a clear in
     // another tab. Remember that observation so a later read failure cannot
@@ -211,6 +212,28 @@ export default function App() {
     }
     return current;
   }, [readLatestProgress]);
+
+  // Keep the displayed snapshot in step with another tab's saved progress.
+  // This is read-only: do not trigger another save or discard a still-valid
+  // local pending snapshot. Read storage again instead of using an older
+  // queued event's newValue, and refresh when a suspended page resumes.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== PROGRESS_KEY) return;
+      synchronizeProgress();
+    };
+    const onResume = () => {
+      if (document.visibilityState === 'visible') synchronizeProgress();
+    };
+    window.addEventListener('storage', onStorage);
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('pageshow', onResume);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      document.removeEventListener('visibilitychange', onResume);
+      window.removeEventListener('pageshow', onResume);
+    };
+  }, [synchronizeProgress]);
 
   const updateProgress = useCallback((fn: (p: Progress) => Progress, requireSaved = false) => {
     const { snapshot, pending, current } = readLatestProgress();
@@ -442,7 +465,7 @@ export default function App() {
         onClearProgress={() => updateProgress((p) => confirmSupporter(emptyProgress(), isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p, true)}
-        getProgressForExport={getProgressForExport}
+        getProgressForExport={synchronizeProgress}
       />
     );
   } else {
