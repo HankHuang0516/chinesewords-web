@@ -349,7 +349,9 @@ export default function App() {
       if (shouldRemindRest(playClockRef.current, remindedOn, today)) {
         restPendingRef.current = true;
       }
-      if (restPendingRef.current && (route.name === 'home' || route.name === 'map')) {
+      // Keep a completed round pending while the page is hidden or pagehide
+      // has fired; a background callback must not consume today's reminder.
+      if (restPendingRef.current && playClockVisibleRef.current && (route.name === 'home' || route.name === 'map')) {
         restHandledOnRef.current = today;
         resetRestRound();
         const line = nextCompanionLine('ending');
