@@ -94,6 +94,16 @@ export function otherReadingPairs(raw: unknown): [string, string[]][] {
   });
 }
 
+// The original lesson and optional supplement feed the same QuizBank UI.
+function invalidQuizBank(items: QuizBankItem[] | undefined): boolean {
+  return !Array.isArray(items) || items.some(item => !item || typeof item.id !== 'string' ||
+        typeof item.stem !== 'string' || typeof item.type !== 'string' ||
+        typeof item.answer !== 'string' || !Array.isArray(item.options) ||
+        item.options.some(option => typeof option !== 'string') ||
+        (item.options.length > 0 && !item.options.includes(item.answer)) ||
+        (item.ruby !== undefined && (!Array.isArray(item.ruby) || item.ruby.some(r => !r || typeof r.c !== 'string'))));
+}
+
 const lessons = new Map<string, Promise<Lesson>>();
 export function loadLesson(id: string): Promise<Lesson> {
   const cached = lessons.get(id);
@@ -117,12 +127,7 @@ export function loadLesson(id: string): Promise<Lesson> {
     }
     if (!Object.prototype.hasOwnProperty.call(part, id)) return [];
     const items = part[id];
-    if (!Array.isArray(items) || items.some(item => !item || typeof item.id !== 'string' ||
-        typeof item.stem !== 'string' || typeof item.type !== 'string' ||
-        typeof item.answer !== 'string' || !Array.isArray(item.options) ||
-        item.options.some(option => typeof option !== 'string') ||
-        (item.options.length > 0 && !item.options.includes(item.answer)) ||
-        (item.ruby !== undefined && (!Array.isArray(item.ruby) || item.ruby.some(r => !r || typeof r.c !== 'string'))))) {
+    if (invalidQuizBank(items)) {
       // Only reject the requested lesson's invalid rows. Other lessons can
       // still use valid rows, and a stale rejection must not evict a new fetch.
       if (cache.get(url) === raw) cache.delete(url);
@@ -136,6 +141,10 @@ export function loadLesson(id: string): Promise<Lesson> {
     if (!lesson || lesson.id !== id) throw new Error('LESSON_RESPONSE_MISMATCH');
     // The map consumes these fields directly, outside normalization.
     if (typeof lesson.title !== 'string') throw new Error('LESSON_RESPONSE_INVALID');
+    // An absent bank is normal for lessons without a bank; a present,
+    // malformed bank cannot be used or cached under this lesson ID.
+    if (lesson.quizBank !== undefined && invalidQuizBank(lesson.quizBank))
+      throw new Error('LESSON_RESPONSE_INVALID');
     if (!Array.isArray(lesson.groups) || lesson.groups.some(group => !Array.isArray(group) || group.some(char => typeof char !== 'string')))
       throw new Error('LESSON_RESPONSE_INVALID');
   });
