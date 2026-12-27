@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   dictationBand,
@@ -12,18 +13,11 @@ import {
   recordDictation,
 } from '../src/progress/progress';
 
-// 真實 medians（k1-00 三、五），校準表同款合成筆跡
-const SAN = [
-  [[280, 620], [500, 644], [724, 680]],
-  [[320, 364], [668, 420]],
-  [[120, 92], [412, 128], [680, 148], [916, 172]],
-];
-const WU = [
-  [[216, 636], [452, 668], [752, 704]],
-  [[480, 636], [416, 380], [340, 140]],
-  [[264, 380], [448, 408], [648, 440], [688, 404], [600, 164]],
-  [[104, 88], [328, 108], [648, 132], [916, 148]],
-];
+// 真實 medians：直接讀 k1-00 的三、五，校準表同款合成筆跡
+const k1 = JSON.parse(readFileSync('public/content/k1-00.json', 'utf8')) as { chars: { char: string; hanziWriter: { medians: number[][][] } }[] };
+const mediansOf = (char: string) => k1.chars.find((c) => c.char === char)!.hanziWriter.medians;
+const SAN = mediansOf('三');
+const WU = mediansOf('五');
 
 const asUser = (medians: number[][][], fn: (pts: Pt[]) => Pt[] = (s) => s) =>
   medians.map((s) => fn(s.map(medianToBoard)));

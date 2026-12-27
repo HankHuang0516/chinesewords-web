@@ -60,6 +60,20 @@ describe('字形照教育部標準', () => {
   });
 });
 
+describe('最後一批換掉的字', () => {
+  const upright = (m: Median) => go(m)[1] < 0 && Math.abs(go(m)[1]) > Math.abs(go(m)[0]) * 2;
+  it('骨字頭先寫橫再寫豎，下面是一點一提', () => {
+    expect(each('骨3骸3體3髒3滑6', (m, all, k) => flat(m) && upright(all[k + 1]))).toEqual([]);
+    expect(each('骨10骸10體10髒10滑13', (m, all, k) => dot(all[k - 1]) && rising(m) && right(m) <= right(all[k - 2]))).toEqual([]);
+  });
+  it('流、梳右下最後一筆往右收，沒有往上勾', () => {
+    expect(each('流9疏11蔬15梳10荒10慌13', (m) => { const low = Math.min(...m.map((p) => p[1])); return go(m)[0] > 0 && m[m.length - 1][1] - low < 40; })).toEqual([]);
+  });
+  it('殺、剎左下是撇、豎彎、點，中間的豎沒有勾', () => {
+    expect(each('殺4剎4', (m, all, k) => upright(m) && m[m.length - 1][1] === Math.min(...m.map((p) => p[1])) && go(all[k + 1])[0] < 0 && go(all[k + 2])[0] > 0 && dot(all[k + 3]))).toEqual([]);
+  });
+});
+
 describe('改過的筆畫', () => {
   const shapes = json('data/stroke-shapes.json').chars as Record<string, Record<string, [string, Median]>>;
   it('data/stroke-shapes.json 的每一筆，每一課都用上了', () => {
@@ -73,7 +87,7 @@ describe('改過的筆畫', () => {
     const replaced = json('tests/fixtures/stroke-replaced.json') as Record<string, string>;   // 只存原來每一筆的指紋，不存座標
     const print = (m: Median) => createHash('sha256').update(JSON.stringify(m)).digest('hex').slice(0, 8);
     const same = Object.entries(replaced).flatMap(([char, old]) => (byChar.get(char) ?? []).flatMap((c) => c.medians.flatMap((m, i) => (old.split(' ').includes(print(m)) ? [`${c.id} ${char} 第 ${i + 1} 筆`] : []))));
-    expect(Object.keys(replaced).length).toBe(616);
+    expect(Object.keys(replaced).length).toBe(701);
     expect(same).toEqual([]);
   });
   it('沒有任何一筆是舊筆畫平移、縮放（寬高分開也算）、旋轉來的', () => {
@@ -84,7 +98,7 @@ describe('改過的筆畫', () => {
       const kind = bytes.subarray(i, i + 3).toString('hex');
       olds.set(kind, [...(olds.get(kind) ?? []), [...bytes.subarray(i + 3, i + 11)]]);
     }
-    const near = (outline: string) => {
+    const print = (outline: string): [string, number[]] => {
       const kind = createHash('sha256').update(outline.replace(/[^A-Z]/g, '')).digest('hex').slice(0, 6);
       const v = (outline.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
       const pts = v.flatMap((x, i) => (i % 2 ? [] : [[x, v[i + 1]]]));
@@ -92,20 +106,25 @@ describe('改過的筆畫', () => {
       const [cx, cy] = [mean((p) => p[0]), mean((p) => p[1])];
       const [a, b, c] = [mean((p) => (p[0] - cx) ** 2), mean((p) => (p[1] - cy) ** 2), mean((p) => (p[0] - cx) * (p[1] - cy))];
       const far = ([x, y]: number[]) => Math.sqrt(Math.max(0, (b * (x - cx) ** 2 - 2 * c * (x - cx) * (y - cy) + a * (y - cy) ** 2) / (a * b - c * c)));
-      const mine = Array.from({ length: 8 }, (_, k) => Math.round(far(pts[Math.floor((k * pts.length) / 8)]) * 64));
+      return [kind, Array.from({ length: 8 }, (_, k) => Math.round(far(pts[Math.floor((k * pts.length) / 8)]) * 64))];
+    };
+    const near = (outline: string) => {
+      const [kind, mine] = print(outline);
       return Math.min(999, ...(olds.get(kind) ?? []).map((o) => Math.max(...o.map((q, k) => Math.abs(q - mine[k])))));
     };
-    const frozen = json('data/stroke-frozen.json').cards as Record<string, string>;
     // 量過：舊筆畫隨便縮放旋轉都在 5 以內，新來源的筆畫最近的也有 10。
     const seen = new Map<string, number>();
-    const hit = cards.filter((c) => !frozen[c.id]?.includes(c.char)).flatMap((c) => c.strokes.flatMap((s, i) => {
+    const hit = cards.flatMap((c) => c.strokes.flatMap((s, i) => {
       if (!seen.has(s)) seen.set(s, near(s));
       return seen.get(s)! <= 7 ? [`${c.id} ${c.char} 第 ${i + 1} 筆`] : [];
     }));
     expect(bytes.length / 11).toBeGreaterThan(20000);
+    // 比對本身有沒有效：拿一筆現在的，寬高分開縮放再轉 20 度，要認得出是同一筆
+    const [sample] = cards[0].strokes; const [kind, plain] = print(sample); let k = 0; let x = 0;
+    const bent = sample.replace(/-?\d+(\.\d+)?/g, (v) => { if (k++ % 2 === 0) { x = +v * 1.4; return `@${x}`; } const y = +v * 0.7; return `${x * 0.94 - y * 0.34} ${x * 0.34 + y * 0.94}`; }).replace(/@\S+ /g, '');
+    expect(print(bent)[0]).toBe(kind);
+    expect(Math.max(...print(bent)[1].map((v, i) => Math.abs(v - plain[i])))).toBeLessThanOrEqual(5);
     expect(hit).toEqual([]);
-    const old = cards.filter((c) => frozen[c.id]?.includes(c.char)).flatMap((c) => c.strokes.map((s) => near(s)));
-    expect(old.filter((d) => d > 7).length, '還沒換的字應該認得出來').toBe(0);
   });
 });
 

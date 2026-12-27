@@ -10,17 +10,12 @@ const LINKS: { label: string; url: string; note: string }[] = [
   {
     label: 'kids-chinese',
     url: 'https://github.com/leyleyaiink/kids-chinese',
-    note: '生字表、注音、部首、筆畫資料來源',
-  },
-  {
-    label: 'g0v zh-stroke-data',
-    url: 'https://github.com/g0v/zh-stroke-data',
-    note: '筆順中線與外框資料來源',
+    note: '生字表、注音、部首、筆畫數來源',
   },
   {
     label: 'Hanzi Writer Data',
     url: 'https://github.com/chanind/hanzi-writer-data',
-    note: '筆順資料來源（Arphic 授權）',
+    note: '筆順來源，字形改過（Arphic 授權）',
   },
   {
     label: 'Make Me a Hanzi',
@@ -31,6 +26,11 @@ const LINKS: { label: string; url: string; note: string }[] = [
     label: 'Hanzi Writer',
     url: 'https://github.com/chanind/hanzi-writer',
     note: '筆順動畫與描寫判定（MIT 授權）',
+  },
+  {
+    label: '筆順資料授權全文',
+    url: `${import.meta.env.BASE_URL}licenses/ARPHICPL.TXT`,
+    note: '文鼎科技 Arphic Public License',
   },
 ];
 

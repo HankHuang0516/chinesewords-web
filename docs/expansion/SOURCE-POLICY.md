@@ -29,10 +29,10 @@
 - 可取：課綱範圍事實——課次、課名、生字／認讀字／書寫字、注音、部首、筆畫。事實本身不受著作權保護，但仍須註明來源以便對照。
 - 不可複製：課文、教科書例句、圖片、音檔。例句、小測驗、故事一律原創（現行作法：`tools/content_src.py` 自寫，AGENTS.md 明訂不抄課文）；
   圖片原創生成或有明確授權並記錄（現行作法見 NOTICE.md 美術段）；語音自錄／合成並記錄來源與授權。
-- 第三方資料（如現行 kids-chinese 生字表、zh-stroke-data 筆順）：記錄 repo、commit、擷取日期與授權狀態；
+- 第三方資料（如現行 kids-chinese 生字表）：記錄 repo、commit、擷取日期與授權狀態；
   無授權條款者僅供私人原型，公開或上架前取得作者同意或改從教育部原始資料重新產生（NOTICE.md 既有結論，新冊沿用）。
 - 新字的筆順：先用 `hanzi-writer-data`（Arphic Public License），它沒有的字或字形不合的，用它的筆畫自己補（`tools/build_stroke_fixes.py`）。
-  只有 g0v/zh-stroke-data 有的字會被 `tools/fix_char_pages.py --check` 列出來擋下，不自動採用。現有用量登記在 `data/stroke-frozen.json`，只減不增。
+  g0v/zh-stroke-data 沒有授權條款，不可以用；放進課檔會被 `tools/fix_char_pages.py --check` 擋下。產生課檔的腳本只拿課檔現有的筆順（`tools/stroke_source.py`）。
 - 每批新內容在 PR 描述附：來源對照（冊→URL／書目→擷取日期）、原創聲明（例句／測驗／故事／圖／音的產生方式）、授權記錄位置。
 
 ## 查不到時

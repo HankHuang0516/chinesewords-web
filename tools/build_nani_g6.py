@@ -2,14 +2,16 @@
 用法（repo 根目錄）：python3 -I tools/build_nani_g6.py <kids-chinese clone 路徑>
 輸入：data/expansion/nani-g6-source.json（#240 來源對照表＋#267 官方部首/筆畫）、
 data/expansion/nani-g6-content.json（#253 例句、#265 認字題、#278 故事，詞語補齊）、
-data/expansion/nani-g6-stroke-fallback.json（kids-chinese 缺的 7 字筆順，hanzi-writer-data）、
-data/zhuyin-dict.json、kids-chinese 字形。
+data/expansion/nani-g6-stroke-fallback.json（7 個字的筆順，hanzi-writer-data）、
+data/zhuyin-dict.json、kids-chinese（部首、筆畫數；筆順由 stroke_source 取課檔現有的）。
 輸出：public/content/nani-g6-*.json，並把南一六年級併入 public/content/index.json。
 """
 import json, re, sys, os, glob
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
+sys.path.insert(0, os.path.join(root, 'tools')); import stroke_source
+STROKES = stroke_source.load(root)
 source = json.load(open(os.path.join(root, 'data/expansion/nani-g6-source.json'), encoding='utf-8'))
 content = json.load(open(os.path.join(root, 'data/expansion/nani-g6-content.json'), encoding='utf-8'))['lessons']
 fallback = json.load(open(os.path.join(root, 'data/expansion/nani-g6-stroke-fallback.json'), encoding='utf-8'))
@@ -54,55 +56,24 @@ def annotate(text, where):
             REVIEW.append((where, text, ch, out[k]))
     return [{'c': ch, 'z': out[k]} for k, ch in enumerate(chars)]
 
-# ---- 字形資料：kids-chinese LV 字庫 + strokes 分片 ----
+# ---- 注音、部首、筆畫數：kids-chinese 字庫；筆順只用課檔裡已經有的（stroke_source） ----
 t = open(os.path.join(kc, 'index.html'), encoding='utf-8').read()
 dec = json.JSONDecoder()
 def const(name):
     i = t.index('const ' + name + '=') + len('const ' + name + '=')
     return dec.raw_decode(t, i)[0]
-LV = const('LV'); SRAW = const('SRAW'); OLRAW = const('OLRAW')
-glyph, tracks, outl = {}, {}, {}
+LV = const('LV')
+glyph = {}
 for lessons in LV.values():
     for L in lessons:
         for c in L['c']:
             glyph.setdefault(c['c'], c)
-def add(raw, dst):
-    for e in raw.split('|'):
-        if e:
-            i = e.index(':'); dst.setdefault(e[:i], e[i+1:])
-add(SRAW, tracks); add(OLRAW, outl)
-for g in range(3, 7):
-    p = os.path.join(kc, f'strokes/g{g}.txt')
-    if os.path.exists(p):
-        lines = open(p, encoding='utf-8').read().split('\n')
-        add(lines[0], tracks)
-        if len(lines) > 1: add(lines[1], outl)
 chunks = {}
 for p in sorted(glob.glob(os.path.join(kc, 'strokes/c/*.txt'))):
     for line in open(p, encoding='utf-8').read().split('\n'):
         parts = line.split('|')
         if len(parts) >= 6 and len(parts[0]) == 1:
             chunks[parts[0]] = parts
-
-b36 = lambda s: int(s, 36)
-X = lambda x: round(x * 4)
-Y = lambda y: round(900 - y * 4)
-def medians_of(raw):
-    return [[[X(b36(s[k:k+2])), Y(b36(s[k+2:k+4]))] for k in range(0, len(s), 4)] for s in raw.split(',')]
-def paths_of(raw):
-    res = []
-    for s in raw.split(','):
-        i, parts = 0, []
-        def n():
-            nonlocal i
-            v = (b36(s[i:i+2]) / 4, b36(s[i+2:i+4]) / 4); i += 4
-            return f'{X(v[0])} {Y(v[1])}'
-        while i < len(s):
-            cmd = s[i]; i += 1
-            k = {'M': 1, 'L': 1, 'Q': 2, 'C': 3}[cmd]
-            parts.append(cmd + ' ' + ' '.join(n() for _ in range(k)))
-        res.append(' '.join(parts) + ' Z')
-    return res
 
 ICONS = ['🌤️', '🐦', '🍵', '🏆', '💡', '🌕', '🧭', '🔥', '⛵', '🎩', '📷', '✍️', '🏍️', '🐻', '👦', '💭', '🌸', '💪', '🪟', '🌱', '🛤️']
 errors = []
@@ -122,18 +93,14 @@ for L in source['lessons']:
         if g:
             base = {'mainWord': g['p'], 'moreWords': g.get('a') or [],
                     'otherReadings': g['o'], 'gloss': []}
-            med_raw, out_raw = tracks.get(ch), outl.get(ch)
-            hw = {'strokes': paths_of(out_raw), 'medians': medians_of(med_raw)} if med_raw and out_raw else None
         elif ch in chunks:
-            p = chunks[ch]
             base = {'mainWord': None, 'moreWords': [], 'otherReadings': [], 'gloss': []}
-            hw = {'strokes': paths_of(p[5]), 'medians': medians_of(p[4])}
         elif ch in fallback:
             base = {'mainWord': None, 'moreWords': [], 'otherReadings': [], 'gloss': []}
-            hw = {'strokes': fallback[ch]['strokes'], 'medians': fallback[ch]['medians']}
         else:
             raise SystemExit(f'字形資料缺字：{ch}（{lid}），停下回報，不要編筆順')
-        if not hw or not hw['strokes']:
+        hw = STROKES.get(ch) or fallback.get(ch)
+        if not hw:
             raise SystemExit(f'筆順資料缺字：{ch}（{lid}）')
         radical = official.get('radical') or (g['b'] if g else chunks[ch][2])
         stroke_count = official.get('strokeCount') or (g['n'] if g else int(chunks[ch][1]))

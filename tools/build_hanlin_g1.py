@@ -2,7 +2,7 @@
 用法（repo 根目錄）：python3 -I tools/build_hanlin_g1.py <kids-chinese clone 路徑>
 輸入：data/expansion/hanlin-g1-source.json（教育部教育百科查證的課次/生字分類）、
 tools/content_src_hanlin.py（原創詞語/例句/測驗/故事）、data/zhuyin-dict.json（注音標注）、
-kids-chinese（字形：注音/部首/筆畫/筆順，來源與授權見 NOTICE.md）。
+kids-chinese（注音/部首/筆畫數，來源與授權見 NOTICE.md；筆順由 stroke_source 取課檔現有的）。
 輸出：public/content/hanlin-g1-*.json，並把翰林課併入 public/content/index.json
 （保留康軒既有課；重跑 build_lessons.py 亦保留翰林，見該檔 index 合併段）。
 不抄課文：只取課次、課名、生字分類事實，例句/測驗/故事原創。
@@ -11,6 +11,8 @@ import json, re, sys, os, glob, importlib.util
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
+sys.path.insert(0, os.path.join(root, 'tools')); import stroke_source
+STROKES = stroke_source.load(root)
 spec = importlib.util.spec_from_file_location('content_src_hanlin', os.path.join(root, 'tools/content_src_hanlin.py'))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 source = json.load(open(os.path.join(root, 'data/expansion/hanlin-g1-source.json'), encoding='utf-8'))
@@ -119,55 +121,24 @@ def annotate(text, where):
 
 plain = lambda s: re.sub(r'\{[^}]*\}', '', s)
 
-# ---- 字形資料：kids-chinese LV 字庫 + strokes/c 分片 ----
+# ---- 注音、部首、筆畫數：kids-chinese 字庫；筆順只用課檔裡已經有的（stroke_source） ----
 t = open(os.path.join(kc, 'index.html'), encoding='utf-8').read()
 dec = json.JSONDecoder()
 def const(name):
     i = t.index('const ' + name + '=') + len('const ' + name + '=')
     return dec.raw_decode(t, i)[0]
-LV = const('LV'); XL2 = const('XL2'); SRAW = const('SRAW'); OLRAW = const('OLRAW')
-glyph, tracks, outl = {}, {}, {}
+LV = const('LV'); XL2 = const('XL2')
+glyph = {}
 for lessons in list(LV.values()) + list(XL2.values()):
     for L in lessons:
         for c in L['c']:
             glyph.setdefault(c['c'], c)
-def add(raw, dst):
-    for e in raw.split('|'):
-        if e:
-            i = e.index(':'); dst.setdefault(e[:i], e[i+1:])
-add(SRAW, tracks); add(OLRAW, outl)
-for g in range(3, 7):
-    p = os.path.join(kc, f'strokes/g{g}.txt')
-    if os.path.exists(p):
-        lines = open(p, encoding='utf-8').read().split('\n')
-        add(lines[0], tracks)
-        if len(lines) > 1: add(lines[1], outl)
 chunks = {}
 for p in sorted(glob.glob(os.path.join(kc, 'strokes/c/*.txt'))):
     for line in open(p, encoding='utf-8').read().split('\n'):
         parts = line.split('|')
         if len(parts) >= 6 and len(parts[0]) == 1:
-            chunks[parts[0]] = parts  # 字|筆畫|部首|注音|medians|outlines
-
-b36 = lambda s: int(s, 36)
-X = lambda x: round(x * 4)
-Y = lambda y: round(900 - y * 4)
-def medians_of(raw):
-    return [[[X(b36(s[k:k+2])), Y(b36(s[k+2:k+4]))] for k in range(0, len(s), 4)] for s in raw.split(',')]
-def paths_of(raw):
-    res = []
-    for s in raw.split(','):
-        i, parts = 0, []
-        def n():
-            nonlocal i
-            v = (b36(s[i:i+2]) / 4, b36(s[i+2:i+4]) / 4); i += 4
-            return f'{X(v[0])} {Y(v[1])}'
-        while i < len(s):
-            cmd = s[i]; i += 1
-            k = {'M': 1, 'L': 1, 'Q': 2, 'C': 3}[cmd]
-            parts.append(cmd + ' ' + ' '.join(n() for _ in range(k)))
-        res.append(' '.join(parts) + ' Z')
-    return res
+            chunks[parts[0]] = parts  # 字|筆畫|部首|注音（後面兩欄是它的線條，不用）
 
 # 課脈絡讀音覆寫（生字頁注音）：(lessonId, 字) -> (注音, otherReadings)
 CONTEXT = {}
@@ -178,20 +149,16 @@ def char_base(lesson_id, ch):
         base = {'char': ch, 'zhuyin': g['z'], 'radical': g['b'], 'strokeCount': g['n'],
                 'mainWord': g.get('p'), 'moreWords': g.get('a') or [], 'textbookWords': g.get('w') or [],
                 'otherReadings': g.get('o') or [], 'gloss': []}
-        med_raw, out_raw = tracks.get(ch), outl.get(ch)
-        if (not med_raw or not out_raw) and ch in chunks:
-            med_raw, out_raw = chunks[ch][4], chunks[ch][5]
     elif ch in chunks:
         p = chunks[ch]
         base = {'char': ch, 'zhuyin': p[3], 'radical': p[2], 'strokeCount': int(p[1]),
                 'mainWord': None, 'moreWords': [], 'textbookWords': [],
                 'otherReadings': [], 'gloss': []}
-        med_raw, out_raw = p[4], p[5]
     else:
         raise SystemExit(f'字形資料缺字：{ch}（{lesson_id}），停下回報，不要編筆順')
-    if not med_raw or not out_raw:
+    hw = STROKES.get(ch)
+    if not hw:
         raise SystemExit(f'筆順資料缺字：{ch}（{lesson_id}）')
-    hw = {'strokes': paths_of(out_raw), 'medians': medians_of(med_raw)}
     base['hanziWriter'] = hw
     base['strokeCheck'] = len(hw['strokes']) == len(hw['medians']) == base['strokeCount']
     base['strokeNote'] = None if base['strokeCheck'] else f"筆順 {len(hw['strokes'])} 筆，字典 {base['strokeCount']} 畫"
