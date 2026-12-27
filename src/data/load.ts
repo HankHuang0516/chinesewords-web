@@ -147,6 +147,21 @@ export function loadLesson(id: string): Promise<Lesson> {
       throw new Error('LESSON_RESPONSE_INVALID');
     if (!Array.isArray(lesson.groups) || lesson.groups.some(group => !Array.isArray(group) || group.some(char => typeof char !== 'string')))
       throw new Error('LESSON_RESPONSE_INVALID');
+    // Quiz uses ruby[blank] for the actual slot and answer for the saved
+    // mistake identity. The options must contain that same correct character.
+    // Reject malformed successful responses before caching; empty quiz lists
+    // remain valid for lessons without a quiz.
+    for (const quiz of lesson.quizzes) {
+      for (const item of quiz.items) {
+        if (!Number.isInteger(item.blank) || item.blank < 0 || item.blank >= item.ruby.length)
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (typeof item.answer !== 'string' || item.ruby[item.blank]?.c !== item.answer)
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (!Array.isArray(item.options) || item.options.some(option => typeof option !== 'string'))
+          throw new Error('LESSON_RESPONSE_INVALID');
+        if (!item.options.includes(item.answer)) throw new Error('LESSON_RESPONSE_INVALID');
+      }
+    }
   });
   const p = Promise.all([rawLesson, supplement, loadLessonMedia(id)]).then(([lesson, extra]) => ({
     ...lesson,
