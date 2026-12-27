@@ -68,4 +68,30 @@ describe('幼稚園前景學習時間', () => {
     c.advance(20_000); c.tick(); c.visibility(false); c.page('pagehide');
     expect(c.saved).toEqual([]);
   });
+  it('pagehide 已發出但 visibilityState 仍 visible：後續 tick 不得重啟或計入背景', () => {
+    const c = clock();
+    c.advance(2400); c.page('pagehide');
+    c.advance(10_000); c.tick();
+    c.advance(10_000); c.tick();
+    expect(c.saved).toEqual([2]);
+    c.page('pageshow');
+    c.advance(1600); c.tick();
+    expect(c.saved).toEqual([2, 2]);
+    c.stop();
+  });
+
+  it('pagehide 至 pageshow 之間的可見事件不恢復計時，pageshow 隱藏亦不恢復', () => {
+    const c = clock();
+    c.advance(500); c.page('pagehide');
+    c.visibility(false); c.advance(3000); c.visibility(true);
+    c.advance(10_000); c.tick();
+    expect(c.saved).toEqual([]);
+    c.visibility(false); c.page('pageshow');
+    c.advance(20_000); c.tick();
+    expect(c.saved).toEqual([]);
+    c.visibility(true); c.advance(1500); c.tick();
+    expect(c.saved).toEqual([2]);
+    c.stop();
+  });
+
 });

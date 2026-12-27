@@ -2,6 +2,9 @@
 export function trackForegroundTime(save: (seconds: number) => void): () => void {
   let started = document.visibilityState === 'visible' ? performance.now() : null;
   let remainder = 0;
+  // pagehide can precede visibilitychange; a still-visible DOM must not
+  // restart the foreground clock until the matching pageshow.
+  let pageHidden = false;
 
   const settle = (continueTiming: boolean) => {
     const now = performance.now();
@@ -13,18 +16,19 @@ export function trackForegroundTime(save: (seconds: number) => void): () => void
     }
     started = continueTiming ? now : null;
   };
-  const visibility = () => settle(document.visibilityState === 'visible');
-  const hide = () => settle(false);
+  const visibility = () => settle(!pageHidden && document.visibilityState === 'visible');
+  const hide = () => { pageHidden = true; settle(false); };
+  const show = () => { pageHidden = false; visibility(); };
   const timer = window.setInterval(() => {
-    if (document.visibilityState === 'visible') visibility();
+    if (!pageHidden && document.visibilityState === 'visible') settle(true);
   }, 10_000);
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('pagehide', hide);
-  window.addEventListener('pageshow', visibility);
+  window.addEventListener('pageshow', show);
   return () => {
     window.clearInterval(timer);
     document.removeEventListener('visibilitychange', visibility);
     window.removeEventListener('pagehide', hide);
-    window.removeEventListener('pageshow', visibility);
+    window.removeEventListener('pageshow', show);
   };
 }
