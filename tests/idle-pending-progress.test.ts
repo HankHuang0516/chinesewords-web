@@ -241,3 +241,97 @@ test('有總複習時暫時拒讀先不覆寫，確認原檔不變後補存待�
   await elapsed(60);
   expect(read()).toEqual({...seed,totalSeconds:240});
 });
+
+async function storageEvent(k: string | null = key) {
+  await act(async () => window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+    key: k, storageArea: localStorage,
+  })));
+}
+async function show(visible: boolean, event: 'visibilitychange' | 'pageshow' = 'visibilitychange') {
+  Object.defineProperty(document, 'visibilityState', { configurable:true, value: visible ? 'visible' : 'hidden' });
+  await act(async () => (event === 'pageshow' ? window : document).dispatchEvent(new dom!.window.Event(event)));
+}
+test('國小外頁匯入通知即更新家長頁時間，不另寫存檔', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  const write = vi.spyOn(dom!.window.Storage.prototype, 'setItem');
+  write.mockClear();
+  await storageEvent();
+  console.log('外頁匯入時間已更新', content().includes('5 分鐘'), '另寫', write.mock.calls.length);
+  expect(content()).toContain('5 分鐘');
+  expect(write).not.toHaveBeenCalled();
+  expect(read()).toEqual(imported);
+});
+test('國小外頁清除全儲存區通知即取消舊時間', async () => {
+  await open();
+  localStorage.clear();
+  await storageEvent(null);
+  console.log('外頁清除舊時間仍在', content().includes('2 分鐘'), '存檔',localStorage.getItem(key));
+  expect(content()).not.toContain('2 分鐘');
+  expect(localStorage.getItem(key)).toBeNull();
+});
+test('國小其他儲存鍵不觸發同步；可見性恢復才更新', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  await storageEvent('chinesewords-settings');
+  expect(content()).toContain('2 分鐘');
+  await show(false);
+  expect(content()).toContain('2 分鐘');
+  await show(true);
+  expect(content()).toContain('5 分鐘');
+});
+test('國小暫停後 pageshow 即恢復最新進度', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  await show(true,'pageshow');
+  expect(content()).toContain('5 分鐘');
+});
+test('國小同來源拒寫的待存進度不因同步而丟失', async () => {
+  const ctx=await open();
+  await elapsed(60);
+  await storageEvent();
+  expect(content()).toContain('3 分鐘');
+  ctx.allow();
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:240});
+});
+test('國小外頁匯入後同步淘汰舊待存進度，後續拒讀不復活', async () => {
+  const ctx=await open();
+  await elapsed(60);
+  ctx.otherTabImport();
+  await storageEvent();
+  expect(content()).toContain('5 分鐘');
+  ctx.denyReads(true);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+test('國小外頁匯入通知但拒讀時不覆寫外頁備份；恢復後同步', async () => {
+  const ctx=await open();
+  await elapsed(60);
+  ctx.otherTabImport();
+  ctx.denyReads(true);
+  ctx.allow();
+  await storageEvent();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual(imported);
+  await show(true);
+  expect(content()).toContain('5 分鐘');
+});
+test('國小 sessionStorage 同名事件不影響 localStorage 的畫面', async () => {
+  const ctx=await open();
+  ctx.otherTabImport();
+  await act(async()=>window.dispatchEvent(new dom!.window.StorageEvent('storage',{key,storageArea:dom!.window.sessionStorage})));
+  expect(content()).toContain('2 分鐘');
+  await storageEvent();
+  expect(content()).toContain('5 分鐘');
+});
+test('國小延遲的舊 storage 事件不覆蓋已匯入的新資料', async () => {
+  const ctx=await open();
+  ctx.otherTabImport();
+  await act(async()=>window.dispatchEvent(new dom!.window.StorageEvent('storage',{key,storageArea:localStorage,newValue:JSON.stringify({...original,totalSeconds:180})})));
+  expect(content()).toContain('5 分鐘');
+  expect(read()).toEqual(imported);
+});

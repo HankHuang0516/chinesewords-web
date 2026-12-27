@@ -168,16 +168,6 @@ export default function App() {
   const progressRef = useRef(progress);
   progressRef.current = progress;
   useEffect(() => {
-    const changed = (event: StorageEvent) => {
-      if (event.storageArea === localStorage && (event.key === storageKey('chinesewords-progress') || event.key === null)) {
-        externalProgressChangedRef.current = true;
-      }
-    };
-    window.addEventListener('storage', changed);
-    return () => window.removeEventListener('storage', changed);
-  }, []);
-
-  useEffect(() => {
     if (error) {
       setError('');
       setLoadRetry((n) => n + 1);
@@ -241,7 +231,7 @@ export default function App() {
     return { snapshot, pending: currentPending, current: currentPending?.progress ?? snapshot.progress };
   }, []);
 
-  const getProgressForExport = useCallback(() => {
+  const synchronizeProgress = useCallback(() => {
     const { snapshot, pending, current } = readLatestProgress();
     if (snapshot.raw === undefined && externalProgressChangedRef.current) return null;
     // A successful export read may observe a newer import or a clear in
@@ -255,6 +245,29 @@ export default function App() {
     }
     return current;
   }, [readLatestProgress]);
+
+  // A saved import or clear in another tab must update the current view
+  // without waiting for the next foreground timer or writing back old data.
+  // Keep the external-change flag if the storage read is refused.
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (event.storageArea !== localStorage ||
+          (event.key !== null && event.key !== storageKey('chinesewords-progress'))) return;
+      externalProgressChangedRef.current = true;
+      synchronizeProgress();
+    };
+    const resumed = () => {
+      if (document.visibilityState === 'visible') synchronizeProgress();
+    };
+    window.addEventListener('storage', changed);
+    document.addEventListener('visibilitychange', resumed);
+    window.addEventListener('pageshow', resumed);
+    return () => {
+      window.removeEventListener('storage', changed);
+      document.removeEventListener('visibilitychange', resumed);
+      window.removeEventListener('pageshow', resumed);
+    };
+  }, [synchronizeProgress]);
 
   const updateProgress = useCallback((fn: (p: Progress, snapshot: ProgressSnapshot) => Progress | null, requirePersistence = false) => {
     const { snapshot, pending, current } = readLatestProgress();
@@ -433,7 +446,7 @@ export default function App() {
         onClearProgress={() => updateProgress((p) => confirmSupporter({ ...emptyProgress(), examSession: null }, isSupporter(p)), true)}
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => ({ ...p, examSession: p.examSession ?? null }), true)}
-        getProgressForExport={getProgressForExport}
+        getProgressForExport={synchronizeProgress}
       />
     );
   } else {
