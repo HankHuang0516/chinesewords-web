@@ -54,3 +54,18 @@ test('前景回首頁正常提醒一次，關閉後當日不再出現',async()=>
  await open();await play(720);await home();await step(5000);expect(banner()).not.toBeNull();expect(marker()).toBe(localDateKey(new Date()));
  await act(async()=>(document.querySelector('[data-testid="rest-dismiss"]') as HTMLButtonElement).click());await step(10000);expect(banner()).toBeNull();
 });
+
+test('pagehide 後遲到的 visible 事件，即使換路由也不能消耗已達門檻的提醒',async()=>{
+ await open();await play(720);await change(false,'pagehide',false);await home();
+ await change(false);await change(true);await step(10000);
+ expect(banner()).toBeNull();expect(marker()).toBeUndefined();
+ await change(false,'pageshow');await step(5000);expect(banner()).toBeNull();
+ await change(true);await step(5000);expect(banner()).not.toBeNull();expect(marker()).toBe(localDateKey(new Date()));
+});
+
+test('pagehide 後遲到的 visible 事件不能把未滿門檻的背景時間算成遊玩',async()=>{
+ await open('#/');await play(710);key();await change(false,'pagehide',false);
+ await change(true);await step(20000);expect(banner()).toBeNull();expect(marker()).toBeUndefined();
+ await change(true,'pageshow');await play(5);expect(banner()).toBeNull();
+ await play(5);expect(banner()).not.toBeNull();expect(marker()).toBe(localDateKey(new Date()));
+});

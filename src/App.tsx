@@ -272,6 +272,9 @@ export default function App() {
   // 只在首頁/地圖顯示，不擋正在進行的關卡；同日只提醒一次。
   const playClockRef = useRef<PlayClock>(createPlayClock(performance.now()));
   const playClockVisibleRef = useRef(document.visibilityState === 'visible');
+  // Keep page lifecycle state across routes until pageshow. A visible
+  // event alone must not resume the pending reminder or elapsed clock.
+  const playClockPageHiddenRef = useRef(false);
   const [restLine, setRestLine] = useState<CompanionLine | null>(null);
   // 看板 #204：休息提醒是對話視窗類 overlay，點視窗外或非按鈕區即消失，
   // 且那一下不誤觸底下操作（capture 攔下），消失後底下照常可操作。
@@ -329,8 +332,9 @@ export default function App() {
       advance(Date.now(), previous);
       playClockVisibleRef.current = visible;
     };
-    const syncVisibility = () => setPlayClockVisible(document.visibilityState === 'visible');
-    const hidePage = () => setPlayClockVisible(false);
+    const syncVisibility = () => setPlayClockVisible(!playClockPageHiddenRef.current && document.visibilityState === 'visible');
+    const hidePage = () => { playClockPageHiddenRef.current = true; setPlayClockVisible(false); };
+    const showPage = () => { playClockPageHiddenRef.current = false; syncVisibility(); };
     const interact = () => {
       advance(Date.now(), playClockVisibleRef.current, true);
     };
@@ -338,7 +342,7 @@ export default function App() {
     window.addEventListener('keydown', interact, true);
     document.addEventListener('visibilitychange', syncVisibility);
     window.addEventListener('pagehide', hidePage);
-    window.addEventListener('pageshow', syncVisibility);
+    window.addEventListener('pageshow', showPage);
     const t = setInterval(() => {
       const now = Date.now();
       advance(now, playClockVisibleRef.current);
@@ -368,7 +372,7 @@ export default function App() {
       window.removeEventListener('keydown', interact, true);
       document.removeEventListener('visibilitychange', syncVisibility);
       window.removeEventListener('pagehide', hidePage);
-      window.removeEventListener('pageshow', syncVisibility);
+      window.removeEventListener('pageshow', showPage);
       clearInterval(t);
     };
   }, [route.name, updateProgress, readLatestProgress]);
