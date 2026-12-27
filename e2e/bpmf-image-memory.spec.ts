@@ -1,6 +1,17 @@
 import { BACK_BURST_MS } from '../src/navigation/back-burst';
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// The built release can serve original paths or the exact same bytes from
+// the shared media pool. Check the actual source identity, not any hash.
+function matchesMediaPath(url: string, path: string): boolean {
+  const pathname = new URL(url, 'http://localhost').pathname;
+  const hash = createHash('sha256').update(readFileSync('public/' + path)).digest('hex');
+  const extension = path.slice(path.lastIndexOf('.'));
+  return pathname.endsWith('/' + path) || pathname.endsWith('/media/' + hash + extension);
+}
+const sloganRecording = 'voice/bpmf/bpmf-0126.mp3';
 
 const memoryCards: { level: string; symbol: string; art: string; slogan: string; shape: string }[] =
   JSON.parse(readFileSync(new URL('../src/data/bpmf-image-memory.json', import.meta.url), 'utf8'));
@@ -11,7 +22,7 @@ test('第1關ㄅ先圖像站再筆順，返回回圖像站', async ({ page }) =>
   const card = page.getByTestId('image-memory');
   await expect(card).toBeVisible();
   await expect(card.locator('img').first()).toHaveAttribute('data-art-id', 'bpmf-memory/01');
-  await expect(card.locator('img').first()).toHaveAttribute('src', /bpmf-memory\/\d+\.webp$/);
+  await expect.poll(async () => matchesMediaPath((await card.locator('img').first().getAttribute('src')) || '', 'art/bpmf-memory/01.webp')).toBe(true);
   await expect(card).toContainText('揮棒打球，ㄅㄅㄅ');
   await expect(page.getByTestId('btn-next')).toBeEnabled();
   await page.getByTestId('btn-next').click();
@@ -25,7 +36,7 @@ test('第10關ㄦ圖像站圖檔與口訣正確', async ({ page }) => {
   const card = page.getByTestId('image-memory');
   await expect(card).toBeVisible();
   await expect(card.locator('img').first()).toHaveAttribute('data-art-id', 'bpmf-memory/37');
-  await expect(card.locator('img').first()).toHaveAttribute('src', /bpmf-memory\/\d+\.webp$/);
+  await expect.poll(async () => matchesMediaPath((await card.locator('img').first().getAttribute('src')) || '', 'art/bpmf-memory/37.webp')).toBe(true);
   await expect(card).toContainText('耳朵聽聽，ㄦㄦㄦ');
 });
 
@@ -59,8 +70,32 @@ test('返回首頁 scrollY 精確還原 600', async ({ page }) => {
   expect(await page.evaluate(() => scrollY)).toBe(600);
 });
 
-// 看板 #735 退修：拼詞站拼讀提示出現後 opacity 淡出（ㄅ words 空也顯示），淡出後不擋操作
-test('拼詞站拼讀提示淡出', async ({ page }) => {
+// The current BPMF lessons have no word/sentence exercises. A deep link
+// must not allow an empty exercise to count as learned.
+for (const step of ['word', 'sentence'] as const) {
+  test(`空練習 ${step} 不可記成已學，能回地圖`, async ({ page }) => {
+    await page.goto('./?qa=1#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/' + step);
+    const unavailable = page.getByTestId('char-step-unavailable');
+    await expect(unavailable).toBeVisible();
+    await expect(unavailable).toContainText('這個符號沒有這個練習');
+    await expect(page.getByTestId('btn-next')).toHaveCount(0);
+    await unavailable.getByRole('button', { name: '回地圖' }).click();
+    await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
+    expect(await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('bpmf-progress') || '{}');
+      return saved.chars?.['bpmf-01']?.['ㄅ']?.learnedAt;
+    })).toBeUndefined();
+  });
+}
+
+// #735: preserve the fade/interaction check using valid test-only content,
+// rather than relying on an empty practice screen that is now forbidden.
+test('拼詞站拼讀提示淡出（合法測試詞）', async ({ page }) => {
+  const lesson = JSON.parse(readFileSync('public/content/bpmf-01.json', 'utf8'));
+  lesson.chars.find((item: { char: string }) => item.char === 'ㄅ').words = [
+    { w: '爸爸', ruby: [{ c: '爸', z: 'ㄅㄚˋ' }, { c: '爸', z: 'ㄅㄚ˙' }] },
+  ];
+  await page.route('**/content/bpmf-01.json', route => route.fulfill({ json: lesson }));
   await page.goto('./?qa=1#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/word');
   const hint = page.getByTestId('blend-hint');
   await expect(hint).toBeVisible();
@@ -70,6 +105,19 @@ test('拼詞站拼讀提示淡出', async ({ page }) => {
   await page.waitForTimeout(4600);
   expect(await opacity()).toBeLessThan(0.05);
   expect(await hint.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+  await expect(page.getByTestId('btn-next')).toBeDisabled();
+  for (let i = 0; i < 2; i++) {
+    const tile = page.locator('[data-testid="tile"][data-char="爸"]').first();
+    const slot = page.getByTestId('slot').nth(i);
+    await tile.scrollIntoViewIfNeeded();
+    const from = await tile.boundingBox(), to = await slot.boundingBox();
+    if (!from || !to) throw new Error('找不到測試字卡或空格');
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+    await page.mouse.up();
+    await expect(slot).toHaveAttribute('data-filled', 'true');
+  }
   await expect(page.getByTestId('btn-next')).toBeEnabled();
 });
 
@@ -91,6 +139,7 @@ for (const level of memoryLevels) {
         await expect(card).toBeVisible();
         const image = card.locator('img').first();
         await expect(image).toHaveAttribute('data-art-id', art);
+        await expect.poll(async () => matchesMediaPath((await image.getAttribute('src')) || '', 'art/' + art + '.webp')).toBe(true);
         await expect.poll(() => image.evaluate((img: HTMLImageElement) =>
           img.complete && img.naturalWidth > 0), { timeout: 2500, message: `圖檔可解碼：${art}` }).toBe(true);
         await expect(card.getByText(slogan, { exact: true })).toBeVisible();
@@ -152,7 +201,10 @@ for (const mode of ['hk', 'tw', 'recorded'] as const) {
     await page.route('**/voice/bpmf/index.json', route => route.fulfill({
       json: {
         version: 'test',
-        files: mode === 'recorded' ? { '揮棒打球，ㄅㄅㄅ': '../audio/bpmf/sym-b.mp3' } : {},
+        // A missing target is not a malformed index. Production fails closed
+        // for empty indexes and traversal-shaped recording paths.
+        files: mode === 'recorded' ? { '揮棒打球，ㄅㄅㄅ': 'bpmf/bpmf-0126.mp3' }
+          : { '無關詞': 'bpmf/bpmf-0009.mp3' },
       },
     }));
     const events = () => page.evaluate(() => {
@@ -179,6 +231,7 @@ for (const mode of ['hk', 'tw', 'recorded'] as const) {
     } else {
       await expect.poll(async () => (await events()).ended.length).toBe(2);
       expect((await events()).media).toEqual((await events()).ended);
+      expect((await events()).ended.every(url => matchesMediaPath(url, sloganRecording))).toBe(true);
       expect((await events()).speech).toEqual([]);
       await expect(page.getByText('請安裝台灣國語語音', { exact: false })).toHaveCount(0);
     }
