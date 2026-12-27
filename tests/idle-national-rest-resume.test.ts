@@ -11,7 +11,7 @@ const tick=async(ms:number)=>act(async()=>vi.advanceTimersByTime(ms));
 const interact=()=>act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydown',{key:'a'})));
 const date=()=>new Date().toDateString();
 async function open(time='2026-12-27T10:00:00',already=false){
- vi.useFakeTimers();vi.setSystemTime(new Date(time));
+ vi.useFakeTimers({toFake:['Date','performance','setTimeout','clearTimeout','setInterval','clearInterval']});vi.setSystemTime(new Date(time));
  dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/#/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
  for(const k of ['window','document','navigator','localStorage','HTMLElement','Element','Event','MouseEvent','StorageEvent','location'])vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
@@ -28,9 +28,9 @@ test('另一頁昨日先提醒，本頁未再執行計時即跨日，舊累計�
  await play(719);expect(notice()).toBeNull();await play(1);expect(notice()).not.toBeNull();expect(localStorage.getItem(marker)).toBe(date());
 });
 test('另一頁在本頁隱藏時已提醒，跨日恢復不得提前',async()=>{
- await open();await play(700);Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});await otherTab();
+ await open();await play(700);Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});await act(async()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));await otherTab();
  await tick(60000);await act(async()=>vi.setSystemTime(new Date('2026-12-28T10:00:00')));
- Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});await play(719);expect(notice()).toBeNull();await play(1);expect(notice()).not.toBeNull();
+ Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});await act(async()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));await play(719);expect(notice()).toBeNull();await play(1);expect(notice()).not.toBeNull();
 });
 test('昨日尚未提醒的跨午夜有效互動保留累計',async()=>{
  await open('2026-12-27T23:55:00');await play(719);expect(notice()).toBeNull();await play(1);expect(notice()).not.toBeNull();expect(localStorage.getItem(marker)).toBe(date());
