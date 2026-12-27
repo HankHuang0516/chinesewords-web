@@ -11,7 +11,7 @@ const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 // 詞庫裡混進來的片語，會把旁邊的詞切斷（背著書／包、說服務／…），不當成詞。
 const NOT_WORDS = ['說什麼', '背著書', '說服務', '導遊說', '地點頭', '營營地', '成長長的', '需要水', '升上天', '在一', '了一', '有一', '那一', '他想', '能讓', '也最'];
-const MORE_WORDS = ['一圈圈', '校門', '校門口'];
+const MORE_WORDS = ['一圈圈', '校門', '校門口', '好玩'];
 
 const lessons = () => readdirSync('public/content').filter((f) => /-\d\d\.json$|-l\d\d\.json$/.test(f)).sort().map((f) => json(join('public/content', f)));
 const storyTexts = () => lessons().flatMap((l) => (l.story?.pages ?? []).map((p) => p.text));
@@ -39,6 +39,9 @@ function buildWords(pages, extra) {
     let at = 0;
     for (const n of wordLengths(chars, lexicon)) { if (n > 1) used.add(chars.slice(at, at + n).join('')); at += n; }
   }
+  // 看板 #1199：MORE_WORDS 就算斷詞沒選到（今天真好玩→真好／玩）也要留著，
+  // 分段檢查靠它擋「好｜玩」；出現在任一頁就保留，重跑不會洗掉。
+  for (const w of MORE_WORDS) if (pages.some((text) => text.includes(w))) used.add(w);
   return [...used].sort();
 }
 

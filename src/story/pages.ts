@@ -29,14 +29,24 @@ export function partForProgress(starts: readonly number[], progress: number): nu
  *  兩段平均重新分（5/1→3/3、3/1→2/2），挪列後最後一段仍要放得進書頁。
  *  窗高維持本段高度：拉高窗置中會讓上一／下一段的列露進窗內（cw#567
  *  story-long-pages 紅燈：字重複、被切），不要那樣修。 */
-export function splitRows(rows: readonly { top: number; bottom: number }[], room: number, goodBreak?: readonly boolean[]): TextPart[] {
+export function splitRows(
+  rows: readonly { top: number; bottom: number }[],
+  room: number,
+  goodBreak?: readonly boolean[],
+  punctBreak?: readonly boolean[],
+): TextPart[] {
   const spans: { start: number; end: number }[] = [];
   let start = 0;
   for (let i = 0; i < rows.length; i++) {
     if (i > start && rows[i].bottom - rows[start].top > room) {
-      // 看板 #1025：分段優先停在標點後／詞尾，不切詞中間；往回找最近的好切點。
+      // 看板 #1199：優先在標點後面分（這一段裡最後一個標點結尾的列）；
+      // 一句太長、這一段裡沒有標點可停，才往回找最近的詞界（#1025）。
+      // 標點列要是本段第一列就不停在那裡，避免只剩一列的一段。
       let end = i - 1;
-      if (goodBreak) while (end > start && !goodBreak[end]) end -= 1;
+      let punct = -1;
+      if (punctBreak) for (let e = end; e > start; e -= 1) if (punctBreak[e]) { punct = e; break; }
+      if (punct > start) end = punct;
+      else if (goodBreak) while (end > start && !goodBreak[end]) end -= 1;
       spans.push({ start, end });
       start = end + 1;
       i = start - 1;
@@ -47,7 +57,9 @@ export function splitRows(rows: readonly { top: number; bottom: number }[], room
   const last = spans[spans.length - 1];
   const prev = spans[spans.length - 2];
   // 最後兩段列數差超過一列就逐列挪到接近平均；挪完最後一段超過書頁高度就停。
+  // #1199：前一段停在標點後就不挪，免得把標點分段挪成詞界分段。
   while (prev && (prev.end - prev.start) - (last.end - last.start) > 1
+    && !(punctBreak && punctBreak[prev.end])
     && (!goodBreak || goodBreak[prev.end - 1])
     && rows[last.end].bottom - rows[last.start - 1].top <= room) {
     prev.end -= 1;
@@ -77,8 +89,39 @@ export const storyChars = (text: string): number => (text.match(/[\u4e00-\u9fff]
 export const isLongStory = (text: string): boolean => storyChars(text) > LONG_STORY_CHARS;
 
 const PUNCT = new Set([...'，。！？、；：「」『』（）…—·']);
+const OPENING = new Set([...'「『（']);
 
-/** 每個字後面能不能分段：標點後、或詞尾（下一字不是標點）才可以。 */
-export function goodBreakAfter(chars: readonly string[], wordEnds: ReadonlySet<number>): boolean[] {
-  return chars.map((c, i) => PUNCT.has(c) || (wordEnds.has(i) && !PUNCT.has(chars[i + 1] ?? '')));
+/** 有沒有詞表裡的詞跨過 i 和 i+1 之間（2～4 字）。 */
+function wordCrosses(chars: readonly string[], i: number, words: ReadonlySet<string>): boolean {
+  for (let s = Math.max(0, i - 2); s <= i; s++) {
+    for (let e = i + 1; e < Math.min(chars.length, s + 4); e++) {
+      if (e - s + 1 > 1 && words.has(chars.slice(s, e + 1).join(''))) return true;
+    }
+  }
+  return false;
+}
+
+/** 每個字後面能不能分段（看板 #1199）：
+ *  - 下一個字是標點就不可以（標點不能跑到下一段第一個字）；
+ *  - 開引號後面不可以（引號要跟著後面的字）；
+ *  - 詞表裡任一個詞跨過這個界線就不可以——只看斷詞結果不夠：
+ *    「今天真好玩」斷成今天／真好／玩，「好｜玩」仍是把好玩拆開；
+ *  - 其餘停在標點後、或斷詞的詞尾才可以。 */
+export function goodBreakAfter(
+  chars: readonly string[],
+  wordEnds: ReadonlySet<number>,
+  words?: ReadonlySet<string>,
+): boolean[] {
+  return chars.map((c, i) => {
+    if (i === chars.length - 1) return true;
+    if (PUNCT.has(chars[i + 1])) return false;
+    if (OPENING.has(c)) return false;
+    if (words && wordCrosses(chars, i, words)) return false;
+    return PUNCT.has(c) || wordEnds.has(i);
+  });
+}
+
+/** 每個字是不是標點結尾（分段優先停的點）：收尾標點、且下一個字不是標點。 */
+export function punctBreakAfter(chars: readonly string[]): boolean[] {
+  return chars.map((c, i) => PUNCT.has(c) && !OPENING.has(c) && !PUNCT.has(chars[i + 1] ?? ''));
 }
