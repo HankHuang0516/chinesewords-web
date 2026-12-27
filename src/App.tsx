@@ -293,21 +293,43 @@ export default function App() {
     };
   }, [restLine]);
   const restPendingRef = useRef(false);
+  const restClockDayRef = useRef(localDateKey(new Date()));
+  const restHandledOnRef = useRef<string | null>(null);
   useEffect(() => {
+    // Once a reminder is consumed (including in another tab), its play time
+    // must not be carried into another day's reminder.
+    const resetRestRound = () => {
+      playClockRef.current = { ...playClockRef.current, activeMs: 0 };
+      restPendingRef.current = false;
+    };
+    const advance = (now: number, visible: boolean, interacted = false) => {
+      const today = localDateKey(new Date(now));
+      const previousDay = restClockDayRef.current;
+      if (previousDay !== today) {
+        const marker = readLatestProgress().current.restRemindedOn;
+        if (restHandledOnRef.current === previousDay || marker === previousDay) {
+          resetRestRound();
+          // A suspended page may reach the new day without a timer tick.
+          // Do not settle already-consumed time from the previous day.
+          playClockRef.current = { ...playClockRef.current, lastTickAt: now };
+        }
+        restClockDayRef.current = today;
+      }
+      playClockRef.current = tickPlayClock(playClockRef.current, now, visible, interacted);
+      if (restHandledOnRef.current === today) resetRestRound();
+    };
     // Settle the interval using the OLD visibility state at each transition.
     // A suspended page may not run any interval callbacks before it resumes.
     const setPlayClockVisible = (visible: boolean) => {
       const previous = playClockVisibleRef.current;
       if (previous === visible) return;
-      playClockRef.current = tickPlayClock(playClockRef.current, Date.now(), previous);
+      advance(Date.now(), previous);
       playClockVisibleRef.current = visible;
     };
     const syncVisibility = () => setPlayClockVisible(document.visibilityState === 'visible');
     const hidePage = () => setPlayClockVisible(false);
     const interact = () => {
-      playClockRef.current = tickPlayClock(
-        playClockRef.current, Date.now(), playClockVisibleRef.current, true,
-      );
+      advance(Date.now(), playClockVisibleRef.current, true);
     };
     window.addEventListener('pointerdown', interact, true);
     window.addEventListener('keydown', interact, true);
@@ -315,19 +337,21 @@ export default function App() {
     window.addEventListener('pagehide', hidePage);
     window.addEventListener('pageshow', syncVisibility);
     const t = setInterval(() => {
-      playClockRef.current = tickPlayClock(
-        playClockRef.current, Date.now(), playClockVisibleRef.current,
-      );
-      const today = localDateKey(new Date());
-      if (shouldRemindRest(playClockRef.current, progressRef.current.restRemindedOn, today)) {
+      const now = Date.now();
+      advance(now, playClockVisibleRef.current);
+      const today = localDateKey(new Date(now));
+      const remindedOn = readLatestProgress().current.restRemindedOn;
+      if (remindedOn === today || restHandledOnRef.current === today) {
+        restHandledOnRef.current = today;
+        resetRestRound();
+        return;
+      }
+      if (shouldRemindRest(playClockRef.current, remindedOn, today)) {
         restPendingRef.current = true;
       }
       if (restPendingRef.current && (route.name === 'home' || route.name === 'map')) {
-        restPendingRef.current = false;
-        // Another tab may have shown today's reminder while this page was
-        // waiting for the child to return to the map (or its storage event
-        // may not have arrived yet). Re-read before actually showing it.
-        if (readLatestProgress().current.restRemindedOn === today) return;
+        restHandledOnRef.current = today;
+        resetRestRound();
         const line = nextCompanionLine('ending');
         setRestLine(line);
         updateProgress((p) => ({ ...p, restRemindedOn: today }));
