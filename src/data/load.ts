@@ -185,6 +185,20 @@ export function loadLesson(id: string): Promise<Lesson> {
           throw new Error('LESSON_RESPONSE_INVALID');
       }
     }
+    // Storybook reads the first page immediately. Its illustration and
+    // narration use text, while the visible page uses ruby. Reject incomplete
+    // or contradictory story content before it becomes a cached lesson.
+    if (!lesson.story || !Array.isArray(lesson.story.pages))
+      throw new Error('LESSON_RESPONSE_INVALID');
+    if (lesson.story.pages.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
+    if (typeof lesson.story.title !== 'string' || !lesson.story.title.trim())
+      throw new Error('LESSON_RESPONSE_INVALID');
+    for (const page of lesson.story.pages) {
+      if (!page || typeof page.text !== 'string' || !page.text.trim())
+        throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(page.ruby) || page.ruby.map(r => r?.c).join('') !== page.text)
+        throw new Error('LESSON_RESPONSE_INVALID');
+    }
     // Quiz uses ruby[blank] for the actual slot and answer for the saved
     // mistake identity. The options must contain that same correct character.
     // Reject malformed successful responses before caching; empty quiz lists
