@@ -86,6 +86,12 @@ export function loadLesson(id: string): Promise<Lesson> {
       throw new Error('LESSON_RESPONSE_INVALID');
     if (!Array.isArray(lesson.chars) || lesson.chars.some(char => !char || typeof char !== 'object'))
       throw new Error('LESSON_RESPONSE_INVALID');
+    // CharFlow reads both arrays even on the image-memory step. Empty
+    // arrays are valid; absent or non-array data must not enter the cache.
+    for (const char of lesson.chars) {
+      if (!Array.isArray(char.words)) throw new Error('LESSON_RESPONSE_INVALID');
+      if (!Array.isArray(char.sentences)) throw new Error('LESSON_RESPONSE_INVALID');
+    }
     if (!Array.isArray(lesson.quizzes)) throw new Error('LESSON_RESPONSE_INVALID');
     // A quiz can be structurally incomplete even when the top-level array
     // exists. Do not cache content that would crash or cannot be answered.
