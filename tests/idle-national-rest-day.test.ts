@@ -11,7 +11,7 @@ const tick=async(ms:number)=>act(async()=>vi.advanceTimersByTime(ms));
 const interact=()=>act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydown',{key:'a'})));
 const date=()=>new Date().toDateString();
 async function open(time='2026-12-27T10:00:00',already=false){
- vi.useFakeTimers();vi.setSystemTime(new Date(time));
+ vi.useFakeTimers({toFake:['Date','performance','setTimeout','clearTimeout','setInterval','clearInterval']});vi.setSystemTime(new Date(time));
  dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/#/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
  for(const k of ['window','document','navigator','localStorage','HTMLElement','Element','Event','MouseEvent','StorageEvent','location'])vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
