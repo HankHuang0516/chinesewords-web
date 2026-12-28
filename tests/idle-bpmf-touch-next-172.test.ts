@@ -107,3 +107,44 @@ test('disabled 按鈕不建立新備援，也不接受合成 click',async()=>{
 test('等待中若捲動位置已改但 scroll 事件尚未送達，拋棄備援',async()=>{
  await mount();tap();sy=25;tick(400);expect(fn).not.toHaveBeenCalled();
 });
+
+for (const kind of ['blur','pagehide','visibilitychange'] as const) {
+  for (const stage of ['down','pending'] as const) {
+    test(`下一步 ${stage} 遇 ${kind}：取消舊觸控，遲到 click 不前進且新觸控可用`, async () => {
+      await mount();
+      let visibility = 'visible';
+      Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+      if (stage === 'down') down(); else tap();
+      if (kind === 'visibilitychange') visibility = 'hidden';
+      act(()=> (kind === 'visibilitychange' ? document : window).dispatchEvent(new Event(kind)));
+      visibility = 'visible';
+      if (kind === 'pagehide') act(()=>window.dispatchEvent(new Event('pageshow')));
+      if (kind === 'visibilitychange') act(()=>document.dispatchEvent(new Event('visibilitychange')));
+      if (stage === 'down') up();
+      tick(400);
+      expect(fn).not.toHaveBeenCalled();
+      click();
+      expect(fn).not.toHaveBeenCalled();
+      tap(); tick(400);
+      expect(fn).toHaveBeenCalledTimes(1);
+    });
+  }
+}
+
+test('頁面已隱藏但通知未送達時，遲到的按下／放開／click 不可前進',async()=>{
+  await mount();
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  tap(); click(); tick(400); expect(fn).not.toHaveBeenCalled();
+});
+test('放開後頁面已隱藏但通知未送達，備援時間到不得前進',async()=>{
+  await mount();tap();
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  tick(400);expect(fn).not.toHaveBeenCalled();
+});
+test('pagehide 後即使 visibilityState 仍 visible，pageshow 前的遲到操作不得前進',async()=>{
+  await mount();
+  act(()=>window.dispatchEvent(new Event('pagehide')));
+  tap();click();tick(400);expect(fn).not.toHaveBeenCalled();
+  act(()=>window.dispatchEvent(new Event('pageshow')));
+  tap();tick(400);expect(fn).toHaveBeenCalledTimes(1);
+});
