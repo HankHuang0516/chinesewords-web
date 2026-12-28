@@ -253,10 +253,22 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
       settle(next);
     }
   }, 500);
-  void resolveRecordingUrl(url).then(resolved => {
+  const request = resolveRecordingUrl(url);
+  void request.then(resolved => {
     if (!active() || finished) return;
+    // A successful base64 conversion is not proof that the browser can play
+    // these bytes. Invalidate only this failed cached blob, on a decode error,
+    // and let a subsequent explicit tap fetch the recording again.
+    const invalidRecording = () => {
+      if (decodedRecordings.get(url) === request) {
+        decodedRecordings.delete(url);
+        URL.revokeObjectURL(resolved);
+      }
+      fallback();
+    };
     audio.onended = () => settle(next);
-    audio.onerror = () => settle(fallback);
+    audio.onerror = () => settle(audio.error?.code === 3 || audio.error?.code === 4
+      ? invalidRecording : fallback);
     // 看板 #1019：錄音進度給故事書自動換段用。
     audio.ontimeupdate = () => {
       if (active() && audio.duration > 0) onProgress?.(Math.min(1, audio.currentTime / audio.duration));
@@ -269,7 +281,8 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
     audio.preservesPitch = true;
     void audio.play().catch((error: unknown) => {
       // A gesture restriction is not a missing file. Replay remains available.
-      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? () => { saying = false; } : fallback);
+      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? () => { saying = false; }
+        : error instanceof DOMException && error.name === 'NotSupportedError' ? invalidRecording : fallback);
     });
   }, () => settle(fallback));
 }
