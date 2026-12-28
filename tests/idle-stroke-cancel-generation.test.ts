@@ -115,3 +115,23 @@ test('hidden 尚未通知時，遲到 mousemove 或 touchmove 使舊 quiz 作廢
  touch('touchstart',1);const touchQuiz=latest();visibility='hidden';touch('touchmove',1);visibility='visible';touch('touchend',0);
  expect(writer().quiz.mock.calls).toHaveLength(3);act(()=>touchQuiz.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();
 });
+
+const demo=()=>mock.instances[1];
+const lastDemo=()=>demo().animateCharacter.mock.calls.at(-1)[0];
+for(const canceled of [true,false])test(`快速重播筆順：舊示範回呼 canceled=${canceled} 不得提前開始新描寫`,async()=>{
+ const c=await open();
+ click('[data-testid="btn-replay"]');const previous=lastDemo();
+ click('[data-testid="btn-replay"]');const current=lastDemo();
+ act(()=>previous.onComplete({canceled}));
+ expect(board().getAttribute('data-phase')).toBe('animating');
+ expect(writer().quiz.mock.calls).toHaveLength(1);expect(c.onWritingDone).not.toHaveBeenCalled();
+ act(()=>current.onComplete({canceled:false}));
+ expect(board().getAttribute('data-phase')).toBe('quiz');expect(writer().quiz.mock.calls).toHaveLength(2);
+});
+test('筆順播放中手動按寫字，遲到示範回呼不得重開描寫',async()=>{
+ const c=await open();click('[data-testid="btn-replay"]');const previous=lastDemo();
+ click('[data-testid="btn-rewrite"]');expect(board().getAttribute('data-phase')).toBe('quiz');
+ expect(writer().quiz.mock.calls).toHaveLength(2);
+ act(()=>previous.onComplete({canceled:false}));
+ expect(writer().quiz.mock.calls).toHaveLength(2);expect(c.onWritingDone).not.toHaveBeenCalled();
+});
