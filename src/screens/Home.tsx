@@ -123,26 +123,48 @@ export function Home({
 
   // 沒有台灣語音的裝置：第一次進來提示一次怎麼安裝，之後不再跳（WEB-PLAN 第 10 節）
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = localStorage.getItem(storageKey('chinesewords-voice-note-seen')) === '1';
-    } catch {
-      seen = false;
-    }
-    if (seen) return;
+    const key = storageKey('chinesewords-voice-note-seen');
+    const syncDismissal = () => {
+      let seen = false;
+      try {
+        seen = localStorage.getItem(key) === '1';
+      } catch {
+        // Storage rejection does not override a dismissal for this session.
+      }
+      if (seen || voiceNoteDismissed) {
+        voiceNoteDismissed = true;
+        setShowVoiceNote(false);
+        return true;
+      }
+      return false;
+    };
+    if (syncDismissal()) return;
     let alive = true;
     const check = async () => {
-      if (voiceNoteDismissed) return;
+      if (syncDismissal()) return;
       const recorded = await hasVivianVoice();
-      // The index may have been in flight while the reader dismissed the note.
-      if (alive && !voiceNoteDismissed) setShowVoiceNote(!recorded && !hasTaiwanVoice());
+      // Re-read after the index finishes: another tab may have dismissed it
+      // even if the browser has not delivered the storage event yet.
+      if (alive && !syncDismissal()) setShowVoiceNote(!recorded && !hasTaiwanVoice());
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === key || event.key === null) syncDismissal();
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') syncDismissal();
     };
     const t = setTimeout(check, 800);
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
+    window.addEventListener('storage', onStorage);
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', syncDismissal);
     return () => {
       alive = false;
       clearTimeout(t);
       window.speechSynthesis?.removeEventListener?.('voiceschanged', check);
+      window.removeEventListener('storage', onStorage);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('pageshow', syncDismissal);
     };
   }, []);
 
