@@ -110,22 +110,28 @@ export function TileBoard({
     tileId: string; fromX: number; fromY: number; toX: number; toY: number; started: boolean;
   } | null>(null);
   const dragRef = useRef<DragState | null>(null);
+  const pageHidden = useRef(false);
+  const inputBlocked = () => pageHidden.current || document.visibilityState === 'hidden';
+  const interruptDrag = () => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDrag(null);
+  };
   useEffect(() => {
     // A tab switch or page suspension can interrupt a drag without pointercancel.
-    const interruptDrag = () => {
-      if (!dragRef.current) return;
-      dragRef.current = null;
-      setDrag(null);
-    };
+    const onPageHide = () => { pageHidden.current = true; interruptDrag(); };
+    const onPageShow = () => { pageHidden.current = false; };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') interruptDrag();
     };
     window.addEventListener('blur', interruptDrag);
-    window.addEventListener('pagehide', interruptDrag);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.removeEventListener('blur', interruptDrag);
-      window.removeEventListener('pagehide', interruptDrag);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
@@ -190,6 +196,7 @@ export function TileBoard({
     const move = (e: PointerEvent) => {
       const d = dragRef.current;
       if (!d || d.pointerId !== e.pointerId) return;
+      if (inputBlocked()) { interruptDrag(); return; }
       const next = { ...d, x: e.clientX, y: e.clientY };
       dragRef.current = next;
       setDrag(next);
@@ -197,6 +204,7 @@ export function TileBoard({
     const up = (e: PointerEvent) => {
       const d = dragRef.current;
       if (!d || d.pointerId !== e.pointerId) return;
+      if (inputBlocked()) { interruptDrag(); return; }
       dragRef.current = null;
       setDrag(null);
       const dist = Math.hypot(e.clientX - d.startX, e.clientY - d.startY);
@@ -246,7 +254,7 @@ export function TileBoard({
               data-filled={placedTile ? 'true' : 'false'}
               style={{ width: slotSize, height: slotSize }}
               onPointerDown={(e) => {
-                if (document.visibilityState !== 'hidden' && e.isPrimary && e.button === 0 && !dragRef.current && selected) tryPlace(selected, i);
+                if (!inputBlocked() && e.isPrimary && e.button === 0 && !dragRef.current && selected) tryPlace(selected, i);
               }}
             >
               {placedTile ? (
@@ -279,7 +287,7 @@ export function TileBoard({
               style={{ transform: `rotate(${t.rotate}deg)` }}
               aria-label={`字卡 ${t.item.c}`}
               onPointerDown={(e) => {
-                if (document.visibilityState === 'hidden' || !e.isPrimary || e.button !== 0 || dragRef.current) return;
+                if (inputBlocked() || !e.isPrimary || e.button !== 0 || dragRef.current) return;
                 e.preventDefault();
                 stopSaying(); ++returningGeneration.current; setReturning(null);
                 const next = {
