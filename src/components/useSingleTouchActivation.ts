@@ -82,6 +82,13 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
     clearPending();
   }
 
+  function onLostPointerCapture(e: PointerEvent<HTMLButtonElement>) {
+    // Implicit capture is normally released after pointerup. At that point
+    // tap is already cleared and the legitimate click fallback must survive.
+    if (tap.current?.id !== e.pointerId) return;
+    onPointerCancel();
+  }
+
   function onPointerUp(e: PointerEvent<HTMLButtonElement>) {
     const t = tap.current;
     tap.current = null;
@@ -115,5 +122,5 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
     claim();
   }
 
-  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onClick };
+  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, onClick };
 }

@@ -148,3 +148,18 @@ test('pagehide 後即使 visibilityState 仍 visible，pageshow 前的遲到操�
   act(()=>window.dispatchEvent(new Event('pageshow')));
   tap();tick(400);expect(fn).toHaveBeenCalledTimes(1);
 });
+
+test('主要觸點放開前失去捕捉，舊 pointerup 不觸發備援，下一次正常點按可用',async()=>{
+ await mount();down();pointer('lostpointercapture');up();tick(400);expect(fn).not.toHaveBeenCalled();
+ tap();tick(400);expect(fn).toHaveBeenCalledTimes(1);
+});
+test('主要觸點放開前失去捕捉，遲到原生 click 也不得前進',async()=>{
+ await mount();down();pointer('lostpointercapture');up();click();expect(fn).not.toHaveBeenCalled();tick(400);expect(fn).not.toHaveBeenCalled();
+ click(0);expect(fn).toHaveBeenCalledTimes(1);
+});
+test('正常觸控放開後自動失去捕捉不取消合法備援',async()=>{
+ await mount();tap();pointer('lostpointercapture');tick(400);expect(fn).toHaveBeenCalledTimes(1);
+});
+test('其他觸點失去捕捉不取消主要觸控',async()=>{
+ await mount();down();pointer('lostpointercapture',{id:2,primary:false});up();tick(400);expect(fn).toHaveBeenCalledTimes(1);
+});
