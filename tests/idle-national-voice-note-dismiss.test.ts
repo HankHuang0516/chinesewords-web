@@ -24,10 +24,10 @@ async function mount(){
   onOpenLockedGrade:vi.fn(),onOpenSettings:vi.fn(),onOpenAbout:vi.fn(),onConfirmSupport:vi.fn(),
  })));
 }
-async function open(taiwan=false,recorded=false,seen=false){
+async function open(taiwan=false,recorded=false,seen=false,qa=false){
  vi.resetModules();voice.taiwan=taiwan;voice.recorded.mockReset().mockResolvedValue(recorded);
- dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
- for(const key of ['window','document','navigator','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame']){
+ dom=new JSDOM('<div id="root"></div>',{url:qa?'https://example.test/?qa=1':'https://example.test/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
+ for(const key of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame']){
   vi.stubGlobal(key,key==='window'?dom.window:(dom.window as any)[key]);
  }
  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
@@ -51,3 +51,30 @@ test('儲存被拒絕仍能關閉，回首頁不重開',async()=>{
  dismiss();expect(note()).toBeNull();await act(async()=>root!.unmount());root=undefined;await mount();await tick(800);await signal();expect(note()).toBeNull();
 });
 test('已讀記號存在不發出偵測',async()=>{await open(false,false,true);await tick(800);await signal();expect(note()).toBeNull();expect(voice.recorded).not.toHaveBeenCalled();});
+
+const key='chinesewords-voice-note-seen';
+const otherDismiss=(k=key)=>localStorage.setItem(k,'1');
+const storageNotice=(k=key)=>act(()=>window.dispatchEvent(new dom!.window.StorageEvent('storage',{key:k,newValue:'1',storageArea:localStorage})));
+test('其他分頁關閉，已掛載的首頁立即隱藏',async()=>{
+ await open();await tick(800);expect(note()).not.toBeNull();otherDismiss();storageNotice();expect(note()).toBeNull();
+});
+test('其他分頁先關閉，800ms偵測不得再請求錄音索引',async()=>{
+ await open();otherDismiss();await tick(800);expect(note()).toBeNull();expect(voice.recorded).not.toHaveBeenCalled();
+});
+test('錄音索引等待中其他分頁已關閉，延遲回來時不可再顯示',async()=>{
+ await open();let resolve!:(v:boolean)=>void;voice.recorded.mockImplementationOnce(()=>new Promise(r=>{resolve=r;}));
+ await signal();otherDismiss();await act(async()=>resolve(false));expect(note()).toBeNull();
+});
+test('漏收storage時回前景立即隱藏原提示',async()=>{
+ await open();await tick(800);expect(note()).not.toBeNull();otherDismiss();
+ act(()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));expect(note()).toBeNull();
+});
+test('漏收storage時pageshow立即隱藏原提示',async()=>{
+ await open();await tick(800);expect(note()).not.toBeNull();otherDismiss();
+ act(()=>window.dispatchEvent(new dom!.window.Event('pageshow')));expect(note()).toBeNull();
+});
+test('QA 與正常版已讀隔離：只有同模式的通知才收起提示',async()=>{
+ await open(false,false,false,true);await tick(800);expect(note()).not.toBeNull();
+ otherDismiss();storageNotice();expect(note()).not.toBeNull();
+ otherDismiss(key+'-qa');storageNotice(key+'-qa');expect(note()).toBeNull();
+});
