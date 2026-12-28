@@ -42,6 +42,7 @@ export function Home({
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdPointer = useRef<number | null>(null);
+  const pageHidden = useRef(false);
   const [showVoiceNote, setShowVoiceNote] = useState(() => voiceNoteDecision ?? false);
   const nextGreeting = useCompanionLine('greeting');
   const greeting = hasNeverPlayed(progress) ? firstVisitLine : nextGreeting;
@@ -111,11 +112,15 @@ export function Home({
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') cancelActiveHold();
     };
-    window.addEventListener('pagehide', cancelActiveHold);
+    const onPageHide = () => { pageHidden.current = true; cancelActiveHold(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     window.addEventListener('blur', cancelActiveHold);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      window.removeEventListener('pagehide', cancelActiveHold);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancelActiveHold);
       document.removeEventListener('visibilitychange', onVisibility);
       if (holdTimer.current !== null) clearTimeout(holdTimer.current);
@@ -125,13 +130,14 @@ export function Home({
   }, []);
   const startHold = (event: PointerEvent<HTMLButtonElement>) => {
     if (!event.isPrimary || event.button !== 0 || holdTimer.current !== null ||
-        document.visibilityState !== 'visible') return;
+        pageHidden.current || document.visibilityState !== 'visible') return;
     holdPointer.current = event.pointerId;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
       holdPointer.current = null;
       setHolding(false);
+      if (pageHidden.current || document.visibilityState !== 'visible') return;
       onOpenParent();
     }, 2000);
   };

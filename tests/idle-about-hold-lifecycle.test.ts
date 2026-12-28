@@ -57,3 +57,20 @@ test('關於頁切到隱藏分頁時取消，回原頁不補開',async()=>{
 test('關於頁視窗失焦時取消長按',async()=>{
  await open();pointer('pointerdown');tick(500);act(()=>window.dispatchEvent(new Event('blur')));tick(2000);expect(opened).not.toHaveBeenCalled();
 });
+
+test('關於頁 pagehide 後仍 visible，pageshow 前遲到按下不可開外部頁面',async()=>{
+ await open();act(()=>window.dispatchEvent(new Event('pagehide')));
+ pointer('pointerdown');expect(document.querySelector('.about-link-btn.holding')).toBeNull();tick(2200);expect(opened).not.toHaveBeenCalled();
+ act(()=>window.dispatchEvent(new Event('pageshow')));pointer('pointerdown',1);tick(2000);expect(opened).toHaveBeenCalledTimes(1);
+});
+test('關於頁長按到期時已 hidden 但通知未送達，不得開外部頁面',async()=>{
+ await open();pointer('pointerdown');tick(1999);
+ Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+ tick(1);expect(opened).not.toHaveBeenCalled();expect(document.querySelector('.about-link-btn.holding')).toBeNull();
+ Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+ pointer('pointerdown',1);tick(2000);expect(opened).toHaveBeenCalledTimes(1);
+});
+test('關於頁 pageshow 後正常長按，visible 通知不打斷',async()=>{
+ await open();act(()=>window.dispatchEvent(new Event('pagehide')));act(()=>window.dispatchEvent(new Event('pageshow')));
+ pointer('pointerdown');tick(1000);act(()=>document.dispatchEvent(new Event('visibilitychange')));tick(999);expect(opened).not.toHaveBeenCalled();tick(1);expect(opened).toHaveBeenCalledTimes(1);
+});
