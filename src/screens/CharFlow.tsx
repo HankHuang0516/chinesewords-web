@@ -118,19 +118,69 @@ function CharStroke({
     const host = boxRef.current;
     if (!host || clayMode || phase !== 'quiz') return;
     let active = false;
-    const start = () => { active = true; };
-    const end = () => { active = false; };
+    let activeMouse = false;
+    let pageHidden = false;
+    const canWrite = () => !pageHidden && document.visibilityState !== 'hidden';
     const cancel = () => {
-      if (active) restartTraceRef.current();
+      if (active || activeMouse) restartTraceRef.current();
+      active = false;
+      activeMouse = false;
+    };
+    const onPageHide = () => { pageHidden = true; cancel(); };
+    const onPageShow = () => { pageHidden = false; };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') cancel(); };
+    const start = (event: TouchEvent) => {
+      if (!canWrite()) {
+        cancel();
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      active = true;
+    };
+    const end = () => {
+      if (active && !canWrite()) cancel();
       active = false;
     };
-    host.addEventListener('touchstart', start, true);
+    const mouseStart = (event: MouseEvent) => {
+      if (!canWrite()) {
+        cancel();
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      if (event.button === 0) activeMouse = true;
+    };
+    const mouseEnd = () => {
+      if (activeMouse && !canWrite()) cancel();
+      activeMouse = false;
+    };
+    const move = () => { if (!canWrite()) cancel(); };
+    // Capture before HanziWriter's document-level release listener, including
+    // the interval between pagehide and pageshow on a restored page.
+    host.addEventListener('touchstart', start, { capture: true, passive: false });
     document.addEventListener('touchend', end, true);
     document.addEventListener('touchcancel', cancel, true);
+    host.addEventListener('mousedown', mouseStart, true);
+    document.addEventListener('mouseup', mouseEnd, true);
+    document.addEventListener('touchmove', move, true);
+    document.addEventListener('mousemove', move, true);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
+    window.addEventListener('blur', cancel);
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       host.removeEventListener('touchstart', start, true);
       document.removeEventListener('touchend', end, true);
       document.removeEventListener('touchcancel', cancel, true);
+      host.removeEventListener('mousedown', mouseStart, true);
+      document.removeEventListener('mouseup', mouseEnd, true);
+      document.removeEventListener('touchmove', move, true);
+      document.removeEventListener('mousemove', move, true);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('blur', cancel);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [clayMode, phase, data.char]);
 
