@@ -15,6 +15,8 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
   const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingCleanup = useRef<(() => void) | null>(null);
   const invalidTouch = useRef(false);
+  const pageHidden = useRef(false);
+  const canInteract = () => !pageHidden.current && document.visibilityState !== 'hidden';
 
   function clearPending() {
     if (pending.current !== null) clearTimeout(pending.current);
@@ -32,11 +34,33 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
   }
 
   useEffect(() => () => { clearPending(); tap.current = null; }, [enabled]);
+  useEffect(() => {
+    // The fallback tap must not survive a suspended or unfocused page.
+    const interrupt = () => {
+      if (tap.current || pending.current !== null) invalidTouch.current = true;
+      tap.current = null;
+      clearPending();
+    };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
+    const onPageHide = () => { pageHidden.current = true; interrupt(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('blur', interrupt);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', interrupt);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   function onPointerDown(e: PointerEvent<HTMLButtonElement>) {
     clearPending();
     tap.current = null;
-    invalidTouch.current = false;
+    invalidTouch.current = !canInteract();
+    if (invalidTouch.current) return;
     if (!latest.current.enabled || claimed.current || e.pointerType !== 'touch' || !e.isPrimary || e.button !== 0) return;
     tap.current = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: window.scrollX, sy: window.scrollY, button: e.currentTarget };
   }
@@ -61,6 +85,7 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
   function onPointerUp(e: PointerEvent<HTMLButtonElement>) {
     const t = tap.current;
     tap.current = null;
+    if (!canInteract()) { invalidTouch.current = true; clearPending(); return; }
     if (!t || !latest.current.enabled || claimed.current) return;
     const inside = valid(e, t) && t.button.contains(document.elementFromPoint(e.clientX, e.clientY));
     if (!inside) { invalidTouch.current = true; return; }
@@ -75,6 +100,7 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
     };
     pending.current = setTimeout(() => {
       clearPending();
+      if (!canInteract()) { invalidTouch.current = true; return; }
       if (t.button.isConnected && !t.button.disabled
         && Math.abs(window.scrollX - t.sx) <= 1 && Math.abs(window.scrollY - t.sy) <= 1
         && t.button.contains(document.elementFromPoint(x, y))) claim();
@@ -82,6 +108,7 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
   }
 
   function onClick(e: MouseEvent<HTMLButtonElement>) {
+    if (!canInteract()) { invalidTouch.current = true; clearPending(); tap.current = null; return; }
     // A pointer gesture cancelled by movement/scroll must not become a tap.
     // Keyboard/assistive clicks (detail=0) and new mouse presses still work.
     if (invalidTouch.current && e.detail !== 0) { invalidTouch.current = false; return; }
