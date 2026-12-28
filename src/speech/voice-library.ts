@@ -83,18 +83,33 @@ function index(scope: string): Promise<VoiceIndex | null> {
 function url(file: string, version: string) {
   return mediaUrl(`voice/${file}?v=${version}`);
 }
+async function warmDownload(url: string) {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error('Recording warm-up timed out'));
+      controller.abort();
+    }, 15_000);
+  });
+  try {
+    const download = fetch(url, { priority: 'low', signal: controller.signal } as RequestInit)
+      .then(async res => {
+        if (!res.ok) throw new Error(`Recording warm-up HTTP ${res.status}`);
+        await res.arrayBuffer();
+      });
+    await Promise.race([download, deadline]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
 function drain() {
   while (inFlight < 4 && queued.length) {
     const job = queued.shift()!;
     if (job.scope !== 'common' && job.scope !== activeScope) { warmed.delete(job.url); continue; }
     inFlight++;
-    void fetch(job.url, { priority: 'low' } as RequestInit)
-      .then(async res => {
-        if (!res.ok) {
-          warmed.delete(job.url);
-          if (sharedMediaEnabled) throw new Error(`Shared recording warm-up HTTP ${res.status}: ${job.url}`);
-        } else await res.arrayBuffer();
-      }).catch(error => { warmed.delete(job.url); logWarmError(error); })
+    void warmDownload(job.url)
+      .catch(error => { warmed.delete(job.url); logWarmError(error); })
       .finally(() => { inFlight--; drain(); });
   }
 }
