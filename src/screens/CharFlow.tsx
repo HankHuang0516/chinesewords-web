@@ -52,6 +52,7 @@ function CharStroke({
   const [hint, setHint] = useState<{ stroke: number; revision: number } | null>(null);
   const hintRevision = useRef(0);
   const autoStart = useRef<ReturnType<typeof setTimeout>>();
+  const animationRun = useRef(0);
   const [surfaceSize, setSurfaceSize] = useState(0);
   const showHint = useCallback((stroke: number) => {
     setHint({ stroke, revision: ++hintRevision.current });
@@ -65,6 +66,7 @@ function CharStroke({
   const startQuiz = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    ++animationRun.current; // Manual writing/completion supersedes any older animation.
     clearTimeout(autoStart.current);
     clearHint();
     mistakesRef.current = 0;
@@ -97,12 +99,15 @@ function CharStroke({
   const playAnimation = useCallback(() => {
     const w = writerRef.current;
     if (!w) return;
+    const run = ++animationRun.current;
     clearTimeout(autoStart.current);
     clearHint();
     w.cancelQuiz();
     setPhase('animating');
     w.animateCharacter({
-      onComplete: () => { if (writerRef.current === w) startQuiz(); },
+      onComplete: (result) => {
+        if (!result.canceled && writerRef.current === w && run === animationRun.current) startQuiz();
+      },
     });
   }, [startQuiz, clearHint]);
 
