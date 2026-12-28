@@ -25,3 +25,18 @@ test('家長長按對話框切到背景取消鍵盤長按',async()=>{const enter
 test('家長長按對話框視窗失焦取消，不補進',async()=>{const enter=await open();pointer('pointerdown');tick(300);lifecycle('blur');tick(2200);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);});
 test('家長長按對話框遺失指標捕獲取消',async()=>{const enter=await open();pointer('pointerdown');tick(300);pointer('lostpointercapture');tick(2200);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);});
 test('家長長按對話框背景時不開始指標或鍵盤長按',async()=>{const enter=await open();visible('hidden');pointer('pointerdown');tick(2200);expect(enter).not.toHaveBeenCalled();key('keydown');tick(2200);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);});
+
+test('家長對話框 pagehide 後仍 visible，pageshow 前不可啟動長按',async()=>{
+ const enter=await open();lifecycle('pagehide');pointer('pointerdown');expect(holding()).toBe(false);tick(2200);expect(enter).not.toHaveBeenCalled();
+ key('keydown');expect(holding()).toBe(false);tick(2200);expect(enter).not.toHaveBeenCalled();
+ lifecycle('pageshow');pointer('pointerdown');tick(2000);expect(enter).toHaveBeenCalledTimes(1);
+});
+test('家長對話框長按到期已 hidden 但尚無通知，不得開啟',async()=>{
+ const enter=await open();key('keydown');tick(1999);Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+ tick(1);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+ Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+ key('keydown');tick(2000);expect(enter).toHaveBeenCalledTimes(1);
+});
+test('家長對話框 pageshow 後鍵盤正常長按兩秒，visible 通知不打斷',async()=>{
+ const enter=await open();lifecycle('pagehide');lifecycle('pageshow');key('keydown');tick(1000);visible('visible');tick(999);expect(enter).not.toHaveBeenCalled();tick(1);expect(enter).toHaveBeenCalledTimes(1);
+});

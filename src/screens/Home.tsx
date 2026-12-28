@@ -57,6 +57,7 @@ export function Home({
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdFired = useRef(false);
+  const pageHidden = useRef(false);
   const [showVoiceNote, setShowVoiceNote] = useState(false);
   // 看板 #210：版本選擇（康軒／南一可選、翰林鎖定）。選擇記在 localStorage，
   // 課卡、年級計數、小鎮招牌都只算選中版本，進度以 lessonId 分冊不串。
@@ -192,11 +193,15 @@ export function Home({
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') cancelActiveHold();
     };
-    window.addEventListener('pagehide', cancelActiveHold);
+    const onPageHide = () => { pageHidden.current = true; cancelActiveHold(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     window.addEventListener('blur', cancelActiveHold);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      window.removeEventListener('pagehide', cancelActiveHold);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancelActiveHold);
       document.removeEventListener('visibilitychange', onVisibility);
       if (holdTimer.current !== null) clearTimeout(holdTimer.current);
@@ -204,12 +209,14 @@ export function Home({
     };
   }, []);
   const startHold = () => {
-    if (document.visibilityState !== 'visible') return;
+    if (pageHidden.current || document.visibilityState !== 'visible') return;
     holdFired.current = false;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
+      holdTimer.current = null;
       holdFired.current = true;
       setHolding(false);
+      if (pageHidden.current || document.visibilityState !== 'visible') return;
       onOpenParent();
     }, 2000);
   };

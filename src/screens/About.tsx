@@ -43,6 +43,7 @@ export function About({ onBack }: { onBack: () => void }) {
   const help = useRef<HTMLParagraphElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const heldPointer = useRef<number | null>(null);
+  const pageHidden = useRef(false);
 
   useLayoutEffect(() => {
     // The home list and this page share a document; don't carry the list's scroll offset.
@@ -81,11 +82,15 @@ export function About({ onBack }: { onBack: () => void }) {
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') cancelHold();
     };
-    window.addEventListener('pagehide', cancelHold);
+    const onPageHide = () => { pageHidden.current = true; cancelHold(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     window.addEventListener('blur', cancelHold);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      window.removeEventListener('pagehide', cancelHold);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancelHold);
       document.removeEventListener('visibilitychange', onVisibility);
       if (timer.current !== null) clearTimeout(timer.current);
@@ -96,13 +101,14 @@ export function About({ onBack }: { onBack: () => void }) {
 
   const startHold = (event: PointerEvent<HTMLButtonElement>, url: string) => {
     if (!event.isPrimary || event.button !== 0 || timer.current !== null ||
-        document.visibilityState !== 'visible') return;
+        pageHidden.current || document.visibilityState !== 'visible') return;
     heldPointer.current = event.pointerId;
     setHoldingUrl(url);
     timer.current = setTimeout(() => {
       timer.current = null;
       heldPointer.current = null;
       setHoldingUrl('');
+      if (pageHidden.current || document.visibilityState !== 'visible') return;
       window.open(url, '_blank', 'noopener,noreferrer');
     }, 2000);
   };
