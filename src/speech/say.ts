@@ -233,17 +233,30 @@ function playFile(url: string, rate: number, active: () => boolean, next: () => 
     audio.onerror = null;
     action?.();
   };
-  void resolveRecordingUrl(url).then((resolved) => {
+  const request = resolveRecordingUrl(url);
+  void request.then((resolved) => {
     if (!active() || finished) return;
+    // A successful base64 conversion is not proof that the browser can play
+    // these bytes. Invalidate only this failed cached blob, on a decode error,
+    // and let a subsequent explicit tap fetch the recording again.
+    const invalidRecording = () => {
+      if (decodedRecordings.get(url) === request) {
+        decodedRecordings.delete(url);
+        URL.revokeObjectURL(resolved);
+      }
+      fallback();
+    };
     audio.onended = () => settle(next);
-    audio.onerror = () => settle(fallback);
+    audio.onerror = () => settle(audio.error?.code === 3 || audio.error?.code === 4
+      ? invalidRecording : fallback);
     audio.volume = 1;
     audio.src = resolved;
     audio.playbackRate = rate;
     audio.preservesPitch = true;
     void audio.play().catch((error: unknown) => {
       // A gesture restriction is not a missing file. Replay remains available.
-      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined : fallback);
+      settle(error instanceof DOMException && error.name === 'NotAllowedError' ? undefined
+        : error instanceof DOMException && error.name === 'NotSupportedError' ? invalidRecording : fallback);
     });
   }, () => settle(fallback));
 }
