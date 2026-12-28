@@ -44,6 +44,7 @@ export const yuanyuanPoseSequences: Record<YuanyuanAction, { frames: string[]; m
   door: { frames: ['hug', 'wave'], ms: 650 },
 };
 
+type LoadedImage = { src: string; name: string; request: Promise<string> };
 const frameCache = new Map<string, Promise<string>>();
 function frameUrl(frame: string): Promise<string> {
   let hit = frameCache.get(frame);
@@ -61,16 +62,21 @@ function frameUrl(frame: string): Promise<string> {
 // public/companions-ai/decor/*.webp.b64），嚴禁 CSS/SVG 幾何形狀組件。
 const decorCache = new Map<string, Promise<string>>();
 function DecorImg({ name, className }: { name: string; className: string }) {
-  const [src, setSrc] = useState('');
+  const [image, setImage] = useState<LoadedImage>();
   useEffect(() => { let live = true;
     let hit = decorCache.get(name);
     if (!hit) { hit = fetch(`${import.meta.env.BASE_URL}companions-ai/decor/${name}.webp.b64?v=152`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
       .then((t) => `data:image/webp;base64,${t.trim()}`)
       .catch((error) => { decorCache.delete(name); throw error; }); decorCache.set(name, hit); }
-    hit.then((u) => { if (live) setSrc(u); }).catch(() => {});
+    const request = hit;
+    request.then((src) => { if (live) setImage({ src, name, request }); }).catch(() => {});
     return () => { live = false; }; }, [name]);
-  return src ? <img className={className} src={src} alt="" aria-hidden draggable={false} /> : null;
+  return image ? <img className={className} src={image.src} alt="" aria-hidden draggable={false}
+    onError={() => {
+      if (decorCache.get(image.name) === image.request) decorCache.delete(image.name);
+      setImage((current) => current === image ? undefined : current);
+    }} /> : null;
 }
 
 export function YuanyuanFigure({ size = 84, action = 'idle' }: {
@@ -78,7 +84,7 @@ export function YuanyuanFigure({ size = 84, action = 'idle' }: {
 }) {
   const seq = yuanyuanPoseSequences[action];
   const [tick, setTick] = useState(0);
-  const [src, setSrc] = useState('');
+  const [image, setImage] = useState<LoadedImage>();
   useEffect(() => {
     setTick(0);
     if (seq.frames.length < 2) return;
@@ -89,14 +95,19 @@ export function YuanyuanFigure({ size = 84, action = 'idle' }: {
   const frame = seq.frames[tick % seq.frames.length];
   useEffect(() => {
     let live = true;
-    frameUrl(frame).then((u) => { if (live) setSrc(u); }).catch(() => {});
+    const request = frameUrl(frame);
+    request.then((src) => { if (live) setImage({ src, name: frame, request }); }).catch(() => {});
     return () => { live = false; };
   }, [frame]);
   return (
     <span className="rig ai-sprite" role="img" aria-label="圓圓"
       data-testid="companion-figure" data-role="yuanyuan" data-action={action} data-frame={frame}
       style={{ '--rig-size': `${size}px` } as React.CSSProperties}>
-      {src && <img className="ai-sprite-img" src={src} alt="" draggable={false} />}
+      {image && <img className="ai-sprite-img" src={image.src} alt="" draggable={false}
+        onError={() => {
+          if (frameCache.get(image.name) === image.request) frameCache.delete(image.name);
+          setImage((current) => current === image ? undefined : current);
+        }} />}
       {(action === 'celebrate' || action === 'correct' || action === 'clap') && (<>
         <DecorImg name="sparkle" className="ai-decor ai-decor-left" />
         <DecorImg name="sparkle" className="ai-decor ai-decor-right" /></>)}
