@@ -54,3 +54,40 @@ test('觸點在會重畫的筆畫上，指標捕捉由穩定的SVG承接',async(
  act(()=>child.dispatchEvent(event));
  expect(stable).toHaveBeenCalledWith(1);expect(unstable).not.toHaveBeenCalled();
 });
+
+for(const event of ['blur','pagehide','visibilitychange'] as const){
+ test(`推黏土中 ${event} 取消舊指標，保留已推進度並允許新指標`,async()=>{
+  const c=await open();let visibility='visible';
+  Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+  pointer('pointerdown');pointer('pointermove',400,100);expect(progress()).toBe(300);
+  if(event==='visibilitychange')visibility='hidden';
+  act(()=> (event==='visibilitychange'?document:window).dispatchEvent(new Event(event)));
+  visibility='visible';
+  if(event==='pagehide')act(()=>window.dispatchEvent(new Event('pageshow')));
+  if(event==='visibilitychange')act(()=>document.dispatchEvent(new Event('visibilitychange')));
+  finish();expect(progress()).toBe(300);expect(c.onDone).not.toHaveBeenCalled();
+  pointer('pointerdown',400,100,3);finish(3);expect(progress()).toBe(800);expect(c.onDone).toHaveBeenCalledTimes(1);
+ });
+}
+test('頁面已隱藏而通知未送達，遲到的起手不得開始黏土筆順',async()=>{
+ const c=await open();let visibility='hidden';
+ Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+ pointer('pointerdown');visibility='visible';finish();
+ expect(progress()).toBe(0);expect(c.onDone).not.toHaveBeenCalled();
+});
+test('隱藏狀態的遲到移動不得推完，恢復後同一舊指標也無效',async()=>{
+ const c=await open();let visibility='visible';
+ Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+ pointer('pointerdown');visibility='hidden';pointer('pointermove',400,100);
+ visibility='visible';finish();expect(progress()).toBe(0);expect(c.onDone).not.toHaveBeenCalled();
+});
+test('pagehide 之後到 pageshow 前的遲到起手不能推筆順',async()=>{
+ const c=await open();act(()=>window.dispatchEvent(new Event('pagehide')));
+ act(()=>document.dispatchEvent(new Event('visibilitychange')));
+ pointer('pointerdown');finish();expect(progress()).toBe(0);expect(c.onDone).not.toHaveBeenCalled();
+ act(()=>window.dispatchEvent(new Event('pageshow')));pointer('pointerdown');finish();expect(c.onDone).toHaveBeenCalledTimes(1);
+});
+test('仍可見的 visibilitychange 不取消正常推黏土手勢',async()=>{
+ const c=await open();pointer('pointerdown');act(()=>document.dispatchEvent(new Event('visibilitychange')));
+ finish();expect(c.onDone).toHaveBeenCalledTimes(1);
+});
