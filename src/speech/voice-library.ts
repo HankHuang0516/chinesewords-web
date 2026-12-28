@@ -49,13 +49,30 @@ function index(scope: string): Promise<VoiceIndex | null> {
   if (!promise) {
     if (sharedVoiceScopes && !sharedVoiceScopes.has(scope)) return Promise.resolve(null);
     const indexUrl = `${base}${scope}/index.json`;
-    promise = sharedMediaEnabled
-      ? fetch(indexUrl, {redirect:'error'}).then(async res => {
-          if (!res.ok) throw new Error(`Versioned voice index HTTP ${res.status}: ${scope}`);
-          const data: unknown = await res.json();
-          return productionSharedMedia ? parseSharedVoiceIndex(data, scope) : validateSharedVoiceIndex(data, scope);
-        })
-      : fetch(indexUrl).then(async res => res.ok ? await res.json() as VoiceIndex : null).catch(() => null);
+    // A stuck HTTP response or JSON body is not a usable cached index.
+    // Bound each scope independently; retain the existing shared/legacy policy.
+    const controller = new AbortController();
+    let timeout: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => {
+        reject(new Error(`Voice index download timed out: ${scope}`));
+        controller.abort();
+      }, 15_000);
+    });
+    const download = fetch(indexUrl, { signal: controller.signal, ...(sharedMediaEnabled ? { redirect: 'error' as const } : {}) })
+      .then(async res => {
+        if (!res.ok) {
+          if (sharedMediaEnabled) throw new Error(`Versioned voice index HTTP ${res.status}: ${scope}`);
+          return null;
+        }
+        return await res.json();
+      });
+    promise = Promise.race([download, deadline])
+      .then(data => sharedMediaEnabled
+        ? productionSharedMedia ? parseSharedVoiceIndex(data, scope) : validateSharedVoiceIndex(data, scope)
+        : data as VoiceIndex | null)
+      .catch(error => { if (sharedMediaEnabled) throw error; return null; })
+      .finally(() => clearTimeout(timeout));
     indexes.set(scope, promise);
     void promise.then(value => { if (!value && indexes.get(scope) === promise) indexes.delete(scope); }, () => {
       if (indexes.get(scope) === promise) indexes.delete(scope);
