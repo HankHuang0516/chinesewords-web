@@ -203,18 +203,33 @@ function resolveRecordingUrl(url: string): Promise<string> {
   if (!isEncodedRecording(url)) return Promise.resolve(url);
   let promise = decodedRecordings.get(url);
   if (!promise) {
-    promise = fetch(url)
-      .then(async res => {
+    // A pending response (including its body) must not permanently poison
+    // replay. Bound the download, not the duration of the recording itself.
+    const controller = new AbortController();
+    let timeout: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => {
+        reject(new Error('recording download timed out'));
+        controller.abort();
+      }, 15_000);
+    });
+    const download = fetch(url, { signal: controller.signal })
+      .then(async (res) => {
         if (!res.ok) throw new Error(`recording ${res.status}`);
-        const binary = atob((await res.text()).trim());
+        return (await res.text()).trim();
+      });
+    promise = Promise.race([download, deadline])
+      .then((content) => {
+        const binary = atob(content);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
         return URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
       })
-      .catch(error => {
-        decodedRecordings.delete(url);
+      .catch((error) => {
+        if (decodedRecordings.get(url) === promise) decodedRecordings.delete(url);
         throw error;
-      });
+      })
+      .finally(() => clearTimeout(timeout));
     decodedRecordings.set(url, promise);
   }
   return promise;
