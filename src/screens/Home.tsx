@@ -161,11 +161,28 @@ export function Home({
 
   // 家長鎖：長按 2 秒才進家長頁，短按只提示。
   // 離開首頁時終止尚未完成的手勢，避免舊計時器在別頁開啟家長頁。
-  useEffect(() => () => {
+  const cancelActiveHold = () => {
     if (holdTimer.current !== null) clearTimeout(holdTimer.current);
     holdTimer.current = null;
+    setHolding(false);
+  };
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible') cancelActiveHold();
+    };
+    window.addEventListener('pagehide', cancelActiveHold);
+    window.addEventListener('blur', cancelActiveHold);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', cancelActiveHold);
+      window.removeEventListener('blur', cancelActiveHold);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (holdTimer.current !== null) clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+    };
   }, []);
   const startHold = () => {
+    if (document.visibilityState !== 'visible') return;
     holdFired.current = false;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
@@ -260,13 +277,10 @@ export function Home({
             data-testid="btn-parent"
             onPointerDown={(event) => { if (event.isPrimary && event.button === 0) startHold(); }}
             onPointerUp={(event) => { if (event.isPrimary && event.button === 0 && holdTimer.current) endHold(); }}
-            onPointerCancel={() => { if (holdTimer.current) clearTimeout(holdTimer.current); holdTimer.current = null; setHolding(false); }}
+            onPointerCancel={cancelActiveHold}
+            onLostPointerCapture={cancelActiveHold}
             onClick={(event) => { if (event.detail === 0) setParentGate(true); }}
-            onPointerLeave={() => {
-              if (holdTimer.current) clearTimeout(holdTimer.current);
-              holdTimer.current = null;
-              setHolding(false);
-            }}
+            onPointerLeave={cancelActiveHold}
             onContextMenu={(e) => e.preventDefault()}
           >
             <Art id="ui/stage-skins/parent-hold-disc" className="clay-parent-hold-disc" decorative />
