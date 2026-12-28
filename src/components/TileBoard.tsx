@@ -195,10 +195,12 @@ export function TileBoard({
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', cancel);
+    window.addEventListener('lostpointercapture', cancel);
     return () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', cancel);
+      window.removeEventListener('lostpointercapture', cancel);
     };
   }, [drag !== null, tryPlace]); // eslint-disable-line react-hooks/exhaustive-deps
 

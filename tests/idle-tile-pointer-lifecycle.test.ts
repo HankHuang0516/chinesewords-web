@@ -212,3 +212,29 @@ test('完成 pageshow 後正常拖曳，且錯誤只記一次', async () => {
   tick();
   expect(c.onComplete).toHaveBeenCalledTimes(1);
 });
+
+for(const tile of ['correct','wrong'] as const)test(`字卡 ${tile} 主指標失去捕捉時取消舊拖曳，遲到放開不判題`,async()=>{
+ const c=await open();const card=tile==='correct'?correct():wrong();
+ pointer(card,'pointerdown',10,10);pointer(window,'pointermove',140,140);expect(floating()).not.toBeNull();
+ pointer(card,'lostpointercapture',140,140);
+ expect.soft(floating()).toBeNull();
+ pointer(window,'pointerup',140,140);tick();
+ expect.soft(filled()).toBe('false');expect.soft(c.onComplete).not.toHaveBeenCalled();expect.soft(c.onWrong).not.toHaveBeenCalled();
+ pointer(correct(),'pointerdown',10,10,2);pointer(window,'pointerup',140,140,2);tick();
+ expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+test('別的指標失去捕捉不取消仍有效的主要拖曳',async()=>{
+ const c=await open();pointer(correct(),'pointerdown',10,10);
+ pointer(wrong(),'lostpointercapture',140,140,2,false);
+ expect(floating()).not.toBeNull();pointer(window,'pointerup',140,140);tick();
+ expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+test('結束拖曳後移除失去捕捉監聽，不殘留舊手勢回呼',async()=>{
+ const c=await open();
+ const add=vi.spyOn(window,'addEventListener'),remove=vi.spyOn(window,'removeEventListener');
+ pointer(correct(),'pointerdown');
+ const listener=add.mock.calls.find(([name])=>name==='lostpointercapture')?.[1];expect(listener).toBeDefined();
+ pointer(window,'pointerup',140,140);tick();
+ expect(remove).toHaveBeenCalledWith('lostpointercapture',listener);
+ expect(filled()).toBe('true');expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
