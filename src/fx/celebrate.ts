@@ -29,6 +29,8 @@ function loadSprite(name: string): HTMLImageElement {
   let img = spriteCache.get(name);
   if (!img) {
     img = new Image();
+    // A successful HTTP body can still fail image decoding. Retry next celebration.
+    img.onerror = () => { failedSprites.add(name); };
     spriteCache.set(name, img);
     fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })

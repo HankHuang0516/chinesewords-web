@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
 let dom: JSDOM | undefined;
-type Failure = 'network' | 'http' | 'text';
+type Failure = 'network' | 'http' | 'text' | 'decode-html' | 'decode-truncated';
 const target = 'confetti-01';
 async function setup(failure?: Failure){
  vi.resetModules();
@@ -15,7 +15,16 @@ async function setup(failure?: Failure){
   setTransform:vi.fn(),clearRect:vi.fn(),save:vi.fn(),restore:vi.fn(),translate:vi.fn(),rotate:vi.fn(),drawImage:draw
  } as unknown as CanvasRenderingContext2D);
  class TestImage {
-  src=''; get complete(){return this.src!==''} get naturalWidth(){return this.complete?100:0} get naturalHeight(){return this.complete?100:0}
+  private value='';
+  onerror: (()=>void)|null=null;
+  get src(){return this.value}
+  set src(value:string){
+   this.value=value;
+   if(value.endsWith('<html>temporary</html>')||value.endsWith('UklGRgAAAAA='))queueMicrotask(()=>this.onerror?.());
+  }
+  get complete(){return this.src!==''}
+  get naturalWidth(){return this.complete&&!this.src.endsWith('<html>temporary</html>')&&!this.src.endsWith('UklGRgAAAAA=')?100:0}
+  get naturalHeight(){return this.naturalWidth}
  }
  vi.stubGlobal('Image',TestImage);
  vi.spyOn(Math,'random').mockReturnValue(0.01);
@@ -28,6 +37,8 @@ async function setup(failure?: Failure){
   if(key===target&&fail){fail=false;
    if(failure==='network')throw Error('temporary offline');
    if(failure==='http')return {ok:false,status:503,text:async()=>''};
+   if(failure==='decode-html')return {ok:true,text:async()=>'<html>temporary</html>'};
+   if(failure==='decode-truncated')return {ok:true,text:async()=>'UklGRgAAAAA='};
    return {ok:true,text:async():Promise<string>=>{throw Error('temporary body failure')}};
   }
   return {ok:true,text:async()=>key};
@@ -43,7 +54,7 @@ async function setup(failure?: Failure){
  return {begin,finish,count,drawn,tick,requests};
 }
 afterEach(()=>{dom?.window.close();vi.restoreAllMocks();vi.unstubAllGlobals();dom=undefined});
-for(const failure of ['network','http','text'] as const){
+for(const failure of ['network','http','text','decode-html','decode-truncated'] as const){
  test(`答對彩紙 ${failure} 暫時失敗，不逐幀重抓，下次答對恢復圖片`,async()=>{
   const c=await setup(failure);await c.begin();expect(c.count()).toBe(1);expect(c.drawn()).toBe(0);
   await c.finish();expect(c.count()).toBe(1);expect(c.drawn()).toBe(0);
