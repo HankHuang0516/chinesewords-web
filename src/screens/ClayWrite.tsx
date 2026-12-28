@@ -15,7 +15,8 @@ function fxSpriteUrl(name: string): Promise<string> {
   if (!hit) {
     hit = fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((b64) => `data:image/webp;base64,${b64.trim()}`);
+      .then((b64) => `data:image/webp;base64,${b64.trim()}`)
+      .catch((error) => { fxCache.delete(name); throw error; });
     fxCache.set(name, hit);
   }
   return hit;
