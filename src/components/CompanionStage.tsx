@@ -60,6 +60,7 @@ export const poseSequences: Record<CompanionAction, { frames: string[]; ms: numb
   hug: { frames: ['wave', 'encourage'], ms: 700 },
 };
 
+type LoadedImage = { src: string; key: string; request: Promise<string> };
 const frameCache = new Map<string, Promise<string>>();
 export function companionFrameUrl(role: string, frame: string): Promise<string> {
   const key = `${role}/${frame}`;
@@ -77,11 +78,16 @@ export function companionFrameUrl(role: string, frame: string): Promise<string> 
 // Hank #133：動畫裝飾一律 AI 生圖（星星/Zzz 黏土圖去背切幀，
 // public/companions-ai/decor/*.webp.b64），嚴禁 CSS/SVG 幾何形狀組件。
 function DecorImg({ name, className }: { name: string; className: string }) {
-  const [src, setSrc] = useState('');
+  const [image, setImage] = useState<LoadedImage>();
   useEffect(() => { let live = true;
-    companionFrameUrl('decor', name).then((u) => { if (live) setSrc(u); }).catch(() => {});
+    const request = companionFrameUrl('decor', name);
+    request.then((src) => { if (live) setImage({ src, key: `decor/${name}`, request }); }).catch(() => {});
     return () => { live = false; }; }, [name]);
-  return src ? <img className={className} src={src} alt="" aria-hidden draggable={false} /> : null;
+  return image ? <img className={className} src={image.src} alt="" aria-hidden draggable={false}
+    onError={() => {
+      if (frameCache.get(image.key) === image.request) frameCache.delete(image.key);
+      setImage((current) => current === image ? undefined : current);
+    }} /> : null;
 }
 
 export function CompanionFigure({ role, size, action = 'idle', growth }: {
@@ -89,7 +95,7 @@ export function CompanionFigure({ role, size, action = 'idle', growth }: {
 }) {
   const seq = poseSequences[action];
   const [tick, setTick] = useState(0);
-  const [src, setSrc] = useState('');
+  const [image, setImage] = useState<LoadedImage>();
   useEffect(() => {
     setTick(0);
     if (seq.frames.length < 2) return;
@@ -103,14 +109,19 @@ export function CompanionFigure({ role, size, action = 'idle', growth }: {
   const frame = growthFrame ?? seq.frames[tick % seq.frames.length];
   useEffect(() => {
     let live = true;
-    companionFrameUrl(role, frame).then((u) => { if (live) setSrc(u); }).catch(() => {});
+    const request = companionFrameUrl(role, frame);
+    request.then((src) => { if (live) setImage({ src, key: `${role}/${frame}`, request }); }).catch(() => {});
     return () => { live = false; };
   }, [role, frame]);
   return (
     <span className="rig ai-sprite" role="img" aria-label={companionNames[role]}
       data-testid="companion-figure" data-role={role} data-action={action} data-frame={frame}
       style={size ? { width: size, height: size } : undefined}>
-      {src && <img className="ai-sprite-img" src={src} alt="" draggable={false} />}
+      {image && <img className="ai-sprite-img" src={image.src} alt="" draggable={false}
+        onError={() => {
+          if (frameCache.get(image.key) === image.request) frameCache.delete(image.key);
+          setImage((current) => current === image ? undefined : current);
+        }} />}
       {(action === 'celebrate' || action === 'correct' || action === 'laugh') && (<>
         <DecorImg name="sparkle" className="ai-decor ai-decor-left" />
         <DecorImg name="sparkle" className="ai-decor ai-decor-right" /></>)}
