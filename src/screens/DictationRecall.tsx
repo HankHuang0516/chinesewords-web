@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import type { CharData } from '../data/types';
 import { Art } from '../art/Art';
@@ -73,6 +73,8 @@ export function DictationRecall({
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const drawingRef = useRef<{ pointerId: number; points: Pt[] } | null>(null);
+  const pageHidden = useRef(false);
+  const canDraw = () => !pageHidden.current && document.visibilityState !== 'hidden';
   // Reserve the per-question transition before React commits the next render.
   const phaseRef = useRef<'writing' | 'result' | 'advancing'>('writing');
   const [strokes, setStrokes] = useState<Pt[][]>([]);
@@ -102,13 +104,31 @@ export function DictationRecall({
     };
   };
 
-  const discardStroke = () => {
+  const discardStroke = useCallback(() => {
     drawingRef.current = null;
     setCurrent([]);
-  };
+  }, []);
+
+  useEffect(() => {
+    // Preserve completed strokes; only the interrupted in-flight stroke is lost.
+    const interrupt = () => { if (drawingRef.current) discardStroke(); };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
+    const onPageHide = () => { pageHidden.current = true; interrupt(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('blur', interrupt);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', interrupt);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [discardStroke]);
 
   const startStroke = (e: React.PointerEvent) => {
-    if (phaseRef.current !== 'writing' || !e.isPrimary || e.button !== 0 || drawingRef.current) return;
+    if (!canDraw() || phaseRef.current !== 'writing' || !e.isPrimary || e.button !== 0 || drawingRef.current) return;
     e.preventDefault();
     boardRef.current?.setPointerCapture(e.pointerId);
     const p = toBoard(e);
@@ -118,6 +138,7 @@ export function DictationRecall({
   const moveStroke = (e: React.PointerEvent) => {
     const drawing = drawingRef.current;
     if (result || !drawing || drawing.pointerId !== e.pointerId) return;
+    if (!canDraw()) { discardStroke(); return; }
     const p = toBoard(e);
     const last = drawing.points[drawing.points.length - 1];
     if (Math.hypot(p.x - last.x, p.y - last.y) < 0.004) return;
@@ -129,6 +150,7 @@ export function DictationRecall({
     if (!drawing || drawing.pointerId !== e.pointerId) return;
     const done = drawing.points;
     discardStroke();
+    if (!canDraw()) return;
     // 幾乎沒動的誤觸不算一筆；只有主指標正常放開才提交。
     if (done.length > 1) setStrokes((s) => [...s, done]);
   };
