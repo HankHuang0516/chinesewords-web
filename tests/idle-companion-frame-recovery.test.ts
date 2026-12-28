@@ -6,8 +6,9 @@ import { readFileSync } from 'node:fs';
 
 let dom: JSDOM | undefined, root: Root | undefined;
 const frameData = readFileSync('public/companions-ai/xiaocheng/idle.webp.b64','utf8').trim();
-const ok = () => ({ ok:true, text:async()=>frameData });
-type Failure = 'network'|'http'|'text'|'decode-html'|'decode-truncated';
+type ImageResponse = { ok: boolean; text: () => Promise<string>; status?: number };
+const ok = (): ImageResponse => ({ ok:true, text:async()=>frameData });
+type Failure = 'network'|'http'|'text'|'decode-html'|'decode-truncated'|'headers-stall'|'body-stall';
 async function setup(path: string, failure?: Failure) {
   vi.resetModules();
   dom = new JSDOM('<div id="root"></div>',{url:'https://example.test/',pretendToBeVisual:true,virtualConsole:new VirtualConsole()});
@@ -15,8 +16,12 @@ async function setup(path: string, failure?: Failure) {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
   Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true}),configurable:true});
   let failures = failure ? 1 : 0;
-  const request=vi.fn(async(url:string)=>{
+  let late: (()=>void)|undefined; let firstSignal: AbortSignal|undefined;
+  const request=vi.fn(async(url:string,opts?:RequestInit)=>{
     if(url.includes(path) && failures-->0){
+      firstSignal=opts?.signal??undefined;
+      if(failure==='headers-stall')return new Promise<ImageResponse>(r=>{late=()=>r({ok:true,text:async()=>'<html>late</html>'});});
+      if(failure==='body-stall')return {ok:true,text:()=>new Promise<string>(r=>{late=()=>r('<html>late</html>');})};
       if(failure==='decode-html')return {ok:true,text:async()=>'<html>temporary</html>'};
       if(failure==='decode-truncated')return {ok:true,text:async()=>frameData.slice(0,24)};
       if(failure==='network')throw Error('offline');
@@ -36,9 +41,9 @@ async function setup(path: string, failure?: Failure) {
   async function update(action:Parameters<typeof CompanionFigure>[0]['action'],copies=1){
     await act(async()=>root!.render(React.createElement(React.Fragment,null,...Array.from({length:copies},(_,i)=>React.createElement(CompanionFigure,{key:i,role:"xiaocheng",action})))));
   }
-  return {count,mount,update};
+  return {count,mount,update, late:()=>late?.(), firstSignal:()=>firstSignal};
 }
-afterEach(async()=>{if(root)await act(async()=>root!.unmount());dom?.window.close();vi.unstubAllGlobals();root=undefined;dom=undefined});
+afterEach(async()=>{if(root)await act(async()=>root!.unmount());dom?.window.close();vi.useRealTimers();vi.unstubAllGlobals();root=undefined;dom=undefined});
 const images=()=>document.querySelectorAll('.ai-sprite-img').length;
 const decor=()=>document.querySelectorAll('img.ai-decor').length;
 for(const failure of ['network','http','text'] as const){
@@ -95,4 +100,30 @@ for(const [path,action,selector,perCopy] of [
   expect(document.querySelectorAll(selector).length).toBe(perCopy);
   await c.mount(action,3);expect(c.count()).toBe(2);expect(document.querySelectorAll(selector).length).toBe(3*perCopy);
  });
+}
+
+for(const [path,action,selector,perCopy] of [
+ ['/xiaocheng/wave.webp.b64','wave','.ai-sprite-img',1],
+ ['/decor/sparkle.webp.b64','celebrate','img.ai-decor',2],
+] as const){
+ for(const failure of ['headers-stall','body-stall'] as const){
+  test(`國小角色 ${action} ${failure} 期限取消後重掛可取得，晚到不得覆寫`,async()=>{
+   vi.useFakeTimers();
+   const c=await setup(path,failure);
+   await c.mount(action,2);
+   expect(c.count()).toBe(1);expect(document.querySelectorAll(selector).length).toBe(0);
+   await act(async()=>{await vi.advanceTimersByTimeAsync(14_999);});
+   expect(c.firstSignal()?.aborted??false).toBe(false);
+   await act(async()=>{await vi.advanceTimersByTimeAsync(1);});
+   await c.mount(action,2);
+   expect(c.count()).toBe(2);
+   expect(c.firstSignal()?.aborted).toBe(true);
+   expect(document.querySelectorAll(selector).length).toBe(2*perCopy);
+   await act(async()=>c.late());
+   await c.mount(action,2);
+   expect(c.count()).toBe(2);
+   expect([...document.querySelectorAll<HTMLImageElement>(selector)].every(img=>img.src==='data:image/webp;base64,'+frameData)).toBe(true);
+   expect(vi.getTimerCount()).toBe(0);
+  });
+ }
 }

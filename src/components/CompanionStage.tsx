@@ -60,15 +60,32 @@ export const poseSequences: Record<CompanionAction, { frames: string[]; ms: numb
   hug: { frames: ['wave', 'encourage'], ms: 700 },
 };
 
+// A stalled header or body must not permanently occupy the image cache.
+async function downloadImage(url: string): Promise<string> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout>;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error('Companion image download timed out'));
+      controller.abort();
+    }, 15_000);
+  });
+  try {
+    const download = fetch(url, { signal: controller.signal })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.text(); });
+    return `data:image/webp;base64,${(await Promise.race([download, deadline])).trim()}`;
+  } finally {
+    clearTimeout(timer!);
+  }
+}
+
 type LoadedImage = { src: string; key: string; request: Promise<string> };
 const frameCache = new Map<string, Promise<string>>();
 export function companionFrameUrl(role: string, frame: string): Promise<string> {
   const key = `${role}/${frame}`;
   let hit = frameCache.get(key);
   if (!hit) {
-    hit = fetch(`${import.meta.env.BASE_URL}companions-ai/${key}.webp.b64?v=152`)
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((t) => `data:image/webp;base64,${t.trim()}`)
+    hit = downloadImage(`${import.meta.env.BASE_URL}companions-ai/${key}.webp.b64?v=152`)
       .catch((error) => { frameCache.delete(key); throw error; });
     frameCache.set(key, hit);
   }
