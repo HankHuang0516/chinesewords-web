@@ -53,6 +53,7 @@ function CharStroke({
   const hintRevision = useRef(0);
   const autoStart = useRef<ReturnType<typeof setTimeout>>();
   const animationRun = useRef(0);
+  const nextTraceStroke = useRef(0);
   const [surfaceSize, setSurfaceSize] = useState(0);
   const showHint = useCallback((stroke: number) => {
     setHint({ stroke, revision: ++hintRevision.current });
@@ -63,19 +64,22 @@ function CharStroke({
   const [clayKey, setClayKey] = useState(0);
   const [clayInstruction, setClayInstruction] = useState('');
 
-  const startQuiz = useCallback(() => {
+  const startQuiz = useCallback((strokeNum = 0, resetMistakes = true) => {
     const w = writerRef.current;
     if (!w) return;
-    ++animationRun.current; // Manual writing/completion supersedes any older animation.
+    const run = ++animationRun.current; // Supersede older animation and quiz callbacks.
+    nextTraceStroke.current = strokeNum;
     clearTimeout(autoStart.current);
     clearHint();
-    mistakesRef.current = 0;
+    if (resetMistakes) mistakesRef.current = 0;
     setPhase('quiz');
     if (clayMode) return; // 方案 B：寫的步驟改黏土捏字，不啟動描寫 quiz
     w.quiz({
       showHintAfterMisses: false,
       leniency: 1.2,
+      quizStartStrokeNum: strokeNum,
       onMistake: (strokeData) => {
+        if (writerRef.current !== w || run !== animationRun.current) return;
         mistakesRef.current += 1;
         showHint(strokeData.strokeNum);
         const now = Date.now();
@@ -84,8 +88,13 @@ function CharStroke({
           sayFeedback('wrong', '再試一次');
         }
       },
-      onCorrectStroke: clearHint,
+      onCorrectStroke: (strokeData) => {
+        if (writerRef.current !== w || run !== animationRun.current) return;
+        nextTraceStroke.current = strokeData.strokeNum + 1;
+        clearHint();
+      },
       onComplete: () => {
+        if (writerRef.current !== w || run !== animationRun.current) return;
         clearHint();
         setPhase('done');
         setBurst(true);
@@ -95,6 +104,35 @@ function CharStroke({
       },
     });
   }, [onWritingDone, clayMode, showHint, clearHint]);
+
+  // HanziWriter listens for document touchend, but does not discard a
+  // canceled touch. Restart at the next unfinished stroke before later
+  // releases reach the writer; preserve real mistakes and finished strokes.
+  const restartTraceRef = useRef(() => {});
+  restartTraceRef.current = () => {
+    if (phase !== 'quiz' || clayMode || nextTraceStroke.current >= data.hanziWriter.medians.length) return;
+    writerRef.current?.cancelQuiz();
+    startQuiz(nextTraceStroke.current, false);
+  };
+  useEffect(() => {
+    const host = boxRef.current;
+    if (!host || clayMode || phase !== 'quiz') return;
+    let active = false;
+    const start = () => { active = true; };
+    const end = () => { active = false; };
+    const cancel = () => {
+      if (active) restartTraceRef.current();
+      active = false;
+    };
+    host.addEventListener('touchstart', start, true);
+    document.addEventListener('touchend', end, true);
+    document.addEventListener('touchcancel', cancel, true);
+    return () => {
+      host.removeEventListener('touchstart', start, true);
+      document.removeEventListener('touchend', end, true);
+      document.removeEventListener('touchcancel', cancel, true);
+    };
+  }, [clayMode, phase, data.char]);
 
   const playAnimation = useCallback(() => {
     const w = writerRef.current;
