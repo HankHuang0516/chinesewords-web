@@ -22,9 +22,25 @@ export async function fetchJsonWithRetry<T>(
   let attempt = 0;
   for (;;) {
     try {
-      const r = await doFetch(url);
-      if (!r.ok) throw new HttpError(r.status, url);
-      return (await r.json()) as T;
+      // A connection can remain pending after the network has recovered.
+      // Treat a stalled response or JSON body like other transient failures.
+      const controller = new AbortController();
+      let timeout: ReturnType<typeof setTimeout>;
+      const deadline = new Promise<never>((_, reject) => {
+        timeout = setTimeout(() => {
+          reject(new Error('Content download timed out'));
+          controller.abort();
+        }, 15_000);
+      });
+      try {
+        const download = doFetch(url, { signal: controller.signal }).then(async r => {
+          if (!r.ok) throw new HttpError(r.status, url);
+          return (await r.json()) as T;
+        });
+        return await Promise.race([download, deadline]);
+      } finally {
+        clearTimeout(timeout!);
+      }
     } catch (e) {
       // 404＝課不存在，不要一直重試，直接讓畫面顯示「還沒準備好」；
       // 網路錯誤/5xx 才一直重試，恢復後自動進得去。
