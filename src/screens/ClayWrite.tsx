@@ -10,12 +10,28 @@ type Pt = [number, number];
 // 看板 #184（Hank #133）：小芽臉與方向箭頭改 AI 生黏土素材
 // （public/fx-ai/*.webp.b64），程式只做位移/旋轉，不再用 SVG 幾何拼。
 const fxCache = new Map<string, Promise<string>>();
+async function downloadFxSprite(name: string): Promise<string> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error('FX sprite timeout'));
+    }, 15_000);
+  });
+  try {
+    const request = fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`, { signal: controller.signal })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); });
+    const b64 = await Promise.race([request, timeout]);
+    return `data:image/webp;base64,${b64.trim()}`;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
 function fxSpriteUrl(name: string): Promise<string> {
   let hit = fxCache.get(name);
   if (!hit) {
-    hit = fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((b64) => `data:image/webp;base64,${b64.trim()}`)
+    hit = downloadFxSprite(name)
       .catch((error) => { fxCache.delete(name); throw error; });
     fxCache.set(name, hit);
   }
