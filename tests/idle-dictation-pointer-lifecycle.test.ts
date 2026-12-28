@@ -52,3 +52,50 @@ test('失去主指標捕獲時丟棄未完成筆跡，可再寫',async()=>{await
 test('失去其他指標捕獲不影響主筆跡',async()=>{await open();drag();pointer('lostpointercapture',20,30,2,false);pointer('pointermove',90,30);pointer('pointerup');expect(ink()).toEqual(['20,30 80,30 90,30']);});
 test('清除時捨棄未放開的筆跡，遲到放開不能重新存入',async()=>{await open();drag();pointer('pointerup');drag();click(clear());expect(ink()).toHaveLength(0);pointer('pointerup');expect(ink()).toHaveLength(0);});
 test('交卷只用已完成筆跡，畫面亦不保留未放開的筆',async()=>{const c=await open();drag();click(submit());expectReminder(c);expect(ink()).toHaveLength(0);pointer('pointerup');expect(ink()).toHaveLength(0);});
+
+for (const event of ['blur','pagehide','visibilitychange'] as const) {
+  test(`默寫中 ${event} 丟棄未完成筆跡，保留已完成的筆，可重新寫`,async()=>{
+    const c=await open();let visibility='visible';
+    Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+    drag();pointer('pointerup');
+    pointer('pointerdown',20,50,2);pointer('pointermove',80,50,2);
+    expect(ink()).toEqual(['20,30 80,30','20,50 80,50']);
+    if(event==='visibilitychange')visibility='hidden';
+    act(()=> (event==='visibilitychange'?document:window).dispatchEvent(new Event(event)));
+    visibility='visible';
+    if(event==='pagehide')act(()=>window.dispatchEvent(new Event('pageshow')));
+    if(event==='visibilitychange')act(()=>document.dispatchEvent(new Event('visibilitychange')));
+    pointer('pointerup',80,50,2);
+    expect(ink()).toEqual(['20,30 80,30']);
+    expect(clear().disabled).toBe(false);
+    pointer('pointerdown',20,70,3);pointer('pointermove',80,70,3);pointer('pointerup',80,70,3);
+    expect(ink()).toEqual(['20,30 80,30','20,70 80,70']);
+    click(submit());expect(c.onResult).toHaveBeenCalledTimes(1);
+  });
+}
+test('隱藏狀態未收到通知，遲到筆跡起手不得存入',async()=>{
+  const c=await open();Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  drag();pointer('pointerup');expect(ink()).toHaveLength(0);expect(c.capture).not.toHaveBeenCalled();
+});
+test('已按下的筆在 hidden 狀態未收到通知即放開，不得提交',async()=>{
+  const c=await open();drag();Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  pointer('pointerup');expect(ink()).toHaveLength(0);
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+  click(submit());expectReminder(c);
+});
+test('pagehide 後可見事件遲到，未 pageshow 前不能起筆',async()=>{
+  const c=await open();act(()=>window.dispatchEvent(new Event('pagehide')));
+  act(()=>document.dispatchEvent(new Event('visibilitychange')));
+  drag();pointer('pointerup');expect(ink()).toHaveLength(0);expect(c.capture).not.toHaveBeenCalled();
+  act(()=>window.dispatchEvent(new Event('pageshow')));
+  drag();pointer('pointerup');expect(ink()).toHaveLength(1);
+});
+test('仍然可見的 visibilitychange 不打斷正常一筆',async()=>{
+  await open();drag();act(()=>document.dispatchEvent(new Event('visibilitychange')));
+  pointer('pointerup');expect(ink()).toEqual(['20,30 80,30']);
+});
+test('hidden 通知尚未送達的遲到移動也丟棄當筆，即使先恢復可見才放開',async()=>{
+  await open();let visibility='visible';Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+  drag();visibility='hidden';pointer('pointermove',90,30);visibility='visible';
+  pointer('pointerup');expect(ink()).toHaveLength(0);
+});
