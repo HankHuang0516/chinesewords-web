@@ -14,14 +14,14 @@ const wrong = () => document.querySelector('[data-char="乙"]')!;
 const slot = () => document.querySelector('[data-testid="slot"]')!;
 const floating = () => document.querySelector<HTMLElement>('.tile-floating');
 const filled = () => slot().getAttribute('data-filled');
-async function open() {
+async function open(testSlots = slots) {
   dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/', virtualConsole: new VirtualConsole(), pretendToBeVisual: true });
   for (const key of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent']) vi.stubGlobal(key,key==='window'?dom.window:(dom.window as any)[key]);
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
   vi.useFakeTimers();
   const onComplete=vi.fn(),onWrong=vi.fn(()=>true);
   root=createRoot(document.getElementById('root')!);
-  await act(async()=>root!.render(React.createElement(TileBoard,{slots,tiles,onComplete,onWrong})));
+  await act(async()=>root!.render(React.createElement(TileBoard,{slots:testSlots,tiles,onComplete,onWrong})));
   vi.spyOn(slot(),'getBoundingClientRect').mockReturnValue({x:100,y:100,left:100,right:180,top:100,bottom:180,width:80,height:80,toJSON:()=>({})});
   return {onComplete,onWrong};
 }
@@ -105,4 +105,66 @@ test('同一張錯卡再放錯：舊動畫幀不得提早啟動第二輪', async
   expect(floating()?.style.left).toBe('140px');
   frame(); frame(); // second return's own frames
   expect(floating()?.style.left).toBe('0px');
+});
+
+for (const event of ['blur','pagehide','visibilitychange'] as const) {
+  test(`拖曳中 ${event} 取消舊手勢，遲到的放開不判題且可重新操作`, async () => {
+    const c = await open();
+    let visibility = 'visible';
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility });
+    pointer(wrong(), 'pointerdown');
+    expect(floating()).not.toBeNull();
+    if (event === 'visibilitychange') visibility = 'hidden';
+    act(() => (event === 'visibilitychange' ? document : window).dispatchEvent(new Event(event)));
+    // The old pointer may be released after the tab was restored.
+    visibility = 'visible';
+    act(() => document.dispatchEvent(new Event('visibilitychange')));
+    pointer(window, 'pointerup', 140, 140);
+    tick();
+    expect(floating()).toBeNull();
+    expect(filled()).toBe('false');
+    expect(c.onWrong).not.toHaveBeenCalled();
+    expect(c.onComplete).not.toHaveBeenCalled();
+    pointer(correct(), 'pointerdown', 10, 10, 2);
+    pointer(window, 'pointerup', 140, 140, 2);
+    tick();
+    expect(filled()).toBe('true');
+    expect(c.onComplete).toHaveBeenCalledTimes(1);
+  });
+}
+
+test('頁面已隱藏時遲到的按下放開不得答題', async () => {
+  const c = await open();
+  Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+  pointer(correct(), 'pointerdown');
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(filled()).toBe('false');
+  expect(floating()).toBeNull();
+  expect(c.onComplete).not.toHaveBeenCalled();
+});
+
+test('仍然可見的 visibilitychange 不取消正常字卡手勢', async () => {
+  const c = await open();
+  pointer(correct(), 'pointerdown');
+  act(() => document.dispatchEvent(new Event('visibilitychange')));
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(filled()).toBe('true');
+  expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+
+test('隱藏頁面收到遲到的空格按下，不可把先前選取的字卡填入', async () => {
+  const c = await open([{ c: '甲', z: null }, { c: '乙', z: null }]);
+  pointer(correct(), 'pointerdown');
+  pointer(window, 'pointerup');
+  expect(correct().classList.contains('tile-selected')).toBe(true);
+  let visibility = 'hidden';
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility });
+  pointer(slot(), 'pointerdown', 140, 140);
+  expect(filled()).toBe('false');
+  expect(c.onWrong).not.toHaveBeenCalled();
+  visibility = 'visible';
+  pointer(slot(), 'pointerdown', 140, 140);
+  expect(filled()).toBe('true');
 });
