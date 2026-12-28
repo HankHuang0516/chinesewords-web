@@ -10,7 +10,7 @@ let dom: JSDOM | undefined, root: Root | undefined;
 const data = { char:'ㄧ', say:'ㄧ', hanziWriter:{medians:[[[100,800],[900,800]]]}} as CharData;
 const names=['arrow','xiaoya-face'] as const;
 type Sprite=typeof names[number];
-type Failure='network'|'http'|'text';
+type Failure='network'|'http'|'text'|'decode-html'|'decode-truncated';
 const b64=Object.fromEntries(names.map(n=>[n,readFileSync(`public/fx-ai/${n}.webp.b64`,'utf8').trim()]));
 async function setup(name:Sprite,failure?:Failure){
  vi.resetModules();
@@ -23,6 +23,8 @@ async function setup(name:Sprite,failure?:Failure){
   if(sprite===name&&fail){fail=false;
    if(failure==='network')throw Error('temporary offline');
    if(failure==='http')return {ok:false,status:503,text:async()=>''};
+   if(failure==='decode-html')return {ok:true,text:async()=>'<html>temporary</html>'};
+   if(failure==='decode-truncated')return {ok:true,text:async()=>'UklGRgAAAAA='};
    return {ok:true,text:async():Promise<string>=>{throw Error('temporary body failure')}};
   }
   return {ok:true,text:async()=>b64[sprite]};
@@ -32,9 +34,12 @@ async function setup(name:Sprite,failure?:Failure){
  const {ClayWrite}=await import('../src/screens/ClayWrite');
  root=createRoot(document.getElementById('root')!);
  const props={data,onDone:vi.fn(),onMistake:vi.fn(),onCorrectStroke:vi.fn(),onInstruction:vi.fn()};
+ async function renderCopies(copies:number){
+  await act(async()=>root!.render(React.createElement(React.Fragment,null,...Array.from({length:copies},(_,i)=>React.createElement(ClayWrite,{...props,key:i})))));
+ }
  async function mount(copies=1){
   await act(async()=>root!.render(null));
-  await act(async()=>root!.render(React.createElement(React.Fragment,null,...Array.from({length:copies},(_,i)=>React.createElement(ClayWrite,{...props,key:i})))));
+  await renderCopies(copies);
   if(name==='xiaoya-face'){
    for(const svg of Array.from(document.querySelectorAll<SVGSVGElement>('.clay-svg'))){
     vi.spyOn(svg,'getBoundingClientRect').mockReturnValue({x:0,y:0,left:0,right:1024,top:0,bottom:1024,width:1024,height:1024,toJSON:()=>({})});
@@ -51,7 +56,9 @@ async function setup(name:Sprite,failure?:Failure){
  }
  const count=()=>requests.mock.calls.filter(([url])=>url.includes(`/${name}.webp.b64`)).length;
  const rendered=(sprite:Sprite)=>Array.from(document.querySelectorAll('svg image')).filter(el=>el.getAttribute('href')===`data:image/webp;base64,${b64[sprite]}`).length;
- return {mount,count,rendered};
+ const broken=()=>Array.from(document.querySelectorAll('svg image')).filter(el=>{const src=el.getAttribute('href')??'';return src.endsWith('<html>temporary</html>')||src.endsWith('UklGRgAAAAA=');});
+ const decodeError=(onlyFirst=false)=>act(()=>{for(const img of (onlyFirst?broken().slice(0,1):broken()))img.dispatchEvent(new dom!.window.Event('error'));});
+ return {mount,renderCopies,count,rendered,broken,decodeError};
 }
 afterEach(async()=>{if(root)await act(async()=>root!.unmount());dom?.window.close();vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals();root=undefined;dom=undefined});
 for(const name of names){
@@ -67,3 +74,22 @@ for(const name of names){
   await c.mount(2);expect(c.count()).toBe(1);expect(c.rendered(name)).toBe(2);
  });
 }
+
+for(const name of names) {
+ for(const failure of ['decode-html','decode-truncated'] as const) {
+  test(`筆順 ${name} ${failure} 解碼失敗後重新進入可還原提示圖片`,async()=>{
+   const c=await setup(name,failure);await c.mount();expect(c.count()).toBe(1);expect(c.broken()).toHaveLength(1);
+   c.decodeError();expect(c.count()).toBe(1);
+   await c.mount();expect(c.count()).toBe(2);expect(c.rendered(name)).toBe(1);
+   await c.mount();expect(c.count()).toBe(2);expect(c.rendered(name)).toBe(1);expect(c.broken()).toHaveLength(0);
+  });
+ }
+}
+
+test('筆順箭頭舊解碼錯誤不清掉後續成功快取，且錯圖立即隱藏',async()=>{
+ const c=await setup('arrow','decode-html');await c.mount(2);expect(c.broken()).toHaveLength(2);expect(c.count()).toBe(1);
+ c.decodeError(true);expect(c.broken()).toHaveLength(1);expect(c.count()).toBe(1);
+ await c.renderCopies(3);expect(c.count()).toBe(2);expect(c.rendered('arrow')).toBe(1);
+ c.decodeError();expect(c.broken()).toHaveLength(0);expect(c.count()).toBe(2);
+ await c.renderCopies(4);expect(c.count()).toBe(2);expect(c.rendered('arrow')).toBe(2);
+});

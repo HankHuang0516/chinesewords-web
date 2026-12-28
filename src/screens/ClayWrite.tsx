@@ -21,14 +21,23 @@ function fxSpriteUrl(name: string): Promise<string> {
   }
   return hit;
 }
-function useFxSprite(name: string): string | null {
-  const [url, setUrl] = useState<string | null>(null);
+function useFxSprite(name: string): { url: string; onError: () => void } | null {
+  const [value, setValue] = useState<{ url: string; request: Promise<string> } | null>(null);
   useEffect(() => {
     let alive = true;
-    fxSpriteUrl(name).then((u) => { if (alive) setUrl(u); }).catch(() => { /* 缺圖就不顯示，不退回幾何 */ });
+    const request = fxSpriteUrl(name);
+    request.then((url) => { if (alive) setValue({ url, request }); }).catch(() => { /* 缺圖就不顯示，不退回幾何 */ });
     return () => { alive = false; };
   }, [name]);
-  return url;
+  if (!value) return null;
+  return {
+    url: value.url,
+    onError: () => {
+      // A late error from an old consumer must not evict a newer successful load.
+      if (fxCache.get(name) === value.request) fxCache.delete(name);
+      setValue((current) => current === value ? null : current);
+    },
+  };
 }
 
 
@@ -330,12 +339,12 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
         )}
         {(state === 'reverse' || (state === 'ready' && progress[cur] === 0)) && (
           <g transform={`translate(${head[0]} ${head[1]}) rotate(${ang})`} className="clay-arrow" aria-hidden>
-            {arrowUrl && <image href={arrowUrl} x={30} y={-42} width={108} height={84} />}
+            {arrowUrl && <image href={arrowUrl.url} onError={arrowUrl.onError} x={30} y={-42} width={108} height={84} />}
           </g>
         )}
         {state === 'demo' && (
           <g transform={`translate(${head[0] + 70} ${head[1] - 90})`} aria-hidden>
-            {xiaoyaUrl && <image href={xiaoyaUrl} x={-58} y={-72} width={116} height={138} />}
+            {xiaoyaUrl && <image href={xiaoyaUrl.url} onError={xiaoyaUrl.onError} x={-58} y={-72} width={116} height={138} />}
           </g>
         )}
       </svg>
