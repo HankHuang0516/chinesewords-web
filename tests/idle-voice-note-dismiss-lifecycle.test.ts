@@ -73,3 +73,29 @@ test('回首頁時另一分頁已記住看過，不沿用上次顯示的快取',
   await mount();expect(note()).toBeNull();
   signal();tick(800);expect(note()).toBeNull();
 });
+
+const recordOtherTabDismissal = () => {
+  localStorage.setItem('bpmf-voice-note-seen','1');
+};
+test('另一分頁關閉提示時，已顯示的首頁立即隱藏，不需重掛',async()=>{
+  await open();tick(800);expect(note()).not.toBeNull();
+  recordOtherTabDismissal();
+  act(()=>window.dispatchEvent(new dom!.window.StorageEvent('storage',{key:'bpmf-voice-note-seen',newValue:'1',storageArea:localStorage})));
+  expect(note()).toBeNull();signal();expect(note()).toBeNull();
+});
+test('另一分頁先關閉提示，儲存事件延遲時首次800ms偵測不得顯示',async()=>{
+  await open();recordOtherTabDismissal();
+  tick(800);expect(note()).toBeNull();signal();expect(note()).toBeNull();
+});
+test('另一分頁關閉時未收到 storage，回前景立即隱藏現有提示',async()=>{
+  await open();tick(800);expect(note()).not.toBeNull();
+  recordOtherTabDismissal();
+  act(()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));
+  expect(note()).toBeNull();signal();expect(note()).toBeNull();
+});
+test('另一分頁關閉時未收到 storage，pageshow 恢復首頁即同步',async()=>{
+  await open();tick(800);expect(note()).not.toBeNull();
+  recordOtherTabDismissal();
+  act(()=>window.dispatchEvent(new dom!.window.Event('pageshow')));
+  expect(note()).toBeNull();
+});
