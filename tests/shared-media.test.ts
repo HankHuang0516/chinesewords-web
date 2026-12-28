@@ -32,7 +32,7 @@ test('on: eligible paths use digest URL without legacy query, official audio and
     'voice/bpmf/a.mp3.b64': shared('.mp3.b64'),
   }})));
   await loadSharedMedia();
-  expect(request).toHaveBeenCalledWith(base + 'media-map.json', { redirect: 'error' });
+  expect(request).toHaveBeenCalledWith(base + 'media-map.json', { redirect: 'error', signal: expect.any(AbortSignal) });
   expect(mediaUrl('art/ui/example.webp')).toBe(shared('.webp'));
   expect(mediaUrl('voice/bpmf/a.mp3.b64?v=106')).toBe(shared('.mp3.b64'));
   expect(mediaUrl('audio/bpmf/sym-b.mp3')).toBe(base + 'audio/bpmf/sym-b.mp3');
@@ -99,8 +99,8 @@ test.each([
   request.mockResolvedValueOnce(new Response(JSON.stringify({ version: 1, entries: {'art/a.webp': shared('.webp')} })));
   await loadSharedMedia();
   expect(request.mock.calls).toEqual([
-    [base + 'cw-shared-media-enabled.txt', { redirect: 'error' }],
-    [base + 'media-map.json', { redirect: 'error' }],
+    [base + 'cw-shared-media-enabled.txt', { redirect: 'error', signal: expect.any(AbortSignal) }],
+    [base + 'media-map.json', { redirect: 'error', signal: expect.any(AbortSignal) }],
   ]);
   expect(mediaUrl('art/a.webp')).toBe(shared('.webp'));
   expect(mediaUrl('audio/bpmf/sym-b.mp3')).toBe(base + 'audio/bpmf/sym-b.mp3');
