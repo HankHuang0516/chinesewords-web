@@ -25,6 +25,24 @@ let raf = 0;
 // AI 素材載入：fetch .webp.b64 文字轉 data URI（同 companions-ai 慣例）。
 const spriteCache = new Map<string, HTMLImageElement>();
 const failedSprites = new Set<string>();
+// Headers and body both need a deadline; retain the next-celebration retry policy.
+async function readSprite(name: string): Promise<string> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout>;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error('Celebration sprite download timed out'));
+      controller.abort();
+    }, 15_000);
+  });
+  try {
+    const download = fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`, { signal: controller.signal })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.text(); });
+    return await Promise.race([download, deadline]);
+  } finally {
+    clearTimeout(timer!);
+  }
+}
 function loadSprite(name: string): HTMLImageElement {
   let img = spriteCache.get(name);
   if (!img) {
@@ -32,8 +50,7 @@ function loadSprite(name: string): HTMLImageElement {
     // A successful HTTP body can still fail image decoding. Retry next celebration.
     img.onerror = () => { failedSprites.add(name); };
     spriteCache.set(name, img);
-    fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+    readSprite(name)
       .then((b64) => { img!.src = `data:image/webp;base64,${b64.trim()}`; })
       .catch(() => { failedSprites.add(name); });
   }
