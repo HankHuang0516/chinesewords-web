@@ -68,3 +68,27 @@ test('指標離開按鈕後，不開家長頁',async()=>{
 test('另一個指標開始按住不可遺留舊計時器，取消原指標後不開啟',async()=>{
   const enter=await open();pointer('pointerdown');tick(200);pointer('pointerdown',0,false,2);pointer('pointercancel');tick(2200);expect(enter).not.toHaveBeenCalled();
 });
+const holding = () => document.querySelector('[data-testid="btn-parent"]')?.classList.contains('holding');
+const lifecycle = (type:string) => act(()=>window.dispatchEvent(new dom!.window.Event(type)));
+const visible = (state:'visible'|'hidden') => {
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:state});
+  act(()=>document.dispatchEvent(new dom!.window.Event('visibilitychange')));
+};
+test('家長長按途中 pagehide，回頁也不補進，重新長按可正常進入',async()=>{
+  const enter=await open();pointer('pointerdown');tick(300);expect(holding()).toBe(true);
+  lifecycle('pagehide');tick(2200);lifecycle('pageshow');expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+  pointer('pointerdown');tick(1999);expect(enter).not.toHaveBeenCalled();tick(1);expect(enter).toHaveBeenCalledTimes(1);
+});
+test('家長長按中切到背景時立刻取消，回原頁不補進',async()=>{
+  const enter=await open();pointer('pointerdown');tick(300);visible('hidden');tick(2200);visible('visible');
+  expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+});
+test('家長長按中視窗失焦不應自動進入',async()=>{
+  const enter=await open();pointer('pointerdown');tick(300);lifecycle('blur');tick(2200);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+});
+test('家長長按中指標捕獲遺失，不應自動進入',async()=>{
+  const enter=await open();pointer('pointerdown');tick(300);pointer('lostpointercapture');tick(2200);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+});
+test('背景分頁延遲派送的家長按下事件不可啟動長按',async()=>{
+  const enter=await open();visible('hidden');pointer('pointerdown');tick(2200);visible('visible');expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+});

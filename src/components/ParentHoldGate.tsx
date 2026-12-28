@@ -9,14 +9,27 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
   const [holding, setHolding] = useState(false);
   const stop = () => { clearTimeout(timer.current); timer.current = undefined; setHolding(false); };
   const begin = () => {
-    if (timer.current !== undefined) return;
+    if (timer.current !== undefined || document.visibilityState !== 'visible') return;
     setHolding(true);
     timer.current = setTimeout(onOpen, 2000);
   };
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
-    return () => { clearTimeout(timer.current); dialog?.close(); };
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible') stop();
+    };
+    window.addEventListener('pagehide', stop);
+    window.addEventListener('blur', stop);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', stop);
+      window.removeEventListener('blur', stop);
+      document.removeEventListener('visibilitychange', onVisibility);
+      clearTimeout(timer.current);
+      timer.current = undefined;
+      dialog?.close();
+    };
   }, []);
   return (
     <dialog ref={ref} className="clay-support-dialog parent-hold-gate" aria-labelledby="parent-gate-title"
@@ -34,7 +47,7 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
         <button type="button" data-testid="btn-parent-hold-modal" className={`parent-hold-big${holding ? ' holding' : ''}`}
           aria-label="長按 2 秒進家長頁"
           onPointerDown={event => { if (event.isPrimary && event.button === 0) begin(); }}
-          onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop} onBlur={stop}
+          onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop} onLostPointerCapture={stop} onBlur={stop}
           onKeyDown={event => {
             if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); if (!event.repeat) begin(); }
           }}
