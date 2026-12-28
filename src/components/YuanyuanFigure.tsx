@@ -50,7 +50,8 @@ function frameUrl(frame: string): Promise<string> {
   if (!hit) {
     hit = fetch(`${import.meta.env.BASE_URL}companions-ai/yuanyuan/${frame}.webp.b64?v=152`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((t) => `data:image/webp;base64,${t.trim()}`);
+      .then((t) => `data:image/webp;base64,${t.trim()}`)
+      .catch((error) => { frameCache.delete(frame); throw error; });
     frameCache.set(frame, hit);
   }
   return hit;
@@ -65,7 +66,8 @@ function DecorImg({ name, className }: { name: string; className: string }) {
     let hit = decorCache.get(name);
     if (!hit) { hit = fetch(`${import.meta.env.BASE_URL}companions-ai/decor/${name}.webp.b64?v=152`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((t) => `data:image/webp;base64,${t.trim()}`); decorCache.set(name, hit); }
+      .then((t) => `data:image/webp;base64,${t.trim()}`)
+      .catch((error) => { decorCache.delete(name); throw error; }); decorCache.set(name, hit); }
     hit.then((u) => { if (live) setSrc(u); }).catch(() => {});
     return () => { live = false; }; }, [name]);
   return src ? <img className={className} src={src} alt="" aria-hidden draggable={false} /> : null;
