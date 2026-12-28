@@ -24,6 +24,7 @@ let raf = 0;
 
 // AI 素材載入：fetch .webp.b64 文字轉 data URI（同 companions-ai 慣例）。
 const spriteCache = new Map<string, HTMLImageElement>();
+const failedSprites = new Set<string>();
 function loadSprite(name: string): HTMLImageElement {
   let img = spriteCache.get(name);
   if (!img) {
@@ -32,7 +33,7 @@ function loadSprite(name: string): HTMLImageElement {
     fetch(`${import.meta.env.BASE_URL}fx-ai/${name}.webp.b64?v=184`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
       .then((b64) => { img!.src = `data:image/webp;base64,${b64.trim()}`; })
-      .catch(() => { /* 素材缺失就少一片，不退回幾何形狀 */ });
+      .catch(() => { failedSprites.add(name); });
   }
   return img;
 }
@@ -130,6 +131,9 @@ export function celebrate(kind: CelebrateKind = 'correct', origin?: { x: number;
   if (typeof window === 'undefined' || typeof document === 'undefined' || reducedMotion()) return;
   const c = ensureCanvas();
   if (!c || !c.getContext) return;
+  // Only retry failed assets on the next celebration, not every animation frame.
+  for (const name of failedSprites) spriteCache.delete(name);
+  failedSprites.clear();
   // 先預載素材，第一次慶祝也不會空畫面太久。
   for (const name of SPRITES) loadSprite(name);
   loadSprite('firework');
