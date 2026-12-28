@@ -12,6 +12,33 @@ function eligibleSuffix(path: string): string | undefined {
   if (path.startsWith('voice/') && path.endsWith('.mp3')) return '.mp3';
 }
 
+// Bound both response headers and body; retry only an actual transfer timeout.
+class SharedMediaTimeout extends Error {}
+async function readMap(filename: string, label: string) {
+  for (let attempt = 0; ; attempt++) {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new SharedMediaTimeout(`Shared media download timed out: ${filename}`));
+        controller.abort();
+      }, 15_000);
+    });
+    try {
+      const download = fetch(`${base}${filename}`, { redirect: 'error', signal: controller.signal })
+        .then(async response => {
+          if (!response.ok) throw new Error(`${label} HTTP ${response.status}`);
+          return await response.json();
+        });
+      return await Promise.race([download, deadline]);
+    } catch (error) {
+      if (!(error instanceof SharedMediaTimeout) || attempt >= 1) throw error;
+    } finally {
+      clearTimeout(timer!);
+    }
+  }
+}
+
 export async function loadSharedMedia(): Promise<void> {
   if (!sharedMediaEnabled) return;
   const match = /^\/AiHankApps\/bpmf\/b\/([A-Za-z0-9][A-Za-z0-9_-]{0,63})\/$/.exec(base);
@@ -22,18 +49,14 @@ export async function loadSharedMedia(): Promise<void> {
     throw new Error('Shared media is restricted to approved BPMF releases');
   }
   if (production) {
-    const response = await fetch(`${base}cw-shared-media-enabled.txt`, { redirect: 'error' });
-    if (!response.ok) throw new Error(`Shared media marker HTTP ${response.status}`);
-    const marker = await response.json();
+    const marker = await readMap('cw-shared-media-enabled.txt', 'Shared media marker');
     if (!marker || typeof marker !== 'object' || Array.isArray(marker) || Object.keys(marker).length !== 6
         || marker.version !== 2 || marker.app !== 'bpmf' || marker.build !== build || marker.base !== base
         || marker.mode !== 'shared' || marker.audience !== 'production') {
       throw new Error('Shared media marker does not match selected BPMF release');
     }
   }
-  const response = await fetch(`${base}media-map.json`, { redirect: 'error' });
-  if (!response.ok) throw new Error(`Shared media map HTTP ${response.status}`);
-  const manifest = await response.json();
+  const manifest = await readMap('media-map.json', 'Shared media map');
   if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)
       || manifest.version !== 1 || !manifest.entries || typeof manifest.entries !== 'object'
       || Array.isArray(manifest.entries) || !Object.keys(manifest.entries).length) throw new Error('Invalid shared media map');
