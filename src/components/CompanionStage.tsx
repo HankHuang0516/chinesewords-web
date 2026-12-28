@@ -67,7 +67,8 @@ export function companionFrameUrl(role: string, frame: string): Promise<string> 
   if (!hit) {
     hit = fetch(`${import.meta.env.BASE_URL}companions-ai/${key}.webp.b64?v=152`)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-      .then((t) => `data:image/webp;base64,${t.trim()}`);
+      .then((t) => `data:image/webp;base64,${t.trim()}`)
+      .catch((error) => { frameCache.delete(key); throw error; });
     frameCache.set(key, hit);
   }
   return hit;
