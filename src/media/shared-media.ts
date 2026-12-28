@@ -28,11 +28,33 @@ function mediaScope(path: string): string | undefined {
   if (kind === 'voice' && folder !== 'companions' && folder !== 'dictation') return folder;
 }
 
+// Bound both response headers and body; retry only an actual transfer timeout.
+class SharedMediaTimeout extends Error {}
 async function readMap(filename: string) {
-  const response = await fetch(`${base}${filename}`, { redirect: 'error' });
-  if (!response.ok) throw new Error(`Shared media map HTTP ${response.status}: ${filename}`);
-  return response.json();
+  for (let attempt = 0; ; attempt++) {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new SharedMediaTimeout(`Shared media download timed out: ${filename}`));
+        controller.abort();
+      }, 15_000);
+    });
+    try {
+      const download = fetch(`${base}${filename}`, { redirect: 'error', signal: controller.signal })
+        .then(async response => {
+          if (!response.ok) throw new Error(`Shared media map HTTP ${response.status}: ${filename}`);
+          return await response.json();
+        });
+      return await Promise.race([download, deadline]);
+    } catch (error) {
+      if (!(error instanceof SharedMediaTimeout) || attempt >= 1) throw error;
+    } finally {
+      clearTimeout(timer!);
+    }
+  }
 }
+
 
 function validateEntries(value: unknown, scope?: string): Map<string, string> {
   if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length) {
