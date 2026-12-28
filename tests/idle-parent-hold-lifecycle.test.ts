@@ -91,3 +91,22 @@ test('家長長按中指標捕獲遺失，不應自動進入',async()=>{
 test('背景分頁延遲派送的家長按下事件不可啟動長按',async()=>{
   const enter=await open();visible('hidden');pointer('pointerdown');tick(2200);visible('visible');expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
 });
+
+test('pagehide 後仍 visible，pageshow 前遲到按下不可啟動家長長按', async()=>{
+  const enter=await open();lifecycle('pagehide');
+  pointer('pointerdown');expect(holding()).toBe(false);tick(2200);
+  expect(enter).not.toHaveBeenCalled();
+  lifecycle('pageshow');pointer('pointerdown');tick(2000);
+  expect(enter).toHaveBeenCalledTimes(1);
+});
+test('長按到期時已 hidden 但通知未送達，不得開家長頁', async()=>{
+  const enter=await open();pointer('pointerdown');tick(1999);
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  tick(1);expect(enter).not.toHaveBeenCalled();expect(holding()).toBe(false);
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
+  pointer('pointerdown');tick(2000);expect(enter).toHaveBeenCalledTimes(1);
+});
+test('pageshow 恢復後正常按住兩秒，visible 通知不打斷',async()=>{
+  const enter=await open();lifecycle('pagehide');lifecycle('pageshow');pointer('pointerdown');tick(1000);
+  visible('visible');tick(999);expect(enter).not.toHaveBeenCalled();tick(1);expect(enter).toHaveBeenCalledTimes(1);
+});
