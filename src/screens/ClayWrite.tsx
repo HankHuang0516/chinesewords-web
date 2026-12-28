@@ -114,6 +114,26 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   const arrowUrl = useFxSprite('arrow');
   const xiaoyaUrl = useFxSprite('xiaoya-face');
   const dragRef = useRef<number | null>(null);
+  const pageHidden = useRef(false);
+  const canPush = () => !pageHidden.current && document.visibilityState !== 'hidden';
+  useEffect(() => {
+    // A suspended page can lose the pointercancel event. Keep the actual
+    // clay progress, but never allow the interrupted pointer to continue.
+    const interrupt = () => { dragRef.current = null; };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
+    const onPageHide = () => { pageHidden.current = true; interrupt(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('blur', interrupt);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', interrupt);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
   const failedThisDrag = useRef(false);
   const totalFails = useRef(0);
   const lastSay = useRef(0);
@@ -201,7 +221,7 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   };
 
   const onDown = (e: React.PointerEvent) => {
-    if (!e.isPrimary || e.button !== 0 || dragRef.current !== null) return;
+    if (!canPush() || !e.isPrimary || e.button !== 0 || dragRef.current !== null) return;
     if (state === 'done' || state === 'demo' || state === 'stroke-done') return;
     const p = toSvg(e);
     if (Math.hypot(p[0] - head[0], p[1] - head[1]) > 190) return;
@@ -211,6 +231,7 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   };
   const onMove = (e: React.PointerEvent) => {
     if (dragRef.current !== e.pointerId || state === 'done' || state === 'demo') return;
+    if (!canPush()) { dragRef.current = null; return; }
     const p = toSvg(e);
     const { d, dist } = project(strokes[cur], cums[cur], p);
     if (dist > OFF) {
