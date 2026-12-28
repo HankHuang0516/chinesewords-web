@@ -87,13 +87,31 @@ export function Home({
 
   // 家長鎖：只接受主要指標持續按住 2 秒。取消或離開首頁時，
   // 不得讓舊計時器在另一個畫面開啟家長頁。
-  useEffect(() => () => {
+  const cancelActiveHold = () => {
     if (holdTimer.current !== null) clearTimeout(holdTimer.current);
     holdTimer.current = null;
     holdPointer.current = null;
+    setHolding(false);
+  };
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible') cancelActiveHold();
+    };
+    window.addEventListener('pagehide', cancelActiveHold);
+    window.addEventListener('blur', cancelActiveHold);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', cancelActiveHold);
+      window.removeEventListener('blur', cancelActiveHold);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (holdTimer.current !== null) clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+      holdPointer.current = null;
+    };
   }, []);
   const startHold = (event: PointerEvent<HTMLButtonElement>) => {
-    if (!event.isPrimary || event.button !== 0 || holdTimer.current !== null) return;
+    if (!event.isPrimary || event.button !== 0 || holdTimer.current !== null ||
+        document.visibilityState !== 'visible') return;
     holdPointer.current = event.pointerId;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
@@ -105,10 +123,7 @@ export function Home({
   };
   const cancelHold = (event: PointerEvent<HTMLButtonElement>) => {
     if (holdPointer.current !== event.pointerId) return;
-    if (holdTimer.current !== null) clearTimeout(holdTimer.current);
-    holdTimer.current = null;
-    holdPointer.current = null;
-    setHolding(false);
+    cancelActiveHold();
   };
   const endHold = (event: PointerEvent<HTMLButtonElement>) => {
     if (!event.isPrimary || event.button !== 0 ||
@@ -191,6 +206,7 @@ export function Home({
             onPointerUp={endHold}
             onPointerCancel={cancelHold}
             onPointerLeave={cancelHold}
+            onLostPointerCapture={cancelHold}
             onContextMenu={(e) => e.preventDefault()}
           >
             <Art id="ui/stage-skins/parent-hold-disc" className="clay-parent-hold-disc" decorative />
