@@ -96,6 +96,25 @@ export function TileBoard({
   const returningGeneration = useRef(0);
   useEffect(() => () => { returningRef.current = null; }, []);
   const dragRef = useRef<DragState | null>(null);
+  useEffect(() => {
+    // A tab switch or page suspension can interrupt a drag without pointercancel.
+    const interruptDrag = () => {
+      if (!dragRef.current) return;
+      dragRef.current = null;
+      setDrag(null);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') interruptDrag();
+    };
+    window.addEventListener('blur', interruptDrag);
+    window.addEventListener('pagehide', interruptDrag);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('blur', interruptDrag);
+      window.removeEventListener('pagehide', interruptDrag);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   const tileById = useMemo(() => new Map(tiles.map((t) => [t.id, t])), [tiles]);
   const usedIds = new Set(placed.filter(Boolean) as string[]);
@@ -196,7 +215,7 @@ export function TileBoard({
               data-filled={placedTile ? 'true' : 'false'}
               style={{ width: slotSize, height: slotSize }}
               onPointerDown={(e) => {
-                if (e.isPrimary && e.button === 0 && !dragRef.current && selected) tryPlace(selected, i);
+                if (document.visibilityState !== 'hidden' && e.isPrimary && e.button === 0 && !dragRef.current && selected) tryPlace(selected, i);
               }}
             >
               {placedTile ? (
@@ -233,7 +252,7 @@ export function TileBoard({
               style={{ transform: `rotate(${t.rotate}deg)` }}
               aria-label={`字卡 ${t.item.c}`}
               onPointerDown={(e) => {
-                if (!e.isPrimary || e.button !== 0 || dragRef.current) return;
+                if (document.visibilityState === 'hidden' || !e.isPrimary || e.button !== 0 || dragRef.current) return;
                 e.preventDefault();
                 stopSaying(); returningRef.current = null; setReturning(null);
                 const next = {
