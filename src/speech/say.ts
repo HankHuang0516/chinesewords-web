@@ -73,17 +73,28 @@ function loadIndex(): Promise<VoiceIndex | null> {
     const url = `${import.meta.env.BASE_URL}voice/bpmf/index.json`;
     // Cache successful indexes only. A transient failure must not poison
     // subsequent taps; shared releases still fail closed for each failed request.
-    indexPromise = fetch(url, sharedMediaEnabled ? { redirect: 'error' } : undefined)
+    const controller = new AbortController();
+    let timeout: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => {
+        reject(new Error('BPMF voice index download timed out'));
+        controller.abort();
+      }, 15_000);
+    });
+    const download = fetch(url, { signal: controller.signal, ...(sharedMediaEnabled ? { redirect: 'error' as const } : {}) })
       .then(async (res) => {
         if (!res.ok) throw new Error(`BPMF voice index HTTP ${res.status}`);
-        const data = await res.json();
-        return sharedMediaEnabled ? sharedVoiceIndex(data) : data as VoiceIndex;
-      })
+        return await res.json();
+      });
+    const request = Promise.race([download, deadline])
+      .then(data => sharedMediaEnabled ? sharedVoiceIndex(data) : data as VoiceIndex)
       .catch((error) => {
-        indexPromise = null;
+        if (indexPromise === request) indexPromise = null;
         if (sharedMediaEnabled) throw error;
         return null;
-      });
+      })
+      .finally(() => clearTimeout(timeout));
+    indexPromise = request;
   }
   return indexPromise;
 }
