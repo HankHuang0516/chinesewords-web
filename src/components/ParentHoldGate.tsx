@@ -7,11 +7,16 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
   const ref = useRef<HTMLDialogElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>();
   const [holding, setHolding] = useState(false);
+  const pageHidden = useRef(false);
   const stop = () => { clearTimeout(timer.current); timer.current = undefined; setHolding(false); };
   const begin = () => {
-    if (timer.current !== undefined || document.visibilityState !== 'visible') return;
+    if (timer.current !== undefined || pageHidden.current || document.visibilityState !== 'visible') return;
     setHolding(true);
-    timer.current = setTimeout(onOpen, 2000);
+    timer.current = setTimeout(() => {
+      stop();
+      if (pageHidden.current || document.visibilityState !== 'visible') return;
+      onOpen();
+    }, 2000);
   };
   useEffect(() => {
     const dialog = ref.current;
@@ -19,11 +24,15 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') stop();
     };
-    window.addEventListener('pagehide', stop);
+    const onPageHide = () => { pageHidden.current = true; stop(); };
+    const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     window.addEventListener('blur', stop);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      window.removeEventListener('pagehide', stop);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', stop);
       document.removeEventListener('visibilitychange', onVisibility);
       clearTimeout(timer.current);
