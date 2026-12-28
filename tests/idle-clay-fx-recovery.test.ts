@@ -1,0 +1,69 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import { JSDOM, VirtualConsole } from 'jsdom';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { readFileSync } from 'node:fs';
+import type { CharData } from '../src/data/types';
+vi.mock('../src/speech/say', () => ({ say: vi.fn(), sayFeedback: vi.fn() }));
+vi.mock('../src/fx/celebrate', () => ({ celebrate: vi.fn(), centerOf: () => ({x:0,y:0}) }));
+let dom: JSDOM | undefined, root: Root | undefined;
+const data = { char:'ㄧ', say:'ㄧ', hanziWriter:{medians:[[[100,800],[900,800]]]}} as CharData;
+const names=['arrow','xiaoya-face'] as const;
+type Sprite=typeof names[number];
+type Failure='network'|'http'|'text';
+const b64=Object.fromEntries(names.map(n=>[n,readFileSync(`public/fx-ai/${n}.webp.b64`,'utf8').trim()]));
+async function setup(name:Sprite,failure?:Failure){
+ vi.resetModules();
+ dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
+ for(const k of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame'])vi.stubGlobal(k,k==='window'?dom.window:(dom.window as any)[k]);
+ vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
+ let fail=Boolean(failure);
+ const requests=vi.fn(async(url:string)=>{
+  const sprite=names.find(n=>url.includes(`/${n}.webp.b64`))!;
+  if(sprite===name&&fail){fail=false;
+   if(failure==='network')throw Error('temporary offline');
+   if(failure==='http')return {ok:false,status:503,text:async()=>''};
+   return {ok:true,text:async():Promise<string>=>{throw Error('temporary body failure')}};
+  }
+  return {ok:true,text:async()=>b64[sprite]};
+ });
+ vi.stubGlobal('fetch',requests);
+ vi.useFakeTimers({toFake:['setTimeout','clearTimeout','Date','performance','requestAnimationFrame','cancelAnimationFrame']});
+ const {ClayWrite}=await import('../src/screens/ClayWrite');
+ root=createRoot(document.getElementById('root')!);
+ const props={data,onDone:vi.fn(),onMistake:vi.fn(),onCorrectStroke:vi.fn(),onInstruction:vi.fn()};
+ async function mount(copies=1){
+  await act(async()=>root!.render(null));
+  await act(async()=>root!.render(React.createElement(React.Fragment,null,...Array.from({length:copies},(_,i)=>React.createElement(ClayWrite,{...props,key:i})))));
+  if(name==='xiaoya-face'){
+   for(const svg of Array.from(document.querySelectorAll<SVGSVGElement>('.clay-svg'))){
+    vi.spyOn(svg,'getBoundingClientRect').mockReturnValue({x:0,y:0,left:0,right:1024,top:0,bottom:1024,width:1024,height:1024,toJSON:()=>({})});
+    const pointer=(type:string,x:number,y:number)=>{
+     const event=new dom!.window.MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button:0});
+     Object.defineProperties(event,{pointerId:{value:1},isPrimary:{value:true},pointerType:{value:'touch'}});
+     act(()=>svg.dispatchEvent(event));
+    };
+    for(let i=0;i<3;i++){pointer('pointerdown',100,100);pointer('pointermove',400,500);pointer('pointerup',400,500);}
+   }
+   act(()=>vi.advanceTimersByTime(451));
+   expect(Array.from(document.querySelectorAll('.clay-board')).every(b=>b.getAttribute('data-state')==='demo')).toBe(true);
+  }
+ }
+ const count=()=>requests.mock.calls.filter(([url])=>url.includes(`/${name}.webp.b64`)).length;
+ const rendered=(sprite:Sprite)=>Array.from(document.querySelectorAll('svg image')).filter(el=>el.getAttribute('href')===`data:image/webp;base64,${b64[sprite]}`).length;
+ return {mount,count,rendered};
+}
+afterEach(async()=>{if(root)await act(async()=>root!.unmount());dom?.window.close();vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals();root=undefined;dom=undefined});
+for(const name of names){
+ for(const failure of ['network','http','text'] as const){
+  test(`筆順 ${name} ${failure} 暫時失敗後重新進入可還原提示圖片`,async()=>{
+   const c=await setup(name,failure);await c.mount();expect(c.count()).toBe(1);expect(c.rendered(name)).toBe(0);
+   await c.mount();expect(c.count()).toBe(2);expect(c.rendered(name)).toBe(1);
+   await c.mount();expect(c.count()).toBe(2);expect(c.rendered(name)).toBe(1);
+  });
+ }
+ test(`筆順 ${name} 正常併發合併、重掛沿用成功圖片`,async()=>{
+  const c=await setup(name);await c.mount(2);expect(c.count()).toBe(1);expect(c.rendered(name)).toBe(2);
+  await c.mount(2);expect(c.count()).toBe(1);expect(c.rendered(name)).toBe(2);
+ });
+}
