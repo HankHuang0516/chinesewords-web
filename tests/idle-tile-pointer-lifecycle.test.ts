@@ -118,6 +118,7 @@ for (const event of ['blur','pagehide','visibilitychange'] as const) {
     act(() => (event === 'visibilitychange' ? document : window).dispatchEvent(new Event(event)));
     // The old pointer may be released after the tab was restored.
     visibility = 'visible';
+    if (event === 'pagehide') act(() => window.dispatchEvent(new Event('pageshow')));
     act(() => document.dispatchEvent(new Event('visibilitychange')));
     pointer(window, 'pointerup', 140, 140);
     tick();
@@ -167,4 +168,75 @@ test('隱藏頁面收到遲到的空格按下，不可把先前選取的字卡�
   visibility = 'visible';
   pointer(slot(), 'pointerdown', 140, 140);
   expect(filled()).toBe('true');
+});
+
+test('pagehide 到 pageshow 前，即使仍 visible 也不可開始新拖曳', async () => {
+  const c = await open();
+  act(() => window.dispatchEvent(new Event('pagehide')));
+  act(() => document.dispatchEvent(new Event('visibilitychange')));
+  pointer(wrong(), 'pointerdown');
+  expect(floating()).toBeNull();
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(c.onWrong).not.toHaveBeenCalled();
+  expect(c.onComplete).not.toHaveBeenCalled();
+  expect(floating()).toBeNull();
+  act(() => window.dispatchEvent(new Event('pageshow')));
+  pointer(correct(), 'pointerdown');
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(filled()).toBe('true');
+  expect(c.onComplete).toHaveBeenCalledTimes(1);
+});
+
+test('pagehide 到 pageshow 前不可把已選取字卡填入空格', async () => {
+  const c = await open([{ c: '甲', z: null }, { c: '乙', z: null }]);
+  pointer(correct(), 'pointerdown');
+  pointer(window, 'pointerup');
+  expect(correct().classList.contains('tile-selected')).toBe(true);
+  act(() => window.dispatchEvent(new Event('pagehide')));
+  pointer(slot(), 'pointerdown', 140, 140);
+  expect(filled()).toBe('false');
+  expect(c.onWrong).not.toHaveBeenCalled();
+  act(() => window.dispatchEvent(new Event('pageshow')));
+  pointer(slot(), 'pointerdown', 140, 140);
+  expect(filled()).toBe('true');
+});
+
+test('hidden 已成立但事件延後時，遲到放開不得完成字卡', async () => {
+  const c = await open();
+  pointer(correct(), 'pointerdown');
+  Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(filled()).toBe('false');
+  expect(c.onComplete).not.toHaveBeenCalled();
+});
+
+test('hidden 已成立但事件延後時，遲到移動取消手勢；回前景也不完成', async () => {
+  const c = await open();
+  pointer(wrong(), 'pointerdown');
+  let visibility = 'hidden';
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility });
+  pointer(window, 'pointermove', 140, 140);
+  expect(floating()).toBeNull();
+  visibility = 'visible';
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(c.onWrong).not.toHaveBeenCalled();
+  expect(c.onComplete).not.toHaveBeenCalled();
+});
+
+test('完成 pageshow 後正常拖曳，且錯誤只記一次', async () => {
+  const c = await open();
+  act(() => window.dispatchEvent(new Event('pagehide')));
+  act(() => window.dispatchEvent(new Event('pageshow')));
+  pointer(wrong(), 'pointerdown');
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(c.onWrong).toHaveBeenCalledTimes(1);
+  pointer(correct(), 'pointerdown');
+  pointer(window, 'pointerup', 140, 140);
+  tick();
+  expect(c.onComplete).toHaveBeenCalledTimes(1);
 });
