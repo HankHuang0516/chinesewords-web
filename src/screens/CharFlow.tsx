@@ -134,23 +134,31 @@ function CharStroke({
     const host = boxRef.current;
     if (!host || phase !== 'quiz') return;
     let active = false;
+    let activeMouse = false;
+    let pageHidden = false;
+    const canWrite = () => !pageHidden && document.visibilityState !== 'hidden';
     const interrupt = () => {
-      if (active) restartUnfinishedRef.current();
+      if (active || activeMouse) restartUnfinishedRef.current();
       active = false;
+      activeMouse = false;
     };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
+    const onPageHide = () => { pageHidden = true; interrupt(); };
+    const onPageShow = () => { pageHidden = false; };
     const onDocumentStart = (event: TouchEvent) => {
       if (event.touches.length > 1 && (active || host.contains(event.target as Node))) interrupt();
     };
     const onDocumentEnd = (event: TouchEvent) => {
       // Also protect against an outside contact ending while writing.
       // Do not stop propagation on document: unrelated controls must work.
-      if (active && event.touches.length > 0) interrupt();
+      if (active && (!canWrite() || event.touches.length > 0)) interrupt();
       if (event.touches.length === 0) {
         active = false;
       }
     };
     const onHostStart = (event: TouchEvent) => {
-      if (event.touches.length > 1) {
+      if (!canWrite() || event.touches.length > 1) {
+        if (!canWrite()) interrupt();
         event.preventDefault();
         event.stopPropagation();
         return;
@@ -160,18 +168,49 @@ function CharStroke({
       active = true;
     };
     const onHostMove = (event: TouchEvent) => {
+      if (!canWrite()) interrupt();
       if (!active) {
         event.preventDefault();
         event.stopPropagation();
       }
     };
     const onDocumentCancel = () => { active = false; };
+    // HanziWriter observes mouse releases at document level. The same
+    // interrupted-stroke generation guard must cover both input types.
+    const onMouseStart = (event: MouseEvent) => {
+      if (!canWrite()) {
+        interrupt();
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (event.button === 0) activeMouse = true;
+    };
+    const onMouseMove = () => { if (activeMouse && !canWrite()) interrupt(); };
+    const onMouseEnd = () => {
+      if (activeMouse && !canWrite()) interrupt();
+      activeMouse = false;
+    };
+    window.addEventListener('blur', interrupt);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
+    document.addEventListener('visibilitychange', onVisibility);
+    host.addEventListener('mousedown', onMouseStart, true);
+    document.addEventListener('mousemove', onMouseMove, true);
+    document.addEventListener('mouseup', onMouseEnd, true);
     document.addEventListener('touchstart', onDocumentStart, true);
     document.addEventListener('touchend', onDocumentEnd, true);
     document.addEventListener('touchcancel', onDocumentCancel, true);
     host.addEventListener('touchstart', onHostStart, { capture: true, passive: false });
     host.addEventListener('touchmove', onHostMove, { capture: true, passive: false });
     return () => {
+      window.removeEventListener('blur', interrupt);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
+      document.removeEventListener('visibilitychange', onVisibility);
+      host.removeEventListener('mousedown', onMouseStart, true);
+      document.removeEventListener('mousemove', onMouseMove, true);
+      document.removeEventListener('mouseup', onMouseEnd, true);
       document.removeEventListener('touchstart', onDocumentStart, true);
       document.removeEventListener('touchend', onDocumentEnd, true);
       document.removeEventListener('touchcancel', onDocumentCancel, true);

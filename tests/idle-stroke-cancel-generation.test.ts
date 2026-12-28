@@ -52,3 +52,66 @@ test('重播筆順作廢舊 quiz 的完成 callback',async()=>{const c=await ope
 test('離開寫字畫面作廢舊 quiz 完成 callback',async()=>{const c=await open();const old=latest();await act(async()=>root!.unmount());root=undefined;act(()=>old.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();});
 test('筆順示範中遲到取消不打斷示範或開寫字',async()=>{await open();click('[data-testid="btn-replay"]');cancel();expect(writer().quiz.mock.calls).toHaveLength(1);expect(board().getAttribute('data-phase')).toBe('animating');});
 test('末筆判定完成後、完成 callback 前的取消不重啟已完成的 quiz',async()=>{const c=await open();const current=latest();act(()=>current.onCorrectStroke({strokeNum:2}));cancel();expect(writer().quiz.mock.calls).toHaveLength(1);act(()=>current.onComplete());expect(c.onWritingDone).toHaveBeenCalledTimes(1);});
+
+function touch(type:string,count:number){
+ const event=new dom!.window.Event(type,{bubbles:true,cancelable:true});
+ Object.defineProperty(event,'touches',{value:Array.from({length:count},(_,index)=>({identifier:index+1}))});
+ act(()=>host().dispatchEvent(event));return event;
+}
+function mouse(type:string){
+ const event=new dom!.window.MouseEvent(type,{bubbles:true,cancelable:true,button:0,clientX:10,clientY:10});
+ act(()=>host().dispatchEvent(event));return event;
+}
+for(const kind of ['blur','pagehide','visibilitychange'] as const){
+ for(const input of ['touch','mouse'] as const){
+  test(`筆順 ${input} 中途遇 ${kind}：只重啟未完成筆，晚到 callback 不計分`,async()=>{
+   const c=await open();let visibility='visible';
+   Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+   const old=latest();act(()=>old.onCorrectStroke({strokeNum:0}));act(()=>vi.advanceTimersByTime(5));
+   const stale=latest();
+   if(input==='touch')touch('touchstart',1);else mouse('mousedown');
+   if(kind==='visibilitychange')visibility='hidden';
+   act(()=> (kind==='visibilitychange'?document:window).dispatchEvent(new Event(kind)));
+   visibility='visible';
+   if(kind==='pagehide')act(()=>window.dispatchEvent(new Event('pageshow')));
+   if(kind==='visibilitychange')act(()=>document.dispatchEvent(new Event('visibilitychange')));
+   expect(writer().quiz.mock.calls).toHaveLength(3);
+   expect(latest().quizStartStrokeNum).toBe(1);
+   act(()=>stale.onMistake({strokeNum:1}));act(()=>stale.onComplete());
+   expect(mock.feedback).not.toHaveBeenCalled();expect(c.onWritingDone).not.toHaveBeenCalled();
+   if(input==='touch')touch('touchend',0);else mouse('mouseup');
+   act(()=>latest().onComplete());expect(c.onWritingDone).toHaveBeenCalledTimes(1);
+  });
+ }
+}
+test('未寫字或仍然可見的 visibilitychange 不重開正常 quiz',async()=>{
+ await open();act(()=>window.dispatchEvent(new Event('blur')));
+ expect(writer().quiz.mock.calls).toHaveLength(1);
+ mouse('mousedown');act(()=>document.dispatchEvent(new Event('visibilitychange')));
+ expect(writer().quiz.mock.calls).toHaveLength(1);
+});
+test('hidden 尚未通知，遲到 mouseup 或 touchend 不可使用舊 quiz',async()=>{
+ const c=await open();let visibility='visible';Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+ mouse('mousedown');const mouseQuiz=latest();visibility='hidden';mouse('mouseup');
+ expect(writer().quiz.mock.calls).toHaveLength(2);act(()=>mouseQuiz.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();
+ visibility='visible';touch('touchstart',1);const touchQuiz=latest();visibility='hidden';touch('touchend',0);
+ expect(writer().quiz.mock.calls).toHaveLength(3);act(()=>touchQuiz.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();
+});
+test('hidden 已成立但未通知時，touchstart 及 mousedown 均拒絕起筆',async()=>{
+ await open();Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+ expect(touch('touchstart',1).defaultPrevented).toBe(true);expect(mouse('mousedown').defaultPrevented).toBe(true);
+});
+test('pagehide 後仍 visible 且未 pageshow 前不接受觸控或滑鼠，恢復後可開始',async()=>{
+ await open();act(()=>window.dispatchEvent(new Event('pagehide')));act(()=>document.dispatchEvent(new Event('visibilitychange')));
+ expect(touch('touchstart',1).defaultPrevented).toBe(true);expect(mouse('mousedown').defaultPrevented).toBe(true);
+ act(()=>window.dispatchEvent(new Event('pageshow')));
+ expect(touch('touchstart',1).defaultPrevented).toBe(false);touch('touchend',0);
+ expect(mouse('mousedown').defaultPrevented).toBe(false);
+});
+test('hidden 尚未通知時，遲到 mousemove 或 touchmove 使舊 quiz 作廢',async()=>{
+ const c=await open();let visibility='visible';Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>visibility});
+ mouse('mousedown');const mouseQuiz=latest();visibility='hidden';mouse('mousemove');visibility='visible';mouse('mouseup');
+ expect(writer().quiz.mock.calls).toHaveLength(2);act(()=>mouseQuiz.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();
+ touch('touchstart',1);const touchQuiz=latest();visibility='hidden';touch('touchmove',1);visibility='visible';touch('touchend',0);
+ expect(writer().quiz.mock.calls).toHaveLength(3);act(()=>touchQuiz.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();
+});
