@@ -3,6 +3,7 @@ import type { RubyChar } from '../data/types';
 import { Ruby } from './Ruby';
 import { sayFeedback, stopSaying } from '../speech/say';
 import './tile-feedback.css';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 
 export interface Tile {
   id: string;
@@ -111,7 +112,8 @@ export function TileBoard({
   } | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const pageHidden = useRef(false);
-  const inputBlocked = () => pageHidden.current || document.visibilityState === 'hidden';
+  const inputBlocked = () => pageHidden.current || document.visibilityState === 'hidden'
+    || phoneSideways() || Boolean(document.querySelector('dialog.orientation-notice[open]'));
   const interruptDrag = () => {
     if (!dragRef.current) return;
     dragRef.current = null;
@@ -124,11 +126,15 @@ export function TileBoard({
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') interruptDrag();
     };
+    const orientation = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (orientation?.matches) interruptDrag(); };
+    orientation?.addEventListener('change', onOrientation);
     window.addEventListener('blur', interruptDrag);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
+      orientation?.removeEventListener('change', onOrientation);
       window.removeEventListener('blur', interruptDrag);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
