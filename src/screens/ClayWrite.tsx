@@ -4,6 +4,7 @@ import { say, sayFeedback } from '../speech/say';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import './clay-write.css';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 
 type Pt = [number, number];
 
@@ -141,7 +142,8 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
   const xiaoyaUrl = useFxSprite('xiaoya-face');
   const dragRef = useRef<number | null>(null);
   const pageHidden = useRef(false);
-  const canPush = () => !pageHidden.current && document.visibilityState !== 'hidden';
+  const canPush = () => !pageHidden.current && document.visibilityState !== 'hidden'
+    && !phoneSideways() && !document.querySelector('dialog.orientation-notice[open]');
   useEffect(() => {
     // A suspended page can lose the pointercancel event. Keep the actual
     // clay progress, but never allow the interrupted pointer to continue.
@@ -149,11 +151,15 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
     const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
     const onPageHide = () => { pageHidden.current = true; interrupt(); };
     const onPageShow = () => { pageHidden.current = false; };
+    const orientation = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (orientation?.matches) interrupt(); };
+    orientation?.addEventListener('change', onOrientation);
     window.addEventListener('blur', interrupt);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      orientation?.removeEventListener('change', onOrientation);
       window.removeEventListener('blur', interrupt);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
