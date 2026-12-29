@@ -75,5 +75,5 @@ test('提示視窗仍開著時不可開始新筆，也不可判舊筆',async()=>
  touch('touchend');act(()=>quizAt(1).onComplete());expect(done).toHaveBeenCalledWith(0);
 });
 test('直放一般描寫正常完成，不重啟筆順',async()=>{
- const done=await open(true);finish(0);touch('touchstart');touch('touchend');expect(mocks.quiz).toHaveBeenCalledTimes(1);act(()=>quizAt(0).onComplete());expect(done).toHaveBeenCalledWith(0);
+ const done=await open(true);finish(0);const e=new window.Event('touchstart',{bubbles:true,cancelable:true});act(()=>host().dispatchEvent(e));expect(e.defaultPrevented).toBe(false);touch('touchend');expect(mocks.quiz).toHaveBeenCalledTimes(1);act(()=>quizAt(0).onComplete());expect(done).toHaveBeenCalledWith(0);
 });
