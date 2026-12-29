@@ -277,3 +277,68 @@ describe('圖卡待轉直語音取消生命週期', () => {
     expect(heard()).toBe(1);
   });
 });
+
+describe('看板1352：換頁不切斷轉直通知', () => {
+  const leave = async () => {
+    await act(async () => {
+      history.replaceState(history.state, '', '#/');
+      window.dispatchEvent(new Event('hashchange'));
+    });
+    expect(location.hash).toBe('#/');
+  };
+  for (const dims of [[844,390],[640,360]]) {
+    it(`橫放 ${dims.join('×')} 離開小測驗，通知還在播放且不補念舊題`, async () => {
+      await open('#/lesson/bpmf-01/quiz/0', dims);
+      await act(async () => { await new Promise(done => setTimeout(done, 120)); });
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+      vi.mocked(stopSaying).mockClear();
+      await leave();
+      expect(find('orientation-notice')).not.toBeNull();
+      expect(stopSaying).not.toHaveBeenCalled();
+      await turn([390,844]);
+      expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+    });
+  }
+  it('已轉直但通知視窗尚未關閉，離頁不切斷通知', async () => {
+    await open('#/lesson/bpmf-01/quiz/0', [844,390]);
+    await act(async () => { await new Promise(done => setTimeout(done, 120)); });
+    // Media query changes before its event closes the existing dialog.
+    size = [390,844];
+    expect((find('orientation-notice') as HTMLDialogElement).open).toBe(true);
+    vi.mocked(stopSaying).mockClear();
+    await leave();
+    expect(stopSaying).not.toHaveBeenCalled();
+    await turn([390,844]);
+    expect(vi.mocked(say).mock.calls.map(([line]) => line)).toEqual([NOTICE]);
+  });
+  it('直放正常離頁仍停止已開始的題目', async () => {
+    await open('#/lesson/bpmf-01/quiz/0', [390,844]);
+    expect(vi.mocked(say).mock.calls.length).toBeGreaterThan(0);
+    vi.mocked(stopSaying).mockClear();
+    await leave();
+    expect(stopSaying).toHaveBeenCalled();
+  });
+});
+
+describe('看板1352：換頁與方向事件順序', () => {
+  const home = async () => act(async () => {
+    history.replaceState(history.state, '', '#/');
+    window.dispatchEvent(new Event('hashchange'));
+  });
+  it('媒體查詢已橫放但視窗未掛載，換頁不搶占即將交棒的全域語音', async () => {
+    await open('#/settings',[390,844]);
+    size = [844,390];
+    expect(find('orientation-notice')).toBeNull();
+    vi.mocked(stopSaying).mockClear();
+    await home();
+    expect(stopSaying).not.toHaveBeenCalled();
+    await turn([844,390]);
+    expect(find('orientation-notice')).not.toBeNull();
+  });
+  it('直放從沒有題目 hook 的設定頁返回仍要由導航停止語音', async () => {
+    await open('#/settings',[390,844]);
+    vi.mocked(stopSaying).mockClear();
+    await home();
+    expect(stopSaying).toHaveBeenCalledTimes(1);
+  });
+});
