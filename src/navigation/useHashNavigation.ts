@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { stopSaying } from '../speech/say';
+import { phoneSideways } from '../support/phone-sideways';
 import { isBackBurst, type BackPress } from './back-burst';
 
 type Entry = { hash: string; index: number; session: string };
@@ -46,7 +47,8 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
     stopScrollRestore.current?.();
-    stopSaying();
+    // Keep the mandatory rotation prompt alive while its screen is active.
+    if (!phoneSideways() && !document.querySelector('dialog.orientation-notice[open]')) stopSaying();
     previousHash.current = active.current.hash;
     active.current = entry;
     restore.current = behavior === 'restore' ? positions.current.get(entry.index) ?? 0 : 0;
