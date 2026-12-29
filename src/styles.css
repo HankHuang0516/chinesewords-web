@@ -1175,7 +1175,7 @@ html, body, #root, button, .screen {
 /* 全螢幕背景圖插槽（public/art/bg/*-tablet|phone.webp）。
    版面照目標圖調整時改這裡的變數，不要在各畫面寫死位置。 */
 :root {
-  --bg-placeholder: linear-gradient(180deg, #dfe9f2 0%, #eef3ec 100%);
+  --bg-placeholder: linear-gradient(180deg, var(--bg) 0%, var(--panel) 100%); /* #1330: sky/warm tone, never grey-white while bg decodes */
   --bg-overlay: transparent;
   --bg-position: center;
   --bg-size: cover;
