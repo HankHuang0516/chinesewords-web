@@ -271,7 +271,11 @@ export function ClayWrite({ data, onDone, onMistake, onCorrectStroke, onInstruct
       return;
     }
     if (d < progress[cur] - BACK) {
-      if (state !== 'reverse') onMistake(cur);
+      if (state !== 'reverse') {
+        // Record the same wrong-direction episode that shows the feedback.
+        totalFails.current += 1;
+        onMistake(cur);
+      }
       setState('reverse');
       return;
     }
