@@ -14,6 +14,7 @@ import {
 } from '../dictation/similarity';
 import './clay-dictation.css';
 import { GestureGuide } from '../components/GestureGuide';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 
 const DICTATION_TRACE = [
   { x: 0.3, y: 0.32 }, { x: 0.45, y: 0.26 }, { x: 0.62, y: 0.3 },
@@ -74,7 +75,8 @@ export function DictationRecall({
   const boardRef = useRef<HTMLDivElement>(null);
   const drawingRef = useRef<{ pointerId: number; points: Pt[] } | null>(null);
   const pageHidden = useRef(false);
-  const canDraw = () => !pageHidden.current && document.visibilityState !== 'hidden';
+  const canDraw = () => !pageHidden.current && document.visibilityState !== 'hidden'
+    && !phoneSideways() && !document.querySelector('dialog.orientation-notice[open]');
   // Reserve the per-question transition before React commits the next render.
   const phaseRef = useRef<'writing' | 'result' | 'advancing'>('writing');
   const [strokes, setStrokes] = useState<Pt[][]>([]);
@@ -115,11 +117,15 @@ export function DictationRecall({
     const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
     const onPageHide = () => { pageHidden.current = true; interrupt(); };
     const onPageShow = () => { pageHidden.current = false; };
+    const sideways = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (sideways?.matches) interrupt(); };
+    sideways?.addEventListener?.('change', onOrientation);
     window.addEventListener('blur', interrupt);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      sideways?.removeEventListener?.('change', onOrientation);
       window.removeEventListener('blur', interrupt);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
