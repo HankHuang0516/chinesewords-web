@@ -75,4 +75,4 @@ test('國小轉直提示仍開啟，不可開始新筆也不可完成舊筆',asy
  touch('touchend',0,document);expect(writer().quiz.mock.calls).toHaveLength(count+1);act(()=>stale.onComplete());expect(c.onWritingDone).not.toHaveBeenCalled();
  expect(touch('touchstart',1).defaultPrevented).toBe(true);d.open=false;expect(touch('touchstart',1).defaultPrevented).toBe(false);touch('touchend',0,document);act(()=>latest().onComplete());expect(c.onWritingDone).toHaveBeenCalledTimes(1);
 });
-test('國小直放正常筆畫仍可完成',async()=>{const c=await open(),count=writer().quiz.mock.calls.length;mouse('mousedown');mouse('mouseup',0,0,document);expect(writer().quiz.mock.calls).toHaveLength(count);act(()=>latest().onComplete());expect(c.onWritingDone).toHaveBeenCalledTimes(1);});
+test('國小直放正常筆畫仍可完成',async()=>{const c=await open(),count=writer().quiz.mock.calls.length;expect(mouse('mousedown').defaultPrevented).toBe(false);mouse('mouseup',0,0,document);expect(writer().quiz.mock.calls).toHaveLength(count);act(()=>latest().onComplete());expect(c.onWritingDone).toHaveBeenCalledTimes(1);});
