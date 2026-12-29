@@ -41,14 +41,21 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
       tap.current = null;
       clearPending();
     };
+    // A second finger may begin anywhere, not just on the button.
+    // It invalidates the original single-touch fallback before pointerup.
+    const onOtherTouch = (event: globalThis.PointerEvent) => {
+      if (tap.current && event.pointerType === 'touch' && event.pointerId !== tap.current.id) interrupt();
+    };
     const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
     const onPageHide = () => { pageHidden.current = true; interrupt(); };
     const onPageShow = () => { pageHidden.current = false; };
+    window.addEventListener('pointerdown', onOtherTouch, true);
     window.addEventListener('blur', interrupt);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      window.removeEventListener('pointerdown', onOtherTouch, true);
       window.removeEventListener('blur', interrupt);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
@@ -59,6 +66,10 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
   function onPointerDown(e: PointerEvent<HTMLButtonElement>) {
     clearPending();
     tap.current = null;
+    if (e.pointerType === 'touch' && !e.isPrimary) {
+      invalidTouch.current = true;
+      return;
+    }
     invalidTouch.current = !canInteract();
     if (invalidTouch.current) return;
     if (!latest.current.enabled || claimed.current || e.pointerType !== 'touch' || !e.isPrimary || e.button !== 0) return;
