@@ -15,6 +15,7 @@ import './clay-r2-complete.css';
 import './r3-story.css';
 import storyWordList from '../story/story-words.json';
 import { GestureGuide } from '../components/GestureGuide';
+import { phoneSideways } from '../support/phone-sideways';
 import { downloadShareCard } from '../share/share-card';
 
 /** 故事裡的詞（scripts/gen-story-words.mjs 產生）：換行時不把一個詞拆成兩行。 */
@@ -75,12 +76,15 @@ export function Storybook({
   const arrived = completedView && page === 0 && pages.length > 1;
 
   useEffect(() => {
-    if (completedView) return stopSaying;
+    const stopStory = () => {
+      if (!phoneSideways() && !document.querySelector('dialog.orientation-notice[open]')) stopSaying();
+    };
+    if (completedView) return stopStory;
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
     say(pages[page].text, lastPage ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
-    return stopSaying;
+    return stopStory;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, completedView]);
 
