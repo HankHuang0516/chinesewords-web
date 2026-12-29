@@ -1,3 +1,4 @@
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useRef, useState } from 'react';
 import './r3-home.css';
@@ -189,7 +190,11 @@ export function Home({
     holdTimer.current = null;
     setHolding(false);
   };
+  const orientationBlocked = () => phoneSideways() || !!document.querySelector('dialog.orientation-notice[open]');
   useEffect(() => {
+    const sideways = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (sideways?.matches) cancelActiveHold(); };
+    sideways?.addEventListener?.('change', onOrientation);
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') cancelActiveHold();
     };
@@ -200,6 +205,7 @@ export function Home({
     window.addEventListener('blur', cancelActiveHold);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      sideways?.removeEventListener?.('change', onOrientation);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancelActiveHold);
@@ -209,14 +215,14 @@ export function Home({
     };
   }, []);
   const startHold = () => {
-    if (pageHidden.current || document.visibilityState !== 'visible') return;
+    if (pageHidden.current || document.visibilityState !== 'visible' || orientationBlocked()) return;
     holdFired.current = false;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
       holdFired.current = true;
       setHolding(false);
-      if (pageHidden.current || document.visibilityState !== 'visible') return;
+      if (pageHidden.current || document.visibilityState !== 'visible' || orientationBlocked()) return;
       onOpenParent();
     }, 2000);
   };
