@@ -1,0 +1,38 @@
+{
+ "old": 23765,
+ "current_hn": 23719,
+ "classes": {
+  "一致": 22650,
+  "刪除": 510,
+  "改文": 601,
+  "有檔無索引": 3,
+  "共用": 1,
+  "新增": 465
+ },
+ "overlap": 23254,
+ "excluded_latest_tree": {
+  "common": 647,
+  "companions": 6,
+  "dictation": 4,
+  "康軒k1": 2228
+ },
+ "excluded_latest_total": 2885,
+ "tree_total_unique_ids": 26604,
+ "types_old": {
+  "char": 3712,
+  "quiz": 5248,
+  "sent": 5146,
+  "story": 1578,
+  "word": 5340,
+  "done": 2428,
+  "wordx": 313
+ },
+ "story_sent": 6724,
+ "readme": {
+  "total": 6724,
+  "ready": 5285,
+  "waiting_written": 1427,
+  "waiting_actual": 1439,
+  "diff": 12
+ }
+}
