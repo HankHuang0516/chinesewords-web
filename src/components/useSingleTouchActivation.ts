@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 
 // Chrome touch can deliver a valid pointer-up without a compatibility click.
 // Give the native click priority; only if it never arrives, activate one
@@ -16,7 +17,8 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
   const pendingCleanup = useRef<(() => void) | null>(null);
   const invalidTouch = useRef(false);
   const pageHidden = useRef(false);
-  const canInteract = () => !pageHidden.current && document.visibilityState !== 'hidden';
+  const canInteract = () => !pageHidden.current && document.visibilityState !== 'hidden'
+    && !phoneSideways() && !document.querySelector('dialog.orientation-notice[open]');
 
   function clearPending() {
     if (pending.current !== null) clearTimeout(pending.current);
@@ -49,12 +51,16 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
     const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
     const onPageHide = () => { pageHidden.current = true; interrupt(); };
     const onPageShow = () => { pageHidden.current = false; };
+    const sideways = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (sideways?.matches) interrupt(); };
+    sideways?.addEventListener?.('change', onOrientation);
     window.addEventListener('pointerdown', onOtherTouch, true);
     window.addEventListener('blur', interrupt);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      sideways?.removeEventListener?.('change', onOrientation);
       window.removeEventListener('pointerdown', onOtherTouch, true);
       window.removeEventListener('blur', interrupt);
       window.removeEventListener('pagehide', onPageHide);
@@ -84,7 +90,7 @@ export function useSingleTouchActivation(enabled: boolean, activate: () => void)
 
   function onPointerMove(e: PointerEvent<HTMLButtonElement>) {
     const t = tap.current;
-    if (t && !valid(e, t)) { tap.current = null; invalidTouch.current = true; }
+    if (t && (!canInteract() || !valid(e, t))) { tap.current = null; invalidTouch.current = true; }
   }
 
   function onPointerCancel() {
