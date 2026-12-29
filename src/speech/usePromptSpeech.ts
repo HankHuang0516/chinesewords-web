@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { currentSettings, useSettings } from '../settings/settings';
-import { whenPortraitReady } from '../support/phone-sideways';
+import { phoneSideways, whenPortraitReady } from '../support/phone-sideways';
 import { preparePromptSpeech, say, stopSaying } from './say';
 
 /** Only a question change starts an automatic reading, not a rerender. */
@@ -14,7 +14,13 @@ export function usePromptSpeech(key: string, text: string, warmWords = false) {
     // 橫著打開時先念「請把手機轉直」，課文提示不要蓋過去。
     const cancel = enabled && text ? whenPortraitReady(() => say(text)) : () => {};
     pending.current = cancel;
-    return () => { cancel(); stopSaying(); };
+    return () => {
+      cancel();
+      // 橫放／轉直交棒前，OrientationNotice 擁有全域語音。
+      // 題目掛載、換題或卸載只取消自己的待播，不能中止通知。
+      // 直放時仍停止既有語音（包含手動重播）；關語音另由下方處理。
+      if (!phoneSideways() && !document.querySelector('dialog.orientation-notice[open]')) stopSaying();
+    };
   }, [key, text, warmWords]);
 
   useEffect(() => {
