@@ -64,6 +64,7 @@ function ArtImage({
   const src = artMediaUrl(`art/${id}.webp`);
   useEffect(() => {
     let alive = true;
+    if (!hasArt(id)) return;
     if (decodedArt.has(id)) {
       setShown({ id, src });
       setMissing(false);
@@ -193,6 +194,7 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
   const src = artMediaUrl(`art/${id}.webp`);
   useEffect(() => {
     let alive = true;
+    if (!hasArt(id)) return;
     if (decodedArt.has(id)) {
       const next = { id, src };
       lastShownBg = next;
