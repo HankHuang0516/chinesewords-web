@@ -120,9 +120,10 @@ function rememberDecoded(id: string, img: HTMLImageElement) {
   }
 }
 
-function preloadArt(id: string, src: string): Promise<HTMLImageElement> {
+function preloadArt(id: string, src: string): Promise<HTMLImageElement | null> {
   const cached = decodedArt.get(id);
   if (cached) return Promise.resolve(cached);
+  if (typeof Image === 'undefined') return Promise.resolve(null);
   const img = new Image();
   img.src = src;
   const ready = typeof img.decode === 'function'
@@ -132,7 +133,7 @@ function preloadArt(id: string, src: string): Promise<HTMLImageElement> {
         img.onerror = () => reject(new Error(id));
       });
   return ready.then((loaded) => {
-    rememberDecoded(id, loaded);
+    if (loaded) rememberDecoded(id, loaded);
     return loaded;
   });
 }
