@@ -129,8 +129,14 @@ function CharStroke({
     const onPageHide = () => { pageHidden = true; cancel(); };
     const onPageShow = () => { pageHidden = false; };
     const onVisibility = () => { if (document.visibilityState === 'hidden') cancel(); };
+    // HanziWriter treats every touchstart and document touchend as a stroke
+    // boundary. A second finger (even outside the board) must discard the
+    // pending stroke before either of its releases can grade it.
+    const onDocumentTouchStart = (event: TouchEvent) => {
+      if (active && event.touches?.length > 1) cancel();
+    };
     const start = (event: TouchEvent) => {
-      if (!canWrite()) {
+      if (!canWrite() || event.touches?.length > 1) {
         cancel();
         event.preventDefault();
         event.stopPropagation();
@@ -143,7 +149,7 @@ function CharStroke({
       active = false;
     };
     const mouseStart = (event: MouseEvent) => {
-      if (!canWrite()) {
+      if (!canWrite() || event.button !== 0) {
         cancel();
         event.preventDefault();
         event.stopPropagation();
@@ -151,13 +157,14 @@ function CharStroke({
       }
       if (event.button === 0) activeMouse = true;
     };
-    const mouseEnd = () => {
-      if (activeMouse && !canWrite()) cancel();
+    const mouseEnd = (event: MouseEvent) => {
+      if (activeMouse && (!canWrite() || event.button !== 0)) cancel();
       activeMouse = false;
     };
     const move = () => { if (!canWrite()) cancel(); };
     // Capture before HanziWriter's document-level release listener, including
     // the interval between pagehide and pageshow on a restored page.
+    document.addEventListener('touchstart', onDocumentTouchStart, true);
     host.addEventListener('touchstart', start, { capture: true, passive: false });
     document.addEventListener('touchend', end, true);
     document.addEventListener('touchcancel', cancel, true);
@@ -170,6 +177,7 @@ function CharStroke({
     window.addEventListener('blur', cancel);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      document.removeEventListener('touchstart', onDocumentTouchStart, true);
       host.removeEventListener('touchstart', start, true);
       document.removeEventListener('touchend', end, true);
       document.removeEventListener('touchcancel', cancel, true);
