@@ -145,13 +145,26 @@ function CharStroke({
     const onVisibility = () => { if (document.visibilityState === 'hidden') interrupt(); };
     const onPageHide = () => { pageHidden = true; interrupt(); };
     const onPageShow = () => { pageHidden = false; };
+    // HanziWriter shares stroke state across mouse and touch listeners. A
+    // foreign source must not replace or release the unfinished stroke.
+    const interruptForeignStart = (event: TouchEvent | MouseEvent) => {
+      interrupt();
+      if (host.contains(event.target as Node)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
     const onDocumentStart = (event: TouchEvent) => {
-      if (event.touches.length > 1 && (active || host.contains(event.target as Node))) interrupt();
+      if (activeMouse) interruptForeignStart(event);
+      else if (event.touches.length > 1 && (active || host.contains(event.target as Node))) interrupt();
+    };
+    const onDocumentMouseStart = (event: MouseEvent) => {
+      if (active) interruptForeignStart(event);
     };
     const onDocumentEnd = (event: TouchEvent) => {
       // Also protect against an outside contact ending while writing.
       // Do not stop propagation on document: unrelated controls must work.
-      if (active && (!canWrite() || event.touches.length > 0)) interrupt();
+      if (activeMouse || (active && (!canWrite() || event.touches.length > 0))) interrupt();
       if (event.touches.length === 0) {
         active = false;
       }
@@ -186,9 +199,12 @@ function CharStroke({
       }
       if (event.button === 0) activeMouse = true;
     };
-    const onMouseMove = () => { if (activeMouse && !canWrite()) interrupt(); };
-    const onMouseEnd = () => {
+    const onMouseMove = (event: MouseEvent) => {
+      if (active && host.contains(event.target as Node)) event.stopPropagation();
       if (activeMouse && !canWrite()) interrupt();
+    };
+    const onMouseEnd = () => {
+      if (active || (activeMouse && !canWrite())) interrupt();
       activeMouse = false;
     };
     window.addEventListener('blur', interrupt);
@@ -198,7 +214,8 @@ function CharStroke({
     host.addEventListener('mousedown', onMouseStart, true);
     document.addEventListener('mousemove', onMouseMove, true);
     document.addEventListener('mouseup', onMouseEnd, true);
-    document.addEventListener('touchstart', onDocumentStart, true);
+    document.addEventListener('mousedown', onDocumentMouseStart, true);
+    document.addEventListener('touchstart', onDocumentStart, { capture: true, passive: false });
     document.addEventListener('touchend', onDocumentEnd, true);
     document.addEventListener('touchcancel', onDocumentCancel, true);
     host.addEventListener('touchstart', onHostStart, { capture: true, passive: false });
@@ -211,6 +228,7 @@ function CharStroke({
       host.removeEventListener('mousedown', onMouseStart, true);
       document.removeEventListener('mousemove', onMouseMove, true);
       document.removeEventListener('mouseup', onMouseEnd, true);
+      document.removeEventListener('mousedown', onDocumentMouseStart, true);
       document.removeEventListener('touchstart', onDocumentStart, true);
       document.removeEventListener('touchend', onDocumentEnd, true);
       document.removeEventListener('touchcancel', onDocumentCancel, true);
