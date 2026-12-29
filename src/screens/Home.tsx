@@ -1,3 +1,4 @@
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
@@ -108,7 +109,11 @@ export function Home({
     holdPointer.current = null;
     setHolding(false);
   };
+  const orientationBlocked = () => phoneSideways() || !!document.querySelector('dialog.orientation-notice[open]');
   useEffect(() => {
+    const sideways = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (sideways?.matches) cancelActiveHold(); };
+    sideways?.addEventListener?.('change', onOrientation);
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') cancelActiveHold();
     };
@@ -119,6 +124,7 @@ export function Home({
     window.addEventListener('blur', cancelActiveHold);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      sideways?.removeEventListener?.('change', onOrientation);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancelActiveHold);
@@ -130,14 +136,14 @@ export function Home({
   }, []);
   const startHold = (event: PointerEvent<HTMLButtonElement>) => {
     if (!event.isPrimary || event.button !== 0 || holdTimer.current !== null ||
-        pageHidden.current || document.visibilityState !== 'visible') return;
+        pageHidden.current || document.visibilityState !== 'visible' || orientationBlocked()) return;
     holdPointer.current = event.pointerId;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
       holdPointer.current = null;
       setHolding(false);
-      if (pageHidden.current || document.visibilityState !== 'visible') return;
+      if (pageHidden.current || document.visibilityState !== 'visible' || orientationBlocked()) return;
       onOpenParent();
     }, 2000);
   };
