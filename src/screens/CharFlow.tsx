@@ -22,6 +22,7 @@ import './clay-r4-sentence.css';
 import { GUIDE_HOLD_MS, guideDurationMs, medianGuidePath } from './stroke-guide';
 import { quizParamsForStroke } from './stroke-leniency';
 import { dedupeQuestions, flowSentences } from '../data/question-sequence';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 
 export type FlowStep = 'stroke' | 'word' | 'sentence';
 
@@ -136,7 +137,8 @@ function CharStroke({
     let active = false;
     let activeMouse = false;
     let pageHidden = false;
-    const canWrite = () => !pageHidden && document.visibilityState !== 'hidden';
+    const canWrite = () => !pageHidden && document.visibilityState !== 'hidden'
+      && !phoneSideways() && !document.querySelector('dialog.orientation-notice[open]');
     const interrupt = () => {
       if (active || activeMouse) restartUnfinishedRef.current();
       active = false;
@@ -209,6 +211,9 @@ function CharStroke({
       if (active || (activeMouse && (!canWrite() || event.button !== 0))) interrupt();
       activeMouse = false;
     };
+    const orientation = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (orientation?.matches) interrupt(); };
+    orientation?.addEventListener('change', onOrientation);
     window.addEventListener('blur', interrupt);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
@@ -223,6 +228,7 @@ function CharStroke({
     host.addEventListener('touchstart', onHostStart, { capture: true, passive: false });
     host.addEventListener('touchmove', onHostMove, { capture: true, passive: false });
     return () => {
+      orientation?.removeEventListener('change', onOrientation);
       window.removeEventListener('blur', interrupt);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
