@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CompanionStage } from './CompanionStage';
 import { storageKey } from '../support/qa-mode';
+import { phoneSideways } from '../support/phone-sideways';
 
 // 看板 #118 B：實際遊玩 12 分鐘休息提醒。只算前景且有互動的時間
 // （閒置逾 90 秒不計、切到背景不計），一天只提醒一次、不擋題、可關閉。
@@ -65,6 +66,8 @@ export function RestReminder() {
       }
       const today = settle(performance.now());
       if (!visible || shownOn.current === today) return;
+      // Keep a completed round pending until the mandatory orientation notice releases the screen.
+      if (phoneSideways() || document.querySelector('dialog.orientation-notice[open]')) return;
       if (activeMs.current >= REST_AFTER_SECONDS * 1000) {
         shownOn.current = today;
         activeMs.current = 0;
