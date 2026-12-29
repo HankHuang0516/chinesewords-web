@@ -49,6 +49,7 @@ import {
 import { nextCompanionLine } from './components/CompanionBubble';
 import { ClayPanel } from './components/ClayPanel';
 import { OrientationNotice } from './components/OrientationNotice';
+import { phoneSideways } from './support/phone-sideways';
 import { YuanyuanFigure } from './components/YuanyuanFigure';
 import type { CompanionLine } from './companions/lines';
 import { Art, ScreenBg, type BgScreen } from './art/Art';
@@ -281,7 +282,10 @@ export default function App() {
   useEffect(() => {
     if (!restLine) return;
     const blockOutside = (event: Event) => {
+      // The mandatory orientation dialog is above the rest banner. Its replay
+      // control must keep working, and turning back should reveal the same banner.
       if ((event.target as Element).closest?.('[data-testid="rest-banner"]')) return;
+      if ((event.target as Element).closest?.('dialog.orientation-notice[open]')) return;
       event.preventDefault();
       event.stopPropagation();
       // Keep the capture listener until the gesture's click; pointerdown
@@ -358,7 +362,11 @@ export default function App() {
       }
       // Keep a completed round pending while the page is hidden or pagehide
       // has fired; a background callback must not consume today's reminder.
-      if (restPendingRef.current && playClockVisibleRef.current && (route.name === 'home' || route.name === 'map')) {
+      // A sideways or still-open orientation notice owns the screen and
+      // audio; keep the reminder pending until the child can actually see it.
+      if (restPendingRef.current && playClockVisibleRef.current && !phoneSideways()
+        && !document.querySelector('dialog.orientation-notice[open]')
+        && (route.name === 'home' || route.name === 'map')) {
         restHandledOnRef.current = today;
         resetRestRound();
         const line = nextCompanionLine('ending');
