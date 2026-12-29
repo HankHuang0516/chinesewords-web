@@ -14,6 +14,7 @@ import { STROKE_SPEED, currentSettings } from '../settings/settings';
 import { celebrate, centerOf } from '../fx/celebrate';
 import { ClayWrite } from './ClayWrite';
 import { useSingleTouchActivation } from '../components/useSingleTouchActivation';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 import './writing-space.css';
 import './picture-quiz.css';
 import './image-memory.css';
@@ -120,7 +121,8 @@ function CharStroke({
     let active = false;
     let activeMouse = false;
     let pageHidden = false;
-    const canWrite = () => !pageHidden && document.visibilityState !== 'hidden';
+    const canWrite = () => !pageHidden && document.visibilityState !== 'hidden'
+      && !phoneSideways() && !document.querySelector('dialog.orientation-notice[open]');
     const cancel = () => {
       if (active || activeMouse) restartTraceRef.current();
       active = false;
@@ -195,6 +197,9 @@ function CharStroke({
     document.addEventListener('mouseup', mouseEnd, true);
     document.addEventListener('touchmove', touchMove, true);
     document.addEventListener('mousemove', mouseMove, true);
+    const orientation = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (orientation?.matches) cancel(); };
+    orientation?.addEventListener('change', onOrientation);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     window.addEventListener('blur', cancel);
@@ -209,6 +214,7 @@ function CharStroke({
       document.removeEventListener('mouseup', mouseEnd, true);
       document.removeEventListener('touchmove', touchMove, true);
       document.removeEventListener('mousemove', mouseMove, true);
+      orientation?.removeEventListener('change', onOrientation);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancel);
