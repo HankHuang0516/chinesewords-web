@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { stopSaying } from '../speech/say';
+import { phoneSideways } from '../support/phone-sideways';
 import { isBackBurst, type BackPress } from './back-burst';
 
 type Entry = { hash: string; index: number; session: string };
@@ -45,7 +46,8 @@ export function useHashNavigation<Route>(parse: () => Route, hashFor: (route: Ro
   const read = () => history.state?.chinesewordsNav as Entry | undefined;
   const apply = (entry: Entry, behavior: 'new' | 'restore') => {
     stopRestore.current?.();
-    stopSaying();
+    // 橫放轉直提示還在播時，換頁清理不可切斷它（看板卡 1352）。
+    if (!phoneSideways()) stopSaying();
     previousHash.current = active.current.hash;
     active.current = entry;
     restore.current = behavior === 'restore' ? positions.current.get(entry.index) ?? 0 : 0;
