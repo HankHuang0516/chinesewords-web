@@ -45,9 +45,9 @@ export function Art(props: ArtProps) {
   const fallback = optionalFallback[name];
   if (Object.hasOwnProperty.call(optionalFallback, name) && !hasArt(props.id) && fallback && hasArt(`ui/${fallback}`)) {
     const id = `ui/${fallback}`;
-    return <ArtImage key={id} {...props} id={id} />;
+    return <ArtImage {...props} id={id} />;
   }
-  return <ArtImage key={props.id} {...props} />;
+  return <ArtImage {...props} />;
 }
 
 function ArtImage({
@@ -58,8 +58,24 @@ function ArtImage({
   missingText,
 }: ArtProps) {
   const [missing, setMissing] = useState(false);
+  // #1330: keep the previous decoded image on screen until the new one is
+  // decoded, instead of flashing an empty slot while it loads.
+  const [shown, setShown] = useState<{ id: string; src: string } | null>(null);
+  const src = artMediaUrl(`art/${id}.webp`);
+  useEffect(() => {
+    let alive = true;
+    if (decodedArt.has(id)) {
+      setShown({ id, src });
+      setMissing(false);
+      return;
+    }
+    preloadArt(id, src)
+      .then(() => { if (alive) { setShown({ id, src }); setMissing(false); } })
+      .catch(() => { if (alive) setMissing(true); });
+    return () => { alive = false; };
+  }, [id, src]);
   const label = decorative ? '' : (alt ?? '插圖');
-  if (missing || !hasArt(id)) {
+  if (!shown && (missing || !hasArt(id))) {
     return (
       <span
         className={`art-slot art-placeholder${decorative ? ' art-placeholder-decoration' : ''}${className ? ` ${className}` : ''}`}
@@ -75,14 +91,51 @@ function ArtImage({
   return (
     <img
       className={`art-slot${className ? ` ${className}` : ''}`}
-      data-art-id={id}
-      src={artMediaUrl(`art/${id}.webp`)}
+      data-art-id={shown?.id ?? id}
+      src={shown?.src ?? src}
       alt={label}
       aria-hidden={decorative || undefined}
       draggable={false}
+      onLoad={(e) => { rememberDecoded(shown?.id ?? id, e.currentTarget); }}
       onError={() => setMissing(true)}
     />
   );
+}
+
+
+/**
+ * 看板 #1330：換頁/答錯換圖時，新圖載入+解碼完成前保留上一張已解碼的圖，
+ * 不露出灰白 placeholder。已解碼的圖留在模組快取重用（上限 80 張，LRU 淘汰），
+ * 同一張第二次出現直接顯示、不再等解碼。
+ */
+const decodedArt = new Map<string, HTMLImageElement>();
+let lastShownBg: { id: string; src: string } | null = null;
+
+function rememberDecoded(id: string, img: HTMLImageElement) {
+  decodedArt.delete(id);
+  decodedArt.set(id, img);
+  while (decodedArt.size > 80) {
+    const oldest = decodedArt.keys().next().value;
+    if (oldest === undefined) break;
+    decodedArt.delete(oldest);
+  }
+}
+
+function preloadArt(id: string, src: string): Promise<HTMLImageElement> {
+  const cached = decodedArt.get(id);
+  if (cached) return Promise.resolve(cached);
+  const img = new Image();
+  img.src = src;
+  const ready = typeof img.decode === 'function'
+    ? img.decode().then(() => img)
+    : new Promise<HTMLImageElement>((resolve, reject) => {
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error(id));
+      });
+  return ready.then((loaded) => {
+    rememberDecoded(id, loaded);
+    return loaded;
+  });
 }
 
 /** 一排星星（計分用），取代文字星星。 */
@@ -134,6 +187,30 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
     setTriedId(id);
     setMissing(false);
   }
+  // #1330: keep the previous decoded background (even across screen
+  // remounts) until the requested one has loaded and decoded.
+  const [shown, setShown] = useState<{ id: string; src: string } | null>(() => lastShownBg);
+  const src = artMediaUrl(`art/${id}.webp`);
+  useEffect(() => {
+    let alive = true;
+    if (decodedArt.has(id)) {
+      const next = { id, src };
+      lastShownBg = next;
+      setShown(next);
+      setMissing(false);
+      return;
+    }
+    preloadArt(id, src)
+      .then(() => {
+        if (!alive) return;
+        const next = { id, src };
+        lastShownBg = next;
+        setShown(next);
+        setMissing(false);
+      })
+      .catch(() => { if (alive) setMissing(true); });
+    return () => { alive = false; };
+  }, [id, src]);
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)');
     const onChange = (e: MediaQueryListEvent) => setVariant(e.matches ? 'phone' : 'tablet');
@@ -141,12 +218,12 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
   return (
-    <div className="screen-bg" data-testid="screen-bg" data-bg-id={id} data-requested-bg-id={requestedId} data-art-missing={missing || !hasArt(id) || undefined} aria-hidden="true">
-      {!missing && hasArt(id) && (
+    <div className="screen-bg" data-testid="screen-bg" data-bg-id={shown?.id ?? id} data-requested-bg-id={requestedId} data-art-missing={!shown && (missing || !hasArt(id)) || undefined} aria-hidden="true">
+      {(shown || (!missing && hasArt(id))) && (
         <img
-          key={id}
+          key={shown?.id ?? id}
           className="screen-bg-img"
-          src={artMediaUrl(`art/${id}.webp`)}
+          src={shown?.src ?? src}
           alt=""
           draggable={false}
           onError={() => setMissing(true)}
