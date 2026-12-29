@@ -132,8 +132,22 @@ function CharStroke({
     // HanziWriter treats every touchstart and document touchend as a stroke
     // boundary. A second finger (even outside the board) must discard the
     // pending stroke before either of its releases can grade it.
+    // The writer also shares document-level mouseup and touchend listeners.
+    // Interrupt a stroke from the other input source without swallowing an
+    // independent control outside the writing surface.
+    const cancelForeignStart = (event: MouseEvent | TouchEvent) => {
+      cancel();
+      if (host.contains(event.target as Node)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
     const onDocumentTouchStart = (event: TouchEvent) => {
-      if (active && event.touches?.length > 1) cancel();
+      if (activeMouse) cancelForeignStart(event);
+      else if (active && event.touches?.length > 1) cancel();
+    };
+    const onDocumentMouseStart = (event: MouseEvent) => {
+      if (active) cancelForeignStart(event);
     };
     const start = (event: TouchEvent) => {
       if (!canWrite() || event.touches?.length > 1) {
@@ -145,7 +159,7 @@ function CharStroke({
       active = true;
     };
     const end = () => {
-      if (active && !canWrite()) cancel();
+      if (activeMouse || (active && !canWrite())) cancel();
       active = false;
     };
     const mouseStart = (event: MouseEvent) => {
@@ -158,33 +172,43 @@ function CharStroke({
       if (event.button === 0) activeMouse = true;
     };
     const mouseEnd = (event: MouseEvent) => {
-      if (activeMouse && (!canWrite() || event.button !== 0)) cancel();
+      if (active || (activeMouse && (!canWrite() || event.button !== 0))) cancel();
       activeMouse = false;
     };
     const move = () => { if (!canWrite()) cancel(); };
+    const touchMove = (event: TouchEvent) => {
+      if (activeMouse && host.contains(event.target as Node)) event.stopPropagation();
+      move();
+    };
+    const mouseMove = (event: MouseEvent) => {
+      if (active && host.contains(event.target as Node)) event.stopPropagation();
+      move();
+    };
     // Capture before HanziWriter's document-level release listener, including
     // the interval between pagehide and pageshow on a restored page.
-    document.addEventListener('touchstart', onDocumentTouchStart, true);
+    document.addEventListener('touchstart', onDocumentTouchStart, { capture: true, passive: false });
+    document.addEventListener('mousedown', onDocumentMouseStart, true);
     host.addEventListener('touchstart', start, { capture: true, passive: false });
     document.addEventListener('touchend', end, true);
     document.addEventListener('touchcancel', cancel, true);
     host.addEventListener('mousedown', mouseStart, true);
     document.addEventListener('mouseup', mouseEnd, true);
-    document.addEventListener('touchmove', move, true);
-    document.addEventListener('mousemove', move, true);
+    document.addEventListener('touchmove', touchMove, true);
+    document.addEventListener('mousemove', mouseMove, true);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     window.addEventListener('blur', cancel);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       document.removeEventListener('touchstart', onDocumentTouchStart, true);
+      document.removeEventListener('mousedown', onDocumentMouseStart, true);
       host.removeEventListener('touchstart', start, true);
       document.removeEventListener('touchend', end, true);
       document.removeEventListener('touchcancel', cancel, true);
       host.removeEventListener('mousedown', mouseStart, true);
       document.removeEventListener('mouseup', mouseEnd, true);
-      document.removeEventListener('touchmove', move, true);
-      document.removeEventListener('mousemove', move, true);
+      document.removeEventListener('touchmove', touchMove, true);
+      document.removeEventListener('mousemove', mouseMove, true);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', cancel);
