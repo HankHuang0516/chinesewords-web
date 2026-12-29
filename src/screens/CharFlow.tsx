@@ -203,8 +203,10 @@ function CharStroke({
       if (active && host.contains(event.target as Node)) event.stopPropagation();
       if (activeMouse && !canWrite()) interrupt();
     };
-    const onMouseEnd = () => {
-      if (active || (activeMouse && !canWrite())) interrupt();
+    const onMouseEnd = (event: MouseEvent) => {
+      // mouseup can be emitted for a secondary button while the primary
+      // button remains down. It must not finish the primary stroke.
+      if (active || (activeMouse && (!canWrite() || event.button !== 0))) interrupt();
       activeMouse = false;
     };
     window.addEventListener('blur', interrupt);
