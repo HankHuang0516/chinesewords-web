@@ -1,0 +1,18 @@
+[
+  {
+    "id": "k1-l05-char-07",
+    "text": "什麼的麼",
+    "zhuyin": "ㄕㄣˊ ˙ㄇㄜ ˙ㄉㄜ ˙ㄇㄜ",
+    "kind": "char",
+    "lesson": "k1-05",
+    "file": "public/voice/k1-05/k1-l05-char-07.mp3",
+    "uses": [
+      { "kind": "char", "lesson": "hanlin-g1-b-l04" },
+      { "kind": "char", "lesson": "hanlin-g1-b-l12" },
+      { "kind": "char", "lesson": "k1-05" },
+      { "kind": "char", "lesson": "nani-g1-a-l05" }
+    ],
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "note": "老師聲音；「什麼的」新錄、尾字「麼」取自原「什麼」錄音接上。尾字是輕聲，辨識單獨聽會寫成「夢」，不要用一般辨識判尾字，寫成「嗎／嘛」才算錯（看板 #1416）"
+  }
+]
