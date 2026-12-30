@@ -12,9 +12,12 @@ import { classifyEntrances, countTeacherVoice, loadCoverage, parseTeacherFiles }
 // 清單 2989 檔，下調至 distinct 14729、occurrence 22526。同日後續批次
 // （cw#764／cw#765）上正式站（5fcaa0c6f）後清單 4838 檔，實測下調至
 // distinct 13233、occurrence 19938。
+// 2026-12-31 正式站 1f1555b7b（cw#904/#905/#906/#910 挖空題與故事批次）
+// 清單 7311 檔，muse-16 自己重算、muse-22 獨立核對未解釋 0，實測下調至
+// distinct 12757、occurrence 19271。
 // 重錄成老師聲音並更新清單後數字下降；上限只能往下調，不准往上放寬。
-const NOT_TEACHER_FILES_BASELINE = 13233;
-const NOT_TEACHER_OCC_BASELINE = 19938;
+const NOT_TEACHER_FILES_BASELINE = 12757;
+const NOT_TEACHER_OCC_BASELINE = 19271;
 
 describe('board996 voice coverage', () => {
   it('全站入口對帳：未解釋 0、B 不超過基準 795（等 Mac 老師清單）', () => {
