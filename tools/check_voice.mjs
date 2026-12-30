@@ -52,12 +52,16 @@ for (const e of entries) {
     continue;
   }
   const short = file.slice('public/voice/'.length);
+  // 現在的程式不會播這兩種（12/30 正式站實測：答對念的是整句、學完一個字沒有另外念）：
+  // 檔案留著，不預先下載，也不算進單課大小。
+  const unplayed = kind === 'char_done' || text.startsWith('答對了！');
   for (const scope of new Set([lesson, ...(e.uses ?? []).map(u => u.lesson)])) {
     if (!scopePattern.test(scope)) { problems.push(`課程欄位錯誤：${id} ${scope}`); continue; }
     catalog(scope).files[text] = short;
     const uses = [ ...e.uses ?? [], { lesson, kind }];
+    if (unplayed) continue;
     if (scope === 'common' ? lesson === 'common' && kind !== 'card' :
-        uses.some(u => u.lesson === scope && ['char', 'char_done', 'word'].includes(u.kind))) {
+        uses.some(u => u.lesson === scope && ['char', 'word'].includes(u.kind))) {
       catalog(scope).warm.push(short);
     }
   }
@@ -82,7 +86,7 @@ for (const e of entries) {
   bytes += size;
   if (size <= 1024) problems.push(`檔案過小：${id} ${size} bytes`);
   if (size > 200_000) warn(`單檔超過 200 KB：${id} ${size} bytes`);
-  totals.set(lesson, (totals.get(lesson) ?? 0) + size);
+  if (!unplayed) totals.set(lesson, (totals.get(lesson) ?? 0) + size);
   // 看板 #639：每一支音檔全數走完 MP3 frames（含 --ci-baseline 與
   // .mp3.b64），截斷/壞 header/時長異常必失敗，不再只驗檔頭。
   if (!offlineTree && !decodedNames.has(file)) {
