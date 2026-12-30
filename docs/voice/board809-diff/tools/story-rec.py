@@ -1,6 +1,6 @@
 # 故事頁整批補錄（可中斷續跑；要停建 STOP）：照句號拆段 → 一次一個種子 → 放慢 → 剪頭尾爆音 → mp3 再過三關 → 全段過了才接成一頁。沒過的段才加種子、第三輪起在逗號拆短
 #   排隊照 polite 的規則（跟教學影片旁白同一排，一段約 10 分鐘就放開）
-import sys,os,json,time,subprocess,collections,re,hashlib; T='/Volumes/ProjectsData/tts'; D=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path[:0]=[T+'/say/k1029',T]; os.environ['HF_HOME']=T+'/hf-cache'
+import sys,os,json,time,subprocess,collections,re,hashlib; T=os.environ.get('TTS_DIR','/Volumes/ProjectsData/tts'); D=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path[:0]=[T+'/say/k1029',T]; os.environ['HF_HOME']=T+'/hf-cache'
 import bind809 as BD; GO=T+'/say/GO-STORY'
 import dbl, tailgate, numpy as np, librosa, hear, spk; from odd import times; from clean import clean; from voicelib import load,fade,SR,rms,active; from slowrate import target; import batch809 as B9
 src=open(T+'/voicelib.py',encoding='utf-8').read().replace('-16 - lufs','-17 - lufs'); ns={}; exec(src,ns); enc=ns['enc']; ns2={}; exec(src.replace("'64k'","'48k'"),ns2); enc48=ns2['enc']
@@ -49,6 +49,7 @@ def rebind(R):
         ok,why=now.allow(r['id'],r['text'],r['z'])
         if ok: keep.append(r)
         else: log(f"  不錄 {r['id']}：{why}")
+    assert len({r['id'] for r in keep})==len(keep),'清單有重複的 id，先去重再錄'
     ids={r['id']:r for r in keep}
     for i in list(X):
         r=ids.get(i)
@@ -92,7 +93,7 @@ def main():
             cs={x[0] for x in bad if x[0]}; ck=[k for k in ks if cs&set(P[k]['t'])] if len(ks)>1 or cs else []
             for k in ck:
                 if P[k].get('pg',0)<3 and P[k]['rd']<len(SEEDS): P[k]['pg']=P[k].get('pg',0)+1; P[k]['prev']=P[k]['ok']; P[k]['ok']=None
-        X=json.load(open(D+'pages.json')) if os.path.exists(D+'pages.json') else {}; X[i]=r2; json.dump(X,open(D+'pages.json','w'),ensure_ascii=False,indent=0); log(f"  頁 {i} {'過' if not r2['why'] else '要看：'+'；'.join(r2['why'])} {m['dur']} 秒 每字 {m['per']} 聲紋 {m['sim']} {r2['kb']}KB")
+        X=json.load(open(D+'pages.json')) if os.path.exists(D+'pages.json') else {}; X[i]=r2; (json.dump(X,open(D+'pages.json.tmp','w'),ensure_ascii=False,indent=0),os.replace(D+'pages.json.tmp',D+'pages.json')); log(f"  頁 {i} {'過' if not r2['why'] else '要看：'+'；'.join(r2['why'])} {m['dur']} 秒 每字 {m['per']} 聲紋 {m['sim']} {r2['kb']}KB")
     for i in order:
         X=json.load(open(D+'pages.json')) if os.path.exists(D+'pages.json') else {}
         if all(P[k]['ok'] for k in order[i]) and X.get(i,{}).get('text')!=P['_text'][i]: finish(i)

@@ -1,11 +1,12 @@
 """舊合成女聲的故事頁：開錄前照現版（art/b-impl 最新）算清單，逐頁綁來源（#809，bind809.py）。
   make.py g1|g2|g3|g4|g5h|g5n|g6     寫 <批>/rows.json（要有放行檔 say/GO-STORY，沒有就結束碼 4）
   make.py dry [輸出夾]                七批乾跑：每一頁列 保留／待錄／失敗重試／改文重錄／排除＋理由＋來源，不寫 rows.json、不錄"""
-import json,re,sys,os,collections; T='/Volumes/ProjectsData/tts'; D=T+'/say/story1202/'; sys.path.insert(0,T); import bind809 as BD
+import json,re,sys,os,collections; T=os.environ.get('TTS_DIR','/Volumes/ProjectsData/tts'); D=T+'/say/story1202/'; sys.path.insert(0,T); import bind809 as BD
 BK={'g1':r'\w+-g1','g2':r'\w+-g2','g3':r'\w+-g3','g4':r'\w+-g4','g5h':'hanlin-g5','g5n':'nani-g5','g6':r'\w+-g6'}; J=lambda p,d: json.load(open(p)) if os.path.exists(p) else d; GO=T+'/say/GO-STORY'
 SEEDS=[41,7,19,131,271,433,601,877]; assert f'SEEDS={SEEDS}'.replace(' ','') in open(D+'g1/rec.py').read().replace(' ','')
 def state809():
     s={}
+    if not os.path.exists(T+'/batch809/state.jsonl'): return s
     for l in open(T+'/batch809/state.jsonl',encoding='utf-8'):
         try: r=json.loads(l); s[r['id']]=r
         except ValueError: pass
@@ -29,14 +30,20 @@ def build(b,now,eng,old):
         R.append({**r,'decision':d,'reason':w})
     return R
 REC=('待錄','失敗重試','改文重錄')
+def uniq(R):
+    """同一句出現在兩頁時共用同一個檔（id 相同）→ 只錄一次。口徑：頁數＝故事頁，檔數＝不同的 id。同一個 id 卻不同字或不同標音就停"""
+    o={}
+    for r in R:
+        q=o.setdefault(r['id'],{**r,'pages':[]}); assert (q['text'],q['z'],q['file'])==(r['text'],r['z'],r['file']),('同一個 id 內容不同',r['id']); q['pages'].append(f"{r['lesson']}:{r['page']}")
+    return list(o.values())
 def main(a):
     if a!='dry' and not os.path.exists(GO): print('故事先不錄：等 #809 差異表核對完（沒有 say/GO-STORY）'); return 4
     now=BD.Now(fetch=not os.environ.get('BIND_NOFETCH')); eng=BD.engine('story1202|'+str(SEEDS)); old=state809(); print('來源',now.commit,'當版清單',now.list_sha,'凍結',now.frozen[:9],'模型',eng['model'][:9],'參考音',eng['ref'][:9],'參數',eng['params'][:9])
     if a=='dry':
         o=sys.argv[2] if len(sys.argv)>2 else D+'dry'; os.makedirs(o,exist_ok=True); A=collections.Counter()
         for b in BK:
-            R=build(b,now,eng,old); c=collections.Counter(r['decision'] for r in R); A+=c; n=sum(len(r['z']) for r in R if r['decision'] in REC); open(f'{o}/story-dryrun-{b}.jsonl','w',encoding='utf-8').write(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in R)); print(b,len(R),'頁',dict(c),'要錄',sum(c[k] for k in REC),'頁',n,'字',BD.filesha(f'{o}/story-dryrun-{b}.jsonl')[:9])
-        print('合計',sum(A.values()),dict(A),'要錄',sum(A[k] for k in REC)); return 0
-    R=[r for r in build(a,now,eng,old) if r['decision'] in REC]
-    json.dump([{'id':r['id'],'say':r['text'],'text':r['text'],'z':r['z'],'kind':'sent','lesson':r['lesson'],'file':r['file'],'new':False,'n':1,'g':int(r['lesson'].split('-g')[1][0]),'source':r['source'],'key':r['key']} for r in R],open(D+a+'/rows.json','w'),ensure_ascii=False,indent=0); print(a,len(R),'頁'); return 0
+            R=build(b,now,eng,old); c=collections.Counter(r['decision'] for r in R); A+=c; Q=[r for r in R if r['decision'] in REC]; U=uniq(Q); A['檔']+=len(U); n=sum(len(r['z']) for r in U); open(f'{o}/story-dryrun-{b}.jsonl','w',encoding='utf-8').write(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in R)); print(b,len(R),'頁',dict(c),'要錄',len(Q),'頁＝',len(U),'檔',n,'字',BD.filesha(f'{o}/story-dryrun-{b}.jsonl')[:9])
+        f=A.pop('檔'); print('合計',sum(A.values()),dict(A),'要錄',sum(A[k] for k in REC),'頁＝',f,'檔'); return 0
+    R=[r for r in build(a,now,eng,old) if r['decision'] in REC]; n=len(R); R=uniq(R)
+    json.dump([{'id':r['id'],'say':r['text'],'text':r['text'],'z':r['z'],'kind':'sent','lesson':r['lesson'],'file':r['file'],'new':False,'n':1,'g':int(r['lesson'].split('-g')[1][0]),'source':r['source'],'key':r['key'],'pages':r['pages']} for r in R],open(D+a+'/rows.json','w'),ensure_ascii=False,indent=0); print(a,n,'頁＝',len(R),'檔'); return 0
 if __name__=='__main__': sys.exit(main(sys.argv[1]))

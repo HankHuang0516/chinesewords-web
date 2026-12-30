@@ -3,7 +3,7 @@
   只准跑：原 23,765 筆和現版的交集（一致、改文）。新增／刪除／共用／有檔無索引 一律排除，不會自己開錄
   key（要不要重錄）＝原文＋標音＋模型＋參考音＋參數；commit 只要往前走就逐筆重對，對得上才換蓋新 commit，對不上就重錄"""
 import json,re,subprocess,hashlib,glob,collections,os,functools
-T='/Volumes/ProjectsData/tts'; W=os.environ.get('BIND_REPO','/Volumes/ProjectsData/worktrees-voice/cw-ver'); HAN=re.compile('[\u4e00-\u9fff]'); FROZEN='e0608593628c29e6975436d541e076bc2571c8bb48733d653d1a9a10d73ce70a'
+T=os.environ.get('TTS_DIR','/Volumes/ProjectsData/tts'); REF=os.environ.get('BIND_REF','origin/art/b-impl'); W=os.environ.get('BIND_REPO','/Volumes/ProjectsData/worktrees-voice/cw-ver'); HAN=re.compile('[\u4e00-\u9fff]'); FROZEN='e0608593628c29e6975436d541e076bc2571c8bb48733d653d1a9a10d73ce70a'
 CONTENT=re.compile(r'public/content/(hanlin|nani)-g\d-[ab]-l\d+\.json$'); RUN=('一致','改文')
 git=lambda *a: subprocess.check_output(['git','-C',W,*a]); H=lambda x: hashlib.sha256(x if isinstance(x,bytes) else json.dumps(x,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 def filesha(p):
@@ -22,7 +22,7 @@ def old():
     return o
 class Now:
     """某個 commit 的現版清單：每個檔現在念什麼、標音是什麼、和舊清單比是哪一類"""
-    def __init__(s,ref='origin/art/b-impl',fetch=False):
+    def __init__(s,ref=REF,fetch=False):
         if fetch: git('fetch','-q','origin','art/b-impl')
         s.commit=git('rev-parse',ref+'^{commit}').decode().strip(); assert re.fullmatch('[0-9a-f]{40}',s.commit)
         names=git('ls-tree','-r','--name-only',s.commit,'public/voice','public/content','docs/voice').decode().split('\n')

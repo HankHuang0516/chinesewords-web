@@ -6,7 +6,7 @@
 續跑：ok 的先重算 sha256，對得上才跳過；半成品片段（檔名含種子）留著直接用；要停就建 batch809/STOP，做完手上這一批才停
 過關（都看壓好的 mp3）：辨識逐字讀音全對；停頓 ≤0.85 秒；真峰 ≤-1.0 dBTP；LUFS -19～-16；每字 0.13～0.60 秒"""
 import sys, os, re, json, glob, time, signal, hashlib, subprocess, collections, argparse
-T = '/Volumes/ProjectsData/tts'; sys.path.insert(0, T); B = T + '/batch809'; PY = T + '/venv-breezy/bin/python'; FF = '/opt/homebrew/bin/ffmpeg'
+T = os.environ.get('TTS_DIR','/Volumes/ProjectsData/tts'); sys.path.insert(0, T); B = T + '/batch809'; PY = T + '/venv-breezy/bin/python'; FF = '/opt/homebrew/bin/ffmpeg'
 ENV = {**os.environ, 'HF_HOME': T + '/hf-cache', 'PYTHONUTF8': '1', 'HF_HUB_OFFLINE': '1'}; SEEDS = [41, 42, 43, 777, 2026, 7, 57]; KINDS = ['story', 'sent']; SR = 24000
 STATE = B + '/state.jsonl'; [os.makedirs(B + d, exist_ok=True) for d in ('/wav', '/out', '/tmp', '/log', '/slow', '/tmps')]; from slowrate import target; import bind809 as BD
 ZH = re.compile(r'[\u4e00-\u9fff]'); SYL = re.compile(r'˙?[\u3105-\u3129]+[ˊˇˋ˙]?'); kind = lambda i: i.split('-')[-2]; lesson = lambda i: i.rsplit('-', 2)[0]
@@ -87,7 +87,7 @@ def split(text, z, most=40):      # 先只照句號、問號拆（整句念比�
         out.append({'t': p, 'z': z[k:k + n], 'gap': 0.45 if re.search(r'[。！？；」]$', p.strip()) else 0.30}); k += n
     return out
 def homophones():        # 讀音 → 常用、只有一個音的字（難念的字餵它；判定還是照原字的讀音）
-    D = json.load(open('/Volumes/ProjectsData/tts/zydict.json'))['ZYT']; C = collections.Counter(c for l in glob.glob(B + '/manifest/*.jsonl') for x in open(l, encoding='utf-8') for c in ZH.findall(json.loads(x)['text'])); H = {}
+    D = json.load(open(T + '/zydict.json'))['ZYT']; C = collections.Counter(c for l in glob.glob(B + '/manifest/*.jsonl') for x in open(l, encoding='utf-8') for c in ZH.findall(json.loads(x)['text'])); H = {}
     for c, zs in D.items():
         if len(zs) == 1 and C[c] >= 15: H.setdefault(zs[0], []).append(c)
     for z in H: H[z] = sorted(H[z], key=lambda c: -C[c])[:4]
