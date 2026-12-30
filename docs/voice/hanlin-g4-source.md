@@ -102,3 +102,7 @@
 ## 看板 #809 老師補錄（2026-12-25）
 
 故事裡原本沒有聲音檔的頁，共 2 段（新增 2 段，條目在 `docs/voice/manifest-additions-story31.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #809 老師補錄（2026-12-25）
+
+小測驗挖空題念的那一句，空格是一聲叮，共 153 段（新增 153 段，條目在 `docs/voice/manifest-additions-ding1227.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
