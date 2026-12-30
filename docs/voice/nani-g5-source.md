@@ -122,3 +122,7 @@
 ## 看板 #809 老師補錄（2026-12-25）
 
 故事裡原本沒有聲音檔的頁，共 1 段（新增 1 段，條目在 `docs/voice/manifest-additions-story31.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #809 老師補錄（2026-12-25）
+
+故事裡原本沒有聲音檔的頁，共 1 段（新增 1 段，條目在 `docs/voice/manifest-additions-story31.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
