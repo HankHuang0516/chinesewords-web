@@ -42,9 +42,9 @@ test('合成版等待教材時客製化注音切換鎖住',async()=>{await open(
 test('合成版等待教材時不能取消待寫字',async()=>{await open();const char=el('exam-char-拍');const initial=char.getAttribute('aria-pressed');click(el('exam-start'));const locked=char.disabled;click(char);const visible=char.getAttribute('aria-pressed');await release();console.log('char locked',locked,'initial',initial,'visible after click',visible,'saved includes',!!saved().records['拍']);expect(locked).toBe(true);expect(visible).toBe(initial);});
 test('合成版同一事件輪開始後不能切換注音或取消字',async()=>{
  await open();const hint=el('exam-zhuyin-hint'), char=el('exam-char-拍'), start=el('exam-start');
- const h=hint.getAttribute('aria-pressed'), c=char.getAttribute('aria-pressed');
+ const h=hint.getAttribute('aria-checked'), c=char.getAttribute('aria-pressed');
  act(()=>{start.click();hint.click();char.click()});
- const changed=[hint.getAttribute('aria-pressed'),char.getAttribute('aria-pressed')];
+ const changed=[hint.getAttribute('aria-checked'),char.getAttribute('aria-pressed')];
  await release();
  console.log('same turn hint/char',h,c,'after',changed.join(','),'saved',saved().zhuyinHint,!!saved().records['拍']);
  expect(changed).toEqual([h,c]);
@@ -52,10 +52,10 @@ test('合成版同一事件輪開始後不能切換注音或取消字',async()=>
 test('一般選字和注音可以修改，教材404回到選範圍後仍可操作',async()=>{
  await open();const hint=el('exam-zhuyin-hint'),char=el('exam-char-拍');
  expect(hint.disabled).toBe(false);expect(char.disabled).toBe(false);click(hint);click(char);
- expect(hint.getAttribute('aria-pressed')).toBe('true');expect(char.getAttribute('aria-pressed')).toBe('false');
+ expect(hint.getAttribute('aria-checked')).toBe('true');expect(char.getAttribute('aria-pressed')).toBe('false');
  click(el('exam-start'));await act(async()=>ctx.reject!(new Error('404')));
  expect(hint.disabled).toBe(false);expect(char.disabled).toBe(false);click(hint);click(char);
- expect(hint.getAttribute('aria-pressed')).toBe('false');expect(char.getAttribute('aria-pressed')).toBe('true');
+ expect(hint.getAttribute('aria-checked')).toBe('false');expect(char.getAttribute('aria-pressed')).toBe('true');
  console.log('normal and 404 recovery unlocked');
 });
 for(const [name, choose] of [
