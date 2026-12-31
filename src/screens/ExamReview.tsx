@@ -14,6 +14,11 @@ import {
 } from '../exam-review/review';
 import './exam-review.css';
 import { passThreshold } from '../exam-review/review';
+import {
+  advanceTrace, applyTraceFinish, clampTraceReps, traceProgressMatches, traceScopeKey, traceStageOnStart,
+  TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
+} from '../exam-review/review';
+import { CharStroke } from './CharFlow';
 
 // 看板 #952：期中／期末考總複習。入口在首頁年級列下方整寬橫幅（Hank 回 A 定案）。
 const PUBLISHERS = [
@@ -22,7 +27,7 @@ const PUBLISHERS = [
   { id: 'hanlin', name: '翰林版' },
 ] as const;
 
-type Phase = 'select' | 'writing' | 'round-end' | 'report';
+type Phase = 'select' | 'trace' | 'writing' | 'round-end' | 'report';
 
 /** 首頁「期中／期末總複習」那塊黏土木牌：標題和主要按鈕共用同一張圖。
  *  要在畫面畫的時候才算：正式版的圖網址表載好之後才查得到，放在模組最外層會讓整個 App 開不起來。 */
@@ -166,6 +171,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   const [exam, setExam] = useState<ExamMode>('final');
   const selectScrollY = useRef(0);
   const [phase, setPhase] = useState<Phase>('select');
+  const [trace, setTrace] = useState<TraceProgress | null>(null);
   const [session, setSession] = useState<ExamSession | null>(readSession);
   const [charData, setCharData] = useState<Record<string, CharData>>({});
   const [loading, setLoading] = useState(false);
@@ -243,6 +249,8 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   }, [index, publisher, grade, term, picked]);
 
   const [changedElsewhere, setChangedElsewhere] = useState(false);
+  const [traceSaveError, setTraceSaveError] = useState(false);
+  const traceRetry = useRef<(() => void) | null>(null);
   const save = (s: ExamSession | null) => {
     if (saveSession(session, s)) { setChangedElsewhere(false); return true; }
     written.current = null;
@@ -253,6 +261,13 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   };
   const persist = (s: ExamSession | null) => {
     if (!save(s)) return false;
+    setSession(s);
+    return true;
+  };
+  // 描寫轉場存失敗要停留原畫面提示，不跳回選範圍（看板卡 1443 Dot 最後一項）。
+  const persistStay = (s: ExamSession) => {
+    if (!saveSession(session, s)) return false;
+    setChangedElsewhere(false);
     setSession(s);
     return true;
   };
@@ -301,7 +316,18 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         return;
       }
       setCharData(map);
-      if (!persist(s)) return;
+      // 看板卡 1443：先描寫開著且不是續寫舊進度時，先描完全部字才進原總複習。
+      const writingStarted = s.round > 1 || s.cursor > 0 || Object.values(s.records).some((r) => r.done || r.first !== null);
+      const traceChars = resume ? Object.keys(s.records) : (scope?.chars.map((c) => c.char) ?? Object.keys(s.records));
+      const stage = traceStageOnStart(settings, resume ? s.traceStage : null, traceScopeKey(s.publisher, s.grade, s.term, s.exam), traceChars, resume && writingStarted);
+      if ((settings.traceFirst || s.traceStage) && JSON.stringify(s.traceStage ?? null) !== JSON.stringify(stage)) { if (!persist({ ...s, traceStage: stage })) return; } else if (!persist(s)) return;
+      if (stage.phase === 'tracing') {
+        setTrace(stage);
+        update((latest) => ({ ...latest, traceProgress: stage }));
+        window.history.pushState({ examReview: 'trace' }, '');
+        setPhase('trace');
+        return;
+      }
       // 看板 #979：開始寫加一筆瀏覽紀錄，返回先回選範圍（保留選擇），
       // 再返回才回上一層，不跳級回首頁。
       window.history.pushState({ examReview: 'writing' }, '');
@@ -360,6 +386,61 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     </header>
   );
 
+  if (phase === 'trace' && trace) {
+    const char = trace.chars[trace.index];
+    const data = char ? charData[char] : undefined;
+    const totalReps = trace.chars.length * trace.reps;
+    const doneReps = trace.index * trace.reps + trace.rep;
+    return (
+      <main className="screen flow-screen flow-stroke clay-stroke exam-screen" style={plankSkin()}>
+        <header className="topbar">
+          <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回選範圍"
+            data-testid="btn-exam-trace-back" onClick={() => window.history.back()}>
+            <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
+          </button>
+          <h1 className="map-title">先描寫</h1>
+          <span className="topbar-spacer" aria-hidden />
+        </header>
+        <p className="exam-progress" data-testid="exam-trace-progress" role="status">
+          <b>先描寫・第 {trace.index + 1}／共 {trace.chars.length} 個字<span className="exam-progress-sep">・</span>第 {trace.rep + 1}／{trace.reps} 遍</b>
+          <span>描完全部字就開始總複習，描寫不計分</span>
+        </p>
+        {traceSaveError && (
+          <p role="alert">進度暫時存不起來，先停在這裡，不要關掉。{' '}
+            <button type="button" onClick={() => traceRetry.current?.()}>再試一次</button>
+          </p>
+        )}
+        <div className="exam-trace-bar" aria-hidden>
+          <span style={{ width: `${totalReps ? (doneReps / totalReps) * 100 : 0}%` }} />
+        </div>
+        {data ? (
+          <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay traceOnly onWritingDone={() => {
+            const attempt = () => {
+              const next = advanceTrace(trace);
+              const stage = session?.traceStage
+                ? { ...session.traceStage, ...(next ?? {}), phase: next ? 'tracing' as const : 'writing' as const } : null;
+              const ok = applyTraceFinish(
+                () => !session || !stage || persistStay({ ...session, traceStage: stage }),
+                () => {
+                  setTraceSaveError(false); traceRetry.current = null;
+                  if (next) { setTrace(next); update((latest) => ({ ...latest, traceProgress: next })); }
+                  else {
+                    setTrace(null);
+                    update((latest) => ({ ...latest, traceProgress: null }));
+                    setPhase(session && session.cursor >= session.queue.length ? 'round-end' : 'writing');
+                  }
+                });
+              if (!ok) { traceRetry.current = attempt; setTraceSaveError(true); }
+            };
+            attempt();
+          }} />
+        ) : (
+          <p role="status">載入中…</p>
+        )}
+      </main>
+    );
+  }
+
   if (phase === 'writing' && session) {
     const char = session.queue[session.cursor];
     const data = char ? charData[char] : undefined;
@@ -389,7 +470,8 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             zhuyinHint={session.zhuyinHint ? data.zhuyin : undefined}
             nextLabel={session.cursor + 1 >= session.queue.length ? '看結果' : '下一個字'}
             onResult={(score) => {
-              const scored = applyScore(session, char, score);
+              const scored0 = applyScore(session, char, score);
+              const scored = scored0.traceStage ? { ...scored0, traceStage: { ...scored0.traceStage, phase: 'submitted' as const } } : scored0;
               if (save(scored)) written.current = scored;
             }}
             onNext={() => {
@@ -572,10 +654,10 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                     <b>注音提示</b>
                     <small>寫字時，白紙上方顯示注音（預設關）</small>
                   </div>
-                  <button type="button" className={`exam-chip${settings.zhuyinHint ? ' on' : ''}`}
-                    aria-pressed={Boolean(settings.zhuyinHint)} disabled={loading} data-testid="exam-zhuyin-hint"
+                  <button type="button" role="switch" className={`exam-switch${settings.zhuyinHint ? ' on' : ''}`}
+                    aria-checked={Boolean(settings.zhuyinHint)} aria-label="注音提示" disabled={loading} data-testid="exam-zhuyin-hint"
                     onClick={() => setZhuyinHint(!settings.zhuyinHint)}>
-                    {settings.zhuyinHint ? '開' : '關'}
+                    <span className="exam-switch-knob" aria-hidden />
                   </button>
                 </div>
                 <p className="exam-label">挑要寫的字</p>
@@ -620,6 +702,56 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         ) : (
           <>
             <div className="exam-row"><span>要寫的字（重複只算一次）</span><b data-testid="exam-char-count">{scope?.chars.length ?? 0} 字</b></div>
+            {(() => {
+              const reps = clampTraceReps(settings.traceReps);
+              const chars = scope?.chars.map((c) => c.char) ?? [];
+              const key = traceScopeKey(publisher, grade, term, exam);
+              const saved: TraceProgress | null = settings.traceProgress ?? null;
+              const started = Boolean(saved && (saved.index > 0 || saved.rep > 0));
+              const matches = traceProgressMatches(saved, key, chars, reps);
+              const resumableTrace = Boolean(settings.traceFirst && matches && started);
+              const staleTrace = Boolean(settings.traceFirst && saved && !matches && started);
+              return (
+                <div className="exam-trace-option" data-testid="exam-trace-option">
+                  <div className="exam-hint-toggle exam-trace-toggle">
+                    <div>
+                      <b>先描寫再開始</b>
+                      <small>每個字先描寫，描完才開始總複習（平常關著）</small>
+                    </div>
+                    <button type="button" role="switch" className={`exam-switch${settings.traceFirst ? ' on' : ''}`}
+                      aria-checked={Boolean(settings.traceFirst)} aria-label="先描寫再開始" disabled={loading} data-testid="exam-trace-first"
+                      onClick={() => { if (pendingStart.current === null) update((latest) => ({ ...latest, traceFirst: !latest.traceFirst })); }}>
+                      <span className="exam-switch-knob" aria-hidden />
+                    </button>
+                  </div>
+                  {(
+                    <div className={`exam-trace-reps${settings.traceFirst ? '' : ' is-off'}`} aria-disabled={!settings.traceFirst}>
+                      <span>每字先描寫</span>
+                      <span className="exam-stepper">
+                        <button type="button" aria-label="描寫遍數減一" data-testid="exam-trace-reps-minus"
+                          disabled={loading || !settings.traceFirst || reps <= TRACE_REPS_MIN}
+                          onClick={() => update((latest) => ({ ...latest, traceReps: clampTraceReps(clampTraceReps(latest.traceReps) - 1) }))}>−</button>
+                        <b data-testid="exam-trace-reps">{reps}</b>
+                        <button type="button" aria-label="描寫遍數加一" data-testid="exam-trace-reps-plus"
+                          disabled={loading || !settings.traceFirst || reps >= TRACE_REPS_MAX}
+                          onClick={() => update((latest) => ({ ...latest, traceReps: clampTraceReps(clampTraceReps(latest.traceReps) + 1) }))}>＋</button>
+                      </span>
+                      <span>遍</span>
+                    </div>
+                  )}
+                  {resumableTrace && (
+                    <p className="exam-note" data-testid="exam-trace-resume" role="status">
+                      上次描到第 {(saved?.index ?? 0) + 1} 個字，按開始寫接著描。
+                    </p>
+                  )}
+                  {staleTrace && (
+                    <p className="exam-note" data-testid="exam-trace-restart" role="status">
+                      範圍或遍數改了，先描寫會從頭開始。
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
             <button type="button" className="exam-big" data-testid="exam-start"
               disabled={loading || !scope || scope.chars.length === 0} onClick={() => void start(false)}>
               開始寫<small>聽聲音，在空白格寫出來</small>

@@ -212,3 +212,82 @@
 #root .exam-chips.center .exam-chip {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
 }
+
+/* 看板卡 1443 先描寫再開始 */
+.exam-trace-option { margin-top: var(--space-16); }
+.exam-trace-toggle { margin-top: 0; }
+.exam-trace-reps {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);
+  margin-top: var(--space-8); padding: var(--space-8) var(--space-16);
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-card);
+  font-weight: 800; font-size: var(--fs-sm); box-sizing: border-box; max-width: 100%;
+}
+.exam-trace-reps .exam-stepper b { min-width: 2em; }
+.exam-trace-reps .exam-stepper { margin-left: auto; }
+#root .exam-trace-reps .exam-stepper button { width: 48px; min-width: 48px; min-height: 48px; }
+.exam-trace-bar {
+  width: min(94vw, 540px); height: 14px; margin: var(--space-12) auto 0;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-pill);
+  overflow: hidden; box-sizing: border-box;
+}
+.exam-trace-bar span { display: block; height: 100%; background: var(--grass); }
+.exam-trace-board {
+  width: max(220px, min(92vw, 54dvh, 540px)); height: max(220px, min(92vw, 54dvh, 540px));
+  margin: var(--space-16) auto; background: var(--card);
+  border: 2px solid var(--line); border-radius: var(--radius-card); box-sizing: border-box;
+}
+.exam-trace-host { width: 100%; height: 100%; touch-action: none; }
+
+/* 看板卡 1443 Hank 改版：滑動開關（照附件 19175 after） */
+#root .exam-switch {
+  position: relative; flex: none; width: 76px; height: 44px; min-height: 44px; padding: 0;
+  border: 3px solid var(--ink); border-radius: var(--radius-pill);
+  background: #b9c4cc; cursor: pointer; box-shadow: inset 0 2px 5px rgb(0 0 0 / .25);
+  transition: background .18s ease;
+}
+#root .exam-switch .exam-switch-knob {
+  position: absolute; top: 50%; left: 4px; width: 32px; height: 32px;
+  transform: translateY(-50%); border-radius: 50%;
+  background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow-1);
+  transition: left .18s ease;
+}
+#root .exam-switch.on { background: var(--grass); }
+#root .exam-switch.on .exam-switch-knob { left: calc(100% - 38px); }
+#root .exam-switch:disabled { opacity: .55; cursor: default; }
+.exam-trace-reps.is-off { opacity: .45; }
+.exam-trace-reps.is-off button { cursor: default; }
+/* 360 進度文字：・處可換行，不從數字中間斷 */
+.exam-progress b { overflow-wrap: normal; word-break: keep-all; }
+@media (max-width: 420px) {
+  .exam-progress b { font-size: var(--fs-sm); }
+}
+/* 先描寫單一畫板放大置中 */
+.exam-screen .exam-trace-single { display: grid; justify-items: center; }
+.exam-screen .exam-trace-single .stroke-main { width: min(92vw, 58dvh, 560px); margin-inline: auto; }
+.exam-screen .exam-trace-single .writer-box { width: 100%; aspect-ratio: 1; }
+.flow-stroke.flow-screen.clay-stroke .exam-trace-single {
+  grid-template-columns: 1fr; width: min(94vw, 560px); margin-inline: auto;
+}
+.flow-stroke.flow-screen.clay-stroke .exam-trace-single .stroke-main { width: 100%; }
+.flow-stroke.flow-screen.clay-stroke .exam-trace-single .writer-box {
+  width: min(100%, 56dvh) !important; margin-inline: auto;
+}
+.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .writer-box {
+  width: min(92vw, 56dvh, 560px) !important;
+}
+.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single {
+  grid-template-columns: 1fr; width: min(94vw, 560px);
+}
+.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .stroke-main { width: 100%; justify-items: center; display: grid; }
+#root main.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .r2-writing-easel {
+  display: block; width: 100%;
+}
+#root main.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .r2-writing-easel > .writer-box {
+  width: min(92vw, 56dvh, 560px) !important; margin-inline: auto;
+}
+/* 看板卡 1443 Dot 必修：390 寬先描寫吉祥物遮米字格左下，縮小下移（不縮畫板）；360/820 不動 */
+@media (min-width: 371px) and (max-width: 430px) {
+  #root main.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .r2-stroke-mascot {
+    width: 22vw; max-height: 13dvh; bottom: 0; left: 1vw;
+  }
+}
