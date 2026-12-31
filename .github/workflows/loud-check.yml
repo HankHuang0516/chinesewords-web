@@ -1,0 +1,26 @@
+# 量已公開的老師錄音響度，只量不改。只有推到這條分支才會跑
+name: loud-check
+on:
+  push:
+    branches: [voice/loud-check]
+permissions:
+  contents: read
+concurrency:
+  group: loud-check
+  cancel-in-progress: true
+jobs:
+  loud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg python3-scipy >/dev/null
+          git init -q media && cd media && git remote add origin https://github.com/$GITHUB_REPOSITORY
+          python3 -c "import json; print('\n'.join('/'+x for x in json.load(open('../tool/loud/list.json'))))" > .git/info/sparse-checkout
+          git config core.sparseCheckout true && git config core.sparseCheckoutCone false
+          git fetch -q --depth 1 --filter=blob:none origin $(cat ../tool/loud/base.txt) && git checkout -q FETCH_HEAD
+      - run: python3 tool/loud/loud.py tool/loud/list.json media 0 1 out.json
+      - uses: actions/upload-artifact@v4
+        with: { name: loud, path: out.json, retention-days: 7 }
