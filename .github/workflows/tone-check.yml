@@ -43,7 +43,7 @@ jobs:
   fit:
     needs: feat
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - id: use
@@ -54,4 +54,4 @@ jobs:
         with: { python-version: '3.10' }
       - run: pip install -q 'numpy<2' torch==2.3.1 --extra-index-url https://download.pytorch.org/whl/cpu && python tone/fit2.py $(cat tone/mode)
       - uses: actions/upload-artifact@v4
-        with: { name: model, path: model.pkl, retention-days: 5 }
+        with: { name: model, path: 'model.*', retention-days: 5 }

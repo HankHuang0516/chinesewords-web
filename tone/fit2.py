@@ -47,6 +47,14 @@ def pair(fn,B,th):
 print('挑中',best); print('各聲調 調（實際→應有）',pair(W[best[1]],B,best[2])); 
 r5=[S[n][i] for n in S if part(n)=='調' and not L[n].get('x') for i in range(len(L[n]['t'])) if L[n]['t'][i]==5]; print('各聲調 tone-me 輕聲字判成 1-5 的比例',np.bincount(T[r5].argmax(1),minlength=6).tolist())
 n0=T[r2][:,1:5].argmax(1); print('各聲調 tone-me 認對',{v+1:f'{np.mean(n0[y2==v]==v):.0%}' for v in range(4)})
+def rows(fn,Q):      # 每段最可疑的字和分數，給試聽頁挑句用
+    out=[]
+    for n,t0,u,c in Q:
+        h=L[n]['h']; t=real(h,t0); k=skip(h,t0); j=[i for i in u if not k[i]]
+        if not j: continue
+        P=fn(np.array([S[n][i] for i in j]),np.array([ctx(t,i,E[S[n][i],0]) for i in j])); d=[float(P[a,t[i]-1]-max(P[a,v] for v in range(4) if v!=t[i]-1)) for a,i in enumerate(j)]; a=int(np.argmin(d)); out.append({'n':n,'u':[u[0],u[-1]],'c':c,'i':j[a],'hear':int(P[a].argmax())+1,'s':round(d[a],3)})
+    return out
+json.dump({k:{'th':float(np.quantile(score(W[k],G),.1)),'ok':rows(W[k],G),'bad':rows(W[k],B)} for k in dict.fromkeys(['tone-me','網',best[1]])},open('model.json','w'))
 torch.save({'nets':[m.state_dict() for m in nets],'name':best[1],'th':best[2]},'model.pkl')
 if len(sys.argv)>1 and sys.argv[1]=='final':
     G,B=clips('驗',2); g,b=score(W[best[1]],G),score(W[best[1]],B); a,c=np.mean(b<best[2]),np.mean(g<best[2]); print(f'RESULT 驗證（只算一次）抓到 {np.sum(b<best[2])}/{len(b)}＝{a:.1%} 誤退 {np.sum(g<best[2])}/{len(g)}＝{c:.1%} →','過' if a>=.9 and c<=.1 else '沒過'); print('各聲調 驗',pair(W[best[1]],B,best[2]))
