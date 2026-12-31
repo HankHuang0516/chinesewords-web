@@ -22,6 +22,57 @@ export interface ExamSettings {
   zhuyinHint?: boolean;
   /** #999 挑要寫的字：key 同 customLessons，值為家長取消打勾的字（保留取消）。 */
   customExcludedChars?: Record<string, string[]>;
+  /** 看板卡 1443 先描寫再開始（Hank 選 A：預設關，想描再打開）。 */
+  traceFirst?: boolean;
+  /** 看板卡 1443 每字先描寫幾遍（預設 2，可改 1–5，記住設定）。 */
+  traceReps?: number;
+  /** 看板卡 1443 描寫進度：中途離開記住描到第幾個字，回來接著描。 */
+  traceProgress?: TraceProgress | null;
+}
+
+/** 看板卡 1443 描寫進度，綁定本次字單、順序與遍數；改範圍或設定就不續跑。 */
+export interface TraceProgress {
+  /** 範圍身分：版本|年級|學期|考試種類。 */
+  scopeKey: string;
+  /** 這次字單（順序即描寫順序）。 */
+  chars: string[];
+  /** 每字遍數。 */
+  reps: number;
+  /** 描到第幾個字（0 起算，下一個要描的）。 */
+  index: number;
+  /** 目前這個字描到第幾遍（0 起算，下一個要描的）。 */
+  rep: number;
+}
+
+export const TRACE_REPS_DEFAULT = 2;
+export const TRACE_REPS_MIN = 1;
+export const TRACE_REPS_MAX = 5;
+
+export function clampTraceReps(n: unknown): number {
+  const v = typeof n === 'number' && Number.isFinite(n) ? Math.round(n) : TRACE_REPS_DEFAULT;
+  return Math.max(TRACE_REPS_MIN, Math.min(TRACE_REPS_MAX, v));
+}
+
+export function traceScopeKey(publisher: string, grade: number, term: Term, exam: ExamMode): string {
+  return `${publisher}|${grade}|${term}|${exam}`;
+}
+
+/** 進度還能不能接著描：同範圍、同字單同順序、同遍數，且位置在範圍內。 */
+export function traceProgressMatches(
+  progress: TraceProgress | null | undefined,
+  scopeKey: string, chars: string[], reps: number,
+): progress is TraceProgress {
+  if (!progress || progress.scopeKey !== scopeKey || progress.reps !== reps) return false;
+  if (progress.chars.length !== chars.length || progress.chars.some((c, i) => c !== chars[i])) return false;
+  return progress.index >= 0 && progress.index < chars.length
+    && progress.rep >= 0 && progress.rep < reps;
+}
+
+/** 描完一遍後的下一步；全部描完回 null。 */
+export function advanceTrace(progress: TraceProgress): TraceProgress | null {
+  if (progress.rep + 1 < progress.reps) return { ...progress, rep: progress.rep + 1 };
+  if (progress.index + 1 < progress.chars.length) return { ...progress, index: progress.index + 1, rep: 0 };
+  return null;
 }
 
 export function customKey(publisher: string, grade: number, term: Term): string {
@@ -314,7 +365,7 @@ export function readExamSettingsSnapshot(): ExamSettings | null {
     if (raw === null) return { ranges: {}, grade6Lesson9: false };
     const j = JSON.parse(raw) as Partial<ExamSettings>;
     if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
-    return { ...j, ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {} };
+    return { ...j, ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {}, traceFirst: Boolean(j.traceFirst), traceReps: clampTraceReps(j.traceReps), traceProgress: j.traceProgress ?? null };
   } catch { return null; }
 }
 

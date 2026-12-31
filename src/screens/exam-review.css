@@ -212,3 +212,27 @@
 #root .exam-chips.center .exam-chip {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
 }
+
+/* 看板卡 1443 先描寫再開始 */
+.exam-trace-option { margin-top: var(--space-16); }
+.exam-trace-toggle { margin-top: 0; }
+.exam-trace-reps {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);
+  margin-top: var(--space-8); padding: var(--space-8) var(--space-16);
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-card);
+  font-weight: 800; font-size: var(--fs-sm); box-sizing: border-box; max-width: 100%;
+}
+.exam-trace-reps .exam-stepper b { min-width: 2em; }
+#root .exam-trace-reps .exam-stepper button { width: 48px; min-width: 48px; min-height: 48px; }
+.exam-trace-bar {
+  width: min(94vw, 540px); height: 14px; margin: var(--space-12) auto 0;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-pill);
+  overflow: hidden; box-sizing: border-box;
+}
+.exam-trace-bar span { display: block; height: 100%; background: var(--grass); }
+.exam-trace-board {
+  width: max(220px, min(92vw, 54dvh, 540px)); height: max(220px, min(92vw, 54dvh, 540px));
+  margin: var(--space-16) auto; background: var(--card);
+  border: 2px solid var(--line); border-radius: var(--radius-card); box-sizing: border-box;
+}
+.exam-trace-host { width: 100%; height: 100%; touch-action: none; }
