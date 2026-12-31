@@ -402,7 +402,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           <span className="topbar-spacer" aria-hidden />
         </header>
         <p className="exam-progress" data-testid="exam-trace-progress" role="status">
-          <b>先描寫・第 {trace.index + 1}／共 {trace.chars.length} 個字・第 {trace.rep + 1}／{trace.reps} 遍</b>
+          <b>先描寫・第 {trace.index + 1}／共 {trace.chars.length} 個字<span className="exam-progress-sep">・</span>第 {trace.rep + 1}／{trace.reps} 遍</b>
           <span>描完全部字就開始總複習，描寫不計分</span>
         </p>
         {traceSaveError && (
@@ -414,7 +414,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           <span style={{ width: `${totalReps ? (doneReps / totalReps) * 100 : 0}%` }} />
         </div>
         {data ? (
-          <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay onWritingDone={() => {
+          <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay traceOnly onWritingDone={() => {
             const attempt = () => {
               const next = advanceTrace(trace);
               const stage = session?.traceStage
@@ -654,10 +654,10 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                     <b>注音提示</b>
                     <small>寫字時，白紙上方顯示注音（預設關）</small>
                   </div>
-                  <button type="button" className={`exam-chip${settings.zhuyinHint ? ' on' : ''}`}
-                    aria-pressed={Boolean(settings.zhuyinHint)} disabled={loading} data-testid="exam-zhuyin-hint"
+                  <button type="button" role="switch" className={`exam-switch${settings.zhuyinHint ? ' on' : ''}`}
+                    aria-checked={Boolean(settings.zhuyinHint)} aria-label="注音提示" disabled={loading} data-testid="exam-zhuyin-hint"
                     onClick={() => setZhuyinHint(!settings.zhuyinHint)}>
-                    {settings.zhuyinHint ? '開' : '關'}
+                    <span className="exam-switch-knob" aria-hidden />
                   </button>
                 </div>
                 <p className="exam-label">挑要寫的字</p>
@@ -718,22 +718,22 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                       <b>先描寫再開始</b>
                       <small>每個字先描寫，描完才開始總複習（平常關著）</small>
                     </div>
-                    <button type="button" className={`exam-chip${settings.traceFirst ? ' on' : ''}`}
-                      aria-pressed={Boolean(settings.traceFirst)} disabled={loading} data-testid="exam-trace-first"
+                    <button type="button" role="switch" className={`exam-switch${settings.traceFirst ? ' on' : ''}`}
+                      aria-checked={Boolean(settings.traceFirst)} aria-label="先描寫再開始" disabled={loading} data-testid="exam-trace-first"
                       onClick={() => { if (pendingStart.current === null) update((latest) => ({ ...latest, traceFirst: !latest.traceFirst })); }}>
-                      {settings.traceFirst ? '開' : '關'}
+                      <span className="exam-switch-knob" aria-hidden />
                     </button>
                   </div>
-                  {settings.traceFirst && (
-                    <div className="exam-trace-reps">
+                  {(
+                    <div className={`exam-trace-reps${settings.traceFirst ? '' : ' is-off'}`} aria-disabled={!settings.traceFirst}>
                       <span>每字先描寫</span>
                       <span className="exam-stepper">
                         <button type="button" aria-label="描寫遍數減一" data-testid="exam-trace-reps-minus"
-                          disabled={loading || reps <= TRACE_REPS_MIN}
+                          disabled={loading || !settings.traceFirst || reps <= TRACE_REPS_MIN}
                           onClick={() => update((latest) => ({ ...latest, traceReps: clampTraceReps(clampTraceReps(latest.traceReps) - 1) }))}>−</button>
                         <b data-testid="exam-trace-reps">{reps}</b>
                         <button type="button" aria-label="描寫遍數加一" data-testid="exam-trace-reps-plus"
-                          disabled={loading || reps >= TRACE_REPS_MAX}
+                          disabled={loading || !settings.traceFirst || reps >= TRACE_REPS_MAX}
                           onClick={() => update((latest) => ({ ...latest, traceReps: clampTraceReps(clampTraceReps(latest.traceReps) + 1) }))}>＋</button>
                       </span>
                       <span>遍</span>

@@ -36,6 +36,7 @@ export function CharStroke({
   onWritingDone,
   alreadyWritten,
   clay,
+  traceOnly = false,
 }: {
   data: CharData;
   guideKey: string;
@@ -44,6 +45,8 @@ export function CharStroke({
   onWritingDone: (mistakes: number) => void;
   alreadyWritten: boolean;
   clay: boolean;
+  /** 看板卡 1443 先描寫：單一畫板直接描，不示範筆順、無筆順／寫字鈕。 */
+  traceOnly?: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
@@ -56,7 +59,7 @@ export function CharStroke({
   const mistakesRef = useRef(0);
   const lastSayRef = useRef(0);
   const autoStart = useRef<ReturnType<typeof setTimeout> | undefined>();
-  const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>(alreadyWritten ? 'done' : 'animating');
+  const [phase, setPhase] = useState<'animating' | 'quiz' | 'done'>(alreadyWritten ? 'done' : traceOnly ? 'quiz' : 'animating');
   const [mistake, setMistake] = useState<{ stroke: number; revision: number } | null>(null);
   const mistakeRevision = useRef(0);
   const [surfaceSize, setSurfaceSize] = useState(0);
@@ -270,9 +273,9 @@ export function CharStroke({
   useEffect(() => {
     const host = boxRef.current;
     const demoHost = demoHostRef.current;
-    if (!host || !demoHost) return;
+    if (!host || (!traceOnly && !demoHost)) return;
     host.replaceChildren();
-    demoHost.replaceChildren();
+    demoHost?.replaceChildren();
     const edge = host.clientWidth;
     setSurfaceSize(edge);
     const createWriter = (target: HTMLDivElement, size: number, showCharacter: boolean) => HanziWriter.create(target, data.char, {
@@ -291,11 +294,11 @@ export function CharStroke({
       charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
     });
     const writer = createWriter(host, edge, alreadyWritten);
-    const demo = createWriter(demoHost, demoHost.clientWidth, true);
+    const demo = demoHost ? createWriter(demoHost, demoHost.clientWidth, true) : null;
     writerRef.current = writer;
     demoWriterRef.current = demo;
     let measured = edge;
-    let demoMeasured = demoHost.clientWidth;
+    let demoMeasured = demoHost?.clientWidth ?? 0;
     const observer = new ResizeObserver(() => {
       const next = host.clientWidth;
       if (writerRef.current !== writer) return;
@@ -304,15 +307,15 @@ export function CharStroke({
         writer.updateDimensions({ width: next, height: next, padding: WRITER_PADDING });
         setSurfaceSize(next);
       }
-      const demoEdge = demoHost.clientWidth;
+      const demoEdge = demoHost?.clientWidth ?? 0;
       if (demoEdge > 0 && demoEdge !== demoMeasured) {
         demoMeasured = demoEdge;
-        demo.updateDimensions({ width: demoEdge, height: demoEdge, padding: WRITER_PADDING });
+        demo?.updateDimensions({ width: demoEdge, height: demoEdge, padding: WRITER_PADDING });
       }
     });
     observer.observe(host);
-    observer.observe(demoHost);
-    autoStart.current = alreadyWritten ? undefined : setTimeout(() => playAnimation(), 250);
+    if (demoHost) observer.observe(demoHost);
+    autoStart.current = alreadyWritten ? undefined : setTimeout(() => { if (traceOnly) startQuiz(); else playAnimation(); }, traceOnly ? 0 : 250);
     return () => {
       observer.disconnect();
       clearTimeout(autoStart.current);
@@ -321,29 +324,29 @@ export function CharStroke({
       ++demoRun.current;
       ++quizRun.current;
       writer.cancelQuiz();
-      demo.cancelQuiz();
+      demo?.cancelQuiz();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.char]);
 
   return (
-    <div className={`stroke-layout r2-dual-stroke${focusWriting ? ' r2-writing-focus' : ''}`}>
-      <div className="r2-stroke-controls">
+    <div className={`stroke-layout r2-dual-stroke${focusWriting ? ' r2-writing-focus' : ''}${traceOnly ? ' exam-trace-single' : ''}`}>
+      {!traceOnly && (<div className="r2-stroke-controls">
         <button type="button" className="r2-stroke-action" data-testid="btn-say" aria-label="點我聽" onClick={() => say(data.say)}>
           <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> <span>點我聽</span>
         </button>
         <button type="button" className="r2-stroke-action" aria-label="重新播放筆順" onClick={playAnimation}>
           <Art id="ui/stage-skins/stroke-repeat-r2" decorative />
         </button>
-      </div>
-      <div className="r2-stroke-demo">
+      </div>)}
+      {!traceOnly && (<div className="r2-stroke-demo">
         <div className="writer-box r2-demo-box" data-testid="stroke-demo-board" aria-hidden="true">
           <div ref={demoHostRef} className="r2-demo-host" />
         </div>
         <button type="button" className="r2-stroke-action" data-testid="btn-replay" onClick={() => { say(data.say); playAnimation(); }}>
           <Art id={clay ? "ui/stage-skins/stroke-replay" : "ui/play"} decorative /> <span>筆順</span>
         </button>
-      </div>
+      </div>)}
       <div className="stroke-main r2-writing-easel">
         <div
           className="writer-box"
@@ -375,7 +378,7 @@ export function CharStroke({
               }
             }}
           />
-          {phase === 'quiz' && mistake && surfaceSize > 0 && (
+          {!traceOnly && phase === 'quiz' && mistake && surfaceSize > 0 && (
             <div
               key={mistake.revision}
               className="stroke-mistake-hint"
@@ -420,7 +423,7 @@ export function CharStroke({
             />
           )}
         </div>
-        <button
+        {!traceOnly && (<button
           type="button"
           className="r2-stroke-action"
           data-testid="btn-rewrite"
@@ -435,12 +438,12 @@ export function CharStroke({
           }}
         >
           <Art id={clay ? "ui/stage-skins/stroke-write" : "ui/pencil"} decorative /> <span>寫字</span>
-        </button>
+        </button>)}
       </div>
       <div className="r2-stroke-message">
         {/* 播放筆順時不再多一塊「看筆順」：播放鈕下面已經寫「筆順」。留住位置，按鈕不跳動。 */}
         <p className={`stroke-hint flow-mascot-inline${phase === 'animating' ? ' stroke-hint-idle' : ''}`} role="status">
-          {phase === 'quiz' && <>{guideSeen ? '換你寫寫看' : '跟著手指，寫第一筆'} <Art id="ui/pencil" alt="鉛筆" decorative /></>}
+          {phase === 'quiz' && <>{traceOnly ? '在淡色的字上面描寫' : guideSeen ? '換你寫寫看' : '跟著手指，寫第一筆'} <Art id="ui/pencil" alt="鉛筆" decorative /></>}
           {phase === 'done' && <>寫完了，好棒！<Art id="ui/star" alt="金色星星" decorative /></>}
         </p>
       </div>

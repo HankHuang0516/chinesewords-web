@@ -65,6 +65,6 @@ test('寫入被拒絕時不假稱已勾選，恢復後可正常修改',async()=>
 test('跨分頁storage事件後切換到最新範圍，不必重開頁',async()=>{
  await open();const other=seed({customLessons:{[ck]:[2]},zhuyinHint:true});write(other);
  act(()=>window.dispatchEvent(new StorageEvent('storage',{key,newValue:JSON.stringify(other)})));
- console.log('storage event UI',exam('exam-lesson-2').getAttribute('aria-pressed'),exam('exam-zhuyin-hint').getAttribute('aria-pressed'));
- expect(exam('exam-lesson-1').getAttribute('aria-pressed')).toBe('false');expect(exam('exam-lesson-2').getAttribute('aria-pressed')).toBe('true');expect(exam('exam-zhuyin-hint').getAttribute('aria-pressed')).toBe('true');
+ console.log('storage event UI',exam('exam-lesson-2').getAttribute('aria-pressed'),exam('exam-zhuyin-hint').getAttribute('aria-checked'));
+ expect(exam('exam-lesson-1').getAttribute('aria-pressed')).toBe('false');expect(exam('exam-lesson-2').getAttribute('aria-pressed')).toBe('true');expect(exam('exam-zhuyin-hint').getAttribute('aria-checked')).toBe('true');
 });
