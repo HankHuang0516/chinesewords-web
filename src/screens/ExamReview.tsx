@@ -740,11 +740,11 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
               const reps = clampTraceReps(settings.traceReps);
               const chars = scope?.chars.map((c) => c.char) ?? [];
               const key = traceScopeKey(publisher, grade, term, exam);
-              const saved = settings.traceProgress;
-              const resumableTrace = settings.traceFirst && traceProgressMatches(saved, key, chars, reps)
-                && (saved.index > 0 || saved.rep > 0);
-              const staleTrace = settings.traceFirst && saved && !traceProgressMatches(saved, key, chars, reps)
-                && (saved.index > 0 || saved.rep > 0);
+              const saved: TraceProgress | null = settings.traceProgress ?? null;
+              const started = Boolean(saved && (saved.index > 0 || saved.rep > 0));
+              const matches = traceProgressMatches(saved, key, chars, reps);
+              const resumableTrace = Boolean(settings.traceFirst && matches && started);
+              const staleTrace = Boolean(settings.traceFirst && saved && !matches && started);
               return (
                 <div className="exam-trace-option" data-testid="exam-trace-option">
                   <div className="exam-hint-toggle exam-trace-toggle">
@@ -775,7 +775,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
                   )}
                   {resumableTrace && (
                     <p className="exam-note" data-testid="exam-trace-resume" role="status">
-                      上次描到第 {saved.index + 1} 個字，按開始寫接著描。
+                      上次描到第 {(saved?.index ?? 0) + 1} 個字，按開始寫接著描。
                     </p>
                   )}
                   {staleTrace && (
