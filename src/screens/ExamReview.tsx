@@ -311,7 +311,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       const writingStarted = s.round > 1 || s.cursor > 0 || Object.values(s.records).some((r) => r.done || r.first !== null);
       const traceChars = resume ? Object.keys(s.records) : (scope?.chars.map((c) => c.char) ?? Object.keys(s.records));
       const stage = traceStageOnStart(settings, resume ? s.traceStage : null, traceScopeKey(s.publisher, s.grade, s.term, s.exam), traceChars, resume && writingStarted);
-      if (!persist({ ...s, traceStage: stage })) return;
+      if ((settings.traceFirst || s.traceStage) && JSON.stringify(s.traceStage ?? null) !== JSON.stringify(stage)) { if (!persist({ ...s, traceStage: stage })) return; } else if (!persist(s)) return;
       if (stage.phase === 'tracing') {
         setTrace(stage);
         update((latest) => ({ ...latest, traceProgress: stage }));
