@@ -91,6 +91,12 @@ export function traceStageOnStart(settings: ExamSettings, stage: TraceStage | nu
   if (stage.phase !== 'tracing') return stage; // 默寫中/已交卷永不重描
   return traceProgressMatches(stage, scopeKey, chars, reps) ? stage : fresh('tracing'); // 改範圍/遍數從頭
 }
+/** 描完轉場：階段先存成功才清進度/進默寫；存失敗不 commit，停留提示。 */
+export function applyTraceFinish(save: () => boolean, commit: () => void): boolean {
+  if (!save()) return false;
+  commit();
+  return true;
+}
 export function traceBeforeWriting(settings: ExamSettings, scopeKey: string, chars: string[], writingStarted: boolean, traceDone = false): TraceProgress | null {
   const stage = traceStageOnStart(settings, traceDone ? { phase: 'writing', scopeKey, chars, reps: clampTraceReps(settings.traceReps), index: 0, rep: 0 } : null, scopeKey, chars, writingStarted);
   return stage.phase === 'tracing' ? stage : null;

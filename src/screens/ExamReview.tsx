@@ -15,7 +15,7 @@ import {
 import './exam-review.css';
 import { passThreshold } from '../exam-review/review';
 import {
-  advanceTrace, clampTraceReps, traceProgressMatches, traceScopeKey, traceStageOnStart,
+  advanceTrace, applyTraceFinish, clampTraceReps, traceProgressMatches, traceScopeKey, traceStageOnStart,
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
 import { CharStroke } from './CharFlow';
@@ -249,6 +249,8 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   }, [index, publisher, grade, term, picked]);
 
   const [changedElsewhere, setChangedElsewhere] = useState(false);
+  const [traceSaveError, setTraceSaveError] = useState(false);
+  const traceRetry = useRef<(() => void) | null>(null);
   const save = (s: ExamSession | null) => {
     if (saveSession(session, s)) { setChangedElsewhere(false); return true; }
     written.current = null;
@@ -259,6 +261,13 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   };
   const persist = (s: ExamSession | null) => {
     if (!save(s)) return false;
+    setSession(s);
+    return true;
+  };
+  // 描寫轉場存失敗要停留原畫面提示，不跳回選範圍（看板卡 1443 Dot 最後一項）。
+  const persistStay = (s: ExamSession) => {
+    if (!saveSession(session, s)) return false;
+    setChangedElsewhere(false);
     setSession(s);
     return true;
   };
@@ -396,22 +405,34 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           <b>先描寫・第 {trace.index + 1}／共 {trace.chars.length} 個字・第 {trace.rep + 1}／{trace.reps} 遍</b>
           <span>描完全部字就開始總複習，描寫不計分</span>
         </p>
+        {traceSaveError && (
+          <p role="alert">進度暫時存不起來，先停在這裡，不要關掉。{' '}
+            <button type="button" onClick={() => traceRetry.current?.()}>再試一次</button>
+          </p>
+        )}
         <div className="exam-trace-bar" aria-hidden>
           <span style={{ width: `${totalReps ? (doneReps / totalReps) * 100 : 0}%` }} />
         </div>
         {data ? (
           <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay onWritingDone={() => {
-            const next = advanceTrace(trace);
-            if (next) {
-              setTrace(next);
-              update((latest) => ({ ...latest, traceProgress: next }));
-              if (session?.traceStage) persist({ ...session, traceStage: { ...session.traceStage, ...next, phase: 'tracing' } });
-            } else {
-              setTrace(null);
-              update((latest) => ({ ...latest, traceProgress: null }));
-              if (session?.traceStage) persist({ ...session, traceStage: { ...session.traceStage, phase: 'writing' } });
-              setPhase(session && session.cursor >= session.queue.length ? 'round-end' : 'writing');
-            }
+            const attempt = () => {
+              const next = advanceTrace(trace);
+              const stage = session?.traceStage
+                ? { ...session.traceStage, ...(next ?? {}), phase: next ? 'tracing' as const : 'writing' as const } : null;
+              const ok = applyTraceFinish(
+                () => !session || !stage || persistStay({ ...session, traceStage: stage }),
+                () => {
+                  setTraceSaveError(false); traceRetry.current = null;
+                  if (next) { setTrace(next); update((latest) => ({ ...latest, traceProgress: next })); }
+                  else {
+                    setTrace(null);
+                    update((latest) => ({ ...latest, traceProgress: null }));
+                    setPhase(session && session.cursor >= session.queue.length ? 'round-end' : 'writing');
+                  }
+                });
+              if (!ok) { traceRetry.current = attempt; setTraceSaveError(true); }
+            };
+            attempt();
           }} />
         ) : (
           <p role="status">載入中…</p>

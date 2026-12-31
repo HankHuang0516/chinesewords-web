@@ -96,3 +96,17 @@ describe('trace state machine (all past counterexamples)', () => {
     expect(traceStageOnStart(on, null, key, chars, true).phase).toBe('submitted');
   });
 });
+
+import { applyTraceFinish } from '../src/exam-review/review';
+describe('trace finish persist failure (Dot last item)', () => {
+  it('does not clear progress or transition when stage save fails', () => {
+    let committed = false;
+    expect(applyTraceFinish(() => false, () => { committed = true; })).toBe(false);
+    expect(committed).toBe(false);
+  });
+  it('commits only after stage save succeeds', () => {
+    const order: string[] = [];
+    expect(applyTraceFinish(() => { order.push('save'); return true; }, () => order.push('commit'))).toBe(true);
+    expect(order).toEqual(['save', 'commit']);
+  });
+});
