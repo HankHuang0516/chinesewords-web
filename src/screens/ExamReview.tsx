@@ -15,11 +15,10 @@ import {
 import './exam-review.css';
 import { passThreshold } from '../exam-review/review';
 import {
-  advanceTrace, clampTraceReps, traceProgressMatches, traceScopeKey,
+  advanceTrace, clampTraceReps, traceBeforeWriting, traceProgressMatches, traceScopeKey,
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
-import HanziWriter from 'hanzi-writer';
-import { quizParamsForStroke } from './stroke-leniency';
+import { CharStroke } from './CharFlow';
 import { say } from '../speech/say';
 
 // 看板 #952：期中／期末考總複習。入口在首頁年級列下方整寬橫幅（Hank 回 A 定案）。
@@ -81,56 +80,6 @@ function GradeTermChips({ index, publisher, grade, term, disabled, onPick }: {
           </button>
         );
       }))}
-    </div>
-  );
-}
-
-/** 看板卡 1443 先描寫：沿用既有描寫判定（HanziWriter quiz＋stroke-leniency），不計分、不給星。 */
-function TraceBoard({ data, onDone }: { data: CharData; onDone: () => void }) {
-  const hostRef = useRef<HTMLDivElement>(null);
-  const doneRef = useRef(onDone);
-  doneRef.current = onDone;
-  useEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
-    host.replaceChildren();
-    const edge = host.clientWidth || 300;
-    const writer = HanziWriter.create(host, data.char, {
-      width: edge, height: edge, padding: 12,
-      showOutline: true, showCharacter: false,
-      strokeColor: '#22223b', outlineColor: '#c9d6df',
-      highlightColor: '#ffb703', drawingColor: '#4361ee', drawingWidth: 26,
-      charDataLoader: (_char, onLoad) => onLoad(data.hanziWriter),
-    });
-    let alive = true;
-    const startQuiz = (strokeNum = 0) => {
-      const params = quizParamsForStroke(data.hanziWriter.medians, strokeNum);
-      writer.quiz({
-        showHintAfterMisses: 3,
-        leniency: params.leniency,
-        averageDistanceThreshold: params.averageDistanceThreshold,
-        quizStartStrokeNum: strokeNum,
-        onCorrectStroke: (strokeData) => {
-          const next = strokeData.strokeNum + 1;
-          if (alive && next < data.hanziWriter.medians.length
-            && quizParamsForStroke(data.hanziWriter.medians, next).averageDistanceThreshold !== params.averageDistanceThreshold) {
-            setTimeout(() => { if (alive) startQuiz(next); }, 0);
-          }
-        },
-        onComplete: () => { if (alive) doneRef.current(); },
-      });
-    };
-    startQuiz();
-    const observer = new ResizeObserver(() => {
-      const next = host.clientWidth;
-      if (next > 0) writer.updateDimensions({ width: next, height: next, padding: 12 });
-    });
-    observer.observe(host);
-    return () => { alive = false; observer.disconnect(); writer.cancelQuiz(); };
-  }, [data]);
-  return (
-    <div className="exam-trace-board" data-testid="exam-trace-board">
-      <div ref={hostRef} className="exam-trace-host" />
     </div>
   );
 }
@@ -361,13 +310,10 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       setCharData(map);
       if (!persist(s)) return;
       // 看板卡 1443：先描寫開著且不是續寫舊進度時，先描完全部字才進原總複習。
-      if (!resume && settings.traceFirst) {
-        const chars = scope?.chars.map((c) => c.char) ?? Object.keys(s.records);
-        const reps = clampTraceReps(settings.traceReps);
-        const key = traceScopeKey(publisher, grade, term, exam);
-        const saved = settings.traceProgress;
-        const progress: TraceProgress = traceProgressMatches(saved, key, chars, reps)
-          ? saved : { scopeKey: key, chars, reps, index: 0, rep: 0 };
+      const writingStarted = s.round > 1 || s.cursor > 0 || Object.values(s.records).some((r) => r.done || r.first !== null);
+      const traceChars = resume ? Object.keys(s.records) : (scope?.chars.map((c) => c.char) ?? Object.keys(s.records));
+      const progress = traceBeforeWriting(settings, traceScopeKey(s.publisher, s.grade, s.term, s.exam), traceChars, writingStarted);
+      if (progress) {
         setTrace(progress);
         update((latest) => ({ ...latest, traceProgress: progress }));
         window.history.pushState({ examReview: 'trace' }, '');
@@ -438,17 +384,14 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     const totalReps = trace.chars.length * trace.reps;
     const doneReps = trace.index * trace.reps + trace.rep;
     return (
-      <main className="screen exam-screen" style={plankSkin()}>
+      <main className="screen flow-screen flow-stroke clay-stroke exam-screen" style={plankSkin()}>
         <header className="topbar">
           <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回選範圍"
             data-testid="btn-exam-trace-back" onClick={() => window.history.back()}>
             <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
           </button>
           <h1 className="map-title">先描寫</h1>
-          <button type="button" className="round-btn" data-ui="icon-btn" aria-label="點我聽"
-            data-testid="btn-exam-trace-say" onClick={() => data && say(data.say)}>
-            <Art id="ui/speaker" alt="喇叭" decorative />
-          </button>
+          <span className="topbar-spacer" aria-hidden />
         </header>
         <p className="exam-progress" data-testid="exam-trace-progress" role="status">
           <b>先描寫・第 {trace.index + 1}／共 {trace.chars.length} 個字・第 {trace.rep + 1}／{trace.reps} 遍</b>
@@ -458,7 +401,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           <span style={{ width: `${totalReps ? (doneReps / totalReps) * 100 : 0}%` }} />
         </div>
         {data ? (
-          <TraceBoard key={`${trace.index}-${trace.rep}-${char}`} data={data} onDone={() => {
+          <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay onWritingDone={() => {
             const next = advanceTrace(trace);
             if (next) {
               setTrace(next);

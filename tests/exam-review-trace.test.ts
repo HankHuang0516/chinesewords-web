@@ -43,3 +43,17 @@ describe('trace progress', () => {
     expect(traceProgressMatches(null, base.scopeKey, ['一', '二', '三'], 2)).toBe(false);
   });
 });
+
+import { traceBeforeWriting } from '../src/exam-review/review';
+describe('resume cannot skip unfinished trace', () => {
+  const chars = ['一', '二', '三'];
+  const settings = { ranges: {}, grade6Lesson9: false, traceFirst: true, traceReps: 2,
+    traceProgress: { scopeKey: 'kangxuan|1|上|final', chars, reps: 2, index: 0, rep: 1 } };
+  it('resume entry returns saved trace when writing not started', () => {
+    expect(traceBeforeWriting(settings, 'kangxuan|1|上|final', chars, false)?.rep).toBe(1);
+  });
+  it('no trace when writing already started or switch off', () => {
+    expect(traceBeforeWriting(settings, 'kangxuan|1|上|final', chars, true)).toBeNull();
+    expect(traceBeforeWriting({ ...settings, traceFirst: false }, 'kangxuan|1|上|final', chars, false)).toBeNull();
+  });
+});

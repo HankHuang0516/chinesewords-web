@@ -75,6 +75,11 @@ export function advanceTrace(progress: TraceProgress): TraceProgress | null {
   return null;
 }
 
+export function traceBeforeWriting(settings: ExamSettings, scopeKey: string, chars: string[], writingStarted: boolean): TraceProgress | null {
+  if (!settings.traceFirst || writingStarted || chars.length===0) return null;
+  const reps=clampTraceReps(settings.traceReps);
+  return traceProgressMatches(settings.traceProgress, scopeKey, chars, reps) ? settings.traceProgress : {scopeKey, chars, reps, index:0, rep:0};
+}
 export function customKey(publisher: string, grade: number, term: Term): string {
   return `${publisher}|${grade}|${term}`;
 }

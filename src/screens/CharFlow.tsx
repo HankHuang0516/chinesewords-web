@@ -28,7 +28,7 @@ export type FlowStep = 'stroke' | 'word' | 'sentence';
 
 const WRITER_PADDING = 12;
 
-function CharStroke({
+export function CharStroke({
   data,
   guideKey,
   guideSeen,
