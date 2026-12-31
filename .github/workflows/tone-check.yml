@@ -12,7 +12,7 @@ concurrency:
 jobs:
   feat:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 35
     strategy:
       max-parallel: 2
       matrix: { shard: [0, 1] }
@@ -27,23 +27,23 @@ jobs:
       - if: steps.use.outputs.run == ''
         run: |
           pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q 'numpy<2' librosa==0.10.2 transformers==4.44.2 opencc-python-reimplemented soundfile
+          pip install -q 'numpy<2' librosa==0.10.2 transformers==4.44.2 opencc-python-reimplemented soundfile praat-parselmouth
           git init -q media && cd media && git remote add origin https://github.com/$GITHUB_REPOSITORY
-          python -c "import json; print('\n'.join('/'+x['f'] for x in json.load(open('../tool/tone/list.json'))))" > /tmp/want
+          python -c "import json; print('\n'.join('/'+x['f'] for x in json.load(open('../tool/tone/list2.json'))))" > /tmp/want
           git config core.sparseCheckout true && git config core.sparseCheckoutCone false && cp /tmp/want .git/info/sparse-checkout
           git fetch -q --depth 1 --filter=blob:none origin $(cat ../tool/tone/base.txt) && git checkout -q FETCH_HEAD && find public/voice -name '*.mp3' | wc -l
       - uses: actions/cache@v4
         if: steps.use.outputs.run == ''
-        with: { path: ~/.cache/huggingface, key: w2v-zh-v1 }
+        with: { path: ~/.cache/huggingface, key: w2v-zh-v2 }
       - if: steps.use.outputs.run == ''
-        run: python tool/tone/feat.py tool/tone/list.json media ${{ matrix.shard }} 2 feat-${{ matrix.shard }}.npz
+        run: python tool/tone/feat2.py tool/tone/list2.json media ${{ matrix.shard }} 2 feat-${{ matrix.shard }}.npz
       - uses: actions/upload-artifact@v4
         if: steps.use.outputs.run == ''
         with: { name: 'feat-${{ matrix.shard }}', path: 'feat-*.npz', retention-days: 5 }
   fit:
     needs: feat
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - id: use
@@ -52,6 +52,6 @@ jobs:
         with: { pattern: 'feat-*', path: feat, run-id: '${{ steps.use.outputs.run || github.run_id }}', github-token: '${{ github.token }}' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.10' }
-      - run: pip install -q 'numpy<2' scikit-learn==1.5.1 && python tone/fit.py $(cat tone/mode)
+      - run: pip install -q 'numpy<2' torch==2.3.1 --extra-index-url https://download.pytorch.org/whl/cpu && python tone/fit2.py $(cat tone/mode)
       - uses: actions/upload-artifact@v4
         with: { name: model, path: model.pkl, retention-days: 5 }
