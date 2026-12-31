@@ -472,7 +472,13 @@
   "zhuyin": "ㄋㄧˇ □ ㄨㄛˇ",
   "kind": "quiz",
   "lesson": "k1-03",
-  "file": "public/voice/k1-03/k1-03-cloze-05.mp3"
+  "file": "public/voice/k1-03/k1-03-cloze-05.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l05"
+   }
+  ]
  },
  {
   "id": "k1-03-cloze-06",
@@ -661,7 +667,13 @@
   "zhuyin": "ㄨㄛˇ □ ㄋㄧˇ ˙ㄉㄜ ㄕㄡˇ",
   "kind": "quiz",
   "lesson": "k1-04",
-  "file": "public/voice/k1-04/k1-04-cloze-06.mp3"
+  "file": "public/voice/k1-04/k1-04-cloze-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l11"
+   }
+  ]
  },
  {
   "id": "k1-04-cloze-07",
@@ -677,7 +689,13 @@
   "zhuyin": "ㄨㄛˇ □ ㄋㄧˇ ㄨㄢˊ",
   "kind": "quiz",
   "lesson": "k1-04",
-  "file": "public/voice/k1-04/k1-04-cloze-08.mp3"
+  "file": "public/voice/k1-04/k1-04-cloze-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-a-l04"
+   }
+  ]
  },
  {
   "id": "k1-04-cloze-09",
@@ -709,7 +727,13 @@
   "zhuyin": "ㄑㄧㄥ □",
   "kind": "quiz",
   "lesson": "k1-04",
-  "file": "public/voice/k1-04/k1-04-cloze-12.mp3"
+  "file": "public/voice/k1-04/k1-04-cloze-12.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g4-a-l02"
+   }
+  ]
  },
  {
   "id": "k1-04-cloze-13",
@@ -909,7 +933,13 @@
   "zhuyin": "□ ㄓㄜˋ ㄌㄧˇ ㄗㄡˇ",
   "kind": "quiz",
   "lesson": "k1-06",
-  "file": "public/voice/k1-06/k1-06-cloze-11.mp3"
+  "file": "public/voice/k1-06/k1-06-cloze-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l08"
+   }
+  ]
  },
  {
   "id": "k1-06-cloze-12",
@@ -1042,7 +1072,13 @@
   "zhuyin": "ㄊㄧㄢ □ ㄧㄡˇ ㄅㄞˊ ㄩㄣˊ",
   "kind": "quiz",
   "lesson": "k1b-01",
-  "file": "public/voice/k1b-01/k1b-01-cloze-02.mp3"
+  "file": "public/voice/k1b-01/k1b-01-cloze-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-a-l05"
+   }
+  ]
  },
  {
   "id": "k1b-01-cloze-03",
@@ -1194,7 +1230,13 @@
   "zhuyin": "ㄨㄛˇ ㄎㄢˋ □ ㄏㄨㄚ",
   "kind": "quiz",
   "lesson": "k1b-02",
-  "file": "public/voice/k1b-02/k1b-02-cloze-07.mp3"
+  "file": "public/voice/k1b-02/k1b-02-cloze-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l02"
+   }
+  ]
  },
  {
   "id": "k1b-02-cloze-08",
@@ -1234,7 +1276,13 @@
   "zhuyin": "ㄒㄧㄠˇ ㄋㄧㄠˇ □ ㄌㄞˊ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-02",
-  "file": "public/voice/k1b-02/k1b-02-cloze-12.mp3"
+  "file": "public/voice/k1b-02/k1b-02-cloze-12.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l05"
+   }
+  ]
  },
  {
   "id": "k1b-02-cloze-13",
@@ -1434,7 +1482,17 @@
   "zhuyin": "ㄨㄛˇ □ ㄌㄞˊ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-03",
-  "file": "public/voice/k1b-03/k1b-03-cloze-17.mp3"
+  "file": "public/voice/k1b-03/k1b-03-cloze-17.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l06"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-b-l04"
+   }
+  ]
  },
  {
   "id": "k1b-03-cloze-18",
@@ -1669,6 +1727,14 @@
    {
     "kind": "quiz",
     "lesson": "k1b-09"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-b-l02"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l06"
    }
   ]
  },
@@ -1750,7 +1816,25 @@
   "zhuyin": "ㄨㄛˇ □ ㄇㄚ ˙ㄇㄚ",
   "kind": "quiz",
   "lesson": "k1b-05",
-  "file": "public/voice/k1b-05/k1b-05-cloze-02.mp3"
+  "file": "public/voice/k1b-05/k1b-05-cloze-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-a-l06"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-a-l07"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l02"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l06"
+   }
+  ]
  },
  {
   "id": "k1b-05-cloze-03",
@@ -1782,7 +1866,13 @@
   "zhuyin": "ㄒㄧㄠˇ ㄋㄧㄠˇ □ ㄌㄞˊ",
   "kind": "quiz",
   "lesson": "k1b-05",
-  "file": "public/voice/k1b-05/k1b-05-cloze-06.mp3"
+  "file": "public/voice/k1b-05/k1b-05-cloze-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-a-l07"
+   }
+  ]
  },
  {
   "id": "k1b-05-cloze-07",
@@ -1822,7 +1912,13 @@
   "zhuyin": "□ ㄍㄨㄤ ㄏㄠˇ ㄋㄨㄢˇ",
   "kind": "quiz",
   "lesson": "k1b-05",
-  "file": "public/voice/k1b-05/k1b-05-cloze-11.mp3"
+  "file": "public/voice/k1b-05/k1b-05-cloze-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l01"
+   }
+  ]
  },
  {
   "id": "k1b-05-cloze-12",
@@ -1934,7 +2030,13 @@
   "zhuyin": "ㄨㄛˇ □ ㄎㄚˇ ㄆㄧㄢˋ",
   "kind": "quiz",
   "lesson": "k1b-06",
-  "file": "public/voice/k1b-06/k1b-06-cloze-09.mp3"
+  "file": "public/voice/k1b-06/k1b-06-cloze-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-b-l04"
+   }
+  ]
  },
  {
   "id": "k1b-06-cloze-10",
@@ -1942,7 +2044,13 @@
   "zhuyin": "□ ˙ㄇㄣ ㄌㄞˊ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-06",
-  "file": "public/voice/k1b-06/k1b-06-cloze-10.mp3"
+  "file": "public/voice/k1b-06/k1b-06-cloze-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-a-l06"
+   }
+  ]
  },
  {
   "id": "k1b-06-cloze-11",
@@ -2209,7 +2317,13 @@
   "zhuyin": "ㄊㄧㄢ □ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-07",
-  "file": "public/voice/k1b-07/k1b-07-cloze-13.mp3"
+  "file": "public/voice/k1b-07/k1b-07-cloze-13.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l07"
+   }
+  ]
  },
  {
   "id": "k1b-07-cloze-14",
@@ -2265,7 +2379,13 @@
   "zhuyin": "ㄒㄧㄚˋ □ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-08",
-  "file": "public/voice/k1b-08/k1b-08-cloze-02.mp3"
+  "file": "public/voice/k1b-08/k1b-08-cloze-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l01"
+   }
+  ]
  },
  {
   "id": "k1b-08-cloze-03",
@@ -2289,7 +2409,13 @@
   "zhuyin": "ㄩˇ □ ㄌㄨㄛˋ ㄒㄧㄚˋ ㄌㄞˊ",
   "kind": "quiz",
   "lesson": "k1b-08",
-  "file": "public/voice/k1b-08/k1b-08-cloze-06.mp3"
+  "file": "public/voice/k1b-08/k1b-08-cloze-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-b-l07"
+   }
+  ]
  },
  {
   "id": "k1b-08-cloze-07",
@@ -2297,7 +2423,13 @@
   "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄨㄢˊ □ ㄒㄧˋ",
   "kind": "quiz",
   "lesson": "k1b-08",
-  "file": "public/voice/k1b-08/k1b-08-cloze-07.mp3"
+  "file": "public/voice/k1b-08/k1b-08-cloze-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-b-l05"
+   }
+  ]
  },
  {
   "id": "k1b-08-cloze-08",
@@ -2417,7 +2549,17 @@
   "zhuyin": "□ ㄧㄤˊ ㄔㄨ ㄌㄞˊ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-09",
-  "file": "public/voice/k1b-09/k1b-09-cloze-03.mp3"
+  "file": "public/voice/k1b-09/k1b-09-cloze-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-a-l04"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l01"
+   }
+  ]
  },
  {
   "id": "k1b-09-cloze-04",
@@ -2473,7 +2615,13 @@
   "zhuyin": "ㄨㄛˇ ㄒㄧˇ □",
   "kind": "quiz",
   "lesson": "k1b-09",
-  "file": "public/voice/k1b-09/k1b-09-cloze-10.mp3"
+  "file": "public/voice/k1b-09/k1b-09-cloze-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-a-l04"
+   }
+  ]
  },
  {
   "id": "k1b-09-cloze-11",
@@ -2623,7 +2771,17 @@
   "zhuyin": "ㄉㄚˋ □ ㄌㄞˊ ˙ㄌㄜ",
   "kind": "quiz",
   "lesson": "k1b-10",
-  "file": "public/voice/k1b-10/k1b-10-cloze-06.mp3"
+  "file": "public/voice/k1b-10/k1b-10-cloze-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l03"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-a-l05"
+   }
+  ]
  },
  {
   "id": "k1b-10-cloze-07",
@@ -2743,7 +2901,13 @@
   "zhuyin": "ㄐㄧㄣ ㄊㄧㄢ ㄨㄛˇ □ ㄖˋ",
   "kind": "quiz",
   "lesson": "k1b-11",
-  "file": "public/voice/k1b-11/k1b-11-cloze-01.mp3"
+  "file": "public/voice/k1b-11/k1b-11-cloze-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-a-l02"
+   }
+  ]
  },
  {
   "id": "k1b-11-cloze-02",
@@ -2751,7 +2915,13 @@
   "zhuyin": "ㄕㄥ □ ㄎㄨㄞˋ ㄌㄜˋ",
   "kind": "quiz",
   "lesson": "k1b-11",
-  "file": "public/voice/k1b-11/k1b-11-cloze-02.mp3"
+  "file": "public/voice/k1b-11/k1b-11-cloze-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-b-l04"
+   }
+  ]
  },
  {
   "id": "k1b-11-cloze-03",
@@ -2959,7 +3129,13 @@
   "zhuyin": "ㄨㄛˇ □ ㄒㄧㄚˋ ㄌㄞˊ",
   "kind": "quiz",
   "lesson": "k1b-12",
-  "file": "public/voice/k1b-12/k1b-12-cloze-09.mp3"
+  "file": "public/voice/k1b-12/k1b-12-cloze-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-a-l05"
+   }
+  ]
  },
  {
   "id": "k1b-12-cloze-10",
@@ -2991,7 +3167,17 @@
   "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄗㄡˇ □",
   "kind": "quiz",
   "lesson": "k1b-12",
-  "file": "public/voice/k1b-12/k1b-12-cloze-14.mp3"
+  "file": "public/voice/k1b-12/k1b-12-cloze-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "hanlin-g1-b-l08"
+   },
+   {
+    "kind": "quiz",
+    "lesson": "nani-g2-a-l06"
+   }
+  ]
  },
  {
   "id": "k1b-12-cloze-15",
@@ -3007,7 +3193,13 @@
   "zhuyin": "ㄨㄛˇ □ ㄋㄧˇ",
   "kind": "quiz",
   "lesson": "k1b-12",
-  "file": "public/voice/k1b-12/k1b-12-cloze-16.mp3"
+  "file": "public/voice/k1b-12/k1b-12-cloze-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l06"
+   }
+  ]
  },
  {
   "id": "k1b-12-cloze-17",
@@ -3047,7 +3239,13 @@
   "zhuyin": "□ ㄢ",
   "kind": "quiz",
   "lesson": "k1-05",
-  "file": "public/voice/k1-05/k1-05-cloze-08.mp3"
+  "file": "public/voice/k1-05/k1-05-cloze-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "nani-g1-b-l09"
+   }
+  ]
  },
  {
   "id": "k1b-04-cloze-06",
