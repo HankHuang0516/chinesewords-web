@@ -188,6 +188,8 @@ const dynamic = {
   'src/screens/QuizBank.tsx': ['quizBankSpeech(item)'],
   'src/screens/LessonMap.tsx': ['text'],
   'src/speech/usePromptSpeech.ts': ['text'],
+  // 看板卡 1443：總複習先描寫喇叭念該字 data.say（與 CharFlow 同一來源）。
+  'src/screens/ExamReview.tsx': ['data.say'],
 };
 const seenFallback = new Set();
 function check(text, source) {
