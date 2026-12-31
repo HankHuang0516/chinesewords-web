@@ -51,6 +51,7 @@ export function Storybook({
   const pages = lesson.story.pages;
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [shareImg, setShareImg] = useState('');
   // 這一頁的文字分幾段、看到第幾段；量好之前 count 是 0，不能先當成最後一段
   const [part, setPart] = useState(0);
@@ -82,19 +83,21 @@ export function Storybook({
     if (completedView) return stopStory;
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
-    say(pages[page].text, lastPage ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined, followRecording);
+    setFinished(false);
+    const fallback = setTimeout(() => setFinished(true), Math.max(3000, pages[page].text.length * 700));
+    say(pages[page].text, () => { clearTimeout(fallback); setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     return stopStory;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, completedView]);
 
   useEffect(() => {
-    if (completedView || !isLast) return;
+    if (completedView || !isLast || !finished) return;
     setBurst(true);
     celebrate('finish');
     onRead();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLast, completedView]);
+  }, [isLast, completedView, finished]);
 
   const goPage = (n: number, atEnd = false) => {
     manualPart.current = true;
@@ -175,7 +178,7 @@ export function Storybook({
       <Art id="ui/stage-skins/story-sleeping-basket" className="r3-story-sleeping" decorative />
 
       <footer className="story-footer r3-story-finish">
-        {isLast && (
+        {isLast && finished && (
           <>
             <p className="story-done" data-testid="story-done" role="status">
               <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
