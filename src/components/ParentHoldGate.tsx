@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Art } from '../art/Art';
 import { ClayPanel } from './ClayPanel';
+import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
 import './parent-hold.css';
 
 export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: () => void}) {
@@ -9,18 +10,22 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
   const [holding, setHolding] = useState(false);
   const pageHidden = useRef(false);
   const stop = () => { clearTimeout(timer.current); timer.current = undefined; setHolding(false); };
+  const orientationBlocked = () => phoneSideways() || !!document.querySelector('dialog.orientation-notice[open]');
   const begin = () => {
-    if (timer.current !== undefined || pageHidden.current || document.visibilityState !== 'visible') return;
+    if (timer.current !== undefined || pageHidden.current || document.visibilityState !== 'visible' || orientationBlocked()) return;
     setHolding(true);
     timer.current = setTimeout(() => {
       stop();
-      if (pageHidden.current || document.visibilityState !== 'visible') return;
+      if (pageHidden.current || document.visibilityState !== 'visible' || orientationBlocked()) return;
       onOpen();
     }, 2000);
   };
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    const sideways = window.matchMedia?.(SIDEWAYS_QUERY);
+    const onOrientation = () => { if (sideways?.matches) stop(); };
+    sideways?.addEventListener?.('change', onOrientation);
     const onVisibility = () => {
       if (document.visibilityState !== 'visible') stop();
     };
@@ -31,6 +36,7 @@ export function ParentHoldGate({onOpen,onClose}: {onOpen: () => void;onClose: ()
     window.addEventListener('blur', stop);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      sideways?.removeEventListener?.('change', onOrientation);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('blur', stop);
