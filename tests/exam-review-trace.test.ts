@@ -57,3 +57,42 @@ describe('resume cannot skip unfinished trace', () => {
     expect(traceBeforeWriting({ ...settings, traceFirst: false }, 'kangxuan|1|上|final', chars, false)).toBeNull();
   });
 });
+
+describe('trace done persisted in session', () => {
+  const chars = ['一', '二', '三'];
+  const settings = { ranges: {}, grade6Lesson9: false, traceFirst: true, traceReps: 2, traceProgress: null };
+  it('does not re-trace after trace completed but writing not submitted', () => {
+    // 全部描完進默寫、未交卷返回續寫：traceDone=true 就不可重描
+    expect(traceBeforeWriting(settings, 'kangxuan|1|上|final', chars, false, true)).toBeNull();
+  });
+  it('still traces when not done', () => {
+    expect(traceBeforeWriting(settings, 'kangxuan|1|上|final', chars, false, false)).not.toBeNull();
+  });
+});
+
+import { traceStageOnStart, type TraceStage } from '../src/exam-review/review';
+describe('trace state machine (all past counterexamples)', () => {
+  const chars = ['一', '二', '三']; const key = 'kangxuan|1|上|final';
+  const on = { ranges: {}, grade6Lesson9: false, traceFirst: true, traceReps: 2, traceProgress: null };
+  const st = (phase: TraceStage['phase'], extra = {}): TraceStage => ({ phase, scopeKey: key, chars, reps: 2, index: 0, rep: 1, ...extra });
+  it('tracing resume keeps position (cannot skip)', () => {
+    expect(traceStageOnStart(on, st('tracing'), key, chars)).toMatchObject({ phase: 'tracing', rep: 1 });
+  });
+  it('writing (traced, not submitted) never re-traces', () => {
+    expect(traceStageOnStart(on, st('writing'), key, chars).phase).toBe('writing');
+  });
+  it('submitted never re-traces', () => {
+    expect(traceStageOnStart(on, st('submitted'), key, chars).phase).toBe('submitted');
+  });
+  it('switch off goes writing; fresh on goes tracing', () => {
+    expect(traceStageOnStart({ ...on, traceFirst: false }, null, key, chars).phase).toBe('writing');
+    expect(traceStageOnStart(on, null, key, chars)).toMatchObject({ phase: 'tracing', index: 0, rep: 0 });
+  });
+  it('changed reps/order while tracing restarts trace', () => {
+    expect(traceStageOnStart({ ...on, traceReps: 3 }, st('tracing'), key, chars)).toMatchObject({ phase: 'tracing', reps: 3, index: 0, rep: 0 });
+    expect(traceStageOnStart(on, st('tracing'), key, ['二', '一', '三'])).toMatchObject({ phase: 'tracing', index: 0, rep: 0 });
+  });
+  it('legacy session already writing migrates to submitted, no trace', () => {
+    expect(traceStageOnStart(on, null, key, chars, true).phase).toBe('submitted');
+  });
+});

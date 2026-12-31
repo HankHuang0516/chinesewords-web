@@ -75,10 +75,25 @@ export function advanceTrace(progress: TraceProgress): TraceProgress | null {
   return null;
 }
 
-export function traceBeforeWriting(settings: ExamSettings, scopeKey: string, chars: string[], writingStarted: boolean): TraceProgress | null {
-  if (!settings.traceFirst || writingStarted || chars.length===0) return null;
-  const reps=clampTraceReps(settings.traceReps);
-  return traceProgressMatches(settings.traceProgress, scopeKey, chars, reps) ? settings.traceProgress : {scopeKey, chars, reps, index:0, rep:0};
+export type TracePhase = 'tracing' | 'writing' | 'submitted';
+/** 看板卡 1443 狀態機：階段+字單順序遍數存同一考試 session，所有續跑入口只讀階段。 */
+export interface TraceStage extends TraceProgress { phase: TracePhase }
+export function traceStageOnStart(settings: ExamSettings, stage: TraceStage | null | undefined,
+  scopeKey: string, chars: string[], legacyWritingStarted = false): TraceStage {
+  const reps = clampTraceReps(settings.traceReps);
+  const fresh = (phase: TracePhase): TraceStage => ({ phase, scopeKey, chars, reps, index: 0, rep: 0 });
+  if (!settings.traceFirst || chars.length === 0) return fresh('writing');
+  if (!stage) { // 舊存檔遷移一次：已開始默寫不描，舊描寫進度同字單同遍數才接
+    if (legacyWritingStarted) return fresh('submitted');
+    return traceProgressMatches(settings.traceProgress, scopeKey, chars, reps)
+      ? { ...settings.traceProgress, phase: 'tracing' } : fresh('tracing');
+  }
+  if (stage.phase !== 'tracing') return stage; // 默寫中/已交卷永不重描
+  return traceProgressMatches(stage, scopeKey, chars, reps) ? stage : fresh('tracing'); // 改範圍/遍數從頭
+}
+export function traceBeforeWriting(settings: ExamSettings, scopeKey: string, chars: string[], writingStarted: boolean, traceDone = false): TraceProgress | null {
+  const stage = traceStageOnStart(settings, traceDone ? { phase: 'writing', scopeKey, chars, reps: clampTraceReps(settings.traceReps), index: 0, rep: 0 } : null, scopeKey, chars, writingStarted);
+  return stage.phase === 'tracing' ? stage : null;
 }
 export function customKey(publisher: string, grade: number, term: Term): string {
   return `${publisher}|${grade}|${term}`;
@@ -277,6 +292,8 @@ export interface ExamSession {
   lessons?: number[];
   /** #999 這場有沒有開注音提示（開始時照家長設定）。 */
   zhuyinHint?: boolean;
+  /** 看板卡 1443 狀態機階段（描寫中/默寫中/已交卷+字單順序遍數）。 */
+  traceStage?: TraceStage | null;
   seed: number;
   round: number;
   /** 本輪佇列（字序），cursor 為目前位置。 */

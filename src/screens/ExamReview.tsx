@@ -15,7 +15,7 @@ import {
 import './exam-review.css';
 import { passThreshold } from '../exam-review/review';
 import {
-  advanceTrace, clampTraceReps, traceBeforeWriting, traceProgressMatches, traceScopeKey,
+  advanceTrace, clampTraceReps, traceProgressMatches, traceScopeKey, traceStageOnStart,
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
 import { CharStroke } from './CharFlow';
@@ -307,14 +307,14 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         return;
       }
       setCharData(map);
-      if (!persist(s)) return;
       // 看板卡 1443：先描寫開著且不是續寫舊進度時，先描完全部字才進原總複習。
       const writingStarted = s.round > 1 || s.cursor > 0 || Object.values(s.records).some((r) => r.done || r.first !== null);
       const traceChars = resume ? Object.keys(s.records) : (scope?.chars.map((c) => c.char) ?? Object.keys(s.records));
-      const progress = traceBeforeWriting(settings, traceScopeKey(s.publisher, s.grade, s.term, s.exam), traceChars, writingStarted);
-      if (progress) {
-        setTrace(progress);
-        update((latest) => ({ ...latest, traceProgress: progress }));
+      const stage = traceStageOnStart(settings, resume ? s.traceStage : null, traceScopeKey(s.publisher, s.grade, s.term, s.exam), traceChars, resume && writingStarted);
+      if (!persist({ ...s, traceStage: stage })) return;
+      if (stage.phase === 'tracing') {
+        setTrace(stage);
+        update((latest) => ({ ...latest, traceProgress: stage }));
         window.history.pushState({ examReview: 'trace' }, '');
         setPhase('trace');
         return;
@@ -405,9 +405,11 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             if (next) {
               setTrace(next);
               update((latest) => ({ ...latest, traceProgress: next }));
+              if (session?.traceStage) persist({ ...session, traceStage: { ...session.traceStage, ...next, phase: 'tracing' } });
             } else {
               setTrace(null);
               update((latest) => ({ ...latest, traceProgress: null }));
+              if (session?.traceStage) persist({ ...session, traceStage: { ...session.traceStage, phase: 'writing' } });
               setPhase(session && session.cursor >= session.queue.length ? 'round-end' : 'writing');
             }
           }} />
@@ -447,7 +449,8 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             zhuyinHint={session.zhuyinHint ? data.zhuyin : undefined}
             nextLabel={session.cursor + 1 >= session.queue.length ? '看結果' : '下一個字'}
             onResult={(score) => {
-              const scored = applyScore(session, char, score);
+              const scored0 = applyScore(session, char, score);
+              const scored = scored0.traceStage ? { ...scored0, traceStage: { ...scored0.traceStage, phase: 'submitted' as const } } : scored0;
               if (save(scored)) written.current = scored;
             }}
             onNext={() => {
