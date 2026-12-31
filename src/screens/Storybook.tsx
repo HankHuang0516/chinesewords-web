@@ -5,6 +5,7 @@ import { cleanStoryTitle, isLongStory, partForProgress, PHONE_STORY_CHARS, story
 import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
+import { currentSettings } from '../settings/settings';
 import { MascotReaction } from '../components/MascotReaction';
 import { CompanionStage } from '../components/CompanionStage';
 import { playCelebrationSound } from '../fx/celebration-sound';
@@ -84,10 +85,10 @@ export function Storybook({
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
     setFinished(false);
-    const fallback = setTimeout(() => setFinished(true), Math.max(3000, pages[page].text.length * 700));
+    const fallback = setTimeout(() => setFinished(true), currentSettings().voice ? 15000 : 0);
     say(pages[page].text, () => { clearTimeout(fallback); setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
-    return stopStory;
+    return () => { clearTimeout(fallback); stopStory(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, completedView]);
 
@@ -144,7 +145,7 @@ export function Storybook({
           <Art id="ui/stage-skins/back" decorative />
         </IconButton>
         <h1 className="r3-story-visually-hidden">《{cleanStoryTitle(lesson.story.title)}》</h1>
-        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, undefined, followRecording); }}>
+        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, () => setFinished(true), followRecording); }}>
           <Art id="ui/stage-skins/story-say" decorative />
         </IconButton>
       </header>
@@ -178,12 +179,14 @@ export function Storybook({
       <Art id="ui/stage-skins/story-sleeping-basket" className="r3-story-sleeping" decorative />
 
       <footer className="story-footer r3-story-finish">
-        {isLast && finished && (
+        {isLast && (<>
+            {finished && (<>
           <>
             <p className="story-done" data-testid="story-done" role="status">
               <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
             </p>
             <PrimaryButton className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</PrimaryButton>
+            </>)}
             <SecondaryButton className="big-btn" data-testid="btn-back-map" onClick={onBack}>
               回地圖 <Art id="ui/map" alt="地圖" decorative />
             </SecondaryButton>
