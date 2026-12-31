@@ -223,6 +223,7 @@
   font-weight: 800; font-size: var(--fs-sm); box-sizing: border-box; max-width: 100%;
 }
 .exam-trace-reps .exam-stepper b { min-width: 2em; }
+.exam-trace-reps .exam-stepper { margin-left: auto; }
 #root .exam-trace-reps .exam-stepper button { width: 48px; min-width: 48px; min-height: 48px; }
 .exam-trace-bar {
   width: min(94vw, 540px); height: 14px; margin: var(--space-12) auto 0;
