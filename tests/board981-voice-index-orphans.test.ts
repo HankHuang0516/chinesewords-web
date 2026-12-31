@@ -43,6 +43,7 @@ function sayableTexts(): Set<string> {
   for (const fn of readdirSync(dir).filter(f => f.endsWith('.json'))) {
     let data: unknown;
     try { data = JSON.parse(readFileSync(join(dir, fn), 'utf8')); } catch { continue; }
+    if (fn.startsWith('quiz-bank-222')) for (const items of Object.values(data as Record<string, any[]>)) for (const item of items) add(quizBankSpeech(item));
     for (const lesson of (Array.isArray(data) ? data : [data]) as any[]) {
       if (!lesson || typeof lesson !== 'object' || !Array.isArray(lesson.chars)) continue;
       // 看板 #1060：選錯字時照畫面注音念「（ㄉㄥ）」，這個注音要真的在課文裡出現過。

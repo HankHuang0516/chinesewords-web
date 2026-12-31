@@ -130,3 +130,7 @@
 ## 看板 #809 老師補錄（2026-12-25）
 
 小測驗挖空題念的那一句，空格是一聲叮，共 362 段（新增 362 段，條目在 `docs/voice/manifest-additions-ding1227.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 題庫挑戰 老師補錄（2026-12-25）
+
+題庫「點我聽」念的那一句，空格是一聲叮，共 397 段（新增 243 段，條目在 `docs/voice/manifest-additions-quizbank-nani-g5-a.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
