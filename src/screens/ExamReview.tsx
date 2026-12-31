@@ -19,7 +19,6 @@ import {
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
 import { CharStroke } from './CharFlow';
-import { say } from '../speech/say';
 
 // 看板 #952：期中／期末考總複習。入口在首頁年級列下方整寬橫幅（Hank 回 A 定案）。
 const PUBLISHERS = [
