@@ -285,3 +285,9 @@
 #root main.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .r2-writing-easel > .writer-box {
   width: min(92vw, 56dvh, 560px) !important; margin-inline: auto;
 }
+/* 看板卡 1443 Dot 必修：390 寬先描寫吉祥物遮米字格左下，縮小下移（不縮畫板）；360/820 不動 */
+@media (min-width: 371px) and (max-width: 430px) {
+  #root main.flow-stroke.flow-screen.clay-stroke .r2-dual-stroke.exam-trace-single .r2-stroke-mascot {
+    width: 22vw; max-height: 13dvh; bottom: 0; left: 1vw;
+  }
+}
