@@ -18,7 +18,7 @@
 # nani-g4-a/b）、data/expansion/nani-g4-source.json。可重跑產出相同檔案。
 # 用法（repo 根目錄）：python3 tools/build_nani_g4.py
 import json, re, pathlib, os, sys, urllib.request, urllib.parse
-from shared_data import load_shared_json
+from shared_data import load_shared_json, save_volume_patch, update_content_index_volume
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 D=load_shared_json('data/zhuyin-dict.json', str(ROOT))
 WD={w:z.split('.') for w,z in D['WD'].items()}
@@ -204,7 +204,7 @@ CN=["","一","二","三","四","五","六","七","八","九","十","十一","十
 def main():
     src=json.load(open(ROOT/"data/expansion/nani-g4-content-src.json",encoding="utf-8"))
     index=json.load(open(ROOT/"public/content/index.json",encoding="utf-8"))
-    books=json.load(open(ROOT/"data/expansion/books.json",encoding="utf-8"))
+    books=load_shared_json("data/expansion/books.json",str(ROOT))
     errors=[];stroke_diffs=[]
     # unlearned 語意照 g1：已學=先前課生字（另含 index 既有年級已學字）；
     # 例句中未學且非本課生字者列 unlearned。
@@ -291,7 +291,7 @@ def main():
         if g["grade"]==4:
             g["open"]=True;g["lessonCount"]=24;g["charCount"]=350
             g["terms"]=[{"term":"上","lessons":index_terms["上"]},{"term":"下","lessons":index_terms["下"]}]
-    json.dump(index,open(ROOT/"public/content/index.json","w",encoding="utf-8"),ensure_ascii=False,indent=1)
+    for _t,_s in (("上","a"),("下","b")): update_content_index_volume("nani-g4-"+_s,index_terms[_t],str(ROOT))
     # books：只更新 nani-g4-a/b
     book_src={
      "nani-g4-a":("115","上",177,"國審字第111006號","1131400492",[]),
@@ -311,7 +311,7 @@ def main():
                   "交叉核對 leyleyaiink/kids-chinese commit 6170761f5436e32456e661fe51ab212b3a8f01a2"
                   "（注音來源，教育百科無注音欄；看板 #236 逐課解析課名/字序/書寫分類/官方語詞）"),
                 "capturedAt":"2026-12-19","gaps":["刷次未查證"]+gaps}})
-    json.dump(books,open(ROOT/"data/expansion/books.json","w",encoding="utf-8"),ensure_ascii=False,indent=1)
+    for _v in ("nani-g4-a","nani-g4-b"): save_volume_patch("data/expansion/books.json",_v,{"books":[b for b in books["books"] if b["bookId"]==_v]},str(ROOT))
     # source
     source={"meta":{"publisher":"南一","grade":4,"capturedAt":"2026-12-19",
       "source":"教育部教育百科「生字詞彙表」（教育雲線上字典）逐課查證",

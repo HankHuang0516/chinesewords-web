@@ -7,7 +7,7 @@ data/zhuyin-dict.json、kids-chinese（部首、筆畫數；筆順由 stroke_sou
 輸出：public/content/nani-g6-*.json，並把南一六年級併入 public/content/index.json。
 """
 import json, re, sys, os, glob
-from shared_data import load_shared_json
+from shared_data import load_shared_json, update_content_index_volume
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
@@ -180,7 +180,7 @@ for grade in index['grades']:
     grade['terms'] = [terms['上'], terms['下']]
     grade['lessonCount'] = total_lessons
     grade['charCount'] = total_chars
-json.dump(index, open(index_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for _t,_s in (('上','a'),('下','b')): update_content_index_volume('nani-g6-'+_s, index_entries[_t], root)
 print('index 六年級合計', total_lessons, '課', total_chars, '字')
 if REVIEW:
     print('注音預設讀音待人工核對', len(REVIEW), '項（前 80）：')

@@ -1,12 +1,14 @@
 """補筆順（87 字）和改字形（18 字）的做法：把 hanzi-writer-data 的筆畫照教育部標準字體切開、搬動、重排。
 
 輸入是修改前課檔裡的 hanzi-writer-data 筆順（git a3b9959，Make Me a Hanzi／Arphic Public License），
-輸出寫回 data/stroke-fixes.json 的 patched；套到課檔是 tools/fix_char_pages.py 的事。
+輸出寫 data/stroke-fixes.d/patched.json 的 patched；套到課檔是 tools/fix_char_pages.py 的事。
   python3 tools/build_stroke_fixes.py [根目錄] [--check]     # --check：重算一次，跟現有的 patched 一樣才過
 
 只有補字時才需要跑（要有 git 歷史）。改完一定要把每一筆畫出來看：順序、起筆方向、形狀。
 """
-import json, math, re, subprocess, sys
+import json, math, os, re, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from shared_data import load_shared_json, save_volume_patch
 
 BASE = 'a3b9959'
 ROOT = next((a for a in sys.argv[1:] if not a.startswith('--')), '.')
@@ -251,13 +253,11 @@ reshape('內',{3:place(q('滿',13),(494,535),(306,258)),4:ru((424,800),(728,270)
 reshape('納',{9:place(q('滿',13),(650,520),(532,288),.9),10:ru((594,768),(826,296))})
 
 if __name__ == '__main__':
-    spec = json.load(open(SPEC, encoding='utf-8')); count = {ch: int(k) for k, v in spec['counts'].items() for ch in v}
+    spec = load_shared_json('data/stroke-fixes.json', ROOT); count = {ch: int(k) for k, v in spec['counts'].items() for ch in v}
     bad = [ch for ch in SP if len(build(ch, SP[ch])['strokes']) != count[ch]]
     made = {ch: json.loads(json.dumps(build(ch, SP[ch]))) for ch in sorted(SP)}
     if '--check' in sys.argv: bad += [ch for ch in made if made[ch] != spec['patched'].get(ch)] + [ch for ch in spec['patched'] if ch not in made]
     elif not bad:
-        head = json.dumps({k: v for k, v in spec.items() if k != 'patched'}, ensure_ascii=False, indent=1)[:-2]
-        rows = [f'  "{ch}": ' + json.dumps(h, ensure_ascii=False, separators=(',', ':')) for ch, h in made.items()]
-        open(SPEC, 'w', encoding='utf-8').write(head + ',\n "patched": {\n' + ',\n'.join(rows) + '\n }\n}\n')
+        save_volume_patch('data/stroke-fixes.json', 'patched', {'patched': made}, ROOT)
     print('FAIL ' + ''.join(bad) if bad else f'PASS 補筆順 {len(made)} 字')
     sys.exit(1 if bad else 0)
