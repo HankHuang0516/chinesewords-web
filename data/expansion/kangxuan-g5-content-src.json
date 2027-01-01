@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-11課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-12課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -8093,6 +8093,748 @@
      "天亮時，一隻奄奄一息的小鳥被救起，阿明喉嚨緊緊的，學會碰運氣不如好好守護山林。"
     ],
     "sourceId": "kangxuan-g5-a-l11-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l12",
+   "semester": "a",
+   "lessonNo": 12,
+   "title": "荒島上的國王",
+   "theme": "荒島上的國王：在荒島上想辦法活下去",
+   "icon": "",
+   "groups": [
+    [
+     "烈",
+     "暈",
+     "昏",
+     "艙",
+     "途"
+    ],
+    [
+     "捲",
+     "喪",
+     "獸",
+     "渾",
+     "擱"
+    ],
+    [
+     "礁",
+     "筏",
+     "塌",
+     "捏",
+     "燒"
+    ],
+    [
+     "臼",
+     "烤",
+     "爐",
+     "欲"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "烈",
+     "zhuyin": "ㄌㄧㄝˋ",
+     "radical": "火",
+     "strokeCount": 10,
+     "textbookWords": [
+      "劇烈"
+     ],
+     "otherReadings": [],
+     "words": [
+      "劇烈"
+     ],
+     "sentence": "全場響起熱烈的掌聲歡迎他。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：全場響起熱烈的掌聲歡迎他。"
+    },
+    {
+     "char": "暈",
+     "zhuyin": "ㄩㄣ",
+     "radical": "日",
+     "strokeCount": 13,
+     "textbookWords": [
+      "暈船"
+     ],
+     "otherReadings": [],
+     "words": [
+      "暈船"
+     ],
+     "sentence": "他第一次坐船，暈船暈得很不舒服。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他第一次坐船，暈船暈得很不舒服。"
+    },
+    {
+     "char": "昏",
+     "zhuyin": "ㄏㄨㄣ",
+     "radical": "日",
+     "strokeCount": 8,
+     "textbookWords": [
+      "黃昏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "黃昏"
+     ],
+     "sentence": "黃昏時，太陽慢慢落到海面下。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：黃昏時，太陽慢慢落到海面下。"
+    },
+    {
+     "char": "艙",
+     "zhuyin": "ㄘㄤ",
+     "radical": "舟",
+     "strokeCount": 16,
+     "textbookWords": [
+      "船艙"
+     ],
+     "otherReadings": [],
+     "words": [
+      "船艙"
+     ],
+     "sentence": "大家把行李放進船艙裡。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：大家把行李放進船艙裡。"
+    },
+    {
+     "char": "途",
+     "zhuyin": "ㄊㄨˊ",
+     "radical": "辵",
+     "strokeCount": 11,
+     "textbookWords": [
+      "途中"
+     ],
+     "otherReadings": [],
+     "words": [
+      "途中"
+     ],
+     "sentence": "登山途中遇上大雨，只好先躲進涼亭。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：登山途中遇上大雨，只好先躲進涼亭。"
+    },
+    {
+     "char": "捲",
+     "zhuyin": "ㄐㄩㄢˇ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "捲"
+     ],
+     "sentence": "他把地圖捲起來，放進背包。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他把地圖捲起來，放進背包。"
+    },
+    {
+     "char": "喪",
+     "zhuyin": "ㄙㄤˋ",
+     "radical": "口",
+     "strokeCount": 12,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "喪"
+     ],
+     "sentence": "遇到困難時，不要喪失信心。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：遇到困難時，不要喪失信心。"
+    },
+    {
+     "char": "獸",
+     "zhuyin": "ㄕㄡˋ",
+     "radical": "犬",
+     "strokeCount": 19,
+     "textbookWords": [
+      "野獸"
+     ],
+     "otherReadings": [],
+     "words": [
+      "野獸"
+     ],
+     "sentence": "夜裡，野獸的叫聲從林子裡傳來。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：夜裡，野獸的叫聲從林子裡傳來。"
+    },
+    {
+     "char": "渾",
+     "zhuyin": "ㄏㄨㄣˊ",
+     "radical": "水",
+     "strokeCount": 12,
+     "textbookWords": [
+      "渾身"
+     ],
+     "otherReadings": [],
+     "words": [
+      "渾身"
+     ],
+     "sentence": "他跑完步，渾身都是汗。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他跑完步，渾身都是汗。"
+    },
+    {
+     "char": "擱",
+     "zhuyin": "ㄍㄜ",
+     "radical": "手",
+     "strokeCount": 17,
+     "textbookWords": [
+      "擱淺"
+     ],
+     "otherReadings": [],
+     "words": [
+      "擱淺"
+     ],
+     "sentence": "小船擱淺在沙灘上，動不了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：小船擱淺在沙灘上，動不了。"
+    },
+    {
+     "char": "礁",
+     "zhuyin": "ㄐㄧㄠ",
+     "radical": "石",
+     "strokeCount": 17,
+     "textbookWords": [
+      "礁岩"
+     ],
+     "otherReadings": [],
+     "words": [
+      "礁岩"
+     ],
+     "sentence": "船長小心避開海邊的礁岩。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：船長小心避開海邊的礁岩。"
+    },
+    {
+     "char": "筏",
+     "zhuyin": "ㄈㄚˊ",
+     "radical": "竹",
+     "strokeCount": 12,
+     "textbookWords": [
+      "木筏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "木筏"
+     ],
+     "sentence": "他用竹子做了一艘木筏。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他用竹子做了一艘木筏。"
+    },
+    {
+     "char": "塌",
+     "zhuyin": "ㄊㄚ",
+     "radical": "土",
+     "strokeCount": 13,
+     "textbookWords": [
+      "倒塌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "倒塌"
+     ],
+     "sentence": "大雨過後，土牆倒塌了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：大雨過後，土牆倒塌了。"
+    },
+    {
+     "char": "捏",
+     "zhuyin": "ㄋㄧㄝ",
+     "radical": "手",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "捏"
+     ],
+     "sentence": "媽媽揉捏麵團，準備做饅頭。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：媽媽揉捏麵團，準備做饅頭。"
+    },
+    {
+     "char": "燒",
+     "zhuyin": "ㄕㄠ",
+     "radical": "火",
+     "strokeCount": 16,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "燒"
+     ],
+     "sentence": "火焰熊熊燃燒，照亮夜空。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：火焰熊熊燃燒，照亮夜空。"
+    },
+    {
+     "char": "臼",
+     "zhuyin": "ㄐㄧㄡˋ",
+     "radical": "臼",
+     "strokeCount": 6,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "臼"
+     ],
+     "sentence": "奶奶用石臼把米搗成粉。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：奶奶用石臼把米搗成粉。"
+    },
+    {
+     "char": "烤",
+     "zhuyin": "ㄎㄠˇ",
+     "radical": "火",
+     "strokeCount": 10,
+     "textbookWords": [
+      "烤爐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "烤爐"
+     ],
+     "sentence": "媽媽烤的餅乾香噴噴的。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：媽媽烤的餅乾香噴噴的。"
+    },
+    {
+     "char": "爐",
+     "zhuyin": "ㄌㄨˊ",
+     "radical": "火",
+     "strokeCount": 20,
+     "textbookWords": [
+      "烤爐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "烤爐"
+     ],
+     "sentence": "爸爸在烤爐裡烤地瓜。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：爸爸在烤爐裡烤地瓜。"
+    },
+    {
+     "char": "欲",
+     "zhuyin": "ㄩˋ",
+     "radical": "欠",
+     "strokeCount": 11,
+     "textbookWords": [
+      "躍躍欲試"
+     ],
+     "otherReadings": [],
+     "words": [
+      "躍躍欲試"
+     ],
+     "sentence": "看見新遊戲，大家躍躍欲試。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：看見新遊戲，大家躍躍欲試。"
+    }
+   ],
+   "words": [
+    "劇烈",
+    "暈船",
+    "黃昏",
+    "船艙",
+    "途中",
+    "野獸",
+    "渾身",
+    "擱淺",
+    "礁岩",
+    "木筏",
+    "倒塌",
+    "烤爐",
+    "躍躍欲試"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "烈",
+      "暈",
+      "昏",
+      "艙",
+      "途"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-烈",
+       "sourceType": "char_recognize",
+       "target": "烈",
+       "sentence": "全場響起熱烈的掌聲歡迎他",
+       "blank": 5,
+       "answer": "烈",
+       "pic": "",
+       "art": "生活情境：全場響起熱烈的掌聲歡迎他。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-暈",
+       "sourceType": "char_recognize",
+       "target": "暈",
+       "sentence": "他第一次坐船，暈船暈得很不舒服",
+       "blank": 7,
+       "answer": "暈",
+       "pic": "",
+       "art": "生活情境：他第一次坐船，暈船暈得很不舒服。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-昏",
+       "sourceType": "char_recognize",
+       "target": "昏",
+       "sentence": "黃昏時，太陽慢慢落到海面下",
+       "blank": 1,
+       "answer": "昏",
+       "pic": "",
+       "art": "生活情境：黃昏時，太陽慢慢落到海面下。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-艙",
+       "sourceType": "char_recognize",
+       "target": "艙",
+       "sentence": "大家把行李放進船艙裡",
+       "blank": 8,
+       "answer": "艙",
+       "pic": "",
+       "art": "生活情境：大家把行李放進船艙裡。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-途",
+       "sourceType": "char_recognize",
+       "target": "途",
+       "sentence": "登山途中遇上大雨，只好先躲進涼亭",
+       "blank": 2,
+       "answer": "途",
+       "pic": "",
+       "art": "生活情境：登山途中遇上大雨，只好先躲進涼亭。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "捲",
+      "喪",
+      "獸",
+      "渾",
+      "擱"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-捲",
+       "sourceType": "char_recognize",
+       "target": "捲",
+       "sentence": "他把地圖捲起來，放進背包",
+       "blank": 4,
+       "answer": "捲",
+       "pic": "",
+       "art": "生活情境：他把地圖捲起來，放進背包。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-喪",
+       "sourceType": "char_recognize",
+       "target": "喪",
+       "sentence": "遇到困難時，不要喪失信心",
+       "blank": 8,
+       "answer": "喪",
+       "pic": "",
+       "art": "生活情境：遇到困難時，不要喪失信心。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-獸",
+       "sourceType": "char_recognize",
+       "target": "獸",
+       "sentence": "夜裡，野獸的叫聲從林子裡傳來",
+       "blank": 4,
+       "answer": "獸",
+       "pic": "",
+       "art": "生活情境：夜裡，野獸的叫聲從林子裡傳來。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-渾",
+       "sourceType": "char_recognize",
+       "target": "渾",
+       "sentence": "他跑完步，渾身都是汗",
+       "blank": 5,
+       "answer": "渾",
+       "pic": "",
+       "art": "生活情境：他跑完步，渾身都是汗。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-擱",
+       "sourceType": "char_recognize",
+       "target": "擱",
+       "sentence": "小船擱淺在沙灘上，動不了",
+       "blank": 2,
+       "answer": "擱",
+       "pic": "",
+       "art": "生活情境：小船擱淺在沙灘上，動不了。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "礁",
+      "筏",
+      "塌",
+      "捏",
+      "燒"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-礁",
+       "sourceType": "char_recognize",
+       "target": "礁",
+       "sentence": "船長小心避開海邊的礁岩",
+       "blank": 9,
+       "answer": "礁",
+       "pic": "",
+       "art": "生活情境：船長小心避開海邊的礁岩。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-筏",
+       "sourceType": "char_recognize",
+       "target": "筏",
+       "sentence": "他用竹子做了一艘木筏",
+       "blank": 9,
+       "answer": "筏",
+       "pic": "",
+       "art": "生活情境：他用竹子做了一艘木筏。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-塌",
+       "sourceType": "char_recognize",
+       "target": "塌",
+       "sentence": "大雨過後，土牆倒塌了",
+       "blank": 8,
+       "answer": "塌",
+       "pic": "",
+       "art": "生活情境：大雨過後，土牆倒塌了。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-捏",
+       "sourceType": "char_recognize",
+       "target": "捏",
+       "sentence": "媽媽揉捏麵團，準備做饅頭",
+       "blank": 3,
+       "answer": "捏",
+       "pic": "",
+       "art": "生活情境：媽媽揉捏麵團，準備做饅頭。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-燒",
+       "sourceType": "char_recognize",
+       "target": "燒",
+       "sentence": "火焰熊熊燃燒，照亮夜空",
+       "blank": 5,
+       "answer": "燒",
+       "pic": "",
+       "art": "生活情境：火焰熊熊燃燒，照亮夜空。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "臼",
+      "烤",
+      "爐",
+      "欲"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-臼",
+       "sourceType": "char_recognize",
+       "target": "臼",
+       "sentence": "奶奶用石臼把米搗成粉",
+       "blank": 4,
+       "answer": "臼",
+       "pic": "",
+       "art": "生活情境：奶奶用石臼把米搗成粉。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-烤",
+       "sourceType": "char_recognize",
+       "target": "烤",
+       "sentence": "媽媽烤的餅乾香噴噴的",
+       "blank": 2,
+       "answer": "烤",
+       "pic": "",
+       "art": "生活情境：媽媽烤的餅乾香噴噴的。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-爐",
+       "sourceType": "char_recognize",
+       "target": "爐",
+       "sentence": "爸爸在烤爐裡烤地瓜",
+       "blank": 4,
+       "answer": "爐",
+       "pic": "",
+       "art": "生活情境：爸爸在烤爐裡烤地瓜。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-欲",
+       "sourceType": "char_recognize",
+       "target": "欲",
+       "sentence": "看見新遊戲，大家躍躍欲試",
+       "blank": 10,
+       "answer": "欲",
+       "pic": "",
+       "art": "生活情境：看見新遊戲，大家躍躍欲試。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "荒島國王的一天",
+    "pages": [
+     "黃昏時，一艘小船在途中遇上劇烈的風浪，船艙裡的人暈船暈得渾身無力。",
+     "小船擱淺在礁岩旁，船身倒塌了一角，大家把帆布捲起來，沒有喪失信心。",
+     "國王帶大家用竹子做木筏，又用石臼搗米，捏成小餅。",
+     "夜裡野獸在林子裡叫，他們升起火燒柴，在烤爐旁烤魚吃。",
+     "天亮了，大家躍躍欲試，推著木筏出海，終於離開荒島。"
+    ],
+    "sourceId": "kangxuan-g5-a-l12-story"
    }
   }
  ]
