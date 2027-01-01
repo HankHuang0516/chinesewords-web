@@ -181,7 +181,6 @@ export function Storybook({
       <footer className="story-footer r3-story-finish">
         {isLast && (<>
             {finished && (<>
-          <>
             <p className="story-done" data-testid="story-done" role="status">
               <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
             </p>
