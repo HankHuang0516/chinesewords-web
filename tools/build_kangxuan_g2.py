@@ -141,7 +141,7 @@ for p in sorted(glob.glob(os.path.join(kc, 'strokes/c/*.txt'))):
             chunks[parts[0]] = parts  # 字|筆畫|部首|注音（後面兩欄是它的線條，不用）
 
 # 課脈絡讀音覆寫（生字頁注音）：(lessonId, 字) -> (注音, otherReadings)
-CONTEXT = {('kangxuan-g2-a-l01','還'): ('ㄏㄞˊ', ['ㄏㄨㄢˊ']), ('kangxuan-g2-a-l01','為'): ('ㄨㄟˊ', ['ㄨㄟˋ']), ('kangxuan-g2-a-l02','切'): ('ㄑㄧㄝ', ['ㄑㄧㄝˋ']), ('kangxuan-g2-a-l02','中'): ('ㄓㄨㄥ', ['ㄓㄨㄥˋ']), ('kangxuan-g2-a-l02','吐'): ('ㄊㄨˇ', ['ㄊㄨˋ'])}
+CONTEXT = {('kangxuan-g2-a-l01','還'): ('ㄏㄞˊ', ['ㄏㄨㄢˊ']), ('kangxuan-g2-a-l01','為'): ('ㄨㄟˊ', ['ㄨㄟˋ']), ('kangxuan-g2-a-l02','切'): ('ㄑㄧㄝ', ['ㄑㄧㄝˋ']), ('kangxuan-g2-a-l02','中'): ('ㄓㄨㄥ', ['ㄓㄨㄥˋ']), ('kangxuan-g2-a-l02','吐'): ('ㄊㄨˇ', ['ㄊㄨˋ']), ('kangxuan-g2-a-l07','裳'): ('ㄔㄤˊ', [['˙ㄕㄤ', ['衣裳']]])}
 
 def char_base(lesson_id, ch):
     g = glyph.get(ch)
