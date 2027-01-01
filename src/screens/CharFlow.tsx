@@ -353,8 +353,8 @@ export function CharStroke({
       </div>)}
       {traceOnly && phase === 'quiz' && (
         <div className="r2-stroke-controls">
-          <button type="button" className="r2-stroke-action" data-testid="btn-trace-say" aria-label="點我聽" onClick={() => sayDictationChar(data.say, voiceScope)}>
-            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> <span>點我聽</span>
+          <button type="button" className="r2-stroke-action trace-relisten" data-testid="btn-trace-say" aria-label="再聽一次" onClick={() => sayDictationChar(data.say, voiceScope)}>
+            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> <span>再聽一次</span>
           </button>
         </div>
       )}

@@ -238,6 +238,43 @@
 }
 
 .clay-stroke .r2-stroke-controls .r2-stroke-action > span:not(.art-slot) { display: none; }
+/* 看板卡 1556：總複習描寫「再聽一次」看得見的膠囊鈕（Hank 確認目標圖） */
+.clay-stroke .r2-stroke-controls .r2-stroke-action.trace-relisten {
+  display: inline-flex;
+  flex-direction: row;
+  gap: var(--space-8);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--space-4) var(--space-16) var(--space-4) var(--space-8);
+  border: 3px solid var(--primary);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+}
+#root .clay-stroke .r2-stroke-controls .r2-stroke-action.trace-relisten .art-slot {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+}
+#root .clay-stroke .r2-stroke-controls .r2-stroke-action.trace-relisten > span:not(.art-slot) {
+  display: inline;
+  padding: 0 !important;
+  border-radius: 0;
+  background: none;
+  color: var(--primary-ink);
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .clay-stroke .r2-stroke-controls .r2-stroke-action.trace-relisten { min-height: 72px; padding: var(--space-8) var(--space-24) var(--space-8) var(--space-8); }
+  #root .clay-stroke .r2-stroke-controls .r2-stroke-action.trace-relisten .art-slot { width: 60px; height: 60px; min-width: 60px; min-height: 60px; }
+  #root .clay-stroke .r2-stroke-controls .r2-stroke-action.trace-relisten > span:not(.art-slot) { font-size: var(--fs-xl); }
+}
+
 #root .flow-stroke.flow-screen .flow-footer .r1-orange-next {
   --r1-next-size: clamp(126px, 22vw, 228px);
   height: calc(var(--r1-next-size) * .55);
