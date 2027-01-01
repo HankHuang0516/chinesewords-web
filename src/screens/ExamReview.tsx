@@ -19,6 +19,7 @@ import {
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
 import { CharStroke } from './CharFlow';
+import { stopSaying } from '../speech/say';
 
 // 看板 #952：期中／期末考總複習。入口在首頁年級列下方整寬橫幅（Hank 回 A 定案）。
 const PUBLISHERS = [
@@ -395,7 +396,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       <main className="screen flow-screen flow-stroke clay-stroke exam-screen" style={plankSkin()}>
         <header className="topbar">
           <button type="button" className="round-btn" data-ui="icon-btn" aria-label="回選範圍"
-            data-testid="btn-exam-trace-back" onClick={() => window.history.back()}>
+            data-testid="btn-exam-trace-back" onClick={() => { stopSaying(); window.history.back(); }}>
             <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
           </button>
           <h1 className="map-title">先描寫</h1>
@@ -414,7 +415,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           <span style={{ width: `${totalReps ? (doneReps / totalReps) * 100 : 0}%` }} />
         </div>
         {data ? (
-          <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay traceOnly onWritingDone={() => {
+          <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay traceOnly voiceScope={session?.records[char]?.lessonId} onWritingDone={() => {
             const attempt = () => {
               const next = advanceTrace(trace);
               const stage = session?.traceStage
