@@ -2622,8 +2622,8 @@
   {
    "grade": 5,
    "open": true,
-   "lessonCount": 48,
-   "charCount": 868,
+   "lessonCount": 60,
+   "charCount": 1092,
    "terms": [
     {
      "term": "上",
@@ -2915,6 +2915,150 @@
        "icon": "👗",
        "file": "content/hanlin-g5-a-l12.json",
        "publisher": "hanlin"
+      },
+      {
+       "id": "kangxuan-g5-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "蚊帳大使",
+       "chars": "蚊帳洲瘧疾死叮存募集寄贈獎狀藏誌基赴",
+       "ready": false,
+       "theme": "蚊帳大使：小小蚊帳守護遠方孩子",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l01.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "從空中看臺灣",
+       "chars": "德乎血攝颱錄哀巒縱臍禍殘檳榔降鏟汙斷",
+       "ready": false,
+       "theme": "從空中看臺灣：看見美麗也看見傷痕",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l02.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "攀岩高手",
+       "chars": "峭勁聳飢隱扯銳箭韌虯鬚茂止蔓藉豐挫折",
+       "ready": false,
+       "theme": "攀岩高手：一步一步向上爬",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l03.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "恆久的美",
+       "chars": "恆澄穗養源藝樸堆撿巾痠素尊嚴勞怨慷慨滋",
+       "ready": false,
+       "theme": "恆久的美：樸實生活裡的光",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l04.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "它抓得住你—商標的故事",
+       "chars": "譽務聯核申局松註冊企毅歷英銷售勝霸項",
+       "ready": false,
+       "theme": "商標的故事：好名聲要靠真本事",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l05.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "故事「動」起來",
+       "chars": "娛汽哨典框劇父責判鳴穎獲佳膩效隊益貌官增",
+       "ready": false,
+       "theme": "故事動起來：一格一格讓想像活起來",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l06.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "為生命找到出口",
+       "chars": "逆穩憐競抗逸鄰脈絡緻弱噴嚏織碌盎膽圈疲",
+       "ready": false,
+       "theme": "為生命找到出口：在困難裡努力生長",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l07.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "最勇敢的女孩",
+       "chars": "坦性恐怖組占播控制傷攻擊權脅復武撼懼",
+       "ready": false,
+       "theme": "最勇敢的女孩：為上學勇敢站出來",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l08.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "在挫折中成長",
+       "chars": "維戰崎嶇拳癌症銅牌屢減予幼椰即腐衝鍛鍊",
+       "ready": false,
+       "theme": "在挫折中成長：跌倒後再站起來",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l09.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "山中寄情",
+       "chars": "唐恬罷暮掩柴扉歸畢陋傍確閒詠幽眠職吟曠",
+       "ready": false,
+       "theme": "山中寄情：歸隱山林的恬淡生活",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l10.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "與達駭黑熊走入山林",
+       "chars": "駭疤痕罐咚碰傾寮營殺崇置奄翼祈禱吼喉嚨",
+       "ready": false,
+       "theme": "與達駭黑熊走入山林：敬畏山林，與黑熊共處",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l11.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g5-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "荒島上的國王",
+       "chars": "烈暈昏艙途捲喪獸渾擱礁筏塌捏燒臼烤爐欲",
+       "ready": false,
+       "theme": "荒島上的國王：在荒島上想辦法活下去",
+       "icon": "",
+       "file": "content/kangxuan-g5-a-l12.json",
+       "publisher": "kangxuan"
       }
      ]
     },

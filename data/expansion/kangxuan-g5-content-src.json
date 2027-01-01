@@ -1,7 +1,7 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-4課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
-  "capturedAt": "2027-01-01"
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-12課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "capturedAt": "2027-01-02"
  },
  "lessons": [
   {
@@ -165,10 +165,10 @@
      "words": [
       "存"
      ],
-     "sentence": "水是生存必需的東西。",
+     "sentence": "我把壓歲錢存起來。",
      "sentenceSource": "reuse-sents",
      "pic": "",
-     "art": "生活情境：水是生存必需的東西。"
+     "art": "生活情境：我把壓歲錢存起來。"
     },
     {
      "char": "募",
@@ -495,11 +495,11 @@
        "sourceId": "kangxuan-g5-a-l01-存",
        "sourceType": "char_recognize",
        "target": "存",
-       "sentence": "水是生存必需的東西",
-       "blank": 3,
+       "sentence": "我把壓歲錢存起來",
+       "blank": 5,
        "answer": "存",
        "pic": "",
-       "art": "生活情境：水是生存必需的東西。",
+       "art": "生活情境：我把壓歲錢存起來。",
        "options": [
         "死",
         "叮",
@@ -779,7 +779,7 @@
     },
     {
      "char": "血",
-     "zhuyin": "ㄒㄩㄝˋ",
+     "zhuyin": "ㄒㄧㄝˇ",
      "radical": "血",
      "strokeCount": 6,
      "textbookWords": [
@@ -881,7 +881,7 @@
     },
     {
      "char": "縱",
-     "zhuyin": "ㄗㄨㄥˋ",
+     "zhuyin": "ㄗㄨㄥ",
      "radical": "糸",
      "strokeCount": 17,
      "textbookWords": [
@@ -951,7 +951,7 @@
      "char": "檳",
      "zhuyin": "ㄅㄧㄣ",
      "radical": "木",
-     "strokeCount": 17,
+     "strokeCount": 18,
      "textbookWords": [
       "檳榔"
      ],
@@ -1420,6 +1420,10 @@
      "「要讓家鄉不斷變好，不能讓人禍一直發生。」他說。"
     ],
     "sourceId": "kangxuan-g5-a-l02-story"
+   },
+   "exampleSentences": {
+    "德國": "德國的冬天常常下雪。",
+    "降低": "雨停了，河水慢慢降低。"
    }
   },
   {
@@ -1477,7 +1481,7 @@
     },
     {
      "char": "勁",
-     "zhuyin": "ㄐㄧㄣˋ",
+     "zhuyin": "ㄐㄧㄥˋ",
      "radical": "力",
      "strokeCount": 9,
      "textbookWords": [
@@ -2134,6 +2138,15 @@
      "藉由深呼吸，他一步一步登頂，開心地大喊：「我做到了！」"
     ],
     "sourceId": "kangxuan-g5-a-l03-story"
+   },
+   "exampleSentences": {
+    "強勁": "強勁的風把樹枝吹彎了。",
+    "隱形": "他想有一件隱形的斗篷。",
+    "尖銳": "尖銳的石頭刺破了鞋底。",
+    "冷箭": "他躲開了暗處射來的冷箭。",
+    "虯鬚": "老松樹的枝條像虯鬚一樣彎曲。",
+    "休止": "雨勢沒有休止，一直下到天黑。",
+    "蔓生": "牆邊蔓生著許多藤蔓。"
    }
   },
   {
@@ -2885,6 +2898,5972 @@
      "雨水滋潤土地，奶奶笑著說：「尊嚴，就是好好過日子。」"
     ],
     "sourceId": "kangxuan-g5-a-l04-story"
+   },
+   "exampleSentences": {
+    "養活": "他靠種菜養活一家人。",
+    "來源": "這條小溪的來源是山上的泉水。"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l05",
+   "semester": "a",
+   "lessonNo": 5,
+   "title": "它抓得住你—商標的故事",
+   "theme": "商標的故事：好名聲要靠真本事",
+   "icon": "",
+   "groups": [
+    [
+     "譽",
+     "務",
+     "聯",
+     "核",
+     "申"
+    ],
+    [
+     "局",
+     "松",
+     "註",
+     "冊",
+     "企"
+    ],
+    [
+     "毅",
+     "歷",
+     "英",
+     "銷",
+     "售"
+    ],
+    [
+     "勝",
+     "霸",
+     "項"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "譽",
+     "zhuyin": "ㄩˋ",
+     "radical": "言",
+     "strokeCount": 21,
+     "textbookWords": [
+      "商譽"
+     ],
+     "otherReadings": [],
+     "words": [
+      "商譽"
+     ],
+     "sentence": "商譽是企業長久累積的好名聲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：商譽是企業長久累積的好名聲。"
+    },
+    {
+     "char": "務",
+     "zhuyin": "ㄨˋ",
+     "radical": "力",
+     "strokeCount": 11,
+     "textbookWords": [
+      "服務"
+     ],
+     "otherReadings": [],
+     "words": [
+      "服務"
+     ],
+     "sentence": "服務人員親切地回答問題。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：服務人員親切地回答問題。"
+    },
+    {
+     "char": "聯",
+     "zhuyin": "ㄌㄧㄢˊ",
+     "radical": "耳",
+     "strokeCount": 17,
+     "textbookWords": [
+      "關聯"
+     ],
+     "otherReadings": [],
+     "words": [
+      "關聯"
+     ],
+     "sentence": "這件事和商標有關聯。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這件事和商標有關聯。"
+    },
+    {
+     "char": "核",
+     "zhuyin": "ㄏㄜˊ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "核准"
+     ],
+     "otherReadings": [],
+     "words": [
+      "核准"
+     ],
+     "sentence": "申請商標要先核准。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：申請商標要先核准。"
+    },
+    {
+     "char": "申",
+     "zhuyin": "ㄕㄣ",
+     "radical": "田",
+     "strokeCount": 5,
+     "textbookWords": [
+      "申請"
+     ],
+     "otherReadings": [],
+     "words": [
+      "申請"
+     ],
+     "sentence": "他向局裡申請註冊商標。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他向局裡申請註冊商標。"
+    },
+    {
+     "char": "局",
+     "zhuyin": "ㄐㄩˊ",
+     "radical": "尸",
+     "strokeCount": 7,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "局"
+     ],
+     "sentence": "明天我們要參觀消防局。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：明天我們要參觀消防局。"
+    },
+    {
+     "char": "松",
+     "zhuyin": "ㄙㄨㄥ",
+     "radical": "木",
+     "strokeCount": 8,
+     "textbookWords": [
+      "黑松"
+     ],
+     "otherReadings": [],
+     "words": [
+      "黑松"
+     ],
+     "sentence": "松樹上住著一隻小松鼠。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：松樹上住著一隻小松鼠。"
+    },
+    {
+     "char": "註",
+     "zhuyin": "ㄓㄨˋ",
+     "radical": "言",
+     "strokeCount": 12,
+     "textbookWords": [
+      "註冊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "註冊"
+     ],
+     "sentence": "註冊商標能保護品牌。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：註冊商標能保護品牌。"
+    },
+    {
+     "char": "冊",
+     "zhuyin": "ㄘㄜˋ",
+     "radical": "冂",
+     "strokeCount": 5,
+     "textbookWords": [
+      "註冊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "註冊"
+     ],
+     "sentence": "這本冊子記錄了品牌故事。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這本冊子記錄了品牌故事。"
+    },
+    {
+     "char": "企",
+     "zhuyin": "ㄑㄧˋ",
+     "radical": "人",
+     "strokeCount": 6,
+     "textbookWords": [
+      "企業"
+     ],
+     "otherReadings": [],
+     "words": [
+      "企業"
+     ],
+     "sentence": "企業重視產品品質。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：企業重視產品品質。"
+    },
+    {
+     "char": "毅",
+     "zhuyin": "ㄧˋ",
+     "radical": "殳",
+     "strokeCount": 15,
+     "textbookWords": [
+      "堅毅不拔"
+     ],
+     "otherReadings": [],
+     "words": [
+      "堅毅不拔"
+     ],
+     "sentence": "堅毅不拔的人不輕易放棄。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：堅毅不拔的人不輕易放棄。"
+    },
+    {
+     "char": "歷",
+     "zhuyin": "ㄌㄧˋ",
+     "radical": "止",
+     "strokeCount": 16,
+     "textbookWords": [
+      "歷經"
+     ],
+     "otherReadings": [],
+     "words": [
+      "歷經"
+     ],
+     "sentence": "他歷經多次失敗，仍不放棄。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他歷經多次失敗，仍不放棄。"
+    },
+    {
+     "char": "英",
+     "zhuyin": "ㄧㄥ",
+     "radical": "艸",
+     "strokeCount": 9,
+     "textbookWords": [
+      "英文"
+     ],
+     "otherReadings": [],
+     "words": [
+      "英文"
+     ],
+     "sentence": "他把英文故事翻譯成中文。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他把英文故事翻譯成中文。"
+    },
+    {
+     "char": "銷",
+     "zhuyin": "ㄒㄧㄠ",
+     "radical": "金",
+     "strokeCount": 15,
+     "textbookWords": [
+      "銷售"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銷售"
+     ],
+     "sentence": "銷售人員介紹新產品。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：銷售人員介紹新產品。"
+    },
+    {
+     "char": "售",
+     "zhuyin": "ㄕㄡˋ",
+     "radical": "口",
+     "strokeCount": 11,
+     "textbookWords": [
+      "銷售"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銷售"
+     ],
+     "sentence": "商店售出許多文具。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：商店售出許多文具。"
+    },
+    {
+     "char": "勝",
+     "zhuyin": "ㄕㄥˋ",
+     "radical": "力",
+     "strokeCount": 12,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "勝"
+     ],
+     "sentence": "勝利屬於堅持到底的人。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：勝利屬於堅持到底的人。"
+    },
+    {
+     "char": "霸",
+     "zhuyin": "ㄅㄚˋ",
+     "radical": "雨",
+     "strokeCount": 21,
+     "textbookWords": [
+      "霸主"
+     ],
+     "otherReadings": [],
+     "words": [
+      "霸主"
+     ],
+     "sentence": "他不想當霸主，只想做好產品。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他不想當霸主，只想做好產品。"
+    },
+    {
+     "char": "項",
+     "zhuyin": "ㄒㄧㄤˋ",
+     "radical": "頁",
+     "strokeCount": 12,
+     "textbookWords": [
+      "項目"
+     ],
+     "otherReadings": [],
+     "words": [
+      "項目"
+     ],
+     "sentence": "他盡力完成每一項任務。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他盡力完成每一項任務。"
+    }
+   ],
+   "words": [
+    "商譽",
+    "服務",
+    "關聯",
+    "核准",
+    "申請",
+    "黑松",
+    "註冊",
+    "企業",
+    "堅毅不拔",
+    "歷經",
+    "英文",
+    "銷售",
+    "霸主",
+    "項目"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "譽",
+      "務",
+      "聯",
+      "核",
+      "申"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-譽",
+       "sourceType": "char_recognize",
+       "target": "譽",
+       "sentence": "商譽是企業長久累積的好名聲",
+       "blank": 1,
+       "answer": "譽",
+       "pic": "",
+       "art": "生活情境：商譽是企業長久累積的好名聲。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-務",
+       "sourceType": "char_recognize",
+       "target": "務",
+       "sentence": "服務人員親切地回答問題",
+       "blank": 1,
+       "answer": "務",
+       "pic": "",
+       "art": "生活情境：服務人員親切地回答問題。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-聯",
+       "sourceType": "char_recognize",
+       "target": "聯",
+       "sentence": "這件事和商標有關聯",
+       "blank": 8,
+       "answer": "聯",
+       "pic": "",
+       "art": "生活情境：這件事和商標有關聯。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-核",
+       "sourceType": "char_recognize",
+       "target": "核",
+       "sentence": "申請商標要先核准",
+       "blank": 6,
+       "answer": "核",
+       "pic": "",
+       "art": "生活情境：申請商標要先核准。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-申",
+       "sourceType": "char_recognize",
+       "target": "申",
+       "sentence": "他向局裡申請註冊商標",
+       "blank": 4,
+       "answer": "申",
+       "pic": "",
+       "art": "生活情境：他向局裡申請註冊商標。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "局",
+      "松",
+      "註",
+      "冊",
+      "企"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-局",
+       "sourceType": "char_recognize",
+       "target": "局",
+       "sentence": "明天我們要參觀消防局",
+       "blank": 9,
+       "answer": "局",
+       "pic": "",
+       "art": "生活情境：明天我們要參觀消防局。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-松",
+       "sourceType": "char_recognize",
+       "target": "松",
+       "sentence": "松樹上住著一隻小松鼠",
+       "blank": 0,
+       "answer": "松",
+       "pic": "",
+       "art": "生活情境：松樹上住著一隻小松鼠。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-註",
+       "sourceType": "char_recognize",
+       "target": "註",
+       "sentence": "註冊商標能保護品牌",
+       "blank": 0,
+       "answer": "註",
+       "pic": "",
+       "art": "生活情境：註冊商標能保護品牌。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-冊",
+       "sourceType": "char_recognize",
+       "target": "冊",
+       "sentence": "這本冊子記錄了品牌故事",
+       "blank": 2,
+       "answer": "冊",
+       "pic": "",
+       "art": "生活情境：這本冊子記錄了品牌故事。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-企",
+       "sourceType": "char_recognize",
+       "target": "企",
+       "sentence": "企業重視產品品質",
+       "blank": 0,
+       "answer": "企",
+       "pic": "",
+       "art": "生活情境：企業重視產品品質。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "毅",
+      "歷",
+      "英",
+      "銷",
+      "售"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-毅",
+       "sourceType": "char_recognize",
+       "target": "毅",
+       "sentence": "堅毅不拔的人不輕易放棄",
+       "blank": 1,
+       "answer": "毅",
+       "pic": "",
+       "art": "生活情境：堅毅不拔的人不輕易放棄。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-歷",
+       "sourceType": "char_recognize",
+       "target": "歷",
+       "sentence": "他歷經多次失敗，仍不放棄",
+       "blank": 1,
+       "answer": "歷",
+       "pic": "",
+       "art": "生活情境：他歷經多次失敗，仍不放棄。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-英",
+       "sourceType": "char_recognize",
+       "target": "英",
+       "sentence": "他把英文故事翻譯成中文",
+       "blank": 2,
+       "answer": "英",
+       "pic": "",
+       "art": "生活情境：他把英文故事翻譯成中文。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-銷",
+       "sourceType": "char_recognize",
+       "target": "銷",
+       "sentence": "銷售人員介紹新產品",
+       "blank": 0,
+       "answer": "銷",
+       "pic": "",
+       "art": "生活情境：銷售人員介紹新產品。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-售",
+       "sourceType": "char_recognize",
+       "target": "售",
+       "sentence": "商店售出許多文具",
+       "blank": 2,
+       "answer": "售",
+       "pic": "",
+       "art": "生活情境：商店售出許多文具。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "勝",
+      "霸",
+      "項"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-勝",
+       "sourceType": "char_recognize",
+       "target": "勝",
+       "sentence": "勝利屬於堅持到底的人",
+       "blank": 0,
+       "answer": "勝",
+       "pic": "",
+       "art": "生活情境：勝利屬於堅持到底的人。",
+       "options": [
+        "勝",
+        "霸",
+        "項"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-霸",
+       "sourceType": "char_recognize",
+       "target": "霸",
+       "sentence": "他不想當霸主，只想做好產品",
+       "blank": 4,
+       "answer": "霸",
+       "pic": "",
+       "art": "生活情境：他不想當霸主，只想做好產品。",
+       "options": [
+        "勝",
+        "霸",
+        "項"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-項",
+       "sourceType": "char_recognize",
+       "target": "項",
+       "sentence": "他盡力完成每一項任務",
+       "blank": 7,
+       "answer": "項",
+       "pic": "",
+       "art": "生活情境：他盡力完成每一項任務。",
+       "options": [
+        "勝",
+        "霸",
+        "項"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小店的商標",
+    "pages": [
+     "小店老闆想申請商標，先到局裡問清楚。",
+     "企業的商譽來自好服務，英文名字也要想好。",
+     "核准後完成註冊，冊子上寫著每一項目。",
+     "他歷經失敗仍堅毅不拔，銷售慢慢變好。",
+     "松樹下，他說勝利不是當霸主，而是和客人有關聯、被信任。"
+    ],
+    "sourceId": "kangxuan-g5-a-l05-story"
+   },
+   "exampleSentences": {
+    "黑松": "黑松是臺灣有名的飲料品牌。"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l06",
+   "semester": "a",
+   "lessonNo": 6,
+   "title": "故事「動」起來",
+   "theme": "故事動起來：一格一格讓想像活起來",
+   "icon": "",
+   "groups": [
+    [
+     "娛",
+     "汽",
+     "哨",
+     "典",
+     "框"
+    ],
+    [
+     "劇",
+     "父",
+     "責",
+     "判",
+     "鳴"
+    ],
+    [
+     "穎",
+     "獲",
+     "佳",
+     "膩",
+     "效"
+    ],
+    [
+     "隊",
+     "益",
+     "貌",
+     "官",
+     "增"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "娛",
+     "zhuyin": "ㄩˊ",
+     "radical": "女",
+     "strokeCount": 10,
+     "textbookWords": [
+      "娛樂"
+     ],
+     "otherReadings": [],
+     "words": [
+      "娛樂"
+     ],
+     "sentence": "看卡通是他最喜歡的娛樂。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：看卡通是他最喜歡的娛樂。"
+    },
+    {
+     "char": "汽",
+     "zhuyin": "ㄑㄧˋ",
+     "radical": "水",
+     "strokeCount": 7,
+     "textbookWords": [
+      "汽船"
+     ],
+     "otherReadings": [],
+     "words": [
+      "汽船"
+     ],
+     "sentence": "汽球飛上天空，越變越小。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：汽球飛上天空，越變越小。"
+    },
+    {
+     "char": "哨",
+     "zhuyin": "ㄕㄠˋ",
+     "radical": "口",
+     "strokeCount": 10,
+     "textbookWords": [
+      "口哨"
+     ],
+     "otherReadings": [],
+     "words": [
+      "口哨"
+     ],
+     "sentence": "裁判吹口哨，比賽就開始了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：裁判吹口哨，比賽就開始了。"
+    },
+    {
+     "char": "典",
+     "zhuyin": "ㄉㄧㄢˇ",
+     "radical": "八",
+     "strokeCount": 8,
+     "textbookWords": [
+      "經典"
+     ],
+     "otherReadings": [],
+     "words": [
+      "經典"
+     ],
+     "sentence": "這部經典卡通陪伴許多孩子長大。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這部經典卡通陪伴許多孩子長大。"
+    },
+    {
+     "char": "框",
+     "zhuyin": "ㄎㄨㄤ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "框架"
+     ],
+     "otherReadings": [],
+     "words": [
+      "框架"
+     ],
+     "sentence": "他把球投進籃框裡。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他把球投進籃框裡。"
+    },
+    {
+     "char": "劇",
+     "zhuyin": "ㄐㄩˋ",
+     "radical": "刀",
+     "strokeCount": 15,
+     "textbookWords": [
+      "劇情"
+     ],
+     "otherReadings": [],
+     "words": [
+      "劇情"
+     ],
+     "sentence": "這齣悲劇的結局讓觀眾落淚。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：這齣悲劇的結局讓觀眾落淚。"
+    },
+    {
+     "char": "父",
+     "zhuyin": "ㄈㄨˋ",
+     "radical": "父",
+     "strokeCount": 4,
+     "textbookWords": [
+      "父母"
+     ],
+     "otherReadings": [],
+     "words": [
+      "父母"
+     ],
+     "sentence": "父親騎車載我去上學。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：父親騎車載我去上學。"
+    },
+    {
+     "char": "責",
+     "zhuyin": "ㄗㄜˊ",
+     "radical": "貝",
+     "strokeCount": 11,
+     "textbookWords": [
+      "負責"
+     ],
+     "otherReadings": [],
+     "words": [
+      "負責"
+     ],
+     "sentence": "班長負責點名和收作業。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：班長負責點名和收作業。"
+    },
+    {
+     "char": "判",
+     "zhuyin": "ㄆㄢˋ",
+     "radical": "刀",
+     "strokeCount": 7,
+     "textbookWords": [
+      "判斷力"
+     ],
+     "otherReadings": [],
+     "words": [
+      "判斷力"
+     ],
+     "sentence": "好的判斷力能幫我們做對選擇。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：好的判斷力能幫我們做對選擇。"
+    },
+    {
+     "char": "鳴",
+     "zhuyin": "ㄇㄧㄥˊ",
+     "radical": "鳥",
+     "strokeCount": 14,
+     "textbookWords": [
+      "共鳴"
+     ],
+     "otherReadings": [],
+     "words": [
+      "共鳴"
+     ],
+     "sentence": "這首歌引起許多人的共鳴。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這首歌引起許多人的共鳴。"
+    },
+    {
+     "char": "穎",
+     "zhuyin": "ㄧㄥˇ",
+     "radical": "禾",
+     "strokeCount": 16,
+     "textbookWords": [
+      "脫穎而出"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脫穎而出"
+     ],
+     "sentence": "她在比賽中脫穎而出。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：她在比賽中脫穎而出。"
+    },
+    {
+     "char": "獲",
+     "zhuyin": "ㄏㄨㄛˋ",
+     "radical": "犬",
+     "strokeCount": 17,
+     "textbookWords": [
+      "榮獲"
+     ],
+     "otherReadings": [],
+     "words": [
+      "榮獲"
+     ],
+     "sentence": "他榮獲第一名，開心地笑了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他榮獲第一名，開心地笑了。"
+    },
+    {
+     "char": "佳",
+     "zhuyin": "ㄐㄧㄚ",
+     "radical": "人",
+     "strokeCount": 8,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "佳"
+     ],
+     "sentence": "這幅畫是大家選出的佳作。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這幅畫是大家選出的佳作。"
+    },
+    {
+     "char": "膩",
+     "zhuyin": "ㄋㄧˋ",
+     "radical": "肉",
+     "strokeCount": 16,
+     "textbookWords": [
+      "細膩"
+     ],
+     "otherReadings": [],
+     "words": [
+      "細膩"
+     ],
+     "sentence": "她細膩地畫出人物的表情。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：她細膩地畫出人物的表情。"
+    },
+    {
+     "char": "效",
+     "zhuyin": "ㄒㄧㄠˋ",
+     "radical": "攴",
+     "strokeCount": 10,
+     "textbookWords": [
+      "效果"
+     ],
+     "otherReadings": [],
+     "words": [
+      "效果"
+     ],
+     "sentence": "這個方法很有效，馬上就記住了。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：這個方法很有效，馬上就記住了。"
+    },
+    {
+     "char": "隊",
+     "zhuyin": "ㄉㄨㄟˋ",
+     "radical": "阜",
+     "strokeCount": 12,
+     "textbookWords": [
+      "團隊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "團隊"
+     ],
+     "sentence": "團隊合作讓這個月的業績創新高。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：團隊合作讓這個月的業績創新高。"
+    },
+    {
+     "char": "益",
+     "zhuyin": "ㄧˋ",
+     "radical": "皿",
+     "strokeCount": 10,
+     "textbookWords": [
+      "精益求精"
+     ],
+     "otherReadings": [],
+     "words": [
+      "精益求精"
+     ],
+     "sentence": "閱讀有益於增加知識。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：閱讀有益於增加知識。"
+    },
+    {
+     "char": "貌",
+     "zhuyin": "ㄇㄠˋ",
+     "radical": "豸",
+     "strokeCount": 14,
+     "textbookWords": [
+      "樣貌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "樣貌"
+     ],
+     "sentence": "弟弟的相貌和爸爸很像。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：弟弟的相貌和爸爸很像。"
+    },
+    {
+     "char": "官",
+     "zhuyin": "ㄍㄨㄢ",
+     "radical": "宀",
+     "strokeCount": 8,
+     "textbookWords": [
+      "感官"
+     ],
+     "otherReadings": [],
+     "words": [
+      "感官"
+     ],
+     "sentence": "眼睛和耳朵都是感官。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：眼睛和耳朵都是感官。"
+    },
+    {
+     "char": "增",
+     "zhuyin": "ㄗㄥ",
+     "radical": "土",
+     "strokeCount": 15,
+     "textbookWords": [
+      "增加"
+     ],
+     "otherReadings": [],
+     "words": [
+      "增加"
+     ],
+     "sentence": "閱讀有益於增加知識。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：閱讀有益於增加知識。"
+    }
+   ],
+   "words": [
+    "娛樂",
+    "汽船",
+    "口哨",
+    "經典",
+    "框架",
+    "劇情",
+    "父母",
+    "負責",
+    "判斷力",
+    "共鳴",
+    "脫穎而出",
+    "榮獲",
+    "細膩",
+    "效果",
+    "團隊",
+    "精益求精",
+    "樣貌",
+    "感官",
+    "增加"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "娛",
+      "汽",
+      "哨",
+      "典",
+      "框"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-娛",
+       "sourceType": "char_recognize",
+       "target": "娛",
+       "sentence": "看卡通是他最喜歡的娛樂",
+       "blank": 9,
+       "answer": "娛",
+       "pic": "",
+       "art": "生活情境：看卡通是他最喜歡的娛樂。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-汽",
+       "sourceType": "char_recognize",
+       "target": "汽",
+       "sentence": "汽球飛上天空，越變越小",
+       "blank": 0,
+       "answer": "汽",
+       "pic": "",
+       "art": "生活情境：汽球飛上天空，越變越小。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-哨",
+       "sourceType": "char_recognize",
+       "target": "哨",
+       "sentence": "裁判吹口哨，比賽就開始了",
+       "blank": 4,
+       "answer": "哨",
+       "pic": "",
+       "art": "生活情境：裁判吹口哨，比賽就開始了。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-典",
+       "sourceType": "char_recognize",
+       "target": "典",
+       "sentence": "這部經典卡通陪伴許多孩子長大",
+       "blank": 3,
+       "answer": "典",
+       "pic": "",
+       "art": "生活情境：這部經典卡通陪伴許多孩子長大。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-框",
+       "sourceType": "char_recognize",
+       "target": "框",
+       "sentence": "他把球投進籃框裡",
+       "blank": 6,
+       "answer": "框",
+       "pic": "",
+       "art": "生活情境：他把球投進籃框裡。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "劇",
+      "父",
+      "責",
+      "判",
+      "鳴"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-劇",
+       "sourceType": "char_recognize",
+       "target": "劇",
+       "sentence": "這齣悲劇的結局讓觀眾落淚",
+       "blank": 3,
+       "answer": "劇",
+       "pic": "",
+       "art": "生活情境：這齣悲劇的結局讓觀眾落淚。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-父",
+       "sourceType": "char_recognize",
+       "target": "父",
+       "sentence": "父親騎車載我去上學",
+       "blank": 0,
+       "answer": "父",
+       "pic": "",
+       "art": "生活情境：父親騎車載我去上學。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-責",
+       "sourceType": "char_recognize",
+       "target": "責",
+       "sentence": "班長負責點名和收作業",
+       "blank": 3,
+       "answer": "責",
+       "pic": "",
+       "art": "生活情境：班長負責點名和收作業。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-判",
+       "sourceType": "char_recognize",
+       "target": "判",
+       "sentence": "好的判斷力能幫我們做對選擇",
+       "blank": 2,
+       "answer": "判",
+       "pic": "",
+       "art": "生活情境：好的判斷力能幫我們做對選擇。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-鳴",
+       "sourceType": "char_recognize",
+       "target": "鳴",
+       "sentence": "這首歌引起許多人的共鳴",
+       "blank": 10,
+       "answer": "鳴",
+       "pic": "",
+       "art": "生活情境：這首歌引起許多人的共鳴。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "穎",
+      "獲",
+      "佳",
+      "膩",
+      "效"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-穎",
+       "sourceType": "char_recognize",
+       "target": "穎",
+       "sentence": "她在比賽中脫穎而出",
+       "blank": 6,
+       "answer": "穎",
+       "pic": "",
+       "art": "生活情境：她在比賽中脫穎而出。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-獲",
+       "sourceType": "char_recognize",
+       "target": "獲",
+       "sentence": "他榮獲第一名，開心地笑了",
+       "blank": 2,
+       "answer": "獲",
+       "pic": "",
+       "art": "生活情境：他榮獲第一名，開心地笑了。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-佳",
+       "sourceType": "char_recognize",
+       "target": "佳",
+       "sentence": "這幅畫是大家選出的佳作",
+       "blank": 9,
+       "answer": "佳",
+       "pic": "",
+       "art": "生活情境：這幅畫是大家選出的佳作。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-膩",
+       "sourceType": "char_recognize",
+       "target": "膩",
+       "sentence": "她細膩地畫出人物的表情",
+       "blank": 2,
+       "answer": "膩",
+       "pic": "",
+       "art": "生活情境：她細膩地畫出人物的表情。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-效",
+       "sourceType": "char_recognize",
+       "target": "效",
+       "sentence": "這個方法很有效，馬上就記住了",
+       "blank": 6,
+       "answer": "效",
+       "pic": "",
+       "art": "生活情境：這個方法很有效，馬上就記住了。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "隊",
+      "益",
+      "貌",
+      "官",
+      "增"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-隊",
+       "sourceType": "char_recognize",
+       "target": "隊",
+       "sentence": "團隊合作讓這個月的業績創新高",
+       "blank": 1,
+       "answer": "隊",
+       "pic": "",
+       "art": "生活情境：團隊合作讓這個月的業績創新高。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-益",
+       "sourceType": "char_recognize",
+       "target": "益",
+       "sentence": "閱讀有益於增加知識",
+       "blank": 3,
+       "answer": "益",
+       "pic": "",
+       "art": "生活情境：閱讀有益於增加知識。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-貌",
+       "sourceType": "char_recognize",
+       "target": "貌",
+       "sentence": "弟弟的相貌和爸爸很像",
+       "blank": 4,
+       "answer": "貌",
+       "pic": "",
+       "art": "生活情境：弟弟的相貌和爸爸很像。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-官",
+       "sourceType": "char_recognize",
+       "target": "官",
+       "sentence": "眼睛和耳朵都是感官",
+       "blank": 8,
+       "answer": "官",
+       "pic": "",
+       "art": "生活情境：眼睛和耳朵都是感官。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-增",
+       "sourceType": "char_recognize",
+       "target": "增",
+       "sentence": "閱讀有益於增加知識",
+       "blank": 5,
+       "answer": "增",
+       "pic": "",
+       "art": "生活情境：閱讀有益於增加知識。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "一格一格的夢",
+    "pages": [
+     "小安喜歡娛樂節目，最愛看經典卡通，汽船在海上鳴笛，人物一格一格動起來。",
+     "父親吹口哨陪他畫分鏡，每一格都放進框架，劇情慢慢清楚。",
+     "團隊分工負責：有人畫樣貌，有人配效果，感官都被聲音和色彩吸引。",
+     "判斷力要細膩，畫面才會引起共鳴；佳作不是偶然，是精益求精。",
+     "他們的短片脫穎而出，榮獲佳作獎，信心也增加許多。"
+    ],
+    "sourceId": "kangxuan-g5-a-l06-story"
+   },
+   "exampleSentences": {
+    "父母": "父母陪他一起去爬山。"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l07",
+   "semester": "a",
+   "lessonNo": 7,
+   "title": "為生命找到出口",
+   "theme": "為生命找到出口：在困難裡努力生長",
+   "icon": "",
+   "groups": [
+    [
+     "逆",
+     "穩",
+     "憐",
+     "競",
+     "抗"
+    ],
+    [
+     "逸",
+     "鄰",
+     "脈",
+     "絡",
+     "緻"
+    ],
+    [
+     "弱",
+     "噴",
+     "嚏",
+     "織",
+     "碌"
+    ],
+    [
+     "盎",
+     "膽",
+     "圈",
+     "疲"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "逆",
+     "zhuyin": "ㄋㄧˋ",
+     "radical": "辵",
+     "strokeCount": 9,
+     "textbookWords": [
+      "逆風"
+     ],
+     "otherReadings": [],
+     "words": [
+      "逆風"
+     ],
+     "sentence": "小鳥逆風飛行，努力往前。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：小鳥逆風飛行，努力往前。"
+    },
+    {
+     "char": "穩",
+     "zhuyin": "ㄨㄣˇ",
+     "radical": "禾",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "穩"
+     ],
+     "sentence": "火車行駛平穩，乘客睡得很安心。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：火車行駛平穩，乘客睡得很安心。"
+    },
+    {
+     "char": "憐",
+     "zhuyin": "ㄌㄧㄢˊ",
+     "radical": "心",
+     "strokeCount": 15,
+     "textbookWords": [
+      "可憐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "可憐"
+     ],
+     "sentence": "這隻小狗受了傷，看起來很可憐。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這隻小狗受了傷，看起來很可憐。"
+    },
+    {
+     "char": "競",
+     "zhuyin": "ㄐㄧㄥˋ",
+     "radical": "立",
+     "strokeCount": 20,
+     "textbookWords": [
+      "物競天擇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "物競天擇"
+     ],
+     "sentence": "物競天擇，適應環境的生物才能生存。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：物競天擇，適應環境的生物才能生存。"
+    },
+    {
+     "char": "抗",
+     "zhuyin": "ㄎㄤˋ",
+     "radical": "手",
+     "strokeCount": 7,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "抗"
+     ],
+     "sentence": "小樹抵抗強風，慢慢長大。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：小樹抵抗強風，慢慢長大。"
+    },
+    {
+     "char": "逸",
+     "zhuyin": "ㄧˋ",
+     "radical": "辵",
+     "strokeCount": 11,
+     "textbookWords": [
+      "好逸惡勞"
+     ],
+     "otherReadings": [],
+     "words": [
+      "好逸惡勞"
+     ],
+     "sentence": "好逸惡勞的人，很難完成夢想。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：好逸惡勞的人，很難完成夢想。"
+    },
+    {
+     "char": "鄰",
+     "zhuyin": "ㄌㄧㄣˊ",
+     "radical": "邑",
+     "strokeCount": 15,
+     "textbookWords": [
+      "鄰居"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鄰居"
+     ],
+     "sentence": "鄰居家的狗總愛搖尾巴。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：鄰居家的狗總愛搖尾巴。"
+    },
+    {
+     "char": "脈",
+     "zhuyin": "ㄇㄞˋ",
+     "radical": "肉",
+     "strokeCount": 10,
+     "textbookWords": [
+      "脈絡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脈絡"
+     ],
+     "sentence": "老師把故事的脈絡說得很清楚。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：老師把故事的脈絡說得很清楚。"
+    },
+    {
+     "char": "絡",
+     "zhuyin": "ㄌㄨㄛˋ",
+     "radical": "糸",
+     "strokeCount": 12,
+     "textbookWords": [
+      "脈絡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脈絡"
+     ],
+     "sentence": "現代人常用手機和朋友聯絡。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：現代人常用手機和朋友聯絡。"
+    },
+    {
+     "char": "緻",
+     "zhuyin": "ㄓˋ",
+     "radical": "糸",
+     "strokeCount": 15,
+     "textbookWords": [
+      "精緻"
+     ],
+     "otherReadings": [],
+     "words": [
+      "精緻"
+     ],
+     "sentence": "這個模型做得很精緻。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：這個模型做得很精緻。"
+    },
+    {
+     "char": "弱",
+     "zhuyin": "ㄖㄨㄛˋ",
+     "radical": "弓",
+     "strokeCount": 10,
+     "textbookWords": [
+      "脆弱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脆弱"
+     ],
+     "sentence": "欺負弱小是不對的行為。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：欺負弱小是不對的行為。"
+    },
+    {
+     "char": "噴",
+     "zhuyin": "ㄆㄣ",
+     "radical": "口",
+     "strokeCount": 15,
+     "textbookWords": [
+      "噴嚏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "噴嚏"
+     ],
+     "sentence": "大象用長鼻子噴水玩。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：大象用長鼻子噴水玩。"
+    },
+    {
+     "char": "嚏",
+     "zhuyin": "ㄊㄧˋ",
+     "radical": "口",
+     "strokeCount": 17,
+     "textbookWords": [
+      "噴嚏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "噴嚏"
+     ],
+     "sentence": "他打了一個噴嚏，趕緊摀住嘴巴。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他打了一個噴嚏，趕緊摀住嘴巴。"
+    },
+    {
+     "char": "織",
+     "zhuyin": "ㄓ",
+     "radical": "糸",
+     "strokeCount": 18,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "織"
+     ],
+     "sentence": "奶奶編織了一條溫暖的圍巾。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：奶奶編織了一條溫暖的圍巾。"
+    },
+    {
+     "char": "碌",
+     "zhuyin": "ㄌㄨˋ",
+     "radical": "石",
+     "strokeCount": 13,
+     "textbookWords": [
+      "忙碌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "忙碌"
+     ],
+     "sentence": "爸爸每天忙碌地工作。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：爸爸每天忙碌地工作。"
+    },
+    {
+     "char": "盎",
+     "zhuyin": "ㄤˋ",
+     "radical": "皿",
+     "strokeCount": 10,
+     "textbookWords": [
+      "興味盎然"
+     ],
+     "otherReadings": [],
+     "words": [
+      "興味盎然"
+     ],
+     "sentence": "同學們興味盎然地聽老師講故事。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：同學們興味盎然地聽老師講故事。"
+    },
+    {
+     "char": "膽",
+     "zhuyin": "ㄉㄢˇ",
+     "radical": "肉",
+     "strokeCount": 17,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "膽"
+     ],
+     "sentence": "他很有膽量，敢一個人上台說話。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他很有膽量，敢一個人上台說話。"
+    },
+    {
+     "char": "圈",
+     "zhuyin": "ㄑㄩㄢ",
+     "radical": "囗",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "圈"
+     ],
+     "sentence": "湖面上的波浪一圈一圈。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：湖面上的波浪一圈一圈。"
+    },
+    {
+     "char": "疲",
+     "zhuyin": "ㄆㄧˊ",
+     "radical": "疒",
+     "strokeCount": 10,
+     "textbookWords": [
+      "精疲力盡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "精疲力盡"
+     ],
+     "sentence": "搬完一整車書籍，大家都疲累不堪。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：搬完一整車書籍，大家都疲累不堪。"
+    }
+   ],
+   "words": [
+    "逆風",
+    "可憐",
+    "物競天擇",
+    "好逸惡勞",
+    "鄰居",
+    "脈絡",
+    "精緻",
+    "脆弱",
+    "噴嚏",
+    "忙碌",
+    "興味盎然",
+    "精疲力盡"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "逆",
+      "穩",
+      "憐",
+      "競",
+      "抗"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-逆",
+       "sourceType": "char_recognize",
+       "target": "逆",
+       "sentence": "小鳥逆風飛行，努力往前",
+       "blank": 2,
+       "answer": "逆",
+       "pic": "",
+       "art": "生活情境：小鳥逆風飛行，努力往前。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-穩",
+       "sourceType": "char_recognize",
+       "target": "穩",
+       "sentence": "火車行駛平穩，乘客睡得很安心",
+       "blank": 5,
+       "answer": "穩",
+       "pic": "",
+       "art": "生活情境：火車行駛平穩，乘客睡得很安心。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-憐",
+       "sourceType": "char_recognize",
+       "target": "憐",
+       "sentence": "這隻小狗受了傷，看起來很可憐",
+       "blank": 13,
+       "answer": "憐",
+       "pic": "",
+       "art": "生活情境：這隻小狗受了傷，看起來很可憐。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-競",
+       "sourceType": "char_recognize",
+       "target": "競",
+       "sentence": "物競天擇，適應環境的生物才能生存",
+       "blank": 1,
+       "answer": "競",
+       "pic": "",
+       "art": "生活情境：物競天擇，適應環境的生物才能生存。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-抗",
+       "sourceType": "char_recognize",
+       "target": "抗",
+       "sentence": "小樹抵抗強風，慢慢長大",
+       "blank": 3,
+       "answer": "抗",
+       "pic": "",
+       "art": "生活情境：小樹抵抗強風，慢慢長大。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "逸",
+      "鄰",
+      "脈",
+      "絡",
+      "緻"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-逸",
+       "sourceType": "char_recognize",
+       "target": "逸",
+       "sentence": "好逸惡勞的人，很難完成夢想",
+       "blank": 1,
+       "answer": "逸",
+       "pic": "",
+       "art": "生活情境：好逸惡勞的人，很難完成夢想。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-鄰",
+       "sourceType": "char_recognize",
+       "target": "鄰",
+       "sentence": "鄰居家的狗總愛搖尾巴",
+       "blank": 0,
+       "answer": "鄰",
+       "pic": "",
+       "art": "生活情境：鄰居家的狗總愛搖尾巴。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-脈",
+       "sourceType": "char_recognize",
+       "target": "脈",
+       "sentence": "老師把故事的脈絡說得很清楚",
+       "blank": 6,
+       "answer": "脈",
+       "pic": "",
+       "art": "生活情境：老師把故事的脈絡說得很清楚。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-絡",
+       "sourceType": "char_recognize",
+       "target": "絡",
+       "sentence": "現代人常用手機和朋友聯絡",
+       "blank": 11,
+       "answer": "絡",
+       "pic": "",
+       "art": "生活情境：現代人常用手機和朋友聯絡。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-緻",
+       "sourceType": "char_recognize",
+       "target": "緻",
+       "sentence": "這個模型做得很精緻",
+       "blank": 8,
+       "answer": "緻",
+       "pic": "",
+       "art": "生活情境：這個模型做得很精緻。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "弱",
+      "噴",
+      "嚏",
+      "織",
+      "碌"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-弱",
+       "sourceType": "char_recognize",
+       "target": "弱",
+       "sentence": "欺負弱小是不對的行為",
+       "blank": 2,
+       "answer": "弱",
+       "pic": "",
+       "art": "生活情境：欺負弱小是不對的行為。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-噴",
+       "sourceType": "char_recognize",
+       "target": "噴",
+       "sentence": "大象用長鼻子噴水玩",
+       "blank": 6,
+       "answer": "噴",
+       "pic": "",
+       "art": "生活情境：大象用長鼻子噴水玩。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-嚏",
+       "sourceType": "char_recognize",
+       "target": "嚏",
+       "sentence": "他打了一個噴嚏，趕緊摀住嘴巴",
+       "blank": 6,
+       "answer": "嚏",
+       "pic": "",
+       "art": "生活情境：他打了一個噴嚏，趕緊摀住嘴巴。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-織",
+       "sourceType": "char_recognize",
+       "target": "織",
+       "sentence": "奶奶編織了一條溫暖的圍巾",
+       "blank": 3,
+       "answer": "織",
+       "pic": "",
+       "art": "生活情境：奶奶編織了一條溫暖的圍巾。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-碌",
+       "sourceType": "char_recognize",
+       "target": "碌",
+       "sentence": "爸爸每天忙碌地工作",
+       "blank": 5,
+       "answer": "碌",
+       "pic": "",
+       "art": "生活情境：爸爸每天忙碌地工作。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "盎",
+      "膽",
+      "圈",
+      "疲"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-盎",
+       "sourceType": "char_recognize",
+       "target": "盎",
+       "sentence": "同學們興味盎然地聽老師講故事",
+       "blank": 5,
+       "answer": "盎",
+       "pic": "",
+       "art": "生活情境：同學們興味盎然地聽老師講故事。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-膽",
+       "sourceType": "char_recognize",
+       "target": "膽",
+       "sentence": "他很有膽量，敢一個人上台說話",
+       "blank": 3,
+       "answer": "膽",
+       "pic": "",
+       "art": "生活情境：他很有膽量，敢一個人上台說話。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-圈",
+       "sourceType": "char_recognize",
+       "target": "圈",
+       "sentence": "湖面上的波浪一圈一圈",
+       "blank": 7,
+       "answer": "圈",
+       "pic": "",
+       "art": "生活情境：湖面上的波浪一圈一圈。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-疲",
+       "sourceType": "char_recognize",
+       "target": "疲",
+       "sentence": "搬完一整車書籍，大家都疲累不堪",
+       "blank": 11,
+       "answer": "疲",
+       "pic": "",
+       "art": "生活情境：搬完一整車書籍，大家都疲累不堪。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小種子的出口",
+    "pages": [
+     "小種子落在石縫裡，逆風吹來，它穩穩抓住泥土。",
+     "鄰居小鳥可憐它，說：「物競天擇，要抵抗乾旱，不能好逸惡勞。」",
+     "春雨的脈絡流進石縫，細緻的水珠滋潤脆弱的芽。",
+     "小芽打了個噴嚏似的抖動，根像編織的網，忙碌地伸展。",
+     "它興味盎然地迎向陽光，有膽量衝出圓圈般的石縫，雖然精疲力盡，卻找到生命的出口。"
+    ],
+    "sourceId": "kangxuan-g5-a-l07-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l08",
+   "semester": "a",
+   "lessonNo": 8,
+   "title": "最勇敢的女孩",
+   "theme": "最勇敢的女孩：為上學勇敢站出來",
+   "icon": "",
+   "groups": [
+    [
+     "坦",
+     "性",
+     "恐",
+     "怖",
+     "組"
+    ],
+    [
+     "占",
+     "播",
+     "控",
+     "制",
+     "傷"
+    ],
+    [
+     "攻",
+     "擊",
+     "權",
+     "脅",
+     "復"
+    ],
+    [
+     "武",
+     "撼",
+     "懼"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "坦",
+     "zhuyin": "ㄊㄢˇ",
+     "radical": "土",
+     "strokeCount": 8,
+     "textbookWords": [
+      "巴基斯坦"
+     ],
+     "otherReadings": [],
+     "words": [
+      "巴基斯坦"
+     ],
+     "sentence": "巴基斯坦的女孩勇敢上學。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：巴基斯坦的女孩勇敢上學。"
+    },
+    {
+     "char": "性",
+     "zhuyin": "ㄒㄧㄥˋ",
+     "radical": "心",
+     "strokeCount": 8,
+     "textbookWords": [
+      "女性"
+     ],
+     "otherReadings": [],
+     "words": [
+      "女性"
+     ],
+     "sentence": "科學家研究昆蟲的生活習性。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：科學家研究昆蟲的生活習性。"
+    },
+    {
+     "char": "恐",
+     "zhuyin": "ㄎㄨㄥˇ",
+     "radical": "心",
+     "strokeCount": 10,
+     "textbookWords": [
+      "恐怖",
+      "恐懼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恐怖",
+      "恐懼"
+     ],
+     "sentence": "恐怖的聲音讓大家安靜下來。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：恐怖的聲音讓大家安靜下來。"
+    },
+    {
+     "char": "怖",
+     "zhuyin": "ㄅㄨˋ",
+     "radical": "心",
+     "strokeCount": 8,
+     "textbookWords": [
+      "恐怖"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恐怖"
+     ],
+     "sentence": "恐怖組織威脅人們的生活。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：恐怖組織威脅人們的生活。"
+    },
+    {
+     "char": "組",
+     "zhuyin": "ㄗㄨˇ",
+     "radical": "糸",
+     "strokeCount": 11,
+     "textbookWords": [
+      "組織"
+     ],
+     "otherReadings": [],
+     "words": [
+      "組織"
+     ],
+     "sentence": "這個組織幫助需要上學的孩子。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這個組織幫助需要上學的孩子。"
+    },
+    {
+     "char": "占",
+     "zhuyin": "ㄓㄢˋ",
+     "radical": "卜",
+     "strokeCount": 5,
+     "textbookWords": [
+      "霸占"
+     ],
+     "otherReadings": [],
+     "words": [
+      "霸占"
+     ],
+     "sentence": "霸占別人的座位是不對的。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：霸占別人的座位是不對的。"
+    },
+    {
+     "char": "播",
+     "zhuyin": "ㄅㄛˋ",
+     "radical": "手",
+     "strokeCount": 15,
+     "textbookWords": [
+      "廣播"
+     ],
+     "otherReadings": [],
+     "words": [
+      "廣播"
+     ],
+     "sentence": "廣播裡傳來好消息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：廣播裡傳來好消息。"
+    },
+    {
+     "char": "控",
+     "zhuyin": "ㄎㄨㄥˋ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [
+      "控制"
+     ],
+     "otherReadings": [],
+     "words": [
+      "控制"
+     ],
+     "sentence": "農場孵育小雞，需要控制溫度濕度。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：農場孵育小雞，需要控制溫度濕度。"
+    },
+    {
+     "char": "制",
+     "zhuyin": "ㄓˋ",
+     "radical": "刀",
+     "strokeCount": 8,
+     "textbookWords": [
+      "控制"
+     ],
+     "otherReadings": [],
+     "words": [
+      "控制"
+     ],
+     "sentence": "哥哥穿上制服，顯得很帥氣。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：哥哥穿上制服，顯得很帥氣。"
+    },
+    {
+     "char": "傷",
+     "zhuyin": "ㄕㄤ",
+     "radical": "人",
+     "strokeCount": 13,
+     "textbookWords": [
+      "受傷"
+     ],
+     "otherReadings": [],
+     "words": [
+      "受傷"
+     ],
+     "sentence": "膝蓋受傷了要貼上藥布。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：膝蓋受傷了要貼上藥布。"
+    },
+    {
+     "char": "攻",
+     "zhuyin": "ㄍㄨㄥ",
+     "radical": "攴",
+     "strokeCount": 7,
+     "textbookWords": [
+      "攻擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "攻擊"
+     ],
+     "sentence": "三振出局，攻守交換。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：三振出局，攻守交換。"
+    },
+    {
+     "char": "擊",
+     "zhuyin": "ㄐㄧˊ",
+     "radical": "手",
+     "strokeCount": 17,
+     "textbookWords": [
+      "攻擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "攻擊"
+     ],
+     "sentence": "拳擊手出拳擊中沙包。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：拳擊手出拳擊中沙包。"
+    },
+    {
+     "char": "權",
+     "zhuyin": "ㄑㄩㄢˊ",
+     "radical": "木",
+     "strokeCount": 22,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "權"
+     ],
+     "sentence": "每個孩子都有受教育的權利。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：每個孩子都有受教育的權利。"
+    },
+    {
+     "char": "脅",
+     "zhuyin": "ㄒㄧㄝˊ",
+     "radical": "肉",
+     "strokeCount": 10,
+     "textbookWords": [
+      "威脅"
+     ],
+     "otherReadings": [],
+     "words": [
+      "威脅"
+     ],
+     "sentence": "威脅別人是不對的行為。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：威脅別人是不對的行為。"
+    },
+    {
+     "char": "復",
+     "zhuyin": "ㄈㄨˋ",
+     "radical": "彳",
+     "strokeCount": 12,
+     "textbookWords": [
+      "康復"
+     ],
+     "otherReadings": [],
+     "words": [
+      "康復"
+     ],
+     "sentence": "他休息了幾天，身體慢慢康復。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他休息了幾天，身體慢慢康復。"
+    },
+    {
+     "char": "武",
+     "zhuyin": "ㄨˇ",
+     "radical": "止",
+     "strokeCount": 8,
+     "textbookWords": [
+      "武器"
+     ],
+     "otherReadings": [],
+     "words": [
+      "武器"
+     ],
+     "sentence": "武器不能拿來傷害別人。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：武器不能拿來傷害別人。"
+    },
+    {
+     "char": "撼",
+     "zhuyin": "ㄏㄢˋ",
+     "radical": "手",
+     "strokeCount": 16,
+     "textbookWords": [
+      "震撼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "震撼"
+     ],
+     "sentence": "她的演講震撼了許多人。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：她的演講震撼了許多人。"
+    },
+    {
+     "char": "懼",
+     "zhuyin": "ㄐㄩˋ",
+     "radical": "心",
+     "strokeCount": 21,
+     "textbookWords": [
+      "恐懼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恐懼"
+     ],
+     "sentence": "夜裡聽到怪聲，他感到恐懼。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：夜裡聽到怪聲，他感到恐懼。"
+    }
+   ],
+   "words": [
+    "巴基斯坦",
+    "女性",
+    "恐怖",
+    "組織",
+    "霸占",
+    "廣播",
+    "控制",
+    "受傷",
+    "攻擊",
+    "威脅",
+    "康復",
+    "武器",
+    "震撼",
+    "恐懼"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "坦",
+      "性",
+      "恐",
+      "怖",
+      "組"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-坦",
+       "sourceType": "char_recognize",
+       "target": "坦",
+       "sentence": "巴基斯坦的女孩勇敢上學",
+       "blank": 3,
+       "answer": "坦",
+       "pic": "",
+       "art": "生活情境：巴基斯坦的女孩勇敢上學。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-性",
+       "sourceType": "char_recognize",
+       "target": "性",
+       "sentence": "科學家研究昆蟲的生活習性",
+       "blank": 11,
+       "answer": "性",
+       "pic": "",
+       "art": "生活情境：科學家研究昆蟲的生活習性。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-恐",
+       "sourceType": "char_recognize",
+       "target": "恐",
+       "sentence": "恐怖的聲音讓大家安靜下來",
+       "blank": 0,
+       "answer": "恐",
+       "pic": "",
+       "art": "生活情境：恐怖的聲音讓大家安靜下來。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-怖",
+       "sourceType": "char_recognize",
+       "target": "怖",
+       "sentence": "恐怖組織威脅人們的生活",
+       "blank": 1,
+       "answer": "怖",
+       "pic": "",
+       "art": "生活情境：恐怖組織威脅人們的生活。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-組",
+       "sourceType": "char_recognize",
+       "target": "組",
+       "sentence": "這個組織幫助需要上學的孩子",
+       "blank": 2,
+       "answer": "組",
+       "pic": "",
+       "art": "生活情境：這個組織幫助需要上學的孩子。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "占",
+      "播",
+      "控",
+      "制",
+      "傷"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-占",
+       "sourceType": "char_recognize",
+       "target": "占",
+       "sentence": "霸占別人的座位是不對的",
+       "blank": 1,
+       "answer": "占",
+       "pic": "",
+       "art": "生活情境：霸占別人的座位是不對的。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-播",
+       "sourceType": "char_recognize",
+       "target": "播",
+       "sentence": "廣播裡傳來好消息",
+       "blank": 1,
+       "answer": "播",
+       "pic": "",
+       "art": "生活情境：廣播裡傳來好消息。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-控",
+       "sourceType": "char_recognize",
+       "target": "控",
+       "sentence": "農場孵育小雞，需要控制溫度濕度",
+       "blank": 9,
+       "answer": "控",
+       "pic": "",
+       "art": "生活情境：農場孵育小雞，需要控制溫度濕度。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-制",
+       "sourceType": "char_recognize",
+       "target": "制",
+       "sentence": "哥哥穿上制服，顯得很帥氣",
+       "blank": 4,
+       "answer": "制",
+       "pic": "",
+       "art": "生活情境：哥哥穿上制服，顯得很帥氣。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-傷",
+       "sourceType": "char_recognize",
+       "target": "傷",
+       "sentence": "膝蓋受傷了要貼上藥布",
+       "blank": 3,
+       "answer": "傷",
+       "pic": "",
+       "art": "生活情境：膝蓋受傷了要貼上藥布。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "攻",
+      "擊",
+      "權",
+      "脅",
+      "復"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-攻",
+       "sourceType": "char_recognize",
+       "target": "攻",
+       "sentence": "三振出局，攻守交換",
+       "blank": 5,
+       "answer": "攻",
+       "pic": "",
+       "art": "生活情境：三振出局，攻守交換。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-擊",
+       "sourceType": "char_recognize",
+       "target": "擊",
+       "sentence": "拳擊手出拳擊中沙包",
+       "blank": 1,
+       "answer": "擊",
+       "pic": "",
+       "art": "生活情境：拳擊手出拳擊中沙包。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-權",
+       "sourceType": "char_recognize",
+       "target": "權",
+       "sentence": "每個孩子都有受教育的權利",
+       "blank": 10,
+       "answer": "權",
+       "pic": "",
+       "art": "生活情境：每個孩子都有受教育的權利。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-脅",
+       "sourceType": "char_recognize",
+       "target": "脅",
+       "sentence": "威脅別人是不對的行為",
+       "blank": 1,
+       "answer": "脅",
+       "pic": "",
+       "art": "生活情境：威脅別人是不對的行為。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-復",
+       "sourceType": "char_recognize",
+       "target": "復",
+       "sentence": "他休息了幾天，身體慢慢康復",
+       "blank": 12,
+       "answer": "復",
+       "pic": "",
+       "art": "生活情境：他休息了幾天，身體慢慢康復。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "武",
+      "撼",
+      "懼"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-武",
+       "sourceType": "char_recognize",
+       "target": "武",
+       "sentence": "武器不能拿來傷害別人",
+       "blank": 0,
+       "answer": "武",
+       "pic": "",
+       "art": "生活情境：武器不能拿來傷害別人。",
+       "options": [
+        "武",
+        "撼",
+        "懼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-撼",
+       "sourceType": "char_recognize",
+       "target": "撼",
+       "sentence": "她的演講震撼了許多人",
+       "blank": 5,
+       "answer": "撼",
+       "pic": "",
+       "art": "生活情境：她的演講震撼了許多人。",
+       "options": [
+        "武",
+        "撼",
+        "懼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-懼",
+       "sourceType": "char_recognize",
+       "target": "懼",
+       "sentence": "夜裡聽到怪聲，他感到恐懼",
+       "blank": 11,
+       "answer": "懼",
+       "pic": "",
+       "art": "生活情境：夜裡聽到怪聲，他感到恐懼。",
+       "options": [
+        "武",
+        "撼",
+        "懼"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "勇敢的女孩",
+    "pages": [
+     "巴基斯坦的小女孩個性勇敢，不怕恐怖組織的威脅。",
+     "組織霸占了學校，還用廣播控制大家，不准女孩上學。",
+     "有一天她受到攻擊受傷，家人很恐懼。",
+     "她康復後站出來，說每個孩子都有學習的權利，武器不能奪走夢想。",
+     "她的話震撼了世界，制止了暴力，大家一起守護上學的路。"
+    ],
+    "sourceId": "kangxuan-g5-a-l08-story"
+   },
+   "exampleSentences": {
+    "女性": "這位女性作家寫了很多故事。"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l09",
+   "semester": "a",
+   "lessonNo": 9,
+   "title": "在挫折中成長",
+   "theme": "在挫折中成長：跌倒後再站起來",
+   "icon": "",
+   "groups": [
+    [
+     "維",
+     "戰",
+     "崎",
+     "嶇",
+     "拳"
+    ],
+    [
+     "癌",
+     "症",
+     "銅",
+     "牌",
+     "屢"
+    ],
+    [
+     "減",
+     "予",
+     "幼",
+     "椰",
+     "即"
+    ],
+    [
+     "腐",
+     "衝",
+     "鍛",
+     "鍊"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "維",
+     "zhuyin": "ㄨㄟˊ",
+     "radical": "糸",
+     "strokeCount": 14,
+     "textbookWords": [
+      "維持"
+     ],
+     "otherReadings": [],
+     "words": [
+      "維持"
+     ],
+     "sentence": "排隊時要維持秩序。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：排隊時要維持秩序。"
+    },
+    {
+     "char": "戰",
+     "zhuyin": "ㄓㄢˋ",
+     "radical": "戈",
+     "strokeCount": 16,
+     "textbookWords": [
+      "奮戰"
+     ],
+     "otherReadings": [],
+     "words": [
+      "奮戰"
+     ],
+     "sentence": "他接受挑戰，爬上高山。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他接受挑戰，爬上高山。"
+    },
+    {
+     "char": "崎",
+     "zhuyin": "ㄑㄧˊ",
+     "radical": "山",
+     "strokeCount": 11,
+     "textbookWords": [
+      "崎嶇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "崎嶇"
+     ],
+     "sentence": "山路崎嶇，走路要小心。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：山路崎嶇，走路要小心。"
+    },
+    {
+     "char": "嶇",
+     "zhuyin": "ㄑㄩ",
+     "radical": "山",
+     "strokeCount": 14,
+     "textbookWords": [
+      "崎嶇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "崎嶇"
+     ],
+     "sentence": "崎嶇的山路不好走。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：崎嶇的山路不好走。"
+    },
+    {
+     "char": "拳",
+     "zhuyin": "ㄑㄩㄢˊ",
+     "radical": "手",
+     "strokeCount": 10,
+     "textbookWords": [
+      "拳擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "拳擊"
+     ],
+     "sentence": "拳擊手出拳擊中沙包。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：拳擊手出拳擊中沙包。"
+    },
+    {
+     "char": "癌",
+     "zhuyin": "ㄞˊ",
+     "radical": "疒",
+     "strokeCount": 17,
+     "textbookWords": [
+      "癌症"
+     ],
+     "otherReadings": [],
+     "words": [
+      "癌症"
+     ],
+     "sentence": "爸爸得了癌症，全家人陪他治療。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：爸爸得了癌症，全家人陪他治療。"
+    },
+    {
+     "char": "症",
+     "zhuyin": "ㄓㄥˋ",
+     "radical": "疒",
+     "strokeCount": 10,
+     "textbookWords": [
+      "癌症"
+     ],
+     "otherReadings": [],
+     "words": [
+      "癌症"
+     ],
+     "sentence": "癌症的症狀要早一點發現。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：癌症的症狀要早一點發現。"
+    },
+    {
+     "char": "銅",
+     "zhuyin": "ㄊㄨㄥˊ",
+     "radical": "金",
+     "strokeCount": 14,
+     "textbookWords": [
+      "銅牌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銅牌"
+     ],
+     "sentence": "他贏得比賽的銅牌，很開心。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他贏得比賽的銅牌，很開心。"
+    },
+    {
+     "char": "牌",
+     "zhuyin": "ㄆㄞˊ",
+     "radical": "片",
+     "strokeCount": 12,
+     "textbookWords": [
+      "銅牌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銅牌"
+     ],
+     "sentence": "他們用紙牌玩遊戲。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他們用紙牌玩遊戲。"
+    },
+    {
+     "char": "屢",
+     "zhuyin": "ㄌㄩˇ",
+     "radical": "尸",
+     "strokeCount": 14,
+     "textbookWords": [
+      "屢屢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "屢屢"
+     ],
+     "sentence": "他屢屢失敗，卻不放棄。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他屢屢失敗，卻不放棄。"
+    },
+    {
+     "char": "減",
+     "zhuyin": "ㄐㄧㄢˇ",
+     "radical": "水",
+     "strokeCount": 12,
+     "textbookWords": [
+      "減少"
+     ],
+     "otherReadings": [],
+     "words": [
+      "減少"
+     ],
+     "sentence": "傷口的疼痛慢慢減輕了。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：傷口的疼痛慢慢減輕了。"
+    },
+    {
+     "char": "予",
+     "zhuyin": "ㄩˇ",
+     "radical": "亅",
+     "strokeCount": 4,
+     "textbookWords": [
+      "給予"
+     ],
+     "otherReadings": [],
+     "words": [
+      "給予"
+     ],
+     "sentence": "老師給予他很大的鼓勵。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：老師給予他很大的鼓勵。"
+    },
+    {
+     "char": "幼",
+     "zhuyin": "ㄧㄡˋ",
+     "radical": "幺",
+     "strokeCount": 5,
+     "textbookWords": [
+      "幼芽"
+     ],
+     "otherReadings": [],
+     "words": [
+      "幼芽"
+     ],
+     "sentence": "土裡冒出小小的幼芽。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：土裡冒出小小的幼芽。"
+    },
+    {
+     "char": "椰",
+     "zhuyin": "ㄧㄝˊ",
+     "radical": "木",
+     "strokeCount": 13,
+     "textbookWords": [
+      "椰子"
+     ],
+     "otherReadings": [],
+     "words": [
+      "椰子"
+     ],
+     "sentence": "船慢慢靠近小島，岸邊有許多椰子樹。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：船慢慢靠近小島，岸邊有許多椰子樹。"
+    },
+    {
+     "char": "即",
+     "zhuyin": "ㄐㄧˊ",
+     "radical": "卩",
+     "strokeCount": 7,
+     "textbookWords": [
+      "即使"
+     ],
+     "otherReadings": [],
+     "words": [
+      "即使"
+     ],
+     "sentence": "即使下雨，他也準時到學校。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：即使下雨，他也準時到學校。"
+    },
+    {
+     "char": "腐",
+     "zhuyin": "ㄈㄨˇ",
+     "radical": "肉",
+     "strokeCount": 14,
+     "textbookWords": [
+      "腐爛"
+     ],
+     "otherReadings": [],
+     "words": [
+      "腐爛"
+     ],
+     "sentence": "放太久的食物會腐壞，不能吃。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：放太久的食物會腐壞，不能吃。"
+    },
+    {
+     "char": "衝",
+     "zhuyin": "ㄔㄨㄥ",
+     "radical": "行",
+     "strokeCount": 15,
+     "textbookWords": [
+      "衝擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "衝擊"
+     ],
+     "sentence": "隊長領先大家衝向終點。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：隊長領先大家衝向終點。"
+    },
+    {
+     "char": "鍛",
+     "zhuyin": "ㄉㄨㄢˋ",
+     "radical": "金",
+     "strokeCount": 17,
+     "textbookWords": [
+      "鍛造",
+      "鍛鍊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鍛造",
+      "鍛鍊"
+     ],
+     "sentence": "游泳能鍛鍊全身的四肢。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：游泳能鍛鍊全身的四肢。"
+    },
+    {
+     "char": "鍊",
+     "zhuyin": "ㄌㄧㄢˋ",
+     "radical": "金",
+     "strokeCount": 17,
+     "textbookWords": [
+      "鍛鍊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鍛鍊"
+     ],
+     "sentence": "珍珠串成一條項鍊。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：珍珠串成一條項鍊。"
+    }
+   ],
+   "words": [
+    "維持",
+    "奮戰",
+    "崎嶇",
+    "拳擊",
+    "癌症",
+    "銅牌",
+    "屢屢",
+    "減少",
+    "給予",
+    "幼芽",
+    "椰子",
+    "即使",
+    "腐爛",
+    "衝擊",
+    "鍛造",
+    "鍛鍊"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "維",
+      "戰",
+      "崎",
+      "嶇",
+      "拳"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-維",
+       "sourceType": "char_recognize",
+       "target": "維",
+       "sentence": "排隊時要維持秩序",
+       "blank": 4,
+       "answer": "維",
+       "pic": "",
+       "art": "生活情境：排隊時要維持秩序。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-戰",
+       "sourceType": "char_recognize",
+       "target": "戰",
+       "sentence": "他接受挑戰，爬上高山",
+       "blank": 4,
+       "answer": "戰",
+       "pic": "",
+       "art": "生活情境：他接受挑戰，爬上高山。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-崎",
+       "sourceType": "char_recognize",
+       "target": "崎",
+       "sentence": "山路崎嶇，走路要小心",
+       "blank": 2,
+       "answer": "崎",
+       "pic": "",
+       "art": "生活情境：山路崎嶇，走路要小心。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-嶇",
+       "sourceType": "char_recognize",
+       "target": "嶇",
+       "sentence": "崎嶇的山路不好走",
+       "blank": 1,
+       "answer": "嶇",
+       "pic": "",
+       "art": "生活情境：崎嶇的山路不好走。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-拳",
+       "sourceType": "char_recognize",
+       "target": "拳",
+       "sentence": "拳擊手出拳擊中沙包",
+       "blank": 0,
+       "answer": "拳",
+       "pic": "",
+       "art": "生活情境：拳擊手出拳擊中沙包。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "癌",
+      "症",
+      "銅",
+      "牌",
+      "屢"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-癌",
+       "sourceType": "char_recognize",
+       "target": "癌",
+       "sentence": "爸爸得了癌症，全家人陪他治療",
+       "blank": 4,
+       "answer": "癌",
+       "pic": "",
+       "art": "生活情境：爸爸得了癌症，全家人陪他治療。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-症",
+       "sourceType": "char_recognize",
+       "target": "症",
+       "sentence": "癌症的症狀要早一點發現",
+       "blank": 1,
+       "answer": "症",
+       "pic": "",
+       "art": "生活情境：癌症的症狀要早一點發現。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-銅",
+       "sourceType": "char_recognize",
+       "target": "銅",
+       "sentence": "他贏得比賽的銅牌，很開心",
+       "blank": 6,
+       "answer": "銅",
+       "pic": "",
+       "art": "生活情境：他贏得比賽的銅牌，很開心。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-牌",
+       "sourceType": "char_recognize",
+       "target": "牌",
+       "sentence": "他們用紙牌玩遊戲",
+       "blank": 4,
+       "answer": "牌",
+       "pic": "",
+       "art": "生活情境：他們用紙牌玩遊戲。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-屢",
+       "sourceType": "char_recognize",
+       "target": "屢",
+       "sentence": "他屢屢失敗，卻不放棄",
+       "blank": 1,
+       "answer": "屢",
+       "pic": "",
+       "art": "生活情境：他屢屢失敗，卻不放棄。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "減",
+      "予",
+      "幼",
+      "椰",
+      "即"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-減",
+       "sourceType": "char_recognize",
+       "target": "減",
+       "sentence": "傷口的疼痛慢慢減輕了",
+       "blank": 7,
+       "answer": "減",
+       "pic": "",
+       "art": "生活情境：傷口的疼痛慢慢減輕了。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-予",
+       "sourceType": "char_recognize",
+       "target": "予",
+       "sentence": "老師給予他很大的鼓勵",
+       "blank": 3,
+       "answer": "予",
+       "pic": "",
+       "art": "生活情境：老師給予他很大的鼓勵。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-幼",
+       "sourceType": "char_recognize",
+       "target": "幼",
+       "sentence": "土裡冒出小小的幼芽",
+       "blank": 7,
+       "answer": "幼",
+       "pic": "",
+       "art": "生活情境：土裡冒出小小的幼芽。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-椰",
+       "sourceType": "char_recognize",
+       "target": "椰",
+       "sentence": "船慢慢靠近小島，岸邊有許多椰子樹",
+       "blank": 13,
+       "answer": "椰",
+       "pic": "",
+       "art": "生活情境：船慢慢靠近小島，岸邊有許多椰子樹。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-即",
+       "sourceType": "char_recognize",
+       "target": "即",
+       "sentence": "即使下雨，他也準時到學校",
+       "blank": 0,
+       "answer": "即",
+       "pic": "",
+       "art": "生活情境：即使下雨，他也準時到學校。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "腐",
+      "衝",
+      "鍛",
+      "鍊"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-腐",
+       "sourceType": "char_recognize",
+       "target": "腐",
+       "sentence": "放太久的食物會腐壞，不能吃",
+       "blank": 7,
+       "answer": "腐",
+       "pic": "",
+       "art": "生活情境：放太久的食物會腐壞，不能吃。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-衝",
+       "sourceType": "char_recognize",
+       "target": "衝",
+       "sentence": "隊長領先大家衝向終點",
+       "blank": 6,
+       "answer": "衝",
+       "pic": "",
+       "art": "生活情境：隊長領先大家衝向終點。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-鍛",
+       "sourceType": "char_recognize",
+       "target": "鍛",
+       "sentence": "游泳能鍛鍊全身的四肢",
+       "blank": 3,
+       "answer": "鍛",
+       "pic": "",
+       "art": "生活情境：游泳能鍛鍊全身的四肢。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-鍊",
+       "sourceType": "char_recognize",
+       "target": "鍊",
+       "sentence": "珍珠串成一條項鍊",
+       "blank": 7,
+       "answer": "鍊",
+       "pic": "",
+       "art": "生活情境：珍珠串成一條項鍊。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "跌倒後再站起來",
+    "pages": [
+     "小傑喜歡拳擊，每天鍛鍊身體，想贏得銅牌。",
+     "爸爸得了癌症，家裡的笑聲減少了，他屢屢躲起來哭。",
+     "即使心裡難過，他仍維持練習，與困難奮戰。",
+     "山路崎嶇，他在椰子樹下看到幼芽從腐爛的葉子旁冒出來。",
+     "這一幕衝擊他的心：給予自己時間，像鍛造鐵器一樣慢慢變強。"
+    ],
+    "sourceId": "kangxuan-g5-a-l09-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l10",
+   "semester": "a",
+   "lessonNo": 10,
+   "title": "山中寄情",
+   "theme": "山中寄情：歸隱山林的恬淡生活",
+   "icon": "",
+   "groups": [
+    [
+     "唐",
+     "恬",
+     "罷",
+     "暮",
+     "掩"
+    ],
+    [
+     "柴",
+     "扉",
+     "歸",
+     "畢",
+     "陋"
+    ],
+    [
+     "傍",
+     "確",
+     "閒",
+     "詠",
+     "幽"
+    ],
+    [
+     "眠",
+     "職",
+     "吟",
+     "曠"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "唐",
+     "zhuyin": "ㄊㄤˊ",
+     "radical": "口",
+     "strokeCount": 10,
+     "textbookWords": [
+      "唐朝"
+     ],
+     "otherReadings": [],
+     "words": [
+      "唐朝"
+     ],
+     "sentence": "唐朝的詩人寫了許多好詩。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：唐朝的詩人寫了許多好詩。"
+    },
+    {
+     "char": "恬",
+     "zhuyin": "ㄊㄧㄢˊ",
+     "radical": "心",
+     "strokeCount": 9,
+     "textbookWords": [
+      "恬淡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恬淡"
+     ],
+     "sentence": "他喜歡恬淡的生活，不追求名利。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他喜歡恬淡的生活，不追求名利。"
+    },
+    {
+     "char": "罷",
+     "zhuyin": "ㄅㄚˋ",
+     "radical": "网",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "罷"
+     ],
+     "sentence": "這本故事書太好看，讓人欲罷不能。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這本故事書太好看，讓人欲罷不能。"
+    },
+    {
+     "char": "暮",
+     "zhuyin": "ㄇㄨˋ",
+     "radical": "日",
+     "strokeCount": 15,
+     "textbookWords": [
+      "日暮"
+     ],
+     "otherReadings": [],
+     "words": [
+      "日暮"
+     ],
+     "sentence": "暮色中，鳥兒飛回樹林。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：暮色中，鳥兒飛回樹林。"
+    },
+    {
+     "char": "掩",
+     "zhuyin": "ㄧㄢˇ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "掩"
+     ],
+     "sentence": "他輕輕掩上柴扉，準備休息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他輕輕掩上柴扉，準備休息。"
+    },
+    {
+     "char": "柴",
+     "zhuyin": "ㄔㄞˊ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "柴扉"
+     ],
+     "otherReadings": [],
+     "words": [
+      "柴扉"
+     ],
+     "sentence": "爺爺把柴火堆在屋子旁邊。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：爺爺把柴火堆在屋子旁邊。"
+    },
+    {
+     "char": "扉",
+     "zhuyin": "ㄈㄟ",
+     "radical": "戶",
+     "strokeCount": 12,
+     "textbookWords": [
+      "柴扉"
+     ],
+     "otherReadings": [],
+     "words": [
+      "柴扉"
+     ],
+     "sentence": "柴扉旁有一棵老松樹。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：柴扉旁有一棵老松樹。"
+    },
+    {
+     "char": "歸",
+     "zhuyin": "ㄍㄨㄟ",
+     "radical": "止",
+     "strokeCount": 18,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "歸"
+     ],
+     "sentence": "離家久了，他歸心似箭。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：離家久了，他歸心似箭。"
+    },
+    {
+     "char": "畢",
+     "zhuyin": "ㄅㄧˋ",
+     "radical": "田",
+     "strokeCount": 11,
+     "textbookWords": [
+      "完畢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "完畢"
+     ],
+     "sentence": "工作完畢後，他回家休息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：工作完畢後，他回家休息。"
+    },
+    {
+     "char": "陋",
+     "zhuyin": "ㄌㄡˋ",
+     "radical": "阜",
+     "strokeCount": 9,
+     "textbookWords": [
+      "簡陋"
+     ],
+     "otherReadings": [],
+     "words": [
+      "簡陋"
+     ],
+     "sentence": "這間小屋雖然簡陋，卻很溫暖。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這間小屋雖然簡陋，卻很溫暖。"
+    },
+    {
+     "char": "傍",
+     "zhuyin": "ㄅㄤ",
+     "radical": "人",
+     "strokeCount": 12,
+     "textbookWords": [
+      "傍晚"
+     ],
+     "otherReadings": [],
+     "words": [
+      "傍晚"
+     ],
+     "sentence": "傍晚時分，天空染成橘紅色。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：傍晚時分，天空染成橘紅色。"
+    },
+    {
+     "char": "確",
+     "zhuyin": "ㄑㄩㄝˋ",
+     "radical": "石",
+     "strokeCount": 15,
+     "textbookWords": [
+      "確定"
+     ],
+     "otherReadings": [],
+     "words": [
+      "確定"
+     ],
+     "sentence": "出發前要確定行李都帶齊了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：出發前要確定行李都帶齊了。"
+    },
+    {
+     "char": "閒",
+     "zhuyin": "ㄒㄧㄢˊ",
+     "radical": "門",
+     "strokeCount": 12,
+     "textbookWords": [
+      "閒適"
+     ],
+     "otherReadings": [],
+     "words": [
+      "閒適"
+     ],
+     "sentence": "放假時我喜歡閒逛書店看書。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：放假時我喜歡閒逛書店看書。"
+    },
+    {
+     "char": "詠",
+     "zhuyin": "ㄩㄥˇ",
+     "radical": "言",
+     "strokeCount": 12,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "詠"
+     ],
+     "sentence": "他喜歡詠唱古人的詩句。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他喜歡詠唱古人的詩句。"
+    },
+    {
+     "char": "幽",
+     "zhuyin": "ㄧㄡ",
+     "radical": "幺",
+     "strokeCount": 9,
+     "textbookWords": [
+      "幽人"
+     ],
+     "otherReadings": [],
+     "words": [
+      "幽人"
+     ],
+     "sentence": "幽靜的小路通往山頂寺廟。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：幽靜的小路通往山頂寺廟。"
+    },
+    {
+     "char": "眠",
+     "zhuyin": "ㄇㄧㄢˊ",
+     "radical": "目",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "眠"
+     ],
+     "sentence": "噪音干擾了我的睡眠。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：噪音干擾了我的睡眠。"
+    },
+    {
+     "char": "職",
+     "zhuyin": "ㄓˊ",
+     "radical": "耳",
+     "strokeCount": 18,
+     "textbookWords": [
+      "官職"
+     ],
+     "otherReadings": [],
+     "words": [
+      "官職"
+     ],
+     "sentence": "職務在身，他不敢懈怠。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：職務在身，他不敢懈怠。"
+    },
+    {
+     "char": "吟",
+     "zhuyin": "ㄧㄣˊ",
+     "radical": "口",
+     "strokeCount": 7,
+     "textbookWords": [
+      "吟唱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "吟唱"
+     ],
+     "sentence": "夜裡，他低聲吟唱小曲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：夜裡，他低聲吟唱小曲。"
+    },
+    {
+     "char": "曠",
+     "zhuyin": "ㄎㄨㄤˋ",
+     "radical": "日",
+     "strokeCount": 19,
+     "textbookWords": [
+      "空曠"
+     ],
+     "otherReadings": [],
+     "words": [
+      "空曠"
+     ],
+     "sentence": "山頂空曠，可以看見遠方的海。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：山頂空曠，可以看見遠方的海。"
+    }
+   ],
+   "words": [
+    "唐朝",
+    "恬淡",
+    "日暮",
+    "柴扉",
+    "完畢",
+    "簡陋",
+    "傍晚",
+    "確定",
+    "閒適",
+    "幽人",
+    "官職",
+    "吟唱",
+    "空曠"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "唐",
+      "恬",
+      "罷",
+      "暮",
+      "掩"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-唐",
+       "sourceType": "char_recognize",
+       "target": "唐",
+       "sentence": "唐朝的詩人寫了許多好詩",
+       "blank": 0,
+       "answer": "唐",
+       "pic": "",
+       "art": "生活情境：唐朝的詩人寫了許多好詩。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-恬",
+       "sourceType": "char_recognize",
+       "target": "恬",
+       "sentence": "他喜歡恬淡的生活，不追求名利",
+       "blank": 3,
+       "answer": "恬",
+       "pic": "",
+       "art": "生活情境：他喜歡恬淡的生活，不追求名利。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-罷",
+       "sourceType": "char_recognize",
+       "target": "罷",
+       "sentence": "這本故事書太好看，讓人欲罷不能",
+       "blank": 12,
+       "answer": "罷",
+       "pic": "",
+       "art": "生活情境：這本故事書太好看，讓人欲罷不能。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-暮",
+       "sourceType": "char_recognize",
+       "target": "暮",
+       "sentence": "暮色中，鳥兒飛回樹林",
+       "blank": 0,
+       "answer": "暮",
+       "pic": "",
+       "art": "生活情境：暮色中，鳥兒飛回樹林。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-掩",
+       "sourceType": "char_recognize",
+       "target": "掩",
+       "sentence": "他輕輕掩上柴扉，準備休息",
+       "blank": 3,
+       "answer": "掩",
+       "pic": "",
+       "art": "生活情境：他輕輕掩上柴扉，準備休息。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "柴",
+      "扉",
+      "歸",
+      "畢",
+      "陋"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-柴",
+       "sourceType": "char_recognize",
+       "target": "柴",
+       "sentence": "爺爺把柴火堆在屋子旁邊",
+       "blank": 3,
+       "answer": "柴",
+       "pic": "",
+       "art": "生活情境：爺爺把柴火堆在屋子旁邊。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-扉",
+       "sourceType": "char_recognize",
+       "target": "扉",
+       "sentence": "柴扉旁有一棵老松樹",
+       "blank": 1,
+       "answer": "扉",
+       "pic": "",
+       "art": "生活情境：柴扉旁有一棵老松樹。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-歸",
+       "sourceType": "char_recognize",
+       "target": "歸",
+       "sentence": "離家久了，他歸心似箭",
+       "blank": 6,
+       "answer": "歸",
+       "pic": "",
+       "art": "生活情境：離家久了，他歸心似箭。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-畢",
+       "sourceType": "char_recognize",
+       "target": "畢",
+       "sentence": "工作完畢後，他回家休息",
+       "blank": 3,
+       "answer": "畢",
+       "pic": "",
+       "art": "生活情境：工作完畢後，他回家休息。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-陋",
+       "sourceType": "char_recognize",
+       "target": "陋",
+       "sentence": "這間小屋雖然簡陋，卻很溫暖",
+       "blank": 7,
+       "answer": "陋",
+       "pic": "",
+       "art": "生活情境：這間小屋雖然簡陋，卻很溫暖。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "傍",
+      "確",
+      "閒",
+      "詠",
+      "幽"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-傍",
+       "sourceType": "char_recognize",
+       "target": "傍",
+       "sentence": "傍晚時分，天空染成橘紅色",
+       "blank": 0,
+       "answer": "傍",
+       "pic": "",
+       "art": "生活情境：傍晚時分，天空染成橘紅色。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-確",
+       "sourceType": "char_recognize",
+       "target": "確",
+       "sentence": "出發前要確定行李都帶齊了",
+       "blank": 4,
+       "answer": "確",
+       "pic": "",
+       "art": "生活情境：出發前要確定行李都帶齊了。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-閒",
+       "sourceType": "char_recognize",
+       "target": "閒",
+       "sentence": "放假時我喜歡閒逛書店看書",
+       "blank": 6,
+       "answer": "閒",
+       "pic": "",
+       "art": "生活情境：放假時我喜歡閒逛書店看書。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-詠",
+       "sourceType": "char_recognize",
+       "target": "詠",
+       "sentence": "他喜歡詠唱古人的詩句",
+       "blank": 3,
+       "answer": "詠",
+       "pic": "",
+       "art": "生活情境：他喜歡詠唱古人的詩句。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-幽",
+       "sourceType": "char_recognize",
+       "target": "幽",
+       "sentence": "幽靜的小路通往山頂寺廟",
+       "blank": 0,
+       "answer": "幽",
+       "pic": "",
+       "art": "生活情境：幽靜的小路通往山頂寺廟。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "眠",
+      "職",
+      "吟",
+      "曠"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-眠",
+       "sourceType": "char_recognize",
+       "target": "眠",
+       "sentence": "噪音干擾了我的睡眠",
+       "blank": 8,
+       "answer": "眠",
+       "pic": "",
+       "art": "生活情境：噪音干擾了我的睡眠。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-職",
+       "sourceType": "char_recognize",
+       "target": "職",
+       "sentence": "職務在身，他不敢懈怠",
+       "blank": 0,
+       "answer": "職",
+       "pic": "",
+       "art": "生活情境：職務在身，他不敢懈怠。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-吟",
+       "sourceType": "char_recognize",
+       "target": "吟",
+       "sentence": "夜裡，他低聲吟唱小曲",
+       "blank": 6,
+       "answer": "吟",
+       "pic": "",
+       "art": "生活情境：夜裡，他低聲吟唱小曲。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-曠",
+       "sourceType": "char_recognize",
+       "target": "曠",
+       "sentence": "山頂空曠，可以看見遠方的海",
+       "blank": 3,
+       "answer": "曠",
+       "pic": "",
+       "art": "生活情境：山頂空曠，可以看見遠方的海。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "柴扉旁的詩人",
+    "pages": [
+     "唐朝詩人辭去官職，歸隱山中，喜歡恬淡閒適的生活。",
+     "他的小屋簡陋，傍晚日暮時，他輕輕掩上柴扉。",
+     "屋外空曠幽靜，他吟唱詩句，詠歎山林之美，讓人欲罷不能。",
+     "夜深了，他確定門窗關好，才安心入眠。",
+     "天亮後他打掃完畢，又坐在松樹下讀詩，心裡很平靜。"
+    ],
+    "sourceId": "kangxuan-g5-a-l10-story"
+   },
+   "exampleSentences": {
+    "幽人": "山裡住著一位幽人，過著安靜的生活。"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l11",
+   "semester": "a",
+   "lessonNo": 11,
+   "title": "與達駭黑熊走入山林",
+   "theme": "與達駭黑熊走入山林：敬畏山林，與黑熊共處",
+   "icon": "",
+   "groups": [
+    [
+     "駭",
+     "疤",
+     "痕",
+     "罐",
+     "咚"
+    ],
+    [
+     "碰",
+     "傾",
+     "寮",
+     "營",
+     "殺"
+    ],
+    [
+     "崇",
+     "置",
+     "奄",
+     "翼",
+     "祈"
+    ],
+    [
+     "禱",
+     "吼",
+     "喉",
+     "嚨"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "駭",
+     "zhuyin": "ㄏㄞˋ",
+     "radical": "馬",
+     "strokeCount": 16,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "駭"
+     ],
+     "sentence": "看見大黑熊時，他十分驚駭。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：看見大黑熊時，他十分驚駭。"
+    },
+    {
+     "char": "疤",
+     "zhuyin": "ㄅㄚ",
+     "radical": "疒",
+     "strokeCount": 9,
+     "textbookWords": [
+      "疤痕"
+     ],
+     "otherReadings": [],
+     "words": [
+      "疤痕"
+     ],
+     "sentence": "他手臂上的疤痕是小時候跌倒留下的。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他手臂上的疤痕是小時候跌倒留下的。"
+    },
+    {
+     "char": "痕",
+     "zhuyin": "ㄏㄣˊ",
+     "radical": "疒",
+     "strokeCount": 11,
+     "textbookWords": [
+      "疤痕"
+     ],
+     "otherReadings": [],
+     "words": [
+      "疤痕"
+     ],
+     "sentence": "墨水滲入紙張，留下深深的痕跡。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：墨水滲入紙張，留下深深的痕跡。"
+    },
+    {
+     "char": "罐",
+     "zhuyin": "ㄍㄨㄢˋ",
+     "radical": "缶",
+     "strokeCount": 24,
+     "textbookWords": [
+      "鐵罐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鐵罐"
+     ],
+     "sentence": "鐵罐要洗乾淨再回收。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：鐵罐要洗乾淨再回收。"
+    },
+    {
+     "char": "咚",
+     "zhuyin": "ㄉㄨㄥ",
+     "radical": "口",
+     "strokeCount": 8,
+     "textbookWords": [
+      "咚咚"
+     ],
+     "otherReadings": [],
+     "words": [
+      "咚咚"
+     ],
+     "sentence": "夜裡傳來咚咚的敲門聲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：夜裡傳來咚咚的敲門聲。"
+    },
+    {
+     "char": "碰",
+     "zhuyin": "ㄆㄥˋ",
+     "radical": "石",
+     "strokeCount": 13,
+     "textbookWords": [
+      "碰運氣"
+     ],
+     "otherReadings": [],
+     "words": [
+      "碰運氣"
+     ],
+     "sentence": "他忌吃辣，一點辣椒都不敢碰。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他忌吃辣，一點辣椒都不敢碰。"
+    },
+    {
+     "char": "傾",
+     "zhuyin": "ㄑㄧㄥ",
+     "radical": "人",
+     "strokeCount": 13,
+     "textbookWords": [
+      "傾盆"
+     ],
+     "otherReadings": [],
+     "words": [
+      "傾盆"
+     ],
+     "sentence": "傾盆大雨打在屋頂上",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：傾盆大雨打在屋頂上"
+    },
+    {
+     "char": "寮",
+     "zhuyin": "ㄌㄧㄠˊ",
+     "radical": "宀",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "寮"
+     ],
+     "sentence": "獵人在山裡搭了一間工寮休息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：獵人在山裡搭了一間工寮休息。"
+    },
+    {
+     "char": "營",
+     "zhuyin": "ㄧㄥˊ",
+     "radical": "火",
+     "strokeCount": 17,
+     "textbookWords": [
+      "營火"
+     ],
+     "otherReadings": [],
+     "words": [
+      "營火"
+     ],
+     "sentence": "兩邊陣營的人都想贏得比賽。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：兩邊陣營的人都想贏得比賽。"
+    },
+    {
+     "char": "殺",
+     "zhuyin": "ㄕㄚ",
+     "radical": "殳",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "殺"
+     ],
+     "sentence": "我們不能獵殺保育類動物。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：我們不能獵殺保育類動物。"
+    },
+    {
+     "char": "崇",
+     "zhuyin": "ㄔㄨㄥˊ",
+     "radical": "山",
+     "strokeCount": 11,
+     "textbookWords": [
+      "崇拜"
+     ],
+     "otherReadings": [],
+     "words": [
+      "崇拜"
+     ],
+     "sentence": "他很崇拜勇敢的登山家。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他很崇拜勇敢的登山家。"
+    },
+    {
+     "char": "置",
+     "zhuyin": "ㄓˋ",
+     "radical": "网",
+     "strokeCount": 13,
+     "textbookWords": [
+      "棄置"
+     ],
+     "otherReadings": [],
+     "words": [
+      "棄置"
+     ],
+     "sentence": "不要隨意棄置垃圾，要愛護山林。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：不要隨意棄置垃圾，要愛護山林。"
+    },
+    {
+     "char": "奄",
+     "zhuyin": "ㄧㄢ",
+     "radical": "大",
+     "strokeCount": 8,
+     "textbookWords": [
+      "奄奄一息"
+     ],
+     "otherReadings": [],
+     "words": [
+      "奄奄一息"
+     ],
+     "sentence": "受傷的小鳥奄奄一息，需要照顧。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：受傷的小鳥奄奄一息，需要照顧。"
+    },
+    {
+     "char": "翼",
+     "zhuyin": "ㄧˋ",
+     "radical": "羽",
+     "strokeCount": 17,
+     "textbookWords": [
+      "小心翼翼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "小心翼翼"
+     ],
+     "sentence": "他小心翼翼地走過濕滑的石頭。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他小心翼翼地走過濕滑的石頭。"
+    },
+    {
+     "char": "祈",
+     "zhuyin": "ㄑㄧˊ",
+     "radical": "示",
+     "strokeCount": 9,
+     "textbookWords": [
+      "祈禱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "祈禱"
+     ],
+     "sentence": "大家祈求風調雨順。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：大家祈求風調雨順。"
+    },
+    {
+     "char": "禱",
+     "zhuyin": "ㄉㄠˇ",
+     "radical": "示",
+     "strokeCount": 19,
+     "textbookWords": [
+      "祈禱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "祈禱"
+     ],
+     "sentence": "她閉上眼睛，默默地禱告。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：她閉上眼睛，默默地禱告。"
+    },
+    {
+     "char": "吼",
+     "zhuyin": "ㄏㄡˇ",
+     "radical": "口",
+     "strokeCount": 7,
+     "textbookWords": [
+      "吼聲"
+     ],
+     "otherReadings": [],
+     "words": [
+      "吼聲"
+     ],
+     "sentence": "黑熊的吼聲在山谷裡迴盪。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：黑熊的吼聲在山谷裡迴盪。"
+    },
+    {
+     "char": "喉",
+     "zhuyin": "ㄏㄡˊ",
+     "radical": "口",
+     "strokeCount": 12,
+     "textbookWords": [
+      "喉嚨"
+     ],
+     "otherReadings": [],
+     "words": [
+      "喉嚨"
+     ],
+     "sentence": "他喉嚨痛，說話很小聲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他喉嚨痛，說話很小聲。"
+    },
+    {
+     "char": "嚨",
+     "zhuyin": "ㄌㄨㄥˊ",
+     "radical": "口",
+     "strokeCount": 19,
+     "textbookWords": [
+      "喉嚨"
+     ],
+     "otherReadings": [],
+     "words": [
+      "喉嚨"
+     ],
+     "sentence": "喉嚨不舒服時，要多喝溫水。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：喉嚨不舒服時，要多喝溫水。"
+    }
+   ],
+   "words": [
+    "疤痕",
+    "鐵罐",
+    "咚咚",
+    "碰運氣",
+    "傾盆",
+    "營火",
+    "崇拜",
+    "棄置",
+    "奄奄一息",
+    "小心翼翼",
+    "祈禱",
+    "吼聲",
+    "喉嚨"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "駭",
+      "疤",
+      "痕",
+      "罐",
+      "咚"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-駭",
+       "sourceType": "char_recognize",
+       "target": "駭",
+       "sentence": "看見大黑熊時，他十分驚駭",
+       "blank": 11,
+       "answer": "駭",
+       "pic": "",
+       "art": "生活情境：看見大黑熊時，他十分驚駭。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-疤",
+       "sourceType": "char_recognize",
+       "target": "疤",
+       "sentence": "他手臂上的疤痕是小時候跌倒留下的",
+       "blank": 5,
+       "answer": "疤",
+       "pic": "",
+       "art": "生活情境：他手臂上的疤痕是小時候跌倒留下的。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-痕",
+       "sourceType": "char_recognize",
+       "target": "痕",
+       "sentence": "墨水滲入紙張，留下深深的痕跡",
+       "blank": 12,
+       "answer": "痕",
+       "pic": "",
+       "art": "生活情境：墨水滲入紙張，留下深深的痕跡。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-罐",
+       "sourceType": "char_recognize",
+       "target": "罐",
+       "sentence": "鐵罐要洗乾淨再回收",
+       "blank": 1,
+       "answer": "罐",
+       "pic": "",
+       "art": "生活情境：鐵罐要洗乾淨再回收。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-咚",
+       "sourceType": "char_recognize",
+       "target": "咚",
+       "sentence": "夜裡傳來咚咚的敲門聲",
+       "blank": 4,
+       "answer": "咚",
+       "pic": "",
+       "art": "生活情境：夜裡傳來咚咚的敲門聲。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "碰",
+      "傾",
+      "寮",
+      "營",
+      "殺"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-碰",
+       "sourceType": "char_recognize",
+       "target": "碰",
+       "sentence": "他忌吃辣，一點辣椒都不敢碰",
+       "blank": 12,
+       "answer": "碰",
+       "pic": "",
+       "art": "生活情境：他忌吃辣，一點辣椒都不敢碰。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-傾",
+       "sourceType": "char_recognize",
+       "target": "傾",
+       "sentence": "傾盆大雨打在屋頂上",
+       "blank": 0,
+       "answer": "傾",
+       "pic": "",
+       "art": "生活情境：傾盆大雨打在屋頂上",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-寮",
+       "sourceType": "char_recognize",
+       "target": "寮",
+       "sentence": "獵人在山裡搭了一間工寮休息",
+       "blank": 10,
+       "answer": "寮",
+       "pic": "",
+       "art": "生活情境：獵人在山裡搭了一間工寮休息。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-營",
+       "sourceType": "char_recognize",
+       "target": "營",
+       "sentence": "兩邊陣營的人都想贏得比賽",
+       "blank": 3,
+       "answer": "營",
+       "pic": "",
+       "art": "生活情境：兩邊陣營的人都想贏得比賽。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-殺",
+       "sourceType": "char_recognize",
+       "target": "殺",
+       "sentence": "我們不能獵殺保育類動物",
+       "blank": 5,
+       "answer": "殺",
+       "pic": "",
+       "art": "生活情境：我們不能獵殺保育類動物。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "崇",
+      "置",
+      "奄",
+      "翼",
+      "祈"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-崇",
+       "sourceType": "char_recognize",
+       "target": "崇",
+       "sentence": "他很崇拜勇敢的登山家",
+       "blank": 2,
+       "answer": "崇",
+       "pic": "",
+       "art": "生活情境：他很崇拜勇敢的登山家。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-置",
+       "sourceType": "char_recognize",
+       "target": "置",
+       "sentence": "不要隨意棄置垃圾，要愛護山林",
+       "blank": 5,
+       "answer": "置",
+       "pic": "",
+       "art": "生活情境：不要隨意棄置垃圾，要愛護山林。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-奄",
+       "sourceType": "char_recognize",
+       "target": "奄",
+       "sentence": "受傷的小鳥奄奄一息，需要照顧",
+       "blank": 5,
+       "answer": "奄",
+       "pic": "",
+       "art": "生活情境：受傷的小鳥奄奄一息，需要照顧。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-翼",
+       "sourceType": "char_recognize",
+       "target": "翼",
+       "sentence": "他小心翼翼地走過濕滑的石頭",
+       "blank": 3,
+       "answer": "翼",
+       "pic": "",
+       "art": "生活情境：他小心翼翼地走過濕滑的石頭。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-祈",
+       "sourceType": "char_recognize",
+       "target": "祈",
+       "sentence": "大家祈求風調雨順",
+       "blank": 2,
+       "answer": "祈",
+       "pic": "",
+       "art": "生活情境：大家祈求風調雨順。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "禱",
+      "吼",
+      "喉",
+      "嚨"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-禱",
+       "sourceType": "char_recognize",
+       "target": "禱",
+       "sentence": "她閉上眼睛，默默地禱告",
+       "blank": 9,
+       "answer": "禱",
+       "pic": "",
+       "art": "生活情境：她閉上眼睛，默默地禱告。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-吼",
+       "sourceType": "char_recognize",
+       "target": "吼",
+       "sentence": "黑熊的吼聲在山谷裡迴盪",
+       "blank": 3,
+       "answer": "吼",
+       "pic": "",
+       "art": "生活情境：黑熊的吼聲在山谷裡迴盪。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-喉",
+       "sourceType": "char_recognize",
+       "target": "喉",
+       "sentence": "他喉嚨痛，說話很小聲",
+       "blank": 1,
+       "answer": "喉",
+       "pic": "",
+       "art": "生活情境：他喉嚨痛，說話很小聲。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-嚨",
+       "sourceType": "char_recognize",
+       "target": "嚨",
+       "sentence": "喉嚨不舒服時，要多喝溫水",
+       "blank": 1,
+       "answer": "嚨",
+       "pic": "",
+       "art": "生活情境：喉嚨不舒服時，要多喝溫水。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "跟著達駭走入山林",
+    "pages": [
+     "阿明跟著達駭走入山林，聽見遠處傳來咚咚聲，心裡有點驚駭。",
+     "達駭指著樹幹上的疤痕說，那是黑熊留下的痕跡，鐵罐不能棄置在山裡。",
+     "夜裡傾盆大雨打在工寮屋頂，營火旁大家小心翼翼地聽著黑熊的吼聲。",
+     "達駭說，獵人不再獵殺黑熊，他崇拜山林，也祈禱黑熊平安。",
+     "天亮時，一隻奄奄一息的小鳥被救起，阿明喉嚨緊緊的，學會碰運氣不如好好守護山林。"
+    ],
+    "sourceId": "kangxuan-g5-a-l11-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l12",
+   "semester": "a",
+   "lessonNo": 12,
+   "title": "荒島上的國王",
+   "theme": "荒島上的國王：在荒島上想辦法活下去",
+   "icon": "",
+   "groups": [
+    [
+     "烈",
+     "暈",
+     "昏",
+     "艙",
+     "途"
+    ],
+    [
+     "捲",
+     "喪",
+     "獸",
+     "渾",
+     "擱"
+    ],
+    [
+     "礁",
+     "筏",
+     "塌",
+     "捏",
+     "燒"
+    ],
+    [
+     "臼",
+     "烤",
+     "爐",
+     "欲"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "烈",
+     "zhuyin": "ㄌㄧㄝˋ",
+     "radical": "火",
+     "strokeCount": 10,
+     "textbookWords": [
+      "劇烈"
+     ],
+     "otherReadings": [],
+     "words": [
+      "劇烈"
+     ],
+     "sentence": "全場響起熱烈的掌聲歡迎他。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：全場響起熱烈的掌聲歡迎他。"
+    },
+    {
+     "char": "暈",
+     "zhuyin": "ㄩㄣ",
+     "radical": "日",
+     "strokeCount": 13,
+     "textbookWords": [
+      "暈船"
+     ],
+     "otherReadings": [],
+     "words": [
+      "暈船"
+     ],
+     "sentence": "他第一次坐船，暈船暈得很不舒服。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他第一次坐船，暈船暈得很不舒服。"
+    },
+    {
+     "char": "昏",
+     "zhuyin": "ㄏㄨㄣ",
+     "radical": "日",
+     "strokeCount": 8,
+     "textbookWords": [
+      "黃昏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "黃昏"
+     ],
+     "sentence": "黃昏時，太陽慢慢落到海面下。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：黃昏時，太陽慢慢落到海面下。"
+    },
+    {
+     "char": "艙",
+     "zhuyin": "ㄘㄤ",
+     "radical": "舟",
+     "strokeCount": 16,
+     "textbookWords": [
+      "船艙"
+     ],
+     "otherReadings": [],
+     "words": [
+      "船艙"
+     ],
+     "sentence": "大家把行李放進船艙裡。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：大家把行李放進船艙裡。"
+    },
+    {
+     "char": "途",
+     "zhuyin": "ㄊㄨˊ",
+     "radical": "辵",
+     "strokeCount": 11,
+     "textbookWords": [
+      "途中"
+     ],
+     "otherReadings": [],
+     "words": [
+      "途中"
+     ],
+     "sentence": "登山途中遇上大雨，只好先躲進涼亭。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：登山途中遇上大雨，只好先躲進涼亭。"
+    },
+    {
+     "char": "捲",
+     "zhuyin": "ㄐㄩㄢˇ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "捲"
+     ],
+     "sentence": "他把地圖捲起來，放進背包。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他把地圖捲起來，放進背包。"
+    },
+    {
+     "char": "喪",
+     "zhuyin": "ㄙㄤˋ",
+     "radical": "口",
+     "strokeCount": 12,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "喪"
+     ],
+     "sentence": "遇到困難時，不要喪失信心。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：遇到困難時，不要喪失信心。"
+    },
+    {
+     "char": "獸",
+     "zhuyin": "ㄕㄡˋ",
+     "radical": "犬",
+     "strokeCount": 19,
+     "textbookWords": [
+      "野獸"
+     ],
+     "otherReadings": [],
+     "words": [
+      "野獸"
+     ],
+     "sentence": "夜裡，野獸的叫聲從林子裡傳來。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：夜裡，野獸的叫聲從林子裡傳來。"
+    },
+    {
+     "char": "渾",
+     "zhuyin": "ㄏㄨㄣˊ",
+     "radical": "水",
+     "strokeCount": 12,
+     "textbookWords": [
+      "渾身"
+     ],
+     "otherReadings": [],
+     "words": [
+      "渾身"
+     ],
+     "sentence": "他跑完步，渾身都是汗。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他跑完步，渾身都是汗。"
+    },
+    {
+     "char": "擱",
+     "zhuyin": "ㄍㄜ",
+     "radical": "手",
+     "strokeCount": 17,
+     "textbookWords": [
+      "擱淺"
+     ],
+     "otherReadings": [],
+     "words": [
+      "擱淺"
+     ],
+     "sentence": "小船擱淺在沙灘上，動不了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：小船擱淺在沙灘上，動不了。"
+    },
+    {
+     "char": "礁",
+     "zhuyin": "ㄐㄧㄠ",
+     "radical": "石",
+     "strokeCount": 17,
+     "textbookWords": [
+      "礁岩"
+     ],
+     "otherReadings": [],
+     "words": [
+      "礁岩"
+     ],
+     "sentence": "船長小心避開海邊的礁岩。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：船長小心避開海邊的礁岩。"
+    },
+    {
+     "char": "筏",
+     "zhuyin": "ㄈㄚˊ",
+     "radical": "竹",
+     "strokeCount": 12,
+     "textbookWords": [
+      "木筏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "木筏"
+     ],
+     "sentence": "他用竹子做了一艘木筏。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他用竹子做了一艘木筏。"
+    },
+    {
+     "char": "塌",
+     "zhuyin": "ㄊㄚ",
+     "radical": "土",
+     "strokeCount": 13,
+     "textbookWords": [
+      "倒塌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "倒塌"
+     ],
+     "sentence": "大雨過後，土牆倒塌了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：大雨過後，土牆倒塌了。"
+    },
+    {
+     "char": "捏",
+     "zhuyin": "ㄋㄧㄝ",
+     "radical": "手",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "捏"
+     ],
+     "sentence": "媽媽揉捏麵團，準備做饅頭。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：媽媽揉捏麵團，準備做饅頭。"
+    },
+    {
+     "char": "燒",
+     "zhuyin": "ㄕㄠ",
+     "radical": "火",
+     "strokeCount": 16,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "燒"
+     ],
+     "sentence": "火焰熊熊燃燒，照亮夜空。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：火焰熊熊燃燒，照亮夜空。"
+    },
+    {
+     "char": "臼",
+     "zhuyin": "ㄐㄧㄡˋ",
+     "radical": "臼",
+     "strokeCount": 6,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "臼"
+     ],
+     "sentence": "奶奶用石臼把米搗成粉。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：奶奶用石臼把米搗成粉。"
+    },
+    {
+     "char": "烤",
+     "zhuyin": "ㄎㄠˇ",
+     "radical": "火",
+     "strokeCount": 10,
+     "textbookWords": [
+      "烤爐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "烤爐"
+     ],
+     "sentence": "媽媽烤的餅乾香噴噴的。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：媽媽烤的餅乾香噴噴的。"
+    },
+    {
+     "char": "爐",
+     "zhuyin": "ㄌㄨˊ",
+     "radical": "火",
+     "strokeCount": 20,
+     "textbookWords": [
+      "烤爐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "烤爐"
+     ],
+     "sentence": "爸爸在烤爐裡烤地瓜。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：爸爸在烤爐裡烤地瓜。"
+    },
+    {
+     "char": "欲",
+     "zhuyin": "ㄩˋ",
+     "radical": "欠",
+     "strokeCount": 11,
+     "textbookWords": [
+      "躍躍欲試"
+     ],
+     "otherReadings": [],
+     "words": [
+      "躍躍欲試"
+     ],
+     "sentence": "看見新遊戲，大家躍躍欲試。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：看見新遊戲，大家躍躍欲試。"
+    }
+   ],
+   "words": [
+    "劇烈",
+    "暈船",
+    "黃昏",
+    "船艙",
+    "途中",
+    "野獸",
+    "渾身",
+    "擱淺",
+    "礁岩",
+    "木筏",
+    "倒塌",
+    "烤爐",
+    "躍躍欲試"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "烈",
+      "暈",
+      "昏",
+      "艙",
+      "途"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-烈",
+       "sourceType": "char_recognize",
+       "target": "烈",
+       "sentence": "全場響起熱烈的掌聲歡迎他",
+       "blank": 5,
+       "answer": "烈",
+       "pic": "",
+       "art": "生活情境：全場響起熱烈的掌聲歡迎他。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-暈",
+       "sourceType": "char_recognize",
+       "target": "暈",
+       "sentence": "他第一次坐船，暈船暈得很不舒服",
+       "blank": 7,
+       "answer": "暈",
+       "pic": "",
+       "art": "生活情境：他第一次坐船，暈船暈得很不舒服。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-昏",
+       "sourceType": "char_recognize",
+       "target": "昏",
+       "sentence": "黃昏時，太陽慢慢落到海面下",
+       "blank": 1,
+       "answer": "昏",
+       "pic": "",
+       "art": "生活情境：黃昏時，太陽慢慢落到海面下。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-艙",
+       "sourceType": "char_recognize",
+       "target": "艙",
+       "sentence": "大家把行李放進船艙裡",
+       "blank": 8,
+       "answer": "艙",
+       "pic": "",
+       "art": "生活情境：大家把行李放進船艙裡。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-途",
+       "sourceType": "char_recognize",
+       "target": "途",
+       "sentence": "登山途中遇上大雨，只好先躲進涼亭",
+       "blank": 2,
+       "answer": "途",
+       "pic": "",
+       "art": "生活情境：登山途中遇上大雨，只好先躲進涼亭。",
+       "options": [
+        "烈",
+        "暈",
+        "昏",
+        "艙",
+        "途"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "捲",
+      "喪",
+      "獸",
+      "渾",
+      "擱"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-捲",
+       "sourceType": "char_recognize",
+       "target": "捲",
+       "sentence": "他把地圖捲起來，放進背包",
+       "blank": 4,
+       "answer": "捲",
+       "pic": "",
+       "art": "生活情境：他把地圖捲起來，放進背包。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-喪",
+       "sourceType": "char_recognize",
+       "target": "喪",
+       "sentence": "遇到困難時，不要喪失信心",
+       "blank": 8,
+       "answer": "喪",
+       "pic": "",
+       "art": "生活情境：遇到困難時，不要喪失信心。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-獸",
+       "sourceType": "char_recognize",
+       "target": "獸",
+       "sentence": "夜裡，野獸的叫聲從林子裡傳來",
+       "blank": 4,
+       "answer": "獸",
+       "pic": "",
+       "art": "生活情境：夜裡，野獸的叫聲從林子裡傳來。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-渾",
+       "sourceType": "char_recognize",
+       "target": "渾",
+       "sentence": "他跑完步，渾身都是汗",
+       "blank": 5,
+       "answer": "渾",
+       "pic": "",
+       "art": "生活情境：他跑完步，渾身都是汗。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-擱",
+       "sourceType": "char_recognize",
+       "target": "擱",
+       "sentence": "小船擱淺在沙灘上，動不了",
+       "blank": 2,
+       "answer": "擱",
+       "pic": "",
+       "art": "生活情境：小船擱淺在沙灘上，動不了。",
+       "options": [
+        "捲",
+        "喪",
+        "獸",
+        "渾",
+        "擱"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "礁",
+      "筏",
+      "塌",
+      "捏",
+      "燒"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-礁",
+       "sourceType": "char_recognize",
+       "target": "礁",
+       "sentence": "船長小心避開海邊的礁岩",
+       "blank": 9,
+       "answer": "礁",
+       "pic": "",
+       "art": "生活情境：船長小心避開海邊的礁岩。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-筏",
+       "sourceType": "char_recognize",
+       "target": "筏",
+       "sentence": "他用竹子做了一艘木筏",
+       "blank": 9,
+       "answer": "筏",
+       "pic": "",
+       "art": "生活情境：他用竹子做了一艘木筏。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-塌",
+       "sourceType": "char_recognize",
+       "target": "塌",
+       "sentence": "大雨過後，土牆倒塌了",
+       "blank": 8,
+       "answer": "塌",
+       "pic": "",
+       "art": "生活情境：大雨過後，土牆倒塌了。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-捏",
+       "sourceType": "char_recognize",
+       "target": "捏",
+       "sentence": "媽媽揉捏麵團，準備做饅頭",
+       "blank": 3,
+       "answer": "捏",
+       "pic": "",
+       "art": "生活情境：媽媽揉捏麵團，準備做饅頭。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-燒",
+       "sourceType": "char_recognize",
+       "target": "燒",
+       "sentence": "火焰熊熊燃燒，照亮夜空",
+       "blank": 5,
+       "answer": "燒",
+       "pic": "",
+       "art": "生活情境：火焰熊熊燃燒，照亮夜空。",
+       "options": [
+        "礁",
+        "筏",
+        "塌",
+        "捏",
+        "燒"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "臼",
+      "烤",
+      "爐",
+      "欲"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l12-臼",
+       "sourceType": "char_recognize",
+       "target": "臼",
+       "sentence": "奶奶用石臼把米搗成粉",
+       "blank": 4,
+       "answer": "臼",
+       "pic": "",
+       "art": "生活情境：奶奶用石臼把米搗成粉。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-烤",
+       "sourceType": "char_recognize",
+       "target": "烤",
+       "sentence": "媽媽烤的餅乾香噴噴的",
+       "blank": 2,
+       "answer": "烤",
+       "pic": "",
+       "art": "生活情境：媽媽烤的餅乾香噴噴的。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-爐",
+       "sourceType": "char_recognize",
+       "target": "爐",
+       "sentence": "爸爸在烤爐裡烤地瓜",
+       "blank": 4,
+       "answer": "爐",
+       "pic": "",
+       "art": "生活情境：爸爸在烤爐裡烤地瓜。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l12-欲",
+       "sourceType": "char_recognize",
+       "target": "欲",
+       "sentence": "看見新遊戲，大家躍躍欲試",
+       "blank": 10,
+       "answer": "欲",
+       "pic": "",
+       "art": "生活情境：看見新遊戲，大家躍躍欲試。",
+       "options": [
+        "臼",
+        "烤",
+        "爐",
+        "欲"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "荒島國王的一天",
+    "pages": [
+     "黃昏時，一艘小船在途中遇上劇烈的風浪，船艙裡的人暈船暈得渾身無力。",
+     "小船擱淺在礁岩旁，船身倒塌了一角，大家把帆布捲起來，沒有喪失信心。",
+     "國王帶大家用竹子做木筏，又用石臼搗米，捏成小餅。",
+     "夜裡野獸在林子裡叫，他們升起火燒柴，在烤爐旁烤魚吃。",
+     "天亮了，大家躍躍欲試，推著木筏出海，終於離開荒島。"
+    ],
+    "sourceId": "kangxuan-g5-a-l12-story"
    }
   }
  ]
