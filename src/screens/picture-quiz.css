@@ -32,7 +32,10 @@
 /* 退回修：代表圖要大、返回鍵/喇叭套尺寸（art-slot 預設 16px） */
 .picture-quiz .picquiz-target .art-slot { width: min(320px, 70vw); height: auto; max-height: 36vh; object-fit: contain; }
 /* 題目的圖未載入時保留同一格大小，讓孩子讀得到提示。 */
-.picture-quiz .picquiz-target .art-placeholder-id { font-size: 16px; color: #475569; }
+.picture-quiz .picquiz-target .art-placeholder-id {
+  font-size: 16px; color: #475569; max-width: 100%; white-space: normal;
+  overflow-wrap: anywhere; text-align: center; line-height: 1.3;
+}
 .picture-quiz .picquiz-option .art-slot { width: 90%; height: 90%; object-fit: contain; }
 .picture-quiz .topbar .round-btn { min-width: 72px; min-height: 72px; width: 72px; height: 72px; }
 .picture-quiz .topbar .round-btn .art-slot { width: 100%; height: 100%; display: block; }

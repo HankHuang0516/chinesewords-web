@@ -72,3 +72,45 @@ for (const [width, height] of sizes) {
     await expect(page.getByTestId('picquiz-stars')).toHaveAttribute('aria-label','得到 3 顆星');
   });
 }
+
+// A pending answer illustration must never show the previous question's
+// decoded image. The loading text must also fit the smallest supported screen.
+for (const [width,height] of [[320,568],[390,844]] as const) {
+  test(`圖卡當題圖延遲時占位完整且不顯示舊圖 ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({width,height});
+    await page.addInitScript(() => {
+      const sample = { learnedAt:'2026-01-01T00:00:00Z', writeCount:1, mistakes:0, lastPracticedAt:'2026-01-01T00:00:00Z' };
+      localStorage.setItem('bpmf-progress', JSON.stringify({version:1,chars:{'bpmf-01':Object.fromEntries(['ㄅ','ㄆ','ㄇ'].map(c=>[c,sample]))},quizStars:{},quizMistakes:[],storyRead:{},totalSeconds:0}));
+      localStorage.setItem('bpmf-voice-note-seen','1');
+      localStorage.setItem('bpmf-settings',JSON.stringify({version:1,voice:false,zhuyin:true,speed:'mid',hand:'right',strokeSpeed:'mid'}));
+    });
+    let release!:()=>void, delayed=0;
+    const gate = new Promise<void>(resolve => { release=resolve; });
+    await page.route('**/art/bpmf-01/1d5rtgi.webp', async route => {
+      delayed++;
+      await gate;
+      await route.continue();
+    });
+    try {
+      await page.goto('./#/lesson/bpmf-01/picquiz/0');
+      const target=page.getByTestId('picquiz-target');
+      await expect(target.locator('img')).toHaveAttribute('data-art-id','bpmf-01/0s1wxkd');
+      await expect.poll(()=>target.locator('img').evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await page.locator('[data-testid=picquiz-option][data-char="ㄅ"]').click();
+      await page.getByTestId('btn-picquiz-next').click();
+      const placeholder = target.locator('.art-placeholder');
+      await expect(placeholder).toHaveAttribute('data-art-id','bpmf-01/1d5rtgi');
+      await expect(placeholder).toContainText('插圖準備中');
+      await expect(target.locator('img')).toHaveCount(0);
+      await expect.poll(()=>delayed).toBeGreaterThan(0);
+      const fits=await placeholder.locator('.art-placeholder-id').evaluate(el=>{
+        const a=el.getBoundingClientRect(),b=el.parentElement!.getBoundingClientRect();
+        return a.left>=b.left-1 && a.right<=b.right+1 && a.top>=b.top-1 && a.bottom<=b.bottom+1
+          && document.documentElement.scrollWidth<=innerWidth;
+      });
+      expect(fits).toBe(true);
+    } finally { release(); }
+    await expect(page.getByTestId('picquiz-target').locator('img')).toHaveAttribute('data-art-id','bpmf-01/1d5rtgi');
+    await expect.poll(()=>page.getByTestId('picquiz-target').locator('img').evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  });
+}
