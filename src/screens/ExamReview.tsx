@@ -16,7 +16,7 @@ import {
 import './exam-review.css';
 import { passThreshold } from '../exam-review/review';
 import {
-  advanceTrace, applyTraceFinish, clampTraceReps, traceProgressMatches, traceScopeKey, traceStageOnStart,
+  advanceTrace, applyTraceFinish, clampTraceReps, resumableTraceProgress, traceScopeKey, traceStageOnStart,
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
 import { CharStroke } from './CharFlow';
@@ -30,6 +30,20 @@ const PUBLISHERS = [
 ] as const;
 
 type Phase = 'select' | 'trace' | 'writing' | 'round-end' | 'report';
+// 看板卡 1532：低分檢視字格的直式注音（字右邊直排、聲調在注音右邊照課本，輕聲在上方）。
+export function VerticalZhuyin({ zhuyin }: { zhuyin?: string }) {
+  if (!zhuyin) return null;
+  const tone = [...zhuyin].find((c) => 'ˊˇˋ˙'.includes(c)) ?? '';
+  const symbols = [...zhuyin].filter((c) => !'ˊˇˋ˙'.includes(c));
+  return (
+    <span className="exam-zhuyin-vertical" role="img" aria-label={`注音 ${zhuyin}`} data-zhuyin={zhuyin}>
+      {tone === '˙' && <span className="exam-zhuyin-tone-light" aria-hidden>˙</span>}
+      {symbols.map((c, i) => <span key={i} aria-hidden>{c}</span>)}
+      {tone && tone !== '˙' && <span className="exam-zhuyin-tone" aria-hidden>{tone}</span>}
+    </span>
+  );
+}
+
 
 /** 首頁「期中／期末總複習」那塊黏土木牌：標題和主要按鈕共用同一張圖。
  *  要在畫面畫的時候才算：正式版的圖網址表載好之後才查得到，放在模組最外層會讓整個 App 開不起來。 */
@@ -174,6 +188,9 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   const selectScrollY = useRef(0);
   const [phase, setPhase] = useState<Phase>('select');
   const [trace, setTrace] = useState<TraceProgress | null>(null);
+  // 看板卡 1532：低分檢視「描寫這些字」的描寫（與先描寫 traceStage 分開，不存檔、不計分）。
+  const [roundTrace, setRoundTrace] = useState(false);
+  const roundTraceRef = useRef(false);
   const [session, setSession] = useState<ExamSession | null>(readSession);
   const [charData, setCharData] = useState<Record<string, CharData>>({});
   const [loading, setLoading] = useState(false);
@@ -309,8 +326,16 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     if (pendingStart.current !== null) return;
     let s = resume ? session : null;
     // 看板卡 1540：新的一場才重抽；抽出的同一批字描寫與考試共用。
+    // 看板卡 1567：先描寫進行中返回再開始，同設定沿用保存字單接著描、不重抽。
     const seed = Date.now();
-    const drawn = scope ? drawChars(scope.chars, drawValue, seed) : [];
+    const resumable = !resume && scope
+      ? resumableTraceProgress(settings, traceScopeKey(publisher, grade, term, exam), scope.chars.map((c) => c.char), drawValue)
+      : null;
+    const drawn = scope
+      ? (resumable
+        ? resumable.chars.map((ch) => scope.chars.find((c) => c.char === ch)!).filter(Boolean)
+        : drawChars(scope.chars, drawValue, seed))
+      : [];
     if (!s || s.finished) {
       if (!scope || scope.preparing || scope.chars.length === 0) return;
       if (exam === 'custom') {
@@ -367,6 +392,14 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       cancelStart();
       cancelAnimationFrame(restoreFrame);
       if (location.hash !== '#/exam-review') return;
+      // 看板卡 1532：描寫這些字中途返回，回到同一輪低分檢視，不回選範圍。
+      if (roundTraceRef.current) {
+        roundTraceRef.current = false;
+        setRoundTrace(false);
+        setTrace(null);
+        setPhase('round-end');
+        return;
+      }
       // 看完結果沒按「下一個字」就返回：續寫使用已儲存的下一字進度。
       if (written.current) { setSession(written.current); written.current = null; }
       setPhase('select');
@@ -420,12 +453,12 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             data-testid="btn-exam-trace-back" onClick={() => { stopSaying(); window.history.back(); }}>
             <Art id="ui/stage-skins/back" alt="左箭頭" decorative />
           </button>
-          <h1 className="map-title">先描寫</h1>
+          <h1 className="map-title">{roundTrace ? '描寫這些字' : '先描寫'}</h1>
           <span className="topbar-spacer" aria-hidden />
         </header>
         <p className="exam-progress" data-testid="exam-trace-progress" role="status">
-          <b>先描寫・第 {trace.index + 1}／共 {trace.chars.length} 個字<span className="exam-progress-sep">・</span>第 {trace.rep + 1}／{trace.reps} 遍</b>
-          <span>描完全部字就開始總複習，描寫不計分</span>
+          <b>{roundTrace ? '描寫這些字' : '先描寫'}・第 {trace.index + 1}／共 {trace.chars.length} 個字<span className="exam-progress-sep">・</span>第 {trace.rep + 1}／{trace.reps} 遍</b>
+          <span>{roundTrace ? '描完回低分檢視，描寫不計分' : '描完全部字就開始總複習，描寫不計分'}</span>
         </p>
         {traceSaveError && (
           <p role="alert">進度暫時存不起來，先停在這裡，不要關掉。{' '}
@@ -439,6 +472,17 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           <CharStroke key={`${trace.index}-${trace.rep}-${char}`} data={data} guideKey={`exam-trace:${char}`} guideSeen onGuideSeen={() => undefined} alreadyWritten={false} clay traceOnly voiceScope={session?.records[char]?.lessonId} onWritingDone={() => {
             const attempt = () => {
               const next = advanceTrace(trace);
+              // 看板卡 1532：描寫這些字不碰 traceStage 存檔，描完回同一輪低分檢視。
+              if (roundTrace) {
+                if (next) setTrace(next);
+                else {
+                  roundTraceRef.current = false;
+                  setRoundTrace(false);
+                  setTrace(null);
+                  setPhase('round-end');
+                }
+                return;
+              }
               const stage = session?.traceStage
                 ? { ...session.traceStage, ...(next ?? {}), phase: next ? 'tracing' as const : 'writing' as const } : null;
               const ok = applyTraceFinish(
@@ -528,7 +572,11 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
           {summary.rewrite.length > 0 && (
             <div className="exam-chips center">
               {summary.rewrite.map((c) => (
-                <span key={c} className="exam-chip">{c}<span>{session.records[c].best ?? 0} 分</span></span>
+                <span key={c} className="exam-chip exam-rewrite-chip" data-testid="exam-rewrite-chip">
+                  <span className="exam-rewrite-char">{c}</span>
+                  <VerticalZhuyin zhuyin={charData[c]?.zhuyin} />
+                  <span>{session.records[c].best ?? 0} 分</span>
+                </span>
               ))}
             </div>
           )}
@@ -538,11 +586,24 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
               看成績單
             </button>
           ) : (
+            <>
+            <button type="button" className="exam-big exam-trace-review" data-testid="exam-trace-review"
+              onClick={() => {
+                roundTraceRef.current = true;
+                setRoundTrace(true);
+                setTrace({ scopeKey: 'round-review', chars: [...summary.rewrite], reps: 1, index: 0, rep: 0 });
+                window.history.pushState({ examReview: 'round-trace' }, '');
+                setPhase('trace');
+              }}>
+              描寫這些字
+              <small>沒過的 {summary.rewrite.length} 個字各描寫一次，描完回來這裡</small>
+            </button>
             <button type="button" className="exam-big" data-testid="exam-next-round"
               onClick={() => { const s = nextRound(session); if (persist(s)) setPhase('writing'); }}>
               開始第 {summary.round + 1} 輪
               <small>只重寫這 {summary.rewrite.length} 個字，寫完才算完成</small>
             </button>
+            </>
           )}
         </section>
       </main>
@@ -746,14 +807,13 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             {(() => {
               const reps = clampTraceReps(settings.traceReps);
               const chars = scope?.chars.map((c) => c.char) ?? [];
-              // 抽考時每場重抽一批，選範圍頁不預判描寫續跑（續寫走 session 的階段）。
-              const drawsAll = effectiveDrawCount(drawValue, chars.length) >= chars.length;
+              // 看板卡 1567：抽考也沿用保存字單接著描，選範圍頁照實顯示接續/重頭。
               const key = traceScopeKey(publisher, grade, term, exam);
               const saved: TraceProgress | null = settings.traceProgress ?? null;
               const started = Boolean(saved && (saved.index > 0 || saved.rep > 0));
-              const matches = drawsAll && traceProgressMatches(saved, key, chars, reps);
+              const matches = Boolean(resumableTraceProgress(settings, key, chars, drawValue));
               const resumableTrace = Boolean(settings.traceFirst && matches && started);
-              const staleTrace = Boolean(settings.traceFirst && drawsAll && saved && !matches && started);
+              const staleTrace = Boolean(settings.traceFirst && saved && !matches && started);
               return (
                 <div className="exam-trace-option" data-testid="exam-trace-option">
                   <div className="exam-hint-toggle exam-trace-toggle">

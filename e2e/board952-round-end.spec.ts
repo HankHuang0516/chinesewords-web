@@ -53,7 +53,7 @@ test('#952 最後一字交卷（有未過）不重整進輪次結算', async ({ 
   // 12/25：「二 0」「三 18」國字接數字，看起來連成一串 → 分數後面寫「分」
   const chips = page.locator('.exam-chips.center .exam-chip');
   await expect(chips).toHaveCount(2);
-  for (const chip of await chips.all()) await expect(chip).toHaveText(/^[一二]\d+ 分$/);
+  for (const chip of await chips.all()) await expect(chip).toHaveText(/^[一二][ㄅ-ㄩˊˇˋ˙]*\d+ 分$/); // 看板卡 1532：字格加直式注音
 });
 
 test('#952 最後一字交卷（全部過）進結算並有看成績單入口', async ({ page }) => {
