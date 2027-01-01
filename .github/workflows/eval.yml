@@ -25,6 +25,7 @@ jobs:
       - name: 準備
         run: |
           sudo mkdir -p $T /opt/homebrew/bin && sudo chown -R $USER /Volumes && cp -R eval/t/. $T/ && mkdir -p $T/refs $T/say/reuse809/second $T/venv-breezy/bin
+          mkdir -p $T/asr; for n in asr asrtime; do printf '#!/bin/sh\n' > $T/asr/$n; chmod +x $T/asr/$n; done      # 聽寫不在這裡做
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }; sudo ln -s $(which ffmpeg) /opt/homebrew/bin/ffmpeg; ffmpeg -version | head -1; ln -s $(which python) $T/venv-breezy/bin/python
           pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q numpy==1.26.4 scipy==1.15.3 librosa==0.10.2 soundfile==0.12.1 onnxruntime==1.23.2 numba==0.68.1 llvmlite==0.50.0 scikit-learn==1.7.2 opencc-python-reimplemented==0.1.7 audioread==3.1.0 soxr==1.2.0 huggingface-hub==2.8.0
