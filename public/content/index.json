@@ -3168,8 +3168,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 42,
-   "charCount": 757,
+   "lessonCount": 54,
+   "charCount": 974,
    "terms": [
     {
      "term": "上",
@@ -3461,6 +3461,150 @@
        "icon": "🧾",
        "file": "content/hanlin-g6-a-l12.json",
        "publisher": "hanlin"
+      },
+      {
+       "id": "kangxuan-g6-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "跑道",
+       "chars": "軸奪屈偏搬芥蒂抑拒尷尬悔拱距默鬥扭猛愣",
+       "ready": false,
+       "theme": "運動場跑道上奮力奔跑的小學生",
+       "icon": "🏃",
+       "file": "content/kangxuan-g6-a-l01.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "朱子治家格言選",
+       "chars": "粥縷碗綢繆毋掘纏縛瓦缶蔬饈腹陶施惠勿預悲",
+       "ready": false,
+       "theme": "老屋餐桌上的一碗粥與家訓書卷",
+       "icon": "🍚",
+       "file": "content/kangxuan-g6-a-l02.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "談遇見更好的自己",
+       "chars": "卓培裁瑣仲耕賺異惋欠砥礪驕傲耘隔茁",
+       "ready": false,
+       "theme": "小學生在田邊看見茁壯小苗",
+       "icon": "🌱",
+       "file": "content/kangxuan-g6-a-l03.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "臺灣美食詩選",
+       "chars": "鼎颳廚淋晒筍丁醃攪炸瑩饗宴彰煮豬",
+       "ready": false,
+       "theme": "臺灣夜市小吃攤與熱騰騰美食",
+       "icon": "🍜",
+       "file": "content/kangxuan-g6-a-l04.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "最好的味覺禮物",
+       "chars": "削沫茶嗅按碎舍熬砂混焦舀勺熄騰啜淌沛舔",
+       "ready": false,
+       "theme": "祖孫一起品茶嘗點心的溫馨餐桌",
+       "icon": "🍵",
+       "file": "content/kangxuan-g6-a-l05.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "珍珠奶茶",
+       "chars": "靡嫁贊干烹薯末添擴袂稠衡徜徉撫薩乳",
+       "ready": false,
+       "theme": "夜市攤位前一杯珍珠奶茶與珍珠粉圓",
+       "icon": "🧋",
+       "file": "content/kangxuan-g6-a-l06.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "大小剛好的鞋子",
+       "chars": "仰緬甸踝絨濺襬弄恣批徑謹恰乏皆嗤嗯",
+       "ready": false,
+       "theme": "小學生試穿大小剛好的鞋子",
+       "icon": "👟",
+       "file": "content/kangxuan-g6-a-l07.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "狐假虎威",
+       "chars": "策劉纂寓鷸蚌述赫畏詢曰吾遂諷蔽妨虛誘",
+       "ready": false,
+       "theme": "森林裡狐狸走在老虎前面",
+       "icon": "🦊",
+       "file": "content/kangxuan-g6-a-l08.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l09",
+       "term": "上",
+       "lesson": 9,
+       "title": "空城計",
+       "chars": "亭支縣懿剩魏旗幟崗姓倘僮薰撤諸葛慎丞",
+       "ready": false,
+       "theme": "城樓上彈琴的丞相與城外軍隊",
+       "icon": "🏯",
+       "file": "content/kangxuan-g6-a-l09.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l10",
+       "term": "上",
+       "lesson": 10,
+       "title": "耶誕節",
+       "chars": "耶郊慈祥劈啪零厭倦辯私貧係趁稍罕烘衷鋼",
+       "ready": false,
+       "theme": "雪地裡的耶誕樹與禮物",
+       "icon": "🎄",
+       "file": "content/kangxuan-g6-a-l10.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l11",
+       "term": "上",
+       "lesson": 11,
+       "title": "下午茶風波",
+       "chars": "楓恢潑莓廳額灌醉釀替諒脣奔乞某煥橇鈴迴",
+       "ready": false,
+       "theme": "下午茶桌上的草莓蛋糕與茶壺",
+       "icon": "🍰",
+       "file": "content/kangxuan-g6-a-l11.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l12",
+       "term": "上",
+       "lesson": 12,
+       "title": "橘子",
+       "chars": "廂頰袱瘡狽憊淒隧卯貫岔欄柵矮陰扔茫悶",
+       "ready": false,
+       "theme": "火車車廂裡抱著橘子的孩子",
+       "icon": "🍊",
+       "file": "content/kangxuan-g6-a-l12.json",
+       "publisher": "kangxuan"
       }
      ]
     },

@@ -26,6 +26,13 @@ import json, os, re, sys, glob
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 CHECK = '--check' in sys.argv
 OV = json.load(open(os.path.join(root, 'data/ruby-word-overrides.json'), encoding='utf-8'))
+# 課別例外（看板1554裁示B）：只限指定課檔+指定詞，如康軒六上l05泡泡ㄆㄠㄆㄠ；
+# 不進全站覆寫表，他冊同詞照 OV（泡泡ㄆㄠˋㄆㄠˋ），--check 在他冊出現ㄆㄠ仍擋下。
+_exc_path = os.path.join(root, 'data/ruby-lesson-exceptions.json')
+LESSON_EXC = {}
+if os.path.exists(_exc_path):
+    for _e in json.load(open(_exc_path, encoding='utf-8')).get('exceptions', []):
+        LESSON_EXC.setdefault(_e['file'], {})[_e['word']] = _e['reading']
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = dict(D['WD']); WD.update(OV)
 MAXW = max(len(w) for w in WD)
@@ -40,7 +47,7 @@ ZI_KEEP = {'王子','仙子','蓮子','君子','孔子','孟子','老子','莊�
 GE_MEASURE_PREV = set('一二三四五六七八九十百千萬幾每這那哪兩半')
 HE_WORD = {'和諧','和緩','溫和','柔和','和藹','和平','和氣','和好','和尚','和風','和暖','和煦','和睦','和解','和悅','和美','和順','和暢','和樂','和音','和弦','和聲','和鳴','和局','和棋','和衣','和盤','和衷','和顏','和事','和麵','和稀','和詩','和歌','和牌'}
 
-def fix_ruby(ruby):
+def fix_ruby(ruby, lesson_exc=None):
     """ruby: [{c,z}] -> (new_ruby, changes[(pos,char,old,new)])"""
     chars = [r['c'] for r in ruby]
     out = [r.get('z') for r in ruby]
@@ -48,9 +55,23 @@ def fix_ruby(ruby):
     def setz(i, z):
         if out[i] != z and out[i] is not None:
             changes.append((i, chars[i], out[i], z)); out[i] = z
-    # 1) 詞表覆寫（最長優先）
+    # 1a) 課別例外（只限該課檔，蓋過全站覆寫；他冊不套用）
+    if lesson_exc:
+        i = 0
+        while i < n:
+            hit = 0
+            for k in range(min(MAXW, n-i), 1, -1):
+                w = ''.join(chars[i:i+k])
+                if w in lesson_exc:
+                    for j, z in enumerate(lesson_exc[w].split('.')):
+                        setz(i+j, z); covered[i+j] = True
+                    hit = k; break
+            i += hit if hit else 1
+    # 1) 詞表覆寫（最長優先；課別例外已蓋住處跳過）
     i = 0
     while i < n:
+        if covered[i]:
+            i += 1; continue
         hit = 0
         for k in range(min(MAXW, n-i), 1, -1):
             w = ''.join(chars[i:i+k])
@@ -223,7 +244,7 @@ for path in targets:
     def walk(o):
         if isinstance(o, dict):
             if isinstance(o.get('ruby'), list) and o['ruby'] and isinstance(o['ruby'][0], dict) and 'c' in o['ruby'][0]:
-                new, ch = fix_ruby(o['ruby'])
+                new, ch = fix_ruby(o['ruby'], LESSON_EXC.get(os.path.basename(path)))
                 if ch:
                     total = ''.join(r['c'] for r in o['ruby'])
                     for pos, c, old, newz in ch:

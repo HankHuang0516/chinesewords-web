@@ -45,6 +45,7 @@ export function sayReadingAudit(root = '.') {
   const conflicts = [];
   const unknown = [];
   const readingBySay = new Map();
+  const rows = [];
   let total = 0;
   let agree = 0;
   // 還沒開放的課（index ready:false，如康軒四下錄音未齊）沒有 voice index，
@@ -70,23 +71,29 @@ export function sayReadingAudit(root = '.') {
         inferred: inferred ?? null, reading: reading ?? null,
         manifestZhuyin: entry?.zhuyin ?? null, entryId: entry?.id ?? null,
       };
+      // 無錄音的新課（reading undefined）不推翻其他課已確認的同一 say 讀音；
+      // 只有兩個非空讀音不同才算不唯一。
       const prev = readingBySay.get(own.say);
-      if (prev !== undefined && prev !== (reading ?? null)) {
+      if (prev !== undefined && reading !== undefined && prev !== reading) {
         throw new Error(`同一 say 文字讀音不唯一，例外表 key 不成立：${own.say} ${prev} / ${reading}`);
       }
-      readingBySay.set(own.say, reading ?? null);
+      if (reading !== undefined) readingBySay.set(own.say, reading);
+      rows.push({ row, inferred, reading });
+    }
+  }
+  for (const { row, inferred, reading: ownReading } of rows) {
+      const reading = ownReading ?? readingBySay.get(row.say);
       if (reading !== undefined && reading === inferred) {
         agree += 1;
       } else if (reading !== undefined && inferred !== undefined) {
         conflicts.push(row);
-        exceptions[own.say] = reading;
+        exceptions[row.say] = reading;
       } else {
         // 無法確認（manifest 首尾不一致／查不到）或多音字例詞查不到：
         // 不播 say，只播重試詞。
         unknown.push(row);
-        exceptions[own.say] = null;
+        if (!(row.say in exceptions)) exceptions[row.say] = null;
       }
-    }
   }
   return { total, agree, conflicts, unknown, exceptions };
 }
