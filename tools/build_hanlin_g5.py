@@ -19,8 +19,9 @@
 # 不改 index.json/books.json（下一批整合）。可重跑（已補齊欄位不重複添加）。
 # 用法（repo 根目錄）：python3 tools/build_hanlin_g5.py
 import json, pathlib, os, re, subprocess, sys, urllib.parse
+from shared_data import load_shared_json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-D = json.load(open(ROOT / "data/zhuyin-dict.json", encoding="utf-8"))
+D = load_shared_json('data/zhuyin-dict.json', str(ROOT))
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 ZYT = D['ZYT']
 HW_CACHE = pathlib.Path(os.environ.get("HW_CACHE", ROOT / "tools/hanzi-writer-cache"))

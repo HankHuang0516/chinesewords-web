@@ -6,6 +6,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readJsonShared } from './shared-data.mjs';
 
 export function validateNaniSource({ source, lessons, index, books, zhuyinDict }) {
   const errors = [];
@@ -113,7 +114,7 @@ export function validateNaniSource({ source, lessons, index, books, zhuyinDict }
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+  const readJson = (rel) => readJsonShared(rel, root);
   const allErrors = [];
   for (const grade of [1, 2, 6]) {
     const source = readJson(`data/expansion/nani-g${grade}-source.json`);

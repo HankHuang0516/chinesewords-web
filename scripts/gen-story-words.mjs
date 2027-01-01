@@ -6,8 +6,9 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadLexicon } from './sentence-chunks.mjs';
 import { wordLengths } from '../src/story/segment.mjs';
+import { readJsonShared } from './shared-data.mjs';
 
-const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const json = (path) => readJsonShared(path);
 
 // 詞庫裡混進來的片語，會把旁邊的詞切斷（背著書／包、說服務／…），不當成詞。
 const NOT_WORDS = ['說什麼', '背著書', '說服務', '導遊說', '地點頭', '營營地', '成長長的', '需要水', '升上天', '在一', '了一', '有一', '那一', '他想', '能讓', '也最'];

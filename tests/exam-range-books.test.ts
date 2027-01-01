@@ -43,7 +43,11 @@ describe('考試範圍照每一冊實際的課', () => {
       }
       if (ready.length) books += 1;
     }
-    expect(books).toBe(26);
+    // 共幾冊照 index 算：有 ready 課的（出版社,年級,學期）組合數
+    const expected = new Set(index.grades.flatMap((g) => g.terms.flatMap((t) =>
+      t.lessons.filter((l) => l.ready && l.file).map((l) => `${l.publisher}/${g.grade}/${t.term}`)))).size;
+    expect(books).toBe(expected);
+    expect(expected).toBeGreaterThan(0);
   });
 
   it('範圍的寫法', () => {

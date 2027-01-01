@@ -8,6 +8,7 @@ kids-chinese（注音/部首/筆畫數，來源與授權見 NOTICE.md；筆順�
 不抄課文：只取課次、課名、生字分類事實，例句/測驗/故事原創。
 """
 import json, re, sys, os, glob, importlib.util
+from shared_data import load_shared_json
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
@@ -16,7 +17,7 @@ STROKES = stroke_source.load(root)
 spec = importlib.util.spec_from_file_location('content_src_nani_g2', os.path.join(root, 'tools/content_src_nani_g2.py'))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 source = json.load(open(os.path.join(root, 'data/expansion/nani-g2-source.json'), encoding='utf-8'))
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WD.update({'朋友': ['ㄆㄥˊ', '˙ㄧㄡ'], '為什麼': ['ㄨㄟˋ', 'ㄕㄣˊ', '˙ㄇㄜ'], '什麼': ['ㄕㄣˊ', '˙ㄇㄜ'],
            '怎麼': ['ㄗㄣˇ', '˙ㄇㄜ'], '音樂': ['ㄧㄣ', 'ㄩㄝˋ'], '音樂會': ['ㄧㄣ', 'ㄩㄝˋ', 'ㄏㄨㄟˋ'],

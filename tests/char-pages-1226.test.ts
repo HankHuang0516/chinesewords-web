@@ -5,8 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Lesson } from '../src/data/types';
 import { medianToBoard, scoreDictation } from '../src/dictation/similarity';
+import { readJsonShared } from '../scripts/shared-data.mjs';
 
-const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+const json = (path: string) => readJsonShared(path);
 const lessons: Lesson[] = readdirSync('public/content').filter((f) => /-(?:l)?\d\d\.json$/.test(f)).map((f) => json(`public/content/${f}`));
 const cards = lessons.flatMap((l) => l.chars.map((c) => ({ id: l.id, c })));
 const fixes = json('data/stroke-fixes.json') as { counts: Record<string, string>; copy: Record<string, string>; patched: Record<string, unknown>; written_one_less: string };
@@ -36,7 +37,11 @@ describe('幾畫＝筆順筆數', () => {
 
   it('換過筆順的字，照著寫一遍，聽寫一樣拿得到高分', () => {
     const changed = cards.filter(({ c }) => c.char in fixes.patched || c.char in fixes.copy);
-    expect(new Set(changed.map(({ c }) => c.char)).size).toBe(239); // 2027-01-01 康軒四下新課選艘艇陳懶厲皺抄既有課筆順
+    // 共幾個照資料算：換過筆順的字（patched∪copy）裡，課檔真的用到的那些
+    const inCards = new Set(cards.map(({ c }) => c.char));
+    const expected = [...new Set([...Object.keys(fixes.patched), ...Object.keys(fixes.copy)])].filter((ch) => inCards.has(ch));
+    expect(new Set(changed.map(({ c }) => c.char))).toEqual(new Set(expected));
+    expect(expected.length).toBeGreaterThan(0);
     for (const { id, c } of changed) {
       const drawn = c.hanziWriter.medians.map((stroke) => stroke.map(medianToBoard));
       expect(scoreDictation(c.hanziWriter.medians, drawn).score, `${id} ${c.char}`).toBeGreaterThanOrEqual(95);

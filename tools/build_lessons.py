@@ -3,13 +3,14 @@
 輸出：public/content/k1-0N.json、docs/lessons/k1-0N.md、docs/review-zhuyin.md；檢查不過就 exit 1。
 改教材只改 tools/content_src.py，再跑這支；不要手改 public/content 的 JSON。"""
 import json, re, sys, os, importlib.util
+from shared_data import load_shared_json
 root = sys.argv[1]
 spec = importlib.util.spec_from_file_location('content_src', os.path.join(root, 'tools/content_src.py'))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 base = json.load(open(os.path.join(root, 'data/k1-lessons.json'), encoding='utf-8'))
 sys.path.insert(0, os.path.join(root, 'tools')); import stroke_source
 STROKES = stroke_source.load(root)   # 筆順在課檔裡，重跑時照原樣帶著走
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 # 我們自己補的詞（教育部國語辭典讀法），跟網站字典衝突時以這裡為準
 WD.update({'朋友': ['ㄆㄥˊ', '˙ㄧㄡ'], '小個子': ['ㄒㄧㄠˇ', 'ㄍㄜˋ', '˙ㄗ'], '這個': ['ㄓㄜˋ', '˙ㄍㄜ'],
