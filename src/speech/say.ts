@@ -349,6 +349,11 @@ const SILENT_AUDIO = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8A
 /** Call inside a trusted gesture. An engine that still blocks audio keeps the replay button. */
 export function unlockSpeech(): void {
   if (warmed || !currentSettings().voice) return;
+  // The first trusted gesture may arrive while an automatic recording is
+  // pending or playing. Its handlers own the reusable audio element: replacing
+  // src with the silent warmup would interrupt it (or trigger TTS fallback).
+  // Defer warming until an idle gesture; explicit replay keeps its own path.
+  if (audioElement?.onended || audioElement?.onerror) return;
   warmed = true;
   const synth = window.speechSynthesis;
   if (synth && typeof SpeechSynthesisUtterance !== 'undefined') {

@@ -130,3 +130,23 @@ test('BPMF 回地圖：延遲的例詞錄音不能在離開筆順後開始播放
     release();
   }
 });
+
+test('BPMF 首次觸碰非播放控制不截斷已開始的口訣錄音', async ({ page }) => {
+  await installProbe(page);
+  const file = 'bpmf-0126.mp3';
+  const isTeacher = matchesAsset(file);
+  await page.goto('./#/lesson/bpmf-01/char/' + encodeURIComponent('ㄅ') + '/image');
+  await expect(page.getByTestId('btn-memory-say')).toBeVisible();
+  await expect.poll(async () => (await probe(page)).played.some(url => isTeacher(new URL(url))),
+    { message: 'The automatic teacher recording has started', timeout: 10_000 }).toBe(true);
+  // The first trusted pointer gesture is not a request to replay or stop.
+  await page.locator('h1.map-title').click();
+  await expect.poll(async () => (await probe(page)).ended.some(url => isTeacher(new URL(url))),
+    { message: 'The same teacher recording must finish after the first gesture', timeout: 10_000 }).toBe(true);
+  const { played, ended, errors, spoken } = await probe(page);
+  expect(played.filter(url => isTeacher(new URL(url)))).toHaveLength(1);
+  expect(ended.filter(url => isTeacher(new URL(url)))).toHaveLength(1);
+  expect(played.some(url => url.startsWith('data:audio/'))).toBe(false);
+  expect(errors).toEqual([]);
+  expect(spoken).toEqual([]);
+});
