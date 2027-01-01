@@ -18,7 +18,7 @@ C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 source = json.load(open(os.path.join(root, 'data/expansion/kangxuan-g2-source.json'), encoding='utf-8'))
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = {w: z.split('.') for w, z in D['WD'].items()}
-WD.update({'朋友': ['ㄆㄥˊ', 'ㄧㄡˇ'], '一定': ['ㄧ', 'ㄉㄧㄥˋ'], '劃破': ['ㄏㄨㄚˊ', 'ㄆㄛˋ'], '興奮': ['ㄒㄧㄥ', 'ㄈㄣˋ'], '燕子': ['ㄧㄢˋ', '˙ㄗ'], '燕窩': ['ㄧㄢˋ', 'ㄨㄛ'], '長城': ['ㄔㄤˊ', 'ㄔㄥˊ'], '很長': ['ㄏㄣˇ', 'ㄔㄤˊ'], '長長': ['ㄔㄤˊ', 'ㄔㄤˊ'], '牛奶和麵包': ['ㄋㄧㄡˊ', 'ㄋㄞˇ', 'ㄏㄜˊ', 'ㄇㄧㄢˋ', 'ㄅㄠ'], '為什麼': ['ㄨㄟˋ', 'ㄕㄣˊ', '˙ㄇㄜ'], '什麼': ['ㄕㄣˊ', '˙ㄇㄜ'],
+WD.update({'朋友': ['ㄆㄥˊ', 'ㄧㄡˇ'], '一定': ['ㄧ', 'ㄉㄧㄥˋ'], '劃破': ['ㄏㄨㄚˊ', 'ㄆㄛˋ'], '興奮': ['ㄒㄧㄥ', 'ㄈㄣˋ'], '差一點': ['ㄔㄚ', 'ㄧ', 'ㄉㄧㄢˇ'], '燕子': ['ㄧㄢˋ', '˙ㄗ'], '燕窩': ['ㄧㄢˋ', 'ㄨㄛ'], '長城': ['ㄔㄤˊ', 'ㄔㄥˊ'], '很長': ['ㄏㄣˇ', 'ㄔㄤˊ'], '長長': ['ㄔㄤˊ', 'ㄔㄤˊ'], '牛奶和麵包': ['ㄋㄧㄡˊ', 'ㄋㄞˇ', 'ㄏㄜˊ', 'ㄇㄧㄢˋ', 'ㄅㄠ'], '為什麼': ['ㄨㄟˋ', 'ㄕㄣˊ', '˙ㄇㄜ'], '什麼': ['ㄕㄣˊ', '˙ㄇㄜ'],
            '怎麼': ['ㄗㄣˇ', '˙ㄇㄜ'], '音樂': ['ㄧㄣ', 'ㄩㄝˋ'], '音樂會': ['ㄧㄣ', 'ㄩㄝˋ', 'ㄏㄨㄟˋ'],
            '快樂': ['ㄎㄨㄞˋ', 'ㄌㄜˋ'], '歡樂': ['ㄏㄨㄢ', 'ㄌㄜˋ'], '漂亮': ['ㄆㄧㄠˋ', 'ㄌㄧㄤˋ'],
            '睡覺': ['ㄕㄨㄟˋ', 'ㄐㄧㄠˋ'], '覺得': ['ㄐㄩㄝˊ', '˙ㄉㄜ'], '長大': ['ㄓㄤˇ', 'ㄉㄚˋ'],
@@ -205,6 +205,7 @@ for L in source['lessons']:
         # textbookWords 以來源語詞為準（含本字者）；無則保留字庫造詞
         tw = [w for w in L['words'] if ch in w]
         if tw: e['textbookWords'] = tw
+        if lid == 'kangxuan-g2-b-l12' and ch == '差': e['textbookWords'] = ['差一點']  # Mac裁示：兒化排版不支援，差點兒改寫差一點
         e['words'] = [{'w': plain(w), 'ruby': annotate(w, f'{lid} {ch} 詞語')} for w in words]
         if not e['mainWord']:
             e['mainWord'] = [e['words'][0]['w'], '.'.join(r['z'] or '' for r in e['words'][0]['ruby'])]
