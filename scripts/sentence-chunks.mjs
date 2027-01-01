@@ -4,6 +4,7 @@
 // scripts/check-sentence-chunks.mjs --apply. Do not hand-edit quiz stems.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { loadSharedJson } from './shared-data.mjs';
 
 const PUNCT = new Set([...'，。！？、；：「」『』（）…—·']);
 
@@ -11,7 +12,7 @@ const PUNCT = new Set([...'，。！？、；：「」『』（）…—·']);
 export function loadLexicon(root = process.cwd()) {
   const lex = new Set();
   try {
-    const dict = JSON.parse(readFileSync(join(root, 'data/zhuyin-dict.json'), 'utf8'));
+    const dict = loadSharedJson('data/zhuyin-dict.json', root);
     for (const w of Object.keys(dict.WD || {})) if (w.length >= 2) lex.add(w);
   } catch { /* lexicon from content only */ }
   const dir = join(root, 'public/content');

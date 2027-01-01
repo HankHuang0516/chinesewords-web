@@ -7,10 +7,11 @@ docs/art/manifest.json（故事圖條目換新 hash，圖檔由 .b64 解碼）�
 用法（repo 根目錄）：python3 -I tools/board1001_apply_stories.py . && python3 tools/fix_ruby.py .
 """
 import json, os, sys
+from shared_data import load_shared_json
 
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 stories = json.load(open(os.path.join(root, 'data/expansion/board1001-hanlin-g3-stories.json'), encoding='utf-8'))['lessons']
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WDMAX = max(len(w) for w in WD); ZYT = D['ZYT']
 CHAR_DEFAULT = {'著':'˙ㄓㄜ','給':'ㄍㄟˇ','嗎':'˙ㄇㄚ','啊':'˙ㄚ','呀':'˙ㄧㄚ','還':'ㄏㄞˊ','樂':'ㄌㄜˋ',

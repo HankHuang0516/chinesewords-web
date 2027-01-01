@@ -10,6 +10,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readJsonShared } from './shared-data.mjs';
 
 export function validateNaniG4Source({ source, lessons, index, books, zhuyinDict }) {
   const errors = [];
@@ -116,7 +117,7 @@ export function validateNaniG4Source({ source, lessons, index, books, zhuyinDict
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+  const readJson = (rel) => readJsonShared(rel, root);
   const source = readJson('data/expansion/nani-g4-source.json');
   const lessons = {};
   for (const L of source.lessons) {

@@ -19,6 +19,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { quizBankSpeech } from '../src/speech/quiz-bank-speech.ts';
+import { loadSharedJson } from './shared-data.mjs';
 
 const ZHUYIN = /^˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/u;
 const NOTE = /見課文|台詞|請寫出|（寫出|待補|TODO|undefined|null/u;
@@ -216,7 +217,7 @@ export function loadQuizBankInput(root, content = join(root, 'public/content')) 
     const lesson = json(join(content, f));
     return { ...lesson, quizBank: [...(lesson.quizBank ?? []), ...(extra[lesson.id] ?? [])] };
   });
-  const dict = json(join(root, 'data/zhuyin-dict.json'));
+  const dict = loadSharedJson('data/zhuyin-dict.json', root);
   const words = { ...dict.WD, ...json(join(root, 'data/ruby-concised.json')).words };
   // 切詞另外加上各課教的詞（「小島」辭典子集沒有收）
   const cutWords = { ...words };
