@@ -43,7 +43,7 @@ describe('考試範圍照每一冊實際的課', () => {
       }
       if (ready.length) books += 1;
     }
-    expect(books).toBe(26);
+    expect(books).toBe(27);
   });
 
   it('範圍的寫法', () => {
