@@ -11,7 +11,10 @@ const indexes = new Map<string, Index>(readdirSync(root).filter(d => existsSync(
   .map(d => [d, JSON.parse(readFileSync(`${root}${d}/index.json`, 'utf8')) as Index]));
 const cache = new Map<string, string>();
 const real = (file: string) => {
-  if (!cache.has(file)) cache.set(file, createHash('sha256').update(readFileSync(root + file)).digest('hex'));
+  // 待錄音（pending-generation，如康軒二上498筆）音檔還沒產生：與 tools/check_voice.mjs
+  // 產索引時一樣以 'missing' 計，錄音到齊後雜湊改變、版本號跟著變、索引必須重產。
+  if (!cache.has(file)) cache.set(file, existsSync(root + file)
+    ? createHash('sha256').update(readFileSync(root + file)).digest('hex') : 'missing');
   return cache.get(file)!;
 };
 const uses = (d: Index, file: string) => Object.values(d.files).includes(file) || d.warm.includes(file);

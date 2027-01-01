@@ -13,4 +13,10 @@ def load(root):
         for c in lesson['chars']:
             hw = c.get('hanziWriter')
             if hw: out.setdefault(c['char'], {'strokes': hw['strokes'], 'medians': hw['medians']})
+    try:
+        fixes = json.load(open(os.path.join(root, 'data/stroke-fixes.json'), encoding='utf-8'))
+        for ch, hw in (fixes.get('patched') or {}).items():
+            out.setdefault(ch, {'strokes': hw['strokes'], 'medians': hw['medians']})
+    except FileNotFoundError:
+        pass
     return out
