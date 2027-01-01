@@ -20871,12 +20871,6 @@
     "lesson": "kangxuan-g2-a-l12",
     "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
     "source": "public/content/kangxuan-g2-a-l12.json chars[絡].sentences[]"
-   },
-   {
-    "kind": "quiz",
-    "lesson": "nani-g3-b-l11",
-    "screen": "小測驗（Quiz，答對時）",
-    "source": "public/content/nani-g3-b-l11.json quizzes[].items[]（同句測驗）"
    }
   ]
  },

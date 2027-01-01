@@ -58,10 +58,7 @@ for path in sorted(glob.glob(os.path.join(root,'public/content/kangxuan-g2-*.jso
                 fallback['texts'].append(item['sentence']); fb.add(item['sentence']); fb_added.append(item['sentence'])
     for pi,p in enumerate(lesson['story']['pages']):
         ensure('story',lid,p['text'],p['ruby'],f"public/content/{lid}.json story.pages[{pi}]")
-# 跨課接線：本冊新句同時是別課測驗句，uses 加上該課（voice-end-punctuation 對帳）
-for e in out:
-    if e['text']=='現代人常用手機和朋友聯絡' and not e.get('alias'):
-        e['uses'].append({'kind':'quiz','lesson':'nani-g3-b-l11','screen':SCREENS['quiz'],'source':'public/content/nani-g3-b-l11.json quizzes[].items[]（同句測驗）'})
+# 別冊已開放的課有同一句時不在這裡接線：這句還沒錄，接上去會從裝置語音變成沒聲音；錄好放行時再接
 json.dump(out,open(os.path.join(root,'docs/voice/manifest-additions-board1546.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 json.dump(fallback,open(os.path.join(root,'docs/voice/allowed-fallback.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print(f'voice additions：新條目 {added}、alias {alias}、allowed-fallback 新增 {len(fb_added)}')
