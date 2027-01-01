@@ -21,6 +21,13 @@ const EXCEPTIONS = new Map([
 const lessons = readdirSync('public/content').filter((f) => /-(?:l)?\d\d\.json$/.test(f))
   .map((f) => JSON.parse(readFileSync(`public/content/${f}`, 'utf8')) as Lesson);
 const cards = lessons.flatMap((l) => l.chars.map((c) => ({ id: l.id, char: c.char, say: c.say })));
+// 補冊圖文先行、ready:false 未開放的課錄音還沒接齊：格式照掃，
+// 「有錄音」只掃已開放的課；開放（ready:true）那一版就會被全數掃到。
+const index = JSON.parse(readFileSync('public/content/index.json', 'utf8')) as
+  { grades: { terms: { lessons: { id: string; ready: boolean }[] }[] }[] };
+const readyIds = new Set(index.grades.flatMap((g) => g.terms.flatMap((t) => t.lessons))
+  .filter((l) => l.ready).map((l) => l.id));
+const readyCards = cards.filter((c) => readyIds.has(c.id));
 const { entries } = loadVoiceManifest('.') as { entries: { text: string; zhuyin: string; file: string }[] };
 const byText = new Map<string, typeof entries>();
 for (const e of entries) byText.set(e.text, [...(byText.get(e.text) ?? []), e]);
@@ -49,7 +56,7 @@ describe('字卡念完整「X的X」（看板 #1416）', () => {
 
   it('全數掃：每一句 say 都有錄音，注音音節數跟字數一樣（念一半會被擋）', () => {
     const bad: string[] = [];
-    for (const say of new Set(cards.map((c) => c.say))) {
+    for (const say of new Set(readyCards.map((c) => c.say))) {
       const rec = byText.get(say) ?? [];
       if (!rec.length) { bad.push(`${say} 沒有錄音`); continue; }
       const want = EXCEPTIONS.get(say);
