@@ -7191,5 +7191,7033 @@
     "source": "public/content/kangxuan-g6-a-l04.json story.pages[4]"
    }
   ]
+ },
+ {
+  "id": "hanlin-g3-a-l06-char-11",
+  "text": "削，削皮的削",
+  "file": "public/voice/hanlin-g3-a-l06/hanlin-g3-a-l06-char-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（削）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l06-done-04",
+  "text": "「削」學完了！",
+  "file": "public/voice/hanlin-g3-a-l06/hanlin-g3-a-l06-done-04.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 削"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l06-word-10",
+  "text": "削皮",
+  "file": "public/voice/hanlin-g3-a-l06/hanlin-g3-a-l06-word-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[削].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l06-word-18",
+  "text": "削鉛筆",
+  "file": "public/voice/hanlin-g3-a-l06/hanlin-g3-a-l06-word-18.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[削].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-01",
+  "text": "媽媽削皮做果汁。",
+  "zhuyin": "ㄇㄚ ˙ㄇㄚ ㄒㄧㄠ ㄆㄧˊ ㄗㄨㄛˋ ㄍㄨㄛˇ ㄓ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-01.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[削].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-char-01",
+  "text": "沫，泡沫的沫",
+  "zhuyin": "ㄇㄛˋ， ㄆㄠˋ ㄇㄛˋ ˙ㄉㄜ ㄇㄛˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（沫）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l01-done-02",
+  "text": "「沫」學完了！",
+  "file": "public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-done-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 沫"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l01-word-05",
+  "text": "泡沫",
+  "file": "public/voice/hanlin-g4-a-l01/hanlin-g4-a-l01-word-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[沫].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-01",
+  "text": "茶沫",
+  "zhuyin": "ㄔㄚˊ ㄇㄛˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[沫].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-02",
+  "text": "杯子裡有泡沫。",
+  "zhuyin": "ㄅㄟ ˙ㄗ ㄌㄧˇ ㄧㄡˇ ㄆㄠˋ ㄇㄛˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-02.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[沫].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-b-l05-char-01",
+  "text": "茶，烏龍茶的茶",
+  "file": "public/voice/hanlin-g3-b-l05/hanlin-g3-b-l05-char-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（茶）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-b-l07-done-12",
+  "text": "「茶」學完了！",
+  "file": "public/voice/nani-g4-b-l07/nani-g4-b-l07-done-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 茶"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-b-l05-word-09",
+  "text": "下午茶",
+  "file": "public/voice/hanlin-g3-b-l05/hanlin-g3-b-l05-word-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[茶].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-b-l05-word-01",
+  "text": "烏龍茶",
+  "file": "public/voice/hanlin-g3-b-l05/hanlin-g3-b-l05-word-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[茶].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-b-l05-sent-01",
+  "text": "奶奶泡了一壺香香的茶。",
+  "file": "public/voice/hanlin-g3-b-l05/hanlin-g3-b-l05-sent-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[茶].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l06-char-10",
+  "text": "嗅，嗅覺的嗅",
+  "file": "public/voice/hanlin-g5-b-l06/hanlin-g5-b-l06-char-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（嗅）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l06-done-08",
+  "text": "「嗅」學完了！",
+  "file": "public/voice/hanlin-g5-b-l06/hanlin-g5-b-l06-done-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 嗅"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l06-word-16",
+  "text": "嗅覺",
+  "file": "public/voice/hanlin-g5-b-l06/hanlin-g5-b-l06-word-16.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[嗅].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-02",
+  "text": "嗅聞",
+  "zhuyin": "ㄒㄧㄡˋ ㄨㄣˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[嗅].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-03",
+  "text": "小狗的嗅覺很靈。",
+  "zhuyin": "ㄒㄧㄠˇ ㄍㄡˇ ˙ㄉㄜ ㄒㄧㄡˋ ㄐㄩㄝˊ ㄏㄣˇ ㄌㄧㄥˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-03.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[嗅].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l06-char-12",
+  "text": "按，按鈴的按",
+  "file": "public/voice/nani-g6-b-l06/nani-g6-b-l06-char-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（按）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l08-done-13",
+  "text": "「按」學完了！",
+  "file": "public/voice/hanlin-g6-a-l08/hanlin-g6-a-l08-done-13.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 按"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l06-word-21",
+  "text": "按鈴",
+  "file": "public/voice/nani-g6-b-l06/nani-g6-b-l06-word-21.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[按].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l06-word-22",
+  "text": "按摩",
+  "file": "public/voice/nani-g6-b-l06/nani-g6-b-l06-word-22.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[按].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-04",
+  "text": "他輕輕按鈴。",
+  "zhuyin": "ㄊㄚ ㄑㄧㄥ ㄑㄧㄥ ㄢˋ ㄌㄧㄥˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-04.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[按].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l09-char-03",
+  "text": "碎，碎步的碎",
+  "file": "public/voice/nani-g4-a-l09/nani-g4-a-l09-char-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（碎）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l09-done-03",
+  "text": "「碎」學完了！",
+  "file": "public/voice/nani-g4-a-l09/nani-g4-a-l09-done-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 碎"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l09-word-05",
+  "text": "碎步",
+  "file": "public/voice/nani-g4-a-l09/nani-g4-a-l09-word-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[碎].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-03",
+  "text": "破碎",
+  "zhuyin": "ㄆㄛˋ ㄙㄨㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[碎].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-05",
+  "text": "她碎步跑過來。",
+  "zhuyin": "ㄊㄚ ㄙㄨㄟˋ ㄅㄨˋ ㄆㄠˇ ㄍㄨㄛˋ ㄌㄞˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-05.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[碎].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l03-char-01",
+  "text": "舍，宿舍的舍",
+  "file": "public/voice/nani-g6-a-l03/nani-g6-a-l03-char-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（舍）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l03-done-04",
+  "text": "「舍」學完了！",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-done-04.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 舍"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l03-word-10",
+  "text": "宿舍",
+  "file": "public/voice/hanlin-g4-b-l03/hanlin-g4-b-l03-word-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舍].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l03-word-02",
+  "text": "房舍",
+  "file": "public/voice/nani-g6-a-l03/nani-g6-a-l03-word-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舍].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-06",
+  "text": "宿舍裡很安靜。",
+  "zhuyin": "ㄙㄨˋ ㄕㄜˋ ㄌㄧˇ ㄏㄣˇ ㄢ ㄐㄧㄥˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-06.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舍].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-char-09",
+  "text": "熬，煎熬的熬",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-char-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（熬）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-done-09",
+  "text": "「熬」學完了！",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-done-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 熬"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-04",
+  "text": "熬煮",
+  "zhuyin": "ㄠˊ ㄓㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[熬].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-word-17",
+  "text": "熬湯",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-word-17.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[熬].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-07",
+  "text": "奶奶熬煮高湯。",
+  "zhuyin": "ㄋㄞˇ ˙ㄋㄞ ㄠˊ ㄓㄨˇ ㄍㄠ ㄊㄤ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-07.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[熬].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g3-b-l12-char-07",
+  "text": "砂，砂岩的砂",
+  "file": "public/voice/nani-g3-b-l12/nani-g3-b-l12-char-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（砂）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g3-b-l12-done-07",
+  "text": "「砂」學完了！",
+  "file": "public/voice/nani-g3-b-l12/nani-g3-b-l12-done-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 砂"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-05",
+  "text": "砂糖",
+  "zhuyin": "ㄕㄚ ㄊㄤˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[砂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-06",
+  "text": "砂土",
+  "zhuyin": "ㄕㄚ ㄊㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[砂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-08",
+  "text": "砂糖甜甜的。",
+  "zhuyin": "ㄕㄚ ㄊㄤˊ ㄊㄧㄢˊ ㄊㄧㄢˊ ˙ㄉㄜ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-08.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[砂].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g2-b-l07-char-10",
+  "text": "混，混合的混",
+  "file": "public/voice/hanlin-g2-b-l07/hanlin-g2-b-l07-char-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（混）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g3-b-l06-done-12",
+  "text": "「混」學完了！",
+  "file": "public/voice/nani-g3-b-l06/nani-g3-b-l06-done-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 混"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g2-b-l07-word-12",
+  "text": "混合",
+  "file": "public/voice/hanlin-g2-b-l07/hanlin-g2-b-l07-word-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[混].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-07",
+  "text": "混淆",
+  "zhuyin": "ㄏㄨㄣˋ ㄧㄠˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[混].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-09",
+  "text": "把果汁混合均勻。",
+  "zhuyin": "ㄅㄚˇ ㄍㄨㄛˇ ㄓ ㄏㄨㄣˋ ㄏㄜˊ ㄐㄩㄣ ㄩㄣˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-09.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[混].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l07-char-02",
+  "text": "焦，焦急的焦",
+  "file": "public/voice/hanlin-g4-a-l07/hanlin-g4-a-l07-char-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（焦）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l07-done-01",
+  "text": "「焦」學完了！",
+  "file": "public/voice/hanlin-g4-a-l07/hanlin-g4-a-l07-done-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 焦"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-08",
+  "text": "焦糖",
+  "zhuyin": "ㄐㄧㄠ ㄊㄤˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[焦].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l07-word-01",
+  "text": "焦急",
+  "file": "public/voice/hanlin-g4-a-l07/hanlin-g4-a-l07-word-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[焦].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-10",
+  "text": "焦糖布丁很好吃。",
+  "zhuyin": "ㄐㄧㄠ ㄊㄤˊ ㄅㄨˋ ㄉㄧㄥ ㄏㄣˇ ㄏㄠˇ ㄔ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-10.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[焦].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-char-06",
+  "text": "舀，舀水的舀",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-char-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（舀）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-done-06",
+  "text": "「舀」學完了！",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-done-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 舀"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-word-11",
+  "text": "舀水",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-word-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舀].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-word-12",
+  "text": "舀湯",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-word-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舀].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l04-sent-26",
+  "text": "奶奶舀水澆花，花開得很漂亮。",
+  "file": "public/voice/hanlin-g3-a-l04/hanlin-g3-a-l04-sent-26.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舀].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l04-char-07",
+  "text": "勺，勺子的勺",
+  "file": "public/voice/nani-g6-a-l04/nani-g6-a-l04-char-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（勺）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l05-done-06",
+  "text": "「勺」學完了！",
+  "file": "public/voice/hanlin-g6-b-l05/hanlin-g6-b-l05-done-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 勺"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l04-word-12",
+  "text": "勺子",
+  "file": "public/voice/nani-g6-a-l04/nani-g6-a-l04-word-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[勺].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-09",
+  "text": "湯勺",
+  "zhuyin": "ㄊㄤ ㄕㄠˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[勺].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-11",
+  "text": "勺子放在碗邊。",
+  "zhuyin": "ㄕㄠˊ ˙ㄗ ㄈㄤˋ ㄗㄞˋ ㄨㄢˇ ㄅㄧㄢ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-11.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[勺].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l08-char-07",
+  "text": "熄，熄滅的熄",
+  "file": "public/voice/nani-g6-a-l08/nani-g6-a-l08-char-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（熄）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-done-03",
+  "text": "「熄」學完了！",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 熄"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-07",
+  "text": "熄滅",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[熄].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-06",
+  "text": "熄火",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[熄].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-sent-05",
+  "text": "火熄滅了，房間變暗。",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-sent-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[熄].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l09-char-10",
+  "text": "騰，圖騰的騰",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-char-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（騰）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l09-done-07",
+  "text": "「騰」學完了！",
+  "file": "public/voice/hanlin-g6-a-l09/hanlin-g6-a-l09-done-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 騰"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l04-word-05",
+  "text": "沸騰",
+  "file": "public/voice/nani-g6-a-l04/nani-g6-a-l04-word-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[騰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-10",
+  "text": "熱騰騰",
+  "zhuyin": "ㄖㄜˋ ㄊㄥˊ ㄊㄥˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[騰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g3-a-l04-sent-09",
+  "text": "鍋裡的水沸騰了，冒著泡泡。",
+  "file": "public/voice/hanlin-g3-a-l04/hanlin-g3-a-l04-sent-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[騰].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-char-15",
+  "text": "啜，啜泣的啜",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-char-15.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（啜）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-done-15",
+  "text": "「啜」學完了！",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-done-15.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 啜"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-word-28",
+  "text": "啜飲",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-word-28.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[啜].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-word-27",
+  "text": "啜泣",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-word-27.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[啜].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-12",
+  "text": "她慢慢啜飲熱茶。",
+  "zhuyin": "ㄊㄚ ㄇㄢˋ ㄇㄢˋ ㄔㄨㄛˋ ㄧㄣˇ ㄖㄜˋ ㄔㄚˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-12.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[啜].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-char-02",
+  "text": "淌，流淌的淌",
+  "zhuyin": "ㄊㄤˇ， ㄌㄧㄡˊ ㄊㄤˇ ˙ㄉㄜ ㄊㄤˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（淌）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-done-01",
+  "text": "「淌」學完了！",
+  "zhuyin": "「 ㄊㄤˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 淌"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-11",
+  "text": "流淌",
+  "zhuyin": "ㄌㄧㄡˊ ㄊㄤˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[淌].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-12",
+  "text": "淌汗",
+  "zhuyin": "ㄊㄤˇ ㄏㄢˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[淌].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-13",
+  "text": "汗水流淌下來。",
+  "zhuyin": "ㄏㄢˋ ㄕㄨㄟˇ ㄌㄧㄡˊ ㄊㄤˇ ㄒㄧㄚˋ ㄌㄞˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-13.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[淌].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-char-03",
+  "text": "沛，豐沛的沛",
+  "zhuyin": "ㄆㄟˋ， ㄈㄥ ㄆㄟˋ ˙ㄉㄜ ㄆㄟˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（沛）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-done-02",
+  "text": "「沛」學完了！",
+  "zhuyin": "「 ㄆㄟˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 沛"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-13",
+  "text": "豐沛",
+  "zhuyin": "ㄈㄥ ㄆㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[沛].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-14",
+  "text": "充沛",
+  "zhuyin": "ㄔㄨㄥ ㄆㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[沛].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-14",
+  "text": "雨量十分豐沛。",
+  "zhuyin": "ㄩˇ ㄌㄧㄤˋ ㄕˊ ㄈㄣ ㄈㄥ ㄆㄟˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-14.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[沛].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-char-04",
+  "text": "舔，舔拭的舔",
+  "zhuyin": "ㄊㄧㄢˇ， ㄊㄧㄢˇ ㄕˋ ˙ㄉㄜ ㄊㄧㄢˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[].say（舔）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-done-03",
+  "text": "「舔」學完了！",
+  "zhuyin": "「 ㄊㄧㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l05 舔"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-15",
+  "text": "舔拭",
+  "zhuyin": "ㄊㄧㄢˇ ㄕˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舔].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-word-16",
+  "text": "舔嘴唇",
+  "zhuyin": "ㄊㄧㄢˇ ㄗㄨㄟˇ ㄔㄨㄣˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舔].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-sent-15",
+  "text": "小貓舔拭爪子。",
+  "zhuyin": "ㄒㄧㄠˇ ㄇㄠ ㄊㄧㄢˇ ㄕˋ ㄓㄨㄚˇ ˙ㄗ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-sent-15.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l05.json chars[舔].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-01",
+  "text": "答對了！媽媽削皮做果汁。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄚ ˙ㄇㄚ ㄒㄧㄠ ㄆㄧˊ ㄗㄨㄛˋ ㄍㄨㄛˇ ㄓ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-02",
+  "text": "答對了！杯子裡有泡沫。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄅㄟ ˙ㄗ ㄌㄧˇ ㄧㄡˇ ㄆㄠˋ ㄇㄛˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-03",
+  "text": "答對了！奶奶泡了一壺香香的茶。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄋㄞˇ ˙ㄋㄞ ㄆㄠˋ ˙ㄌㄜ ㄧ ㄏㄨˊ ㄒㄧㄤ ㄒㄧㄤ ˙ㄉㄜ ㄔㄚˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-04",
+  "text": "答對了！小狗的嗅覺很靈。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄠˇ ㄍㄡˇ ˙ㄉㄜ ㄒㄧㄡˋ ㄐㄩㄝˊ ㄏㄣˇ ㄌㄧㄥˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-04.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-05",
+  "text": "答對了！他輕輕按鈴。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄑㄧㄥ ㄑㄧㄥ ㄢˋ ㄌㄧㄥˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-05.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-06",
+  "text": "答對了！她碎步跑過來。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄙㄨㄟˋ ㄅㄨˋ ㄆㄠˇ ㄍㄨㄛˋ ㄌㄞˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-07",
+  "text": "答對了！宿舍裡很安靜。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄙㄨˋ ㄕㄜˋ ㄌㄧˇ ㄏㄣˇ ㄢ ㄐㄧㄥˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-08",
+  "text": "答對了！奶奶熬煮高湯。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄋㄞˇ ˙ㄋㄞ ㄠˊ ㄓㄨˇ ㄍㄠ ㄊㄤ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-09",
+  "text": "答對了！砂糖甜甜的。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄕㄚ ㄊㄤˊ ㄊㄧㄢˊ ㄊㄧㄢˊ ˙ㄉㄜ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-10",
+  "text": "答對了！把果汁混合均勻。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄅㄚˇ ㄍㄨㄛˇ ㄓ ㄏㄨㄣˋ ㄏㄜˊ ㄐㄩㄣ ㄩㄣˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-11",
+  "text": "答對了！焦糖布丁很好吃。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄐㄧㄠ ㄊㄤˊ ㄅㄨˋ ㄉㄧㄥ ㄏㄣˇ ㄏㄠˇ ㄔ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-12",
+  "text": "答對了！奶奶舀水澆花，花開得很漂亮。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄋㄞˇ ˙ㄋㄞ ㄧㄠˇ ㄕㄨㄟˇ ㄐㄧㄠ ㄏㄨㄚ， ㄏㄨㄚ ㄎㄞ ˙ㄉㄜ ㄏㄣˇ ㄆㄧㄠˋ ㄌㄧㄤˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-12.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-13",
+  "text": "答對了！勺子放在碗邊。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄕㄠˊ ˙ㄗ ㄈㄤˋ ㄗㄞˋ ㄨㄢˇ ㄅㄧㄢ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-13.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-14",
+  "text": "答對了！火熄滅了，房間變暗。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄏㄨㄛˇ ㄒㄧˊ ㄇㄧㄝˋ ˙ㄌㄜ， ㄈㄤˊ ㄐㄧㄢ ㄅㄧㄢˋ ㄢˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-15",
+  "text": "答對了！鍋裡的水沸騰了，冒著泡泡。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄍㄨㄛ ㄌㄧˇ ˙ㄉㄜ ㄕㄨㄟˇ ㄈㄟˋ ㄊㄥˊ ˙ㄌㄜ， ㄇㄠˋ ˙ㄓㄜ ㄆㄠˋ ㄆㄠˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-15.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-16",
+  "text": "答對了！她慢慢啜飲熱茶。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄇㄢˋ ㄇㄢˋ ㄔㄨㄛˋ ㄧㄣˇ ㄖㄜˋ ㄔㄚˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-17",
+  "text": "答對了！汗水流淌下來。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄏㄢˋ ㄕㄨㄟˇ ㄌㄧㄡˊ ㄊㄤˇ ㄒㄧㄚˋ ㄌㄞˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-17.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-18",
+  "text": "答對了！雨量十分豐沛。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˇ ㄌㄧㄤˋ ㄕˊ ㄈㄣ ㄈㄥ ㄆㄟˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-18.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-quiz-19",
+  "text": "答對了！小貓舔拭爪子。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄠˇ ㄇㄠ ㄊㄧㄢˇ ㄕˋ ㄓㄨㄚˇ ˙ㄗ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-quiz-19.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l05.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-story-01",
+  "text": "奶奶泡了一壺熱茶，茶香飄滿小屋。",
+  "zhuyin": "ㄋㄞˇ ˙ㄋㄞ ㄆㄠˋ ˙ㄌㄜ ㄧ ㄏㄨˊ ㄖㄜˋ ㄔㄚˊ， ㄔㄚˊ ㄒㄧㄤ ㄆㄧㄠ ㄇㄢˇ ㄒㄧㄠˇ ㄨ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-story-01.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l05.json story.pages[0]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-story-02",
+  "text": "小安削好蘋果，泡沫在杯裡輕輕搖晃。",
+  "zhuyin": "ㄒㄧㄠˇ ㄢ ㄒㄧㄠ ㄏㄠˇ ㄆㄧㄥˊ ㄍㄨㄛˇ， ㄆㄠˋ ㄇㄛˋ ㄗㄞˋ ㄅㄟ ㄌㄧˇ ㄑㄧㄥ ㄑㄧㄥ ㄧㄠˊ ㄏㄨㄤˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-story-02.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l05.json story.pages[1]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-story-03",
+  "text": "他慢慢啜飲，嚐到淡淡的甜味。",
+  "zhuyin": "ㄊㄚ ㄇㄢˋ ㄇㄢˋ ㄔㄨㄛˋ ㄧㄣˇ， ㄔㄤˊ ㄉㄠˋ ㄉㄢˋ ㄉㄢˋ ˙ㄉㄜ ㄊㄧㄢˊ ㄨㄟˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-story-03.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l05.json story.pages[2]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-story-04",
+  "text": "奶奶說，慢慢品嚐就是最好的禮物。",
+  "zhuyin": "ㄋㄞˇ ˙ㄋㄞ ㄕㄨㄛ， ㄇㄢˋ ㄇㄢˋ ㄆㄧㄣˇ ㄔㄤˊ ㄐㄧㄡˋ ㄕˋ ㄗㄨㄟˋ ㄏㄠˇ ˙ㄉㄜ ㄌㄧˇ ㄨˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-story-04.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l05.json story.pages[3]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l05-story-05",
+  "text": "小安把第一杯茶，雙手送給奶奶。",
+  "zhuyin": "ㄒㄧㄠˇ ㄢ ㄅㄚˇ ㄉㄧˋ ㄧ ㄅㄟ ㄔㄚˊ， ㄕㄨㄤ ㄕㄡˇ ㄙㄨㄥˋ ㄍㄟˇ ㄋㄞˇ ˙ㄋㄞ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l05",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l05/kangxuan-g6-a-l05-story-05.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l05",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l05.json story.pages[4]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-char-12",
+  "text": "靡，鉅細靡遺的靡",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-char-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（靡）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-done-12",
+  "text": "「靡」學完了！",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-done-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 靡"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-01",
+  "text": "風靡",
+  "zhuyin": "ㄈㄥ ㄇㄧˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[靡].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-word-21",
+  "text": "鉅細靡遺",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-word-21.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[靡].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-01",
+  "text": "珍珠奶茶風靡全世界。",
+  "zhuyin": "ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ ㄈㄥ ㄇㄧˇ ㄑㄩㄢˊ ㄕˋ ㄐㄧㄝˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-01.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[靡].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l10-char-08",
+  "text": "嫁，出嫁的嫁",
+  "file": "public/voice/nani-g4-a-l10/nani-g4-a-l10-char-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（嫁）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l10-done-08",
+  "text": "「嫁」學完了！",
+  "file": "public/voice/nani-g4-a-l10/nani-g4-a-l10-done-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 嫁"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l10-word-15",
+  "text": "出嫁",
+  "file": "public/voice/nani-g4-a-l10/nani-g4-a-l10-word-15.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[嫁].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l12-char-05",
+  "text": "婚嫁",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-char-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[嫁].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-02",
+  "text": "姊姊出嫁那天很熱鬧。",
+  "zhuyin": "ㄐㄧㄝˇ ˙ㄐㄧㄝ ㄔㄨ ㄐㄧㄚˋ ㄋㄚˋ ㄊㄧㄢ ㄏㄣˇ ㄖㄜˋ ㄋㄠˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-02.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[嫁].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-01",
+  "text": "贊，贊同的贊",
+  "zhuyin": "ㄗㄢˋ， ㄗㄢˋ ㄊㄨㄥˊ ˙ㄉㄜ ㄗㄢˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（贊）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-01",
+  "text": "「贊」學完了！",
+  "zhuyin": "「 ㄗㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 贊"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-02",
+  "text": "贊同",
+  "zhuyin": "ㄗㄢˋ ㄊㄨㄥˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[贊].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-03",
+  "text": "贊助",
+  "zhuyin": "ㄗㄢˋ ㄓㄨˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[贊].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-03",
+  "text": "大家贊同這個想法。",
+  "zhuyin": "ㄉㄚˋ ㄐㄧㄚ ㄗㄢˋ ㄊㄨㄥˊ ㄓㄜˋ ˙ㄍㄜ ㄒㄧㄤˇ ㄈㄚˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-03.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[贊].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-02",
+  "text": "干，相干的干",
+  "zhuyin": "ㄍㄢ， ㄒㄧㄤ ㄍㄢ ˙ㄉㄜ ㄍㄢ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（干）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-02",
+  "text": "「干」學完了！",
+  "zhuyin": "「 ㄍㄢ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 干"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-04",
+  "text": "相干",
+  "zhuyin": "ㄒㄧㄤ ㄍㄢ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[干].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-05",
+  "text": "干涉",
+  "zhuyin": "ㄍㄢ ㄕㄜˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[干].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-04",
+  "text": "這件事與他相干。",
+  "zhuyin": "ㄓㄜˋ ㄐㄧㄢˋ ㄕˋ ㄩˇ ㄊㄚ ㄒㄧㄤ ㄍㄢ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-04.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[干].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-03",
+  "text": "烹，烹茶的烹",
+  "zhuyin": "ㄆㄥ， ㄆㄥ ㄔㄚˊ ˙ㄉㄜ ㄆㄥ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（烹）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-03",
+  "text": "「烹」學完了！",
+  "zhuyin": "「 ㄆㄥ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 烹"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-06",
+  "text": "烹茶",
+  "zhuyin": "ㄆㄥ ㄔㄚˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[烹].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-07",
+  "text": "烹煮",
+  "zhuyin": "ㄆㄥ ㄓㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[烹].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-05",
+  "text": "爸爸烹茶給客人喝。",
+  "zhuyin": "ㄅㄚˋ ˙ㄅㄚ ㄆㄥ ㄔㄚˊ ㄍㄟˇ ㄎㄜˋ ㄖㄣˊ ㄏㄜ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-05.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[烹].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-04",
+  "text": "薯，樹薯的薯",
+  "zhuyin": "ㄕㄨˇ， ㄕㄨˋ ㄕㄨˇ ˙ㄉㄜ ㄕㄨˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（薯）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-04",
+  "text": "「薯」學完了！",
+  "zhuyin": "「 ㄕㄨˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 薯"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-08",
+  "text": "樹薯",
+  "zhuyin": "ㄕㄨˋ ㄕㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[薯].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-09",
+  "text": "番薯",
+  "zhuyin": "ㄈㄢ ㄕㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[薯].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-06",
+  "text": "樹薯可以做粉圓。",
+  "zhuyin": "ㄕㄨˋ ㄕㄨˇ ㄎㄜˇ ㄧˇ ㄗㄨㄛˋ ㄈㄣˇ ㄩㄢˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-06.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[薯].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l05-char-11",
+  "text": "末，末尾的末",
+  "file": "public/voice/hanlin-g5-b-l05/hanlin-g5-b-l05-char-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（末）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l05-done-11",
+  "text": "「末」學完了！",
+  "file": "public/voice/hanlin-g5-b-l05/hanlin-g5-b-l05-done-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 末"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-10",
+  "text": "粉末",
+  "zhuyin": "ㄈㄣˇ ㄇㄛˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[末].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l05-word-20",
+  "text": "末尾",
+  "file": "public/voice/hanlin-g5-b-l05/hanlin-g5-b-l05-word-20.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[末].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-07",
+  "text": "粉末細細的。",
+  "zhuyin": "ㄈㄣˇ ㄇㄛˋ ㄒㄧˋ ㄒㄧˋ ˙ㄉㄜ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-07.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[末].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l02-char-07",
+  "text": "添，增添的添",
+  "file": "public/voice/nani-g6-a-l02/nani-g6-a-l02-char-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（添）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l02-done-07",
+  "text": "「添」學完了！",
+  "file": "public/voice/nani-g6-a-l02/nani-g6-a-l02-done-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 添"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l02-word-12",
+  "text": "增添",
+  "file": "public/voice/nani-g6-a-l02/nani-g6-a-l02-word-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[添].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-11",
+  "text": "添飯",
+  "zhuyin": "ㄊㄧㄢ ㄈㄢˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[添].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-08",
+  "text": "她增添一點糖。",
+  "zhuyin": "ㄊㄚ ㄗㄥ ㄊㄧㄢ ㄧ ㄉㄧㄢˇ ㄊㄤˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-08.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[添].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-char-10",
+  "text": "擴，擴張的擴",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-char-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（擴）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-done-08",
+  "text": "「擴」學完了！",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-done-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 擴"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-12",
+  "text": "擴展",
+  "zhuyin": "ㄎㄨㄛˋ ㄓㄢˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[擴].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l04-wordy-07",
+  "text": "擴大",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-wordy-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[擴].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-09",
+  "text": "店家擴展新分店。",
+  "zhuyin": "ㄉㄧㄢˋ ㄐㄧㄚ ㄎㄨㄛˋ ㄓㄢˇ ㄒㄧㄣ ㄈㄣ ㄉㄧㄢˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-09.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[擴].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-05",
+  "text": "袂，聯袂的袂",
+  "zhuyin": "ㄇㄟˋ， ㄌㄧㄢˊ ㄇㄟˋ ˙ㄉㄜ ㄇㄟˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（袂）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-05",
+  "text": "「袂」學完了！",
+  "zhuyin": "「 ㄇㄟˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 袂"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-13",
+  "text": "聯袂",
+  "zhuyin": "ㄌㄧㄢˊ ㄇㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[袂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-14",
+  "text": "衣袂",
+  "zhuyin": "ㄧ ㄇㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[袂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-10",
+  "text": "兩人聯袂出席。",
+  "zhuyin": "ㄌㄧㄤˇ ㄖㄣˊ ㄌㄧㄢˊ ㄇㄟˋ ㄔㄨ ㄒㄧˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-10.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[袂].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-06",
+  "text": "稠，黏稠的稠",
+  "zhuyin": "ㄔㄡˊ， ㄋㄧㄢˊ ㄔㄡˊ ˙ㄉㄜ ㄔㄡˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（稠）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l11-done-03",
+  "text": "「稠」學完了！",
+  "file": "public/voice/hanlin-g6-a-l11/hanlin-g6-a-l11-done-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 稠"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-15",
+  "text": "黏稠",
+  "zhuyin": "ㄋㄧㄢˊ ㄔㄡˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[稠].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l08-wordx-12",
+  "text": "稠密",
+  "file": "public/voice/nani-g5-a-l08/nani-g5-a-l08-wordx-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[稠].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-11",
+  "text": "糖漿黏稠香甜。",
+  "zhuyin": "ㄊㄤˊ ㄐㄧㄤ ㄋㄧㄢˊ ㄔㄡˊ ㄒㄧㄤ ㄊㄧㄢˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-11.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[稠].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l07-char-14",
+  "text": "衡，衡量的衡",
+  "file": "public/voice/nani-g6-a-l07/nani-g6-a-l07-char-14.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（衡）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l07-done-14",
+  "text": "「衡」學完了！",
+  "file": "public/voice/nani-g6-a-l07/nani-g6-a-l07-done-14.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 衡"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-16",
+  "text": "平衡",
+  "zhuyin": "ㄆㄧㄥˊ ㄏㄥˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[衡].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l07-word-25",
+  "text": "衡量",
+  "file": "public/voice/nani-g6-a-l07/nani-g6-a-l07-word-25.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[衡].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-12",
+  "text": "走平衡木要小心。",
+  "zhuyin": "ㄗㄡˇ ㄆㄧㄥˊ ㄏㄥˊ ㄇㄨˋ ㄧㄠˋ ㄒㄧㄠˇ ㄒㄧㄣ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-12.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[衡].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-07",
+  "text": "徜，徜徉的徜",
+  "zhuyin": "ㄔㄤˊ， ㄔㄤˊ ㄧㄤˊ ˙ㄉㄜ ㄔㄤˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-07.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（徜）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-06",
+  "text": "「徜」學完了！",
+  "zhuyin": "「 ㄔㄤˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 徜"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-17",
+  "text": "徜徉",
+  "zhuyin": "ㄔㄤˊ ㄧㄤˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-17.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[徜].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-18",
+  "text": "徜徉自在",
+  "zhuyin": "ㄔㄤˊ ㄧㄤˊ ㄗˋ ㄗㄞˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-18.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[徜].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-13",
+  "text": "我們徜徉在花園裡。",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄔㄤˊ ㄧㄤˊ ㄗㄞˋ ㄏㄨㄚ ㄩㄢˊ ㄌㄧˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-13.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[徜].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-08",
+  "text": "徉，徜徉的徉",
+  "zhuyin": "ㄧㄤˊ， ㄔㄤˊ ㄧㄤˊ ˙ㄉㄜ ㄧㄤˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（徉）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-done-07",
+  "text": "「徉」學完了！",
+  "zhuyin": "「 ㄧㄤˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 徉"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-14",
+  "text": "她徜徉在書海中。",
+  "zhuyin": "ㄊㄚ ㄔㄤˊ ㄧㄤˊ ㄗㄞˋ ㄕㄨ ㄏㄞˇ ㄓㄨㄥ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-14.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[徉].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-char-18",
+  "text": "撫，撫摸的撫",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-char-18.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（撫）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-05",
+  "text": "「撫」學完了！",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 撫"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l12-word-32",
+  "text": "撫摸",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-word-32.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[撫].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-19",
+  "text": "輕撫",
+  "zhuyin": "ㄑㄧㄥ ㄈㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-19.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[撫].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-15",
+  "text": "媽媽撫摸我的頭。",
+  "zhuyin": "ㄇㄚ ˙ㄇㄚ ㄈㄨˇ ㄇㄛ ㄨㄛˇ ˙ㄉㄜ ㄊㄡˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-15.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[撫].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-char-07",
+  "text": "薩，菩薩的薩",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-char-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（薩）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-done-06",
+  "text": "「薩」學完了！",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-done-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 薩"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-13",
+  "text": "披薩",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-13.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[薩].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-b-l10-word-11",
+  "text": "菩薩",
+  "file": "public/voice/hanlin-g4-b-l10/hanlin-g4-b-l10-word-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[薩].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-16",
+  "text": "披薩剛出爐。",
+  "zhuyin": "ㄆㄧ ㄙㄚˋ ㄍㄤ ㄔㄨ ㄌㄨˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-16.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[薩].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-char-09",
+  "text": "乳，煉乳的乳",
+  "zhuyin": "ㄖㄨˇ， ㄌㄧㄢˋ ㄖㄨˇ ˙ㄉㄜ ㄖㄨˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-char-09.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[].say（乳）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l04-done-01",
+  "text": "「乳」學完了！",
+  "file": "public/voice/nani-g5-a-l04/nani-g5-a-l04-done-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l06 乳"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-20",
+  "text": "煉乳",
+  "zhuyin": "ㄌㄧㄢˋ ㄖㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-20.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[乳].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-word-21",
+  "text": "牛乳",
+  "zhuyin": "ㄋㄧㄡˊ ㄖㄨˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-word-21.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[乳].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-sent-17",
+  "text": "煉乳加進奶茶裡。",
+  "zhuyin": "ㄌㄧㄢˋ ㄖㄨˇ ㄐㄧㄚ ㄐㄧㄣˋ ㄋㄞˇ ㄔㄚˊ ㄌㄧˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-sent-17.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l06.json chars[乳].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-01",
+  "text": "答對了！珍珠奶茶風靡全世界。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ ㄈㄥ ㄇㄧˇ ㄑㄩㄢˊ ㄕˋ ㄐㄧㄝˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-02",
+  "text": "答對了！姊姊出嫁那天很熱鬧。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄐㄧㄝˇ ˙ㄐㄧㄝ ㄔㄨ ㄐㄧㄚˋ ㄋㄚˋ ㄊㄧㄢ ㄏㄣˇ ㄖㄜˋ ㄋㄠˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-03",
+  "text": "答對了！大家贊同這個想法。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄉㄚˋ ㄐㄧㄚ ㄗㄢˋ ㄊㄨㄥˊ ㄓㄜˋ ˙ㄍㄜ ㄒㄧㄤˇ ㄈㄚˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-04",
+  "text": "答對了！這件事與他相干。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ㄐㄧㄢˋ ㄕˋ ㄩˇ ㄊㄚ ㄒㄧㄤ ㄍㄢ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-04.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-05",
+  "text": "答對了！爸爸烹茶給客人喝。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄅㄚˋ ˙ㄅㄚ ㄆㄥ ㄔㄚˊ ㄍㄟˇ ㄎㄜˋ ㄖㄣˊ ㄏㄜ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-05.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-06",
+  "text": "答對了！樹薯可以做粉圓。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄕㄨˋ ㄕㄨˇ ㄎㄜˇ ㄧˇ ㄗㄨㄛˋ ㄈㄣˇ ㄩㄢˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-07",
+  "text": "答對了！粉末細細的。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄈㄣˇ ㄇㄛˋ ㄒㄧˋ ㄒㄧˋ ˙ㄉㄜ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-08",
+  "text": "答對了！她增添一點糖。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄗㄥ ㄊㄧㄢ ㄧ ㄉㄧㄢˇ ㄊㄤˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-09",
+  "text": "答對了！店家擴展新分店。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄉㄧㄢˋ ㄐㄧㄚ ㄎㄨㄛˋ ㄓㄢˇ ㄒㄧㄣ ㄈㄣ ㄉㄧㄢˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-10",
+  "text": "答對了！兩人聯袂出席。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄌㄧㄤˇ ㄖㄣˊ ㄌㄧㄢˊ ㄇㄟˋ ㄔㄨ ㄒㄧˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-11",
+  "text": "答對了！糖漿黏稠香甜。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄤˊ ㄐㄧㄤ ㄋㄧㄢˊ ㄔㄡˊ ㄒㄧㄤ ㄊㄧㄢˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-12",
+  "text": "答對了！走平衡木要小心。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄗㄡˇ ㄆㄧㄥˊ ㄏㄥˊ ㄇㄨˋ ㄧㄠˋ ㄒㄧㄠˇ ㄒㄧㄣ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-12.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-13",
+  "text": "答對了！我們徜徉在花園裡。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄛˇ ˙ㄇㄣ ㄔㄤˊ ㄧㄤˊ ㄗㄞˋ ㄏㄨㄚ ㄩㄢˊ ㄌㄧˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-13.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-14",
+  "text": "答對了！她徜徉在書海中。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄔㄤˊ ㄧㄤˊ ㄗㄞˋ ㄕㄨ ㄏㄞˇ ㄓㄨㄥ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-15",
+  "text": "答對了！媽媽撫摸我的頭。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄚ ˙ㄇㄚ ㄈㄨˇ ㄇㄛ ㄨㄛˇ ˙ㄉㄜ ㄊㄡˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-15.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-16",
+  "text": "答對了！披薩剛出爐。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄆㄧ ㄙㄚˋ ㄍㄤ ㄔㄨ ㄌㄨˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-quiz-17",
+  "text": "答對了！煉乳加進奶茶裡。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄌㄧㄢˋ ㄖㄨˇ ㄐㄧㄚ ㄐㄧㄣˋ ㄋㄞˇ ㄔㄚˊ ㄌㄧˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-quiz-17.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l06.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-story-01",
+  "text": "夜市裡，珍珠奶茶香氣四溢。",
+  "zhuyin": "ㄧㄝˋ ㄕˋ ㄌㄧˇ， ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ ㄒㄧㄤ ㄑㄧˋ ㄙˋ ㄧˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-story-01.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l06.json story.pages[0]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-story-02",
+  "text": "樹薯粉做成小珍珠，煮得黏稠香甜。",
+  "zhuyin": "ㄕㄨˋ ㄕㄨˇ ㄈㄣˇ ㄗㄨㄛˋ ㄔㄥˊ ㄒㄧㄠˇ ㄓㄣ ㄓㄨ， ㄓㄨˇ ˙ㄉㄜ ㄋㄧㄢˊ ㄔㄡˊ ㄒㄧㄤ ㄊㄧㄢˊ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-story-02.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l06.json story.pages[1]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-story-03",
+  "text": "店員添上煉乳，茶香和奶香混合。",
+  "zhuyin": "ㄉㄧㄢˋ ㄩㄢˊ ㄊㄧㄢ ㄕㄤˋ ㄌㄧㄢˋ ㄖㄨˇ， ㄔㄚˊ ㄒㄧㄤ ㄏㄢˋ ㄋㄞˇ ㄒㄧㄤ ㄏㄨㄣˋ ㄏㄜˊ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-story-03.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l06.json story.pages[2]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-story-04",
+  "text": "客人聯袂而來，排起長長隊伍。",
+  "zhuyin": "ㄎㄜˋ ㄖㄣˊ ㄌㄧㄢˊ ㄇㄟˋ ㄦˊ ㄌㄞˊ， ㄆㄞˊ ㄑㄧˇ ㄔㄤˊ ㄔㄤˊ ㄉㄨㄟˋ ㄨˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-story-04.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l06.json story.pages[3]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l06-story-05",
+  "text": "一杯珍珠奶茶，風靡了全世界。",
+  "zhuyin": "ㄧ ㄅㄟ ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ， ㄈㄥ ㄇㄧˇ ˙ㄌㄜ ㄑㄩㄢˊ ㄕˋ ㄐㄧㄝˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l06",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l06/kangxuan-g6-a-l06-story-05.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l06",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l06.json story.pages[4]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l06-char-12",
+  "text": "仰，仰望的仰",
+  "file": "public/voice/nani-g4-a-l06/nani-g4-a-l06-char-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（仰）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l06-done-12",
+  "text": "「仰」學完了！",
+  "file": "public/voice/nani-g4-a-l06/nani-g4-a-l06-done-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 仰"
+   }
+  ]
+ },
+ {
+  "id": "nani-g4-a-l06-word-22",
+  "text": "仰望",
+  "file": "public/voice/nani-g4-a-l06/nani-g4-a-l06-word-22.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[仰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-01",
+  "text": "仰泳",
+  "zhuyin": "ㄧㄤˇ ㄩㄥˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[仰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-01",
+  "text": "他仰望天空。",
+  "zhuyin": "ㄊㄚ ㄧㄤˇ ㄨㄤˋ ㄊㄧㄢ ㄎㄨㄥ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-01.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[仰].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-01",
+  "text": "緬，緬甸的緬",
+  "zhuyin": "ㄇㄧㄢˇ， ㄇㄧㄢˇ ㄉㄧㄢˋ ˙ㄉㄜ ㄇㄧㄢˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（緬）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-done-01",
+  "text": "「緬」學完了！",
+  "zhuyin": "「 ㄇㄧㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 緬"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-02",
+  "text": "緬甸",
+  "zhuyin": "ㄇㄧㄢˇ ㄉㄧㄢˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[緬].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-03",
+  "text": "緬懷",
+  "zhuyin": "ㄇㄧㄢˇ ㄏㄨㄞˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[緬].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-02",
+  "text": "緬甸在亞洲。",
+  "zhuyin": "ㄇㄧㄢˇ ㄉㄧㄢˋ ㄗㄞˋ ㄧㄚˋ ㄓㄡ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-02.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[緬].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-02",
+  "text": "甸，緬甸的甸",
+  "zhuyin": "ㄉㄧㄢˋ， ㄇㄧㄢˇ ㄉㄧㄢˋ ˙ㄉㄜ ㄉㄧㄢˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（甸）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-done-02",
+  "text": "「甸」學完了！",
+  "zhuyin": "「 ㄉㄧㄢˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 甸"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-04",
+  "text": "郊甸",
+  "zhuyin": "ㄐㄧㄠ ㄉㄧㄢˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[甸].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-03",
+  "text": "緬甸有許多寺廟。",
+  "zhuyin": "ㄇㄧㄢˇ ㄉㄧㄢˋ ㄧㄡˇ ㄒㄩˇ ㄉㄨㄛ ㄙˋ ㄇㄧㄠˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-03.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[甸].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-char-01",
+  "text": "踝，腳踝的踝",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-char-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（踝）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-01",
+  "text": "「踝」學完了！",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 踝"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-word-01",
+  "text": "腳踝",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-word-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[踝].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-wordy-01",
+  "text": "踝骨",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-wordy-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[踝].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l10-sent-07",
+  "text": "弟弟扭傷腳踝，暫時不能跑步。",
+  "file": "public/voice/nani-g5-a-l10/nani-g5-a-l10-sent-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[踝].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-char-02",
+  "text": "絨，呢絨的絨",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-char-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（絨）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-02",
+  "text": "「絨」學完了！",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 絨"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-word-02",
+  "text": "呢絨",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-word-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[絨].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l02-word-30",
+  "text": "絨毛",
+  "file": "public/voice/nani-g6-a-l02/nani-g6-a-l02-word-30.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[絨].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-04",
+  "text": "呢絨外套很保暖。",
+  "zhuyin": "ㄋㄧˊ ㄖㄨㄥˊ ㄨㄞˋ ㄊㄠˋ ㄏㄣˇ ㄅㄠˇ ㄋㄨㄢˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-04.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[絨].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-03",
+  "text": "濺，濺起的濺",
+  "zhuyin": "ㄐㄧㄢˋ， ㄐㄧㄢˋ ㄑㄧˇ ˙ㄉㄜ ㄐㄧㄢˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（濺）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-04",
+  "text": "「濺」學完了！",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-04.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 濺"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-05",
+  "text": "濺起",
+  "zhuyin": "ㄐㄧㄢˋ ㄑㄧˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[濺].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l05-word-32",
+  "text": "噴濺",
+  "file": "public/voice/nani-g6-b-l05/nani-g6-b-l05-word-32.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[濺].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l11-sent-12",
+  "text": "海豚跳出水面，濺起水花。",
+  "file": "public/voice/hanlin-g4-a-l11/hanlin-g4-a-l11-sent-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[濺].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-04",
+  "text": "襬，下襬的襬",
+  "zhuyin": "ㄅㄞˇ， ㄒㄧㄚˋ ㄅㄞˇ ˙ㄉㄜ ㄅㄞˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（襬）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-done-03",
+  "text": "「襬」學完了！",
+  "zhuyin": "「 ㄅㄞˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 襬"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-06",
+  "text": "下襬",
+  "zhuyin": "ㄒㄧㄚˋ ㄅㄞˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[襬].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-07",
+  "text": "裙襬",
+  "zhuyin": "ㄑㄩㄣˊ ㄅㄞˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[襬].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-05",
+  "text": "下襬沾到泥巴。",
+  "zhuyin": "ㄒㄧㄚˋ ㄅㄞˇ ㄓㄢ ㄉㄠˋ ㄋㄧˊ ㄅㄚ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-05.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[襬].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-05",
+  "text": "弄，弄髒的弄",
+  "zhuyin": "ㄋㄨㄥˋ， ㄋㄨㄥˋ ㄗㄤ ˙ㄉㄜ ㄋㄨㄥˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（弄）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g3-b-l05-done-03",
+  "text": "「弄」學完了！",
+  "file": "public/voice/nani-g3-b-l05/nani-g3-b-l05-done-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 弄"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-a-l12-word-05",
+  "text": "弄髒",
+  "file": "public/voice/hanlin-g5-a-l12/hanlin-g5-a-l12-word-05.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[弄].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-08",
+  "text": "擺弄",
+  "zhuyin": "ㄅㄞˇ ㄋㄨㄥˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[弄].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-06",
+  "text": "不要把衣服弄髒。",
+  "zhuyin": "ㄅㄨˋ ㄧㄠˋ ㄅㄚˇ ㄧ ㄈㄨˊ ㄋㄨㄥˋ ㄗㄤ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-06.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[弄].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-06",
+  "text": "恣，恣意的恣",
+  "zhuyin": "ㄗˋ， ㄗˋ ㄧˋ ˙ㄉㄜ ㄗˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（恣）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-done-04",
+  "text": "「恣」學完了！",
+  "zhuyin": "「 ㄗˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 恣"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-09",
+  "text": "恣意",
+  "zhuyin": "ㄗˋ ㄧˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[恣].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-10",
+  "text": "放恣",
+  "zhuyin": "ㄈㄤˋ ㄗˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[恣].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-07",
+  "text": "他恣意奔跑。",
+  "zhuyin": "ㄊㄚ ㄗˋ ㄧˋ ㄅㄣ ㄆㄠˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-07.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[恣].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l07-char-04",
+  "text": "批，批判的批",
+  "file": "public/voice/hanlin-g4-a-l07/hanlin-g4-a-l07-char-04.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（批）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g4-a-l07-done-03",
+  "text": "「批」學完了！",
+  "file": "public/voice/hanlin-g4-a-l07/hanlin-g4-a-l07-done-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 批"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l06-word-08",
+  "text": "批判",
+  "file": "public/voice/hanlin-g6-a-l06/hanlin-g6-a-l06-word-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[批].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-b-l05-word-06",
+  "text": "批評",
+  "file": "public/voice/nani-g5-b-l05/nani-g5-b-l05-word-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[批].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-08",
+  "text": "老師批評他的態度。",
+  "zhuyin": "ㄌㄠˇ ㄕ ㄆㄧ ㄆㄧㄥˊ ㄊㄚ ˙ㄉㄜ ㄊㄞˋ ㄉㄨˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-08.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[批].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-b-l07-char-01",
+  "text": "徑，小徑的徑",
+  "file": "public/voice/nani-g5-b-l07/nani-g5-b-l07-char-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（徑）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-b-l07-done-01",
+  "text": "「徑」學完了！",
+  "file": "public/voice/nani-g5-b-l07/nani-g5-b-l07-done-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 徑"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-b-l07-word-01",
+  "text": "小徑",
+  "file": "public/voice/nani-g5-b-l07/nani-g5-b-l07-word-01.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[徑].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-11",
+  "text": "路徑",
+  "zhuyin": "ㄌㄨˋ ㄐㄧㄥˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[徑].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-09",
+  "text": "小徑通往花園。",
+  "zhuyin": "ㄒㄧㄠˇ ㄐㄧㄥˋ ㄊㄨㄥ ㄨㄤˇ ㄏㄨㄚ ㄩㄢˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-09.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[徑].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-07",
+  "text": "謹，謹記的謹",
+  "zhuyin": "ㄐㄧㄣˇ， ㄐㄧㄣˇ ㄐㄧˋ ˙ㄉㄜ ㄐㄧㄣˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-07.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（謹）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l01-done-15",
+  "text": "「謹」學完了！",
+  "file": "public/voice/nani-g5-a-l01/nani-g5-a-l01-done-15.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 謹"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l01-wordx-10",
+  "text": "謹記",
+  "file": "public/voice/nani-g5-a-l01/nani-g5-a-l01-wordx-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[謹].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l01-word-10",
+  "text": "謹慎",
+  "file": "public/voice/nani-g5-a-l01/nani-g5-a-l01-word-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[謹].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g5-a-l01-sent-16",
+  "text": "做實驗時，謹記老師提醒的安全事項。",
+  "file": "public/voice/nani-g5-a-l01/nani-g5-a-l01-sent-16.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[謹].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l09-char-11",
+  "text": "恰，恰好的恰",
+  "file": "public/voice/hanlin-g5-b-l09/hanlin-g5-b-l09-char-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（恰）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l05-done-07",
+  "text": "「恰」學完了！",
+  "file": "public/voice/nani-g6-b-l05/nani-g6-b-l05-done-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 恰"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-12",
+  "text": "恰恰",
+  "zhuyin": "ㄑㄧㄚˋ ㄑㄧㄚˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[恰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l09-word-18",
+  "text": "恰好",
+  "file": "public/voice/hanlin-g5-b-l09/hanlin-g5-b-l09-word-18.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[恰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-10",
+  "text": "鞋子恰恰合腳。",
+  "zhuyin": "ㄒㄧㄝˊ ˙ㄗ ㄑㄧㄚˋ ㄑㄧㄚˋ ㄏㄜˊ ㄐㄧㄠˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-10.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[恰].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-08",
+  "text": "乏，缺乏的乏",
+  "zhuyin": "ㄈㄚˊ， ㄑㄩㄝ ㄈㄚˊ ˙ㄉㄜ ㄈㄚˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（乏）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-done-05",
+  "text": "「乏」學完了！",
+  "zhuyin": "「 ㄈㄚˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 乏"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-13",
+  "text": "缺乏",
+  "zhuyin": "ㄑㄩㄝ ㄈㄚˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[乏].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-14",
+  "text": "乏味",
+  "zhuyin": "ㄈㄚˊ ㄨㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[乏].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-11",
+  "text": "他缺乏練習。",
+  "zhuyin": "ㄊㄚ ㄑㄩㄝ ㄈㄚˊ ㄌㄧㄢˋ ㄒㄧˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-11.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[乏].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-a-l12-char-14",
+  "text": "皆，啼笑皆非的皆",
+  "file": "public/voice/hanlin-g5-a-l12/hanlin-g5-a-l12-char-14.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（皆）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l03-done-02",
+  "text": "「皆」學完了！",
+  "file": "public/voice/nani-g6-a-l03/nani-g6-a-l03-done-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 皆"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l03-word-04",
+  "text": "皆大歡喜",
+  "file": "public/voice/nani-g6-a-l03/nani-g6-a-l03-word-04.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[皆].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l03-word-03",
+  "text": "眾所皆知",
+  "file": "public/voice/nani-g6-a-l03/nani-g6-a-l03-word-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[皆].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-12",
+  "text": "結局皆大歡喜。",
+  "zhuyin": "ㄐㄧㄝˊ ㄐㄩˊ ㄐㄧㄝ ㄉㄚˋ ㄏㄨㄢ ㄒㄧˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-12.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[皆].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-char-13",
+  "text": "嗤，嗤之以鼻的嗤",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-char-13.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（嗤）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-12",
+  "text": "「嗤」學完了！",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 嗤"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-word-09",
+  "text": "嗤之以鼻",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-word-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[嗤].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-wordy-09",
+  "text": "噗嗤",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-wordy-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[嗤].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-13",
+  "text": "他對謊言嗤之以鼻。",
+  "zhuyin": "ㄊㄚ ㄉㄨㄟˋ ㄏㄨㄤˇ ㄧㄢˊ ㄔ ㄓ ㄧˇ ㄅㄧˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-13.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[嗤].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-char-09",
+  "text": "嗯，嗯聲的嗯",
+  "zhuyin": "˙ㄣ， ˙ㄣ ㄕㄥ ˙ㄉㄜ ˙ㄣ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-char-09.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[].say（嗯）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-done-16",
+  "text": "「嗯」學完了！",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-done-16.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l07 嗯"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-word-15",
+  "text": "嗯聲",
+  "zhuyin": "˙ㄣ ㄕㄥ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[嗯].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l03-wordy-12",
+  "text": "嗯嗯",
+  "file": "public/voice/hanlin-g6-b-l03/hanlin-g6-b-l03-wordy-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[嗯].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-sent-14",
+  "text": "嗯，我知道了。",
+  "zhuyin": "˙ㄣ， ㄨㄛˇ ㄓ ㄉㄠˋ ˙ㄌㄜ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-sent-14.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l07.json chars[嗯].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-01",
+  "text": "答對了！他仰望天空。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄧㄤˇ ㄨㄤˋ ㄊㄧㄢ ㄎㄨㄥ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-02",
+  "text": "答對了！緬甸在亞洲。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄧㄢˇ ㄉㄧㄢˋ ㄗㄞˋ ㄧㄚˋ ㄓㄡ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-03",
+  "text": "答對了！緬甸有許多寺廟。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄧㄢˇ ㄉㄧㄢˋ ㄧㄡˇ ㄒㄩˇ ㄉㄨㄛ ㄙˋ ㄇㄧㄠˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-04",
+  "text": "答對了！弟弟扭傷腳踝，暫時不能跑步。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄉㄧˋ ˙ㄉㄧ ㄋㄧㄡˇ ㄕㄤ ㄐㄧㄠˇ ㄏㄨㄞˊ， ㄓㄢˋ ㄕˊ ㄅㄨˋ ㄋㄥˊ ㄆㄠˇ ㄅㄨˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-04.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-05",
+  "text": "答對了！呢絨外套很保暖。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄋㄧˊ ㄖㄨㄥˊ ㄨㄞˋ ㄊㄠˋ ㄏㄣˇ ㄅㄠˇ ㄋㄨㄢˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-05.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-06",
+  "text": "答對了！海豚跳出水面，濺起水花。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄏㄞˇ ㄊㄨㄣˊ ㄊㄧㄠˋ ㄔㄨ ㄕㄨㄟˇ ㄇㄧㄢˋ， ㄐㄧㄢˋ ㄑㄧˇ ㄕㄨㄟˇ ㄏㄨㄚ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-07",
+  "text": "答對了！下襬沾到泥巴。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄚˋ ㄅㄞˇ ㄓㄢ ㄉㄠˋ ㄋㄧˊ ㄅㄚ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-08",
+  "text": "答對了！不要把衣服弄髒。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄅㄨˋ ㄧㄠˋ ㄅㄚˇ ㄧ ㄈㄨˊ ㄋㄨㄥˋ ㄗㄤ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-09",
+  "text": "答對了！他恣意奔跑。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄗˋ ㄧˋ ㄅㄣ ㄆㄠˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-10",
+  "text": "答對了！老師批評他的態度。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄌㄠˇ ㄕ ㄆㄧ ㄆㄧㄥˊ ㄊㄚ ˙ㄉㄜ ㄊㄞˋ ㄉㄨˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-11",
+  "text": "答對了！小徑通往花園。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄠˇ ㄐㄧㄥˋ ㄊㄨㄥ ㄨㄤˇ ㄏㄨㄚ ㄩㄢˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-12",
+  "text": "答對了！做實驗時，謹記老師提醒的安全事項。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄗㄨㄛˋ ㄕˊ ㄧㄢˋ ㄕˊ， ㄐㄧㄣˇ ㄐㄧˋ ㄌㄠˇ ㄕ ㄊㄧˊ ㄒㄧㄥˇ ˙ㄉㄜ ㄢ ㄑㄩㄢˊ ㄕˋ ㄒㄧㄤˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-12.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-13",
+  "text": "答對了！鞋子恰恰合腳。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄝˊ ˙ㄗ ㄑㄧㄚˋ ㄑㄧㄚˋ ㄏㄜˊ ㄐㄧㄠˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-13.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-14",
+  "text": "答對了！他缺乏練習。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄑㄩㄝ ㄈㄚˊ ㄌㄧㄢˋ ㄒㄧˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-15",
+  "text": "答對了！結局皆大歡喜。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄐㄧㄝˊ ㄐㄩˊ ㄐㄧㄝ ㄉㄚˋ ㄏㄨㄢ ㄒㄧˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-15.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-16",
+  "text": "答對了！他對謊言嗤之以鼻。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄉㄨㄟˋ ㄏㄨㄤˇ ㄧㄢˊ ㄔ ㄓ ㄧˇ ㄅㄧˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-quiz-17",
+  "text": "答對了！嗯，我知道了。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ˙ㄣ， ㄨㄛˇ ㄓ ㄉㄠˋ ˙ㄌㄜ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-quiz-17.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l07.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-story-01",
+  "text": "小玲試穿新鞋，腳踝有點緊。",
+  "zhuyin": "ㄒㄧㄠˇ ㄌㄧㄥˊ ㄕˋ ㄔㄨㄢ ㄒㄧㄣ ㄒㄧㄝˊ， ㄐㄧㄠˇ ㄏㄨㄞˊ ㄧㄡˇ ㄉㄧㄢˇ ㄐㄧㄣˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-story-01.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l07.json story.pages[0]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-story-02",
+  "text": "她沿著小徑走了幾步，水花濺濕下襬。",
+  "zhuyin": "ㄊㄚ ㄧㄢˊ ˙ㄓㄜ ㄒㄧㄠˇ ㄐㄧㄥˋ ㄗㄡˇ ˙ㄌㄜ ㄐㄧˇ ㄅㄨˋ， ㄕㄨㄟˇ ㄏㄨㄚ ㄐㄧㄢˋ ㄕ ㄒㄧㄚˋ ㄅㄞˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-story-02.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l07.json story.pages[1]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-story-03",
+  "text": "媽媽說，太緊太鬆都不恰當。",
+  "zhuyin": "ㄇㄚ ˙ㄇㄚ ㄕㄨㄛ， ㄊㄞˋ ㄐㄧㄣˇ ㄊㄞˋ ㄙㄨㄥ ㄉㄡ ㄅㄨˋ ㄑㄧㄚˋ ㄉㄤˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-story-03.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l07.json story.pages[2]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-story-04",
+  "text": "換上剛好的鞋，她恣意奔跑起來。",
+  "zhuyin": "ㄏㄨㄢˋ ㄕㄤˋ ㄍㄤ ㄏㄠˇ ˙ㄉㄜ ㄒㄧㄝˊ， ㄊㄚ ㄗˋ ㄧˋ ㄅㄣ ㄆㄠˇ ㄑㄧˇ ㄌㄞˊ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-story-04.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l07.json story.pages[3]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l07-story-05",
+  "text": "嗯，大小剛好，皆大歡喜。",
+  "zhuyin": "˙ㄣ， ㄉㄚˋ ㄒㄧㄠˇ ㄍㄤ ㄏㄠˇ， ㄐㄧㄝ ㄉㄚˋ ㄏㄨㄢ ㄒㄧˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l07",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l07/kangxuan-g6-a-l07-story-05.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l07",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l07.json story.pages[4]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l09-char-11",
+  "text": "策，策士的策",
+  "file": "public/voice/nani-g6-a-l09/nani-g6-a-l09-char-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（策）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l09-done-11",
+  "text": "「策」學完了！",
+  "file": "public/voice/nani-g6-a-l09/nani-g6-a-l09-done-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 策"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-01",
+  "text": "戰國策",
+  "zhuyin": "ㄓㄢˋ ㄍㄨㄛˊ ㄘㄜˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[策].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l09-word-21",
+  "text": "計策",
+  "file": "public/voice/nani-g6-a-l09/nani-g6-a-l09-word-21.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[策].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-01",
+  "text": "戰國策是古書。",
+  "zhuyin": "ㄓㄢˋ ㄍㄨㄛˊ ㄘㄜˋ ㄕˋ ㄍㄨˇ ㄕㄨ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-01.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[策].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-01",
+  "text": "劉，劉向的劉",
+  "zhuyin": "ㄌㄧㄡˊ， ㄌㄧㄡˊ ㄒㄧㄤˋ ˙ㄉㄜ ㄌㄧㄡˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（劉）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-done-03",
+  "text": "「劉」學完了！",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 劉"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-02",
+  "text": "劉向",
+  "zhuyin": "ㄌㄧㄡˊ ㄒㄧㄤˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[劉].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-03",
+  "text": "劉老師",
+  "zhuyin": "ㄌㄧㄡˊ ㄌㄠˇ ㄕ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[劉].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-02",
+  "text": "劉向編了戰國策。",
+  "zhuyin": "ㄌㄧㄡˊ ㄒㄧㄤˋ ㄅㄧㄢ ˙ㄌㄜ ㄓㄢˋ ㄍㄨㄛˊ ㄘㄜˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-02.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[劉].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-02",
+  "text": "纂，編纂的纂",
+  "zhuyin": "ㄗㄨㄢˇ， ㄅㄧㄢ ㄗㄨㄢˇ ˙ㄉㄜ ㄗㄨㄢˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（纂）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-01",
+  "text": "「纂」學完了！",
+  "zhuyin": "「 ㄗㄨㄢˇ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-01.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 纂"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-04",
+  "text": "編纂",
+  "zhuyin": "ㄅㄧㄢ ㄗㄨㄢˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[纂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-05",
+  "text": "纂修",
+  "zhuyin": "ㄗㄨㄢˇ ㄒㄧㄡ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[纂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-03",
+  "text": "學者編纂辭典。",
+  "zhuyin": "ㄒㄩㄝˊ ㄓㄜˇ ㄅㄧㄢ ㄗㄨㄢˇ ㄘˊ ㄉㄧㄢˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-03.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[纂].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l03-char-15",
+  "text": "寓，寓意的寓",
+  "file": "public/voice/nani-g6-b-l03/nani-g6-b-l03-char-15.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（寓）"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l03-done-15",
+  "text": "「寓」學完了！",
+  "file": "public/voice/nani-g6-b-l03/nani-g6-b-l03-done-15.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 寓"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l03-word-27",
+  "text": "寓言",
+  "file": "public/voice/nani-g6-b-l03/nani-g6-b-l03-word-27.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[寓].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-06",
+  "text": "公寓",
+  "zhuyin": "ㄍㄨㄥ ㄩˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[寓].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-04",
+  "text": "寓言故事很有趣。",
+  "zhuyin": "ㄩˋ ㄧㄢˊ ㄍㄨˋ ㄕˋ ㄏㄣˇ ㄧㄡˇ ㄑㄩˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-04.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[寓].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-03",
+  "text": "鷸，鷸蚌相爭的鷸",
+  "zhuyin": "ㄩˋ， ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ ˙ㄉㄜ ㄩˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（鷸）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-02",
+  "text": "「鷸」學完了！",
+  "zhuyin": "「 ㄩˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-02.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 鷸"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-07",
+  "text": "鷸蚌相爭",
+  "zhuyin": "ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[鷸].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-08",
+  "text": "鷸鳥",
+  "zhuyin": "ㄩˋ ㄋㄧㄠˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[鷸].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-05",
+  "text": "鷸蚌相爭，漁翁得利。",
+  "zhuyin": "ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄩˊ ㄨㄥ ˙ㄉㄜ ㄌㄧˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-05.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[鷸].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-04",
+  "text": "蚌，鷸蚌相爭的蚌",
+  "zhuyin": "ㄅㄤˋ， ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ ˙ㄉㄜ ㄅㄤˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（蚌）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-03",
+  "text": "「蚌」學完了！",
+  "zhuyin": "「 ㄅㄤˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-03.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 蚌"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-09",
+  "text": "蛤蚌",
+  "zhuyin": "ㄍㄜˊ ㄅㄤˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[蚌].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-06",
+  "text": "鷸蚌相爭，兩敗俱傷。",
+  "zhuyin": "ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄌㄧㄤˇ ㄅㄞˋ ㄐㄩˋ ㄕㄤ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-06.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[蚌].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-char-18",
+  "text": "述，描述的述",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-char-18.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（述）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l04-done-17",
+  "text": "「述」學完了！",
+  "file": "public/voice/hanlin-g6-b-l04/hanlin-g6-b-l04-done-17.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 述"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-10",
+  "text": "記述",
+  "zhuyin": "ㄐㄧˋ ㄕㄨˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[述].words[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-a-l10-word-26",
+  "text": "陳述",
+  "file": "public/voice/nani-g6-a-l10/nani-g6-a-l10-word-26.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[述].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-07",
+  "text": "他記述旅行見聞。",
+  "zhuyin": "ㄊㄚ ㄐㄧˋ ㄕㄨˋ ㄌㄩˇ ㄒㄧㄥˊ ㄐㄧㄢˋ ㄨㄣˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-07.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[述].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-05",
+  "text": "赫，顯赫的赫",
+  "zhuyin": "ㄏㄜˋ， ㄒㄧㄢˇ ㄏㄜˋ ˙ㄉㄜ ㄏㄜˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（赫）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-04",
+  "text": "「赫」學完了！",
+  "zhuyin": "「 ㄏㄜˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-04.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 赫"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-11",
+  "text": "顯赫",
+  "zhuyin": "ㄒㄧㄢˇ ㄏㄜˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[赫].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-12",
+  "text": "赫赫有名",
+  "zhuyin": "ㄏㄜˋ ㄏㄜˋ ㄧㄡˇ ㄇㄧㄥˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[赫].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-08",
+  "text": "他家世顯赫。",
+  "zhuyin": "ㄊㄚ ㄐㄧㄚ ㄕˋ ㄒㄧㄢˇ ㄏㄜˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-08.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[赫].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-06",
+  "text": "畏，畏懼的畏",
+  "zhuyin": "ㄨㄟˋ， ㄨㄟˋ ㄐㄩˋ ˙ㄉㄜ ㄨㄟˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（畏）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-05",
+  "text": "「畏」學完了！",
+  "zhuyin": "「 ㄨㄟˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-05.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 畏"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l09-wordy-03",
+  "text": "畏懼",
+  "file": "public/voice/hanlin-g6-b-l09/hanlin-g6-b-l09-wordy-03.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[畏].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-13",
+  "text": "畏縮",
+  "zhuyin": "ㄨㄟˋ ㄙㄨㄛ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[畏].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-09",
+  "text": "小動物畏懼老虎。",
+  "zhuyin": "ㄒㄧㄠˇ ㄉㄨㄥˋ ㄨˋ ㄨㄟˋ ㄐㄩˋ ㄌㄠˇ ㄏㄨˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-09.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[畏].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l01-char-14",
+  "text": "詢，詢問的詢",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-char-14.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（詢）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l01-done-10",
+  "text": "「詢」學完了！",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-done-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 詢"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l01-word-10",
+  "text": "詢問",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-word-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[詢].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l01-wordy-09",
+  "text": "諮詢",
+  "file": "public/voice/hanlin-g6-a-l01/hanlin-g6-a-l01-wordy-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[詢].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-10",
+  "text": "她詢問老師問題。",
+  "zhuyin": "ㄊㄚ ㄒㄩㄣˊ ㄨㄣˋ ㄌㄠˇ ㄕ ㄨㄣˋ ㄊㄧˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-10.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[詢].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l03-char-06",
+  "text": "曰，子曰的曰",
+  "file": "public/voice/nani-g6-b-l03/nani-g6-b-l03-char-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（曰）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l03-done-09",
+  "text": "「曰」學完了！",
+  "file": "public/voice/hanlin-g6-a-l03/hanlin-g6-a-l03-done-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 曰"
+   }
+  ]
+ },
+ {
+  "id": "nani-g6-b-l03-word-11",
+  "text": "子曰",
+  "file": "public/voice/nani-g6-b-l03/nani-g6-b-l03-word-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[曰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-14",
+  "text": "曰字",
+  "zhuyin": "ㄩㄝ ㄗˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[曰].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-11",
+  "text": "子曰：學而時習之。",
+  "zhuyin": "ㄗˇ ㄩㄝ： ㄒㄩㄝˊ ㄦˊ ㄕˊ ㄒㄧˊ ㄓ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-11.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[曰].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-07",
+  "text": "吾，吾人的吾",
+  "zhuyin": "ㄨˊ， ㄨˊ ㄖㄣˊ ˙ㄉㄜ ㄨˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-07.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（吾）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-06",
+  "text": "「吾」學完了！",
+  "zhuyin": "「 ㄨˊ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-06.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 吾"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-15",
+  "text": "吾人",
+  "zhuyin": "ㄨˊ ㄖㄣˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[吾].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-16",
+  "text": "吾輩",
+  "zhuyin": "ㄨˊ ㄅㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[吾].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-12",
+  "text": "吾人應當努力。",
+  "zhuyin": "ㄨˊ ㄖㄣˊ ㄧㄥ ㄉㄤ ㄋㄨˇ ㄌㄧˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-12.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[吾].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-char-08",
+  "text": "遂，遂願的遂",
+  "zhuyin": "ㄙㄨㄟˋ， ㄙㄨㄟˋ ㄩㄢˋ ˙ㄉㄜ ㄙㄨㄟˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（遂）"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-done-07",
+  "text": "「遂」學完了！",
+  "zhuyin": "「 ㄙㄨㄟˋ」 ㄒㄩㄝˊ ㄨㄢˊ ˙ㄌㄜ！",
+  "kind": "char_done",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "生字流程完成回地圖時（App onFinish）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-done-07.mp3",
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 遂"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-17",
+  "text": "遂願",
+  "zhuyin": "ㄙㄨㄟˋ ㄩㄢˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-17.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[遂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-18",
+  "text": "順遂",
+  "zhuyin": "ㄕㄨㄣˋ ㄙㄨㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-18.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[遂].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-13",
+  "text": "他終於遂願了。",
+  "zhuyin": "ㄊㄚ ㄓㄨㄥ ㄩˊ ㄙㄨㄟˋ ㄩㄢˋ ˙ㄌㄜ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-13.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[遂].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l06-char-11",
+  "text": "諷，嘲諷的諷",
+  "file": "public/voice/hanlin-g6-a-l06/hanlin-g6-a-l06-char-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（諷）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l06-done-09",
+  "text": "「諷」學完了！",
+  "file": "public/voice/hanlin-g6-a-l06/hanlin-g6-a-l06-done-09.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 諷"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l06-wordy-07",
+  "text": "諷刺",
+  "file": "public/voice/hanlin-g6-a-l06/hanlin-g6-a-l06-wordy-07.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[諷].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-a-l06-word-02",
+  "text": "嘲諷",
+  "file": "public/voice/hanlin-g6-a-l06/hanlin-g6-a-l06-word-02.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[諷].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-14",
+  "text": "寓言諷刺虛張聲勢的人。",
+  "zhuyin": "ㄩˋ ㄧㄢˊ ㄈㄥˋ ㄘˋ ㄒㄩ ㄓㄤ ㄕㄥ ㄕˋ ˙ㄉㄜ ㄖㄣˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-14.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[諷].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l07-char-12",
+  "text": "蔽，掩蔽的蔽",
+  "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-char-12.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（蔽）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l07-done-11",
+  "text": "「蔽」學完了！",
+  "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-done-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 蔽"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-19",
+  "text": "蒙蔽",
+  "zhuyin": "ㄇㄥˊ ㄅㄧˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-19.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[蔽].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l07-word-11",
+  "text": "掩蔽",
+  "file": "public/voice/hanlin-g6-b-l07/hanlin-g6-b-l07-word-11.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[蔽].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-15",
+  "text": "烏雲蔽日。",
+  "zhuyin": "ㄨ ㄩㄣˊ ㄅㄧˋ ㄖˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-15.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[蔽].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l06-char-18",
+  "text": "妨，不妨的妨",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-char-18.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（妨）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l06-done-17",
+  "text": "「妨」學完了！",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-done-17.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 妨"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l06-word-16",
+  "text": "不妨",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-word-16.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[妨].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l05-word-28",
+  "text": "妨礙",
+  "file": "public/voice/hanlin-g5-b-l05/hanlin-g5-b-l05-word-28.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[妨].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g6-b-l06-sent-20",
+  "text": "不妨試試看，或許會有新發現。",
+  "file": "public/voice/hanlin-g6-b-l06/hanlin-g6-b-l06-sent-20.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[妨].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l12-char-08",
+  "text": "虛，虛弱的虛",
+  "file": "public/voice/hanlin-g5-b-l12/hanlin-g5-b-l12-char-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（虛）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-b-l12-done-08",
+  "text": "「虛」學完了！",
+  "file": "public/voice/hanlin-g5-b-l12/hanlin-g5-b-l12-done-08.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 虛"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-20",
+  "text": "虛張聲勢",
+  "zhuyin": "ㄒㄩ ㄓㄤ ㄕㄥ ㄕˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-20.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[虛].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-21",
+  "text": "虛偽",
+  "zhuyin": "ㄒㄩ ㄨㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-21.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[虛].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-16",
+  "text": "他虛張聲勢嚇人。",
+  "zhuyin": "ㄊㄚ ㄒㄩ ㄓㄤ ㄕㄥ ㄕˋ ㄒㄧㄚˋ ㄖㄣˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-16.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[虛].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-a-l09-char-06",
+  "text": "誘，引誘的誘",
+  "file": "public/voice/hanlin-g5-a-l09/hanlin-g5-a-l09-char-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字頁（CharFlow/stroke，筆順動畫與「念」按鈕）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[].say（誘）"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-a-l09-done-06",
+  "text": "「誘」學完了！",
+  "file": "public/voice/hanlin-g5-a-l09/hanlin-g5-a-l09-done-06.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "char_done",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "生字流程完成回地圖時（App onFinish）",
+    "source": "src/App.tsx say 展開：kangxuan-g6-a-l08 誘"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-word-22",
+  "text": "誘導",
+  "zhuyin": "ㄧㄡˋ ㄉㄠˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-word-22.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[誘].words[]"
+   }
+  ]
+ },
+ {
+  "id": "hanlin-g5-a-l09-word-10",
+  "text": "引誘",
+  "file": "public/voice/hanlin-g5-a-l09/hanlin-g5-a-l09-word-10.mp3",
+  "alias": true,
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[誘].words[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-sent-17",
+  "text": "老師誘導學生思考。",
+  "zhuyin": "ㄌㄠˇ ㄕ ㄧㄡˋ ㄉㄠˇ ㄒㄩㄝˊ ㄕㄥ ㄙ ㄎㄠˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-sent-17.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
+    "source": "public/content/kangxuan-g6-a-l08.json chars[誘].sentences[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-01",
+  "text": "答對了！戰國策是古書。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄢˋ ㄍㄨㄛˊ ㄘㄜˋ ㄕˋ ㄍㄨˇ ㄕㄨ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-01.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-02",
+  "text": "答對了！劉向編了戰國策。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄌㄧㄡˊ ㄒㄧㄤˋ ㄅㄧㄢ ˙ㄌㄜ ㄓㄢˋ ㄍㄨㄛˊ ㄘㄜˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-02.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-03",
+  "text": "答對了！學者編纂辭典。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄩㄝˊ ㄓㄜˇ ㄅㄧㄢ ㄗㄨㄢˇ ㄘˊ ㄉㄧㄢˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-03.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-04",
+  "text": "答對了！寓言故事很有趣。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˋ ㄧㄢˊ ㄍㄨˋ ㄕˋ ㄏㄣˇ ㄧㄡˇ ㄑㄩˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-04.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-05",
+  "text": "答對了！鷸蚌相爭，漁翁得利。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄩˊ ㄨㄥ ˙ㄉㄜ ㄌㄧˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-05.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[0].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-06",
+  "text": "答對了！鷸蚌相爭，兩敗俱傷。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄌㄧㄤˇ ㄅㄞˋ ㄐㄩˋ ㄕㄤ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-06.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-07",
+  "text": "答對了！他記述旅行見聞。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄐㄧˋ ㄕㄨˋ ㄌㄩˇ ㄒㄧㄥˊ ㄐㄧㄢˋ ㄨㄣˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-08",
+  "text": "答對了！他家世顯赫。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄐㄧㄚ ㄕˋ ㄒㄧㄢˇ ㄏㄜˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-09",
+  "text": "答對了！小動物畏懼老虎。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄠˇ ㄉㄨㄥˋ ㄨˋ ㄨㄟˋ ㄐㄩˋ ㄌㄠˇ ㄏㄨˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-09.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-10",
+  "text": "答對了！她詢問老師問題。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄒㄩㄣˊ ㄨㄣˋ ㄌㄠˇ ㄕ ㄨㄣˋ ㄊㄧˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-10.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-11",
+  "text": "答對了！子曰：學而時習之。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄗˇ ㄩㄝ： ㄒㄩㄝˊ ㄦˊ ㄕˊ ㄒㄧˊ ㄓ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-11.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-12",
+  "text": "答對了！吾人應當努力。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨˊ ㄖㄣˊ ㄧㄥ ㄉㄤ ㄋㄨˇ ㄌㄧˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-12.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-13",
+  "text": "答對了！他終於遂願了。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄓㄨㄥ ㄩˊ ㄙㄨㄟˋ ㄩㄢˋ ˙ㄌㄜ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-13.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-14",
+  "text": "答對了！寓言諷刺虛張聲勢的人。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˋ ㄧㄢˊ ㄈㄥˋ ㄘˋ ㄒㄩ ㄓㄤ ㄕㄥ ㄕˋ ˙ㄉㄜ ㄖㄣˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-15",
+  "text": "答對了！烏雲蔽日。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨ ㄩㄣˊ ㄅㄧˋ ㄖˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-15.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-16",
+  "text": "答對了！不妨試試看，或許會有新發現。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄅㄨˋ ㄈㄤˊ ㄕˋ ㄕˋ ㄎㄢˋ， ㄏㄨㄛˋ ㄒㄩˇ ㄏㄨㄟˋ ㄧㄡˇ ㄒㄧㄣ ㄈㄚ ㄒㄧㄢˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-17",
+  "text": "答對了！他虛張聲勢嚇人。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄒㄩ ㄓㄤ ㄕㄥ ㄕˋ ㄒㄧㄚˋ ㄖㄣˊ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-17.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-quiz-18",
+  "text": "答對了！老師誘導學生思考。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄌㄠˇ ㄕ ㄧㄡˋ ㄉㄠˇ ㄒㄩㄝˊ ㄕㄥ ㄙ ㄎㄠˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-quiz-18.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g6-a-l08.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-story-01",
+  "text": "森林裡，狐狸遇見了老虎。",
+  "zhuyin": "ㄙㄣ ㄌㄧㄣˊ ㄌㄧˇ， ㄏㄨˊ ㄌㄧˊ ㄩˋ ㄐㄧㄢˋ ˙ㄌㄜ ㄌㄠˇ ㄏㄨˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-story-01.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l08.json story.pages[0]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-story-02",
+  "text": "狐狸虛張聲勢，說百獸都怕牠。",
+  "zhuyin": "ㄏㄨˊ ㄌㄧˊ ㄒㄩ ㄓㄤ ㄕㄥ ㄕˋ， ㄕㄨㄛ ㄅㄞˇ ㄕㄡˋ ㄉㄡ ㄆㄚˋ ㄊㄚ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-story-02.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l08.json story.pages[1]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-story-03",
+  "text": "老虎跟在後面，動物紛紛逃跑。",
+  "zhuyin": "ㄌㄠˇ ㄏㄨˇ ㄍㄣ ㄗㄞˋ ㄏㄡˋ ㄇㄧㄢˋ， ㄉㄨㄥˋ ㄨˋ ㄈㄣ ㄈㄣ ㄊㄠˊ ㄆㄠˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-story-03.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l08.json story.pages[2]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-story-04",
+  "text": "老虎被蒙蔽了，以為狐狸很厲害。",
+  "zhuyin": "ㄌㄠˇ ㄏㄨˇ ㄅㄟˋ ㄇㄥˊ ㄅㄧˋ ˙ㄌㄜ， ㄧˇ ㄨㄟˊ ㄏㄨˊ ㄌㄧˊ ㄏㄣˇ ㄌㄧˋ ㄏㄞˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-story-04.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l08.json story.pages[3]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g6-a-l08-story-05",
+  "text": "原來動物怕的是老虎，不是狐狸。",
+  "zhuyin": "ㄩㄢˊ ㄌㄞˊ ㄉㄨㄥˋ ㄨˋ ㄆㄚˋ ˙ㄉㄜ ㄕˋ ㄌㄠˇ ㄏㄨˇ， ㄅㄨˋ ㄕˋ ㄏㄨˊ ㄌㄧˊ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-a-l08",
+  "screen": "故事書（Storybook，進頁自動念）",
+  "file": "public/voice/kangxuan-g6-a-l08/kangxuan-g6-a-l08-story-05.mp3",
+  "uses": [
+   {
+    "kind": "story",
+    "lesson": "kangxuan-g6-a-l08",
+    "screen": "故事書（Storybook，進頁自動念）",
+    "source": "public/content/kangxuan-g6-a-l08.json story.pages[4]"
+   }
+  ]
  }
 ]
