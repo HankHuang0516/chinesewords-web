@@ -3,8 +3,9 @@
 # 輸入 data/expansion/kangxuan-g4-a-content-src.json（第1-4課圖文先行已合併版：
 # lessons 含 id/lesson/title/theme/chars[char,zhuyin,radical,strokeCount,
 # mainWord,moreWords,example]/textbookWords/storyDraft{title,pages5}）；
-# 產出 public/content/kangxuan-g4-a-l01..l04.json、index 四年級上 kangxuan
-# 條目（ready:false，整冊未開放、語音未齊）、books kangxuan-g4-a gaps 更新、
+# 產出 public/content/kangxuan-g4-a-l01..l08.json、data/content-index.d/
+# kangxuan-g4-a.json 分片（ready:false，整冊未開放、語音未齊；public/content/
+# index.json 不存 git、由 gen-content-index 照分片產生）、books gaps 更新、
 # docs/art/manifest.json 本課條目。ruby/筆順複用 build_nani_g4 的
 # annotate/hanzi_writer；REVIEW 非空即失敗。注音照簡編本首列與 content-src
 # askZhuyinDecisions 定案（muse-15 已核），詞語 ruby 直接用 content-src 給的
@@ -274,7 +275,6 @@ FALLBACK_EXAMPLES = {
 
 def main():
     src = json.load(open(ROOT/"data/expansion/kangxuan-g4-a-content-src.json", encoding="utf-8"))
-    index = json.load(open(ROOT/"public/content/index.json", encoding="utf-8"))
     books = json.load(open(ROOT/"data/expansion/books.json", encoding="utf-8"))
     manifest = json.load(open(ROOT/"docs/art/manifest.json", encoding="utf-8"))
     # 標準筆畫表補本課新字（簡編本總筆畫，content-src strokeCount 已核）
@@ -313,12 +313,15 @@ def main():
         order_path.write_text(text, encoding="utf-8")
         print("stroke-order checked 補", "".join(new_checked))
     errors = []
+    # 已學字：照各冊 content-index 分片 ready 課的課檔 chars（index.json 不存 git）
     learned = set()
-    for g in index["grades"]:
-        if g["grade"] == 4: continue
-        for t in g.get("terms") or []:
-            for e in t.get("lessons") or []:
-                if e.get("ready"): learned |= set(e.get("chars") or "")
+    for shard_path in sorted((ROOT / "data/content-index.d").glob("*.json")):
+        shard = json.load(open(shard_path, encoding="utf-8"))
+        if shard["grade"] == 4: continue
+        for e in shard["lessons"]:
+            if e.get("ready"):
+                lesson = json.load(open(ROOT / "public" / e["file"], encoding="utf-8"))
+                learned |= {c["char"] for c in lesson["chars"]}
     new_entries = []
     for L in src["lessons"]:
         lid = L["id"]; icon = ICONS[lid]
@@ -398,9 +401,9 @@ def main():
                "title": L["title"], "theme": L["theme"], "groups": groups, "chars": chars_out,
                "quizzes": quizzes, "story": story, "examples": examples, "dictation": dictation}
         json.dump(out, open(ROOT/f"public/content/{lid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        new_entries.append({"id": lid, "term": "上", "lesson": L["lesson"], "title": L["title"],
-            "chars": "".join(order), "ready": False, "theme": L["theme"], "icon": icon,
-            "file": f"content/{lid}.json", "publisher": "kangxuan"})
+        # 分片只寫 id/file/icon/ready，theme 與課檔相同不寫（gen-content-index 照課檔算）
+        new_entries.append({"id": lid, "file": f"content/{lid}.json",
+            "icon": icon, "ready": False})
         # art manifest 本課條目（先移除舊的同課條目再加，合併式）
         manifest["entries"] = [e for e in manifest["entries"] if e.get("lesson") != lid]
         def add(eid, kind, art, maxb, screens):
@@ -419,15 +422,14 @@ def main():
                 maxb, ["課程地圖"])
         learned |= set(order)
         print(lid, L["title"], len(order), "字", sum(len(q["items"]) for q in quizzes), "題 ready:false")
-    # index 合併：四年級上移除舊 kangxuan 條目後尾端加新條目，重算兩數
-    for g in index["grades"]:
-        if g["grade"] != 4: continue
-        for t in g["terms"]:
-            if t["term"] == "上":
-                t["lessons"] = [e for e in t["lessons"] if e.get("publisher") != "kangxuan"] + new_entries
-        g["lessonCount"] = sum(len(t["lessons"]) for t in g["terms"])
-        g["charCount"] = sum(len(e.get("chars") or "") for t in g["terms"] for e in t["lessons"])
-    json.dump(index, open(ROOT/"public/content/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 分片：本冊課次照 content-src 全寫（第9-12課加入 src 後自動補齊），
+    # public/content/index.json 不存 git、不寫回（gen-derived 照分片產生）
+    shard = {"publisher": "kangxuan", "grade": 4, "term": "上", "group": 0,
+             "order": 2, "lessons": new_entries}
+    shard_path = ROOT / "data/content-index.d/kangxuan-g4-a.json"
+    shard_path.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(shard, open(shard_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(shard_path, "a", encoding="utf-8").write("\n")
     for b in books["books"]:
         if b["bookId"] == "kangxuan-g4-a":
             b["status"] = "in-progress"
