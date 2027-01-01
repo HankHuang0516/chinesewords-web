@@ -1,7 +1,6 @@
 // 看板 #210：南一一年級來源對照（教育百科查證表 vs 課檔/index/books）全數檢查，
 // 並證明故意改錯一字會失敗（抽樣不算過）。
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { validateNaniSource } from '../scripts/check-nani-source.mjs';
 import { readJsonShared } from '../scripts/shared-data.mjs';
 

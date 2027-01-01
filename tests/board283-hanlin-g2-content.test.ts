@@ -1,7 +1,6 @@
 // 看板 #283：翰林二年級內容資料檔（#233 來源 vs 內容檔）全數檢查，
 // 並證明故意缺字/錯注音/重複 id 會失敗（抽樣不算過）。
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { validateHanlinG2 } from '../scripts/check-hanlin-g2-content.mjs';
 import { readJsonShared } from '../scripts/shared-data.mjs';
 

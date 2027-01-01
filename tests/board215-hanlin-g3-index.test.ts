@@ -1,6 +1,5 @@
 // 看板 #215 open片：翰林三年級 index/books 開放（語音 #398、圖片 #399 已結案，24課 ready、books live）。
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { readJsonShared } from '../scripts/shared-data.mjs';
 const readJson = (rel: string) => readJsonShared(rel);
 const index = readJson('public/content/index.json');

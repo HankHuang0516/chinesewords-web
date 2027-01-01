@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { storyArtId } from '../src/art/Art';
 import { readJsonShared } from '../scripts/shared-data.mjs';

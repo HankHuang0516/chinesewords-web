@@ -3,7 +3,6 @@
 // hanzi-writer-data、index/books 本年級條目）全數檢查，並證明故意缺字/
 // 錯注音/重複 id/缺一課/改 blank/刪 quizBank/標 open 會失敗（抽樣不算過）。
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { validateNaniG5Content } from '../scripts/check-nani-g5-content.mjs';
 import { readJsonShared } from '../scripts/shared-data.mjs';
 

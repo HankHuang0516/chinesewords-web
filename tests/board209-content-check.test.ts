@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { validateContent } from '../scripts/check-content.mjs';
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 import { assertExpectedCovers, emptyTotals, gradeKeyOfLessonId, loadExpected, sumExpected, METRICS } from './expected/load';
