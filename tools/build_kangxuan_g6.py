@@ -65,6 +65,12 @@ for L in source['lessons']:
         if not e['strokeCheck'] and not e['strokeNote']:
             e['strokeNote']=f"筆順 {len(hw['strokes'])} 筆，字典 {official['strokeCount']} 畫"
         e['words']=[{'w':w,'ruby':annotate(w,f'{lid} {ch} 詞語')} for w in words]
+        others={}
+        for w in e['words']:
+            for r in w['ruby']:
+                if r['c']==ch and r['z'] and r['z']!=zhuyin and '˙' not in r['z']:
+                    others.setdefault(r['z'],[]).append(w['w'])
+        e['otherReadings']=[[z,ws] for z,ws in others.items()]
         for w in e['words']:
             for r in w['ruby']:
                 base=lambda z:z.replace('˙','').rstrip('ˊˇˋ')
