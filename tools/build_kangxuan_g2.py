@@ -263,7 +263,7 @@ for grade in index['grades']:
         total_chars += sum(len(e['chars']) for e in term['lessons'])
     grade['lessonCount'] = total_lessons
     grade['charCount'] = total_chars
-for _t,_s in (('上','a'),('下','b')): update_content_index_volume('nani-g2-'+_s, index_entries[_t], root)
+# 逐句圖未齊前不進 index（add=[] 閘）：不寫 kangxuan-g2 冊檔，更不可寫進 nani-g2 冊檔；圖齊後才把 index_entries 寫入 kangxuan-g2 冊檔
 print('index 二年級合計', total_lessons, '課', total_chars, '字（南一）')
 if REVIEW:
     print('注音預設讀音待人工核對', len(REVIEW), '項：')

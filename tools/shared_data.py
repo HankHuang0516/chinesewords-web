@@ -1,7 +1,8 @@
 """看板卡 1571：共用定稿資料「原檔＋每冊一檔」讀時合併（Python 版，規則同 scripts/shared-data.mjs）。
 
 新冊資料放 <原檔名去 .json>.d/<冊名>.json；原檔保留舊內容、以後不再加東西。
-同一個字/詞在兩檔寫不同的值就報錯，列出是哪兩檔。
+同一個字/詞在兩冊 .d 檔寫不同的值就報錯，列出是哪兩檔；
+.d patch 蓋原檔既有值（覆寫語意：更新 manifestCount、books status、注音覆寫詞），跨冊仍衝突。
 """
 import json
 import os
@@ -28,7 +29,7 @@ def _key_of(item):
     return None
 
 
-def _merge(a, b, path, file_a, file_b):
+def _merge(a, b, path, file_a, file_b, override=False):
     if a == b:
         return a
     key = path.rsplit('.', 1)[-1]
@@ -39,18 +40,21 @@ def _merge(a, b, path, file_a, file_b):
         for file, counts in ((file_a, a), (file_b, b)):
             for n, chars in counts.items():
                 for ch in chars:
-                    if ch in seen and seen[ch][0] != n:
+                    if ch in seen and seen[ch][0] != n and not override:
                         raise ValueError(
                             f"共用資料衝突：字「{ch}」筆畫數 {seen[ch][0]}（{seen[ch][1]}）vs {n}（{file}）")
                     seen[ch] = (n, file)
         ordered = dict(a)
+        if override:
+            moved = ''.join(b.values())
+            ordered = {n: ''.join(ch for ch in chars if ch not in moved) for n, chars in ordered.items()}
         for n, chars in b.items():
             ordered[n] = ordered.get(n, '') + ''.join(ch for ch in chars if ch not in ordered.get(n, ''))
-        return ordered
+        return {n: chars for n, chars in ordered.items() if chars}
     if isinstance(a, dict) and isinstance(b, dict):
         out = dict(a)
         for k, v in b.items():
-            out[k] = _merge(out[k], v, f"{path}.{k}" if path else k, file_a, file_b) if k in out else v
+            out[k] = _merge(out[k], v, f"{path}.{k}" if path else k, file_a, file_b, override) if k in out else v
         return out
     if isinstance(a, list) and isinstance(b, list):
         out = list(a)
@@ -58,16 +62,18 @@ def _merge(a, b, path, file_a, file_b):
         for item in b:
             k = _key_of(item)
             if k and k in index:
-                out[index[k]] = _merge(out[index[k]], item, path, file_a, file_b)
+                out[index[k]] = _merge(out[index[k]], item, path, file_a, file_b, override)
             elif item not in out:
                 out.append(item)
         return out
+    if override:
+        return b
     raise ValueError(
         f"共用資料衝突：{path or '(root)'} 在 {file_a} 與 {file_b} 寫了不同的值（{a!r} vs {b!r}）")
 
 
-def merge_shared_data(base, extra, file_a, file_b):
-    merged = _merge(base, extra, '', file_a, file_b)
+def merge_shared_data(base, extra, file_a, file_b, override=False):
+    merged = _merge(base, extra, '', file_a, file_b, override)
     if isinstance(merged, dict) and isinstance(merged.get('entries'), list) and 'total' in merged:
         merged['total'] = len(merged['entries'])
         if isinstance(merged.get('counts'), dict):
@@ -82,38 +88,38 @@ def merge_shared_data(base, extra, file_a, file_b):
 def _check_conflicts(files):
     seen = {}
 
-    def walk(value, path, file):
+    def walk(value, path, file, is_patch):
         key = path.rsplit('.', 1)[-1]
         if path == 'counts' and isinstance(value, dict) and all(isinstance(v, str) for v in value.values()):
             for n, chars in value.items():
                 for ch in chars:
                     at = f'counts.{ch}'
-                    if at in seen and seen[at][0] != n:
+                    if at in seen and seen[at][0] != n and seen[at][2]:
                         raise ValueError(
                             f"共用資料衝突：字「{ch}」筆畫數 {seen[at][0]}（{seen[at][1]}）vs {n}（{file}）")
-                    seen[at] = (n, file)
+                    seen[at] = (n, file, is_patch)
             return
         if isinstance(value, dict):
             for k, v in value.items():
-                walk(v, f'{path}.{k}' if path else k, file)
+                walk(v, f'{path}.{k}' if path else k, file, is_patch)
             return
         if isinstance(value, list):
             for item in value:
                 k = _key_of(item)
                 if k:
-                    walk(item, f'{path}[{k}]', file)
+                    walk(item, f'{path}[{k}]', file, is_patch)
             return
         if isinstance(value, str) and key in _CHAR_SET_KEYS:
             return
         if path == 'total' or path.startswith('counts.'):
             return
-        if path in seen and seen[path][0] != value:
+        if path in seen and seen[path][0] != value and seen[path][2]:
             raise ValueError(
                 f"共用資料衝突：{path} 在 {seen[path][1]} 與 {file} 寫了不同的值（{seen[path][0]!r} vs {value!r}）")
-        seen[path] = (value, file)
+        seen[path] = (value, file, is_patch)
 
-    for file, data in files:
-        walk(data, '', file)
+    for i, (file, data) in enumerate(files):
+        walk(data, '', file, i > 0)  # 第一個是原檔，.d patch 可蓋原檔；patch 互衝才報錯
 
 
 def load_shared_json(rel, root='.'):
@@ -130,7 +136,7 @@ def load_shared_json(rel, root='.'):
     _check_conflicts(files)
     merged = files[0][1]
     for file, extra in files[1:]:
-        merged = merge_shared_data(merged, extra, rel, file)
+        merged = merge_shared_data(merged, extra, rel, file, override=True)
     return merged
 
 
@@ -155,7 +161,7 @@ def save_volume_patch(rel, volume, patch, root='.'):
     merged = patch
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
-            merged = merge_shared_data(json.load(f), patch, path, volume)
+            merged = merge_shared_data(json.load(f), patch, path, volume, override=True)  # 同冊新值蓋舊值
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
         f.write('\n')
