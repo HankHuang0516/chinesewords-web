@@ -63,9 +63,13 @@ for step in range(1 if EV else 2):
             open(f, 'w').write(''.join((json.dumps({k: v for k, v in x.items() if k != 'r'}, ensure_ascii=False) + '\n' for x in L[c:c + 90])))
             gen(f, O + 'wav', ENV)
             print(time.strftime('%m/%d %H:%M:%S'), f'補錄第 {step + 1} 輪 {min(c + 90, len(L))}/{len(L)}', flush=True)
-        sj = O + f's{step}.json'
-        json.dump([{'id': x['id'], 'text': x['text'], 'target': __import__('speedrules').sentence(x['r']['lesson'])} for x in L], open(sj, 'w'), ensure_ascii=False)
-        subprocess.run([PY, T_ + 'slowrate.py', sj, O + 'wav', O + 'slow'], env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sh = lambda x: len(ZH.findall(x['text'])) <= 4
+        for kind, sub in (('s', [x for x in L if not sh(x)]), ('w', [x for x in L if sh(x)])):
+            if not sub:
+                continue
+            sj = O + f'{kind}{step}.json'
+            json.dump([{'id': x['id'], 'text': x['text'], **({'take': x['id']} if kind == 'w' else {'target': __import__('speedrules').sentence(x['r']['lesson'])})} for x in sub], open(sj, 'w'), ensure_ascii=False)
+            subprocess.run([PY, T_ + ('slowhift.py' if kind == 'w' else 'slowrate.py'), sj, O + 'wav', O + 'slow'], env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         F = []
         for x in L:
             y = norm(whole(clean(load(O + f"slow/{x['id']}.wav"))[0]))
