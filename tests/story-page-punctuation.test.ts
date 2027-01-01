@@ -82,6 +82,12 @@ describe('來源檔的故事與標點（12/27）', () => {
   it('來源檔的故事跟正式內容一樣，引號成對', () => {
     const wrong: string[] = [];
     let checked = 0;
+    // 未開放冊（in-progress／not-started）正式內容還沒產出：只查來源故事引號成對，
+    // 不跟不存在的正式檔比；已開放冊缺正式檔照樣算錯，不放行。
+    const bookStatus = new Map<string, string>();
+    for (const b of json<{ books: { status: string; expectedLessonIds?: string[] | null }[] }>('data/expansion/books.json').books) {
+      for (const id of b.expectedLessonIds ?? []) bookStatus.set(id, b.status);
+    }
     for (const [f, data] of files) {
       const { lessons, ...own } = data as Source & { lessons?: Source[] | Record<string, Source> };
       const list: [string, Source][] = Array.isArray(lessons) ? lessons.map(l => [l.id ?? '', l]) : Object.entries(lessons ?? {});
@@ -89,6 +95,13 @@ describe('來源檔的故事與標點（12/27）', () => {
       for (const [id, l] of list) {
         const story = l.story ?? l;
         if (!story.pages && (!l.story || story.text === undefined)) continue;
+        if (!existsSync(`public/content/${id}.json`)) {
+          const status = bookStatus.get(id);
+          const sourceText = story.pages ? story.pages.map(p => typeof p === 'string' ? p : p.text).join('') : story.text ?? '';
+          if ((status !== 'in-progress' && status !== 'not-started') || !quotes(sourceText)) wrong.push(`${f} ${id}`);
+          checked += 1;
+          continue;
+        }
         const pages = json<{ story: { pages: StoryPage[] } }>(`public/content/${id}.json`).story.pages.map(p => p.text);
         const same = story.pages ? JSON.stringify(story.pages.map(p => typeof p === 'string' ? p : p.text)) === JSON.stringify(pages)
           : story.text === pages.join('');
