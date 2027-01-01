@@ -1,0 +1,4033 @@
+{
+ "id": "kangxuan-g3-a-l04",
+ "version": "康軒",
+ "grade": 3,
+ "term": "上",
+ "lesson": 4,
+ "title": "小丑魚和海葵",
+ "theme": "小丑魚和海葵",
+ "groups": [
+  [
+   "擺",
+   "露",
+   "懷",
+   "準",
+   "射"
+  ],
+  [
+   "刺",
+   "痛",
+   "使",
+   "毒",
+   "欺"
+  ],
+  [
+   "負",
+   "感",
+   "遇",
+   "危",
+   "丑"
+  ],
+  [
+   "葵",
+   "觸"
+  ]
+ ],
+ "chars": [
+  {
+   "char": "擺",
+   "kind": "write",
+   "zhuyin": "ㄅㄞˇ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "擺",
+     "ruby": [
+      {
+       "c": "擺",
+       "z": "ㄅㄞˇ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "海藻在水中輕輕搖擺。",
+     "ruby": [
+      {
+       "c": "海",
+       "z": null
+      },
+      {
+       "c": "藻",
+       "z": null
+      },
+      {
+       "c": "在",
+       "z": null
+      },
+      {
+       "c": "水",
+       "z": null
+      },
+      {
+       "c": "中",
+       "z": null
+      },
+      {
+       "c": "輕",
+       "z": null
+      },
+      {
+       "c": "輕",
+       "z": null
+      },
+      {
+       "c": "搖",
+       "z": null
+      },
+      {
+       "c": "擺",
+       "z": "ㄅㄞˇ"
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：海藻在水中輕輕搖擺"
+    }
+   ],
+   "say": "擺，擺的擺"
+  },
+  {
+   "char": "露",
+   "kind": "write",
+   "zhuyin": "ㄌㄡˋ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "露",
+     "ruby": [
+      {
+       "c": "露",
+       "z": "ㄌㄡˋ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "海水退了，露出濕沙",
+     "ruby": [
+      {
+       "c": "海",
+       "z": null
+      },
+      {
+       "c": "水",
+       "z": null
+      },
+      {
+       "c": "退",
+       "z": null
+      },
+      {
+       "c": "了",
+       "z": null
+      },
+      {
+       "c": "，",
+       "z": null
+      },
+      {
+       "c": "露",
+       "z": "ㄌㄡˋ"
+      },
+      {
+       "c": "出",
+       "z": null
+      },
+      {
+       "c": "濕",
+       "z": null
+      },
+      {
+       "c": "沙",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：海水退了，露出濕沙"
+    }
+   ],
+   "say": "露，露的露"
+  },
+  {
+   "char": "懷",
+   "kind": "write",
+   "zhuyin": "ㄏㄨㄞˊ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "懷",
+     "ruby": [
+      {
+       "c": "懷",
+       "z": "ㄏㄨㄞˊ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "他懷著期待的心情出發。",
+     "ruby": [
+      {
+       "c": "他",
+       "z": null
+      },
+      {
+       "c": "懷",
+       "z": "ㄏㄨㄞˊ"
+      },
+      {
+       "c": "著",
+       "z": null
+      },
+      {
+       "c": "期",
+       "z": null
+      },
+      {
+       "c": "待",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "心",
+       "z": null
+      },
+      {
+       "c": "情",
+       "z": null
+      },
+      {
+       "c": "出",
+       "z": null
+      },
+      {
+       "c": "發",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：他懷著期待的心情出發"
+    }
+   ],
+   "say": "懷，懷的懷"
+  },
+  {
+   "char": "準",
+   "kind": "write",
+   "zhuyin": "ㄓㄨㄣˇ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "準",
+     "ruby": [
+      {
+       "c": "準",
+       "z": "ㄓㄨㄣˇ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "媽媽揉麵團準備做饅頭。",
+     "ruby": [
+      {
+       "c": "媽",
+       "z": null
+      },
+      {
+       "c": "媽",
+       "z": null
+      },
+      {
+       "c": "揉",
+       "z": null
+      },
+      {
+       "c": "麵",
+       "z": null
+      },
+      {
+       "c": "團",
+       "z": null
+      },
+      {
+       "c": "準",
+       "z": "ㄓㄨㄣˇ"
+      },
+      {
+       "c": "備",
+       "z": null
+      },
+      {
+       "c": "做",
+       "z": null
+      },
+      {
+       "c": "饅",
+       "z": null
+      },
+      {
+       "c": "頭",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：媽媽揉麵團準備做饅頭"
+    }
+   ],
+   "say": "準，準的準"
+  },
+  {
+   "char": "射",
+   "kind": "write",
+   "zhuyin": "ㄕㄜˋ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "射",
+     "ruby": [
+      {
+       "c": "射",
+       "z": "ㄕㄜˋ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "陽光照射進教室，暖洋洋的。",
+     "ruby": [
+      {
+       "c": "陽",
+       "z": null
+      },
+      {
+       "c": "光",
+       "z": null
+      },
+      {
+       "c": "照",
+       "z": null
+      },
+      {
+       "c": "射",
+       "z": "ㄕㄜˋ"
+      },
+      {
+       "c": "進",
+       "z": null
+      },
+      {
+       "c": "教",
+       "z": null
+      },
+      {
+       "c": "室",
+       "z": null
+      },
+      {
+       "c": "，",
+       "z": null
+      },
+      {
+       "c": "暖",
+       "z": null
+      },
+      {
+       "c": "洋",
+       "z": null
+      },
+      {
+       "c": "洋",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：陽光照射進教室，暖洋洋的"
+    }
+   ],
+   "say": "射，射的射"
+  },
+  {
+   "char": "刺",
+   "kind": "write",
+   "zhuyin": "ㄘˋ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "刺",
+     "ruby": [
+      {
+       "c": "刺",
+       "z": "ㄘˋ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "玫瑰的刺很尖",
+     "ruby": [
+      {
+       "c": "玫",
+       "z": null
+      },
+      {
+       "c": "瑰",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "刺",
+       "z": "ㄘˋ"
+      },
+      {
+       "c": "很",
+       "z": null
+      },
+      {
+       "c": "尖",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：玫瑰的刺很尖"
+    }
+   ],
+   "say": "刺，刺的刺"
+  },
+  {
+   "char": "痛",
+   "kind": "write",
+   "zhuyin": "ㄊㄨㄥˋ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "痛",
+     "ruby": [
+      {
+       "c": "痛",
+       "z": "ㄊㄨㄥˋ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "傷口的疼痛慢慢減輕了。",
+     "ruby": [
+      {
+       "c": "傷",
+       "z": null
+      },
+      {
+       "c": "口",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "疼",
+       "z": null
+      },
+      {
+       "c": "痛",
+       "z": "ㄊㄨㄥˋ"
+      },
+      {
+       "c": "慢",
+       "z": null
+      },
+      {
+       "c": "慢",
+       "z": null
+      },
+      {
+       "c": "減",
+       "z": null
+      },
+      {
+       "c": "輕",
+       "z": null
+      },
+      {
+       "c": "了",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：傷口的疼痛慢慢減輕了"
+    }
+   ],
+   "say": "痛，痛的痛"
+  },
+  {
+   "char": "使",
+   "kind": "write",
+   "zhuyin": "ㄕˇ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "使",
+     "ruby": [
+      {
+       "c": "使",
+       "z": "ㄕˇ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "使用電腦前要先洗乾淨雙手。",
+     "ruby": [
+      {
+       "c": "使",
+       "z": "ㄕˇ"
+      },
+      {
+       "c": "用",
+       "z": null
+      },
+      {
+       "c": "電",
+       "z": null
+      },
+      {
+       "c": "腦",
+       "z": null
+      },
+      {
+       "c": "前",
+       "z": null
+      },
+      {
+       "c": "要",
+       "z": null
+      },
+      {
+       "c": "先",
+       "z": null
+      },
+      {
+       "c": "洗",
+       "z": null
+      },
+      {
+       "c": "乾",
+       "z": null
+      },
+      {
+       "c": "淨",
+       "z": null
+      },
+      {
+       "c": "雙",
+       "z": null
+      },
+      {
+       "c": "手",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：使用電腦前要先洗乾淨雙手"
+    }
+   ],
+   "say": "使，使的使"
+  },
+  {
+   "char": "毒",
+   "kind": "write",
+   "zhuyin": "ㄉㄨˊ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "毒",
+     "ruby": [
+      {
+       "c": "毒",
+       "z": "ㄉㄨˊ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "這種野菇有毒，不能吃。",
+     "ruby": [
+      {
+       "c": "這",
+       "z": null
+      },
+      {
+       "c": "種",
+       "z": null
+      },
+      {
+       "c": "野",
+       "z": null
+      },
+      {
+       "c": "菇",
+       "z": null
+      },
+      {
+       "c": "有",
+       "z": null
+      },
+      {
+       "c": "毒",
+       "z": "ㄉㄨˊ"
+      },
+      {
+       "c": "，",
+       "z": null
+      },
+      {
+       "c": "不",
+       "z": null
+      },
+      {
+       "c": "能",
+       "z": null
+      },
+      {
+       "c": "吃",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：這種野菇有毒，不能吃"
+    }
+   ],
+   "say": "毒，毒的毒"
+  },
+  {
+   "char": "欺",
+   "kind": "write",
+   "zhuyin": "ㄑㄧ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "欺",
+     "ruby": [
+      {
+       "c": "欺",
+       "z": "ㄑㄧ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "欺負弱小是不對的行為。",
+     "ruby": [
+      {
+       "c": "欺",
+       "z": "ㄑㄧ"
+      },
+      {
+       "c": "負",
+       "z": "ㄈㄨˋ"
+      },
+      {
+       "c": "弱",
+       "z": null
+      },
+      {
+       "c": "小",
+       "z": null
+      },
+      {
+       "c": "是",
+       "z": null
+      },
+      {
+       "c": "不",
+       "z": null
+      },
+      {
+       "c": "對",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "行",
+       "z": null
+      },
+      {
+       "c": "為",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：欺負弱小是不對的行為"
+    }
+   ],
+   "say": "欺，欺的欺"
+  },
+  {
+   "char": "負",
+   "kind": "write",
+   "zhuyin": "ㄈㄨˋ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "負",
+     "ruby": [
+      {
+       "c": "負",
+       "z": "ㄈㄨˋ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "爸爸假日負責煮飯。",
+     "ruby": [
+      {
+       "c": "爸",
+       "z": null
+      },
+      {
+       "c": "爸",
+       "z": null
+      },
+      {
+       "c": "假",
+       "z": null
+      },
+      {
+       "c": "日",
+       "z": null
+      },
+      {
+       "c": "負",
+       "z": "ㄈㄨˋ"
+      },
+      {
+       "c": "責",
+       "z": null
+      },
+      {
+       "c": "煮",
+       "z": null
+      },
+      {
+       "c": "飯",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：爸爸假日負責煮飯"
+    }
+   ],
+   "say": "負，負的負"
+  },
+  {
+   "char": "感",
+   "kind": "write",
+   "zhuyin": "ㄍㄢˇ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "感",
+     "ruby": [
+      {
+       "c": "感",
+       "z": "ㄍㄢˇ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "老師說做事要有責任感",
+     "ruby": [
+      {
+       "c": "老",
+       "z": null
+      },
+      {
+       "c": "師",
+       "z": null
+      },
+      {
+       "c": "說",
+       "z": null
+      },
+      {
+       "c": "做",
+       "z": null
+      },
+      {
+       "c": "事",
+       "z": null
+      },
+      {
+       "c": "要",
+       "z": null
+      },
+      {
+       "c": "有",
+       "z": null
+      },
+      {
+       "c": "責",
+       "z": null
+      },
+      {
+       "c": "任",
+       "z": null
+      },
+      {
+       "c": "感",
+       "z": "ㄍㄢˇ"
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：老師說做事要有責任感"
+    }
+   ],
+   "say": "感，感的感"
+  },
+  {
+   "char": "遇",
+   "kind": "write",
+   "zhuyin": "ㄩˋ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "遇",
+     "ruby": [
+      {
+       "c": "遇",
+       "z": "ㄩˋ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "我在路上遇見老朋友",
+     "ruby": [
+      {
+       "c": "我",
+       "z": null
+      },
+      {
+       "c": "在",
+       "z": null
+      },
+      {
+       "c": "路",
+       "z": null
+      },
+      {
+       "c": "上",
+       "z": null
+      },
+      {
+       "c": "遇",
+       "z": "ㄩˋ"
+      },
+      {
+       "c": "見",
+       "z": null
+      },
+      {
+       "c": "老",
+       "z": null
+      },
+      {
+       "c": "朋",
+       "z": null
+      },
+      {
+       "c": "友",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：我在路上遇見老朋友"
+    }
+   ],
+   "say": "遇，遇的遇"
+  },
+  {
+   "char": "危",
+   "kind": "write",
+   "zhuyin": "ㄨㄟˊ",
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "危",
+     "ruby": [
+      {
+       "c": "危",
+       "z": "ㄨㄟˊ"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "text": "這條山路很危險要小心",
+     "ruby": [
+      {
+       "c": "這",
+       "z": null
+      },
+      {
+       "c": "條",
+       "z": null
+      },
+      {
+       "c": "山",
+       "z": null
+      },
+      {
+       "c": "路",
+       "z": null
+      },
+      {
+       "c": "很",
+       "z": null
+      },
+      {
+       "c": "危",
+       "z": "ㄨㄟˊ"
+      },
+      {
+       "c": "險",
+       "z": null
+      },
+      {
+       "c": "要",
+       "z": null
+      },
+      {
+       "c": "小",
+       "z": null
+      },
+      {
+       "c": "心",
+       "z": null
+      }
+     ],
+     "pic": "📖",
+     "art": "生活情境：這條山路很危險要小心"
+    }
+   ],
+   "say": "危，危的危"
+  },
+  {
+   "char": "丑",
+   "kind": "recognize",
+   "zhuyin": null,
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "丑",
+     "ruby": [
+      {
+       "c": "丑",
+       "z": null
+      }
+     ]
+    }
+   ],
+   "sentences": [],
+   "say": "丑，丑的丑"
+  },
+  {
+   "char": "葵",
+   "kind": "recognize",
+   "zhuyin": null,
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "葵",
+     "ruby": [
+      {
+       "c": "葵",
+       "z": null
+      }
+     ]
+    }
+   ],
+   "sentences": [],
+   "say": "葵，葵的葵"
+  },
+  {
+   "char": "觸",
+   "kind": "recognize",
+   "zhuyin": null,
+   "radical": null,
+   "strokeCount": null,
+   "mainWord": null,
+   "moreWords": [],
+   "textbookWords": [],
+   "otherReadings": [],
+   "gloss": [],
+   "hanziWriter": null,
+   "strokeCheck": false,
+   "strokeNote": "筆順資料缺（待補：由既有課檔 stroke_source 或 hanzi-writer-data 補）",
+   "words": [
+    {
+     "w": "觸",
+     "ruby": [
+      {
+       "c": "觸",
+       "z": null
+      }
+     ]
+    }
+   ],
+   "sentences": [],
+   "say": "觸，觸的觸"
+  }
+ ],
+ "words": [],
+ "quizzes": [
+  {
+   "afterChars": [
+    "擺",
+    "露",
+    "懷",
+    "準",
+    "射"
+   ],
+   "items": [
+    {
+     "sentence": "海藻在水中輕輕搖擺。",
+     "blank": 8,
+     "answer": "擺",
+     "options": [
+      "擺",
+      "懷",
+      "準",
+      "射"
+     ],
+     "pic": "📖",
+     "art": "生活情境：海藻在水中輕輕搖擺",
+     "ruby": [
+      {
+       "c": "海",
+       "z": null
+      },
+      {
+       "c": "藻",
+       "z": null
+      },
+      {
+       "c": "在",
+       "z": null
+      },
+      {
+       "c": "水",
+       "z": null
+      },
+      {
+       "c": "中",
+       "z": null
+      },
+      {
+       "c": "輕",
+       "z": null
+      },
+      {
+       "c": "輕",
+       "z": null
+      },
+      {
+       "c": "搖",
+       "z": null
+      },
+      {
+       "c": "擺",
+       "z": "ㄅㄞˇ"
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "海水退了，露出濕沙",
+     "blank": 5,
+     "answer": "露",
+     "options": [
+      "射",
+      "露",
+      "刺",
+      "痛"
+     ],
+     "pic": "📖",
+     "art": "生活情境：海水退了，露出濕沙",
+     "ruby": [
+      {
+       "c": "海",
+       "z": null
+      },
+      {
+       "c": "水",
+       "z": null
+      },
+      {
+       "c": "退",
+       "z": null
+      },
+      {
+       "c": "了",
+       "z": null
+      },
+      {
+       "c": "，",
+       "z": null
+      },
+      {
+       "c": "露",
+       "z": "ㄌㄡˋ"
+      },
+      {
+       "c": "出",
+       "z": null
+      },
+      {
+       "c": "濕",
+       "z": null
+      },
+      {
+       "c": "沙",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "他懷著期待的心情出發。",
+     "blank": 1,
+     "answer": "懷",
+     "options": [
+      "射",
+      "刺",
+      "懷",
+      "痛"
+     ],
+     "pic": "📖",
+     "art": "生活情境：他懷著期待的心情出發",
+     "ruby": [
+      {
+       "c": "他",
+       "z": null
+      },
+      {
+       "c": "懷",
+       "z": "ㄏㄨㄞˊ"
+      },
+      {
+       "c": "著",
+       "z": null
+      },
+      {
+       "c": "期",
+       "z": null
+      },
+      {
+       "c": "待",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "心",
+       "z": null
+      },
+      {
+       "c": "情",
+       "z": null
+      },
+      {
+       "c": "出",
+       "z": null
+      },
+      {
+       "c": "發",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "媽媽揉麵團準備做饅頭。",
+     "blank": 5,
+     "answer": "準",
+     "options": [
+      "刺",
+      "痛",
+      "使",
+      "準"
+     ],
+     "pic": "📖",
+     "art": "生活情境：媽媽揉麵團準備做饅頭",
+     "ruby": [
+      {
+       "c": "媽",
+       "z": null
+      },
+      {
+       "c": "媽",
+       "z": null
+      },
+      {
+       "c": "揉",
+       "z": null
+      },
+      {
+       "c": "麵",
+       "z": null
+      },
+      {
+       "c": "團",
+       "z": null
+      },
+      {
+       "c": "準",
+       "z": "ㄓㄨㄣˇ"
+      },
+      {
+       "c": "備",
+       "z": null
+      },
+      {
+       "c": "做",
+       "z": null
+      },
+      {
+       "c": "饅",
+       "z": null
+      },
+      {
+       "c": "頭",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "陽光照射進教室，暖洋洋的。",
+     "blank": 3,
+     "answer": "射",
+     "options": [
+      "射",
+      "痛",
+      "使",
+      "毒"
+     ],
+     "pic": "📖",
+     "art": "生活情境：陽光照射進教室，暖洋洋的",
+     "ruby": [
+      {
+       "c": "陽",
+       "z": null
+      },
+      {
+       "c": "光",
+       "z": null
+      },
+      {
+       "c": "照",
+       "z": null
+      },
+      {
+       "c": "射",
+       "z": "ㄕㄜˋ"
+      },
+      {
+       "c": "進",
+       "z": null
+      },
+      {
+       "c": "教",
+       "z": null
+      },
+      {
+       "c": "室",
+       "z": null
+      },
+      {
+       "c": "，",
+       "z": null
+      },
+      {
+       "c": "暖",
+       "z": null
+      },
+      {
+       "c": "洋",
+       "z": null
+      },
+      {
+       "c": "洋",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "afterChars": [
+    "刺",
+    "痛",
+    "使",
+    "毒",
+    "欺"
+   ],
+   "items": [
+    {
+     "sentence": "玫瑰的刺很尖",
+     "blank": 3,
+     "answer": "刺",
+     "options": [
+      "使",
+      "刺",
+      "欺",
+      "負"
+     ],
+     "pic": "📖",
+     "art": "生活情境：玫瑰的刺很尖",
+     "ruby": [
+      {
+       "c": "玫",
+       "z": null
+      },
+      {
+       "c": "瑰",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "刺",
+       "z": "ㄘˋ"
+      },
+      {
+       "c": "很",
+       "z": null
+      },
+      {
+       "c": "尖",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "傷口的疼痛慢慢減輕了。",
+     "blank": 4,
+     "answer": "痛",
+     "options": [
+      "毒",
+      "欺",
+      "痛",
+      "負"
+     ],
+     "pic": "📖",
+     "art": "生活情境：傷口的疼痛慢慢減輕了",
+     "ruby": [
+      {
+       "c": "傷",
+       "z": null
+      },
+      {
+       "c": "口",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "疼",
+       "z": null
+      },
+      {
+       "c": "痛",
+       "z": "ㄊㄨㄥˋ"
+      },
+      {
+       "c": "慢",
+       "z": null
+      },
+      {
+       "c": "慢",
+       "z": null
+      },
+      {
+       "c": "減",
+       "z": null
+      },
+      {
+       "c": "輕",
+       "z": null
+      },
+      {
+       "c": "了",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "使用電腦前要先洗乾淨雙手。",
+     "blank": 0,
+     "answer": "使",
+     "options": [
+      "欺",
+      "負",
+      "感",
+      "使"
+     ],
+     "pic": "📖",
+     "art": "生活情境：使用電腦前要先洗乾淨雙手",
+     "ruby": [
+      {
+       "c": "使",
+       "z": "ㄕˇ"
+      },
+      {
+       "c": "用",
+       "z": null
+      },
+      {
+       "c": "電",
+       "z": null
+      },
+      {
+       "c": "腦",
+       "z": null
+      },
+      {
+       "c": "前",
+       "z": null
+      },
+      {
+       "c": "要",
+       "z": null
+      },
+      {
+       "c": "先",
+       "z": null
+      },
+      {
+       "c": "洗",
+       "z": null
+      },
+      {
+       "c": "乾",
+       "z": null
+      },
+      {
+       "c": "淨",
+       "z": null
+      },
+      {
+       "c": "雙",
+       "z": null
+      },
+      {
+       "c": "手",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "這種野菇有毒，不能吃。",
+     "blank": 5,
+     "answer": "毒",
+     "options": [
+      "毒",
+      "感",
+      "遇",
+      "危"
+     ],
+     "pic": "📖",
+     "art": "生活情境：這種野菇有毒，不能吃",
+     "ruby": [
+      {
+       "c": "這",
+       "z": null
+      },
+      {
+       "c": "種",
+       "z": null
+      },
+      {
+       "c": "野",
+       "z": null
+      },
+      {
+       "c": "菇",
+       "z": null
+      },
+      {
+       "c": "有",
+       "z": null
+      },
+      {
+       "c": "毒",
+       "z": "ㄉㄨˊ"
+      },
+      {
+       "c": "，",
+       "z": null
+      },
+      {
+       "c": "不",
+       "z": null
+      },
+      {
+       "c": "能",
+       "z": null
+      },
+      {
+       "c": "吃",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "欺負弱小是不對的行為。",
+     "blank": 0,
+     "answer": "欺",
+     "options": [
+      "感",
+      "欺",
+      "遇",
+      "危"
+     ],
+     "pic": "📖",
+     "art": "生活情境：欺負弱小是不對的行為",
+     "ruby": [
+      {
+       "c": "欺",
+       "z": "ㄑㄧ"
+      },
+      {
+       "c": "負",
+       "z": "ㄈㄨˋ"
+      },
+      {
+       "c": "弱",
+       "z": null
+      },
+      {
+       "c": "小",
+       "z": null
+      },
+      {
+       "c": "是",
+       "z": null
+      },
+      {
+       "c": "不",
+       "z": null
+      },
+      {
+       "c": "對",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "行",
+       "z": null
+      },
+      {
+       "c": "為",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "afterChars": [
+    "負",
+    "感",
+    "遇",
+    "危",
+    "擺"
+   ],
+   "items": [
+    {
+     "sentence": "爸爸假日負責煮飯。",
+     "blank": 4,
+     "answer": "負",
+     "options": [
+      "遇",
+      "危",
+      "負",
+      "擺"
+     ],
+     "pic": "📖",
+     "art": "生活情境：爸爸假日負責煮飯",
+     "ruby": [
+      {
+       "c": "爸",
+       "z": null
+      },
+      {
+       "c": "爸",
+       "z": null
+      },
+      {
+       "c": "假",
+       "z": null
+      },
+      {
+       "c": "日",
+       "z": null
+      },
+      {
+       "c": "負",
+       "z": "ㄈㄨˋ"
+      },
+      {
+       "c": "責",
+       "z": null
+      },
+      {
+       "c": "煮",
+       "z": null
+      },
+      {
+       "c": "飯",
+       "z": null
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "老師說做事要有責任感",
+     "blank": 9,
+     "answer": "感",
+     "options": [
+      "危",
+      "擺",
+      "露",
+      "感"
+     ],
+     "pic": "📖",
+     "art": "生活情境：老師說做事要有責任感",
+     "ruby": [
+      {
+       "c": "老",
+       "z": null
+      },
+      {
+       "c": "師",
+       "z": null
+      },
+      {
+       "c": "說",
+       "z": null
+      },
+      {
+       "c": "做",
+       "z": null
+      },
+      {
+       "c": "事",
+       "z": null
+      },
+      {
+       "c": "要",
+       "z": null
+      },
+      {
+       "c": "有",
+       "z": null
+      },
+      {
+       "c": "責",
+       "z": null
+      },
+      {
+       "c": "任",
+       "z": null
+      },
+      {
+       "c": "感",
+       "z": "ㄍㄢˇ"
+      }
+     ]
+    },
+    {
+     "sentence": "我在路上遇見老朋友",
+     "blank": 4,
+     "answer": "遇",
+     "options": [
+      "遇",
+      "擺",
+      "露",
+      "懷"
+     ],
+     "pic": "📖",
+     "art": "生活情境：我在路上遇見老朋友",
+     "ruby": [
+      {
+       "c": "我",
+       "z": null
+      },
+      {
+       "c": "在",
+       "z": null
+      },
+      {
+       "c": "路",
+       "z": null
+      },
+      {
+       "c": "上",
+       "z": null
+      },
+      {
+       "c": "遇",
+       "z": "ㄩˋ"
+      },
+      {
+       "c": "見",
+       "z": null
+      },
+      {
+       "c": "老",
+       "z": null
+      },
+      {
+       "c": "朋",
+       "z": null
+      },
+      {
+       "c": "友",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "這條山路很危險要小心",
+     "blank": 5,
+     "answer": "危",
+     "options": [
+      "露",
+      "危",
+      "懷",
+      "準"
+     ],
+     "pic": "📖",
+     "art": "生活情境：這條山路很危險要小心",
+     "ruby": [
+      {
+       "c": "這",
+       "z": null
+      },
+      {
+       "c": "條",
+       "z": null
+      },
+      {
+       "c": "山",
+       "z": null
+      },
+      {
+       "c": "路",
+       "z": null
+      },
+      {
+       "c": "很",
+       "z": null
+      },
+      {
+       "c": "危",
+       "z": "ㄨㄟˊ"
+      },
+      {
+       "c": "險",
+       "z": null
+      },
+      {
+       "c": "要",
+       "z": null
+      },
+      {
+       "c": "小",
+       "z": null
+      },
+      {
+       "c": "心",
+       "z": null
+      }
+     ]
+    },
+    {
+     "sentence": "柳樹的枝條隨風搖擺。",
+     "blank": 8,
+     "answer": "擺",
+     "options": [
+      "懷",
+      "準",
+      "擺",
+      "射"
+     ],
+     "pic": "📖",
+     "art": "生活情境：柳樹的枝條隨風搖擺",
+     "ruby": [
+      {
+       "c": "柳",
+       "z": null
+      },
+      {
+       "c": "樹",
+       "z": null
+      },
+      {
+       "c": "的",
+       "z": null
+      },
+      {
+       "c": "枝",
+       "z": null
+      },
+      {
+       "c": "條",
+       "z": null
+      },
+      {
+       "c": "隨",
+       "z": null
+      },
+      {
+       "c": "風",
+       "z": null
+      },
+      {
+       "c": "搖",
+       "z": null
+      },
+      {
+       "c": "擺",
+       "z": "ㄅㄞˇ"
+      },
+      {
+       "c": "。",
+       "z": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "story": {
+  "title": "小丑魚的好朋友",
+  "text": "海底有一條小丑魚，身上有橘色和白色的條紋。它每天在海葵旁邊游來游去。海葵的觸手輕輕搖擺，像許多小手在跳舞。觸手有毒，別的魚不敢靠近。小丑魚準備回家時，陽光照射進海水，亮亮的。它躲進海葵懷裡，露出開心的笑容。一天，一條大魚游過來，想欺負小丑魚。小丑魚趕快躲好，一點也不慌張。大魚碰到海葵的觸手，覺得刺痛，馬上游走了。小丑魚感謝海葵保護它。小丑魚使用小小的鰭，負責清理海葵身邊的小東西。它們互相照顧，遇到危險也不害怕，成了最好的朋友。",
+  "usedChars": [
+   "擺",
+   "露",
+   "懷",
+   "準",
+   "射",
+   "刺",
+   "痛",
+   "使",
+   "毒",
+   "欺",
+   "負",
+   "感",
+   "遇",
+   "危"
+  ],
+  "usedWords": [],
+  "pages": [
+   {
+    "text": "海底有一條小丑魚，身上有橘色和白色的條紋。它每天在海葵旁邊游來游去。",
+    "ruby": [
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "底",
+      "z": null
+     },
+     {
+      "c": "有",
+      "z": null
+     },
+     {
+      "c": "一",
+      "z": null
+     },
+     {
+      "c": "條",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "丑",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "身",
+      "z": null
+     },
+     {
+      "c": "上",
+      "z": null
+     },
+     {
+      "c": "有",
+      "z": null
+     },
+     {
+      "c": "橘",
+      "z": null
+     },
+     {
+      "c": "色",
+      "z": null
+     },
+     {
+      "c": "和",
+      "z": null
+     },
+     {
+      "c": "白",
+      "z": null
+     },
+     {
+      "c": "色",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "條",
+      "z": null
+     },
+     {
+      "c": "紋",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     },
+     {
+      "c": "它",
+      "z": null
+     },
+     {
+      "c": "每",
+      "z": null
+     },
+     {
+      "c": "天",
+      "z": null
+     },
+     {
+      "c": "在",
+      "z": null
+     },
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "葵",
+      "z": null
+     },
+     {
+      "c": "旁",
+      "z": null
+     },
+     {
+      "c": "邊",
+      "z": null
+     },
+     {
+      "c": "游",
+      "z": null
+     },
+     {
+      "c": "來",
+      "z": null
+     },
+     {
+      "c": "游",
+      "z": null
+     },
+     {
+      "c": "去",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     }
+    ]
+   },
+   {
+    "text": "海葵的觸手輕輕搖擺，像許多小手在跳舞。觸手有毒，別的魚不敢靠近。",
+    "ruby": [
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "葵",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "觸",
+      "z": null
+     },
+     {
+      "c": "手",
+      "z": null
+     },
+     {
+      "c": "輕",
+      "z": null
+     },
+     {
+      "c": "輕",
+      "z": null
+     },
+     {
+      "c": "搖",
+      "z": null
+     },
+     {
+      "c": "擺",
+      "z": "ㄅㄞˇ"
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "像",
+      "z": null
+     },
+     {
+      "c": "許",
+      "z": null
+     },
+     {
+      "c": "多",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "手",
+      "z": null
+     },
+     {
+      "c": "在",
+      "z": null
+     },
+     {
+      "c": "跳",
+      "z": null
+     },
+     {
+      "c": "舞",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     },
+     {
+      "c": "觸",
+      "z": null
+     },
+     {
+      "c": "手",
+      "z": null
+     },
+     {
+      "c": "有",
+      "z": null
+     },
+     {
+      "c": "毒",
+      "z": "ㄉㄨˊ"
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "別",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "不",
+      "z": null
+     },
+     {
+      "c": "敢",
+      "z": null
+     },
+     {
+      "c": "靠",
+      "z": null
+     },
+     {
+      "c": "近",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     }
+    ]
+   },
+   {
+    "text": "小丑魚準備回家時，陽光照射進海水，亮亮的。它躲進海葵懷裡，露出開心的笑容。",
+    "ruby": [
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "丑",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "準",
+      "z": "ㄓㄨㄣˇ"
+     },
+     {
+      "c": "備",
+      "z": null
+     },
+     {
+      "c": "回",
+      "z": null
+     },
+     {
+      "c": "家",
+      "z": null
+     },
+     {
+      "c": "時",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "陽",
+      "z": null
+     },
+     {
+      "c": "光",
+      "z": null
+     },
+     {
+      "c": "照",
+      "z": null
+     },
+     {
+      "c": "射",
+      "z": "ㄕㄜˋ"
+     },
+     {
+      "c": "進",
+      "z": null
+     },
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "水",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "亮",
+      "z": null
+     },
+     {
+      "c": "亮",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     },
+     {
+      "c": "它",
+      "z": null
+     },
+     {
+      "c": "躲",
+      "z": null
+     },
+     {
+      "c": "進",
+      "z": null
+     },
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "葵",
+      "z": null
+     },
+     {
+      "c": "懷",
+      "z": "ㄏㄨㄞˊ"
+     },
+     {
+      "c": "裡",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "露",
+      "z": "ㄌㄡˋ"
+     },
+     {
+      "c": "出",
+      "z": null
+     },
+     {
+      "c": "開",
+      "z": null
+     },
+     {
+      "c": "心",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "笑",
+      "z": null
+     },
+     {
+      "c": "容",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     }
+    ]
+   },
+   {
+    "text": "一天，一條大魚游過來，想欺負小丑魚。小丑魚趕快躲好，一點也不慌張。",
+    "ruby": [
+     {
+      "c": "一",
+      "z": null
+     },
+     {
+      "c": "天",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "一",
+      "z": null
+     },
+     {
+      "c": "條",
+      "z": null
+     },
+     {
+      "c": "大",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "游",
+      "z": null
+     },
+     {
+      "c": "過",
+      "z": null
+     },
+     {
+      "c": "來",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "想",
+      "z": null
+     },
+     {
+      "c": "欺",
+      "z": "ㄑㄧ"
+     },
+     {
+      "c": "負",
+      "z": "ㄈㄨˋ"
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "丑",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "丑",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "趕",
+      "z": null
+     },
+     {
+      "c": "快",
+      "z": null
+     },
+     {
+      "c": "躲",
+      "z": null
+     },
+     {
+      "c": "好",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "一",
+      "z": null
+     },
+     {
+      "c": "點",
+      "z": null
+     },
+     {
+      "c": "也",
+      "z": null
+     },
+     {
+      "c": "不",
+      "z": null
+     },
+     {
+      "c": "慌",
+      "z": null
+     },
+     {
+      "c": "張",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     }
+    ]
+   },
+   {
+    "text": "大魚碰到海葵的觸手，覺得刺痛，馬上游走了。小丑魚感謝海葵保護它。",
+    "ruby": [
+     {
+      "c": "大",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "碰",
+      "z": null
+     },
+     {
+      "c": "到",
+      "z": null
+     },
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "葵",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "觸",
+      "z": null
+     },
+     {
+      "c": "手",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "覺",
+      "z": null
+     },
+     {
+      "c": "得",
+      "z": null
+     },
+     {
+      "c": "刺",
+      "z": "ㄘˋ"
+     },
+     {
+      "c": "痛",
+      "z": "ㄊㄨㄥˋ"
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "馬",
+      "z": null
+     },
+     {
+      "c": "上",
+      "z": null
+     },
+     {
+      "c": "游",
+      "z": null
+     },
+     {
+      "c": "走",
+      "z": null
+     },
+     {
+      "c": "了",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "丑",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "感",
+      "z": "ㄍㄢˇ"
+     },
+     {
+      "c": "謝",
+      "z": null
+     },
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "葵",
+      "z": null
+     },
+     {
+      "c": "保",
+      "z": null
+     },
+     {
+      "c": "護",
+      "z": null
+     },
+     {
+      "c": "它",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     }
+    ]
+   },
+   {
+    "text": "小丑魚使用小小的鰭，負責清理海葵身邊的小東西。它們互相照顧，遇到危險也不害怕，成了最好的朋友。",
+    "ruby": [
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "丑",
+      "z": null
+     },
+     {
+      "c": "魚",
+      "z": null
+     },
+     {
+      "c": "使",
+      "z": "ㄕˇ"
+     },
+     {
+      "c": "用",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "鰭",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "負",
+      "z": "ㄈㄨˋ"
+     },
+     {
+      "c": "責",
+      "z": null
+     },
+     {
+      "c": "清",
+      "z": null
+     },
+     {
+      "c": "理",
+      "z": null
+     },
+     {
+      "c": "海",
+      "z": null
+     },
+     {
+      "c": "葵",
+      "z": null
+     },
+     {
+      "c": "身",
+      "z": null
+     },
+     {
+      "c": "邊",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "小",
+      "z": null
+     },
+     {
+      "c": "東",
+      "z": null
+     },
+     {
+      "c": "西",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     },
+     {
+      "c": "它",
+      "z": null
+     },
+     {
+      "c": "們",
+      "z": null
+     },
+     {
+      "c": "互",
+      "z": null
+     },
+     {
+      "c": "相",
+      "z": null
+     },
+     {
+      "c": "照",
+      "z": null
+     },
+     {
+      "c": "顧",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "遇",
+      "z": "ㄩˋ"
+     },
+     {
+      "c": "到",
+      "z": null
+     },
+     {
+      "c": "危",
+      "z": "ㄨㄟˊ"
+     },
+     {
+      "c": "險",
+      "z": null
+     },
+     {
+      "c": "也",
+      "z": null
+     },
+     {
+      "c": "不",
+      "z": null
+     },
+     {
+      "c": "害",
+      "z": null
+     },
+     {
+      "c": "怕",
+      "z": null
+     },
+     {
+      "c": "，",
+      "z": null
+     },
+     {
+      "c": "成",
+      "z": null
+     },
+     {
+      "c": "了",
+      "z": null
+     },
+     {
+      "c": "最",
+      "z": null
+     },
+     {
+      "c": "好",
+      "z": null
+     },
+     {
+      "c": "的",
+      "z": null
+     },
+     {
+      "c": "朋",
+      "z": null
+     },
+     {
+      "c": "友",
+      "z": null
+     },
+     {
+      "c": "。",
+      "z": null
+     }
+    ]
+   }
+  ]
+ },
+ "dictation": [
+  {
+   "id": "kx3a04dc01",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "擺",
+   "line": "海藻在水中輕輕搖擺。（擺ㄅㄞˇ）",
+   "zhuyin": "ㄅㄞˇ"
+  },
+  {
+   "id": "kx3a04dc02",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "露",
+   "line": "海水退了，露出濕沙（露ㄌㄡˋ）",
+   "zhuyin": "ㄌㄡˋ"
+  },
+  {
+   "id": "kx3a04dc03",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "懷",
+   "line": "他懷著期待的心情出發。（懷ㄏㄨㄞˊ）",
+   "zhuyin": "ㄏㄨㄞˊ"
+  },
+  {
+   "id": "kx3a04dc04",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "準",
+   "line": "媽媽揉麵團準備做饅頭。（準ㄓㄨㄣˇ）",
+   "zhuyin": "ㄓㄨㄣˇ"
+  },
+  {
+   "id": "kx3a04dc05",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "射",
+   "line": "陽光照射進教室，暖洋洋的。（射ㄕㄜˋ）",
+   "zhuyin": "ㄕㄜˋ"
+  },
+  {
+   "id": "kx3a04dc06",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "刺",
+   "line": "玫瑰的刺很尖（刺ㄘˋ）",
+   "zhuyin": "ㄘˋ"
+  },
+  {
+   "id": "kx3a04dc07",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "痛",
+   "line": "傷口的疼痛慢慢減輕了。（痛ㄊㄨㄥˋ）",
+   "zhuyin": "ㄊㄨㄥˋ"
+  },
+  {
+   "id": "kx3a04dc08",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "使",
+   "line": "使用電腦前要先洗乾淨雙手。（使ㄕˇ）",
+   "zhuyin": "ㄕˇ"
+  },
+  {
+   "id": "kx3a04dc09",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "毒",
+   "line": "這種野菇有毒，不能吃。（毒ㄉㄨˊ）",
+   "zhuyin": "ㄉㄨˊ"
+  },
+  {
+   "id": "kx3a04dc10",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "欺",
+   "line": "欺負弱小是不對的行為。（欺ㄑㄧ）",
+   "zhuyin": "ㄑㄧ"
+  },
+  {
+   "id": "kx3a04dc11",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "負",
+   "line": "爸爸假日負責煮飯。（負ㄈㄨˋ）",
+   "zhuyin": "ㄈㄨˋ"
+  },
+  {
+   "id": "kx3a04dc12",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "感",
+   "line": "老師說做事要有責任感（感ㄍㄢˇ）",
+   "zhuyin": "ㄍㄢˇ"
+  },
+  {
+   "id": "kx3a04dc13",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "遇",
+   "line": "我在路上遇見老朋友（遇ㄩˋ）",
+   "zhuyin": "ㄩˋ"
+  },
+  {
+   "id": "kx3a04dc14",
+   "lesson": "三上第4課",
+   "type": "dictation",
+   "target": "危",
+   "line": "這條山路很危險要小心（危ㄨㄟˊ）",
+   "zhuyin": "ㄨㄟˊ"
+  }
+ ],
+ "quizBank": [
+  {
+   "sentence": "海藻在水中輕輕搖擺。",
+   "blank": 8,
+   "answer": "擺",
+   "options": [
+    "擺",
+    "懷",
+    "準",
+    "射"
+   ],
+   "pic": "📖",
+   "art": "生活情境：海藻在水中輕輕搖擺",
+   "ruby": [
+    {
+     "c": "海",
+     "z": null
+    },
+    {
+     "c": "藻",
+     "z": null
+    },
+    {
+     "c": "在",
+     "z": null
+    },
+    {
+     "c": "水",
+     "z": null
+    },
+    {
+     "c": "中",
+     "z": null
+    },
+    {
+     "c": "輕",
+     "z": null
+    },
+    {
+     "c": "輕",
+     "z": null
+    },
+    {
+     "c": "搖",
+     "z": null
+    },
+    {
+     "c": "擺",
+     "z": "ㄅㄞˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c01",
+   "type": "認字選擇",
+   "target": "擺",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：海藻在水中輕輕搖＿＿。"
+  },
+  {
+   "sentence": "海水退了，露出濕沙",
+   "blank": 5,
+   "answer": "露",
+   "options": [
+    "射",
+    "露",
+    "刺",
+    "痛"
+   ],
+   "pic": "📖",
+   "art": "生活情境：海水退了，露出濕沙",
+   "ruby": [
+    {
+     "c": "海",
+     "z": null
+    },
+    {
+     "c": "水",
+     "z": null
+    },
+    {
+     "c": "退",
+     "z": null
+    },
+    {
+     "c": "了",
+     "z": null
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "露",
+     "z": "ㄌㄡˋ"
+    },
+    {
+     "c": "出",
+     "z": null
+    },
+    {
+     "c": "濕",
+     "z": null
+    },
+    {
+     "c": "沙",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c02",
+   "type": "認字選擇",
+   "target": "露",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：海水退了，＿＿出濕沙"
+  },
+  {
+   "sentence": "他懷著期待的心情出發。",
+   "blank": 1,
+   "answer": "懷",
+   "options": [
+    "射",
+    "刺",
+    "懷",
+    "痛"
+   ],
+   "pic": "📖",
+   "art": "生活情境：他懷著期待的心情出發",
+   "ruby": [
+    {
+     "c": "他",
+     "z": null
+    },
+    {
+     "c": "懷",
+     "z": "ㄏㄨㄞˊ"
+    },
+    {
+     "c": "著",
+     "z": null
+    },
+    {
+     "c": "期",
+     "z": null
+    },
+    {
+     "c": "待",
+     "z": null
+    },
+    {
+     "c": "的",
+     "z": null
+    },
+    {
+     "c": "心",
+     "z": null
+    },
+    {
+     "c": "情",
+     "z": null
+    },
+    {
+     "c": "出",
+     "z": null
+    },
+    {
+     "c": "發",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c03",
+   "type": "認字選擇",
+   "target": "懷",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：他＿＿著期待的心情出發。"
+  },
+  {
+   "sentence": "媽媽揉麵團準備做饅頭。",
+   "blank": 5,
+   "answer": "準",
+   "options": [
+    "刺",
+    "痛",
+    "使",
+    "準"
+   ],
+   "pic": "📖",
+   "art": "生活情境：媽媽揉麵團準備做饅頭",
+   "ruby": [
+    {
+     "c": "媽",
+     "z": null
+    },
+    {
+     "c": "媽",
+     "z": null
+    },
+    {
+     "c": "揉",
+     "z": null
+    },
+    {
+     "c": "麵",
+     "z": null
+    },
+    {
+     "c": "團",
+     "z": null
+    },
+    {
+     "c": "準",
+     "z": "ㄓㄨㄣˇ"
+    },
+    {
+     "c": "備",
+     "z": null
+    },
+    {
+     "c": "做",
+     "z": null
+    },
+    {
+     "c": "饅",
+     "z": null
+    },
+    {
+     "c": "頭",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c04",
+   "type": "認字選擇",
+   "target": "準",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：媽媽揉麵團＿＿備做饅頭。"
+  },
+  {
+   "sentence": "陽光照射進教室，暖洋洋的。",
+   "blank": 3,
+   "answer": "射",
+   "options": [
+    "射",
+    "痛",
+    "使",
+    "毒"
+   ],
+   "pic": "📖",
+   "art": "生活情境：陽光照射進教室，暖洋洋的",
+   "ruby": [
+    {
+     "c": "陽",
+     "z": null
+    },
+    {
+     "c": "光",
+     "z": null
+    },
+    {
+     "c": "照",
+     "z": null
+    },
+    {
+     "c": "射",
+     "z": "ㄕㄜˋ"
+    },
+    {
+     "c": "進",
+     "z": null
+    },
+    {
+     "c": "教",
+     "z": null
+    },
+    {
+     "c": "室",
+     "z": null
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "暖",
+     "z": null
+    },
+    {
+     "c": "洋",
+     "z": null
+    },
+    {
+     "c": "洋",
+     "z": null
+    },
+    {
+     "c": "的",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c05",
+   "type": "認字選擇",
+   "target": "射",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：陽光照＿＿進教室，暖洋洋的。"
+  },
+  {
+   "sentence": "玫瑰的刺很尖",
+   "blank": 3,
+   "answer": "刺",
+   "options": [
+    "使",
+    "刺",
+    "欺",
+    "負"
+   ],
+   "pic": "📖",
+   "art": "生活情境：玫瑰的刺很尖",
+   "ruby": [
+    {
+     "c": "玫",
+     "z": null
+    },
+    {
+     "c": "瑰",
+     "z": null
+    },
+    {
+     "c": "的",
+     "z": null
+    },
+    {
+     "c": "刺",
+     "z": "ㄘˋ"
+    },
+    {
+     "c": "很",
+     "z": null
+    },
+    {
+     "c": "尖",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c06",
+   "type": "認字選擇",
+   "target": "刺",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：玫瑰的＿＿很尖"
+  },
+  {
+   "sentence": "傷口的疼痛慢慢減輕了。",
+   "blank": 4,
+   "answer": "痛",
+   "options": [
+    "毒",
+    "欺",
+    "痛",
+    "負"
+   ],
+   "pic": "📖",
+   "art": "生活情境：傷口的疼痛慢慢減輕了",
+   "ruby": [
+    {
+     "c": "傷",
+     "z": null
+    },
+    {
+     "c": "口",
+     "z": null
+    },
+    {
+     "c": "的",
+     "z": null
+    },
+    {
+     "c": "疼",
+     "z": null
+    },
+    {
+     "c": "痛",
+     "z": "ㄊㄨㄥˋ"
+    },
+    {
+     "c": "慢",
+     "z": null
+    },
+    {
+     "c": "慢",
+     "z": null
+    },
+    {
+     "c": "減",
+     "z": null
+    },
+    {
+     "c": "輕",
+     "z": null
+    },
+    {
+     "c": "了",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c07",
+   "type": "認字選擇",
+   "target": "痛",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：傷口的疼＿＿慢慢減輕了。"
+  },
+  {
+   "sentence": "使用電腦前要先洗乾淨雙手。",
+   "blank": 0,
+   "answer": "使",
+   "options": [
+    "欺",
+    "負",
+    "感",
+    "使"
+   ],
+   "pic": "📖",
+   "art": "生活情境：使用電腦前要先洗乾淨雙手",
+   "ruby": [
+    {
+     "c": "使",
+     "z": "ㄕˇ"
+    },
+    {
+     "c": "用",
+     "z": null
+    },
+    {
+     "c": "電",
+     "z": null
+    },
+    {
+     "c": "腦",
+     "z": null
+    },
+    {
+     "c": "前",
+     "z": null
+    },
+    {
+     "c": "要",
+     "z": null
+    },
+    {
+     "c": "先",
+     "z": null
+    },
+    {
+     "c": "洗",
+     "z": null
+    },
+    {
+     "c": "乾",
+     "z": null
+    },
+    {
+     "c": "淨",
+     "z": null
+    },
+    {
+     "c": "雙",
+     "z": null
+    },
+    {
+     "c": "手",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c08",
+   "type": "認字選擇",
+   "target": "使",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：＿＿用電腦前要先洗乾淨雙手。"
+  },
+  {
+   "sentence": "這種野菇有毒，不能吃。",
+   "blank": 5,
+   "answer": "毒",
+   "options": [
+    "毒",
+    "感",
+    "遇",
+    "危"
+   ],
+   "pic": "📖",
+   "art": "生活情境：這種野菇有毒，不能吃",
+   "ruby": [
+    {
+     "c": "這",
+     "z": null
+    },
+    {
+     "c": "種",
+     "z": null
+    },
+    {
+     "c": "野",
+     "z": null
+    },
+    {
+     "c": "菇",
+     "z": null
+    },
+    {
+     "c": "有",
+     "z": null
+    },
+    {
+     "c": "毒",
+     "z": "ㄉㄨˊ"
+    },
+    {
+     "c": "，",
+     "z": null
+    },
+    {
+     "c": "不",
+     "z": null
+    },
+    {
+     "c": "能",
+     "z": null
+    },
+    {
+     "c": "吃",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c09",
+   "type": "認字選擇",
+   "target": "毒",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：這種野菇有＿＿，不能吃。"
+  },
+  {
+   "sentence": "欺負弱小是不對的行為。",
+   "blank": 0,
+   "answer": "欺",
+   "options": [
+    "感",
+    "欺",
+    "遇",
+    "危"
+   ],
+   "pic": "📖",
+   "art": "生活情境：欺負弱小是不對的行為",
+   "ruby": [
+    {
+     "c": "欺",
+     "z": "ㄑㄧ"
+    },
+    {
+     "c": "負",
+     "z": "ㄈㄨˋ"
+    },
+    {
+     "c": "弱",
+     "z": null
+    },
+    {
+     "c": "小",
+     "z": null
+    },
+    {
+     "c": "是",
+     "z": null
+    },
+    {
+     "c": "不",
+     "z": null
+    },
+    {
+     "c": "對",
+     "z": null
+    },
+    {
+     "c": "的",
+     "z": null
+    },
+    {
+     "c": "行",
+     "z": null
+    },
+    {
+     "c": "為",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c10",
+   "type": "認字選擇",
+   "target": "欺",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：＿＿負弱小是不對的行為。"
+  },
+  {
+   "sentence": "爸爸假日負責煮飯。",
+   "blank": 4,
+   "answer": "負",
+   "options": [
+    "遇",
+    "危",
+    "負",
+    "擺"
+   ],
+   "pic": "📖",
+   "art": "生活情境：爸爸假日負責煮飯",
+   "ruby": [
+    {
+     "c": "爸",
+     "z": null
+    },
+    {
+     "c": "爸",
+     "z": null
+    },
+    {
+     "c": "假",
+     "z": null
+    },
+    {
+     "c": "日",
+     "z": null
+    },
+    {
+     "c": "負",
+     "z": "ㄈㄨˋ"
+    },
+    {
+     "c": "責",
+     "z": null
+    },
+    {
+     "c": "煮",
+     "z": null
+    },
+    {
+     "c": "飯",
+     "z": null
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c11",
+   "type": "認字選擇",
+   "target": "負",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：爸爸假日＿＿責煮飯。"
+  },
+  {
+   "sentence": "老師說做事要有責任感",
+   "blank": 9,
+   "answer": "感",
+   "options": [
+    "危",
+    "擺",
+    "露",
+    "感"
+   ],
+   "pic": "📖",
+   "art": "生活情境：老師說做事要有責任感",
+   "ruby": [
+    {
+     "c": "老",
+     "z": null
+    },
+    {
+     "c": "師",
+     "z": null
+    },
+    {
+     "c": "說",
+     "z": null
+    },
+    {
+     "c": "做",
+     "z": null
+    },
+    {
+     "c": "事",
+     "z": null
+    },
+    {
+     "c": "要",
+     "z": null
+    },
+    {
+     "c": "有",
+     "z": null
+    },
+    {
+     "c": "責",
+     "z": null
+    },
+    {
+     "c": "任",
+     "z": null
+    },
+    {
+     "c": "感",
+     "z": "ㄍㄢˇ"
+    }
+   ],
+   "id": "kx3-u04-c12",
+   "type": "認字選擇",
+   "target": "感",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：老師說做事要有責任＿＿"
+  },
+  {
+   "sentence": "我在路上遇見老朋友",
+   "blank": 4,
+   "answer": "遇",
+   "options": [
+    "遇",
+    "擺",
+    "露",
+    "懷"
+   ],
+   "pic": "📖",
+   "art": "生活情境：我在路上遇見老朋友",
+   "ruby": [
+    {
+     "c": "我",
+     "z": null
+    },
+    {
+     "c": "在",
+     "z": null
+    },
+    {
+     "c": "路",
+     "z": null
+    },
+    {
+     "c": "上",
+     "z": null
+    },
+    {
+     "c": "遇",
+     "z": "ㄩˋ"
+    },
+    {
+     "c": "見",
+     "z": null
+    },
+    {
+     "c": "老",
+     "z": null
+    },
+    {
+     "c": "朋",
+     "z": null
+    },
+    {
+     "c": "友",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c13",
+   "type": "認字選擇",
+   "target": "遇",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：我在路上＿＿見老朋友"
+  },
+  {
+   "sentence": "這條山路很危險要小心",
+   "blank": 5,
+   "answer": "危",
+   "options": [
+    "露",
+    "危",
+    "懷",
+    "準"
+   ],
+   "pic": "📖",
+   "art": "生活情境：這條山路很危險要小心",
+   "ruby": [
+    {
+     "c": "這",
+     "z": null
+    },
+    {
+     "c": "條",
+     "z": null
+    },
+    {
+     "c": "山",
+     "z": null
+    },
+    {
+     "c": "路",
+     "z": null
+    },
+    {
+     "c": "很",
+     "z": null
+    },
+    {
+     "c": "危",
+     "z": "ㄨㄟˊ"
+    },
+    {
+     "c": "險",
+     "z": null
+    },
+    {
+     "c": "要",
+     "z": null
+    },
+    {
+     "c": "小",
+     "z": null
+    },
+    {
+     "c": "心",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c14",
+   "type": "認字選擇",
+   "target": "危",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：這條山路很＿＿險要小心"
+  },
+  {
+   "sentence": "柳樹的枝條隨風搖擺。",
+   "blank": 8,
+   "answer": "擺",
+   "options": [
+    "懷",
+    "準",
+    "擺",
+    "射"
+   ],
+   "pic": "📖",
+   "art": "生活情境：柳樹的枝條隨風搖擺",
+   "ruby": [
+    {
+     "c": "柳",
+     "z": null
+    },
+    {
+     "c": "樹",
+     "z": null
+    },
+    {
+     "c": "的",
+     "z": null
+    },
+    {
+     "c": "枝",
+     "z": null
+    },
+    {
+     "c": "條",
+     "z": null
+    },
+    {
+     "c": "隨",
+     "z": null
+    },
+    {
+     "c": "風",
+     "z": null
+    },
+    {
+     "c": "搖",
+     "z": null
+    },
+    {
+     "c": "擺",
+     "z": "ㄅㄞˇ"
+    },
+    {
+     "c": "。",
+     "z": null
+    }
+   ],
+   "id": "kx3-u04-c15",
+   "type": "認字選擇",
+   "target": "擺",
+   "lesson": "三上第4課",
+   "stem": "選出正確的字：柳樹的枝條隨風搖＿＿。"
+  }
+ ],
+ "_gaps": [
+  "radical/strokeCount/mainWord/moreWords/otherReadings：待 kids-chinese 字形資料（build_hanlin_g3.py char_base 同路）",
+  "hanziWriter：待 stroke_source 由既有課檔取（多數字應已有）或 hanzi-writer-data 補；load.ts 要求 strokes/medians 數 == strokeCount，缺則整課載入失敗",
+  "ruby：僅生字注音已填，其餘 null；待 data/zhuyin-dict.json annotate() 補齊並核破音字",
+  "words/課本語詞與語詞例句、usedWords、語詞聽寫：文字檔未給",
+  "recognize 字注音與例句：文字檔未給（hanlin 認讀字有例句）",
+  "groups 含 recognize 後組數與 quizzes 組數可能不符（見 README），待裁示補測驗組或分組規則",
+  "quizBank 目前只有認字選擇一種題型；hanlin 另有注音選擇/聽寫/選詞填空/拼詞/拼句"
+ ]
+}
