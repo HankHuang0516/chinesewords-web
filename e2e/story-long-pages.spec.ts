@@ -6,8 +6,10 @@ import { turnToStoryPage, unlockStoriesForTest } from './story-progress-fixture'
 // 12/25：三年級起的故事一頁最多 173 字，1024、1280 寬的字超出書、蓋到下面的按鈕。
 // 每種寬度都看：全部課裡最長的幾頁，加上每一冊最長的那一頁（課文改了會自動換）。
 type Row = { id: string; index: number; length: number; text: string };
+const readyIds = new Set((JSON.parse(readFileSync('public/content/index.json', 'utf8')).grades as any[]).flatMap((g) => g.terms.flatMap((t: any) => t.lessons)).filter((l: any) => l.ready).map((l: any) => l.id)); // ready:false 未開放課不進故事頁
 const rows: Row[] = readdirSync('public/content').filter((f) => /-(?:l)?\d\d\.json$/.test(f)).flatMap((f) => {
   const lesson = JSON.parse(readFileSync(`public/content/${f}`, 'utf8')) as Lesson;
+  if (!readyIds.has(lesson.id)) return [];
   return lesson.story.pages.map((p, index) => ({ id: lesson.id, index, length: [...p.text].length, text: p.ruby.map((r) => r.c).join('') }));
 }).sort((a, b) => b.length - a.length);
 const bookOf = (id: string) => id.replace(/-l?\d\d$/, '');

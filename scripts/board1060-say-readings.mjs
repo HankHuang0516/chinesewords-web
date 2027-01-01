@@ -65,11 +65,11 @@ export function sayReadingAudit(root = '.') {
         inferred: inferred ?? null, reading: reading ?? null,
         manifestZhuyin: entry?.zhuyin ?? null, entryId: entry?.id ?? null,
       };
-      const prev = readingBySay.get(own.say);
+      const prev = voiceFile ? readingBySay.get(own.say) : undefined;
       if (prev !== undefined && prev !== (reading ?? null)) {
         throw new Error(`同一 say 文字讀音不唯一，例外表 key 不成立：${own.say} ${prev} / ${reading}`);
       }
-      readingBySay.set(own.say, reading ?? null);
+      if (voiceFile) readingBySay.set(own.say, reading ?? null);
       if (reading !== undefined && reading === inferred) {
         agree += 1;
       } else if (reading !== undefined && inferred !== undefined) {
