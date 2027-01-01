@@ -31,18 +31,19 @@ describe('考試範圍照每一冊實際的課', () => {
     for (const p of ['kangxuan', 'nani', 'hanlin']) for (const g of [1, 2, 3, 4, 5, 6]) for (const t of ['上', '下'] as Term[]) {
       const all = bookLessons(index, p, g, t);
       const lessons = all.map((l) => l.lesson);
+      const ready = all.filter((l) => l.ready && l.file);
       for (const kind of ['midterm', 'final'] as ExamKind[]) {
         const range = defaultRange(g, t, kind);
         const fit = range && fitRange(index, p, g, t, range);
-        // 整冊都還沒 ready（補冊圖文先行、未開放）＝這一冊還沒有，範圍回「沒有」
-        if (!all.some((l) => l.ready)) { expect(fit, `${p}${g}${t}`).toBeNull(); continue; }
+        // 沒有課、或整冊還沒開放（ready:false，如康軒四下）：範圍回「沒有」，不可進空關卡
+        if (!ready.length) { expect(fit, `${p}${g}${t}`).toBeNull(); continue; }
         if (!fit) { expect([g, t, kind]).toEqual([1, '上', 'midterm']); continue; }
         expect(lessons, `${p}${g}${t}`).toContain(fit.from);
         expect(lessons, `${p}${g}${t}`).toContain(fit.to);
       }
-      if (lessons.length) books += 1;
+      if (ready.length) books += 1;
     }
-    expect(books).toBe(27); // 康軒三下補冊入 index（ready:false 未開放）
+    expect(books).toBe(26);
   });
 
   it('範圍的寫法', () => {

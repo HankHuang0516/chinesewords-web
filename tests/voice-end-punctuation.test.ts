@@ -39,8 +39,12 @@ test('全部課文：只差句尾標點的，一句都不能漏', async () => {
   const bare = (text: string) => text.replace(/[。！？]+$/u, '');
   let rescued = 0;
   const missed: string[] = [];
+  // 還沒開放的課（index ready:false）沒有 voice index，不算漏接；開放後自動全查
+  const readyIds = new Set((read('content/index.json') as { grades: { terms: { lessons: { id: string; ready: boolean }[] }[] }[] })
+    .grades.flatMap(g => g.terms.flatMap(t => t.lessons)).filter(l => l.ready).map(l => l.id));
   for (const file of readdirSync(join(root, 'content')).filter(name => /-(\d\d|l\d\d)\.json$/.test(name))) {
     const id = file.slice(0, -5);
+    if (!readyIds.has(id)) continue;
     const lesson = read(`content/${file}`) as { quizzes?: { items?: { sentence?: string }[] }[] };
     const files = { ...common, ...(existsSync(join(root, `voice/${id}/index.json`)) ? read(`voice/${id}/index.json`).files : {}) } as Record<string, string>;
     const spoken = new Set(Object.keys(files).map(bare));
@@ -59,7 +63,10 @@ test('別課已經有老師錄音的字、詞、句，這一課也要接得到',
   const read = (path: string) => JSON.parse(readFileSync(join(root, path), 'utf8'));
   const bare = (text: string) => text.replace(/[。！？]+$/u, '');
   const keys = (scope: string) => (existsSync(join(root, `voice/${scope}/index.json`)) ? Object.keys(read(`voice/${scope}/index.json`).files) : []).map(bare);
-  const lessons = readdirSync(join(root, 'content')).filter(name => /^(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(name)).map(name => name.slice(0, -5));
+  // 還沒開放的課（index ready:false）沒有 voice index，不算漏接；開放後自動全查
+  const readyIds = new Set((read('content/index.json') as { grades: { terms: { lessons: { id: string; ready: boolean }[] }[] }[] })
+    .grades.flatMap(g => g.terms.flatMap(t => t.lessons)).filter(l => l.ready).map(l => l.id));
+  const lessons = readdirSync(join(root, 'content')).filter(name => /^(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(name)).map(name => name.slice(0, -5)).filter(id => readyIds.has(id));
   const common = keys('common');
   const own = new Map(lessons.map(id => [id, new Set([...common, ...keys(id)])]));
   const anywhere = new Set([...own.values()].flatMap(set => [...set]));
