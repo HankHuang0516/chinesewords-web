@@ -117,6 +117,14 @@ export function loadLesson(id: string): Promise<Lesson> {
     // the same ordered symbols; otherwise a child can have no playable station.
     const stations = lesson.groups.flat();
     if (lesson.groups.some(group => group.length === 0)) throw new Error('LESSON_RESPONSE_INVALID');
+    // Matching arrays alone can still describe an empty course, repeated
+    // progress identities or an unusable card. BPMF teaches the 37 single
+    // Mandarin phonetic symbols; an invalid station must not enter the cache.
+    if (id.startsWith('bpmf-')) {
+      if (stations.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
+      if (stations.some(symbol => !/^[ㄅ-ㄩ]$/.test(symbol))) throw new Error('LESSON_RESPONSE_INVALID');
+      if (new Set(stations).size !== stations.length) throw new Error('LESSON_RESPONSE_INVALID');
+    }
     if (stations.length !== lesson.chars.length || stations.some((symbol, i) => symbol !== lesson.chars[i].char))
       throw new Error('LESSON_RESPONSE_INVALID');
     // CharFlow reads both arrays even on the image-memory step. Empty
@@ -194,6 +202,14 @@ export function loadLesson(id: string): Promise<Lesson> {
           throw new Error('LESSON_RESPONSE_INVALID');
         if (!Array.isArray(item.options) || item.options.some(option => typeof option !== 'string'))
           throw new Error('LESSON_RESPONSE_INVALID');
+        // Listening questions need distinct, visible phonetic-symbol choices.
+        // Matching the answer to the blank is insufficient when both are
+        // empty, or the only choice gives the answer away.
+        if (id.startsWith('bpmf-')) {
+          if (item.options.length < 2) throw new Error('LESSON_RESPONSE_INVALID');
+          if (item.options.some(option => !/^[ㄅ-ㄩ]$/.test(option))) throw new Error('LESSON_RESPONSE_INVALID');
+          if (new Set(item.options).size !== item.options.length) throw new Error('LESSON_RESPONSE_INVALID');
+        }
         if (typeof item.answer !== 'string' || !item.options.includes(item.answer))
           throw new Error('LESSON_RESPONSE_INVALID');
         // TileBoard renders and grades the ruby at blank, not answer alone.
