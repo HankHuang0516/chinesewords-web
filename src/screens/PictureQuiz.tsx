@@ -192,7 +192,7 @@ export function PictureQuiz({ lesson, groupIndex, onBack, onFinish, onNext }: {
         action={solved ? 'celebrate' : wrong.length > 0 ? 'encourage' : undefined} />
       {q.kind === 'pic-to-sym' ? (
         <div className="picquiz-target" data-testid="picquiz-target">
-          <Art id={lessonArtId(lesson.id, word)} alt={word} />
+          <Art id={lessonArtId(lesson.id, word)} alt={word} retainPrevious={false} />
           <span className="picquiz-word">{word}</span>
         </div>
       ) : (
