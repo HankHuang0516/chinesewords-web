@@ -34,10 +34,10 @@ export interface ExamSettings {
 
 export const DRAW_COUNT_DEFAULT = 30;
 
-/** 空白／0／負數／非數字一律改回預設 30，不擋孩子開始。 */
+/** 空白／0／負數／非數字／小於 1 的小數一律改回預設 30，不擋孩子開始、也不抽 0 字。 */
 export function normalizeDrawCountInput(raw: unknown): number {
   const v = typeof raw === 'string' ? Number(raw.trim()) : raw;
-  if (typeof v !== 'number' || !Number.isFinite(v) || v <= 0) return DRAW_COUNT_DEFAULT;
+  if (typeof v !== 'number' || !Number.isFinite(v) || v < 1) return DRAW_COUNT_DEFAULT;
   return Math.floor(v);
 }
 

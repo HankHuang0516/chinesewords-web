@@ -20,6 +20,13 @@ describe('draw count input normalization', () => {
       expect(normalizeDrawCountInput(raw)).toBe(30);
     }
   });
+  it('fraction below 1 goes back to 30, never zero chars', () => {
+    expect(normalizeDrawCountInput(0.5)).toBe(30);
+    expect(normalizeDrawCountInput('0.5')).toBe(30);
+    expect(effectiveDrawCount('0.5', 84)).toBe(30);
+    expect(effectiveDrawCount(0.5, 12)).toBe(12);
+    expect(drawChars(chars(84), '0.5', 7)).toHaveLength(30);
+  });
   it('keeps a filled positive number', () => {
     expect(normalizeDrawCountInput(7)).toBe(7);
     expect(normalizeDrawCountInput('7')).toBe(7);
