@@ -9,14 +9,15 @@ const symbols: string[] = lesson.groups[0];
 async function seed(page: Page, lessonId = 'bpmf-01', chars = symbols) {
   const now = '2026-12-24T00:00:00.000Z';
   await page.addInitScript(([lessonId, chars, now]) => {
-    localStorage.setItem('bpmf-progress', JSON.stringify({
+    const suffix = new URLSearchParams(location.search).get('qa') === '1' ? '-qa' : '';
+    localStorage.setItem('bpmf-progress' + suffix, JSON.stringify({
       version: 1,
       chars: { [lessonId]: Object.fromEntries(chars.map((c: string) => [c, {
         learnedAt: now, writeCount: 1, mistakes: 0, lastPracticedAt: now,
       }])) },
       quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0,
     }));
-    localStorage.setItem('bpmf-voice-note-seen', '1');
+    localStorage.setItem('bpmf-voice-note-seen' + suffix, '1');
   }, [lessonId, chars, now] as const);
 }
 
