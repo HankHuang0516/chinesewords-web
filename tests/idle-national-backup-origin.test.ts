@@ -85,3 +85,7 @@ test('legacy valid national exam identifies a mixed old backup', async()=>{
   const legacy={...emptyProgress(),quizStars:{'bpmf-01':[2]},examSession};
   expect(deserializeProgress(JSON.stringify(legacy))).toEqual(legacy);
 });
+test('legacy lower semester alias k1b identifies national backup, even with an old orphan',()=>{
+  const legacy={...emptyProgress(),quizStars:{'bpmf-01':[2],'k1b-03':[3]}};
+  expect(deserializeProgress(JSON.stringify(legacy))).toEqual(legacy);
+});

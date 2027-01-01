@@ -1,4 +1,5 @@
 import { migrate, type Progress } from './progress';
+import { legacyLessonIdToNew, parseLessonId } from '../data/catalog';
 import { isExamSession } from '../exam-review/session-validation';
 
 export function serializeProgress(progress: Progress): string {
@@ -43,8 +44,8 @@ export function deserializeProgress(data: string): Progress {
       ...Object.keys(loaded.dictation),
     ];
     const kindergarten = /^bpmf-\d+$/;
-    const elementary = /^(?:(?:hanlin|kangxuan|nani)-g[1-6]-[ab]-l\d{2}|k1-\d+)$/;
-    if (!loaded.examSession && ids.some(id => kindergarten.test(id)) && !ids.some(id => elementary.test(id))) {
+    const elementary = (id: string) => parseLessonId(id) !== null || legacyLessonIdToNew(id) !== null;
+    if (!loaded.examSession && ids.some(id => kindergarten.test(id)) && !ids.some(elementary)) {
       throw new Error('INVALID_PROGRESS_BACKUP');
     }
   }
