@@ -449,16 +449,19 @@ def main():
                 print("錯誤 source-registry manifestCount 行不只一行", file=sys.stderr); sys.exit(1)
             registry_path.write_text(text.replace(old, f'"manifestCount": {book_count},'), encoding="utf-8")
             print("source-registry art/kangxuan-g4 manifestCount", d["manifestCount"], "->", book_count)
-    # 拼詞詞表同步：本課詞不在 word-known 的加進 read（詞已逐個讀過、注音照簡編本首列）
-    known_path = ROOT/"data/word-known.json"
-    known = json.load(open(known_path, encoding="utf-8"))
-    known_set = set(known["dictionary"]) | set(known["read"])
+    # 拼詞詞表同步：本課詞不在 word-known（原檔＋本冊 .d 檔合併）的加進
+    # 本冊 .d 檔 read（看板卡1571 原檔凍結；詞已逐個讀過、注音照簡編本首列）
+    known = json.load(open(ROOT/"data/word-known.json", encoding="utf-8"))
+    known_d_path = ROOT/"data/word-known.d/kangxuan-g4-a.json"
+    known_d = json.load(open(known_d_path, encoding="utf-8")) if known_d_path.exists() else {"read": []}
+    known_set = set(known["dictionary"]) | set(known["read"]) | set(known_d.get("read", []))
     new_words = sorted({w for L in src["lessons"] for c in L["chars"]
                         for w, _ in [c["mainWord"]] + list(c["moreWords"]) if w not in known_set})
     if new_words:
-        known["read"] = sorted(known["read"] + new_words)
-        known_path.write_text(json.dumps(known, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-        print("word-known read 補", len(new_words), "詞")
+        known_d["read"] = sorted(set(known_d.get("read", [])) | set(new_words))
+        known_d_path.parent.mkdir(parents=True, exist_ok=True)
+        known_d_path.write_text(json.dumps(known_d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print("word-known.d/kangxuan-g4-a read 補", len(new_words), "詞")
     print(f"REVIEW {len(base.REVIEW)}")
     for r in base.REVIEW[:50]: print("REVIEW", r)
     if base.REVIEW: errors.append(f"REVIEW 未核對 {len(base.REVIEW)}")
