@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15155,
+ "total": 15178,
  "counts": {
   "介面圖示": 92,
-  "課卡圖示": 298,
-  "生字句子圖": 5660,
+  "課卡圖示": 299,
+  "生字句子圖": 5675,
   "測驗圖": 2429,
-  "故事圖": 1847,
-  "背景圖": 532,
+  "故事圖": 1852,
+  "背景圖": 534,
   "語詞句子圖": 270,
   "拼詞圖": 4027
  },
@@ -170400,6 +170400,274 @@
    "kind": "背景圖",
    "lesson": "kangxuan-g4-b-l06",
    "art": "《我愛鹿港》課程地圖全螢幕背景（手機直向 9:19.5）：我愛鹿港：走進老街，認識家鄉的歷史主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/cover",
+   "path": "public/art/kangxuan-g4-b-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "《未來的模樣》課卡圖：未來的模樣：想像科技生活，也保護地球",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1z0r2mh",
+   "path": "public/art/kangxuan-g4-b-l07/1z0r2mh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：沙灘上小鳥足跡和貝殼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1vl3d0g",
+   "path": "public/art/kangxuan-g4-b-l07/1vl3d0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：未來教室裡機器人移動桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0s9wyzy",
+   "path": "public/art/kangxuan-g4-b-l07/0s9wyzy.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友搭未來小車去學校無招牌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1gr2pxs",
+   "path": "public/art/kangxuan-g4-b-l07/1gr2pxs.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：未來電腦傳輸資料的光線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1w7z20k",
+   "path": "public/art/kangxuan-g4-b-l07/1w7z20k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：男孩敲打電腦鍵盤",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1ankla8",
+   "path": "public/art/kangxuan-g4-b-l07/1ankla8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：盤子裡裝著新鮮水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1atcp8q",
+   "path": "public/art/kangxuan-g4-b-l07/1atcp8q.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：大家分享食物幫助別人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1q81rvq",
+   "path": "public/art/kangxuan-g4-b-l07/1q81rvq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：荒地變成綠色公園有大樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1ix87ea",
+   "path": "public/art/kangxuan-g4-b-l07/1ix87ea.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：老師分配工作給小朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0ivpd9l",
+   "path": "public/art/kangxuan-g4-b-l07/0ivpd9l.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友平均分享糖果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0d627lz",
+   "path": "public/art/kangxuan-g4-b-l07/0d627lz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：一群小鳥飛向南方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/198rzwp",
+   "path": "public/art/kangxuan-g4-b-l07/198rzwp.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：公園裡有人亂丟垃圾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0rso4ou",
+   "path": "public/art/kangxuan-g4-b-l07/0rso4ou.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友一起種樹改善環境",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1mhpudj",
+   "path": "public/art/kangxuan-g4-b-l07/1mhpudj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友攜手站在地球前種樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/19s9d8g",
+   "path": "public/art/kangxuan-g4-b-l07/19s9d8g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：女孩眨眼看夜空星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0pg6566",
+   "path": "public/art/kangxuan-g4-b-l07/0pg6566.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第1頁：未來城市裡，機器人移動桌子，小安搭車看見路邊的足跡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0drnp78",
+   "path": "public/art/kangxuan-g4-b-l07/0drnp78.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第2頁：電腦傳輸資料，他敲鍵盤，盤子自動送來水果。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0nhsl8p",
+   "path": "public/art/kangxuan-g4-b-l07/0nhsl8p.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第3頁：荒地變成公園，食物平均分配，不再有饑荒。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0ruwrqx",
+   "path": "public/art/kangxuan-g4-b-l07/0ruwrqx.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第4頁：氣候變遷導致環境惡化，大家攜手種樹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/141iaxj",
+   "path": "public/art/kangxuan-g4-b-l07/141iaxj.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第5頁：小安眨眼笑著說，未來要靠大家一起保護。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l07-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-b-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "《未來的模樣》課程地圖全螢幕背景（iPad 橫向 4:3）：未來的模樣：想像科技生活，也保護地球主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l07-phone",
+   "path": "public/art/bg/map-kangxuan-g4-b-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "《未來的模樣》課程地圖全螢幕背景（手機直向 9:19.5）：未來的模樣：想像科技生活，也保護地球主題的黏土場景，中央留空讓程式畫路線與站點",
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
