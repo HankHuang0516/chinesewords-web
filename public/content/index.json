@@ -3120,8 +3120,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 42,
-   "charCount": 757,
+   "lessonCount": 45,
+   "charCount": 804,
    "terms": [
     {
      "term": "上",
@@ -3634,6 +3634,42 @@
        "icon": "🐦",
        "file": "content/hanlin-g6-b-l09.json",
        "publisher": "hanlin"
+      },
+      {
+       "id": "kangxuan-g6-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "我的少年夢",
+       "chars": "斜閣匱攤冥篷徒籌埡訝脈紮窸窣誦宇宙浩瀚",
+       "ready": false,
+       "theme": "我的少年夢",
+       "icon": "🌌",
+       "file": "content/kangxuan-g6-b-l07.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "如何張開追夢的翅膀",
+       "chars": "瞻愚汲庶鍥垮嶄輩赴構諺羹坪斤貫拓",
+       "ready": false,
+       "theme": "如何張開追夢的翅膀",
+       "icon": "🪽",
+       "file": "content/kangxuan-g6-b-l08.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "成為人生的開拓者",
+       "chars": "恭份荊棘俗窘溝闖涯曙帆槳",
+       "ready": false,
+       "theme": "成為人生的開拓者",
+       "icon": "⛵",
+       "file": "content/kangxuan-g6-b-l09.json",
+       "publisher": "kangxuan"
       }
      ]
     }
