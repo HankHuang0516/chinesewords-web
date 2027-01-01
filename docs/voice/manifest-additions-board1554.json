@@ -8874,7 +8874,7 @@
  {
   "id": "kangxuan-g6-a-l05-quiz-15",
   "text": "答對了！鍋裡的水沸騰了，冒著泡泡。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄍㄨㄛ ㄌㄧˇ ˙ㄉㄜ ㄕㄨㄟˇ ㄈㄟˋ ㄊㄥˊ ˙ㄌㄜ， ㄇㄠˋ ˙ㄓㄜ ㄆㄠˋ ㄆㄠˋ。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄍㄨㄛ ㄌㄧˇ ˙ㄉㄜ ㄕㄨㄟˇ ㄈㄟˋ ㄊㄥˊ ˙ㄌㄜ， ㄇㄠˋ ˙ㄓㄜ ㄆㄠ ㄆㄠ。",
   "kind": "quiz",
   "lesson": "kangxuan-g6-a-l05",
   "screen": "小測驗（Quiz，答對時）",
@@ -12808,7 +12808,7 @@
  {
   "id": "kangxuan-g6-a-l08-sent-05",
   "text": "鷸蚌相爭，漁翁得利。",
-  "zhuyin": "ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄩˊ ㄨㄥ ˙ㄉㄜ ㄌㄧˋ。",
+  "zhuyin": "ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄩˊ ㄨㄥ ㄉㄜˊ ㄌㄧˋ。",
   "kind": "sentence",
   "lesson": "kangxuan-g6-a-l08",
   "screen": "拼句（CharFlow/sentence，顯示/念一次/拼完時）",
@@ -13897,7 +13897,7 @@
  {
   "id": "kangxuan-g6-a-l08-quiz-05",
   "text": "答對了！鷸蚌相爭，漁翁得利。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄩˊ ㄨㄥ ˙ㄉㄜ ㄌㄧˋ。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩˋ ㄅㄤˋ ㄒㄧㄤ ㄓㄥ， ㄩˊ ㄨㄥ ㄉㄜˊ ㄌㄧˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g6-a-l08",
   "screen": "小測驗（Quiz，答對時）",
@@ -20064,8 +20064,8 @@
  },
  {
   "id": "kangxuan-g6-a-l12-word-07",
-  "text": "狽",
-  "zhuyin": "ㄅㄟˋ",
+  "text": "狼狽不堪",
+  "zhuyin": "ㄌㄤˊ ㄅㄟˋ ㄅㄨˋ ㄎㄢ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
@@ -20139,13 +20139,10 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-08",
-  "text": "憊",
-  "zhuyin": "ㄅㄟˋ",
-  "kind": "word",
-  "lesson": "kangxuan-g6-a-l12",
-  "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-08.mp3",
+  "id": "nani-g6-a-l12-word-15",
+  "text": "疲憊不堪",
+  "file": "public/voice/nani-g6-a-l12/nani-g6-a-l12-word-15.mp3",
+  "alias": true,
   "uses": [
    {
     "kind": "word",
@@ -20207,13 +20204,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-09",
+  "id": "kangxuan-g6-a-l12-word-08",
   "text": "淒厲",
   "zhuyin": "ㄑㄧ ㄌㄧˋ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-09.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-08.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20224,13 +20221,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-10",
+  "id": "kangxuan-g6-a-l12-word-09",
   "text": "淒涼",
   "zhuyin": "ㄑㄧ ㄌㄧㄤˊ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-10.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-09.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20362,13 +20359,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-11",
+  "id": "kangxuan-g6-a-l12-word-10",
   "text": "卯足全力",
   "zhuyin": "ㄇㄠˇ ㄗㄨˊ ㄑㄩㄢˊ ㄌㄧˋ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-11.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-10.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20379,13 +20376,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-12",
+  "id": "kangxuan-g6-a-l12-word-11",
   "text": "卯時",
   "zhuyin": "ㄇㄠˇ ㄕˊ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-12.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-11.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20447,13 +20444,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-13",
+  "id": "kangxuan-g6-a-l12-word-12",
   "text": "全神貫注",
   "zhuyin": "ㄑㄩㄢˊ ㄕㄣˊ ㄍㄨㄢˋ ㄓㄨˋ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-13.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-12.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20464,13 +20461,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-14",
+  "id": "kangxuan-g6-a-l12-word-13",
   "text": "貫穿",
   "zhuyin": "ㄍㄨㄢˋ ㄔㄨㄢ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-14.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-13.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20765,13 +20762,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-15",
+  "id": "kangxuan-g6-a-l12-word-14",
   "text": "矮牆",
   "zhuyin": "ㄞˇ ㄑㄧㄤˊ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-15.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-14.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20830,13 +20827,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-16",
+  "id": "kangxuan-g6-a-l12-word-15",
   "text": "陰暗",
   "zhuyin": "ㄧㄣ ㄢˋ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-16.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-15.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20912,13 +20909,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-17",
+  "id": "kangxuan-g6-a-l12-word-16",
   "text": "扔掉",
   "zhuyin": "ㄖㄥ ㄉㄧㄠˋ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-17.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-16.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20929,13 +20926,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-18",
+  "id": "kangxuan-g6-a-l12-word-17",
   "text": "扔球",
   "zhuyin": "ㄖㄥ ㄑㄧㄡˊ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-18.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-17.mp3",
   "uses": [
    {
     "kind": "word",
@@ -20994,13 +20991,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-19",
+  "id": "kangxuan-g6-a-l12-word-18",
   "text": "蒼茫",
   "zhuyin": "ㄘㄤ ㄇㄤˊ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-19.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-18.mp3",
   "uses": [
    {
     "kind": "word",
@@ -21070,13 +21067,13 @@
   ]
  },
  {
-  "id": "kangxuan-g6-a-l12-word-20",
+  "id": "kangxuan-g6-a-l12-word-19",
   "text": "鬱悶",
   "zhuyin": "ㄩˋ ㄇㄣˋ",
   "kind": "word",
   "lesson": "kangxuan-g6-a-l12",
   "screen": "拼詞（CharFlow/word，「聽聽看」與拼對時）",
-  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-20.mp3",
+  "file": "public/voice/kangxuan-g6-a-l12/kangxuan-g6-a-l12-word-19.mp3",
   "uses": [
    {
     "kind": "word",
