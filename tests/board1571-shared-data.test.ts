@@ -38,7 +38,15 @@ describe('共用資料每冊一檔', () => {
       expect(main[word], word).toBeUndefined();
       expect(overrides[word], word).toBe(ruby);
     }
-    expect(Object.keys(overrides)).toHaveLength(Object.keys(main).length + 6);
+    // 總數照實際 .d 檔算（四上 6 條＋三上肚子／落下 2 條…），不寫死冊數，
+    // 之後每冊新增 .d 條目不用改這支測試；同詞重複或衝突由上面逐檔合併擋。
+    const extra = new Set<string>();
+    for (const name of readdirSync('data/ruby-word-overrides.d').filter((n) => n.endsWith('.json')).sort()) {
+      for (const word of Object.keys(JSON.parse(readFileSync(join('data/ruby-word-overrides.d', name), 'utf8')))) {
+        if (!(word in main)) extra.add(word);
+      }
+    }
+    expect(Object.keys(overrides)).toHaveLength(Object.keys(main).length + extra.size);
   });
 
   it('兩冊寫同一個字不同筆畫數：擋下來並寫出兩個檔名', () => {
