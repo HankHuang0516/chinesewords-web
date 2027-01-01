@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-10課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-11課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -165,10 +165,10 @@
      "words": [
       "存"
      ],
-     "sentence": "水是生存必需的東西。",
+     "sentence": "我把壓歲錢存起來。",
      "sentenceSource": "reuse-sents",
      "pic": "",
-     "art": "生活情境：水是生存必需的東西。"
+     "art": "生活情境：我把壓歲錢存起來。"
     },
     {
      "char": "募",
@@ -495,11 +495,11 @@
        "sourceId": "kangxuan-g5-a-l01-存",
        "sourceType": "char_recognize",
        "target": "存",
-       "sentence": "水是生存必需的東西",
-       "blank": 3,
+       "sentence": "我把壓歲錢存起來",
+       "blank": 5,
        "answer": "存",
        "pic": "",
-       "art": "生活情境：水是生存必需的東西。",
+       "art": "生活情境：我把壓歲錢存起來。",
        "options": [
         "死",
         "叮",
@@ -7347,6 +7347,752 @@
      "天亮後他打掃完畢，又坐在松樹下讀詩，心裡很平靜。"
     ],
     "sourceId": "kangxuan-g5-a-l10-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l11",
+   "semester": "a",
+   "lessonNo": 11,
+   "title": "與達駭黑熊走入山林",
+   "theme": "與達駭黑熊走入山林：敬畏山林，與黑熊共處",
+   "icon": "",
+   "groups": [
+    [
+     "駭",
+     "疤",
+     "痕",
+     "罐",
+     "咚"
+    ],
+    [
+     "碰",
+     "傾",
+     "寮",
+     "營",
+     "殺"
+    ],
+    [
+     "崇",
+     "置",
+     "奄",
+     "翼",
+     "祈"
+    ],
+    [
+     "禱",
+     "吼",
+     "喉",
+     "嚨"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "駭",
+     "zhuyin": "ㄏㄞˋ",
+     "radical": "馬",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "駭"
+     ],
+     "sentence": "看見大黑熊時，他十分驚駭。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：看見大黑熊時，他十分驚駭。"
+    },
+    {
+     "char": "疤",
+     "zhuyin": "ㄅㄚ",
+     "radical": "疒",
+     "strokeCount": 9,
+     "textbookWords": [
+      "疤痕"
+     ],
+     "otherReadings": [],
+     "words": [
+      "疤痕"
+     ],
+     "sentence": "他手臂上的疤痕是小時候跌倒留下的。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他手臂上的疤痕是小時候跌倒留下的。"
+    },
+    {
+     "char": "痕",
+     "zhuyin": "ㄏㄣˊ",
+     "radical": "疒",
+     "strokeCount": 11,
+     "textbookWords": [
+      "疤痕"
+     ],
+     "otherReadings": [],
+     "words": [
+      "疤痕"
+     ],
+     "sentence": "墨水滲入紙張，留下深深的痕跡。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：墨水滲入紙張，留下深深的痕跡。"
+    },
+    {
+     "char": "罐",
+     "zhuyin": "ㄍㄨㄢˋ",
+     "radical": "缶",
+     "strokeCount": 24,
+     "textbookWords": [
+      "鐵罐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鐵罐"
+     ],
+     "sentence": "鐵罐要洗乾淨再回收。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：鐵罐要洗乾淨再回收。"
+    },
+    {
+     "char": "咚",
+     "zhuyin": "ㄉㄨㄥ",
+     "radical": "口",
+     "strokeCount": 8,
+     "textbookWords": [
+      "咚咚"
+     ],
+     "otherReadings": [],
+     "words": [
+      "咚咚"
+     ],
+     "sentence": "夜裡傳來咚咚的敲門聲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：夜裡傳來咚咚的敲門聲。"
+    },
+    {
+     "char": "碰",
+     "zhuyin": "ㄆㄥˋ",
+     "radical": "石",
+     "strokeCount": 13,
+     "textbookWords": [
+      "碰運氣"
+     ],
+     "otherReadings": [],
+     "words": [
+      "碰運氣"
+     ],
+     "sentence": "他忌吃辣，一點辣椒都不敢碰。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他忌吃辣，一點辣椒都不敢碰。"
+    },
+    {
+     "char": "傾",
+     "zhuyin": "ㄑㄧㄥ",
+     "radical": "人",
+     "strokeCount": 13,
+     "textbookWords": [
+      "傾盆"
+     ],
+     "otherReadings": [],
+     "words": [
+      "傾盆"
+     ],
+     "sentence": "傾盆大雨打在屋頂上",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：傾盆大雨打在屋頂上"
+    },
+    {
+     "char": "寮",
+     "zhuyin": "ㄌㄧㄠˊ",
+     "radical": "宀",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "寮"
+     ],
+     "sentence": "獵人在山裡搭了一間工寮休息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：獵人在山裡搭了一間工寮休息。"
+    },
+    {
+     "char": "營",
+     "zhuyin": "ㄧㄥˊ",
+     "radical": "火",
+     "strokeCount": 17,
+     "textbookWords": [
+      "營火"
+     ],
+     "otherReadings": [],
+     "words": [
+      "營火"
+     ],
+     "sentence": "兩邊陣營的人都想贏得比賽。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：兩邊陣營的人都想贏得比賽。"
+    },
+    {
+     "char": "殺",
+     "zhuyin": "ㄕㄚ",
+     "radical": "殳",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "殺"
+     ],
+     "sentence": "我們不能獵殺保育類動物。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：我們不能獵殺保育類動物。"
+    },
+    {
+     "char": "崇",
+     "zhuyin": "ㄔㄨㄥˊ",
+     "radical": "山",
+     "strokeCount": 11,
+     "textbookWords": [
+      "崇拜"
+     ],
+     "otherReadings": [],
+     "words": [
+      "崇拜"
+     ],
+     "sentence": "他很崇拜勇敢的登山家。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他很崇拜勇敢的登山家。"
+    },
+    {
+     "char": "置",
+     "zhuyin": "ㄓˋ",
+     "radical": "网",
+     "strokeCount": 13,
+     "textbookWords": [
+      "棄置"
+     ],
+     "otherReadings": [],
+     "words": [
+      "棄置"
+     ],
+     "sentence": "不要隨意棄置垃圾，要愛護山林。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：不要隨意棄置垃圾，要愛護山林。"
+    },
+    {
+     "char": "奄",
+     "zhuyin": "ㄧㄢ",
+     "radical": "大",
+     "strokeCount": 8,
+     "textbookWords": [
+      "奄奄一息"
+     ],
+     "otherReadings": [],
+     "words": [
+      "奄奄一息"
+     ],
+     "sentence": "受傷的小鳥奄奄一息，需要照顧。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：受傷的小鳥奄奄一息，需要照顧。"
+    },
+    {
+     "char": "翼",
+     "zhuyin": "ㄧˋ",
+     "radical": "羽",
+     "strokeCount": 17,
+     "textbookWords": [
+      "小心翼翼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "小心翼翼"
+     ],
+     "sentence": "他小心翼翼地走過濕滑的石頭。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他小心翼翼地走過濕滑的石頭。"
+    },
+    {
+     "char": "祈",
+     "zhuyin": "ㄑㄧˊ",
+     "radical": "示",
+     "strokeCount": 9,
+     "textbookWords": [
+      "祈禱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "祈禱"
+     ],
+     "sentence": "大家祈求風調雨順。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：大家祈求風調雨順。"
+    },
+    {
+     "char": "禱",
+     "zhuyin": "ㄉㄠˇ",
+     "radical": "示",
+     "strokeCount": 19,
+     "textbookWords": [
+      "祈禱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "祈禱"
+     ],
+     "sentence": "她閉上眼睛，默默地禱告。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：她閉上眼睛，默默地禱告。"
+    },
+    {
+     "char": "吼",
+     "zhuyin": "ㄏㄡˇ",
+     "radical": "口",
+     "strokeCount": 7,
+     "textbookWords": [
+      "吼聲"
+     ],
+     "otherReadings": [],
+     "words": [
+      "吼聲"
+     ],
+     "sentence": "黑熊的吼聲在山谷裡迴盪。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：黑熊的吼聲在山谷裡迴盪。"
+    },
+    {
+     "char": "喉",
+     "zhuyin": "ㄏㄡˊ",
+     "radical": "口",
+     "strokeCount": 12,
+     "textbookWords": [
+      "喉嚨"
+     ],
+     "otherReadings": [],
+     "words": [
+      "喉嚨"
+     ],
+     "sentence": "他喉嚨痛，說話很小聲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他喉嚨痛，說話很小聲。"
+    },
+    {
+     "char": "嚨",
+     "zhuyin": "ㄌㄨㄥˊ",
+     "radical": "口",
+     "strokeCount": 19,
+     "textbookWords": [
+      "喉嚨"
+     ],
+     "otherReadings": [],
+     "words": [
+      "喉嚨"
+     ],
+     "sentence": "喉嚨不舒服時，要多喝溫水。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：喉嚨不舒服時，要多喝溫水。"
+    }
+   ],
+   "words": [
+    "疤痕",
+    "鐵罐",
+    "咚咚",
+    "碰運氣",
+    "傾盆",
+    "營火",
+    "崇拜",
+    "棄置",
+    "奄奄一息",
+    "小心翼翼",
+    "祈禱",
+    "吼聲",
+    "喉嚨"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "駭",
+      "疤",
+      "痕",
+      "罐",
+      "咚"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-駭",
+       "sourceType": "char_recognize",
+       "target": "駭",
+       "sentence": "看見大黑熊時，他十分驚駭",
+       "blank": 11,
+       "answer": "駭",
+       "pic": "",
+       "art": "生活情境：看見大黑熊時，他十分驚駭。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-疤",
+       "sourceType": "char_recognize",
+       "target": "疤",
+       "sentence": "他手臂上的疤痕是小時候跌倒留下的",
+       "blank": 5,
+       "answer": "疤",
+       "pic": "",
+       "art": "生活情境：他手臂上的疤痕是小時候跌倒留下的。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-痕",
+       "sourceType": "char_recognize",
+       "target": "痕",
+       "sentence": "墨水滲入紙張，留下深深的痕跡",
+       "blank": 12,
+       "answer": "痕",
+       "pic": "",
+       "art": "生活情境：墨水滲入紙張，留下深深的痕跡。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-罐",
+       "sourceType": "char_recognize",
+       "target": "罐",
+       "sentence": "鐵罐要洗乾淨再回收",
+       "blank": 1,
+       "answer": "罐",
+       "pic": "",
+       "art": "生活情境：鐵罐要洗乾淨再回收。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-咚",
+       "sourceType": "char_recognize",
+       "target": "咚",
+       "sentence": "夜裡傳來咚咚的敲門聲",
+       "blank": 4,
+       "answer": "咚",
+       "pic": "",
+       "art": "生活情境：夜裡傳來咚咚的敲門聲。",
+       "options": [
+        "駭",
+        "疤",
+        "痕",
+        "罐",
+        "咚"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "碰",
+      "傾",
+      "寮",
+      "營",
+      "殺"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-碰",
+       "sourceType": "char_recognize",
+       "target": "碰",
+       "sentence": "他忌吃辣，一點辣椒都不敢碰",
+       "blank": 12,
+       "answer": "碰",
+       "pic": "",
+       "art": "生活情境：他忌吃辣，一點辣椒都不敢碰。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-傾",
+       "sourceType": "char_recognize",
+       "target": "傾",
+       "sentence": "傾盆大雨打在屋頂上",
+       "blank": 0,
+       "answer": "傾",
+       "pic": "",
+       "art": "生活情境：傾盆大雨打在屋頂上",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-寮",
+       "sourceType": "char_recognize",
+       "target": "寮",
+       "sentence": "獵人在山裡搭了一間工寮休息",
+       "blank": 10,
+       "answer": "寮",
+       "pic": "",
+       "art": "生活情境：獵人在山裡搭了一間工寮休息。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-營",
+       "sourceType": "char_recognize",
+       "target": "營",
+       "sentence": "兩邊陣營的人都想贏得比賽",
+       "blank": 3,
+       "answer": "營",
+       "pic": "",
+       "art": "生活情境：兩邊陣營的人都想贏得比賽。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-殺",
+       "sourceType": "char_recognize",
+       "target": "殺",
+       "sentence": "我們不能獵殺保育類動物",
+       "blank": 5,
+       "answer": "殺",
+       "pic": "",
+       "art": "生活情境：我們不能獵殺保育類動物。",
+       "options": [
+        "碰",
+        "傾",
+        "寮",
+        "營",
+        "殺"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "崇",
+      "置",
+      "奄",
+      "翼",
+      "祈"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-崇",
+       "sourceType": "char_recognize",
+       "target": "崇",
+       "sentence": "他很崇拜勇敢的登山家",
+       "blank": 2,
+       "answer": "崇",
+       "pic": "",
+       "art": "生活情境：他很崇拜勇敢的登山家。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-置",
+       "sourceType": "char_recognize",
+       "target": "置",
+       "sentence": "不要隨意棄置垃圾，要愛護山林",
+       "blank": 5,
+       "answer": "置",
+       "pic": "",
+       "art": "生活情境：不要隨意棄置垃圾，要愛護山林。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-奄",
+       "sourceType": "char_recognize",
+       "target": "奄",
+       "sentence": "受傷的小鳥奄奄一息，需要照顧",
+       "blank": 5,
+       "answer": "奄",
+       "pic": "",
+       "art": "生活情境：受傷的小鳥奄奄一息，需要照顧。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-翼",
+       "sourceType": "char_recognize",
+       "target": "翼",
+       "sentence": "他小心翼翼地走過濕滑的石頭",
+       "blank": 3,
+       "answer": "翼",
+       "pic": "",
+       "art": "生活情境：他小心翼翼地走過濕滑的石頭。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-祈",
+       "sourceType": "char_recognize",
+       "target": "祈",
+       "sentence": "大家祈求風調雨順",
+       "blank": 2,
+       "answer": "祈",
+       "pic": "",
+       "art": "生活情境：大家祈求風調雨順。",
+       "options": [
+        "崇",
+        "置",
+        "奄",
+        "翼",
+        "祈"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "禱",
+      "吼",
+      "喉",
+      "嚨"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l11-禱",
+       "sourceType": "char_recognize",
+       "target": "禱",
+       "sentence": "她閉上眼睛，默默地禱告",
+       "blank": 9,
+       "answer": "禱",
+       "pic": "",
+       "art": "生活情境：她閉上眼睛，默默地禱告。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-吼",
+       "sourceType": "char_recognize",
+       "target": "吼",
+       "sentence": "黑熊的吼聲在山谷裡迴盪",
+       "blank": 3,
+       "answer": "吼",
+       "pic": "",
+       "art": "生活情境：黑熊的吼聲在山谷裡迴盪。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-喉",
+       "sourceType": "char_recognize",
+       "target": "喉",
+       "sentence": "他喉嚨痛，說話很小聲",
+       "blank": 1,
+       "answer": "喉",
+       "pic": "",
+       "art": "生活情境：他喉嚨痛，說話很小聲。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l11-嚨",
+       "sourceType": "char_recognize",
+       "target": "嚨",
+       "sentence": "喉嚨不舒服時，要多喝溫水",
+       "blank": 1,
+       "answer": "嚨",
+       "pic": "",
+       "art": "生活情境：喉嚨不舒服時，要多喝溫水。",
+       "options": [
+        "禱",
+        "吼",
+        "喉",
+        "嚨"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "跟著達駭走入山林",
+    "pages": [
+     "阿明跟著達駭走入山林，聽見遠處傳來咚咚聲，心裡有點驚駭。",
+     "達駭指著樹幹上的疤痕說，那是黑熊留下的痕跡，鐵罐不能棄置在山裡。",
+     "夜裡傾盆大雨打在工寮屋頂，營火旁大家小心翼翼地聽著黑熊的吼聲。",
+     "達駭說，獵人不再獵殺黑熊，他崇拜山林，也祈禱黑熊平安。",
+     "天亮時，一隻奄奄一息的小鳥被救起，阿明喉嚨緊緊的，學會碰運氣不如好好守護山林。"
+    ],
+    "sourceId": "kangxuan-g5-a-l11-story"
    }
   }
  ]
