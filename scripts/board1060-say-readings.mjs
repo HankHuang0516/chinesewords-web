@@ -65,11 +65,13 @@ export function sayReadingAudit(root = '.') {
         inferred: inferred ?? null, reading: reading ?? null,
         manifestZhuyin: entry?.zhuyin ?? null, entryId: entry?.id ?? null,
       };
+      // 看板卡1546：新課尚無錄音（reading undefined）不與已錄音的同一 say 衝突；
+      // 只有兩邊都有錄音讀音且不同，例外表 key 才不成立。
       const prev = readingBySay.get(own.say);
-      if (prev !== undefined && prev !== (reading ?? null)) {
+      if (prev !== undefined && reading !== undefined && prev !== reading) {
         throw new Error(`同一 say 文字讀音不唯一，例外表 key 不成立：${own.say} ${prev} / ${reading}`);
       }
-      readingBySay.set(own.say, reading ?? null);
+      if (reading !== undefined) readingBySay.set(own.say, reading);
       if (reading !== undefined && reading === inferred) {
         agree += 1;
       } else if (reading !== undefined && inferred !== undefined) {
@@ -77,11 +79,14 @@ export function sayReadingAudit(root = '.') {
         exceptions[own.say] = reading;
       } else {
         // 無法確認（manifest 首尾不一致／查不到）或多音字例詞查不到：
-        // 不播 say，只播重試詞。
+        // 不播 say，只播重試詞。同一 say 已有錄音讀音者不覆寫成 null。
         unknown.push(row);
-        exceptions[own.say] = null;
+        if (!(own.say in exceptions)) exceptions[own.say] = null;
       }
     }
+  }
+  for (const [say, reading] of readingBySay) {
+    if (exceptions[say] === null) delete exceptions[say];
   }
   return { total, agree, conflicts, unknown, exceptions };
 }
