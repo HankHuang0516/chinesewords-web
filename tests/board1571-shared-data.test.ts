@@ -65,3 +65,38 @@ describe('共用資料每冊一檔', () => {
       .toThrow(/x\.d\/a\.json.*x\.d\/b\.json/);
   });
 });
+
+describe('寫入端 .d 遷移（看板卡 1571）', () => {
+  it('save_volume_patch 只寫本冊檔、原檔不動，合併讀回含 patch', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const root = mkdtempSync(join(tmpdir(), 'shared1571-w-'));
+    mkdirSync(join(root, 'data'), { recursive: true });
+    writeFileSync(join(root, 'data/word-known.json'), JSON.stringify({ dictionary: ['一下'], read: [] }));
+    const code = [
+      "import sys; sys.path.insert(0, 'tools')",
+      "from shared_data import save_volume_patch, update_content_index_volume, load_shared_json",
+      `save_volume_patch('data/word-known.json', 'kangxuan-g4-a', {'read': ['新詞']}, ${JSON.stringify(root)})`,
+      `save_volume_patch('data/word-known.json', 'kangxuan-g4-b', {'read': ['另一詞']}, ${JSON.stringify(root)})`,
+      `print(load_shared_json('data/word-known.json', ${JSON.stringify(root)}))`,
+      `update_content_index_volume('kangxuan-g4-a', [{'id':'kangxuan-g4-a-l01','file':'content/kangxuan-g4-a-l01.json','icon':'x','ready':False}], ${JSON.stringify(root)})`,
+    ].join('\n');
+    const out = execFileSync('python3', ['-c', code], { encoding: 'utf8' });
+    expect(out).toContain('新詞'); expect(out).toContain('另一詞');
+    expect(JSON.parse(readFileSync(join(root, 'data/word-known.json'), 'utf8')).read).toEqual([]);
+    expect(existsSync(join(root, 'data/word-known.d/kangxuan-g4-a.json'))).toBe(true);
+    expect(existsSync(join(root, 'data/content-index.d/kangxuan-g4-a.json'))).toBe(true);
+    expect(existsSync(join(root, 'public/content/index.json'))).toBe(false);
+  });
+  it('寫入端不再整檔寫回共用原檔', () => {
+    const writers = ['tools/fix_ruby.py','tools/build_kangxuan_g4.py','tools/build_kangxuan_g4_a.py',
+      'tools/build_nani_g4.py','tools/build_hanlin_g1.py','tools/build_lessons.py','tools/build_nani_g6.py',
+      'tools/board1001_apply_stories.py','tools/board1023_apply_stories.py','tools/build_stroke_fixes.py',
+      'scripts/gen-art-manifest.mjs'];
+    for (const f of writers) {
+      const t = readFileSync(f, 'utf8');
+      expect(t, f).not.toMatch(/json\.dump\((index|books|manifest),/);
+      expect(t, f).not.toMatch(/dump\(manifest_path, manifest\)/);
+      expect(t, f).not.toMatch(/writeFileSync\(join\(root, 'docs\/art\/manifest\.json'\)/);
+    }
+  });
+});

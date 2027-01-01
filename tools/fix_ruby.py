@@ -27,8 +27,10 @@ import json, os, re, sys, glob
 
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 CHECK = '--check' in sys.argv
-OV = json.load(open(os.path.join(root, 'data/ruby-word-overrides.json'), encoding='utf-8'))
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shared_data import load_shared_json, save_volume_patch
+OV = load_shared_json('data/ruby-word-overrides.json', root)
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = dict(D['WD']); WD.update(OV)
 MAXW = max(len(w) for w in WD)
 # 簡編本（2026-12-23 起的標準）：有收的詞蓋住的字照詞，不套文法規則（瓜子 ㄗˇ 不是 ˙ㄗ）
@@ -365,9 +367,7 @@ if CHECK:
     print('PASS ruby/排句檢查：0 處舊錯')
 else:
     # 覆寫寫回詞表，產生器下次直接用對的詞音
-    D['WD'].update(OV)
-    with open(os.path.join(root, 'data/zhuyin-dict.json'), 'w', encoding='utf-8') as f:
-        json.dump(D, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'套用完成：{files_changed} 檔、{total_changes} 處修正；詞表覆寫 {len(OV)} 詞已寫回 data/zhuyin-dict.json')
+    save_volume_patch('data/zhuyin-dict.json', 'ruby-overrides', {'WD': OV}, root)
+    print(f'套用完成：{files_changed} 檔、{total_changes} 處修正；詞表覆寫 {len(OV)} 詞已寫 data/zhuyin-dict.d/ruby-overrides.json')
     for p in problems[:20]:
         print(' ', p)

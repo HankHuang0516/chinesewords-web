@@ -8,7 +8,7 @@ kids-chinese（注音/部首/筆畫數，來源與授權見 NOTICE.md；筆順�
 不抄課文：只取課次、課名、生字分類事實，例句/測驗/故事原創。
 """
 import json, re, sys, os, glob, importlib.util
-from shared_data import load_shared_json
+from shared_data import load_shared_json, update_content_index_volume
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
@@ -263,7 +263,7 @@ for grade in index['grades']:
         total_chars += sum(len(e['chars']) for e in term['lessons'])
     grade['lessonCount'] = total_lessons
     grade['charCount'] = total_chars
-json.dump(index, open(index_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for _t,_s in (('上','a'),('下','b')): update_content_index_volume('nani-g2-'+_s, index_entries[_t], root)
 print('index 二年級合計', total_lessons, '課', total_chars, '字（南一）')
 if REVIEW:
     print('注音預設讀音待人工核對', len(REVIEW), '項：')

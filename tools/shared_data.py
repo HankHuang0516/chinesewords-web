@@ -140,3 +140,46 @@ def load_json_shared(rel, root='.'):
         return load_shared_json(rel, root)
     with open(os.path.join(root, rel), encoding='utf-8') as f:
         return json.load(f)
+
+
+def volume_patch_path(rel, volume, root='.'):
+    stem = os.path.basename(rel)[:-len('.json')]
+    return os.path.join(root, os.path.dirname(rel), stem + '.d', volume + '.json')
+
+
+def save_volume_patch(rel, volume, patch, root='.'):
+    """寫入端遷移（看板卡 1571）：只把本冊 patch 寫進 <stem>.d/<volume>.json，
+    不再整檔寫回共用原檔。既有冊檔先合併再寫，同值覆寫、清單照 id 對齊。"""
+    path = volume_patch_path(rel, volume, root)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    merged = patch
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            merged = merge_shared_data(json.load(f), patch, path, volume)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(merged, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    return path
+
+
+def update_content_index_volume(volume, lessons, root='.', meta=None):
+    """index 寫入端：只更新 data/content-index.d/<volume>.json 本冊課目
+    （id/file/icon/ready，theme 與課檔不同才帶），index.json 由產生器產生。"""
+    path = os.path.join(root, 'data/content-index.d', volume + '.json')
+    data = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+    if meta:
+        data.update(meta)
+    by_id = {e['id']: e for e in data.get('lessons') or []}
+    for e in lessons:
+        entry = {k: e[k] for k in ('id', 'file', 'icon', 'ready', 'theme') if k in e}
+        by_id[e['id']] = {**by_id.get(e['id'], {}), **entry}
+    order = [e['id'] for e in lessons]
+    data['lessons'] = [by_id[i] for i in order] + [e for i, e in by_id.items() if i not in order]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    return path
