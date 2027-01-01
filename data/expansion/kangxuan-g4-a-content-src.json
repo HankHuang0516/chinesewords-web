@@ -276,7 +276,8 @@
     "水陸",
     "煩惱"
    ],
-   "story": {
+   "storyDraft": {
+    "status": "draft-pending-generator",
     "title": "小水滴的旅行",
     "pages": [
      "小安最喜歡游泳，他在水裡像一條小魚，姿勢又快又穩。",
@@ -563,7 +564,8 @@
     "暫停",
     "幸福"
    ],
-   "story": {
+   "storyDraft": {
+    "status": "draft-pending-generator",
     "title": "放學後的公園",
     "pages": [
      "放學後，姐姐在校門口向我招招手。",
@@ -849,7 +851,8 @@
     "不曾",
     "弧線"
    ],
-   "story": {
+   "storyDraft": {
+    "status": "draft-pending-generator",
     "title": "小明的籃球夢",
     "pages": [
      "同學邀約小明加入籃球社，他決定參與。",
@@ -1138,7 +1141,8 @@
     "學堂",
     "濃濃"
    ],
-   "story": {
+   "storyDraft": {
+    "status": "draft-pending-generator",
     "title": "馬偕的故事",
     "pages": [
      "馬偕從加拿大來到臺灣，決心奉獻一生。",
@@ -1268,5 +1272,6 @@
   ]
  ],
  "quizNote": "測驗句沿用例句同一句（產生器接線時產出）；例句、故事自產。",
- "artNote": "圖自產，每課25張（cover1+例句圖15+故事5+備用4），512x512 WebP，.b64 待 assets.decode，路徑 public/art/kangxuan-g4-a-l0N/*.webp.b64"
+ "artNote": "圖自產，每課25張（cover1+例句圖15+故事5+備用4），512x512 WebP，.b64 待 assets.decode，路徑 public/art/kangxuan-g4-a-l0N/*.webp.b64",
+ "storyNote": "故事為圖文先行草稿（storyDraft），課檔產生器接線產生 public/content 正式課檔時轉為 story 並與正式內容逐字對帳；正式課檔未產生前不冒充正式故事。"
 }
