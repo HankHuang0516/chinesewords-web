@@ -2,6 +2,7 @@
 以 text 對全 manifest（四分片+additions）去重；已存在文字以 alias 併 uses 重用錄音，
 新文字建條目 file=public/voice/<lesson>/<id>.mp3，音檔待 Mac 錄音管線。
 測驗 plain sentence 登記 allowed-fallback（Quiz 只念遮字片段）。
+「學完了／答對了＋題目」App 不播，不建條目（Mac 2027-01-01）。
 """
 import json, os, glob
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,15 +49,10 @@ for path in sorted(glob.glob(os.path.join(root,'public/content/kangxuan-g6-*.jso
         wr=next((w['ruby'] for w in c['words'] if w['w']==word), c['words'][0]['ruby'])
         say_ruby=([{'c':c['char'],'z':c['zhuyin']},{'c':'，','z':None}] if lead else [])+wr+[{'c':'的','z':'˙ㄉㄜ'},{'c':c['char'],'z':c['zhuyin']}]
         ensure('char',lid,c['say'],say_ruby,f"public/content/{lid}.json chars[].say（{c['char']}）")
-        ensure('char_done',lid,f"「{c['char']}」學完了！",
-               [{'c':'「','z':None},{'c':c['char'],'z':c['zhuyin']},{'c':'」','z':None},{'c':'學','z':'ㄒㄩㄝˊ'},{'c':'完','z':'ㄨㄢˊ'},{'c':'了','z':'˙ㄌㄜ'},{'c':'！','z':None}],
-               f"src/App.tsx say 展開：{lid} {c['char']}")
         for w in c['words']: ensure('word',lid,w['w'],w['ruby'],f"public/content/{lid}.json chars[{c['char']}].words[]")
         for s in c['sentences']: ensure('sentence',lid,s['text'],s['ruby'],f"public/content/{lid}.json chars[{c['char']}].sentences[]")
     for qi,q in enumerate(lesson['quizzes']):
         for item in q['items']:
-            ruby=[{'c':'答','z':'ㄉㄚˊ'},{'c':'對','z':'ㄉㄨㄟˋ'},{'c':'了','z':'˙ㄌㄜ'},{'c':'！','z':None}]+item['ruby']
-            ensure('quiz',lid,f"答對了！{item['sentence']}",ruby,f"public/content/{lid}.json quizzes[{qi}].items[]")
             if item['sentence'] not in by_text and item['sentence'] not in fb:
                 fallback['texts'].append(item['sentence']); fb.add(item['sentence']); fb_added.append(item['sentence'])
     for pi,p in enumerate(lesson['story']['pages']):
