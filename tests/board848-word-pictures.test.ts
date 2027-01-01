@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { artHash } from '../src/art/Art';
 import { wordPictureArtId, wordPictureSubject } from '../src/art/word-picture';
 import wordPictures from '../src/art/word-pictures.json';
+import { loadSharedJson } from '../scripts/shared-data.mjs';
 
-const manifest = JSON.parse(readFileSync('docs/art/manifest.json', 'utf8')) as {
+const manifest = loadSharedJson('docs/art/manifest.json') as {
   entries: { id: string; path: string }[];
 };
 const manifestIds = new Set(manifest.entries.map(e => e.id));

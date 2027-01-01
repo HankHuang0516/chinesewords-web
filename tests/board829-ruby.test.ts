@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
+import { loadSharedJson } from '../scripts/shared-data.mjs';
 
 // 看板 #829：標音擋下檢查。舊錯（音樂ㄌㄜˋ、睡覺ㄐㄩㄝˊ、互相ㄒㄧㄤˋ、
 // 長大ㄔㄤˊ、荷花ㄏㄜˋ、得/地/著/子/個輕聲、和連詞、排句切斷詞）
@@ -12,7 +13,7 @@ describe('board829 ruby check', () => {
   }, 60000)
 
   it('荷：荷花ㄏㄜˊ、薄荷ㄅㄛˋㄏㄜˊ（2026-12-23 改照簡編本）；quiz-01 待ㄉㄞ', () => {
-    const ov = JSON.parse(fs.readFileSync('data/ruby-word-overrides.json', 'utf8'))
+    const ov = loadSharedJson('data/ruby-word-overrides.json')
     expect(ov['荷花']).toBe('ㄏㄜˊ.ㄏㄨㄚ')
     expect(ov['薄荷']).toBe('ㄅㄛˋ.ㄏㄜˊ')
     const l01 = fs.readFileSync('public/content/hanlin-g3-a-l01.json', 'utf8')

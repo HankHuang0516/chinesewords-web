@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync} from 'node:fs';
 import { dirname, join} from 'node:path';
 import { fileURLToPath} from 'node:url';
+import { readJsonShared } from './shared-data.mjs';
 
 const CHAR_DEFAULT = {
 著: '˙ㄓㄜ', 給: 'ㄍㄟˇ', 嗎: '˙ㄇㄚ', 啊: '˙ㄚ', 呀: '˙ㄧㄚ', 還: 'ㄏㄞˊ', 樂: 'ㄌㄜˋ',
@@ -117,7 +118,7 @@ return errors;
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+const readJson = (rel) => readJsonShared(rel, root);
 const annotate = makeAnnotate(readJson('data/zhuyin-dict.json'));
 const source = readJson('data/expansion/hanlin-g3-source.json');
 let total = 0;

@@ -1,4 +1,4 @@
-import { artMediaUrl } from '../media/shared-media';
+import { artMediaUrl, hasMedia } from '../media/shared-media';
 import { useEffect, useState } from 'react';
 
 /**
@@ -61,10 +61,13 @@ function ArtImage({
   // #1330: keep the previous decoded image on screen until the new one is
   // decoded, instead of flashing an empty slot while it loads.
   const [shown, setShown] = useState<{ id: string; src: string } | null>(null);
-  const src = artMediaUrl(`art/${id}.webp`);
+  // 圖還沒生出來（未開放冊的測驗/故事圖）或共用清單還沒載到這一張時，
+  // 直接顯示「插圖準備中」佔位，不要呼叫 artMediaUrl 讓整頁當掉（看板卡1546）。
+  const ready = hasArt(id) && hasMedia(`art/${id}.webp`);
+  const src = ready ? artMediaUrl(`art/${id}.webp`) : '';
   useEffect(() => {
     let alive = true;
-    if (!hasArt(id)) return;
+    if (!ready) return;
     if (decodedArt.has(id)) {
       setShown({ id, src });
       setMissing(false);
@@ -74,9 +77,9 @@ function ArtImage({
       .then(() => { if (alive) { setShown({ id, src }); setMissing(false); } })
       .catch(() => { if (alive) setMissing(true); });
     return () => { alive = false; };
-  }, [id, src]);
+  }, [id, src, ready]);
   const label = decorative ? '' : (alt ?? '插圖');
-  if (!shown && (missing || !hasArt(id))) {
+  if (!shown && (missing || !ready)) {
     return (
       <span
         className={`art-slot art-placeholder${decorative ? ' art-placeholder-decoration' : ''}${className ? ` ${className}` : ''}`}
@@ -192,10 +195,11 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
   // #1330: keep the previous decoded background (even across screen
   // remounts) until the requested one has loaded and decoded.
   const [shown, setShown] = useState<{ id: string; src: string } | null>(() => lastShownBg);
-  const src = artMediaUrl(`art/${id}.webp`);
+  const ready = hasArt(id) && hasMedia(`art/${id}.webp`);
+  const src = ready ? artMediaUrl(`art/${id}.webp`) : '';
   useEffect(() => {
     let alive = true;
-    if (!hasArt(id)) return;
+    if (!ready) return;
     if (decodedArt.has(id)) {
       const next = { id, src };
       lastShownBg = next;
@@ -213,7 +217,7 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
       })
       .catch(() => { if (alive) setMissing(true); });
     return () => { alive = false; };
-  }, [id, src]);
+  }, [id, src, ready]);
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)');
     const onChange = (e: MediaQueryListEvent) => setVariant(e.matches ? 'phone' : 'tablet');
@@ -221,8 +225,8 @@ export function ScreenBg({ screen }: { screen: BgScreen }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
   return (
-    <div className="screen-bg" data-testid="screen-bg" data-bg-id={shown?.id ?? id} data-requested-bg-id={requestedId} data-art-missing={!shown && (missing || !hasArt(id)) || undefined} aria-hidden="true">
-      {(shown || (!missing && hasArt(id))) && (
+    <div className="screen-bg" data-testid="screen-bg" data-bg-id={shown?.id ?? id} data-requested-bg-id={requestedId} data-art-missing={!shown && (missing || !ready) || undefined} aria-hidden="true">
+      {(shown || (!missing && ready)) && (
         <img
           key={shown?.id ?? id}
           className="screen-bg-img"

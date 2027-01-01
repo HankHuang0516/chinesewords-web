@@ -1,13 +1,14 @@
 import { readFile, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadSharedJson } from './shared-data.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lessonId = /^(?:k1|k1b)-\d{2}$/;
 
 export async function auditLessonArt(lesson, projectRoot = root) {
   if (!lessonId.test(lesson)) throw new Error('請指定課號，例如 k1-01');
-  const { entries } = JSON.parse(await readFile(join(projectRoot, 'docs/art/manifest.json'), 'utf8'));
+  const { entries } = loadSharedJson('docs/art/manifest.json', projectRoot);
   const slots = entries.filter((entry) => entry.lesson === lesson && entry.path.startsWith(`public/art/${lesson}/`));
   if (!slots.length) throw new Error(`清單沒有這一課：${lesson}`);
   const rows = await Promise.all(slots.map(async ({ path, kind, art, maxBytes }) => {

@@ -18,8 +18,9 @@
 # nani-g4-a/b）、data/expansion/nani-g4-source.json。可重跑產出相同檔案。
 # 用法（repo 根目錄）：python3 tools/build_nani_g4.py
 import json, re, pathlib, os, sys, urllib.request, urllib.parse
+from shared_data import load_shared_json
 ROOT=pathlib.Path(__file__).resolve().parent.parent
-D=json.load(open(ROOT/"data/zhuyin-dict.json",encoding="utf-8"))
+D=load_shared_json('data/zhuyin-dict.json', str(ROOT))
 WD={w:z.split('.') for w,z in D['WD'].items()}
 # g1 build_nani_g1.py overrides (subset relevant) + grade4 additions,人工核對
 WD.update({
