@@ -34,13 +34,18 @@ describe('考試範圍照每一冊實際的課', () => {
         const range = defaultRange(g, t, kind);
         const fit = range && fitRange(index, p, g, t, range);
         if (!lessons.length) { expect(fit, `${p}${g}${t}`).toBeNull(); continue; }
-        if (!fit) { expect([g, t, kind]).toEqual([1, '上', 'midterm']); continue; }
+        if (!fit) {
+          // 一上沒有期中考；補冊中未開放（ready:false）的冊，範圍內沒有已開放課也回「沒有」
+          const readyInRange = bookLessons(index, p, g, t).some((l) => l.ready && l.file && range && l.lesson >= range.from && l.lesson <= range.to);
+          expect(readyInRange, `${p}${g}${t}${kind}`).toBe(false);
+          continue;
+        }
         expect(lessons, `${p}${g}${t}`).toContain(fit.from);
         expect(lessons, `${p}${g}${t}`).toContain(fit.to);
       }
       if (lessons.length) books += 1;
     }
-    expect(books).toBe(26);
+    expect(books).toBe(27); // 康軒六下補冊中（看板卡1555）
   });
 
   it('範圍的寫法', () => {
