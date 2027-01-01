@@ -1,0 +1,24 @@
+# 試：GitHub 的 Mac 能不能用跟本機一樣的離線聽寫。只讀試錄的成品，不掛主線
+name: voice-eval
+on:
+  push:
+    branches: [voice/tone-check]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tone-check
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; swiftc -O -parse-as-library eval/asr.swift -o asr
+      - run: gh run download 53094670112 -R ${{ github.repository }} -n rec-0 -D clips
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: |
+          ls clips | wc -l
+          time ./asr zh-TW $(ls clips/*.wav | head -20)
+          time ./asr zh-CN $(ls clips/*.wav | head -20)
