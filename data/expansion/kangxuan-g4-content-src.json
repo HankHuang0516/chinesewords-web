@@ -3035,6 +3035,749 @@
     ],
     "sourceId": "kangxuan-g4-b-l04-story"
    }
+  },
+  {
+   "id": "kangxuan-g4-b-l05",
+   "semester": "b",
+   "lessonNo": 5,
+   "title": "讀書報告-藍色小洋裝",
+   "theme": "讀書報告-藍色小洋裝：讀完一本書，寫下自己的想法",
+   "icon": "📘",
+   "groups": [
+    [
+     "籍",
+     "繪",
+     "版",
+     "介"
+    ],
+    [
+     "峽",
+     "玉",
+     "泣",
+     "敏"
+    ],
+    [
+     "癢",
+     "麥",
+     "封",
+     "淺"
+    ],
+    [
+     "查",
+     "酵",
+     "讚"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "籍",
+     "zhuyin": "ㄐㄧˊ",
+     "radical": "竹",
+     "strokeCount": 20,
+     "textbookWords": [
+      "書籍"
+     ],
+     "otherReadings": [],
+     "words": [
+      "書籍",
+      "戶籍"
+     ],
+     "sentence": "圖書館裡有很多書籍。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：女孩在圖書館書架前挑一本書"
+    },
+    {
+     "char": "繪",
+     "zhuyin": "ㄏㄨㄟˋ",
+     "radical": "糸",
+     "strokeCount": 19,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "繪本",
+      "繪畫"
+     ],
+     "sentence": "我喜歡看色彩鮮明的繪本。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：男孩坐在桌前翻看彩色繪本"
+    },
+    {
+     "char": "版",
+     "zhuyin": "ㄅㄢˇ",
+     "radical": "片",
+     "strokeCount": 8,
+     "textbookWords": [
+      "出版"
+     ],
+     "otherReadings": [],
+     "words": [
+      "出版",
+      "版面"
+     ],
+     "sentence": "這本新書剛出版。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：書店架上放著剛出版的新書"
+    },
+    {
+     "char": "介",
+     "zhuyin": "ㄐㄧㄝˋ",
+     "radical": "人",
+     "strokeCount": 4,
+     "textbookWords": [
+      "簡介"
+     ],
+     "otherReadings": [],
+     "words": [
+      "簡介",
+      "介紹"
+     ],
+     "sentence": "他先看故事簡介。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：女孩拿著書看封底的圖案"
+    },
+    {
+     "char": "峽",
+     "zhuyin": "ㄒㄧㄚˊ",
+     "radical": "山",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "峽谷",
+      "海峽"
+     ],
+     "sentence": "峽谷裡有一條小河。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：兩座高山之間的峽谷和小河"
+    },
+    {
+     "char": "玉",
+     "zhuyin": "ㄩˋ",
+     "radical": "玉",
+     "strokeCount": 5,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "玉米",
+      "玉佩"
+     ],
+     "sentence": "黃黃的玉米很好吃。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：盤子裡放著金黃玉米"
+    },
+    {
+     "char": "泣",
+     "zhuyin": "ㄑㄧˋ",
+     "radical": "水",
+     "strokeCount": 8,
+     "textbookWords": [
+      "哭泣"
+     ],
+     "otherReadings": [],
+     "words": [
+      "哭泣",
+      "啜泣"
+     ],
+     "sentence": "妹妹跌倒後哭泣。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：小女孩坐在地上哭泣媽媽安慰她"
+    },
+    {
+     "char": "敏",
+     "zhuyin": "ㄇㄧㄣˇ",
+     "radical": "攴",
+     "strokeCount": 11,
+     "textbookWords": [
+      "過敏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "過敏",
+      "敏捷"
+     ],
+     "sentence": "他對花粉過敏。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：男孩在花園裡打噴嚏"
+    },
+    {
+     "char": "癢",
+     "zhuyin": "ㄧㄤˇ",
+     "radical": "疒",
+     "strokeCount": 20,
+     "textbookWords": [
+      "發癢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "發癢",
+      "搔癢"
+     ],
+     "sentence": "蚊子叮的地方發癢。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：男孩抓著手臂上的紅點"
+    },
+    {
+     "char": "麥",
+     "zhuyin": "ㄇㄞˋ",
+     "radical": "麥",
+     "strokeCount": 11,
+     "textbookWords": [
+      "麥芽糖"
+     ],
+     "otherReadings": [],
+     "words": [
+      "麥芽糖",
+      "小麥"
+     ],
+     "sentence": "麥芽糖吃起來甜甜的。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：小攤上金黃麥芽糖捲在小棍上"
+    },
+    {
+     "char": "封",
+     "zhuyin": "ㄈㄥ",
+     "radical": "寸",
+     "strokeCount": 9,
+     "textbookWords": [
+      "封面"
+     ],
+     "otherReadings": [],
+     "words": [
+      "封面",
+      "信封"
+     ],
+     "sentence": "這本書的封面是藍色的。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：桌上一本藍色封面的書"
+    },
+    {
+     "char": "淺",
+     "zhuyin": "ㄑㄧㄢˇ",
+     "radical": "水",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "淺藍",
+      "深淺"
+     ],
+     "sentence": "她穿著淺藍色洋裝。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：女孩穿淺藍色洋裝站在花園"
+    },
+    {
+     "char": "查",
+     "zhuyin": "ㄔㄚˊ",
+     "radical": "木",
+     "strokeCount": 9,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "查看",
+      "檢查"
+     ],
+     "sentence": "我查字典找生字。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：男孩翻字典查看生字"
+    },
+    {
+     "char": "酵",
+     "zhuyin": "ㄒㄧㄠˋ",
+     "radical": "酉",
+     "strokeCount": 14,
+     "textbookWords": [
+      "發酵"
+     ],
+     "otherReadings": [],
+     "words": [
+      "發酵",
+      "酵母"
+     ],
+     "sentence": "麵團發酵後變大了。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：碗裡發酵膨脹的麵團"
+    },
+    {
+     "char": "讚",
+     "zhuyin": "ㄗㄢˋ",
+     "radical": "言",
+     "strokeCount": 26,
+     "textbookWords": [
+      "讚嘆"
+     ],
+     "otherReadings": [],
+     "words": [
+      "讚嘆",
+      "稱讚"
+     ],
+     "sentence": "大家讚嘆這幅畫很美。",
+     "sentenceSource": "board1551-original",
+     "pic": "📘",
+     "art": "生活情境：小朋友圍著一幅畫露出驚喜表情"
+    }
+   ],
+   "words": [
+    "書籍",
+    "出版",
+    "簡介",
+    "哭泣",
+    "過敏",
+    "發癢",
+    "麥芽糖",
+    "封面",
+    "發酵",
+    "讚嘆"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "籍",
+      "繪",
+      "版",
+      "介"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l05-q01",
+       "sourceType": "char_recognize",
+       "target": "籍",
+       "sentence": "圖書館裡有很多書籍",
+       "blank": 8,
+       "answer": "籍",
+       "pic": "📘",
+       "art": "生活情境：女孩在圖書館書架前挑一本書",
+       "options": [
+        "繪",
+        "籍",
+        "版",
+        "介"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q02",
+       "sourceType": "char_recognize",
+       "target": "繪",
+       "sentence": "我喜歡看色彩鮮明的繪本",
+       "blank": 9,
+       "answer": "繪",
+       "pic": "📘",
+       "art": "生活情境：男孩坐在桌前翻看彩色繪本",
+       "options": [
+        "籍",
+        "版",
+        "繪",
+        "介"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q03",
+       "sourceType": "char_recognize",
+       "target": "版",
+       "sentence": "這本新書剛出版",
+       "blank": 6,
+       "answer": "版",
+       "pic": "📘",
+       "art": "生活情境：書店架上放著剛出版的新書",
+       "options": [
+        "版",
+        "籍",
+        "繪",
+        "介"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q04",
+       "sourceType": "char_recognize",
+       "target": "介",
+       "sentence": "他先看故事簡介",
+       "blank": 6,
+       "answer": "介",
+       "pic": "📘",
+       "art": "生活情境：女孩拿著書看封底的圖案",
+       "options": [
+        "籍",
+        "繪",
+        "版",
+        "介"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q05",
+       "sourceType": "word_fill",
+       "target": "書籍",
+       "sentence": "書籍要放回書架",
+       "blank": 1,
+       "answer": "籍",
+       "pic": "📘",
+       "art": "生活情境：女孩在圖書館書架前挑一本書",
+       "options": [
+        "繪",
+        "籍",
+        "版",
+        "介"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q06",
+       "sourceType": "word_fill",
+       "target": "繪畫",
+       "sentence": "繪畫課很有趣",
+       "blank": 0,
+       "answer": "繪",
+       "pic": "📘",
+       "art": "生活情境：男孩坐在桌前翻看彩色繪本",
+       "options": [
+        "籍",
+        "版",
+        "繪",
+        "介"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q07",
+       "sourceType": "word_fill",
+       "target": "介紹",
+       "sentence": "他介紹自己的作品",
+       "blank": 1,
+       "answer": "介",
+       "pic": "📘",
+       "art": "生活情境：女孩拿著書看封底的圖案",
+       "options": [
+        "籍",
+        "繪",
+        "版",
+        "介"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "峽",
+      "玉",
+      "泣",
+      "敏"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l05-q08",
+       "sourceType": "char_recognize",
+       "target": "峽",
+       "sentence": "峽谷裡有一條小河",
+       "blank": 0,
+       "answer": "峽",
+       "pic": "📘",
+       "art": "生活情境：兩座高山之間的峽谷和小河",
+       "options": [
+        "玉",
+        "峽",
+        "泣",
+        "敏"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q09",
+       "sourceType": "char_recognize",
+       "target": "玉",
+       "sentence": "黃黃的玉米很好吃",
+       "blank": 3,
+       "answer": "玉",
+       "pic": "📘",
+       "art": "生活情境：盤子裡放著金黃玉米",
+       "options": [
+        "峽",
+        "玉",
+        "泣",
+        "敏"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q10",
+       "sourceType": "char_recognize",
+       "target": "泣",
+       "sentence": "妹妹跌倒後哭泣",
+       "blank": 6,
+       "answer": "泣",
+       "pic": "📘",
+       "art": "生活情境：小女孩坐在地上哭泣媽媽安慰她",
+       "options": [
+        "峽",
+        "玉",
+        "敏",
+        "泣"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q11",
+       "sourceType": "char_recognize",
+       "target": "敏",
+       "sentence": "他對花粉過敏",
+       "blank": 5,
+       "answer": "敏",
+       "pic": "📘",
+       "art": "生活情境：男孩在花園裡打噴嚏",
+       "options": [
+        "峽",
+        "玉",
+        "泣",
+        "敏"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q12",
+       "sourceType": "word_fill",
+       "target": "海峽",
+       "sentence": "海峽兩邊都是陸地",
+       "blank": 1,
+       "answer": "峽",
+       "pic": "📘",
+       "art": "生活情境：兩座高山之間的峽谷和小河",
+       "options": [
+        "玉",
+        "峽",
+        "泣",
+        "敏"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q13",
+       "sourceType": "word_fill",
+       "target": "玉佩",
+       "sentence": "玉佩掛在脖子上",
+       "blank": 0,
+       "answer": "玉",
+       "pic": "📘",
+       "art": "生活情境：盤子裡放著金黃玉米",
+       "options": [
+        "峽",
+        "玉",
+        "泣",
+        "敏"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q14",
+       "sourceType": "word_fill",
+       "target": "敏捷",
+       "sentence": "小貓動作很敏捷",
+       "blank": 5,
+       "answer": "敏",
+       "pic": "📘",
+       "art": "生活情境：男孩在花園裡打噴嚏",
+       "options": [
+        "峽",
+        "玉",
+        "泣",
+        "敏"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "癢",
+      "麥",
+      "封",
+      "淺"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l05-q15",
+       "sourceType": "char_recognize",
+       "target": "癢",
+       "sentence": "蚊子叮的地方發癢",
+       "blank": 7,
+       "answer": "癢",
+       "pic": "📘",
+       "art": "生活情境：男孩抓著手臂上的紅點",
+       "options": [
+        "麥",
+        "封",
+        "癢",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q16",
+       "sourceType": "char_recognize",
+       "target": "麥",
+       "sentence": "麥芽糖吃起來甜甜的",
+       "blank": 0,
+       "answer": "麥",
+       "pic": "📘",
+       "art": "生活情境：小攤上金黃麥芽糖捲在小棍上",
+       "options": [
+        "癢",
+        "麥",
+        "封",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q17",
+       "sourceType": "char_recognize",
+       "target": "封",
+       "sentence": "這本書的封面是藍色的",
+       "blank": 4,
+       "answer": "封",
+       "pic": "📘",
+       "art": "生活情境：桌上一本藍色封面的書",
+       "options": [
+        "癢",
+        "封",
+        "麥",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q18",
+       "sourceType": "char_recognize",
+       "target": "淺",
+       "sentence": "她穿著淺藍色洋裝",
+       "blank": 3,
+       "answer": "淺",
+       "pic": "📘",
+       "art": "生活情境：女孩穿淺藍色洋裝站在花園",
+       "options": [
+        "癢",
+        "麥",
+        "淺",
+        "封"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q19",
+       "sourceType": "word_fill",
+       "target": "小麥",
+       "sentence": "田裡的小麥成熟了",
+       "blank": 4,
+       "answer": "麥",
+       "pic": "📘",
+       "art": "生活情境：小攤上金黃麥芽糖捲在小棍上",
+       "options": [
+        "癢",
+        "麥",
+        "封",
+        "淺"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "查",
+      "酵",
+      "讚"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l05-q20",
+       "sourceType": "char_recognize",
+       "target": "查",
+       "sentence": "我查字典找生字",
+       "blank": 1,
+       "answer": "查",
+       "pic": "📘",
+       "art": "生活情境：男孩翻字典查看生字",
+       "options": [
+        "酵",
+        "查",
+        "讚",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q21",
+       "sourceType": "char_recognize",
+       "target": "酵",
+       "sentence": "麵團發酵後變大了",
+       "blank": 3,
+       "answer": "酵",
+       "pic": "📘",
+       "art": "生活情境：碗裡發酵膨脹的麵團",
+       "options": [
+        "查",
+        "酵",
+        "讚",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q22",
+       "sourceType": "char_recognize",
+       "target": "讚",
+       "sentence": "大家讚嘆這幅畫很美",
+       "blank": 2,
+       "answer": "讚",
+       "pic": "📘",
+       "art": "生活情境：小朋友圍著一幅畫露出驚喜表情",
+       "options": [
+        "查",
+        "酵",
+        "讚",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q23",
+       "sourceType": "word_fill",
+       "target": "檢查",
+       "sentence": "老師檢查作業",
+       "blank": 3,
+       "answer": "查",
+       "pic": "📘",
+       "art": "生活情境：男孩翻字典查看生字",
+       "options": [
+        "酵",
+        "查",
+        "讚",
+        "淺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l05-q24",
+       "sourceType": "word_fill",
+       "target": "稱讚",
+       "sentence": "老師稱讚他很用心",
+       "blank": 3,
+       "answer": "讚",
+       "pic": "📘",
+       "art": "生活情境：小朋友圍著一幅畫露出驚喜表情",
+       "options": [
+        "查",
+        "酵",
+        "讚",
+        "淺"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小安的讀書報告",
+    "pages": [
+     "小安從書籍裡認識藍色小洋裝的故事，先看封面和簡介。",
+     "書裡的女孩穿淺藍洋裝，站在峽谷邊，口袋有玉佩。",
+     "她對花粉過敏，鼻子發癢，忍不住哭泣。",
+     "奶奶做麥芽糖和發酵麵包，叫她慢慢吃。",
+     "小安查字典，畫繪本版面，寫下讚嘆的心情，交出讀書報告。"
+    ],
+    "sourceId": "kangxuan-g4-b-l05-story"
+   }
   }
  ]
 }

@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15109,
+ "total": 15132,
  "counts": {
   "介面圖示": 92,
-  "課卡圖示": 296,
-  "生字句子圖": 5630,
+  "課卡圖示": 297,
+  "生字句子圖": 5645,
   "測驗圖": 2429,
-  "故事圖": 1837,
-  "背景圖": 528,
+  "故事圖": 1842,
+  "背景圖": 530,
   "語詞句子圖": 270,
   "拼詞圖": 4027
  },
@@ -169864,6 +169864,274 @@
    "kind": "背景圖",
    "lesson": "kangxuan-g4-b-l04",
    "art": "《米食飄香》課程地圖全螢幕背景（手機直向 9:19.5）：米食飄香：從稻田到餐桌的香味主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/cover",
+   "path": "public/art/kangxuan-g4-b-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "《讀書報告-藍色小洋裝》課卡圖：讀書報告-藍色小洋裝：讀完一本書，寫下自己的想法",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/10n3rqj",
+   "path": "public/art/kangxuan-g4-b-l05/10n3rqj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：女孩在圖書館書架前挑一本書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/19uqnob",
+   "path": "public/art/kangxuan-g4-b-l05/19uqnob.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩坐在桌前翻看彩色繪本",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0v54pic",
+   "path": "public/art/kangxuan-g4-b-l05/0v54pic.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：書店架上放著剛出版的新書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0dkp3og",
+   "path": "public/art/kangxuan-g4-b-l05/0dkp3og.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：女孩拿著書看封底的圖案",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1gre6k0",
+   "path": "public/art/kangxuan-g4-b-l05/1gre6k0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：兩座高山之間的峽谷和小河",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/11rrwil",
+   "path": "public/art/kangxuan-g4-b-l05/11rrwil.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：盤子裡放著金黃玉米",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1brdxi4",
+   "path": "public/art/kangxuan-g4-b-l05/1brdxi4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：小女孩坐在地上哭泣媽媽安慰她",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/035x1m7",
+   "path": "public/art/kangxuan-g4-b-l05/035x1m7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩在花園裡打噴嚏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/13b2im5",
+   "path": "public/art/kangxuan-g4-b-l05/13b2im5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩抓著手臂上的紅點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1sbgs6y",
+   "path": "public/art/kangxuan-g4-b-l05/1sbgs6y.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：小攤上金黃麥芽糖捲在小棍上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0xi142p",
+   "path": "public/art/kangxuan-g4-b-l05/0xi142p.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：桌上一本藍色封面的書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1jz1cfv",
+   "path": "public/art/kangxuan-g4-b-l05/1jz1cfv.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：女孩穿淺藍色洋裝站在花園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0dxuzrh",
+   "path": "public/art/kangxuan-g4-b-l05/0dxuzrh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩翻字典查看生字",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1sdvn3k",
+   "path": "public/art/kangxuan-g4-b-l05/1sdvn3k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：碗裡發酵膨脹的麵團",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/13z5jcb",
+   "path": "public/art/kangxuan-g4-b-l05/13z5jcb.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：小朋友圍著一幅畫露出驚喜表情",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1bj0db4",
+   "path": "public/art/kangxuan-g4-b-l05/1bj0db4.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第1頁：小安從書籍裡認識藍色小洋裝的故事，先看封面和簡介。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/08fvmyd",
+   "path": "public/art/kangxuan-g4-b-l05/08fvmyd.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第2頁：書裡的女孩穿淺藍洋裝，站在峽谷邊，口袋有玉佩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0wekf1w",
+   "path": "public/art/kangxuan-g4-b-l05/0wekf1w.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第3頁：她對花粉過敏，鼻子發癢，忍不住哭泣。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/19h3nhe",
+   "path": "public/art/kangxuan-g4-b-l05/19h3nhe.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第4頁：奶奶做麥芽糖和發酵麵包，叫她慢慢吃。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0eh7xkh",
+   "path": "public/art/kangxuan-g4-b-l05/0eh7xkh.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第5頁：小安查字典，畫繪本版面，寫下讚嘆的心情，交出讀書報告。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l05-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-b-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "《讀書報告-藍色小洋裝》課程地圖全螢幕背景（iPad 橫向 4:3）：讀書報告-藍色小洋裝：讀完一本書，寫下自己的想法主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l05-phone",
+   "path": "public/art/bg/map-kangxuan-g4-b-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "《讀書報告-藍色小洋裝》課程地圖全螢幕背景（手機直向 9:19.5）：讀書報告-藍色小洋裝：讀完一本書，寫下自己的想法主題的黏土場景，中央留空讓程式畫路線與站點",
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
