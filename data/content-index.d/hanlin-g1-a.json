@@ -1,0 +1,51 @@
+{
+ "publisher": "hanlin",
+ "grade": 1,
+ "term": "上",
+ "group": 0,
+ "order": 2,
+ "lessons": [
+  {
+   "id": "hanlin-g1-a-l01",
+   "file": "content/hanlin-g1-a-l01.json",
+   "icon": "🚶",
+   "ready": true
+  },
+  {
+   "id": "hanlin-g1-a-l02",
+   "file": "content/hanlin-g1-a-l02.json",
+   "icon": "💨",
+   "ready": true
+  },
+  {
+   "id": "hanlin-g1-a-l03",
+   "file": "content/hanlin-g1-a-l03.json",
+   "icon": "🚂",
+   "ready": true
+  },
+  {
+   "id": "hanlin-g1-a-l04",
+   "file": "content/hanlin-g1-a-l04.json",
+   "icon": "❓",
+   "ready": true
+  },
+  {
+   "id": "hanlin-g1-a-l05",
+   "file": "content/hanlin-g1-a-l05.json",
+   "icon": "🌈",
+   "ready": true
+  },
+  {
+   "id": "hanlin-g1-a-l06",
+   "file": "content/hanlin-g1-a-l06.json",
+   "icon": "🍂",
+   "ready": true
+  },
+  {
+   "id": "hanlin-g1-a-l07",
+   "file": "content/hanlin-g1-a-l07.json",
+   "icon": "⛰️",
+   "ready": true
+  }
+ ]
+}

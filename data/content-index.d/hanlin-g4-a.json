@@ -1,0 +1,93 @@
+{
+ "publisher": "hanlin",
+ "grade": 4,
+ "term": "上",
+ "group": 0,
+ "order": 1,
+ "lessons": [
+  {
+   "id": "hanlin-g4-a-l01",
+   "file": "content/hanlin-g4-a-l01.json",
+   "icon": "🏝️",
+   "ready": true,
+   "theme": "美麗島：椰子樹與海灣環抱的小島"
+  },
+  {
+   "id": "hanlin-g4-a-l02",
+   "file": "content/hanlin-g4-a-l02.json",
+   "icon": "♨️",
+   "ready": true,
+   "theme": "請到我的家鄉來：山間溫泉與家鄉風景"
+  },
+  {
+   "id": "hanlin-g4-a-l03",
+   "file": "content/hanlin-g4-a-l03.json",
+   "icon": "📷",
+   "ready": true,
+   "theme": "鏡頭下的家鄉：相機記錄田野與老街"
+  },
+  {
+   "id": "hanlin-g4-a-l04",
+   "file": "content/hanlin-g4-a-l04.json",
+   "icon": "🕊️",
+   "ready": true,
+   "theme": "飛行夢：小鳥展翅飛向藍天"
+  },
+  {
+   "id": "hanlin-g4-a-l05",
+   "file": "content/hanlin-g4-a-l05.json",
+   "icon": "🌕",
+   "ready": true,
+   "theme": "月光下：月亮照著安靜的夜晚"
+  },
+  {
+   "id": "hanlin-g4-a-l06",
+   "file": "content/hanlin-g4-a-l06.json",
+   "icon": "🔭",
+   "ready": true,
+   "theme": "又遠又近的月亮：望遠鏡看月亮"
+  },
+  {
+   "id": "hanlin-g4-a-l07",
+   "file": "content/hanlin-g4-a-l07.json",
+   "icon": "🍞",
+   "ready": true,
+   "theme": "松鼠先生的麵包：松鼠的麵包店"
+  },
+  {
+   "id": "hanlin-g4-a-l08",
+   "file": "content/hanlin-g4-a-l08.json",
+   "icon": "🦸",
+   "ready": true,
+   "theme": "平凡的大俠：幫助別人的日常英雄"
+  },
+  {
+   "id": "hanlin-g4-a-l09",
+   "file": "content/hanlin-g4-a-l09.json",
+   "icon": "🏹",
+   "ready": true,
+   "theme": "王子折箭：王子與一束箭"
+  },
+  {
+   "id": "hanlin-g4-a-l10",
+   "file": "content/hanlin-g4-a-l10.json",
+   "icon": "🪸",
+   "ready": true,
+   "theme": "海中的熱帶雨林：珊瑚與熱帶魚"
+  },
+  {
+   "id": "hanlin-g4-a-l11",
+   "file": "content/hanlin-g4-a-l11.json",
+   "icon": "🍜",
+   "ready": true,
+   "theme": "美食島：臺灣小吃滿桌"
+  },
+  {
+   "id": "hanlin-g4-a-l12",
+   "file": "content/hanlin-g4-a-l12.json",
+   "icon": "🎻",
+   "ready": true,
+   "theme": "寧靜的音樂會：小提琴與夜晚音樂會"
+  }
+ ]
+}
