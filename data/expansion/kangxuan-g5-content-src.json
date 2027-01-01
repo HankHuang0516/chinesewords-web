@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-8課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-9課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -5848,6 +5848,763 @@
      "她的話震撼了世界，制止了暴力，大家一起守護上學的路。"
     ],
     "sourceId": "kangxuan-g5-a-l08-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l09",
+   "semester": "a",
+   "lessonNo": 9,
+   "title": "在挫折中成長",
+   "theme": "在挫折中成長：跌倒後再站起來",
+   "icon": "",
+   "groups": [
+    [
+     "維",
+     "戰",
+     "崎",
+     "嶇",
+     "拳"
+    ],
+    [
+     "癌",
+     "症",
+     "銅",
+     "牌",
+     "屢"
+    ],
+    [
+     "減",
+     "予",
+     "幼",
+     "椰",
+     "即"
+    ],
+    [
+     "腐",
+     "衝",
+     "鍛",
+     "鍊"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "維",
+     "zhuyin": "ㄨㄟˊ",
+     "radical": "糸",
+     "strokeCount": 14,
+     "textbookWords": [
+      "維持"
+     ],
+     "otherReadings": [],
+     "words": [
+      "維持"
+     ],
+     "sentence": "排隊時要維持秩序。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：排隊時要維持秩序。"
+    },
+    {
+     "char": "戰",
+     "zhuyin": "ㄓㄢˋ",
+     "radical": "戈",
+     "strokeCount": 16,
+     "textbookWords": [
+      "奮戰"
+     ],
+     "otherReadings": [],
+     "words": [
+      "奮戰"
+     ],
+     "sentence": "他接受挑戰，爬上高山。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他接受挑戰，爬上高山。"
+    },
+    {
+     "char": "崎",
+     "zhuyin": "ㄑㄧˊ",
+     "radical": "山",
+     "strokeCount": 11,
+     "textbookWords": [
+      "崎嶇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "崎嶇"
+     ],
+     "sentence": "山路崎嶇，走路要小心。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：山路崎嶇，走路要小心。"
+    },
+    {
+     "char": "嶇",
+     "zhuyin": "ㄑㄩ",
+     "radical": "山",
+     "strokeCount": 14,
+     "textbookWords": [
+      "崎嶇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "崎嶇"
+     ],
+     "sentence": "崎嶇的山路不好走。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：崎嶇的山路不好走。"
+    },
+    {
+     "char": "拳",
+     "zhuyin": "ㄑㄩㄢˊ",
+     "radical": "手",
+     "strokeCount": 10,
+     "textbookWords": [
+      "拳擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "拳擊"
+     ],
+     "sentence": "拳擊手出拳擊中沙包。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：拳擊手出拳擊中沙包。"
+    },
+    {
+     "char": "癌",
+     "zhuyin": "ㄞˊ",
+     "radical": "疒",
+     "strokeCount": 17,
+     "textbookWords": [
+      "癌症"
+     ],
+     "otherReadings": [],
+     "words": [
+      "癌症"
+     ],
+     "sentence": "爸爸得了癌症，全家人陪他治療。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：爸爸得了癌症，全家人陪他治療。"
+    },
+    {
+     "char": "症",
+     "zhuyin": "ㄓㄥˋ",
+     "radical": "疒",
+     "strokeCount": 10,
+     "textbookWords": [
+      "癌症"
+     ],
+     "otherReadings": [],
+     "words": [
+      "癌症"
+     ],
+     "sentence": "癌症的症狀要早一點發現。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：癌症的症狀要早一點發現。"
+    },
+    {
+     "char": "銅",
+     "zhuyin": "ㄊㄨㄥˊ",
+     "radical": "金",
+     "strokeCount": 14,
+     "textbookWords": [
+      "銅牌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銅牌"
+     ],
+     "sentence": "他贏得比賽的銅牌，很開心。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他贏得比賽的銅牌，很開心。"
+    },
+    {
+     "char": "牌",
+     "zhuyin": "ㄆㄞˊ",
+     "radical": "片",
+     "strokeCount": 12,
+     "textbookWords": [
+      "銅牌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銅牌"
+     ],
+     "sentence": "他們用紙牌玩遊戲。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他們用紙牌玩遊戲。"
+    },
+    {
+     "char": "屢",
+     "zhuyin": "ㄌㄩˇ",
+     "radical": "尸",
+     "strokeCount": 14,
+     "textbookWords": [
+      "屢屢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "屢屢"
+     ],
+     "sentence": "他屢屢失敗，卻不放棄。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他屢屢失敗，卻不放棄。"
+    },
+    {
+     "char": "減",
+     "zhuyin": "ㄐㄧㄢˇ",
+     "radical": "水",
+     "strokeCount": 12,
+     "textbookWords": [
+      "減少"
+     ],
+     "otherReadings": [],
+     "words": [
+      "減少"
+     ],
+     "sentence": "傷口的疼痛慢慢減輕了。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：傷口的疼痛慢慢減輕了。"
+    },
+    {
+     "char": "予",
+     "zhuyin": "ㄩˇ",
+     "radical": "亅",
+     "strokeCount": 4,
+     "textbookWords": [
+      "給予"
+     ],
+     "otherReadings": [],
+     "words": [
+      "給予"
+     ],
+     "sentence": "老師給予他很大的鼓勵。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：老師給予他很大的鼓勵。"
+    },
+    {
+     "char": "幼",
+     "zhuyin": "ㄧㄡˋ",
+     "radical": "么",
+     "strokeCount": 5,
+     "textbookWords": [
+      "幼芽"
+     ],
+     "otherReadings": [],
+     "words": [
+      "幼芽"
+     ],
+     "sentence": "土裡冒出小小的幼芽。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：土裡冒出小小的幼芽。"
+    },
+    {
+     "char": "椰",
+     "zhuyin": "ㄧㄝˊ",
+     "radical": "木",
+     "strokeCount": 13,
+     "textbookWords": [
+      "椰子"
+     ],
+     "otherReadings": [],
+     "words": [
+      "椰子"
+     ],
+     "sentence": "船慢慢靠近小島，岸邊有許多椰子樹。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：船慢慢靠近小島，岸邊有許多椰子樹。"
+    },
+    {
+     "char": "即",
+     "zhuyin": "ㄐㄧˊ",
+     "radical": "卩",
+     "strokeCount": 7,
+     "textbookWords": [
+      "即使"
+     ],
+     "otherReadings": [],
+     "words": [
+      "即使"
+     ],
+     "sentence": "即使下雨，他也準時到學校。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：即使下雨，他也準時到學校。"
+    },
+    {
+     "char": "腐",
+     "zhuyin": "ㄈㄨˇ",
+     "radical": "肉",
+     "strokeCount": 14,
+     "textbookWords": [
+      "腐爛"
+     ],
+     "otherReadings": [],
+     "words": [
+      "腐爛"
+     ],
+     "sentence": "放太久的食物會腐壞，不能吃。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：放太久的食物會腐壞，不能吃。"
+    },
+    {
+     "char": "衝",
+     "zhuyin": "ㄔㄨㄥ",
+     "radical": "行",
+     "strokeCount": 15,
+     "textbookWords": [
+      "衝擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "衝擊"
+     ],
+     "sentence": "隊長領先大家衝向終點。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：隊長領先大家衝向終點。"
+    },
+    {
+     "char": "鍛",
+     "zhuyin": "ㄉㄨㄢˋ",
+     "radical": "金",
+     "strokeCount": 17,
+     "textbookWords": [
+      "鍛造",
+      "鍛鍊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鍛造",
+      "鍛鍊"
+     ],
+     "sentence": "游泳能鍛鍊全身的四肢。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：游泳能鍛鍊全身的四肢。"
+    },
+    {
+     "char": "鍊",
+     "zhuyin": "ㄌㄧㄢˋ",
+     "radical": "金",
+     "strokeCount": 17,
+     "textbookWords": [
+      "鍛鍊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鍛鍊"
+     ],
+     "sentence": "珍珠串成一條項鍊。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：珍珠串成一條項鍊。"
+    }
+   ],
+   "words": [
+    "維持",
+    "奮戰",
+    "崎嶇",
+    "拳擊",
+    "癌症",
+    "銅牌",
+    "屢屢",
+    "減少",
+    "給予",
+    "幼芽",
+    "椰子",
+    "即使",
+    "腐爛",
+    "衝擊",
+    "鍛造",
+    "鍛鍊"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "維",
+      "戰",
+      "崎",
+      "嶇",
+      "拳"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-維",
+       "sourceType": "char_recognize",
+       "target": "維",
+       "sentence": "排隊時要維持秩序",
+       "blank": 4,
+       "answer": "維",
+       "pic": "",
+       "art": "生活情境：排隊時要維持秩序。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-戰",
+       "sourceType": "char_recognize",
+       "target": "戰",
+       "sentence": "他接受挑戰，爬上高山",
+       "blank": 4,
+       "answer": "戰",
+       "pic": "",
+       "art": "生活情境：他接受挑戰，爬上高山。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-崎",
+       "sourceType": "char_recognize",
+       "target": "崎",
+       "sentence": "山路崎嶇，走路要小心",
+       "blank": 2,
+       "answer": "崎",
+       "pic": "",
+       "art": "生活情境：山路崎嶇，走路要小心。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-嶇",
+       "sourceType": "char_recognize",
+       "target": "嶇",
+       "sentence": "崎嶇的山路不好走",
+       "blank": 1,
+       "answer": "嶇",
+       "pic": "",
+       "art": "生活情境：崎嶇的山路不好走。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-拳",
+       "sourceType": "char_recognize",
+       "target": "拳",
+       "sentence": "拳擊手出拳擊中沙包",
+       "blank": 0,
+       "answer": "拳",
+       "pic": "",
+       "art": "生活情境：拳擊手出拳擊中沙包。",
+       "options": [
+        "維",
+        "戰",
+        "崎",
+        "嶇",
+        "拳"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "癌",
+      "症",
+      "銅",
+      "牌",
+      "屢"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-癌",
+       "sourceType": "char_recognize",
+       "target": "癌",
+       "sentence": "爸爸得了癌症，全家人陪他治療",
+       "blank": 4,
+       "answer": "癌",
+       "pic": "",
+       "art": "生活情境：爸爸得了癌症，全家人陪他治療。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-症",
+       "sourceType": "char_recognize",
+       "target": "症",
+       "sentence": "癌症的症狀要早一點發現",
+       "blank": 1,
+       "answer": "症",
+       "pic": "",
+       "art": "生活情境：癌症的症狀要早一點發現。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-銅",
+       "sourceType": "char_recognize",
+       "target": "銅",
+       "sentence": "他贏得比賽的銅牌，很開心",
+       "blank": 6,
+       "answer": "銅",
+       "pic": "",
+       "art": "生活情境：他贏得比賽的銅牌，很開心。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-牌",
+       "sourceType": "char_recognize",
+       "target": "牌",
+       "sentence": "他們用紙牌玩遊戲",
+       "blank": 4,
+       "answer": "牌",
+       "pic": "",
+       "art": "生活情境：他們用紙牌玩遊戲。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-屢",
+       "sourceType": "char_recognize",
+       "target": "屢",
+       "sentence": "他屢屢失敗，卻不放棄",
+       "blank": 1,
+       "answer": "屢",
+       "pic": "",
+       "art": "生活情境：他屢屢失敗，卻不放棄。",
+       "options": [
+        "癌",
+        "症",
+        "銅",
+        "牌",
+        "屢"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "減",
+      "予",
+      "幼",
+      "椰",
+      "即"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-減",
+       "sourceType": "char_recognize",
+       "target": "減",
+       "sentence": "傷口的疼痛慢慢減輕了",
+       "blank": 7,
+       "answer": "減",
+       "pic": "",
+       "art": "生活情境：傷口的疼痛慢慢減輕了。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-予",
+       "sourceType": "char_recognize",
+       "target": "予",
+       "sentence": "老師給予他很大的鼓勵",
+       "blank": 3,
+       "answer": "予",
+       "pic": "",
+       "art": "生活情境：老師給予他很大的鼓勵。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-幼",
+       "sourceType": "char_recognize",
+       "target": "幼",
+       "sentence": "土裡冒出小小的幼芽",
+       "blank": 7,
+       "answer": "幼",
+       "pic": "",
+       "art": "生活情境：土裡冒出小小的幼芽。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-椰",
+       "sourceType": "char_recognize",
+       "target": "椰",
+       "sentence": "船慢慢靠近小島，岸邊有許多椰子樹",
+       "blank": 13,
+       "answer": "椰",
+       "pic": "",
+       "art": "生活情境：船慢慢靠近小島，岸邊有許多椰子樹。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-即",
+       "sourceType": "char_recognize",
+       "target": "即",
+       "sentence": "即使下雨，他也準時到學校",
+       "blank": 0,
+       "answer": "即",
+       "pic": "",
+       "art": "生活情境：即使下雨，他也準時到學校。",
+       "options": [
+        "減",
+        "予",
+        "幼",
+        "椰",
+        "即"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "腐",
+      "衝",
+      "鍛",
+      "鍊"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l09-腐",
+       "sourceType": "char_recognize",
+       "target": "腐",
+       "sentence": "放太久的食物會腐壞，不能吃",
+       "blank": 7,
+       "answer": "腐",
+       "pic": "",
+       "art": "生活情境：放太久的食物會腐壞，不能吃。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-衝",
+       "sourceType": "char_recognize",
+       "target": "衝",
+       "sentence": "隊長領先大家衝向終點",
+       "blank": 6,
+       "answer": "衝",
+       "pic": "",
+       "art": "生活情境：隊長領先大家衝向終點。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-鍛",
+       "sourceType": "char_recognize",
+       "target": "鍛",
+       "sentence": "游泳能鍛鍊全身的四肢",
+       "blank": 3,
+       "answer": "鍛",
+       "pic": "",
+       "art": "生活情境：游泳能鍛鍊全身的四肢。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l09-鍊",
+       "sourceType": "char_recognize",
+       "target": "鍊",
+       "sentence": "珍珠串成一條項鍊",
+       "blank": 7,
+       "answer": "鍊",
+       "pic": "",
+       "art": "生活情境：珍珠串成一條項鍊。",
+       "options": [
+        "腐",
+        "衝",
+        "鍛",
+        "鍊"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "跌倒後再站起來",
+    "pages": [
+     "小傑喜歡拳擊，每天鍛鍊身體，想贏得銅牌。",
+     "爸爸得了癌症，家裡的笑聲減少了，他屢屢躲起來哭。",
+     "即使心裡難過，他仍維持練習，與困難奮戰。",
+     "山路崎嶇，他在椰子樹下看到幼芽從腐爛的葉子旁冒出來。",
+     "這一幕衝擊他的心：給予自己時間，像鍛造鐵器一樣慢慢變強。"
+    ],
+    "sourceId": "kangxuan-g5-a-l09-story"
    }
   }
  ]
