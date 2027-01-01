@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "publisher": "康軒",
+  "grade": 4,
+  "capturedAt": "2027-01-01",
+  "source": "教育部教育百科「生字詞彙表」逐課查證",
+  "note": "四下114學年度下；第1-4課明細查證完成（第2課114字表含既/達，與111舊版不同），第5-12課待逐課查證，不混版。只取課次/課名/生字分類/語詞事實，例句測驗故事圖自產。",
+  "totals": {
+   "lessons": 12,
+   "write": 180,
+   "recognize": 0
+  },
+  "gaps": [
+   "第5-12課明細待查證",
+   "刷次未查證"
+  ]
+ },
+ "lessons": [
+  {
+   "id": "kangxuan-g4-b-l01",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 1,
+   "lesson": "第一課：一束鮮花",
+   "textNameId": "0103041140201",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140201",
+   "write": [
+    "潔",
+    "環",
+    "境",
+    "甚",
+    "至",
+    "懶",
+    "梳",
+    "髒",
+    "臭",
+    "雜",
+    "調",
+    "叢",
+    "暢",
+    "格",
+    "言"
+   ],
+   "recognize": [],
+   "words": [
+    "潔白",
+    "環境",
+    "甚至",
+    "懶散",
+    "雜亂",
+    "調和",
+    "雜草叢生",
+    "舒暢",
+    "格格不入",
+    "自言自語"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l02",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 2,
+   "lesson": "第二課：心動不如行動",
+   "textNameId": "0103041140202",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140202",
+   "write": [
+    "川",
+    "缺",
+    "窮",
+    "繼",
+    "研",
+    "既",
+    "租",
+    "備",
+    "缽",
+    "緣",
+    "達",
+    "慚",
+    "愧",
+    "慮",
+    "絆"
+   ],
+   "recognize": [],
+   "words": [
+    "窮困",
+    "三餐不繼",
+    "研讀",
+    "準備",
+    "化緣",
+    "到達",
+    "慚愧",
+    "顧慮",
+    "絆腳石"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l03",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 3,
+   "lesson": "第三課：選拔動物之星",
+   "textNameId": "0103041140203",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140203",
+   "write": [
+    "啟",
+    "宣",
+    "選",
+    "勤",
+    "健",
+    "厲",
+    "蝸",
+    "寸",
+    "駱",
+    "駝",
+    "皺",
+    "眉",
+    "艘",
+    "艇",
+    "拭"
+   ],
+   "recognize": [],
+   "words": [
+    "啟事",
+    "宣傳",
+    "選拔",
+    "勤奮",
+    "剛健",
+    "厲害",
+    "蝸牛",
+    "駱駝",
+    "眉頭",
+    "遊艇",
+    "拭目以待"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l04",
+   "semester": "b",
+   "schoolYear": "114",
+   "lessonNo": 4,
+   "lesson": "第四課：米食飄香",
+   "textNameId": "0103041140204",
+   "sourceUrl": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140204",
+   "write": [
+    "稻",
+    "米",
+    "粒",
+    "蘿",
+    "蔔",
+    "漿",
+    "蒸",
+    "鹹",
+    "財",
+    "粿",
+    "艾",
+    "康",
+    "粽",
+    "推",
+    "陳"
+   ],
+   "recognize": [],
+   "words": [
+    "稻米",
+    "蘿蔔糕",
+    "米漿",
+    "發財",
+    "艾草",
+    "健康",
+    "粽子",
+    "推陳出新"
+   ]
+  }
+ ]
+}
