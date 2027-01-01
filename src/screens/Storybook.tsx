@@ -67,7 +67,7 @@ export function Storybook({
   startsRef.current = measured.page === page ? measured.starts : [];
   const followRecording = useCallback((progress: number) => {
     if (manualPart.current) return;
-    const target = partForProgress(startsRef.current, progress + 0.03); // 提前換段補0.2-0.4秒延遲
+    const target = partForProgress(startsRef.current, progress + 0.01); // 提前換段補0.2-0.4秒延遲
     setPart((cur) => (target > cur ? target : cur));
   }, []);
   const shownPart = parts ? Math.min(part, parts - 1) : 0;
@@ -85,7 +85,7 @@ export function Storybook({
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
     setFinished(false);
-    const fallback = setTimeout(() => setFinished(true), currentSettings().voice ? 1000 : 0);
+    const fallback = currentSettings().voice ? undefined : setTimeout(() => setFinished(true), 0);
     say(pages[page].text, () => { clearTimeout(fallback); setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     return () => { clearTimeout(fallback); stopStory(); };
