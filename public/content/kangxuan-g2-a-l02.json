@@ -337,10 +337,6 @@
     [
      "蛋糕",
      "ㄉㄢˋ.ㄍㄠ"
-    ],
-    [
-     "壞蛋",
-     "ㄏㄨㄞˋ.ㄉㄢˋ"
     ]
    ],
    "textbookWords": [
@@ -1622,7 +1618,7 @@
       },
       {
        "c": "得",
-       "z": "ㄉㄜˊ"
+       "z": "˙ㄉㄜ"
       },
       {
        "c": "圓",
@@ -1992,7 +1988,7 @@
     ]
    },
    "strokeCheck": true,
-   "strokeNote": null,
+   "strokeNote": "筆順照教育部標準字體，由 hanzi-writer-data 的筆畫改作（data/stroke-fixes.json）",
    "words": [
     {
      "w": "番茄",
@@ -2094,7 +2090,7 @@
    "kind": "write",
    "zhuyin": "ㄑㄧㄝˊ",
    "radical": "艸",
-   "strokeCount": 9,
+   "strokeCount": 8,
    "mainWord": [
     "番茄",
     "ㄈㄢ.ㄑㄧㄝˊ"
@@ -2348,8 +2344,8 @@
      ]
     ]
    },
-   "strokeCheck": false,
-   "strokeNote": "筆順 8 筆，字典 9 畫",
+   "strokeCheck": true,
+   "strokeNote": "筆順照教育部標準字體，由 hanzi-writer-data 的筆畫改作（data/stroke-fixes.json）",
    "words": [
     {
      "w": "番茄",
@@ -2466,7 +2462,12 @@
     "切線"
    ],
    "otherReadings": [
-    "ㄑㄧㄝˋ"
+    [
+     "ㄑㄧㄝˋ",
+     [
+      "切實"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -3808,7 +3809,12 @@
     "吐司"
    ],
    "otherReadings": [
-    "ㄊㄨˋ"
+    [
+     "ㄊㄨˋ",
+     [
+      "嘔吐"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -4086,7 +4092,12 @@
     "書中"
    ],
    "otherReadings": [
-    "ㄓㄨㄥˋ"
+    [
+     "ㄓㄨㄥˋ",
+     [
+      "中獎"
+     ]
+    ]
    ],
    "gloss": [],
    "hanziWriter": {
@@ -5240,7 +5251,7 @@
     ]
    },
    "strokeCheck": true,
-   "strokeNote": null,
+   "strokeNote": "筆順照教育部標準字體，由 hanzi-writer-data 的筆畫改作（data/stroke-fixes.json）",
    "words": [
     {
      "w": "城堡",
@@ -8018,7 +8029,7 @@
       },
       {
        "c": "得",
-       "z": "ㄉㄜˊ"
+       "z": "˙ㄉㄜ"
       },
       {
        "c": "圓",
