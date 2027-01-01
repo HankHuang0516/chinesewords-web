@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-6課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-7課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -4392,6 +4392,747 @@
      "他們的短片脫穎而出，榮獲佳作獎，信心也增加許多。"
     ],
     "sourceId": "kangxuan-g5-a-l06-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l07",
+   "semester": "a",
+   "lessonNo": 7,
+   "title": "為生命找到出口",
+   "theme": "為生命找到出口：在困難裡努力生長",
+   "icon": "",
+   "groups": [
+    [
+     "逆",
+     "穩",
+     "憐",
+     "競",
+     "抗"
+    ],
+    [
+     "逸",
+     "鄰",
+     "脈",
+     "絡",
+     "緻"
+    ],
+    [
+     "弱",
+     "噴",
+     "嚏",
+     "織",
+     "碌"
+    ],
+    [
+     "盎",
+     "膽",
+     "圈",
+     "疲"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "逆",
+     "zhuyin": "ㄋㄧˋ",
+     "radical": "辵",
+     "strokeCount": 9,
+     "textbookWords": [
+      "逆風"
+     ],
+     "otherReadings": [],
+     "words": [
+      "逆風"
+     ],
+     "sentence": "小鳥逆風飛行，努力往前。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：小鳥逆風飛行，努力往前。"
+    },
+    {
+     "char": "穩",
+     "zhuyin": "ㄨㄣˇ",
+     "radical": "禾",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "穩"
+     ],
+     "sentence": "火車行駛平穩，乘客睡得很安心。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：火車行駛平穩，乘客睡得很安心。"
+    },
+    {
+     "char": "憐",
+     "zhuyin": "ㄌㄧㄢˊ",
+     "radical": "心",
+     "strokeCount": 15,
+     "textbookWords": [
+      "可憐"
+     ],
+     "otherReadings": [],
+     "words": [
+      "可憐"
+     ],
+     "sentence": "這隻小狗受了傷，看起來很可憐。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這隻小狗受了傷，看起來很可憐。"
+    },
+    {
+     "char": "競",
+     "zhuyin": "ㄐㄧㄥˋ",
+     "radical": "立",
+     "strokeCount": 20,
+     "textbookWords": [
+      "物競天擇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "物競天擇"
+     ],
+     "sentence": "物競天擇，適應環境的生物才能生存。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：物競天擇，適應環境的生物才能生存。"
+    },
+    {
+     "char": "抗",
+     "zhuyin": "ㄎㄤˋ",
+     "radical": "手",
+     "strokeCount": 7,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "抗"
+     ],
+     "sentence": "小樹抵抗強風，慢慢長大。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：小樹抵抗強風，慢慢長大。"
+    },
+    {
+     "char": "逸",
+     "zhuyin": "ㄧˋ",
+     "radical": "辵",
+     "strokeCount": 11,
+     "textbookWords": [
+      "好逸惡勞"
+     ],
+     "otherReadings": [],
+     "words": [
+      "好逸惡勞"
+     ],
+     "sentence": "好逸惡勞的人，很難完成夢想。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：好逸惡勞的人，很難完成夢想。"
+    },
+    {
+     "char": "鄰",
+     "zhuyin": "ㄌㄧㄣˊ",
+     "radical": "邑",
+     "strokeCount": 15,
+     "textbookWords": [
+      "鄰居"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鄰居"
+     ],
+     "sentence": "鄰居家的狗總愛搖尾巴。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：鄰居家的狗總愛搖尾巴。"
+    },
+    {
+     "char": "脈",
+     "zhuyin": "ㄇㄞˋ",
+     "radical": "肉",
+     "strokeCount": 10,
+     "textbookWords": [
+      "脈絡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脈絡"
+     ],
+     "sentence": "老師把故事的脈絡說得很清楚。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：老師把故事的脈絡說得很清楚。"
+    },
+    {
+     "char": "絡",
+     "zhuyin": "ㄌㄨㄛˋ",
+     "radical": "糸",
+     "strokeCount": 12,
+     "textbookWords": [
+      "脈絡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脈絡"
+     ],
+     "sentence": "現代人常用手機和朋友聯絡。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：現代人常用手機和朋友聯絡。"
+    },
+    {
+     "char": "緻",
+     "zhuyin": "ㄓˋ",
+     "radical": "糸",
+     "strokeCount": 15,
+     "textbookWords": [
+      "精緻"
+     ],
+     "otherReadings": [],
+     "words": [
+      "精緻"
+     ],
+     "sentence": "這個模型做得很精緻。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：這個模型做得很精緻。"
+    },
+    {
+     "char": "弱",
+     "zhuyin": "ㄖㄨㄛˋ",
+     "radical": "弓",
+     "strokeCount": 10,
+     "textbookWords": [
+      "脆弱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脆弱"
+     ],
+     "sentence": "欺負弱小是不對的行為。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：欺負弱小是不對的行為。"
+    },
+    {
+     "char": "噴",
+     "zhuyin": "ㄆㄣ",
+     "radical": "口",
+     "strokeCount": 15,
+     "textbookWords": [
+      "噴嚏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "噴嚏"
+     ],
+     "sentence": "大象用長鼻子噴水玩。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：大象用長鼻子噴水玩。"
+    },
+    {
+     "char": "嚏",
+     "zhuyin": "ㄊㄧˋ",
+     "radical": "口",
+     "strokeCount": 17,
+     "textbookWords": [
+      "噴嚏"
+     ],
+     "otherReadings": [],
+     "words": [
+      "噴嚏"
+     ],
+     "sentence": "他打了一個噴嚏，趕緊摀住嘴巴。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他打了一個噴嚏，趕緊摀住嘴巴。"
+    },
+    {
+     "char": "織",
+     "zhuyin": "ㄓ",
+     "radical": "糸",
+     "strokeCount": 18,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "織"
+     ],
+     "sentence": "奶奶編織了一條溫暖的圍巾。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：奶奶編織了一條溫暖的圍巾。"
+    },
+    {
+     "char": "碌",
+     "zhuyin": "ㄌㄨˋ",
+     "radical": "石",
+     "strokeCount": 13,
+     "textbookWords": [
+      "忙碌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "忙碌"
+     ],
+     "sentence": "爸爸每天忙碌地工作。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：爸爸每天忙碌地工作。"
+    },
+    {
+     "char": "盎",
+     "zhuyin": "ㄤˋ",
+     "radical": "皿",
+     "strokeCount": 10,
+     "textbookWords": [
+      "興味盎然"
+     ],
+     "otherReadings": [],
+     "words": [
+      "興味盎然"
+     ],
+     "sentence": "同學們興味盎然地聽老師講故事。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：同學們興味盎然地聽老師講故事。"
+    },
+    {
+     "char": "膽",
+     "zhuyin": "ㄉㄢˇ",
+     "radical": "肉",
+     "strokeCount": 17,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "膽"
+     ],
+     "sentence": "他很有膽量，敢一個人上台說話。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他很有膽量，敢一個人上台說話。"
+    },
+    {
+     "char": "圈",
+     "zhuyin": "ㄑㄩㄢ",
+     "radical": "囗",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "圈"
+     ],
+     "sentence": "湖面上的波浪一圈一圈。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：湖面上的波浪一圈一圈。"
+    },
+    {
+     "char": "疲",
+     "zhuyin": "ㄆㄧˊ",
+     "radical": "疒",
+     "strokeCount": 10,
+     "textbookWords": [
+      "精疲力盡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "精疲力盡"
+     ],
+     "sentence": "搬完一整車書籍，大家都疲累不堪。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：搬完一整車書籍，大家都疲累不堪。"
+    }
+   ],
+   "words": [
+    "逆風",
+    "可憐",
+    "物競天擇",
+    "好逸惡勞",
+    "鄰居",
+    "脈絡",
+    "精緻",
+    "脆弱",
+    "噴嚏",
+    "忙碌",
+    "興味盎然",
+    "精疲力盡"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "逆",
+      "穩",
+      "憐",
+      "競",
+      "抗"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-逆",
+       "sourceType": "char_recognize",
+       "target": "逆",
+       "sentence": "小鳥逆風飛行，努力往前",
+       "blank": 2,
+       "answer": "逆",
+       "pic": "",
+       "art": "生活情境：小鳥逆風飛行，努力往前。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-穩",
+       "sourceType": "char_recognize",
+       "target": "穩",
+       "sentence": "火車行駛平穩，乘客睡得很安心",
+       "blank": 5,
+       "answer": "穩",
+       "pic": "",
+       "art": "生活情境：火車行駛平穩，乘客睡得很安心。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-憐",
+       "sourceType": "char_recognize",
+       "target": "憐",
+       "sentence": "這隻小狗受了傷，看起來很可憐",
+       "blank": 13,
+       "answer": "憐",
+       "pic": "",
+       "art": "生活情境：這隻小狗受了傷，看起來很可憐。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-競",
+       "sourceType": "char_recognize",
+       "target": "競",
+       "sentence": "物競天擇，適應環境的生物才能生存",
+       "blank": 1,
+       "answer": "競",
+       "pic": "",
+       "art": "生活情境：物競天擇，適應環境的生物才能生存。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-抗",
+       "sourceType": "char_recognize",
+       "target": "抗",
+       "sentence": "小樹抵抗強風，慢慢長大",
+       "blank": 3,
+       "answer": "抗",
+       "pic": "",
+       "art": "生活情境：小樹抵抗強風，慢慢長大。",
+       "options": [
+        "逆",
+        "穩",
+        "憐",
+        "競",
+        "抗"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "逸",
+      "鄰",
+      "脈",
+      "絡",
+      "緻"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-逸",
+       "sourceType": "char_recognize",
+       "target": "逸",
+       "sentence": "好逸惡勞的人，很難完成夢想",
+       "blank": 1,
+       "answer": "逸",
+       "pic": "",
+       "art": "生活情境：好逸惡勞的人，很難完成夢想。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-鄰",
+       "sourceType": "char_recognize",
+       "target": "鄰",
+       "sentence": "鄰居家的狗總愛搖尾巴",
+       "blank": 0,
+       "answer": "鄰",
+       "pic": "",
+       "art": "生活情境：鄰居家的狗總愛搖尾巴。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-脈",
+       "sourceType": "char_recognize",
+       "target": "脈",
+       "sentence": "老師把故事的脈絡說得很清楚",
+       "blank": 6,
+       "answer": "脈",
+       "pic": "",
+       "art": "生活情境：老師把故事的脈絡說得很清楚。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-絡",
+       "sourceType": "char_recognize",
+       "target": "絡",
+       "sentence": "現代人常用手機和朋友聯絡",
+       "blank": 11,
+       "answer": "絡",
+       "pic": "",
+       "art": "生活情境：現代人常用手機和朋友聯絡。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-緻",
+       "sourceType": "char_recognize",
+       "target": "緻",
+       "sentence": "這個模型做得很精緻",
+       "blank": 8,
+       "answer": "緻",
+       "pic": "",
+       "art": "生活情境：這個模型做得很精緻。",
+       "options": [
+        "逸",
+        "鄰",
+        "脈",
+        "絡",
+        "緻"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "弱",
+      "噴",
+      "嚏",
+      "織",
+      "碌"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-弱",
+       "sourceType": "char_recognize",
+       "target": "弱",
+       "sentence": "欺負弱小是不對的行為",
+       "blank": 2,
+       "answer": "弱",
+       "pic": "",
+       "art": "生活情境：欺負弱小是不對的行為。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-噴",
+       "sourceType": "char_recognize",
+       "target": "噴",
+       "sentence": "大象用長鼻子噴水玩",
+       "blank": 6,
+       "answer": "噴",
+       "pic": "",
+       "art": "生活情境：大象用長鼻子噴水玩。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-嚏",
+       "sourceType": "char_recognize",
+       "target": "嚏",
+       "sentence": "他打了一個噴嚏，趕緊摀住嘴巴",
+       "blank": 6,
+       "answer": "嚏",
+       "pic": "",
+       "art": "生活情境：他打了一個噴嚏，趕緊摀住嘴巴。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-織",
+       "sourceType": "char_recognize",
+       "target": "織",
+       "sentence": "奶奶編織了一條溫暖的圍巾",
+       "blank": 3,
+       "answer": "織",
+       "pic": "",
+       "art": "生活情境：奶奶編織了一條溫暖的圍巾。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-碌",
+       "sourceType": "char_recognize",
+       "target": "碌",
+       "sentence": "爸爸每天忙碌地工作",
+       "blank": 5,
+       "answer": "碌",
+       "pic": "",
+       "art": "生活情境：爸爸每天忙碌地工作。",
+       "options": [
+        "弱",
+        "噴",
+        "嚏",
+        "織",
+        "碌"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "盎",
+      "膽",
+      "圈",
+      "疲"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l07-盎",
+       "sourceType": "char_recognize",
+       "target": "盎",
+       "sentence": "同學們興味盎然地聽老師講故事",
+       "blank": 5,
+       "answer": "盎",
+       "pic": "",
+       "art": "生活情境：同學們興味盎然地聽老師講故事。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-膽",
+       "sourceType": "char_recognize",
+       "target": "膽",
+       "sentence": "他很有膽量，敢一個人上台說話",
+       "blank": 3,
+       "answer": "膽",
+       "pic": "",
+       "art": "生活情境：他很有膽量，敢一個人上台說話。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-圈",
+       "sourceType": "char_recognize",
+       "target": "圈",
+       "sentence": "湖面上的波浪一圈一圈",
+       "blank": 7,
+       "answer": "圈",
+       "pic": "",
+       "art": "生活情境：湖面上的波浪一圈一圈。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l07-疲",
+       "sourceType": "char_recognize",
+       "target": "疲",
+       "sentence": "搬完一整車書籍，大家都疲累不堪",
+       "blank": 11,
+       "answer": "疲",
+       "pic": "",
+       "art": "生活情境：搬完一整車書籍，大家都疲累不堪。",
+       "options": [
+        "盎",
+        "膽",
+        "圈",
+        "疲"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小種子的出口",
+    "pages": [
+     "小種子落在石縫裡，逆風吹來，它穩穩抓住泥土。",
+     "鄰居小鳥可憐它，說：「物競天擇，要抵抗乾旱，不能好逸惡勞。」",
+     "春雨的脈絡流進石縫，細緻的水珠滋潤脆弱的芽。",
+     "小芽打了個噴嚏似的抖動，根像編織的網，忙碌地伸展。",
+     "它興味盎然地迎向陽光，有膽量衝出圓圈般的石縫，雖然精疲力盡，卻找到生命的出口。"
+    ],
+    "sourceId": "kangxuan-g5-a-l07-story"
    }
   }
  ]
