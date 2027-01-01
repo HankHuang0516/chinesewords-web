@@ -184,7 +184,7 @@ export function loadLesson(id: string): Promise<Lesson> {
     if (lesson.quizzes.length !== lesson.groups.length) throw new Error('LESSON_RESPONSE_INVALID');
     // A quiz can be structurally incomplete even when the top-level array
     // exists. Do not cache content that would crash or cannot be answered.
-    for (const quiz of lesson.quizzes) {
+    for (const [quizIndex, quiz] of lesson.quizzes.entries()) {
       if (!quiz || !Array.isArray(quiz.items)) throw new Error('LESSON_RESPONSE_INVALID');
       if (quiz.items.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
       for (const item of quiz.items) {
@@ -216,6 +216,19 @@ export function loadLesson(id: string): Promise<Lesson> {
         if (!Number.isInteger(item.blank) || item.blank < 0 || item.blank >= item.ruby.length)
           throw new Error('LESSON_RESPONSE_INVALID');
         if (item.ruby[item.blank]?.c !== item.answer) throw new Error('LESSON_RESPONSE_INVALID');
+        // BPMF's generator uses the same learned symbol card for the
+        // answer, recorded prompt and representative illustration. A
+        // well-typed but cross-wired question otherwise penalizes a child
+        // for selecting the symbol actually shown or requested.
+        if (id.startsWith('bpmf-')) {
+          const target = lesson.chars.find(card =>
+            card.char === item.answer && lesson.groups[quizIndex].includes(card.char));
+          if (!target) throw new Error('LESSON_RESPONSE_INVALID');
+          if (item.say !== target.say) throw new Error('LESSON_RESPONSE_INVALID');
+          // Missing art is a supported audio-only question.
+          if (item.art && item.art !== target.say.replace(/\[\[[^\]]*\]\]/g, ''))
+            throw new Error('LESSON_RESPONSE_INVALID');
+        }
       }
     }
   });
