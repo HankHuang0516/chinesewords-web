@@ -14,7 +14,27 @@ base.WD.update({
  '舒暢':['ㄕㄨ','ㄔㄤˋ'],'懶散':['ㄌㄢˇ','ㄙㄢˋ'],'髒亂':['ㄗㄤ','ㄌㄨㄢˋ'],
  '臭味':['ㄔㄡˋ','ㄨㄟˋ'],'發臭':['ㄈㄚ','ㄔㄡˋ'],'梳頭':['ㄕㄨ','ㄊㄡˊ'],'潔白':['ㄐㄧㄝˊ','ㄅㄞˊ'],
 })
-annotate, hanzi_writer, isHan = base.annotate, base.hanzi_writer, base.isHan
+base.WD.update({
+ # 第2-4課新字/詞（簡編本本課讀音，看板卡1551）
+ '粿':['ㄍㄨㄛˇ'],'草仔粿':['ㄘㄠˇ','ㄗˇ','ㄍㄨㄛˇ'],'米粿':['ㄇㄧˇ','ㄍㄨㄛˇ'],'碗粿':['ㄨㄢˇ','ㄍㄨㄛˇ'],
+ '蝸牛':['ㄨㄛ','ㄋㄧㄡˊ'],'蝸':['ㄨㄛ'],'艘':['ㄙㄡ'],'駱駝':['ㄌㄨㄛˋ','˙ㄊㄨㄛ'],'駱':['ㄌㄨㄛˋ'],'駝':['ㄊㄨㄛˊ'],
+ '缽':['ㄅㄛ'],'飯缽':['ㄈㄢˋ','ㄅㄛ'],'研缽':['ㄧㄢˊ','ㄅㄛ'],'絆':['ㄅㄢˋ'],'絆倒':['ㄅㄢˋ','ㄉㄠˇ'],'絆腳石':['ㄅㄢˋ','ㄐㄧㄠˇ','ㄕˊ'],
+ '三餐不繼':['ㄙㄢ','ㄘㄢ','ㄅㄨˋ','ㄐㄧˋ'],'化緣':['ㄏㄨㄚˋ','ㄩㄢˊ'],'拭目以待':['ㄕˋ','ㄇㄨˋ','ㄧˇ','ㄉㄞˋ'],
+ '蘿蔔糕':['ㄌㄨㄛˊ','˙ㄅㄛ','ㄍㄠ'],'蘿蔔':['ㄌㄨㄛˊ','˙ㄅㄛ'],'米漿':['ㄇㄧˇ','ㄐㄧㄤ'],'推陳出新':['ㄊㄨㄟ','ㄔㄣˊ','ㄔㄨ','ㄒㄧㄣ'],
+ '粽子':['ㄗㄨㄥˋ','˙ㄗ'],'肉粽':['ㄖㄡˋ','ㄗㄨㄥˋ'],'艾草':['ㄞˋ','ㄘㄠˇ'],'鹹蛋':['ㄒㄧㄢˊ','ㄉㄢˋ'],'昆蟲':['ㄎㄨㄣ','ㄔㄨㄥˊ'],'香噴噴':['ㄒㄧㄤ','ㄆㄣ','ㄆㄣ'],'豆漿':['ㄉㄡˋ','ㄐㄧㄤ'],'阿嬤':['ㄚ','ㄇㄚˋ'],'磨米漿':['ㄇㄛˊ','ㄇㄧˇ','ㄐㄧㄤ'],
+})
+annotate, isHan = base.annotate, base.isHan
+_hw=base.hanzi_writer
+def hanzi_writer(ch):
+    # 粿/粽 hanzi-writer-data@2.0.1 無檔，部件組裝（米取糧左部、果取棵右部、宗取棕右部）
+    if ch=="粿":
+        a,b=base.hw_raw("糧"),base.hw_raw("棵")
+        return {"strokes":a["strokes"][:6]+b["strokes"][4:],"medians":a["medians"][:6]+b["medians"][4:]}
+    if ch=="粽":
+        a,b=base.hw_raw("糧"),base.hw_raw("棕")
+        return {"strokes":a["strokes"][:6]+b["strokes"][4:],"medians":a["medians"][:6]+b["medians"][4:]}
+    return _hw(ch)
+
 
 def art_hash(s):
     h = 0x811c9dc5
@@ -132,8 +152,8 @@ def main():
                 "source": {"status": "verified", "schoolYear": "114",
                     "edition": "教育部審定本（康軒國小國語四年級下學期）；刷次未查",
                     "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140201",
-                    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（見 data/expansion/kangxuan-g4-source.json）；第1課明細已查證，第2-12課待逐課查證",
-                    "capturedAt": "2027-01-01", "gaps": ["刷次未查證", "第2-12課明細待查證"]}})
+                    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（見 data/expansion/kangxuan-g4-source.json）；第1-4課明細已查證，第5-12課待逐課查證",
+                    "capturedAt": "2027-01-01", "gaps": ["刷次未查證", "第5-12課明細待查證"]}})
     json.dump(books, open(ROOT/"data/expansion/books.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     counts = {}
     for e in manifest["entries"]: counts[e["kind"]] = counts.get(e["kind"], 0) + 1
