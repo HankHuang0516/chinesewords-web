@@ -22,10 +22,9 @@ async function enter(page: Page, entry: string, width: number, height: number, d
   await page.addInitScript(() => {
     const saved = {version:1, chars:{'bpmf-01':Object.fromEntries(['ㄅ','ㄆ','ㄇ'].map(c=>[c,
       {learnedAt:'2026-01-01T00:00:00Z',writeCount:1,mistakes:0}]))}, quizStars:{'bpmf-01':[3]},quizMistakes:[],storyRead:{},totalSeconds:0};
-    localStorage.setItem('bpmf-progress',JSON.stringify(saved));
     localStorage.setItem('bpmf-progress-qa',JSON.stringify(saved));
-    localStorage.setItem('bpmf-voice-note-seen','1');
-    localStorage.setItem('bpmf-settings',JSON.stringify({version:1,voice:true}));
+    localStorage.setItem('bpmf-voice-note-seen-qa','1');
+    localStorage.setItem('bpmf-settings-qa',JSON.stringify({version:1,voice:true}));
     (window as ProbeWindow).coldPromptAudio=[];
     const observed=new WeakSet<HTMLMediaElement>();
     const play=HTMLMediaElement.prototype.play;

@@ -82,7 +82,7 @@ for (const step of ['word', 'sentence'] as const) {
     await unavailable.getByRole('button', { name: '回地圖' }).click();
     await expect(page).toHaveURL(/#\/lesson\/bpmf-01$/);
     expect(await page.evaluate(() => {
-      const saved = JSON.parse(localStorage.getItem('bpmf-progress') || '{}');
+      const saved = JSON.parse(localStorage.getItem('bpmf-progress-qa') || '{}');
       return saved.chars?.['bpmf-01']?.['ㄅ']?.learnedAt;
     })).toBeUndefined();
   });

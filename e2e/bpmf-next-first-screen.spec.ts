@@ -40,8 +40,8 @@ const progress = (chars: Record<string, unknown>) =>
 async function seed(page: Page, chars: Record<string, unknown>, hash: string) {
   await page.evaluate(
     ([p, h]) => {
-      localStorage.setItem('bpmf-progress', p);
-      localStorage.setItem('bpmf-voice-note-seen', '1');
+      localStorage.setItem('bpmf-progress-qa', p);
+      localStorage.setItem('bpmf-voice-note-seen-qa', '1');
       location.hash = h;
     },
     [progress(chars), hash] as const,

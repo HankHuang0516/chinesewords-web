@@ -27,7 +27,7 @@ for (const mode of ['home-off', 'picture-off', 'orientation-off', 'picture-hand-
     });
     const other = await context.newPage();
     await other.setViewportSize({ width: 390, height: 844 });
-    await other.goto('./?qa=1#/settings');
+    await other.goto('./#/settings');
     await expect(other.getByTestId('setting-voice')).toHaveAttribute('aria-pressed', 'true');
     await page.setViewportSize(mode === 'orientation-off' ? {width: 844, height: 390} : {width: 390, height: 844});
     await page.goto(mode.startsWith('picture') ? './#/lesson/bpmf-01/picquiz/0' : './#/');
@@ -70,8 +70,8 @@ for (const mode of ['home-off', 'picture-off', 'orientation-off', 'picture-hand-
 // Turning it back on must not resurrect an already-cancelled prompt.
 test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復播', async ({ context, page }) => {
   await context.addInitScript(() => {
-    localStorage.setItem('bpmf-voice-note-seen', '1');
-    if (!localStorage.getItem('bpmf-settings')) localStorage.setItem('bpmf-settings', JSON.stringify({ version: 1, voice: true, speed: 'slow' }));
+    localStorage.setItem('bpmf-voice-note-seen-qa', '1');
+    if (!localStorage.getItem('bpmf-settings-qa')) localStorage.setItem('bpmf-settings-qa', JSON.stringify({ version: 1, voice: true, speed: 'slow' }));
     const probe = { played: [] as string[], ended: [] as string[], decoded: [] as string[], changes: [] as boolean[], audibleTts: [] as string[] };
     const tracked = new WeakSet<HTMLMediaElement>();
     if (window.speechSynthesis) {
@@ -80,7 +80,7 @@ test('跨分頁語音先關再開：尚未完成下載的口訣不可自己復�
     }
     Object.assign(window, { coldVoiceProbe: probe });
     window.addEventListener('storage', event => {
-      if (event.key === 'bpmf-settings' && event.newValue) probe.changes.push(JSON.parse(event.newValue).voice);
+      if (event.key === 'bpmf-settings-qa' && event.newValue) probe.changes.push(JSON.parse(event.newValue).voice);
     });
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {

@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { storageKey } from '../support/qa-mode';
 
 // 設定存 localStorage 一個 JSON（跟進度分開，清進度不會清設定）。
 export type VoiceSpeed = 'slow' | 'mid' | 'fast';
@@ -23,7 +24,7 @@ export const STROKE_SPEED: Record<StrokeSpeed, { speed: number; gap: number }> =
   fast: { speed: 1.3, gap: 300 },
 };
 
-export const SETTINGS_KEY = 'bpmf-settings';
+export const SETTINGS_KEY = storageKey('bpmf-settings');
 const KEY = SETTINGS_KEY;
 
 export function defaultSettings(): Settings {
