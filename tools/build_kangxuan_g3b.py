@@ -17,6 +17,8 @@ content = json.load(open(os.path.join(root, 'data/expansion/kangxuan-g3b-content
 D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WD.setdefault('長度', ['ㄔㄤˊ', 'ㄉㄨˋ'])  # 字典未收此詞，長讀ㄔㄤˊ（check_ruby_dict）
+WD['星星'] = ['ㄒㄧㄥ', 'ㄒㄧㄥ']  # 簡編本首列（看板卡1549 muse-14 逐字核）
+WD['東西'] = ['ㄉㄨㄥ', 'ㄒㄧ']  # 簡編本首列（看板卡1549 muse-14 逐字核）
 WDMAX = max(len(w) for w in WD); ZYT = D['ZYT']
 CHAR_DEFAULT = {'著':'˙ㄓㄜ','給':'ㄍㄟˇ','嗎':'˙ㄇㄚ','啊':'˙ㄚ','呀':'˙ㄧㄚ','還':'ㄏㄞˊ','樂':'ㄌㄜˋ',
  '覺':'ㄐㄧㄠˋ','長':'ㄓㄤˇ','種':'ㄓㄨㄥˇ','得':'ㄉㄜˊ','為':'ㄨㄟˋ','空':'ㄎㄨㄥ','看':'ㄎㄢˋ','地':'ㄉㄧˋ',
