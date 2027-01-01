@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-7課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-8課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -5133,6 +5133,721 @@
      "它興味盎然地迎向陽光，有膽量衝出圓圈般的石縫，雖然精疲力盡，卻找到生命的出口。"
     ],
     "sourceId": "kangxuan-g5-a-l07-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l08",
+   "semester": "a",
+   "lessonNo": 8,
+   "title": "最勇敢的女孩",
+   "theme": "最勇敢的女孩：為上學勇敢站出來",
+   "icon": "",
+   "groups": [
+    [
+     "坦",
+     "性",
+     "恐",
+     "怖",
+     "組"
+    ],
+    [
+     "占",
+     "播",
+     "控",
+     "制",
+     "傷"
+    ],
+    [
+     "攻",
+     "擊",
+     "權",
+     "脅",
+     "復"
+    ],
+    [
+     "武",
+     "撼",
+     "懼"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "坦",
+     "zhuyin": "ㄊㄢˇ",
+     "radical": "土",
+     "strokeCount": 8,
+     "textbookWords": [
+      "巴基斯坦"
+     ],
+     "otherReadings": [],
+     "words": [
+      "巴基斯坦"
+     ],
+     "sentence": "巴基斯坦的女孩勇敢上學。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：巴基斯坦的女孩勇敢上學。"
+    },
+    {
+     "char": "性",
+     "zhuyin": "ㄒㄧㄥˋ",
+     "radical": "心",
+     "strokeCount": 8,
+     "textbookWords": [
+      "女性"
+     ],
+     "otherReadings": [],
+     "words": [
+      "女性"
+     ],
+     "sentence": "科學家研究昆蟲的生活習性。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：科學家研究昆蟲的生活習性。"
+    },
+    {
+     "char": "恐",
+     "zhuyin": "ㄎㄨㄥˇ",
+     "radical": "心",
+     "strokeCount": 10,
+     "textbookWords": [
+      "恐怖",
+      "恐懼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恐怖",
+      "恐懼"
+     ],
+     "sentence": "恐怖的聲音讓大家安靜下來。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：恐怖的聲音讓大家安靜下來。"
+    },
+    {
+     "char": "怖",
+     "zhuyin": "ㄅㄨˋ",
+     "radical": "心",
+     "strokeCount": 8,
+     "textbookWords": [
+      "恐怖"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恐怖"
+     ],
+     "sentence": "恐怖組織威脅人們的生活。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：恐怖組織威脅人們的生活。"
+    },
+    {
+     "char": "組",
+     "zhuyin": "ㄗㄨˇ",
+     "radical": "糸",
+     "strokeCount": 11,
+     "textbookWords": [
+      "組織"
+     ],
+     "otherReadings": [],
+     "words": [
+      "組織"
+     ],
+     "sentence": "這個組織幫助需要上學的孩子。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這個組織幫助需要上學的孩子。"
+    },
+    {
+     "char": "占",
+     "zhuyin": "ㄓㄢˋ",
+     "radical": "卜",
+     "strokeCount": 5,
+     "textbookWords": [
+      "霸占"
+     ],
+     "otherReadings": [],
+     "words": [
+      "霸占"
+     ],
+     "sentence": "霸占別人的座位是不對的。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：霸占別人的座位是不對的。"
+    },
+    {
+     "char": "播",
+     "zhuyin": "ㄅㄛˋ",
+     "radical": "手",
+     "strokeCount": 15,
+     "textbookWords": [
+      "廣播"
+     ],
+     "otherReadings": [],
+     "words": [
+      "廣播"
+     ],
+     "sentence": "廣播裡傳來好消息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：廣播裡傳來好消息。"
+    },
+    {
+     "char": "控",
+     "zhuyin": "ㄎㄨㄥˋ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [
+      "控制"
+     ],
+     "otherReadings": [],
+     "words": [
+      "控制"
+     ],
+     "sentence": "農場孵育小雞，需要控制溫度濕度。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：農場孵育小雞，需要控制溫度濕度。"
+    },
+    {
+     "char": "制",
+     "zhuyin": "ㄓˋ",
+     "radical": "刀",
+     "strokeCount": 8,
+     "textbookWords": [
+      "控制"
+     ],
+     "otherReadings": [],
+     "words": [
+      "控制"
+     ],
+     "sentence": "哥哥穿上制服，顯得很帥氣。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：哥哥穿上制服，顯得很帥氣。"
+    },
+    {
+     "char": "傷",
+     "zhuyin": "ㄕㄤ",
+     "radical": "人",
+     "strokeCount": 13,
+     "textbookWords": [
+      "受傷"
+     ],
+     "otherReadings": [],
+     "words": [
+      "受傷"
+     ],
+     "sentence": "膝蓋受傷了要貼上藥布。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：膝蓋受傷了要貼上藥布。"
+    },
+    {
+     "char": "攻",
+     "zhuyin": "ㄍㄨㄥ",
+     "radical": "攴",
+     "strokeCount": 7,
+     "textbookWords": [
+      "攻擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "攻擊"
+     ],
+     "sentence": "三振出局，攻守交換。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：三振出局，攻守交換。"
+    },
+    {
+     "char": "擊",
+     "zhuyin": "ㄐㄧˊ",
+     "radical": "手",
+     "strokeCount": 17,
+     "textbookWords": [
+      "攻擊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "攻擊"
+     ],
+     "sentence": "拳擊手出拳擊中沙包。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：拳擊手出拳擊中沙包。"
+    },
+    {
+     "char": "權",
+     "zhuyin": "ㄑㄩㄢˊ",
+     "radical": "木",
+     "strokeCount": 22,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "權"
+     ],
+     "sentence": "每個孩子都有受教育的權利。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：每個孩子都有受教育的權利。"
+    },
+    {
+     "char": "脅",
+     "zhuyin": "ㄒㄧㄝˊ",
+     "radical": "肉",
+     "strokeCount": 10,
+     "textbookWords": [
+      "威脅"
+     ],
+     "otherReadings": [],
+     "words": [
+      "威脅"
+     ],
+     "sentence": "威脅別人是不對的行為。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：威脅別人是不對的行為。"
+    },
+    {
+     "char": "復",
+     "zhuyin": "ㄈㄨˋ",
+     "radical": "彳",
+     "strokeCount": 12,
+     "textbookWords": [
+      "康復"
+     ],
+     "otherReadings": [],
+     "words": [
+      "康復"
+     ],
+     "sentence": "他休息了幾天，身體慢慢康復。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他休息了幾天，身體慢慢康復。"
+    },
+    {
+     "char": "武",
+     "zhuyin": "ㄨˇ",
+     "radical": "止",
+     "strokeCount": 8,
+     "textbookWords": [
+      "武器"
+     ],
+     "otherReadings": [],
+     "words": [
+      "武器"
+     ],
+     "sentence": "武器不能拿來傷害別人。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：武器不能拿來傷害別人。"
+    },
+    {
+     "char": "撼",
+     "zhuyin": "ㄏㄢˋ",
+     "radical": "手",
+     "strokeCount": 16,
+     "textbookWords": [
+      "震撼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "震撼"
+     ],
+     "sentence": "她的演講震撼了許多人。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：她的演講震撼了許多人。"
+    },
+    {
+     "char": "懼",
+     "zhuyin": "ㄐㄩˋ",
+     "radical": "心",
+     "strokeCount": 21,
+     "textbookWords": [
+      "恐懼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恐懼"
+     ],
+     "sentence": "夜裡聽到怪聲，他感到恐懼。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：夜裡聽到怪聲，他感到恐懼。"
+    }
+   ],
+   "words": [
+    "巴基斯坦",
+    "女性",
+    "恐怖",
+    "組織",
+    "霸占",
+    "廣播",
+    "控制",
+    "受傷",
+    "攻擊",
+    "威脅",
+    "康復",
+    "武器",
+    "震撼",
+    "恐懼"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "坦",
+      "性",
+      "恐",
+      "怖",
+      "組"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-坦",
+       "sourceType": "char_recognize",
+       "target": "坦",
+       "sentence": "巴基斯坦的女孩勇敢上學",
+       "blank": 3,
+       "answer": "坦",
+       "pic": "",
+       "art": "生活情境：巴基斯坦的女孩勇敢上學。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-性",
+       "sourceType": "char_recognize",
+       "target": "性",
+       "sentence": "科學家研究昆蟲的生活習性",
+       "blank": 11,
+       "answer": "性",
+       "pic": "",
+       "art": "生活情境：科學家研究昆蟲的生活習性。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-恐",
+       "sourceType": "char_recognize",
+       "target": "恐",
+       "sentence": "恐怖的聲音讓大家安靜下來",
+       "blank": 0,
+       "answer": "恐",
+       "pic": "",
+       "art": "生活情境：恐怖的聲音讓大家安靜下來。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-怖",
+       "sourceType": "char_recognize",
+       "target": "怖",
+       "sentence": "恐怖組織威脅人們的生活",
+       "blank": 1,
+       "answer": "怖",
+       "pic": "",
+       "art": "生活情境：恐怖組織威脅人們的生活。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-組",
+       "sourceType": "char_recognize",
+       "target": "組",
+       "sentence": "這個組織幫助需要上學的孩子",
+       "blank": 2,
+       "answer": "組",
+       "pic": "",
+       "art": "生活情境：這個組織幫助需要上學的孩子。",
+       "options": [
+        "坦",
+        "性",
+        "恐",
+        "怖",
+        "組"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "占",
+      "播",
+      "控",
+      "制",
+      "傷"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-占",
+       "sourceType": "char_recognize",
+       "target": "占",
+       "sentence": "霸占別人的座位是不對的",
+       "blank": 1,
+       "answer": "占",
+       "pic": "",
+       "art": "生活情境：霸占別人的座位是不對的。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-播",
+       "sourceType": "char_recognize",
+       "target": "播",
+       "sentence": "廣播裡傳來好消息",
+       "blank": 1,
+       "answer": "播",
+       "pic": "",
+       "art": "生活情境：廣播裡傳來好消息。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-控",
+       "sourceType": "char_recognize",
+       "target": "控",
+       "sentence": "農場孵育小雞，需要控制溫度濕度",
+       "blank": 9,
+       "answer": "控",
+       "pic": "",
+       "art": "生活情境：農場孵育小雞，需要控制溫度濕度。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-制",
+       "sourceType": "char_recognize",
+       "target": "制",
+       "sentence": "哥哥穿上制服，顯得很帥氣",
+       "blank": 4,
+       "answer": "制",
+       "pic": "",
+       "art": "生活情境：哥哥穿上制服，顯得很帥氣。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-傷",
+       "sourceType": "char_recognize",
+       "target": "傷",
+       "sentence": "膝蓋受傷了要貼上藥布",
+       "blank": 3,
+       "answer": "傷",
+       "pic": "",
+       "art": "生活情境：膝蓋受傷了要貼上藥布。",
+       "options": [
+        "占",
+        "播",
+        "控",
+        "制",
+        "傷"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "攻",
+      "擊",
+      "權",
+      "脅",
+      "復"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-攻",
+       "sourceType": "char_recognize",
+       "target": "攻",
+       "sentence": "三振出局，攻守交換",
+       "blank": 5,
+       "answer": "攻",
+       "pic": "",
+       "art": "生活情境：三振出局，攻守交換。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-擊",
+       "sourceType": "char_recognize",
+       "target": "擊",
+       "sentence": "拳擊手出拳擊中沙包",
+       "blank": 1,
+       "answer": "擊",
+       "pic": "",
+       "art": "生活情境：拳擊手出拳擊中沙包。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-權",
+       "sourceType": "char_recognize",
+       "target": "權",
+       "sentence": "每個孩子都有受教育的權利",
+       "blank": 10,
+       "answer": "權",
+       "pic": "",
+       "art": "生活情境：每個孩子都有受教育的權利。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-脅",
+       "sourceType": "char_recognize",
+       "target": "脅",
+       "sentence": "威脅別人是不對的行為",
+       "blank": 1,
+       "answer": "脅",
+       "pic": "",
+       "art": "生活情境：威脅別人是不對的行為。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-復",
+       "sourceType": "char_recognize",
+       "target": "復",
+       "sentence": "他休息了幾天，身體慢慢康復",
+       "blank": 12,
+       "answer": "復",
+       "pic": "",
+       "art": "生活情境：他休息了幾天，身體慢慢康復。",
+       "options": [
+        "攻",
+        "擊",
+        "權",
+        "脅",
+        "復"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "武",
+      "撼",
+      "懼"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l08-武",
+       "sourceType": "char_recognize",
+       "target": "武",
+       "sentence": "武器不能拿來傷害別人",
+       "blank": 0,
+       "answer": "武",
+       "pic": "",
+       "art": "生活情境：武器不能拿來傷害別人。",
+       "options": [
+        "武",
+        "撼",
+        "懼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-撼",
+       "sourceType": "char_recognize",
+       "target": "撼",
+       "sentence": "她的演講震撼了許多人",
+       "blank": 5,
+       "answer": "撼",
+       "pic": "",
+       "art": "生活情境：她的演講震撼了許多人。",
+       "options": [
+        "武",
+        "撼",
+        "懼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l08-懼",
+       "sourceType": "char_recognize",
+       "target": "懼",
+       "sentence": "夜裡聽到怪聲，他感到恐懼",
+       "blank": 11,
+       "answer": "懼",
+       "pic": "",
+       "art": "生活情境：夜裡聽到怪聲，他感到恐懼。",
+       "options": [
+        "武",
+        "撼",
+        "懼"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "勇敢的女孩",
+    "pages": [
+     "巴基斯坦的小女孩個性勇敢，不怕恐怖組織的威脅。",
+     "組織霸占了學校，還用廣播控制大家，不准女孩上學。",
+     "有一天她受到攻擊受傷，家人很恐懼。",
+     "她康復後站出來，說每個孩子都有學習的權利，武器不能奪走夢想。",
+     "她的話震撼了世界，制止了暴力，大家一起守護上學的路。"
+    ],
+    "sourceId": "kangxuan-g5-a-l08-story"
    }
   }
  ]
