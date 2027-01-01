@@ -1,0 +1,81 @@
+{
+ "publisher": "kangxuan",
+ "grade": 1,
+ "term": "下",
+ "group": 1,
+ "order": 0,
+ "lessons": [
+  {
+   "id": "k1b-01",
+   "file": "content/k1b-01.json",
+   "icon": "👀",
+   "ready": true
+  },
+  {
+   "id": "k1b-02",
+   "file": "content/k1b-02.json",
+   "icon": "🌷",
+   "ready": true
+  },
+  {
+   "id": "k1b-03",
+   "file": "content/k1b-03.json",
+   "icon": "🎵",
+   "ready": true
+  },
+  {
+   "id": "k1b-04",
+   "file": "content/k1b-04.json",
+   "icon": "👟",
+   "ready": true
+  },
+  {
+   "id": "k1b-05",
+   "file": "content/k1b-05.json",
+   "icon": "🌱",
+   "ready": true
+  },
+  {
+   "id": "k1b-06",
+   "file": "content/k1b-06.json",
+   "icon": "👵",
+   "ready": true
+  },
+  {
+   "id": "k1b-07",
+   "file": "content/k1b-07.json",
+   "icon": "☁️",
+   "ready": true
+  },
+  {
+   "id": "k1b-08",
+   "file": "content/k1b-08.json",
+   "icon": "☔",
+   "ready": true
+  },
+  {
+   "id": "k1b-09",
+   "file": "content/k1b-09.json",
+   "icon": "🌈",
+   "ready": true
+  },
+  {
+   "id": "k1b-10",
+   "file": "content/k1b-10.json",
+   "icon": "🪁",
+   "ready": true
+  },
+  {
+   "id": "k1b-11",
+   "file": "content/k1b-11.json",
+   "icon": "🎂",
+   "ready": true
+  },
+  {
+   "id": "k1b-12",
+   "file": "content/k1b-12.json",
+   "icon": "🐶",
+   "ready": true
+  }
+ ]
+}
