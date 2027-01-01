@@ -22,7 +22,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 
 function bookOf(lesson, fallback) {
-  const m = /^(nani-g\d|hanlin-g\d|k1b?)-/.exec(lesson || '');
+  const m = /^(nani-g\d|hanlin-g\d|kangxuan-g\d|k1b?)-/.exec(lesson || '');
   return m ? m[1] : fallback;
 }
 

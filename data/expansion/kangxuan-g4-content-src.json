@@ -247,7 +247,7 @@
       "調和",
       "調皮"
      ],
-     "sentence": "兩種顏色調和在一起很好看。",
+     "sentence": "媽媽把顏料調和在一起，顏色很好看。",
      "sentenceSource": "board1551-original",
      "pic": "🌸",
      "art": "生活情境：女孩把兩種顏料調和在一起"
@@ -626,8 +626,8 @@
        "sourceId": "kangxuan-g4-b-l01-q17",
        "sourceType": "char_recognize",
        "target": "調",
-       "sentence": "兩種顏色調和在一起很好看",
-       "blank": 4,
+       "sentence": "媽媽把顏料調和在一起，顏色很好看",
+       "blank": 5,
        "answer": "調",
        "pic": "🌸",
        "art": "生活情境：女孩把兩種顏料調和在一起",
@@ -1672,7 +1672,7 @@
     },
     {
      "char": "蝸",
-     "zhuyin": "ㄨㄛ",
+     "zhuyin": "ㄍㄨㄚ",
      "radical": "虫",
      "strokeCount": 15,
      "textbookWords": [
@@ -1776,7 +1776,7 @@
     },
     {
      "char": "艘",
-     "zhuyin": "ㄙㄡ",
+     "zhuyin": "ㄙㄠ",
      "radical": "舟",
      "strokeCount": 16,
      "textbookWords": [],
