@@ -6,9 +6,10 @@
 以舊句→新句字串替換同步。用法：python3 -I tools/board1023_apply_stories.py . && python3 tools/fix_ruby.py .
 """
 import json, os, sys
+from shared_data import load_shared_json
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 fixes = json.load(open(os.path.join(root, 'data/expansion/board1023-story-fixes.json'), encoding='utf-8'))
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WDMAX = max(len(w) for w in WD); ZYT = D['ZYT']
 CHAR_DEFAULT = {'著':'˙ㄓㄜ','給':'ㄍㄟˇ','嗎':'˙ㄇㄚ','啊':'˙ㄚ','呀':'˙ㄧㄚ','還':'ㄏㄞˊ','樂':'ㄌㄜˋ',

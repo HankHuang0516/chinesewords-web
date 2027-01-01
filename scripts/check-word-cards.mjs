@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadSharedJson } from './shared-data.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function checkLesson(id, lesson, known) {
@@ -20,7 +21,7 @@ export function checkLesson(id, lesson, known) {
   return out;
 }
 export function loadKnown(file = path.join(ROOT, 'data/word-known.json')) {
-  const k = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const k = file === path.join(ROOT, 'data/word-known.json') ? loadSharedJson('data/word-known.json', ROOT) : JSON.parse(fs.readFileSync(file, 'utf8'));
   return new Set([...k.dictionary, ...k.read]);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
