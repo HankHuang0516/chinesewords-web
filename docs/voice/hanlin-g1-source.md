@@ -73,3 +73,7 @@
 ## 看板 #809 老師補錄（2026-12-25）
 
 小測驗挖空題念的那一句，空格是一聲叮，共 302 段（新增 302 段，條目在 `docs/voice/manifest-additions-ding1227.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 小測驗 老師補錄（2026-12-25）
+
+答對後念的整句，共 54 段（新增 54 段，條目在 `docs/voice/manifest-additions-quizfull.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
