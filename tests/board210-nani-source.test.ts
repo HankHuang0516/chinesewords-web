@@ -3,8 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { validateNaniSource } from '../scripts/check-nani-source.mjs';
+import { readJsonShared } from '../scripts/shared-data.mjs';
 
-const readJson = (rel: string) => JSON.parse(readFileSync(rel, 'utf-8'));
+const readJson = (rel: string) => readJsonShared(rel);
 
 function loadAll() {
   const source = readJson('data/expansion/nani-g1-source.json');

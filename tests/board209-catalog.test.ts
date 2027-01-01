@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { loadSharedJson } from '../scripts/shared-data.mjs';
 import {
   filterBooks,
   findOrphanProgress,
@@ -19,7 +20,7 @@ import {
   type BookRef,
 } from '../src/data/catalog';
 
-const books = (JSON.parse(readFileSync('data/expansion/books.json', 'utf-8')) as { books: BookRef[] }).books;
+const books = (loadSharedJson('data/expansion/books.json') as { books: BookRef[] }).books;
 
 describe('看板 #209 穩定 ID', () => {
   it('冊／課 ID 格式與解析', () => {

@@ -110,7 +110,8 @@ def fix_sentence(lesson, row):
         if d.get('target') == ch: d['line'] = f"{ch}{a['new']}。{new}。"
 
 def run(root='.', check=False):
-    load = lambda p: json.load(open(os.path.join(root, p), encoding='utf-8'))
+    from shared_data import load_json_shared
+    load = lambda p: load_json_shared(p, root)
     if not os.path.exists(os.path.join(root, 'data/card-fixes.json')): return []   # 測試用的小資料夾沒有這份清單
     spec = load('data/card-fixes.json')
     concised = load('data/ruby-concised.json')['words']; own = load('data/ruby-word-overrides.json'); wd = load('data/zhuyin-dict.json')['WD']

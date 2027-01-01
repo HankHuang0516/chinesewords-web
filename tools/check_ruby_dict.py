@@ -16,16 +16,18 @@
 - 沒有比到的詞會印出數量，不能把「沒有比」說成「沒有錯」；--uncovered 列出來。
 """
 import collections, glob, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shared_data import load_shared_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAXW = 8
 BASE_TONE = {'一': 'ㄧ', '不': 'ㄅㄨˋ'}
 
 def load(root):
-    d = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+    d = load_shared_json('data/zhuyin-dict.json', root)
     words = dict(d['WD'])
-    words.update(json.load(open(os.path.join(root, 'data/ruby-word-overrides.json'), encoding='utf-8')))
-    allow = json.load(open(os.path.join(root, 'data/ruby-dict-allow.json'), encoding='utf-8'))['allow']
+    words.update(load_shared_json('data/ruby-word-overrides.json', root))
+    allow = load_shared_json('data/ruby-dict-allow.json', root)['allow']
     out = {}
     for w, z in words.items():
         parts = z.split('.')
