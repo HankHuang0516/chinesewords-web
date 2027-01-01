@@ -190,18 +190,26 @@ test('斷網進課：載入畫面有回首頁，恢復網路後自動進得去',
   await expect(page.locator('[data-testid="station"]').first()).toBeVisible({ timeout: 30_000 });
 });
 
-test('首頁課卡圖示是 Art 插槽（<課號>/cover），19 課不重複', async ({ page }, testInfo) => {
+test('首頁課卡圖示是 Art 插槽（<課號>/cover），康軒每一課一張不重複', async ({ page }, testInfo) => {
   test.skip(
     !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
     '只在 iPad（Chromium/WebKit）跑',
   );
   await page.goto('./#/');
-  await expect(page.locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')).toHaveCount(19, { timeout: 30_000 });
+  // 首頁預設康軒版：課卡數照 index 裡康軒課數（補冊加課不用改這裡的數字）
+  const expected = await page.evaluate(async () => {
+    const index = await (await fetch('content/index.json')).json();
+    return index.grades.filter((g: any) => g.open)
+      .flatMap((g: any) => g.terms.flatMap((t: any) => t.lessons))
+      .filter((l: any) => (l.publisher ?? 'kangxuan') === 'kangxuan').length;
+  });
+  expect(expected).toBeGreaterThanOrEqual(19);
+  await expect(page.locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')).toHaveCount(expected, { timeout: 30_000 });
   const ids = await page
     .locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')
     .evaluateAll((els) => els.map((e) => e.getAttribute('data-art-id')));
-  expect(ids).toHaveLength(19);
-  expect(new Set(ids).size).toBe(19);
+  expect(ids).toHaveLength(expected);
+  expect(new Set(ids).size).toBe(expected);
   expect(ids).toContain('k1b-01/cover');
   expect(ids).toContain('k1-01/cover');
 });
