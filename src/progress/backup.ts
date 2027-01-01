@@ -1,7 +1,7 @@
 import { migrate, type Progress } from './progress';
 
 export function serializeProgress(progress: Progress): string {
-  return JSON.stringify(progress, null, 2);
+  return JSON.stringify({ ...progress, backupApp: 'bpmf' }, null, 2);
 }
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -27,7 +27,24 @@ export function deserializeProgress(data: string): Progress {
   }
   // Skipping an earlier quiz can leave a sparse array; JSON represents its
   // empty slots as null. A missing score is equivalent to zero on the map.
+  if (raw.backupApp !== undefined && raw.backupApp !== 'bpmf') {
+    throw new Error('INVALID_PROGRESS_BACKUP');
+  }
   const loaded = migrate(raw);
+  // Old exports have no app marker. Reject clearly elementary-only lesson
+  // identities, but preserve unknown historical IDs and ambiguous old files.
+  // Do not infer a source from the filename or change the old progress schema.
+  if (raw.backupApp === undefined) {
+    const ids = [
+      ...Object.keys(loaded.chars), ...Object.keys(loaded.quizStars),
+      ...Object.keys(loaded.storyRead), ...loaded.quizMistakes.map(m => m.lessonId),
+    ];
+    const elementary = /^(?:(?:hanlin|kangxuan|nani)-g[1-6]-[ab]-l\d{2}|k1b?-\d{2})$/;
+    const kindergarten = /^bpmf-\d+$/;
+    if (ids.some(id => elementary.test(id)) && !ids.some(id => kindergarten.test(id))) {
+      throw new Error('INVALID_PROGRESS_BACKUP');
+    }
+  }
   return { ...loaded, quizStars: Object.fromEntries(Object.entries(loaded.quizStars)
     .map(([lesson, scores]) => [lesson, scores.map(score => score ?? 0)])) };
 }
