@@ -131,7 +131,10 @@ for _p in sorted(glob.glob(os.path.join(root, 'public/content/*.json'))):
             'p': _c.get('mainWord'), 'a': _c.get('moreWords') or [], 'w': _c.get('textbookWords') or [], 'o': _c.get('otherReadings') or []})
 MANUAL = {'桃': ('ㄊㄠˊ','木',10), '燕': ('ㄧㄢˋ','火',16), '舌': ('ㄕㄜˊ','舌',6), '議': ('ㄧˋ','言',20), '鴕': ('ㄊㄨㄛˊ','鳥',16), '帝': ('ㄉㄧˋ','巾',9), '琅': ('ㄌㄤˊ','玉',11), '睜': ('ㄓㄥ','目',13)}
 for _ch, (_z,_b,_n) in MANUAL.items():
-    glyph.setdefault(_ch, {'c':_ch,'z':_z,'b':_b,'n':_n,'p':None,'a':[],'w':[],'o':[]})
+    # MANUAL 是新字字形定稿，必須覆寫 glyph：glyph 會讀到本產生器自己先前輸出的課檔，
+    # 用 setdefault 會把舊筆畫數（如鴕 15）一直帶下去，改了 MANUAL 也不生效。
+    if _ch in glyph: glyph[_ch].update({'z':_z,'b':_b,'n':_n})
+    else: glyph[_ch] = {'c':_ch,'z':_z,'b':_b,'n':_n,'p':None,'a':[],'w':[],'o':[]}
     if _ch not in STROKES:
         _hw = json.load(open(os.path.join(root, f'data/stroke-kangxuan-g2-{_ch}.json'), encoding='utf-8'))
         STROKES[_ch] = {'strokes': _hw['strokes'], 'medians': _hw['medians']}
