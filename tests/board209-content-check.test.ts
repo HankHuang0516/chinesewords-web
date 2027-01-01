@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { validateContent } from '../scripts/check-content.mjs';
 import { loadVoiceManifest } from '../scripts/voice-manifest.mjs';
 import { assertExpectedCovers, emptyTotals, gradeKeyOfLessonId, loadExpected, sumExpected, METRICS } from './expected/load';
+import { readJsonShared } from '../scripts/shared-data.mjs';
 
 // 看板 #209：全數檢查必須 (a) 現行一年級資料通過；
 // (b) 故意放入舊缺漏資料時每一類都失敗（證明檢查器真的會擋）。
 
 function loadRepo() {
-  const readJson = (rel: string) => JSON.parse(readFileSync(rel, 'utf-8'));
+  const readJson = (rel: string) => readJsonShared(rel);
   const index = readJson('public/content/index.json');
   const lessons: Record<string, unknown> = {};
   for (const grade of index.grades) {

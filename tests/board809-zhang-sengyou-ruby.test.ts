@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { loadSharedJson } from '../scripts/shared-data.mjs';
 
 // 看板 #809：畫家「張僧繇」的繇讀 ㄧㄡˊ（教育部重編國語辭典修訂本），不是 ㄧㄠˊ。
 // 只檢查「張僧繇」這個詞：繇役、鍾繇等其他詞的繇讀 ㄧㄠˊ，不在此檢查範圍。
@@ -32,7 +33,7 @@ describe('看板 #809 張僧繇注音', () => {
   });
 
   it('詞彙覆寫表「張僧繇」是 ㄓㄤ.ㄙㄥ.ㄧㄡˊ', () => {
-    const overrides = JSON.parse(readFileSync('data/ruby-word-overrides.json', 'utf8')) as Record<string, string>;
+    const overrides = loadSharedJson('data/ruby-word-overrides.json') as Record<string, string>;
     expect(overrides['張僧繇']).toBe('ㄓㄤ.ㄙㄥ.ㄧㄡˊ');
   });
 });

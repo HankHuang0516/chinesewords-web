@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { lessonArtId } from '../src/art/Art';
+import { loadSharedJson } from '../scripts/shared-data.mjs';
 
 // 不適合放進兒童教材、已經換掉的圖：用檔案內容比，改檔名放回來也擋得到。
 const RETIRED = new Set([
@@ -66,7 +67,7 @@ it('南一二上第 5 課「我有一百元」的例句和小測驗都有圖', (
 });
 
 it('美術清單沒有還在等重畫的圖', () => {
-  const manifest = JSON.parse(readFileSync('docs/art/manifest.json', 'utf8')) as
+  const manifest = loadSharedJson('docs/art/manifest.json') as
     { entries: { id: string; status?: string }[] };
   expect(manifest.entries.filter((e) => e.status).map((e) => e.id)).toEqual([]);
 });
