@@ -23,10 +23,10 @@ async function mount() {
     onOpenParent:vi.fn(), onOpenLesson:vi.fn(),onOpenSettings:vi.fn(),onOpenAbout:vi.fn(),onConfirmSupport:vi.fn(),
   })));
 }
-async function open(taiwan=false, seen=false) {
+async function open(taiwan=false, seen=false, qa=false) {
   vi.resetModules(); voice.taiwan=taiwan;
-  dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
-  for(const key of ['window','document','navigator','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame']) {
+  dom=new JSDOM('<div id="root"></div>',{url:qa?'https://example.test/?qa=1':'https://example.test/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});
+  for(const key of ['window','document','navigator','location','localStorage','HTMLElement','Element','Event','MouseEvent','requestAnimationFrame','cancelAnimationFrame']) {
     vi.stubGlobal(key,key==='window'?dom.window:(dom.window as any)[key]);
   }
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
@@ -98,4 +98,21 @@ test('另一分頁關閉時未收到 storage，pageshow 恢復首頁即同步',a
   recordOtherTabDismissal();
   act(()=>window.dispatchEvent(new dom!.window.Event('pageshow')));
   expect(note()).toBeNull();
+});
+
+test('QA 語音提示看過狀態與正常模式隔離',async()=>{
+  await open(false,true,true);
+  tick(800);expect(note()).not.toBeNull();
+  dismiss();expect(note()).toBeNull();
+  expect(localStorage.getItem('bpmf-voice-note-seen-qa')).toBe('1');
+  expect(localStorage.getItem('bpmf-voice-note-seen')).toBe('1');
+  await act(async()=>root!.unmount());root=undefined;
+  await mount();tick(800);signal();expect(note()).toBeNull();
+});
+
+test('QA 首次按知道了不能替正常模式記已看過',async()=>{
+  await open(false,false,true);
+  tick(800);expect(note()).not.toBeNull();dismiss();
+  expect(localStorage.getItem('bpmf-voice-note-seen-qa')).toBe('1');
+  expect(localStorage.getItem('bpmf-voice-note-seen')).toBeNull();
 });

@@ -1,4 +1,5 @@
 import { phoneSideways, SIDEWAYS_QUERY } from '../support/phone-sideways';
+import { storageKey } from '../support/qa-mode';
 import { artMediaUrl } from '../media/shared-media';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { LessonIndex, LessonIndexEntry } from '../data/types';
@@ -14,6 +15,7 @@ import { firstVisitLine } from '../companions/lines';
 import { storyProgress, STORY_STAGES } from '../companions/story';
 import { readyLessons } from '../data/types';
 
+const VOICE_NOTE_KEY = storageKey('bpmf-voice-note-seen');
 const HOME_SKINS='art/ui/home-skins/';
 // 看板 #735：語音提示決策快取在模組層，Home 重掛（返回首頁）立即同高渲染，
 // 不再延遲 800ms 插入把已還原的 scrollY 推走（600→889）。
@@ -54,7 +56,7 @@ export function Home({
     const syncDismissal = () => {
       let seen = false;
       try {
-        seen = localStorage.getItem('bpmf-voice-note-seen') === '1';
+        seen = localStorage.getItem(VOICE_NOTE_KEY) === '1';
       } catch {
         // A denied read must not override the in-memory dismissal.
       }
@@ -72,7 +74,7 @@ export function Home({
       if (!hasTaiwanVoice()) { voiceNoteDecision = true; setShowVoiceNote(true); }
     };
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'bpmf-voice-note-seen' || event.key === null) syncDismissal();
+      if (event.key === VOICE_NOTE_KEY || event.key === null) syncDismissal();
     };
     const onVisible = () => {
       if (document.visibilityState === 'visible') syncDismissal();
@@ -95,7 +97,7 @@ export function Home({
     voiceNoteDecision = false;
     setShowVoiceNote(false);
     try {
-      localStorage.setItem('bpmf-voice-note-seen', '1');
+      localStorage.setItem(VOICE_NOTE_KEY, '1');
     } catch {
       // 存不進去就這次關掉
     }

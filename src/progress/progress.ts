@@ -1,3 +1,5 @@
+import { storageKey } from '../support/qa-mode';
+
 // 進度存 localStorage 一個 JSON，帶 version 方便之後升級。
 export interface CharProgress {
   learnedAt: string;
@@ -35,7 +37,8 @@ export interface Progress {
   restRemindedOn?: string;
 }
 
-export const PROGRESS_KEY = 'bpmf-progress';
+// QA progress must never read or overwrite the normal saved record.
+export const PROGRESS_KEY = storageKey('bpmf-progress');
 
 export function emptyProgress(): Progress {
   return { version: 1, chars: {}, quizStars: {}, quizMistakes: [], storyRead: {}, totalSeconds: 0 };
