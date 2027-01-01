@@ -18,7 +18,7 @@ test('故事標點不單獨換行，地圖星槽符合兩個測驗', async ({pag
   await page.goto('./#/lesson/k1-01/story');
   await expect(page.locator('.story-words .ruby-group').first()).toBeVisible();
   for(let i=0;i<4;i++) await page.getByTestId('btn-next-page').click();
-  await expect(page.getByTestId('story-done')).toBeVisible();
+  await expect(page.getByTestId('story-done')).toBeVisible({ timeout: 60000 });
   await page.getByTestId('btn-back-map').click();
   await expect(page.getByRole('button',{name:'繼續這一課'})).toHaveCount(0);
 });

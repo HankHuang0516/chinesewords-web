@@ -212,7 +212,7 @@ test(`第 1 課第 ${groupIndex + 1} 組從頭玩到${groupIndex === lesson1.gro
     );
     await expectLessonImage(page, '.story-pic img');
   }
-  await expect(page.locator('[data-testid="story-done"]')).toContainText('第 1 課完成');
+  await expect(page.locator('[data-testid="story-done"]')).toContainText('第 1 課完成', { timeout: 60000 });
   await page.locator('[data-testid="btn-back-map"]').click();
   await expect(storyStation).toHaveAttribute('data-state', 'done');
   }

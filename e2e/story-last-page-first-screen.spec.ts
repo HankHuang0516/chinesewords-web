@@ -18,8 +18,8 @@ for (const id of ['hanlin-g4-a-l01', 'hanlin-g4-b-l12']) {
     const map = page.getByTestId('btn-back-map');
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: test.info().outputPath('last-page-first-screen.png'), animations: 'disabled' });
-    await expect(award).toBeInViewport({ ratio: 1, timeout: 2000 });
-    await expect(map).toBeInViewport({ ratio: 1, timeout: 2000 });
+    await expect(award).toBeInViewport({ ratio: 1, timeout: 60000 });
+    await expect(map).toBeInViewport({ ratio: 1, timeout: 60000 });
     const lastLine = story.locator('.ruby-line .ruby').last();
     await lastLine.scrollIntoViewIfNeeded();
     await expect(lastLine).toBeInViewport({ ratio: 1 });

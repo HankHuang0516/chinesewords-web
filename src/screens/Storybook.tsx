@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { StoryText } from '../components/StoryText';
-import { cleanStoryTitle, isLongStory, partForProgress, PHONE_STORY_CHARS, storyChars } from '../story/pages';
+import { cleanStoryTitle, isLongStory, partForProgress, PHONE_STORY_CHARS, progressWithLead, storyChars } from '../story/pages';
 import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
+import { useSettings } from '../settings/settings';
 import { MascotReaction } from '../components/MascotReaction';
 import { CompanionStage } from '../components/CompanionStage';
 import { playCelebrationSound } from '../fx/celebration-sound';
@@ -51,6 +52,7 @@ export function Storybook({
   const pages = lesson.story.pages;
   const [page, setPage] = useState(0);
   const [burst, setBurst] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [shareImg, setShareImg] = useState('');
   // 這一頁的文字分幾段、看到第幾段；量好之前 count 是 0，不能先當成最後一段
   const [part, setPart] = useState(0);
@@ -61,11 +63,13 @@ export function Storybook({
   // 看板 #1019：錄音念到下一段的字就自動換段；孩子自己按過翻頁就停止自動換，
   // 換頁或按喇叭重聽才重新跟著錄音走。
   const manualPart = useRef(false);
+  const wasCompletedView = useRef(false);
   const startsRef = useRef<number[]>([]);
   startsRef.current = measured.page === page ? measured.starts : [];
-  const followRecording = useCallback((progress: number) => {
+  const followRecording = useCallback((progress: number, durationSec?: number) => {
     if (manualPart.current) return;
-    const target = partForProgress(startsRef.current, progress);
+    // 看板 #1515：固定提早 0.3 秒換段（照錄音實際秒數換算，不是比例）。
+    const target = partForProgress(startsRef.current, progressWithLead(progress, durationSec));
     setPart((cur) => (target > cur ? target : cur));
   }, []);
   const shownPart = parts ? Math.min(part, parts - 1) : 0;
@@ -74,27 +78,37 @@ export function Storybook({
   const isLast = lastPage && parts > 0 && shownPart === parts - 1;
   const long = isLongStory(pages[page].text);
   const arrived = completedView && page === 0 && pages.length > 1;
+  const { voice } = useSettings();
+  // 看板 #1515：唸到一半才關聲音，say() 不會回呼，完成畫面照樣出現、不卡住。
+  useEffect(() => { if (!voice) setFinished(true); }, [voice]);
 
   useEffect(() => {
     const stopStory = () => {
       if (!phoneSideways() && !document.querySelector('dialog.orientation-notice[open]')) stopSaying();
     };
+    const returningFromCompletion = wasCompletedView.current && !completedView;
+    wasCompletedView.current = completedView;
     if (completedView) return stopStory;
+    // 從獎盃頁回故事書：已經唸完過，完成鈕直接在，不重播整頁等它。
+    if (returningFromCompletion) { setFinished(true); return stopStory; }
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
-    say(pages[page].text, lastPage ? () => sayFeedback('complete', '這一課完成了，你好棒！') : undefined, followRecording);
+    setFinished(false);
+    // 開聲音只等 say() 完成回呼；autoplay 被擋走 onBlocked 另外回呼（不冒充念完），
+    // 關聲音 say() 直接回呼，不用計時繞過。
+    say(pages[page].text, () => { setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording, () => setFinished(true));
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     return stopStory;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, completedView]);
 
   useEffect(() => {
-    if (completedView || !isLast) return;
+    if (completedView || !isLast || !finished) return;
     setBurst(true);
     celebrate('finish');
     onRead();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLast, completedView]);
+  }, [isLast, completedView, finished]);
 
   const goPage = (n: number, atEnd = false) => {
     manualPart.current = true;
@@ -141,7 +155,7 @@ export function Storybook({
           <Art id="ui/stage-skins/back" decorative />
         </IconButton>
         <h1 className="r3-story-visually-hidden">《{cleanStoryTitle(lesson.story.title)}》</h1>
-        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, undefined, followRecording); }}>
+        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, () => setFinished(true), followRecording, () => setFinished(true)); }}>
           <Art id="ui/stage-skins/story-say" decorative />
         </IconButton>
       </header>
@@ -175,12 +189,13 @@ export function Storybook({
       <Art id="ui/stage-skins/story-sleeping-basket" className="r3-story-sleeping" decorative />
 
       <footer className="story-footer r3-story-finish">
-        {isLast && (
-          <>
+        {isLast && (<>
+            {finished && (<>
             <p className="story-done" data-testid="story-done" role="status">
               <Art id="ui/party" alt="慶祝彩帶" decorative /> {lesson.lesson === 0 ? '首課' : `第 ${lesson.lesson} 課`}完成！
             </p>
             <PrimaryButton className="big-btn big-btn-primary" data-testid="btn-course-complete" onClick={() => { playCelebrationSound(); onShowCompletion(); }}>看看獎盃</PrimaryButton>
+            </>)}
             <SecondaryButton className="big-btn" data-testid="btn-back-map" onClick={onBack}>
               回地圖 <Art id="ui/map" alt="地圖" decorative />
             </SecondaryButton>

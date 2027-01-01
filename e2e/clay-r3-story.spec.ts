@@ -45,7 +45,7 @@ for (const [width, height] of [[360, 640], [360, 780], [412, 730], [390, 844], [
     await expect(story).toHaveAttribute('data-page', '0');
     for (let i = 0; i < 4; i++) await next.click();
     await expect(next).toHaveCount(0);
-    await expect(page.getByTestId('btn-course-complete')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('btn-course-complete')).toBeInViewport({ ratio: 1, timeout: 60000 });
     await expect(page.getByTestId('btn-back-map')).toBeInViewport({ ratio: 1 });
     await page.getByTestId('btn-course-complete').click();
     await page.getByRole('button', { name: '回故事書' }).click();

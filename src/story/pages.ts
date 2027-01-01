@@ -24,6 +24,13 @@ export function partForProgress(starts: readonly number[], progress: number): nu
   return part;
 }
 
+/** 看板 #1515：換段提早固定 0.3 秒（不是整段長度的比例，長錄音不會提早太多）。
+ *  durationSec 是實際播放秒數（已含語速）；拿不到時不提早，維持照進度換段。 */
+export function progressWithLead(progress: number, durationSec?: number, leadSec = 0.3): number {
+  if (!durationSec || !Number.isFinite(durationSec) || durationSec <= 0) return progress;
+  return Math.min(1, progress + leadSec / durationSec);
+}
+
 /** 書頁放不下整頁文字時，一段放幾列就翻頁，不會切到半列。放得下就只有一段。
  *  看板 #1003：最後一段太短（只剩一列「唱歌。」）時書本空一大塊，把最後
  *  兩段平均重新分（5/1→3/3、3/1→2/2），挪列後最後一段仍要放得進書頁。
