@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒四年級下第1-6課內容中間資料（看板卡1551）：生字/官方語詞照教育百科114學年度下明細逐課查證，注音照簡編本本課讀音，部首/總筆畫與既有課檔同字值交叉核對（無同字者註明標準值）；詞語、例句、測驗、故事自產。",
+  "description": "康軒四年級下第1-7課內容中間資料（看板卡1551）：生字/官方語詞照教育百科114學年度下明細逐課查證，注音照簡編本本課讀音，部首/總筆畫與既有課檔同字值交叉核對（無同字者註明標準值）；詞語、例句、測驗、故事自產。",
   "sources": [
    "board1551",
    "pedia-114_2-l01",
@@ -8,7 +8,8 @@
    "pedia-114_2-l03",
    "pedia-114_2-l04",
    "pedia-114_2-l05",
-   "pedia-114_2-l06"
+   "pedia-114_2-l06",
+   "pedia-114_2-l07"
   ],
   "capturedAt": "2027-01-01"
  },
@@ -4530,6 +4531,759 @@
      "小安用比喻寫下鹿港，知曉老街的美，芳香留在心裡。"
     ],
     "sourceId": "kangxuan-g4-b-l06-story"
+   }
+  },
+  {
+   "id": "kangxuan-g4-b-l07",
+   "semester": "b",
+   "lessonNo": 7,
+   "title": "未來的模樣",
+   "theme": "未來的模樣：想像科技生活，也保護地球",
+   "icon": "🤖",
+   "groups": [
+    [
+     "跡",
+     "移",
+     "搭",
+     "輸"
+    ],
+    [
+     "鍵",
+     "盤",
+     "饑",
+     "荒"
+    ],
+    [
+     "配",
+     "均",
+     "遷",
+     "致"
+    ],
+    [
+     "惡",
+     "攜",
+     "眨"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "跡",
+     "zhuyin": "ㄐㄧ",
+     "radical": "足",
+     "strokeCount": 13,
+     "textbookWords": [
+      "足跡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "足跡",
+      "痕跡"
+     ],
+     "sentence": "沙灘上有小鳥的足跡。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：沙灘上小鳥足跡和貝殼"
+    },
+    {
+     "char": "移",
+     "zhuyin": "ㄧˊ",
+     "radical": "禾",
+     "strokeCount": 11,
+     "textbookWords": [
+      "移動"
+     ],
+     "otherReadings": [],
+     "words": [
+      "移動",
+      "搬移"
+     ],
+     "sentence": "機器人移動桌子。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：未來教室裡機器人移動桌子"
+    },
+    {
+     "char": "搭",
+     "zhuyin": "ㄉㄚ",
+     "radical": "手",
+     "strokeCount": 13,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "搭車",
+      "搭建"
+     ],
+     "sentence": "我們搭車去學校。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：小朋友搭未來小車去學校無招牌"
+    },
+    {
+     "char": "輸",
+     "zhuyin": "ㄕㄨ",
+     "radical": "車",
+     "strokeCount": 16,
+     "textbookWords": [
+      "傳輸"
+     ],
+     "otherReadings": [],
+     "words": [
+      "傳輸",
+      "運輸"
+     ],
+     "sentence": "電腦傳輸資料很快。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：未來電腦傳輸資料的光線"
+    },
+    {
+     "char": "鍵",
+     "zhuyin": "ㄐㄧㄢˋ",
+     "radical": "金",
+     "strokeCount": 17,
+     "textbookWords": [
+      "鍵盤"
+     ],
+     "otherReadings": [],
+     "words": [
+      "鍵盤",
+      "按鍵"
+     ],
+     "sentence": "他敲打鍵盤寫字。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：男孩敲打電腦鍵盤"
+    },
+    {
+     "char": "盤",
+     "zhuyin": "ㄆㄢˊ",
+     "radical": "皿",
+     "strokeCount": 15,
+     "textbookWords": [
+      "鍵盤"
+     ],
+     "otherReadings": [],
+     "words": [
+      "盤子",
+      "棋盤"
+     ],
+     "sentence": "盤子裡有水果。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：盤子裡裝著新鮮水果"
+    },
+    {
+     "char": "饑",
+     "zhuyin": "ㄐㄧ",
+     "radical": "食",
+     "strokeCount": 21,
+     "textbookWords": [
+      "饑荒"
+     ],
+     "otherReadings": [],
+     "words": [
+      "饑荒",
+      "饑餓"
+     ],
+     "sentence": "饑荒時大家分享食物。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：大家分享食物幫助別人"
+    },
+    {
+     "char": "荒",
+     "zhuyin": "ㄏㄨㄤ",
+     "radical": "艸",
+     "strokeCount": 10,
+     "textbookWords": [
+      "饑荒"
+     ],
+     "otherReadings": [],
+     "words": [
+      "荒地",
+      "荒野"
+     ],
+     "sentence": "荒地變成綠色公園。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：荒地變成綠色公園有大樹"
+    },
+    {
+     "char": "配",
+     "zhuyin": "ㄆㄟˋ",
+     "radical": "酉",
+     "strokeCount": 10,
+     "textbookWords": [
+      "分配"
+     ],
+     "otherReadings": [],
+     "words": [
+      "分配",
+      "配合"
+     ],
+     "sentence": "老師分配工作給大家。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：老師分配工作給小朋友"
+    },
+    {
+     "char": "均",
+     "zhuyin": "ㄐㄩㄣ",
+     "radical": "土",
+     "strokeCount": 7,
+     "textbookWords": [
+      "平均"
+     ],
+     "otherReadings": [],
+     "words": [
+      "平均",
+      "均勻"
+     ],
+     "sentence": "每人平均分到兩顆糖。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：小朋友平均分享糖果"
+    },
+    {
+     "char": "遷",
+     "zhuyin": "ㄑㄧㄢ",
+     "radical": "辵",
+     "strokeCount": 15,
+     "textbookWords": [
+      "變遷"
+     ],
+     "otherReadings": [],
+     "words": [
+      "變遷",
+      "遷移"
+     ],
+     "sentence": "小鳥遷移到南方。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：一群小鳥飛向南方"
+    },
+    {
+     "char": "致",
+     "zhuyin": "ㄓˋ",
+     "radical": "至",
+     "strokeCount": 9,
+     "textbookWords": [
+      "導致"
+     ],
+     "otherReadings": [],
+     "words": [
+      "導致",
+      "致謝"
+     ],
+     "sentence": "亂丟垃圾導致環境變髒。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：公園裡有人亂丟垃圾"
+    },
+    {
+     "char": "惡",
+     "zhuyin": "ㄜˋ",
+     "radical": "心",
+     "strokeCount": 12,
+     "textbookWords": [
+      "惡化"
+     ],
+     "otherReadings": [],
+     "words": [
+      "惡化",
+      "惡夢"
+     ],
+     "sentence": "環境惡化要趕快改善。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：小朋友一起種樹改善環境"
+    },
+    {
+     "char": "攜",
+     "zhuyin": "ㄒㄧ",
+     "radical": "手",
+     "strokeCount": 21,
+     "textbookWords": [
+      "攜手"
+     ],
+     "otherReadings": [],
+     "words": [
+      "攜手",
+      "攜帶"
+     ],
+     "sentence": "大家攜手保護地球。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：小朋友攜手站在地球前種樹"
+    },
+    {
+     "char": "眨",
+     "zhuyin": "ㄓㄚˇ",
+     "radical": "目",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "眨眼",
+      "眨動"
+     ],
+     "sentence": "女孩眨眼看星星。",
+     "sentenceSource": "board1551-original",
+     "pic": "🤖",
+     "art": "生活情境：女孩眨眼看夜空星星"
+    }
+   ],
+   "words": [
+    "足跡",
+    "移動",
+    "傳輸",
+    "鍵盤",
+    "饑荒",
+    "分配",
+    "平均",
+    "變遷",
+    "導致",
+    "惡化",
+    "攜手"
+   ],
+   "exampleSentences": {
+    "變遷": "氣候變遷導致環境惡化。"
+   },
+   "quizzes": [
+    {
+     "afterChars": [
+      "跡",
+      "移",
+      "搭",
+      "輸"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l07-q01",
+       "sourceType": "char_recognize",
+       "target": "跡",
+       "sentence": "沙灘上有小鳥的足跡",
+       "blank": 8,
+       "answer": "跡",
+       "pic": "🤖",
+       "art": "生活情境：沙灘上小鳥足跡和貝殼",
+       "options": [
+        "移",
+        "跡",
+        "搭",
+        "輸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q02",
+       "sourceType": "char_recognize",
+       "target": "移",
+       "sentence": "機器人移動桌子",
+       "blank": 3,
+       "answer": "移",
+       "pic": "🤖",
+       "art": "生活情境：未來教室裡機器人移動桌子",
+       "options": [
+        "跡",
+        "搭",
+        "輸",
+        "移"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q03",
+       "sourceType": "char_recognize",
+       "target": "搭",
+       "sentence": "我們搭車去學校",
+       "blank": 2,
+       "answer": "搭",
+       "pic": "🤖",
+       "art": "生活情境：小朋友搭未來小車去學校無招牌",
+       "options": [
+        "跡",
+        "搭",
+        "移",
+        "輸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q04",
+       "sourceType": "char_recognize",
+       "target": "輸",
+       "sentence": "電腦傳輸資料很快",
+       "blank": 3,
+       "answer": "輸",
+       "pic": "🤖",
+       "art": "生活情境：未來電腦傳輸資料的光線",
+       "options": [
+        "輸",
+        "跡",
+        "移",
+        "搭"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q05",
+       "sourceType": "word_fill",
+       "target": "痕跡",
+       "sentence": "牆上留下痕跡",
+       "blank": 5,
+       "answer": "跡",
+       "pic": "🤖",
+       "art": "生活情境：沙灘上小鳥足跡和貝殼",
+       "options": [
+        "移",
+        "跡",
+        "搭",
+        "輸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q06",
+       "sourceType": "word_fill",
+       "target": "搬移",
+       "sentence": "他搬移椅子",
+       "blank": 2,
+       "answer": "移",
+       "pic": "🤖",
+       "art": "生活情境：未來教室裡機器人移動桌子",
+       "options": [
+        "跡",
+        "搭",
+        "輸",
+        "移"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q07",
+       "sourceType": "word_fill",
+       "target": "搭建",
+       "sentence": "大家搭建帳篷",
+       "blank": 2,
+       "answer": "搭",
+       "pic": "🤖",
+       "art": "生活情境：小朋友搭未來小車去學校無招牌",
+       "options": [
+        "跡",
+        "搭",
+        "移",
+        "輸"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "鍵",
+      "盤",
+      "饑",
+      "荒"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l07-q08",
+       "sourceType": "char_recognize",
+       "target": "鍵",
+       "sentence": "他敲打鍵盤寫字",
+       "blank": 3,
+       "answer": "鍵",
+       "pic": "🤖",
+       "art": "生活情境：男孩敲打電腦鍵盤",
+       "options": [
+        "盤",
+        "鍵",
+        "饑",
+        "荒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q09",
+       "sourceType": "char_recognize",
+       "target": "盤",
+       "sentence": "盤子裡有水果",
+       "blank": 0,
+       "answer": "盤",
+       "pic": "🤖",
+       "art": "生活情境：盤子裡裝著新鮮水果",
+       "options": [
+        "盤",
+        "鍵",
+        "饑",
+        "荒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q10",
+       "sourceType": "char_recognize",
+       "target": "饑",
+       "sentence": "饑荒時大家分享食物",
+       "blank": 0,
+       "answer": "饑",
+       "pic": "🤖",
+       "art": "生活情境：大家分享食物幫助別人",
+       "options": [
+        "鍵",
+        "饑",
+        "盤",
+        "荒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q11",
+       "sourceType": "char_recognize",
+       "target": "荒",
+       "sentence": "荒地變成綠色公園",
+       "blank": 0,
+       "answer": "荒",
+       "pic": "🤖",
+       "art": "生活情境：荒地變成綠色公園有大樹",
+       "options": [
+        "鍵",
+        "盤",
+        "荒",
+        "饑"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q12",
+       "sourceType": "word_fill",
+       "target": "按鍵",
+       "sentence": "他按下按鍵",
+       "blank": 4,
+       "answer": "鍵",
+       "pic": "🤖",
+       "art": "生活情境：男孩敲打電腦鍵盤",
+       "options": [
+        "盤",
+        "鍵",
+        "饑",
+        "荒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q13",
+       "sourceType": "word_fill",
+       "target": "棋盤",
+       "sentence": "棋盤上放著棋子",
+       "blank": 1,
+       "answer": "盤",
+       "pic": "🤖",
+       "art": "生活情境：盤子裡裝著新鮮水果",
+       "options": [
+        "盤",
+        "鍵",
+        "饑",
+        "荒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q14",
+       "sourceType": "word_fill",
+       "target": "饑餓",
+       "sentence": "他肚子饑餓",
+       "blank": 3,
+       "answer": "饑",
+       "pic": "🤖",
+       "art": "生活情境：大家分享食物幫助別人",
+       "options": [
+        "鍵",
+        "饑",
+        "盤",
+        "荒"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "配",
+      "均",
+      "遷",
+      "致"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l07-q15",
+       "sourceType": "char_recognize",
+       "target": "配",
+       "sentence": "老師分配工作給大家",
+       "blank": 3,
+       "answer": "配",
+       "pic": "🤖",
+       "art": "生活情境：老師分配工作給小朋友",
+       "options": [
+        "均",
+        "配",
+        "遷",
+        "致"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q16",
+       "sourceType": "char_recognize",
+       "target": "均",
+       "sentence": "每人平均分到兩顆糖",
+       "blank": 3,
+       "answer": "均",
+       "pic": "🤖",
+       "art": "生活情境：小朋友平均分享糖果",
+       "options": [
+        "配",
+        "遷",
+        "致",
+        "均"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q17",
+       "sourceType": "char_recognize",
+       "target": "遷",
+       "sentence": "小鳥遷移到南方",
+       "blank": 2,
+       "answer": "遷",
+       "pic": "🤖",
+       "art": "生活情境：一群小鳥飛向南方",
+       "options": [
+        "配",
+        "均",
+        "致",
+        "遷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q18",
+       "sourceType": "char_recognize",
+       "target": "致",
+       "sentence": "亂丟垃圾導致環境變髒",
+       "blank": 5,
+       "answer": "致",
+       "pic": "🤖",
+       "art": "生活情境：公園裡有人亂丟垃圾",
+       "options": [
+        "致",
+        "配",
+        "均",
+        "遷"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q19",
+       "sourceType": "word_fill",
+       "target": "配合",
+       "sentence": "大家配合完成工作",
+       "blank": 2,
+       "answer": "配",
+       "pic": "🤖",
+       "art": "生活情境：老師分配工作給小朋友",
+       "options": [
+        "均",
+        "配",
+        "遷",
+        "致"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "惡",
+      "攜",
+      "眨"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l07-q20",
+       "sourceType": "char_recognize",
+       "target": "惡",
+       "sentence": "環境惡化要趕快改善",
+       "blank": 2,
+       "answer": "惡",
+       "pic": "🤖",
+       "art": "生活情境：小朋友一起種樹改善環境",
+       "options": [
+        "攜",
+        "惡",
+        "眨",
+        "致"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q21",
+       "sourceType": "char_recognize",
+       "target": "攜",
+       "sentence": "大家攜手保護地球",
+       "blank": 2,
+       "answer": "攜",
+       "pic": "🤖",
+       "art": "生活情境：小朋友攜手站在地球前種樹",
+       "options": [
+        "攜",
+        "惡",
+        "眨",
+        "致"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q22",
+       "sourceType": "char_recognize",
+       "target": "眨",
+       "sentence": "女孩眨眼看星星",
+       "blank": 2,
+       "answer": "眨",
+       "pic": "🤖",
+       "art": "生活情境：女孩眨眼看夜空星星",
+       "options": [
+        "眨",
+        "惡",
+        "攜",
+        "致"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q23",
+       "sourceType": "word_fill",
+       "target": "惡夢",
+       "sentence": "他做了一個惡夢",
+       "blank": 5,
+       "answer": "惡",
+       "pic": "🤖",
+       "art": "生活情境：小朋友一起種樹改善環境",
+       "options": [
+        "攜",
+        "惡",
+        "眨",
+        "致"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l07-q24",
+       "sourceType": "word_fill",
+       "target": "攜帶",
+       "sentence": "他攜帶水壺出門",
+       "blank": 1,
+       "answer": "攜",
+       "pic": "🤖",
+       "art": "生活情境：小朋友攜手站在地球前種樹",
+       "options": [
+        "攜",
+        "惡",
+        "眨",
+        "致"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小安看見未來",
+    "pages": [
+     "未來城市裡，機器人移動桌子，小安搭車看見路邊的足跡。",
+     "電腦傳輸資料，他敲鍵盤，盤子自動送來水果。",
+     "荒地變成公園，食物平均分配，不再有饑荒。",
+     "氣候變遷導致環境惡化，大家攜手種樹。",
+     "小安眨眼笑著說，未來要靠大家一起保護。"
+    ],
+    "sourceId": "kangxuan-g4-b-l07-story"
    }
   }
  ]

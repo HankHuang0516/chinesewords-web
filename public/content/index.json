@@ -1932,8 +1932,8 @@
   {
    "grade": 4,
    "open": true,
-   "lessonCount": 54,
-   "charCount": 791,
+   "lessonCount": 55,
+   "charCount": 806,
    "terms": [
     {
      "term": "上",
@@ -2589,6 +2589,18 @@
        "theme": "我愛鹿港：走進老街，認識家鄉的歷史",
        "icon": "🏮",
        "file": "content/kangxuan-g4-b-l06.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g4-b-l07",
+       "term": "下",
+       "lesson": 7,
+       "title": "未來的模樣",
+       "chars": "跡移搭輸鍵盤饑荒配均遷致惡攜眨",
+       "ready": false,
+       "theme": "未來的模樣：想像科技生活，也保護地球",
+       "icon": "🤖",
+       "file": "content/kangxuan-g4-b-l07.json",
        "publisher": "kangxuan"
       }
      ]
