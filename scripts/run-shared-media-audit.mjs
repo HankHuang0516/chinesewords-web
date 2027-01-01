@@ -23,6 +23,8 @@ function run(command, args, env = {}) {
   const r = spawnSync(command, args, { stdio: 'inherit', env: { ...process.env, ...env } });
   if (r.status !== 0) { console.error(`FAIL 正式版打包：${command} ${args.slice(0, 3).join(' ')} 結束碼 ${r.status}`); process.exit(r.status ?? 2); }
 }
+// 直接跑 vite build 不會觸發 npm prebuild，衍生檔（詞表/say例外表，不存git）要先產生，否則 import 解析失敗（看板卡1571 cw#965）
+run(process.execPath, ['scripts/gen-derived.mjs']);
 run('npx', ['vite', 'build', `--base=${APP}b/${BUILD}/`, '--outDir', dist, '--emptyOutDir', '--logLevel', 'warn'], { VITE_CW_SHARED_MEDIA: 'production' });
 writeFileSync(join(dist, 'BUILD.txt'), `source: chinesewords-web ci ${BUILD}\n`);
 mkdirSync(root);
