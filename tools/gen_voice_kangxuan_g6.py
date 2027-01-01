@@ -43,7 +43,10 @@ def ensure(kind,lid,text,ruby,source):
 for path in sorted(glob.glob(os.path.join(root,'public/content/kangxuan-g6-*.json'))):
     lesson=json.load(open(path,encoding='utf-8')); lid=lesson['id']
     for c in lesson['chars']:
-        say_ruby=[{'c':c['char'],'z':c['zhuyin']},{'c':'，','z':None}]+c['words'][0]['ruby']+[{'c':'的','z':'˙ㄉㄜ'},{'c':c['char'],'z':c['zhuyin']}]
+        say=c['say']; lead=say.startswith(c['char']+'，')
+        word=say[len(c['char'])+1:-2] if lead else say[:-2]
+        wr=next((w['ruby'] for w in c['words'] if w['w']==word), c['words'][0]['ruby'])
+        say_ruby=([{'c':c['char'],'z':c['zhuyin']},{'c':'，','z':None}] if lead else [])+wr+[{'c':'的','z':'˙ㄉㄜ'},{'c':c['char'],'z':c['zhuyin']}]
         ensure('char',lid,c['say'],say_ruby,f"public/content/{lid}.json chars[].say（{c['char']}）")
         ensure('char_done',lid,f"「{c['char']}」學完了！",
                [{'c':'「','z':None},{'c':c['char'],'z':c['zhuyin']},{'c':'」','z':None},{'c':'學','z':'ㄒㄩㄝˊ'},{'c':'完','z':'ㄨㄢˊ'},{'c':'了','z':'˙ㄌㄜ'},{'c':'！','z':None}],
