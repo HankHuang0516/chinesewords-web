@@ -14,6 +14,7 @@
 import json, os, re, sys
 
 import stroke_order
+from shared_data import SHARED_DATA_FILES, load_shared_json
 
 PATCHED_NOTE = '筆順照教育部標準字體，由 hanzi-writer-data 的筆畫改作（data/stroke-fixes.json）'
 
@@ -24,7 +25,8 @@ def _stale(note, want):
 
 def _load(root, name):
     path = os.path.join(root, name)
-    return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else None
+    if not os.path.exists(path): return None
+    return load_shared_json(name, root) if name in SHARED_DATA_FILES else json.load(open(path, encoding='utf-8'))
 
 def fix_order(c, spec, order, refs):
     hw = c.get('hanziWriter')

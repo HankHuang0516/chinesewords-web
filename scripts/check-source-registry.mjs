@@ -17,9 +17,10 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadVoiceManifest, voiceManifestAdditions } from './voice-manifest.mjs';
+import { readJsonShared } from './shared-data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const readJson = (p) => readJsonShared(p, root);
 
 function bookOf(lesson, fallback) {
   const m = /^(nani-g\d|hanlin-g\d|kangxuan-g\d|k1b?)-/.exec(lesson || '');

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { unlockQuizzesForTest } from './story-progress-fixture';
 import { expect, test } from '@playwright/test';
 
@@ -190,18 +191,23 @@ test('斷網進課：載入畫面有回首頁，恢復網路後自動進得去',
   await expect(page.locator('[data-testid="station"]').first()).toBeVisible({ timeout: 30_000 });
 });
 
-test('首頁課卡圖示是 Art 插槽（<課號>/cover），23 課不重複', async ({ page }, testInfo) => {
+test('首頁課卡圖示是 Art 插槽（<課號>/cover），照 index 算課數不重複', async ({ page }, testInfo) => {
   test.skip(
     !['ipad', 'webkit-ipad'].includes(testInfo.project.name),
     '只在 iPad（Chromium/WebKit）跑',
   );
+  // 首頁預設康軒：課數照 public/content/index.json 算，不寫死
+  const index = JSON.parse(readFileSync('public/content/index.json', 'utf8'));
+  const expected = index.grades.flatMap((g: any) => g.terms.flatMap((t: any) => t.lessons))
+    .filter((l: any) => l.publisher === 'kangxuan').length;
+  expect(expected).toBeGreaterThan(0);
   await page.goto('./#/');
-  await expect(page.locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')).toHaveCount(23, { timeout: 30_000 });
+  await expect(page.locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')).toHaveCount(expected, { timeout: 30_000 });
   const ids = await page
     .locator('[data-testid="lesson-card"] [data-art-id$="/cover"]')
     .evaluateAll((els) => els.map((e) => e.getAttribute('data-art-id')));
-  expect(ids).toHaveLength(23);
-  expect(new Set(ids).size).toBe(23);
+  expect(ids).toHaveLength(expected);
+  expect(new Set(ids).size).toBe(expected);
   expect(ids).toContain('k1b-01/cover');
   expect(ids).toContain('k1-01/cover');
   expect(ids).toContain('kangxuan-g4-b-l01/cover');
