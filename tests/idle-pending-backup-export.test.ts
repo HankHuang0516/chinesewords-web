@@ -93,7 +93,7 @@ test('拒寫時匯出的備份包含已累積、尚未存回的進度', async ()
   await elapsed(60);
   expect(content()).toContain('4 分鐘');
   expect(read()).toEqual(original);
-  expect(await exportBackup()).toEqual({...original,totalSeconds:240});
+  expect(await exportBackup()).toEqual({...original,totalSeconds:240,backupApp:'bpmf'});
   expect(read()).toEqual(original); // 匯出唯讀，不強迫覆寫。
 });
 test('新使用者第一次寫入被拒仍可備份當前進度', async () => {
@@ -108,7 +108,7 @@ test('待存期間另一分頁匯入新備份，匯出以該備份為準', async
   const ctx = await open();
   await elapsed(60);
   ctx.otherTabImport();
-  expect(await exportBackup()).toEqual(imported);
+  expect(await exportBackup()).toEqual({...imported, backupApp:'bpmf'});
   expect(read()).toEqual(imported);
 });
 test('待存期間另一分頁移除 key，匯出不能復活舊星數與時間', async () => {
@@ -122,14 +122,14 @@ test('待存期間讀取暫時被拒，仍可匯出記憶體中的進度', async
   const ctx = await open();
   await elapsed(60);
   ctx.denyReads(true);
-  expect(await exportBackup()).toEqual({...original,totalSeconds:180});
+  expect(await exportBackup()).toEqual({...original,totalSeconds:180,backupApp:'bpmf'});
 });
 test('恢復寫入後匯出確實最新且不重複累計', async () => {
   const ctx = await open();
   await elapsed(60);
   ctx.allow();
   await elapsed(60);
-  expect(await exportBackup()).toEqual({...original,totalSeconds:240});
+  expect(await exportBackup()).toEqual({...original,totalSeconds:240,backupApp:'bpmf'});
   expect(read()).toEqual({...original,totalSeconds:240});
 });
 
@@ -137,9 +137,9 @@ test('匯出已看見別頁匯入後，暫時拒讀不能復活先前待存進�
   const ctx = await open();
   await elapsed(60);
   ctx.otherTabImport();
-  expect(await exportBackup()).toEqual(imported);
+  expect(await exportBackup()).toEqual({...imported, backupApp:'bpmf'});
   ctx.denyReads(true);
-  expect(await exportBackup()).toEqual(imported);
+  expect(await exportBackup()).toEqual({...imported, backupApp:'bpmf'});
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
@@ -161,15 +161,15 @@ test('匯出已看見別頁清除後，拒讀時不能重新存回舊星星', as
 test('沒有待存進度，匯出看見別頁新備份後拒讀仍用已知最新版本', async () => {
   const ctx = await open();
   ctx.otherTabImport();
-  expect(await exportBackup()).toEqual(imported);
+  expect(await exportBackup()).toEqual({...imported, backupApp:'bpmf'});
   ctx.denyReads(true);
-  expect(await exportBackup()).toEqual(imported);
+  expect(await exportBackup()).toEqual({...imported, backupApp:'bpmf'});
 });
 
 test('匯出未改變的存檔時保留有效待存，下一次學習繼續累積', async () => {
   const ctx = await open();
   await elapsed(60);
-  expect(await exportBackup()).toEqual({...original,totalSeconds:180});
+  expect(await exportBackup()).toEqual({...original,totalSeconds:180,backupApp:'bpmf'});
   ctx.allow();
   await elapsed(60);
   expect(read()).toEqual({...original,totalSeconds:240});

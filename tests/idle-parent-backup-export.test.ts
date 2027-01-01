@@ -54,19 +54,19 @@ test('家長頁已開啟，另一分頁新增進度後匯出最新紀錄', async
   expect(document.body.textContent).toContain('2 分鐘');
   const latest = { ...original, totalSeconds: 180, quizStars: { 'bpmf-01': [3, 2] } };
   localStorage.setItem(key, JSON.stringify(latest));
-  expect(await exportBackup()).toEqual(latest);
+  expect(await exportBackup()).toEqual({...latest, backupApp:'bpmf'});
 });
 
 test('另一分頁清除紀錄後，舊家長頁匯出不能復活舊星星', async () => {
   await open();
   const latest = { ...original, totalSeconds: 0, quizStars: {} };
   localStorage.setItem(key, JSON.stringify(latest));
-  expect(await exportBackup()).toEqual(latest);
+  expect(await exportBackup()).toEqual({...latest, backupApp:'bpmf'});
 });
 
 test('一般匯出及儲存讀取拒絕時仍可備份目前頁面紀錄', async () => {
   await open();
-  expect(await exportBackup()).toEqual(original);
+  expect(await exportBackup()).toEqual({...original, backupApp:'bpmf'});
   vi.spyOn(dom!.window.Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('storage read denied'); });
-  expect(await exportBackup()).toEqual(original);
+  expect(await exportBackup()).toEqual({...original, backupApp:'bpmf'});
 });
