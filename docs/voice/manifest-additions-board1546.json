@@ -4455,9 +4455,9 @@
   ]
  },
  {
-  "id": "hanlin-g3-a-l10-sent-18",
-  "text": "新郎和新娘手牽著手。",
-  "file": "public/voice/hanlin-g3-a-l10/hanlin-g3-a-l10-sent-18.mp3",
+  "id": "hanlin-g2-b-l12-sent-06",
+  "text": "姑娘穿著漂亮的裙子",
+  "file": "public/voice/hanlin-g2-b-l12/hanlin-g2-b-l12-sent-06.mp3",
   "alias": true,
   "uses": [
    {
@@ -5337,13 +5337,10 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l03-quiz-07",
-  "text": "答對了！新郎和新娘手牽著手。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄣ ㄌㄤˊ ㄏㄜˊ ㄒㄧㄣ ㄋㄧㄤˊ ㄕㄡˇ ㄑㄧㄢ ˙ㄓㄜ ㄕㄡˇ。",
-  "kind": "quiz",
-  "lesson": "kangxuan-g2-a-l03",
-  "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-07.mp3",
+  "id": "hanlin-g2-b-l12-quiz-06",
+  "text": "答對了！姑娘穿著漂亮的裙子",
+  "file": "public/voice/hanlin-g2-b-l12/hanlin-g2-b-l12-quiz-06.mp3",
+  "alias": true,
   "uses": [
    {
     "kind": "quiz",
@@ -5382,9 +5379,26 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l03-quiz-08",
+  "id": "kangxuan-g2-a-l03-quiz-07",
   "text": "答對了！花蕾在清晨的陽光下慢慢打開。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄏㄨㄚ ㄌㄟˇ ㄗㄞˋ ㄑㄧㄥ ㄔㄣˊ ˙ㄉㄜ ㄧㄤˊ ㄍㄨㄤ ㄒㄧㄚˋ ㄇㄢˋ ㄇㄢˋ ㄉㄚˇ ㄎㄞ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g2-a-l03",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-07.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g2-a-l03",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g2-a-l03.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g2-a-l03-quiz-08",
+  "text": "答對了！她扮成小公主參加派對。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄅㄢˋ ㄔㄥˊ ㄒㄧㄠˇ ㄍㄨㄥ ㄓㄨˇ ㄘㄢ ㄐㄧㄚ ㄆㄞˋ ㄉㄨㄟˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
@@ -5400,8 +5414,8 @@
  },
  {
   "id": "kangxuan-g2-a-l03-quiz-09",
-  "text": "答對了！她扮成小公主參加派對。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄅㄢˋ ㄔㄥˊ ㄒㄧㄠˇ ㄍㄨㄥ ㄓㄨˇ ㄘㄢ ㄐㄧㄚ ㄆㄞˋ ㄉㄨㄟˋ。",
+  "text": "答對了！螃蟹橫著走路的樣子十分有趣。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄆㄤˊ ㄒㄧㄝˋ ㄏㄥˊ ˙ㄓㄜ ㄗㄡˇ ㄌㄨˋ ˙ㄉㄜ ㄧㄤˋ ˙ㄗ ㄕˊ ㄈㄣ ㄧㄡˇ ㄑㄩˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
@@ -5417,8 +5431,8 @@
  },
  {
   "id": "kangxuan-g2-a-l03-quiz-10",
-  "text": "答對了！螃蟹橫著走路的樣子十分有趣。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄆㄤˊ ㄒㄧㄝˋ ㄏㄥˊ ˙ㄓㄜ ㄗㄡˇ ㄌㄨˋ ˙ㄉㄜ ㄧㄤˋ ˙ㄗ ㄕˊ ㄈㄣ ㄧㄡˇ ㄑㄩˋ。",
+  "text": "答對了！汽球飛上天空，越變越小。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧˋ ㄑㄧㄡˊ ㄈㄟ ㄕㄤˋ ㄊㄧㄢ ㄎㄨㄥ， ㄩㄝˋ ㄅㄧㄢˋ ㄩㄝˋ ㄒㄧㄠˇ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
@@ -5428,14 +5442,14 @@
     "kind": "quiz",
     "lesson": "kangxuan-g2-a-l03",
     "screen": "小測驗（Quiz，答對時）",
-    "source": "public/content/kangxuan-g2-a-l03.json quizzes[2].items[]"
+    "source": "public/content/kangxuan-g2-a-l03.json quizzes[3].items[]"
    }
   ]
  },
  {
   "id": "kangxuan-g2-a-l03-quiz-11",
-  "text": "答對了！汽球飛上天空，越變越小。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧˋ ㄑㄧㄡˊ ㄈㄟ ㄕㄤˋ ㄊㄧㄢ ㄎㄨㄥ， ㄩㄝˋ ㄅㄧㄢˋ ㄩㄝˋ ㄒㄧㄠˇ。",
+  "text": "答對了！沿途風景美不勝收。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄧㄢˊ ㄊㄨˊ ㄈㄥ ㄐㄧㄥˇ ㄇㄟˇ ㄅㄨˋ ㄕㄥ ㄕㄡ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
@@ -5451,8 +5465,8 @@
  },
  {
   "id": "kangxuan-g2-a-l03-quiz-12",
-  "text": "答對了！沿途風景美不勝收。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄧㄢˊ ㄊㄨˊ ㄈㄥ ㄐㄧㄥˇ ㄇㄟˇ ㄅㄨˋ ㄕㄥ ㄕㄡ。",
+  "text": "答對了！孔雀展開美麗的尾巴。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄎㄨㄥˇ ㄑㄩㄝˋ ㄓㄢˇ ㄎㄞ ㄇㄟˇ ㄌㄧˋ ˙ㄉㄜ ㄨㄟˇ ㄅㄚ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
@@ -5468,8 +5482,8 @@
  },
  {
   "id": "kangxuan-g2-a-l03-quiz-13",
-  "text": "答對了！孔雀展開美麗的尾巴。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄎㄨㄥˇ ㄑㄩㄝˋ ㄓㄢˇ ㄎㄞ ㄇㄟˇ ㄌㄧˋ ˙ㄉㄜ ㄨㄟˇ ㄅㄚ。",
+  "text": "答對了！牆壁的縫裡長出一棵小草。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧㄤˊ ㄅㄧˋ ˙ㄉㄜ ㄈㄥˊ ㄌㄧˇ ㄓㄤˇ ㄔㄨ ㄧ ㄎㄜ ㄒㄧㄠˇ ㄘㄠˇ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
@@ -5485,29 +5499,12 @@
  },
  {
   "id": "kangxuan-g2-a-l03-quiz-14",
-  "text": "答對了！牆壁的縫裡長出一棵小草。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧㄤˊ ㄅㄧˋ ˙ㄉㄜ ㄈㄥˊ ㄌㄧˇ ㄓㄤˇ ㄔㄨ ㄧ ㄎㄜ ㄒㄧㄠˇ ㄘㄠˇ。",
-  "kind": "quiz",
-  "lesson": "kangxuan-g2-a-l03",
-  "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-14.mp3",
-  "uses": [
-   {
-    "kind": "quiz",
-    "lesson": "kangxuan-g2-a-l03",
-    "screen": "小測驗（Quiz，答對時）",
-    "source": "public/content/kangxuan-g2-a-l03.json quizzes[3].items[]"
-   }
-  ]
- },
- {
-  "id": "kangxuan-g2-a-l03-quiz-15",
   "text": "答對了！這個模型做得很精緻。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ˙ㄍㄜ ㄇㄛˊ ㄒㄧㄥˊ ㄗㄨㄛˋ ˙ㄉㄜ ㄏㄣˇ ㄐㄧㄥ ㄓˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l03",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-15.mp3",
+  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-14.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -9479,9 +9476,9 @@
   ]
  },
  {
-  "id": "hanlin-g3-b-l05-sent-24",
-  "text": "姐姐喜歡烘焙餅乾和蛋糕。",
-  "file": "public/voice/hanlin-g3-b-l05/hanlin-g3-b-l05-sent-24.mp3",
+  "id": "hanlin-g2-a-l08-sent-03",
+  "text": "這塊餅乾的形狀像星星",
+  "file": "public/voice/hanlin-g2-a-l08/hanlin-g2-a-l08-sent-03.mp3",
   "alias": true,
   "uses": [
    {
@@ -10060,9 +10057,9 @@
   ]
  },
  {
-  "id": "hanlin-g2-a-l05-sent-09",
-  "text": "我愛我的家人和朋友",
-  "file": "public/voice/hanlin-g2-a-l05/hanlin-g2-a-l05-sent-09.mp3",
+  "id": "hanlin-g2-b-l12-sent-02",
+  "text": "小兔子最愛吃紅蘿蔔",
+  "file": "public/voice/hanlin-g2-b-l12/hanlin-g2-b-l12-sent-02.mp3",
   "alias": true,
   "uses": [
    {
@@ -10419,9 +10416,9 @@
   ]
  },
  {
-  "id": "hanlin-g2-b-l09-sent-06",
-  "text": "媽媽買了牛奶和麵包",
-  "file": "public/voice/hanlin-g2-b-l09/hanlin-g2-b-l09-sent-06.mp3",
+  "id": "nani-g2-a-l05-sent-r13",
+  "text": "我買了花的種子",
+  "file": "public/voice/nani-g2-a-l05/nani-g2-a-l05-sent-r13.mp3",
   "alias": true,
   "uses": [
    {
@@ -10817,13 +10814,10 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-02",
-  "text": "答對了！姐姐喜歡烘焙餅乾和蛋糕。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄐㄧㄝˇ ˙ㄐㄧㄝ ㄒㄧˇ ㄏㄨㄢ ㄏㄨㄥ ㄅㄟˋ ㄅㄧㄥˇ ㄍㄢ ㄏㄜˊ ㄉㄢˋ ㄍㄠ。",
-  "kind": "quiz",
-  "lesson": "kangxuan-g2-a-l06",
-  "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-02.mp3",
+  "id": "hanlin-g2-a-l08-quiz-03",
+  "text": "答對了！這塊餅乾的形狀像星星",
+  "file": "public/voice/hanlin-g2-a-l08/hanlin-g2-a-l08-quiz-03.mp3",
+  "alias": true,
   "uses": [
    {
     "kind": "quiz",
@@ -10834,13 +10828,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-03",
+  "id": "kangxuan-g2-a-l06-quiz-02",
   "text": "答對了！兒童節那天，學校辦了園遊會。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄦˊ ㄊㄨㄥˊ ㄐㄧㄝˊ ㄋㄚˋ ㄊㄧㄢ， ㄒㄩㄝˊ ㄒㄧㄠˋ ㄅㄢˋ ˙ㄌㄜ ㄩㄢˊ ㄧㄡˊ ㄏㄨㄟˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-03.mp3",
+  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-02.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -10865,13 +10859,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-04",
+  "id": "kangxuan-g2-a-l06-quiz-03",
   "text": "答對了！因此我們決定提早出發。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄧㄣ ㄘˇ ㄨㄛˇ ˙ㄇㄣ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄊㄧˊ ㄗㄠˇ ㄔㄨ ㄈㄚ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-04.mp3",
+  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-03.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -10882,9 +10876,26 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-05",
+  "id": "kangxuan-g2-a-l06-quiz-04",
   "text": "答對了！陽光照射進教室，暖洋洋的。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄧㄤˊ ㄍㄨㄤ ㄓㄠˋ ㄕㄜˋ ㄐㄧㄣˋ ㄐㄧㄠˋ ㄕˋ， ㄋㄨㄢˇ ㄧㄤˊ ㄧㄤˊ ˙ㄉㄜ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g2-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-04.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g2-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g2-a-l06.json quizzes[1].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g2-a-l06-quiz-05",
+  "text": "答對了！請大家依照順序排隊上車。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧㄥˇ ㄉㄚˋ ㄐㄧㄚ ㄧ ㄓㄠˋ ㄕㄨㄣˋ ㄒㄩˋ ㄆㄞˊ ㄉㄨㄟˋ ㄕㄤˋ ㄔㄜ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
@@ -10900,8 +10911,8 @@
  },
  {
   "id": "kangxuan-g2-a-l06-quiz-06",
-  "text": "答對了！請大家依照順序排隊上車。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧㄥˇ ㄉㄚˋ ㄐㄧㄚ ㄧ ㄓㄠˋ ㄕㄨㄣˋ ㄒㄩˋ ㄆㄞˊ ㄉㄨㄟˋ ㄕㄤˋ ㄔㄜ。",
+  "text": "答對了！小溪潺潺流向遠方。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄠˇ ㄒㄧ ㄔㄢˊ ㄔㄢˊ ㄌㄧㄡˊ ㄒㄧㄤˋ ㄩㄢˇ ㄈㄤ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
@@ -10917,8 +10928,8 @@
  },
  {
   "id": "kangxuan-g2-a-l06-quiz-07",
-  "text": "答對了！小溪潺潺流向遠方。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄠˇ ㄒㄧ ㄔㄢˊ ㄔㄢˊ ㄌㄧㄡˊ ㄒㄧㄤˋ ㄩㄢˇ ㄈㄤ。",
+  "text": "答對了！陽光照耀著金黃色的稻田。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄧㄤˊ ㄍㄨㄤ ㄓㄠˋ ㄧㄠˋ ˙ㄓㄜ ㄐㄧㄣ ㄏㄨㄤˊ ㄙㄜˋ ˙ㄉㄜ ㄉㄠˋ ㄊㄧㄢˊ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
@@ -10933,26 +10944,9 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-08",
-  "text": "答對了！陽光照耀著金黃色的稻田。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄧㄤˊ ㄍㄨㄤ ㄓㄠˋ ㄧㄠˋ ˙ㄓㄜ ㄐㄧㄣ ㄏㄨㄤˊ ㄙㄜˋ ˙ㄉㄜ ㄉㄠˋ ㄊㄧㄢˊ。",
-  "kind": "quiz",
-  "lesson": "kangxuan-g2-a-l06",
-  "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-08.mp3",
-  "uses": [
-   {
-    "kind": "quiz",
-    "lesson": "kangxuan-g2-a-l06",
-    "screen": "小測驗（Quiz，答對時）",
-    "source": "public/content/kangxuan-g2-a-l06.json quizzes[1].items[]"
-   }
-  ]
- },
- {
-  "id": "hanlin-g2-a-l05-quiz-09",
-  "text": "答對了！我愛我的家人和朋友",
-  "file": "public/voice/hanlin-g2-a-l05/hanlin-g2-a-l05-quiz-09.mp3",
+  "id": "hanlin-g2-b-l12-quiz-02",
+  "text": "答對了！小兔子最愛吃紅蘿蔔",
+  "file": "public/voice/hanlin-g2-b-l12/hanlin-g2-b-l12-quiz-02.mp3",
   "alias": true,
   "uses": [
    {
@@ -10964,9 +10958,26 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-09",
+  "id": "kangxuan-g2-a-l06-quiz-08",
   "text": "答對了！月亮映在平靜的湖面上。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄩㄝˋ ㄌㄧㄤˋ ㄧㄥˋ ㄗㄞˋ ㄆㄧㄥˊ ㄐㄧㄥˋ ˙ㄉㄜ ㄏㄨˊ ㄇㄧㄢˋ ㄕㄤˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g2-a-l06",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-08.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g2-a-l06",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g2-a-l06.json quizzes[2].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g2-a-l06-quiz-09",
+  "text": "答對了！毛巾掛在架子上晾乾。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄠˊ ㄐㄧㄣ ㄍㄨㄚˋ ㄗㄞˋ ㄐㄧㄚˋ ˙ㄗ ㄕㄤˋ ㄌㄧㄤˋ ㄍㄢ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
@@ -10982,8 +10993,8 @@
  },
  {
   "id": "kangxuan-g2-a-l06-quiz-10",
-  "text": "答對了！毛巾掛在架子上晾乾。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄠˊ ㄐㄧㄣ ㄍㄨㄚˋ ㄗㄞˋ ㄐㄧㄚˋ ˙ㄗ ㄕㄤˋ ㄌㄧㄤˋ ㄍㄢ。",
+  "text": "答對了！這顆橘子又甜又多汁。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ㄎㄜ ㄐㄩˊ ˙ㄗ ㄧㄡˋ ㄊㄧㄢˊ ㄧㄡˋ ㄉㄨㄛ ㄓ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
@@ -10999,8 +11010,8 @@
  },
  {
   "id": "kangxuan-g2-a-l06-quiz-11",
-  "text": "答對了！這顆橘子又甜又多汁。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ㄎㄜ ㄐㄩˊ ˙ㄗ ㄧㄡˋ ㄊㄧㄢˊ ㄧㄡˋ ㄉㄨㄛ ㄓ。",
+  "text": "答對了！客人舉杯向主人敬酒。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄎㄜˋ ㄖㄣˊ ㄐㄩˇ ㄅㄟ ㄒㄧㄤˋ ㄓㄨˇ ㄖㄣˊ ㄐㄧㄥˋ ㄐㄧㄡˇ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
@@ -11016,26 +11027,12 @@
  },
  {
   "id": "kangxuan-g2-a-l06-quiz-12",
-  "text": "答對了！客人舉杯向主人敬酒。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄎㄜˋ ㄖㄣˊ ㄐㄩˇ ㄅㄟ ㄒㄧㄤˋ ㄓㄨˇ ㄖㄣˊ ㄐㄧㄥˋ ㄐㄧㄡˇ。",
+  "text": "答對了！我買了花的種子",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄛˇ ㄇㄞˇ ˙ㄌㄜ ㄏㄨㄚ ˙ㄉㄜ ㄓㄨㄥˇ ㄗˇ",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l06",
   "screen": "小測驗（Quiz，答對時）",
   "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-12.mp3",
-  "uses": [
-   {
-    "kind": "quiz",
-    "lesson": "kangxuan-g2-a-l06",
-    "screen": "小測驗（Quiz，答對時）",
-    "source": "public/content/kangxuan-g2-a-l06.json quizzes[2].items[]"
-   }
-  ]
- },
- {
-  "id": "hanlin-g2-b-l09-quiz-06",
-  "text": "答對了！媽媽買了牛奶和麵包",
-  "file": "public/voice/hanlin-g2-b-l09/hanlin-g2-b-l09-quiz-06.mp3",
-  "alias": true,
   "uses": [
    {
     "kind": "quiz",
@@ -12297,9 +12294,9 @@
   ]
  },
  {
-  "id": "hanlin-g4-b-l05-sent-13",
-  "text": "未來充滿希望和挑戰。",
-  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-sent-13.mp3",
+  "id": "hanlin-g2-b-l03-sent-01",
+  "text": "院子裡開滿紫色的花",
+  "file": "public/voice/hanlin-g2-b-l03/hanlin-g2-b-l03-sent-01.mp3",
   "alias": true,
   "uses": [
    {
@@ -12888,13 +12885,10 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l07-quiz-11",
-  "text": "答對了！未來充滿希望和挑戰。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄟˋ ㄌㄞˊ ㄔㄨㄥ ㄇㄢˇ ㄒㄧ ㄨㄤˋ ㄏㄜˊ ㄊㄧㄠˇ ㄓㄢˋ。",
-  "kind": "quiz",
-  "lesson": "kangxuan-g2-a-l07",
-  "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-11.mp3",
+  "id": "hanlin-g2-b-l03-quiz-01",
+  "text": "答對了！院子裡開滿紫色的花",
+  "file": "public/voice/hanlin-g2-b-l03/hanlin-g2-b-l03-quiz-01.mp3",
+  "alias": true,
   "uses": [
    {
     "kind": "quiz",
@@ -12905,13 +12899,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l07-quiz-12",
+  "id": "kangxuan-g2-a-l07-quiz-11",
   "text": "答對了！她閉上眼睛，默默地禱告。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄊㄚ ㄅㄧˋ ㄕㄤˋ ㄧㄢˇ ㄐㄧㄥ， ㄇㄛˋ ㄇㄛˋ ˙ㄉㄜ ㄉㄠˇ ㄍㄠˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l07",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-12.mp3",
+  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-11.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -12936,13 +12930,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l07-quiz-13",
+  "id": "kangxuan-g2-a-l07-quiz-12",
   "text": "答對了！我思念朋友",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄛˇ ㄙ ㄋㄧㄢˋ ㄆㄥˊ ㄧㄡˇ",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l07",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-13.mp3",
+  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-12.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -12953,13 +12947,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l07-quiz-14",
+  "id": "kangxuan-g2-a-l07-quiz-13",
   "text": "答對了！新娘的衣裳真好看。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄣ ㄋㄧㄤˊ ˙ㄉㄜ ㄧ ˙ㄕㄤ ㄓㄣ ㄏㄠˇ ㄎㄢˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l07",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-14.mp3",
+  "file": "public/voice/kangxuan-g2-a-l07/kangxuan-g2-a-l07-quiz-13.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -15798,9 +15792,9 @@
   ]
  },
  {
-  "id": "hanlin-g3-a-l10-sent-18",
-  "text": "新郎和新娘手牽著手。",
-  "file": "public/voice/hanlin-g3-a-l10/hanlin-g3-a-l10-sent-18.mp3",
+  "id": "hanlin-g5-b-l11-sent-12",
+  "text": "媽媽牽著我的手過馬路。",
+  "file": "public/voice/hanlin-g5-b-l11/hanlin-g5-b-l11-sent-12.mp3",
   "alias": true,
   "uses": [
    {
@@ -16592,10 +16586,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l03-quiz-07",
-  "text": "答對了！新郎和新娘手牽著手。",
-  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-07.mp3",
-  "alias": true,
+  "id": "kangxuan-g2-a-l09-quiz-11",
+  "text": "答對了！媽媽牽著我的手過馬路。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄇㄚ ˙ㄇㄚ ㄑㄧㄢ ˙ㄓㄜ ㄨㄛˇ ˙ㄉㄜ ㄕㄡˇ ㄍㄨㄛˋ ㄇㄚˇ ㄌㄨˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g2-a-l09",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-11.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -16606,13 +16603,13 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l09-quiz-11",
+  "id": "kangxuan-g2-a-l09-quiz-12",
   "text": "答對了！潛水艇慢慢沉到海底",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄑㄧㄢˊ ㄕㄨㄟˇ ㄊㄧㄥˇ ㄇㄢˋ ㄇㄢˋ ㄔㄣˊ ㄉㄠˋ ㄏㄞˇ ㄉㄧˇ",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l09",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-11.mp3",
+  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-12.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -16637,9 +16634,9 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l03-quiz-12",
+  "id": "kangxuan-g2-a-l03-quiz-11",
   "text": "答對了！沿途風景美不勝收。",
-  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-12.mp3",
+  "file": "public/voice/kangxuan-g2-a-l03/kangxuan-g2-a-l03-quiz-11.mp3",
   "alias": true,
   "uses": [
    {
@@ -16651,26 +16648,9 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l09-quiz-12",
+  "id": "kangxuan-g2-a-l09-quiz-13",
   "text": "答對了！這本書翻譯得很流暢自然。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ㄅㄣˇ ㄕㄨ ㄈㄢ ㄧˋ ˙ㄉㄜ ㄏㄣˇ ㄌㄧㄡˊ ㄔㄤˋ ㄗˋ ㄖㄢˊ。",
-  "kind": "quiz",
-  "lesson": "kangxuan-g2-a-l09",
-  "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-12.mp3",
-  "uses": [
-   {
-    "kind": "quiz",
-    "lesson": "kangxuan-g2-a-l09",
-    "screen": "小測驗（Quiz，答對時）",
-    "source": "public/content/kangxuan-g2-a-l09.json quizzes[3].items[]"
-   }
-  ]
- },
- {
-  "id": "kangxuan-g2-a-l09-quiz-13",
-  "text": "答對了！紀念碑旁邊種了許多花。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄐㄧˋ ㄋㄧㄢˋ ㄅㄟ ㄆㄤˊ ㄅㄧㄢ ㄓㄨㄥˇ ˙ㄌㄜ ㄒㄩˇ ㄉㄨㄛ ㄏㄨㄚ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l09",
   "screen": "小測驗（Quiz，答對時）",
@@ -16686,8 +16666,8 @@
  },
  {
   "id": "kangxuan-g2-a-l09-quiz-14",
-  "text": "答對了！這件事究竟是怎麼發生的？",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ㄐㄧㄢˋ ㄕˋ ㄐㄧㄡˋ ㄐㄧㄥˋ ㄕˋ ㄗㄣˇ ˙ㄇㄜ ㄈㄚ ㄕㄥ ˙ㄉㄜ？",
+  "text": "答對了！紀念碑旁邊種了許多花。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄐㄧˋ ㄋㄧㄢˋ ㄅㄟ ㄆㄤˊ ㄅㄧㄢ ㄓㄨㄥˇ ˙ㄌㄜ ㄒㄩˇ ㄉㄨㄛ ㄏㄨㄚ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l09",
   "screen": "小測驗（Quiz，答對時）",
@@ -16703,8 +16683,8 @@
  },
  {
   "id": "kangxuan-g2-a-l09-quiz-15",
-  "text": "答對了！曹操想辦法秤大象的重量。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄘㄠˊ ㄘㄠ ㄒㄧㄤˇ ㄅㄢˋ ㄈㄚˇ ㄔㄥˋ ㄉㄚˋ ㄒㄧㄤˋ ˙ㄉㄜ ㄓㄨㄥˋ ㄌㄧㄤˋ。",
+  "text": "答對了！這件事究竟是怎麼發生的？",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄓㄜˋ ㄐㄧㄢˋ ㄕˋ ㄐㄧㄡˋ ㄐㄧㄥˋ ㄕˋ ㄗㄣˇ ˙ㄇㄜ ㄈㄚ ㄕㄥ ˙ㄉㄜ？",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l09",
   "screen": "小測驗（Quiz，答對時）",
@@ -16720,12 +16700,29 @@
  },
  {
   "id": "kangxuan-g2-a-l09-quiz-16",
+  "text": "答對了！曹操想辦法秤大象的重量。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄘㄠˊ ㄘㄠ ㄒㄧㄤˇ ㄅㄢˋ ㄈㄚˇ ㄔㄥˋ ㄉㄚˋ ㄒㄧㄤˋ ˙ㄉㄜ ㄓㄨㄥˋ ㄌㄧㄤˋ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g2-a-l09",
+  "screen": "小測驗（Quiz，答對時）",
+  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-16.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g2-a-l09",
+    "screen": "小測驗（Quiz，答對時）",
+    "source": "public/content/kangxuan-g2-a-l09.json quizzes[3].items[]"
+   }
+  ]
+ },
+ {
+  "id": "kangxuan-g2-a-l09-quiz-17",
   "text": "答對了！我們用大秤秤大象的重量。",
   "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄛˇ ˙ㄇㄣ ㄩㄥˋ ㄉㄚˋ ㄔㄥˋ ㄔㄥˋ ㄉㄚˋ ㄒㄧㄤˋ ˙ㄉㄜ ㄓㄨㄥˋ ㄌㄧㄤˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l09",
   "screen": "小測驗（Quiz，答對時）",
-  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-16.mp3",
+  "file": "public/voice/kangxuan-g2-a-l09/kangxuan-g2-a-l09-quiz-17.mp3",
   "uses": [
    {
     "kind": "quiz",
@@ -18795,9 +18792,9 @@
   ]
  },
  {
-  "id": "hanlin-g3-a-l03-sent-11",
-  "text": "我的文具盒裡有鉛筆和橡皮擦。",
-  "file": "public/voice/hanlin-g3-a-l03/hanlin-g3-a-l03-sent-11.mp3",
+  "id": "hanlin-g3-a-l06-sent-07",
+  "text": "廚房裡有很多煮菜的器具。",
+  "file": "public/voice/hanlin-g3-a-l06/hanlin-g3-a-l06-sent-07.mp3",
   "alias": true,
   "uses": [
    {
@@ -20138,8 +20135,8 @@
  },
  {
   "id": "kangxuan-g2-a-l11-quiz-02",
-  "text": "答對了！我的文具盒裡有鉛筆和橡皮擦。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄛˇ ˙ㄉㄜ ㄨㄣˊ ㄐㄩˋ ㄏㄜˊ ㄌㄧˇ ㄧㄡˇ ㄑㄧㄢ ㄅㄧˇ ㄏㄜˊ ㄒㄧㄤˋ ㄆㄧˊ ㄘㄚ。",
+  "text": "答對了！廚房裡有很多煮菜的器具。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄔㄨˊ ㄈㄤˊ ㄌㄧˇ ㄧㄡˇ ㄏㄣˇ ㄉㄨㄛ ㄓㄨˇ ㄘㄞˋ ˙ㄉㄜ ㄑㄧˋ ㄐㄩˋ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l11",
   "screen": "小測驗（Quiz，答對時）",
@@ -20185,9 +20182,9 @@
   ]
  },
  {
-  "id": "kangxuan-g2-a-l06-quiz-05",
+  "id": "kangxuan-g2-a-l06-quiz-04",
   "text": "答對了！陽光照射進教室，暖洋洋的。",
-  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-05.mp3",
+  "file": "public/voice/kangxuan-g2-a-l06/kangxuan-g2-a-l06-quiz-04.mp3",
   "alias": true,
   "uses": [
    {
@@ -21883,9 +21880,9 @@
   ]
  },
  {
-  "id": "hanlin-g3-a-l12-sent-18",
-  "text": "我和奶奶用視訊聊天。",
-  "file": "public/voice/hanlin-g3-a-l12/hanlin-g3-a-l12-sent-18.mp3",
+  "id": "hanlin-g3-b-l12-sent-17",
+  "text": "下雨天待在家很無聊。",
+  "file": "public/voice/hanlin-g3-b-l12/hanlin-g3-b-l12-sent-17.mp3",
   "alias": true,
   "uses": [
    {
@@ -22192,8 +22189,8 @@
  },
  {
   "id": "kangxuan-g2-a-l12-quiz-15",
-  "text": "答對了！我和奶奶用視訊聊天。",
-  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄨㄛˇ ㄏㄜˊ ㄋㄞˇ ˙ㄋㄞ ㄩㄥˋ ㄕˋ ㄒㄩㄣˋ ㄌㄧㄠˊ ㄊㄧㄢ。",
+  "text": "答對了！下雨天待在家很無聊。",
+  "zhuyin": "ㄉㄚˊ ㄉㄨㄟˋ ˙ㄌㄜ！ ㄒㄧㄚˋ ㄩˇ ㄊㄧㄢ ㄉㄞ ㄗㄞˋ ㄐㄧㄚ ㄏㄣˇ ㄨˊ ㄌㄧㄠˊ。",
   "kind": "quiz",
   "lesson": "kangxuan-g2-a-l12",
   "screen": "小測驗（Quiz，答對時）",
