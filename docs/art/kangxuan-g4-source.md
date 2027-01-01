@@ -4,3 +4,4 @@
 - 輸入：docs/art/manifest.json 每張 art 描述逐張生成，描述對照 manifest art 欄。
 - 格式：webp，逐張驗證可解碼、無文字注音數字浮水印。.b64 為傳輸編碼，assets.decode 還原正式 webp。
 - 本批：四下第 1–4 課共 92 張（每課 23 張：cover 1＋例句 15＋故事 5＋地圖背景 2）。第 5–12 課與四上補齊時同步更新 manifestCount。
+- 2027-01-01 四上第 1–4 課（看板卡1550）：圖文先行 100 張（每課 cover 1＋例句 example-01..15＋故事 story-1..5＋備用 extra-1..4）已上正式站；產生器接線把例句/故事圖複製成 art 描述雜湊檔名（畫面實際讀的路徑，同位元組），manifest 每課 23 條（cover 1＋例句 15＋故事 5＋地圖背景 2，地圖背景圖未備），art/kangxuan-g4 合計 184 條。備用 extra 圖未接畫面、不在 manifest。
