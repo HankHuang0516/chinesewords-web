@@ -128,6 +128,8 @@ for path in lesson_files:
                        c['zhuyin'])
         say_ruby = [{'c': c['char'], 'z': reading}, {'c': '，', 'z': None}] + \
                    word['ruby'] + [{'c': '的', 'z': '˙ㄉㄜ'}, {'c': c['char'], 'z': reading}]
+        if c['say'] == word['w'] + '的' + c['char']:  # card-fixes 定稿格式（裳：衣裳的裳）
+            say_ruby = word['ruby'] + [{'c': '的', 'z': '˙ㄉㄜ'}, {'c': c['char'], 'z': reading}]
         assert ''.join(r['c'] for r in say_ruby) == c['say'], (lid, c['say'])
         ensure('char', lid, c['say'], say_ruby)
         ensure('char_done', lid, f"「{c['char']}」學完了！",
