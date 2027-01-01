@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-5課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-6課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -3596,6 +3596,802 @@
      "松樹下，他說勝利不是當霸主，而是和客人有關聯、被信任。"
     ],
     "sourceId": "kangxuan-g5-a-l05-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l06",
+   "semester": "a",
+   "lessonNo": 6,
+   "title": "故事「動」起來",
+   "theme": "故事動起來：一格一格讓想像活起來",
+   "icon": "",
+   "groups": [
+    [
+     "娛",
+     "汽",
+     "哨",
+     "典",
+     "框"
+    ],
+    [
+     "劇",
+     "父",
+     "責",
+     "判",
+     "鳴"
+    ],
+    [
+     "穎",
+     "獲",
+     "佳",
+     "膩",
+     "效"
+    ],
+    [
+     "隊",
+     "益",
+     "貌",
+     "官",
+     "增"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "娛",
+     "zhuyin": "ㄩˊ",
+     "radical": "女",
+     "strokeCount": 10,
+     "textbookWords": [
+      "娛樂"
+     ],
+     "otherReadings": [],
+     "words": [
+      "娛樂"
+     ],
+     "sentence": "看卡通是他最喜歡的娛樂。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：看卡通是他最喜歡的娛樂。"
+    },
+    {
+     "char": "汽",
+     "zhuyin": "ㄑㄧˋ",
+     "radical": "水",
+     "strokeCount": 7,
+     "textbookWords": [
+      "汽船"
+     ],
+     "otherReadings": [],
+     "words": [
+      "汽船"
+     ],
+     "sentence": "汽球飛上天空，越變越小。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：汽球飛上天空，越變越小。"
+    },
+    {
+     "char": "哨",
+     "zhuyin": "ㄕㄠˋ",
+     "radical": "口",
+     "strokeCount": 10,
+     "textbookWords": [
+      "口哨"
+     ],
+     "otherReadings": [],
+     "words": [
+      "口哨"
+     ],
+     "sentence": "裁判吹口哨，比賽就開始了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：裁判吹口哨，比賽就開始了。"
+    },
+    {
+     "char": "典",
+     "zhuyin": "ㄉㄧㄢˇ",
+     "radical": "八",
+     "strokeCount": 8,
+     "textbookWords": [
+      "經典"
+     ],
+     "otherReadings": [],
+     "words": [
+      "經典"
+     ],
+     "sentence": "這部經典卡通陪伴許多孩子長大。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這部經典卡通陪伴許多孩子長大。"
+    },
+    {
+     "char": "框",
+     "zhuyin": "ㄎㄨㄤ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "框架"
+     ],
+     "otherReadings": [],
+     "words": [
+      "框架"
+     ],
+     "sentence": "他把球投進籃框裡。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他把球投進籃框裡。"
+    },
+    {
+     "char": "劇",
+     "zhuyin": "ㄐㄩˋ",
+     "radical": "刀",
+     "strokeCount": 15,
+     "textbookWords": [
+      "劇情"
+     ],
+     "otherReadings": [],
+     "words": [
+      "劇情"
+     ],
+     "sentence": "這齣悲劇的結局讓觀眾落淚。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：這齣悲劇的結局讓觀眾落淚。"
+    },
+    {
+     "char": "父",
+     "zhuyin": "ㄈㄨˋ",
+     "radical": "父",
+     "strokeCount": 4,
+     "textbookWords": [
+      "父母"
+     ],
+     "otherReadings": [],
+     "words": [
+      "父母"
+     ],
+     "sentence": "父親騎車載我去上學。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：父親騎車載我去上學。"
+    },
+    {
+     "char": "責",
+     "zhuyin": "ㄗㄜˊ",
+     "radical": "貝",
+     "strokeCount": 11,
+     "textbookWords": [
+      "負責"
+     ],
+     "otherReadings": [],
+     "words": [
+      "負責"
+     ],
+     "sentence": "班長負責點名和收作業。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：班長負責點名和收作業。"
+    },
+    {
+     "char": "判",
+     "zhuyin": "ㄆㄢˋ",
+     "radical": "刀",
+     "strokeCount": 7,
+     "textbookWords": [
+      "判斷力"
+     ],
+     "otherReadings": [],
+     "words": [
+      "判斷力"
+     ],
+     "sentence": "好的判斷力能幫我們做對選擇。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：好的判斷力能幫我們做對選擇。"
+    },
+    {
+     "char": "鳴",
+     "zhuyin": "ㄇㄧㄥˊ",
+     "radical": "鳥",
+     "strokeCount": 14,
+     "textbookWords": [
+      "共鳴"
+     ],
+     "otherReadings": [],
+     "words": [
+      "共鳴"
+     ],
+     "sentence": "這首歌引起許多人的共鳴。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這首歌引起許多人的共鳴。"
+    },
+    {
+     "char": "穎",
+     "zhuyin": "ㄧㄥˇ",
+     "radical": "禾",
+     "strokeCount": 16,
+     "textbookWords": [
+      "脫穎而出"
+     ],
+     "otherReadings": [],
+     "words": [
+      "脫穎而出"
+     ],
+     "sentence": "她在比賽中脫穎而出。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：她在比賽中脫穎而出。"
+    },
+    {
+     "char": "獲",
+     "zhuyin": "ㄏㄨㄛˋ",
+     "radical": "犬",
+     "strokeCount": 17,
+     "textbookWords": [
+      "榮獲"
+     ],
+     "otherReadings": [],
+     "words": [
+      "榮獲"
+     ],
+     "sentence": "他榮獲第一名，開心地笑了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他榮獲第一名，開心地笑了。"
+    },
+    {
+     "char": "佳",
+     "zhuyin": "ㄐㄧㄚ",
+     "radical": "人",
+     "strokeCount": 8,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "佳"
+     ],
+     "sentence": "這幅畫是大家選出的佳作。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這幅畫是大家選出的佳作。"
+    },
+    {
+     "char": "膩",
+     "zhuyin": "ㄋㄧˋ",
+     "radical": "肉",
+     "strokeCount": 16,
+     "textbookWords": [
+      "細膩"
+     ],
+     "otherReadings": [],
+     "words": [
+      "細膩"
+     ],
+     "sentence": "她細膩地畫出人物的表情。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：她細膩地畫出人物的表情。"
+    },
+    {
+     "char": "效",
+     "zhuyin": "ㄒㄧㄠˋ",
+     "radical": "攴",
+     "strokeCount": 10,
+     "textbookWords": [
+      "效果"
+     ],
+     "otherReadings": [],
+     "words": [
+      "效果"
+     ],
+     "sentence": "這個方法很有效，馬上就記住了。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：這個方法很有效，馬上就記住了。"
+    },
+    {
+     "char": "隊",
+     "zhuyin": "ㄉㄨㄟˋ",
+     "radical": "阜",
+     "strokeCount": 12,
+     "textbookWords": [
+      "團隊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "團隊"
+     ],
+     "sentence": "團隊合作讓這個月的業績創新高。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：團隊合作讓這個月的業績創新高。"
+    },
+    {
+     "char": "益",
+     "zhuyin": "ㄧˋ",
+     "radical": "皿",
+     "strokeCount": 10,
+     "textbookWords": [
+      "精益求精"
+     ],
+     "otherReadings": [],
+     "words": [
+      "精益求精"
+     ],
+     "sentence": "閱讀有益於增加知識。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：閱讀有益於增加知識。"
+    },
+    {
+     "char": "貌",
+     "zhuyin": "ㄇㄠˋ",
+     "radical": "豸",
+     "strokeCount": 14,
+     "textbookWords": [
+      "樣貌"
+     ],
+     "otherReadings": [],
+     "words": [
+      "樣貌"
+     ],
+     "sentence": "弟弟的相貌和爸爸很像。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：弟弟的相貌和爸爸很像。"
+    },
+    {
+     "char": "官",
+     "zhuyin": "ㄍㄨㄢ",
+     "radical": "宀",
+     "strokeCount": 8,
+     "textbookWords": [
+      "感官"
+     ],
+     "otherReadings": [],
+     "words": [
+      "感官"
+     ],
+     "sentence": "眼睛和耳朵都是感官。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：眼睛和耳朵都是感官。"
+    },
+    {
+     "char": "增",
+     "zhuyin": "ㄗㄥ",
+     "radical": "土",
+     "strokeCount": 15,
+     "textbookWords": [
+      "增加"
+     ],
+     "otherReadings": [],
+     "words": [
+      "增加"
+     ],
+     "sentence": "閱讀有益於增加知識。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：閱讀有益於增加知識。"
+    }
+   ],
+   "words": [
+    "娛樂",
+    "汽船",
+    "口哨",
+    "經典",
+    "框架",
+    "劇情",
+    "父母",
+    "負責",
+    "判斷力",
+    "共鳴",
+    "脫穎而出",
+    "榮獲",
+    "細膩",
+    "效果",
+    "團隊",
+    "精益求精",
+    "樣貌",
+    "感官",
+    "增加"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "娛",
+      "汽",
+      "哨",
+      "典",
+      "框"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-娛",
+       "sourceType": "char_recognize",
+       "target": "娛",
+       "sentence": "看卡通是他最喜歡的娛樂",
+       "blank": 9,
+       "answer": "娛",
+       "pic": "",
+       "art": "生活情境：看卡通是他最喜歡的娛樂。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-汽",
+       "sourceType": "char_recognize",
+       "target": "汽",
+       "sentence": "汽球飛上天空，越變越小",
+       "blank": 0,
+       "answer": "汽",
+       "pic": "",
+       "art": "生活情境：汽球飛上天空，越變越小。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-哨",
+       "sourceType": "char_recognize",
+       "target": "哨",
+       "sentence": "裁判吹口哨，比賽就開始了",
+       "blank": 4,
+       "answer": "哨",
+       "pic": "",
+       "art": "生活情境：裁判吹口哨，比賽就開始了。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-典",
+       "sourceType": "char_recognize",
+       "target": "典",
+       "sentence": "這部經典卡通陪伴許多孩子長大",
+       "blank": 3,
+       "answer": "典",
+       "pic": "",
+       "art": "生活情境：這部經典卡通陪伴許多孩子長大。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-框",
+       "sourceType": "char_recognize",
+       "target": "框",
+       "sentence": "他把球投進籃框裡",
+       "blank": 6,
+       "answer": "框",
+       "pic": "",
+       "art": "生活情境：他把球投進籃框裡。",
+       "options": [
+        "娛",
+        "汽",
+        "哨",
+        "典",
+        "框"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "劇",
+      "父",
+      "責",
+      "判",
+      "鳴"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-劇",
+       "sourceType": "char_recognize",
+       "target": "劇",
+       "sentence": "這齣悲劇的結局讓觀眾落淚",
+       "blank": 3,
+       "answer": "劇",
+       "pic": "",
+       "art": "生活情境：這齣悲劇的結局讓觀眾落淚。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-父",
+       "sourceType": "char_recognize",
+       "target": "父",
+       "sentence": "父親騎車載我去上學",
+       "blank": 0,
+       "answer": "父",
+       "pic": "",
+       "art": "生活情境：父親騎車載我去上學。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-責",
+       "sourceType": "char_recognize",
+       "target": "責",
+       "sentence": "班長負責點名和收作業",
+       "blank": 3,
+       "answer": "責",
+       "pic": "",
+       "art": "生活情境：班長負責點名和收作業。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-判",
+       "sourceType": "char_recognize",
+       "target": "判",
+       "sentence": "好的判斷力能幫我們做對選擇",
+       "blank": 2,
+       "answer": "判",
+       "pic": "",
+       "art": "生活情境：好的判斷力能幫我們做對選擇。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-鳴",
+       "sourceType": "char_recognize",
+       "target": "鳴",
+       "sentence": "這首歌引起許多人的共鳴",
+       "blank": 10,
+       "answer": "鳴",
+       "pic": "",
+       "art": "生活情境：這首歌引起許多人的共鳴。",
+       "options": [
+        "劇",
+        "父",
+        "責",
+        "判",
+        "鳴"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "穎",
+      "獲",
+      "佳",
+      "膩",
+      "效"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-穎",
+       "sourceType": "char_recognize",
+       "target": "穎",
+       "sentence": "她在比賽中脫穎而出",
+       "blank": 6,
+       "answer": "穎",
+       "pic": "",
+       "art": "生活情境：她在比賽中脫穎而出。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-獲",
+       "sourceType": "char_recognize",
+       "target": "獲",
+       "sentence": "他榮獲第一名，開心地笑了",
+       "blank": 2,
+       "answer": "獲",
+       "pic": "",
+       "art": "生活情境：他榮獲第一名，開心地笑了。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-佳",
+       "sourceType": "char_recognize",
+       "target": "佳",
+       "sentence": "這幅畫是大家選出的佳作",
+       "blank": 9,
+       "answer": "佳",
+       "pic": "",
+       "art": "生活情境：這幅畫是大家選出的佳作。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-膩",
+       "sourceType": "char_recognize",
+       "target": "膩",
+       "sentence": "她細膩地畫出人物的表情",
+       "blank": 2,
+       "answer": "膩",
+       "pic": "",
+       "art": "生活情境：她細膩地畫出人物的表情。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-效",
+       "sourceType": "char_recognize",
+       "target": "效",
+       "sentence": "這個方法很有效，馬上就記住了",
+       "blank": 6,
+       "answer": "效",
+       "pic": "",
+       "art": "生活情境：這個方法很有效，馬上就記住了。",
+       "options": [
+        "穎",
+        "獲",
+        "佳",
+        "膩",
+        "效"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "隊",
+      "益",
+      "貌",
+      "官",
+      "增"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l06-隊",
+       "sourceType": "char_recognize",
+       "target": "隊",
+       "sentence": "團隊合作讓這個月的業績創新高",
+       "blank": 1,
+       "answer": "隊",
+       "pic": "",
+       "art": "生活情境：團隊合作讓這個月的業績創新高。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-益",
+       "sourceType": "char_recognize",
+       "target": "益",
+       "sentence": "閱讀有益於增加知識",
+       "blank": 3,
+       "answer": "益",
+       "pic": "",
+       "art": "生活情境：閱讀有益於增加知識。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-貌",
+       "sourceType": "char_recognize",
+       "target": "貌",
+       "sentence": "弟弟的相貌和爸爸很像",
+       "blank": 4,
+       "answer": "貌",
+       "pic": "",
+       "art": "生活情境：弟弟的相貌和爸爸很像。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-官",
+       "sourceType": "char_recognize",
+       "target": "官",
+       "sentence": "眼睛和耳朵都是感官",
+       "blank": 8,
+       "answer": "官",
+       "pic": "",
+       "art": "生活情境：眼睛和耳朵都是感官。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l06-增",
+       "sourceType": "char_recognize",
+       "target": "增",
+       "sentence": "閱讀有益於增加知識",
+       "blank": 5,
+       "answer": "增",
+       "pic": "",
+       "art": "生活情境：閱讀有益於增加知識。",
+       "options": [
+        "隊",
+        "益",
+        "貌",
+        "官",
+        "增"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "一格一格的夢",
+    "pages": [
+     "小安喜歡娛樂節目，最愛看經典卡通，汽船在海上鳴笛，人物一格一格動起來。",
+     "父親吹口哨陪他畫分鏡，每一格都放進框架，劇情慢慢清楚。",
+     "團隊分工負責：有人畫樣貌，有人配效果，感官都被聲音和色彩吸引。",
+     "判斷力要細膩，畫面才會引起共鳴；佳作不是偶然，是精益求精。",
+     "他們的短片脫穎而出，榮獲佳作獎，信心也增加許多。"
+    ],
+    "sourceId": "kangxuan-g5-a-l06-story"
    }
   }
  ]
