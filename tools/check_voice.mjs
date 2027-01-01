@@ -202,8 +202,13 @@ function check(text, source) {
   if (allowed.has(text)) seenFallback.add(text);
   else problems.push(`未收錄且未允許回退：${source}：${text}`);
 }
+// 還沒開放的課（index ready:false，如康軒四下錄音未齊）不要求已有錄音；
+// 開放（ready:true）後自動全查（同 scripts/voice-coverage.mjs 只算 ready 課）。
+const readyIds = new Set(json('public/content/index.json').grades
+  .flatMap(g => g.terms.flatMap(t => t.lessons)).filter(l => l.ready).map(l => l.id));
 for (const file of files('public/content').filter(f => /\/(k1b?-\d\d|(kangxuan|nani|hanlin)-g[1-6]-[ab]-l\d\d)\.json$/.test(f))) {
   const lesson = json(file);
+  if (!readyIds.has(lesson.id)) continue;
   for (const c of lesson.chars) {
     for (const text of [c.say, ...c.words.map(w => w.w), ...c.sentences.map(s => s.text)]) check(text, file);
   }

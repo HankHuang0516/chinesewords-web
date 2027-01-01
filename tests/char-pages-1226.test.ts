@@ -36,7 +36,7 @@ describe('幾畫＝筆順筆數', () => {
 
   it('換過筆順的字，照著寫一遍，聽寫一樣拿得到高分', () => {
     const changed = cards.filter(({ c }) => c.char in fixes.patched || c.char in fixes.copy);
-    expect(new Set(changed.map(({ c }) => c.char)).size).toBe(232); // 223＋康軒二上新增番茄堡娶划柿埔鴉秤9字（看板卡1546）
+    expect(new Set(changed.map(({ c }) => c.char)).size).toBe(239); // 2027-01-01 康軒四下新課選艘艇陳懶厲皺抄既有課筆順
     for (const { id, c } of changed) {
       const drawn = c.hanziWriter.medians.map((stroke) => stroke.map(medianToBoard));
       expect(scoreDictation(c.hanziWriter.medians, drawn).score, `${id} ${c.char}`).toBeGreaterThanOrEqual(95);

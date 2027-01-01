@@ -1,0 +1,3040 @@
+{
+ "meta": {
+  "description": "康軒四年級下第1-4課內容中間資料（看板卡1551）：生字/官方語詞照教育百科114學年度下明細逐課查證，注音照簡編本本課讀音，部首/總筆畫與既有課檔同字值交叉核對（無同字者註明標準值）；詞語、例句、測驗、故事自產。",
+  "sources": [
+   "board1551",
+   "pedia-114_2-l01",
+   "pedia-114_2-l02",
+   "pedia-114_2-l03",
+   "pedia-114_2-l04"
+  ],
+  "capturedAt": "2027-01-01"
+ },
+ "lessons": [
+  {
+   "id": "kangxuan-g4-b-l01",
+   "semester": "b",
+   "lessonNo": 1,
+   "title": "一束鮮花",
+   "theme": "一束鮮花：把髒亂變整潔的心意",
+   "icon": "🌸",
+   "groups": [
+    [
+     "潔",
+     "環",
+     "境",
+     "甚"
+    ],
+    [
+     "至",
+     "懶",
+     "梳",
+     "髒"
+    ],
+    [
+     "臭",
+     "雜",
+     "調",
+     "叢"
+    ],
+    [
+     "暢",
+     "格",
+     "言"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "潔",
+     "zhuyin": "ㄐㄧㄝˊ",
+     "radical": "水",
+     "strokeCount": 15,
+     "textbookWords": [
+      "潔白"
+     ],
+     "otherReadings": [],
+     "words": [
+      "潔白",
+      "整潔"
+     ],
+     "sentence": "白襯衫洗得潔白乾淨。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：女孩把潔白的白襯衫晾在陽光下"
+    },
+    {
+     "char": "環",
+     "zhuyin": "ㄏㄨㄢˊ",
+     "radical": "玉",
+     "strokeCount": 17,
+     "textbookWords": [
+      "環境"
+     ],
+     "otherReadings": [],
+     "words": [
+      "環境",
+      "環保"
+     ],
+     "sentence": "我們一起保護環境。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：小朋友在公園撿起落葉保護環境"
+    },
+    {
+     "char": "境",
+     "zhuyin": "ㄐㄧㄥˋ",
+     "radical": "土",
+     "strokeCount": 14,
+     "textbookWords": [
+      "環境"
+     ],
+     "otherReadings": [],
+     "words": [
+      "環境",
+      "情境"
+     ],
+     "sentence": "公園的環境安靜又舒服。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：安靜舒服的公園綠樹和長椅"
+    },
+    {
+     "char": "甚",
+     "zhuyin": "ㄕㄣˋ",
+     "radical": "甘",
+     "strokeCount": 9,
+     "textbookWords": [
+      "甚至"
+     ],
+     "otherReadings": [],
+     "words": [
+      "甚至",
+      "甚少"
+     ],
+     "sentence": "他忙得甚至忘了吃午餐。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩忙著做勞作忘了吃午餐"
+    },
+    {
+     "char": "至",
+     "zhuyin": "ㄓˋ",
+     "radical": "至",
+     "strokeCount": 6,
+     "textbookWords": [
+      "甚至"
+     ],
+     "otherReadings": [],
+     "words": [
+      "甚至",
+      "至少"
+     ],
+     "sentence": "出門前至少要帶一瓶水。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：女孩出門前把一瓶水放進背包"
+    },
+    {
+     "char": "懶",
+     "zhuyin": "ㄌㄢˇ",
+     "radical": "心",
+     "strokeCount": 19,
+     "textbookWords": [
+      "懶散"
+     ],
+     "otherReadings": [],
+     "words": [
+      "懶散",
+      "懶惰"
+     ],
+     "sentence": "小貓懶散地躺在窗邊曬太陽。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：小貓懶散地躺在窗邊曬太陽"
+    },
+    {
+     "char": "梳",
+     "zhuyin": "ㄕㄨ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "梳子",
+      "梳頭"
+     ],
+     "sentence": "姐姐用梳子慢慢梳頭髮。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮"
+    },
+    {
+     "char": "髒",
+     "zhuyin": "ㄗㄤ",
+     "radical": "骨",
+     "strokeCount": 23,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "髒亂",
+      "弄髒"
+     ],
+     "sentence": "鞋子踩到泥巴變髒了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩的鞋子踩到泥巴變髒了"
+    },
+    {
+     "char": "臭",
+     "zhuyin": "ㄔㄡˋ",
+     "radical": "自",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [
+      [
+       "ㄒㄧㄡˋ",
+       [
+        "乳臭未乾"
+       ]
+      ]
+     ],
+     "words": [
+      "臭味",
+      "發臭"
+     ],
+     "sentence": "垃圾放太久會發臭。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：小朋友捏著鼻子看著發臭的垃圾桶"
+    },
+    {
+     "char": "雜",
+     "zhuyin": "ㄗㄚˊ",
+     "radical": "隹",
+     "strokeCount": 18,
+     "textbookWords": [
+      "雜亂",
+      "雜草叢生"
+     ],
+     "otherReadings": [],
+     "words": [
+      "雜亂",
+      "雜草"
+     ],
+     "sentence": "桌上的書本雜亂地堆在一起。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：桌上的書本雜亂地堆在一起"
+    },
+    {
+     "char": "調",
+     "zhuyin": "ㄊㄧㄠˊ",
+     "radical": "言",
+     "strokeCount": 15,
+     "textbookWords": [
+      "調和"
+     ],
+     "otherReadings": [
+      [
+       "ㄉㄧㄠˋ",
+       [
+        "音調",
+        "調職"
+       ]
+      ]
+     ],
+     "words": [
+      "調和",
+      "調皮"
+     ],
+     "sentence": "媽媽把顏料調和在一起，顏色很好看。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：女孩把兩種顏料調和在一起"
+    },
+    {
+     "char": "叢",
+     "zhuyin": "ㄘㄨㄥˊ",
+     "radical": "又",
+     "strokeCount": 18,
+     "textbookWords": [
+      "雜草叢生"
+     ],
+     "otherReadings": [],
+     "words": [
+      "花叢",
+      "叢林"
+     ],
+     "sentence": "花叢裡藏著一隻小蝴蝶。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：花叢裡藏著一隻小蝴蝶"
+    },
+    {
+     "char": "暢",
+     "zhuyin": "ㄔㄤˋ",
+     "radical": "日",
+     "strokeCount": 14,
+     "textbookWords": [
+      "舒暢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "舒暢",
+      "暢快"
+     ],
+     "sentence": "運動後全身舒暢。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩運動後伸展身體全身舒暢"
+    },
+    {
+     "char": "格",
+     "zhuyin": "ㄍㄜˊ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "格格不入"
+     ],
+     "otherReadings": [],
+     "words": [
+      "格格不入",
+      "合格"
+     ],
+     "sentence": "考試合格後他開心地笑了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩考試合格開心地笑了"
+    },
+    {
+     "char": "言",
+     "zhuyin": "ㄧㄢˊ",
+     "radical": "言",
+     "strokeCount": 7,
+     "textbookWords": [
+      "自言自語"
+     ],
+     "otherReadings": [],
+     "words": [
+      "自言自語",
+      "語言"
+     ],
+     "sentence": "弟弟一邊玩積木一邊自言自語。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：弟弟一邊玩積木一邊自言自語"
+    }
+   ],
+   "words": [
+    "潔白",
+    "環境",
+    "甚至",
+    "懶散",
+    "雜亂",
+    "調和",
+    "雜草叢生",
+    "舒暢",
+    "格格不入",
+    "自言自語"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "潔",
+      "環",
+      "境",
+      "甚"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q01",
+       "sourceType": "char_recognize",
+       "target": "潔",
+       "sentence": "白襯衫洗得潔白乾淨",
+       "blank": 5,
+       "answer": "潔",
+       "pic": "🌸",
+       "art": "生活情境：女孩把潔白的白襯衫晾在陽光下",
+       "options": [
+        "潔",
+        "環",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q02",
+       "sourceType": "char_recognize",
+       "target": "環",
+       "sentence": "我們一起保護環境",
+       "blank": 6,
+       "answer": "環",
+       "pic": "🌸",
+       "art": "生活情境：小朋友在公園撿起落葉保護環境",
+       "options": [
+        "環",
+        "潔",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q03",
+       "sourceType": "char_recognize",
+       "target": "境",
+       "sentence": "公園的環境安靜又舒服",
+       "blank": 4,
+       "answer": "境",
+       "pic": "🌸",
+       "art": "生活情境：安靜舒服的公園綠樹和長椅",
+       "options": [
+        "潔",
+        "環",
+        "甚",
+        "境"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q04",
+       "sourceType": "char_recognize",
+       "target": "甚",
+       "sentence": "他忙得甚至忘了吃午餐",
+       "blank": 3,
+       "answer": "甚",
+       "pic": "🌸",
+       "art": "生活情境：男孩忙著做勞作忘了吃午餐",
+       "options": [
+        "潔",
+        "環",
+        "甚",
+        "境"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q05",
+       "sourceType": "word_fill",
+       "target": "潔白",
+       "sentence": "潔白的雲朵飄在天上",
+       "blank": 0,
+       "answer": "潔",
+       "pic": "🌸",
+       "art": "生活情境：女孩把潔白的白襯衫晾在陽光下",
+       "options": [
+        "潔",
+        "環",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q06",
+       "sourceType": "word_fill",
+       "target": "環境",
+       "sentence": "愛護環境人人有責",
+       "blank": 2,
+       "answer": "環",
+       "pic": "🌸",
+       "art": "生活情境：小朋友在公園撿起落葉保護環境",
+       "options": [
+        "環",
+        "潔",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q07",
+       "sourceType": "word_fill",
+       "target": "甚至",
+       "sentence": "雨下得很大甚至打濕了鞋子",
+       "blank": 5,
+       "answer": "甚",
+       "pic": "🌸",
+       "art": "生活情境：男孩忙著做勞作忘了吃午餐",
+       "options": [
+        "潔",
+        "環",
+        "甚",
+        "境"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "至",
+      "懶",
+      "梳",
+      "髒"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q08",
+       "sourceType": "char_recognize",
+       "target": "至",
+       "sentence": "出門前至少要帶一瓶水",
+       "blank": 3,
+       "answer": "至",
+       "pic": "🌸",
+       "art": "生活情境：女孩出門前把一瓶水放進背包",
+       "options": [
+        "懶",
+        "梳",
+        "髒",
+        "至"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q09",
+       "sourceType": "char_recognize",
+       "target": "懶",
+       "sentence": "小貓懶散地躺在窗邊曬太陽",
+       "blank": 2,
+       "answer": "懶",
+       "pic": "🌸",
+       "art": "生活情境：小貓懶散地躺在窗邊曬太陽",
+       "options": [
+        "至",
+        "梳",
+        "懶",
+        "髒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q10",
+       "sourceType": "char_recognize",
+       "target": "梳",
+       "sentence": "姐姐用梳子慢慢梳頭髮",
+       "blank": 3,
+       "answer": "梳",
+       "pic": "🌸",
+       "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q11",
+       "sourceType": "char_recognize",
+       "target": "髒",
+       "sentence": "鞋子踩到泥巴變髒了",
+       "blank": 7,
+       "answer": "髒",
+       "pic": "🌸",
+       "art": "生活情境：男孩的鞋子踩到泥巴變髒了",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q12",
+       "sourceType": "word_fill",
+       "target": "至少",
+       "sentence": "每天至少讀十分鐘的書",
+       "blank": 2,
+       "answer": "至",
+       "pic": "🌸",
+       "art": "生活情境：女孩出門前把一瓶水放進背包",
+       "options": [
+        "懶",
+        "梳",
+        "髒",
+        "至"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q13",
+       "sourceType": "word_fill",
+       "target": "梳子",
+       "sentence": "這把梳子是姐姐的",
+       "blank": 2,
+       "answer": "梳",
+       "pic": "🌸",
+       "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q14",
+       "sourceType": "word_fill",
+       "target": "髒亂",
+       "sentence": "房間髒亂要趕快整理",
+       "blank": 2,
+       "answer": "髒",
+       "pic": "🌸",
+       "art": "生活情境：男孩的鞋子踩到泥巴變髒了",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "臭",
+      "雜",
+      "調",
+      "叢"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q15",
+       "sourceType": "char_recognize",
+       "target": "臭",
+       "sentence": "垃圾放太久會發臭",
+       "blank": 7,
+       "answer": "臭",
+       "pic": "🌸",
+       "art": "生活情境：小朋友捏著鼻子看著發臭的垃圾桶",
+       "options": [
+        "雜",
+        "臭",
+        "調",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q16",
+       "sourceType": "char_recognize",
+       "target": "雜",
+       "sentence": "桌上的書本雜亂地堆在一起",
+       "blank": 5,
+       "answer": "雜",
+       "pic": "🌸",
+       "art": "生活情境：桌上的書本雜亂地堆在一起",
+       "options": [
+        "雜",
+        "臭",
+        "調",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q17",
+       "sourceType": "char_recognize",
+       "target": "調",
+       "sentence": "媽媽把顏料調和在一起，顏色很好看",
+       "blank": 5,
+       "answer": "調",
+       "pic": "🌸",
+       "art": "生活情境：女孩把兩種顏料調和在一起",
+       "options": [
+        "臭",
+        "雜",
+        "叢",
+        "調"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q18",
+       "sourceType": "char_recognize",
+       "target": "叢",
+       "sentence": "花叢裡藏著一隻小蝴蝶",
+       "blank": 1,
+       "answer": "叢",
+       "pic": "🌸",
+       "art": "生活情境：花叢裡藏著一隻小蝴蝶",
+       "options": [
+        "臭",
+        "雜",
+        "叢",
+        "調"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q19",
+       "sourceType": "word_fill",
+       "target": "調和",
+       "sentence": "大家互相配合氣氛很調和",
+       "blank": 9,
+       "answer": "調",
+       "pic": "🌸",
+       "art": "生活情境：女孩把兩種顏料調和在一起",
+       "options": [
+        "臭",
+        "雜",
+        "叢",
+        "調"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "暢",
+      "格",
+      "言"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q20",
+       "sourceType": "char_recognize",
+       "target": "暢",
+       "sentence": "運動後全身舒暢",
+       "blank": 6,
+       "answer": "暢",
+       "pic": "🌸",
+       "art": "生活情境：男孩運動後伸展身體全身舒暢",
+       "options": [
+        "格",
+        "言",
+        "暢",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q21",
+       "sourceType": "char_recognize",
+       "target": "格",
+       "sentence": "考試合格後他開心地笑了",
+       "blank": 3,
+       "answer": "格",
+       "pic": "🌸",
+       "art": "生活情境：男孩考試合格開心地笑了",
+       "options": [
+        "格",
+        "暢",
+        "言",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q22",
+       "sourceType": "char_recognize",
+       "target": "言",
+       "sentence": "弟弟一邊玩積木一邊自言自語",
+       "blank": 10,
+       "answer": "言",
+       "pic": "🌸",
+       "art": "生活情境：弟弟一邊玩積木一邊自言自語",
+       "options": [
+        "言",
+        "暢",
+        "格",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q23",
+       "sourceType": "word_fill",
+       "target": "舒暢",
+       "sentence": "洗完澡後全身舒暢",
+       "blank": 7,
+       "answer": "暢",
+       "pic": "🌸",
+       "art": "生活情境：男孩運動後伸展身體全身舒暢",
+       "options": [
+        "格",
+        "言",
+        "暢",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q24",
+       "sourceType": "word_fill",
+       "target": "自言自語",
+       "sentence": "爺爺看著棋盤自言自語",
+       "blank": 7,
+       "answer": "言",
+       "pic": "🌸",
+       "art": "生活情境：弟弟一邊玩積木一邊自言自語",
+       "options": [
+        "言",
+        "暢",
+        "格",
+        "叢"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "一束鮮花的約定",
+    "pages": [
+     "小安在花園裡看見一叢鮮花，潔白的花瓣在陽光下閃閃發亮。她想把一束鮮花送給奶奶。",
+     "可是花園角落雜草叢生，地面髒亂，甚至飄著淡淡的臭味。小安皺起眉頭。",
+     "她不懶散，先梳好頭髮、捲起袖子，至少先把走道清出來，再慢慢整理整個環境。",
+     "整理好以後，微風把花香調和得剛剛好。小安全身舒暢，忍不住自言自語，說奶奶一定會喜歡。",
+     "小安抱著一束鮮花走向奶奶家，格外開心。她想，把環境整理乾淨，也是送給大家的一份禮物。"
+    ],
+    "sourceId": "kangxuan-g4-b-l01-story"
+   },
+   "exampleSentences": {
+    "格格不入": "新同學剛來時覺得自己格格不入，後來交到了朋友。"
+   }
+  },
+  {
+   "id": "kangxuan-g4-b-l02",
+   "semester": "b",
+   "lessonNo": 2,
+   "title": "心動不如行動",
+   "theme": "心動不如行動：想到就開始做",
+   "icon": "🏃",
+   "groups": [
+    [
+     "川",
+     "缺",
+     "窮",
+     "繼"
+    ],
+    [
+     "研",
+     "既",
+     "租",
+     "備"
+    ],
+    [
+     "缽",
+     "緣",
+     "達",
+     "慚"
+    ],
+    [
+     "愧",
+     "慮",
+     "絆"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "川",
+     "zhuyin": "ㄔㄨㄢ",
+     "radical": "巛",
+     "strokeCount": 3,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "河川",
+      "山川"
+     ],
+     "sentence": "河川旁邊有許多石頭。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：女孩站在清澈河川旁邊看石頭"
+    },
+    {
+     "char": "缺",
+     "zhuyin": "ㄑㄩㄝ",
+     "radical": "缶",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "缺少",
+      "缺口"
+     ],
+     "sentence": "他的拼圖缺少一塊。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩看著缺少一塊的拼圖"
+    },
+    {
+     "char": "窮",
+     "zhuyin": "ㄑㄩㄥˊ",
+     "radical": "穴",
+     "strokeCount": 15,
+     "textbookWords": [
+      "窮困"
+     ],
+     "otherReadings": [],
+     "words": [
+      "窮困",
+      "貧窮"
+     ],
+     "sentence": "男孩把食物送給窮困的鄰居。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩把一箱食物送到鄰居家門口"
+    },
+    {
+     "char": "繼",
+     "zhuyin": "ㄐㄧˋ",
+     "radical": "糸",
+     "strokeCount": 20,
+     "textbookWords": [
+      "三餐不繼"
+     ],
+     "otherReadings": [],
+     "words": [
+      "三餐不繼",
+      "繼續"
+     ],
+     "sentence": "他休息一下後繼續跑步。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩在操場休息後繼續跑步"
+    },
+    {
+     "char": "研",
+     "zhuyin": "ㄧㄢˊ",
+     "radical": "石",
+     "strokeCount": 9,
+     "textbookWords": [
+      "研讀"
+     ],
+     "otherReadings": [
+      [
+       "ㄧㄢˋ",
+       [
+        "筆研"
+       ]
+      ]
+     ],
+     "words": [
+      "研讀",
+      "研究"
+     ],
+     "sentence": "姐姐每天研讀一本故事書。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：姐姐坐在書桌前研讀故事書"
+    },
+    {
+     "char": "既",
+     "zhuyin": "ㄐㄧˋ",
+     "radical": "无",
+     "strokeCount": 9,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "既然",
+      "一如既往"
+     ],
+     "sentence": "既然下雨了，我們就在家看書。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：小朋友在下雨天留在家裡看書"
+    },
+    {
+     "char": "租",
+     "zhuyin": "ㄗㄨ",
+     "radical": "禾",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "租屋",
+      "出租"
+     ],
+     "sentence": "這間房子正在出租。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩看著一間掛著空白牌子的房子"
+    },
+    {
+     "char": "備",
+     "zhuyin": "ㄅㄟˋ",
+     "radical": "人",
+     "strokeCount": 12,
+     "textbookWords": [
+      "準備"
+     ],
+     "otherReadings": [],
+     "words": [
+      "準備",
+      "具備"
+     ],
+     "sentence": "出門前要準備好水壺。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：女孩出門前把水壺放進背包"
+    },
+    {
+     "char": "缽",
+     "zhuyin": "ㄅㄛ",
+     "radical": "缶",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "飯缽",
+      "研缽"
+     ],
+     "sentence": "爺爺的飯缽放在桌上。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：木桌上放著一個圓圓的飯缽"
+    },
+    {
+     "char": "緣",
+     "zhuyin": "ㄩㄢˊ",
+     "radical": "糸",
+     "strokeCount": 15,
+     "textbookWords": [
+      "化緣"
+     ],
+     "otherReadings": [],
+     "words": [
+      "化緣",
+      "緣分"
+     ],
+     "sentence": "我們能成為朋友真有緣分。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：兩個小朋友在公園開心地握手成為朋友"
+    },
+    {
+     "char": "達",
+     "zhuyin": "ㄉㄚˊ",
+     "radical": "辵",
+     "strokeCount": 13,
+     "textbookWords": [
+      "到達"
+     ],
+     "otherReadings": [],
+     "words": [
+      "到達",
+      "達成"
+     ],
+     "sentence": "我們到達公園了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：小朋友開心地到達公園入口"
+    },
+    {
+     "char": "慚",
+     "zhuyin": "ㄘㄢˊ",
+     "radical": "心",
+     "strokeCount": 14,
+     "textbookWords": [
+      "慚愧"
+     ],
+     "otherReadings": [],
+     "words": [
+      "慚愧",
+      "羞慚"
+     ],
+     "sentence": "他弄壞花盆，心裡很慚愧。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩看著弄壞的花盆低下頭"
+    },
+    {
+     "char": "愧",
+     "zhuyin": "ㄎㄨㄟˋ",
+     "radical": "心",
+     "strokeCount": 13,
+     "textbookWords": [
+      "慚愧"
+     ],
+     "otherReadings": [],
+     "words": [
+      "慚愧",
+      "羞愧"
+     ],
+     "sentence": "她忘了約定，感到很羞愧。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：女孩看著牆上的時鐘感到羞愧"
+    },
+    {
+     "char": "慮",
+     "zhuyin": "ㄌㄩˋ",
+     "radical": "心",
+     "strokeCount": 15,
+     "textbookWords": [
+      "顧慮"
+     ],
+     "otherReadings": [],
+     "words": [
+      "顧慮",
+      "考慮"
+     ],
+     "sentence": "出門前他考慮要不要帶傘。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩站在門口拿著傘看著烏雲考慮"
+    },
+    {
+     "char": "絆",
+     "zhuyin": "ㄅㄢˋ",
+     "radical": "糸",
+     "strokeCount": 11,
+     "textbookWords": [
+      "絆腳石"
+     ],
+     "otherReadings": [],
+     "words": [
+      "絆腳石",
+      "絆倒"
+     ],
+     "sentence": "路上的石頭差點把他絆倒。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏃",
+     "art": "生活情境：男孩在小路上被一塊石頭絆了一下"
+    }
+   ],
+   "words": [
+    "窮困",
+    "三餐不繼",
+    "研讀",
+    "準備",
+    "化緣",
+    "到達",
+    "慚愧",
+    "顧慮",
+    "絆腳石"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "川",
+      "缺",
+      "窮",
+      "繼"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l02-q01",
+       "sourceType": "char_recognize",
+       "target": "川",
+       "sentence": "河川旁邊有許多石頭",
+       "blank": 1,
+       "answer": "川",
+       "pic": "🏃",
+       "art": "生活情境：女孩站在清澈河川旁邊看石頭",
+       "options": [
+        "缺",
+        "川",
+        "窮",
+        "繼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q02",
+       "sourceType": "char_recognize",
+       "target": "缺",
+       "sentence": "他的拼圖缺少一塊",
+       "blank": 4,
+       "answer": "缺",
+       "pic": "🏃",
+       "art": "生活情境：男孩看著缺少一塊的拼圖",
+       "options": [
+        "川",
+        "窮",
+        "缺",
+        "繼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q03",
+       "sourceType": "char_recognize",
+       "target": "窮",
+       "sentence": "男孩把食物送給窮困的鄰居",
+       "blank": 7,
+       "answer": "窮",
+       "pic": "🏃",
+       "art": "生活情境：男孩把一箱食物送到鄰居家門口",
+       "options": [
+        "川",
+        "缺",
+        "窮",
+        "繼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q04",
+       "sourceType": "char_recognize",
+       "target": "繼",
+       "sentence": "他休息一下後繼續跑步",
+       "blank": 6,
+       "answer": "繼",
+       "pic": "🏃",
+       "art": "生活情境：男孩在操場休息後繼續跑步",
+       "options": [
+        "繼",
+        "川",
+        "缺",
+        "窮"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q05",
+       "sourceType": "word_fill",
+       "target": "河川",
+       "sentence": "河川的水很清澈",
+       "blank": 1,
+       "answer": "川",
+       "pic": "🏃",
+       "art": "生活情境：女孩站在清澈河川旁邊看石頭",
+       "options": [
+        "缺",
+        "川",
+        "窮",
+        "繼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q06",
+       "sourceType": "word_fill",
+       "target": "窮困",
+       "sentence": "窮困的家庭需要大家幫助",
+       "blank": 0,
+       "answer": "窮",
+       "pic": "🏃",
+       "art": "生活情境：男孩把一箱食物送到鄰居家門口",
+       "options": [
+        "川",
+        "缺",
+        "窮",
+        "繼"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q07",
+       "sourceType": "word_fill",
+       "target": "三餐不繼",
+       "sentence": "他家三餐不繼需要幫助",
+       "blank": 5,
+       "answer": "繼",
+       "pic": "🏃",
+       "art": "生活情境：男孩在操場休息後繼續跑步",
+       "options": [
+        "繼",
+        "川",
+        "缺",
+        "窮"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "研",
+      "既",
+      "租",
+      "備"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l02-q08",
+       "sourceType": "char_recognize",
+       "target": "研",
+       "sentence": "姐姐每天研讀一本故事書",
+       "blank": 4,
+       "answer": "研",
+       "pic": "🏃",
+       "art": "生活情境：姐姐坐在書桌前研讀故事書",
+       "options": [
+        "研",
+        "既",
+        "租",
+        "備"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q09",
+       "sourceType": "char_recognize",
+       "target": "既",
+       "sentence": "既然下雨了，我們就在家看書",
+       "blank": 0,
+       "answer": "既",
+       "pic": "🏃",
+       "art": "生活情境：小朋友在下雨天留在家裡看書",
+       "options": [
+        "研",
+        "租",
+        "既",
+        "備"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q10",
+       "sourceType": "char_recognize",
+       "target": "租",
+       "sentence": "這間房子正在出租",
+       "blank": 7,
+       "answer": "租",
+       "pic": "🏃",
+       "art": "生活情境：男孩看著一間掛著空白牌子的房子",
+       "options": [
+        "研",
+        "既",
+        "備",
+        "租"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q11",
+       "sourceType": "char_recognize",
+       "target": "備",
+       "sentence": "出門前要準備好水壺",
+       "blank": 5,
+       "answer": "備",
+       "pic": "🏃",
+       "art": "生活情境：女孩出門前把水壺放進背包",
+       "options": [
+        "研",
+        "備",
+        "既",
+        "租"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q12",
+       "sourceType": "word_fill",
+       "target": "研究",
+       "sentence": "他喜歡研究昆蟲",
+       "blank": 3,
+       "answer": "研",
+       "pic": "🏃",
+       "art": "生活情境：姐姐坐在書桌前研讀故事書",
+       "options": [
+        "研",
+        "既",
+        "租",
+        "備"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q13",
+       "sourceType": "word_fill",
+       "target": "既然",
+       "sentence": "既然答應了就要做到",
+       "blank": 0,
+       "answer": "既",
+       "pic": "🏃",
+       "art": "生活情境：小朋友在下雨天留在家裡看書",
+       "options": [
+        "研",
+        "租",
+        "既",
+        "備"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q14",
+       "sourceType": "word_fill",
+       "target": "準備",
+       "sentence": "明天要準備考試",
+       "blank": 4,
+       "answer": "備",
+       "pic": "🏃",
+       "art": "生活情境：女孩出門前把水壺放進背包",
+       "options": [
+        "研",
+        "備",
+        "既",
+        "租"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "缽",
+      "緣",
+      "達",
+      "慚"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l02-q15",
+       "sourceType": "char_recognize",
+       "target": "缽",
+       "sentence": "爺爺的飯缽放在桌上",
+       "blank": 4,
+       "answer": "缽",
+       "pic": "🏃",
+       "art": "生活情境：木桌上放著一個圓圓的飯缽",
+       "options": [
+        "緣",
+        "缽",
+        "達",
+        "慚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q16",
+       "sourceType": "char_recognize",
+       "target": "緣",
+       "sentence": "我們能成為朋友真有緣分",
+       "blank": 9,
+       "answer": "緣",
+       "pic": "🏃",
+       "art": "生活情境：兩個小朋友在公園開心地握手成為朋友",
+       "options": [
+        "缽",
+        "達",
+        "慚",
+        "緣"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q17",
+       "sourceType": "char_recognize",
+       "target": "達",
+       "sentence": "我們到達公園了",
+       "blank": 3,
+       "answer": "達",
+       "pic": "🏃",
+       "art": "生活情境：小朋友開心地到達公園入口",
+       "options": [
+        "達",
+        "缽",
+        "緣",
+        "慚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q18",
+       "sourceType": "char_recognize",
+       "target": "慚",
+       "sentence": "他弄壞花盆，心裡很慚愧",
+       "blank": 9,
+       "answer": "慚",
+       "pic": "🏃",
+       "art": "生活情境：男孩看著弄壞的花盆低下頭",
+       "options": [
+        "缽",
+        "緣",
+        "慚",
+        "達"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q19",
+       "sourceType": "word_fill",
+       "target": "化緣",
+       "sentence": "和尚拿著缽去化緣",
+       "blank": 7,
+       "answer": "緣",
+       "pic": "🏃",
+       "art": "生活情境：兩個小朋友在公園開心地握手成為朋友",
+       "options": [
+        "缽",
+        "達",
+        "慚",
+        "緣"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "愧",
+      "慮",
+      "絆"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l02-q20",
+       "sourceType": "char_recognize",
+       "target": "愧",
+       "sentence": "她忘了約定，感到很羞愧",
+       "blank": 10,
+       "answer": "愧",
+       "pic": "🏃",
+       "art": "生活情境：女孩看著牆上的時鐘感到羞愧",
+       "options": [
+        "慮",
+        "絆",
+        "慚",
+        "愧"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q21",
+       "sourceType": "char_recognize",
+       "target": "慮",
+       "sentence": "出門前他考慮要不要帶傘",
+       "blank": 5,
+       "answer": "慮",
+       "pic": "🏃",
+       "art": "生活情境：男孩站在門口拿著傘看著烏雲考慮",
+       "options": [
+        "愧",
+        "絆",
+        "慮",
+        "慚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q22",
+       "sourceType": "char_recognize",
+       "target": "絆",
+       "sentence": "路上的石頭差點把他絆倒",
+       "blank": 9,
+       "answer": "絆",
+       "pic": "🏃",
+       "art": "生活情境：男孩在小路上被一塊石頭絆了一下",
+       "options": [
+        "愧",
+        "慮",
+        "絆",
+        "慚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q23",
+       "sourceType": "word_fill",
+       "target": "顧慮",
+       "sentence": "他沒有顧慮地說出想法",
+       "blank": 4,
+       "answer": "慮",
+       "pic": "🏃",
+       "art": "生活情境：男孩站在門口拿著傘看著烏雲考慮",
+       "options": [
+        "愧",
+        "絆",
+        "慮",
+        "慚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l02-q24",
+       "sourceType": "word_fill",
+       "target": "絆腳石",
+       "sentence": "不要讓害怕成為絆腳石",
+       "blank": 7,
+       "answer": "絆",
+       "pic": "🏃",
+       "art": "生活情境：男孩在小路上被一塊石頭絆了一下",
+       "options": [
+        "愧",
+        "慮",
+        "絆",
+        "慚"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "把溫暖送出去",
+    "pages": [
+     "小安每天經過河川邊，看見一間租來的小屋前放著空缽，住著一位窮困的爺爺，三餐不繼。",
+     "她心裡一直想幫忙，卻顧慮自己太小，又怕做不好，想到這裡不禁慚愧起來。",
+     "既然決定了，就不要只想。小安研讀食譜，準備飯糰和熱湯，還檢查缺少什麼材料。",
+     "路上有一塊絆腳石，她差點絆倒，幸好扶住牆，繼續往前走，終於到達爺爺家門口。",
+     "爺爺笑著說這是緣分。小安明白，心動不如行動，只要開始做，就能把溫暖送出去。"
+    ],
+    "sourceId": "kangxuan-g4-b-l02-story"
+   },
+   "exampleSentences": {
+    "化緣": "小和尚到村子裡化緣。"
+   }
+  },
+  {
+   "id": "kangxuan-g4-b-l03",
+   "semester": "b",
+   "lessonNo": 3,
+   "title": "選拔動物之星",
+   "theme": "選拔動物之星：勤奮的小蝸牛",
+   "icon": "🐌",
+   "groups": [
+    [
+     "啟",
+     "宣",
+     "選",
+     "勤"
+    ],
+    [
+     "健",
+     "厲",
+     "蝸",
+     "寸"
+    ],
+    [
+     "駱",
+     "駝",
+     "皺",
+     "眉"
+    ],
+    [
+     "艘",
+     "艇",
+     "拭"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "啟",
+     "zhuyin": "ㄑㄧˇ",
+     "radical": "攴",
+     "strokeCount": 11,
+     "textbookWords": [
+      "啟事"
+     ],
+     "otherReadings": [],
+     "words": [
+      "啟事",
+      "啟動"
+     ],
+     "sentence": "公布欄貼了一張啟事。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：女孩看著公布欄上的空白紙啟事"
+    },
+    {
+     "char": "宣",
+     "zhuyin": "ㄒㄩㄢ",
+     "radical": "宀",
+     "strokeCount": 9,
+     "textbookWords": [
+      "宣傳"
+     ],
+     "otherReadings": [],
+     "words": [
+      "宣傳",
+      "宣讀"
+     ],
+     "sentence": "我們宣傳愛護動物的活動。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：小朋友拿著空白海報宣傳愛護動物活動，旁邊有小狗小鳥"
+    },
+    {
+     "char": "選",
+     "zhuyin": "ㄒㄩㄢˇ",
+     "radical": "辵",
+     "strokeCount": 16,
+     "textbookWords": [
+      "選拔"
+     ],
+     "otherReadings": [],
+     "words": [
+      "選拔",
+      "選擇"
+     ],
+     "sentence": "大家選拔最勤奮的動物。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：蝸牛駱駝小鳥排隊參加動物選拔，台上有星星獎盃"
+    },
+    {
+     "char": "勤",
+     "zhuyin": "ㄑㄧㄣˊ",
+     "radical": "力",
+     "strokeCount": 13,
+     "textbookWords": [
+      "勤奮"
+     ],
+     "otherReadings": [],
+     "words": [
+      "勤奮",
+      "勤勞"
+     ],
+     "sentence": "蝸牛勤奮地往前爬。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：小蝸牛勤奮地爬上綠色小山坡"
+    },
+    {
+     "char": "健",
+     "zhuyin": "ㄐㄧㄢˋ",
+     "radical": "人",
+     "strokeCount": 11,
+     "textbookWords": [
+      "剛健"
+     ],
+     "otherReadings": [],
+     "words": [
+      "剛健",
+      "健康"
+     ],
+     "sentence": "駱駝的身體剛健有力。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：身體剛健的駱駝在沙漠裡穩穩奔跑"
+    },
+    {
+     "char": "厲",
+     "zhuyin": "ㄌㄧˋ",
+     "radical": "厂",
+     "strokeCount": 15,
+     "textbookWords": [
+      "厲害"
+     ],
+     "otherReadings": [],
+     "words": [
+      "厲害",
+      "嚴厲"
+     ],
+     "sentence": "小蝸牛爬上高牆真厲害。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：小蝸牛厲害地爬上高高的石牆"
+    },
+    {
+     "char": "蝸",
+     "zhuyin": "ㄍㄨㄚ",
+     "radical": "虫",
+     "strokeCount": 15,
+     "textbookWords": [
+      "蝸牛"
+     ],
+     "otherReadings": [],
+     "words": [
+      "蝸牛",
+      "蝸殼"
+     ],
+     "sentence": "蝸牛背著蝸殼慢慢爬。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：花園裡蝸牛背著圓圓的蝸殼慢慢爬"
+    },
+    {
+     "char": "寸",
+     "zhuyin": "ㄘㄨㄣˋ",
+     "radical": "寸",
+     "strokeCount": 3,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "一寸",
+      "尺寸"
+     ],
+     "sentence": "蝸牛一寸一寸往前爬。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：小蝸牛一寸一寸爬過一片大葉子"
+    },
+    {
+     "char": "駱",
+     "zhuyin": "ㄌㄨㄛˋ",
+     "radical": "馬",
+     "strokeCount": 16,
+     "textbookWords": [
+      "駱駝"
+     ],
+     "otherReadings": [],
+     "words": [
+      "駱駝",
+      "小駱駝"
+     ],
+     "sentence": "沙漠裡有一隻駱駝。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：沙漠裡一隻可愛的駱駝站在仙人掌旁"
+    },
+    {
+     "char": "駝",
+     "zhuyin": "ㄊㄨㄛˊ",
+     "radical": "馬",
+     "strokeCount": 15,
+     "textbookWords": [
+      "駱駝"
+     ],
+     "otherReadings": [],
+     "words": [
+      "駱駝",
+      "駝峰"
+     ],
+     "sentence": "駱駝的駝峰高高的。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：駱駝側面高高的駝峰特寫"
+    },
+    {
+     "char": "皺",
+     "zhuyin": "ㄓㄡˋ",
+     "radical": "皮",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "皺眉",
+      "皺紋"
+     ],
+     "sentence": "他想不出答案，皺起眉頭。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：男孩坐在桌前看著空白紙皺眉想答案"
+    },
+    {
+     "char": "眉",
+     "zhuyin": "ㄇㄟˊ",
+     "radical": "目",
+     "strokeCount": 9,
+     "textbookWords": [
+      "眉頭"
+     ],
+     "otherReadings": [],
+     "words": [
+      "眉頭",
+      "眉毛"
+     ],
+     "sentence": "她皺起眉頭想辦法。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：女孩看著拼圖皺起眉頭想辦法"
+    },
+    {
+     "char": "艘",
+     "zhuyin": "ㄙㄠ",
+     "radical": "舟",
+     "strokeCount": 16,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "一艘",
+      "這艘"
+     ],
+     "sentence": "湖邊停著一艘遊艇。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：平靜湖邊停著一艘白色遊艇"
+    },
+    {
+     "char": "艇",
+     "zhuyin": "ㄊㄧㄥˇ",
+     "radical": "舟",
+     "strokeCount": 13,
+     "textbookWords": [
+      "遊艇"
+     ],
+     "otherReadings": [],
+     "words": [
+      "遊艇",
+      "快艇"
+     ],
+     "sentence": "我們坐遊艇看風景。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：小朋友坐著遊艇在湖上看風景"
+    },
+    {
+     "char": "拭",
+     "zhuyin": "ㄕˋ",
+     "radical": "手",
+     "strokeCount": 9,
+     "textbookWords": [
+      "拭目以待"
+     ],
+     "otherReadings": [],
+     "words": [
+      "擦拭",
+      "拭目以待"
+     ],
+     "sentence": "他擦拭桌子，把桌面擦乾淨。",
+     "sentenceSource": "board1551-original",
+     "pic": "🐌",
+     "art": "生活情境：男孩用布擦拭木桌子"
+    }
+   ],
+   "words": [
+    "啟事",
+    "宣傳",
+    "選拔",
+    "勤奮",
+    "剛健",
+    "厲害",
+    "蝸牛",
+    "駱駝",
+    "眉頭",
+    "遊艇",
+    "拭目以待"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "啟",
+      "宣",
+      "選",
+      "勤"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l03-q01",
+       "sourceType": "char_recognize",
+       "target": "啟",
+       "sentence": "公布欄貼了一張啟事",
+       "blank": 7,
+       "answer": "啟",
+       "pic": "🐌",
+       "art": "生活情境：女孩看著公布欄上的空白紙啟事",
+       "options": [
+        "宣",
+        "選",
+        "勤",
+        "啟"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q02",
+       "sourceType": "char_recognize",
+       "target": "宣",
+       "sentence": "我們宣傳愛護動物的活動",
+       "blank": 2,
+       "answer": "宣",
+       "pic": "🐌",
+       "art": "生活情境：小朋友拿著空白海報宣傳愛護動物活動，旁邊有小狗小鳥",
+       "options": [
+        "啟",
+        "選",
+        "勤",
+        "宣"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q03",
+       "sourceType": "char_recognize",
+       "target": "選",
+       "sentence": "大家選拔最勤奮的動物",
+       "blank": 2,
+       "answer": "選",
+       "pic": "🐌",
+       "art": "生活情境：蝸牛駱駝小鳥排隊參加動物選拔，台上有星星獎盃",
+       "options": [
+        "選",
+        "啟",
+        "宣",
+        "勤"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q04",
+       "sourceType": "char_recognize",
+       "target": "勤",
+       "sentence": "蝸牛勤奮地往前爬",
+       "blank": 2,
+       "answer": "勤",
+       "pic": "🐌",
+       "art": "生活情境：小蝸牛勤奮地爬上綠色小山坡",
+       "options": [
+        "勤",
+        "啟",
+        "宣",
+        "選"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q05",
+       "sourceType": "word_fill",
+       "target": "啟事",
+       "sentence": "牆上貼著一張啟事",
+       "blank": 6,
+       "answer": "啟",
+       "pic": "🐌",
+       "art": "生活情境：女孩看著公布欄上的空白紙啟事",
+       "options": [
+        "宣",
+        "選",
+        "勤",
+        "啟"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q06",
+       "sourceType": "word_fill",
+       "target": "宣傳",
+       "sentence": "小鳥幫忙宣傳選拔的消息",
+       "blank": 4,
+       "answer": "宣",
+       "pic": "🐌",
+       "art": "生活情境：小朋友拿著空白海報宣傳愛護動物活動，旁邊有小狗小鳥",
+       "options": [
+        "啟",
+        "選",
+        "勤",
+        "宣"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q07",
+       "sourceType": "word_fill",
+       "target": "選拔",
+       "sentence": "動物之星選拔開始了",
+       "blank": 4,
+       "answer": "選",
+       "pic": "🐌",
+       "art": "生活情境：蝸牛駱駝小鳥排隊參加動物選拔，台上有星星獎盃",
+       "options": [
+        "選",
+        "啟",
+        "宣",
+        "勤"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "健",
+      "厲",
+      "蝸",
+      "寸"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l03-q08",
+       "sourceType": "char_recognize",
+       "target": "健",
+       "sentence": "駱駝的身體剛健有力",
+       "blank": 6,
+       "answer": "健",
+       "pic": "🐌",
+       "art": "生活情境：身體剛健的駱駝在沙漠裡穩穩奔跑",
+       "options": [
+        "厲",
+        "健",
+        "蝸",
+        "寸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q09",
+       "sourceType": "char_recognize",
+       "target": "厲",
+       "sentence": "小蝸牛爬上高牆真厲害",
+       "blank": 8,
+       "answer": "厲",
+       "pic": "🐌",
+       "art": "生活情境：小蝸牛厲害地爬上高高的石牆",
+       "options": [
+        "健",
+        "蝸",
+        "厲",
+        "寸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q10",
+       "sourceType": "char_recognize",
+       "target": "蝸",
+       "sentence": "蝸牛背著蝸殼慢慢爬",
+       "blank": 0,
+       "answer": "蝸",
+       "pic": "🐌",
+       "art": "生活情境：花園裡蝸牛背著圓圓的蝸殼慢慢爬",
+       "options": [
+        "蝸",
+        "健",
+        "厲",
+        "寸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q11",
+       "sourceType": "char_recognize",
+       "target": "寸",
+       "sentence": "蝸牛一寸一寸往前爬",
+       "blank": 3,
+       "answer": "寸",
+       "pic": "🐌",
+       "art": "生活情境：小蝸牛一寸一寸爬過一片大葉子",
+       "options": [
+        "寸",
+        "健",
+        "厲",
+        "蝸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q12",
+       "sourceType": "word_fill",
+       "target": "健康",
+       "sentence": "多運動身體才健康",
+       "blank": 6,
+       "answer": "健",
+       "pic": "🐌",
+       "art": "生活情境：身體剛健的駱駝在沙漠裡穩穩奔跑",
+       "options": [
+        "厲",
+        "健",
+        "蝸",
+        "寸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q13",
+       "sourceType": "word_fill",
+       "target": "厲害",
+       "sentence": "駱駝跑得快真厲害",
+       "blank": 6,
+       "answer": "厲",
+       "pic": "🐌",
+       "art": "生活情境：小蝸牛厲害地爬上高高的石牆",
+       "options": [
+        "健",
+        "蝸",
+        "厲",
+        "寸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q14",
+       "sourceType": "word_fill",
+       "target": "蝸牛",
+       "sentence": "花園裡有一隻蝸牛",
+       "blank": 6,
+       "answer": "蝸",
+       "pic": "🐌",
+       "art": "生活情境：花園裡蝸牛背著圓圓的蝸殼慢慢爬",
+       "options": [
+        "蝸",
+        "健",
+        "厲",
+        "寸"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "駱",
+      "駝",
+      "皺",
+      "眉"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l03-q15",
+       "sourceType": "char_recognize",
+       "target": "駱",
+       "sentence": "沙漠裡有一隻駱駝",
+       "blank": 6,
+       "answer": "駱",
+       "pic": "🐌",
+       "art": "生活情境：沙漠裡一隻可愛的駱駝站在仙人掌旁",
+       "options": [
+        "駝",
+        "駱",
+        "皺",
+        "眉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q16",
+       "sourceType": "char_recognize",
+       "target": "駝",
+       "sentence": "駱駝的駝峰高高的",
+       "blank": 1,
+       "answer": "駝",
+       "pic": "🐌",
+       "art": "生活情境：駱駝側面高高的駝峰特寫",
+       "options": [
+        "駱",
+        "駝",
+        "皺",
+        "眉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q17",
+       "sourceType": "char_recognize",
+       "target": "皺",
+       "sentence": "他想不出答案，皺起眉頭",
+       "blank": 7,
+       "answer": "皺",
+       "pic": "🐌",
+       "art": "生活情境：男孩坐在桌前看著空白紙皺眉想答案",
+       "options": [
+        "駱",
+        "駝",
+        "皺",
+        "眉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q18",
+       "sourceType": "char_recognize",
+       "target": "眉",
+       "sentence": "她皺起眉頭想辦法",
+       "blank": 3,
+       "answer": "眉",
+       "pic": "🐌",
+       "art": "生活情境：女孩看著拼圖皺起眉頭想辦法",
+       "options": [
+        "駱",
+        "眉",
+        "駝",
+        "皺"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q19",
+       "sourceType": "word_fill",
+       "target": "駱駝",
+       "sentence": "駱駝在沙漠裡走路",
+       "blank": 0,
+       "answer": "駱",
+       "pic": "🐌",
+       "art": "生活情境：沙漠裡一隻可愛的駱駝站在仙人掌旁",
+       "options": [
+        "駝",
+        "駱",
+        "皺",
+        "眉"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "艘",
+      "艇",
+      "拭"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l03-q20",
+       "sourceType": "char_recognize",
+       "target": "艘",
+       "sentence": "湖邊停著一艘遊艇",
+       "blank": 5,
+       "answer": "艘",
+       "pic": "🐌",
+       "art": "生活情境：平靜湖邊停著一艘白色遊艇",
+       "options": [
+        "艘",
+        "艇",
+        "拭",
+        "眉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q21",
+       "sourceType": "char_recognize",
+       "target": "艇",
+       "sentence": "我們坐遊艇看風景",
+       "blank": 4,
+       "answer": "艇",
+       "pic": "🐌",
+       "art": "生活情境：小朋友坐著遊艇在湖上看風景",
+       "options": [
+        "艘",
+        "拭",
+        "眉",
+        "艇"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q22",
+       "sourceType": "char_recognize",
+       "target": "拭",
+       "sentence": "他擦拭桌子，把桌面擦乾淨",
+       "blank": 2,
+       "answer": "拭",
+       "pic": "🐌",
+       "art": "生活情境：男孩用布擦拭木桌子",
+       "options": [
+        "艘",
+        "拭",
+        "艇",
+        "眉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q23",
+       "sourceType": "word_fill",
+       "target": "遊艇",
+       "sentence": "遊艇在湖面上慢慢開",
+       "blank": 1,
+       "answer": "艇",
+       "pic": "🐌",
+       "art": "生活情境：小朋友坐著遊艇在湖上看風景",
+       "options": [
+        "艘",
+        "拭",
+        "眉",
+        "艇"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l03-q24",
+       "sourceType": "word_fill",
+       "target": "拭目以待",
+       "sentence": "比賽快開始了，大家拭目以待",
+       "blank": 9,
+       "answer": "拭",
+       "pic": "🐌",
+       "art": "生活情境：男孩用布擦拭木桌子",
+       "options": [
+        "艘",
+        "拭",
+        "艇",
+        "眉"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小蝸牛的星星夢",
+    "pages": [
+     "森林公布欄貼了一張啟事，要選拔動物之星。小鳥飛來飛去，幫忙宣傳這個消息。",
+     "蝸牛也想參加，牠勤奮地一寸一寸往前爬。駱駝身體剛健，跑得又快又穩，大家都說牠很厲害。",
+     "可是河邊沒有橋，蝸牛皺起眉頭。駱駝想了想，說我們可以坐一艘遊艇過河。",
+     "上船前，駱駝用布擦拭甲板，蝸牛慢慢爬上遊艇。大家拭目以待，想看誰會得到星星。",
+     "選拔那天，蝸牛一步一步爬到終點，駱駝也為牠加油。大家選蝸牛當動物之星，因為牠勤奮又不放棄。"
+    ],
+    "sourceId": "kangxuan-g4-b-l03-story"
+   }
+  },
+  {
+   "id": "kangxuan-g4-b-l04",
+   "semester": "b",
+   "lessonNo": 4,
+   "title": "米食飄香",
+   "theme": "米食飄香：從稻田到餐桌的香味",
+   "icon": "🍙",
+   "groups": [
+    [
+     "稻",
+     "米",
+     "粒",
+     "蘿"
+    ],
+    [
+     "蔔",
+     "漿",
+     "蒸",
+     "鹹"
+    ],
+    [
+     "財",
+     "粿",
+     "艾",
+     "康"
+    ],
+    [
+     "粽",
+     "推",
+     "陳"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "稻",
+     "zhuyin": "ㄉㄠˋ",
+     "radical": "禾",
+     "strokeCount": 15,
+     "textbookWords": [
+      "稻米"
+     ],
+     "otherReadings": [],
+     "words": [
+      "稻米",
+      "稻田"
+     ],
+     "sentence": "稻田裡的稻米快要成熟了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：女孩站在金黃稻田邊看成熟的稻穗"
+    },
+    {
+     "char": "米",
+     "zhuyin": "ㄇㄧˇ",
+     "radical": "米",
+     "strokeCount": 6,
+     "textbookWords": [
+      "稻米",
+      "米漿"
+     ],
+     "otherReadings": [],
+     "words": [
+      "稻米",
+      "米漿"
+     ],
+     "sentence": "白白的稻米裝滿了袋子。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：一袋白白的稻米和一碗米"
+    },
+    {
+     "char": "粒",
+     "zhuyin": "ㄌㄧˋ",
+     "radical": "米",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "米粒",
+      "顆粒"
+     ],
+     "sentence": "碗裡的米粒又白又香。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：一碗白米飯米粒清楚冒著熱氣"
+    },
+    {
+     "char": "蘿",
+     "zhuyin": "ㄌㄨㄛˊ",
+     "radical": "艸",
+     "strokeCount": 23,
+     "textbookWords": [
+      "蘿蔔糕"
+     ],
+     "otherReadings": [],
+     "words": [
+      "蘿蔔",
+      "蘿蔔糕"
+     ],
+     "sentence": "奶奶做的蘿蔔糕香噴噴的。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：奶奶端著一盤煎好的蘿蔔糕"
+    },
+    {
+     "char": "蔔",
+     "zhuyin": "ㄅㄛˊ",
+     "radical": "艸",
+     "strokeCount": 15,
+     "textbookWords": [
+      "蘿蔔糕"
+     ],
+     "otherReadings": [],
+     "words": [
+      "蘿蔔",
+      "蘿蔔糕"
+     ],
+     "sentence": "園子裡的蘿蔔長得又大又白。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：菜園裡又大又白的蘿蔔露出綠葉"
+    },
+    {
+     "char": "漿",
+     "zhuyin": "ㄐㄧㄤ",
+     "radical": "水",
+     "strokeCount": 15,
+     "textbookWords": [
+      "米漿"
+     ],
+     "otherReadings": [
+      [
+       "ㄐㄧㄤˋ",
+       [
+        "漿糊"
+       ]
+      ]
+     ],
+     "words": [
+      "米漿",
+      "豆漿"
+     ],
+     "sentence": "早餐我喝了一杯米漿。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：男孩早餐喝一杯米漿配饅頭"
+    },
+    {
+     "char": "蒸",
+     "zhuyin": "ㄓㄥ",
+     "radical": "艸",
+     "strokeCount": 14,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "蒸籠",
+      "清蒸"
+     ],
+     "sentence": "蘿蔔糕蒸熟了，香氣飄出來。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：竹蒸籠打開冒出白煙和蘿蔔糕"
+    },
+    {
+     "char": "鹹",
+     "zhuyin": "ㄒㄧㄢˊ",
+     "radical": "鹵",
+     "strokeCount": 20,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "鹹蛋",
+      "鹹味"
+     ],
+     "sentence": "這顆鹹蛋吃起來鹹鹹的。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：切開的鹹蛋露出橘紅蛋黃"
+    },
+    {
+     "char": "財",
+     "zhuyin": "ㄘㄞˊ",
+     "radical": "貝",
+     "strokeCount": 10,
+     "textbookWords": [
+      "發財"
+     ],
+     "otherReadings": [],
+     "words": [
+      "發財",
+      "財富"
+     ],
+     "sentence": "過年大家都說恭喜發財。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：小朋友穿紅衣抱著金元寶裝飾拜年"
+    },
+    {
+     "char": "粿",
+     "zhuyin": "ㄍㄨㄛˇ",
+     "radical": "米",
+     "strokeCount": 14,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "米粿",
+      "草仔粿"
+     ],
+     "sentence": "奶奶做了綠色的草仔粿。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：葉子上放著綠色橢圓草仔粿"
+    },
+    {
+     "char": "艾",
+     "zhuyin": "ㄞˋ",
+     "radical": "艸",
+     "strokeCount": 6,
+     "textbookWords": [
+      "艾草"
+     ],
+     "otherReadings": [
+      [
+       "ㄧˋ",
+       [
+        "懲艾",
+        "自怨自艾"
+       ]
+      ]
+     ],
+     "words": [
+      "艾草",
+      "艾葉"
+     ],
+     "sentence": "門口掛著一束艾草。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：家門口掛著一束綠色艾草"
+    },
+    {
+     "char": "康",
+     "zhuyin": "ㄎㄤ",
+     "radical": "广",
+     "strokeCount": 11,
+     "textbookWords": [
+      "健康"
+     ],
+     "otherReadings": [],
+     "words": [
+      "健康",
+      "康復"
+     ],
+     "sentence": "多運動身體才會健康。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：小朋友在公園跑步跳繩運動"
+    },
+    {
+     "char": "粽",
+     "zhuyin": "ㄗㄨㄥˋ",
+     "radical": "米",
+     "strokeCount": 14,
+     "textbookWords": [
+      "粽子"
+     ],
+     "otherReadings": [],
+     "words": [
+      "粽子",
+      "肉粽"
+     ],
+     "sentence": "端午節我們一起包粽子。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：一家人圍著桌子用竹葉包粽子"
+    },
+    {
+     "char": "推",
+     "zhuyin": "ㄊㄨㄟ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [
+      "推陳出新"
+     ],
+     "otherReadings": [],
+     "words": [
+      "推陳出新",
+      "推開"
+     ],
+     "sentence": "他推開門走進教室。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：男孩推開教室的門走進去"
+    },
+    {
+     "char": "陳",
+     "zhuyin": "ㄔㄣˊ",
+     "radical": "阜",
+     "strokeCount": 11,
+     "textbookWords": [
+      "推陳出新"
+     ],
+     "otherReadings": [],
+     "words": [
+      "推陳出新",
+      "陳列"
+     ],
+     "sentence": "書店把新書陳列在窗邊。",
+     "sentenceSource": "board1551-original",
+     "pic": "🍙",
+     "art": "生活情境：書店窗邊陳列著彩色封面的新書"
+    }
+   ],
+   "words": [
+    "稻米",
+    "蘿蔔糕",
+    "米漿",
+    "發財",
+    "艾草",
+    "健康",
+    "粽子",
+    "推陳出新"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "稻",
+      "米",
+      "粒",
+      "蘿"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l04-q01",
+       "sourceType": "char_recognize",
+       "target": "稻",
+       "sentence": "稻田裡的稻米快要成熟了",
+       "blank": 0,
+       "answer": "稻",
+       "pic": "🍙",
+       "art": "生活情境：女孩站在金黃稻田邊看成熟的稻穗",
+       "options": [
+        "米",
+        "粒",
+        "蘿",
+        "稻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q02",
+       "sourceType": "char_recognize",
+       "target": "米",
+       "sentence": "白白的稻米裝滿了袋子",
+       "blank": 4,
+       "answer": "米",
+       "pic": "🍙",
+       "art": "生活情境：一袋白白的稻米和一碗米",
+       "options": [
+        "稻",
+        "粒",
+        "蘿",
+        "米"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q03",
+       "sourceType": "char_recognize",
+       "target": "粒",
+       "sentence": "碗裡的米粒又白又香",
+       "blank": 4,
+       "answer": "粒",
+       "pic": "🍙",
+       "art": "生活情境：一碗白米飯米粒清楚冒著熱氣",
+       "options": [
+        "稻",
+        "米",
+        "粒",
+        "蘿"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q04",
+       "sourceType": "char_recognize",
+       "target": "蘿",
+       "sentence": "奶奶做的蘿蔔糕香噴噴的",
+       "blank": 4,
+       "answer": "蘿",
+       "pic": "🍙",
+       "art": "生活情境：奶奶端著一盤煎好的蘿蔔糕",
+       "options": [
+        "稻",
+        "米",
+        "粒",
+        "蘿"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q05",
+       "sourceType": "word_fill",
+       "target": "稻田",
+       "sentence": "金黃的稻田隨風搖晃",
+       "blank": 3,
+       "answer": "稻",
+       "pic": "🍙",
+       "art": "生活情境：女孩站在金黃稻田邊看成熟的稻穗",
+       "options": [
+        "米",
+        "粒",
+        "蘿",
+        "稻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q06",
+       "sourceType": "word_fill",
+       "target": "米漿",
+       "sentence": "這杯米漿香香的",
+       "blank": 2,
+       "answer": "米",
+       "pic": "🍙",
+       "art": "生活情境：一袋白白的稻米和一碗米",
+       "options": [
+        "稻",
+        "粒",
+        "蘿",
+        "米"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q07",
+       "sourceType": "word_fill",
+       "target": "蘿蔔糕",
+       "sentence": "蘿蔔糕要趁熱吃",
+       "blank": 0,
+       "answer": "蘿",
+       "pic": "🍙",
+       "art": "生活情境：奶奶端著一盤煎好的蘿蔔糕",
+       "options": [
+        "稻",
+        "米",
+        "粒",
+        "蘿"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "蔔",
+      "漿",
+      "蒸",
+      "鹹"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l04-q08",
+       "sourceType": "char_recognize",
+       "target": "蔔",
+       "sentence": "園子裡的蘿蔔長得又大又白",
+       "blank": 5,
+       "answer": "蔔",
+       "pic": "🍙",
+       "art": "生活情境：菜園裡又大又白的蘿蔔露出綠葉",
+       "options": [
+        "蔔",
+        "漿",
+        "蒸",
+        "鹹"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q09",
+       "sourceType": "char_recognize",
+       "target": "漿",
+       "sentence": "早餐我喝了一杯米漿",
+       "blank": 8,
+       "answer": "漿",
+       "pic": "🍙",
+       "art": "生活情境：男孩早餐喝一杯米漿配饅頭",
+       "options": [
+        "蔔",
+        "蒸",
+        "鹹",
+        "漿"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q10",
+       "sourceType": "char_recognize",
+       "target": "蒸",
+       "sentence": "蘿蔔糕蒸熟了，香氣飄出來",
+       "blank": 3,
+       "answer": "蒸",
+       "pic": "🍙",
+       "art": "生活情境：竹蒸籠打開冒出白煙和蘿蔔糕",
+       "options": [
+        "蒸",
+        "蔔",
+        "漿",
+        "鹹"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q11",
+       "sourceType": "char_recognize",
+       "target": "鹹",
+       "sentence": "這顆鹹蛋吃起來鹹鹹的",
+       "blank": 2,
+       "answer": "鹹",
+       "pic": "🍙",
+       "art": "生活情境：切開的鹹蛋露出橘紅蛋黃",
+       "options": [
+        "蔔",
+        "鹹",
+        "漿",
+        "蒸"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q12",
+       "sourceType": "word_fill",
+       "target": "蘿蔔",
+       "sentence": "白蘿蔔煮湯很好喝",
+       "blank": 2,
+       "answer": "蔔",
+       "pic": "🍙",
+       "art": "生活情境：菜園裡又大又白的蘿蔔露出綠葉",
+       "options": [
+        "蔔",
+        "漿",
+        "蒸",
+        "鹹"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q13",
+       "sourceType": "word_fill",
+       "target": "豆漿",
+       "sentence": "早餐喝豆漿很有營養",
+       "blank": 4,
+       "answer": "漿",
+       "pic": "🍙",
+       "art": "生活情境：男孩早餐喝一杯米漿配饅頭",
+       "options": [
+        "蔔",
+        "蒸",
+        "鹹",
+        "漿"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q14",
+       "sourceType": "word_fill",
+       "target": "蒸籠",
+       "sentence": "蒸籠裡冒出白煙",
+       "blank": 0,
+       "answer": "蒸",
+       "pic": "🍙",
+       "art": "生活情境：竹蒸籠打開冒出白煙和蘿蔔糕",
+       "options": [
+        "蒸",
+        "蔔",
+        "漿",
+        "鹹"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "財",
+      "粿",
+      "艾",
+      "康"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l04-q15",
+       "sourceType": "char_recognize",
+       "target": "財",
+       "sentence": "過年大家都說恭喜發財",
+       "blank": 9,
+       "answer": "財",
+       "pic": "🍙",
+       "art": "生活情境：小朋友穿紅衣抱著金元寶裝飾拜年",
+       "options": [
+        "粿",
+        "財",
+        "艾",
+        "康"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q16",
+       "sourceType": "char_recognize",
+       "target": "粿",
+       "sentence": "奶奶做了綠色的草仔粿",
+       "blank": 9,
+       "answer": "粿",
+       "pic": "🍙",
+       "art": "生活情境：葉子上放著綠色橢圓草仔粿",
+       "options": [
+        "財",
+        "艾",
+        "康",
+        "粿"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q17",
+       "sourceType": "char_recognize",
+       "target": "艾",
+       "sentence": "門口掛著一束艾草",
+       "blank": 6,
+       "answer": "艾",
+       "pic": "🍙",
+       "art": "生活情境：家門口掛著一束綠色艾草",
+       "options": [
+        "財",
+        "粿",
+        "艾",
+        "康"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q18",
+       "sourceType": "char_recognize",
+       "target": "康",
+       "sentence": "多運動身體才會健康",
+       "blank": 8,
+       "answer": "康",
+       "pic": "🍙",
+       "art": "生活情境：小朋友在公園跑步跳繩運動",
+       "options": [
+        "財",
+        "粿",
+        "艾",
+        "康"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q19",
+       "sourceType": "word_fill",
+       "target": "發財",
+       "sentence": "大家希望新的一年發財",
+       "blank": 9,
+       "answer": "財",
+       "pic": "🍙",
+       "art": "生活情境：小朋友穿紅衣抱著金元寶裝飾拜年",
+       "options": [
+        "粿",
+        "財",
+        "艾",
+        "康"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "粽",
+      "推",
+      "陳"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l04-q20",
+       "sourceType": "char_recognize",
+       "target": "粽",
+       "sentence": "端午節我們一起包粽子",
+       "blank": 8,
+       "answer": "粽",
+       "pic": "🍙",
+       "art": "生活情境：一家人圍著桌子用竹葉包粽子",
+       "options": [
+        "推",
+        "粽",
+        "陳",
+        "康"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q21",
+       "sourceType": "char_recognize",
+       "target": "推",
+       "sentence": "他推開門走進教室",
+       "blank": 1,
+       "answer": "推",
+       "pic": "🍙",
+       "art": "生活情境：男孩推開教室的門走進去",
+       "options": [
+        "推",
+        "粽",
+        "陳",
+        "康"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q22",
+       "sourceType": "char_recognize",
+       "target": "陳",
+       "sentence": "書店把新書陳列在窗邊",
+       "blank": 5,
+       "answer": "陳",
+       "pic": "🍙",
+       "art": "生活情境：書店窗邊陳列著彩色封面的新書",
+       "options": [
+        "粽",
+        "推",
+        "康",
+        "陳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q23",
+       "sourceType": "word_fill",
+       "target": "粽子",
+       "sentence": "粽子裡包著花生",
+       "blank": 0,
+       "answer": "粽",
+       "pic": "🍙",
+       "art": "生活情境：一家人圍著桌子用竹葉包粽子",
+       "options": [
+        "推",
+        "粽",
+        "陳",
+        "康"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l04-q24",
+       "sourceType": "word_fill",
+       "target": "推陳出新",
+       "sentence": "這家店推陳出新，推出新口味",
+       "blank": 4,
+       "answer": "陳",
+       "pic": "🍙",
+       "art": "生活情境：書店窗邊陳列著彩色封面的新書",
+       "options": [
+        "粽",
+        "推",
+        "康",
+        "陳"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "奶奶的米食攤",
+    "pages": [
+     "清晨，稻田裡的稻米成熟了，米粒飽滿。奶奶把新米推到市場，準備做米食。",
+     "她先磨米漿，蒸蘿蔔糕，還做了草仔粿，香氣飄滿整條街。",
+     "隔壁攤的鹹肉粽也好了，粽子掛成一串，門口還掛著艾草。",
+     "奶奶說，吃得健康，日子就會越過越好，財運也會跟著來。",
+     "她把陳舊的招牌換新，推陳出新，讓老味道有了新樣子。"
+    ],
+    "sourceId": "kangxuan-g4-b-l04-story"
+   }
+  }
+ ]
+}

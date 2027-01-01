@@ -47,7 +47,7 @@ describe('筆順照教育部', () => {
 
   it('筆數一樣、字形不同的（蔬、吶、篇、電…），每一課都用同一份', () => {
     const { copy_same_count: chars } = json('data/stroke-fixes.json') as { copy_same_count: string };
-    expect(chars).toBe('吶蔬篇扁啟淚閱電雲霧霞零雷需靈');
+    expect(chars).toBe('吶蔬篇扁啟淚閱電雲霧霞零雷需靈懶厲皺'); // 2027-01-01 康軒四下新課懶厲皺照既有課同一份
     for (const ch of chars) expect(new Set(cards.filter((c) => c.char === ch).map((c) => JSON.stringify(c.medians))).size, ch).toBe(1);
   });
 
