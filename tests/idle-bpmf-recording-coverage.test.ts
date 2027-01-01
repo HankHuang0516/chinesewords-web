@@ -39,7 +39,7 @@ async function setup(shared: boolean) {
   vi.stubEnv('BASE_URL',base);
   vi.stubEnv('VITE_CW_SHARED_MEDIA',shared?'1':'0');
   vi.stubGlobal('location',{hostname:'localhost',origin:'http://localhost'});
-  vi.stubGlobal('window',{speechSynthesis:{getVoices:()=>[{lang:'zh-TW',name:'QA Taiwan'}],speak:vi.fn(),cancel:vi.fn()}});
+  vi.stubGlobal('window',{speechSynthesis:{getVoices:()=>[{lang:'zh-TW',name:'QA Taiwan'}],speak:vi.fn(),cancel:vi.fn(),resume:vi.fn()}});
   vi.stubGlobal('SpeechSynthesisUtterance',class { constructor(public text:string){} });
   const request = vi.fn(async (url: string) => {
     if (url === base + 'media-map.json') return new Response(JSON.stringify({version:1,entries}));
@@ -69,14 +69,14 @@ async function setup(shared: boolean) {
   }
   vi.stubGlobal('Audio',FakeAudio);
   if(shared) await (await import('../src/media/shared-media')).loadSharedMedia();
-  const {say,stopSaying}=await import('../src/speech/say');
+  const {say,stopSaying,unlockSpeech}=await import('../src/speech/say');
   const expectedWord=(word:string)=> {
     const path=index.files[word];
     expect(path,word).toBeTruthy();
     return decoded.get(path) ?? (shared?entries['voice/'+path]:base+'voice/'+path+'?v='+index.version);
   };
   const normalized=async ()=>{await Promise.all(blobChecks);return plays.map(p=>blobHashByUrl.get(p)??p);};
-  return {say,stopSaying,player:()=>player!,plays,normalized,expectedWord,speak:window.speechSynthesis.speak};
+  return {say,stopSaying,unlockSpeech,player:()=>player!,plays,normalized,expectedWord,speak:window.speechSynthesis.speak};
 }
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals();vi.unstubAllEnvs();vi.resetModules();});
 
@@ -124,4 +124,38 @@ test.each([false,true])('37句圖像口訣均播放對應的索引錄音 (shared
     expect(await ctx.normalized()).toEqual([ctx.expectedWord(slogan)]);
   }
   expect(ctx.speak).not.toHaveBeenCalled();
+});
+
+// qa-playbook #373: first trusted pointer/key interaction can arrive while
+// the automatically started teacher recording owns the reusable player.
+test.each([false,true])('第一次觸碰不能以靜音暖機覆寫正在播的口訣 (shared=%s)',async shared=>{
+  const ctx=await setup(shared);
+  const slogan=words[0].slogan;
+  ctx.say(slogan);await settle();
+  const expected=ctx.expectedWord(slogan);
+  const handler=ctx.player().onended;
+  const before=ctx.player().src;
+  expect(handler).not.toBeNull();
+  ctx.unlockSpeech();await settle();
+  expect(ctx.player().src).toBe(before);
+  expect(ctx.player().onended).toBe(handler);
+  expect(await ctx.normalized()).toEqual([expected]);
+  ctx.player().onended!();await settle();
+  // The deferred first warmup is still available once playback is idle.
+  ctx.unlockSpeech();await settle();
+  expect(ctx.plays).toHaveLength(2);
+  expect(ctx.plays[1]).toMatch(/^data:audio\/wav/);
+  ctx.say(slogan);await settle();
+  expect((await ctx.normalized()).slice(-1)[0]).toBe(expected);
+});
+
+test.each([false,true])('沒有活躍錄音時仍可暖機，再點聽播放正確口訣 (shared=%s)',async shared=>{
+  const ctx=await setup(shared);
+  ctx.unlockSpeech();await settle();
+  expect(ctx.plays).toHaveLength(1);
+  expect(ctx.plays[0]).toMatch(/^data:audio\/wav/);
+  ctx.unlockSpeech();await settle();
+  expect(ctx.plays).toHaveLength(1);
+  ctx.say(words[0].slogan);await settle();
+  expect((await ctx.normalized())[1]).toBe(ctx.expectedWord(words[0].slogan));
 });
