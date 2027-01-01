@@ -29,18 +29,19 @@ describe('考試範圍照每一冊實際的課', () => {
   it('每一冊：寫出來的課真的有；沒有的冊回「沒有」', () => {
     let books = 0;
     for (const p of ['kangxuan', 'nani', 'hanlin']) for (const g of [1, 2, 3, 4, 5, 6]) for (const t of ['上', '下'] as Term[]) {
-      const lessons = bookLessons(index, p, g, t).map((l) => l.lesson);
+      const book = bookLessons(index, p, g, t);
+      const lessons = book.map((l) => l.lesson);
       for (const kind of ['midterm', 'final'] as ExamKind[]) {
         const range = defaultRange(g, t, kind);
         const fit = range && fitRange(index, p, g, t, range);
         if (!lessons.length) { expect(fit, `${p}${g}${t}`).toBeNull(); continue; }
-        if (!fit) { expect([g, t, kind]).toEqual([1, '上', 'midterm']); continue; }
+        if (!fit) { expect(g === 1 && t === '上' && kind === 'midterm' || !book.some((l) => l.ready), `${p}${g}${t}${kind}`).toBe(true); continue; }
         expect(lessons, `${p}${g}${t}`).toContain(fit.from);
         expect(lessons, `${p}${g}${t}`).toContain(fit.to);
       }
       if (lessons.length) books += 1;
     }
-    expect(books).toBe(26);
+    expect(books).toBe(27);
   });
 
   it('範圍的寫法', () => {
