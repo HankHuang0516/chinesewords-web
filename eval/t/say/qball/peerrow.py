@@ -45,6 +45,7 @@ for r in left:
     f = O + f"orig/{r['id']}.mp3"
     r['id'] not in HAS or os.path.exists(f) or shutil.copy2(out(r), f)
 EV = bool(os.environ.get('EVAL'))
+PREP = bool(os.environ.get('PREP'))
 ED = {}
 for step in range(1 if EV else 2):
     left = [r for r in left if n0[r['id']] + step < 4]
@@ -73,6 +74,13 @@ for step in range(1 if EV else 2):
             q = subprocess.run([PY, '-W', 'ignore', T_ + 'say/loudgate.py', 'files', *F[i:i + 40]], env=ENV, capture_output=True, text=True, check=True)
             LO.update({os.path.basename(k): v['ok'] for k, v in json.loads(q.stdout.strip().split('\n')[-1]).items()})
         wr(LF, LO)
+        if PREP:
+            os.makedirs(O + 'feat', exist_ok=True)
+            for f in F:
+                s_, m_ = PC.PR.feat(f)
+                np.savez_compressed(O + 'feat/' + hashlib.sha1(open(f, 'rb').read()).hexdigest() + '.npz', s=s_, m=m_)
+            print('備好', len(F), flush=True)
+            os._exit(0)
     V = {r['id']: {**({0: O + f"orig/{r['id']}.mp3"} if os.path.exists(O + f"orig/{r['id']}.mp3") else {}), **{s: cut(r, s) for s in (SD if EV else SD[:(n0[r['id']] + step + 1) * 3]) if os.path.exists(cut(r, s))}} for r in left}
     H = PC.hearc([p for v in V.values() for p in v.values()], hear, dbl)
     nx = []

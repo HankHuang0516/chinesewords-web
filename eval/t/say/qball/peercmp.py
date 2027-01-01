@@ -12,7 +12,12 @@ _F = {}
 
 def ft(p):
     if p not in _F:
-        _F[p] = PR.feat(p)
+        q = os.path.dirname(os.path.dirname(p)) + '/feat/' + hashlib.sha1(open(p, 'rb').read()).hexdigest() + '.npz'
+        if os.path.exists(q):
+            z = np.load(q)
+            _F[p] = (z['s'], z['m'])
+        else:
+            _F[p] = PR.feat(p)
     return _F[p]
 
 def judge(V, ok):
