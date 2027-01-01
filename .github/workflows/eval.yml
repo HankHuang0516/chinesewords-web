@@ -1,4 +1,4 @@
-# 試：GitHub 的 Mac 能不能用跟本機一樣的離線聽寫。只讀試錄的成品，不掛主線
+# 評老師錄音：跟本機同一份程式、同一套門檻，只評不錄。不掛 PR 或主線
 name: voice-eval
 on:
   push:
@@ -10,15 +10,38 @@ concurrency:
   group: tone-check
   cancel-in-progress: true
 jobs:
-  probe:
+  eval:
     runs-on: macos-26
-    timeout-minutes: 15
+    timeout-minutes: 60
+    env:
+      T: /Volumes/ProjectsData/tts
+      HF_HOME: /Volumes/ProjectsData/tts/hf-cache
+      PYTHONUTF8: '1'
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; swiftc -O -parse-as-library eval/asr.swift -o asr
-      - run: gh run download 53094670112 -R ${{ github.repository }} -n rec-0 -D clips
-        env: { GH_TOKEN: '${{ github.token }}' }
-      - run: |
-          ls clips | wc -l
-          time ./asr zh-TW $(ls clips/*.wav | head -20)
-          time ./asr zh-CN $(ls clips/*.wav | head -20)
+      - name: 聽寫能不能用
+        run: |
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu
+          sudo mkdir -p $T && sudo chown -R $USER /Volumes/ProjectsData && cp -R eval/t/ $T/ && mkdir -p $T/asr $T/refs $T/say/reuse809/second
+          for n in asr asrtime; do swiftc -O -parse-as-library eval/$n.swift -o $T/asr/$n; done
+          gh run download 53094670112 -R ${{ github.repository }} -D clips; ls clips/*/*.wav | wc -l
+          time $T/asr/asr zh-TW $(ls clips/*/*.wav | head -12) | tee a.txt; time $T/asr/asr zh-CN $(ls clips/*/*.wav | head -12)
+          $T/asr/asrtime zh-TW $(ls clips/*/*.wav | head -2); [ $(grep -c '[一-龥]' a.txt) -ge 6 ]
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - name: 套件
+        run: |
+          command -v ffmpeg || brew install -q ffmpeg; ls -l /opt/homebrew/bin/ffmpeg
+          pip install -q numpy==1.26.4 scipy==1.15.3 librosa==0.10.2 soundfile==0.12.1 torch==2.3.1 torchaudio==2.3.1 onnxruntime==1.23.2 numba==0.68.1 llvmlite==0.50.0 scikit-learn==1.7.2 opencc-python-reimplemented==0.1.7 audioread==3.1.0 soxr==1.2.0 huggingface-hub==2.8.0
+          git clone -q --depth 1 https://github.com/mtkresearch/BreezyVoice $T/BreezyVoice
+          python -c "from huggingface_hub import snapshot_download as s; s('MediaTek-Research/BreezyVoice', allow_patterns=['campplus.onnx'])"
+          git fetch -q --depth 1 origin voice/companions; git show FETCH_HEAD:docs/voice/companions/refs/teacher.wav.b64 | base64 -d > $T/refs/teacher.wav
+          [ -e $T/venv-breezy/bin/python ] || { mkdir -p $T/venv-breezy/bin; ln -s $(which python) $T/venv-breezy/bin/python; }
+      - name: 評
+        env: { EVAL: '1', OMP_NUM_THREADS: '3', REREC: /tmp/rerec.json }
+        run: |
+          for d in eval/in/*; do b=$(basename $d); D=$T/w/$b; mkdir -p $D/{wav,log,mp3,slow,out} $D/peer/wav; cp $d/rows.json $D/; cp $T/say/words1226/rec.py $D/; cp clips/*/*.wav $D/peer/wav/
+            time python -W ignore $T/say/qball/peerrow.py $D --all; mkdir -p res/$b; cp $D/{peer,eval,peer-loud}.json res/$b/; cp -R $D/out res/$b/; done
+      - uses: actions/upload-artifact@v4
+        with: { name: eval, path: res, retention-days: 1, if-no-files-found: error }

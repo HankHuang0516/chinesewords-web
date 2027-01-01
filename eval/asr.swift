@@ -4,7 +4,7 @@ import Speech
 import AVFoundation
 @main struct Main {
   static func main() async {
-    var a = Array(CommandLine.arguments.dropFirst()); FileHandle.standardError.write("available \(SpeechTranscriber.isAvailable) supported \(await SpeechTranscriber.supportedLocales.map { $0.identifier })\n".data(using: .utf8)!); let loc = Locale(identifier: a.removeFirst())
+    var a = Array(CommandLine.arguments.dropFirst()); FileHandle.standardError.write("available \(SpeechTranscriber.isAvailable)\n".data(using: .utf8)!); let loc = Locale(identifier: a.removeFirst())
     guard let sup = await SpeechTranscriber.supportedLocale(equivalentTo: loc) else { print("UNSUPPORTED \(loc.identifier)"); return }
     let ins = await SpeechTranscriber.installedLocales.map { $0.identifier }
     FileHandle.standardError.write("locale \(sup.identifier) installed \(ins)\n".data(using: .utf8)!)

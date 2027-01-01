@@ -1,0 +1,1 @@
+{"說明":"音量規則，全部錄音共用。響度單位 LUFS（只算人聲）、差距單位 dB。改這裡就全部跟著改","target":-16.5,"tol":1.0,"side":3.0,"min_voiced":0.5,"short_min":0.12,"short_offset":3.0,"side_short":4.5,"tol_short":2.0,"peak":-1.0}
