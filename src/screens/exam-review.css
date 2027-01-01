@@ -291,3 +291,20 @@
     width: 22vw; max-height: 13dvh; bottom: 0; left: 1vw;
   }
 }
+
+/* 看板卡 1540 抽考字數：用戶自己填，預設 30 */
+.exam-draw-count {
+  margin-top: var(--space-16); padding: var(--space-8) var(--space-16);
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-card);
+  box-sizing: border-box; max-width: 100%;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16);
+}
+.exam-draw-count label { display: grid; gap: var(--space-4); font-size: var(--fs-sm); min-width: 0; }
+.exam-draw-count label small { font-weight: 400; }
+.exam-draw-field { margin-left: auto; display: inline-flex; align-items: center; gap: var(--space-8); font-weight: 800; font-size: var(--fs-sm); }
+#root .exam-draw-field input {
+  width: 96px; min-height: 48px; box-sizing: border-box; text-align: center;
+  font: inherit; font-size: var(--fs-md); font-weight: 800; color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: var(--radius-tag);
+}
+.exam-draw-count .exam-note { flex: 1 0 100%; margin: 0; }
