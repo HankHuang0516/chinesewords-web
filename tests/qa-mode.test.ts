@@ -41,6 +41,7 @@ describe('QA 存檔隔離 key（#90）', () => {
 
 describe('BUILD.txt 解析（QA 徽章版本顯示）', () => {
   it('正式站格式', () => {
+    // 固定時鐘（看板卡1584）：built 日期只是 BUILD.txt 解析樣本，不跟今天比對。
     expect(
       parseBuildInfo('source: chinesewords-web art/b-impl f2e85f2a7\nbuilt: 2026-12-16 19:30 +0800\n'),
     ).toEqual({ hash: 'f2e85f2a7', builtAt: '2026-12-16 19:30 +0800' });
