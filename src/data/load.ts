@@ -117,6 +117,15 @@ export function loadLesson(id: string): Promise<Lesson> {
       if (typeof char.zhuyin !== 'string') throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.words)) throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.sentences)) throw new Error('LESSON_RESPONSE_INVALID');
+      // CharFlow prepares both question sets before showing the first image.
+      // Valid outer arrays can still contain broken entries or annotations.
+      const validRuby = (ruby: unknown): boolean => Array.isArray(ruby)
+        && ruby.every(item => item && typeof item.c === 'string'
+          && (item.z === null || typeof item.z === 'string'));
+      if (char.words.some(word => !word || typeof word.w !== 'string' || !validRuby(word.ruby)))
+        throw new Error('LESSON_RESPONSE_INVALID');
+      if (char.sentences.some(sentence => !sentence || typeof sentence.text !== 'string' || !validRuby(sentence.ruby)))
+        throw new Error('LESSON_RESPONSE_INVALID');
       // The stroke screen uses the representative spoken text immediately
       // and expands alternate readings as [reading, words] pairs. Keep
       // legitimate empty lists, but reject incomplete successful responses.
