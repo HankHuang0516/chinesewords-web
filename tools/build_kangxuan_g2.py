@@ -1,10 +1,10 @@
-"""看板 #212：康軒二下課檔產生器（看板卡 1547）。
-用法（repo 根目錄）：python3 -I tools/build_nani_g2.py <kids-chinese clone 路徑>
+"""看板卡 1547：康軒二下課檔產生器。
+用法（repo 根目錄）：python3 -I tools/build_kangxuan_g2.py
 輸入：data/expansion/kangxuan-g2-source.json（教育部教育百科查證的課次/生字分類）、
 tools/content_src_kangxuan_g2.py（原創詞語/例句/測驗/故事）、data/zhuyin-dict.json（注音標注）、
-kids-chinese（注音/部首/筆畫數，來源與授權見 NOTICE.md；筆順由 stroke_source 取課檔現有的）。
-輸出：public/content/nani-g1-*.json，並把南一課併入 public/content/index.json
-（保留康軒既有課；重跑 build_lessons.py 亦保留南一，見該檔 index 合併段）。
+既有課檔字形事實（注音/部首/筆畫數；筆順由 stroke_source 取課檔現有的，新字見 data/stroke-kangxuan-g2-*.json）。
+輸出：public/content/kangxuan-g2-b-*.json，並把康軒二下課併入 public/content/index.json
+（保留其他版本既有課；二年級 terms 正規化為上/下兩組、組內含多版，比照其他年級）。
 不抄課文：只取課次、課名、生字分類事實，例句/測驗/故事原創。
 """
 import json, re, sys, os, glob, importlib.util
@@ -255,18 +255,26 @@ for L in source['lessons']:
                                 'file': f'content/{lid}.json', 'publisher': 'kangxuan'})
     print(lid, title, len(chars_order), '字', len(src['groups']), '組')
 
-# index 合併：保留其他課，康軒二下併入 grade2 下學期（ready 依已產課）
+# index 合併：保留其他版本課，康軒二下只併入 grade2 下學期一次。
+# 二年級 terms 正規化為上/下兩組（組內含多版，比照其他年級）：舊 index 曾有
+# [翰林上][翰林下][南一上][南一下] 四組，逐組 append 會把康軒二下重複塞進兩個下組，
+# 首頁合併同 term 組後康軒版出現 24 張、check-content 報 duplicate-lesson-id。
 index_path = os.path.join(root, 'public/content/index.json')
 index = json.load(open(index_path, encoding='utf-8'))
 for grade in index['grades']:
     if grade['grade'] != 2: continue
     grade['open'] = True
-    total_lessons = total_chars = 0
+    kept = {'上': [], '下': []}
+    seen_ids = set()
     for term in grade['terms']:
-        kept = [e for e in term['lessons'] if not e['id'].startswith('kangxuan-g2-b-')]
-        for e in kept: e.setdefault('publisher', 'kangxuan')
-        term['lessons'] = kept + (index_entries[term['term']] if term['term'] == '下' else [])
-        total_lessons += len(term['lessons']); total_chars += sum(len(e['chars']) for e in term['lessons'])
+        for e in term['lessons']:
+            if e['id'].startswith('kangxuan-g2-b-') or e['id'] in seen_ids: continue
+            seen_ids.add(e['id'])
+            e.setdefault('publisher', 'kangxuan')
+            kept[term['term']].append(e)
+    grade['terms'] = [{'term': t, 'lessons': kept[t] + index_entries[t]} for t in ('上', '下')]
+    total_lessons = sum(len(t['lessons']) for t in grade['terms'])
+    total_chars = sum(len(e['chars']) for t in grade['terms'] for e in t['lessons'])
     grade['lessonCount'] = total_lessons; grade['charCount'] = total_chars
 json.dump(index, open(index_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('index 二年級合計', total_lessons, '課', total_chars, '字')

@@ -2,6 +2,8 @@
 // 新增年級步驟：只新增 tests/expected/<publisher>-g<grade>.json 一檔
 // （publisher、grade、lessons、chars、strokes、words、sentences、quizItems、storyPages），
 // 不改 board183／board209 測試共用行。缺檔、多檔、重複 id 都會讓測試失敗。
+// 註：kangxuan-g2.json 目前只含康軒二下（看板卡 1547）實數；
+// 康軒二上（看板卡 1546）合併時須把二上實數加總進同一檔。
 import { readdirSync, readFileSync } from 'node:fs';
 
 export interface ExpectedGrade {
@@ -21,7 +23,8 @@ export type Metric = (typeof METRICS)[number];
 export type Totals = Record<Metric, number>;
 
 export function gradeKeyOfLessonId(id: string): string {
-  const m = id.match(/^(nani|hanlin)-g(\d)-/);
+  const m = id.match(/^(nani|hanlin|kangxuan)-g(\d)-/);
+  // legacy k1／k1b（康軒一下／一上）不符新格式，仍歸 kangxuan-g1。
   return m ? `${m[1]}-g${m[2]}` : 'kangxuan-g1';
 }
 
