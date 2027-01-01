@@ -3120,8 +3120,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 42,
-   "charCount": 757,
+   "lessonCount": 45,
+   "charCount": 809,
    "terms": [
     {
      "term": "上",
@@ -3634,6 +3634,42 @@
        "icon": "🐦",
        "file": "content/hanlin-g6-b-l09.json",
        "publisher": "hanlin"
+      },
+      {
+       "id": "kangxuan-g6-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "送友人",
+       "chars": "郭征茲蕭澈辭臥蹤逢抒泊暉摯誼",
+       "ready": false,
+       "theme": "送友人",
+       "icon": "🌇",
+       "file": "content/kangxuan-g6-b-l04.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-b-l05",
+       "term": "下",
+       "lesson": 5,
+       "title": "蚵鄉風情",
+       "chars": "蚵嬸攏柄笨拙疲憊鈔剖棚裹樁巡甦豎媒沸宛",
+       "ready": false,
+       "theme": "蚵鄉風情",
+       "icon": "🦪",
+       "file": "content/kangxuan-g6-b-l05.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-b-l06",
+       "term": "下",
+       "lesson": 6,
+       "title": "童年‧夏日‧棉花糖",
+       "chars": "碧疏凰株巔戀蔭紡緯纖裊袖鋁廠孜猶陰逝斑",
+       "ready": false,
+       "theme": "童年‧夏日‧棉花糖",
+       "icon": "🍭",
+       "file": "content/kangxuan-g6-b-l06.json",
+       "publisher": "kangxuan"
       }
      ]
     }
