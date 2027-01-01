@@ -1,0 +1,1277 @@
+{
+ "book": "kangxuan-g4-a",
+ "source": "教育百科115學年度四年級康軒版生字詞彙表（課次/生字/語詞）；注音照簡編本與錄音清單auto/ask定案；例句與故事自產",
+ "lessons": [
+  {
+   "id": "kangxuan-g4-a-l01",
+   "lesson": 1,
+   "title": "水陸小高手",
+   "theme": "水裡陸上都靈活：游泳、溜冰、陀螺轉圈",
+   "chars": [
+    {
+     "char": "泳",
+     "zhuyin": "ㄩㄥˇ",
+     "radical": "水",
+     "strokeCount": 8,
+     "mainWord": [
+      "游泳",
+      "ㄧㄡˊ.ㄩㄥˇ"
+     ],
+     "moreWords": [
+      [
+       "晨泳",
+       "ㄔㄣˊ.ㄩㄥˇ"
+      ]
+     ],
+     "example": "我每週六去游泳池練習游泳"
+    },
+    {
+     "char": "串",
+     "zhuyin": "ㄔㄨㄢˋ",
+     "radical": "丨",
+     "strokeCount": 7,
+     "mainWord": [
+      "一串",
+      "ㄧ.ㄔㄨㄢˋ"
+     ],
+     "moreWords": [
+      [
+       "串連",
+       "ㄔㄨㄢˋ.ㄌㄧㄢˊ"
+      ]
+     ],
+     "example": "妹妹把彩色珠子串成一串項鍊"
+    },
+    {
+     "char": "般",
+     "zhuyin": "ㄅㄢ",
+     "radical": "舟",
+     "strokeCount": 10,
+     "mainWord": [
+      "一般",
+      "ㄧ.ㄅㄢ"
+     ],
+     "moreWords": [
+      [
+       "百般",
+       "ㄅㄞˇ.ㄅㄢ"
+      ]
+     ],
+     "example": "這兩本書的厚度一般高"
+    },
+    {
+     "char": "姿",
+     "zhuyin": "ㄗ",
+     "radical": "女",
+     "strokeCount": 9,
+     "mainWord": [
+      "姿勢",
+      "ㄗ.ㄕˋ"
+     ],
+     "moreWords": [
+      [
+       "舞姿",
+       "ㄨˇ.ㄗ"
+      ]
+     ],
+     "example": "她跳舞的姿勢很優美"
+    },
+    {
+     "char": "溜",
+     "zhuyin": "ㄌㄧㄡ",
+     "radical": "水",
+     "strokeCount": 13,
+     "mainWord": [
+      "溜冰",
+      "ㄌㄧㄡ.ㄅㄧㄥ"
+     ],
+     "moreWords": [
+      [
+       "溜滑梯",
+       "ㄌㄧㄡ.ㄏㄨㄚˊ.ㄊㄧ"
+      ]
+     ],
+     "example": "弟弟最喜歡在公園溜滑梯"
+    },
+    {
+     "char": "耳",
+     "zhuyin": "ㄦˇ",
+     "radical": "耳",
+     "strokeCount": 6,
+     "mainWord": [
+      "耳朵",
+      "ㄦˇ.ㄉㄨㄛˇ"
+     ],
+     "moreWords": [
+      [
+       "耳邊",
+       "ㄦˇ.ㄅㄧㄢ"
+      ]
+     ],
+     "example": "風在我的耳邊輕輕吹"
+    },
+    {
+     "char": "鷹",
+     "zhuyin": "ㄧㄥ",
+     "radical": "鳥",
+     "strokeCount": 24,
+     "mainWord": [
+      "老鷹",
+      "ㄌㄠˇ.ㄧㄥ"
+     ],
+     "moreWords": [
+      [
+       "鷹眼",
+       "ㄧㄥ.ㄧㄢˇ"
+      ]
+     ],
+     "example": "老鷹在天空張開翅膀飛翔"
+    },
+    {
+     "char": "滑",
+     "zhuyin": "ㄏㄨㄚˊ",
+     "radical": "水",
+     "strokeCount": 13,
+     "mainWord": [
+      "滑行",
+      "ㄏㄨㄚˊ.ㄒㄧㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "滑梯",
+       "ㄏㄨㄚˊ.ㄊㄧ"
+      ]
+     ],
+     "example": "他在冰面上慢慢滑行"
+    },
+    {
+     "char": "遨",
+     "zhuyin": "ㄠˊ",
+     "radical": "辵",
+     "strokeCount": 16,
+     "mainWord": [
+      "遨遊",
+      "ㄠˊ.ㄧㄡˊ"
+     ],
+     "moreWords": [
+      [
+       "遨遊太空",
+       "ㄠˊ.ㄧㄡˊ.ㄊㄞˋ.ㄎㄨㄥ"
+      ]
+     ],
+     "example": "我想搭太空船遨遊太空"
+    },
+    {
+     "char": "緩",
+     "zhuyin": "ㄏㄨㄢˇ",
+     "radical": "糸",
+     "strokeCount": 15,
+     "mainWord": [
+      "緩緩",
+      "ㄏㄨㄢˇ.ㄏㄨㄢˇ"
+     ],
+     "moreWords": [
+      [
+       "緩慢",
+       "ㄏㄨㄢˇ.ㄇㄢˋ"
+      ]
+     ],
+     "example": "小船緩緩靠向岸邊"
+    },
+    {
+     "char": "陀",
+     "zhuyin": "ㄊㄨㄛˊ",
+     "radical": "阜",
+     "strokeCount": 8,
+     "mainWord": [
+      "陀螺",
+      "ㄊㄨㄛˊ.ㄌㄨㄛˊ"
+     ],
+     "moreWords": [
+      [
+       "佛陀",
+       "ㄈㄛˊ.ㄊㄨㄛˊ"
+      ]
+     ],
+     "example": "我的陀螺轉得又快又穩"
+    },
+    {
+     "char": "螺",
+     "zhuyin": "ㄌㄨㄛˊ",
+     "radical": "虫",
+     "strokeCount": 17,
+     "mainWord": [
+      "陀螺",
+      "ㄊㄨㄛˊ.ㄌㄨㄛˊ"
+     ],
+     "moreWords": [
+      [
+       "螺絲",
+       "ㄌㄨㄛˊ.ㄙ"
+      ]
+     ],
+     "example": "爸爸用螺絲固定椅子腳"
+    },
+    {
+     "char": "轉",
+     "zhuyin": "ㄓㄨㄢˇ",
+     "radical": "車",
+     "strokeCount": 18,
+     "mainWord": [
+      "轉身",
+      "ㄓㄨㄢˇ.ㄕㄣ"
+     ],
+     "moreWords": [
+      [
+       "轉圈",
+       "ㄓㄨㄢˋ.ㄑㄩㄢ"
+      ]
+     ],
+     "example": "她轉身向我揮揮手"
+    },
+    {
+     "char": "躍",
+     "zhuyin": "ㄩㄝˋ",
+     "radical": "足",
+     "strokeCount": 21,
+     "mainWord": [
+      "跳躍",
+      "ㄊㄧㄠˋ.ㄩㄝˋ"
+     ],
+     "moreWords": [
+      [
+       "歡躍",
+       "ㄏㄨㄢ.ㄩㄝˋ"
+      ]
+     ],
+     "example": "小狗歡躍地跑向主人"
+    },
+    {
+     "char": "煩",
+     "zhuyin": "ㄈㄢˊ",
+     "radical": "火",
+     "strokeCount": 13,
+     "mainWord": [
+      "煩惱",
+      "ㄈㄢˊ.ㄋㄠˇ"
+     ],
+     "moreWords": [
+      [
+       "煩人",
+       "ㄈㄢˊ.ㄖㄣˊ"
+      ]
+     ],
+     "example": "遇到煩惱時可以找老師談談"
+    }
+   ],
+   "textbookWords": [
+    "游泳",
+    "一般",
+    "多采多姿",
+    "滑行",
+    "遨遊",
+    "緩緩",
+    "陀螺",
+    "轉身",
+    "水陸",
+    "煩惱"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "小水滴的旅行",
+    "pages": [
+     "小安最喜歡游泳，他在水裡像一條小魚，姿勢又快又穩。",
+     "放學後，他去公園溜滑梯，還和朋友比賽誰的陀螺轉得久。",
+     "一隻老鷹從天空飛過，耳邊只剩下風的聲音。",
+     "小安想像自己遨遊雲端，看見大地多采多姿。",
+     "他緩緩轉身，耳邊像有一串鈴聲，對煩惱說再見，一般歡躍地跑回家。"
+    ]
+   },
+   "storyMissingChars": []
+  },
+  {
+   "id": "kangxuan-g4-a-l02",
+   "lesson": 2,
+   "title": "放學後",
+   "theme": "放學後的點心、報紙和公園遊戲",
+   "chars": [
+    {
+     "char": "招",
+     "zhuyin": "ㄓㄠ",
+     "radical": "手",
+     "strokeCount": 8,
+     "mainWord": [
+      "招手",
+      "ㄓㄠ.ㄕㄡˇ"
+     ],
+     "moreWords": [
+      [
+       "招呼",
+       "ㄓㄠ.ㄏㄨ"
+      ]
+     ],
+     "example": "媽媽在門口向我招手"
+    },
+    {
+     "char": "湯",
+     "zhuyin": "ㄊㄤ",
+     "radical": "水",
+     "strokeCount": 12,
+     "mainWord": [
+      "紅豆湯",
+      "ㄏㄨㄥˊ.ㄉㄡˋ.ㄊㄤ"
+     ],
+     "moreWords": [
+      [
+       "湯匙",
+       "ㄊㄤ.ㄔˊ"
+      ]
+     ],
+     "example": "奶奶煮的紅豆湯甜甜的"
+    },
+    {
+     "char": "拋",
+     "zhuyin": "ㄆㄠ",
+     "radical": "手",
+     "strokeCount": 8,
+     "mainWord": [
+      "拋球",
+      "ㄆㄠ.ㄑㄧㄡˊ"
+     ],
+     "moreWords": [
+      [
+       "拋開",
+       "ㄆㄠ.ㄎㄞ"
+      ]
+     ],
+     "example": "他把球高高拋向天空"
+    },
+    {
+     "char": "糧",
+     "zhuyin": "ㄌㄧㄤˊ",
+     "radical": "米",
+     "strokeCount": 18,
+     "mainWord": [
+      "食糧",
+      "ㄕˊ.ㄌㄧㄤˊ"
+     ],
+     "moreWords": [
+      [
+       "糧食",
+       "ㄌㄧㄤˊ.ㄕˊ"
+      ]
+     ],
+     "example": "農夫辛苦種出我們的糧食"
+    },
+    {
+     "char": "姐",
+     "zhuyin": "ㄐㄧㄝˇ",
+     "radical": "女",
+     "strokeCount": 8,
+     "mainWord": [
+      "姐姐",
+      "ㄐㄧㄝˇ.˙ㄐㄧㄝ"
+     ],
+     "moreWords": [
+      [
+       "姐妹",
+       "ㄐㄧㄝˇ.ㄇㄟˋ"
+      ]
+     ],
+     "example": "姐姐教我摺紙飛機"
+    },
+    {
+     "char": "爭",
+     "zhuyin": "ㄓㄥ",
+     "radical": "爪",
+     "strokeCount": 8,
+     "mainWord": [
+      "爭吵",
+      "ㄓㄥ.ㄔㄠˇ"
+     ],
+     "moreWords": [
+      [
+       "爭先",
+       "ㄓㄥ.ㄒㄧㄢ"
+      ]
+     ],
+     "example": "大家奮勇爭先完成比賽"
+    },
+    {
+     "char": "警",
+     "zhuyin": "ㄐㄧㄥˇ",
+     "radical": "言",
+     "strokeCount": 20,
+     "mainWord": [
+      "警察",
+      "ㄐㄧㄥˇ.ㄔㄚˊ"
+     ],
+     "moreWords": [
+      [
+       "警車",
+       "ㄐㄧㄥˇ.ㄔㄜ"
+      ]
+     ],
+     "example": "警察叔叔幫我們過馬路"
+    },
+    {
+     "char": "偷",
+     "zhuyin": "ㄊㄡ",
+     "radical": "人",
+     "strokeCount": 11,
+     "mainWord": [
+      "小偷",
+      "ㄒㄧㄠˇ.ㄊㄡ"
+     ],
+     "moreWords": [
+      [
+       "偷看",
+       "ㄊㄡ.ㄎㄢˋ"
+      ]
+     ],
+     "example": "我們玩警察抓小偷的遊戲"
+    },
+    {
+     "char": "則",
+     "zhuyin": "ㄗㄜˊ",
+     "radical": "刀",
+     "strokeCount": 9,
+     "mainWord": [
+      "原則",
+      "ㄩㄢˊ.ㄗㄜˊ"
+     ],
+     "moreWords": [
+      [
+       "規則",
+       "ㄍㄨㄟ.ㄗㄜˊ"
+      ]
+     ],
+     "example": "玩遊戲要遵守規則"
+    },
+    {
+     "char": "繩",
+     "zhuyin": "ㄕㄥˊ",
+     "radical": "糸",
+     "strokeCount": 19,
+     "mainWord": [
+      "跳繩",
+      "ㄊㄧㄠˋ.ㄕㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "繩子",
+       "ㄕㄥˊ.˙ㄗ"
+      ]
+     ],
+     "example": "她跳繩跳了一百下"
+    },
+    {
+     "char": "依",
+     "zhuyin": "ㄧ",
+     "radical": "人",
+     "strokeCount": 8,
+     "mainWord": [
+      "依依不捨",
+      "ㄧ.ㄧ.ㄅㄨˋ.ㄕㄜˇ"
+     ],
+     "moreWords": [
+      [
+       "依靠",
+       "ㄧ.ㄎㄠˋ"
+      ]
+     ],
+     "example": "小貓依在媽媽身邊睡覺"
+    },
+    {
+     "char": "捨",
+     "zhuyin": "ㄕㄜˇ",
+     "radical": "手",
+     "strokeCount": 11,
+     "mainWord": [
+      "捨不得",
+      "ㄕㄜˇ.ㄅㄨˋ.˙ㄉㄜ"
+     ],
+     "moreWords": [
+      [
+       "不捨",
+       "ㄅㄨˋ.ㄕㄜˇ"
+      ]
+     ],
+     "example": "我捨不得和好朋友分開"
+    },
+    {
+     "char": "束",
+     "zhuyin": "ㄕㄨˋ",
+     "radical": "木",
+     "strokeCount": 7,
+     "mainWord": [
+      "結束",
+      "ㄐㄧㄝˊ.ㄕㄨˋ"
+     ],
+     "moreWords": [
+      [
+       "一束花",
+       "ㄧ.ㄕㄨˋ.ㄏㄨㄚ"
+      ]
+     ],
+     "example": "我送給老師一束花"
+    },
+    {
+     "char": "暫",
+     "zhuyin": "ㄓㄢˋ",
+     "radical": "日",
+     "strokeCount": 15,
+     "mainWord": [
+      "暫停",
+      "ㄓㄢˋ.ㄊㄧㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "暫時",
+       "ㄓㄢˋ.ㄕˊ"
+      ]
+     ],
+     "example": "下雨了，比賽暫時停止"
+    },
+    {
+     "char": "幸",
+     "zhuyin": "ㄒㄧㄥˋ",
+     "radical": "干",
+     "strokeCount": 8,
+     "mainWord": [
+      "幸福",
+      "ㄒㄧㄥˋ.ㄈㄨˊ"
+     ],
+     "moreWords": [
+      [
+       "幸運",
+       "ㄒㄧㄥˋ.ㄩㄣˋ"
+      ]
+     ],
+     "example": "和家人一起吃飯很幸福"
+    }
+   ],
+   "textbookWords": [
+    "招招手",
+    "食糧",
+    "姐姐",
+    "爭吵",
+    "警察",
+    "小偷",
+    "跳繩",
+    "依依不捨",
+    "結束",
+    "暫停",
+    "幸福"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "放學後的公園",
+    "pages": [
+     "放學後，姐姐在校門口向我招招手。",
+     "回家喝完紅豆湯，我們帶著跳繩去公園。",
+     "大家玩警察抓小偷，不爭吵，遵守規則。",
+     "我把球拋給朋友，他接得又快又準。",
+     "天黑了，時間好像暫停一樣，我們依依不捨地結束遊戲，帶著精神食糧回家，覺得很幸福。"
+    ]
+   },
+   "storyMissingChars": []
+  },
+  {
+   "id": "kangxuan-g4-a-l03",
+   "lesson": 3,
+   "title": "我的籃球夢",
+   "theme": "加入籃球社，練習投籃實現夢想",
+   "chars": [
+    {
+     "char": "社",
+     "zhuyin": "ㄕㄜˋ",
+     "radical": "示",
+     "strokeCount": 7,
+     "mainWord": [
+      "社區",
+      "ㄕㄜˋ.ㄑㄩ"
+     ],
+     "moreWords": [
+      [
+       "社團",
+       "ㄕㄜˋ.ㄊㄨㄢˊ"
+      ]
+     ],
+     "example": "我加入了學校的籃球社團"
+    },
+    {
+     "char": "邀",
+     "zhuyin": "ㄧㄠ",
+     "radical": "辵",
+     "strokeCount": 17,
+     "mainWord": [
+      "邀約",
+      "ㄧㄠ.ㄩㄝ"
+     ],
+     "moreWords": [
+      [
+       "邀請",
+       "ㄧㄠ.ㄑㄧㄥˇ"
+      ]
+     ],
+     "example": "同學邀請我一起打球"
+    },
+    {
+     "char": "與",
+     "zhuyin": "ㄩˋ",
+     "radical": "臼",
+     "strokeCount": 14,
+     "mainWord": [
+      "參與",
+      "ㄘㄢ.ㄩˋ"
+     ],
+     "moreWords": [
+      [
+       "與會",
+       "ㄩˋ.ㄏㄨㄟˋ"
+      ]
+     ],
+     "example": "我很開心能參與這場比賽"
+    },
+    {
+     "char": "遙",
+     "zhuyin": "ㄧㄠˊ",
+     "radical": "辵",
+     "strokeCount": 14,
+     "mainWord": [
+      "遙遠",
+      "ㄧㄠˊ.ㄩㄢˇ"
+     ],
+     "moreWords": [
+      [
+       "遙不可及",
+       "ㄧㄠˊ.ㄅㄨˋ.ㄎㄜˇ.ㄐㄧˊ"
+      ]
+     ],
+     "example": "夢想不再遙不可及"
+    },
+    {
+     "char": "投",
+     "zhuyin": "ㄊㄡˊ",
+     "radical": "手",
+     "strokeCount": 7,
+     "mainWord": [
+      "投球",
+      "ㄊㄡˊ.ㄑㄧㄡˊ"
+     ],
+     "moreWords": [
+      [
+       "投入",
+       "ㄊㄡˊ.ㄖㄨˋ"
+      ]
+     ],
+     "example": "他專心投球，球進了籃框"
+    },
+    {
+     "char": "熟",
+     "zhuyin": "ㄕㄡˊ",
+     "radical": "火",
+     "strokeCount": 15,
+     "mainWord": [
+      "熟能生巧",
+      "ㄕㄡˊ.ㄋㄥˊ.ㄕㄥ.ㄑㄧㄠˇ"
+     ],
+     "moreWords": [
+      [
+       "熟悉",
+       "ㄕㄡˊ.ㄒㄧ"
+      ]
+     ],
+     "example": "多練習就會熟能生巧"
+    },
+    {
+     "char": "巧",
+     "zhuyin": "ㄑㄧㄠˇ",
+     "radical": "工",
+     "strokeCount": 5,
+     "mainWord": [
+      "巧妙",
+      "ㄑㄧㄠˇ.ㄇㄧㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "靈巧",
+       "ㄌㄧㄥˊ.ㄑㄧㄠˇ"
+      ]
+     ],
+     "example": "她的雙手很靈巧"
+    },
+    {
+     "char": "彈",
+     "zhuyin": "ㄊㄢˊ",
+     "radical": "弓",
+     "strokeCount": 15,
+     "mainWord": [
+      "彈琴",
+      "ㄊㄢˊ.ㄑㄧㄣˊ"
+     ],
+     "moreWords": [
+      [
+       "反彈",
+       "ㄈㄢˇ.ㄊㄢˊ"
+      ]
+     ],
+     "example": "球反彈到我的手邊"
+    },
+    {
+     "char": "曾",
+     "zhuyin": "ㄘㄥˊ",
+     "radical": "曰",
+     "strokeCount": 12,
+     "mainWord": [
+      "曾經",
+      "ㄘㄥˊ.ㄐㄧㄥ"
+     ],
+     "moreWords": [
+      [
+       "不曾",
+       "ㄅㄨˋ.ㄘㄥˊ"
+      ]
+     ],
+     "example": "我不曾放棄練習"
+    },
+    {
+     "char": "揮",
+     "zhuyin": "ㄏㄨㄟ",
+     "radical": "手",
+     "strokeCount": 12,
+     "mainWord": [
+      "指揮",
+      "ㄓˇ.ㄏㄨㄟ"
+     ],
+     "moreWords": [
+      [
+       "揮手",
+       "ㄏㄨㄟ.ㄕㄡˇ"
+      ]
+     ],
+     "example": "教練指揮我們練習運球"
+    },
+    {
+     "char": "彼",
+     "zhuyin": "ㄅㄧˇ",
+     "radical": "彳",
+     "strokeCount": 8,
+     "mainWord": [
+      "彼此",
+      "ㄅㄧˇ.ㄘˇ"
+     ],
+     "moreWords": [
+      [
+       "此起彼落",
+       "ㄘˇ.ㄑㄧˇ.ㄅㄧˇ.ㄌㄨㄛˋ"
+      ]
+     ],
+     "example": "加油聲此起彼落"
+    },
+    {
+     "char": "秒",
+     "zhuyin": "ㄇㄧㄠˇ",
+     "radical": "禾",
+     "strokeCount": 9,
+     "mainWord": [
+      "秒鐘",
+      "ㄇㄧㄠˇ.ㄓㄨㄥ"
+     ],
+     "moreWords": [
+      [
+       "分秒必爭",
+       "ㄈㄣ.ㄇㄧㄠˇ.ㄅㄧˋ.ㄓㄥ"
+      ]
+     ],
+     "example": "比賽最後五秒鐘最緊張"
+    },
+    {
+     "char": "喧",
+     "zhuyin": "ㄒㄩㄢ",
+     "radical": "口",
+     "strokeCount": 12,
+     "mainWord": [
+      "喧鬧",
+      "ㄒㄩㄢ.ㄋㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "喧嘩",
+       "ㄒㄩㄢ.ㄏㄨㄚˊ"
+      ]
+     ],
+     "example": "球場邊十分喧鬧"
+    },
+    {
+     "char": "優",
+     "zhuyin": "ㄧㄡ",
+     "radical": "人",
+     "strokeCount": 17,
+     "mainWord": [
+      "優美",
+      "ㄧㄡ.ㄇㄟˇ"
+     ],
+     "moreWords": [
+      [
+       "優秀",
+       "ㄧㄡ.ㄒㄧㄡˋ"
+      ]
+     ],
+     "example": "她的投籃姿勢很優美"
+    },
+    {
+     "char": "弧",
+     "zhuyin": "ㄏㄨˊ",
+     "radical": "弓",
+     "strokeCount": 8,
+     "mainWord": [
+      "弧線",
+      "ㄏㄨˊ.ㄒㄧㄢˋ"
+     ],
+     "moreWords": [
+      [
+       "圓弧",
+       "ㄩㄢˊ.ㄏㄨˊ"
+      ]
+     ],
+     "example": "球在空中畫出一道弧線"
+    }
+   ],
+   "textbookWords": [
+    "邀約",
+    "遙不可及",
+    "熟能生巧",
+    "反彈",
+    "指揮",
+    "此起彼落",
+    "喧鬧",
+    "優美",
+    "不曾",
+    "弧線"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "小明的籃球夢",
+    "pages": [
+     "同學邀約小明加入籃球社，他決定參與。",
+     "一開始籃框看起來遙不可及，投球總是反彈回來。",
+     "教練指揮大家練習，說熟能生巧。",
+     "比賽最後五秒鐘，加油聲此起彼落，球場十分喧鬧。",
+     "小明不曾放棄，他投出優美的弧線，球進了，大家歡呼起來。"
+    ]
+   },
+   "storyMissingChars": []
+  },
+  {
+   "id": "kangxuan-g4-a-l04",
+   "lesson": 4,
+   "title": "永遠的馬偕",
+   "theme": "馬偕在臺灣行醫辦學的故事",
+   "chars": [
+    {
+     "char": "偕",
+     "zhuyin": "ㄐㄧㄝ",
+     "radical": "人",
+     "strokeCount": 11,
+     "mainWord": [
+      "馬偕",
+      "ㄇㄚˇ.ㄐㄧㄝ"
+     ],
+     "moreWords": [
+      [
+       "偕同",
+       "ㄒㄧㄝˊ.ㄊㄨㄥˊ"
+      ]
+     ],
+     "example": "馬偕來到臺灣幫助居民"
+    },
+    {
+     "char": "醫",
+     "zhuyin": "ㄧ",
+     "radical": "酉",
+     "strokeCount": 18,
+     "mainWord": [
+      "醫生",
+      "ㄧ.ㄕㄥ"
+     ],
+     "moreWords": [
+      [
+       "醫院",
+       "ㄧ.ㄩㄢˋ"
+      ]
+     ],
+     "example": "醫生細心照顧病人"
+    },
+    {
+     "char": "命",
+     "zhuyin": "ㄇㄧㄥˋ",
+     "radical": "口",
+     "strokeCount": 8,
+     "mainWord": [
+      "生命",
+      "ㄕㄥ.ㄇㄧㄥˋ"
+     ],
+     "moreWords": [
+      [
+       "保命",
+       "ㄅㄠˇ.ㄇㄧㄥˋ"
+      ]
+     ],
+     "example": "生命很可貴，要好好珍惜"
+    },
+    {
+     "char": "奉",
+     "zhuyin": "ㄈㄥˋ",
+     "radical": "大",
+     "strokeCount": 8,
+     "mainWord": [
+      "奉獻",
+      "ㄈㄥˋ.ㄒㄧㄢˋ"
+     ],
+     "moreWords": [
+      [
+       "奉茶",
+       "ㄈㄥˋ.ㄔㄚˊ"
+      ]
+     ],
+     "example": "他把一生奉獻給教育"
+    },
+    {
+     "char": "獻",
+     "zhuyin": "ㄒㄧㄢˋ",
+     "radical": "犬",
+     "strokeCount": 20,
+     "mainWord": [
+      "奉獻",
+      "ㄈㄥˋ.ㄒㄧㄢˋ"
+     ],
+     "moreWords": [
+      [
+       "獻花",
+       "ㄒㄧㄢˋ.ㄏㄨㄚ"
+      ]
+     ],
+     "example": "我們向老師獻花道謝"
+    },
+    {
+     "char": "療",
+     "zhuyin": "ㄌㄧㄠˊ",
+     "radical": "疒",
+     "strokeCount": 17,
+     "mainWord": [
+      "治療",
+      "ㄓˋ.ㄌㄧㄠˊ"
+     ],
+     "moreWords": [
+      [
+       "療癒",
+       "ㄌㄧㄠˊ.ㄩˋ"
+      ]
+     ],
+     "example": "醫生治療生病的孩子"
+    },
+    {
+     "char": "衛",
+     "zhuyin": "ㄨㄟˋ",
+     "radical": "行",
+     "strokeCount": 15,
+     "mainWord": [
+      "衛生",
+      "ㄨㄟˋ.ㄕㄥ"
+     ],
+     "moreWords": [
+      [
+       "守衛",
+       "ㄕㄡˇ.ㄨㄟˋ"
+      ]
+     ],
+     "example": "勤洗手是保持衛生的好習慣"
+    },
+    {
+     "char": "藥",
+     "zhuyin": "ㄧㄠˋ",
+     "radical": "艸",
+     "strokeCount": 19,
+     "mainWord": [
+      "藥品",
+      "ㄧㄠˋ.ㄆㄧㄣˇ"
+     ],
+     "moreWords": [
+      [
+       "仙藥",
+       "ㄒㄧㄢ.ㄧㄠˋ"
+      ]
+     ],
+     "example": "藥品要放在小朋友拿不到的地方"
+    },
+    {
+     "char": "治",
+     "zhuyin": "ㄓˋ",
+     "radical": "水",
+     "strokeCount": 8,
+     "mainWord": [
+      "治病",
+      "ㄓˋ.ㄅㄧㄥˋ"
+     ],
+     "moreWords": [
+      [
+       "治療",
+       "ㄓˋ.ㄌㄧㄠˊ"
+      ]
+     ],
+     "example": "醫生治病救人"
+    },
+    {
+     "char": "翻",
+     "zhuyin": "ㄈㄢ",
+     "radical": "羽",
+     "strokeCount": 18,
+     "mainWord": [
+      "翻山越嶺",
+      "ㄈㄢ.ㄕㄢ.ㄩㄝˋ.ㄌㄧㄥˇ"
+     ],
+     "moreWords": [
+      [
+       "翻唱",
+       "ㄈㄢ.ㄔㄤˋ"
+      ]
+     ],
+     "example": "他們翻山越嶺去看病人"
+    },
+    {
+     "char": "嶺",
+     "zhuyin": "ㄌㄧㄥˇ",
+     "radical": "山",
+     "strokeCount": 17,
+     "mainWord": [
+      "山嶺",
+      "ㄕㄢ.ㄌㄧㄥˇ"
+     ],
+     "moreWords": [
+      [
+       "翻山越嶺",
+       "ㄈㄢ.ㄕㄢ.ㄩㄝˋ.ㄌㄧㄥˇ"
+      ]
+     ],
+     "example": "山嶺上開滿了小花"
+    },
+    {
+     "char": "捐",
+     "zhuyin": "ㄐㄩㄢ",
+     "radical": "手",
+     "strokeCount": 10,
+     "mainWord": [
+      "捐錢",
+      "ㄐㄩㄢ.ㄑㄧㄢˊ"
+     ],
+     "moreWords": [
+      [
+       "捐款",
+       "ㄐㄩㄢ.ㄎㄨㄢˇ"
+      ]
+     ],
+     "example": "大家捐錢幫助需要的人"
+    },
+    {
+     "char": "宿",
+     "zhuyin": "ㄙㄨˋ",
+     "radical": "宀",
+     "strokeCount": 11,
+     "mainWord": [
+      "食宿",
+      "ㄕˊ.ㄙㄨˋ"
+     ],
+     "moreWords": [
+      [
+       "住宿",
+       "ㄓㄨˋ.ㄙㄨˋ"
+      ]
+     ],
+     "example": "旅行時食宿要先安排好"
+    },
+    {
+     "char": "堂",
+     "zhuyin": "ㄊㄤˊ",
+     "radical": "土",
+     "strokeCount": 11,
+     "mainWord": [
+      "學堂",
+      "ㄒㄩㄝˊ.ㄊㄤˊ"
+     ],
+     "moreWords": [
+      [
+       "教堂",
+       "ㄐㄧㄠˋ.ㄊㄤˊ"
+      ]
+     ],
+     "example": "孩子們在學堂裡讀書"
+    },
+    {
+     "char": "濃",
+     "zhuyin": "ㄋㄨㄥˊ",
+     "radical": "水",
+     "strokeCount": 16,
+     "mainWord": [
+      "濃濃",
+      "ㄋㄨㄥˊ.ㄋㄨㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "濃厚",
+       "ㄋㄨㄥˊ.ㄏㄡˋ"
+      ]
+     ],
+     "example": "空氣中有濃濃的花香"
+    }
+   ],
+   "textbookWords": [
+    "馬偕",
+    "醫院",
+    "生命",
+    "奉獻",
+    "醫療",
+    "衛生",
+    "藥品",
+    "治病",
+    "翻山越嶺",
+    "捐錢",
+    "食宿",
+    "學堂",
+    "濃濃"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "馬偕的故事",
+    "pages": [
+     "馬偕從加拿大來到臺灣，決心奉獻一生。",
+     "他翻山越嶺到各地治病，教大家注意衛生。",
+     "他設立醫院治療病人，免費給藥，也辦學堂讓孩子讀書，還安排食宿。",
+     "人們捐錢幫助他，濃濃的情意讓人感動。",
+     "馬偕珍惜每個生命，他的愛心永遠留在大家心中。"
+    ]
+   },
+   "storyMissingChars": []
+  }
+ ],
+ "askZhuyinDecisions": [
+  [
+   "kangxuan-g4-a-l01",
+   "詞",
+   "遨遊",
+   "ㄠˊ ㄧㄡˊ"
+  ],
+  [
+   "kangxuan-g4-a-l01",
+   "詞",
+   "水陸",
+   "ㄕㄨㄟˇ ㄌㄨˋ"
+  ],
+  [
+   "kangxuan-g4-a-l01",
+   "字",
+   "溜",
+   "ㄌㄧㄡ"
+  ],
+  [
+   "kangxuan-g4-a-l01",
+   "字",
+   "遨",
+   "ㄠˊ"
+  ],
+  [
+   "kangxuan-g4-a-l02",
+   "詞",
+   "招招手",
+   "ㄓㄠ ˙ㄓㄠ ㄕㄡˇ"
+  ],
+  [
+   "kangxuan-g4-a-l02",
+   "詞",
+   "食糧",
+   "ㄕˊ ㄌㄧㄤˊ"
+  ],
+  [
+   "kangxuan-g4-a-l03",
+   "詞",
+   "不曾",
+   "ㄅㄨˋ ㄘㄥˊ"
+  ],
+  [
+   "kangxuan-g4-a-l03",
+   "字",
+   "與",
+   "ㄩˋ"
+  ],
+  [
+   "kangxuan-g4-a-l03",
+   "字",
+   "秒",
+   "ㄇㄧㄠˇ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "馬偕",
+   "ㄇㄚˇ ㄐㄧㄝ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "醫療",
+   "ㄧ ㄌㄧㄠˊ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "藥品",
+   "ㄧㄠˋ ㄆㄧㄣˇ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "翻山越嶺",
+   "ㄈㄢ ㄕㄢ ㄩㄝˋ ㄌㄧㄥˇ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "捐錢",
+   "ㄐㄩㄢ ㄑㄧㄢˊ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "食宿",
+   "ㄕˊ ㄙㄨˋ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "詞",
+   "濃濃",
+   "ㄋㄨㄥˊ ㄋㄨㄥˊ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "字",
+   "偕",
+   "ㄐㄧㄝ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "字",
+   "嶺",
+   "ㄌㄧㄥˇ"
+  ],
+  [
+   "kangxuan-g4-a-l04",
+   "字",
+   "宿",
+   "ㄙㄨˋ"
+  ]
+ ],
+ "quizNote": "測驗句沿用例句同一句（產生器接線時產出）；例句、故事自產。",
+ "artNote": "圖自產，每課25張（cover1+例句圖15+故事5+備用4），512x512 WebP，.b64 待 assets.decode，路徑 public/art/kangxuan-g4-a-l0N/*.webp.b64",
+ "storyNote": "故事為圖文先行草稿（storyDraft），課檔產生器接線產生 public/content 正式課檔時轉為 story 並與正式內容逐字對帳；正式課檔未產生前不冒充正式故事。"
+}

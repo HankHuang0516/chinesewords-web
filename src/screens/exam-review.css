@@ -308,3 +308,11 @@
   background: #fff; border: 2px solid var(--line); border-radius: var(--radius-tag);
 }
 .exam-draw-count .exam-note { flex: 1 0 100%; margin: 0; }
+
+/* 看板卡 1532：低分檢視沒過字格的直式注音＋「描寫這些字」鈕 */
+#root .exam-rewrite-chip { display: inline-flex; align-items: center; gap: 4px; }
+#root .exam-rewrite-char { font-size: 1.35em; line-height: 1; }
+.exam-zhuyin-vertical { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding-right: 0.72em; color: #6c3fd4; font-size: 0.82em; line-height: 1.12; }
+.exam-zhuyin-tone { position: absolute; right: 0; top: 34%; }
+.exam-zhuyin-tone-light { line-height: 0.7; }
+#root .exam-trace-review { background: #e7f6df; border-color: #4da33a; color: #245c1c; }
