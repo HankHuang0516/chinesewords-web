@@ -1,0 +1,2147 @@
+[
+ {
+  "id": "nani-g2-b-l10-char-03",
+  "text": "願，許願的願",
+  "zhuyin": "ㄩㄢˋ， ㄒㄩˇ ㄩㄢˋ ˙ㄉㄜ ㄩㄢˋ",
+  "kind": "char",
+  "lesson": "nani-g2-b-l10",
+  "file": "public/voice/nani-g2-b-l10/nani-g2-b-l10-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l10-word-05",
+  "text": "許願",
+  "zhuyin": "ㄒㄩˇ ㄩㄢˋ",
+  "kind": "word",
+  "lesson": "nani-g2-b-l10",
+  "file": "public/voice/nani-g2-b-l10/nani-g2-b-l10-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-b-l01-word-04",
+  "text": "不願",
+  "zhuyin": "ㄅㄨˋ ㄩㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g3-b-l01",
+  "file": "public/voice/hanlin-g3-b-l01/hanlin-g3-b-l01-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l08-word-03",
+  "text": "早晨",
+  "zhuyin": "ㄗㄠˇ ㄔㄣˊ",
+  "kind": "word",
+  "lesson": "hanlin-g2-b-l08",
+  "file": "public/voice/hanlin-g2-b-l08/hanlin-g2-b-l08-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l08-sent-04",
+  "text": "清晨的空氣特別新鮮",
+  "zhuyin": "ㄑㄧㄥ ㄔㄣˊ ˙ㄉㄜ ㄎㄨㄥ ㄑㄧˋ ㄊㄜˋ ㄅㄧㄝˊ ㄒㄧㄣ ㄒㄧㄢ",
+  "kind": "sentence",
+  "lesson": "hanlin-g2-b-l08",
+  "file": "public/voice/hanlin-g2-b-l08/hanlin-g2-b-l08-sent-04.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l02-word-10",
+  "text": "稻苗",
+  "zhuyin": "ㄉㄠˋ ㄇㄧㄠˊ",
+  "kind": "word",
+  "lesson": "hanlin-g1-b-l02",
+  "file": "public/voice/hanlin-g1-b-l02/hanlin-g1-b-l02-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-b-l02-wordx-04",
+  "text": "徐徐",
+  "zhuyin": "ㄒㄩˊ ㄒㄩˊ",
+  "kind": "word",
+  "lesson": "nani-g5-b-l02",
+  "file": "public/voice/nani-g5-b-l02/nani-g5-b-l02-wordx-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-b-l08-word-06",
+  "text": "不疾不徐",
+  "zhuyin": "ㄅㄨˋ ㄐㄧˊ ㄅㄨˋ ㄒㄩˊ",
+  "kind": "word",
+  "lesson": "hanlin-g3-b-l08",
+  "file": "public/voice/hanlin-g3-b-l08/hanlin-g3-b-l08-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l01-char-05",
+  "text": "嫩，嫩葉的嫩",
+  "zhuyin": "ㄋㄣˋ， ㄋㄣˋ ㄧㄝˋ ˙ㄉㄜ ㄋㄣˋ",
+  "kind": "char",
+  "lesson": "nani-g4-a-l01",
+  "file": "public/voice/nani-g4-a-l01/nani-g4-a-l01-char-05.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l01-word-08",
+  "text": "嫩葉",
+  "zhuyin": "ㄋㄣˋ ㄧㄝˋ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l01",
+  "file": "public/voice/nani-g4-a-l01/nani-g4-a-l01-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l01-word-09",
+  "text": "嫩芽",
+  "zhuyin": "ㄋㄣˋ ㄧㄚˊ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l01",
+  "file": "public/voice/nani-g4-a-l01/nani-g4-a-l01-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-11",
+  "text": "築，建築的築",
+  "zhuyin": "ㄓㄨˊ， ㄐㄧㄢˋ ㄓㄨˊ ˙ㄉㄜ ㄓㄨˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-11.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l12-word-19",
+  "text": "建築",
+  "zhuyin": "ㄐㄧㄢˋ ㄓㄨˊ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l12",
+  "file": "public/voice/nani-g3-b-l12/nani-g3-b-l12-word-19.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l11-char-10",
+  "text": "巢，築巢的巢",
+  "zhuyin": "ㄔㄠˊ， ㄓㄨˊ ㄔㄠˊ ˙ㄉㄜ ㄔㄠˊ",
+  "kind": "char",
+  "lesson": "nani-g3-b-l11",
+  "file": "public/voice/nani-g3-b-l11/nani-g3-b-l11-char-10.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l11-word-16",
+  "text": "築巢",
+  "zhuyin": "ㄓㄨˊ ㄔㄠˊ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l11",
+  "file": "public/voice/nani-g3-b-l11/nani-g3-b-l11-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l11-w837-02",
+  "text": "鳥巢",
+  "zhuyin": "ㄋㄧㄠˇ ㄔㄠˊ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l11",
+  "file": "public/voice/nani-g3-b-l11/nani-g3-b-l11-w837-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l07-word-28",
+  "text": "真誠",
+  "zhuyin": "ㄓㄣ ㄔㄥˊ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l07",
+  "file": "public/voice/nani-g4-b-l07/nani-g4-b-l07-word-28.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l07-char-04",
+  "text": "爛，燦爛的爛",
+  "zhuyin": "ㄌㄢˋ， ㄘㄢˋ ㄌㄢˋ ˙ㄉㄜ ㄌㄢˋ",
+  "kind": "char",
+  "lesson": "nani-g3-b-l07",
+  "file": "public/voice/nani-g3-b-l07/nani-g3-b-l07-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l07-word-05",
+  "text": "燦爛",
+  "zhuyin": "ㄘㄢˋ ㄌㄢˋ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l07",
+  "file": "public/voice/nani-g3-b-l07/nani-g3-b-l07-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l11-word-21",
+  "text": "腐爛",
+  "zhuyin": "ㄈㄨˇ ㄌㄢˋ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l11",
+  "file": "public/voice/nani-g3-b-l11/nani-g3-b-l11-word-21.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g5-b-l03-word-11",
+  "text": "杜鵑花",
+  "zhuyin": "ㄉㄨˋ ㄐㄩㄢ ㄏㄨㄚ",
+  "kind": "word",
+  "lesson": "hanlin-g5-b-l03",
+  "file": "public/voice/hanlin-g5-b-l03/hanlin-g5-b-l03-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g5-b-l03-word-09",
+  "text": "杜鵑",
+  "zhuyin": "ㄉㄨˋ ㄐㄩㄢ",
+  "kind": "word",
+  "lesson": "hanlin-g5-b-l03",
+  "file": "public/voice/hanlin-g5-b-l03/hanlin-g5-b-l03-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l11-word-13",
+  "text": "嘗鮮",
+  "zhuyin": "ㄔㄤˊ ㄒㄧㄢ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l11",
+  "file": "public/voice/hanlin-g4-a-l11/hanlin-g4-a-l11-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l04-word-10",
+  "text": "閃耀",
+  "zhuyin": "ㄕㄢˇ ㄧㄠˋ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l04",
+  "file": "public/voice/nani-g5-a-l04/nani-g5-a-l04-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l04-char-01",
+  "text": "翔，飛翔的翔",
+  "zhuyin": "ㄒㄧㄤˊ， ㄈㄟ ㄒㄧㄤˊ ˙ㄉㄜ ㄒㄧㄤˊ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l04",
+  "file": "public/voice/hanlin-g4-a-l04/hanlin-g4-a-l04-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l01-word-27",
+  "text": "飛翔",
+  "zhuyin": "ㄈㄟ ㄒㄧㄤˊ",
+  "kind": "word",
+  "lesson": "hanlin-g2-b-l01",
+  "file": "public/voice/hanlin-g2-b-l01/hanlin-g2-b-l01-word-27.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l04-word-02",
+  "text": "滑翔",
+  "zhuyin": "ㄏㄨㄚˊ ㄒㄧㄤˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l04",
+  "file": "public/voice/hanlin-g4-a-l04/hanlin-g4-a-l04-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l07-char-03",
+  "text": "燦，燦爛的燦",
+  "zhuyin": "ㄘㄢˋ， ㄘㄢˋ ㄌㄢˋ ˙ㄉㄜ ㄘㄢˋ",
+  "kind": "char",
+  "lesson": "nani-g3-b-l07",
+  "file": "public/voice/nani-g3-b-l07/nani-g3-b-l07-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l01-word-17",
+  "text": "金燦燦",
+  "zhuyin": "ㄐㄧㄣ ㄘㄢˋ ㄘㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l01",
+  "file": "public/voice/hanlin-g4-b-l01/hanlin-g4-b-l01-word-17.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l01-char-15",
+  "text": "豔陽",
+  "zhuyin": "ㄧㄢˋ ㄧㄤˊ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l01",
+  "file": "public/voice/hanlin-g6-b-l01/hanlin-g6-b-l01-char-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l01"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l08-char-02",
+  "text": "披，披風的披",
+  "zhuyin": "ㄆㄧ， ㄆㄧ ㄈㄥ ˙ㄉㄜ ㄆㄧ",
+  "kind": "char",
+  "lesson": "nani-g4-a-l08",
+  "file": "public/voice/nani-g4-a-l08/nani-g4-a-l08-char-02.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l08-word-03",
+  "text": "披風",
+  "zhuyin": "ㄆㄧ ㄈㄥ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l08",
+  "file": "public/voice/nani-g4-a-l08/nani-g4-a-l08-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l08-word-04",
+  "text": "披肩",
+  "zhuyin": "ㄆㄧ ㄐㄧㄢ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l08",
+  "file": "public/voice/nani-g4-a-l08/nani-g4-a-l08-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l05-word-06",
+  "text": "輕紗",
+  "zhuyin": "ㄑㄧㄥ ㄕㄚ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l05",
+  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l05-word-05",
+  "text": "白紗",
+  "zhuyin": "ㄅㄞˊ ㄕㄚ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l05",
+  "file": "public/voice/hanlin-g4-b-l05/hanlin-g4-b-l05-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l12-char-13",
+  "text": "順，順利的順",
+  "zhuyin": "ㄕㄨㄣˋ， ㄕㄨㄣˋ ㄌㄧˋ ˙ㄉㄜ ㄕㄨㄣˋ",
+  "kind": "char",
+  "lesson": "nani-g4-b-l12",
+  "file": "public/voice/nani-g4-b-l12/nani-g4-b-l12-char-13.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l12-word-24",
+  "text": "順利",
+  "zhuyin": "ㄕㄨㄣˋ ㄌㄧˋ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l12",
+  "file": "public/voice/nani-g4-b-l12/nani-g4-b-l12-word-24.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-word-09",
+  "text": "垂直",
+  "zhuyin": "ㄔㄨㄟˊ ㄓˊ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l09-char-01",
+  "text": "股，一股的股",
+  "zhuyin": "ㄍㄨˇ， ㄧ ㄍㄨˇ ˙ㄉㄜ ㄍㄨˇ",
+  "kind": "char",
+  "lesson": "nani-g5-a-l09",
+  "file": "public/voice/nani-g5-a-l09/nani-g5-a-l09-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l09-word-01",
+  "text": "一股",
+  "zhuyin": "ㄧ ㄍㄨˇ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l09",
+  "file": "public/voice/nani-g5-a-l09/nani-g5-a-l09-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l09-wordx-09",
+  "text": "股票",
+  "zhuyin": "ㄍㄨˇ ㄆㄧㄠˋ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l09",
+  "file": "public/voice/nani-g5-a-l09/nani-g5-a-l09-wordx-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l03-word-02",
+  "text": "清涼",
+  "zhuyin": "ㄑㄧㄥ ㄌㄧㄤˊ",
+  "kind": "word",
+  "lesson": "hanlin-g1-b-l03",
+  "file": "public/voice/hanlin-g1-b-l03/hanlin-g1-b-l03-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l03-word-01",
+  "text": "涼快",
+  "zhuyin": "ㄌㄧㄤˊ ㄎㄨㄞˋ",
+  "kind": "word",
+  "lesson": "hanlin-g1-b-l03",
+  "file": "public/voice/hanlin-g1-b-l03/hanlin-g1-b-l03-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g1-b-l10-word-07",
+  "text": "覺得",
+  "zhuyin": "ㄐㄩㄝˊ ˙ㄉㄜ",
+  "kind": "word",
+  "lesson": "nani-g1-b-l10",
+  "file": "public/voice/nani-g1-b-l10/nani-g1-b-l10-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l09-char-14",
+  "text": "舒，舒服的舒",
+  "zhuyin": "ㄕㄨ， ㄕㄨ ㄈㄨˊ ˙ㄉㄜ ㄕㄨ",
+  "kind": "char",
+  "lesson": "nani-g2-a-l09",
+  "file": "public/voice/nani-g2-a-l09/nani-g2-a-l09-char-14.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l09-word-25",
+  "text": "舒服",
+  "zhuyin": "ㄕㄨ ㄈㄨˊ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l09",
+  "file": "public/voice/nani-g2-a-l09/nani-g2-a-l09-word-25.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-b-l09-word-09",
+  "text": "舒展",
+  "zhuyin": "ㄕㄨ ㄓㄢˇ",
+  "kind": "word",
+  "lesson": "hanlin-g4-b-l09",
+  "file": "public/voice/hanlin-g4-b-l09/hanlin-g4-b-l09-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l05-char-14",
+  "text": "味，味道的味",
+  "zhuyin": "ㄨㄟˋ， ㄨㄟˋ ㄉㄠˋ ˙ㄉㄜ ㄨㄟˋ",
+  "kind": "char",
+  "lesson": "nani-g2-b-l05",
+  "file": "public/voice/nani-g2-b-l05/nani-g2-b-l05-char-14.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l07-word-11",
+  "text": "味道",
+  "zhuyin": "ㄨㄟˋ ㄉㄠˋ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l07",
+  "file": "public/voice/hanlin-g2-a-l07/hanlin-g2-a-l07-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l07-word-09",
+  "text": "香味",
+  "zhuyin": "ㄒㄧㄤ ㄨㄟˋ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l07",
+  "file": "public/voice/hanlin-g2-a-l07/hanlin-g2-a-l07-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l08-char-08",
+  "text": "軟，柔軟的軟",
+  "zhuyin": "ㄖㄨㄢˇ， ㄖㄡˊ ㄖㄨㄢˇ ˙ㄉㄜ ㄖㄨㄢˇ",
+  "kind": "char",
+  "lesson": "hanlin-g2-a-l08",
+  "file": "public/voice/hanlin-g2-a-l08/hanlin-g2-a-l08-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l10-word-21",
+  "text": "柔軟",
+  "zhuyin": "ㄖㄡˊ ㄖㄨㄢˇ",
+  "kind": "word",
+  "lesson": "hanlin-g1-b-l10",
+  "file": "public/voice/hanlin-g1-b-l10/hanlin-g1-b-l10-word-21.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l08-word-11",
+  "text": "軟糖",
+  "zhuyin": "ㄖㄨㄢˇ ㄊㄤˊ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l08",
+  "file": "public/voice/hanlin-g2-a-l08/hanlin-g2-a-l08-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-a-l09-char-06",
+  "text": "踩，踩高蹺的踩",
+  "zhuyin": "ㄘㄞˇ， ㄘㄞˇ ㄍㄠ ㄑㄧㄠ ˙ㄉㄜ ㄘㄞˇ",
+  "kind": "char",
+  "lesson": "hanlin-g3-a-l09",
+  "file": "public/voice/hanlin-g3-a-l09/hanlin-g3-a-l09-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l09-word-10",
+  "text": "踩高蹺",
+  "zhuyin": "ㄘㄞˇ ㄍㄠ ㄑㄧㄠ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l09",
+  "file": "public/voice/nani-g2-a-l09/nani-g2-a-l09-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-b-l09-char-12",
+  "text": "陷，陷阱的陷",
+  "zhuyin": "ㄒㄧㄢˋ， ㄒㄧㄢˋ ㄐㄧㄥˇ ˙ㄉㄜ ㄒㄧㄢˋ",
+  "kind": "char",
+  "lesson": "hanlin-g6-b-l09",
+  "file": "public/voice/hanlin-g6-b-l09/hanlin-g6-b-l09-char-12.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l12-word-16",
+  "text": "陷阱",
+  "zhuyin": "ㄒㄧㄢˋ ㄐㄧㄥˇ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l12",
+  "file": "public/voice/nani-g4-b-l12/nani-g4-b-l12-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l12-word-15",
+  "text": "陷入",
+  "zhuyin": "ㄒㄧㄢˋ ㄖㄨˋ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l12",
+  "file": "public/voice/nani-g4-b-l12/nani-g4-b-l12-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l12-sent-08",
+  "text": "車輪陷進泥巴裡了",
+  "zhuyin": "ㄔㄜ ㄌㄨㄣˊ ㄒㄧㄢˋ ㄐㄧㄣˋ ㄋㄧˊ ㄅㄚ ㄌㄧˇ ˙ㄌㄜ",
+  "kind": "sentence",
+  "lesson": "nani-g4-b-l12",
+  "file": "public/voice/nani-g4-b-l12/nani-g4-b-l12-sent-08.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g1-b-l10-char-12",
+  "text": "連，連忙的連",
+  "zhuyin": "ㄌㄧㄢˊ， ㄌㄧㄢˊ ㄇㄤˊ ˙ㄉㄜ ㄌㄧㄢˊ",
+  "kind": "char",
+  "lesson": "nani-g1-b-l10",
+  "file": "public/voice/nani-g1-b-l10/nani-g1-b-l10-char-12.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g1-b-l10-word-20",
+  "text": "連忙",
+  "zhuyin": "ㄌㄧㄢˊ ㄇㄤˊ",
+  "kind": "word",
+  "lesson": "nani-g1-b-l10",
+  "file": "public/voice/nani-g1-b-l10/nani-g1-b-l10-word-20.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-a-l10-w837-01",
+  "text": "連續",
+  "zhuyin": "ㄌㄧㄢˊ ㄒㄩˋ",
+  "kind": "word",
+  "lesson": "hanlin-g3-a-l10",
+  "file": "public/voice/hanlin-g3-a-l10/hanlin-g3-a-l10-w837-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l07-char-11",
+  "text": "摺，摺紙的摺",
+  "zhuyin": "ㄓㄜˊ， ㄓㄜˊ ㄓˇ ˙ㄉㄜ ㄓㄜˊ",
+  "kind": "char",
+  "lesson": "nani-g3-a-l07",
+  "file": "public/voice/nani-g3-a-l07/nani-g3-a-l07-char-11.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l07-w837-02",
+  "text": "摺紙",
+  "zhuyin": "ㄓㄜˊ ㄓˇ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l07",
+  "file": "public/voice/nani-g3-a-l07/nani-g3-a-l07-w837-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l07-word-22",
+  "text": "摺成",
+  "zhuyin": "ㄓㄜˊ ㄔㄥˊ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l07",
+  "file": "public/voice/nani-g3-a-l07/nani-g3-a-l07-word-22.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l08-char-07",
+  "text": "撐，撐傘的撐",
+  "zhuyin": "ㄔㄥ， ㄔㄥ ㄙㄢˇ ˙ㄉㄜ ㄔㄥ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l08",
+  "file": "public/voice/hanlin-g4-a-l08/hanlin-g4-a-l08-char-07.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l07-word-02",
+  "text": "撐傘",
+  "zhuyin": "ㄔㄥ ㄙㄢˇ",
+  "kind": "word",
+  "lesson": "nani-g2-b-l07",
+  "file": "public/voice/nani-g2-b-l07/nani-g2-b-l07-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l03-word-28",
+  "text": "支撐",
+  "zhuyin": "ㄓ ㄔㄥ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l03",
+  "file": "public/voice/nani-g4-a-l03/nani-g4-a-l03-word-28.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l06-char-06",
+  "text": "溝，水溝的溝",
+  "zhuyin": "ㄍㄡ， ㄕㄨㄟˇ ㄍㄡ ˙ㄉㄜ ㄍㄡ",
+  "kind": "char",
+  "lesson": "nani-g5-a-l06",
+  "file": "public/voice/nani-g5-a-l06/nani-g5-a-l06-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l06-word-06",
+  "text": "水溝",
+  "zhuyin": "ㄕㄨㄟˇ ㄍㄡ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l06",
+  "file": "public/voice/nani-g5-a-l06/nani-g5-a-l06-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l06-wordx-06",
+  "text": "溝通",
+  "zhuyin": "ㄍㄡ ㄊㄨㄥ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l06",
+  "file": "public/voice/nani-g5-a-l06/nani-g5-a-l06-wordx-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l02"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l12-word-07",
+  "text": "髮型",
+  "zhuyin": "ㄈㄚˇ ㄒㄧㄥˊ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l12",
+  "file": "public/voice/nani-g2-a-l12/nani-g2-a-l12-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l03-word-01",
+  "text": "鏡頭",
+  "zhuyin": "ㄐㄧㄥˋ ㄊㄡˊ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l03",
+  "file": "public/voice/hanlin-g4-a-l03/hanlin-g4-a-l03-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l10-word-18",
+  "text": "書架",
+  "zhuyin": "ㄕㄨ ㄐㄧㄚˋ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l10",
+  "file": "public/voice/nani-g4-a-l10/nani-g4-a-l10-word-18.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l02-word-09",
+  "text": "打架",
+  "zhuyin": "ㄉㄚˇ ㄐㄧㄚˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l02",
+  "file": "public/voice/hanlin-g4-a-l02/hanlin-g4-a-l02-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l10-sent-09",
+  "text": "書架上放滿了故事書",
+  "zhuyin": "ㄕㄨ ㄐㄧㄚˋ ㄕㄤˋ ㄈㄤˋ ㄇㄢˇ ˙ㄌㄜ ㄍㄨˋ ㄕˋ ㄕㄨ",
+  "kind": "sentence",
+  "lesson": "nani-g4-a-l10",
+  "file": "public/voice/nani-g4-a-l10/nani-g4-a-l10-sent-09.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l04-char-12",
+  "text": "拾，收拾的拾",
+  "zhuyin": "ㄕˊ， ㄕㄡ ㄕˊ ˙ㄉㄜ ㄕˊ",
+  "kind": "char",
+  "lesson": "nani-g2-a-l04",
+  "file": "public/voice/nani-g2-a-l04/nani-g2-a-l04-char-12.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l05-word-05",
+  "text": "收拾",
+  "zhuyin": "ㄕㄡ ㄕˊ",
+  "kind": "word",
+  "lesson": "hanlin-g2-b-l05",
+  "file": "public/voice/hanlin-g2-b-l05/hanlin-g2-b-l05-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l04-word-15",
+  "text": "拾起",
+  "zhuyin": "ㄕˊ ㄑㄧˇ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l04",
+  "file": "public/voice/nani-g2-a-l04/nani-g2-a-l04-word-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l02-char-08",
+  "text": "區，園區的區",
+  "zhuyin": "ㄑㄩ， ㄩㄢˊ ㄑㄩ ˙ㄉㄜ ㄑㄩ",
+  "kind": "char",
+  "lesson": "hanlin-g4-a-l02",
+  "file": "public/voice/hanlin-g4-a-l02/hanlin-g4-a-l02-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l02-word-12",
+  "text": "園區",
+  "zhuyin": "ㄩㄢˊ ㄑㄩ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l02",
+  "file": "public/voice/hanlin-g4-a-l02/hanlin-g4-a-l02-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l02-word-13",
+  "text": "區分",
+  "zhuyin": "ㄑㄩ ㄈㄣ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l02",
+  "file": "public/voice/hanlin-g4-a-l02/hanlin-g4-a-l02-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l08-char-01",
+  "text": "吵，吵鬧的吵",
+  "zhuyin": "ㄔㄠˇ， ㄔㄠˇ ㄋㄠˋ ˙ㄉㄜ ㄔㄠˇ",
+  "kind": "char",
+  "lesson": "nani-g4-b-l08",
+  "file": "public/voice/nani-g4-b-l08/nani-g4-b-l08-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l08-word-01",
+  "text": "吵鬧",
+  "zhuyin": "ㄔㄠˇ ㄋㄠˋ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l08",
+  "file": "public/voice/nani-g4-b-l08/nani-g4-b-l08-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l08-word-08",
+  "text": "吵雜",
+  "zhuyin": "ㄔㄠˇ ㄗㄚˊ",
+  "kind": "word",
+  "lesson": "hanlin-g2-b-l08",
+  "file": "public/voice/hanlin-g2-b-l08/hanlin-g2-b-l08-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l05-char-03",
+  "text": "麻，麻雀的麻",
+  "zhuyin": "ㄇㄚˊ， ㄇㄚˊ ㄑㄩㄝˋ ˙ㄉㄜ ㄇㄚˊ",
+  "kind": "char",
+  "lesson": "hanlin-g1-b-l05",
+  "file": "public/voice/hanlin-g1-b-l05/hanlin-g1-b-l05-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l05-word-03",
+  "text": "麻雀",
+  "zhuyin": "ㄇㄚˊ ㄑㄩㄝˋ",
+  "kind": "word",
+  "lesson": "hanlin-g1-b-l05",
+  "file": "public/voice/hanlin-g1-b-l05/hanlin-g1-b-l05-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l01-word-08",
+  "text": "閃電",
+  "zhuyin": "ㄕㄢˇ ㄉㄧㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l01",
+  "file": "public/voice/hanlin-g2-a-l01/hanlin-g2-a-l01-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-b-l08-char-01",
+  "text": "展，展現的展",
+  "zhuyin": "ㄓㄢˇ， ㄓㄢˇ ㄒㄧㄢˋ ˙ㄉㄜ ㄓㄢˇ",
+  "kind": "char",
+  "lesson": "hanlin-g3-b-l08",
+  "file": "public/voice/hanlin-g3-b-l08/hanlin-g3-b-l08-char-01.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-b-l08-word-01",
+  "text": "展現",
+  "zhuyin": "ㄓㄢˇ ㄒㄧㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g3-b-l08",
+  "file": "public/voice/hanlin-g3-b-l08/hanlin-g3-b-l08-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l06-word-10",
+  "text": "大展身手",
+  "zhuyin": "ㄉㄚˋ ㄓㄢˇ ㄕㄣ ㄕㄡˇ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l06",
+  "file": "public/voice/nani-g3-b-l06/nani-g3-b-l06-word-10.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l07-word-27",
+  "text": "魔術",
+  "zhuyin": "ㄇㄛˊ ㄕㄨˋ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l07",
+  "file": "public/voice/nani-g3-a-l07/nani-g3-a-l07-word-27.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l07-word-25",
+  "text": "藝術家",
+  "zhuyin": "ㄧˋ ㄕㄨˋ ㄐㄧㄚ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l07",
+  "file": "public/voice/nani-g3-a-l07/nani-g3-a-l07-word-25.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l06-char-04",
+  "text": "助，幫助的助",
+  "zhuyin": "ㄓㄨˋ， ㄅㄤ ㄓㄨˋ ˙ㄉㄜ ㄓㄨˋ",
+  "kind": "char",
+  "lesson": "nani-g3-b-l06",
+  "file": "public/voice/nani-g3-b-l06/nani-g3-b-l06-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l06-word-08",
+  "text": "幫助",
+  "zhuyin": "ㄅㄤ ㄓㄨˋ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l06",
+  "file": "public/voice/nani-g3-b-l06/nani-g3-b-l06-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l08-word-20",
+  "text": "求助",
+  "zhuyin": "ㄑㄧㄡˊ ㄓㄨˋ",
+  "kind": "word",
+  "lesson": "hanlin-g2-b-l08",
+  "file": "public/voice/hanlin-g2-b-l08/hanlin-g2-b-l08-word-20.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-a-l06-word-02",
+  "text": "製成",
+  "zhuyin": "ㄓˋ ㄔㄥˊ",
+  "kind": "word",
+  "lesson": "hanlin-g3-a-l06",
+  "file": "public/voice/hanlin-g3-a-l06/hanlin-g3-a-l06-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l02-sent-11",
+  "text": "這張卡片是手工製作的",
+  "zhuyin": "ㄓㄜˋ ㄓㄤ ㄎㄚˇ ㄆㄧㄢˋ ㄕˋ ㄕㄡˇ ㄍㄨㄥ ㄓˋ ㄗㄨㄛˋ ˙ㄉㄜ",
+  "kind": "sentence",
+  "lesson": "nani-g4-b-l02",
+  "file": "public/voice/nani-g4-b-l02/nani-g4-b-l02-sent-11.mp3",
+  "uses": [
+   {
+    "kind": "sentence",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l10-char-07",
+  "text": "椅，椅子的椅",
+  "zhuyin": "ㄧˇ， ㄧˇ ˙ㄗ ˙ㄉㄜ ㄧˇ",
+  "kind": "char",
+  "lesson": "nani-g2-b-l10",
+  "file": "public/voice/nani-g2-b-l10/nani-g2-b-l10-char-07.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l10-word-13",
+  "text": "椅子",
+  "zhuyin": "ㄧˇ ˙ㄗ",
+  "kind": "word",
+  "lesson": "nani-g2-b-l10",
+  "file": "public/voice/nani-g2-b-l10/nani-g2-b-l10-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l09-char-15",
+  "text": "戴，戴帽子的戴",
+  "zhuyin": "ㄉㄞˋ， ㄉㄞˋ ㄇㄠˋ ˙ㄗ ˙ㄉㄜ ㄉㄞˋ",
+  "kind": "char",
+  "lesson": "nani-g2-b-l09",
+  "file": "public/voice/nani-g2-b-l09/nani-g2-b-l09-char-15.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-b-l09-word-11",
+  "text": "戴帽子",
+  "zhuyin": "ㄉㄞˋ ㄇㄠˋ ˙ㄗ",
+  "kind": "word",
+  "lesson": "nani-g2-b-l09",
+  "file": "public/voice/nani-g2-b-l09/nani-g2-b-l09-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l05-char-04",
+  "text": "雀，麻雀的雀",
+  "zhuyin": "ㄑㄩㄝˋ， ㄇㄚˊ ㄑㄩㄝˋ ˙ㄉㄜ ㄑㄩㄝˋ",
+  "kind": "char",
+  "lesson": "hanlin-g1-b-l05",
+  "file": "public/voice/hanlin-g1-b-l05/hanlin-g1-b-l05-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l01-word-04",
+  "text": "小雲雀",
+  "zhuyin": "ㄒㄧㄠˇ ㄩㄣˊ ㄑㄩㄝˋ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l01",
+  "file": "public/voice/nani-g3-a-l01/nani-g3-a-l01-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l07-char-03",
+  "text": "魔，魔法的魔",
+  "zhuyin": "ㄇㄛˊ， ㄇㄛˊ ㄈㄚˇ ˙ㄉㄜ ㄇㄛˊ",
+  "kind": "char",
+  "lesson": "hanlin-g2-b-l07",
+  "file": "public/voice/hanlin-g2-b-l07/hanlin-g2-b-l07-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-b-l07-word-04",
+  "text": "魔法",
+  "zhuyin": "ㄇㄛˊ ㄈㄚˇ",
+  "kind": "word",
+  "lesson": "hanlin-g2-b-l07",
+  "file": "public/voice/hanlin-g2-b-l07/hanlin-g2-b-l07-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-b-l12-word-08",
+  "text": "號令",
+  "zhuyin": "ㄏㄠˋ ㄌㄧㄥˋ",
+  "kind": "word",
+  "lesson": "nani-g5-b-l12",
+  "file": "public/voice/nani-g5-b-l12/nani-g5-b-l12-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l07-sent-14",
+  "text": "魔術師變出一隻白鴿",
+  "zhuyin": "ㄇㄛˊ ㄕㄨˋ ㄕ ㄅㄧㄢˋ ㄔㄨ ㄧˋ ㄓ ㄅㄞˊ ㄍㄜ",
+  "kind": "sentence",
+  "lesson": "nani-g3-a-l07",
+  "file": "public/voice/nani-g3-a-l07/nani-g3-a-l07-sent-14.mp3",
+  "uses": [
+   {
+    "kind": "quiz",
+    "lesson": "kangxuan-g3-b-l03"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l11-word-16",
+  "text": "匠心獨具",
+  "zhuyin": "ㄐㄧㄤˋ ㄒㄧㄣ ㄉㄨˊ ㄐㄩˋ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l11",
+  "file": "public/voice/nani-g4-b-l11/nani-g4-b-l11-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l11-char-08",
+  "text": "祖，祖先的祖",
+  "zhuyin": "ㄗㄨˇ， ㄗㄨˇ ㄒㄧㄢ ˙ㄉㄜ ㄗㄨˇ",
+  "kind": "char",
+  "lesson": "nani-g3-a-l11",
+  "file": "public/voice/nani-g3-a-l11/nani-g3-a-l11-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l11-word-14",
+  "text": "祖先",
+  "zhuyin": "ㄗㄨˇ ㄒㄧㄢ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l11",
+  "file": "public/voice/nani-g3-a-l11/nani-g3-a-l11-word-14.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l07-word-24",
+  "text": "祖母",
+  "zhuyin": "ㄗㄨˇ ㄇㄨˇ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l07",
+  "file": "public/voice/hanlin-g2-a-l07/hanlin-g2-a-l07-word-24.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l09-char-03",
+  "text": "宮，王宮的宮",
+  "zhuyin": "ㄍㄨㄥ， ㄨㄤˊ ㄍㄨㄥ ˙ㄉㄜ ㄍㄨㄥ",
+  "kind": "char",
+  "lesson": "nani-g2-a-l09",
+  "file": "public/voice/nani-g2-a-l09/nani-g2-a-l09-char-03.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l09-word-06",
+  "text": "王宮",
+  "zhuyin": "ㄨㄤˊ ㄍㄨㄥ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l09",
+  "file": "public/voice/nani-g2-a-l09/nani-g2-a-l09-word-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l09-word-07",
+  "text": "宮殿",
+  "zhuyin": "ㄍㄨㄥ ㄉㄧㄢˋ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l09",
+  "file": "public/voice/nani-g2-a-l09/nani-g2-a-l09-word-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g6-a-l08-char-08",
+  "text": "惱，苦惱的惱",
+  "zhuyin": "ㄋㄠˇ， ㄎㄨˇ ㄋㄠˇ ˙ㄉㄜ ㄋㄠˇ",
+  "kind": "char",
+  "lesson": "nani-g6-a-l08",
+  "file": "public/voice/nani-g6-a-l08/nani-g6-a-l08-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l04-word-05",
+  "text": "苦惱",
+  "zhuyin": "ㄎㄨˇ ㄋㄠˇ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l04",
+  "file": "public/voice/nani-g3-a-l04/nani-g3-a-l04-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l04-word-03",
+  "text": "煩惱",
+  "zhuyin": "ㄈㄢˊ ㄋㄠˇ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l04",
+  "file": "public/voice/nani-g3-a-l04/nani-g3-a-l04-word-03.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l07-char-09",
+  "text": "便，便當盒的便",
+  "zhuyin": "ㄅㄧㄢˋ， ㄅㄧㄢˋ ㄉㄤ ㄏㄜˊ ˙ㄉㄜ ㄅㄧㄢˋ",
+  "kind": "char",
+  "lesson": "hanlin-g2-a-l07",
+  "file": "public/voice/hanlin-g2-a-l07/hanlin-g2-a-l07-char-09.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l07-word-12",
+  "text": "便當盒",
+  "zhuyin": "ㄅㄧㄢˋ ㄉㄤ ㄏㄜˊ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l07",
+  "file": "public/voice/hanlin-g2-a-l07/hanlin-g2-a-l07-word-12.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g2-a-l07-word-13",
+  "text": "便當",
+  "zhuyin": "ㄅㄧㄢˋ ㄉㄤ",
+  "kind": "word",
+  "lesson": "hanlin-g2-a-l07",
+  "file": "public/voice/hanlin-g2-a-l07/hanlin-g2-a-l07-word-13.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g3-a-l04-word-09",
+  "text": "解決",
+  "zhuyin": "ㄐㄧㄝˇ ㄐㄩㄝˊ",
+  "kind": "word",
+  "lesson": "hanlin-g3-a-l04",
+  "file": "public/voice/hanlin-g3-a-l04/hanlin-g3-a-l04-word-09.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l05-wordx-07",
+  "text": "斧頭",
+  "zhuyin": "ㄈㄨˇ ㄊㄡˊ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l05",
+  "file": "public/voice/nani-g5-a-l05/nani-g5-a-l05-wordx-07.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-a-l05-word-08",
+  "text": "鬼斧神工",
+  "zhuyin": "ㄍㄨㄟˇ ㄈㄨˇ ㄕㄣˊ ㄍㄨㄥ",
+  "kind": "word",
+  "lesson": "nani-g5-a-l05",
+  "file": "public/voice/nani-g5-a-l05/nani-g5-a-l05-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l12-char-04",
+  "text": "割，割捨的割",
+  "zhuyin": "ㄍㄜ， ㄍㄜ ㄕㄜˇ ˙ㄉㄜ ㄍㄜ",
+  "kind": "char",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-char-04.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l12-word-04",
+  "text": "割捨",
+  "zhuyin": "ㄍㄜ ㄕㄜˇ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l12",
+  "file": "public/voice/hanlin-g6-a-l12/hanlin-g6-a-l12-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-b-l12-word-04",
+  "text": "切割",
+  "zhuyin": "ㄑㄧㄝ ㄍㄜ",
+  "kind": "word",
+  "lesson": "nani-g5-b-l12",
+  "file": "public/voice/nani-g5-b-l12/nani-g5-b-l12-word-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-b-l05-wordx-15",
+  "text": "鋒利",
+  "zhuyin": "ㄈㄥ ㄌㄧˋ",
+  "kind": "word",
+  "lesson": "nani-g5-b-l05",
+  "file": "public/voice/nani-g5-b-l05/nani-g5-b-l05-wordx-15.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g5-b-l05-word-11",
+  "text": "針鋒相對",
+  "zhuyin": "ㄓㄣ ㄈㄥ ㄒㄧㄤˋ ㄉㄨㄟˋ",
+  "kind": "word",
+  "lesson": "nani-g5-b-l05",
+  "file": "public/voice/nani-g5-b-l05/nani-g5-b-l05-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l08-char-15",
+  "text": "速，速度的速",
+  "zhuyin": "ㄙㄨˋ， ㄙㄨˋ ㄉㄨˋ ˙ㄉㄜ ㄙㄨˋ",
+  "kind": "char",
+  "lesson": "nani-g2-a-l08",
+  "file": "public/voice/nani-g2-a-l08/nani-g2-a-l08-char-15.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l08-word-25",
+  "text": "速度",
+  "zhuyin": "ㄙㄨˋ ㄉㄨˋ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l08",
+  "file": "public/voice/nani-g2-a-l08/nani-g2-a-l08-word-25.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g2-a-l08-word-26",
+  "text": "快速",
+  "zhuyin": "ㄎㄨㄞˋ ㄙㄨˋ",
+  "kind": "word",
+  "lesson": "nani-g2-a-l08",
+  "file": "public/voice/nani-g2-a-l08/nani-g2-a-l08-word-26.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g4-a-l09-word-02",
+  "text": "善戰",
+  "zhuyin": "ㄕㄢˋ ㄓㄢˋ",
+  "kind": "word",
+  "lesson": "hanlin-g4-a-l09",
+  "file": "public/voice/hanlin-g4-a-l09/hanlin-g4-a-l09-word-02.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-b-l05-w837-04",
+  "text": "觀察",
+  "zhuyin": "ㄍㄨㄢ ㄔㄚˊ",
+  "kind": "word",
+  "lesson": "nani-g3-b-l05",
+  "file": "public/voice/nani-g3-b-l05/nani-g3-b-l05-w837-04.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g3-a-l05-word-17",
+  "text": "警察",
+  "zhuyin": "ㄐㄧㄥˇ ㄔㄚˊ",
+  "kind": "word",
+  "lesson": "nani-g3-a-l05",
+  "file": "public/voice/nani-g3-a-l05/nani-g3-a-l05-word-17.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l10-char-06",
+  "text": "考，思考的考",
+  "zhuyin": "ㄎㄠˇ， ㄙ ㄎㄠˇ ˙ㄉㄜ ㄎㄠˇ",
+  "kind": "char",
+  "lesson": "nani-g4-b-l10",
+  "file": "public/voice/nani-g4-b-l10/nani-g4-b-l10-char-06.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-b-l10-word-11",
+  "text": "思考",
+  "zhuyin": "ㄙ ㄎㄠˇ",
+  "kind": "word",
+  "lesson": "nani-g4-b-l10",
+  "file": "public/voice/nani-g4-b-l10/nani-g4-b-l10-word-11.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g1-b-l11-word-08",
+  "text": "考試",
+  "zhuyin": "ㄎㄠˇ ㄕˋ",
+  "kind": "word",
+  "lesson": "hanlin-g1-b-l11",
+  "file": "public/voice/hanlin-g1-b-l11/hanlin-g1-b-l11-word-08.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l06-word-01",
+  "text": "公尺",
+  "zhuyin": "ㄍㄨㄥ ㄔˇ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l06",
+  "file": "public/voice/nani-g4-a-l06/nani-g4-a-l06-word-01.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l02-char-08",
+  "text": "齒，牙齒的齒",
+  "zhuyin": "ㄔˇ， ㄧㄚˊ ㄔˇ ˙ㄉㄜ ㄔˇ",
+  "kind": "char",
+  "lesson": "nani-g4-a-l02",
+  "file": "public/voice/nani-g4-a-l02/nani-g4-a-l02-char-08.mp3",
+  "uses": [
+   {
+    "kind": "char",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "nani-g4-a-l02-word-16",
+  "text": "牙齒",
+  "zhuyin": "ㄧㄚˊ ㄔˇ",
+  "kind": "word",
+  "lesson": "nani-g4-a-l02",
+  "file": "public/voice/nani-g4-a-l02/nani-g4-a-l02-word-16.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-word-05",
+  "text": "鋸齒",
+  "zhuyin": "ㄐㄩˋ ㄔˇ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-word-05.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ },
+ {
+  "id": "hanlin-g6-a-l04-wordy-06",
+  "text": "鋸子",
+  "zhuyin": "ㄐㄩˋ ˙ㄗ",
+  "kind": "word",
+  "lesson": "hanlin-g6-a-l04",
+  "file": "public/voice/hanlin-g6-a-l04/hanlin-g6-a-l04-wordy-06.mp3",
+  "uses": [
+   {
+    "kind": "word",
+    "lesson": "kangxuan-g3-b-l04"
+   }
+  ],
+  "alias": true
+ }
+]

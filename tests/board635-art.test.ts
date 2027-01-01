@@ -15,7 +15,7 @@ function artHash(s: string): string {
 describe('#635 缺圖全數對帳', () => {
   it('需求逐筆皆有圖，未解釋 0', () => {
     const index = JSON.parse(readFileSync(join(root, 'public/content/index.json'), 'utf8'));
-    const lessons = index.grades.flatMap((g: any) => g.terms.flatMap((t: any) => t.lessons));
+    const lessons = index.grades.flatMap((g: any) => g.terms.flatMap((t: any) => t.lessons)).filter((l: any) => l.ready); // ready:false 未開放課圖待生成管線，不計需求
     const demand = new Map<string, string>();
     for (const l of lessons) {
       demand.set(`${l.id}/cover`, l.id);

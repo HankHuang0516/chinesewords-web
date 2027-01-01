@@ -11,8 +11,8 @@ describe('board215 hanlin g3 index wiring', () => {
     const hanlin = g3.terms.flatMap((t: any) => t.lessons).filter((l: any) => l.publisher === 'hanlin');
     expect(hanlin).toHaveLength(24);
     expect(hanlin.every((l: any) => l.ready === true)).toBe(true);
-    expect(g3.lessonCount).toBe(48);
-    expect(g3.charCount).toBe(771);
+    expect(g3.lessonCount).toBe(52); // 含康軒三下第1-4課（ready:false，看板卡1549）
+    expect(g3.charCount).toBe(841);
   });
   it('index 課名/生字與 #235 來源逐課一致', () => {
     const g3 = index.grades.find((g: any) => g.grade === 3);

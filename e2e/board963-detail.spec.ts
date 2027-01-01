@@ -23,11 +23,11 @@ for (const [width, height] of [[360, 740], [1280, 800]]) {
     const gradeBox = (await page.locator(grade(1)).boundingBox())!;
     expect(chipBox.y + chipBox.height).toBeLessThanOrEqual(gradeBox.y + 1);
     await expect(page.locator('.grade-row')).not.toContainText('0 課');
-    await expect(page.locator(grade(3))).toHaveAccessibleName('三年級，康軒版還沒有');
+    await expect(page.locator(grade(2))).toHaveAccessibleName('二年級，康軒版還沒有'); // 三年級康軒三下已入 index（看板卡1549）
 
-    await page.locator(grade(3)).click();
+    await page.locator(grade(2)).click();
     const note = page.getByTestId('grade-missing-note');
-    await expect(note).toContainText('康軒版還沒有三年級');
+    await expect(note).toContainText('康軒版還沒有二年級');
     await expect(note).toBeInViewport({ ratio: 1 });
     await expect(page.locator(chip('k'))).toHaveAttribute('aria-pressed', 'true');
     expect(await page.evaluate(() => localStorage.getItem('chinesewords-version'))).toBeNull();
@@ -35,7 +35,7 @@ for (const [width, height] of [[360, 740], [1280, 800]]) {
     await note.getByRole('button', { name: '看翰林版' }).click();
     await expect(page.locator(chip('h'))).toHaveAttribute('aria-pressed', 'true');
     await expect(note).toHaveCount(0);
-    await expect(page.locator('.term-section[data-grade="3"] .term-title').first()).toBeInViewport();
+    await expect(page.locator('.term-section[data-grade="2"] .term-title').first()).toBeInViewport();
     await page.reload();
     await expect(page.locator(chip('h'))).toHaveAttribute('aria-pressed', 'true');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
