@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15017,
+ "total": 15121,
  "counts": {
   "介面圖示": 92,
-  "課卡圖示": 292,
-  "生字句子圖": 5567,
+  "課卡圖示": 296,
+  "生字句子圖": 5642,
   "測驗圖": 2429,
-  "故事圖": 1817,
-  "背景圖": 520,
+  "故事圖": 1837,
+  "背景圖": 528,
   "語詞句子圖": 270,
   "拼詞圖": 4027
  },
@@ -168795,6 +168795,1222 @@
    "maxBytes": 61440,
    "screens": [
     "拼詞"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/cover",
+   "path": "public/art/kangxuan-g6-a-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》課卡圖：運動場跑道上奮力奔跑的小學生",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/cover",
+   "path": "public/art/kangxuan-g6-a-l02/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》課卡圖：老屋餐桌上的一碗粥與家訓書卷",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/cover",
+   "path": "public/art/kangxuan-g6-a-l03/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》課卡圖：小學生在田邊看見茁壯小苗",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/cover",
+   "path": "public/art/kangxuan-g6-a-l04/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》課卡圖：臺灣夜市小吃攤與熱騰騰美食",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/19smlr9",
+   "path": "public/art/kangxuan-g6-a-l01/19smlr9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：腳踏車的輪軸轉得很快。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/0igc6r5",
+   "path": "public/art/kangxuan-g6-a-l01/0igc6r5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：兩隊爭奪冠軍。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/05l486x",
+   "path": "public/art/kangxuan-g6-a-l01/05l486x.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他受了委屈。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1nhurse",
+   "path": "public/art/kangxuan-g6-a-l01/1nhurse.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：老師不會偏心。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1g1v695",
+   "path": "public/art/kangxuan-g6-a-l01/1g1v695.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：工人搬運箱子。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1y3va21",
+   "path": "public/art/kangxuan-g6-a-l01/1y3va21.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：芥菜長得很高。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/10ej777",
+   "path": "public/art/kangxuan-g6-a-l01/10ej777.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：瓜蒂連著藤蔓。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/0l7i1ab",
+   "path": "public/art/kangxuan-g6-a-l01/0l7i1ab.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他壓抑怒氣。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1kdx2id",
+   "path": "public/art/kangxuan-g6-a-l01/1kdx2id.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：她拒絕邀請。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1akhhec",
+   "path": "public/art/kangxuan-g6-a-l01/1akhhec.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他覺得很尷尬。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1yghpca",
+   "path": "public/art/kangxuan-g6-a-l01/1yghpca.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：場面有點尷尬。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/0jelnv8",
+   "path": "public/art/kangxuan-g6-a-l01/0jelnv8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他後悔遲到。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/0w1hr4u",
+   "path": "public/art/kangxuan-g6-a-l01/0w1hr4u.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他拱手道謝。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1abibrq",
+   "path": "public/art/kangxuan-g6-a-l01/1abibrq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：兩地距離很遠。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1ejohoh",
+   "path": "public/art/kangxuan-g6-a-l01/1ejohoh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：她默默讀書。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/090sibk",
+   "path": "public/art/kangxuan-g6-a-l01/090sibk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他鬥志高昂。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/0k6zvby",
+   "path": "public/art/kangxuan-g6-a-l01/0k6zvby.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他扭轉局面。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/08nsdlq",
+   "path": "public/art/kangxuan-g6-a-l01/08nsdlq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：風勢十分猛烈。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1cvo6ir",
+   "path": "public/art/kangxuan-g6-a-l01/1cvo6ir.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》例句圖：他站在原地發愣。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/1wylux2",
+   "path": "public/art/kangxuan-g6-a-l01/1wylux2.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "故事《跑道上的最後一圈》第1頁：運動會那天，阿哲站在跑道起點，心跳得很快。他想起練習時扭傷腳踝的疼痛，也想起教練說過不要輕易屈服。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/16d3o60",
+   "path": "public/art/kangxuan-g6-a-l01/16d3o60.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "故事《跑道上的最後一圈》第2頁：槍聲響起，大家爭奪領先位置。阿哲被旁邊的人擠偏了方向，心裡一陣尷尬，卻默默調整步伐，繼續向前。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/0srhfc3",
+   "path": "public/art/kangxuan-g6-a-l01/0srhfc3.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "故事《跑道上的最後一圈》第3頁：跑到一半，猛烈的陽光曬得他頭暈。看見同學在終點拱手加油，他忽然有了鬥志，距離一點一點縮短。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/01p9x0q",
+   "path": "public/art/kangxuan-g6-a-l01/01p9x0q.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "故事《跑道上的最後一圈》第4頁：最後一圈，他扭轉局面，超過兩名選手。雖然沒有奪冠，他也不後悔，因為自己沒有被壓抑的緊張打敗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l01/172d6v9",
+   "path": "public/art/kangxuan-g6-a-l01/172d6v9.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "故事《跑道上的最後一圈》第5頁：阿哲愣愣地看著成績，笑了。原來跑道的終點不是獎牌，而是知道自己能堅持到底。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0qnek4v",
+   "path": "public/art/kangxuan-g6-a-l02/0qnek4v.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：奶奶煮了稀粥。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/1hcj1iy",
+   "path": "public/art/kangxuan-g6-a-l02/1hcj1iy.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：一縷陽光照進來。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/1fpwz8s",
+   "path": "public/art/kangxuan-g6-a-l02/1fpwz8s.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：他端著飯碗。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/1hlmd48",
+   "path": "public/art/kangxuan-g6-a-l02/1hlmd48.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：絲綢摸起來很滑。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/09tc32z",
+   "path": "public/art/kangxuan-g6-a-l02/09tc32z.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：我們要未雨綢繆。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0ll2lq9",
+   "path": "public/art/kangxuan-g6-a-l02/0ll2lq9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：我們毋忘師恩。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/096h1uq",
+   "path": "public/art/kangxuan-g6-a-l02/096h1uq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：工人挖掘水道。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/199jpzj",
+   "path": "public/art/kangxuan-g6-a-l02/199jpzj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：藤蔓纏繞竹架。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0dwoon3",
+   "path": "public/art/kangxuan-g6-a-l02/0dwoon3.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：繩子縛住木柴。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/19kz83z",
+   "path": "public/art/kangxuan-g6-a-l02/19kz83z.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：屋頂有瓦片。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0jdt1pd",
+   "path": "public/art/kangxuan-g6-a-l02/0jdt1pd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：桌上有瓦缶。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/02083ae",
+   "path": "public/art/kangxuan-g6-a-l02/02083ae.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：多吃蔬菜有益健康。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/1h9mzc6",
+   "path": "public/art/kangxuan-g6-a-l02/1h9mzc6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：桌上擺滿珍饈。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0gznj6f",
+   "path": "public/art/kangxuan-g6-a-l02/0gznj6f.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：他腹部不舒服。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/00a43se",
+   "path": "public/art/kangxuan-g6-a-l02/00a43se.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：陶器放在架上。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0jgd6ck",
+   "path": "public/art/kangxuan-g6-a-l02/0jgd6ck.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：計畫開始施行。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0d02mmf",
+   "path": "public/art/kangxuan-g6-a-l02/0d02mmf.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：他感念恩惠。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/1l4cniz",
+   "path": "public/art/kangxuan-g6-a-l02/1l4cniz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：請勿大聲喧嘩。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/1sllf8j",
+   "path": "public/art/kangxuan-g6-a-l02/1sllf8j.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：他預備出發。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0xrlun3",
+   "path": "public/art/kangxuan-g6-a-l02/0xrlun3.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》例句圖：她感到悲傷。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/13xttin",
+   "path": "public/art/kangxuan-g6-a-l02/13xttin.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "故事《一碗粥的提醒》第1頁：清晨，奶奶煮了一鍋小米粥，香氣從廚房飄出來。小安端著瓷碗，差點被門邊的藤蔓纏住腳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0lliahq",
+   "path": "public/art/kangxuan-g6-a-l02/0lliahq.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "故事《一碗粥的提醒》第2頁：奶奶說，家裡的瓦罐和陶器用了很多年，日子簡單，卻要懂得珍惜。她把蔬菜端上桌，提醒大家不要浪費。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0a2wrvw",
+   "path": "public/art/kangxuan-g6-a-l02/0a2wrvw.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "故事《一碗粥的提醒》第3頁：小安想起課文裡的格言：未雨綢繆、寧缺毋濫。他把明天要用的書先預備好，也把零用錢存起來。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0l0bqag",
+   "path": "public/art/kangxuan-g6-a-l02/0l0bqag.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "故事《一碗粥的提醒》第4頁：午餐沒有珍饈，只有熱粥和青菜。小安吃得津津有味，覺得腹中溫暖，心裡也踏實。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l02/0fphnx6",
+   "path": "public/art/kangxuan-g6-a-l02/0fphnx6.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "故事《一碗粥的提醒》第5頁：晚上，他在日記寫下：施惠於人、勿忘感恩。簡單的一碗粥，讓他學會珍惜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1k90vi6",
+   "path": "public/art/kangxuan-g6-a-l03/1k90vi6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他的表現卓越。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0npmlyk",
+   "path": "public/art/kangxuan-g6-a-l03/0npmlyk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：閱讀培養耐心。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0cnt1tf",
+   "path": "public/art/kangxuan-g6-a-l03/0cnt1tf.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：她裁剪布料。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0rcd45y",
+   "path": "public/art/kangxuan-g6-a-l03/0rcd45y.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他處理瑣事。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0cmzpfn",
+   "path": "public/art/kangxuan-g6-a-l03/0cmzpfn.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：仲夏夜晚很熱。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1v0jzam",
+   "path": "public/art/kangxuan-g6-a-l03/1v0jzam.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：農夫下田耕田。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0ccdblo",
+   "path": "public/art/kangxuan-g6-a-l03/0ccdblo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他努力賺錢。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0oaci3x",
+   "path": "public/art/kangxuan-g6-a-l03/0oaci3x.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：兩者有些差異。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1c6fvbe",
+   "path": "public/art/kangxuan-g6-a-l03/1c6fvbe.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：大家感到惋惜。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/01q0c3u",
+   "path": "public/art/kangxuan-g6-a-l03/01q0c3u.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他打了哈欠。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0wtk0pl",
+   "path": "public/art/kangxuan-g6-a-l03/0wtk0pl.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他們互相砥礪。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1pozfet",
+   "path": "public/art/kangxuan-g6-a-l03/1pozfet.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他磨礪意志。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0b73hum",
+   "path": "public/art/kangxuan-g6-a-l03/0b73hum.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：他不驕傲自滿。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/104o7bs",
+   "path": "public/art/kangxuan-g6-a-l03/104o7bs.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：她沒有傲氣。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/03irfb7",
+   "path": "public/art/kangxuan-g6-a-l03/03irfb7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：農夫耕耘田地。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/0noty4a",
+   "path": "public/art/kangxuan-g6-a-l03/0noty4a.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：隔壁住著奶奶。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1b9if52",
+   "path": "public/art/kangxuan-g6-a-l03/1b9if52.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》例句圖：小樹茁壯成長。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1pjjns6",
+   "path": "public/art/kangxuan-g6-a-l03/1pjjns6.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "故事《遇見更好的自己》第1頁：小晴總覺得自己不夠卓越，遇到瑣事就心煩。老師告訴她，成長像耕耘，需要每天一點一滴培養。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1eh5mtp",
+   "path": "public/art/kangxuan-g6-a-l03/1eh5mtp.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "故事《遇見更好的自己》第2頁：她開始早起閱讀，裁剪舊布做書袋，也把欠缺的功課逐一補齊。雖然進步緩慢，她不再惋惜過去。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1ipmyyt",
+   "path": "public/art/kangxuan-g6-a-l03/1ipmyyt.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "故事《遇見更好的自己》第3頁：仲夏的午後，她到田邊幫忙耘田，看見小苗茁壯，心想自己也能慢慢長大。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/1xdcuw6",
+   "path": "public/art/kangxuan-g6-a-l03/1xdcuw6.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "故事《遇見更好的自己》第4頁：朋友互相砥礪，提醒她不要驕傲，也不要看輕自己。隔壁的奶奶笑著說，傲骨不是傲氣。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l03/10amxde",
+   "path": "public/art/kangxuan-g6-a-l03/10amxde.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "故事《遇見更好的自己》第5頁：開學那天，小晴站在鏡子前微笑。她知道，更好的自己不是別人，而是願意努力的今天。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/009725s",
+   "path": "public/art/kangxuan-g6-a-l04/009725s.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：大鼎放在廟前。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1xmqog9",
+   "path": "public/art/kangxuan-g6-a-l04/1xmqog9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：外面正在颳風。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/0xu0axu",
+   "path": "public/art/kangxuan-g6-a-l04/0xu0axu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：廚房飄出香味。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1q0vu2k",
+   "path": "public/art/kangxuan-g6-a-l04/1q0vu2k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：他淋雨回家。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/0d4zwdh",
+   "path": "public/art/kangxuan-g6-a-l04/0d4zwdh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：衣服晒乾了。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/09abjdt",
+   "path": "public/art/kangxuan-g6-a-l04/09abjdt.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：竹筍冒出地面。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/0mgfmul",
+   "path": "public/art/kangxuan-g6-a-l04/0mgfmul.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：園丁修剪花木。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/0felt5t",
+   "path": "public/art/kangxuan-g6-a-l04/0felt5t.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：奶奶醃蘿蔔。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/17wth05",
+   "path": "public/art/kangxuan-g6-a-l04/17wth05.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：她攪拌麵糊。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1vh2wlz",
+   "path": "public/art/kangxuan-g6-a-l04/1vh2wlz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：油炸食物要少吃。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/15ptwbz",
+   "path": "public/art/kangxuan-g6-a-l04/15ptwbz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：露珠晶瑩透亮。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/0r0c7hj",
+   "path": "public/art/kangxuan-g6-a-l04/0r0c7hj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：今晚有饗宴。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/10y2z5y",
+   "path": "public/art/kangxuan-g6-a-l04/10y2z5y.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：宴會開始了。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1j8fa1t",
+   "path": "public/art/kangxuan-g6-a-l04/1j8fa1t.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：學校表彰好人好事。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1mt9be2",
+   "path": "public/art/kangxuan-g6-a-l04/1mt9be2.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：媽媽煮湯。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/156iwtd",
+   "path": "public/art/kangxuan-g6-a-l04/156iwtd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》例句圖：小豬在泥裡打滾。",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/13oxeq8",
+   "path": "public/art/kangxuan-g6-a-l04/13oxeq8.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "故事《臺灣美食小旅行》第1頁：週末，阿嬤帶小宇逛夜市。第一攤賣鼎邊趖，湯頭熱騰騰，廚師在鍋邊忙碌，香味讓人直流口水。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1sk9hnk",
+   "path": "public/art/kangxuan-g6-a-l04/1sk9hnk.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "故事《臺灣美食小旅行》第2頁：忽然颳風，攤位的布棚被吹得搖晃。小宇幫忙扶住椅子，沒有淋雨，卻被香味逗得更餓。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1nfqqk4",
+   "path": "public/art/kangxuan-g6-a-l04/1nfqqk4.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "故事《臺灣美食小旅行》第3頁：他們吃了竹筍湯、醃蘿蔔和炸雞。阿嬤說，油炸食物好吃，但要適量，蔬菜也要多吃。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/1dwr4lt",
+   "path": "public/art/kangxuan-g6-a-l04/1dwr4lt.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "故事《臺灣美食小旅行》第4頁：甜點是晶瑩的愛玉，配上晒乾的芒果乾。小宇把每一口都記在筆記本裡，像參加一場饗宴。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-a-l04/0dulho0",
+   "path": "public/art/kangxuan-g6-a-l04/0dulho0.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "故事《臺灣美食小旅行》第5頁：回家路上，阿嬤煮了蔬菜湯。小宇明白，臺灣美食不只是味道，還有家人一起分享的溫暖。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l01-tablet",
+   "path": "public/art/bg/map-kangxuan-g6-a-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》課程地圖全螢幕背景（iPad 橫向 4:3）：運動場跑道上奮力奔跑的小學生主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l01-phone",
+   "path": "public/art/bg/map-kangxuan-g6-a-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l01",
+   "art": "《跑道》課程地圖全螢幕背景（手機直向 9:19.5）：運動場跑道上奮力奔跑的小學生主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l02-tablet",
+   "path": "public/art/bg/map-kangxuan-g6-a-l02-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》課程地圖全螢幕背景（iPad 橫向 4:3）：老屋餐桌上的一碗粥與家訓書卷主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l02-phone",
+   "path": "public/art/bg/map-kangxuan-g6-a-l02-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l02",
+   "art": "《朱子治家格言選》課程地圖全螢幕背景（手機直向 9:19.5）：老屋餐桌上的一碗粥與家訓書卷主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l03-tablet",
+   "path": "public/art/bg/map-kangxuan-g6-a-l03-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》課程地圖全螢幕背景（iPad 橫向 4:3）：小學生在田邊看見茁壯小苗主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l03-phone",
+   "path": "public/art/bg/map-kangxuan-g6-a-l03-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l03",
+   "art": "《談遇見更好的自己》課程地圖全螢幕背景（手機直向 9:19.5）：小學生在田邊看見茁壯小苗主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l04-tablet",
+   "path": "public/art/bg/map-kangxuan-g6-a-l04-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》課程地圖全螢幕背景（iPad 橫向 4:3）：臺灣夜市小吃攤與熱騰騰美食主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g6-a-l04-phone",
+   "path": "public/art/bg/map-kangxuan-g6-a-l04-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g6-a-l04",
+   "art": "《臺灣美食詩選》課程地圖全螢幕背景（手機直向 9:19.5）：臺灣夜市小吃攤與熱騰騰美食主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   }
  ]
