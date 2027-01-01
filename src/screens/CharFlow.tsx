@@ -6,7 +6,7 @@ import sentenceWordList from '../story/sentence-words.json';
 import { otherReadingIn } from '../data/reading';
 import { TileBoard, seededShuffle, type Tile } from '../components/TileBoard';
 import { StarBurst } from '../components/Stars';
-import { say, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
+import { say, sayDictationChar, sayFeedback, sayWrongCard, stopSaying } from '../speech/say';
 import { usePromptSpeech } from '../speech/usePromptSpeech';
 import { usePreloadWrongCards, wrongCardTarget } from '../speech/wrong-cards';
 import { Art, lessonArtId } from '../art/Art';
@@ -37,6 +37,7 @@ export function CharStroke({
   alreadyWritten,
   clay,
   traceOnly = false,
+  voiceScope,
 }: {
   data: CharData;
   guideKey: string;
@@ -47,6 +48,8 @@ export function CharStroke({
   clay: boolean;
   /** 看板卡 1443 先描寫：單一畫板直接描，不示範筆順、無筆順／寫字鈕。 */
   traceOnly?: boolean;
+  /** 看板卡 1529 先描寫進場念字：該字所屬課，查老師錄音用（同考試 voiceScope）。 */
+  voiceScope?: string;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
@@ -65,6 +68,15 @@ export function CharStroke({
   const [surfaceSize, setSurfaceSize] = useState(0);
   const [burst, setBurst] = useState(false);
   const [showOther, setShowOther] = useState(false);
+
+  // 看板卡 1529：先描寫每字每遍進場照考試念該字與字詞（data.say＋該課錄音）。
+  // 元件以 index-rep-char 為 key 換字換遍重掛載，進場只念一次；下一字進場
+  // playParts 會先停上一句，不重疊不串音。關聲音時 sayDictationChar 自行不播。
+  useEffect(() => {
+    if (!traceOnly) return;
+    sayDictationChar(data.say, voiceScope);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // 看板 #571：leniency 收回 1.2；只有短筆＋平行後筆（堂第8筆情境）放寬
   // averageDistanceThreshold。參數逐筆不同，參數變換的筆用 quizStartStrokeNum
@@ -339,6 +351,13 @@ export function CharStroke({
           <Art id="ui/stage-skins/stroke-repeat-r2" decorative />
         </button>
       </div>)}
+      {traceOnly && phase === 'quiz' && (
+        <div className="r2-stroke-controls">
+          <button type="button" className="r2-stroke-action" data-testid="btn-trace-say" aria-label="點我聽" onClick={() => sayDictationChar(data.say, voiceScope)}>
+            <Art id={clay ? "ui/stage-skins/stroke-say" : "ui/speaker"} decorative /> <span>點我聽</span>
+          </button>
+        </div>
+      )}
       {!traceOnly && (<div className="r2-stroke-demo">
         <div className="writer-box r2-demo-box" data-testid="stroke-demo-board" aria-hidden="true">
           <div ref={demoHostRef} className="r2-demo-host" />
@@ -378,7 +397,7 @@ export function CharStroke({
               }
             }}
           />
-          {!traceOnly && phase === 'quiz' && mistake && surfaceSize > 0 && (
+          {phase === 'quiz' && mistake && surfaceSize > 0 && (
             <div
               key={mistake.revision}
               className="stroke-mistake-hint"
