@@ -18,7 +18,9 @@ async function openRoundEnd(page: Page) {
     }));
   });
   await page.goto('./#/exam-review');
-  await page.getByTestId('exam-start').click();
+  const resume = page.getByTestId('exam-resume');
+  if (await resume.isVisible().catch(() => false)) await resume.click();
+  else await page.getByTestId('exam-start').click();
   await expect(page.getByTestId('exam-round-end')).toBeVisible();
 }
 
