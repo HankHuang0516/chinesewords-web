@@ -1,0 +1,778 @@
+{
+ "meta": {
+  "description": "康軒四年級下第1課內容中間資料（看板卡1551）：生字/官方語詞照教育百科114學年度下明細，注音照簡編本本課讀音，部首/總筆畫與既有課檔同字值交叉核對；詞語、例句、測驗、故事自產。產生器未建，本檔形狀比照南一四年級content-src。",
+  "sources": [
+   "board1551",
+   "pedia-114_2-l01"
+  ],
+  "capturedAt": "2027-01-01"
+ },
+ "lessons": [
+  {
+   "id": "kangxuan-g4-b-l01",
+   "semester": "b",
+   "lessonNo": 1,
+   "title": "一束鮮花",
+   "theme": "一束鮮花：把髒亂變整潔的心意",
+   "icon": "🌸",
+   "groups": [
+    [
+     "潔",
+     "環",
+     "境",
+     "甚"
+    ],
+    [
+     "至",
+     "懶",
+     "梳",
+     "髒"
+    ],
+    [
+     "臭",
+     "雜",
+     "調",
+     "叢"
+    ],
+    [
+     "暢",
+     "格",
+     "言"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "潔",
+     "zhuyin": "ㄐㄧㄝˊ",
+     "radical": "水",
+     "strokeCount": 15,
+     "textbookWords": [
+      "潔白"
+     ],
+     "otherReadings": [],
+     "words": [
+      "潔白",
+      "整潔"
+     ],
+     "sentence": "白襯衫洗得潔白乾淨。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：女孩把潔白的白襯衫晾在陽光下"
+    },
+    {
+     "char": "環",
+     "zhuyin": "ㄏㄨㄢˊ",
+     "radical": "玉",
+     "strokeCount": 17,
+     "textbookWords": [
+      "環境"
+     ],
+     "otherReadings": [],
+     "words": [
+      "環境",
+      "環保"
+     ],
+     "sentence": "我們一起保護環境。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：小朋友在公園撿起落葉保護環境"
+    },
+    {
+     "char": "境",
+     "zhuyin": "ㄐㄧㄥˋ",
+     "radical": "土",
+     "strokeCount": 14,
+     "textbookWords": [
+      "環境"
+     ],
+     "otherReadings": [],
+     "words": [
+      "環境",
+      "情境"
+     ],
+     "sentence": "公園的環境安靜又舒服。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：安靜舒服的公園綠樹和長椅"
+    },
+    {
+     "char": "甚",
+     "zhuyin": "ㄕㄣˋ",
+     "radical": "甘",
+     "strokeCount": 9,
+     "textbookWords": [
+      "甚至"
+     ],
+     "otherReadings": [],
+     "words": [
+      "甚至",
+      "甚少"
+     ],
+     "sentence": "他忙得甚至忘了吃午餐。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩忙著做勞作忘了吃午餐"
+    },
+    {
+     "char": "至",
+     "zhuyin": "ㄓˋ",
+     "radical": "至",
+     "strokeCount": 6,
+     "textbookWords": [
+      "甚至"
+     ],
+     "otherReadings": [],
+     "words": [
+      "甚至",
+      "至少"
+     ],
+     "sentence": "出門前至少要帶一瓶水。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：女孩出門前把一瓶水放進背包"
+    },
+    {
+     "char": "懶",
+     "zhuyin": "ㄌㄢˇ",
+     "radical": "心",
+     "strokeCount": 19,
+     "textbookWords": [
+      "懶散"
+     ],
+     "otherReadings": [],
+     "words": [
+      "懶散",
+      "懶惰"
+     ],
+     "sentence": "小貓懶散地躺在窗邊曬太陽。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：小貓懶散地躺在窗邊曬太陽"
+    },
+    {
+     "char": "梳",
+     "zhuyin": "ㄕㄨ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "梳子",
+      "梳頭"
+     ],
+     "sentence": "姐姐用梳子慢慢梳頭髮。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮"
+    },
+    {
+     "char": "髒",
+     "zhuyin": "ㄗㄤ",
+     "radical": "骨",
+     "strokeCount": 23,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "髒亂",
+      "弄髒"
+     ],
+     "sentence": "鞋子踩到泥巴變髒了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩的鞋子踩到泥巴變髒了"
+    },
+    {
+     "char": "臭",
+     "zhuyin": "ㄔㄡˋ",
+     "radical": "自",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [
+      [
+       "ㄒㄧㄡˋ",
+       [
+        "乳臭未乾"
+       ]
+      ]
+     ],
+     "words": [
+      "臭味",
+      "發臭"
+     ],
+     "sentence": "垃圾放太久會發臭。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：小朋友捏著鼻子看著發臭的垃圾桶"
+    },
+    {
+     "char": "雜",
+     "zhuyin": "ㄗㄚˊ",
+     "radical": "隹",
+     "strokeCount": 18,
+     "textbookWords": [
+      "雜亂",
+      "雜草叢生"
+     ],
+     "otherReadings": [],
+     "words": [
+      "雜亂",
+      "雜草"
+     ],
+     "sentence": "桌上的書本雜亂地堆在一起。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：桌上的書本雜亂地堆在一起"
+    },
+    {
+     "char": "調",
+     "zhuyin": "ㄊㄧㄠˊ",
+     "radical": "言",
+     "strokeCount": 15,
+     "textbookWords": [
+      "調和"
+     ],
+     "otherReadings": [
+      [
+       "ㄉㄧㄠˋ",
+       [
+        "音調",
+        "調職"
+       ]
+      ]
+     ],
+     "words": [
+      "調和",
+      "調皮"
+     ],
+     "sentence": "兩種顏色調和在一起很好看。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：女孩把兩種顏料調和在一起"
+    },
+    {
+     "char": "叢",
+     "zhuyin": "ㄘㄨㄥˊ",
+     "radical": "又",
+     "strokeCount": 18,
+     "textbookWords": [
+      "雜草叢生"
+     ],
+     "otherReadings": [],
+     "words": [
+      "花叢",
+      "叢林"
+     ],
+     "sentence": "花叢裡藏著一隻小蝴蝶。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：花叢裡藏著一隻小蝴蝶"
+    },
+    {
+     "char": "暢",
+     "zhuyin": "ㄔㄤˋ",
+     "radical": "日",
+     "strokeCount": 14,
+     "textbookWords": [
+      "舒暢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "舒暢",
+      "暢快"
+     ],
+     "sentence": "運動後全身舒暢。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩運動後伸展身體全身舒暢"
+    },
+    {
+     "char": "格",
+     "zhuyin": "ㄍㄜˊ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "格格不入"
+     ],
+     "otherReadings": [],
+     "words": [
+      "格格不入",
+      "合格"
+     ],
+     "sentence": "考試合格後他開心地笑了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：男孩考試合格開心地笑了"
+    },
+    {
+     "char": "言",
+     "zhuyin": "ㄧㄢˊ",
+     "radical": "言",
+     "strokeCount": 7,
+     "textbookWords": [
+      "自言自語"
+     ],
+     "otherReadings": [],
+     "words": [
+      "自言自語",
+      "語言"
+     ],
+     "sentence": "弟弟一邊玩積木一邊自言自語。",
+     "sentenceSource": "board1551-original",
+     "pic": "🌸",
+     "art": "生活情境：弟弟一邊玩積木一邊自言自語"
+    }
+   ],
+   "words": [
+    "潔白",
+    "環境",
+    "甚至",
+    "懶散",
+    "雜亂",
+    "調和",
+    "雜草叢生",
+    "舒暢",
+    "格格不入",
+    "自言自語"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "潔",
+      "環",
+      "境",
+      "甚"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q01",
+       "sourceType": "char_recognize",
+       "target": "潔",
+       "sentence": "白襯衫洗得潔白乾淨",
+       "blank": 5,
+       "answer": "潔",
+       "pic": "🌸",
+       "art": "生活情境：女孩把潔白的白襯衫晾在陽光下",
+       "options": [
+        "潔",
+        "環",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q02",
+       "sourceType": "char_recognize",
+       "target": "環",
+       "sentence": "我們一起保護環境",
+       "blank": 6,
+       "answer": "環",
+       "pic": "🌸",
+       "art": "生活情境：小朋友在公園撿起落葉保護環境",
+       "options": [
+        "環",
+        "潔",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q03",
+       "sourceType": "char_recognize",
+       "target": "境",
+       "sentence": "公園的環境安靜又舒服",
+       "blank": 4,
+       "answer": "境",
+       "pic": "🌸",
+       "art": "生活情境：安靜舒服的公園綠樹和長椅",
+       "options": [
+        "潔",
+        "環",
+        "甚",
+        "境"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q04",
+       "sourceType": "char_recognize",
+       "target": "甚",
+       "sentence": "他忙得甚至忘了吃午餐",
+       "blank": 3,
+       "answer": "甚",
+       "pic": "🌸",
+       "art": "生活情境：男孩忙著做勞作忘了吃午餐",
+       "options": [
+        "潔",
+        "環",
+        "甚",
+        "境"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q05",
+       "sourceType": "word_fill",
+       "target": "潔白",
+       "sentence": "潔白的雲朵飄在天上",
+       "blank": 0,
+       "answer": "潔",
+       "pic": "🌸",
+       "art": "生活情境：女孩把潔白的白襯衫晾在陽光下",
+       "options": [
+        "潔",
+        "環",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q06",
+       "sourceType": "word_fill",
+       "target": "環境",
+       "sentence": "愛護環境人人有責",
+       "blank": 2,
+       "answer": "環",
+       "pic": "🌸",
+       "art": "生活情境：小朋友在公園撿起落葉保護環境",
+       "options": [
+        "環",
+        "潔",
+        "境",
+        "甚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q07",
+       "sourceType": "word_fill",
+       "target": "甚至",
+       "sentence": "雨下得很大甚至打濕了鞋子",
+       "blank": 5,
+       "answer": "甚",
+       "pic": "🌸",
+       "art": "生活情境：男孩忙著做勞作忘了吃午餐",
+       "options": [
+        "潔",
+        "環",
+        "甚",
+        "境"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "至",
+      "懶",
+      "梳",
+      "髒"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q08",
+       "sourceType": "char_recognize",
+       "target": "至",
+       "sentence": "出門前至少要帶一瓶水",
+       "blank": 3,
+       "answer": "至",
+       "pic": "🌸",
+       "art": "生活情境：女孩出門前把一瓶水放進背包",
+       "options": [
+        "懶",
+        "梳",
+        "髒",
+        "至"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q09",
+       "sourceType": "char_recognize",
+       "target": "懶",
+       "sentence": "小貓懶散地躺在窗邊曬太陽",
+       "blank": 2,
+       "answer": "懶",
+       "pic": "🌸",
+       "art": "生活情境：小貓懶散地躺在窗邊曬太陽",
+       "options": [
+        "至",
+        "梳",
+        "懶",
+        "髒"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q10",
+       "sourceType": "char_recognize",
+       "target": "梳",
+       "sentence": "姐姐用梳子慢慢梳頭髮",
+       "blank": 3,
+       "answer": "梳",
+       "pic": "🌸",
+       "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q11",
+       "sourceType": "char_recognize",
+       "target": "髒",
+       "sentence": "鞋子踩到泥巴變髒了",
+       "blank": 7,
+       "answer": "髒",
+       "pic": "🌸",
+       "art": "生活情境：男孩的鞋子踩到泥巴變髒了",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q12",
+       "sourceType": "word_fill",
+       "target": "至少",
+       "sentence": "每天至少讀十分鐘的書",
+       "blank": 2,
+       "answer": "至",
+       "pic": "🌸",
+       "art": "生活情境：女孩出門前把一瓶水放進背包",
+       "options": [
+        "懶",
+        "梳",
+        "髒",
+        "至"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q13",
+       "sourceType": "word_fill",
+       "target": "梳子",
+       "sentence": "這把梳子是姐姐的",
+       "blank": 2,
+       "answer": "梳",
+       "pic": "🌸",
+       "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q14",
+       "sourceType": "word_fill",
+       "target": "髒亂",
+       "sentence": "房間髒亂要趕快整理",
+       "blank": 2,
+       "answer": "髒",
+       "pic": "🌸",
+       "art": "生活情境：男孩的鞋子踩到泥巴變髒了",
+       "options": [
+        "至",
+        "懶",
+        "髒",
+        "梳"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "臭",
+      "雜",
+      "調",
+      "叢"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q15",
+       "sourceType": "char_recognize",
+       "target": "臭",
+       "sentence": "垃圾放太久會發臭",
+       "blank": 7,
+       "answer": "臭",
+       "pic": "🌸",
+       "art": "生活情境：小朋友捏著鼻子看著發臭的垃圾桶",
+       "options": [
+        "雜",
+        "臭",
+        "調",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q16",
+       "sourceType": "char_recognize",
+       "target": "雜",
+       "sentence": "桌上的書本雜亂地堆在一起",
+       "blank": 5,
+       "answer": "雜",
+       "pic": "🌸",
+       "art": "生活情境：桌上的書本雜亂地堆在一起",
+       "options": [
+        "雜",
+        "臭",
+        "調",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q17",
+       "sourceType": "char_recognize",
+       "target": "調",
+       "sentence": "兩種顏色調和在一起很好看",
+       "blank": 4,
+       "answer": "調",
+       "pic": "🌸",
+       "art": "生活情境：女孩把兩種顏料調和在一起",
+       "options": [
+        "臭",
+        "雜",
+        "叢",
+        "調"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q18",
+       "sourceType": "char_recognize",
+       "target": "叢",
+       "sentence": "花叢裡藏著一隻小蝴蝶",
+       "blank": 1,
+       "answer": "叢",
+       "pic": "🌸",
+       "art": "生活情境：花叢裡藏著一隻小蝴蝶",
+       "options": [
+        "臭",
+        "雜",
+        "叢",
+        "調"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q19",
+       "sourceType": "word_fill",
+       "target": "調和",
+       "sentence": "大家互相配合氣氛很調和",
+       "blank": 9,
+       "answer": "調",
+       "pic": "🌸",
+       "art": "生活情境：女孩把兩種顏料調和在一起",
+       "options": [
+        "臭",
+        "雜",
+        "叢",
+        "調"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "暢",
+      "格",
+      "言"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l01-q20",
+       "sourceType": "char_recognize",
+       "target": "暢",
+       "sentence": "運動後全身舒暢",
+       "blank": 6,
+       "answer": "暢",
+       "pic": "🌸",
+       "art": "生活情境：男孩運動後伸展身體全身舒暢",
+       "options": [
+        "格",
+        "言",
+        "暢",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q21",
+       "sourceType": "char_recognize",
+       "target": "格",
+       "sentence": "考試合格後他開心地笑了",
+       "blank": 3,
+       "answer": "格",
+       "pic": "🌸",
+       "art": "生活情境：男孩考試合格開心地笑了",
+       "options": [
+        "格",
+        "暢",
+        "言",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q22",
+       "sourceType": "char_recognize",
+       "target": "言",
+       "sentence": "弟弟一邊玩積木一邊自言自語",
+       "blank": 10,
+       "answer": "言",
+       "pic": "🌸",
+       "art": "生活情境：弟弟一邊玩積木一邊自言自語",
+       "options": [
+        "言",
+        "暢",
+        "格",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q23",
+       "sourceType": "word_fill",
+       "target": "舒暢",
+       "sentence": "洗完澡後全身舒暢",
+       "blank": 7,
+       "answer": "暢",
+       "pic": "🌸",
+       "art": "生活情境：男孩運動後伸展身體全身舒暢",
+       "options": [
+        "格",
+        "言",
+        "暢",
+        "叢"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l01-q24",
+       "sourceType": "word_fill",
+       "target": "自言自語",
+       "sentence": "爺爺看著棋盤自言自語",
+       "blank": 7,
+       "answer": "言",
+       "pic": "🌸",
+       "art": "生活情境：弟弟一邊玩積木一邊自言自語",
+       "options": [
+        "言",
+        "暢",
+        "格",
+        "叢"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "一束鮮花的約定",
+    "pages": [
+     "小安在花園裡看見一叢鮮花，潔白的花瓣在陽光下閃閃發亮。她想把一束鮮花送給奶奶。",
+     "可是花園角落雜草叢生，地面髒亂，甚至飄著淡淡的臭味。小安皺起眉頭。",
+     "她不懶散，先梳好頭髮、捲起袖子，至少先把走道清出來，再慢慢整理整個環境。",
+     "整理好以後，微風把花香調和得剛剛好。小安全身舒暢，忍不住自言自語，說奶奶一定會喜歡。",
+     "小安抱著一束鮮花走向奶奶家，格外開心。她想，把環境整理乾淨，也是送給大家的一份禮物。"
+    ],
+    "sourceId": "kangxuan-g4-b-l01-story"
+   },
+   "exampleSentences": {
+    "格格不入": "新同學剛來時覺得自己格格不入，後來交到了朋友。"
+   }
+  }
+ ]
+}

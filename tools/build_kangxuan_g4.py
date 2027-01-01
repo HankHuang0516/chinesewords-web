@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# 看板卡1551：康軒四年級下內容產生器（合併式更新，不洗其他出版社條目）。
+# 輸入 data/expansion/kangxuan-g4-content-src.json；產出課 JSON、
+# index 四年級下 kangxuan 條目（ready:false，語音未齊不開放）、
+# books kangxuan-g4-b in-progress、docs/art/manifest.json 本課條目。
+# ruby/筆順複用 build_nani_g4 的 annotate/hanzi_writer；REVIEW 非空即失敗。
+import json, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import build_nani_g4 as base
+base.WD.update({
+ '調和':['ㄊㄧㄠˊ','ㄏㄜˊ'],'格格不入':['ㄍㄜˊ','ㄍㄜˊ','ㄅㄨˋ','ㄖㄨˋ'],
+ '自言自語':['ㄗˋ','ㄧㄢˊ','ㄗˋ','ㄩˇ'],'雜草叢生':['ㄗㄚˊ','ㄘㄠˇ','ㄘㄨㄥˊ','ㄕㄥ'],
+ '舒暢':['ㄕㄨ','ㄔㄤˋ'],'懶散':['ㄌㄢˇ','ㄙㄢˋ'],'髒亂':['ㄗㄤ','ㄌㄨㄢˋ'],
+ '臭味':['ㄔㄡˋ','ㄨㄟˋ'],'發臭':['ㄈㄚ','ㄔㄡˋ'],'梳頭':['ㄕㄨ','ㄊㄡˊ'],'潔白':['ㄐㄧㄝˊ','ㄅㄞˊ'],
+})
+annotate, hanzi_writer, isHan = base.annotate, base.hanzi_writer, base.isHan
+
+def art_hash(s):
+    h = 0x811c9dc5
+    for ch in s:
+        h ^= ord(ch); h = (h * 0x01000193) & 0xFFFFFFFF
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"; out = ""
+    while h: out = digits[h % 36] + out; h //= 36
+    return out.rjust(7, "0")
+
+def main():
+    src = json.load(open(ROOT/"data/expansion/kangxuan-g4-content-src.json", encoding="utf-8"))
+    index = json.load(open(ROOT/"public/content/index.json", encoding="utf-8"))
+    books = json.load(open(ROOT/"data/expansion/books.json", encoding="utf-8"))
+    manifest = json.load(open(ROOT/"docs/art/manifest.json", encoding="utf-8"))
+    errors = []
+    learned = set()
+    for g in index["grades"]:
+        if g["grade"] == 4: continue
+        for t in g.get("terms") or []:
+            for e in t.get("lessons") or []:
+                if e.get("ready"): learned |= set(e.get("chars") or "")
+    new_entries = []
+    for L in src["lessons"]:
+        lid, term = L["id"], ("上" if L["semester"]=="a" else "下")
+        order = [c["char"] for c in L["chars"]]
+        if [c for g in L["groups"] for c in g] != order: errors.append(f"{lid} groups 順序不符")
+        reading = {c["char"]: c["zhuyin"] for c in L["chars"]}
+        chars_out = []
+        for c in L["chars"]:
+            ch = c["char"]; words = []
+            for w in c["words"]:
+                if ch not in w: errors.append(f"{lid} {ch} 詞語缺本字 {w}")
+                words.append({"w": w, "ruby": annotate(w, f"{lid} {ch} 詞語", force={w.index(ch): c["zhuyin"]})})
+            text = c["sentence"].rstrip("。！？")
+            sent = {"text": text, "ruby": annotate(text, f"{lid} {ch} 例句"), "pic": c["pic"], "art": c["art"],
+                    "unlearned": sorted({x for x in text if isHan(x) and x not in learned and x not in order})}
+            hw = hanzi_writer(ch)
+            check = len(hw["strokes"]) == len(hw["medians"]) == c["strokeCount"]
+            chars_out.append({"char": ch, "kind": "write", "zhuyin": c["zhuyin"], "radical": c["radical"],
+                "strokeCount": c["strokeCount"],
+                "mainWord": [words[0]["w"], ".".join(r["z"] or "" for r in words[0]["ruby"])],
+                "moreWords": [[words[1]["w"], ".".join(r["z"] or "" for r in words[1]["ruby"])]],
+                "textbookWords": c["textbookWords"], "otherReadings": c["otherReadings"], "gloss": [],
+                "hanziWriter": hw, "strokeCheck": check,
+                "strokeNote": None if check else f"筆順 {len(hw['strokes'])} 筆，字典 {c['strokeCount']} 畫",
+                "words": words, "sentences": [sent], "say": f"{ch}，{words[0]['w']}的{ch}"})
+        quizzes, cum = [], []
+        for q in L["quizzes"]:
+            cum += q["afterChars"]; items = []
+            for it in q["items"]:
+                if it["sentence"][it["blank"]] != it["answer"]: errors.append(f"{lid} blank 不符 {it['sentence']}")
+                if [o for o in it["options"] if o not in cum]: errors.append(f"{lid} 選項未學 {it['sentence']}")
+                items.append({"sentence": it["sentence"], "blank": it["blank"], "answer": it["answer"],
+                    "options": it["options"], "pic": it["pic"], "art": it["art"],
+                    "ruby": annotate(it["sentence"], f"{lid} 測驗")})
+            quizzes.append({"afterChars": q["afterChars"], "items": items})
+        story = {"title": L["story"]["title"],
+                 "pages": [{"text": p, "ruby": annotate(p, f"{lid} 故事")} for p in L["story"]["pages"]]}
+        # examples/dictation：官方語詞例句取自本課自產句（生字例句或故事句）
+        pool = [c["sentence"] for c in L["chars"]] + [s for p in L["story"]["pages"] for s in p.split("。") if s]
+        examples, dictation = [], []
+        for w in L["words"]:
+            hit = L.get("exampleSentences", {}).get(w) or next((s if s.endswith("。") else s+"。" for s in pool if w in s), None)
+            if not hit: errors.append(f"{lid} 官方語詞無例句 {w}"); continue
+            examples.append({"id": f"{lid}:example-word:{w}", "target": w, "text": hit,
+                             "ruby": annotate(hit, f"{lid} 語詞例句")})
+            dictation.append({"id": f"{lid}:dictation-word:{w}", "type": "dictation", "target": w,
+                              "line": hit, "zhuyin": ".".join(r["z"] or "" for r in annotate(w, f"{lid} 語詞"))})
+        for c in L["chars"]:
+            dictation.append({"id": f"{lid}:dictation-char:{c['char']}", "type": "dictation", "target": c["char"],
+                "line": f"{c['sentence']}（{c['char']}{c['zhuyin']}）", "zhuyin": c["zhuyin"]})
+        out = {"id": lid, "version": "康軒", "grade": 4, "term": term, "lesson": L["lessonNo"],
+               "title": L["title"], "theme": L["theme"], "groups": L["groups"], "chars": chars_out,
+               "quizzes": quizzes, "story": story, "examples": examples, "dictation": dictation}
+        json.dump(out, open(ROOT/f"public/content/{lid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        new_entries.append({"id": lid, "term": term, "lesson": L["lessonNo"], "title": L["title"],
+            "chars": "".join(order), "ready": False, "theme": L["theme"], "icon": L["icon"],
+            "file": f"content/{lid}.json", "publisher": "kangxuan"})
+        # art manifest 本課條目（先移除舊的同課條目再加，合併式）
+        manifest["entries"] = [e for e in manifest["entries"] if e.get("lesson") != lid]
+        def add(eid, kind, art, maxb, screens):
+            manifest["entries"].append({"id": eid, "path": f"public/art/{eid}.webp", "kind": kind,
+                "lesson": lid, "art": art, "maxBytes": maxb, "screens": screens})
+        add(f"{lid}/cover", "課卡圖示", f"《{L['title']}》課卡圖：{L['theme']}", 81920, ["首頁課卡"])
+        seen = {}
+        for c in L["chars"]:
+            seen.setdefault(c["art"], ["生字頁拼句"])
+        for q in L["quizzes"]:
+            for it in q["items"]:
+                if it["art"] in seen and "小測驗" not in seen[it["art"]]: seen[it["art"]].append("小測驗")
+        for art, screens in seen.items():
+            add(f"{lid}/{art_hash(art)}", "生字句子圖", art, 61440, screens)
+        for i, p in enumerate(L["story"]["pages"]):
+            art = f"故事《{L['story']['title']}》第{i+1}頁：{p}"
+            add(f"{lid}/{art_hash(art)}", "故事圖", art, 122880, ["故事書"])
+        for variant, size, maxb in [("tablet","iPad 橫向 4:3",256000),("phone","手機直向 9:19.5",184320)]:
+            add(f"bg/map-{lid}-{variant}", "背景圖",
+                f"《{L['title']}》課程地圖全螢幕背景（{size}）：{L['theme']}主題的黏土場景，中央留空讓程式畫路線與站點",
+                maxb, ["課程地圖"])
+        learned |= set(order)
+        print(lid, L["title"], len(order), "字", sum(len(q["items"]) for q in quizzes), "題 ready:false")
+    # index 合併：四年級下移除舊 kangxuan 條目後尾端加新條目，重算兩數
+    for g in index["grades"]:
+        if g["grade"] != 4: continue
+        for t in g["terms"]:
+            if t["term"] == "下":
+                t["lessons"] = [e for e in t["lessons"] if e.get("publisher") != "kangxuan"] + new_entries
+        g["lessonCount"] = sum(len(t["lessons"]) for t in g["terms"])
+        g["charCount"] = sum(len(e.get("chars") or "") for t in g["terms"] for e in t["lessons"])
+    json.dump(index, open(ROOT/"public/content/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for b in books["books"]:
+        if b["bookId"] == "kangxuan-g4-b":
+            b.update({"status": "in-progress", "lessonCount": 12, "charCount": 180,
+                "expectedLessonIds": [f"kangxuan-g4-b-l{i:02d}" for i in range(1, 13)],
+                "source": {"status": "verified", "schoolYear": "114",
+                    "edition": "教育部審定本（康軒國小國語四年級下學期）；刷次未查",
+                    "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140201",
+                    "bibliography": "教育部教育百科「生字詞彙表」逐課清單（見 data/expansion/kangxuan-g4-source.json）；第1課明細已查證，第2-12課待逐課查證",
+                    "capturedAt": "2027-01-01", "gaps": ["刷次未查證", "第2-12課明細待查證"]}})
+    json.dump(books, open(ROOT/"data/expansion/books.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    counts = {}
+    for e in manifest["entries"]: counts[e["kind"]] = counts.get(e["kind"], 0) + 1
+    manifest["total"] = len(manifest["entries"]); manifest["counts"] = counts
+    json.dump(manifest, open(ROOT/"docs/art/manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"REVIEW {len(base.REVIEW)}")
+    for r in base.REVIEW[:50]: print("REVIEW", r)
+    if base.REVIEW: errors.append(f"REVIEW 未核對 {len(base.REVIEW)}")
+    if errors:
+        for e in errors: print("錯誤", e, file=sys.stderr)
+        sys.exit(1)
+    print("build_kangxuan_g4 完成")
+if __name__ == "__main__":
+    main()

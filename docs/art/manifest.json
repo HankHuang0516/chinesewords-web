@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15017,
+ "total": 15040,
  "counts": {
   "介面圖示": 92,
-  "課卡圖示": 292,
-  "生字句子圖": 5567,
+  "課卡圖示": 293,
+  "生字句子圖": 5585,
   "測驗圖": 2429,
-  "故事圖": 1817,
-  "背景圖": 520,
+  "故事圖": 1822,
+  "背景圖": 522,
   "語詞句子圖": 270,
   "拼詞圖": 4027
  },
@@ -168795,6 +168795,274 @@
    "maxBytes": 61440,
    "screens": [
     "拼詞"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/cover",
+   "path": "public/art/kangxuan-g4-b-l01/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "《一束鮮花》課卡圖：一束鮮花：把髒亂變整潔的心意",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0d75rxm",
+   "path": "public/art/kangxuan-g4-b-l01/0d75rxm.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：女孩把潔白的白襯衫晾在陽光下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/06iu8t5",
+   "path": "public/art/kangxuan-g4-b-l01/06iu8t5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：小朋友在公園撿起落葉保護環境",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0o5xxp4",
+   "path": "public/art/kangxuan-g4-b-l01/0o5xxp4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：安靜舒服的公園綠樹和長椅",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/1hs1vr0",
+   "path": "public/art/kangxuan-g4-b-l01/1hs1vr0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：男孩忙著做勞作忘了吃午餐",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/04noawr",
+   "path": "public/art/kangxuan-g4-b-l01/04noawr.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：女孩出門前把一瓶水放進背包",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/00ik5ti",
+   "path": "public/art/kangxuan-g4-b-l01/00ik5ti.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：小貓懶散地躺在窗邊曬太陽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/1ig9ume",
+   "path": "public/art/kangxuan-g4-b-l01/1ig9ume.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：姐姐坐在鏡子前用梳子梳頭髮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0849clo",
+   "path": "public/art/kangxuan-g4-b-l01/0849clo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：男孩的鞋子踩到泥巴變髒了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/1745bhr",
+   "path": "public/art/kangxuan-g4-b-l01/1745bhr.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：小朋友捏著鼻子看著發臭的垃圾桶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/012hkms",
+   "path": "public/art/kangxuan-g4-b-l01/012hkms.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：桌上的書本雜亂地堆在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0cdcx50",
+   "path": "public/art/kangxuan-g4-b-l01/0cdcx50.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：女孩把兩種顏料調和在一起",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0a5zcfb",
+   "path": "public/art/kangxuan-g4-b-l01/0a5zcfb.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：花叢裡藏著一隻小蝴蝶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/13kcvfc",
+   "path": "public/art/kangxuan-g4-b-l01/13kcvfc.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：男孩運動後伸展身體全身舒暢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/15fmatv",
+   "path": "public/art/kangxuan-g4-b-l01/15fmatv.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：男孩考試合格開心地笑了",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/1sj6c0r",
+   "path": "public/art/kangxuan-g4-b-l01/1sj6c0r.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "生活情境：弟弟一邊玩積木一邊自言自語",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/03eabe2",
+   "path": "public/art/kangxuan-g4-b-l01/03eabe2.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "故事《一束鮮花的約定》第1頁：小安在花園裡看見一叢鮮花，潔白的花瓣在陽光下閃閃發亮。她想把一束鮮花送給奶奶。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0j021ec",
+   "path": "public/art/kangxuan-g4-b-l01/0j021ec.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "故事《一束鮮花的約定》第2頁：可是花園角落雜草叢生，地面髒亂，甚至飄著淡淡的臭味。小安皺起眉頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/1vbuf37",
+   "path": "public/art/kangxuan-g4-b-l01/1vbuf37.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "故事《一束鮮花的約定》第3頁：她不懶散，先梳好頭髮、捲起袖子，至少先把走道清出來，再慢慢整理整個環境。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/17u3fq6",
+   "path": "public/art/kangxuan-g4-b-l01/17u3fq6.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "故事《一束鮮花的約定》第4頁：整理好以後，微風把花香調和得剛剛好。小安全身舒暢，忍不住自言自語，說奶奶一定會喜歡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l01/0h231m0",
+   "path": "public/art/kangxuan-g4-b-l01/0h231m0.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "故事《一束鮮花的約定》第5頁：小安抱著一束鮮花走向奶奶家，格外開心。她想，把環境整理乾淨，也是送給大家的一份禮物。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l01-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-b-l01-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "《一束鮮花》課程地圖全螢幕背景（iPad 橫向 4:3）：一束鮮花：把髒亂變整潔的心意主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l01-phone",
+   "path": "public/art/bg/map-kangxuan-g4-b-l01-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l01",
+   "art": "《一束鮮花》課程地圖全螢幕背景（手機直向 9:19.5）：一束鮮花：把髒亂變整潔的心意主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
    ]
   }
  ]
