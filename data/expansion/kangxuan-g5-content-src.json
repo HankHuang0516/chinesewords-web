@@ -1,7 +1,7 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-4課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
-  "capturedAt": "2027-01-01"
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-5課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "capturedAt": "2027-01-02"
  },
  "lessons": [
   {
@@ -2885,6 +2885,717 @@
      "雨水滋潤土地，奶奶笑著說：「尊嚴，就是好好過日子。」"
     ],
     "sourceId": "kangxuan-g5-a-l04-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l05",
+   "semester": "a",
+   "lessonNo": 5,
+   "title": "它抓得住你—商標的故事",
+   "theme": "商標的故事：好名聲要靠真本事",
+   "icon": "",
+   "groups": [
+    [
+     "譽",
+     "務",
+     "聯",
+     "核",
+     "申"
+    ],
+    [
+     "局",
+     "松",
+     "註",
+     "冊",
+     "企"
+    ],
+    [
+     "毅",
+     "歷",
+     "英",
+     "銷",
+     "售"
+    ],
+    [
+     "勝",
+     "霸",
+     "項"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "譽",
+     "zhuyin": "ㄩˋ",
+     "radical": "言",
+     "strokeCount": 21,
+     "textbookWords": [
+      "商譽"
+     ],
+     "otherReadings": [],
+     "words": [
+      "商譽"
+     ],
+     "sentence": "商譽是企業長久累積的好名聲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：商譽是企業長久累積的好名聲。"
+    },
+    {
+     "char": "務",
+     "zhuyin": "ㄨˋ",
+     "radical": "力",
+     "strokeCount": 11,
+     "textbookWords": [
+      "服務"
+     ],
+     "otherReadings": [],
+     "words": [
+      "服務"
+     ],
+     "sentence": "服務人員親切地回答問題。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：服務人員親切地回答問題。"
+    },
+    {
+     "char": "聯",
+     "zhuyin": "ㄌㄧㄢˊ",
+     "radical": "耳",
+     "strokeCount": 17,
+     "textbookWords": [
+      "關聯"
+     ],
+     "otherReadings": [],
+     "words": [
+      "關聯"
+     ],
+     "sentence": "這件事和商標有關聯。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這件事和商標有關聯。"
+    },
+    {
+     "char": "核",
+     "zhuyin": "ㄏㄜˊ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "核准"
+     ],
+     "otherReadings": [],
+     "words": [
+      "核准"
+     ],
+     "sentence": "申請商標要先核准。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：申請商標要先核准。"
+    },
+    {
+     "char": "申",
+     "zhuyin": "ㄕㄣ",
+     "radical": "田",
+     "strokeCount": 5,
+     "textbookWords": [
+      "申請"
+     ],
+     "otherReadings": [],
+     "words": [
+      "申請"
+     ],
+     "sentence": "他向局裡申請註冊商標。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他向局裡申請註冊商標。"
+    },
+    {
+     "char": "局",
+     "zhuyin": "ㄐㄩˊ",
+     "radical": "尸",
+     "strokeCount": 7,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "局"
+     ],
+     "sentence": "明天我們要參觀消防局。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：明天我們要參觀消防局。"
+    },
+    {
+     "char": "松",
+     "zhuyin": "ㄙㄨㄥ",
+     "radical": "木",
+     "strokeCount": 8,
+     "textbookWords": [
+      "黑松"
+     ],
+     "otherReadings": [],
+     "words": [
+      "黑松"
+     ],
+     "sentence": "松樹上住著一隻小松鼠。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：松樹上住著一隻小松鼠。"
+    },
+    {
+     "char": "註",
+     "zhuyin": "ㄓㄨˋ",
+     "radical": "言",
+     "strokeCount": 12,
+     "textbookWords": [
+      "註冊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "註冊"
+     ],
+     "sentence": "註冊商標能保護品牌。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：註冊商標能保護品牌。"
+    },
+    {
+     "char": "冊",
+     "zhuyin": "ㄘㄜˋ",
+     "radical": "冂",
+     "strokeCount": 5,
+     "textbookWords": [
+      "註冊"
+     ],
+     "otherReadings": [],
+     "words": [
+      "註冊"
+     ],
+     "sentence": "這本冊子記錄了品牌故事。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這本冊子記錄了品牌故事。"
+    },
+    {
+     "char": "企",
+     "zhuyin": "ㄑㄧˋ",
+     "radical": "人",
+     "strokeCount": 6,
+     "textbookWords": [
+      "企業"
+     ],
+     "otherReadings": [],
+     "words": [
+      "企業"
+     ],
+     "sentence": "企業重視產品品質。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：企業重視產品品質。"
+    },
+    {
+     "char": "毅",
+     "zhuyin": "ㄧˋ",
+     "radical": "殳",
+     "strokeCount": 15,
+     "textbookWords": [
+      "堅毅不拔"
+     ],
+     "otherReadings": [],
+     "words": [
+      "堅毅不拔"
+     ],
+     "sentence": "堅毅不拔的人不輕易放棄。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：堅毅不拔的人不輕易放棄。"
+    },
+    {
+     "char": "歷",
+     "zhuyin": "ㄌㄧˋ",
+     "radical": "止",
+     "strokeCount": 16,
+     "textbookWords": [
+      "歷經"
+     ],
+     "otherReadings": [],
+     "words": [
+      "歷經"
+     ],
+     "sentence": "他歷經多次失敗，仍不放棄。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他歷經多次失敗，仍不放棄。"
+    },
+    {
+     "char": "英",
+     "zhuyin": "ㄧㄥ",
+     "radical": "艸",
+     "strokeCount": 9,
+     "textbookWords": [
+      "英文"
+     ],
+     "otherReadings": [],
+     "words": [
+      "英文"
+     ],
+     "sentence": "他把英文故事翻譯成中文。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他把英文故事翻譯成中文。"
+    },
+    {
+     "char": "銷",
+     "zhuyin": "ㄒㄧㄠ",
+     "radical": "金",
+     "strokeCount": 15,
+     "textbookWords": [
+      "銷售"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銷售"
+     ],
+     "sentence": "銷售人員介紹新產品。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：銷售人員介紹新產品。"
+    },
+    {
+     "char": "售",
+     "zhuyin": "ㄕㄡˋ",
+     "radical": "口",
+     "strokeCount": 11,
+     "textbookWords": [
+      "銷售"
+     ],
+     "otherReadings": [],
+     "words": [
+      "銷售"
+     ],
+     "sentence": "商店售出許多文具。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：商店售出許多文具。"
+    },
+    {
+     "char": "勝",
+     "zhuyin": "ㄕㄥˋ",
+     "radical": "力",
+     "strokeCount": 12,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "勝"
+     ],
+     "sentence": "勝利屬於堅持到底的人。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：勝利屬於堅持到底的人。"
+    },
+    {
+     "char": "霸",
+     "zhuyin": "ㄅㄚˋ",
+     "radical": "雨",
+     "strokeCount": 21,
+     "textbookWords": [
+      "霸主"
+     ],
+     "otherReadings": [],
+     "words": [
+      "霸主"
+     ],
+     "sentence": "他不想當霸主，只想做好產品。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他不想當霸主，只想做好產品。"
+    },
+    {
+     "char": "項",
+     "zhuyin": "ㄒㄧㄤˋ",
+     "radical": "頁",
+     "strokeCount": 12,
+     "textbookWords": [
+      "項目"
+     ],
+     "otherReadings": [],
+     "words": [
+      "項目"
+     ],
+     "sentence": "他盡力完成每一項任務。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：他盡力完成每一項任務。"
+    }
+   ],
+   "words": [
+    "商譽",
+    "服務",
+    "關聯",
+    "核准",
+    "申請",
+    "黑松",
+    "註冊",
+    "企業",
+    "堅毅不拔",
+    "歷經",
+    "英文",
+    "銷售",
+    "霸主",
+    "項目"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "譽",
+      "務",
+      "聯",
+      "核",
+      "申"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-譽",
+       "sourceType": "char_recognize",
+       "target": "譽",
+       "sentence": "商譽是企業長久累積的好名聲",
+       "blank": 1,
+       "answer": "譽",
+       "pic": "",
+       "art": "生活情境：商譽是企業長久累積的好名聲。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-務",
+       "sourceType": "char_recognize",
+       "target": "務",
+       "sentence": "服務人員親切地回答問題",
+       "blank": 1,
+       "answer": "務",
+       "pic": "",
+       "art": "生活情境：服務人員親切地回答問題。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-聯",
+       "sourceType": "char_recognize",
+       "target": "聯",
+       "sentence": "這件事和商標有關聯",
+       "blank": 8,
+       "answer": "聯",
+       "pic": "",
+       "art": "生活情境：這件事和商標有關聯。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-核",
+       "sourceType": "char_recognize",
+       "target": "核",
+       "sentence": "申請商標要先核准",
+       "blank": 6,
+       "answer": "核",
+       "pic": "",
+       "art": "生活情境：申請商標要先核准。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-申",
+       "sourceType": "char_recognize",
+       "target": "申",
+       "sentence": "他向局裡申請註冊商標",
+       "blank": 4,
+       "answer": "申",
+       "pic": "",
+       "art": "生活情境：他向局裡申請註冊商標。",
+       "options": [
+        "譽",
+        "務",
+        "聯",
+        "核",
+        "申"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "局",
+      "松",
+      "註",
+      "冊",
+      "企"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-局",
+       "sourceType": "char_recognize",
+       "target": "局",
+       "sentence": "明天我們要參觀消防局",
+       "blank": 9,
+       "answer": "局",
+       "pic": "",
+       "art": "生活情境：明天我們要參觀消防局。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-松",
+       "sourceType": "char_recognize",
+       "target": "松",
+       "sentence": "松樹上住著一隻小松鼠",
+       "blank": 0,
+       "answer": "松",
+       "pic": "",
+       "art": "生活情境：松樹上住著一隻小松鼠。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-註",
+       "sourceType": "char_recognize",
+       "target": "註",
+       "sentence": "註冊商標能保護品牌",
+       "blank": 0,
+       "answer": "註",
+       "pic": "",
+       "art": "生活情境：註冊商標能保護品牌。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-冊",
+       "sourceType": "char_recognize",
+       "target": "冊",
+       "sentence": "這本冊子記錄了品牌故事",
+       "blank": 2,
+       "answer": "冊",
+       "pic": "",
+       "art": "生活情境：這本冊子記錄了品牌故事。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-企",
+       "sourceType": "char_recognize",
+       "target": "企",
+       "sentence": "企業重視產品品質",
+       "blank": 0,
+       "answer": "企",
+       "pic": "",
+       "art": "生活情境：企業重視產品品質。",
+       "options": [
+        "局",
+        "松",
+        "註",
+        "冊",
+        "企"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "毅",
+      "歷",
+      "英",
+      "銷",
+      "售"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-毅",
+       "sourceType": "char_recognize",
+       "target": "毅",
+       "sentence": "堅毅不拔的人不輕易放棄",
+       "blank": 1,
+       "answer": "毅",
+       "pic": "",
+       "art": "生活情境：堅毅不拔的人不輕易放棄。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-歷",
+       "sourceType": "char_recognize",
+       "target": "歷",
+       "sentence": "他歷經多次失敗，仍不放棄",
+       "blank": 1,
+       "answer": "歷",
+       "pic": "",
+       "art": "生活情境：他歷經多次失敗，仍不放棄。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-英",
+       "sourceType": "char_recognize",
+       "target": "英",
+       "sentence": "他把英文故事翻譯成中文",
+       "blank": 2,
+       "answer": "英",
+       "pic": "",
+       "art": "生活情境：他把英文故事翻譯成中文。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-銷",
+       "sourceType": "char_recognize",
+       "target": "銷",
+       "sentence": "銷售人員介紹新產品",
+       "blank": 0,
+       "answer": "銷",
+       "pic": "",
+       "art": "生活情境：銷售人員介紹新產品。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-售",
+       "sourceType": "char_recognize",
+       "target": "售",
+       "sentence": "商店售出許多文具",
+       "blank": 2,
+       "answer": "售",
+       "pic": "",
+       "art": "生活情境：商店售出許多文具。",
+       "options": [
+        "毅",
+        "歷",
+        "英",
+        "銷",
+        "售"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "勝",
+      "霸",
+      "項"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l05-勝",
+       "sourceType": "char_recognize",
+       "target": "勝",
+       "sentence": "勝利屬於堅持到底的人",
+       "blank": 0,
+       "answer": "勝",
+       "pic": "",
+       "art": "生活情境：勝利屬於堅持到底的人。",
+       "options": [
+        "勝",
+        "霸",
+        "項"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-霸",
+       "sourceType": "char_recognize",
+       "target": "霸",
+       "sentence": "他不想當霸主，只想做好產品",
+       "blank": 4,
+       "answer": "霸",
+       "pic": "",
+       "art": "生活情境：他不想當霸主，只想做好產品。",
+       "options": [
+        "勝",
+        "霸",
+        "項"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l05-項",
+       "sourceType": "char_recognize",
+       "target": "項",
+       "sentence": "他盡力完成每一項任務",
+       "blank": 7,
+       "answer": "項",
+       "pic": "",
+       "art": "生活情境：他盡力完成每一項任務。",
+       "options": [
+        "勝",
+        "霸",
+        "項"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小店的商標",
+    "pages": [
+     "小店老闆想申請商標，先到局裡問清楚。",
+     "企業的商譽來自好服務，英文名字也要想好。",
+     "核准後完成註冊，冊子上寫著每一項目。",
+     "他歷經失敗仍堅毅不拔，銷售慢慢變好。",
+     "松樹下，他說勝利不是當霸主，而是和客人有關聯、被信任。"
+    ],
+    "sourceId": "kangxuan-g5-a-l05-story"
    }
   }
  ]
