@@ -27,6 +27,7 @@ import hashlib, json, math, pathlib, re, shutil, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_nani_g4 as base
+from shared_data import load_shared_json, save_volume_patch, update_content_index_volume
 base.WD.update({
  # askZhuyinDecisions 定案＋本課詞（簡編本首列，看板卡1550）
  '遨遊':['ㄠˊ','ㄧㄡˊ'],'水陸':['ㄕㄨㄟˇ','ㄌㄨˋ'],'招招手':['ㄓㄠ','˙ㄓㄠ','ㄕㄡˇ'],
@@ -275,42 +276,32 @@ FALLBACK_EXAMPLES = {
 
 def main():
     src = json.load(open(ROOT/"data/expansion/kangxuan-g4-a-content-src.json", encoding="utf-8"))
-    books = json.load(open(ROOT/"data/expansion/books.json", encoding="utf-8"))
-    manifest = json.load(open(ROOT/"docs/art/manifest.json", encoding="utf-8"))
+    books = load_shared_json("data/expansion/books.json", str(ROOT))
+    manifest = load_shared_json("docs/art/manifest.json", str(ROOT))
     # 標準筆畫表補本課新字（簡編本總筆畫，content-src strokeCount 已核）
     stroke_path = ROOT/"data/stroke-fixes.json"
-    stroke = json.load(open(stroke_path, encoding="utf-8"))
+    stroke = load_shared_json("data/stroke-fixes.json", str(ROOT))
     counts = {ch: int(k) for k, chars in stroke["counts"].items() for ch in chars}
     # 只改 counts 對應行文字，不整檔重排（patched 筆順是單行壓縮格式）
-    stroke_text = stroke_path.read_text(encoding="utf-8")
+    stroke_new = {}
     for L in src["lessons"]:
         for c in L["chars"]:
             if c["char"] not in counts:
-                old_line = f'  "{c["strokeCount"]}": "{stroke["counts"][str(c["strokeCount"])]}"'
-                if stroke_text.count(old_line) != 1:
-                    print(f"錯誤 stroke-fixes counts {c['strokeCount']} 行找不到或不只一行", file=sys.stderr); sys.exit(1)
-                stroke_text = stroke_text.replace(old_line, old_line[:-1] + c["char"] + '"')
+                stroke_new.setdefault(str(c["strokeCount"]), "")
+                if c["char"] not in stroke_new[str(c["strokeCount"])]: stroke_new[str(c["strokeCount"])] += c["char"]
                 stroke["counts"][str(c["strokeCount"])] += c["char"]
                 counts[c["char"]] = c["strokeCount"]
                 print("stroke-fixes 補", c["char"], c["strokeCount"], "畫")
             elif counts[c["char"]] != c["strokeCount"]:
                 print(f"錯誤 {L['id']} {c['char']} strokeCount {c['strokeCount']} 與標準 {counts[c['char']]} 不符", file=sys.stderr)
                 sys.exit(1)
-    stroke_path.write_text(stroke_text, encoding="utf-8")
+    if stroke_new: save_volume_patch("data/stroke-fixes.json", "kangxuan-g4-a", {"counts": stroke_new}, str(ROOT))
     # 新字筆順先後逐筆對部件（同四下法）後登錄 checked，fix_ruby 才放行
     order_path = ROOT/"data/stroke-order.json"
-    order = json.load(open(order_path, encoding="utf-8"))
+    order = load_shared_json("data/stroke-order.json", str(ROOT))
     new_checked = [c["char"] for L in src["lessons"] for c in L["chars"] if c["char"] not in order["checked"]]
     if new_checked:
-        # 只改 checked 與怎麼核對兩處文字，不整檔重排
-        text = order_path.read_text(encoding="utf-8")
-        old_checked = f'"checked": "{order["checked"]}"'
-        old_note = f'"怎麼核對": "{order["怎麼核對"]}"'
-        if text.count(old_checked) != 1 or text.count(old_note) != 1:
-            print("錯誤 stroke-order.json checked/怎麼核對 行找不到或不只一行", file=sys.stderr); sys.exit(1)
-        text = text.replace(old_checked, f'"checked": "{order["checked"] + "".join(new_checked)}"')
-        text = text.replace(old_note, old_note[:-1] + "。2027-01-01：康軒四上第1-4課新字遨秒偕嶺宿逐筆對部件先後（遨敖部同熬、辶部同邀切分重排，秒禾+少、偕亻+皆、嶺山+領、宿宀+佰照部件順序），加進 checked\"")
-        order_path.write_text(text, encoding="utf-8")
+        save_volume_patch("data/stroke-order.json", "kangxuan-g4-a", {"checked": "".join(new_checked)}, str(ROOT))
         print("stroke-order checked 補", "".join(new_checked))
     errors = []
     # 已學字：照各冊 content-index 分片 ready 課的課檔 chars（index.json 不存 git）
@@ -434,22 +425,18 @@ def main():
         if b["bookId"] == "kangxuan-g4-a":
             b["status"] = "in-progress"
             b["source"]["gaps"] = ["刷次未查", "第9-12課圖文未備（逐課補齊中）", "語音未接線（等 Mac 統一錄，看板卡1544）"]
-    json.dump(books, open(ROOT/"data/expansion/books.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save_volume_patch("data/expansion/books.json", "kangxuan-g4-a", {"books": [b for b in books["books"] if b["bookId"]=="kangxuan-g4-a"]}, str(ROOT))
     counts = {}
     for e in manifest["entries"]: counts[e["kind"]] = counts.get(e["kind"], 0) + 1
     manifest["total"] = len(manifest["entries"]); manifest["counts"] = counts
-    json.dump(manifest, open(ROOT/"docs/art/manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save_volume_patch("docs/art/manifest.json", "kangxuan-g4-a", {"entries": [e for e in manifest["entries"] if str(e.get("lesson") or "").startswith("kangxuan-g4-a-") or str(e.get("id") or "").startswith("bg/map-kangxuan-g4-a-")]}, str(ROOT))
     # source-registry 同步：art/kangxuan-g4 manifestCount 照 manifest 實際條目數
     registry_path = ROOT/"docs/source-registry.json"
-    registry = json.load(open(registry_path, encoding="utf-8"))
+    registry = load_shared_json("docs/source-registry.json", str(ROOT))
     book_count = sum(1 for e in manifest["entries"] if str(e.get("lesson") or "").startswith("kangxuan-g4-"))
     for d in registry["declarations"]:
         if d.get("kind") == "art" and d.get("book") == "kangxuan-g4" and d.get("manifestCount") != book_count:
-            text = registry_path.read_text(encoding="utf-8")
-            old = f'"manifestCount": {d["manifestCount"]},'
-            if text.count(old) != 1:
-                print("錯誤 source-registry manifestCount 行不只一行", file=sys.stderr); sys.exit(1)
-            registry_path.write_text(text.replace(old, f'"manifestCount": {book_count},'), encoding="utf-8")
+            save_volume_patch("docs/source-registry.json", "kangxuan-g4", {"declarations": [{**d, "manifestCount": book_count}]}, str(ROOT))
             print("source-registry art/kangxuan-g4 manifestCount", d["manifestCount"], "->", book_count)
     # 拼詞詞表同步：本課詞不在 word-known（原檔＋本冊 .d 檔合併）的加進
     # 本冊 .d 檔 read（看板卡1571 原檔凍結；詞已逐個讀過、注音照簡編本首列）

@@ -9,6 +9,7 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_nani_g4 as base
+from shared_data import load_shared_json, save_volume_patch, update_content_index_volume
 base.WD.update({
  '調和':['ㄊㄧㄠˊ','ㄏㄜˊ'],'格格不入':['ㄍㄜˊ','ㄍㄜˊ','ㄅㄨˋ','ㄖㄨˋ'],
  '自言自語':['ㄗˋ','ㄧㄢˊ','ㄗˋ','ㄩˇ'],'雜草叢生':['ㄗㄚˊ','ㄘㄠˇ','ㄘㄨㄥˊ','ㄕㄥ'],
@@ -56,8 +57,8 @@ def art_hash(s):
 def main():
     src = json.load(open(ROOT/"data/expansion/kangxuan-g4-content-src.json", encoding="utf-8"))
     index = json.load(open(ROOT/"public/content/index.json", encoding="utf-8"))
-    books = json.load(open(ROOT/"data/expansion/books.json", encoding="utf-8"))
-    manifest = json.load(open(ROOT/"docs/art/manifest.json", encoding="utf-8"))
+    books = load_shared_json("data/expansion/books.json", str(ROOT))
+    manifest = load_shared_json("docs/art/manifest.json", str(ROOT))
     errors = []
     learned = set()
     for g in index["grades"]:
@@ -153,7 +154,7 @@ def main():
                 t["lessons"] = [e for e in t["lessons"] if e.get("publisher") != "kangxuan"] + new_entries
         g["lessonCount"] = sum(len(t["lessons"]) for t in g["terms"])
         g["charCount"] = sum(len(e.get("chars") or "") for t in g["terms"] for e in t["lessons"])
-    json.dump(index, open(ROOT/"public/content/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    update_content_index_volume("kangxuan-g4-b", new_entries, str(ROOT))
     for b in books["books"]:
         if b["bookId"] == "kangxuan-g4-b":
             b.update({"status": "in-progress", "lessonCount": 12, "charCount": 180,
@@ -163,11 +164,11 @@ def main():
                     "url": "https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0103041140201",
                     "bibliography": "教育部教育百科「生字詞彙表」逐課清單（見 data/expansion/kangxuan-g4-source.json）；第1-4課明細已查證，第5-12課待逐課查證",
                     "capturedAt": "2027-01-01", "gaps": ["刷次未查證", "第5-12課明細待查證"]}})
-    json.dump(books, open(ROOT/"data/expansion/books.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save_volume_patch("data/expansion/books.json", "kangxuan-g4-b", {"books": [b for b in books["books"] if b["bookId"]=="kangxuan-g4-b"]}, str(ROOT))
     counts = {}
     for e in manifest["entries"]: counts[e["kind"]] = counts.get(e["kind"], 0) + 1
     manifest["total"] = len(manifest["entries"]); manifest["counts"] = counts
-    json.dump(manifest, open(ROOT/"docs/art/manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save_volume_patch("docs/art/manifest.json", "kangxuan-g4-b", {"entries": [e for e in manifest["entries"] if str(e.get("lesson") or "").startswith("kangxuan-g4-b-") or str(e.get("id") or "").startswith("bg/map-kangxuan-g4-b-")]}, str(ROOT))
     print(f"REVIEW {len(base.REVIEW)}")
     for r in base.REVIEW[:50]: print("REVIEW", r)
     if base.REVIEW: errors.append(f"REVIEW 未核對 {len(base.REVIEW)}")

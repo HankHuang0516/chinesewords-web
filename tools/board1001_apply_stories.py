@@ -7,7 +7,7 @@ docs/art/manifest.json（故事圖條目換新 hash，圖檔由 .b64 解碼）�
 用法（repo 根目錄）：python3 -I tools/board1001_apply_stories.py . && python3 tools/fix_ruby.py .
 """
 import json, os, sys
-from shared_data import load_shared_json
+from shared_data import load_shared_json, save_volume_patch
 
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 stories = json.load(open(os.path.join(root, 'data/expansion/board1001-hanlin-g3-stories.json'), encoding='utf-8'))['lessons']
@@ -58,7 +58,7 @@ content = json.load(open(content_path, encoding='utf-8'))
 fallback_path = os.path.join(root, 'docs/voice/allowed-fallback.json')
 fallback = json.load(open(fallback_path, encoding='utf-8'))
 manifest_path = os.path.join(root, 'docs/art/manifest.json')
-manifest = json.load(open(manifest_path, encoding='utf-8'))
+manifest = load_shared_json('docs/art/manifest.json', root)
 
 new_sentences = []
 for lid, story in sorted(stories.items()):
@@ -105,7 +105,7 @@ for e in manifest['entries']:
     counts[e['kind']] = counts.get(e['kind'], 0) + 1
 manifest['counts'] = counts
 dump(content_path, content)
-dump(manifest_path, manifest)
+save_volume_patch('docs/art/manifest.json', 'hanlin-g3', {'entries': [e for e in manifest['entries'] if str(e.get('lesson') or '').startswith('hanlin-g3-') and e.get('kind') == '故事圖']}, root)
 added = [s for s in new_sentences if s not in fallback['texts']]
 fallback['texts'] += added
 dump(fallback_path, fallback, indent=2)

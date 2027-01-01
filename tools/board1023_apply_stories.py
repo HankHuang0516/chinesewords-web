@@ -6,7 +6,7 @@
 以舊句→新句字串替換同步。用法：python3 -I tools/board1023_apply_stories.py . && python3 tools/fix_ruby.py .
 """
 import json, os, sys
-from shared_data import load_shared_json
+from shared_data import load_shared_json, save_volume_patch
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 fixes = json.load(open(os.path.join(root, 'data/expansion/board1023-story-fixes.json'), encoding='utf-8'))
 D = load_shared_json('data/zhuyin-dict.json', root)
@@ -49,7 +49,7 @@ def dump(path, obj, indent=1):
 fallback_path = os.path.join(root, 'docs/voice/allowed-fallback.json')
 fallback = json.load(open(fallback_path, encoding='utf-8'))
 manifest_path = os.path.join(root, 'docs/art/manifest.json')
-manifest = json.load(open(manifest_path, encoding='utf-8'))
+manifest = load_shared_json('docs/art/manifest.json', root)
 source_files = ['data/expansion/hanlin-g3-content.json','data/expansion/board1001-hanlin-g3-stories.json',
  'data/expansion/nani-g3-content-src.json','data/expansion/nani-g6-content.json',
  'data/expansion/hanlin-g4-source.json','data/expansion/hanlin-g5-source.json','data/expansion/hanlin-g6-source.json',
@@ -100,7 +100,7 @@ manifest['total'] = len(manifest['entries'])
 counts = {}
 for e in manifest['entries']: counts[e['kind']] = counts.get(e['kind'], 0) + 1
 manifest['counts'] = counts
-dump(manifest_path, manifest)
+save_volume_patch('docs/art/manifest.json', 'story-fixes', {'entries': [e for e in manifest['entries'] if e.get('lesson') in fixes and e.get('kind') == '故事圖']}, root)
 added = [s for s in new_sentences if s not in fallback['texts']]
 fallback['texts'] += added
 dump(fallback_path, fallback, indent=2)
