@@ -3120,8 +3120,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 46,
-   "charCount": 829,
+   "lessonCount": 50,
+   "charCount": 900,
    "terms": [
     {
      "term": "上",
@@ -3460,6 +3460,54 @@
        "theme": "臺灣夜市小吃攤與熱騰騰美食",
        "icon": "🍜",
        "file": "content/kangxuan-g6-a-l04.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l05",
+       "term": "上",
+       "lesson": 5,
+       "title": "最好的味覺禮物",
+       "chars": "削沫茶嗅按碎舍熬砂混焦舀勺熄騰啜淌沛舔",
+       "ready": false,
+       "theme": "祖孫一起品茶嘗點心的溫馨餐桌",
+       "icon": "🍵",
+       "file": "content/kangxuan-g6-a-l05.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l06",
+       "term": "上",
+       "lesson": 6,
+       "title": "珍珠奶茶",
+       "chars": "靡嫁贊干烹薯末添擴袂稠衡徜徉撫薩乳",
+       "ready": false,
+       "theme": "夜市攤位前一杯珍珠奶茶與珍珠粉圓",
+       "icon": "🧋",
+       "file": "content/kangxuan-g6-a-l06.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l07",
+       "term": "上",
+       "lesson": 7,
+       "title": "大小剛好的鞋子",
+       "chars": "仰緬甸踝絨濺襬弄恣批徑謹恰乏皆嗤嗯",
+       "ready": false,
+       "theme": "小學生試穿大小剛好的鞋子",
+       "icon": "👟",
+       "file": "content/kangxuan-g6-a-l07.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l08",
+       "term": "上",
+       "lesson": 8,
+       "title": "狐假虎威",
+       "chars": "策劉纂寓鷸蚌述赫畏詢曰吾遂諷蔽妨虛誘",
+       "ready": false,
+       "theme": "森林裡狐狸走在老虎前面",
+       "icon": "🦊",
+       "file": "content/kangxuan-g6-a-l08.json",
        "publisher": "kangxuan"
       }
      ]
