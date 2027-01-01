@@ -83,7 +83,8 @@ export function loadIndex(): Promise<LessonIndex> {
       if (!grade || !Array.isArray(grade.terms)) throw new Error('INDEX_RESPONSE_INVALID');
       for (const term of grade.terms) {
         if (!term || !Array.isArray(term.lessons)) throw new Error('INDEX_RESPONSE_INVALID');
-        if (term.lessons.some((lesson) => !lesson || typeof lesson !== 'object'))
+        if (term.lessons.some((lesson) => !lesson || typeof lesson !== 'object'
+          || typeof lesson.chars !== 'string' || typeof lesson.title !== 'string'))
           throw new Error('INDEX_RESPONSE_INVALID');
       }
     }
