@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五下第1-4課內容中間資料（看板卡1553）：圖文先行，測驗/聽寫/聲音未齊前不放 public/content、不開放；例句自產、故事自產，聲音接線與完整欄位齊後再產出課檔。",
+  "description": "康軒五下第1-4課內容中間資料（看板卡1553）：圖文先行，測驗/聽寫/聲音未齊前不放 public/content、不開放；例句自產、故事自產（storyDraft，正式課檔產出時放回 story），聲音接線與完整欄位齊後再產出課檔。",
   "capturedAt": "2027-01-01"
  },
  "lessons": [
@@ -9700,7 +9700,7 @@
     }
    ],
    "quizzes": [],
-   "story": {
+   "storyDraft": {
     "title": "勇敢回答",
     "pages": [
      {
@@ -18110,7 +18110,7 @@
     }
    ],
    "quizzes": [],
-   "story": {
+   "storyDraft": {
     "title": "救馬的人",
     "pages": [
      {
@@ -26015,7 +26015,7 @@
     }
    ],
    "quizzes": [],
-   "story": {
+   "storyDraft": {
     "title": "快和準",
     "pages": [
      {
@@ -35976,7 +35976,7 @@
     }
    ],
    "quizzes": [],
-   "story": {
+   "storyDraft": {
     "title": "小記者查證",
     "pages": [
      {
