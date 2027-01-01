@@ -65,7 +65,7 @@ WD.update({'朋友': ['ㄆㄥˊ', 'ㄧㄡˇ'], '一定': ['ㄧ', 'ㄉㄧㄥˋ'],
            '不見': ['ㄅㄨˊ', 'ㄐㄧㄢˋ'], '不能': ['ㄅㄨˋ', 'ㄋㄥˊ'], '好吃': ['ㄏㄠˇ', 'ㄔ'],
            '好玩': ['ㄏㄠˇ', 'ㄨㄢˊ'], '好多': ['ㄏㄠˇ', 'ㄉㄨㄛ'], '好不好': ['ㄏㄠˇ', 'ㄅㄨˋ', 'ㄏㄠˇ'],
            '一下子': ['ㄧˊ', 'ㄒㄧㄚˋ', '˙ㄗ'], '外星人': ['ㄨㄞˋ', 'ㄒㄧㄥ', 'ㄖㄣˊ'],
-           '哪個': ['ㄋㄚˇ', '˙ㄍㄜ'], '這個': ['ㄓㄜˋ', '˙ㄍㄜ'], '一個': ['ㄧ', 'ㄍㄜˋ'],
+           '哪個': ['ㄋㄚˇ', '˙ㄍㄜ'], '這個': ['ㄓㄜˋ', '˙ㄍㄜ'], '一個': ['ㄧ', '˙ㄍㄜ'],
            '兩個': ['ㄌㄧㄤˇ', '˙ㄍㄜ'], '第一': ['ㄉㄧˋ', 'ㄧ'], '招手': ['ㄓㄠ', 'ㄕㄡˇ'],
            '泡泡': ['ㄆㄠˋ', 'ㄆㄠˋ'], '吹泡泡': ['ㄔㄨㄟ', 'ㄆㄠˋ', 'ㄆㄠˋ']})
 WDMAX = max(len(w) for w in WD)
@@ -149,6 +149,8 @@ for _lid,_m in {
 }.items():
     for _ch,_z in _m.items(): CONTEXT[(_lid,_ch)] = (_z, glyph.get(_ch,{}).get('o',[]))
 CONTEXT[('kangxuan-g2-b-l04','常')] = ('ㄔㄤˊ', glyph.get('常',{}).get('o',[]))
+# 興：字卡高興 ㄒㄧㄥˋ、拼詞興奮 ㄒㄧㄥ，另一個讀音要列例詞（pinci-words 檢查）
+CONTEXT[('kangxuan-g2-b-l01','興')] = ('ㄒㄧㄥˋ', [['ㄒㄧㄥ', ['興奮']]])
 
 def char_base(lesson_id, ch):
     g = glyph.get(ch)
@@ -253,7 +255,7 @@ for L in source['lessons']:
     json.dump(out, open(os.path.join(root, f'public/content/{lid}.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     index_entries[term].append({'id': lid, 'term': term, 'lesson': L['lessonNo'], 'title': title,
-                                'chars': ''.join(c for c, _ in chars_order), 'ready': True,
+                                'chars': ''.join(c for c, _ in chars_order), 'ready': False,  # 錄音未齊（看板卡 1544）先不開放，齊了再改 True 重產
                                 'theme': src['theme'], 'icon': src.get('icon', '🌱'),
                                 'file': f'content/{lid}.json', 'publisher': 'kangxuan'})
     print(lid, title, len(chars_order), '字', len(src['groups']), '組')
