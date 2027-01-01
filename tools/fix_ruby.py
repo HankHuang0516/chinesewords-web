@@ -29,10 +29,18 @@ root = sys.argv[1] if len(sys.argv) > 1 else '.'
 CHECK = '--check' in sys.argv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shared_data import load_shared_json, save_volume_patch
-OV = load_shared_json('data/ruby-word-overrides.json', root)
+# 原檔覆寫全站適用；.d 每冊覆寫只套本冊課檔（看板卡 1571：各冊只寫自己檔，
+# 如康軒三上肚子ㄉㄨˇ／落下ㄌㄠˋ 不得套到翰林等其他冊的ㄉㄨˋ／ㄌㄨㄛˋ）。
+OV = json.load(open(os.path.join(root, 'data/ruby-word-overrides.json'), encoding='utf-8'))
+OV_BY_VOLUME = {}
+_ov_dir = os.path.join(root, 'data/ruby-word-overrides.d')
+if os.path.isdir(_ov_dir):
+    for _name in sorted(os.listdir(_ov_dir)):
+        if _name.endswith('.json'):
+            OV_BY_VOLUME[_name[:-5]] = json.load(open(os.path.join(_ov_dir, _name), encoding='utf-8'))
 D = load_shared_json('data/zhuyin-dict.json', root)
 WD = dict(D['WD']); WD.update(OV)
-MAXW = max(len(w) for w in WD)
+MAXW = max([len(w) for w in WD] + [len(w) for ov in OV_BY_VOLUME.values() for w in ov])
 # 簡編本（2026-12-23 起的標準）：有收的詞蓋住的字照詞，不套文法規則（瓜子 ㄗˇ 不是 ˙ㄗ）
 CONCISED = set(json.load(open(os.path.join(root, 'data/ruby-concised.json'), encoding='utf-8'))['words'])
 isHan = lambda c: '一' <= c <= '鿿'
@@ -49,12 +57,12 @@ HE_LONG = ('風和日麗','風和日暖','親和力','心平氣和','政通人�
 
 CONCISED_FIRST = {'家裡': 'ㄐㄧㄚ.ㄌㄧˇ', '謝謝': 'ㄒㄧㄝˋ.ㄒㄧㄝˋ', '漂亮': 'ㄆㄧㄠˋ.ㄌㄧㄤˋ',
                   '長鼻子': 'ㄔㄤˊ.ㄅㄧˊ.˙ㄗ', '圍著': 'ㄨㄟˊ.˙ㄓㄜ', '舞臺': 'ㄨˇ.ㄊㄞˊ'}
-def fix_ruby(ruby, concised_first=False):
+def fix_ruby(ruby, concised_first=False, volume_ov=None):
     """ruby: [{c,z}] -> (new_ruby, changes[(pos,char,old,new)])"""
     chars = [r['c'] for r in ruby]
     out = [r.get('z') for r in ruby]
     n = len(chars); covered = [False]*n; changes = []
-    local_ov = CONCISED_FIRST if concised_first else {}
+    local_ov = {**(CONCISED_FIRST if concised_first else {}), **(volume_ov or {})}
     def setz(i, z):
         if out[i] != z and out[i] is not None:
             changes.append((i, chars[i], out[i], z)); out[i] = z
@@ -236,7 +244,8 @@ for path in targets:
     def walk(o):
         if isinstance(o, dict):
             if isinstance(o.get('ruby'), list) and o['ruby'] and isinstance(o['ruby'][0], dict) and 'c' in o['ruby'][0]:
-                new, ch = fix_ruby(o['ruby'], os.path.basename(path).startswith('kangxuan-g2-a-'))
+                _vol = next((v for v in OV_BY_VOLUME if os.path.basename(path).startswith(v + '-')), None)
+                new, ch = fix_ruby(o['ruby'], os.path.basename(path).startswith('kangxuan-g2-a-'), OV_BY_VOLUME.get(_vol))
                 if ch:
                     total = ''.join(r['c'] for r in o['ruby'])
                     for pos, c, old, newz in ch:
