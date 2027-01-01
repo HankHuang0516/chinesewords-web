@@ -211,4 +211,5 @@ test('首頁課卡圖示是 Art 插槽（<課號>/cover），照 index 算課數
   expect(ids).toContain('k1b-01/cover');
   expect(ids).toContain('k1-01/cover');
   expect(ids).toContain('kangxuan-g4-b-l01/cover');
+  expect(ids).toContain('kangxuan-g4-a-l01/cover');
 });
