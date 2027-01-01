@@ -1,6 +1,6 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15330,
+ "total": 15373,
  "counts": {
   "介面圖示": 92,
   "課卡圖示": 304,
@@ -172455,6 +172455,479 @@
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
+   ]
+  },
+  {
+   "id": "word/0ac2kz2",
+   "path": "public/art/word/0ac2kz2.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l05",
+   "art": "砂土",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0jfu0j8",
+   "path": "public/art/word/0jfu0j8.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l05",
+   "art": "淌汗",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1qlhapt",
+   "path": "public/art/word/1qlhapt.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l05",
+   "art": "充沛",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1lgw0k6",
+   "path": "public/art/word/1lgw0k6.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l05",
+   "art": "舔嘴唇",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1j4bqn0",
+   "path": "public/art/word/1j4bqn0.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "贊助",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1r01p5g",
+   "path": "public/art/word/1r01p5g.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "干涉",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0agi8ry",
+   "path": "public/art/word/0agi8ry.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "烹煮",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1papl06",
+   "path": "public/art/word/1papl06.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "番薯",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/19ruyy8",
+   "path": "public/art/word/19ruyy8.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "衣袂",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0f7njro",
+   "path": "public/art/word/0f7njro.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "徜徉自在",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/09cvoff",
+   "path": "public/art/word/09cvoff.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l06",
+   "art": "牛乳",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0z2mp10",
+   "path": "public/art/word/0z2mp10.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l07",
+   "art": "緬懷",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/03r5omg",
+   "path": "public/art/word/03r5omg.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l07",
+   "art": "裙襬",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/06mtoti",
+   "path": "public/art/word/06mtoti.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l07",
+   "art": "放恣",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1rbq3hz",
+   "path": "public/art/word/1rbq3hz.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l07",
+   "art": "乏味",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1noh5vg",
+   "path": "public/art/word/1noh5vg.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "劉老師",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0uvuzzl",
+   "path": "public/art/word/0uvuzzl.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "纂修",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0f9rufa",
+   "path": "public/art/word/0f9rufa.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "鷸鳥",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0d2y4ih",
+   "path": "public/art/word/0d2y4ih.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "赫赫有名",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0t7devs",
+   "path": "public/art/word/0t7devs.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "吾輩",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/04abrdt",
+   "path": "public/art/word/04abrdt.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "順遂",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/04u4oqt",
+   "path": "public/art/word/04u4oqt.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l08",
+   "art": "虛偽",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1wp2ewv",
+   "path": "public/art/word/1wp2ewv.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "縣長",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/01deynv",
+   "path": "public/art/word/01deynv.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "懿德",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/13itxmx",
+   "path": "public/art/word/13itxmx.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "魏軍",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0px92ss",
+   "path": "public/art/word/0px92ss.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "僮僕",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/13j6q24",
+   "path": "public/art/word/13j6q24.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "香薰",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1fi0j2b",
+   "path": "public/art/word/1fi0j2b.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "撤離",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/19pury2",
+   "path": "public/art/word/19pury2.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l09",
+   "art": "葛藤",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1exl7n3",
+   "path": "public/art/word/1exl7n3.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l10",
+   "art": "耶誕老人",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1mwud2h",
+   "path": "public/art/word/1mwud2h.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l10",
+   "art": "趁機",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1vkdflv",
+   "path": "public/art/word/1vkdflv.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l10",
+   "art": "稍等",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1vkctj2",
+   "path": "public/art/word/1vkctj2.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l10",
+   "art": "稀罕",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1wo7c9m",
+   "path": "public/art/word/1wo7c9m.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l11",
+   "art": "莓果",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/15a8b3j",
+   "path": "public/art/word/15a8b3j.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l11",
+   "art": "酒釀",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/05rr6bm",
+   "path": "public/art/word/05rr6bm.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l11",
+   "art": "煥然一新",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1srguuc",
+   "path": "public/art/word/1srguuc.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "袱子",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/13ttqcd",
+   "path": "public/art/word/13ttqcd.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "瘡口",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0xg4qw8",
+   "path": "public/art/word/0xg4qw8.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "狽",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0ps1i97",
+   "path": "public/art/word/0ps1i97.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "淒涼",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1j207dg",
+   "path": "public/art/word/1j207dg.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "卯時",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/1w9qqxb",
+   "path": "public/art/word/1w9qqxb.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "貫穿",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
+   ]
+  },
+  {
+   "id": "word/0k4obeo",
+   "path": "public/art/word/0k4obeo.webp",
+   "kind": "拼詞圖",
+   "lesson": "kangxuan-g6-a-l12",
+   "art": "扔球",
+   "maxBytes": 61440,
+   "screens": [
+    "拼詞頁"
    ]
   }
  ]
