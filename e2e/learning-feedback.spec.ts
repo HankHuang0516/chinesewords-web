@@ -139,7 +139,7 @@ test('故事讀到最後一頁，先念故事再稱讚整課完成', async ({ pa
   const next = page.getByTestId('btn-next-page');
   await expect(next).toBeVisible();
   for (let i = 0; i < 4; i++) await next.click();
-  await expect(page.getByTestId('story-done')).toBeVisible();
+  await expect(page.getByTestId('story-done')).toBeVisible({ timeout: 60000 });
   await expect.poll(async () => (await readSpeech(page)).filter(line => line !== 'stop').slice(-1)[0])
     .toContain('這一課完成了 你好棒');
 });

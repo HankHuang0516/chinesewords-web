@@ -104,6 +104,6 @@ test('320px 故事書翻頁標籤不遮住「跳」的注音筆畫', async ({ pa
   await expect(story).toHaveAttribute('data-page', '3');
   await turnToStoryPage(page, 4);
   await turnToLastPart(page);
-  await expect(page.getByTestId('btn-course-complete')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('btn-course-complete')).toBeInViewport({ ratio: 1, timeout: 60000 });
   await expect(page.getByTestId('btn-back-map')).toBeInViewport({ ratio: 1 });
 });

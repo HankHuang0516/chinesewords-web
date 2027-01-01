@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson } from '../data/types';
 import { StoryText } from '../components/StoryText';
-import { cleanStoryTitle, isLongStory, partForProgress, PHONE_STORY_CHARS, storyChars } from '../story/pages';
+import { cleanStoryTitle, isLongStory, partForProgress, PHONE_STORY_CHARS, progressWithLead, storyChars } from '../story/pages';
 import { StarBurst } from '../components/Stars';
 import { preloadNextVoice } from '../speech/voice-library';
 import { say, sayFeedback, stopSaying } from '../speech/say';
-import { currentSettings } from '../settings/settings';
+import { useSettings } from '../settings/settings';
 import { MascotReaction } from '../components/MascotReaction';
 import { CompanionStage } from '../components/CompanionStage';
 import { playCelebrationSound } from '../fx/celebration-sound';
@@ -65,9 +65,10 @@ export function Storybook({
   const manualPart = useRef(false);
   const startsRef = useRef<number[]>([]);
   startsRef.current = measured.page === page ? measured.starts : [];
-  const followRecording = useCallback((progress: number) => {
+  const followRecording = useCallback((progress: number, durationSec?: number) => {
     if (manualPart.current) return;
-    const target = partForProgress(startsRef.current, progress + 0.01); // 提前換段補0.2-0.4秒延遲
+    // 看板 #1515：固定提早 0.3 秒換段（照錄音實際秒數換算，不是比例）。
+    const target = partForProgress(startsRef.current, progressWithLead(progress, durationSec));
     setPart((cur) => (target > cur ? target : cur));
   }, []);
   const shownPart = parts ? Math.min(part, parts - 1) : 0;
@@ -76,6 +77,9 @@ export function Storybook({
   const isLast = lastPage && parts > 0 && shownPart === parts - 1;
   const long = isLongStory(pages[page].text);
   const arrived = completedView && page === 0 && pages.length > 1;
+  const { voice } = useSettings();
+  // 看板 #1515：唸到一半才關聲音，say() 不會回呼，完成畫面照樣出現、不卡住。
+  useEffect(() => { if (!voice) setFinished(true); }, [voice]);
 
   useEffect(() => {
     const stopStory = () => {
@@ -85,10 +89,11 @@ export function Storybook({
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
     setFinished(false);
-    const fallback = currentSettings().voice ? undefined : setTimeout(() => setFinished(true), 0);
-    say(pages[page].text, () => { clearTimeout(fallback); setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
+    // 開聲音只等 say() 完成回呼（找不到錄音／播放失敗／被擋它都會回呼）；
+    // 關聲音 say() 直接回呼，不用計時繞過。
+    say(pages[page].text, () => { setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
-    return () => { clearTimeout(fallback); stopStory(); };
+    return stopStory;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, completedView]);
 
