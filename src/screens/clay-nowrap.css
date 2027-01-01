@@ -21,7 +21,7 @@
 }
 /* 長文例外還原：生字清單逐字排列、陪伴台詞氣泡句子多行 */
 #root :is(button, a) span:is(.lesson-chars, .companion-bubble-text),
-#root :is(.lesson-chars, .companion-bubble-text) {
+#root :is(.lesson-chars, .companion-bubble-text, .art-placeholder-id) {
   white-space: normal;
 }
 
