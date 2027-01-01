@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "康軒五上內容中間資料（看板卡1552）：第1-9課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
+  "description": "康軒五上內容中間資料（看板卡1552）：第1-10課例句優先已有老師聲音句子、測驗與例句同句、故事自產；圖為art描述待產圖。",
   "capturedAt": "2027-01-02"
  },
  "lessons": [
@@ -6605,6 +6605,748 @@
      "這一幕衝擊他的心：給予自己時間，像鍛造鐵器一樣慢慢變強。"
     ],
     "sourceId": "kangxuan-g5-a-l09-story"
+   }
+  },
+  {
+   "id": "kangxuan-g5-a-l10",
+   "semester": "a",
+   "lessonNo": 10,
+   "title": "山中寄情",
+   "theme": "山中寄情：歸隱山林的恬淡生活",
+   "icon": "",
+   "groups": [
+    [
+     "唐",
+     "恬",
+     "罷",
+     "暮",
+     "掩"
+    ],
+    [
+     "柴",
+     "扉",
+     "歸",
+     "畢",
+     "陋"
+    ],
+    [
+     "傍",
+     "確",
+     "閒",
+     "詠",
+     "幽"
+    ],
+    [
+     "眠",
+     "職",
+     "吟",
+     "曠"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "唐",
+     "zhuyin": "ㄊㄤˊ",
+     "radical": "口",
+     "strokeCount": 10,
+     "textbookWords": [
+      "唐朝"
+     ],
+     "otherReadings": [],
+     "words": [
+      "唐朝"
+     ],
+     "sentence": "唐朝的詩人寫了許多好詩。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：唐朝的詩人寫了許多好詩。"
+    },
+    {
+     "char": "恬",
+     "zhuyin": "ㄊㄧㄢˊ",
+     "radical": "心",
+     "strokeCount": 9,
+     "textbookWords": [
+      "恬淡"
+     ],
+     "otherReadings": [],
+     "words": [
+      "恬淡"
+     ],
+     "sentence": "他喜歡恬淡的生活，不追求名利。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他喜歡恬淡的生活，不追求名利。"
+    },
+    {
+     "char": "罷",
+     "zhuyin": "ㄅㄚˋ",
+     "radical": "网",
+     "strokeCount": 15,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "罷"
+     ],
+     "sentence": "這本故事書太好看，讓人欲罷不能。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這本故事書太好看，讓人欲罷不能。"
+    },
+    {
+     "char": "暮",
+     "zhuyin": "ㄇㄨˋ",
+     "radical": "日",
+     "strokeCount": 15,
+     "textbookWords": [
+      "日暮"
+     ],
+     "otherReadings": [],
+     "words": [
+      "日暮"
+     ],
+     "sentence": "暮色中，鳥兒飛回樹林。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：暮色中，鳥兒飛回樹林。"
+    },
+    {
+     "char": "掩",
+     "zhuyin": "ㄧㄢˇ",
+     "radical": "手",
+     "strokeCount": 11,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "掩"
+     ],
+     "sentence": "他輕輕掩上柴扉，準備休息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他輕輕掩上柴扉，準備休息。"
+    },
+    {
+     "char": "柴",
+     "zhuyin": "ㄔㄞˊ",
+     "radical": "木",
+     "strokeCount": 10,
+     "textbookWords": [
+      "柴扉"
+     ],
+     "otherReadings": [],
+     "words": [
+      "柴扉"
+     ],
+     "sentence": "爺爺把柴火堆在屋子旁邊。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：爺爺把柴火堆在屋子旁邊。"
+    },
+    {
+     "char": "扉",
+     "zhuyin": "ㄈㄟ",
+     "radical": "戶",
+     "strokeCount": 12,
+     "textbookWords": [
+      "柴扉"
+     ],
+     "otherReadings": [],
+     "words": [
+      "柴扉"
+     ],
+     "sentence": "柴扉旁有一棵老松樹。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：柴扉旁有一棵老松樹。"
+    },
+    {
+     "char": "歸",
+     "zhuyin": "ㄍㄨㄟ",
+     "radical": "止",
+     "strokeCount": 18,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "歸"
+     ],
+     "sentence": "離家久了，他歸心似箭。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：離家久了，他歸心似箭。"
+    },
+    {
+     "char": "畢",
+     "zhuyin": "ㄅㄧˋ",
+     "radical": "田",
+     "strokeCount": 11,
+     "textbookWords": [
+      "完畢"
+     ],
+     "otherReadings": [],
+     "words": [
+      "完畢"
+     ],
+     "sentence": "工作完畢後，他回家休息。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：工作完畢後，他回家休息。"
+    },
+    {
+     "char": "陋",
+     "zhuyin": "ㄌㄡˋ",
+     "radical": "阜",
+     "strokeCount": 9,
+     "textbookWords": [
+      "簡陋"
+     ],
+     "otherReadings": [],
+     "words": [
+      "簡陋"
+     ],
+     "sentence": "這間小屋雖然簡陋，卻很溫暖。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：這間小屋雖然簡陋，卻很溫暖。"
+    },
+    {
+     "char": "傍",
+     "zhuyin": "ㄅㄤ",
+     "radical": "人",
+     "strokeCount": 12,
+     "textbookWords": [
+      "傍晚"
+     ],
+     "otherReadings": [],
+     "words": [
+      "傍晚"
+     ],
+     "sentence": "傍晚時分，天空染成橘紅色。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：傍晚時分，天空染成橘紅色。"
+    },
+    {
+     "char": "確",
+     "zhuyin": "ㄑㄩㄝˋ",
+     "radical": "石",
+     "strokeCount": 15,
+     "textbookWords": [
+      "確定"
+     ],
+     "otherReadings": [],
+     "words": [
+      "確定"
+     ],
+     "sentence": "出發前要確定東西都帶齊了。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：出發前要確定東西都帶齊了。"
+    },
+    {
+     "char": "閒",
+     "zhuyin": "ㄒㄧㄢˊ",
+     "radical": "門",
+     "strokeCount": 12,
+     "textbookWords": [
+      "閒適"
+     ],
+     "otherReadings": [],
+     "words": [
+      "閒適"
+     ],
+     "sentence": "放假時我喜歡閒逛書店看書。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：放假時我喜歡閒逛書店看書。"
+    },
+    {
+     "char": "詠",
+     "zhuyin": "ㄩㄥˇ",
+     "radical": "言",
+     "strokeCount": 12,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "詠"
+     ],
+     "sentence": "他喜歡詠唱古人的詩句。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：他喜歡詠唱古人的詩句。"
+    },
+    {
+     "char": "幽",
+     "zhuyin": "ㄧㄡ",
+     "radical": "么",
+     "strokeCount": 9,
+     "textbookWords": [
+      "幽人"
+     ],
+     "otherReadings": [],
+     "words": [
+      "幽人"
+     ],
+     "sentence": "幽靜的小路通往山頂寺廟。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：幽靜的小路通往山頂寺廟。"
+    },
+    {
+     "char": "眠",
+     "zhuyin": "ㄇㄧㄢˊ",
+     "radical": "目",
+     "strokeCount": 10,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "眠"
+     ],
+     "sentence": "噪音干擾了我的睡眠。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：噪音干擾了我的睡眠。"
+    },
+    {
+     "char": "職",
+     "zhuyin": "ㄓˊ",
+     "radical": "耳",
+     "strokeCount": 18,
+     "textbookWords": [
+      "官職"
+     ],
+     "otherReadings": [],
+     "words": [
+      "官職"
+     ],
+     "sentence": "職務在身，他不敢懈怠。",
+     "sentenceSource": "reuse-sents",
+     "pic": "",
+     "art": "生活情境：職務在身，他不敢懈怠。"
+    },
+    {
+     "char": "吟",
+     "zhuyin": "ㄧㄣˊ",
+     "radical": "口",
+     "strokeCount": 7,
+     "textbookWords": [
+      "吟唱"
+     ],
+     "otherReadings": [],
+     "words": [
+      "吟唱"
+     ],
+     "sentence": "夜裡，他低聲吟唱小曲。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：夜裡，他低聲吟唱小曲。"
+    },
+    {
+     "char": "曠",
+     "zhuyin": "ㄎㄨㄤˋ",
+     "radical": "日",
+     "strokeCount": 19,
+     "textbookWords": [
+      "空曠"
+     ],
+     "otherReadings": [],
+     "words": [
+      "空曠"
+     ],
+     "sentence": "山頂空曠，可以看見遠方的海。",
+     "sentenceSource": "board1552-original",
+     "pic": "",
+     "art": "生活情境：山頂空曠，可以看見遠方的海。"
+    }
+   ],
+   "words": [
+    "唐朝",
+    "恬淡",
+    "日暮",
+    "柴扉",
+    "完畢",
+    "簡陋",
+    "傍晚",
+    "確定",
+    "閒適",
+    "幽人",
+    "官職",
+    "吟唱",
+    "空曠"
+   ],
+   "quizzes": [
+    {
+     "afterChars": [
+      "唐",
+      "恬",
+      "罷",
+      "暮",
+      "掩"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-唐",
+       "sourceType": "char_recognize",
+       "target": "唐",
+       "sentence": "唐朝的詩人寫了許多好詩",
+       "blank": 0,
+       "answer": "唐",
+       "pic": "",
+       "art": "生活情境：唐朝的詩人寫了許多好詩。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-恬",
+       "sourceType": "char_recognize",
+       "target": "恬",
+       "sentence": "他喜歡恬淡的生活，不追求名利",
+       "blank": 3,
+       "answer": "恬",
+       "pic": "",
+       "art": "生活情境：他喜歡恬淡的生活，不追求名利。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-罷",
+       "sourceType": "char_recognize",
+       "target": "罷",
+       "sentence": "這本故事書太好看，讓人欲罷不能",
+       "blank": 12,
+       "answer": "罷",
+       "pic": "",
+       "art": "生活情境：這本故事書太好看，讓人欲罷不能。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-暮",
+       "sourceType": "char_recognize",
+       "target": "暮",
+       "sentence": "暮色中，鳥兒飛回樹林",
+       "blank": 0,
+       "answer": "暮",
+       "pic": "",
+       "art": "生活情境：暮色中，鳥兒飛回樹林。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-掩",
+       "sourceType": "char_recognize",
+       "target": "掩",
+       "sentence": "他輕輕掩上柴扉，準備休息",
+       "blank": 3,
+       "answer": "掩",
+       "pic": "",
+       "art": "生活情境：他輕輕掩上柴扉，準備休息。",
+       "options": [
+        "唐",
+        "恬",
+        "罷",
+        "暮",
+        "掩"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "柴",
+      "扉",
+      "歸",
+      "畢",
+      "陋"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-柴",
+       "sourceType": "char_recognize",
+       "target": "柴",
+       "sentence": "爺爺把柴火堆在屋子旁邊",
+       "blank": 3,
+       "answer": "柴",
+       "pic": "",
+       "art": "生活情境：爺爺把柴火堆在屋子旁邊。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-扉",
+       "sourceType": "char_recognize",
+       "target": "扉",
+       "sentence": "柴扉旁有一棵老松樹",
+       "blank": 1,
+       "answer": "扉",
+       "pic": "",
+       "art": "生活情境：柴扉旁有一棵老松樹。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-歸",
+       "sourceType": "char_recognize",
+       "target": "歸",
+       "sentence": "離家久了，他歸心似箭",
+       "blank": 6,
+       "answer": "歸",
+       "pic": "",
+       "art": "生活情境：離家久了，他歸心似箭。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-畢",
+       "sourceType": "char_recognize",
+       "target": "畢",
+       "sentence": "工作完畢後，他回家休息",
+       "blank": 3,
+       "answer": "畢",
+       "pic": "",
+       "art": "生活情境：工作完畢後，他回家休息。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-陋",
+       "sourceType": "char_recognize",
+       "target": "陋",
+       "sentence": "這間小屋雖然簡陋，卻很溫暖",
+       "blank": 7,
+       "answer": "陋",
+       "pic": "",
+       "art": "生活情境：這間小屋雖然簡陋，卻很溫暖。",
+       "options": [
+        "柴",
+        "扉",
+        "歸",
+        "畢",
+        "陋"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "傍",
+      "確",
+      "閒",
+      "詠",
+      "幽"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-傍",
+       "sourceType": "char_recognize",
+       "target": "傍",
+       "sentence": "傍晚時分，天空染成橘紅色",
+       "blank": 0,
+       "answer": "傍",
+       "pic": "",
+       "art": "生活情境：傍晚時分，天空染成橘紅色。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-確",
+       "sourceType": "char_recognize",
+       "target": "確",
+       "sentence": "出發前要確定東西都帶齊了",
+       "blank": 4,
+       "answer": "確",
+       "pic": "",
+       "art": "生活情境：出發前要確定東西都帶齊了。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-閒",
+       "sourceType": "char_recognize",
+       "target": "閒",
+       "sentence": "放假時我喜歡閒逛書店看書",
+       "blank": 6,
+       "answer": "閒",
+       "pic": "",
+       "art": "生活情境：放假時我喜歡閒逛書店看書。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-詠",
+       "sourceType": "char_recognize",
+       "target": "詠",
+       "sentence": "他喜歡詠唱古人的詩句",
+       "blank": 3,
+       "answer": "詠",
+       "pic": "",
+       "art": "生活情境：他喜歡詠唱古人的詩句。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-幽",
+       "sourceType": "char_recognize",
+       "target": "幽",
+       "sentence": "幽靜的小路通往山頂寺廟",
+       "blank": 0,
+       "answer": "幽",
+       "pic": "",
+       "art": "生活情境：幽靜的小路通往山頂寺廟。",
+       "options": [
+        "傍",
+        "確",
+        "閒",
+        "詠",
+        "幽"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "眠",
+      "職",
+      "吟",
+      "曠"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g5-a-l10-眠",
+       "sourceType": "char_recognize",
+       "target": "眠",
+       "sentence": "噪音干擾了我的睡眠",
+       "blank": 8,
+       "answer": "眠",
+       "pic": "",
+       "art": "生活情境：噪音干擾了我的睡眠。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-職",
+       "sourceType": "char_recognize",
+       "target": "職",
+       "sentence": "職務在身，他不敢懈怠",
+       "blank": 0,
+       "answer": "職",
+       "pic": "",
+       "art": "生活情境：職務在身，他不敢懈怠。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-吟",
+       "sourceType": "char_recognize",
+       "target": "吟",
+       "sentence": "夜裡，他低聲吟唱小曲",
+       "blank": 6,
+       "answer": "吟",
+       "pic": "",
+       "art": "生活情境：夜裡，他低聲吟唱小曲。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g5-a-l10-曠",
+       "sourceType": "char_recognize",
+       "target": "曠",
+       "sentence": "山頂空曠，可以看見遠方的海",
+       "blank": 3,
+       "answer": "曠",
+       "pic": "",
+       "art": "生活情境：山頂空曠，可以看見遠方的海。",
+       "options": [
+        "眠",
+        "職",
+        "吟",
+        "曠"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "柴扉旁的詩人",
+    "pages": [
+     "唐朝詩人辭去官職，歸隱山中，喜歡恬淡閒適的生活。",
+     "他的小屋簡陋，傍晚日暮時，他輕輕掩上柴扉。",
+     "屋外空曠幽靜，他吟唱詩句，詠歎山林之美，讓人欲罷不能。",
+     "夜深了，他確定門窗關好，才安心入眠。",
+     "天亮後他打掃完畢，又坐在松樹下讀詩，心裡很平靜。"
+    ],
+    "sourceId": "kangxuan-g5-a-l10-story"
    }
   }
  ]
