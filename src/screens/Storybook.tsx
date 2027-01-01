@@ -85,7 +85,7 @@ export function Storybook({
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
     setFinished(false);
-    const fallback = setTimeout(() => setFinished(true), currentSettings().voice ? 15000 : 0);
+    const fallback = setTimeout(() => setFinished(true), currentSettings().voice ? 3000 : 0);
     say(pages[page].text, () => { clearTimeout(fallback); setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     return () => { clearTimeout(fallback); stopStory(); };
