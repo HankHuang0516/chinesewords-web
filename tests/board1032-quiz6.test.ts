@@ -16,7 +16,7 @@ describe('board1032 quiz 6-char prompt size', () => {
     const src = readFileSync(new URL('../src/screens/Quiz.tsx', import.meta.url), 'utf8');
     expect(src).toContain('data-long-prompt={item.ruby.length >= 6}');
   });
-  it('全站 6 格題盤點：74 處、去重 71 題（看板卡1546康軒二上第3課新增2題），全部走 m', () => {
+  it('全站 6 格題盤點：75 處、去重 72 題（看板卡1550康軒四上新增1題），全部走 m', () => {
     const dir = new URL('../public/content/', import.meta.url);
     let total = 0;
     const uniq = new Set<string>();
@@ -33,7 +33,7 @@ describe('board1032 quiz 6-char prompt size', () => {
         }
       }
     }
-    expect(total).toBe(74);
-    expect(uniq.size).toBe(71);
+    expect(total).toBe(75);
+    expect(uniq.size).toBe(72);
   });
 });

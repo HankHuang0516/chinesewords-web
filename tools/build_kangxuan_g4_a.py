@@ -168,18 +168,16 @@ def hanzi_writer(ch, stroke_count):
             +[(st[i],md[i]) for i in range(4,10)] \
             +[(st[10],md[10]),z1,z2,(st[12],md[12])]
         return {"strokes":[s for s,_ in seq],"medians":[m for _,m in seq]}
-    h=_hw(ch)
-    if len(h["strokes"])!=stroke_count:
-        # 陀/遙：CDN 筆數與教育部不符，抄別課已定稿的同字筆順（全站一致）
-        for f in sorted((ROOT/"public/content").glob("*.json")):
-            if f.name.startswith("kangxuan-g4-a-") or f.name=="index.json": continue
-            try: lesson=json.load(open(f,encoding="utf-8"))
-            except Exception: continue
-            for c in lesson.get("chars") or []:
-                if c.get("char")==ch and len(c["hanziWriter"]["strokes"])==stroke_count:
-                    print(f"{ch} 筆順抄 {f.name}")
-                    return c["hanziWriter"]
-    return h
+    # 同字全站一致：別課已定稿（含 stroke-shapes 調整，如衛/般/糧）先抄，
+    # 沒有才用 CDN 原始筆順；陀/遙筆數不符也走這條。
+    for f in sorted((ROOT/"public/content").glob("*.json")):
+        if f.name.startswith("kangxuan-g4-a-") or f.name=="index.json": continue
+        try: lesson=json.load(open(f,encoding="utf-8"))
+        except Exception: continue
+        for c in lesson.get("chars") or []:
+            if c.get("char")==ch and len(c["hanziWriter"]["strokes"])==stroke_count:
+                return c["hanziWriter"]
+    return _hw(ch)
 
 def art_hash(s):
     h = 0x811c9dc5
