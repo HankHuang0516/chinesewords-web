@@ -1932,8 +1932,8 @@
   {
    "grade": 4,
    "open": true,
-   "lessonCount": 59,
-   "charCount": 866,
+   "lessonCount": 64,
+   "charCount": 941,
    "terms": [
     {
      "term": "上",
@@ -2619,10 +2619,10 @@
        "id": "kangxuan-g4-b-l05",
        "term": "下",
        "lesson": 5,
-       "title": "讀書報告-藍色小洋裝",
+       "title": "讀書報告－藍色小洋裝",
        "chars": "籍繪版介峽玉泣敏癢麥封淺查酵讚",
        "ready": false,
-       "theme": "讀書報告-藍色小洋裝：讀完一本書，寫下自己的想法",
+       "theme": "讀書報告－藍色小洋裝：讀完一本書，寫下自己的想法",
        "icon": "📘",
        "file": "content/kangxuan-g4-b-l05.json",
        "publisher": "kangxuan"
@@ -2649,6 +2649,66 @@
        "theme": "未來的模樣：想像科技生活，也保護地球",
        "icon": "🤖",
        "file": "content/kangxuan-g4-b-l07.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g4-b-l08",
+       "term": "下",
+       "lesson": 8,
+       "title": "動物老師的智慧",
+       "chars": "眾領獨厚蹼趾膜構潛易壁舉究肢絕",
+       "ready": false,
+       "theme": "動物老師的智慧：觀察動物身體的本領",
+       "icon": "🦎",
+       "file": "content/kangxuan-g4-b-l08.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g4-b-l09",
+       "term": "下",
+       "lesson": 9,
+       "title": "向太空出發",
+       "chars": "僅號姆斯仍津嘗試測署億翁嚮引催",
+       "ready": false,
+       "theme": "向太空出發：火箭、月球與星空的夢想",
+       "icon": "🚀",
+       "file": "content/kangxuan-g4-b-l09.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g4-b-l10",
+       "term": "下",
+       "lesson": 10,
+       "title": "小青蛙想看海",
+       "chars": "豪忽瞧灘苔滾禁際廣丈災旱耗遺憾",
+       "ready": false,
+       "theme": "小青蛙想看海：從池塘走向寬廣的大海",
+       "icon": "🐸",
+       "file": "content/kangxuan-g4-b-l10.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g4-b-l11",
+       "term": "下",
+       "lesson": 11,
+       "title": "窗前的月光",
+       "chars": "皎瘦嫦娥搗吳霜映勾浮盞否舊淚孤",
+       "ready": false,
+       "theme": "窗前的月光：月亮、嫦娥與思念",
+       "icon": "🌙",
+       "file": "content/kangxuan-g4-b-l11.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g4-b-l12",
+       "term": "下",
+       "lesson": 12,
+       "title": "如來佛的手掌心",
+       "chars": "乖筋斗箍喚掀修咒橘擋掏齊聖砰壓",
+       "ready": false,
+       "theme": "如來佛的手掌心：小猴與大手掌",
+       "icon": "🐵",
+       "file": "content/kangxuan-g4-b-l12.json",
        "publisher": "kangxuan"
       }
      ]
