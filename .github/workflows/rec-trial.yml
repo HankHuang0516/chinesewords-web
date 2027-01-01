@@ -49,5 +49,16 @@ jobs:
         run: |
           mkdir -p out && awk "NR%2==${{ matrix.shard }}" rec/lines.jsonl > part.jsonl
           /usr/bin/time -v python -W ignore $T/say/fast/gen_lean.py part.jsonl out --threads 4 --dev cpu --llm cpu 2>&1 | grep -E 'ITEM|MEM|SUM|Error|error|SKIP|Maximum resident|Elapsed'; ls out | wc -l
+      - name: 前處理（放慢、剪、調音量、量音高；聽寫要 macOS，留在本機）
+        if: success()
+        continue-on-error: true
+        env: { EVAL: '1', PREP: '1', OMP_NUM_THREADS: '4', REREC: /tmp/rerec.json }
+        run: |
+          sudo mkdir -p /opt/homebrew/bin && cp -R rec/score/. $T/ && mkdir -p $T/refs $T/asr $T/say/reuse809/second $T/venv-breezy/bin
+          for n in asr asrtime; do printf '#!/bin/sh\n' > $T/asr/$n; chmod +x $T/asr/$n; done
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }; sudo ln -sf $(which ffmpeg) /opt/homebrew/bin/ffmpeg; [ -e $T/venv-breezy/bin/python ] || ln -s $(which python) $T/venv-breezy/bin/python
+          git show FETCH_HEAD:docs/voice/companions/refs/teacher.wav.b64 | base64 -d > $T/refs/teacher.wav
+          for f in rec/rows/*.json; do b=$(basename $f .json); D=$T/w/$b; mkdir -p $D/{wav,log,mp3,slow,out} $D/peer/wav; cp $f $D/rows.json; cp $T/say/words1226/rec.py $D/; cp out/*.wav $D/peer/wav/
+            python -W ignore $T/say/qball/peerrow.py $D --all; mkdir -p out/prep/$b; cp $D/peer-loud.json out/prep/$b/; cp -R $D/peer/{cut,feat} out/prep/$b/; done
       - uses: actions/upload-artifact@v4
-        with: { name: 'rec-${{ matrix.shard }}', path: out/*.wav, retention-days: 1, if-no-files-found: error }
+        with: { name: 'rec-${{ matrix.shard }}', path: out, retention-days: 1, if-no-files-found: error }
