@@ -185,6 +185,10 @@ export function loadLesson(id: string): Promise<Lesson> {
         // speech changes the question mode or crashes speechParts at render.
         if (id.startsWith('bpmf-') && (typeof item.say !== 'string' || !item.say.trim()))
           throw new Error('LESSON_RESPONSE_INVALID');
+        // An absent illustration uses the listening button; a supplied
+        // description must be text for the art hash. Never cache wrong types.
+        if (item.art != null && typeof item.art !== 'string')
+          throw new Error('LESSON_RESPONSE_INVALID');
         if (!Array.isArray(item.ruby) || item.ruby.some(ruby => !ruby || typeof ruby.c !== 'string'
           || (ruby.z !== null && typeof ruby.z !== 'string')))
           throw new Error('LESSON_RESPONSE_INVALID');
