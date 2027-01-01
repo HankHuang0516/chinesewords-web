@@ -1,12 +1,12 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15017,
+ "total": 15076,
  "counts": {
   "介面圖示": 92,
   "課卡圖示": 292,
-  "生字句子圖": 5567,
+  "生字句子圖": 5614,
   "測驗圖": 2429,
-  "故事圖": 1817,
+  "故事圖": 1829,
   "背景圖": 520,
   "語詞句子圖": 270,
   "拼詞圖": 4027
@@ -168795,6 +168795,655 @@
    "maxBytes": 61440,
    "screens": [
     "拼詞"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/04n0d8t",
+   "path": "public/art/kangxuan-g6-b-l07/04n0d8t.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "斜陽照進閣樓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1jxb96r",
+   "path": "public/art/kangxuan-g6-b-l07/1jxb96r.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "閣樓讀書角",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0w1tj0g",
+   "path": "public/art/kangxuan-g6-b-l07/0w1tj0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "物資匱乏仍讀書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1cx7ngh",
+   "path": "public/art/kangxuan-g6-b-l07/1cx7ngh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "舊書攤",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1ndagoc",
+   "path": "public/art/kangxuan-g6-b-l07/1ndagoc.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "閉眼冥想",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1ksrikn",
+   "path": "public/art/kangxuan-g6-b-l07/1ksrikn.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "房裡帳篷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0ra49kk",
+   "path": "public/art/kangxuan-g6-b-l07/0ra49kk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "徒步山路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1v7kwin",
+   "path": "public/art/kangxuan-g6-b-l07/1v7kwin.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "籌備旅行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/00pv8u2",
+   "path": "public/art/kangxuan-g6-b-l07/00pv8u2.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "埡口看山谷",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1n95ovo",
+   "path": "public/art/kangxuan-g6-b-l07/1n95ovo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "驚訝看魔術",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0f0360e",
+   "path": "public/art/kangxuan-g6-b-l07/0f0360e.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "連綿山脈",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0d2b0vy",
+   "path": "public/art/kangxuan-g6-b-l07/0d2b0vy.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "湖邊紮營",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1aiv7nz",
+   "path": "public/art/kangxuan-g6-b-l07/1aiv7nz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "草叢窸窣聲",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0jsd0xs",
+   "path": "public/art/kangxuan-g6-b-l07/0jsd0xs.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "夜裡小貓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0rm9aba",
+   "path": "public/art/kangxuan-g6-b-l07/0rm9aba.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "廟裡誦經",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/14g2bui",
+   "path": "public/art/kangxuan-g6-b-l07/14g2bui.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "浩瀚宇宙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1uqru3x",
+   "path": "public/art/kangxuan-g6-b-l07/1uqru3x.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "探索宇宙",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1xu6l3z",
+   "path": "public/art/kangxuan-g6-b-l07/1xu6l3z.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "浩瀚星空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1u6t8n7",
+   "path": "public/art/kangxuan-g6-b-l07/1u6t8n7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "浩瀚書海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0ki1uqd",
+   "path": "public/art/kangxuan-g6-b-l07/0ki1uqd.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "故事《閣樓裡的少年夢》第2頁：他在帳篷裡背誦詩句，夢想徒步走過山脈。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/12adkg4",
+   "path": "public/art/kangxuan-g6-b-l07/12adkg4.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "故事《閣樓裡的少年夢》第3頁：草叢窸窣作響，他驚訝地抬起頭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/1lmwgm3",
+   "path": "public/art/kangxuan-g6-b-l07/1lmwgm3.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "故事《閣樓裡的少年夢》第4頁：浩瀚宇宙在窗外閃爍，夢想越來越清晰。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l07/0qph5ne",
+   "path": "public/art/kangxuan-g6-b-l07/0qph5ne.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l07",
+   "art": "故事《閣樓裡的少年夢》第5頁：他籌備已久的少年夢，從閱讀開始。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1avrida",
+   "path": "public/art/kangxuan-g6-b-l08/1avrida.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "瞻前顧後思考",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1hmaxu5",
+   "path": "public/art/kangxuan-g6-b-l08/1hmaxu5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "勇敢發問",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/12x4mnu",
+   "path": "public/art/kangxuan-g6-b-l08/12x4mnu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "從書汲取知識",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1x88ew2",
+   "path": "public/art/kangxuan-g6-b-l08/1x88ew2.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "富庶小鎮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1mtpadb",
+   "path": "public/art/kangxuan-g6-b-l08/1mtpadb.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "鍥而不捨練習",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/0z18pne",
+   "path": "public/art/kangxuan-g6-b-l08/0z18pne.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "紙翅膀垮下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1ejjiya",
+   "path": "public/art/kangxuan-g6-b-l08/1ejjiya.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "嶄新鞋子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1qtt210",
+   "path": "public/art/kangxuan-g6-b-l08/1qtt210.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "敬愛長輩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/0frldc4",
+   "path": "public/art/kangxuan-g6-b-l08/0frldc4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "選手全力以赴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1qmp1hd",
+   "path": "public/art/kangxuan-g6-b-l08/1qmp1hd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "積木城堡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1xemwoa",
+   "path": "public/art/kangxuan-g6-b-l08/1xemwoa.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "諺語智慧",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1agsy2l",
+   "path": "public/art/kangxuan-g6-b-l08/1agsy2l.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "香甜羊羹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1317e21",
+   "path": "public/art/kangxuan-g6-b-l08/1317e21.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "草坪放風箏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/0t5naog",
+   "path": "public/art/kangxuan-g6-b-l08/0t5naog.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "五公斤西瓜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/07bwre8",
+   "path": "public/art/kangxuan-g6-b-l08/07bwre8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "專注做翅膀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1ca7zis",
+   "path": "public/art/kangxuan-g6-b-l08/1ca7zis.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "閱讀拓展視野",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/13glxvd",
+   "path": "public/art/kangxuan-g6-b-l08/13glxvd.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "故事《追夢的翅膀》第2頁：翅膀垮下來，她鍥而不捨重新做。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/1iphco1",
+   "path": "public/art/kangxuan-g6-b-l08/1iphco1.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "故事《追夢的翅膀》第3頁：從書中汲取知識，她全神貫注改良翅膀。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/0gs1ugf",
+   "path": "public/art/kangxuan-g6-b-l08/0gs1ugf.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "故事《追夢的翅膀》第4頁：諺語說有志者事竟成，她全力以赴。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l08/0jchu10",
+   "path": "public/art/kangxuan-g6-b-l08/0jchu10.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l08",
+   "art": "故事《追夢的翅膀》第5頁：風箏升起，她彷彿張開追夢的翅膀。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0k68dg9",
+   "path": "public/art/kangxuan-g6-b-l09/0k68dg9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "恭喜完成挑戰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1sdk7zd",
+   "path": "public/art/kangxuan-g6-b-l09/1sdk7zd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "探險家身份",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1m38s99",
+   "path": "public/art/kangxuan-g6-b-l09/1m38s99.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "荊棘小路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1hzwfxx",
+   "path": "public/art/kangxuan-g6-b-l09/1hzwfxx.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "避開荊棘",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0ufmjj0",
+   "path": "public/art/kangxuan-g6-b-l09/0ufmjj0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "各地風俗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1nn7z3i",
+   "path": "public/art/kangxuan-g6-b-l09/1nn7z3i.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "冷靜面對窘境",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1q3m06n",
+   "path": "public/art/kangxuan-g6-b-l09/1q3m06n.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "水溝流水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1avk8rc",
+   "path": "public/art/kangxuan-g6-b-l09/1avk8rc.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "小狗闖進花園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0k3rm3v",
+   "path": "public/art/kangxuan-g6-b-l09/0k3rm3v.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "探險生涯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0i7lt0g",
+   "path": "public/art/kangxuan-g6-b-l09/0i7lt0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "天邊曙光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0w2he9j",
+   "path": "public/art/kangxuan-g6-b-l09/0w2he9j.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "揚帆出發",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1jyc3fq",
+   "path": "public/art/kangxuan-g6-b-l09/1jyc3fq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "握緊船槳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0h6z1pb",
+   "path": "public/art/kangxuan-g6-b-l09/0h6z1pb.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "故事《成為開拓者》第2頁：路上荊棘密布，他小心避開繼續前行。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/1em6g2u",
+   "path": "public/art/kangxuan-g6-b-l09/1em6g2u.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "故事《成為開拓者》第3頁：遇到窘境，他冷靜想辦法度過。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/07ik0x8",
+   "path": "public/art/kangxuan-g6-b-l09/07ik0x8.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "故事《成為開拓者》第4頁：小船揚帆，他握緊船槳朝夢想划去。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l09/0zhrwvv",
+   "path": "public/art/kangxuan-g6-b-l09/0zhrwvv.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l09",
+   "art": "故事《成為開拓者》第5頁：恭喜自己，他成為人生的開拓者。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
    ]
   }
  ]
