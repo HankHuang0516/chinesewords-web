@@ -112,6 +112,9 @@ export function loadLesson(id: string): Promise<Lesson> {
     // CharFlow reads both arrays even on the image-memory step. Empty
     // arrays are valid; absent or non-array data must not enter the cache.
     for (const char of lesson.chars) {
+      // Quiz choices fall back to this annotation when the question has no
+      // ruby reading; an object or number crashes Ruby's character iteration.
+      if (typeof char.zhuyin !== 'string') throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.words)) throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.sentences)) throw new Error('LESSON_RESPONSE_INVALID');
       // The stroke screen uses the representative spoken text immediately
@@ -159,7 +162,8 @@ export function loadLesson(id: string): Promise<Lesson> {
       if (quiz.items.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
       for (const item of quiz.items) {
         if (!item) throw new Error('LESSON_RESPONSE_INVALID');
-        if (!Array.isArray(item.ruby) || item.ruby.some(ruby => !ruby || typeof ruby.c !== 'string'))
+        if (!Array.isArray(item.ruby) || item.ruby.some(ruby => !ruby || typeof ruby.c !== 'string'
+          || (ruby.z !== null && typeof ruby.z !== 'string')))
           throw new Error('LESSON_RESPONSE_INVALID');
         if (!Array.isArray(item.options) || item.options.some(option => typeof option !== 'string'))
           throw new Error('LESSON_RESPONSE_INVALID');
