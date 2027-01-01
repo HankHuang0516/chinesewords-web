@@ -9,6 +9,8 @@ const lessons = readdirSync('public/content')
   .filter((f) => /^(k1|k1b|nani|hanlin)-.*\.json$/.test(f))
   .map((f) => read(f.slice(0, -5)))
   .filter((lesson) => Array.isArray(lesson.quizzes));
+// 固定時鐘（看板卡1584）：舊版存檔的答錯時間戳，值本身不參與判定，
+// 寫死是為了模擬既有存檔形狀，不隨執行日期改變。
 const at = '2026-12-24T00:00:00.000Z';
 const wrongChoices = (item: QuizItem) => item.options.filter((option) => option !== item.answer);
 const old = (lessonId: string, quizIndex: number, itemIndex: number, chose: string): QuizMistake =>
