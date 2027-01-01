@@ -48,8 +48,13 @@ export function sayReadingAudit(root = '.') {
   const rows = [];
   let total = 0;
   let agree = 0;
+  // 還沒開放的課（index ready:false，如康軒四下錄音未齊）沒有 voice index，
+  // say 查不到錄音不算讀音不唯一；開放（ready:true）後自動全查。
+  const readyIds = new Set(JSON.parse(readFileSync(join(root, 'public/content/index.json'), 'utf8')).grades
+    .flatMap((g) => g.terms.flatMap((t) => t.lessons)).filter((l) => l.ready).map((l) => l.id));
   for (const file of readdirSync(join(root, 'public/content')).sort()) {
     const lesson = JSON.parse(readFileSync(join(root, 'public/content', file), 'utf8'));
+    if (!readyIds.has(lesson.id)) continue;
     let index = { files: {} };
     try {
       index = JSON.parse(readFileSync(join(root, 'public/voice', lesson.id, 'index.json'), 'utf8'));
