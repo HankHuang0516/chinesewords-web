@@ -16,7 +16,7 @@ import {
 import './exam-review.css';
 import { passThreshold } from '../exam-review/review';
 import {
-  advanceTrace, applyTraceFinish, clampTraceReps, traceProgressMatches, traceScopeKey, traceStageOnStart,
+  advanceTrace, applyTraceFinish, clampTraceReps, resumableTraceProgress, traceScopeKey, traceStageOnStart,
   TRACE_REPS_MAX, TRACE_REPS_MIN, type TraceProgress,
 } from '../exam-review/review';
 import { CharStroke } from './CharFlow';
@@ -326,8 +326,16 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
     if (pendingStart.current !== null) return;
     let s = resume ? session : null;
     // 看板卡 1540：新的一場才重抽；抽出的同一批字描寫與考試共用。
+    // 看板卡 1567：先描寫進行中返回再開始，同設定沿用保存字單接著描、不重抽。
     const seed = Date.now();
-    const drawn = scope ? drawChars(scope.chars, drawValue, seed) : [];
+    const resumable = !resume && scope
+      ? resumableTraceProgress(settings, traceScopeKey(publisher, grade, term, exam), scope.chars.map((c) => c.char), drawValue)
+      : null;
+    const drawn = scope
+      ? (resumable
+        ? resumable.chars.map((ch) => scope.chars.find((c) => c.char === ch)!).filter(Boolean)
+        : drawChars(scope.chars, drawValue, seed))
+      : [];
     if (!s || s.finished) {
       if (!scope || scope.preparing || scope.chars.length === 0) return;
       if (exam === 'custom') {
@@ -799,14 +807,13 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
             {(() => {
               const reps = clampTraceReps(settings.traceReps);
               const chars = scope?.chars.map((c) => c.char) ?? [];
-              // 抽考時每場重抽一批，選範圍頁不預判描寫續跑（續寫走 session 的階段）。
-              const drawsAll = effectiveDrawCount(drawValue, chars.length) >= chars.length;
+              // 看板卡 1567：抽考也沿用保存字單接著描，選範圍頁照實顯示接續/重頭。
               const key = traceScopeKey(publisher, grade, term, exam);
               const saved: TraceProgress | null = settings.traceProgress ?? null;
               const started = Boolean(saved && (saved.index > 0 || saved.rep > 0));
-              const matches = drawsAll && traceProgressMatches(saved, key, chars, reps);
+              const matches = Boolean(resumableTraceProgress(settings, key, chars, drawValue));
               const resumableTrace = Boolean(settings.traceFirst && matches && started);
-              const staleTrace = Boolean(settings.traceFirst && drawsAll && saved && !matches && started);
+              const staleTrace = Boolean(settings.traceFirst && saved && !matches && started);
               return (
                 <div className="exam-trace-option" data-testid="exam-trace-option">
                   <div className="exam-hint-toggle exam-trace-toggle">

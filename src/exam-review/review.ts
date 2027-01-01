@@ -85,6 +85,21 @@ export function traceProgressMatches(
     && progress.rep >= 0 && progress.rep < reps;
 }
 
+/**
+ * 看板卡 1567：抽考時返回選範圍再開始，同範圍/遍數/抽考字數且保存字單
+ * 全在目前範圍內，就沿用保存字單接著描、不重抽；改設定回 null 重頭。
+ */
+export function resumableTraceProgress(
+  settings: ExamSettings, scopeKey: string, scopeChars: string[], rawDrawCount: unknown,
+): TraceProgress | null {
+  const saved = settings.traceProgress;
+  if (!settings.traceFirst || !saved) return null;
+  if (saved.chars.length !== effectiveDrawCount(rawDrawCount, scopeChars.length)) return null;
+  const inScope = new Set(scopeChars);
+  if (saved.chars.some((c) => !inScope.has(c))) return null;
+  return traceProgressMatches(saved, scopeKey, saved.chars, clampTraceReps(settings.traceReps)) ? saved : null;
+}
+
 /** 描完一遍後的下一步；全部描完回 null。 */
 export function advanceTrace(progress: TraceProgress): TraceProgress | null {
   if (progress.rep + 1 < progress.reps) return { ...progress, rep: progress.rep + 1 };
