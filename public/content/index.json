@@ -1338,8 +1338,8 @@
   {
    "grade": 3,
    "open": true,
-   "lessonCount": 48,
-   "charCount": 771,
+   "lessonCount": 52,
+   "charCount": 841,
    "terms": [
     {
      "term": "上",
@@ -1924,6 +1924,50 @@
        "icon": "🐇",
        "file": "content/hanlin-g3-b-l12.json",
        "publisher": "hanlin"
+      },
+      {
+       "id": "kangxuan-g3-b-l01",
+       "term": "下",
+       "lesson": 1,
+       "title": "許願",
+       "chars": "願晨苗徐嫩築巢虔誠爛杜鮮耀翔燦鵑豔",
+       "ready": false,
+       "theme": "許願",
+       "file": "content/kangxuan-g3-b-l01.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g3-b-l02",
+       "term": "下",
+       "lesson": 2,
+       "title": "下雨的時候",
+       "chars": "披紗順垂股涼覺舒味軟踩陷連摺撐簷溝",
+       "ready": false,
+       "theme": "下雨的時候",
+       "file": "content/kangxuan-g3-b-l02.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g3-b-l03",
+       "term": "下",
+       "lesson": 3,
+       "title": "遇見美如奶奶",
+       "chars": "髮鏡架拾區吵麻腦電展術助製椅戴雀魔號",
+       "ready": false,
+       "theme": "遇見美如奶奶",
+       "file": "content/kangxuan-g3-b-l03.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g3-b-l04",
+       "term": "下",
+       "lesson": 4,
+       "title": "工匠之祖",
+       "chars": "匠祖宮惱便解斧割鋒速善察考尺魯鈍齒鋸",
+       "ready": false,
+       "theme": "工匠之祖",
+       "file": "content/kangxuan-g3-b-l04.json",
+       "publisher": "kangxuan"
       }
      ]
     }

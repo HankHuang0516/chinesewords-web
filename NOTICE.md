@@ -56,3 +56,11 @@
 | 用在哪 | `public/content/` 的課檔（`hanziWriter` 欄位），全部課次、全部的字都是這一份；`public/fonts/kai-patch.woff` 那個字也是用它拼的 |
 | 我們改了什麼 | 2026-12-26：105 個字的筆畫切開、搬動、重排（`data/stroke-fixes.json` 的 `patched`，課檔裡有 `strokeNote`）；另有字調整筆畫先後和方向（`data/stroke-order.json`）。做法是 `tools/build_stroke_fixes.py`、`tools/stroke_order.py`。2026-12-27：644 個字裡的 1,216 筆照教育部標準字形平移、旋轉、縮放、截短，或換成這份資料裡別的字的同一種筆畫，每一筆改完的樣子列在 `data/stroke-shapes.json`，由 `tools/fix_char_pages.py` 套用；同一天再把 1,341 個字裡該相碰卻留了間隔的 2,520 筆補到剛好碰到（點往下移、橫和直拉長），並另外換了 155 個字，其中 151 個字的 437 筆是切開、併起來或照標準字形調整過的，都列在同一個檔；最後再換 85 個字，其中 84 個字的 399 筆調整過，並修正「體、髒、剎、梳」的先後和字形，也列在同一個檔 |
 | 改過的資料怎麼拿 | 都在本程式庫的 `public/content/` 和 `data/`，照同一份 Arphic Public License 提供 |
+
+## 康軒三年級下學期（看板 #1549，2027-01-01）
+
+| 資料 | 來源 | 狀態 |
+|---|---|---|
+| 康軒三下（114 學年度）逐課課名、書寫字/認讀字、語詞 | 教育部教育百科「生字詞彙表」逐課查證（每課 URL 見 `data/expansion/kangxuan-g3b-source.json`） | 只取事實，不複製課文；刷次未查，登錄於 `data/expansion/books.json` gaps |
+| 康軒三下字形（注音、部首、筆畫、筆順） | kids-chinese 字庫與 strokes 分片交叉核對，課名/生字順序/分類與教育百科逐字一致 | 該 repo 無 LICENSE：不複製其程式/圖/音/例句文字，僅沿用字形事實資料，授權狀態同第一列 |
+| 康軒三下例句、測驗、故事、聽寫 | 本專案原創（`data/expansion/kangxuan-g3b-content.json`） | 不抄課本課文 |
