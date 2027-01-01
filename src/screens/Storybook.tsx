@@ -63,6 +63,7 @@ export function Storybook({
   // 看板 #1019：錄音念到下一段的字就自動換段；孩子自己按過翻頁就停止自動換，
   // 換頁或按喇叭重聽才重新跟著錄音走。
   const manualPart = useRef(false);
+  const wasCompletedView = useRef(false);
   const startsRef = useRef<number[]>([]);
   startsRef.current = measured.page === page ? measured.starts : [];
   const followRecording = useCallback((progress: number, durationSec?: number) => {
@@ -85,13 +86,17 @@ export function Storybook({
     const stopStory = () => {
       if (!phoneSideways() && !document.querySelector('dialog.orientation-notice[open]')) stopSaying();
     };
+    const returningFromCompletion = wasCompletedView.current && !completedView;
+    wasCompletedView.current = completedView;
     if (completedView) return stopStory;
+    // 從獎盃頁回故事書：已經唸完過，完成鈕直接在，不重播整頁等它。
+    if (returningFromCompletion) { setFinished(true); return stopStory; }
     // 一頁一段錄音：翻同一頁的下一段時繼續念，不重頭來
     manualPart.current = false;
     setFinished(false);
-    // 開聲音只等 say() 完成回呼（找不到錄音／播放失敗／被擋它都會回呼）；
+    // 開聲音只等 say() 完成回呼；autoplay 被擋走 onBlocked 另外回呼（不冒充念完），
     // 關聲音 say() 直接回呼，不用計時繞過。
-    say(pages[page].text, () => { setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording);
+    say(pages[page].text, () => { setFinished(true); if (lastPage) sayFeedback('complete', '這一課完成了，你好棒！'); }, followRecording, () => setFinished(true));
     if (pages[page + 1]) void preloadNextVoice(pages[page + 1].text);
     return stopStory;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -150,7 +155,7 @@ export function Storybook({
           <Art id="ui/stage-skins/back" decorative />
         </IconButton>
         <h1 className="r3-story-visually-hidden">《{cleanStoryTitle(lesson.story.title)}》</h1>
-        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, () => setFinished(true), followRecording); }}>
+        <IconButton className="round-btn clay-story-say" aria-label="朗讀本頁" onClick={() => { manualPart.current = false; setPart(0); stopSaying(); say(pages[page].text, () => setFinished(true), followRecording, () => setFinished(true)); }}>
           <Art id="ui/stage-skins/story-say" decorative />
         </IconButton>
       </header>

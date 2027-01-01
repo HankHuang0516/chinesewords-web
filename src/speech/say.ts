@@ -81,7 +81,7 @@ const textPart = (value: string, scope?: string, noFallback = false, ttsOnly = f
 
 /** Vivian first; education-ministry clips and deliberate pauses keep their sequence. */
 export type SayProgress = (progress: number, durationSec?: number) => void;
-export function say(line: string, onDone?: () => void, onProgress?: SayProgress): void {
+export function say(line: string, onDone?: () => void, onProgress?: SayProgress, onBlocked?: () => void): void {
   // 題庫挑戰的空格寫成 □，跟小測驗的空格同一種念法；不換的話裝置語音會把 □ 念成別的東西。
   const text = line.split(BLANK_MARK).join(SPOKEN_PAUSE);
   const parts: Part[] = text.split(/(\u0000|\[\[[^\]]+\]\])/).filter(part => part.trim()).map(part => {
@@ -92,7 +92,7 @@ export function say(line: string, onDone?: () => void, onProgress?: SayProgress)
   });
   // 看板 #1029：挖空的題目先找整句錄音；這一題沒有，才照舊把前後兩段分開念。
   playParts(text.includes(SPOKEN_PAUSE)
-    ? [{ kind: 'cloze', value: text.split(SPOKEN_PAUSE).join(BLANK_MARK), pieces: parts }] : parts, onDone, undefined, onProgress);
+    ? [{ kind: 'cloze', value: text.split(SPOKEN_PAUSE).join(BLANK_MARK), pieces: parts }] : parts, onDone, undefined, onProgress, onBlocked);
 }
 
 // 看板 #1060（Mac 21:33）：TTS watchdog 秒數照字數算，長句不能 3.5 秒就當念完、
@@ -127,7 +127,7 @@ function utter(text: string, onEnd: () => void, onProgress?: SayProgress) {
   window.speechSynthesis.speak(u);
 }
 
-function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined, onProgress?: SayProgress) {
+function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: string) => string | undefined, onProgress?: SayProgress, onBlocked?: () => void) {
   // 看板 #1515：聲音關著不會播，也要回呼完成，呼叫端才不會一直等（故事完成畫面）。
   if (!currentSettings().voice) { onDone?.(); return; }
   // 手機橫放時畫面被提示蓋住，只念「請把手機轉直」，課文和題目不要蓋過去。
@@ -156,7 +156,7 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
       try {
         const url = mediaUrl(part.value);
         playFile(url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress,
-          isSharedRecording(url) ? () => mediaFailure(new Error(`Shared recording unavailable: ${url}`)) : clipFallback, () => onDone?.());
+          isSharedRecording(url) ? () => mediaFailure(new Error(`Shared recording unavailable: ${url}`)) : clipFallback, onBlocked);
       } catch (error) { mediaFailure(error); }
       return;
     }
@@ -173,7 +173,7 @@ function playParts(parts: Part[], onDone?: () => void, voiceOverride?: (text: st
         ? () => mediaFailure(new Error(`Shared recording unavailable: ${recording.url}`)) : onFail;
       if (!recording) { failed(); return; }
       // A transient media failure only affects this attempt; explicit replay can recover.
-      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress, failed, () => onDone?.());
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, onProgress, failed, onBlocked);
     };
     if (part.kind === 'cloze') {
       const pieces = () => { if (active()) { parts.splice(i, 0, ...(part.pieces ?? [])); next(); } };
