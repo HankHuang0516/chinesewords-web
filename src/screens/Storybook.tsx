@@ -67,7 +67,7 @@ export function Storybook({
   startsRef.current = measured.page === page ? measured.starts : [];
   const followRecording = useCallback((progress: number) => {
     if (manualPart.current) return;
-    const target = partForProgress(startsRef.current, progress);
+    const target = partForProgress(startsRef.current, progress + 0.03); // 提前換段補0.2-0.4秒延遲
     setPart((cur) => (target > cur ? target : cur));
   }, []);
   const shownPart = parts ? Math.min(part, parts - 1) : 0;
