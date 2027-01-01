@@ -6,6 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadVoiceManifest } from './voice-manifest.mjs';
+import { loadSharedJson, readJsonShared } from './shared-data.mjs';
 
 export const BENCHMARK = {
   wordsPerChar: 2, // 現行 272 字全數恰 2 詞
@@ -63,8 +64,7 @@ function rubyText(ruby) {
   return (ruby ?? []).map((r) => r.c).join('');
 }
 
-const STANDARD_STROKES = new Map(Object.entries(JSON.parse(
-  readFileSync(new URL('../data/stroke-fixes.json', import.meta.url), 'utf8')).counts)
+const STANDARD_STROKES = new Map(Object.entries(loadSharedJson('data/stroke-fixes.json', fileURLToPath(new URL('../', import.meta.url))).counts)
   .flatMap(([count, chars]) => [...chars].map((ch) => [ch, Number(count)])));
 const otherReadingPairs = (list) => (list ?? []).map((o) => (Array.isArray(o) ? [o[0], o[1] ?? []] : [o, []]));
 
@@ -319,7 +319,7 @@ export function validateContent(input) {
 }
 
 function loadRepo(root) {
-  const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+  const readJson = (rel) => readJsonShared(rel, root);
   const index = readJson('public/content/index.json');
   const lessons = {};
   for (const grade of index.grades) {

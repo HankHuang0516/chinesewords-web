@@ -4,6 +4,7 @@
 沒有的字先到 hanzi-writer-data 找，再照 docs/expansion/SOURCE-POLICY.md 補進 data/stroke-fixes.json。
 """
 import glob, json, os
+from shared_data import load_shared_json
 
 def load(root):
     out = {}
@@ -13,4 +14,10 @@ def load(root):
         for c in lesson['chars']:
             hw = c.get('hanziWriter')
             if hw: out.setdefault(c['char'], {'strokes': hw['strokes'], 'medians': hw['medians']})
+    try:
+        fixes = load_shared_json('data/stroke-fixes.json', root)
+        for ch, hw in (fixes.get('patched') or {}).items():
+            out.setdefault(ch, {'strokes': hw['strokes'], 'medians': hw['medians']})
+    except FileNotFoundError:
+        pass
     return out

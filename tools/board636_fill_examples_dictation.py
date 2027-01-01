@@ -15,12 +15,13 @@
 """
 import json
 import os
+from shared_data import load_shared_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS_14 = ['hanlin-g1', 'hanlin-g2', 'nani-g1', 'nani-g2', 'nani-g3', 'nani-g4', 'nani-g6']
 ALL_BOOKS = ['hanlin-g%d' % g for g in range(1, 7)] + ['nani-g%d' % g for g in range(1, 7)]
 
-D = json.load(open(os.path.join(ROOT, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', ROOT)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WD.update({
     '朋友': ['ㄆㄥˊ', '˙ㄧㄡ'], '為什麼': ['ㄨㄟˋ', 'ㄕㄣˊ', '˙ㄇㄜ'], '什麼': ['ㄕㄣˊ', '˙ㄇㄜ'],

@@ -14,6 +14,7 @@ function strictArt(entries: object[], picture: Buffer = IMAGE) {
       mkdirSync(join(root, dir), { recursive: true });
     }
     copyFileSync('scripts/check-art.mjs', join(root, 'scripts/check-art.mjs'));
+    copyFileSync('scripts/shared-data.mjs', join(root, 'scripts/shared-data.mjs')); // 看板卡 1571 共用讀檔
     writeFileSync(join(root, 'src/App.tsx'), 'export const sample = true;');
     writeFileSync(join(root, 'public/art/valid.webp'), picture);
     writeFileSync(join(root, 'docs/art/manifest.json'), JSON.stringify({ total: entries.length, entries }));

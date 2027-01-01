@@ -1,11 +1,12 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { storyArtId } from '../src/art/Art';
+import { readJsonShared } from '../scripts/shared-data.mjs';
 
 type StoryPage = { text: string; ruby: { c: string; z?: string | null }[] };
 type ArtEntry = { id: string; path: string; art: string };
 type VoiceEntry = { text: string; file: string };
-const json = <T,>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;
+const json = <T,>(path: string) => readJsonShared(path) as T;
 const art = json<{ entries: ArtEntry[] }>('docs/art/manifest.json').entries;
 const voice = readdirSync('docs/voice').filter(path => /^manifest(?:-\d+)?\.json$/.test(path))
   .flatMap(path => json<{ entries: VoiceEntry[] }>(`docs/voice/${path}`).entries);

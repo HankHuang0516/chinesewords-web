@@ -3,6 +3,7 @@
 import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadSharedJson } from './shared-data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const allowMissing = process.argv.includes('--allow-missing');
@@ -41,7 +42,7 @@ for (const file of walk(join(root, 'public'))) {
 }
 
 if (!allowMissing) {
-  const manifest = JSON.parse(readFileSync(join(root, 'docs/art/manifest.json'), 'utf8'));
+  const manifest = loadSharedJson('docs/art/manifest.json', root);
   // 看板 #222 additions 分片併入檢查。
   try {
     const extra = ['a', 'b'].flatMap((x) => JSON.parse(readFileSync(join(root, `docs/art/manifest-additions-222-${x}.json`), 'utf8')));

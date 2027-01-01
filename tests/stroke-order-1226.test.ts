@@ -6,9 +6,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Lesson } from '../src/data/types';
+import { readJsonShared } from '../scripts/shared-data.mjs';
 
 type Medians = number[][][];
-const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+const json = (path: string) => readJsonShared(path);
 const files = readdirSync('public/content').filter((f) => /\d\d\.json$/.test(f));
 const lessons: Lesson[] = files.map((f) => json(`public/content/${f}`));
 const cards = lessons.flatMap((l) => l.chars.map((c) => ({ id: l.id, char: c.char, medians: c.hanziWriter.medians as Medians })));

@@ -7,6 +7,7 @@ data/zhuyin-dict.json、kids-chinese（部首、筆畫數；筆順由 stroke_sou
 輸出：public/content/nani-g6-*.json，並把南一六年級併入 public/content/index.json。
 """
 import json, re, sys, os, glob
+from shared_data import load_shared_json
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
@@ -15,7 +16,7 @@ STROKES = stroke_source.load(root)
 source = json.load(open(os.path.join(root, 'data/expansion/nani-g6-source.json'), encoding='utf-8'))
 content = json.load(open(os.path.join(root, 'data/expansion/nani-g6-content.json'), encoding='utf-8'))['lessons']
 fallback = json.load(open(os.path.join(root, 'data/expansion/nani-g6-stroke-fallback.json'), encoding='utf-8'))
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WD.update({'懲艾': ['ㄔㄥˊ', 'ㄧˋ'], '自怨自艾': ['ㄗˋ', 'ㄩㄢˋ', 'ㄗˋ', 'ㄧˋ'],
            '臊味': ['ㄙㄠ', 'ㄨㄟˋ'], '腥臊': ['ㄒㄧㄥ', 'ㄙㄠ']})

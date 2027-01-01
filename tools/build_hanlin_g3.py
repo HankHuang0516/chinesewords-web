@@ -6,6 +6,7 @@ data/zhuyin-dict.json、kids-chinese（部首/筆畫數，見 NOTICE.md；筆順
 輸出：public/content/hanlin-g3-*.json。不改共用索引/catalog/UI（母卡整合時再接）。
 """
 import json, re, sys, os, glob
+from shared_data import load_shared_json
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kc = sys.argv[1]
 sys.path.insert(0, os.path.join(root, 'tools')); import stroke_source
@@ -14,7 +15,7 @@ source = json.load(open(os.path.join(root, 'data/expansion/hanlin-g3-source.json
 content = json.load(open(os.path.join(root, 'data/expansion/hanlin-g3-content.json'), encoding='utf-8'))
 # 看板 #453：標桿補齊（每字第2詞；認讀字例句已併入 content sentences）
 extra453 = json.load(open(os.path.join(root, 'data/expansion/hanlin-g3-extra453.json'), encoding='utf-8'))['lessons']
-D = json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))
+D = load_shared_json('data/zhuyin-dict.json', root)
 WD = {w: z.split('.') for w, z in D['WD'].items()}
 WDMAX = max(len(w) for w in WD); ZYT = D['ZYT']
 CHAR_DEFAULT = {'著':'˙ㄓㄜ','給':'ㄍㄟˇ','嗎':'˙ㄇㄚ','啊':'˙ㄚ','呀':'˙ㄧㄚ','還':'ㄏㄞˊ','樂':'ㄌㄜˋ',

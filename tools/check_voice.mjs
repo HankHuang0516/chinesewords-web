@@ -34,6 +34,11 @@ const writing = process.argv.includes('--write-indexes');
 const allowMissing = process.argv.includes('--allow-missing');
 const probe = !writing && !offlineTree && !process.argv.includes('--ci-baseline') && spawnSync('ffprobe', ['-version']).status === 0;
 let missing = 0;
+// 待錄音條目逐筆登記在 source-registry pendingIds（status=pending-generation，如康軒二上498筆）：
+// 缺檔不算未解釋問題，但逐筆列名、筆數由 check-source-registry 對帳；未登記的缺檔照常擋。
+const pendingIds = new Set((json('docs/source-registry.json').declarations ?? [])
+  .filter(d => d.kind === 'voice' && d.status === 'pending-generation').flatMap(d => d.pendingIds ?? []));
+let pendingMissing = 0;
 let bytes = 0;
 // 看板 #639：逐段全數 frame 解析計數（distinct 檔、索引條目、總 frames）。
 let decodedFiles = 0;
@@ -82,7 +87,7 @@ for (const e of entries) {
     size = Math.floor(offlineTree.get(`${file}.b64`) * 3 / 4);
     viaB64 = true;
   }
-  if (size === undefined) { missing++; if (!allowMissing) problems.push(`缺檔：${id} ${file}`); continue; }
+  if (size === undefined) { if (pendingIds.has(id)) pendingMissing++; else { missing++; if (!allowMissing) problems.push(`缺檔：${id} ${file}`); } continue; }
   bytes += size;
   if (size <= 1024) problems.push(`檔案過小：${id} ${size} bytes`);
   if (size > 200_000) warn(`單檔超過 200 KB：${id} ${size} bytes`);
@@ -251,7 +256,8 @@ for (const file of files('src').filter(f => /\.tsx?$/.test(f) && !f.endsWith('.d
   calls(ast);
 }
 for (let stars = 0; stars <= 3; stars++) check(`測驗做完了，得到 ${stars} 顆星！`, 'Quiz');
-console.log(`Vivian: ${entries.length - missing}/${entries.length} 筆；${catalogs.size} 份索引；音檔 ${bytes} bytes；${seenFallback.size} 條文字回退＋測驗遮字提示。`);
+console.log(`待錄音缺檔（pendingIds 已登記）：${pendingMissing} 筆。`);
+console.log(`Vivian: ${entries.length - missing - pendingMissing}/${entries.length} 筆；${catalogs.size} 份索引；音檔 ${bytes} bytes；${seenFallback.size} 條文字回退＋測驗遮字提示。`);
 const indexEntries = [...catalogs.values()].reduce((n, c) => n + Object.keys(c.files).length, 0);
 console.log(`逐段全數檢查：索引條目 ${indexEntries}；distinct 音檔 ${decodedNames.size}；frame 解析通過 ${decodedFiles} 檔/${decodedFrames} frames；最長 ${decodedMaxDuration.toFixed(1)}s；長故事(>30s) ${longStoryFiles} 檔；未解釋 ${decodedNames.size - decodedFiles}。`);
 console.log('格式檢查：MP3 frame 全數解析' + (probe ? '＋ffprobe' : '') + (offlineTree ? '；大小與存在性來自 Git 音檔樹（frame 未跑）' : ''));
