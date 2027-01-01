@@ -172,6 +172,10 @@ export function loadLesson(id: string): Promise<Lesson> {
       if (quiz.items.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
       for (const item of quiz.items) {
         if (!item) throw new Error('LESSON_RESPONSE_INVALID');
+        // Every BPMF quiz is a listening question. Missing or malformed
+        // speech changes the question mode or crashes speechParts at render.
+        if (id.startsWith('bpmf-') && (typeof item.say !== 'string' || !item.say.trim()))
+          throw new Error('LESSON_RESPONSE_INVALID');
         if (!Array.isArray(item.ruby) || item.ruby.some(ruby => !ruby || typeof ruby.c !== 'string'
           || (ruby.z !== null && typeof ruby.z !== 'string')))
           throw new Error('LESSON_RESPONSE_INVALID');
