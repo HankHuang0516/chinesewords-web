@@ -79,6 +79,7 @@ export function loadIndex(): Promise<LessonIndex> {
     if (!Array.isArray(index.grades)) throw new Error('INDEX_RESPONSE_INVALID');
     if (index.versions.some((version) => !version || typeof version !== 'object'))
       throw new Error('INDEX_RESPONSE_INVALID');
+    const lessonIds = new Set<string>();
     for (const grade of index.grades) {
       if (!grade || !Array.isArray(grade.terms)) throw new Error('INDEX_RESPONSE_INVALID');
       for (const term of grade.terms) {
@@ -86,6 +87,14 @@ export function loadIndex(): Promise<LessonIndex> {
         if (term.lessons.some((lesson) => !lesson || typeof lesson !== 'object'
           || typeof lesson.chars !== 'string' || typeof lesson.title !== 'string'))
           throw new Error('INDEX_RESPONSE_INVALID');
+        // Lesson IDs are route and progress identities, not display labels.
+        // Reject unusable or shared IDs before rendering clickable cards.
+        for (const lesson of term.lessons) {
+          if (typeof lesson.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(lesson.id))
+            throw new Error('INDEX_RESPONSE_INVALID');
+          if (lessonIds.has(lesson.id)) throw new Error('INDEX_RESPONSE_INVALID');
+          lessonIds.add(lesson.id);
+        }
       }
     }
   });
