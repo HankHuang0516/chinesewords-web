@@ -1,13 +1,14 @@
 {
  "meta": {
-  "description": "康軒四年級下第1-5課內容中間資料（看板卡1551）：生字/官方語詞照教育百科114學年度下明細逐課查證，注音照簡編本本課讀音，部首/總筆畫與既有課檔同字值交叉核對（無同字者註明標準值）；詞語、例句、測驗、故事自產。",
+  "description": "康軒四年級下第1-6課內容中間資料（看板卡1551）：生字/官方語詞照教育百科114學年度下明細逐課查證，注音照簡編本本課讀音，部首/總筆畫與既有課檔同字值交叉核對（無同字者註明標準值）；詞語、例句、測驗、故事自產。",
   "sources": [
    "board1551",
    "pedia-114_2-l01",
    "pedia-114_2-l02",
    "pedia-114_2-l03",
    "pedia-114_2-l04",
-   "pedia-114_2-l05"
+   "pedia-114_2-l05",
+   "pedia-114_2-l06"
   ],
   "capturedAt": "2027-01-01"
  },
@@ -3778,6 +3779,757 @@
      "小安查字典，畫繪本版面，寫下讚嘆的心情，交出讀書報告。"
     ],
     "sourceId": "kangxuan-g4-b-l05-story"
+   }
+  },
+  {
+   "id": "kangxuan-g4-b-l06",
+   "semester": "b",
+   "lessonNo": 6,
+   "title": "我愛鹿港",
+   "theme": "我愛鹿港：走進老街，認識家鄉的歷史",
+   "icon": "🏮",
+   "groups": [
+    [
+     "插",
+     "拌",
+     "磚",
+     "昂"
+    ],
+    [
+     "繁",
+     "葫",
+     "蘆",
+     "彎"
+    ],
+    [
+     "狹",
+     "窄",
+     "喻",
+     "曉"
+    ],
+    [
+     "井",
+     "芬",
+     "芳"
+    ]
+   ],
+   "chars": [
+    {
+     "char": "插",
+     "zhuyin": "ㄔㄚ",
+     "radical": "手",
+     "strokeCount": 12,
+     "textbookWords": [
+      "穿插"
+     ],
+     "otherReadings": [],
+     "words": [
+      "穿插",
+      "插花"
+     ],
+     "sentence": "她把花插進瓶子裡。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：女孩把鮮花插進花瓶"
+    },
+    {
+     "char": "拌",
+     "zhuyin": "ㄅㄢˋ",
+     "radical": "手",
+     "strokeCount": 8,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "攪拌",
+      "拌麵"
+     ],
+     "sentence": "媽媽把麵拌一拌。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：媽媽在廚房攪拌一碗麵"
+    },
+    {
+     "char": "磚",
+     "zhuyin": "ㄓㄨㄢ",
+     "radical": "石",
+     "strokeCount": 16,
+     "textbookWords": [
+      "紅磚"
+     ],
+     "otherReadings": [],
+     "words": [
+      "紅磚",
+      "磚頭"
+     ],
+     "sentence": "老街有紅磚牆。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：台灣老街的紅磚牆和石板路無招牌"
+    },
+    {
+     "char": "昂",
+     "zhuyin": "ㄤˊ",
+     "radical": "日",
+     "strokeCount": 8,
+     "textbookWords": [
+      "昂貴"
+     ],
+     "otherReadings": [],
+     "words": [
+      "昂貴",
+      "昂首"
+     ],
+     "sentence": "這件玩具太昂貴了。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：男孩看著櫥窗裡的玩具搖頭"
+    },
+    {
+     "char": "繁",
+     "zhuyin": "ㄈㄢˊ",
+     "radical": "糸",
+     "strokeCount": 17,
+     "textbookWords": [
+      "繁榮"
+     ],
+     "otherReadings": [],
+     "words": [
+      "繁榮",
+      "繁忙"
+     ],
+     "sentence": "假日的老街很繁忙。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：假日老街人來人往很熱鬧無招牌"
+    },
+    {
+     "char": "葫",
+     "zhuyin": "ㄏㄨˊ",
+     "radical": "艸",
+     "strokeCount": 13,
+     "textbookWords": [
+      "葫蘆"
+     ],
+     "otherReadings": [],
+     "words": [
+      "葫蘆",
+      "葫蘆瓜"
+     ],
+     "sentence": "牆上掛著一個葫蘆。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：牆上掛著黃色葫蘆"
+    },
+    {
+     "char": "蘆",
+     "zhuyin": "ㄌㄨˊ",
+     "radical": "艸",
+     "strokeCount": 20,
+     "textbookWords": [
+      "葫蘆"
+     ],
+     "otherReadings": [],
+     "words": [
+      "葫蘆",
+      "蘆葦"
+     ],
+     "sentence": "河邊長著蘆葦。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：河邊蘆葦隨風搖"
+    },
+    {
+     "char": "彎",
+     "zhuyin": "ㄨㄢ",
+     "radical": "弓",
+     "strokeCount": 22,
+     "textbookWords": [
+      "彎彎曲曲"
+     ],
+     "otherReadings": [],
+     "words": [
+      "彎彎曲曲",
+      "彎腰"
+     ],
+     "sentence": "小路彎彎曲曲。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：彎彎曲曲的鄉間小路"
+    },
+    {
+     "char": "狹",
+     "zhuyin": "ㄒㄧㄚˊ",
+     "radical": "犬",
+     "strokeCount": 10,
+     "textbookWords": [
+      "狹窄"
+     ],
+     "otherReadings": [],
+     "words": [
+      "狹窄",
+      "狹小"
+     ],
+     "sentence": "這條巷子很狹窄。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：狹窄的老街小巷紅磚牆無招牌"
+    },
+    {
+     "char": "窄",
+     "zhuyin": "ㄓㄞˇ",
+     "radical": "穴",
+     "strokeCount": 10,
+     "textbookWords": [
+      "狹窄"
+     ],
+     "otherReadings": [],
+     "words": [
+      "狹窄",
+      "窄門"
+     ],
+     "sentence": "門很窄，要慢慢走。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：男孩側身走過窄門"
+    },
+    {
+     "char": "喻",
+     "zhuyin": "ㄩˋ",
+     "radical": "口",
+     "strokeCount": 12,
+     "textbookWords": [
+      "家喻戶曉"
+     ],
+     "otherReadings": [],
+     "words": [
+      "家喻戶曉",
+      "比喻"
+     ],
+     "sentence": "老師用比喻說明。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：老師在教室裡講故事給小朋友聽"
+    },
+    {
+     "char": "曉",
+     "zhuyin": "ㄒㄧㄠˇ",
+     "radical": "日",
+     "strokeCount": 16,
+     "textbookWords": [
+      "家喻戶曉"
+     ],
+     "otherReadings": [],
+     "words": [
+      "家喻戶曉",
+      "知曉"
+     ],
+     "sentence": "大家都知曉這個故事。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：小朋友圍坐聽奶奶說故事"
+    },
+    {
+     "char": "井",
+     "zhuyin": "ㄐㄧㄥˇ",
+     "radical": "二",
+     "strokeCount": 4,
+     "textbookWords": [],
+     "otherReadings": [],
+     "words": [
+      "水井",
+      "古井"
+     ],
+     "sentence": "古井旁邊有水桶。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：老街古井和木水桶"
+    },
+    {
+     "char": "芬",
+     "zhuyin": "ㄈㄣ",
+     "radical": "艸",
+     "strokeCount": 7,
+     "textbookWords": [
+      "芬芳"
+     ],
+     "otherReadings": [],
+     "words": [
+      "芬芳",
+      "芬香"
+     ],
+     "sentence": "花園裡芬芳撲鼻。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：花園裡開滿鮮花蝴蝶飛舞"
+    },
+    {
+     "char": "芳",
+     "zhuyin": "ㄈㄤ",
+     "radical": "艸",
+     "strokeCount": 8,
+     "textbookWords": [
+      "芬芳"
+     ],
+     "otherReadings": [],
+     "words": [
+      "芬芳",
+      "芳香"
+     ],
+     "sentence": "花朵散發芳香。",
+     "sentenceSource": "board1551-original",
+     "pic": "🏮",
+     "art": "生活情境：女孩聞著花朵的芳香"
+    }
+   ],
+   "words": [
+    "穿插",
+    "紅磚",
+    "昂貴",
+    "繁榮",
+    "葫蘆",
+    "彎彎曲曲",
+    "狹窄",
+    "家喻戶曉",
+    "芬芳"
+   ],
+   "exampleSentences": {
+    "穿插": "故事裡穿插有趣的情節。"
+   },
+   "quizzes": [
+    {
+     "afterChars": [
+      "插",
+      "拌",
+      "磚",
+      "昂"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l06-q01",
+       "sourceType": "char_recognize",
+       "target": "插",
+       "sentence": "她把花插進瓶子裡",
+       "blank": 3,
+       "answer": "插",
+       "pic": "🏮",
+       "art": "生活情境：女孩把鮮花插進花瓶",
+       "options": [
+        "拌",
+        "磚",
+        "插",
+        "昂"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q02",
+       "sourceType": "char_recognize",
+       "target": "拌",
+       "sentence": "媽媽把麵拌一拌",
+       "blank": 4,
+       "answer": "拌",
+       "pic": "🏮",
+       "art": "生活情境：媽媽在廚房攪拌一碗麵",
+       "options": [
+        "拌",
+        "插",
+        "磚",
+        "昂"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q03",
+       "sourceType": "char_recognize",
+       "target": "磚",
+       "sentence": "老街有紅磚牆",
+       "blank": 4,
+       "answer": "磚",
+       "pic": "🏮",
+       "art": "生活情境：台灣老街的紅磚牆和石板路無招牌",
+       "options": [
+        "插",
+        "拌",
+        "磚",
+        "昂"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q04",
+       "sourceType": "char_recognize",
+       "target": "昂",
+       "sentence": "這件玩具太昂貴了",
+       "blank": 5,
+       "answer": "昂",
+       "pic": "🏮",
+       "art": "生活情境：男孩看著櫥窗裡的玩具搖頭",
+       "options": [
+        "插",
+        "拌",
+        "昂",
+        "磚"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q05",
+       "sourceType": "word_fill",
+       "target": "穿插",
+       "sentence": "故事穿插有趣情節",
+       "blank": 3,
+       "answer": "插",
+       "pic": "🏮",
+       "art": "生活情境：女孩把鮮花插進花瓶",
+       "options": [
+        "拌",
+        "磚",
+        "插",
+        "昂"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q06",
+       "sourceType": "word_fill",
+       "target": "攪拌",
+       "sentence": "他攪拌果汁",
+       "blank": 2,
+       "answer": "拌",
+       "pic": "🏮",
+       "art": "生活情境：媽媽在廚房攪拌一碗麵",
+       "options": [
+        "拌",
+        "插",
+        "磚",
+        "昂"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q07",
+       "sourceType": "word_fill",
+       "target": "磚頭",
+       "sentence": "磚頭疊成牆",
+       "blank": 0,
+       "answer": "磚",
+       "pic": "🏮",
+       "art": "生活情境：台灣老街的紅磚牆和石板路無招牌",
+       "options": [
+        "插",
+        "拌",
+        "磚",
+        "昂"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "繁",
+      "葫",
+      "蘆",
+      "彎"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l06-q08",
+       "sourceType": "char_recognize",
+       "target": "繁",
+       "sentence": "假日的老街很繁忙",
+       "blank": 6,
+       "answer": "繁",
+       "pic": "🏮",
+       "art": "生活情境：假日老街人來人往很熱鬧無招牌",
+       "options": [
+        "葫",
+        "繁",
+        "蘆",
+        "彎"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q09",
+       "sourceType": "char_recognize",
+       "target": "葫",
+       "sentence": "牆上掛著一個葫蘆",
+       "blank": 6,
+       "answer": "葫",
+       "pic": "🏮",
+       "art": "生活情境：牆上掛著黃色葫蘆",
+       "options": [
+        "繁",
+        "蘆",
+        "彎",
+        "葫"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q10",
+       "sourceType": "char_recognize",
+       "target": "蘆",
+       "sentence": "河邊長著蘆葦",
+       "blank": 4,
+       "answer": "蘆",
+       "pic": "🏮",
+       "art": "生活情境：河邊蘆葦隨風搖",
+       "options": [
+        "繁",
+        "葫",
+        "蘆",
+        "彎"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q11",
+       "sourceType": "char_recognize",
+       "target": "彎",
+       "sentence": "小路彎彎曲曲",
+       "blank": 2,
+       "answer": "彎",
+       "pic": "🏮",
+       "art": "生活情境：彎彎曲曲的鄉間小路",
+       "options": [
+        "繁",
+        "葫",
+        "彎",
+        "蘆"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q12",
+       "sourceType": "word_fill",
+       "target": "繁榮",
+       "sentence": "小鎮越來越繁榮",
+       "blank": 5,
+       "answer": "繁",
+       "pic": "🏮",
+       "art": "生活情境：假日老街人來人往很熱鬧無招牌",
+       "options": [
+        "葫",
+        "繁",
+        "蘆",
+        "彎"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q13",
+       "sourceType": "word_fill",
+       "target": "葫蘆瓜",
+       "sentence": "葫蘆瓜長得很大",
+       "blank": 0,
+       "answer": "葫",
+       "pic": "🏮",
+       "art": "生活情境：牆上掛著黃色葫蘆",
+       "options": [
+        "繁",
+        "蘆",
+        "彎",
+        "葫"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q14",
+       "sourceType": "word_fill",
+       "target": "彎腰",
+       "sentence": "他彎腰撿球",
+       "blank": 1,
+       "answer": "彎",
+       "pic": "🏮",
+       "art": "生活情境：彎彎曲曲的鄉間小路",
+       "options": [
+        "繁",
+        "葫",
+        "彎",
+        "蘆"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "狹",
+      "窄",
+      "喻",
+      "曉"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l06-q15",
+       "sourceType": "char_recognize",
+       "target": "狹",
+       "sentence": "這條巷子很狹窄",
+       "blank": 5,
+       "answer": "狹",
+       "pic": "🏮",
+       "art": "生活情境：狹窄的老街小巷紅磚牆無招牌",
+       "options": [
+        "窄",
+        "狹",
+        "喻",
+        "曉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q16",
+       "sourceType": "char_recognize",
+       "target": "窄",
+       "sentence": "門很窄要慢慢走",
+       "blank": 2,
+       "answer": "窄",
+       "pic": "🏮",
+       "art": "生活情境：男孩側身走過窄門",
+       "options": [
+        "窄",
+        "狹",
+        "喻",
+        "曉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q17",
+       "sourceType": "char_recognize",
+       "target": "喻",
+       "sentence": "老師用比喻說明",
+       "blank": 4,
+       "answer": "喻",
+       "pic": "🏮",
+       "art": "生活情境：老師在教室裡講故事給小朋友聽",
+       "options": [
+        "狹",
+        "窄",
+        "曉",
+        "喻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q18",
+       "sourceType": "char_recognize",
+       "target": "曉",
+       "sentence": "大家都知曉這個故事",
+       "blank": 4,
+       "answer": "曉",
+       "pic": "🏮",
+       "art": "生活情境：小朋友圍坐聽奶奶說故事",
+       "options": [
+        "狹",
+        "曉",
+        "窄",
+        "喻"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q19",
+       "sourceType": "word_fill",
+       "target": "家喻戶曉",
+       "sentence": "這首歌家喻戶曉",
+       "blank": 4,
+       "answer": "喻",
+       "pic": "🏮",
+       "art": "生活情境：老師在教室裡講故事給小朋友聽",
+       "options": [
+        "狹",
+        "窄",
+        "曉",
+        "喻"
+       ]
+      }
+     ]
+    },
+    {
+     "afterChars": [
+      "井",
+      "芬",
+      "芳"
+     ],
+     "items": [
+      {
+       "sourceId": "kangxuan-g4-b-l06-q20",
+       "sourceType": "char_recognize",
+       "target": "井",
+       "sentence": "古井旁邊有水桶",
+       "blank": 1,
+       "answer": "井",
+       "pic": "🏮",
+       "art": "生活情境：老街古井和木水桶",
+       "options": [
+        "芬",
+        "井",
+        "芳",
+        "曉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q21",
+       "sourceType": "char_recognize",
+       "target": "芬",
+       "sentence": "花園裡芬芳撲鼻",
+       "blank": 3,
+       "answer": "芬",
+       "pic": "🏮",
+       "art": "生活情境：花園裡開滿鮮花蝴蝶飛舞",
+       "options": [
+        "芬",
+        "井",
+        "芳",
+        "曉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q22",
+       "sourceType": "char_recognize",
+       "target": "芳",
+       "sentence": "花朵散發芳香",
+       "blank": 4,
+       "answer": "芳",
+       "pic": "🏮",
+       "art": "生活情境：女孩聞著花朵的芳香",
+       "options": [
+        "井",
+        "芬",
+        "曉",
+        "芳"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q23",
+       "sourceType": "word_fill",
+       "target": "水井",
+       "sentence": "水井裡的水很清涼",
+       "blank": 1,
+       "answer": "井",
+       "pic": "🏮",
+       "art": "生活情境：老街古井和木水桶",
+       "options": [
+        "芬",
+        "井",
+        "芳",
+        "曉"
+       ]
+      },
+      {
+       "sourceId": "kangxuan-g4-b-l06-q24",
+       "sourceType": "word_fill",
+       "target": "芬香",
+       "sentence": "芬香的花開了",
+       "blank": 0,
+       "answer": "芬",
+       "pic": "🏮",
+       "art": "生活情境：花園裡開滿鮮花蝴蝶飛舞",
+       "options": [
+        "芬",
+        "井",
+        "芳",
+        "曉"
+       ]
+      }
+     ]
+    }
+   ],
+   "story": {
+    "title": "小安遊鹿港",
+    "pages": [
+     "小安到鹿港，穿過狹窄小巷，看見紅磚牆。",
+     "巷口古井旁，葫蘆掛在牆上，蘆葦隨風彎腰。",
+     "奶奶拌麵，插上蔥花，香氣芬芳。",
+     "老街繁榮熱鬧，家喻戶曉的點心店前排滿人，價格不昂貴。",
+     "小安用比喻寫下鹿港，知曉老街的美，芳香留在心裡。"
+    ],
+    "sourceId": "kangxuan-g4-b-l06-story"
    }
   }
  ]
