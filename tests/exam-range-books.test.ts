@@ -29,23 +29,21 @@ describe('考試範圍照每一冊實際的課', () => {
   it('每一冊：寫出來的課真的有；沒有的冊回「沒有」', () => {
     let books = 0;
     for (const p of ['kangxuan', 'nani', 'hanlin']) for (const g of [1, 2, 3, 4, 5, 6]) for (const t of ['上', '下'] as Term[]) {
-      const lessons = bookLessons(index, p, g, t).map((l) => l.lesson);
+      const all = bookLessons(index, p, g, t);
+      const lessons = all.map((l) => l.lesson);
+      const ready = all.filter((l) => l.ready && l.file);
       for (const kind of ['midterm', 'final'] as ExamKind[]) {
         const range = defaultRange(g, t, kind);
         const fit = range && fitRange(index, p, g, t, range);
-        if (!lessons.length) { expect(fit, `${p}${g}${t}`).toBeNull(); continue; }
-        if (!fit) {
-          // 一上沒有期中考；補冊中未開放（ready:false）的冊，範圍內沒有已開放課也回「沒有」
-          const readyInRange = bookLessons(index, p, g, t).some((l) => l.ready && l.file && range && l.lesson >= range.from && l.lesson <= range.to);
-          expect(readyInRange, `${p}${g}${t}${kind}`).toBe(false);
-          continue;
-        }
+        // 沒有課、或整冊還沒開放（ready:false，如康軒四下）：範圍回「沒有」，不可進空關卡
+        if (!ready.length) { expect(fit, `${p}${g}${t}`).toBeNull(); continue; }
+        if (!fit) { expect([g, t, kind]).toEqual([1, '上', 'midterm']); continue; }
         expect(lessons, `${p}${g}${t}`).toContain(fit.from);
         expect(lessons, `${p}${g}${t}`).toContain(fit.to);
       }
-      if (lessons.length) books += 1;
+      if (ready.length) books += 1;
     }
-    expect(books).toBe(27); // 康軒六下補冊中（看板卡1555）
+    expect(books).toBe(26);
   });
 
   it('範圍的寫法', () => {
