@@ -1,5 +1,5 @@
 // 題庫挑戰內容（12/26 巡檢）：檢查規則在 scripts/check-quiz-bank.mjs。
-// 這裡確認：現在的 3,498 題全過；把每一類的舊題目放回去一定會被抓到。
+// 這裡確認：現在的 3,553 題全過（看板卡 1548 康軒三上第1–4課加 55 題）；把每一類的舊題目放回去一定會被抓到。
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error 純 JS 腳本，無型別宣告
 import { loadQuizBankInput, quizBankOptions, validateQuizBank } from '../scripts/check-quiz-bank.mjs';
@@ -20,10 +20,10 @@ function codesWith(id: string, old: Partial<Item>): string[] {
 }
 
 describe('題庫挑戰內容', () => {
-  it('3,498 題全部通過', () => {
+  it('3,553 題全部通過', () => {
     const { errors, stats } = validateQuizBank(input);
     expect((errors as { message: string }[]).map((e) => e.message)).toEqual([]);
-    expect(stats.items).toBe(3498);
+    expect(stats.items).toBe(3553);
     expect(stats.zhuyinItems).toBe(696);
   });
 
