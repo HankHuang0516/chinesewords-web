@@ -12,7 +12,9 @@
 - 語法輕聲（先查辭典：zhuyin-dict WD／覆寫表有蓋住這個字的詞就照辭典，
   如地球／睡著／祥和；沒有才用文法規則）：補語得˙ㄉㄜ、副詞地˙ㄉㄜ、助詞著˙ㄓㄜ、詞尾子˙ㄗ、
   量詞個˙ㄍㄜ（整個/各個/個人ㄍㄜˋ 例外，見覆寫表）。
-- 連詞「和」全站ㄏㄢˋ；和諧/溫和/柔和等詞彙義ㄏㄜˊ（見覆寫表）。康軒二上（kangxuan-g2-a-*，看板卡1546注音逐字核）照簡編本首列：連詞和ㄏㄜˊ、家裡ㄌㄧˇ、謝謝ㄒㄧㄝˋㄒㄧㄝˋ、漂亮ㄌㄧㄤˋ、長鼻子ㄔㄤˊ、圍著˙ㄓㄜ、舞臺ㄨˇㄊㄞˊ。
+- 「和」當「跟、與」用時全站一律ㄏㄢˋ（句首、引號旁也是；照老師錄音，總指揮 2027-01-01 定案，不分冊）；
+  和平/溫和/和氣/和好/祥和/調和/和尚等詞ㄏㄜˊ，其他音（和麵、唱和、暖和、和牌）照《簡編本》。
+- 康軒二上（kangxuan-g2-a-*，看板卡1546注音逐字核）照簡編本首列：家裡ㄌㄧˇ、謝謝ㄒㄧㄝˋㄒㄧㄝˋ、漂亮ㄌㄧㄤˋ、長鼻子ㄔㄤˊ、圍著˙ㄓㄜ、舞臺ㄨˇㄊㄞˊ。
 - 疊字親屬稱謂等詞彙輕聲見覆寫表（媽媽/奶奶/爺爺…）。
 
 用法：
@@ -38,11 +40,13 @@ DI_NOUN = set('上下方圖址震區面毯瓜鐵形道主名獄盤勢質帶段�
 ZHE_KEEP = set('名作稱急火迷陸手重想落實意力墨書錄述譯者裝眼')  # 著名/著急/著陸…
 ZI_KEEP = {'王子','仙子','蓮子','君子','孔子','孟子','老子','莊子','才子','天子','太子','赤子','女子','男子','母子','父子'}
 GE_MEASURE_PREV = set('一二三四五六七八九十百千萬幾每這那哪兩半')
-HE_WORD = {'和諧','和緩','溫和','柔和','和藹','和平','和氣','和好','和尚','和風','和暖','和煦','和睦','和解','和悅','和美','和順','和暢','和樂','和音','和弦','和聲','和鳴','和局','和棋','和衣','和盤','和衷','和顏','和事','和麵','和稀','和詩','和歌','和牌'}
+HE_WORD = {'和諧','和緩','溫和','柔和','和藹','和平','和氣','和好','和尚','和風','和暖','和煦','和睦','和解','和悅','和美','和順','和暢','和樂','和音','和弦','和聲','和鳴','和局','和棋','和衣','和盤','和衷','和顏','和事','和麵','和稀','和詩','和歌','和牌',
+           '和談','和善','和協','和婉','言和','飽和','緩和','謙和','諧和','共和','隨和','融和','議和','零和','唱和','附和','攪和','攙和','暖和'}
+# 兩個字會跟「颱風和」「父親和」「天氣和」撞在一起的，用整個詞認
+HE_LONG = ('風和日麗','風和日暖','親和力','心平氣和','政通人和','地利人和','安和樂利','曲高和寡')
 
 CONCISED_FIRST = {'家裡': 'ㄐㄧㄚ.ㄌㄧˇ', '謝謝': 'ㄒㄧㄝˋ.ㄒㄧㄝˋ', '漂亮': 'ㄆㄧㄠˋ.ㄌㄧㄤˋ',
-                  '長鼻子': 'ㄔㄤˊ.ㄅㄧˊ.˙ㄗ', '圍著': 'ㄨㄟˊ.˙ㄓㄜ', '舞臺': 'ㄨˇ.ㄊㄞˊ',
-                  '牛奶和麵包': 'ㄋㄧㄡˊ.ㄋㄞˇ.ㄏㄜˊ.ㄇㄧㄢˋ.ㄅㄠ'}
+                  '長鼻子': 'ㄔㄤˊ.ㄅㄧˊ.˙ㄗ', '圍著': 'ㄨㄟˊ.˙ㄓㄜ', '舞臺': 'ㄨˇ.ㄊㄞˊ'}
 def fix_ruby(ruby, concised_first=False):
     """ruby: [{c,z}] -> (new_ruby, changes[(pos,char,old,new)])"""
     chars = [r['c'] for r in ruby]
@@ -72,12 +76,12 @@ def fix_ruby(ruby, concised_first=False):
                 if a + k > i and (''.join(chars[a:a+k]) in WD or ''.join(chars[a:a+k]) in CONCISED):
                     return True
         return False
+    def in_long(i):
+        text = ''.join(chars)
+        return any(text.startswith(w, i - w.index('和')) for w in HE_LONG if i >= w.index('和'))
     for i, ch in enumerate(chars):
         if covered[i] or out[i] is None or not isHan(ch):
             continue
-        if concised_first and ch == '和' and isHan(chars[i-1] if i > 0 else '') and isHan(chars[i+1] if i+1 < n else '') \
-                and (ch + (chars[i+1] if i+1 < n else '')) not in HE_WORD and ((chars[i-1] if i > 0 else '') + ch) not in HE_WORD:
-            setz(i, 'ㄏㄜˊ'); continue
         if ch in '地得著和子個待挑' and dict_covers(i):
             continue
         prev = chars[i-1] if i > 0 else ''
@@ -92,7 +96,7 @@ def fix_ruby(ruby, concised_first=False):
             setz(i, '˙ㄗ')
         elif ch == '個' and prev in GE_MEASURE_PREV and nxt != '人':
             setz(i, '˙ㄍㄜ')
-        elif ch == '和' and isHan(prev) and isHan(nxt) and (ch+nxt) not in HE_WORD and (prev+ch) not in HE_WORD:
+        elif ch == '和' and n > 1 and (ch+nxt) not in HE_WORD and (prev+ch) not in HE_WORD and not in_long(i):
             setz(i, 'ㄏㄢˋ')
         elif ch == '挑' and nxt in '了選鞋貨':
             setz(i, 'ㄊㄧㄠ')
