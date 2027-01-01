@@ -117,6 +117,14 @@ export function loadLesson(id: string): Promise<Lesson> {
     // the same ordered symbols; otherwise a child can have no playable station.
     const stations = lesson.groups.flat();
     if (lesson.groups.some(group => group.length === 0)) throw new Error('LESSON_RESPONSE_INVALID');
+    // Matching arrays alone can still describe an empty course, repeated
+    // progress identities or an unusable card. BPMF teaches the 37 single
+    // Mandarin phonetic symbols; an invalid station must not enter the cache.
+    if (id.startsWith('bpmf-')) {
+      if (stations.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
+      if (stations.some(symbol => !/^[ㄅ-ㄩ]$/.test(symbol))) throw new Error('LESSON_RESPONSE_INVALID');
+      if (new Set(stations).size !== stations.length) throw new Error('LESSON_RESPONSE_INVALID');
+    }
     if (stations.length !== lesson.chars.length || stations.some((symbol, i) => symbol !== lesson.chars[i].char))
       throw new Error('LESSON_RESPONSE_INVALID');
     // CharFlow reads both arrays even on the image-memory step. Empty
