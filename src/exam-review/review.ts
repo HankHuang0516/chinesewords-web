@@ -28,6 +28,23 @@ export interface ExamSettings {
   traceReps?: number;
   /** 看板卡 1443 描寫進度：中途離開記住描到第幾個字，回來接著描。 */
   traceProgress?: TraceProgress | null;
+  /** 看板卡 1540 抽考字數：用戶自己填，預設 30，記住上次填的值。 */
+  drawCount?: number;
+}
+
+export const DRAW_COUNT_DEFAULT = 30;
+
+/** 空白／0／負數／非數字一律改回預設 30，不擋孩子開始。 */
+export function normalizeDrawCountInput(raw: unknown): number {
+  const v = typeof raw === 'string' ? Number(raw.trim()) : raw;
+  if (typeof v !== 'number' || !Number.isFinite(v) || v <= 0) return DRAW_COUNT_DEFAULT;
+  return Math.floor(v);
+}
+
+/** 實際抽考字數：填的數字收斂到範圍總字數，範圍不到填值就考全部、不湊數。 */
+export function effectiveDrawCount(raw: unknown, total: number): number {
+  if (total <= 0) return 0;
+  return Math.min(normalizeDrawCountInput(raw), total);
 }
 
 /** 看板卡 1443 描寫進度，綁定本次字單、順序與遍數；改範圍或設定就不續跑。 */
@@ -279,6 +296,12 @@ export function shuffled<T>(items: T[], seed: number): T[] {
   return out;
 }
 
+/** 看板卡 1540：從範圍不重複隨機抽 N 字（N 收斂到總字數）；重新開始一場才重抽。 */
+export function drawChars(chars: ReviewChar[], rawCount: unknown, seed = Date.now()): ReviewChar[] {
+  const n = effectiveDrawCount(rawCount, chars.length);
+  return shuffled(chars, seed).slice(0, n);
+}
+
 export interface CharRecord {
   char: string;
   lessonId: string;
@@ -390,10 +413,10 @@ export function examSettingsStorageKey(): string {
 export function readExamSettingsSnapshot(): ExamSettings | null {
   try {
     const raw = localStorage.getItem(examSettingsStorageKey());
-    if (raw === null) return { ranges: {}, grade6Lesson9: false };
+    if (raw === null) return { ranges: {}, grade6Lesson9: false, drawCount: DRAW_COUNT_DEFAULT };
     const j = JSON.parse(raw) as Partial<ExamSettings>;
     if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
-    return { ...j, ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {}, traceFirst: Boolean(j.traceFirst), traceReps: clampTraceReps(j.traceReps), traceProgress: j.traceProgress ?? null };
+    return { ...j, ranges: j.ranges ?? {}, grade6Lesson9: Boolean(j.grade6Lesson9), customLessons: j.customLessons ?? {}, zhuyinHint: Boolean(j.zhuyinHint), customExcludedChars: j.customExcludedChars ?? {}, traceFirst: Boolean(j.traceFirst), traceReps: clampTraceReps(j.traceReps), traceProgress: j.traceProgress ?? null, drawCount: normalizeDrawCountInput(j.drawCount) };
   } catch { return null; }
 }
 

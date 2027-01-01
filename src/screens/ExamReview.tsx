@@ -8,7 +8,8 @@ import { GRADE_NAMES } from './ClayEntry';
 import { DictationRecall } from './DictationRecall';
 import {
   applyScore, bookLessons, collectCustomScope, collectScope, createSession, customKey,
-  defaultRange, effectiveRange, fitRange, lessonLabel, lessonsLabel, loadExamSettings, nextRound,
+  defaultRange, drawChars, effectiveDrawCount, effectiveRange, fitRange, lessonLabel, lessonsLabel,
+  loadExamSettings, nextRound, normalizeDrawCountInput,
   pickableLessons, rangeKey, rangeLabel, roundSummary, examSettingsStorageKey, readExamSettingsSnapshot, updateExamSettings,
   type ExamKind, type ExamMode, type ExamSession, type ExamSettings, type Term,
 } from '../exam-review/review';
@@ -222,6 +223,23 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       return { ...latest, customExcludedChars: { ...(latest.customExcludedChars ?? {}), [key]: [...edit(current)] } };
     });
   };
+  // 看板卡 1540 抽考字數：用戶自己填、預設 30、記住上次填的值。
+  const [drawInput, setDrawInput] = useState<string | null>(null);
+  const drawValue = drawInput ?? String(normalizeDrawCountInput(settings.drawCount));
+  const setDrawCount = (raw: string) => {
+    if (pendingStart.current !== null) return;
+    setDrawInput(raw);
+    if (raw.trim() !== '' && Number.isFinite(Number(raw)) && Number(raw) > 0) {
+      const value = normalizeDrawCountInput(raw);
+      update((latest) => ({ ...latest, drawCount: value }));
+    }
+  };
+  const settleDrawCount = () => {
+    // 空白／0／負數／非數字改回預設 30；超過總字數由 effectiveDrawCount 收斂顯示。
+    const value = normalizeDrawCountInput(drawValue);
+    setDrawInput(String(value));
+    update((latest) => ({ ...latest, drawCount: value }));
+  };
   const setZhuyinHint = (on: boolean) => {
     if (pendingStart.current !== null) return;
     update((latest) => ({ ...latest, zhuyinHint: on }));
@@ -290,16 +308,19 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
   const start = async (resume: boolean) => {
     if (pendingStart.current !== null) return;
     let s = resume ? session : null;
+    // 看板卡 1540：新的一場才重抽；抽出的同一批字描寫與考試共用。
+    const seed = Date.now();
+    const drawn = scope ? drawChars(scope.chars, drawValue, seed) : [];
     if (!s || s.finished) {
       if (!scope || scope.preparing || scope.chars.length === 0) return;
       if (exam === 'custom') {
         if (picked.length === 0) return;
         s = createSession(publisher, grade, term, 'custom',
-          { from: Math.min(...picked), to: Math.max(...picked) }, scope.chars,
-          Date.now(), picked, Boolean(settings.zhuyinHint));
+          { from: Math.min(...picked), to: Math.max(...picked) }, drawn,
+          seed, picked, Boolean(settings.zhuyinHint));
       } else {
         if (!range) return;
-        s = createSession(publisher, grade, term, exam, range, scope.chars, Date.now(), undefined, Boolean(settings.zhuyinHint));
+        s = createSession(publisher, grade, term, exam, range, drawn, seed, undefined, Boolean(settings.zhuyinHint));
       }
     }
     const token = Symbol('exam-start');
@@ -319,7 +340,7 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
       setCharData(map);
       // 看板卡 1443：先描寫開著且不是續寫舊進度時，先描完全部字才進原總複習。
       const writingStarted = s.round > 1 || s.cursor > 0 || Object.values(s.records).some((r) => r.done || r.first !== null);
-      const traceChars = resume ? Object.keys(s.records) : (scope?.chars.map((c) => c.char) ?? Object.keys(s.records));
+      const traceChars = resume ? Object.keys(s.records) : drawn.map((c) => c.char);
       const stage = traceStageOnStart(settings, resume ? s.traceStage : null, traceScopeKey(s.publisher, s.grade, s.term, s.exam), traceChars, resume && writingStarted);
       if ((settings.traceFirst || s.traceStage) && JSON.stringify(s.traceStage ?? null) !== JSON.stringify(stage)) { if (!persist({ ...s, traceStage: stage })) return; } else if (!persist(s)) return;
       if (stage.phase === 'tracing') {
@@ -703,15 +724,36 @@ export function ExamReview({ index, onBack, readSession, saveSession }: {
         ) : (
           <>
             <div className="exam-row"><span>要寫的字（重複只算一次）</span><b data-testid="exam-char-count">{scope?.chars.length ?? 0} 字</b></div>
+            <div className="exam-draw-count" data-testid="exam-draw-option">
+              <label htmlFor="exam-draw-count-input"><b>抽考字數</b><small>自己填要抽考幾個字（預設 30）</small></label>
+              <span className="exam-draw-field">
+                <input id="exam-draw-count-input" data-testid="exam-draw-count" type="text"
+                  inputMode="numeric" pattern="[0-9]*" autoComplete="off"
+                  aria-label="抽考字數" disabled={loading} value={drawValue}
+                  onChange={(e) => setDrawCount(e.target.value)} onBlur={settleDrawCount} />
+                <span>字</span>
+              </span>
+              <p className="exam-note" role="status" data-testid="exam-draw-summary">
+                {(() => {
+                  const total = scope?.chars.length ?? 0;
+                  const drawnCount = effectiveDrawCount(drawValue, total);
+                  return drawnCount >= total
+                    ? `這個範圍共 ${total} 字，這次考全部 ${total} 字`
+                    : `這個範圍共 ${total} 字，這次抽考 ${drawnCount} 字（不重複隨機抽）`;
+                })()}
+              </p>
+            </div>
             {(() => {
               const reps = clampTraceReps(settings.traceReps);
               const chars = scope?.chars.map((c) => c.char) ?? [];
+              // 抽考時每場重抽一批，選範圍頁不預判描寫續跑（續寫走 session 的階段）。
+              const drawsAll = effectiveDrawCount(drawValue, chars.length) >= chars.length;
               const key = traceScopeKey(publisher, grade, term, exam);
               const saved: TraceProgress | null = settings.traceProgress ?? null;
               const started = Boolean(saved && (saved.index > 0 || saved.rep > 0));
-              const matches = traceProgressMatches(saved, key, chars, reps);
+              const matches = drawsAll && traceProgressMatches(saved, key, chars, reps);
               const resumableTrace = Boolean(settings.traceFirst && matches && started);
-              const staleTrace = Boolean(settings.traceFirst && saved && !matches && started);
+              const staleTrace = Boolean(settings.traceFirst && drawsAll && saved && !matches && started);
               return (
                 <div className="exam-trace-option" data-testid="exam-trace-option">
                   <div className="exam-hint-toggle exam-trace-toggle">
