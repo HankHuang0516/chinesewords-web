@@ -14,6 +14,8 @@ B = os.path.basename(X[:-1])
 T_ = '/Volumes/ProjectsData/tts/'
 O = X + 'peer/'
 [os.makedirs(O + d, exist_ok=True) for d in ('wav', 'slow', 'cut', 'orig')]
+sys.path.insert(0, T_ + 'say/lines')
+import short as SHORT
 WHY = {}
 SD = [3001, 3011, 3019, 3023, 3037, 3041, 3049, 3061, 3067, 3079, 3083, 3089]
 PF = X + 'peer.json'
@@ -101,6 +103,10 @@ for step in range(1 if EV else 2):
             if s == 0:
                 return True
             if not LO.get(os.path.basename(v[s])) or sjudge({'id': r['id'], 'f': v[s], 'text': r['text'], 'lesson': r['lesson']})['kind'] in ('太快', '放太慢'):
+                return False
+            w_ = SHORT.why(r['text'], O + f"wav/{r['id']}-{s}.wav", [h.get(os.path.basename(v[s]), '') for h in H])
+            if w_:
+                WHY[r['id']] = w_
                 return False
             q = v[s]
             sf.write(q[:-4] + '.wav', load(q), SR)
