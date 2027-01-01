@@ -23,8 +23,8 @@ test('拒絕假布林、錯誤版號和損壞星數備份', () => {
 });
 
 test('先做第二段留下的空白分數可備份還原', () => {
-  const backup = '{"version":1,"quizStars":{"k1-01":[null,3]},"supporterConfirmed":true}';
+  const backup = '{"version":1,"quizStars":{"bpmf-01":[null,3]},"supporterConfirmed":true}';
   const progress = deserializeProgress(backup);
-  expect(progress.quizStars['k1-01']).toEqual([0, 3]);
+  expect(progress.quizStars['bpmf-01']).toEqual([0, 3]);
   expect(isSupporter(progress)).toBe(true);
 });

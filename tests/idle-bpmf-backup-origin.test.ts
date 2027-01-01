@@ -73,3 +73,6 @@ test('wrong marked app is denied even with a kindergarten lesson and invalid nul
   expect(()=>deserializeProgress(JSON.stringify({...saved,backupApp:'chinesewords'}))).toThrow();
   expect(()=>deserializeProgress(JSON.stringify({...saved,backupApp:null}))).toThrow();
 });
+test.each(['k1-01','k1b-03'])('rejects documented legacy national lesson %s in unmarked foreign backup',(id)=>{
+  expect(()=>deserializeProgress(JSON.stringify({...emptyProgress(),quizStars:{[id]:[3]}}))).toThrow();
+});

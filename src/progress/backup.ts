@@ -39,8 +39,8 @@ export function deserializeProgress(data: string): Progress {
       ...Object.keys(loaded.chars), ...Object.keys(loaded.quizStars),
       ...Object.keys(loaded.storyRead), ...loaded.quizMistakes.map(m => m.lessonId),
     ];
-    const elementary = /^(?:hanlin|kangxuan|nani)-g[1-6]-[ab]-l\d{2}$/;
-    const kindergarten = /^(?:bpmf|k1)-\d+$/;
+    const elementary = /^(?:(?:hanlin|kangxuan|nani)-g[1-6]-[ab]-l\d{2}|k1b?-\d{2})$/;
+    const kindergarten = /^bpmf-\d+$/;
     if (ids.some(id => elementary.test(id)) && !ids.some(id => kindergarten.test(id))) {
       throw new Error('INVALID_PROGRESS_BACKUP');
     }
