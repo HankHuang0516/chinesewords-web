@@ -202,6 +202,14 @@ export function loadLesson(id: string): Promise<Lesson> {
           throw new Error('LESSON_RESPONSE_INVALID');
         if (!Array.isArray(item.options) || item.options.some(option => typeof option !== 'string'))
           throw new Error('LESSON_RESPONSE_INVALID');
+        // Listening questions need distinct, visible phonetic-symbol choices.
+        // Matching the answer to the blank is insufficient when both are
+        // empty, or the only choice gives the answer away.
+        if (id.startsWith('bpmf-')) {
+          if (item.options.length < 2) throw new Error('LESSON_RESPONSE_INVALID');
+          if (item.options.some(option => !/^[ㄅ-ㄩ]$/.test(option))) throw new Error('LESSON_RESPONSE_INVALID');
+          if (new Set(item.options).size !== item.options.length) throw new Error('LESSON_RESPONSE_INVALID');
+        }
         if (typeof item.answer !== 'string' || !item.options.includes(item.answer))
           throw new Error('LESSON_RESPONSE_INVALID');
         // TileBoard renders and grades the ruby at blank, not answer alone.
