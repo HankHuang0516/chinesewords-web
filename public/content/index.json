@@ -3120,8 +3120,8 @@
   {
    "grade": 6,
    "open": true,
-   "lessonCount": 42,
-   "charCount": 757,
+   "lessonCount": 46,
+   "charCount": 829,
    "terms": [
     {
      "term": "上",
@@ -3413,6 +3413,54 @@
        "icon": "🧾",
        "file": "content/hanlin-g6-a-l12.json",
        "publisher": "hanlin"
+      },
+      {
+       "id": "kangxuan-g6-a-l01",
+       "term": "上",
+       "lesson": 1,
+       "title": "跑道",
+       "chars": "軸奪屈偏搬芥蒂抑拒尷尬悔拱距默鬥扭猛愣",
+       "ready": false,
+       "theme": "運動場跑道上奮力奔跑的小學生",
+       "icon": "🏃",
+       "file": "content/kangxuan-g6-a-l01.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l02",
+       "term": "上",
+       "lesson": 2,
+       "title": "朱子治家格言選",
+       "chars": "粥縷碗綢繆毋掘纏縛瓦缶蔬饈腹陶施惠勿預悲",
+       "ready": false,
+       "theme": "老屋餐桌上的一碗粥與家訓書卷",
+       "icon": "🍚",
+       "file": "content/kangxuan-g6-a-l02.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l03",
+       "term": "上",
+       "lesson": 3,
+       "title": "談遇見更好的自己",
+       "chars": "卓培裁瑣仲耕賺異惋欠砥礪驕傲耘隔茁",
+       "ready": false,
+       "theme": "小學生在田邊看見茁壯小苗",
+       "icon": "🌱",
+       "file": "content/kangxuan-g6-a-l03.json",
+       "publisher": "kangxuan"
+      },
+      {
+       "id": "kangxuan-g6-a-l04",
+       "term": "上",
+       "lesson": 4,
+       "title": "臺灣美食詩選",
+       "chars": "鼎颳廚淋晒筍丁醃攪炸瑩饗宴彰煮豬",
+       "ready": false,
+       "theme": "臺灣夜市小吃攤與熱騰騰美食",
+       "icon": "🍜",
+       "file": "content/kangxuan-g6-a-l04.json",
+       "publisher": "kangxuan"
       }
      ]
     },
