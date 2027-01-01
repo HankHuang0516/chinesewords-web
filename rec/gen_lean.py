@@ -54,6 +54,7 @@ def main():
             if ph and nt != text:
                 hz = lambda q: [k for k in q if '\u4e00' <= k <= '\u9fff']; it = iter([z for z in ph if z]); ph = [next(it) if '\u4e00' <= k <= '\u9fff' else None for k in nt] if hz(nt) == hz(text) else None
             if not ph: say('SKIP 注音對不上', r['id'], text); continue
+            nt, ph = zip(*[('漢', None) if k == '和' and z and z.replace('ˋ', '4') == 'ㄏㄢ4' else (k, z) for k, z in zip(nt, ph)])   # 01/01：模型字典的「和」沒有ㄏㄢˋ，標了也常念成ㄏㄜˊ；改餵同音字「漢」（試 20 段對 18，原本 10 段對 1）。只影響發音，文字不變
             x = ''.join(k + (f'[:{z}]' if z and (word_to_dataset_frequency[k] < 500 or (len(char2phn[k]) >= 2 and (z != char2phn[k][0] or k in always_augment_chars))) else '') for k, z in zip(nt, ph))   # 跟 gen_multi.py 的 annot=poly 相同
         ck = key(r, x, r.get('seed', a.seed), how)
         if ck in CODE: done.append([r, [], {'n': n, 'text': text, 'fed': x, 't_llm': 0}, None, [CODE[ck]], ck]); continue
