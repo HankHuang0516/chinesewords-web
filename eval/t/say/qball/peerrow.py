@@ -63,7 +63,7 @@ for step in range(1 if EV else 2):
             print(time.strftime('%m/%d %H:%M:%S'), f'補錄第 {step + 1} 輪 {min(c + 90, len(L))}/{len(L)}', flush=True)
         sj = O + f's{step}.json'
         json.dump([{'id': x['id'], 'text': x['text'], 'target': __import__('speedrules').sentence(B)} for x in L], open(sj, 'w'), ensure_ascii=False)
-        subprocess.run([PY, T_ + 'slowrate.py', sj, O + 'wav', O + 'slow'], env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([PY, T_ + 'slowrate.py', sj, O + 'wav', O + 'slow'], env=ENV, stdout=subprocess.DEVNULL)
         F = []
         for x in L:
             y = norm(whole(clean(load(O + f"slow/{x['id']}.wav"))[0]))
