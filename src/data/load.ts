@@ -178,6 +178,21 @@ export function loadLesson(id: string): Promise<Lesson> {
           throw new Error('LESSON_RESPONSE_INVALID');
       }
     }
+    // Empty or absent stories are intentional kindergarten placeholders.
+    // If pages are supplied, validate before a malformed HTTP 200 response
+    // can create an unusable story station or poison the shared lesson cache.
+    if (lesson.story != null) {
+      const story = lesson.story;
+      if (typeof story !== 'object' || typeof story.title !== 'string'
+        || !Array.isArray(story.pages)) throw new Error('LESSON_RESPONSE_INVALID');
+      for (const page of story.pages) {
+        if (!page || typeof page.text !== 'string' || !page.text.trim()
+          || !Array.isArray(page.ruby) || page.ruby.length === 0
+          || page.ruby.some(item => !item || typeof item.c !== 'string'
+            || (item.z !== null && typeof item.z !== 'string')))
+          throw new Error('LESSON_RESPONSE_INVALID');
+      }
+    }
     if (!Array.isArray(lesson.quizzes)) throw new Error('LESSON_RESPONSE_INVALID');
     // The map creates one quiz station per group. Every station must have
     // a playable quiz, and no unseen quiz may block the story unlock.
