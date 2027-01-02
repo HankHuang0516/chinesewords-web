@@ -1,0 +1,40 @@
+{
+ "books": [
+  {
+   "bookId": "kangxuan-g4-a",
+   "publisher": "kangxuan",
+   "grade": 4,
+   "semester": "a",
+   "status": "in-progress",
+   "legacyId": null,
+   "lessonCount": 12,
+   "charCount": 180,
+   "expectedLessonIds": [
+    "kangxuan-g4-a-l01",
+    "kangxuan-g4-a-l02",
+    "kangxuan-g4-a-l03",
+    "kangxuan-g4-a-l04",
+    "kangxuan-g4-a-l05",
+    "kangxuan-g4-a-l06",
+    "kangxuan-g4-a-l07",
+    "kangxuan-g4-a-l08",
+    "kangxuan-g4-a-l09",
+    "kangxuan-g4-a-l10",
+    "kangxuan-g4-a-l11",
+    "kangxuan-g4-a-l12"
+   ],
+   "source": {
+    "status": "verified",
+    "schoolYear": "115",
+    "edition": "教育部審定本（康軒國小國語四年級上學期）；刷次未查",
+    "url": null,
+    "bibliography": "教育部教育百科「生字詞彙表」115學年度四年級康軒版逐課清單（第1-4課明細見 data/expansion/kangxuan-g4-a-source.json）；看板卡 1550 圖文先行逐課補齊，10冊齊才開放",
+    "capturedAt": "2027-01-01",
+    "gaps": [
+     "刷次未查",
+     "語音未接線（等 Mac 統一錄，看板卡1544）"
+    ]
+   }
+  }
+ ]
+}
