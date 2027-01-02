@@ -150,9 +150,14 @@ function utter(text: string, onEnd: () => void, onUnavailable?: () => void) {
   u.rate = SPEED_RATE[currentSettings().speed];
   u.voice = v;
   let finished = false;
-  const done = () => { if (!finished) { finished = true; onEnd(); } };
-  u.onend = done;
-  u.onerror = done;
+  const done = (failed: boolean) => {
+    if (finished) return;
+    finished = true;
+    if (failed) onUnavailable?.();
+    onEnd();
+  };
+  u.onend = () => done(false);
+  u.onerror = () => done(true);
   window.speechSynthesis.speak(u);
 }
 
@@ -184,7 +189,7 @@ function playParts(
       } catch (error) { mediaFailure(error); }
       return;
     }
-    const fallback = () => { if (active()) utter(part.value, next, onUnavailable); };
+    const fallback = () => { if (active()) utter(part.value, next, () => { if (active()) onUnavailable?.(); }); };
     const override = i === 1 ? voiceOverride?.(part.value) : undefined;
     const playRecording = (recording: { url: string; key: string } | null, onFail: () => void) => {
       if (!active()) return;
