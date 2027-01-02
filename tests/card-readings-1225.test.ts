@@ -106,6 +106,13 @@ describe('字卡念的句子和新錄音（12/25）', () => {
   const spec = JSON.parse(readFileSync('data/card-fixes.json', 'utf8')) as { says: { lesson?: string; char: string; old: string; new: string }[] };
   const all = spec.says.filter((x) => !x.lesson); // 有寫 lesson 的只換那一課，在 card-say-reading-1226 驗
   const { entries } = loadVoiceManifest('.') as { entries: { text: string; zhuyin: string; file: string }[] };
+  // 還沒開放的課（index ready:false，如康軒四上錄音未齊）不要求已有錄音；
+  // 開放（ready:true）後自動全查（同 card-say-complete-1416）。
+  const readyIds = new Set(
+    (JSON.parse(readFileSync('public/content/index.json', 'utf8')) as {
+      grades: { terms: { lessons: { id: string; ready: boolean }[] }[] }[];
+    }).grades.flatMap((g) => g.terms.flatMap((x) => x.lessons)).filter((l) => l.ready).map((l) => l.id),
+  );
   const recording = (lesson: string, text: string) => {
     const index = JSON.parse(readFileSync(`public/voice/${lesson}/index.json`, 'utf8')) as { files: Record<string, string> };
     return index.files[text] ?? '';
@@ -118,8 +125,8 @@ describe('字卡念的句子和新錄音（12/25）', () => {
     expect(entries.filter((e) => olds.has(e.text)).map((e) => e.text)).toEqual([]);
     const news = new Map(all.map((x) => [x.new, x.char]));
     const cards = lessons.flatMap((l) => l.chars.filter((c) => news.get(c.say) === c.char).map((c) => ({ id: l.id, say: c.say })));
-    expect(cards).toHaveLength(45); // 12/26：「曲」照課文〈詠鵝〉改念 ㄑㄩ，不再用「歌曲的曲」；看板卡 1548 康軒三上第2課「晃」搖搖晃晃的晃加 1 張，錄音借南一二下
-    for (const { id, say } of cards) expect(readFileSync(`public/voice/${recording(id, say)}`).length, `${id} ${say}`).toBeGreaterThan(1000);
+    expect(cards).toHaveLength(46); // 12/26：「曲」照課文〈詠鵝〉改念 ㄑㄩ，不再用「歌曲的曲」；看板卡 1548 康軒三上第2課「晃」搖搖晃晃的晃加 1 張，錄音借南一二下；看板卡 1550 康軒四上第11課「匙」鑰匙的匙加 1 張，ready:false 錄音未齊，開放後自動查
+    for (const { id, say } of cards.filter((c) => readyIds.has(c.id))) expect(readFileSync(`public/voice/${recording(id, say)}`).length, `${id} ${say}`).toBeGreaterThan(1000);
   });
 
   it('單獨一個輕聲字不會放在句首（老師的聲音會吃掉）', () => {
