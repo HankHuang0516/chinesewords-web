@@ -337,23 +337,32 @@
    "publisher": "kangxuan",
    "grade": 6,
    "semester": "b",
-   "status": "not-started",
+   "status": "in-progress",
    "legacyId": null,
-   "lessonCount": null,
-   "charCount": null,
-   "expectedLessonIds": null,
+   "lessonCount": 9,
+   "charCount": 153,
+   "expectedLessonIds": [
+    "kangxuan-g6-b-l01",
+    "kangxuan-g6-b-l02",
+    "kangxuan-g6-b-l03",
+    "kangxuan-g6-b-l04",
+    "kangxuan-g6-b-l05",
+    "kangxuan-g6-b-l06",
+    "kangxuan-g6-b-l07",
+    "kangxuan-g6-b-l08",
+    "kangxuan-g6-b-l09"
+   ],
    "source": {
-    "status": "unverified",
-    "schoolYear": null,
-    "edition": null,
-    "url": null,
+    "status": "verified",
+    "schoolYear": "114",
+    "edition": "114學年度下學期",
+    "url": "https://pedia.cloud.edu.tw/Bookmark/Textword?degree=6&press=%E5%BA%B7%E8%BB%92%E7%89%88&subject=%E5%9C%8B%E8%AA%9E&year=114_2",
     "bibliography": null,
-    "capturedAt": null,
+    "capturedAt": "2027-01-01",
     "gaps": [
-     "學年度未查證",
-     "版次未查證",
-     "官方或可查來源未記錄",
-     "課次與生字分類未查證"
+     "第7-9課圖文未完成",
+     "聲音接線未完成",
+     "未開放（10冊齊才開放）"
     ]
    }
   },
