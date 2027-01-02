@@ -23,7 +23,8 @@ class Fast:
         m = s.m; n = int(text_len); text = m.text_embedding(torch.concat([prompt_text, text], dim=1)); text, tl = m.encode(text, text_len + prompt_text_len)
         emb = m.spk_embed_affine_layer(F.normalize(embedding, dim=1)).unsqueeze(1); w = m.llm_embedding.weight; x = torch.concat([w[m.sos_eos].reshape(1, 1, -1), emb, text, w[m.task_id].reshape(1, 1, -1), m.speech_embedding(prompt_speech_token)], dim=1)
         T = x.shape[1]; lo, hi = int(n * min_token_text_ratio), int(n * max_token_text_ratio)
-        if T + hi >= s.L: raise ValueError(f'太長：{T}+{hi} 超過 {s.L}')
+        if T + 400 >= s.L: raise ValueError(f'太長：{T} 超過 {s.L}')
+        hi = min(hi, s.L - T - 1)   # 2027/1/2：33 個字的例句，預留的上限剛好超過就整批停；實際一句用不到 400 個代碼，改成把上限收到放得下
         y, c, _ = s.e.forward_chunk(x, offset=0, required_cache_size=-1, att_mask=torch.tril(torch.ones((1, T, T))).to(torch.bool)); k, v = c.split(s.d, -1); s.K[:, :, :, :T] = k.transpose(-1, -2); s.V[:, :, :T] = v; del c, k, v; y = y[:, -1]; out = []
         for i in range(hi):
             t = m.sampling_ids(m.llm_decoder(y).log_softmax(dim=-1).squeeze(0), sampling, beam_size, ignore_eos=i < lo).item()
