@@ -8,6 +8,7 @@ import { learnedCount, quizStarsOf, type Progress } from '../progress/progress';
 import { Art, ArtStars } from '../art/Art';
 import './clay-parent.css';
 import { ParentFeedback } from '../components/ParentFeedback';
+import { ADVANCED_LEVELS } from '../data/advanced';
 
 function formatDate(iso: string): string {
   if (!iso) return '—';
@@ -289,6 +290,19 @@ export function Parent({
           </section>
         );
       })}
+
+      <section className="parent-advanced" data-testid="parent-advanced">
+        <h2>第二區 11–20 關</h2>
+        {(['聲調', '兩塊拼'] as const).map((section) => (
+          <p key={section}>{section}：{ADVANCED_LEVELS.filter((l) => l.section === section)
+            .map((l) => `第${l.lesson}關 ${progress.quizStars[l.id]?.[0] ?? 0} 星`).join('、')}</p>
+        ))}
+        {progress.quizMistakes.filter((m) => m.questionId).length > 0 && (
+          <ul>{progress.quizMistakes.filter((m) => m.questionId).map((m, i) => (
+            <li key={i} data-testid="parent-advanced-mistake">「{m.target ?? m.questionId}」他選了「{m.chose}」</li>
+          ))}</ul>
+        )}
+      </section>
 
       <section className="parent-danger">
         {!confirmClear ? (

@@ -14,6 +14,7 @@ import { VoiceHelp } from '../components/VoiceHelp';
 import { firstVisitLine } from '../companions/lines';
 import { storyProgress, STORY_STAGES } from '../companions/story';
 import { readyLessons } from '../data/types';
+import { ADVANCED_LEVELS, suggestedAdvancedLevel } from '../data/advanced';
 
 const VOICE_NOTE_KEY = storageKey('bpmf-voice-note-seen');
 const HOME_SKINS='art/ui/home-skins/';
@@ -26,6 +27,7 @@ export function Home({
   index,
   progress,
   onOpenLesson,
+  onOpenAdvanced,
   onOpenSettings,
   onOpenParent,
   onOpenAbout,
@@ -34,12 +36,23 @@ export function Home({
   index: LessonIndex;
   progress: Progress;
   onOpenLesson: (id: string) => void;
+  onOpenAdvanced?: (id: string) => void;
   onOpenSettings: () => void;
   onOpenParent: () => void;
   onOpenAbout: () => void;
   onConfirmSupport: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(false);
+  // 看板卡 1632：記住上次看的區；第二區音圖未齊前只預覽、不開放。
+  const [zone, setZone] = useState<'first' | 'second'>(() => {
+    try { return localStorage.getItem(storageKey('bpmf-home-zone')) === 'second' ? 'second' : 'first'; }
+    catch { return 'first'; }
+  });
+  const chooseZone = (next: 'first' | 'second') => {
+    setZone(next);
+    try { localStorage.setItem(storageKey('bpmf-home-zone'), next); } catch { /* 本次切換照常 */ }
+  };
+  const suggested = suggestedAdvancedLevel(progress.quizStars);
   const totalStars = totalQuizStars(progress, index);
   const [toast, setToast] = useState('');
   const [holding, setHolding] = useState(false);
@@ -309,7 +322,56 @@ export function Home({
         ))}
       </div>}
 
-      {index.grades
+      <div className="zone-row" role="group" aria-label="選區" data-testid="zone-row">
+        <button type="button" className={`zone-chip${zone === 'first' ? ' zone-chip-on' : ''}`}
+          data-testid="zone-first" aria-pressed={zone === 'first'} onClick={() => chooseZone('first')}>
+          第一區 1–10 關
+        </button>
+        <button type="button" className={`zone-chip${zone === 'second' ? ' zone-chip-on' : ''}`}
+          data-testid="zone-second" aria-pressed={zone === 'second'} onClick={() => chooseZone('second')}>
+          第二區 11–20 關
+        </button>
+      </div>
+
+      {zone === 'second' ? (
+        <section className="term-section" data-testid="advanced-zone" aria-label="第二區 11 到 20 關">
+          {(['聲調', '兩塊拼'] as const).map((section) => (
+            <div key={section}>
+              <h2 className="advanced-section-title">{section}</h2>
+              <div className="lesson-grid">
+                {ADVANCED_LEVELS.filter((l) => l.section === section).map((l) => {
+                  const stars = progress.quizStars[l.id]?.[0] ?? 0;
+                  // 40 星福利社鎖同 1–10 關：未開始的進階關滿 40 星鎖住，已開始不鎖。
+                  const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
+                  return (
+                    <button key={l.id} type="button" className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
+                      data-testid="advanced-card" data-lesson={l.id} data-ready={String(l.ready)}
+                      data-support-locked={String(locked)}
+                      disabled={!l.ready}
+                      onClick={() => locked ? setSupportOpen(true) : onOpenAdvanced?.(l.id)}
+                      aria-label={`第 ${l.lesson} 關 ${l.title}，${locked ? '尚未開放' : l.ready ? '可以玩' : '準備中'}`}>
+                      <span className="lesson-info">
+                        <span className="lesson-text">
+                          <span className="lesson-title">{l.title}</span>
+                          <span className="lesson-no">第 {l.lesson} 關</span>
+                          {suggested === l.id && <span className="lesson-chars">建議下一關</span>}
+                        </span>
+                        <span className="lesson-card-bottom">
+                          {locked
+                            ? <Art id="ui/stage-skins/map-locked" className="lesson-play" decorative />
+                            : stars > 0
+                            ? <span className="lesson-stars"><ArtStars count={stars} empty={3 - stars} /></span>
+                            : <span className="lesson-notready">{l.ready ? '可以玩' : '準備中'}</span>}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+      ) : index.grades
         .filter((g) => g.open)
         .map((g) =>
           g.terms.map((t) => (

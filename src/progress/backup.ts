@@ -17,6 +17,7 @@ export function deserializeProgress(data: string): Progress {
     || (raw.supporterConfirmed !== undefined && typeof raw.supporterConfirmed !== 'boolean')
     || (raw.totalSeconds !== undefined && !count(raw.totalSeconds))
     || !optionalValues(raw.storyRead, (v) => typeof v === 'boolean')
+    || !optionalValues(raw.startedAt, (v) => typeof v === 'string')
     || !optionalValues(raw.quizStars, (v) => Array.isArray(v) && v.every(n => n === null || (count(n) && n <= 3)))
     || !optionalValues(raw.chars, (lesson) => record(lesson) && Object.values(lesson).every(c =>
       record(c) && typeof c.learnedAt === 'string' && typeof c.lastPracticedAt === 'string' && count(c.writeCount) && count(c.mistakes)))

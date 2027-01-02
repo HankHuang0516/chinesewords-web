@@ -20,6 +20,10 @@ export interface QuizMistakeInput {
   chose: string;
   // Store what the learner actually saw, independent of a later question order.
   pictureQuestion?: PictureQuestionSnapshot;
+  // 11–20 關錯題快照（看板卡 1632）：穩定題目 ID 與教材版本，舊存檔沒有也照讀。
+  questionId?: string;
+  target?: string;
+  contentVersion?: string;
 }
 
 export interface Progress {
@@ -33,6 +37,8 @@ export interface Progress {
   storyRead: Record<string, boolean>;
   totalSeconds: number;
   supporterConfirmed?: boolean;
+  // 11–20 已開始時間 lessonId -> ISO；舊存檔沒有此欄位視為未開始（看板卡 1632）。
+  startedAt?: Record<string, string>;
   // 休息提醒上次提醒日期 YYYY-MM-DD（同日只提醒一次；舊存檔沒有此欄位）
   restRemindedOn?: string;
 }
@@ -88,6 +94,8 @@ export function migrate(raw: unknown): Progress {
       totalSeconds: count(r.totalSeconds),
       ...(r.supporterConfirmed === true ? { supporterConfirmed: true } : {}),
       ...(typeof r.restRemindedOn === 'string' ? { restRemindedOn: r.restRemindedOn } : {}),
+      ...(record(r.startedAt) ? { startedAt: Object.fromEntries(entries(r.startedAt)
+        .filter((entry): entry is [string, string] => typeof entry[1] === 'string')) } : {}),
     };
   }
   // 未來版本在這裡升級；不認得的就從頭開始，不讓小朋友卡住
@@ -213,4 +221,14 @@ export function markStoryRead(p: Progress, lessonId: string): Progress {
 export function addSeconds(p: Progress, seconds: number): Progress {
   if (seconds <= 0) return p;
   return { ...p, totalSeconds: p.totalSeconds + seconds };
+}
+
+/** 開始一關就保存（40 星不中途鎖已開始的關）；已開始不覆寫第一次時間。 */
+export function markStarted(p: Progress, lessonId: string): Progress {
+  if (p.startedAt?.[lessonId]) return p;
+  return { ...p, startedAt: { ...p.startedAt, [lessonId]: new Date().toISOString() } };
+}
+export function hasStarted(p: Progress, lessonId: string): boolean {
+  return Boolean(p.startedAt?.[lessonId] || p.quizStars[lessonId]?.some((n) => n > 0)
+    || learnedCount(p, lessonId) > 0);
 }

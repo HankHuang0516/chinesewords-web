@@ -121,6 +121,45 @@ export function say(text: string, onUnavailable?: () => void): void {
   playParts(speechParts(text), undefined, onUnavailable);
 }
 
+/** 只播錄音、查不到就回報不可用（11–20 關老師錄音，不以 TTS 代替，看板卡 1632）。 */
+export function sayRecordingOnly(text: string, onUnavailable?: () => void): void {
+  sayRecordingSequence([{ kind: 'recording', text }], onUnavailable);
+}
+
+export type RecordingPart =
+  | { kind: 'recording'; text: string }
+  | { kind: 'clip'; path: string };
+
+/** 依序接播多段錄音（問法→目標、調名→跟讀）：前段播完才播下一段，不互相取消。
+ *  任一段查不到／播失敗回報不可用並接著播下一段；不以 TTS 代替。 */
+export function sayRecordingSequence(
+  parts: RecordingPart[], onUnavailable?: () => void, onEnd?: () => void,
+): void {
+  if (!currentSettings().voice) { onUnavailable?.(); onEnd?.(); return; }
+  stopSaying();
+  const id = playbackId;
+  const active = () => playbackId === id && currentSettings().voice;
+  let i = 0;
+  const next = () => {
+    if (!active()) return;
+    const part = parts[i++];
+    if (!part) { onEnd?.(); return; }
+    const fail = () => { if (active()) { onUnavailable?.(); next(); } };
+    if (part.kind === 'clip') {
+      try {
+        playFile(mediaUrl(part.path), 1, active, next, fail);
+      } catch { fail(); }
+      return;
+    }
+    void findRecording(part.text).then((recording) => {
+      if (!active()) return;
+      if (!recording) { fail(); return; }
+      playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active, next, fail);
+    }, fail);
+  };
+  next();
+}
+
 /** Fetch/decode the indexed word recordings while the orientation notice
  * speaks (and while a quiz symbol plays). Uses the existing shared-media
  * resolver and promise cache; never creates a player or interrupts speech.

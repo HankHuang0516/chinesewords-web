@@ -10,6 +10,7 @@ import {
   PROGRESS_KEY,
   type ProgressSnapshot,
   markLearned,
+  markStarted,
   markStoryRead,
   recordQuiz,
   recordWriting,
@@ -32,6 +33,8 @@ import { Home } from './screens/Home';
 import { LessonMap, buildStations, quizUnlocked, storyUnlocked } from './screens/LessonMap';
 import { CharFlow, type FlowStep } from './screens/CharFlow';
 import { Quiz } from './screens/Quiz';
+import { AdvancedQuiz } from './screens/AdvancedQuiz';
+import { ADVANCED_LEVELS } from './data/advanced';
 import { PictureQuiz } from './screens/PictureQuiz';
 import { Storybook } from './screens/Storybook';
 import { Parent } from './screens/Parent';
@@ -62,7 +65,8 @@ type Route =
   | { name: 'char'; lessonId: string; char: string; step: FlowStep }
   | { name: 'quiz'; lessonId: string; quizIndex: number }
   | { name: 'picquiz'; lessonId: string; groupIndex: number }
-  | { name: 'story'; lessonId: string };
+  | { name: 'story'; lessonId: string }
+  | { name: 'advanced'; lessonId: string };
 
 export function parseHash(hash = location.hash): Route {
   let parts: string[];
@@ -73,6 +77,9 @@ export function parseHash(hash = location.hash): Route {
   if (parts[0] === 'parent') return { name: 'parent' };
   // Lesson IDs are lower-case, hyphen-delimited slugs in both content indexes.
   // Reject malformed IDs before indexing the lesson cache or progress.
+  if (parts[0] === 'advanced' && /^bpmf-(1[1-9]|20)$/.test(parts[1] ?? '')) {
+    return { name: 'advanced', lessonId: parts[1] };
+  }
   if (parts[0] === 'lesson' && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(parts[1] ?? '')) {
     if (parts[2] === 'char' && parts[3]) {
       const step = (['image', 'stroke', 'word', 'sentence'] as const).includes(parts[4] as FlowStep)
@@ -97,6 +104,7 @@ export function parseHash(hash = location.hash): Route {
 function routeHash(route: Route): string {
   if (route.name === 'home') return '#/';
   if (route.name === 'settings' || route.name === 'about' || route.name === 'parent') return `#/${route.name}`;
+  if (route.name === 'advanced') return `#/advanced/${route.lessonId}`;
   if (route.name === 'map') return `#/lesson/${route.lessonId}`;
   if (route.name === 'quiz') return `#/lesson/${route.lessonId}/quiz/${route.quizIndex}`;
   if (route.name === 'picquiz') return `#/lesson/${route.lessonId}/picquiz/${route.groupIndex}`;
@@ -162,8 +170,11 @@ export default function App() {
     return () => { active = false; };
   }, [index, route, indexAttempt]);
 
-  const lessonId = 'lessonId' in route ? route.lessonId : null;
-  const routeLocked = index !== null && lessonId !== null && isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, index));
+  const lessonId = 'lessonId' in route && route.name !== 'advanced' ? route.lessonId : null;
+  const advancedId = route.name === 'advanced' ? route.lessonId : null;
+  // 40 星福利社鎖也擋進階關直開網址：未開始且滿 40 星回首頁，已開始不鎖。
+  const routeLocked = index !== null && (lessonId !== null || advancedId !== null)
+    && isLessonSupportLocked(progress, (lessonId ?? advancedId)!, totalQuizStars(progress, index));
   useEffect(() => {
     if (routeLocked) go({ name: 'home' });
   }, [routeLocked]);
@@ -520,6 +531,7 @@ export default function App() {
         index={index}
         progress={progress}
         onOpenLesson={(id) => go({ name: 'map', lessonId: id })}
+        onOpenAdvanced={(id) => go({ name: 'advanced', lessonId: id })}
         onOpenSettings={() => go({ name: 'settings' })}
         onOpenParent={() => go({ name: 'parent' })}
         onOpenAbout={() => go({ name: 'about' })}
@@ -551,6 +563,23 @@ export default function App() {
         onCancelSupport={() => updateProgress((p) => confirmSupporter(p, false))}
         onRestoreProgress={(p) => updateProgress(() => p, true)}
         getProgressForExport={synchronizeProgress}
+      />
+    );
+  } else if (route.name === 'advanced') {
+    const level = ADVANCED_LEVELS.find((l) => l.id === route.lessonId);
+    body = !level || !level.ready ? (
+      <main className="screen center-screen" data-testid="advanced-notready">
+        <h2>這一關還在準備中</h2>
+        <button type="button" className="big-btn big-btn-primary" onClick={() => go({ name: 'home' })}>回首頁</button>
+      </main>
+    ) : (
+      <AdvancedQuiz
+        key={level.id}
+        level={level}
+        onBack={() => go({ name: 'home' }, { back: true })}
+        onStart={() => updateProgress((p) => markStarted(p, level.id))}
+        onFinish={(stars, mistakes) =>
+          updateProgress((p) => recordQuiz(p, level.id, 0, stars, mistakes))}
       />
     );
   } else {
@@ -705,13 +734,13 @@ export default function App() {
     }
   }
 
-  const lessonPending = !routeLocked && 'lessonId' in route && !lessons[route.lessonId];
+  const lessonPending = !routeLocked && 'lessonId' in route && route.name !== 'advanced' && !lessons[route.lessonId];
   // Use the artwork matching the existing route state; no change to route or retry behavior.
   const bgScreen: BgScreen | null = routeLocked ? 'home' :
     (error || !index || lessonPending) && !isOnline ? 'load-offline'
     : error ? 'load-error'
     : !index || lessonPending ? 'load-loading'
-      : route.name === 'quiz' || route.name === 'picquiz' ? null
+      : route.name === 'quiz' || route.name === 'picquiz' || route.name === 'advanced' ? null
         : route.name === 'map' ? `map-${route.lessonId}`
           : route.name === 'char' ? (`char-${route.step === 'image' ? 'stroke' : route.step}` as BgScreen)
             : route.name;

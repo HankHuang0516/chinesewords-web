@@ -1,4 +1,4 @@
-import { learnedCount, type Progress } from '../progress/progress';
+import { hasStarted, type Progress } from '../progress/progress';
 import type { LessonIndex } from '../data/types';
 
 export const SUPPORT_STAR_THRESHOLD = 40;
@@ -18,6 +18,7 @@ export function confirmSupporter(progress: Progress, confirmed: boolean): Progre
 }
 
 // 與國小 #222 同口徑：舊備份的課號保留，但不存在於現行索引的星不計入。
+// 40 星口徑（看板卡 1632 附帶確認）：只算索引內 1–10 關，11–20 星星不計入門檻。
 export function totalQuizStars(progress: Progress, index?: LessonIndex): number {
   const known = index ? new Set(index.grades.flatMap(g => g.terms.flatMap(t => t.lessons.map(l => l.id)))) : null;
   return Object.entries(progress.quizStars)
@@ -27,7 +28,7 @@ export function totalQuizStars(progress: Progress, index?: LessonIndex): number 
 }
 
 export function isLessonSupportLocked(progress: Progress, lessonId: string, total = totalQuizStars(progress)): boolean {
+  // 已開始（含 11–20 startedAt）不中途鎖；舊存檔已學過／有星同樣不鎖。
   return !isSupporter(progress) && total >= SUPPORT_STAR_THRESHOLD
-    && learnedCount(progress, lessonId) === 0
-    && !(progress.quizStars[lessonId]?.some(n => n > 0));
+    && !hasStarted(progress, lessonId);
 }
