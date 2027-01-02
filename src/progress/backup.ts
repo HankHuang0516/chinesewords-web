@@ -1,8 +1,9 @@
 import { migrate, type Progress } from './progress';
+import { legacyLessonIdToNew, parseLessonId } from '../data/catalog';
 import { isExamSession } from '../exam-review/session-validation';
 
 export function serializeProgress(progress: Progress): string {
-  return JSON.stringify(progress, null, 2);
+  return JSON.stringify({ ...progress, backupApp: 'chinesewords' }, null, 2);
 }
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -29,7 +30,25 @@ export function deserializeProgress(data: string): Progress {
   }
   // Skipping an earlier quiz can leave a sparse array; JSON represents its
   // empty slots as null. A missing score is equivalent to zero on the map.
+  if (raw.backupApp !== undefined && raw.backupApp !== 'chinesewords') {
+    throw new Error('INVALID_PROGRESS_BACKUP');
+  }
   const loaded = migrate(raw);
+  // Old exports have no app marker. Reject clearly kindergarten-only lesson
+  // identities, but preserve unknown historical IDs and ambiguous old files.
+  // A valid elementary exam establishes that this is not kindergarten-only.
+  if (raw.backupApp === undefined) {
+    const ids = [
+      ...Object.keys(loaded.chars), ...Object.keys(loaded.quizStars),
+      ...Object.keys(loaded.storyRead), ...loaded.quizMistakes.map(m => m.lessonId),
+      ...Object.keys(loaded.dictation),
+    ];
+    const kindergarten = /^bpmf-\d+$/;
+    const elementary = (id: string) => parseLessonId(id) !== null || legacyLessonIdToNew(id) !== null;
+    if (!loaded.examSession && ids.some(id => kindergarten.test(id)) && !ids.some(elementary)) {
+      throw new Error('INVALID_PROGRESS_BACKUP');
+    }
+  }
   return { ...loaded, quizStars: Object.fromEntries(Object.entries(loaded.quizStars)
     .map(([lesson, scores]) => [lesson, scores.map(score => score ?? 0)])) };
 }

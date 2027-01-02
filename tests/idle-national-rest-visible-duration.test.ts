@@ -12,6 +12,8 @@ const notice=()=>document.querySelector('[data-testid="rest-reminder"]');
 const tick=async(ms:number)=>act(async()=>vi.advanceTimersByTime(ms));
 const interact=()=>act(()=>window.dispatchEvent(new dom!.window.KeyboardEvent('keydown',{key:'a'})));
 const date=()=>new Date().toDateString();
+// 固定時鐘（看板卡1584）：setSystemTime 寫死 2026-12-27，驗同日／跨日休息提醒，
+// 結果只跟相對時刻有關，不隨實際執行日期改變。
 async function open(time='2026-12-27T10:00:00',already=false){
  vi.useFakeTimers({toFake:["Date","performance","setTimeout","clearTimeout","setInterval","clearInterval"]});vi.setSystemTime(new Date(time));
  dom=new JSDOM('<div id="root"></div>',{url:'https://example.test/#/',virtualConsole:new VirtualConsole(),pretendToBeVisual:true});

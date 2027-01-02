@@ -1,0 +1,51 @@
+{
+ "publisher": "kangxuan",
+ "grade": 1,
+ "term": "上",
+ "group": 0,
+ "order": 0,
+ "lessons": [
+  {
+   "id": "k1-00",
+   "file": "content/k1-00.json",
+   "icon": "🔢",
+   "ready": true
+  },
+  {
+   "id": "k1-01",
+   "file": "content/k1-01.json",
+   "icon": "👏",
+   "ready": true
+  },
+  {
+   "id": "k1-02",
+   "file": "content/k1-02.json",
+   "icon": "🧸",
+   "ready": true
+  },
+  {
+   "id": "k1-03",
+   "file": "content/k1-03.json",
+   "icon": "🎠",
+   "ready": true
+  },
+  {
+   "id": "k1-04",
+   "file": "content/k1-04.json",
+   "icon": "🐸",
+   "ready": true
+  },
+  {
+   "id": "k1-05",
+   "file": "content/k1-05.json",
+   "icon": "🔍",
+   "ready": true
+  },
+  {
+   "id": "k1-06",
+   "file": "content/k1-06.json",
+   "icon": "🌸",
+   "ready": true
+  }
+ ]
+}

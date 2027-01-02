@@ -3,7 +3,8 @@
 // 原檔保留舊內容、以後不再加東西，各冊 PR 只寫自己的檔，合併不碰在一起。
 // 合併規則：物件逐鍵合併；陣列照 id/bookId/kind+book/ref 對齊合併、其餘聯集；
 // checked/copy_same_count/written_one_less 字串聯集；counts 同字不同畫數報錯。
-// 同一個字/詞在兩檔寫不同的值就報錯，列出是哪兩檔。
+// 同一個字/詞在兩冊 .d 檔寫不同的值就報錯，列出是哪兩檔；
+// .d patch 蓋原檔既有值（覆寫語意），跨冊仍衝突。
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
@@ -25,7 +26,7 @@ function keyOf(item) {
   return null;
 }
 
-function merge(a, b, path, fileA, fileB) {
+function merge(a, b, path, fileA, fileB, override = false) {
   if (eq(a, b)) return a;
   const key = path.split('.').at(-1);
   if (typeof a === 'string' && typeof b === 'string' && CHAR_SET_KEYS.has(key)) {
@@ -36,7 +37,7 @@ function merge(a, b, path, fileA, fileB) {
     for (const [file, counts] of [[fileA, a], [fileB, b]]) {
       for (const [n, chars] of Object.entries(counts)) {
         for (const ch of chars) {
-          if (seen.has(ch) && seen.get(ch).n !== n) {
+          if (seen.has(ch) && seen.get(ch).n !== n && !override) {
             throw new Error(`共用資料衝突：字「${ch}」筆畫數 ${seen.get(ch).n}（${seen.get(ch).file}）vs ${n}（${file}）`);
           }
           seen.set(ch, { n, file });
@@ -47,16 +48,17 @@ function merge(a, b, path, fileA, fileB) {
     for (const [ch, { n }] of seen) out[n] = (out[n] ?? '') + ch;
     // 保持原檔順序：先原檔各畫數原字串，再補新字
     const ordered = {};
-    for (const [n, chars] of Object.entries(a)) ordered[n] = chars;
+    const moved = override ? Object.values(b).join('') : '';
+    for (const [n, chars] of Object.entries(a)) ordered[n] = [...chars].filter((ch) => !moved.includes(ch)).join('');
     for (const [n, chars] of Object.entries(b)) {
       ordered[n] = (ordered[n] ?? '') + [...chars].filter((ch) => !(ordered[n] ?? '').includes(ch)).join('');
     }
-    return ordered;
+    return Object.fromEntries(Object.entries(ordered).filter(([, chars]) => chars));
   }
   if (isObj(a) && isObj(b)) {
     const out = { ...a };
     for (const [k, v] of Object.entries(b)) {
-      out[k] = k in out ? merge(out[k], v, path ? `${path}.${k}` : k, fileA, fileB) : v;
+      out[k] = k in out ? merge(out[k], v, path ? `${path}.${k}` : k, fileA, fileB, override) : v;
     }
     return out;
   }
@@ -65,16 +67,17 @@ function merge(a, b, path, fileA, fileB) {
     const index = new Map(out.map((item, i) => [keyOf(item), i]).filter(([k]) => k));
     for (const item of b) {
       const k = keyOf(item);
-      if (k && index.has(k)) out[index.get(k)] = merge(out[index.get(k)], item, path, fileA, fileB);
+      if (k && index.has(k)) out[index.get(k)] = merge(out[index.get(k)], item, path, fileA, fileB, override);
       else if (!out.some((x) => eq(x, item))) out.push(item);
     }
     return out;
   }
+  if (override) return b;
   throw new Error(`共用資料衝突：${path || '(root)'} 在 ${fileA} 與 ${fileB} 寫了不同的值（${JSON.stringify(a)} vs ${JSON.stringify(b)}）`);
 }
 
-export function mergeSharedData(base, extra, fileA, fileB) {
-  const merged = merge(base, extra, '', fileA, fileB);
+export function mergeSharedData(base, extra, fileA, fileB, override = false) {
+  const merged = merge(base, extra, '', fileA, fileB, override);
   if (isObj(merged) && Array.isArray(merged.entries) && 'total' in merged) {
     merged.total = merged.entries.length;
     if (isObj(merged.counts)) {
@@ -89,31 +92,31 @@ export function mergeSharedData(base, extra, fileA, fileB) {
 // 逐檔記錄每個葉子值的來源，衝突時列得出是哪兩檔（逐檔合併會遺失來源）。
 function checkConflicts(files) {
   const seen = new Map();
-  const walk = (value, path, file) => {
+  const walk = (value, path, file, isPatch) => {
     const key = path.split('.').at(-1);
     if (path === 'counts' && isObj(value) && Object.values(value).every((v) => typeof v === 'string')) {
       for (const [n, chars] of Object.entries(value)) for (const ch of chars) {
         const at = `counts.${ch}`;
-        if (seen.has(at) && seen.get(at).value !== n) {
+        if (seen.has(at) && seen.get(at).value !== n && seen.get(at).isPatch) {
           throw new Error(`共用資料衝突：字「${ch}」筆畫數 ${seen.get(at).value}（${seen.get(at).file}）vs ${n}（${file}）`);
         }
-        seen.set(at, { value: n, file });
+        seen.set(at, { value: n, file, isPatch });
       }
       return;
     }
-    if (isObj(value)) { for (const [k, v] of Object.entries(value)) walk(v, path ? `${path}.${k}` : k, file); return; }
+    if (isObj(value)) { for (const [k, v] of Object.entries(value)) walk(v, path ? `${path}.${k}` : k, file, isPatch); return; }
     if (Array.isArray(value)) {
-      for (const item of value) { const k = keyOf(item); if (k) walk(item, `${path}[${k}]`, file); }
+      for (const item of value) { const k = keyOf(item); if (k) walk(item, `${path}[${k}]`, file, isPatch); }
       return;
     }
     if (typeof value === 'string' && CHAR_SET_KEYS.has(key)) return; // 字串聯集不衝突
     if (path === 'total' || path.startsWith('counts.')) return; // manifest 總數照 entries 重算
-    if (seen.has(path) && !eq(seen.get(path).value, value)) {
+    if (seen.has(path) && !eq(seen.get(path).value, value) && seen.get(path).isPatch) {
       throw new Error(`共用資料衝突：${path} 在 ${seen.get(path).file} 與 ${file} 寫了不同的值（${JSON.stringify(seen.get(path).value)} vs ${JSON.stringify(value)}）`);
     }
-    seen.set(path, { value, file });
+    seen.set(path, { value, file, isPatch });
   };
-  for (const [file, data] of files) walk(data, '', file);
+  files.forEach(([file, data], i) => walk(data, '', file, i > 0)); // 第一個原檔，patch 可蓋原檔、patch 互衝才報錯
 }
 
 // rel 例 'data/stroke-fixes.json'；root 預設目前目錄。讀原檔＋ .d/ 下每冊檔合併。
@@ -127,7 +130,7 @@ export function loadSharedJson(rel, root = '.') {
     }
   }
   checkConflicts(files);
-  return files.slice(1).reduce((merged, [file, extra]) => mergeSharedData(merged, extra, rel, file), files[0][1]);
+  return files.slice(1).reduce((merged, [file, extra]) => mergeSharedData(merged, extra, rel, file, true), files[0][1]);
 }
 
 // 給既有 readJson(rel) 幫手用：共用檔走合併讀取，其餘照舊。

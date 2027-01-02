@@ -41,6 +41,8 @@ beforeEach(() => {
 
 const eventsKey = storageKey('chinesewords-events');
 const eventsOf = (name: string) => fetchCalls.filter((p) => p.event === name);
+// 固定時鐘（看板卡1584）：today 一律注入下面的 2026-12-20 起算日，驗的是相對天數
+// （同日去重、D1／D7／D30 分桶），跟實際執行日期無關；取中午避開時區跨日邊界。
 const day = (iso: string) => new Date(`${iso}T12:00:00`);
 
 describe('看板 #383 src 解析與格式驗證（裁決 7）', () => {

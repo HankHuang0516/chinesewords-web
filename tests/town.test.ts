@@ -17,6 +17,7 @@ describe('town story', () => {
     expect(townState(p, lessons).celebration).toBe(true);
   });
   it('rest reminder once per day after 12 minutes', () => {
+    // 固定時鐘（看板卡1584）：日期字串只驗同日相等，不隨執行日期改變。
     const st = { playedSeconds: REST_AFTER_SECONDS, remindedOn: null };
     expect(shouldRemindRest(st, '2026-12-16')).toBe(true);
     const done = markRestReminded(st, '2026-12-16');

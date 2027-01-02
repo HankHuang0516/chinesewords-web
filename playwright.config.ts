@@ -1,4 +1,8 @@
 import { defineConfig } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+
+// 看板卡 1571：收集測試前先產生衍生詞表（story-split-words 頂層讀檔，fresh checkout 無此檔）
+execFileSync('node', ['scripts/gen-derived.mjs'], { stdio: 'inherit' });
 
 export default defineConfig({
   testDir: 'e2e',
