@@ -4116,12 +4116,12 @@
   {
    "char": "堤",
    "kind": "write",
-   "zhuyin": "ㄉㄧ",
+   "zhuyin": "ㄊㄧˊ",
    "radical": "土",
    "strokeCount": 12,
    "mainWord": [
     "築堤",
-    "ㄓㄨˊ.ㄉㄧ"
+    "ㄓㄨˊ.ㄊㄧˊ"
    ],
    "moreWords": [
     [
@@ -4132,14 +4132,7 @@
    "textbookWords": [
     "築堤"
    ],
-   "otherReadings": [
-    [
-     "ㄊㄧˊ",
-     [
-      "堤防"
-     ]
-    ]
-   ],
+   "otherReadings": [],
    "gloss": [],
    "hanziWriter": {
     "strokes": [
@@ -4455,7 +4448,7 @@
       },
       {
        "c": "堤",
-       "z": "ㄉㄧ"
+       "z": "ㄊㄧˊ"
       }
      ]
     },
@@ -4491,7 +4484,7 @@
       },
       {
        "c": "堤",
-       "z": "ㄉㄧ"
+       "z": "ㄊㄧˊ"
       },
       {
        "c": "擋",
@@ -6946,7 +6939,7 @@
       },
       {
        "c": "堤",
-       "z": "ㄉㄧ"
+       "z": "ㄊㄧˊ"
       },
       {
        "c": "擋",
@@ -7423,7 +7416,7 @@
      },
      {
       "c": "堤",
-      "z": "ㄉㄧ"
+      "z": "ㄊㄧˊ"
      },
      {
       "c": "防",
@@ -8079,7 +8072,7 @@
     },
     {
      "c": "堤",
-     "z": "ㄉㄧ"
+     "z": "ㄊㄧˊ"
     },
     {
      "c": "擋",
@@ -8303,7 +8296,7 @@
    "type": "dictation",
    "target": "築堤",
    "line": "人們築堤擋住海水。",
-   "zhuyin": "ㄓㄨˊ.ㄉㄧ"
+   "zhuyin": "ㄓㄨˊ.ㄊㄧˊ"
   },
   {
    "id": "kangxuan-g4-a-l09:dictation-word:防潮",
@@ -8400,8 +8393,8 @@
    "id": "kangxuan-g4-a-l09:dictation-char:堤",
    "type": "dictation",
    "target": "堤",
-   "line": "人們築堤擋住海水。（堤ㄉㄧ）",
-   "zhuyin": "ㄉㄧ"
+   "line": "人們築堤擋住海水。（堤ㄊㄧˊ）",
+   "zhuyin": "ㄊㄧˊ"
   },
   {
    "id": "kangxuan-g4-a-l09:dictation-char:防",
