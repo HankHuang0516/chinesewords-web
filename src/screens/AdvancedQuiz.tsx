@@ -40,6 +40,9 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
   const [voiceFailed, setVoiceFailed] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [done, setDone] = useState<number | null>(null);
+  // 答對跟讀接播期間停用「再聽一次」：replay 會 stopSaying 取消跟讀串，
+  // 舊串 onEnd 永遠不呼叫就卡住（看板卡 1632 muse-14 未解釋 1）。
+  const [advancing, setAdvancing] = useState(false);
   const mistakesRef = useRef<QuizMistakeInput[]>([]);
   const startedRef = useRef(false);
   const advancingRef = useRef(false);
@@ -51,6 +54,7 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
   useEffect(() => () => stopSaying(), []);
   useEffect(() => {
     advancingRef.current = false;
+    setAdvancing(false);
     setVoiceFailed(false);
     setFeedback(question?.demo ? '示範題，聽聽看' : '');
     if (question) playQuestion(question, () => setVoiceFailed(true));
@@ -87,6 +91,7 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
       return;
     }
     advancingRef.current = true;
+    setAdvancing(true);
     const advance = () => {
       if (index + 1 >= level.questions.length) {
         const stars = starsForCorrect(result.state.correct);
@@ -130,7 +135,8 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
         </p>
       )}
       <button type="button" className="big-btn" data-testid="advanced-replay"
-        onClick={() => playQuestion(question, () => setVoiceFailed(true))}>
+        disabled={advancing}
+        onClick={() => { if (!advancingRef.current) playQuestion(question, () => setVoiceFailed(true)); }}>
         再聽一次
       </button>
       {voiceFailed && <p role="status">聲音還沒準備好，這題不扣心</p>}
