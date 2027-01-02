@@ -34,7 +34,7 @@ async function clickText(text: string) {
   expect(b, text).toBeTruthy();
   await act(async () => b!.click());
 }
-async function open(seed: Progress | null = original) {
+async function open(seed: Progress | null = original, initiallyDenyReads = false) {
   dom = new JSDOM('<div id="root"></div>', { url: 'https://example.test/#/parent', pretendToBeVisual: true });
   for (const name of ['window','document','navigator','location','history','localStorage','HTMLElement','Element','Event','MouseEvent','MutationObserver','requestAnimationFrame','cancelAnimationFrame']) {
     vi.stubGlobal(name, name === 'window' ? dom.window : (dom.window as any)[name]);
@@ -44,7 +44,7 @@ async function open(seed: Progress | null = original) {
   if (seed) localStorage.setItem(key, JSON.stringify(seed));
   const baseSet = dom.window.Storage.prototype.setItem;
   let denied = true;
-  let denyReads = false;
+  let denyReads = initiallyDenyReads;
   const baseGet = dom.window.Storage.prototype.getItem;
   vi.spyOn(dom.window.Storage.prototype, 'getItem').mockImplementation(function(this: Storage, k: string) {
     if (k === key && denyReads) throw new Error('storage read rejected');
@@ -175,7 +175,10 @@ test('外頁匯入後本頁清除被拒，後續暫時拒讀不覆寫新備份',
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toEqual({...imported,totalSeconds:360});
+  expect(read()).toEqual(imported);
+  expect(content()).toContain('6 分鐘');
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:420});
 });
 
 test('外頁清除後本頁匯入被拒，後續暫時拒讀不復活舊進度', async () => {
@@ -193,7 +196,10 @@ test('外頁清除後本頁匯入被拒，後續暫時拒讀不復活舊進度',
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toMatchObject({quizStars:{},chars:{},totalSeconds:60});
+  expect(localStorage.getItem(key)).toBeNull();
+  expect(content()).toContain('1 分鐘');
+  await elapsed(60);
+  expect(read()).toMatchObject({quizStars:{},chars:{},totalSeconds:120});
   expect(read().supporterConfirmed).toBeUndefined();
 });
 
@@ -208,7 +214,10 @@ test('沒有待存進度，外頁匯入後清除被拒也記住剛讀到的最�
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toEqual({...imported,totalSeconds:360});
+  expect(read()).toEqual(imported);
+  expect(content()).toContain('6 分鐘');
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:420});
 });
 
 test('存檔未變且拒寫清除後再拒讀，仍保留有效待存進度', async () => {
@@ -224,7 +233,10 @@ test('存檔未變且拒寫清除後再拒讀，仍保留有效待存進度', as
   ctx.denyReads(true);
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toEqual({...original,totalSeconds:300});
+  expect(read()).toEqual({...original,totalSeconds:240});
+  expect(content()).toContain('5 分鐘');
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:360});
 });
 
 test('有總複習時暫時拒讀先不覆寫，確認原檔不變後補存待計時間', async () => {
@@ -305,7 +317,10 @@ test('國小外頁匯入後同步淘汰舊待存進度，後續拒讀不復活',
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toEqual({...imported,totalSeconds:360});
+  expect(read()).toEqual(imported);
+  expect(content()).toContain('6 分鐘');
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:420});
 });
 test('國小外頁匯入通知但拒讀時不覆寫外頁備份；恢復後同步', async () => {
   const ctx=await open();
@@ -334,4 +349,90 @@ test('國小延遲的舊 storage 事件不覆蓋已匯入的新資料', async ()
   await act(async()=>window.dispatchEvent(new dom!.window.StorageEvent('storage',{key,storageArea:localStorage,newValue:JSON.stringify({...original,totalSeconds:180})})));
   expect(content()).toContain('5 分鐘');
   expect(read()).toEqual(imported);
+});
+
+// A successful setItem does not establish that the preceding read succeeded.
+// While another tab's update is unseen, writing an older snapshot is unsafe.
+test('外頁匯入尚未通知，本頁拒讀但可寫，不得覆寫現有新備份', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual(imported);
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+test('外頁清除尚未通知，本頁拒讀但可寫，不得復活舊星數', async () => {
+  const ctx = await open();
+  localStorage.removeItem(key);
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(localStorage.getItem(key)).toBeNull();
+  await elapsed(60);
+  expect(read()).toMatchObject({quizStars:{},totalSeconds:60});
+});
+test('原存檔仍相同，拒讀但可寫時留在記憶體，讀取恢復後完整入帳', async () => {
+  const ctx = await open();
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  expect(content()).toContain('3 分鐘');
+  ctx.denyReads(false);
+  expect(read()).toEqual(original);
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:240});
+});
+test('先有待寫入進度，外頁匯入後拒讀而恢復寫入仍不得復活舊快照', async () => {
+  const ctx = await open();
+  await elapsed(60);
+  ctx.otherTabImport();
+  ctx.allow();
+  ctx.denyReads(true);
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual(imported);
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:360});
+});
+
+test('第一次載入即拒讀而可寫，不能把未知的既有存檔覆成空記憶體', async () => {
+  const ctx = await open(original,true);
+  ctx.allow();
+  await elapsed(60);
+  ctx.denyReads(false);
+  expect(read()).toEqual(original);
+  await elapsed(60);
+  expect(read()).toEqual({...original,totalSeconds:180});
+});
+test('拒讀但可寫時明確清除，不能回報清除成功；確認資料後才可清除', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  ctx.allow();
+  ctx.denyReads(true);
+  await clickText('清除進度');
+  await clickText('確定清除');
+  expect(content()).toContain('進度未清除');
+  ctx.denyReads(false);
+  expect(read()).toEqual(imported);
+  await clickText('確定清除');
+  expect(read()).toMatchObject({quizStars:{},totalSeconds:0,supporterConfirmed:true});
+});
+test('拒讀但可寫時明確匯入，不能回報匯入成功；恢復後原確認仍可使用', async () => {
+  const ctx = await open();
+  ctx.otherTabImport();
+  ctx.allow();
+  ctx.denyReads(true);
+  const input = document.querySelector('input[type=file]') as HTMLInputElement;
+  Object.defineProperty(input,'files',{configurable:true,value:[{name:'backup.json',size:123,text:async()=>JSON.stringify(original)}]});
+  await act(async()=>input.dispatchEvent(new dom!.window.Event('change',{bubbles:true})));
+  await clickText('確認匯入');
+  expect(content()).toContain('原有紀錄未變更');
+  ctx.denyReads(false);
+  expect(read()).toEqual(imported);
+  await clickText('確認匯入');
+  expect(read()).toEqual({...original,examSession:null});
 });
