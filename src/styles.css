@@ -1155,7 +1155,14 @@ html, body, #root, button, .screen {
   font-size: clamp(9px, 0.22em, 14px);
   font-weight: 600;
   line-height: 1.1;
-  white-space: nowrap;
+  /* 看板卡1555：小圖框缺圖時「插圖準備中」單行會被左右裁，准許換行不裁字 */
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .emoji-pic .art-slot { width: 1.7em; height: 1.15em; }
 .emoji-pic .art-placeholder { width: auto; min-width: 2.4em; }
