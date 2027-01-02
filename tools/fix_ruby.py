@@ -40,6 +40,14 @@ if os.path.isdir(_ov_dir):
             OV_BY_VOLUME[_name[:-5]] = json.load(open(os.path.join(_ov_dir, _name), encoding='utf-8'))
 D = load_shared_json('data/zhuyin-dict.json', root)
 WD = dict(D['WD']); WD.update(OV)
+# 看板卡 1571：新冊詞在 data/zhuyin-dict.d/<冊>.json（如康軒三上「溼地」）。
+# 只拿來當文法規則的辭典例外（dict_covers），不進全域切詞/覆寫，
+# 免得新冊詞改掉別冊排句切法（容易/介紹曾讓兩處排句切斷詞誤報）。
+EXTRA_WD = {}
+for _p in sorted(glob.glob(os.path.join(root, 'data/zhuyin-dict.d/*.json'))):
+    EXTRA_WD.update(json.load(open(_p, encoding='utf-8')).get('WD') or {})
+# 排句切詞只用原檔詞表：.d 新冊詞進全域切詞會讓別冊排句誤報切斷詞（容易/介紹）。
+WD_SEG = dict(json.load(open(os.path.join(root, 'data/zhuyin-dict.json'), encoding='utf-8'))['WD']); WD_SEG.update(OV)
 MAXW = max([len(w) for w in WD] + [len(w) for ov in OV_BY_VOLUME.values() for w in ov])
 # 簡編本（2026-12-23 起的標準）：有收的詞蓋住的字照詞，不套文法規則（瓜子 ㄗˇ 不是 ˙ㄗ）
 CONCISED = set(json.load(open(os.path.join(root, 'data/ruby-concised.json'), encoding='utf-8'))['words'])
@@ -83,7 +91,7 @@ def fix_ruby(ruby, concised_first=False, volume_ov=None):
     def dict_covers(i):
         for a in range(max(0, i - MAXW + 1), i + 1):
             for k in range(2, min(MAXW, n - a) + 1):
-                if a + k > i and (''.join(chars[a:a+k]) in WD or ''.join(chars[a:a+k]) in CONCISED):
+                if a + k > i and (''.join(chars[a:a+k]) in WD or ''.join(chars[a:a+k]) in EXTRA_WD or ''.join(chars[a:a+k]) in CONCISED):
                     return True
         return False
     def in_long(i):
@@ -127,7 +135,7 @@ def segment(text):
         hit = None
         for k in range(min(MAXW, len(han)-i), 1, -1):
             w = ''.join(han[i:i+k])
-            if w in WD and all(isHan(c) for c in w):
+            if w in WD_SEG and all(isHan(c) for c in w):
                 hit = w; break
         if hit:
             if buf: parts.append(buf); buf = ''
@@ -153,7 +161,7 @@ def cut_breaks_word(pieces, answer):
     while i < len(answer):
         hit = 0
         for k in range(min(MAXW, len(answer)-i), 1, -1):
-            if answer[i:i+k] in WD:
+            if answer[i:i+k] in WD_SEG:
                 hit = k; break
         if hit:
             for b in bounds:
@@ -190,7 +198,7 @@ def fix_stem(obj):
         while i < len(answer):
             hit = 0
             for k in range(min(MAXW, len(answer)-i), 1, -1):
-                if answer[i:i+k] in WD:
+                if answer[i:i+k] in WD_SEG:
                     hit = k; break
             if hit:
                 if any(i < b < i+hit for b in bounds):
@@ -214,7 +222,7 @@ def fix_stem(obj):
         while i < len(answer):
             hit = 0
             for k in range(min(MAXW, len(answer)-i), 1, -1):
-                if answer[i:i+k] in WD:
+                if answer[i:i+k] in WD_SEG:
                     hit = k; break
             if hit:
                 if any(i < b < i+hit for b in bs):
