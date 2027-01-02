@@ -3,8 +3,9 @@
 # 輸入 data/expansion/kangxuan-g4-a-content-src.json（第1-4課圖文先行已合併版：
 # lessons 含 id/lesson/title/theme/chars[char,zhuyin,radical,strokeCount,
 # mainWord,moreWords,example]/textbookWords/storyDraft{title,pages5}）；
-# 產出 public/content/kangxuan-g4-a-l01..l04.json、index 四年級上 kangxuan
-# 條目（ready:false，整冊未開放、語音未齊）、books kangxuan-g4-a gaps 更新、
+# 產出 public/content/kangxuan-g4-a-l01..l08.json、data/content-index.d/
+# kangxuan-g4-a.json 分片（ready:false，整冊未開放、語音未齊；public/content/
+# index.json 不存 git、由 gen-content-index 照分片產生）、books gaps 更新、
 # docs/art/manifest.json 本課條目。ruby/筆順複用 build_nani_g4 的
 # annotate/hanzi_writer；REVIEW 非空即失敗。注音照簡編本首列與 content-src
 # askZhuyinDecisions 定案（muse-15 已核），詞語 ruby 直接用 content-src 給的
@@ -26,6 +27,7 @@ import hashlib, json, math, pathlib, re, shutil, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_nani_g4 as base
+from shared_data import load_shared_json, save_volume_patch, update_content_index_volume
 base.WD.update({
  # askZhuyinDecisions 定案＋本課詞（簡編本首列，看板卡1550）
  '遨遊':['ㄠˊ','ㄧㄡˊ'],'水陸':['ㄕㄨㄟˇ','ㄌㄨˋ'],'招招手':['ㄓㄠ','˙ㄓㄠ','ㄕㄡˇ'],
@@ -59,6 +61,49 @@ base.WD.update({
  '歡躍地':['ㄏㄨㄢ','ㄩㄝˋ','˙ㄉㄜ'],'依依不捨地':['ㄧ','ㄧ','ㄅㄨˋ','ㄕㄜˇ','˙ㄉㄜ'],
  '和朋友':['ㄏㄢˋ','ㄆㄥˊ','ㄧㄡˇ'],'和家人':['ㄏㄢˋ','ㄐㄧㄚ','ㄖㄣˊ'],
  '游泳和溜冰':['ㄧㄡˊ','ㄩㄥˇ','ㄏㄢˋ','ㄌㄧㄡ','ㄅㄧㄥ'],
+ # 第5-8課 ask 定案＋本課詞（簡編本首列／查不到照定案，看板卡1550）
+ '勵志':['ㄌㄧˋ','ㄓˋ'],'單憑':['ㄉㄢ','ㄆㄧㄥˊ'],'蓓蕾':['ㄅㄟˋ','ㄌㄟˇ'],
+ '凱勒':['ㄎㄞˇ','ㄌㄜˋ'],'海倫凱勒':['ㄏㄞˇ','ㄌㄨㄣˊ','ㄎㄞˇ','ㄌㄜˋ'],
+ '勒緊':['ㄌㄜˋ','ㄐㄧㄣˇ'],'學業':['ㄒㄩㄝˊ','ㄧㄝˋ'],'作業':['ㄗㄨㄛˋ','ㄧㄝˋ'],
+ '鼓勵':['ㄍㄨˇ','ㄌㄧˋ'],'寧靜':['ㄋㄧㄥˊ','ㄐㄧㄥˋ'],'安寧':['ㄢ','ㄋㄧㄥˊ'],
+ '視力':['ㄕˋ','ㄌㄧˋ'],'注視':['ㄓㄨˋ','ㄕˋ'],'注意':['ㄓㄨˋ','ㄧˋ'],
+ '憑著':['ㄆㄧㄥˊ','˙ㄓㄜ'],'花蓓':['ㄏㄨㄚ','ㄅㄟˋ'],'花蕾':['ㄏㄨㄚ','ㄌㄟˇ'],
+ '任何':['ㄖㄣˋ','ㄏㄜˊ'],'何時':['ㄏㄜˊ','ㄕˊ'],'地毯':['ㄉㄧˋ','ㄊㄢˇ'],
+ '毛毯':['ㄇㄠˊ','ㄊㄢˇ'],'舒適':['ㄕㄨ','ㄕˋ'],'適合':['ㄕˋ','ㄏㄜˊ'],
+ '五彩繽紛':['ㄨˇ','ㄘㄞˇ','ㄅㄧㄣ','ㄈㄣ'],'繽紛':['ㄅㄧㄣ','ㄈㄣ'],
+ '盡力':['ㄐㄧㄣˋ','ㄌㄧˋ'],'盡責':['ㄐㄧㄣˋ','ㄗㄜˊ'],'觸覺':['ㄔㄨˋ','ㄐㄩㄝˊ'],
+ '冷酷':['ㄌㄥˇ','ㄎㄨˋ'],'谷底':['ㄍㄨˇ','ㄉㄧˇ'],'秀麗':['ㄒㄧㄡˋ','ㄌㄧˋ'],
+ '優秀':['ㄧㄡ','ㄒㄧㄡˋ'],'稱讚':['ㄔㄥ','ㄗㄢˋ'],'稱呼':['ㄔㄥ','ㄏㄨ'],
+ '開朗':['ㄎㄞ','ㄌㄤˇ'],'晴朗':['ㄑㄧㄥˊ','ㄌㄤˇ'],'攀登':['ㄆㄢ','ㄉㄥ'],
+ '登山':['ㄉㄥ','ㄕㄢ'],'肅穆':['ㄙㄨˋ','ㄇㄨˋ'],'穆斯林':['ㄇㄨˋ','ㄙ','ㄌㄧㄣˊ'],
+ '瑪瑙':['ㄇㄚˇ','ㄋㄠˇ'],'珠穆朗瑪峰':['ㄓㄨ','ㄇㄨˋ','ㄌㄤˇ','ㄇㄚˇ','ㄈㄥ'],
+ '山峰':['ㄕㄢ','ㄈㄥ'],'高峰':['ㄍㄠ','ㄈㄥ'],'母親':['ㄇㄨˇ','ㄑㄧㄣ'],
+ '母雞':['ㄇㄨˇ','ㄐㄧ'],'酷熱':['ㄎㄨˋ','ㄖㄜˋ'],'磨練':['ㄇㄛˊ','ㄌㄧㄢˋ'],
+ '折磨':['ㄓㄜˊ','ㄇㄛˊ'],'攀爬':['ㄆㄢ','ㄆㄚˊ'],'氧氣':['ㄧㄤˇ','ㄑㄧˋ'],
+ '缺氧':['ㄑㄩㄝ','ㄧㄤˇ'],'訓練':['ㄒㄩㄣˋ','ㄌㄧㄢˋ'],'教訓':['ㄐㄧㄠˋ','ㄒㄩㄣˋ'],
+ '山谷':['ㄕㄢ','ㄍㄨˇ'],'響亮':['ㄒㄧㄤˇ','ㄌㄧㄤˋ'],'音響':['ㄧㄣ','ㄒㄧㄤˇ'],
+ '山明水秀':['ㄕㄢ','ㄇㄧㄥˊ','ㄕㄨㄟˇ','ㄒㄧㄡˋ'],'紀念碑':['ㄐㄧˋ','ㄋㄧㄢˋ','ㄅㄟ'],
+ '印度':['ㄧㄣˋ','ㄉㄨˋ'],'甩餅':['ㄕㄨㄞˇ','ㄅㄧㄥˇ'],'薄餅':['ㄅㄠˊ','ㄅㄧㄥˇ'],
+ '薄片':['ㄅㄛˊ','ㄆㄧㄢˋ'],'烙餅':['ㄌㄠˋ','ㄅㄧㄥˇ'],'烙印':['ㄌㄠˋ','ㄧㄣˋ'],
+ '沾醬':['ㄓㄢ','ㄐㄧㄤˋ'],'沾水':['ㄓㄢ','ㄕㄨㄟˇ'],'咖哩':['ㄎㄚ','ㄌㄧˇ'],
+ '咖啡':['ㄎㄚ','ㄈㄟ'],'哩程':['ㄌㄧˇ','ㄔㄥˊ'],'印象':['ㄧㄣˋ','ㄒㄧㄤˋ'],
+ '甩開':['ㄕㄨㄞˇ','ㄎㄞ'],'食材':['ㄕˊ','ㄘㄞˊ'],'材料':['ㄘㄞˊ','ㄌㄧㄠˋ'],
+ '醬料':['ㄐㄧㄤˋ','ㄌㄧㄠˋ'],'義大利':['ㄧˋ','ㄉㄚˋ','ㄌㄧˋ'],'意義':['ㄧˋ','ㄧˋ'],
+ '麵條':['ㄇㄧㄢˋ','ㄊㄧㄠˊ'],'麵包':['ㄇㄧㄢˋ','ㄅㄠ'],'濃郁':['ㄋㄨㄥˊ','ㄩˋ'],
+ '郁金香':['ㄩˋ','ㄐㄧㄣ','ㄒㄧㄤ'],'壽司':['ㄕㄡˋ','ㄙ'],'壽命':['ㄕㄡˋ','ㄇㄧㄥˋ'],
+ '食醋':['ㄕˊ','ㄘㄨˋ'],'未知':['ㄨㄟˋ','ㄓ'],'未來':['ㄨㄟˋ','ㄌㄞˊ'],
+ '居高臨下':['ㄐㄩ','ㄍㄠ','ㄌㄧㄣˊ','ㄒㄧㄚˋ'],'通訊':['ㄊㄨㄥ','ㄒㄩㄣˋ'],
+ '吉隆坡':['ㄐㄧˊ','ㄌㄨㄥˊ','ㄆㄛ'],'連通橋':['ㄌㄧㄢˊ','ㄊㄨㄥ','ㄑㄧㄠˊ'],
+ '來臨':['ㄌㄞˊ','ㄌㄧㄣˊ'],'大樓':['ㄉㄚˋ','ㄌㄡˊ'],'樓梯':['ㄌㄡˊ','ㄊㄧ'],
+ '長頸鹿':['ㄔㄤˊ','ㄐㄧㄥˇ','ㄌㄨˋ'],'脖頸':['ㄅㄛˊ','ㄐㄧㄥˇ'],
+ '代表':['ㄉㄞˋ','ㄅㄧㄠˇ'],'現代':['ㄒㄧㄢˋ','ㄉㄞˋ'],'經濟':['ㄐㄧㄥ','ㄐㄧˋ'],
+ '救濟':['ㄐㄧㄡˋ','ㄐㄧˋ'],'阻擋':['ㄗㄨˇ','ㄉㄤˇ'],'攔阻':['ㄌㄢˊ','ㄗㄨˇ'],
+ '尼龍':['ㄋㄧˊ','ㄌㄨㄥˊ'],'尼泊爾':['ㄋㄧˊ','ㄅㄛˊ','ㄦˇ'],'容器':['ㄖㄨㄥˊ','ㄑㄧˋ'],
+ '機器':['ㄐㄧ','ㄑㄧˋ'],'地震':['ㄉㄧˋ','ㄓㄣˋ'],'震動':['ㄓㄣˋ','ㄉㄨㄥˋ'],
+ '北京':['ㄅㄟˇ','ㄐㄧㄥ'],'京城':['ㄐㄧㄥ','ㄔㄥˊ'],'晴天':['ㄑㄧㄥˊ','ㄊㄧㄢ'],
+ '放晴':['ㄈㄤˋ','ㄑㄧㄥˊ'],'寶塔':['ㄅㄠˇ','ㄊㄚˇ'],'高塔':['ㄍㄠ','ㄊㄚˇ'],
+ '訊息':['ㄒㄩㄣˋ','ㄒㄧˊ'],'吉祥':['ㄐㄧˊ','ㄒㄧㄤˊ'],'小橋':['ㄒㄧㄠˇ','ㄑㄧㄠˊ'],
+ '雙子塔':['ㄕㄨㄤ','ㄗˇ','ㄊㄚˇ'],'烙得':['ㄌㄠˋ','˙ㄉㄜ'],
 })
 isHan = base.isHan
 def annotate(text, where, force=None):
@@ -174,6 +219,32 @@ def hanzi_writer(ch, stroke_count):
             +[(st[i],md[i]) for i in range(4,10)] \
             +[(st[10],md[10]),z1,z2,(st[12],md[12])]
         return {"strokes":[s for s,_ in seq],"medians":[m for _,m in seq]}
+    # 蓓：艹照教育部 4 筆（豎、橫左、橫右、豎），hanzi-writer 13 筆切成 14
+    if ch=="蓓":
+        h=base.hw_raw(ch); st,md=h["strokes"],h["medians"]
+        def cutx(k,x):
+            m=md[k]; T=sum(math.dist(a,b) for a,b in zip(m,m[1:])); acc=0
+            for a,b in zip(m,m[1:]):
+                if a[0]<=x<=b[0] or b[0]<=x<=a[0]:
+                    t=0 if b[0]==a[0] else (x-a[0])/(b[0]-a[0])
+                    return split_stroke(st[k],m,(acc+math.dist(a,b)*t)/T,90)
+                acc+=math.dist(a,b)
+            raise ValueError(x)
+        xl=_mat(md[1],0.5)[0][0]; xr=_mat(md[2],0.5)[0][0]; c=(xl+xr)/2; g=min(22,(xr-xl)*.13)
+        a=cutx(0,c-g)[0]; b=cutx(0,c+g)[1]
+        seq=[(st[1],md[1]),a,b,(st[2],md[2])]+[(st[i],md[i]) for i in range(3,len(st))]
+        return {"strokes":[x for x,_ in seq],"medians":[m for _,m in seq]}
+    # 郁：右阝照教育部切兩筆，hanzi-writer 8 筆切成 9（同 build_stroke_fixes notch 法）
+    if ch=="郁":
+        h=base.hw_raw(ch); st,md=h["strokes"],h["medians"]
+        m=md[6]; xs=[q[0] for q in m]; i=1
+        while not(xs[i]>xs[0]+40 and xs[i+1]<xs[i]): i+=1
+        while xs[i+1]<xs[i]: i+=1
+        T=sum(math.dist(a,b) for a,b in zip(m,m[1:]))
+        f=sum(math.dist(a,b) for a,b in zip(m[:i+1],m[1:i+1]))/T
+        a,b=split_stroke(st[6],m,f)
+        seq=[(st[k],md[k]) for k in range(6)]+[a,b,(st[7],md[7])]
+        return {"strokes":[x for x,_ in seq],"medians":[mm for _,mm in seq]}
     # 同字全站一致：別課已定稿（含 stroke-shapes 調整，如衛/般/糧）先抄，
     # 沒有才用 CDN 原始筆順；陀/遙筆數不符也走這條。
     for f in sorted((ROOT/"public/content").glob("*.json")):
@@ -194,7 +265,9 @@ def art_hash(s):
     return out.rjust(7, "0")
 
 ICONS = {"kangxuan-g4-a-l01": "🏊", "kangxuan-g4-a-l02": "🎒",
-         "kangxuan-g4-a-l03": "🏀", "kangxuan-g4-a-l04": "🏥"}
+         "kangxuan-g4-a-l03": "🏀", "kangxuan-g4-a-l04": "🏥",
+         "kangxuan-g4-a-l05": "🌅", "kangxuan-g4-a-l06": "🏔️",
+         "kangxuan-g4-a-l07": "🍛", "kangxuan-g4-a-l08": "🦒"}
 # 官方語詞在例句/故事池裡找不到時的自產例句（照四下 exampleSentences 法）
 FALLBACK_EXAMPLES = {
     "水陸": "水陸小高手游泳和溜冰都很厲害。",
@@ -203,51 +276,43 @@ FALLBACK_EXAMPLES = {
 
 def main():
     src = json.load(open(ROOT/"data/expansion/kangxuan-g4-a-content-src.json", encoding="utf-8"))
-    index = json.load(open(ROOT/"public/content/index.json", encoding="utf-8"))
-    books = json.load(open(ROOT/"data/expansion/books.json", encoding="utf-8"))
-    manifest = json.load(open(ROOT/"docs/art/manifest.json", encoding="utf-8"))
+    books = load_shared_json("data/expansion/books.json", str(ROOT))
+    manifest = load_shared_json("docs/art/manifest.json", str(ROOT))
     # 標準筆畫表補本課新字（簡編本總筆畫，content-src strokeCount 已核）
     stroke_path = ROOT/"data/stroke-fixes.json"
-    stroke = json.load(open(stroke_path, encoding="utf-8"))
+    stroke = load_shared_json("data/stroke-fixes.json", str(ROOT))
     counts = {ch: int(k) for k, chars in stroke["counts"].items() for ch in chars}
     # 只改 counts 對應行文字，不整檔重排（patched 筆順是單行壓縮格式）
-    stroke_text = stroke_path.read_text(encoding="utf-8")
+    stroke_new = {}
     for L in src["lessons"]:
         for c in L["chars"]:
             if c["char"] not in counts:
-                old_line = f'  "{c["strokeCount"]}": "{stroke["counts"][str(c["strokeCount"])]}"'
-                if stroke_text.count(old_line) != 1:
-                    print(f"錯誤 stroke-fixes counts {c['strokeCount']} 行找不到或不只一行", file=sys.stderr); sys.exit(1)
-                stroke_text = stroke_text.replace(old_line, old_line[:-1] + c["char"] + '"')
+                stroke_new.setdefault(str(c["strokeCount"]), "")
+                if c["char"] not in stroke_new[str(c["strokeCount"])]: stroke_new[str(c["strokeCount"])] += c["char"]
                 stroke["counts"][str(c["strokeCount"])] += c["char"]
                 counts[c["char"]] = c["strokeCount"]
                 print("stroke-fixes 補", c["char"], c["strokeCount"], "畫")
             elif counts[c["char"]] != c["strokeCount"]:
                 print(f"錯誤 {L['id']} {c['char']} strokeCount {c['strokeCount']} 與標準 {counts[c['char']]} 不符", file=sys.stderr)
                 sys.exit(1)
-    stroke_path.write_text(stroke_text, encoding="utf-8")
+    if stroke_new: save_volume_patch("data/stroke-fixes.json", "kangxuan-g4-a", {"counts": stroke_new}, str(ROOT))
     # 新字筆順先後逐筆對部件（同四下法）後登錄 checked，fix_ruby 才放行
     order_path = ROOT/"data/stroke-order.json"
-    order = json.load(open(order_path, encoding="utf-8"))
-    new_checked = [ch for ch in "遨秒偕嶺宿" if ch not in order["checked"]]
+    order = load_shared_json("data/stroke-order.json", str(ROOT))
+    new_checked = [c["char"] for L in src["lessons"] for c in L["chars"] if c["char"] not in order["checked"]]
     if new_checked:
-        # 只改 checked 與怎麼核對兩處文字，不整檔重排
-        text = order_path.read_text(encoding="utf-8")
-        old_checked = f'"checked": "{order["checked"]}"'
-        old_note = f'"怎麼核對": "{order["怎麼核對"]}"'
-        if text.count(old_checked) != 1 or text.count(old_note) != 1:
-            print("錯誤 stroke-order.json checked/怎麼核對 行找不到或不只一行", file=sys.stderr); sys.exit(1)
-        text = text.replace(old_checked, f'"checked": "{order["checked"] + "".join(new_checked)}"')
-        text = text.replace(old_note, old_note[:-1] + "。2027-01-01：康軒四上第1-4課新字遨秒偕嶺宿逐筆對部件先後（遨敖部同熬、辶部同邀切分重排，秒禾+少、偕亻+皆、嶺山+領、宿宀+佰照部件順序），加進 checked\"")
-        order_path.write_text(text, encoding="utf-8")
+        save_volume_patch("data/stroke-order.json", "kangxuan-g4-a", {"checked": "".join(new_checked)}, str(ROOT))
         print("stroke-order checked 補", "".join(new_checked))
     errors = []
+    # 已學字：照各冊 content-index 分片 ready 課的課檔 chars（index.json 不存 git）
     learned = set()
-    for g in index["grades"]:
-        if g["grade"] == 4: continue
-        for t in g.get("terms") or []:
-            for e in t.get("lessons") or []:
-                if e.get("ready"): learned |= set(e.get("chars") or "")
+    for shard_path in sorted((ROOT / "data/content-index.d").glob("*.json")):
+        shard = json.load(open(shard_path, encoding="utf-8"))
+        if shard["grade"] == 4: continue
+        for e in shard["lessons"]:
+            if e.get("ready"):
+                lesson = json.load(open(ROOT / "public" / e["file"], encoding="utf-8"))
+                learned |= {c["char"] for c in lesson["chars"]}
     new_entries = []
     for L in src["lessons"]:
         lid = L["id"]; icon = ICONS[lid]
@@ -327,9 +392,9 @@ def main():
                "title": L["title"], "theme": L["theme"], "groups": groups, "chars": chars_out,
                "quizzes": quizzes, "story": story, "examples": examples, "dictation": dictation}
         json.dump(out, open(ROOT/f"public/content/{lid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        new_entries.append({"id": lid, "term": "上", "lesson": L["lesson"], "title": L["title"],
-            "chars": "".join(order), "ready": False, "theme": L["theme"], "icon": icon,
-            "file": f"content/{lid}.json", "publisher": "kangxuan"})
+        # 分片只寫 id/file/icon/ready，theme 與課檔相同不寫（gen-content-index 照課檔算）
+        new_entries.append({"id": lid, "file": f"content/{lid}.json",
+            "icon": icon, "ready": False})
         # art manifest 本課條目（先移除舊的同課條目再加，合併式）
         manifest["entries"] = [e for e in manifest["entries"] if e.get("lesson") != lid]
         def add(eid, kind, art, maxb, screens):
@@ -348,46 +413,44 @@ def main():
                 maxb, ["課程地圖"])
         learned |= set(order)
         print(lid, L["title"], len(order), "字", sum(len(q["items"]) for q in quizzes), "題 ready:false")
-    # index 合併：四年級上移除舊 kangxuan 條目後尾端加新條目，重算兩數
-    for g in index["grades"]:
-        if g["grade"] != 4: continue
-        for t in g["terms"]:
-            if t["term"] == "上":
-                t["lessons"] = [e for e in t["lessons"] if e.get("publisher") != "kangxuan"] + new_entries
-        g["lessonCount"] = sum(len(t["lessons"]) for t in g["terms"])
-        g["charCount"] = sum(len(e.get("chars") or "") for t in g["terms"] for e in t["lessons"])
-    json.dump(index, open(ROOT/"public/content/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 分片：本冊課次照 content-src 全寫（第9-12課加入 src 後自動補齊），
+    # public/content/index.json 不存 git、不寫回（gen-derived 照分片產生）
+    shard = {"publisher": "kangxuan", "grade": 4, "term": "上", "group": 0,
+             "order": 2, "lessons": new_entries}
+    shard_path = ROOT / "data/content-index.d/kangxuan-g4-a.json"
+    shard_path.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(shard, open(shard_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(shard_path, "a", encoding="utf-8").write("\n")
     for b in books["books"]:
         if b["bookId"] == "kangxuan-g4-a":
             b["status"] = "in-progress"
-            b["source"]["gaps"] = ["刷次未查", "第5-12課圖文未備（逐課補齊中）", "語音未接線（等 Mac 統一錄，看板卡1544）"]
-    json.dump(books, open(ROOT/"data/expansion/books.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            b["source"]["gaps"] = ["刷次未查", "第9-12課圖文未備（逐課補齊中）", "語音未接線（等 Mac 統一錄，看板卡1544）"]
+    save_volume_patch("data/expansion/books.json", "kangxuan-g4-a", {"books": [b for b in books["books"] if b["bookId"]=="kangxuan-g4-a"]}, str(ROOT))
     counts = {}
     for e in manifest["entries"]: counts[e["kind"]] = counts.get(e["kind"], 0) + 1
     manifest["total"] = len(manifest["entries"]); manifest["counts"] = counts
-    json.dump(manifest, open(ROOT/"docs/art/manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save_volume_patch("docs/art/manifest.json", "kangxuan-g4-a", {"entries": [e for e in manifest["entries"] if str(e.get("lesson") or "").startswith("kangxuan-g4-a-") or str(e.get("id") or "").startswith("bg/map-kangxuan-g4-a-")]}, str(ROOT))
     # source-registry 同步：art/kangxuan-g4 manifestCount 照 manifest 實際條目數
     registry_path = ROOT/"docs/source-registry.json"
-    registry = json.load(open(registry_path, encoding="utf-8"))
+    registry = load_shared_json("docs/source-registry.json", str(ROOT))
     book_count = sum(1 for e in manifest["entries"] if str(e.get("lesson") or "").startswith("kangxuan-g4-"))
     for d in registry["declarations"]:
         if d.get("kind") == "art" and d.get("book") == "kangxuan-g4" and d.get("manifestCount") != book_count:
-            text = registry_path.read_text(encoding="utf-8")
-            old = f'"manifestCount": {d["manifestCount"]},'
-            if text.count(old) != 1:
-                print("錯誤 source-registry manifestCount 行不只一行", file=sys.stderr); sys.exit(1)
-            registry_path.write_text(text.replace(old, f'"manifestCount": {book_count},'), encoding="utf-8")
+            save_volume_patch("docs/source-registry.json", "kangxuan-g4", {"declarations": [{**d, "manifestCount": book_count}]}, str(ROOT))
             print("source-registry art/kangxuan-g4 manifestCount", d["manifestCount"], "->", book_count)
-    # 拼詞詞表同步：本課詞不在 word-known 的加進 read（詞已逐個讀過、注音照簡編本首列）
-    known_path = ROOT/"data/word-known.json"
-    known = json.load(open(known_path, encoding="utf-8"))
-    known_set = set(known["dictionary"]) | set(known["read"])
+    # 拼詞詞表同步：本課詞不在 word-known（原檔＋本冊 .d 檔合併）的加進
+    # 本冊 .d 檔 read（看板卡1571 原檔凍結；詞已逐個讀過、注音照簡編本首列）
+    known = json.load(open(ROOT/"data/word-known.json", encoding="utf-8"))
+    known_d_path = ROOT/"data/word-known.d/kangxuan-g4-a.json"
+    known_d = json.load(open(known_d_path, encoding="utf-8")) if known_d_path.exists() else {"read": []}
+    known_set = set(known["dictionary"]) | set(known["read"]) | set(known_d.get("read", []))
     new_words = sorted({w for L in src["lessons"] for c in L["chars"]
                         for w, _ in [c["mainWord"]] + list(c["moreWords"]) if w not in known_set})
     if new_words:
-        known["read"] = sorted(known["read"] + new_words)
-        known_path.write_text(json.dumps(known, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-        print("word-known read 補", len(new_words), "詞")
+        known_d["read"] = sorted(set(known_d.get("read", [])) | set(new_words))
+        known_d_path.parent.mkdir(parents=True, exist_ok=True)
+        known_d_path.write_text(json.dumps(known_d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print("word-known.d/kangxuan-g4-a read 補", len(new_words), "詞")
     print(f"REVIEW {len(base.REVIEW)}")
     for r in base.REVIEW[:50]: print("REVIEW", r)
     if base.REVIEW: errors.append(f"REVIEW 未核對 {len(base.REVIEW)}")

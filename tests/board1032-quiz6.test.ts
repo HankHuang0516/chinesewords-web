@@ -32,7 +32,8 @@ describe('board1032 quiz 6-char prompt size', () => {
         if (Array.isArray(o.ruby) && o.ruby.length === 6 && 'sentence' in o && 'blank' in o) {
           byWalk.push(`${id}/${o.sentence}/${o.blank}`);
         }
-        Object.values(o).forEach((x) => walk(x, id));
+        // quizBank 是 quizzes 的衍生複本，同一題會再出現一次，不重複算
+        Object.entries(o).forEach(([k, x]) => { if (k !== 'quizBank') walk(x, id); });
       }
     };
     for (const f of readdirSync(dir)) {

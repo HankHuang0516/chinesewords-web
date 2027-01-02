@@ -118,7 +118,7 @@ describe('字卡念的句子和新錄音（12/25）', () => {
     expect(entries.filter((e) => olds.has(e.text)).map((e) => e.text)).toEqual([]);
     const news = new Map(all.map((x) => [x.new, x.char]));
     const cards = lessons.flatMap((l) => l.chars.filter((c) => news.get(c.say) === c.char).map((c) => ({ id: l.id, say: c.say })));
-    expect(cards).toHaveLength(44); // 12/26：「曲」照課文〈詠鵝〉改念 ㄑㄩ，不再用「歌曲的曲」
+    expect(cards).toHaveLength(45); // 12/26：「曲」照課文〈詠鵝〉改念 ㄑㄩ，不再用「歌曲的曲」；看板卡 1548 康軒三上第2課「晃」搖搖晃晃的晃加 1 張，錄音借南一二下
     for (const { id, say } of cards) expect(readFileSync(`public/voice/${recording(id, say)}`).length, `${id} ${say}`).toBeGreaterThan(1000);
   });
 

@@ -1,0 +1,93 @@
+{
+ "publisher": "hanlin",
+ "grade": 4,
+ "term": "下",
+ "group": 1,
+ "order": 1,
+ "lessons": [
+  {
+   "id": "hanlin-g4-b-l01",
+   "file": "content/hanlin-g4-b-l01.json",
+   "icon": "🦆",
+   "ready": true,
+   "theme": "稻間鴨：稻田裡的小鴨子"
+  },
+  {
+   "id": "hanlin-g4-b-l02",
+   "file": "content/hanlin-g4-b-l02.json",
+   "icon": "🏫",
+   "ready": true,
+   "theme": "綠色魔法學校：綠意盎然的校園"
+  },
+  {
+   "id": "hanlin-g4-b-l03",
+   "file": "content/hanlin-g4-b-l03.json",
+   "icon": "🐆",
+   "ready": true,
+   "theme": "石虎兄妹：山林裡的石虎兄妹"
+  },
+  {
+   "id": "hanlin-g4-b-l04",
+   "file": "content/hanlin-g4-b-l04.json",
+   "icon": "🗿",
+   "ready": true,
+   "theme": "阿里棒棒：山林裡的傳說"
+  },
+  {
+   "id": "hanlin-g4-b-l05",
+   "file": "content/hanlin-g4-b-l05.json",
+   "icon": "🎈",
+   "ready": true,
+   "theme": "快樂兒童日：小朋友歡樂慶祝"
+  },
+  {
+   "id": "hanlin-g4-b-l06",
+   "file": "content/hanlin-g4-b-l06.json",
+   "icon": "🌻",
+   "ready": true,
+   "theme": "阿公的秘密：阿公的花園"
+  },
+  {
+   "id": "hanlin-g4-b-l07",
+   "file": "content/hanlin-g4-b-l07.json",
+   "icon": "⚾",
+   "ready": true,
+   "theme": "棒球英雄夢：小球員的棒球夢"
+  },
+  {
+   "id": "hanlin-g4-b-l08",
+   "file": "content/hanlin-g4-b-l08.json",
+   "icon": "🏟️",
+   "ready": true,
+   "theme": "夢幻全壘打：球場上的全壘打"
+  },
+  {
+   "id": "hanlin-g4-b-l09",
+   "file": "content/hanlin-g4-b-l09.json",
+   "icon": "🚲",
+   "ready": true,
+   "theme": "單車遊日月潭：騎單車環湖"
+  },
+  {
+   "id": "hanlin-g4-b-l10",
+   "file": "content/hanlin-g4-b-l10.json",
+   "icon": "🪭",
+   "ready": true,
+   "theme": "孫悟空三借芭蕉扇：猴王與芭蕉扇"
+  },
+  {
+   "id": "hanlin-g4-b-l11",
+   "file": "content/hanlin-g4-b-l11.json",
+   "icon": "🍃",
+   "ready": true,
+   "theme": "最後一片葉子：牆上最後一片葉子"
+  },
+  {
+   "id": "hanlin-g4-b-l12",
+   "file": "content/hanlin-g4-b-l12.json",
+   "icon": "📚",
+   "ready": true,
+   "theme": "閱讀課：小朋友開心閱讀"
+  }
+ ]
+}

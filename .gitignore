@@ -6,3 +6,8 @@ test-results/
 playwright-report/
 __pycache__/
 *.tsbuildinfo
+# 看板卡 1571：自動產生的詞表／例外表，不存 git（scripts/gen-derived.mjs）
+src/story/story-words.json
+src/story/sentence-words.json
+src/speech/say-reading-exceptions.json
+public/content/index.json

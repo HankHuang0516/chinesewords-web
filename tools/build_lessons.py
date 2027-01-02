@@ -3,7 +3,7 @@
 輸出：public/content/k1-0N.json、docs/lessons/k1-0N.md、docs/review-zhuyin.md；檢查不過就 exit 1。
 改教材只改 tools/content_src.py，再跑這支；不要手改 public/content 的 JSON。"""
 import json, re, sys, os, importlib.util
-from shared_data import load_shared_json
+from shared_data import load_shared_json, update_content_index_volume
 root = sys.argv[1]
 spec = importlib.util.spec_from_file_location('content_src', os.path.join(root, 'tools/content_src.py'))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
@@ -247,7 +247,7 @@ index = {
                 'terms': _terms if g['grade'] == 1 else []}
                for g in base['grades']],
 }
-json.dump(index, open(os.path.join(root, 'public/content/index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for _t,_s in (('上','a'),('下','b')): update_content_index_volume('kangxuan-g1-'+_s, [e for e in INDEX if e['term']==_t], root)
 print('課程清單：一年級', len(INDEX), '課，已有教材', sum(e['ready'] for e in INDEX), '課')
 # 注音核對清單（去重）
 groups = {}
