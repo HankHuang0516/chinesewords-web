@@ -19,8 +19,9 @@ describe('看板卡 1632 錄音文字對照', () => {
       '豬', '竹', '煮', '柱', '第一聲', '第二聲', '第三聲', '第四聲',
       '聽一聽，是第幾聲？', '把兩個音拼起來，念念看。',
       '聽一聽，拼的是哪一個？', '看圖，把音拼出來。',
+      '聽一聽，是哪一個？', '跟著念一次。',
     ];
-    expect(delivered).toHaveLength(23);
+    expect(delivered).toHaveLength(25);
     const texts = new Set(Object.values(ADVANCED_VOICE_TEXT));
     for (const t of delivered) expect(texts.has(t)).toBe(true);
   });
