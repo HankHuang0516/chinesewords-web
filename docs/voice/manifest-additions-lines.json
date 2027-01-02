@@ -2498,5 +2498,709 @@
    }
   ],
   "alias": true
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-01",
+  "text": "徒步",
+  "zhuyin": "ㄊㄨˊ ㄅㄨˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-02",
+  "text": "紮營",
+  "zhuyin": "ㄓㄚˊ ㄧㄥˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-01",
+  "text": "篷，帳篷的篷",
+  "zhuyin": "ㄆㄥˊ， ㄓㄤˋ ㄆㄥˊ ˙ㄉㄜ ㄆㄥˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-02",
+  "text": "徒，徒步的徒",
+  "zhuyin": "ㄊㄨˊ， ㄊㄨˊ ㄅㄨˋ ˙ㄉㄜ ㄊㄨˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-03",
+  "text": "浩，浩瀚的浩",
+  "zhuyin": "ㄏㄠˋ， ㄏㄠˋ ㄏㄢˋ ˙ㄉㄜ ㄏㄠˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-04",
+  "text": "瀚，浩瀚的瀚",
+  "zhuyin": "ㄏㄢˋ， ㄏㄠˋ ㄏㄢˋ ˙ㄉㄜ ㄏㄢˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-01",
+  "text": "嶄新",
+  "zhuyin": "ㄓㄢˇ ㄒㄧㄣ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-chart-01",
+  "text": "恭，恭喜的恭",
+  "zhuyin": "ㄍㄨㄥ， ㄍㄨㄥ ㄒㄧˇ ˙ㄉㄜ ㄍㄨㄥ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-chart-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-05",
+  "text": "斜，斜陽的斜",
+  "zhuyin": "ㄒㄧㄝˊ， ㄒㄧㄝˊ ㄧㄤˊ ˙ㄉㄜ ㄒㄧㄝˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-03",
+  "text": "斜陽",
+  "zhuyin": "ㄒㄧㄝˊ ㄧㄤˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-06",
+  "text": "閣，閣樓的閣",
+  "zhuyin": "ㄍㄜˊ， ㄍㄜˊ ㄌㄡˊ ˙ㄉㄜ ㄍㄜˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-04",
+  "text": "閣樓",
+  "zhuyin": "ㄍㄜˊ ㄌㄡˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-07",
+  "text": "匱，匱乏的匱",
+  "zhuyin": "ㄎㄨㄟˋ， ㄎㄨㄟˋ ㄈㄚˊ ˙ㄉㄜ ㄎㄨㄟˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-05",
+  "text": "匱乏",
+  "zhuyin": "ㄎㄨㄟˋ ㄈㄚˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-01",
+  "text": "雖然物資匱乏，他仍愛讀書。",
+  "zhuyin": "ㄙㄨㄟ ㄖㄢˊ ㄨˋ ㄗ ㄎㄨㄟˋ ㄈㄚˊ， ㄊㄚ ㄖㄥˊ ㄞˋ ㄉㄨˊ ㄕㄨ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-08",
+  "text": "攤，書攤的攤",
+  "zhuyin": "ㄊㄢ， ㄕㄨ ㄊㄢ ˙ㄉㄜ ㄊㄢ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-08.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-06",
+  "text": "書攤",
+  "zhuyin": "ㄕㄨ ㄊㄢ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-02",
+  "text": "舊書攤上堆滿了故事書。",
+  "zhuyin": "ㄐㄧㄡˋ ㄕㄨ ㄊㄢ ㄕㄤˋ ㄉㄨㄟ ㄇㄢˇ ˙ㄌㄜ ㄍㄨˋ ㄕˋ ㄕㄨ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-09",
+  "text": "冥，冥想的冥",
+  "zhuyin": "ㄇㄧㄥˊ， ㄇㄧㄥˊ ㄒㄧㄤˇ ˙ㄉㄜ ㄇㄧㄥˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-09.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-07",
+  "text": "冥想",
+  "zhuyin": "ㄇㄧㄥˊ ㄒㄧㄤˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-03",
+  "text": "他閉上眼睛冥想，整理思緒。",
+  "zhuyin": "ㄊㄚ ㄅㄧˋ ㄕㄤˋ ㄧㄢˇ ㄐㄧㄥ ㄇㄧㄥˊ ㄒㄧㄤˇ， ㄓㄥˇ ㄌㄧˇ ㄙ ㄒㄩˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-04",
+  "text": "他在房裡搭帳篷，假裝露營。",
+  "zhuyin": "ㄊㄚ ㄗㄞˋ ㄈㄤˊ ㄌㄧˇ ㄉㄚ ㄓㄤˋ ㄆㄥˊ， ㄐㄧㄚˇ ㄓㄨㄤ ㄌㄨˋ ㄧㄥˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-05",
+  "text": "他徒步走過山路，欣賞風景。",
+  "zhuyin": "ㄊㄚ ㄊㄨˊ ㄅㄨˋ ㄗㄡˇ ㄍㄨㄛˋ ㄕㄢ ㄌㄨˋ， ㄒㄧㄣ ㄕㄤˇ ㄈㄥ ㄐㄧㄥˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-10",
+  "text": "籌，籌備的籌",
+  "zhuyin": "ㄔㄡˊ， ㄔㄡˊ ㄅㄟˋ ˙ㄉㄜ ㄔㄡˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-10.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-08",
+  "text": "籌備",
+  "zhuyin": "ㄔㄡˊ ㄅㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-08.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-06",
+  "text": "大家籌備已久的旅行終於成行。",
+  "zhuyin": "ㄉㄚˋ ㄐㄧㄚ ㄔㄡˊ ㄅㄟˋ ㄧˇ ㄐㄧㄡˇ ˙ㄉㄜ ㄌㄩˇ ㄒㄧㄥˊ ㄓㄨㄥ ㄩˊ ㄔㄥˊ ㄒㄧㄥˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-11",
+  "text": "脈，山脈的脈",
+  "zhuyin": "ㄇㄞˋ， ㄕㄢ ㄇㄞˋ ˙ㄉㄜ ㄇㄞˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-11.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-09",
+  "text": "山脈",
+  "zhuyin": "ㄕㄢ ㄇㄞˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-09.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-07",
+  "text": "遠方的山脈連綿不斷。",
+  "zhuyin": "ㄩㄢˇ ㄈㄤ ˙ㄉㄜ ㄕㄢ ㄇㄞˋ ㄌㄧㄢˊ ㄇㄧㄢˊ ㄅㄨˋ ㄉㄨㄢˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-08",
+  "text": "我們在湖邊紮營過夜。",
+  "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄗㄞˋ ㄏㄨˊ ㄅㄧㄢ ㄓㄚˊ ㄧㄥˊ ㄍㄨㄛˋ ㄧㄝˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-08.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-10",
+  "text": "窸窣",
+  "zhuyin": "ㄒㄧ ㄙㄨˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-10.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-09",
+  "text": "草叢裡傳來窸窣的聲音。",
+  "zhuyin": "ㄘㄠˇ ㄘㄨㄥˊ ㄌㄧˇ ㄔㄨㄢˊ ㄌㄞˊ ㄒㄧ ㄙㄨˋ ˙ㄉㄜ ㄕㄥ ㄧㄣ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-09.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-chart-12",
+  "text": "窣，窸窣的窣",
+  "zhuyin": "ㄙㄨˋ， ㄒㄧ ㄙㄨˋ ˙ㄉㄜ ㄙㄨˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-chart-12.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-10",
+  "text": "夜裡窸窣作響，原來是小貓。",
+  "zhuyin": "ㄧㄝˋ ㄌㄧˇ ㄒㄧ ㄙㄨˋ ㄗㄨㄛˋ ㄒㄧㄤˇ， ㄩㄢˊ ㄌㄞˊ ㄕˋ ㄒㄧㄠˇ ㄇㄠ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-10.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-wordt-11",
+  "text": "誦經",
+  "zhuyin": "ㄙㄨㄥˋ ㄐㄧㄥ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-wordt-11.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-11",
+  "text": "他夢想探索宇宙的奧祕。",
+  "zhuyin": "ㄊㄚ ㄇㄥˋ ㄒㄧㄤˇ ㄊㄢˋ ㄙㄨㄛˇ ㄩˇ ㄓㄡˋ ˙ㄉㄜ ㄠˋ ㄇㄧˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-11.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-01",
+  "text": "瞻，瞻前顧後的瞻",
+  "zhuyin": "ㄓㄢ， ㄓㄢ ㄑㄧㄢˊ ㄍㄨˋ ㄏㄡˋ ˙ㄉㄜ ㄓㄢ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-02",
+  "text": "瞻前顧後",
+  "zhuyin": "ㄓㄢ ㄑㄧㄢˊ ㄍㄨˋ ㄏㄡˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-01",
+  "text": "做決定時瞻前顧後，才能周全。",
+  "zhuyin": "ㄗㄨㄛˋ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄕˊ ㄓㄢ ㄑㄧㄢˊ ㄍㄨˋ ㄏㄡˋ， ㄘㄞˊ ㄋㄥˊ ㄓㄡ ㄑㄩㄢˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-02",
+  "text": "愚，愚笨的愚",
+  "zhuyin": "ㄩˊ， ㄩˊ ㄅㄣˋ ˙ㄉㄜ ㄩˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-03",
+  "text": "汲，汲取的汲",
+  "zhuyin": "ㄐㄧˊ， ㄐㄧˊ ㄑㄩˇ ˙ㄉㄜ ㄐㄧˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-03",
+  "text": "汲取",
+  "zhuyin": "ㄐㄧˊ ㄑㄩˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-02",
+  "text": "從書中汲取知識，是快樂的事。",
+  "zhuyin": "ㄘㄨㄥˊ ㄕㄨ ㄓㄨㄥ ㄐㄧˊ ㄑㄩˇ ㄓ ㄕˋ， ㄕˋ ㄎㄨㄞˋ ㄌㄜˋ ˙ㄉㄜ ㄕˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-04",
+  "text": "庶，富庶的庶",
+  "zhuyin": "ㄕㄨˋ， ㄈㄨˋ ㄕㄨˋ ˙ㄉㄜ ㄕㄨˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-04",
+  "text": "富庶",
+  "zhuyin": "ㄈㄨˋ ㄕㄨˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-03",
+  "text": "這座小鎮富庶又熱鬧。",
+  "zhuyin": "ㄓㄜˋ ㄗㄨㄛˋ ㄒㄧㄠˇ ㄓㄣˋ ㄈㄨˋ ㄕㄨˋ ㄧㄡˋ ㄖㄜˋ ㄋㄠˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-05",
+  "text": "鍥而不捨",
+  "zhuyin": "ㄑㄧㄝˋ ㄦˊ ㄅㄨˋ ㄕㄜˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-06",
+  "text": "垮下",
+  "zhuyin": "ㄎㄨㄚˇ ㄒㄧㄚˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-05",
+  "text": "輩，長輩的輩",
+  "zhuyin": "ㄅㄟˋ， ㄓㄤˇ ㄅㄟˋ ˙ㄉㄜ ㄅㄟˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-07",
+  "text": "長輩",
+  "zhuyin": "ㄓㄤˇ ㄅㄟˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-04",
+  "text": "他用積木構築一座城堡。",
+  "zhuyin": "ㄊㄚ ㄩㄥˋ ㄐㄧ ㄇㄨˋ ㄍㄡˋ ㄓㄨˊ ㄧ ㄗㄨㄛˋ ㄔㄥˊ ㄅㄠˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-06",
+  "text": "坪，草坪的坪",
+  "zhuyin": "ㄆㄧㄥˊ， ㄘㄠˇ ㄆㄧㄥˊ ˙ㄉㄜ ㄆㄧㄥˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-08",
+  "text": "草坪",
+  "zhuyin": "ㄘㄠˇ ㄆㄧㄥˊ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-08.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-07",
+  "text": "貫，全神貫注的貫",
+  "zhuyin": "ㄍㄨㄢˋ， ㄑㄩㄢˊ ㄕㄣˊ ㄍㄨㄢˋ ㄓㄨˋ ˙ㄉㄜ ㄍㄨㄢˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-09",
+  "text": "全神貫注",
+  "zhuyin": "ㄑㄩㄢˊ ㄕㄣˊ ㄍㄨㄢˋ ㄓㄨˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-09.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-chart-08",
+  "text": "拓，拓展的拓",
+  "zhuyin": "ㄊㄨㄛˋ， ㄊㄨㄛˋ ㄓㄢˇ ˙ㄉㄜ ㄊㄨㄛˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-chart-08.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-wordt-10",
+  "text": "拓展",
+  "zhuyin": "ㄊㄨㄛˋ ㄓㄢˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-wordt-10.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-05",
+  "text": "閱讀能拓展我們的視野。",
+  "zhuyin": "ㄩㄝˋ ㄉㄨˊ ㄋㄥˊ ㄊㄨㄛˋ ㄓㄢˇ ㄨㄛˇ ˙ㄇㄣ ˙ㄉㄜ ㄕˋ ㄧㄝˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-01",
+  "text": "恭喜你完成這次挑戰！",
+  "zhuyin": "ㄍㄨㄥ ㄒㄧˇ ㄋㄧˇ ㄨㄢˊ ㄔㄥˊ ㄓㄜˋ ㄘˋ ㄊㄧㄠˇ ㄓㄢˋ！",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-chart-02",
+  "text": "份，身份的份",
+  "zhuyin": "ㄈㄣˋ， ㄕㄣ ㄈㄣˋ ˙ㄉㄜ ㄈㄣˋ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-chart-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-wordt-01",
+  "text": "身份",
+  "zhuyin": "ㄕㄣ ㄈㄣˋ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-wordt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-02",
+  "text": "他以探險家的身份出發。",
+  "zhuyin": "ㄊㄚ ㄧˇ ㄊㄢˋ ㄒㄧㄢˇ ㄐㄧㄚ ˙ㄉㄜ ㄕㄣ ㄈㄣˋ ㄔㄨ ㄈㄚ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-03",
+  "text": "路上布滿荊棘，也要勇敢前行。",
+  "zhuyin": "ㄌㄨˋ ㄕㄤˋ ㄅㄨˋ ㄇㄢˇ ㄐㄧㄥ ㄐㄧˊ， ㄧㄝˇ ㄧㄠˋ ㄩㄥˇ ㄍㄢˇ ㄑㄧㄢˊ ㄒㄧㄥˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-04",
+  "text": "他小心避開荊棘，繼續往前走。",
+  "zhuyin": "ㄊㄚ ㄒㄧㄠˇ ㄒㄧㄣ ㄅㄧˋ ㄎㄞ ㄐㄧㄥ ㄐㄧˊ， ㄐㄧˋ ㄒㄩˋ ㄨㄤˇ ㄑㄧㄢˊ ㄗㄡˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-chart-03",
+  "text": "俗，風俗的俗",
+  "zhuyin": "ㄙㄨˊ， ㄈㄥ ㄙㄨˊ ˙ㄉㄜ ㄙㄨˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-chart-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-05",
+  "text": "遇到窘境時，要冷靜想辦法。",
+  "zhuyin": "ㄩˋ ㄉㄠˋ ㄐㄩㄥˇ ㄐㄧㄥˋ ㄕˊ， ㄧㄠˋ ㄌㄥˇ ㄐㄧㄥˋ ㄒㄧㄤˇ ㄅㄢˋ ㄈㄚˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-06",
+  "text": "他的探險生涯從今天開始。",
+  "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄊㄢˋ ㄒㄧㄢˇ ㄕㄥ ㄧㄚˊ ㄘㄨㄥˊ ㄐㄧㄣ ㄊㄧㄢ ㄎㄞ ㄕˇ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-wordt-02",
+  "text": "曙光",
+  "zhuyin": "ㄕㄨˋ ㄍㄨㄤ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-wordt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-chart-04",
+  "text": "帆，揚帆的帆",
+  "zhuyin": "ㄈㄢˊ， ㄧㄤˊ ㄈㄢˊ ˙ㄉㄜ ㄈㄢˊ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-chart-04.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-sentt-07",
+  "text": "小船揚帆，朝著夢想出發。",
+  "zhuyin": "ㄒㄧㄠˇ ㄔㄨㄢˊ ㄧㄤˊ ㄈㄢˊ， ㄔㄠˊ ˙ㄓㄜ ㄇㄥˋ ㄒㄧㄤˇ ㄔㄨ ㄈㄚ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-sentt-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-chart-05",
+  "text": "槳，船槳的槳",
+  "zhuyin": "ㄐㄧㄤˇ， ㄔㄨㄢˊ ㄐㄧㄤˇ ˙ㄉㄜ ㄐㄧㄤˇ",
+  "kind": "char",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-chart-05.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-wordt-03",
+  "text": "船槳",
+  "zhuyin": "ㄔㄨㄢˊ ㄐㄧㄤˇ",
+  "kind": "word",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-wordt-03.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-quizt-01",
+  "text": "他握緊船槳，用力划水。",
+  "zhuyin": "ㄊㄚ ㄨㄛˋ ㄐㄧㄣˇ ㄔㄨㄢˊ ㄐㄧㄤˇ， ㄩㄥˋ ㄌㄧˋ ㄏㄨㄚˊ ㄕㄨㄟˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-quizt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-storyt-01",
+  "text": "他在帳篷裡背誦詩句，夢想徒步走過山脈。",
+  "zhuyin": "ㄊㄚ ㄗㄞˋ ㄓㄤˋ ㄆㄥˊ ㄌㄧˇ ㄅㄟˋ ㄙㄨㄥˋ ㄕ ㄐㄩˋ， ㄇㄥˋ ㄒㄧㄤˇ ㄊㄨˊ ㄅㄨˋ ㄗㄡˇ ㄍㄨㄛˋ ㄕㄢ ㄇㄞˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-storyt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-storyt-01",
+  "text": "她在草坪上做了一雙紙翅膀。",
+  "zhuyin": "ㄊㄚ ㄗㄞˋ ㄘㄠˇ ㄆㄧㄥˊ ㄕㄤˋ ㄗㄨㄛˋ ˙ㄌㄜ ㄧ ㄕㄨㄤ ㄓˇ ㄔˋ ㄅㄤˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-storyt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-storyt-02",
+  "text": "從書中汲取知識，她全神貫注改良翅膀。",
+  "zhuyin": "ㄘㄨㄥˊ ㄕㄨ ㄓㄨㄥ ㄐㄧˊ ㄑㄩˇ ㄓ ㄕˋ， ㄊㄚ ㄑㄩㄢˊ ㄕㄣˊ ㄍㄨㄢˋ ㄓㄨˋ ㄍㄞˇ ㄌㄧㄤˊ ㄔˋ ㄅㄤˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-storyt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-storyt-01",
+  "text": "路上荊棘密布，他小心避開繼續前行。",
+  "zhuyin": "ㄌㄨˋ ㄕㄤˋ ㄐㄧㄥ ㄐㄧˊ ㄇㄧˋ ㄅㄨˋ， ㄊㄚ ㄒㄧㄠˇ ㄒㄧㄣ ㄅㄧˋ ㄎㄞ ㄐㄧˋ ㄒㄩˋ ㄑㄧㄢˊ ㄒㄧㄥˊ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-storyt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-storyt-02",
+  "text": "小船揚帆，他握緊船槳朝夢想划去。",
+  "zhuyin": "ㄒㄧㄠˇ ㄔㄨㄢˊ ㄧㄤˊ ㄈㄢˊ， ㄊㄚ ㄨㄛˋ ㄐㄧㄣˇ ㄔㄨㄢˊ ㄐㄧㄤˇ ㄔㄠˊ ㄇㄥˋ ㄒㄧㄤˇ ㄏㄨㄚˊ ㄑㄩˋ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-storyt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-12",
+  "text": "他在閣樓裡搭了一個讀書小天地。",
+  "zhuyin": "ㄊㄚ ㄗㄞˋ ㄍㄜˊ ㄌㄡˊ ㄌㄧˇ ㄉㄚ ˙ㄌㄜ ㄧ ˙ㄍㄜ ㄉㄨˊ ㄕㄨ ㄒㄧㄠˇ ㄊㄧㄢ ㄉㄧˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-12.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-sentt-13",
+  "text": "浩瀚的星空讓人著迷。",
+  "zhuyin": "ㄏㄠˋ ㄏㄢˋ ˙ㄉㄜ ㄒㄧㄥ ㄎㄨㄥ ㄖㄤˋ ㄖㄣˊ ㄓㄠˊ ㄇㄧˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-sentt-13.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-06",
+  "text": "他不怕顯得愚笨，勇敢發問。",
+  "zhuyin": "ㄊㄚ ㄅㄨˋ ㄆㄚˋ ㄒㄧㄢˇ ˙ㄉㄜ ㄩˊ ㄅㄣˋ， ㄩㄥˇ ㄍㄢˇ ㄈㄚ ㄨㄣˋ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-06.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-07",
+  "text": "鍥而不捨地練習，終能成功。",
+  "zhuyin": "ㄑㄧㄝˋ ㄦˊ ㄅㄨˋ ㄕㄜˇ ˙ㄉㄜ ㄌㄧㄢˋ ㄒㄧˊ， ㄓㄨㄥ ㄋㄥˊ ㄔㄥˊ ㄍㄨㄥ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-07.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-08",
+  "text": "他穿上嶄新的鞋子去上學。",
+  "zhuyin": "ㄊㄚ ㄔㄨㄢ ㄕㄤˋ ㄓㄢˇ ㄒㄧㄣ ˙ㄉㄜ ㄒㄧㄝˊ ˙ㄗ ㄑㄩˋ ㄕㄤˋ ㄒㄩㄝˊ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-08.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-sentt-09",
+  "text": "孩子們在草坪上放風箏。",
+  "zhuyin": "ㄏㄞˊ ˙ㄗ ˙ㄇㄣ ㄗㄞˋ ㄘㄠˇ ㄆㄧㄥˊ ㄕㄤˋ ㄈㄤˋ ㄈㄥ ㄓㄥ。",
+  "kind": "sentence",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-sentt-09.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-quizt-01",
+  "text": "奶奶做的羊羹香甜可口。",
+  "zhuyin": "ㄋㄞˇ ˙ㄋㄞ ㄗㄨㄛˋ ˙ㄉㄜ ㄧㄤˊ ㄍㄥ ㄒㄧㄤ ㄊㄧㄢˊ ㄎㄜˇ ㄎㄡˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-quizt-01.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l08-quizt-02",
+  "text": "他全神貫注地做紙翅膀。",
+  "zhuyin": "ㄊㄚ ㄑㄩㄢˊ ㄕㄣˊ ㄍㄨㄢˋ ㄓㄨˋ ˙ㄉㄜ ㄗㄨㄛˋ ㄓˇ ㄔˋ ㄅㄤˇ。",
+  "kind": "quiz",
+  "lesson": "kangxuan-g6-b-l08",
+  "file": "public/voice/kangxuan-g6-b-l08/kangxuan-g6-b-l08-quizt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l07-storyt-02",
+  "text": "他籌備已久的少年夢，從閱讀開始。",
+  "zhuyin": "ㄊㄚ ㄔㄡˊ ㄅㄟˋ ㄧˇ ㄐㄧㄡˇ ˙ㄉㄜ ㄕㄠˋ ㄋㄧㄢˊ ㄇㄥˋ， ㄘㄨㄥˊ ㄩㄝˋ ㄉㄨˊ ㄎㄞ ㄕˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l07",
+  "file": "public/voice/kangxuan-g6-b-l07/kangxuan-g6-b-l07-storyt-02.mp3"
+ },
+ {
+  "id": "kangxuan-g6-b-l09-storyt-03",
+  "text": "天邊露出曙光，他決定出發探險。",
+  "zhuyin": "ㄊㄧㄢ ㄅㄧㄢ ㄌㄡˋ ㄔㄨ ㄕㄨˋ ㄍㄨㄤ， ㄊㄚ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄔㄨ ㄈㄚ ㄊㄢˋ ㄒㄧㄢˇ。",
+  "kind": "story",
+  "lesson": "kangxuan-g6-b-l09",
+  "file": "public/voice/kangxuan-g6-b-l09/kangxuan-g6-b-l09-storyt-03.mp3"
  }
 ]
