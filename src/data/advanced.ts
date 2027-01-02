@@ -78,20 +78,33 @@ function toneLevel(
 }
 
 const blendRows: Record<number, [string, string, string, string[], string][]> = {
-  16: [['巴','ㄅㄚ','S16-01',['ㄅ','ㄚ'],'爸'],['趴','ㄆㄚ','S16-02',['ㄆ','ㄚ'],'爬'],['媽','ㄇㄚ','S16-03',['ㄇ','ㄚ'],'巴'],['發','ㄈㄚ','S16-04',['ㄈ','ㄚ'],'髮'],['爸','ㄅㄚˋ','W16-01',['ㄅ','ㄚˋ'],'巴'],['爬','ㄆㄚˊ','W16-02',['ㄆ','ㄚˊ'],'趴'],['髮','ㄈㄚˇ','W16-03',['ㄈ','ㄚˇ'],'發'],['媽','ㄇㄚ','W11-01',['ㄇ','ㄚ'],'巴']],
+  // Mac 2027-01-02 23:20：爬／髮錄音沒過不再用，第 16 關改用巴趴媽發爸怕
+  // （ㄅㄆㄇㄈ都有）；媽／發各出現兩次補足題數，怕圖 pa4。
+  16: [['巴','ㄅㄚ','S16-01',['ㄅ','ㄚ'],'爸'],['趴','ㄆㄚ','S16-02',['ㄆ','ㄚ'],'怕'],['媽','ㄇㄚ','S16-03',['ㄇ','ㄚ'],'巴'],['發','ㄈㄚ','S16-04',['ㄈ','ㄚ'],'怕'],['爸','ㄅㄚˋ','W16-01',['ㄅ','ㄚˋ'],'巴'],['怕','ㄆㄚˋ','W16-02',['ㄆ','ㄚˋ'],'趴'],['媽','ㄇㄚ','W11-01',['ㄇ','ㄚ'],'爸'],['發','ㄈㄚ','S16-04',['ㄈ','ㄚ'],'巴']],
   17: [['搭','ㄉㄚ','S17-01',['ㄉ','ㄚ'],'大'],['他','ㄊㄚ','S17-02',['ㄊ','ㄚ'],'拿'],['拿','ㄋㄚ','S17-03',['ㄋ','ㄚ'],'拉'],['拉','ㄌㄚ','S17-04',['ㄌ','ㄚ'],'搭'],['大','ㄉㄚˋ','W17-01',['ㄉ','ㄚˋ'],'搭'],['他','ㄊㄚ','W17-02',['ㄊ','ㄚ'],'大'],['拿','ㄋㄚˊ','W17-03',['ㄋ','ㄚˊ'],'拉'],['辣','ㄌㄚˋ','W17-04',['ㄌ','ㄚˋ'],'大']],
   18: [['嘎','ㄍㄚ','S18-01',['ㄍ','ㄚ'],'哥'],['咖','ㄎㄚ','S18-02',['ㄎ','ㄚ'],'渴'],['哈','ㄏㄚ','S18-03',['ㄏ','ㄚ'],'喝'],['哥','ㄍㄜ','W18-01',['ㄍ','ㄜ'],'嘎'],['渴','ㄎㄜˇ','W18-02',['ㄎ','ㄜˇ'],'咖'],['喝','ㄏㄜ','W18-03',['ㄏ','ㄜ'],'哈'],['嘎','ㄍㄚ','S18-01',['ㄍ','ㄚ'],'哈'],['哈','ㄏㄚ','S18-03',['ㄏ','ㄚ'],'嘎']],
   19: [['知','ㄓ','SYM-ㄓ',['ㄓ'],'吃'],['吃','ㄔ','SYM-ㄔ',['ㄔ'],'詩'],['詩','ㄕ','SYM-ㄕ',['ㄕ'],'日'],['日','ㄖˋ','W19-04',['ㄖˋ'],'知'],['資','ㄗ','SYM-ㄗ',['ㄗ'],'次'],['次','ㄘˋ','W19-06',['ㄘˋ'],'思'],['思','ㄙ','SYM-ㄙ',['ㄙ'],'資'],['知','ㄓ','SYM-ㄓ',['ㄓ'],'日']],
+};
+/** 兩拼詞圖（已生成者）；缺圖字不掛 artId，音圖齊前該關不 ready。 */
+const blendArt: Record<string, string> = {
+  爸: 'bpmf-advanced/ba4', 怕: 'bpmf-advanced/pa4', 弟: 'bpmf-advanced/di4',
+  兔: 'bpmf-advanced/tu4', 鹿: 'bpmf-advanced/lu4', 梨: 'bpmf-advanced/li2',
+  他: 'bpmf-advanced/ta', 哥: 'bpmf-advanced/ge', 喝: 'bpmf-advanced/he',
+  知: 'bpmf-advanced/zhi', 吃: 'bpmf-advanced/chi', 詩: 'bpmf-advanced/shi',
+  日: 'bpmf-advanced/ri4', 資: 'bpmf-advanced/zi', 次: 'bpmf-advanced/ci4',
+  思: 'bpmf-advanced/si',
 };
 function blendLevel(lesson: number, title: string): AdvancedLevel {
   const rows = blendRows[lesson];
   const questions = rows.map(([label, zhuyin, voice, blocks, other], i) =>
     q(lesson, i + 1, i % 3 === 2 ? 'listen-spelling' : 'blend-blocks', label, zhuyin, voice,
-      [pic(label, label, zhuyin), pic(other, other)], label, blocks));
+      [pic(label, label, zhuyin, blendArt[label]), pic(other, other, undefined, blendArt[other])], label, blocks));
   questions.push(q(lesson, 9, 'picture-spell', rows[4][0], rows[4][1], rows[4][2],
-    [pic(rows[4][0], rows[4][0], rows[4][1]), pic(rows[5][0], rows[5][0], rows[5][1])], rows[4][0], rows[4][3]));
+    [pic(rows[4][0], rows[4][0], rows[4][1], blendArt[rows[4][0]]),
+     pic(rows[5][0], rows[5][0], rows[5][1], blendArt[rows[5][0]])], rows[4][0], rows[4][3]));
   questions.push(q(lesson, 10, 'listen-spelling', rows[0][0], rows[0][1], rows[0][2],
-    [pic(rows[0][0], rows[0][0], rows[0][1]), pic(rows[1][0], rows[1][0], rows[1][1])], rows[0][0], rows[0][3]));
+    [pic(rows[0][0], rows[0][0], rows[0][1], blendArt[rows[0][0]]),
+     pic(rows[1][0], rows[1][0], rows[1][1], blendArt[rows[1][0]])], rows[0][0], rows[0][3]));
   return { id: `bpmf-${lesson}`, lesson, title, section: '兩塊拼', ready: false, questions };
 }
 function bossLevel(lesson: 15 | 20, source: AdvancedLevel[]): AdvancedLevel {
