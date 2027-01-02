@@ -1,0 +1,63 @@
+{
+ "publisher": "kangxuan",
+ "grade": 6,
+ "term": "下",
+ "group": 1,
+ "order": 2,
+ "lessons": [
+  {
+   "id": "kangxuan-g6-b-l01",
+   "file": "content/kangxuan-g6-b-l01.json",
+   "icon": "🦎",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l02",
+   "file": "content/kangxuan-g6-b-l02.json",
+   "icon": "🏔️",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l03",
+   "file": "content/kangxuan-g6-b-l03.json",
+   "icon": "☀️",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l04",
+   "file": "content/kangxuan-g6-b-l04.json",
+   "icon": "🌇",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l05",
+   "file": "content/kangxuan-g6-b-l05.json",
+   "icon": "🦪",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l06",
+   "file": "content/kangxuan-g6-b-l06.json",
+   "icon": "🍭",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l07",
+   "file": "content/kangxuan-g6-b-l07.json",
+   "icon": "🌌",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l08",
+   "file": "content/kangxuan-g6-b-l08.json",
+   "icon": "🪽",
+   "ready": false
+  },
+  {
+   "id": "kangxuan-g6-b-l09",
+   "file": "content/kangxuan-g6-b-l09.json",
+   "icon": "⛵",
+   "ready": false
+  }
+ ]
+}

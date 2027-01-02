@@ -285,7 +285,9 @@ const manifest = {
   counts,
   entries,
 };
-mkdirSync(join(root, 'docs/art'), { recursive: true });
-writeFileSync(join(root, 'docs/art/manifest.json'), JSON.stringify(manifest, null, 1) + '\n');
+// 看板卡 1571 寫入端遷移：不整檔覆寫 manifest.json（會洗掉各冊 .d 與 word 條目），
+// 只把本次產生的 entries 寫進 docs/art/manifest.d/generated.json，讀時合併。
+mkdirSync(join(root, 'docs/art/manifest.d'), { recursive: true });
+writeFileSync(join(root, 'docs/art/manifest.d/generated.json'), JSON.stringify({ entries }, null, 1) + '\n');
 
 console.log(`manifest total ${entries.length}`, counts);

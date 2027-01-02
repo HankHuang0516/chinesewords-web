@@ -242,8 +242,9 @@ export function Home({
     const total = [...l.chars].length;
     const label = l.lesson === 0 ? '首課' : `第 ${l.lesson} 課`;
     const asset=String(i % 6 + 1);
-    // A narrow two-column row cannot fit a long title at the standard type size.
-    const wideTitle = [...l.title].length >= 8; // 8字在135%字級窄卡會裁（看板卡1555 l09）
+    // A narrow two-column row cannot fit an 8-character title once the
+    // system type size is enlarged (390px at 135% clips it by 21px).
+    const wideTitle = [...l.title].length >= 8;
     const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
     return (
       <button

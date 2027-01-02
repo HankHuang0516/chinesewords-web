@@ -2946,8 +2946,8 @@
    "book": "hanlin-g5",
    "sourceDoc": "docs/voice/hanlin-g5-source.md",
    "status": "registered",
-   "manifestCount": 2954,
-   "note": "#1022 老師補錄 +1；拼句換句 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +7；#809 老師補錄 +2；#809 老師補錄 +653"
+   "manifestCount": 3057,
+   "note": "#1022 老師補錄 +1；拼句換句 老師補錄 +1；巡檢 老師補錄 +1；#809 老師補錄 +7；#809 老師補錄 +2；#809 老師補錄 +653；小測驗 老師補錄 +103"
   },
   {
    "kind": "voice",
@@ -3494,7 +3494,7 @@
    "book": "kangxuan-g4",
    "sourceDoc": "docs/art/kangxuan-g4-source.md",
    "status": "registered",
-   "manifestCount": 184,
+   "manifestCount": 276,
    "note": "2027-01-01 四下第1-4課92張AI生成；補課時同步更新manifestCount"
   },
   {
@@ -3505,6 +3505,14 @@
    "sourceDoc": "docs/art/kangxuan-g6-b-source.md",
    "unknownIds": [],
    "pendingIds": []
+  },
+  {
+   "kind": "voice",
+   "book": "kangxuan-g6",
+   "sourceDoc": "docs/voice/kangxuan-g6-source.md",
+   "manifestCount": 125,
+   "status": "registered",
+   "note": "#1544 老師補錄 +125"
   }
  ],
  "provenance": {

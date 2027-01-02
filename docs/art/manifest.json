@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15260,
+ "total": 15482,
  "counts": {
   "介面圖示": 92,
-  "課卡圖示": 300,
-  "生字句子圖": 5737,
+  "課卡圖示": 304,
+  "生字句子圖": 5903,
   "測驗圖": 2429,
-  "故事圖": 1869,
-  "背景圖": 536,
+  "故事圖": 1913,
+  "背景圖": 544,
   "語詞句子圖": 270,
   "拼詞圖": 4027
  },
@@ -169447,6 +169447,1436 @@
    ]
   },
   {
+   "id": "kangxuan-g6-b-l01/1kz2jff",
+   "path": "public/art/kangxuan-g6-b-l01/1kz2jff.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "熱帶島嶼與海洋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1em65i6",
+   "path": "public/art/kangxuan-g6-b-l01/1em65i6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "樹上的狐猴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1ypkglo",
+   "path": "public/art/kangxuan-g6-b-l01/1ypkglo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "吉普車在紅土路奔馳",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1drrkvx",
+   "path": "public/art/kangxuan-g6-b-l01/1drrkvx.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "山路上的小巴士",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1mbs3xq",
+   "path": "public/art/kangxuan-g6-b-l01/1mbs3xq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "熱鬧的市場攤位",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1nwqx0h",
+   "path": "public/art/kangxuan-g6-b-l01/1nwqx0h.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "魚的鱗片特寫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/0vd6o9s",
+   "path": "public/art/kangxuan-g6-b-l01/0vd6o9s.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "手中的錢幣",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/13unb3p",
+   "path": "public/art/kangxuan-g6-b-l01/13unb3p.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "寧靜的村莊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1a6ednq",
+   "path": "public/art/kangxuan-g6-b-l01/1a6ednq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "受保護的狐猴",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/11mjxut",
+   "path": "public/art/kangxuan-g6-b-l01/11mjxut.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "小狐猴向媽媽撒嬌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/13k7ugh",
+   "path": "public/art/kangxuan-g6-b-l01/13k7ugh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "鳥掠過樹梢",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/0u4zxda",
+   "path": "public/art/kangxuan-g6-b-l01/0u4zxda.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "狐猴在樹上覓食",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1pmmxpu",
+   "path": "public/art/kangxuan-g6-b-l01/1pmmxpu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "有禮貌的嚮導",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/09tbndg",
+   "path": "public/art/kangxuan-g6-b-l01/09tbndg.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "霧氣迷濛的森林",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1u2xnyg",
+   "path": "public/art/kangxuan-g6-b-l01/1u2xnyg.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "唱歌的男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1sp4qlw",
+   "path": "public/art/kangxuan-g6-b-l01/1sp4qlw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "凌晨的日出",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1jdbtns",
+   "path": "public/art/kangxuan-g6-b-l01/1jdbtns.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "快斷落的樹枝",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1biyhca",
+   "path": "public/art/kangxuan-g6-b-l01/1biyhca.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "故事《狐猴的島》第2頁：清晨霧氣迷濛，我們凌晨出發。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1mglkp4",
+   "path": "public/art/kangxuan-g6-b-l01/1mglkp4.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "故事《狐猴的島》第3頁：吉普車在紅土路上奔馳，經過寧靜的村莊。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1w12fkg",
+   "path": "public/art/kangxuan-g6-b-l01/1w12fkg.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "故事《狐猴的島》第4頁：市場攤位櫛比鱗次，大家興奮地逛著。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l01/1a56ae5",
+   "path": "public/art/kangxuan-g6-b-l01/1a56ae5.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l01",
+   "art": "故事《狐猴的島》第5頁：瀕危的狐猴需要保護，我們約定一起守護牠。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0h2oghx",
+   "path": "public/art/kangxuan-g6-b-l02/0h2oghx.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "古城遺址",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1qhyvqp",
+   "path": "public/art/kangxuan-g6-b-l02/1qhyvqp.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "星空下的古城",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1j5aq9s",
+   "path": "public/art/kangxuan-g6-b-l02/1j5aq9s.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "雲霧中的秘魯古城",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1twtgwl",
+   "path": "public/art/kangxuan-g6-b-l02/1twtgwl.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "小心爬石階的孩子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1qw2ve2",
+   "path": "public/art/kangxuan-g6-b-l02/1qw2ve2.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "璀璨的星空",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0rbsloj",
+   "path": "public/art/kangxuan-g6-b-l02/0rbsloj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "山城的燈火",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1lbpcd7",
+   "path": "public/art/kangxuan-g6-b-l02/1lbpcd7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "坐在石牆邊吹風",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0mn5sy6",
+   "path": "public/art/kangxuan-g6-b-l02/0mn5sy6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "登上山頂歡呼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0yfbwqk",
+   "path": "public/art/kangxuan-g6-b-l02/0yfbwqk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "安靜的古城街道",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0acd0qi",
+   "path": "public/art/kangxuan-g6-b-l02/0acd0qi.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "層層梯田",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1frk24r",
+   "path": "public/art/kangxuan-g6-b-l02/1frk24r.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "站在高處看雲海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/05fnro2",
+   "path": "public/art/kangxuan-g6-b-l02/05fnro2.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "翻湧的雲海",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/013stsw",
+   "path": "public/art/kangxuan-g6-b-l02/013stsw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "堆砌的石牆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0rcyfyw",
+   "path": "public/art/kangxuan-g6-b-l02/0rcyfyw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "山坡梯田",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0hg1b3a",
+   "path": "public/art/kangxuan-g6-b-l02/0hg1b3a.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "緊密的石牆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1xyjpfv",
+   "path": "public/art/kangxuan-g6-b-l02/1xyjpfv.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "繩子拴在木樁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/11dy9z4",
+   "path": "public/art/kangxuan-g6-b-l02/11dy9z4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "聽故事的孩子們",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1byaxl4",
+   "path": "public/art/kangxuan-g6-b-l02/1byaxl4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "回眸揮手的女孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/1pzld6x",
+   "path": "public/art/kangxuan-g6-b-l02/1pzld6x.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "金黃的銀杏葉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0l4c2iw",
+   "path": "public/art/kangxuan-g6-b-l02/0l4c2iw.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "故事《雲端古城》第2頁：石牆用大石頭堆砌，不用水泥也不倒。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0cgepoj",
+   "path": "public/art/kangxuan-g6-b-l02/0cgepoj.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "故事《雲端古城》第3頁：梯田一層一層，井然有序。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/05tjz2j",
+   "path": "public/art/kangxuan-g6-b-l02/05tjz2j.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "故事《雲端古城》第4頁：夜裡星空璀璨，美得令人屏息。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l02/0lo1ngh",
+   "path": "public/art/kangxuan-g6-b-l02/0lo1ngh.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l02",
+   "art": "故事《雲端古城》第5頁：我們坐在石牆邊，愜意地看雲海翻湧。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1cmmd3g",
+   "path": "public/art/kangxuan-g6-b-l03/1cmmd3g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "雲霧中的仙島",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/0m4etl5",
+   "path": "public/art/kangxuan-g6-b-l03/0m4etl5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "瑞士山城",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1hi1v9y",
+   "path": "public/art/kangxuan-g6-b-l03/1hi1v9y.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "雲霧散開見山城",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/188b19g",
+   "path": "public/art/kangxuan-g6-b-l03/188b19g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "開心的女孩看成績",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1pubx2h",
+   "path": "public/art/kangxuan-g6-b-l03/1pubx2h.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "通往山頂的路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/09j9q4b",
+   "path": "public/art/kangxuan-g6-b-l03/09j9q4b.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "火山爆發",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/08srze0",
+   "path": "public/art/kangxuan-g6-b-l03/08srze0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "太陽能板",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1oh15cq",
+   "path": "public/art/kangxuan-g6-b-l03/1oh15cq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "市政大樓與綠樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1fcqek8",
+   "path": "public/art/kangxuan-g6-b-l03/1fcqek8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "收購咖啡豆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/0ki9fw9",
+   "path": "public/art/kangxuan-g6-b-l03/0ki9fw9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "騎腳踏車上學",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1l6rska",
+   "path": "public/art/kangxuan-g6-b-l03/1l6rska.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "騎馬的騎士",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/13neor6",
+   "path": "public/art/kangxuan-g6-b-l03/13neor6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "海岸旁的火車",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/10z2odg",
+   "path": "public/art/kangxuan-g6-b-l03/10z2odg.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "冰箱裡的飯菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/02zoiup",
+   "path": "public/art/kangxuan-g6-b-l03/02zoiup.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "草地上玩耍的孩子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/0f228y6",
+   "path": "public/art/kangxuan-g6-b-l03/0f228y6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "打乒乓球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/00x5wxo",
+   "path": "public/art/kangxuan-g6-b-l03/00x5wxo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "彈跳的乒乓球",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1dpic73",
+   "path": "public/art/kangxuan-g6-b-l03/1dpic73.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "放鬆的男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/10uxo3e",
+   "path": "public/art/kangxuan-g6-b-l03/10uxo3e.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "山路護欄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1w2vq0m",
+   "path": "public/art/kangxuan-g6-b-l03/1w2vq0m.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "故事《太陽之城》第2頁：孩子們在草地上嬉戲，還打乒乓球。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/0ger7co",
+   "path": "public/art/kangxuan-g6-b-l03/0ger7co.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "故事《太陽之城》第3頁：太陽能板供應小鎮的電力。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/1nhkedv",
+   "path": "public/art/kangxuan-g6-b-l03/1nhkedv.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "故事《太陽之城》第4頁：騎腳踏車上學可以減碳，又健康。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l03/08qi9d7",
+   "path": "public/art/kangxuan-g6-b-l03/08qi9d7.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l03",
+   "art": "故事《太陽之城》第5頁：完成旅程後，大家輕鬆地笑了。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1apjbo5",
+   "path": "public/art/kangxuan-g6-b-l04/1apjbo5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "古城城牆與青山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/03nqis5",
+   "path": "public/art/kangxuan-g6-b-l04/03nqis5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "背行囊踏上旅途",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1pxksg5",
+   "path": "public/art/kangxuan-g6-b-l04/1pxksg5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "城外道別",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1ln8dui",
+   "path": "public/art/kangxuan-g6-b-l04/1ln8dui.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "風吹樹林",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0d6ioyu",
+   "path": "public/art/kangxuan-g6-b-l04/0d6ioyu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "清澈溪水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1cnn30l",
+   "path": "public/art/kangxuan-g6-b-l04/1cnn30l.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "向老師辭行",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1fp6zao",
+   "path": "public/art/kangxuan-g6-b-l04/1fp6zao.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "石橋橫跨河流",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/13rd7q6",
+   "path": "public/art/kangxuan-g6-b-l04/13rd7q6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "尋找朋友足跡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0tx6344",
+   "path": "public/art/kangxuan-g6-b-l04/0tx6344.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "老友重逢擁抱",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0wwtp3f",
+   "path": "public/art/kangxuan-g6-b-l04/0wwtp3f.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "寫詩抒發情感",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0gmzw1d",
+   "path": "public/art/kangxuan-g6-b-l04/0gmzw1d.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "湖面小船漂泊",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0anuwhu",
+   "path": "public/art/kangxuan-g6-b-l04/0anuwhu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "夕陽餘暉山坡",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0dfgpe5",
+   "path": "public/art/kangxuan-g6-b-l04/0dfgpe5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "真摯笑容",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1sybu4i",
+   "path": "public/art/kangxuan-g6-b-l04/1sybu4i.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "朋友牽手夕陽下",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1ehqqda",
+   "path": "public/art/kangxuan-g6-b-l04/1ehqqda.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "故事《城外送別》第2頁：朋友背起行囊，踏上前往遠方的征途。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/1joil75",
+   "path": "public/art/kangxuan-g6-b-l04/1joil75.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "故事《城外送別》第3頁：風吹樹林蕭蕭作響，溪水清澈見底。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/00vr0to",
+   "path": "public/art/kangxuan-g6-b-l04/00vr0to.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "故事《城外送別》第4頁：兩人在石橋邊辭行，約定多年後重逢。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l04/0d9c542",
+   "path": "public/art/kangxuan-g6-b-l04/0d9c542.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l04",
+   "art": "故事《城外送別》第5頁：夕陽餘暉下，他們揮手道別，友誼長存。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1d7e48e",
+   "path": "public/art/kangxuan-g6-b-l05/1d7e48e.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "蚵架與蚵仔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/08l2jy7",
+   "path": "public/art/kangxuan-g6-b-l05/08l2jy7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "嬸嬸煮菜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1vtdi4p",
+   "path": "public/art/kangxuan-g6-b-l05/1vtdi4p.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "漁船靠攏碼頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0vms71d",
+   "path": "public/art/kangxuan-g6-b-l05/0vms71d.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "握鋤頭把柄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1bzn0zf",
+   "path": "public/art/kangxuan-g6-b-l05/1bzn0zf.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "小鴨走路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1s0ph8d",
+   "path": "public/art/kangxuan-g6-b-l05/1s0ph8d.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "綁繩結",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0zutsi3",
+   "path": "public/art/kangxuan-g6-b-l05/0zutsi3.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "疲倦的男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1eyj8rh",
+   "path": "public/art/kangxuan-g6-b-l05/1eyj8rh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "疲憊的漁民",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0xdmct4",
+   "path": "public/art/kangxuan-g6-b-l05/0xdmct4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "鈔票放進錢包",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0u68qnj",
+   "path": "public/art/kangxuan-g6-b-l05/0u68qnj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "剖開蚵殼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1uxec4j",
+   "path": "public/art/kangxuan-g6-b-l05/1uxec4j.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "海面蚵棚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1hk5urc",
+   "path": "public/art/kangxuan-g6-b-l05/1hk5urc.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "布包粽子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0fut3ma",
+   "path": "public/art/kangxuan-g6-b-l05/0fut3ma.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "海裡木樁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0emb236",
+   "path": "public/art/kangxuan-g6-b-l05/0emb236.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "警察巡邏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/0667ggz",
+   "path": "public/art/kangxuan-g6-b-l05/0667ggz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "春雨後大地",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/10jqzav",
+   "path": "public/art/kangxuan-g6-b-l05/10jqzav.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "小貓豎耳朵",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/16636ub",
+   "path": "public/art/kangxuan-g6-b-l05/16636ub.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "記者採訪蚵鄉",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/03yym4k",
+   "path": "public/art/kangxuan-g6-b-l05/03yym4k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "沸騰的鍋水",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/132igwb",
+   "path": "public/art/kangxuan-g6-b-l05/132igwb.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "夕陽蚵棚如畫",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1ofitu3",
+   "path": "public/art/kangxuan-g6-b-l05/1ofitu3.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "故事《蚵鄉清晨》第2頁：嬸嬸剖開蚵殼，取出肥美的蚵肉。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1w28tu8",
+   "path": "public/art/kangxuan-g6-b-l05/1w28tu8.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "故事《蚵鄉清晨》第3頁：海面上蚵棚一排排，木樁立在水裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1tfjpjd",
+   "path": "public/art/kangxuan-g6-b-l05/1tfjpjd.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "故事《蚵鄉清晨》第4頁：鍋裡的水沸騰了，蚵仔湯香氣四溢。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l05/1l3u5oz",
+   "path": "public/art/kangxuan-g6-b-l05/1l3u5oz.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l05",
+   "art": "故事《蚵鄉清晨》第5頁：夕陽下蚵棚宛如一幅畫，蚵鄉真美。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1naz1pd",
+   "path": "public/art/kangxuan-g6-b-l06/1naz1pd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "碧綠稻田",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0aej2rd",
+   "path": "public/art/kangxuan-g6-b-l06/0aej2rd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "鳳凰木綠蔭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0umokx9",
+   "path": "public/art/kangxuan-g6-b-l06/0umokx9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "火紅鳳凰花",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1qoj4x7",
+   "path": "public/art/kangxuan-g6-b-l06/1qoj4x7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "校園鳳凰木",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/111ftv8",
+   "path": "public/art/kangxuan-g6-b-l06/111ftv8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "山巔看小鎮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/19ue17g",
+   "path": "public/art/kangxuan-g6-b-l06/19ue17g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "留戀校園的學生",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1ya7jf8",
+   "path": "public/art/kangxuan-g6-b-l06/1ya7jf8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "綠蔭下吃棉花糖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1h48ahd",
+   "path": "public/art/kangxuan-g6-b-l06/1h48ahd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "奶奶紡車紡線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/12hp3gz",
+   "path": "public/art/kangxuan-g6-b-l06/12hp3gz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "經緯交錯的布",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0xokai5",
+   "path": "public/art/kangxuan-g6-b-l06/0xokai5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "纖細糖絲棉花糖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0da6ys1",
+   "path": "public/art/kangxuan-g6-b-l06/0da6ys1.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "炊煙裊裊小鎮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/00xr3mh",
+   "path": "public/art/kangxuan-g6-b-l06/00xr3mh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "短袖外套",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/11k0060",
+   "path": "public/art/kangxuan-g6-b-l06/11k0060.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "鋁罐回收",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1wnhlkq",
+   "path": "public/art/kangxuan-g6-b-l06/1wnhlkq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "河邊工廠煙囪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/01oxsxo",
+   "path": "public/art/kangxuan-g6-b-l06/01oxsxo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "練習書法",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/19wgs0u",
+   "path": "public/art/kangxuan-g6-b-l06/19wgs0u.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "猶豫的男孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0yqbvpk",
+   "path": "public/art/kangxuan-g6-b-l06/0yqbvpk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "沙漏與夕陽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1i0gvq6",
+   "path": "public/art/kangxuan-g6-b-l06/1i0gvq6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "飛逝的時光",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0hi2uet",
+   "path": "public/art/kangxuan-g6-b-l06/0hi2uet.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "有雀斑的女孩",
+   "maxBytes": 61440,
+   "screens": [
+    "生字句子"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/15gs3ow",
+   "path": "public/art/kangxuan-g6-b-l06/15gs3ow.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "故事《棉花糖的夏天》第2頁：一株鳳凰木枝葉扶疏，遮出綠蔭。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0dfyq5q",
+   "path": "public/art/kangxuan-g6-b-l06/0dfyq5q.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "故事《棉花糖的夏天》第3頁：我們在樹下吃棉花糖，糖絲纖細柔軟。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/0mo9lku",
+   "path": "public/art/kangxuan-g6-b-l06/0mo9lku.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "故事《棉花糖的夏天》第4頁：奶奶說起紡車的故事，光陰飛逝。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
+   "id": "kangxuan-g6-b-l06/1pfgnru",
+   "path": "public/art/kangxuan-g6-b-l06/1pfgnru.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g6-b-l06",
+   "art": "故事《棉花糖的夏天》第5頁：畢業前夕，大家留戀這片綠蔭與童年。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事"
+   ]
+  },
+  {
    "id": "kangxuan-g4-b-l01/cover",
    "path": "public/art/kangxuan-g4-b-l01/cover.webp",
    "kind": "課卡圖示",
@@ -171585,6 +173015,1078 @@
    "kind": "背景圖",
    "lesson": "kangxuan-g4-a-l04",
    "art": "《永遠的馬偕》課程地圖全螢幕背景（手機直向 9:19.5）：馬偕在臺灣行醫辦學的故事主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/cover",
+   "path": "public/art/kangxuan-g4-a-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "《假如給我三天光明》課卡圖：珍惜光明與聲音：海倫凱勒的故事",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/16iep12",
+   "path": "public/art/kangxuan-g4-a-l05/16iep12.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：海倫凱勒靠努力完成學業",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/03if6ox",
+   "path": "public/art/kangxuan-g4-a-l05/03if6ox.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：他把鞋帶勒緊才出門跑步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1dvynyo",
+   "path": "public/art/kangxuan-g4-a-l05/1dvynyo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：姐姐每天認真完成作業",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/0e4e8fw",
+   "path": "public/art/kangxuan-g4-a-l05/0e4e8fw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：老師鼓勵我們勇敢發表",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1vrkwng",
+   "path": "public/art/kangxuan-g4-a-l05/1vrkwng.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：清晨的公園十分寧靜",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1f1slst",
+   "path": "public/art/kangxuan-g4-a-l05/1f1slst.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：他注視著黑板上的字",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/0nxf51p",
+   "path": "public/art/kangxuan-g4-a-l05/0nxf51p.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：過馬路要注意來往車輛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1q744sm",
+   "path": "public/art/kangxuan-g4-a-l05/1q744sm.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：她單憑觸覺摸出杯子的形狀",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/08a82o8",
+   "path": "public/art/kangxuan-g4-a-l05/08a82o8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：枝頭冒出小小的蓓蕾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1abppk0",
+   "path": "public/art/kangxuan-g4-a-l05/1abppk0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：花蕾慢慢張開變成花朵",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/18vcdy1",
+   "path": "public/art/kangxuan-g4-a-l05/18vcdy1.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：有任何問題都可以問老師",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1fkracr",
+   "path": "public/art/kangxuan-g4-a-l05/1fkracr.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：客廳鋪著柔軟的地毯",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1e8575v",
+   "path": "public/art/kangxuan-g4-a-l05/1e8575v.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：這雙鞋穿起來很舒適",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1ck668q",
+   "path": "public/art/kangxuan-g4-a-l05/1ck668q.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：花園裡五彩繽紛真美麗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1v9bz8t",
+   "path": "public/art/kangxuan-g4-a-l05/1v9bz8t.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "生活情境：比賽時大家都盡力奔跑",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1fedeiu",
+   "path": "public/art/kangxuan-g4-a-l05/1fedeiu.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "故事《三天的光明》第1頁：小安讀了海倫凱勒的故事，心裡很感動。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/0y8w7qm",
+   "path": "public/art/kangxuan-g4-a-l05/0y8w7qm.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "故事《三天的光明》第2頁：凱勒單憑觸覺認識世界，勵志的故事鼓勵了許多人。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1x2diay",
+   "path": "public/art/kangxuan-g4-a-l05/1x2diay.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "故事《三天的光明》第3頁：他閉上眼睛，寧靜中聽見風聲，注意身邊的聲音。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/1devkf7",
+   "path": "public/art/kangxuan-g4-a-l05/1devkf7.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "故事《三天的光明》第4頁：他摸著地毯，聞到蓓蕾的香氣，覺得任何小事都值得珍惜。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l05/0z3g4ge",
+   "path": "public/art/kangxuan-g4-a-l05/0z3g4ge.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "故事《三天的光明》第5頁：睜開眼，五彩繽紛的世界真美，他決定盡力用心看每一天，保護視力，舒適地讀書，完成學業，問自己何時開始都不晚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l05-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-a-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "《假如給我三天光明》課程地圖全螢幕背景（iPad 橫向 4:3）：珍惜光明與聲音：海倫凱勒的故事主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l05-phone",
+   "path": "public/art/bg/map-kangxuan-g4-a-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l05",
+   "art": "《假如給我三天光明》課程地圖全螢幕背景（手機直向 9:19.5）：珍惜光明與聲音：海倫凱勒的故事主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/cover",
+   "path": "public/art/kangxuan-g4-a-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "《攀登生命的高峰》課卡圖：一步一步爬上高山，挑戰自己",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/1hx7u6b",
+   "path": "public/art/kangxuan-g4-a-l06/1hx7u6b.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：山明水秀的風景真秀麗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0n8kqk5",
+   "path": "public/art/kangxuan-g4-a-l06/0n8kqk5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：老師稱讚他做事認真",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/1v2q9p6",
+   "path": "public/art/kangxuan-g4-a-l06/1v2q9p6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：晴朗的天空讓人心情開朗",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0a2zyml",
+   "path": "public/art/kangxuan-g4-a-l06/0a2zyml.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：週末我們一起去登山",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/1lycr1j",
+   "path": "public/art/kangxuan-g4-a-l06/1lycr1j.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：大家肅穆地站在紀念碑前",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/094k9gl",
+   "path": "public/art/kangxuan-g4-a-l06/094k9gl.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：珠穆朗瑪峰是世界最高峰",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/1cym52k",
+   "path": "public/art/kangxuan-g4-a-l06/1cym52k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：遠處的山峰蓋著白雪",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0km6tjh",
+   "path": "public/art/kangxuan-g4-a-l06/0km6tjh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：母親每天陪我讀書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/1423v7i",
+   "path": "public/art/kangxuan-g4-a-l06/1423v7i.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：山頂的風冷酷又強勁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/05urcsb",
+   "path": "public/art/kangxuan-g4-a-l06/05urcsb.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：磨練讓我們變得更堅強",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0d1kwhf",
+   "path": "public/art/kangxuan-g4-a-l06/0d1kwhf.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：小猴子攀爬到樹頂",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0it1jb9",
+   "path": "public/art/kangxuan-g4-a-l06/0it1jb9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：高山上氧氣比較稀薄",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/1u05mc0",
+   "path": "public/art/kangxuan-g4-a-l06/1u05mc0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：選手每天訓練體力",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/15dp2ky",
+   "path": "public/art/kangxuan-g4-a-l06/15dp2ky.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：溪水從谷底流過",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0t1q6pk",
+   "path": "public/art/kangxuan-g4-a-l06/0t1q6pk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "生活情境：他的歌聲響亮又好聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/10ebvvq",
+   "path": "public/art/kangxuan-g4-a-l06/10ebvvq.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "故事《爬上高峰》第1頁：小宇的母親帶他去爬山，天氣晴朗，心情開朗。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0ocd8kz",
+   "path": "public/art/kangxuan-g4-a-l06/0ocd8kz.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "故事《爬上高峰》第2頁：山路陡峭，冷酷的風吹來，大家肅穆又專心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/17w4c5m",
+   "path": "public/art/kangxuan-g4-a-l06/17w4c5m.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "故事《爬上高峰》第3頁：他們經過谷底，聽見溪水響亮的聲音。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/0xqtvhf",
+   "path": "public/art/kangxuan-g4-a-l06/0xqtvhf.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "故事《爬上高峰》第4頁：訓練和磨練讓小宇一步一步攀登，不怕缺氧。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l06/17cafco",
+   "path": "public/art/kangxuan-g4-a-l06/17cafco.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "故事《爬上高峰》第5頁：站上山峰，他想起珠穆朗瑪峰，秀麗的景色讓他大聲稱讚。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l06-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-a-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "《攀登生命的高峰》課程地圖全螢幕背景（iPad 橫向 4:3）：一步一步爬上高山，挑戰自己主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l06-phone",
+   "path": "public/art/bg/map-kangxuan-g4-a-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l06",
+   "art": "《攀登生命的高峰》課程地圖全螢幕背景（手機直向 9:19.5）：一步一步爬上高山，挑戰自己主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/cover",
+   "path": "public/art/kangxuan-g4-a-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "《美味的一堂課》課卡圖：認識各國美食：咖哩、甩餅、壽司",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0ii3aok",
+   "path": "public/art/kangxuan-g4-a-l07/0ii3aok.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：印度薄餅又香又軟",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/176vy89",
+   "path": "public/art/kangxuan-g4-a-l07/176vy89.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：廚師把餅烙得金黃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0705vie",
+   "path": "public/art/kangxuan-g4-a-l07/0705vie.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：餃子沾醬更好吃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0vf60lk",
+   "path": "public/art/kangxuan-g4-a-l07/0vf60lk.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：咖哩飯是我的最愛",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0udl6ys",
+   "path": "public/art/kangxuan-g4-a-l07/0udl6ys.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：這家咖哩店很有名",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0pbdvf9",
+   "path": "public/art/kangxuan-g4-a-l07/0pbdvf9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：印度菜給我深刻印象",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/064ix34",
+   "path": "public/art/kangxuan-g4-a-l07/064ix34.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：師傅甩餅的動作真快",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/11pp4cw",
+   "path": "public/art/kangxuan-g4-a-l07/11pp4cw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：新鮮食材讓菜更美味",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/1nw8heu",
+   "path": "public/art/kangxuan-g4-a-l07/1nw8heu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：醬料的味道香濃",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/1lytdic",
+   "path": "public/art/kangxuan-g4-a-l07/1lytdic.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：義大利麵條很有嚼勁",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/1ar3er7",
+   "path": "public/art/kangxuan-g4-a-l07/1ar3er7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：熱騰騰的麵條端上桌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/13ircej",
+   "path": "public/art/kangxuan-g4-a-l07/13ircej.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：湯的香味濃郁撲鼻",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/1skrkjo",
+   "path": "public/art/kangxuan-g4-a-l07/1skrkjo.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：壽司上有新鮮的魚片",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0cn4vzg",
+   "path": "public/art/kangxuan-g4-a-l07/0cn4vzg.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：壽司飯加了一點醋",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/1rmwh87",
+   "path": "public/art/kangxuan-g4-a-l07/1rmwh87.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "生活情境：未知的新菜讓人好奇",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0uw3su9",
+   "path": "public/art/kangxuan-g4-a-l07/0uw3su9.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "故事《美味環遊記》第1頁：今天的課要認識印度甩餅，師傅把薄餅烙得金黃。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/15p618n",
+   "path": "public/art/kangxuan-g4-a-l07/15p618n.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "故事《美味環遊記》第2頁：咖哩的香味濃郁，沾醬吃更美味。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/06983ms",
+   "path": "public/art/kangxuan-g4-a-l07/06983ms.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "故事《美味環遊記》第3頁：義大利麵條捲在叉子上，醬料香濃。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/0hohm6k",
+   "path": "public/art/kangxuan-g4-a-l07/0hohm6k.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "故事《美味環遊記》第4頁：日本壽司加了醋，食材新鮮。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l07/02wirjs",
+   "path": "public/art/kangxuan-g4-a-l07/02wirjs.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "故事《美味環遊記》第5頁：未知的新菜一道一道上桌，大家都吃得開心。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l07-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-a-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "《美味的一堂課》課程地圖全螢幕背景（iPad 橫向 4:3）：認識各國美食：咖哩、甩餅、壽司主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l07-phone",
+   "path": "public/art/bg/map-kangxuan-g4-a-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l07",
+   "art": "《美味的一堂課》課程地圖全螢幕背景（手機直向 9:19.5）：認識各國美食：咖哩、甩餅、壽司主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/cover",
+   "path": "public/art/kangxuan-g4-a-l08/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "《建築界的長頸鹿》課卡圖：高樓大廈與連通橋的故事",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/1g2jqxc",
+   "path": "public/art/kangxuan-g4-a-l08/1g2jqxc.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：站在高樓居高臨下看城市",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/11zwrkx",
+   "path": "public/art/kangxuan-g4-a-l08/11zwrkx.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：這棟大樓有五十層",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/11a7qiw",
+   "path": "public/art/kangxuan-g4-a-l08/11a7qiw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：長頸鹿的脖子很長",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/1aioqgy",
+   "path": "public/art/kangxuan-g4-a-l08/1aioqgy.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：高樓代表城市的進步",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/1pxw4xa",
+   "path": "public/art/kangxuan-g4-a-l08/1pxw4xa.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：經濟發展讓城市更繁榮",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0hpix7w",
+   "path": "public/art/kangxuan-g4-a-l08/0hpix7w.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：大樓阻擋了強風",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0br6mdw",
+   "path": "public/art/kangxuan-g4-a-l08/0br6mdw.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：尼龍繩又輕又牢固",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/1ga65qz",
+   "path": "public/art/kangxuan-g4-a-l08/1ga65qz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：機器把鋼材吊上高樓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/1ejmk09",
+   "path": "public/art/kangxuan-g4-a-l08/1ejmk09.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：高樓要能抵抗地震",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0lynzc6",
+   "path": "public/art/kangxuan-g4-a-l08/0lynzc6.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：北京也有許多高樓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0siz4so",
+   "path": "public/art/kangxuan-g4-a-l08/0siz4so.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：晴天時高樓看得更清楚",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/19fwi7r",
+   "path": "public/art/kangxuan-g4-a-l08/19fwi7r.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：雙子塔像兩座高塔",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0m55jo7",
+   "path": "public/art/kangxuan-g4-a-l08/0m55jo7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：通訊讓兩棟大樓相連",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/1e28rne",
+   "path": "public/art/kangxuan-g4-a-l08/1e28rne.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：吉隆坡的夜景很美",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0forwc1",
+   "path": "public/art/kangxuan-g4-a-l08/0forwc1.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "生活情境：連通橋連接兩棟大樓",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0jmvnt2",
+   "path": "public/art/kangxuan-g4-a-l08/0jmvnt2.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "故事《高樓長頸鹿》第1頁：吉隆坡有兩棟大樓，像長頸鹿一樣高。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/11pw0lq",
+   "path": "public/art/kangxuan-g4-a-l08/11pw0lq.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "故事《高樓長頸鹿》第2頁：兩棟樓之間有連通橋，居高臨下看見全城。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0n97hbv",
+   "path": "public/art/kangxuan-g4-a-l08/0n97hbv.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "故事《高樓長頸鹿》第3頁：晴天時，寶塔和北京的高樓故事一起被提起。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/11t4dxp",
+   "path": "public/art/kangxuan-g4-a-l08/11t4dxp.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "故事《高樓長頸鹿》第4頁：高樓能抵抗地震，機器和通訊都很先進。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-a-l08/0wecc6d",
+   "path": "public/art/kangxuan-g4-a-l08/0wecc6d.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "故事《高樓長頸鹿》第5頁：它代表經濟的進步，阻擋風雨，尼龍繩也拉不住它的高。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l08-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-a-l08-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "《建築界的長頸鹿》課程地圖全螢幕背景（iPad 橫向 4:3）：高樓大廈與連通橋的故事主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-a-l08-phone",
+   "path": "public/art/bg/map-kangxuan-g4-a-l08-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-a-l08",
+   "art": "《建築界的長頸鹿》課程地圖全螢幕背景（手機直向 9:19.5）：高樓大廈與連通橋的故事主題的黏土場景，中央留空讓程式畫路線與站點",
    "maxBytes": 184320,
    "screens": [
     "課程地圖"

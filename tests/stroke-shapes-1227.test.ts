@@ -130,7 +130,9 @@ describe('改過的筆畫', () => {
 
 it('逐字核對的紀錄：看過的字都在課本裡，更正過的 8 個字有寫清楚', () => {
   const review = json('data/stroke-review.json') as { viewed: { when: string; chars: string }[]; corrected: Record<string, string>; who: string; source: string };
-  expect(review.viewed.every((v) => v.when.startsWith('2026-') && [...v.chars].every((c) => byChar.has(c)))).toBe(true);
+  // 看板卡1584：when 是逐字核對的紀錄日期，只驗格式不寫死年份，
+  // 之後年份的核對紀錄（例如 2027 年補核）不該讓這支測試變紅。
+  expect(review.viewed.every((v) => /^\d{4}-\d{2}-\d{2}/.test(v.when) && [...v.chars].every((c) => byChar.has(c)))).toBe(true);
   expect(Object.keys(review.corrected).join('')).toBe('謠螞孵髮鬆鬍虛噓');
   const seen = review.viewed.map((v) => v.chars).join('');
   for (const c of Object.keys(review.corrected)) expect(seen, c).toContain(c);

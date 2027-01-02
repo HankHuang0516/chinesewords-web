@@ -273,11 +273,10 @@ export default function App() {
     const { snapshot, pending, current } = readLatestProgress();
     const next = fn(current, snapshot);
     if (next === null) return false;
-    // Never republish a cached exam from a refused read. Keep ordinary
-    // in-memory changes pending until we can check the preceding envelope.
-    const deferExamWrite = !requirePersistence && snapshot.raw === undefined
-      && (current.examSession !== undefined || externalProgressChangedRef.current);
-    const saved = !deferExamWrite && saveProgress(next);
+    // A refused read cannot prove that another tab has not replaced or
+    // cleared progress, even without a delivered storage event or active exam.
+    // Keep ordinary changes pending and fail explicit persistence until readback.
+    const saved = snapshot.raw !== undefined && saveProgress(next);
     if (saved) {
       lastReadRawRef.current = JSON.stringify(next);
       pendingProgressRef.current = null;

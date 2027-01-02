@@ -1,0 +1,81 @@
+{
+ "publisher": "nani",
+ "grade": 1,
+ "term": "下",
+ "group": 1,
+ "order": 1,
+ "lessons": [
+  {
+   "id": "nani-g1-b-l01",
+   "file": "content/nani-g1-b-l01.json",
+   "icon": "🌞",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l02",
+   "file": "content/nani-g1-b-l02.json",
+   "icon": "🌦️",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l03",
+   "file": "content/nani-g1-b-l03.json",
+   "icon": "🎻",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l04",
+   "file": "content/nani-g1-b-l04.json",
+   "icon": "📚",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l05",
+   "file": "content/nani-g1-b-l05.json",
+   "icon": "🎈",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l06",
+   "file": "content/nani-g1-b-l06.json",
+   "icon": "🏠",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l07",
+   "file": "content/nani-g1-b-l07.json",
+   "icon": "🎨",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l08",
+   "file": "content/nani-g1-b-l08.json",
+   "icon": "🐿️",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l09",
+   "file": "content/nani-g1-b-l09.json",
+   "icon": "🧶",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l10",
+   "file": "content/nani-g1-b-l10.json",
+   "icon": "🪷",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l11",
+   "file": "content/nani-g1-b-l11.json",
+   "icon": "🦆",
+   "ready": true
+  },
+  {
+   "id": "nani-g1-b-l12",
+   "file": "content/nani-g1-b-l12.json",
+   "icon": "🍈",
+   "ready": true
+  }
+ ]
+}

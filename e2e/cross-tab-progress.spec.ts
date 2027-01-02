@@ -66,8 +66,11 @@ test('瀏覽器暫時拒絕讀取存檔，結算時間仍保留當前畫面的�
   await page.goto('./#/');
   const total=page.getByTestId('home-quiz-stars');
   await expect(total).toContainText('3 顆星');
+  const snapshot=()=>page.evaluate(k=>JSON.parse((localStorage as any)[k] ?? '{}'),key);
+  const prior=await snapshot();
   await page.evaluate(k=>{
     const read=Storage.prototype.getItem;
+    (window as any).__unit19RestoreRead=()=>{Storage.prototype.getItem=read;};
     Storage.prototype.getItem=function(name){
       if(name===k)throw new DOMException('Synthetic storage unavailable','SecurityError');
       return read.call(this,name);
@@ -75,6 +78,58 @@ test('瀏覽器暫時拒絕讀取存檔，結算時間仍保留當前畫面的�
   },key);
   await page.waitForTimeout(1350);
   await page.evaluate(()=>document.dispatchEvent(new CustomEvent('unit19vis',{detail:false})));
-  await expect.poll(()=>page.evaluate(k=>JSON.parse((localStorage as any)[k] ?? '{}').totalSeconds ?? 0,key)).toBeGreaterThan(0);
+  // A denied read may still permit setItem; do not overwrite an unseen
+  // external snapshot. This formerly required an unsafe immediate write.
+  expect(await snapshot()).toEqual(prior);
   await expect(total).toContainText('3 顆星');
+  await page.evaluate(()=>{
+    (window as any).__unit19RestoreRead();
+    document.dispatchEvent(new CustomEvent('unit19vis',{detail:true}));
+  });
+  await page.waitForTimeout(1350);
+  await page.evaluate(()=>document.dispatchEvent(new CustomEvent('unit19vis',{detail:false})));
+  await expect.poll(async()=> (await snapshot()).totalSeconds ?? 0).toBeGreaterThanOrEqual((prior.totalSeconds ?? 0)+2);
+  expect((await snapshot()).quizStars[id][0]).toBe(3);
+  await expect(total).toContainText('3 顆星');
+});
+
+test('拒讀時未收到外頁新資料通知不得覆寫，恢復後以新紀錄結算', async ({page})=>{
+  await page.addInitScript(({k,id})=>{
+    localStorage.setItem('chinesewords-voice-note-seen','1');
+    localStorage.setItem(k,JSON.stringify({version:1,quizStars:{[id]:[3]},totalSeconds:120}));
+    let visible=true;
+    Object.defineProperty(document,'visibilityState',{get:()=>visible?'visible':'hidden',configurable:true});
+    document.addEventListener('unit19vis',e=>{
+      visible=(e as CustomEvent<boolean>).detail;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+  },{k:key,id});
+  await page.goto('./#/');
+  const total=page.getByTestId('home-quiz-stars');
+  await expect(total).toContainText('3 顆星');
+  const fresh={version:1,quizStars:{[id]:[1]},totalSeconds:300};
+  await page.evaluate(({k,fresh})=>{
+    // Simulate an authoritative external write whose storage event has not
+    // arrived at this tab yet. Test-only synthetic state, no production I/O.
+    localStorage.setItem(k,JSON.stringify(fresh));
+    const read=Storage.prototype.getItem;
+    (window as any).__unit19RestoreRead=()=>{Storage.prototype.getItem=read;};
+    Storage.prototype.getItem=function(name){
+      if(name===k)throw new DOMException('Synthetic storage unavailable','SecurityError');
+      return read.call(this,name);
+    };
+  },{k:key,fresh});
+  await page.waitForTimeout(1350);
+  await page.evaluate(()=>document.dispatchEvent(new CustomEvent('unit19vis',{detail:false})));
+  const snapshot=()=>page.evaluate(k=>JSON.parse((localStorage as any)[k] ?? '{}'),key);
+  expect(await snapshot()).toEqual(fresh);
+  await page.evaluate(()=>{
+    (window as any).__unit19RestoreRead();
+    document.dispatchEvent(new CustomEvent('unit19vis',{detail:true}));
+  });
+  await expect(total).toContainText('1 顆星');
+  await page.waitForTimeout(1350);
+  await page.evaluate(()=>document.dispatchEvent(new CustomEvent('unit19vis',{detail:false})));
+  await expect.poll(async()=> (await snapshot()).totalSeconds ?? 0).toBeGreaterThanOrEqual(301);
+  expect((await snapshot()).quizStars[id][0]).toBe(1);
 });
