@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ADVANCED_LEVELS, answerAdvanced, starsForCorrect, suggestedAdvancedLevel } from '../src/data/advanced';
+import { ADVANCED_LEVELS, ADVANCED_VOICE_TEXT, answerAdvanced, starsForCorrect, suggestedAdvancedLevel } from '../src/data/advanced';
 import { emptyProgress, hasStarted, markStarted, migrate, recordQuiz } from '../src/progress/progress';
 import { deserializeProgress, serializeProgress } from '../src/progress/backup';
 import { isLessonSupportLocked } from '../src/support/lesson-access';
@@ -19,6 +19,17 @@ describe('看板卡 1632 11–20 基礎', () => {
   });
   it('12/13 詞組配對、魔王混合兩輪、答案洗牌、選項不重複', () => {
     const targets = (n: number) => ADVANCED_LEVELS.find((l) => l.lesson === n)!.questions.map((q) => q.target);
+    // Mac 21:53 裁定：罵沒過不再錄，第 11 關拿掉媽／罵，三組撐 10 題。
+    expect(targets(11)).toEqual(['湯','燙','包','抱','豬','柱','湯','抱','豬','燙']);
+    const l11 = ADVANCED_LEVELS.find((l) => l.lesson === 11)!;
+    expect(JSON.stringify(l11)).not.toContain('媽');
+    expect(JSON.stringify(l11)).not.toContain('罵');
+    expect(l11.questions.filter((q) => !q.demo && !q.zhuyin.endsWith('ˋ'))).toHaveLength(4);
+    expect(l11.questions.filter((q) => !q.demo && q.zhuyin.endsWith('ˋ'))).toHaveLength(4);
+    // 全 11–20 關不再需要罵的錄音 W11-02；媽／麻／馬已過，12／13 照用媽。
+    expect(JSON.stringify(ADVANCED_LEVELS)).not.toContain('罵');
+    expect(ADVANCED_VOICE_TEXT['W11-02']).toBeUndefined();
+    expect(targets(14)).toEqual(['媽','抱','湯','燙','麻','糖','馬','躺','包','豬']);
     expect(targets(12)).toEqual(['媽','麻','湯','糖','包','薄','豬','竹','包','豬']);
     expect(targets(13)).toEqual(['媽','馬','湯','躺','包','寶','豬','煮','包','豬']);
     for (const boss of [15, 20]) {
