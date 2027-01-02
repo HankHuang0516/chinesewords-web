@@ -155,10 +155,15 @@ export function answerAdvanced(
 
 /** 語音 ID 對應錄音文字（老師錄音到齊後以文字查錄音索引；查不到不以 TTS 代替）。 */
 export const ADVANCED_VOICE_TEXT: Record<string, string> = {
-  P01: '聽一聽，是哪一個？', P02: '聽一聽，是第幾聲？', P03: '把兩塊拼起來。',
-  P04: '聽一聽，是哪一個拼法？', P05: '看圖，拼拼看。', P06: '跟著念一次。',
+  P01: '聽一聽，是哪一個？', P02: '聽一聽，是第幾聲？',
+  // P03–P05 照 Mac 2027-01-02 交回的錄音文字（cw#998），App 以文字查錄音索引。
+  P03: '把兩個音拼起來，念念看。',
+  P04: '聽一聽，拼的是哪一個？', P05: '看圖，把音拼出來。', P06: '跟著念一次。',
   'T14-01': '第一聲', 'T14-02': '第二聲', 'T14-03': '第三聲', 'T14-04': '第四聲',
 };
 for (const l of ADVANCED_LEVELS) for (const question of l.questions)
   if (!question.targetVoiceId.startsWith('SYM-'))
     ADVANCED_VOICE_TEXT[question.targetVoiceId] = question.target;
+// S17-03 是ㄋㄚ一聲、W17-03 是拿ㄋㄚˊ，題目文字同為「拿」會查到同一支錄音；
+// 照 Mac 2027-01-02 指示把 S17-03 的錄音文字改「ㄋㄚ」分開（題目顯示不變）。
+ADVANCED_VOICE_TEXT['S17-03'] = 'ㄋㄚ';
