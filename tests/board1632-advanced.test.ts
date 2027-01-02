@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ADVANCED_LEVELS, ADVANCED_VOICE_TEXT, answerAdvanced, starsForCorrect, suggestedAdvancedLevel } from '../src/data/advanced';
 import { emptyProgress, hasStarted, markStarted, migrate, recordQuiz } from '../src/progress/progress';
@@ -64,6 +65,16 @@ describe('看板卡 1632 11–20 基礎', () => {
     expect(l19.questions.slice(0, 7).map((q) => q.targetVoiceId))
       .toEqual(['SYM-ㄓ','SYM-ㄔ','SYM-ㄕ','W19-04','SYM-ㄗ','W19-06','SYM-ㄙ']);
     expect(text).toContain('ㄅㄠˊ');
+  });
+  it('選項 artId 對應檔存在（.webp 或待解碼 .webp.b64），ready 開關不破圖', () => {
+    const artIds = new Set<string>();
+    for (const l of ADVANCED_LEVELS) for (const q of l.questions)
+      for (const o of q.options) if (o.artId) artIds.add(o.artId);
+    expect(artIds.size).toBeGreaterThan(0);
+    for (const artId of artIds) {
+      const base = `public/art/${artId}.webp`;
+      expect(existsSync(base) || existsSync(`${base}.b64`), artId).toBe(true);
+    }
   });
   it('評星與提示階梯：示範／語音故障不扣心', () => {
     expect([0,1,2,3,4,5,8].map(starsForCorrect)).toEqual([0,1,1,2,2,3,3]);
