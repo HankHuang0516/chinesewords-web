@@ -341,12 +341,15 @@ export function Home({
               <div className="lesson-grid">
                 {ADVANCED_LEVELS.filter((l) => l.section === section).map((l) => {
                   const stars = progress.quizStars[l.id]?.[0] ?? 0;
+                  // 40 星福利社鎖同 1–10 關：未開始的進階關滿 40 星鎖住，已開始不鎖。
+                  const locked = l.ready && isLessonSupportLocked(progress, l.id, totalStars);
                   return (
-                    <button key={l.id} type="button" className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}`}
+                    <button key={l.id} type="button" className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}${locked ? ' lesson-support-locked' : ''}`}
                       data-testid="advanced-card" data-lesson={l.id} data-ready={String(l.ready)}
+                      data-support-locked={String(locked)}
                       disabled={!l.ready}
-                      onClick={() => onOpenAdvanced?.(l.id)}
-                      aria-label={`第 ${l.lesson} 關 ${l.title}，${l.ready ? '可以玩' : '準備中'}`}>
+                      onClick={() => locked ? setSupportOpen(true) : onOpenAdvanced?.(l.id)}
+                      aria-label={`第 ${l.lesson} 關 ${l.title}，${locked ? '尚未開放' : l.ready ? '可以玩' : '準備中'}`}>
                       <span className="lesson-info">
                         <span className="lesson-text">
                           <span className="lesson-title">{l.title}</span>
@@ -354,7 +357,9 @@ export function Home({
                           {suggested === l.id && <span className="lesson-chars">建議下一關</span>}
                         </span>
                         <span className="lesson-card-bottom">
-                          {stars > 0
+                          {locked
+                            ? <Art id="ui/stage-skins/map-locked" className="lesson-play" decorative />
+                            : stars > 0
                             ? <span className="lesson-stars"><ArtStars count={stars} empty={3 - stars} /></span>
                             : <span className="lesson-notready">{l.ready ? '可以玩' : '準備中'}</span>}
                         </span>

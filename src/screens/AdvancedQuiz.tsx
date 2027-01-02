@@ -4,7 +4,7 @@ import {
   type AdvancedAnswerState, type AdvancedLevel, type AdvancedQuestion,
 } from '../data/advanced';
 import type { QuizMistakeInput } from '../progress/progress';
-import { say, sayRecordingOnly, stopSaying } from '../speech/say';
+import { sayRecordingSequence, stopSaying, type RecordingPart } from '../speech/say';
 import { Art, ArtStars } from '../art/Art';
 import { Hearts } from '../components/Hearts';
 
@@ -14,16 +14,18 @@ const SYM_AUDIO: Record<string, string> = {
 
 /** 播題目語音：共用問法＋目標詞皆只播老師錄音，查不到回報語音故障（不扣心、不以 TTS 代替）。 */
 function playQuestion(question: AdvancedQuestion, onUnavailable: () => void) {
+  const parts: RecordingPart[] = [];
   const prompt = ADVANCED_VOICE_TEXT[question.promptVoiceId];
-  if (prompt) sayRecordingOnly(prompt, onUnavailable);
+  if (prompt) parts.push({ kind: 'recording', text: prompt });
   if (question.targetVoiceId.startsWith('SYM-')) {
     const key = SYM_AUDIO[question.targetVoiceId.slice(4)];
-    if (key) say(`[[audio/bpmf/sym-${key}.mp3]]`, onUnavailable);
+    if (key) parts.push({ kind: 'clip', path: `audio/bpmf/sym-${key}.mp3` });
     else onUnavailable();
   } else {
-    const text = ADVANCED_VOICE_TEXT[question.targetVoiceId] ?? question.target;
-    sayRecordingOnly(text, onUnavailable);
+    parts.push({ kind: 'recording', text: ADVANCED_VOICE_TEXT[question.targetVoiceId] ?? question.target });
   }
+  // 問法播完才播目標，不互相取消。
+  sayRecordingSequence(parts, onUnavailable);
 }
 
 /** 11–20 關遊玩畫面（看板卡 1632）：示範不扣心、提示階梯、魔王兩輪、完成記星與錯題快照。 */
@@ -40,6 +42,7 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
   const [done, setDone] = useState<number | null>(null);
   const mistakesRef = useRef<QuizMistakeInput[]>([]);
   const startedRef = useRef(false);
+  const advancingRef = useRef(false);
   const question = level.questions[index];
 
   useEffect(() => {
@@ -47,6 +50,7 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
   }, [onStart]);
   useEffect(() => () => stopSaying(), []);
   useEffect(() => {
+    advancingRef.current = false;
     setVoiceFailed(false);
     setFeedback(question?.demo ? '示範題，聽聽看' : '');
     if (question) playQuestion(question, () => setVoiceFailed(true));
@@ -66,6 +70,7 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
   if (!question) return null;
 
   const choose = (optionId: string) => {
+    if (advancingRef.current) return;
     const result = answerAdvanced(state, question, optionId, voiceFailed);
     setState(result.state);
     if (!result.correct) {
@@ -81,19 +86,28 @@ export function AdvancedQuiz({ level, onBack, onStart, onFinish }: {
       playQuestion(question, () => setVoiceFailed(true));
       return;
     }
-    // 14 關跟讀：答對播調名＋跟著念一次（P06／T14 老師錄音）。
+    advancingRef.current = true;
+    const advance = () => {
+      if (index + 1 >= level.questions.length) {
+        const stars = starsForCorrect(result.state.correct);
+        onFinish(stars, mistakesRef.current);
+        setDone(stars);
+      } else {
+        setIndex(index + 1);
+      }
+    };
+    // 14 關跟讀：答對依序播調名＋跟著念一次（P06／T14 老師錄音），播完才進下一題，
+    // 不被下一題問法取消。
     if (question.toneNameVoiceId && question.followVoiceId) {
       const toneName = ADVANCED_VOICE_TEXT[question.toneNameVoiceId];
       const follow = ADVANCED_VOICE_TEXT[question.followVoiceId];
-      if (toneName) sayRecordingOnly(toneName, () => setVoiceFailed(true));
-      if (follow) sayRecordingOnly(follow, () => setVoiceFailed(true));
-    }
-    if (index + 1 >= level.questions.length) {
-      const stars = starsForCorrect(result.state.correct);
-      onFinish(stars, mistakesRef.current);
-      setDone(stars);
+      const parts: RecordingPart[] = [];
+      if (toneName) parts.push({ kind: 'recording', text: toneName });
+      if (follow) parts.push({ kind: 'recording', text: follow });
+      setFeedback('跟著念一次');
+      sayRecordingSequence(parts, () => setVoiceFailed(true), advance);
     } else {
-      setIndex(index + 1);
+      advance();
     }
   };
 

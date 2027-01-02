@@ -5,12 +5,14 @@ import { deserializeProgress, serializeProgress } from '../src/progress/backup';
 import { isLessonSupportLocked } from '../src/support/lesson-access';
 
 describe('看板卡 1632 11–20 基礎', () => {
-  it('10 關連續、每關 10 題（魔王 12）、音圖未齊不 ready', () => {
+  it('10 關連續、一般關 10 題、魔王 12 題（2 示範＋兩輪各 5 正式）、音圖未齊不 ready', () => {
     expect(ADVANCED_LEVELS.map((l) => l.lesson)).toEqual([11,12,13,14,15,16,17,18,19,20]);
     for (const l of ADVANCED_LEVELS) {
       expect(l.ready).toBe(false);
-      expect(l.questions).toHaveLength(10);
+      expect(l.questions).toHaveLength(l.lesson === 15 || l.lesson === 20 ? 12 : 10);
       expect(l.questions.filter((q) => q.demo)).toHaveLength(2);
+      expect(l.questions.filter((q) => !q.demo)).toHaveLength(
+        l.lesson === 15 || l.lesson === 20 ? 10 : 8);
       expect(new Set(l.questions.map((q) => q.id)).size).toBe(l.questions.length);
       for (const q of l.questions) expect(q.options.some((o) => o.id === q.answerId)).toBe(true);
     }
@@ -21,8 +23,10 @@ describe('看板卡 1632 11–20 基礎', () => {
     expect(targets(13)).toEqual(['媽','馬','湯','躺','包','寶','豬','煮','包','豬']);
     for (const boss of [15, 20]) {
       const qs = ADVANCED_LEVELS.find((l) => l.lesson === boss)!.questions;
-      expect(qs.filter((q) => q.round === 1)).toHaveLength(5);
-      expect(qs.filter((q) => q.round === 2)).toHaveLength(5);
+      expect(qs).toHaveLength(12);
+      expect(qs.slice(0, 2).every((q) => q.demo && q.round === undefined)).toBe(true);
+      expect(qs.filter((q) => q.round === 1 && !q.demo)).toHaveLength(5);
+      expect(qs.filter((q) => q.round === 2 && !q.demo)).toHaveLength(5);
     }
     let first = 0; let total = 0;
     for (const l of ADVANCED_LEVELS) for (const q of l.questions) {

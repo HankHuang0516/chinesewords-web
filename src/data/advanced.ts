@@ -81,13 +81,20 @@ function blendLevel(lesson: number, title: string): AdvancedLevel {
   return { id: `bpmf-${lesson}`, lesson, title, section: '兩塊拼', ready: false, questions };
 }
 function bossLevel(lesson: 15 | 20, source: AdvancedLevel[]): AdvancedLevel {
-  // 混合兩輪各 5 題：每來源關都出題（3/3/2/2），前 2 題示範。
-  const picks = source.flatMap((l, li) =>
+  // 備 12 題＝2 示範＋正式兩輪各 5 題；正式題每來源關都出題（3/3/2/2）。
+  const demos = [source[0].questions[0], source[1].questions[0]];
+  const formal = source.flatMap((l, li) =>
     l.questions.filter((x) => !x.demo).slice(li < 2 ? 0 : 2, li < 2 ? 3 : 4));
-  const questions = picks.map((x, i) => ({
-    ...x, id: `bpmf-${lesson}-q${String(i + 1).padStart(2, '0')}`,
-    kind: 'boss' as const, demo: i < 2, round: (i < 5 ? 1 : 2) as 1 | 2,
-  }));
+  const questions = [
+    ...demos.map((x, i) => ({
+      ...x, id: `bpmf-${lesson}-q${String(i + 1).padStart(2, '0')}`,
+      kind: 'boss' as const, demo: true, round: undefined,
+    })),
+    ...formal.map((x, i) => ({
+      ...x, id: `bpmf-${lesson}-q${String(i + 3).padStart(2, '0')}`,
+      kind: 'boss' as const, demo: false, round: (i < 5 ? 1 : 2) as 1 | 2,
+    })),
+  ];
   return { id: `bpmf-${lesson}`, lesson, title: lesson === 15 ? '聲調小魔王' : '兩拼小魔王',
     section: lesson === 15 ? '聲調' : '兩塊拼', ready: false, questions };
 }

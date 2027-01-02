@@ -171,7 +171,10 @@ export default function App() {
   }, [index, route, indexAttempt]);
 
   const lessonId = 'lessonId' in route && route.name !== 'advanced' ? route.lessonId : null;
-  const routeLocked = index !== null && lessonId !== null && isLessonSupportLocked(progress, lessonId, totalQuizStars(progress, index));
+  const advancedId = route.name === 'advanced' ? route.lessonId : null;
+  // 40 星福利社鎖也擋進階關直開網址：未開始且滿 40 星回首頁，已開始不鎖。
+  const routeLocked = index !== null && (lessonId !== null || advancedId !== null)
+    && isLessonSupportLocked(progress, (lessonId ?? advancedId)!, totalQuizStars(progress, index));
   useEffect(() => {
     if (routeLocked) go({ name: 'home' });
   }, [routeLocked]);
