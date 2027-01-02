@@ -30,6 +30,8 @@ type ArtProps = {
   decorative?: boolean;
   className?: string;
   missingText?: string;
+  /** Question art must never display an illustration belonging to another question. */
+  retainPrevious?: boolean;
 };
 
 declare const __OPTIONAL_UI__: string[];
@@ -55,8 +57,9 @@ function ArtImage({
   decorative,
   className,
   missingText,
+  retainPrevious = true,
 }: ArtProps) {
-  const [missing, setMissing] = useState(false);
+  const [missingId, setMissingId] = useState<string | null>(null);
   // #1330: keep the previous decoded image on screen until the new one is
   // decoded, instead of flashing an empty slot while it loads.
   const [shown, setShown] = useState<{ id: string; src: string } | null>(null);
@@ -65,16 +68,18 @@ function ArtImage({
     let alive = true;
     if (decodedArt.has(id)) {
       setShown({ id, src });
-      setMissing(false);
+      setMissingId(null);
       return;
     }
     preloadArt(id, src)
-      .then(() => { if (alive) { setShown({ id, src }); setMissing(false); } })
-      .catch(() => { if (alive) setMissing(true); });
+      .then(() => { if (alive) { setShown({ id, src }); setMissingId(null); } })
+      .catch(() => { if (alive) setMissingId(id); });
     return () => { alive = false; };
   }, [id, src]);
   const label = decorative ? '' : (alt ?? id);
-  if (!shown && missing) {
+  // A question changes its label and correct answer immediately. Until its
+  // own art decodes, show the current question’s placeholder, not old art.
+  if ((!retainPrevious && shown?.id !== id) || (!shown && missingId === id)) {
     return (
       <span
         className={`art-slot art-placeholder${decorative ? ' art-placeholder-decoration' : ''}${className ? ` ${className}` : ''}`}
@@ -83,7 +88,7 @@ function ArtImage({
         aria-label={decorative ? undefined : label}
         aria-hidden={decorative || undefined}
       >
-        {!decorative && <span className="art-placeholder-id">{missingText ?? '插圖準備中'}</span>}
+        {!decorative && <span className="art-placeholder-id">{missingText ?? (!retainPrevious && missingId === id ? '插圖未載入' : '插圖準備中')}</span>}
       </span>
     );
   }
@@ -96,7 +101,7 @@ function ArtImage({
       aria-hidden={decorative || undefined}
       draggable={false}
       onLoad={(e) => { rememberDecoded(shown?.id ?? id, e.currentTarget); }}
-      onError={() => setMissing(true)}
+      onError={() => setMissingId(id)}
     />
   );
 }
