@@ -1,4 +1,4 @@
-import { learnedCount, type Progress } from '../progress/progress';
+import { hasStarted, type Progress } from '../progress/progress';
 import type { LessonIndex } from '../data/types';
 
 export const SUPPORT_STAR_THRESHOLD = 40;
@@ -27,7 +27,7 @@ export function totalQuizStars(progress: Progress, index?: LessonIndex): number 
 }
 
 export function isLessonSupportLocked(progress: Progress, lessonId: string, total = totalQuizStars(progress)): boolean {
+  // 已開始（含 11–20 startedAt）不中途鎖；舊存檔已學過／有星同樣不鎖。
   return !isSupporter(progress) && total >= SUPPORT_STAR_THRESHOLD
-    && learnedCount(progress, lessonId) === 0
-    && !(progress.quizStars[lessonId]?.some(n => n > 0));
+    && !hasStarted(progress, lessonId);
 }
