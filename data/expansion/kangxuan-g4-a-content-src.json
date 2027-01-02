@@ -2291,6 +2291,1158 @@
      "它代表經濟的進步，阻擋風雨，尼龍繩也拉不住它的高。"
     ]
    }
+  },
+  {
+   "id": "kangxuan-g4-a-l09",
+   "lesson": 9,
+   "title": "請到我的家鄉來",
+   "theme": "走訪泰國、埃及、荷蘭與奧地利的家鄉風景",
+   "chars": [
+    {
+     "char": "佛",
+     "zhuyin": "ㄈㄛˊ",
+     "radical": "人",
+     "strokeCount": 7,
+     "mainWord": [
+      "佛寺",
+      "ㄈㄛˊ.ㄙˋ"
+     ],
+     "moreWords": [
+      [
+       "佛教",
+       "ㄈㄛˊ.ㄐㄧㄠˋ"
+      ]
+     ],
+     "example": "泰國有許多美麗的佛寺"
+    },
+    {
+     "char": "泰",
+     "zhuyin": "ㄊㄞˋ",
+     "radical": "水",
+     "strokeCount": 10,
+     "mainWord": [
+      "泰國",
+      "ㄊㄞˋ.ㄍㄨㄛˊ"
+     ],
+     "moreWords": [
+      [
+       "安泰",
+       "ㄢ.ㄊㄞˋ"
+      ]
+     ],
+     "example": "泰國的水上市場很熱鬧"
+    },
+    {
+     "char": "廟",
+     "zhuyin": "ㄇㄧㄠˋ",
+     "radical": "广",
+     "strokeCount": 15,
+     "mainWord": [
+      "廟宇",
+      "ㄇㄧㄠˋ.ㄩˇ"
+     ],
+     "moreWords": [
+      [
+       "宗廟",
+       "ㄗㄨㄥ.ㄇㄧㄠˋ"
+      ]
+     ],
+     "example": "這座廟宇有華麗的屋頂"
+    },
+    {
+     "char": "華",
+     "zhuyin": "ㄏㄨㄚˊ",
+     "radical": "艸",
+     "strokeCount": 12,
+     "mainWord": [
+      "華麗",
+      "ㄏㄨㄚˊ.ㄌㄧˋ"
+     ],
+     "moreWords": [
+      [
+       "中華",
+       "ㄓㄨㄥ.ㄏㄨㄚˊ"
+      ]
+     ],
+     "example": "她穿著華麗的衣服跳舞"
+    },
+    {
+     "char": "尚",
+     "zhuyin": "ㄕㄤˋ",
+     "radical": "小",
+     "strokeCount": 8,
+     "mainWord": [
+      "和尚",
+      "ㄏㄜˊ.ㄕㄤˋ"
+     ],
+     "moreWords": [
+      [
+       "高尚",
+       "ㄍㄠ.ㄕㄤˋ"
+      ]
+     ],
+     "example": "和尚在佛寺裡念經"
+    },
+    {
+     "char": "逛",
+     "zhuyin": "ㄍㄨㄤˋ",
+     "radical": "辵",
+     "strokeCount": 11,
+     "mainWord": [
+      "逛逛",
+      "ㄍㄨㄤˋ.ㄍㄨㄤˋ"
+     ],
+     "moreWords": [
+      [
+       "逛街",
+       "ㄍㄨㄤˋ.ㄐㄧㄝ"
+      ]
+     ],
+     "example": "我們去水上市場逛逛"
+    },
+    {
+     "char": "埃",
+     "zhuyin": "ㄞ",
+     "radical": "土",
+     "strokeCount": 10,
+     "mainWord": [
+      "埃及",
+      "ㄞ.ㄐㄧˊ"
+     ],
+     "moreWords": [
+      [
+       "塵埃",
+       "ㄔㄣˊ.ㄞ"
+      ]
+     ],
+     "example": "埃及的金字塔很有名"
+    },
+    {
+     "char": "羅",
+     "zhuyin": "ㄌㄨㄛˊ",
+     "radical": "网",
+     "strokeCount": 19,
+     "mainWord": [
+      "尼羅河",
+      "ㄋㄧˊ.ㄌㄨㄛˊ.ㄏㄜˊ"
+     ],
+     "moreWords": [
+      [
+       "星羅棋布",
+       "ㄒㄧㄥ.ㄌㄨㄛˊ.ㄑㄧˊ.ㄅㄨˋ"
+      ]
+     ],
+     "example": "尼羅河流過埃及的土地"
+    },
+    {
+     "char": "勢",
+     "zhuyin": "ㄕˋ",
+     "radical": "力",
+     "strokeCount": 13,
+     "mainWord": [
+      "地勢",
+      "ㄉㄧˋ.ㄕˋ"
+     ],
+     "moreWords": [
+      [
+       "姿勢",
+       "ㄗ.ㄕˋ"
+      ]
+     ],
+     "example": "這裡的地勢比較低"
+    },
+    {
+     "char": "窪",
+     "zhuyin": "ㄨㄚ",
+     "radical": "穴",
+     "strokeCount": 14,
+     "mainWord": [
+      "低窪",
+      "ㄉㄧ.ㄨㄚ"
+     ],
+     "moreWords": [
+      [
+       "水窪",
+       "ㄕㄨㄟˇ.ㄨㄚ"
+      ]
+     ],
+     "example": "低窪的地方容易積水"
+    },
+    {
+     "char": "堤",
+     "zhuyin": "ㄉㄧ",
+     "radical": "土",
+     "strokeCount": 12,
+     "mainWord": [
+      "築堤",
+      "ㄓㄨˊ.ㄉㄧ"
+     ],
+     "moreWords": [
+      [
+       "堤防",
+       "ㄊㄧˊ.ㄈㄤˊ"
+      ]
+     ],
+     "example": "人們築堤擋住海水"
+    },
+    {
+     "char": "防",
+     "zhuyin": "ㄈㄤˊ",
+     "radical": "阜",
+     "strokeCount": 7,
+     "mainWord": [
+      "防潮",
+      "ㄈㄤˊ.ㄔㄠˊ"
+     ],
+     "moreWords": [
+      [
+       "防止",
+       "ㄈㄤˊ.ㄓˇ"
+      ]
+     ],
+     "example": "堤防可以防潮"
+    },
+    {
+     "char": "潮",
+     "zhuyin": "ㄔㄠˊ",
+     "radical": "水",
+     "strokeCount": 15,
+     "mainWord": [
+      "浪潮",
+      "ㄌㄤˋ.ㄔㄠˊ"
+     ],
+     "moreWords": [
+      [
+       "潮水",
+       "ㄔㄠˊ.ㄕㄨㄟˇ"
+      ]
+     ],
+     "example": "浪潮一波一波拍上岸"
+    },
+    {
+     "char": "鬱",
+     "zhuyin": "ㄩˋ",
+     "radical": "鬯",
+     "strokeCount": 29,
+     "mainWord": [
+      "鬱金香",
+      "ㄩˋ.ㄐㄧㄣ.ㄒㄧㄤ"
+     ],
+     "moreWords": [
+      [
+       "憂鬱",
+       "ㄧㄡ.ㄩˋ"
+      ]
+     ],
+     "example": "荷蘭的鬱金香開滿花田"
+    },
+    {
+     "char": "划",
+     "zhuyin": "ㄏㄨㄚˊ",
+     "radical": "刀",
+     "strokeCount": 6,
+     "mainWord": [
+      "划船",
+      "ㄏㄨㄚˊ.ㄔㄨㄢˊ"
+     ],
+     "moreWords": [
+      [
+       "划水",
+       "ㄏㄨㄚˊ.ㄕㄨㄟˇ"
+      ]
+     ],
+     "example": "我們在河上划船看風景"
+    }
+   ],
+   "textbookWords": [
+    "泰國",
+    "華麗",
+    "和尚",
+    "逛逛",
+    "埃及",
+    "尼羅河",
+    "地勢",
+    "低窪",
+    "築堤",
+    "防潮",
+    "鬱金香",
+    "划船"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "請到我的家鄉來",
+    "pages": [
+     "泰國有華麗的廟宇，和尚在佛寺裡念經，我們去水上市場逛逛。",
+     "埃及有尼羅河和金字塔，沙漠裡的風吹起塵埃。",
+     "荷蘭地勢低窪，人們築堤防潮，鬱金香開滿花田。",
+     "奧地利的人喜歡音樂，我們在河上划船，聽浪潮輕輕拍岸。",
+     "每個家鄉都有自己的風景，請到我的家鄉來走一走。"
+    ]
+   },
+   "storyMissingChars": []
+  },
+  {
+   "id": "kangxuan-g4-a-l10",
+   "lesson": 10,
+   "title": "奇幻旋律",
+   "theme": "飛天魔毯、芝麻開門與神奇油燈的故事",
+   "chars": [
+    {
+     "char": "幻",
+     "zhuyin": "ㄏㄨㄢˋ",
+     "radical": "幺",
+     "strokeCount": 4,
+     "mainWord": [
+      "奇幻",
+      "ㄑㄧˊ.ㄏㄨㄢˋ"
+     ],
+     "moreWords": [
+      [
+       "幻想",
+       "ㄏㄨㄢˋ.ㄒㄧㄤˇ"
+      ]
+     ],
+     "example": "這是一個奇幻的故事"
+    },
+    {
+     "char": "旋",
+     "zhuyin": "ㄒㄩㄢˊ",
+     "radical": "方",
+     "strokeCount": 11,
+     "mainWord": [
+      "旋律",
+      "ㄒㄩㄢˊ.ㄌㄩˋ"
+     ],
+     "moreWords": [
+      [
+       "旋轉",
+       "ㄒㄩㄢˊ.ㄓㄨㄢˇ"
+      ]
+     ],
+     "example": "這首歌的旋律很好聽"
+    },
+    {
+     "char": "扁",
+     "zhuyin": "ㄅㄧㄢˇ",
+     "radical": "戶",
+     "strokeCount": 9,
+     "mainWord": [
+      "扁平",
+      "ㄅㄧㄢˇ.ㄆㄧㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "扁豆",
+       "ㄅㄧㄢˇ.ㄉㄡˋ"
+      ]
+     ],
+     "example": "飛毯的身子扁扁的"
+    },
+    {
+     "char": "瞬",
+     "zhuyin": "ㄕㄨㄣˋ",
+     "radical": "目",
+     "strokeCount": 17,
+     "mainWord": [
+      "一瞬間",
+      "ㄧ.ㄕㄨㄣˋ.ㄐㄧㄢ"
+     ],
+     "moreWords": [
+      [
+       "瞬間",
+       "ㄕㄨㄣˋ.ㄐㄧㄢ"
+      ]
+     ],
+     "example": "魔毯一瞬間飛到天邊"
+    },
+    {
+     "char": "驗",
+     "zhuyin": "ㄧㄢˋ",
+     "radical": "馬",
+     "strokeCount": 23,
+     "mainWord": [
+      "體驗",
+      "ㄊㄧˇ.ㄧㄢˋ"
+     ],
+     "moreWords": [
+      [
+       "實驗",
+       "ㄕˊ.ㄧㄢˋ"
+      ]
+     ],
+     "example": "我們體驗坐魔毯的感覺"
+    },
+    {
+     "char": "牙",
+     "zhuyin": "ㄧㄚˊ",
+     "radical": "牙",
+     "strokeCount": 4,
+     "mainWord": [
+      "牙齒",
+      "ㄧㄚˊ.ㄔˇ"
+     ],
+     "moreWords": [
+      [
+       "門牙",
+       "ㄇㄣˊ.ㄧㄚˊ"
+      ]
+     ],
+     "example": "洞門的牙齒又尖又硬"
+    },
+    {
+     "char": "芝",
+     "zhuyin": "ㄓ",
+     "radical": "艸",
+     "strokeCount": 8,
+     "mainWord": [
+      "芝麻",
+      "ㄓ.ㄇㄚˊ"
+     ],
+     "moreWords": [
+      [
+       "靈芝",
+       "ㄌㄧㄥˊ.ㄓ"
+      ]
+     ],
+     "example": "芝麻芝麻請開門"
+    },
+    {
+     "char": "盜",
+     "zhuyin": "ㄉㄠˋ",
+     "radical": "皿",
+     "strokeCount": 12,
+     "mainWord": [
+      "大盜",
+      "ㄉㄚˋ.ㄉㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "強盜",
+       "ㄑㄧㄤˊ.ㄉㄠˋ"
+      ]
+     ],
+     "example": "小心不要讓大盜發現"
+    },
+    {
+     "char": "邁",
+     "zhuyin": "ㄇㄞˋ",
+     "radical": "辵",
+     "strokeCount": 17,
+     "mainWord": [
+      "邁開",
+      "ㄇㄞˋ.ㄎㄞ"
+     ],
+     "moreWords": [
+      [
+       "邁進",
+       "ㄇㄞˋ.ㄐㄧㄣˋ"
+      ]
+     ],
+     "example": "他邁開大步走進山洞"
+    },
+    {
+     "char": "困",
+     "zhuyin": "ㄎㄨㄣˋ",
+     "radical": "囗",
+     "strokeCount": 7,
+     "mainWord": [
+      "困擾",
+      "ㄎㄨㄣˋ.ㄖㄠˇ"
+     ],
+     "moreWords": [
+      [
+       "困住",
+       "ㄎㄨㄣˋ.ㄓㄨˋ"
+      ]
+     ],
+     "example": "貪心的人會被困住"
+    },
+    {
+     "char": "龐",
+     "zhuyin": "ㄆㄤˊ",
+     "radical": "广",
+     "strokeCount": 19,
+     "mainWord": [
+      "臉龐",
+      "ㄌㄧㄢˇ.ㄆㄤˊ"
+     ],
+     "moreWords": [
+      [
+       "龐大",
+       "ㄆㄤˊ.ㄉㄚˋ"
+      ]
+     ],
+     "example": "巨人的臉龐圓圓的"
+    },
+    {
+     "char": "搓",
+     "zhuyin": "ㄘㄨㄛ",
+     "radical": "手",
+     "strokeCount": 13,
+     "mainWord": [
+      "搓洗",
+      "ㄘㄨㄛ.ㄒㄧˇ"
+     ],
+     "moreWords": [
+      [
+       "揉搓",
+       "ㄖㄡˊ.ㄘㄨㄛ"
+      ]
+     ],
+     "example": "搓一搓油燈，巨人就出現"
+    },
+    {
+     "char": "榮",
+     "zhuyin": "ㄖㄨㄥˊ",
+     "radical": "木",
+     "strokeCount": 14,
+     "mainWord": [
+      "光榮",
+      "ㄍㄨㄤ.ㄖㄨㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "榮華富貴",
+       "ㄖㄨㄥˊ.ㄏㄨㄚˊ.ㄈㄨˋ.ㄍㄨㄟˋ"
+      ]
+     ],
+     "example": "他不想要榮華富貴"
+    },
+    {
+     "char": "富",
+     "zhuyin": "ㄈㄨˋ",
+     "radical": "宀",
+     "strokeCount": 12,
+     "mainWord": [
+      "富有",
+      "ㄈㄨˋ.ㄧㄡˇ"
+     ],
+     "moreWords": [
+      [
+       "大富翁",
+       "ㄉㄚˋ.ㄈㄨˋ.ㄨㄥ"
+      ]
+     ],
+     "example": "富有的人不一定快樂"
+    },
+    {
+     "char": "遍",
+     "zhuyin": "ㄅㄧㄢˋ",
+     "radical": "辵",
+     "strokeCount": 13,
+     "mainWord": [
+      "遍地",
+      "ㄅㄧㄢˋ.ㄉㄧˋ"
+     ],
+     "moreWords": [
+      [
+       "傳遍",
+       "ㄔㄨㄢˊ.ㄅㄧㄢˋ"
+      ]
+     ],
+     "example": "奇幻旋律傳遍每個地方"
+    }
+   ],
+   "textbookWords": [
+    "奇幻",
+    "旋律",
+    "一瞬間",
+    "體驗",
+    "芝麻",
+    "大盜",
+    "邁開",
+    "臉龐",
+    "榮華富貴"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "奇幻的旋律",
+    "pages": [
+     "奇幻的旋律在耳邊，扁扁的魔毯帶我們飛上天。",
+     "一瞬間來到山洞前，我們體驗芝麻開門的魔法。",
+     "洞門牙齒尖尖，大盜躲在遠方，我們邁開大步走進去。",
+     "黃金遍地閃閃發亮，貪心的人會被困住。",
+     "搓一搓油燈，臉龐圓圓的巨人出現，他不愛榮華富貴，只愛幫助別人，旋律傳遍天邊。"
+    ]
+   },
+   "storyMissingChars": []
+  },
+  {
+   "id": "kangxuan-g4-a-l11",
+   "lesson": 11,
+   "title": "兔子先生等等我",
+   "theme": "跟著兔子先生走進奇妙的兔子洞",
+   "chars": [
+    {
+     "char": "背",
+     "zhuyin": "ㄅㄟˋ",
+     "radical": "肉",
+     "strokeCount": 9,
+     "mainWord": [
+      "背心",
+      "ㄅㄟˋ.ㄒㄧㄣ"
+     ],
+     "moreWords": [
+      [
+       "背包",
+       "ㄅㄟ.ㄅㄠ"
+      ]
+     ],
+     "example": "兔子穿著鵝黃色的背心"
+    },
+    {
+     "char": "錶",
+     "zhuyin": "ㄅㄧㄠˇ",
+     "radical": "金",
+     "strokeCount": 16,
+     "mainWord": [
+      "懷錶",
+      "ㄏㄨㄞˊ.ㄅㄧㄠˇ"
+     ],
+     "moreWords": [
+      [
+       "手錶",
+       "ㄕㄡˇ.ㄅㄧㄠˇ"
+      ]
+     ],
+     "example": "兔子手裡拿著懷錶"
+    },
+    {
+     "char": "掉",
+     "zhuyin": "ㄉㄧㄠˋ",
+     "radical": "手",
+     "strokeCount": 11,
+     "mainWord": [
+      "掉落",
+      "ㄉㄧㄠˋ.ㄌㄨㄛˋ"
+     ],
+     "moreWords": [
+      [
+       "掉下",
+       "ㄉㄧㄠˋ.ㄒㄧㄚˋ"
+      ]
+     ],
+     "example": "愛麗絲掉進兔子洞"
+    },
+    {
+     "char": "深",
+     "zhuyin": "ㄕㄣ",
+     "radical": "水",
+     "strokeCount": 11,
+     "mainWord": [
+      "深呼吸",
+      "ㄕㄣ.ㄏㄨ.ㄒㄧ"
+     ],
+     "moreWords": [
+      [
+       "深不見底",
+       "ㄕㄣ.ㄅㄨˋ.ㄐㄧㄢˋ.ㄉㄧˇ"
+      ]
+     ],
+     "example": "兔子洞深不見底"
+    },
+    {
+     "char": "鎖",
+     "zhuyin": "ㄙㄨㄛˇ",
+     "radical": "金",
+     "strokeCount": 18,
+     "mainWord": [
+      "上鎖",
+      "ㄕㄤˋ.ㄙㄨㄛˇ"
+     ],
+     "moreWords": [
+      [
+       "鎖門",
+       "ㄙㄨㄛˇ.ㄇㄣˊ"
+      ]
+     ],
+     "example": "小門已經上鎖了"
+    },
+    {
+     "char": "鑰",
+     "zhuyin": "ㄧㄠˋ",
+     "radical": "金",
+     "strokeCount": 25,
+     "mainWord": [
+      "鑰匙",
+      "ㄧㄠˋ.˙ㄕ"
+     ],
+     "moreWords": [
+      [
+       "金鑰匙",
+       "ㄐㄧㄣ.ㄧㄠˋ.˙ㄕ"
+      ]
+     ],
+     "example": "桌上有把金鑰匙"
+    },
+    {
+     "char": "匙",
+     "zhuyin": "˙ㄕ",
+     "radical": "匕",
+     "strokeCount": 11,
+     "mainWord": [
+      "鑰匙",
+      "ㄧㄠˋ.˙ㄕ"
+     ],
+     "moreWords": [
+      [
+       "湯匙",
+       "ㄊㄤ.ㄔˊ"
+      ]
+     ],
+     "example": "她用鑰匙打開小門"
+    },
+    {
+     "char": "汁",
+     "zhuyin": "ㄓ",
+     "radical": "水",
+     "strokeCount": 5,
+     "mainWord": [
+      "果汁",
+      "ㄍㄨㄛˇ.ㄓ"
+     ],
+     "moreWords": [
+      [
+       "汁液",
+       "ㄓ.ㄧㄝˋ"
+      ]
+     ],
+     "example": "她喝下果汁變小了"
+    },
+    {
+     "char": "示",
+     "zhuyin": "ㄕˋ",
+     "radical": "示",
+     "strokeCount": 5,
+     "mainWord": [
+      "標示",
+      "ㄅㄧㄠ.ㄕˋ"
+     ],
+     "moreWords": [
+      [
+       "指示",
+       "ㄓˇ.ㄕˋ"
+      ]
+     ],
+     "example": "瓶子上的標示寫著喝我"
+    },
+    {
+     "char": "迫",
+     "zhuyin": "ㄆㄛˋ",
+     "radical": "辵",
+     "strokeCount": 9,
+     "mainWord": [
+      "迫不及待",
+      "ㄆㄛˋ.ㄅㄨˋ.ㄐㄧˊ.ㄉㄞˋ"
+     ],
+     "moreWords": [
+      [
+       "逼迫",
+       "ㄅㄧ.ㄆㄛˋ"
+      ]
+     ],
+     "example": "她迫不及待想出去"
+    },
+    {
+     "char": "袋",
+     "zhuyin": "ㄉㄞˋ",
+     "radical": "衣",
+     "strokeCount": 11,
+     "mainWord": [
+      "口袋",
+      "ㄎㄡˇ.ㄉㄞˋ"
+     ],
+     "moreWords": [
+      [
+       "袋子",
+       "ㄉㄞˋ.˙ㄗ"
+      ]
+     ],
+     "example": "鑰匙不在口袋裡"
+    },
+    {
+     "char": "哭",
+     "zhuyin": "ㄎㄨ",
+     "radical": "口",
+     "strokeCount": 10,
+     "mainWord": [
+      "哭泣",
+      "ㄎㄨ.ㄑㄧˋ"
+     ],
+     "moreWords": [
+      [
+       "哭了",
+       "ㄎㄨ.˙ㄌㄜ"
+      ]
+     ],
+     "example": "她急得快哭了"
+    },
+    {
+     "char": "盒",
+     "zhuyin": "ㄏㄜˊ",
+     "radical": "皿",
+     "strokeCount": 11,
+     "mainWord": [
+      "盒子",
+      "ㄏㄜˊ.˙ㄗ"
+     ],
+     "moreWords": [
+      [
+       "禮盒",
+       "ㄌㄧˇ.ㄏㄜˊ"
+      ]
+     ],
+     "example": "桌下有個小盒子"
+    },
+    {
+     "char": "扇",
+     "zhuyin": "ㄕㄢˋ",
+     "radical": "戶",
+     "strokeCount": 10,
+     "mainWord": [
+      "扇子",
+      "ㄕㄢˋ.˙ㄗ"
+     ],
+     "moreWords": [
+      [
+       "扇風",
+       "ㄕㄢ.ㄈㄥ"
+      ]
+     ],
+     "example": "兔子拿著一把扇子"
+    },
+    {
+     "char": "遲",
+     "zhuyin": "ㄔˊ",
+     "radical": "辵",
+     "strokeCount": 16,
+     "mainWord": [
+      "遲到",
+      "ㄔˊ.ㄉㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "遲疑",
+       "ㄔˊ.ㄧˊ"
+      ]
+     ],
+     "example": "兔子說遲到了遲到了"
+    }
+   ],
+   "textbookWords": [
+    "背心",
+    "懷錶",
+    "上鎖",
+    "鑰匙",
+    "果汁",
+    "標示",
+    "迫不及待",
+    "口袋",
+    "盒子",
+    "扇子",
+    "遲到"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "兔子先生等等我",
+    "pages": [
+     "兔子穿著背心，拿著懷錶跑過去，愛麗絲掉進深不見底的兔子洞。",
+     "小門上鎖了，桌上有把金鑰匙，果汁瓶上的標示寫著喝我。",
+     "她喝下果汁變小，迫不及待想出去，口袋裡卻沒有鑰匙。",
+     "桌下的盒子裡有蛋糕，她吃了一口又變大了。",
+     "兔子拿著扇子喊遲到了，愛麗絲哭著追上去說等等我。"
+    ]
+   },
+   "storyMissingChars": []
+  },
+  {
+   "id": "kangxuan-g4-a-l12",
+   "lesson": 12,
+   "title": "老鞋匠和小精靈",
+   "theme": "老鞋匠與小精靈互相幫助的故事",
+   "chars": [
+    {
+     "char": "妻",
+     "zhuyin": "ㄑㄧ",
+     "radical": "女",
+     "strokeCount": 8,
+     "mainWord": [
+      "妻子",
+      "ㄑㄧ.˙ㄗ"
+     ],
+     "moreWords": [
+      [
+       "夫妻",
+       "ㄈㄨ.ㄑㄧ"
+      ]
+     ],
+     "example": "老鞋匠和妻子一起工作"
+    },
+    {
+     "char": "耐",
+     "zhuyin": "ㄋㄞˋ",
+     "radical": "而",
+     "strokeCount": 9,
+     "mainWord": [
+      "耐心",
+      "ㄋㄞˋ.ㄒㄧㄣ"
+     ],
+     "moreWords": [
+      [
+       "忍耐",
+       "ㄖㄣˇ.ㄋㄞˋ"
+      ]
+     ],
+     "example": "客人耐心等待新鞋"
+    },
+    {
+     "char": "革",
+     "zhuyin": "ㄍㄜˊ",
+     "radical": "革",
+     "strokeCount": 9,
+     "mainWord": [
+      "皮革",
+      "ㄆㄧˊ.ㄍㄜˊ"
+     ],
+     "moreWords": [
+      [
+       "革新",
+       "ㄍㄜˊ.ㄒㄧㄣ"
+      ]
+     ],
+     "example": "桌上只剩一張皮革"
+    },
+    {
+     "char": "賣",
+     "zhuyin": "ㄇㄞˋ",
+     "radical": "貝",
+     "strokeCount": 15,
+     "mainWord": [
+      "賣出",
+      "ㄇㄞˋ.ㄔㄨ"
+     ],
+     "moreWords": [
+      [
+       "買賣",
+       "ㄇㄞˇ.ㄇㄞˋ"
+      ]
+     ],
+     "example": "新鞋很快就賣出了"
+    },
+    {
+     "char": "倍",
+     "zhuyin": "ㄅㄟˋ",
+     "radical": "人",
+     "strokeCount": 10,
+     "mainWord": [
+      "雙倍",
+      "ㄕㄨㄤ.ㄅㄟˋ"
+     ],
+     "moreWords": [
+      [
+       "加倍",
+       "ㄐㄧㄚ.ㄅㄟˋ"
+      ]
+     ],
+     "example": "客人付了雙倍的錢"
+    },
+    {
+     "char": "謎",
+     "zhuyin": "ㄇㄧˊ",
+     "radical": "言",
+     "strokeCount": 17,
+     "mainWord": [
+      "謎團",
+      "ㄇㄧˊ.ㄊㄨㄢˊ"
+     ],
+     "moreWords": [
+      [
+       "字謎",
+       "ㄗˋ.ㄇㄧˊ"
+      ]
+     ],
+     "example": "這個謎團一直沒有解開"
+    },
+    {
+     "char": "鐘",
+     "zhuyin": "ㄓㄨㄥ",
+     "radical": "金",
+     "strokeCount": 20,
+     "mainWord": [
+      "鐘聲",
+      "ㄓㄨㄥ.ㄕㄥ"
+     ],
+     "moreWords": [
+      [
+       "時鐘",
+       "ㄕˊ.ㄓㄨㄥ"
+      ]
+     ],
+     "example": "午夜的鐘聲敲了十二下"
+    },
+    {
+     "char": "敲",
+     "zhuyin": "ㄑㄧㄠ",
+     "radical": "攴",
+     "strokeCount": 14,
+     "mainWord": [
+      "敲打",
+      "ㄑㄧㄠ.ㄉㄚˇ"
+     ],
+     "moreWords": [
+      [
+       "敲門",
+       "ㄑㄧㄠ.ㄇㄣˊ"
+      ]
+     ],
+     "example": "小精靈敲打鞋底"
+    },
+    {
+     "char": "靈",
+     "zhuyin": "ㄌㄧㄥˊ",
+     "radical": "雨",
+     "strokeCount": 24,
+     "mainWord": [
+      "小精靈",
+      "ㄒㄧㄠˇ.ㄐㄧㄥ.ㄌㄧㄥˊ"
+     ],
+     "moreWords": [
+      [
+       "靈巧",
+       "ㄌㄧㄥˊ.ㄑㄧㄠˇ"
+      ]
+     ],
+     "example": "小精靈的手很靈巧"
+    },
+    {
+     "char": "鎚",
+     "zhuyin": "ㄔㄨㄟˊ",
+     "radical": "金",
+     "strokeCount": 17,
+     "mainWord": [
+      "鐵鎚",
+      "ㄊㄧㄝˇ.ㄔㄨㄟˊ"
+     ],
+     "moreWords": [
+      [
+       "釘鎚",
+       "ㄉㄧㄥ.ㄔㄨㄟˊ"
+      ]
+     ],
+     "example": "他們合力抬起鐵鎚"
+    },
+    {
+     "char": "嘖",
+     "zhuyin": "ㄗㄜˊ",
+     "radical": "口",
+     "strokeCount": 14,
+     "mainWord": [
+      "嘖嘖稱奇",
+      "ㄗㄜˊ.ㄗㄜˊ.ㄔㄥ.ㄑㄧˊ"
+     ],
+     "moreWords": [
+      [
+       "嘖嘖",
+       "ㄗㄜˊ.ㄗㄜˊ"
+      ]
+     ],
+     "example": "大家看得嘖嘖稱奇"
+    },
+    {
+     "char": "足",
+     "zhuyin": "ㄗㄨˊ",
+     "radical": "足",
+     "strokeCount": 7,
+     "mainWord": [
+      "手舞足蹈",
+      "ㄕㄡˇ.ㄨˇ.ㄗㄨˊ.ㄉㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "滿足",
+       "ㄇㄢˇ.ㄗㄨˊ"
+      ]
+     ],
+     "example": "小精靈高興得手舞足蹈"
+    },
+    {
+     "char": "蹈",
+     "zhuyin": "ㄉㄠˋ",
+     "radical": "足",
+     "strokeCount": 17,
+     "mainWord": [
+      "手舞足蹈",
+      "ㄕㄡˇ.ㄨˇ.ㄗㄨˊ.ㄉㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "舞蹈",
+       "ㄨˇ.ㄉㄠˋ"
+      ]
+     ],
+     "example": "他們跳起快樂的舞蹈"
+    },
+    {
+     "char": "蹦",
+     "zhuyin": "ㄅㄥˋ",
+     "radical": "足",
+     "strokeCount": 18,
+     "mainWord": [
+      "蹦蹦跳跳",
+      "ㄅㄥˋ.ㄅㄥˋ.ㄊㄧㄠˋ.ㄊㄧㄠˋ"
+     ],
+     "moreWords": [
+      [
+       "活蹦亂跳",
+       "ㄏㄨㄛˊ.ㄅㄥˋ.ㄌㄨㄢˋ.ㄊㄧㄠˋ"
+      ]
+     ],
+     "example": "小精靈蹦蹦跳跳跑出去"
+    },
+    {
+     "char": "內",
+     "zhuyin": "ㄋㄟˋ",
+     "radical": "入",
+     "strokeCount": 4,
+     "mainWord": [
+      "內心",
+      "ㄋㄟˋ.ㄒㄧㄣ"
+     ],
+     "moreWords": [
+      [
+       "內容",
+       "ㄋㄟˋ.ㄖㄨㄥˊ"
+      ]
+     ],
+     "example": "他們的內心充滿幸福"
+    }
+   ],
+   "textbookWords": [
+    "妻子",
+    "耐心",
+    "皮革",
+    "雙倍",
+    "謎團",
+    "鐘聲",
+    "小精靈",
+    "鐵鎚",
+    "嘖嘖稱奇",
+    "手舞足蹈",
+    "蹦蹦跳跳",
+    "內心"
+   ],
+   "storyDraft": {
+    "status": "draft-pending-generator",
+    "title": "老鞋匠和小精靈",
+    "pages": [
+     "老鞋匠和妻子耐心做鞋，桌上只剩一張皮革。",
+     "第二天新鞋做好了，賣出雙倍的錢，這個謎團一直沒有解開。",
+     "午夜鐘聲響起，小精靈敲打鞋底，合力抬起鐵鎚。",
+     "老鞋匠看得嘖嘖稱奇，妻子做了新衣服謝謝他們。",
+     "小精靈手舞足蹈，蹦蹦跳跳跑出去，大家內心充滿幸福。"
+    ]
+   },
+   "storyMissingChars": []
   }
  ],
  "askZhuyinDecisions": [
