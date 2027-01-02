@@ -1,4 +1,18 @@
 import type { Lesson, LessonIndex } from './types';
+import imageMemoryRows from './bpmf-image-memory.json';
+
+// The Ministry recording filenames follow the 37 consecutive symbols ㄅ–ㄩ.
+// Tests compare this mapping with public/audio/bpmf/SOURCE.json, independently
+// of the downloaded lesson and its quiz records.
+const bpmfAudioNames = 'b p m f d t n l g k h j q x zh ch sh r z c s a o e eh ai ei ao ou an en ang eng er i u yu'.split(' ');
+const bpmfWords = new Map(imageMemoryRows.map(row => [row.symbol, row.word]));
+function validBpmfCardPrompt(symbol: string, say: string): boolean {
+  const audioName = bpmfAudioNames[symbol.charCodeAt(0) - 'ㄅ'.charCodeAt(0)];
+  const word = bpmfWords.get(symbol);
+  if (!audioName || !word) return false;
+  const prefix = `[[audio/bpmf/sym-${audioName}.mp3]]`;
+  return say.startsWith(prefix) && say.slice(prefix.length) === word;
+}
 
 const cache = new Map<string, Promise<unknown>>();
 
@@ -148,6 +162,11 @@ export function loadLesson(id: string): Promise<Lesson> {
       // and expands alternate readings as [reading, words] pairs. Keep
       // legitimate empty lists, but reject incomplete successful responses.
       if (typeof char.say !== 'string' || !char.say.trim()) throw new Error('LESSON_RESPONSE_INVALID');
+      // Matching a quiz to its card is not sufficient if both downloaded
+      // records point to a different symbol or example. Verify the card
+      // against the independent approved source before either can render.
+      if (id.startsWith('bpmf-') && !validBpmfCardPrompt(char.char, char.say))
+        throw new Error('LESSON_RESPONSE_INVALID');
       if (!Array.isArray(char.otherReadings)) throw new Error('LESSON_RESPONSE_INVALID');
       for (const entry of char.otherReadings) {
         if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== 'string')
