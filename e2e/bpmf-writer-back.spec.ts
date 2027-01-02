@@ -7,7 +7,7 @@ const lesson = 'bpmf-10';
 test('首頁進課再按瀏覽器上一頁，仍回到 App 首頁', async ({ page }) => {
   await page.route('**/qa-previous', route => route.fulfill({
     contentType: 'text/html; charset=utf-8',
-    body: '<a href="/AiHankApps/bpmf/#/">開啟幼稚園ㄅㄆㄇ</a>',
+    body: '<!doctype html><meta charset="utf-8"><a href="/AiHankApps/bpmf/#/">開啟幼稚園ㄅㄆㄇ</a>',
   }));
   await page.goto('/qa-previous');
   await page.getByRole('link', { name: '開啟幼稚園ㄅㄆㄇ' }).click();

@@ -53,16 +53,17 @@ test('已打開的另一分頁只結算前景時間，不會清掉第一分頁�
 });
 
 test('瀏覽器暫時拒絕讀取存檔，結算時間仍保留當前畫面的星數', async ({page})=>{
-  await page.addInitScript(k=>{
-    localStorage.setItem('chinesewords-voice-note-seen','1');
-    localStorage.setItem(k,JSON.stringify({version:1,quizStars:{sample:[3]}}));
+  await page.addInitScript(({k,id})=>{
+    localStorage.setItem('bpmf-voice-note-seen','1');
+    // Use a current lesson: orphan scores intentionally do not count.
+    localStorage.setItem(k,JSON.stringify({version:1,quizStars:{[id]:[3]}}));
     let visible=true;
     Object.defineProperty(document,'visibilityState',{get:()=>visible?'visible':'hidden',configurable:true});
     document.addEventListener('unit19vis',e=>{
       visible=(e as CustomEvent<boolean>).detail;
       document.dispatchEvent(new Event('visibilitychange'));
     });
-  },key);
+  },{k:key,id});
   await page.goto('./#/');
   const total=page.getByTestId('home-quiz-stars');
   await expect(total).toContainText('3 顆星');
@@ -77,4 +78,10 @@ test('瀏覽器暫時拒絕讀取存檔，結算時間仍保留當前畫面的�
   await page.evaluate(()=>document.dispatchEvent(new CustomEvent('unit19vis',{detail:false})));
   await expect.poll(()=>page.evaluate(k=>JSON.parse((localStorage as any)[k] ?? '{}').totalSeconds ?? 0,key)).toBeGreaterThan(0);
   await expect(total).toContainText('3 顆星');
+  const saved = await page.evaluate(({k,id}) => {
+    const p=JSON.parse((localStorage as any)[k] ?? '{}');
+    return { stars:p.quizStars?.[id]?.[0] ?? 0, elapsed:p.totalSeconds ?? 0 };
+  },{k:key,id});
+  expect(saved.stars).toBe(3);
+  expect(saved.elapsed).toBeGreaterThan(0);
 });
