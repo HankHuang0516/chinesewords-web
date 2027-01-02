@@ -27,6 +27,7 @@ export function Home({
   index,
   progress,
   onOpenLesson,
+  onOpenAdvanced,
   onOpenSettings,
   onOpenParent,
   onOpenAbout,
@@ -35,6 +36,7 @@ export function Home({
   index: LessonIndex;
   progress: Progress;
   onOpenLesson: (id: string) => void;
+  onOpenAdvanced?: (id: string) => void;
   onOpenSettings: () => void;
   onOpenParent: () => void;
   onOpenAbout: () => void;
@@ -340,9 +342,10 @@ export function Home({
                 {ADVANCED_LEVELS.filter((l) => l.section === section).map((l) => {
                   const stars = progress.quizStars[l.id]?.[0] ?? 0;
                   return (
-                    <button key={l.id} type="button" className="lesson-card lesson-card-notready"
+                    <button key={l.id} type="button" className={`lesson-card${l.ready ? '' : ' lesson-card-notready'}`}
                       data-testid="advanced-card" data-lesson={l.id} data-ready={String(l.ready)}
                       disabled={!l.ready}
+                      onClick={() => onOpenAdvanced?.(l.id)}
                       aria-label={`第 ${l.lesson} 關 ${l.title}，${l.ready ? '可以玩' : '準備中'}`}>
                       <span className="lesson-info">
                         <span className="lesson-text">
@@ -353,7 +356,7 @@ export function Home({
                         <span className="lesson-card-bottom">
                           {stars > 0
                             ? <span className="lesson-stars"><ArtStars count={stars} empty={3 - stars} /></span>
-                            : <span className="lesson-notready">準備中</span>}
+                            : <span className="lesson-notready">{l.ready ? '可以玩' : '準備中'}</span>}
                         </span>
                       </span>
                     </button>

@@ -18,6 +18,7 @@ export function confirmSupporter(progress: Progress, confirmed: boolean): Progre
 }
 
 // 與國小 #222 同口徑：舊備份的課號保留，但不存在於現行索引的星不計入。
+// 40 星口徑（看板卡 1632 附帶確認）：只算索引內 1–10 關，11–20 星星不計入門檻。
 export function totalQuizStars(progress: Progress, index?: LessonIndex): number {
   const known = index ? new Set(index.grades.flatMap(g => g.terms.flatMap(t => t.lessons.map(l => l.id)))) : null;
   return Object.entries(progress.quizStars)

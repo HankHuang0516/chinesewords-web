@@ -1688,3 +1688,9 @@ html, body, #root, button, .screen {
 .home [data-testid="advanced-card"]{background:rgba(255,255,255,.94);border:3px solid rgba(120,90,40,.3);border-radius:20px;min-height:132px;padding:14px;justify-content:flex-start}
 .home [data-testid="advanced-card"]::after{content:none}
 [data-testid="advanced-card"] .lesson-info{background:none}
+.advanced-quiz{max-width:720px;margin:0 auto;padding:16px}
+.advanced-quiz-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.advanced-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.advanced-option{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:1.6rem}
+.advanced-blocks{display:flex;gap:8px;font-size:2rem}
+.advanced-block{border:3px solid rgba(120,90,40,.4);border-radius:14px;padding:6px 14px;background:rgba(255,255,255,.9)}

@@ -121,6 +121,20 @@ export function say(text: string, onUnavailable?: () => void): void {
   playParts(speechParts(text), undefined, onUnavailable);
 }
 
+/** 只播錄音、查不到就回報不可用（11–20 關老師錄音，不以 TTS 代替，看板卡 1632）。 */
+export function sayRecordingOnly(text: string, onUnavailable?: () => void): void {
+  if (!currentSettings().voice) { onUnavailable?.(); return; }
+  stopSaying();
+  const id = playbackId;
+  const active = () => playbackId === id && currentSettings().voice;
+  void findRecording(text).then((recording) => {
+    if (!active()) return;
+    if (!recording) { onUnavailable?.(); return; }
+    playFile(recording.url, SPEED_RATE[currentSettings().speed] / SPEED_RATE.mid, active,
+      () => {}, () => { if (active()) onUnavailable?.(); });
+  }, () => { if (active()) onUnavailable?.(); });
+}
+
 /** Fetch/decode the indexed word recordings while the orientation notice
  * speaks (and while a quiz symbol plays). Uses the existing shared-media
  * resolver and promise cache; never creates a player or interrupts speech.

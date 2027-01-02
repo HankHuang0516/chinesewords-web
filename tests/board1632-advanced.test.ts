@@ -9,11 +9,29 @@ describe('看板卡 1632 11–20 基礎', () => {
     expect(ADVANCED_LEVELS.map((l) => l.lesson)).toEqual([11,12,13,14,15,16,17,18,19,20]);
     for (const l of ADVANCED_LEVELS) {
       expect(l.ready).toBe(false);
-      expect(l.questions).toHaveLength(l.lesson % 5 === 0 ? 12 : 10);
+      expect(l.questions).toHaveLength(10);
       expect(l.questions.filter((q) => q.demo)).toHaveLength(2);
       expect(new Set(l.questions.map((q) => q.id)).size).toBe(l.questions.length);
       for (const q of l.questions) expect(q.options.some((o) => o.id === q.answerId)).toBe(true);
     }
+  });
+  it('12/13 詞組配對、魔王混合兩輪、答案洗牌、選項不重複', () => {
+    const targets = (n: number) => ADVANCED_LEVELS.find((l) => l.lesson === n)!.questions.map((q) => q.target);
+    expect(targets(12)).toEqual(['媽','麻','湯','糖','包','薄','豬','竹','包','豬']);
+    expect(targets(13)).toEqual(['媽','馬','湯','躺','包','寶','豬','煮','包','豬']);
+    for (const boss of [15, 20]) {
+      const qs = ADVANCED_LEVELS.find((l) => l.lesson === boss)!.questions;
+      expect(qs.filter((q) => q.round === 1)).toHaveLength(5);
+      expect(qs.filter((q) => q.round === 2)).toHaveLength(5);
+    }
+    let first = 0; let total = 0;
+    for (const l of ADVANCED_LEVELS) for (const q of l.questions) {
+      expect(new Set(q.options.map((o) => o.id)).size).toBe(q.options.length);
+      total++; if (q.options[0].id === q.answerId) first++;
+    }
+    expect(first).toBeLessThan(total / 2);
+    const l14 = ADVANCED_LEVELS.find((l) => l.lesson === 14)!;
+    expect(l14.questions.every((q) => q.followVoiceId === 'P06' && q.toneNameVoiceId?.startsWith('T14-'))).toBe(true);
   });
   it('Mac 47 檔定案：豬組、趴、19 關教育部單音、薄只考ㄅㄠˊ', () => {
     const text = JSON.stringify(ADVANCED_LEVELS);
