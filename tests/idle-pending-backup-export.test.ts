@@ -144,7 +144,10 @@ test('匯出已看見別頁匯入後，暫時拒讀不能復活先前待存進�
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toEqual({...imported,totalSeconds:360});
+  expect(read()).toEqual(imported);
+  expect(await exportBackup()).toEqual({...imported,totalSeconds:360,backupApp:'chinesewords'});
+  await elapsed(60);
+  expect(read()).toEqual({...imported,totalSeconds:420});
 });
 
 test('匯出已看見別頁清除後，拒讀時不能重新存回舊星星', async () => {
@@ -156,7 +159,10 @@ test('匯出已看見別頁清除後，拒讀時不能重新存回舊星星', as
   ctx.allow();
   await elapsed(60);
   ctx.denyReads(false);
-  expect(read()).toMatchObject({quizStars:{},totalSeconds:60});
+  expect(localStorage.getItem(key)).toBeNull();
+  expect(await exportBackup()).toMatchObject({quizStars:{},totalSeconds:60});
+  await elapsed(60);
+  expect(read()).toMatchObject({quizStars:{},totalSeconds:120});
 });
 
 test('沒有待存進度，匯出看見別頁新備份後拒讀仍用已知最新版本', async () => {
