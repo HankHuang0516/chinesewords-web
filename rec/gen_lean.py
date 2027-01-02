@@ -60,8 +60,10 @@ def main():
         if ck in CODE: done.append([r, [], {'n': n, 'text': text, 'fed': x, 't_llm': 0}, None, [CODE[ck]], ck]); continue
         torch.manual_seed(r.get('seed', a.seed)); toks = []
         if a.batch > 1 and a.llm != 'cpu': done.append([r, [fe._extract_text_token(q) for q in re.split(r'(?<=[？！。.?!])\s*', x) if q], {'n': n, 'text': text, 'fed': x}, torch.get_rng_state(), [], ck]); continue
-        for seg in [p for p in re.split(r'(?<=[？！。.?!])\s*', x) if p]:
-            tk, tl = fe._extract_text_token(seg); toks.append(fast.inference(text=tk, text_len=tl, prompt_text=base['prompt_text'], prompt_text_len=base['prompt_text_len'].clone(), prompt_speech_token=base['llm_prompt_speech_token'], prompt_speech_token_len=base['llm_prompt_speech_token_len'], embedding=base['llm_embedding'], beam_size=1, sampling=25, max_token_text_ratio=30, min_token_text_ratio=3))
+        try:
+            for seg in [p for p in re.split(r'(?<=[？！。.?!])\s*', x) if p]:
+                tk, tl = fe._extract_text_token(seg); toks.append(fast.inference(text=tk, text_len=tl, prompt_text=base['prompt_text'], prompt_text_len=base['prompt_text_len'].clone(), prompt_speech_token=base['llm_prompt_speech_token'], prompt_speech_token_len=base['llm_prompt_speech_token_len'], embedding=base['llm_embedding'], beam_size=1, sampling=25, max_token_text_ratio=30, min_token_text_ratio=3))
+        except ValueError as e: say('SKIP 放不下，跳過這一句', r['id'], e); continue
         CODE[ck] = torch.concat(toks, 1); done.append([r, [], {'n': n, 'text': text, 'fed': x, 't_llm': round(time.time() - s, 2)}, None, [CODE[ck]], ck])
         if n % 12 == 0: keep(); tidy(f'代碼 {n}/{len(rows)}')
     old = sum(1 for q in done if q[4]) if a.batch > 1 and a.llm != 'cpu' and not a.usetok else 0
