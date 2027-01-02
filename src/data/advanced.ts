@@ -1,6 +1,9 @@
 // 看板卡 1632：11–20 關資料與題型引擎基礎。
 // 老師錄音與其餘詞圖到齊前 ready 一律 false，不開放、不以 TTS 代替。
 // Mac 2027-01-02 定案：實錄 47 檔（豬組換飛組、葩改趴、19 關五字用教育部單音、兩組同檔共用）；薄只考ㄅㄠˊ。
+// Mac 2027-01-02 21:53 裁定：「罵」錄音沒過不再錄，第 11 關拿掉媽／罵組，
+// 改由湯／燙、包／抱、豬／柱三組撐起；媽／麻／馬已過，第 12、13 關照用。
+// 第 14 關原用「罵」考四聲，一併換「抱」，免得 11–14 關音交回仍缺 W11-02。
 export type AdvancedQuestionKind =
   | 'listen-picture' | 'listen-word' | 'listen-tone' | 'blend-blocks'
   | 'listen-spelling' | 'picture-spell' | 'boss';
@@ -45,7 +48,12 @@ const toneWords = [
 ] as const;
 
 type ToneWord = readonly [string, string, string, string | undefined];
-function toneLevel(lesson: number, title: string, pairs: readonly (readonly [ToneWord, ToneWord])[]): AdvancedLevel {
+const toneOf = (z: string) => z.endsWith('ˊ') ? 2 : z.endsWith('ˇ') ? 3 : z.endsWith('ˋ') ? 4 : 1;
+function toneLevel(
+  lesson: number, title: string, pairs: readonly (readonly [ToneWord, ToneWord])[],
+  review: readonly ToneWord[] = [pairs[2][0], pairs[3][0]],
+  reviewThirdOption = false,
+): AdvancedLevel {
   const words = pairs.flatMap((pair) => [...pair]);
   const questions = words.map(([label, zhuyin, voice, art], i) => {
     const mate = pairs[Math.floor(i / 2)][i % 2 === 0 ? 1 : 0];
@@ -54,11 +62,16 @@ function toneLevel(lesson: number, title: string, pairs: readonly (readonly [Ton
     if (i >= 4) opts.push(pic(third[0], third[0], third[1], third[3]));
     return q(lesson, i + 1, lesson === 11 ? 'listen-picture' : 'listen-word', label, zhuyin, voice, opts, label);
   });
-  // 後 2 題複習包／豬組，不重複媽／湯。
-  for (const [n, pair] of [[9, pairs[2]], [10, pairs[3]]] as const) {
-    const [a, b] = pair;
-    questions.push(q(lesson, n, 'listen-word', a[0], a[1], a[2],
-      [pic(a[0], a[0], a[1], a[3]), pic(b[0], b[0], b[1], b[3])], a[0]));
+  // 複習題補足 10 題：選項含同組另一聲＋另一組同聲，三選一。
+  for (const a of review) {
+    const pairIndex = pairs.findIndex((pair) => pair.some((w) => w[0] === a[0]));
+    const mate = pairs[pairIndex].find((w) => w[0] !== a[0])!;
+    const sameTone = pairs[(pairIndex + 1) % pairs.length]
+      .find((w) => toneOf(w[1]) === toneOf(a[1]))!;
+    const opts = [pic(a[0], a[0], a[1], a[3]), pic(mate[0], mate[0], mate[1], mate[3])];
+    if (reviewThirdOption) opts.push(pic(sameTone[0], sameTone[0], sameTone[1], sameTone[3]));
+    questions.push(q(lesson, questions.length + 1,
+      lesson === 11 ? 'listen-picture' : 'listen-word', a[0], a[1], a[2], opts, a[0]));
   }
   return { id: `bpmf-${lesson}`, lesson, title, section: '聲調', ready: false, questions };
 }
@@ -99,13 +112,17 @@ function bossLevel(lesson: 15 | 20, source: AdvancedLevel[]): AdvancedLevel {
     section: lesson === 15 ? '聲調' : '兩塊拼', ready: false, questions };
 }
 
-const l11 = toneLevel(11, '一聲和四聲', [[toneWords[0],toneWords[1]],[toneWords[2],toneWords[3]],[toneWords[4],toneWords[5]],[toneWords[6],toneWords[7]]]);
+// 第 11 關三組（湯／燙示範、包／抱、豬／柱），複習湯／抱／豬／燙補足 10 題，
+// 正式題一聲與四聲各 4 題；不含媽／罵，不需 W11-01／W11-02 錄音。
+const l11 = toneLevel(11, '一聲和四聲',
+  [[toneWords[2],toneWords[3]],[toneWords[4],toneWords[5]],[toneWords[6],toneWords[7]]],
+  [toneWords[2], toneWords[5], toneWords[6], toneWords[3]], true);
 const l12 = toneLevel(12, '一聲和二聲', [[toneWords[0],['麻','ㄇㄚˊ','W12-01',undefined]],[toneWords[2],['糖','ㄊㄤˊ','W12-02',undefined]],[toneWords[4],['薄','ㄅㄠˊ','W12-03',undefined]],[toneWords[6],['竹','ㄓㄨˊ','W12-04',undefined]]]);
 const l13 = toneLevel(13, '一聲和三聲', [[toneWords[0],['馬','ㄇㄚˇ','W13-01',undefined]],[toneWords[2],['躺','ㄊㄤˇ','W13-02',undefined]],[toneWords[4],['寶','ㄅㄠˇ','W13-03',undefined]],[toneWords[6],['煮','ㄓㄨˇ','W13-04',undefined]]]);
-const l14words = [...toneWords.slice(0, 4),
+// 第 14 關四聲各 2 字：媽／抱／湯／燙／麻／糖／馬／躺（罵換抱，見檔頭裁定）。
+const l14words = [toneWords[0], toneWords[5], toneWords[2], toneWords[3],
   ['麻','ㄇㄚˊ','W12-01',undefined],['糖','ㄊㄤˊ','W12-02',undefined],
   ['馬','ㄇㄚˇ','W13-01',undefined],['躺','ㄊㄤˇ','W13-02',undefined]] as const;
-const toneOf = (z: string) => z.endsWith('ˊ') ? 2 : z.endsWith('ˇ') ? 3 : z.endsWith('ˋ') ? 4 : 1;
 const l14: AdvancedLevel = { id: 'bpmf-14', lesson: 14, title: '四聲綜合', section: '聲調', ready: false,
   questions: [...l14words.map(([label, zhuyin, voice], i) => {
     const tone = toneOf(zhuyin);
