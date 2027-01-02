@@ -3505,6 +3505,14 @@
    "sourceDoc": "docs/art/kangxuan-g6-b-source.md",
    "unknownIds": [],
    "pendingIds": []
+  },
+  {
+   "kind": "voice",
+   "book": "kangxuan-g6",
+   "sourceDoc": "docs/voice/kangxuan-g6-source.md",
+   "manifestCount": 125,
+   "status": "registered",
+   "note": "#1544 老師補錄 +125"
   }
  ],
  "provenance": {
