@@ -138,6 +138,13 @@ export function loadLesson(id: string): Promise<Lesson> {
       if (stations.length === 0) throw new Error('LESSON_RESPONSE_INVALID');
       if (stations.some(symbol => !/^[ㄅ-ㄩ]$/.test(symbol))) throw new Error('LESSON_RESPONSE_INVALID');
       if (new Set(stations).size !== stations.length) throw new Error('LESSON_RESPONSE_INVALID');
+      // The lesson ID and internally consistent card/quiz data do not prove
+      // that these are the approved symbols for this basic lesson. Match the
+      // existing independent image-memory curriculum, including its order.
+      const assigned = imageMemoryRows.filter(row => row.level === id).map(row => row.symbol);
+      if (assigned.length && (stations.length !== assigned.length ||
+          stations.some((symbol, i) => symbol !== assigned[i])))
+        throw new Error('LESSON_RESPONSE_INVALID');
     }
     if (stations.length !== lesson.chars.length || stations.some((symbol, i) => symbol !== lesson.chars[i].char))
       throw new Error('LESSON_RESPONSE_INVALID');
