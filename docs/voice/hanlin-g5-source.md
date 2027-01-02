@@ -101,3 +101,7 @@
 ## 看板 小測驗 老師補錄（2026-12-25）
 
 答對後念的整句，共 103 段（新增 103 段，條目在 `docs/voice/manifest-additions-quizfull.json`）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
+
+## 看板 #1544 老師補錄（2026-12-25）
+
+字、詞、例句、故事，共 1 段（同名換聲音，文字沒變）。聲音是 BreezyVoice（MediaTek-Research/BreezyVoice，本機生成，聲音參考林老師樣本），逐支過離線辨識（字音）、每字秒數、聲音相似度和頭尾雜音檢查。
