@@ -1,13 +1,13 @@
 {
  "note": "Dot 生圖清單：每張圖生好後放 path 指定位置（WebP，不超過 maxBytes）。同一課 art 描述相同已合併。",
- "total": 15482,
+ "total": 15551,
  "counts": {
   "介面圖示": 92,
-  "課卡圖示": 304,
-  "生字句子圖": 5903,
+  "課卡圖示": 307,
+  "生字句子圖": 5948,
   "測驗圖": 2429,
-  "故事圖": 1913,
-  "背景圖": 544,
+  "故事圖": 1928,
+  "背景圖": 550,
   "語詞句子圖": 270,
   "拼詞圖": 4027
  },
@@ -171943,6 +171943,810 @@
    "kind": "背景圖",
    "lesson": "kangxuan-g4-b-l04",
    "art": "《米食飄香》課程地圖全螢幕背景（手機直向 9:19.5）：米食飄香：從稻田到餐桌的香味主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/cover",
+   "path": "public/art/kangxuan-g4-b-l05/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "《讀書報告－藍色小洋裝》課卡圖：讀書報告－藍色小洋裝：讀完一本書，寫下自己的想法",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/10n3rqj",
+   "path": "public/art/kangxuan-g4-b-l05/10n3rqj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：女孩在圖書館書架前挑一本書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/19uqnob",
+   "path": "public/art/kangxuan-g4-b-l05/19uqnob.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩坐在桌前翻看彩色繪本",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0v54pic",
+   "path": "public/art/kangxuan-g4-b-l05/0v54pic.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：書店架上放著剛出版的新書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0dkp3og",
+   "path": "public/art/kangxuan-g4-b-l05/0dkp3og.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：女孩拿著書看封底的圖案",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1gre6k0",
+   "path": "public/art/kangxuan-g4-b-l05/1gre6k0.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：兩座高山之間的峽谷和小河",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/11rrwil",
+   "path": "public/art/kangxuan-g4-b-l05/11rrwil.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：盤子裡放著金黃玉米",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1brdxi4",
+   "path": "public/art/kangxuan-g4-b-l05/1brdxi4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：小女孩坐在地上哭泣媽媽安慰她",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/035x1m7",
+   "path": "public/art/kangxuan-g4-b-l05/035x1m7.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩在花園裡打噴嚏",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/13b2im5",
+   "path": "public/art/kangxuan-g4-b-l05/13b2im5.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩抓著手臂上的紅點",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1sbgs6y",
+   "path": "public/art/kangxuan-g4-b-l05/1sbgs6y.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：小攤上金黃麥芽糖捲在小棍上",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0xi142p",
+   "path": "public/art/kangxuan-g4-b-l05/0xi142p.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：桌上一本藍色封面的書",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1jz1cfv",
+   "path": "public/art/kangxuan-g4-b-l05/1jz1cfv.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：女孩穿淺藍色洋裝站在花園",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0dxuzrh",
+   "path": "public/art/kangxuan-g4-b-l05/0dxuzrh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：男孩翻字典查看生字",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1sdvn3k",
+   "path": "public/art/kangxuan-g4-b-l05/1sdvn3k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：碗裡發酵膨脹的麵團",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/13z5jcb",
+   "path": "public/art/kangxuan-g4-b-l05/13z5jcb.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "生活情境：小朋友圍著一幅畫露出驚喜表情",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/1bj0db4",
+   "path": "public/art/kangxuan-g4-b-l05/1bj0db4.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第1頁：小安從書籍裡認識藍色小洋裝的故事，先看封面和簡介。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/08fvmyd",
+   "path": "public/art/kangxuan-g4-b-l05/08fvmyd.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第2頁：書裡的女孩穿淺藍洋裝，站在峽谷邊，口袋有玉佩。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0wekf1w",
+   "path": "public/art/kangxuan-g4-b-l05/0wekf1w.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第3頁：她對花粉過敏，鼻子發癢，忍不住哭泣。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/19h3nhe",
+   "path": "public/art/kangxuan-g4-b-l05/19h3nhe.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第4頁：奶奶做麥芽糖和發酵麵包，叫她慢慢吃。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l05/0eh7xkh",
+   "path": "public/art/kangxuan-g4-b-l05/0eh7xkh.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "故事《小安的讀書報告》第5頁：小安查字典，畫繪本版面，寫下讚嘆的心情，交出讀書報告。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l05-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-b-l05-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "《讀書報告－藍色小洋裝》課程地圖全螢幕背景（iPad 橫向 4:3）：讀書報告－藍色小洋裝：讀完一本書，寫下自己的想法主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l05-phone",
+   "path": "public/art/bg/map-kangxuan-g4-b-l05-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l05",
+   "art": "《讀書報告－藍色小洋裝》課程地圖全螢幕背景（手機直向 9:19.5）：讀書報告－藍色小洋裝：讀完一本書，寫下自己的想法主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/cover",
+   "path": "public/art/kangxuan-g4-b-l06/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "《我愛鹿港》課卡圖：我愛鹿港：走進老街，認識家鄉的歷史",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1ooq7gl",
+   "path": "public/art/kangxuan-g4-b-l06/1ooq7gl.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：女孩把鮮花插進花瓶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/13mek56",
+   "path": "public/art/kangxuan-g4-b-l06/13mek56.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：媽媽在廚房攪拌一碗麵",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1ql20jq",
+   "path": "public/art/kangxuan-g4-b-l06/1ql20jq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：台灣老街的紅磚牆和石板路無招牌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/0dete3d",
+   "path": "public/art/kangxuan-g4-b-l06/0dete3d.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：男孩看著櫥窗裡的玩具搖頭",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1s5kcfd",
+   "path": "public/art/kangxuan-g4-b-l06/1s5kcfd.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：假日老街人來人往很熱鬧無招牌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/09dr8n9",
+   "path": "public/art/kangxuan-g4-b-l06/09dr8n9.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：牆上掛著黃色葫蘆",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/0hnnj88",
+   "path": "public/art/kangxuan-g4-b-l06/0hnnj88.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：河邊蘆葦隨風搖",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/0g2osj3",
+   "path": "public/art/kangxuan-g4-b-l06/0g2osj3.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：彎彎曲曲的鄉間小路",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1exy3zt",
+   "path": "public/art/kangxuan-g4-b-l06/1exy3zt.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：狹窄的老街小巷紅磚牆無招牌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/030yugc",
+   "path": "public/art/kangxuan-g4-b-l06/030yugc.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：男孩側身走過窄門",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/11rdmp4",
+   "path": "public/art/kangxuan-g4-b-l06/11rdmp4.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：老師在教室裡講故事給小朋友聽",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1jeix2g",
+   "path": "public/art/kangxuan-g4-b-l06/1jeix2g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：小朋友圍坐聽奶奶說故事",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1serqqu",
+   "path": "public/art/kangxuan-g4-b-l06/1serqqu.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：老街古井和木水桶",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/105flxv",
+   "path": "public/art/kangxuan-g4-b-l06/105flxv.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：花園裡開滿鮮花蝴蝶飛舞",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/0ctee82",
+   "path": "public/art/kangxuan-g4-b-l06/0ctee82.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "生活情境：女孩聞著花朵的芳香",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/0nejf5d",
+   "path": "public/art/kangxuan-g4-b-l06/0nejf5d.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "故事《小安遊鹿港》第1頁：小安到鹿港，穿過狹窄小巷，看見紅磚牆。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/1cbwwef",
+   "path": "public/art/kangxuan-g4-b-l06/1cbwwef.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "故事《小安遊鹿港》第2頁：巷口古井旁，葫蘆掛在牆上，蘆葦隨風彎腰。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/0oijuvs",
+   "path": "public/art/kangxuan-g4-b-l06/0oijuvs.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "故事《小安遊鹿港》第3頁：奶奶拌麵，插上蔥花，香氣芬芳。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/107xt98",
+   "path": "public/art/kangxuan-g4-b-l06/107xt98.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "故事《小安遊鹿港》第4頁：老街繁榮熱鬧，家喻戶曉的點心店前排滿人，價格不昂貴。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l06/135f4sy",
+   "path": "public/art/kangxuan-g4-b-l06/135f4sy.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "故事《小安遊鹿港》第5頁：小安用比喻寫下鹿港，知曉老街的美，芳香留在心裡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l06-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-b-l06-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "《我愛鹿港》課程地圖全螢幕背景（iPad 橫向 4:3）：我愛鹿港：走進老街，認識家鄉的歷史主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l06-phone",
+   "path": "public/art/bg/map-kangxuan-g4-b-l06-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l06",
+   "art": "《我愛鹿港》課程地圖全螢幕背景（手機直向 9:19.5）：我愛鹿港：走進老街，認識家鄉的歷史主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 184320,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/cover",
+   "path": "public/art/kangxuan-g4-b-l07/cover.webp",
+   "kind": "課卡圖示",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "《未來的模樣》課卡圖：未來的模樣：想像科技生活，也保護地球",
+   "maxBytes": 81920,
+   "screens": [
+    "首頁課卡"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1z0r2mh",
+   "path": "public/art/kangxuan-g4-b-l07/1z0r2mh.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：沙灘上小鳥足跡和貝殼",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1vl3d0g",
+   "path": "public/art/kangxuan-g4-b-l07/1vl3d0g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：未來教室裡機器人移動桌子",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0s9wyzy",
+   "path": "public/art/kangxuan-g4-b-l07/0s9wyzy.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友搭未來小車去學校無招牌",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1gr2pxs",
+   "path": "public/art/kangxuan-g4-b-l07/1gr2pxs.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：未來電腦傳輸資料的光線",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1w7z20k",
+   "path": "public/art/kangxuan-g4-b-l07/1w7z20k.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：男孩敲打電腦鍵盤",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1ankla8",
+   "path": "public/art/kangxuan-g4-b-l07/1ankla8.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：盤子裡裝著新鮮水果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1atcp8q",
+   "path": "public/art/kangxuan-g4-b-l07/1atcp8q.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：大家分享食物幫助別人",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1q81rvq",
+   "path": "public/art/kangxuan-g4-b-l07/1q81rvq.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：荒地變成綠色公園有大樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1ix87ea",
+   "path": "public/art/kangxuan-g4-b-l07/1ix87ea.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：老師分配工作給小朋友",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0ivpd9l",
+   "path": "public/art/kangxuan-g4-b-l07/0ivpd9l.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友平均分享糖果",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0d627lz",
+   "path": "public/art/kangxuan-g4-b-l07/0d627lz.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：一群小鳥飛向南方",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/198rzwp",
+   "path": "public/art/kangxuan-g4-b-l07/198rzwp.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：公園裡有人亂丟垃圾",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0rso4ou",
+   "path": "public/art/kangxuan-g4-b-l07/0rso4ou.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友一起種樹改善環境",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/1mhpudj",
+   "path": "public/art/kangxuan-g4-b-l07/1mhpudj.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：小朋友攜手站在地球前種樹",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/19s9d8g",
+   "path": "public/art/kangxuan-g4-b-l07/19s9d8g.webp",
+   "kind": "生字句子圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "生活情境：女孩眨眼看夜空星星",
+   "maxBytes": 61440,
+   "screens": [
+    "生字頁拼句",
+    "小測驗"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0pg6566",
+   "path": "public/art/kangxuan-g4-b-l07/0pg6566.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第1頁：未來城市裡，機器人移動桌子，小安搭車看見路邊的足跡。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0drnp78",
+   "path": "public/art/kangxuan-g4-b-l07/0drnp78.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第2頁：電腦傳輸資料，他敲鍵盤，盤子自動送來水果。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0nhsl8p",
+   "path": "public/art/kangxuan-g4-b-l07/0nhsl8p.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第3頁：荒地變成公園，食物平均分配，不再有饑荒。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/0ruwrqx",
+   "path": "public/art/kangxuan-g4-b-l07/0ruwrqx.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第4頁：氣候變遷導致環境惡化，大家攜手種樹。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "kangxuan-g4-b-l07/141iaxj",
+   "path": "public/art/kangxuan-g4-b-l07/141iaxj.webp",
+   "kind": "故事圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "故事《小安看見未來》第5頁：小安眨眼笑著說，未來要靠大家一起保護。",
+   "maxBytes": 122880,
+   "screens": [
+    "故事書"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l07-tablet",
+   "path": "public/art/bg/map-kangxuan-g4-b-l07-tablet.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "《未來的模樣》課程地圖全螢幕背景（iPad 橫向 4:3）：未來的模樣：想像科技生活，也保護地球主題的黏土場景，中央留空讓程式畫路線與站點",
+   "maxBytes": 256000,
+   "screens": [
+    "課程地圖"
+   ]
+  },
+  {
+   "id": "bg/map-kangxuan-g4-b-l07-phone",
+   "path": "public/art/bg/map-kangxuan-g4-b-l07-phone.webp",
+   "kind": "背景圖",
+   "lesson": "kangxuan-g4-b-l07",
+   "art": "《未來的模樣》課程地圖全螢幕背景（手機直向 9:19.5）：未來的模樣：想像科技生活，也保護地球主題的黏土場景，中央留空讓程式畫路線與站點",
    "maxBytes": 184320,
    "screens": [
     "課程地圖"
