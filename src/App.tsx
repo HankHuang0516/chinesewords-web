@@ -6,7 +6,6 @@ import { loadIndex, loadLesson } from './data/load';
 import {
   addSeconds,
   emptyProgress,
-  loadProgress,
   readProgressSnapshot,
   PROGRESS_KEY,
   type ProgressSnapshot,
@@ -121,7 +120,8 @@ export default function App() {
   const [index, setIndex] = useState<LessonIndex | null>(null);
   const [indexAttempt, setIndexAttempt] = useState(0);
   const [lessons, setLessons] = useState<Record<string, Lesson>>({});
-  const [progress, setProgress] = useState<Progress>(loadProgress);
+  const [initialProgress] = useState(() => readProgressSnapshot());
+  const [progress, setProgress] = useState<Progress>(initialProgress.progress);
   const [settings, setSettings] = useState<SettingsType>(() => {
     const s = loadSettings();
     setCurrentSettings(s);
@@ -131,6 +131,9 @@ export default function App() {
   const [error, setError] = useState('');
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const pendingProgressRef = useRef<ProgressSnapshot | null>(null);
+  // The precise last successful storage read/write, not a reconstructed view.
+  // A denied read cannot prove another tab has not imported or cleared data.
+  const verifiedProgressRaw = useRef(initialProgress.raw);
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
@@ -194,6 +197,7 @@ export default function App() {
   // work only while the backing storage has not changed.
   const readLatestProgress = useCallback(() => {
     const snapshot = readProgressSnapshot(progressRef.current);
+    if (snapshot.raw !== undefined) verifiedProgressRaw.current = snapshot.raw;
     const pending = pendingProgressRef.current;
     const currentPending = pending !== null &&
       (snapshot.raw === undefined || pending.raw === snapshot.raw) ? pending : null;
@@ -239,12 +243,17 @@ export default function App() {
   const updateProgress = useCallback((fn: (p: Progress) => Progress, requireSaved = false) => {
     const { snapshot, pending, current } = readLatestProgress();
     const next = fn(current);
-    const saved = saveProgress(next);
+    // Even when the browser happens to permit setItem, a failed getItem
+    // cannot establish the base for a safe read-modify-write.
+    const saved = snapshot.raw !== undefined && saveProgress(next);
     if (saved) {
+      verifiedProgressRaw.current = JSON.stringify(next);
       pendingProgressRef.current = null;
     } else if (!requireSaved) {
       pendingProgressRef.current = {
-        raw: snapshot.raw === undefined && pending !== null ? pending.raw : snapshot.raw,
+        raw: snapshot.raw === undefined
+          ? (pending !== null ? pending.raw : verifiedProgressRaw.current)
+          : snapshot.raw,
         progress: next,
       };
     } else if (pending === null) {
